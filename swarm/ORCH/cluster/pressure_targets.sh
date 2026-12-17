@@ -763,6 +763,72 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgStarDirect)
     roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X262:0607579)
+    # Rebuild just the common inputs of the expensive signed calculations.
+    inputs=$out/../../inputs
+    grep -Fq 'Target checks X262 7d02856' "$inputs/slurm-33300010.out"
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" \
+      "$inputs/run-33300010-0/project/lean-pressure" \
+      '*/PressureQuartic*' '*/RowLift*' '*/PressureInput*' '*/PlaceProjection*' '*/PressureRowModel*'
+    build_targets QS.Proofs.AlgStarField QS.Lib.AlgStarJet
+    test -s .lake/build/lib/lean/QS/Proofs/AlgIsotropicCheck.olean
+    rc=0
+    lake build --no-build QS.Proofs.AlgIsotropicCheck >"$out/freshness.log" 2>&1 || rc=$?
+    tail -10 "$out/freshness.log"
+    echo "Lake freshness probe exit $rc (no compilation of AlgIsotropicCheck)"
+    exit "$rc" ;;
+  X271:a37c6df)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarDirect)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X292:0607579)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgIsotropicCheck)
+    roots=(QS.Isotropic.Check.direct) ;;
+  X272:c357c55)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.TransverseCenterRightDirect)
+    roots=(QS.RankTransverse.V.Fast.Angle.Right.Compute.direct) ;;
+  X291:1b6575d)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockOrdinaryPoleDivergentCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}) ;;
+  X271:03c97a8)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarDirect)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X257:36d025c)
+    export LEAN_NUM_THREADS=1
+    mkdir -p scratch
+    check_step() {
+      local target=$1
+      shift
+      build_targets "$target"
+      {
+        echo module
+        echo "import $target"
+        printf '#print axioms %s\n' "$@"
+      } >scratch/Step.lean
+      lake lean scratch/Step.lean | tee "$out/$target.axioms.log"
+      if grep -Fq 'sorryAx' "$out/$target.axioms.log"; then return 1; fi
+      for root in "$@"; do grep -Fq "'$root'" "$out/$target.axioms.log"; done
+    }
+    check_step QS.Lib.ClockDiskInputBaseFive \
+      QS.PressurePlace.Quintic.Corrections.{rep_increments,column_of_check} \
+      QS.PressurePlace.Quintic.five_of_checks QS.ClockCurve.Curve.{five_input_of_checks,base_five_combinations}
+    check_step QS.Lib.ClockDiskInputFiveShape \
+      QS.PressurePlace.Quintic.{checked_pivot4,checked_euler5,checked_long5,checked_jac5}
+    check_step QS.Lib.ClockDiskInputFiveCompare QS.PressurePlace.Quintic.checked_five
+    targets=(QS.Proofs.ClockDiskInputFive)
+    roots=(QS.PressurePlace.Quintic.five_identity QS.ClockCurve.Curve.five_input) ;;
+  X245:36d025c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Data.ClockHarmonicMatchedLast)
+    roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
+  X309:2a6e901)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgIsotropicCheck)
+    roots=(QS.Isotropic.Check.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

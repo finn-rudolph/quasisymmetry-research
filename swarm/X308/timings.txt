@@ -1,0 +1,19 @@
+X254/prod/run-33337154-0
+✔ [5883/5923] Built QS.Data.QuarticRigidityHalfLowerJets (595s)
+✔ [5892/5923] Built QS.Data.QuarticRigidityHalfY5 (861s)
+✔ [5898/5923] Built QS.Data.QuarticRigidityFullFifth (1749s)
+✔ [5900/5923] Built QS.Data.QuarticRigidityHalfSplitNormal (261s)
+✔ [5902/5923] Built QS.Data.QuarticRigidityHalfSplitBinormal (646s)
+✔ [5904/5923] Built QS.Data.QuarticRigidityHalfSplitWind (978s)
+✔ [5906/5923] Built QS.Data.QuarticRigidityHalfSplitOUTU (568s)
+✔ [5912/5923] Built QS.Data.QuarticRigidityHalfSplitOUTV (500s)
+wall 4650.35 s, user 6135.51 s, system 316.45 s, largest process RSS 250135080 KiB
+✔ [6799/6815] Built QS.Data.QuarticRigidityFullLowerJets (148s)
+✔ [7174/7179] Built QS.Data.QuarticRigidityBoundQ4 (841s)
+wall 1036.11 s, user 1125.19 s, system 42.71 s, largest process RSS 137517268 KiB
+✔ [8404/8567] Built QS.Lib.PlaceProjectionProducts (103s)
+wall 2633.96 s, user 2862.44 s, system 286.21 s, largest process RSS 4972744 KiB
+wall 46.91 s, user 10.14 s, system 3.59 s, largest process RSS 2514484 KiB
+X229/det/run-33342476-0
+✔ [8076/8085] Built QS.Proofs.PlaceMixtureJCheck (12376s)
+wall 12430.65 s, user 12110.85 s, system 201.44 s, largest process RSS 313614272 KiB

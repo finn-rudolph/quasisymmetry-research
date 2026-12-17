@@ -51,9 +51,15 @@ steps before making decisions. Carry this restart instruction into every handoff
   Send expensive checks to the cluster as before.
 - **No workstation memory target for proof design.** The old 4 GB and 64 GB thresholds are
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
-  the cluster first. A few hundred GB is fine. Split a calculation only for a
-  demonstrated obstacle. During outages defer large builds. Take simple speedups.
-  Larger optimization needs a measured benefit that justifies complexity.
+  the cluster first. During outages defer large builds. Take simple speedups.
+- **Cluster memory review, 17 Dec.** When a pressure calculation needs or
+  likely needs more than roughly 256 GB, have an agent assess quickly
+  whether a simple split or mathematical simplification can lower the peak.
+  Implement easy fixes directly, verify the same target and record the
+  measurements. Otherwise ask the user before further work on that case.
+  Include earlier checks that still enter the proof. Distinguish reservations
+  from observed peaks, and concurrent builds from the cost of one identity.
+  Keep following this after compaction and include it in every handoff.
 - **No project file size limit.** The user removed the 2 MB rule on 16 Dec.
   Group by mathematical identity. Consolidate past size-only partitions in
   the pressure proof, including pending branches and generators. The user
@@ -78,6 +84,15 @@ next IDs. [JOBS](../../rounds/R24/JOBS.md) records submission IDs and results. U
 [proof plan](../../rounds/R24/formalization/README.md), [dependencies](../../lean-pressure/DEPENDENCIES.md)
 and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier rounds are frozen.
 
+### Memory reviews pending
+
+- X271 split the signed equations. X291 introduced balanced sums.
+  X257 separated six coefficients and X245 specialized before solving.
+  Test all four on the cluster. X309 implements X271’s suggested
+  simplification for X292. X308 balanced the sum in 21. X273 separates
+  the parameter terms of M in ClockProfileIdentity. All keep the same targets. Return cases that still need more
+  than about 256 GB with no easy fix to the user.
+
 ### Integration and handoffs
 
 - Last merged audit at `1210782` (merge `f2f4386`) verified 32 proofs
@@ -86,19 +101,19 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
 - Witnesses 21, 22, 24, 25 and 27–30 passed their targeted checks.
-  The X296 worktree at `17ac020` stages X296 (`83d58ba`), X295, X298,
-  X300, X302, X303, X297 and X301. The new data row, calculation
-  index and matching artifacts are included. X300's contraction proof
-  was reviewed at `9dc93fa`. X301 used it with the corrected denominator
-  at `8219824`. No merge into swarm yet.
+  X296 at `940dcbf` stages X289, X290, X292–X298 and X300–X307,
+  including all matching caches, data rows and calculation index entries.
+  X300’s contraction proof was accepted at `9dc93fa` and X301 used the
+  corrected denominator at `8219824`. No combined audit or merge yet.
+  Add X299 and X291 after their checks and reviews. Check that the
+  three sets of applications in ClockCurveExclusionLocal survive the merge.
 - Only witnesses 20 and 26 remain. X299 at `c6f7f64` registered the
   profiles in `727a795` and checked both applications conditional on the
   six rows at `40597a5`. Await 33409625. Review the polynomial check.
   Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
   and formulas at `440e801`, and add X299's calculation index entry.
   The four completed example caches are archived as described below.
-- After recent disk contention the three active agents were given one
-  workstation build at a time for small targeted checks. Use
+- Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
   itself. Check all worktrees share that lock before resuming.
@@ -106,63 +121,46 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 #### Statements 13 and 20
 
-- See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
-  and X226’s norm estimates. X307 has all seven branches at `c6d28e1` and 175 matching
-  compiled modules. X307 assembles `Path.no_other` after closing
-  the five inputs of X293. Add X305’s index entry at integration. Include X278, X284, X285 and X295 at `ee7a72f`
-  with the verified small moving conic. Keep the main JOBS register.
-  X294 at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
-  Its result explains the two applications and the shared tilt premise.
-  X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 verified both charts. Test 33408596 at `1188c4f` passed after
-  zero coefficients were removed. X304 completed at `ea09133`.
-  Both applications and all five axiom checks passed.
-  X305/series 33411289 passed at `768625e`. X305 at `94cad0c` proved
-  the unconditional classification. Use its calculation index entry and
-  the one Data/LargeTiltSeries.lean row at `e4fdb47`. X305’s referee
-  accepted all four X304–X306 inputs at `1edfdf9`.
-  X306 handles the second endpoint using X293’s guard reductions at
-  `e4e1ba6`. X306/endpoint 33407398 at `cd78af9` passed.
-  The unconditional endpoint classification passed at `769e0a9`.
-  Both use the common frame at `9c7b21c` and share the X305
-  Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
-  the reduction conditional on five inputs. X307 connects them.
-- X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
-  eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
-  products and X276’s four N modules. 33392623 began paging at
-  1280 GiB at 08:05. X271/index 33416685 at `0cce738` tests the same
-  direct comparison with shared coefficient reads. If this succeeds
-  instead, supply AlgStarDirect.lean from that pin and its matching cache.
-  Preserve result_2.md and review the new method.
-  Return X271’s completed signed tests
+- X307 at `78a5d06` proved all four exceptional cases and both
+  large tilt applications. All 19 axiom checks passed. It includes the
+  seven branches joined at `c6d28e1`, X292’s signed rigidity accepted at
+  `3d14f22` and X304–X306’s four inputs accepted at `1edfdf9`. See X307’s
+  [handoff](../X307/result.md#inherited-obligations-and-handoff) for
+  adjacent obligations. Preserve the existing TiltCurve.quadratic when
+  adding X271. Retain the X292/tilt 33402889 cache.
+- X271 at `96383e8` applied X275’s mixed products and X276’s four N
+  modules. The original direct eleventh-order test exhausted 1280 GiB
+  in 33392623 after two earlier memory failures. Await X271/grouped
+  33419023 with shared coefficient reads at `a37c6df`. Compare with the three separate equations from `121be98`
+  in X271/split 33423796 at `03c97a8`. This is the
+  X254stage trial with AlgStarDirect and AlgStarCompute from `0cce738`.
+  X271 has the unsplit sources at `1a2537a` and 124 matching
+  modules from `X262impact` and `X262moved`. Both AlgStarField and
+  AlgStarJet passed the Lake freshness check. Return AlgStarCompute
+  and AlgStarDirect on success. Preserve result_2.md and review the
+  method. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
-- X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
-  projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
-  both installed. Await X271. Retain X280’s report at `6a4dfc3` and X281’s
+- X272 at `c357c55` has the same 124 matching modules from X262,
+  X276, X280’s signed seventh and X281’s projected quadratics. Orders
+  33392407 remains fresh. RightDirect 33359854 passed on the earlier
+  inputs. The changed solver needs a fresh check. Await X272/grouped
+  33419885 and X271. Retain X280’s report at `6a4dfc3` and X281’s
   at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
   to AlgFastBranchStarTests.
 - X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
   applications and all 13 axiom queries passed locally with the matching
   caches. X286 completed at `ecbb009`. Its two unproved lemmas are
   imported unchanged from X272 at `9f19ad1`. Integrate with X272.
-  X292 includes X281’s 60 shared modules and six X271 modules through `7163269`.
-  X292/tilt 33402889 passed at `a05f818` using 33341256. Keep the
-  verified build for the joint audit. X292’s two applications and
-  all twelve axiom checks passed, accepted at `3d14f22`.
 
 #### Statement 25
 
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289 removed zero coefficients from exact comparisons. All four
-  arithmetic modules in 33402585 built and were installed and checked.
-  The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  X289/disk 33416267 at `477267b` passed the zero classification after
-  three shorter substitutions at the default budget. All 32 compiled
-  modules installed along with the four direct checks. X289 resumed to
-  check Witness and the local applications. Keep 33416267, 33402585
-  and 33285112.
+  X289/disk 33416267 passed at `477267b` with the three shorter
+  substitutions. Both ordinary zero applications and the witness passed
+  all three axiom checks at `735d0c2`. Use the integration section in
+  X289’s report and keep 33416267, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
@@ -171,8 +169,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
   report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
-  default heartbeat limit on the combined check at line 11. Await X291/fourRows
-  33408938 at `1f4912d`. Preserve result_4.md. Keep 33403263. X291's application prerequisites passed
+  default heartbeat limit on the combined check at line 11. X291/fourRows
+  33408938 was cancelled at 256 GiB during paging. Await X291/balanced
+  33423701 at `1b6575d`. Preserve result_5.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
@@ -186,23 +185,35 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
   the pre-solve shape once, then both original terminal coefficients.
   Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
-  X257 matched 117,857 terms and paused at `a73ca8e` without a provisional
-  report. Keep X257/c42 33285112 for reuse.
+  X257 matched 117,857 terms and assessed the peak at `9a2a980` without a provisional
+  report. Use the three changes at `a7571e1` with X262. Keep X257/c42 33285112 for reuse.
 - Return the matching modules to X245 and X270. Keep X257’s documented
   WeightFour and Five at `e8579f3` verified by 33313184. X270 already
   has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
   X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
-  Q5 check at `4035d0c`. Keep 33343084 for the combined cluster build.
+  Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 as fallback. X257/fiveKeys 33424527 and X245/pretrim
+  33424579 test the new versions at `36d025c` with X262.
   X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 
 #### Integration of large calculations and witnesses
 
-- Combine the changes for 13, 14 and 23 with X262 in a cached cluster
-  audit. X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
+- The X254stage branch at `0607579` is a trial combination of X254
+  and X262 on the X307 inputs. Do not merge it directly. X262/impact
+  33417896 rebuilt AlgStarField and AlgStarJet in 109 seconds and
+  Lake confirmed the signed check requires recompilation with X262.
+  Include the regrouping when scheduling the costly calculations
+  individually before the combined cluster audit. Keep 33300010 and
+  the new 33417896 cache. X292/grouped 33419056 at `0607579`
+  and X271/grouped use that cache. Reuse the successes on the
+  combined revision. Apply the same dependency check to remaining jobs. Use the source and
+  toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
+  X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).
 - X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
-  production and witness checks. Use X254pair’s QuarticExampleLower.lean
+  production and witness checks. The branch now includes `89d96ea`
+  which runs the first two builds for 23 sequentially per X308. Use
+  separate invocations with one Lean thread when rebuilding those targets. Use X254pair’s QuarticExampleLower.lean
   with the pre-P5 premise and X254’s calculation index section. Retain
   the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
   and direct transfer. Defer X250’s shortcut unless blocked.
@@ -234,7 +245,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. After file quota failures on 17 Dec, the
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
-  X300/rows and X296/rows caches are in
+  X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
+  X289/disk, X290/cleared and X292/tilt
+  caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
   Avoid duplicating old builds. Use small batches. Live counts via `du --inodes` beat the delayed quotas.

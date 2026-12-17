@@ -522,6 +522,68 @@ case ${3:-audit} in
                grep -Fq 'X271/direct d5f10ec' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarCompute.olean" ;;
+             X262:0607579) job=X262/impact
+               cache_job=33402889
+               cache_root=$repo/../out/X292/tilt
+               grep -Fq "Target checks X292 a05f818" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X292\/tilt a05f818[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X271:a37c6df) job=X271/grouped
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X292:0607579) job=X292/grouped
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X272:c357c55) job=X272/grouped
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X291:1b6575d) job=X291/balanced
+               cache_job=33403263
+               cache_root=$repo/../out/X291/divergent
+               grep -Fq 'X291/divergent 0f788ea' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentPlan.olean" ;;
+             X271:03c97a8) job=X271/split
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X257:36d025c) job=X257/fiveKeys
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X245:36d025c) job=X245/pretrim
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X309:2a6e901) job=X309/reads
+               cache_job=33417896
+               cache_root=$repo/../out/X262/impact
+               grep -Fq 'X262/impact 0607579' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
+               grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
