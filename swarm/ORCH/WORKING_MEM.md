@@ -144,8 +144,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   imported unchanged from X272 at `9f19ad1`. Integrate with X272.
   X292 includes
   X281’s 60 shared modules and six X271 modules through `7163269`.
-  Await X292/tilt 33402889 at `a05f818` using 33341256. Direct 33392593
-  exceeded 512 GiB. If the 1280 GiB retry fails, seek a mathematical simplification.
+  X292/tilt 33402889 passed at `a05f818` using 33341256. Keep the
+  verified build for the joint audit. Installed in X292 for the applications.
 
 #### Statement 25
 
