@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33397932 (request X295/application), 12-17 05:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33397932|X295-application|mit_preemptable|CANCELLED by <uid>|0:0|00:51:00|02:00:00|2026-12-17T04:48:54|2026-12-17T05:39:54|0|node1306|1|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X295/application/slurm-%j.out
+33397932.batch|batch||CANCELLED|0:15|00:51:03||2026-12-17T04:48:54|2026-12-17T05:39:57||node1306|1||8389276K||
+33397932.extern|extern||COMPLETED|0:0|00:51:04||2026-12-17T04:48:54|2026-12-17T05:39:58||node1306|1||||
+
+== Slurm log slurm-33397932.out (689 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X295/application/slurm-33397932.out
+host node1306 job 33397932 restart 0 start 2026-12-17T04:48:57-05:00 checkout e6ca47b42: swarm/ORCH/cluster/pressure_merged.sh X295 c17546cf4eb60da23f3bcaf71b00d313b85e1b5d targets application
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X295/application c17546cf4eb60da23f3bcaf71b00d313b85e1b5d, attempt run-33397932-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33359854, 1 threads, address limit (KiB) unlimited
+Building QS.Proofs.TransverseSmallConic
+[2026-12-17T05:39:54.083] error: *** JOB 33397932 ON node1306 CANCELLED AT 2026-12-17T05:39:54 DUE to SIGNAL Terminated ***
