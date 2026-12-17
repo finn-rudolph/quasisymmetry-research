@@ -1,0 +1,35 @@
+Lean source revision 442c041, checked with unchanged sources at f0606a2
+Cluster job 33411289, QS.Data.LargeTiltSeries at 768625e
+Building QS.Data.LargeTiltSeries
+Build completed successfully (4013 jobs).
+wall 794.94 s, user 682.35 s, system 27.41 s, largest process RSS 97574184 KiB
+Target checks X305 768625e939a80b2dc6f0ad2d4b7be7689d7cc80c passed.
+
+Local cached check and build
+All targets up-to-date (4013 jobs).
+✔ [4446/4447] Built QS.Proofs.LargeTiltSeries (5.1s)
+Build completed successfully (4447 jobs).
+
+Local targeted checks
+module
+
+import QS.Proofs.LargeTiltSeries
+import QS.Data.LargeTiltSeries
+
+#check QS.LargeTilt.classification
+example : QS.LargeTilt.Classification := QS.LargeTilt.classification
+#print axioms QS.LargeTilt.classification
+#print axioms QS.LargeTilt.Series.Data.tests
+#print axioms QS.LargeTilt.Series.Data.flow
+#print axioms QS.LargeTilt.Series.Data.pressure
+#print axioms QS.LargeTilt.Series.Data.verified
+
+QS.LargeTilt.classification : QS.LargeTilt.Classification
+'QS.LargeTilt.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Series.Data.tests' depends on axioms: [propext]
+'QS.LargeTilt.Series.Data.flow' depends on axioms: [propext]
+'QS.LargeTilt.Series.Data.pressure' depends on axioms: [propext]
+'QS.LargeTilt.Series.Data.verified' depends on axioms: [propext]
+
+In-memory regeneration with gen/large_tilt_series.py
+Verified 526411 bytes, SHA-256 1b5ce6fa2cb6bd142d82cc139c991bcc6a5b0d76711669e9fbf69ad94cdff760
