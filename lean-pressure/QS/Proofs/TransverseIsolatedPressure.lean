@@ -46,7 +46,7 @@ theorem pressure_tail : h.Grade 6 (i+1) (2*z.M-z.G*(z.r*principal z)) := by
   all_goals
     repeat' first
     | exact Grade.x | exact Grade.p | exact Grade.t | exact Grade.a | exact Grade.b q
-    | exact Grade.s q | exact Grade.K | exact Grade.r | exact Grade.one | exact da q
+    | exact Grade.s q | exact Grade.K | exact Grade.r | exact da q
     | exact dda q | exact ddb q
     | apply Grade.mul | apply Grade.pow | apply Grade.frac | apply Grade.minus
     | apply Grade.num | apply Grade.real | decide | omega
@@ -72,6 +72,7 @@ theorem pressure_row : h.path.Pressure i := by
   have he := h.k.mul ht
   rw [mul_left_comm,← mul_assoc z.K,h.unit,one_mul,zero_add,normalize_pressure h,e,add_sub_cancel_left] at he
   have lo := q.lo
+  unfold Orbit.Pressure
   simpa only [add_sub_cancel_right] using he.sub (((Form.num 124).mul (q.z.mul ha)).mono (by omega))
 
 omit q in

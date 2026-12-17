@@ -22,8 +22,7 @@ variable {F : Type} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 theorem divideG (g : u = 0) (m : h.Grade (n+2) k (u-z.G*f)) : h.Grade n k f := by
   rw [g,zero_sub,Grade,mul_neg] at m
   have he := (Form.guard (w := h.path.chart)).mul m.neg
-  rw [neg_neg,pow_add,mul_assoc,mul_left_comm _ (h.path.c^n)
-    ] at he
+  rw [neg_neg,pow_add,mul_assoc,mul_left_comm _ (h.path.c^n)] at he
   have eg := h.inv
   rw [mul_comm] at eg
   rw [← mul_assoc _ _ (z.G*f),← eg,inv_mul_cancel_left₀ h.spin,zero_add] at he
@@ -31,18 +30,18 @@ theorem divideG (g : u = 0) (m : h.Grade (n+2) k (u-z.G*f)) : h.Grade n k f := b
 
 private theorem next (h : Setup z) : h.Grade 2 0 (radialSecond z) := by
   apply h.regular
-  have ci := Term.real (z := z) z.c.I
-  have cj := Term.real (z := z) z.c.j
-  have d : Term z 0 (Tilt.d z) := (Term.num 2).sub (.real _)
-  have t : Term z 2 (z.D z.p) := by
+  have hI := Term.real (z := z) z.c.I
+  have hj := Term.real (z := z) z.c.j
+  have hd : Term z 0 (Tilt.d z) := (Term.num 2).sub (.real _)
+  have ht : Term z 2 (z.D z.p) := by
     rw [(component_rates h.toFlow h.spin).1]
     exact (Term.p.mul .a).sub (Term.t.mul .b)
-  have a := (Term.x.mul .p).mul ci.sq
-  have b := a.add ((cj.mul .x).mul .t)
-  have c := ((d.mul Term.x.sq).sub (((Term.num 6).mul .x).mul .p)).add ((Term.num 2).mul t)
-  have e := (b.add ((Term.k.frac 4).mul c)).sub ((cj.mul .p).mul .r).up
-  have g := e.add (((ci.sq.mul .r).sub d).mul .t).up
-  have l := (g.add ((d.mul .r).frac 4).up.up).add ci.up.up
+  have ha := (Term.x.mul .p).mul hI.sq
+  have hb := ha.add ((hj.mul .x).mul .t)
+  have c := ((hd.mul Term.x.sq).sub (((Term.num 6).mul .x).mul .p)).add ((Term.num 2).mul ht)
+  have e := (hb.add ((Term.k.frac 4).mul c)).sub ((hj.mul .p).mul .r).up
+  have g := e.add (((hI.sq.mul .r).sub hd).mul .t).up
+  have l := (g.add ((hd.mul .r).frac 4).up.up).add hI.up.up
   exact (l.sub ((Term.real _).frac 2).up.up).sub Term.t.up
 
 variable (q : Weight h.path.chart i)
