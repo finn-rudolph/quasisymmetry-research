@@ -903,3 +903,4 @@ report).
 | 12-17 04:20 | X273/stages | SUB | 33396370 | a49849e, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 04:20 | X291/corrections | SUB | 33396372 | e9f2289, targeted cached pressure build, 4 cores and 128 GiB, 04:00:00 on mit_preemptable. |
 | 12-17 04:20 | X286/secondary | SUB | 33396375 | 6480b3f, targeted cached pressure build, 4 cores and 128 GiB, 05:00:00 on mit_preemptable. |
+| 12-17 04:30 | X295/rows | REQ | - | 1a8f0bc, cached lake build QS.Proofs.TransverseSmallConicRank during the local hold. If the hold is lifted notify me instead. (swarm/X295/cluster/README.md) |
