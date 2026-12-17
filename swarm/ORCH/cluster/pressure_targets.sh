@@ -854,6 +854,24 @@ case "$lane:${revision:0:7}" in
     if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X308:4fccae1)
+    export LEAN_NUM_THREADS=1
+    prior="$out/../../../X229/det/run-33342476-0/project/lean-pressure"
+    printf '%s  %s\n' 1d4488d7f7eebf5e00979e1065540af1e35253aeaab221bbf18d6402e95c9c0d \
+      "$prior/.lake/cached-build.tar" | sha256sum --check --quiet
+    mkdir -p "$out/previous/.lake"
+    tar -xf "$prior/.lake/cached-build.tar" -C "$out/previous/.lake" --wildcards \
+      'build/lib/lean/QS/*/PlaceMixture*' 'build/ir/QS/*/PlaceMixture*'
+    for f in lean-toolchain lakefile.toml lake-manifest.json QS; do ln -s "$prior/$f" "$out/previous/$f"; done
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" "$out/previous" '*/PlaceMixture*'
+    build_targets QS.Proofs.PlaceMixtureSum
+    build_targets QS.Proofs.PlaceMixtureJCheck
+    targets=(QS.Proofs.ParticularPlacePole QS.Proofs.PlaceMixtureJEnd QS.Proofs.ParticularPlaces)
+    roots=(QS.PressurePlace.LiftJet.Spin.Pull.Branch.{cleaned_eval,qSlow,qMain,qExc,detMain,detExc}
+           QS.PressurePlace.LiftJet.Spin.Pull.{generic_det,exceptional_det}
+           QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
+           QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
+           QS.ParticularPlaces.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

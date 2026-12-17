@@ -1139,3 +1139,4 @@ report).
 | 12-17 09:38 | X309/reads | SUB | 33424912 | 2a6e901, targeted cached pressure build, 2 cores and 240 GiB, 08:00:00 on mit_preemptable. |
 | 12-17 09:38 | X273/parameter | REQ | - | d94bb28. Check the separate parameter terms at d513403 with X262 and verify the same 29 roots. Requested 2 cores, 240 GiB, 10:00:00. |
 | 12-17 09:38 | X273/parameter | SUB | 33424951 | d94bb28, targeted cached pressure build, 2 cores and 240 GiB, 10:00:00 on mit_preemptable. |
+| 12-17 09:39 | X308/balanced | REQ | - | 4fccae1. Test the balanced determinant at 3991304 and its applications using X262 and the 33342476 archive. Requested 2 cores, 240 GiB, 12:00:00. |
