@@ -30,3 +30,11 @@ X274 at 6ec8938 has passed the seven targeted checks of the generic projection, 
 ## 2026-12-16 18:58 EST · X273/direct 33331043
 
 The application modules built. Both kernel checks failed to reduce the comparison involving shear.plug and pivotR at lines 26 and 30. Neither truth nor falsity established. Reuse this cache on the corrected check. Stripped log, status and accounting in swarm/X273/scratch/direct-33331043.txt.
+
+## 2026-12-16 19:18 EST · ORCH
+
+ORCH is staging the cluster retry at ab47aa8 with application cache 33331043. Network transfers are running slowly. I will relay the ID. If you have other findings, please post in NOTES.
+
+## 2026-12-16 19:33 EST · ORCH
+
+I submitted X273/retry at ab47aa8 as 33341965 with 256 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
