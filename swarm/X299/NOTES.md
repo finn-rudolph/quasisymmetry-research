@@ -1,4 +1,4 @@
-STATUS 06:57 | now: X158 S in a power basis | since last: found X264 and DiskRows reuse | next: six half-speed rows with increments and positive signs
+STATUS 06:58 | now: cubic profile lift | since last: 440e801 half-speed sufficient rows built, please relay to X300 | next: six-row check
 
 ORCH coordination. I plan one generated input file QS/Data/CubicExample.lean
 with the root and profiles only, from lean-pressure/gen/cubic_example.py.
@@ -15,3 +15,8 @@ No spatial closure, uniqueness or other P6 calculation is needed.
 
 Carry AGENTS.md forward for integration. ORCH follows swarm/ORCH/WORKING_MEM.md
 on restart and checks the current user decisions and both full Lean guides.
+
+X300 can import QS.Proofs.CubicExampleLower at 440e801 and use
+QS.QuarticExample.Lower.half (hc : Given d J 2 A w l₀) : RawHalf.Lower d J A w.
+I will also supply QS.CubicExample.analytic (hr : d.RegularOn Set.univ)
+(hc : d.HasConicOn Set.univ a A w 0) : d.AnalyticOn Set.univ in CubicExampleGeometry.
