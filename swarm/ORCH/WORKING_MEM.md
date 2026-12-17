@@ -129,25 +129,21 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   [handoff](../X307/result.md#inherited-obligations-and-handoff) for
   adjacent obligations. Preserve the existing TiltCurve.quadratic when
   adding X271. Retain the X292/tilt 33402889 cache.
-- X271 at `96383e8` applied X275’s mixed products and X276’s four N
-  modules. The original direct eleventh-order test exhausted 1280 GiB
-  in 33392623 after two earlier memory failures. X271/grouped
-  33419023 at `a37c6df` passed with a 363757284 KiB batch peak and
-  only propext and Quot.sound. Both artifacts in X271grouped match
-  `1a2537a`. The user accepts the 364 GB check. The verified unsplit
-  proof is restored for applications with all 124 shared X262 modules.
-  X271/split 33423796 at `03c97a8` tests `121be98` in parallel.
-  Only consider it if the measured gain justifies the extra code.
-  Remove direct_pending, check applications and review the method.
+- [X271’s referee](../X271/REVIEW.md) at `783d0ee` accepted both signed
+  products of 20, the common test for 13 and 20 and the reuse in X309.
+  The user approves the direct proof at `fb229e0` even with the 364 GB
+  peak in 33419023. X271/split 33423796 is a measurement only.
+  Include AlgStarDirect, AlgStarAxes, X275’s mixed test and generators
+  in the calculation index. Preserve X276 and both signed imports.
   X272 received all twelve common modules from `4639910` at `f745a98`.
-  The two draft rows match and Lake found AlgStarTests fresh. See
-  [X271’s interface](../X271/INTERFACE.md). Review any new admissions.
+  Both draft rows match and Lake found AlgStarTests fresh.
 - X272 at `4cf858b` has the same 124 matching modules from X262,
   X276, X280’s signed seventh and X281’s projected quadratics. Orders
   33392407 remains fresh. RightDirect 33359854 passed on the earlier
-  inputs. The changed solver needs a fresh check. Compare X272/grouped
-  33419885 at `c357c55` and X272/reads 33426199 with the X309 shortcut.
-  Preserve result_2.md and wait for X271. Retain X280’s report at `6a4dfc3` and X281’s
+  inputs. X272/reads 33426199 passed with X309’s shortcut in 198 s.
+  Both artifacts and AlgStarTests are installed and fresh. X272 is
+  finishing the center case. Record X272/grouped 33419885 separately.
+  Retain X280’s report at `6a4dfc3` and X281’s
   at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
   to AlgFastBranchStarTests.
 - X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
