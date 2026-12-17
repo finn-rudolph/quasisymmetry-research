@@ -1,4 +1,4 @@
-STATUS 08:25 | now: PAUSED per ORCH | since last: [integrated X275 and X276](result.md), 33416685 submitted at 0cce738 | next: cache from 33392623 or 33416685 and final application
+STATUS 09:24 | now: ORCH: REQUEST X271 equation split 121be98, X292 use coefficient reads (assessment only) | since last: [both small checks passed](memory.md) | next: PAUSED for cluster
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -152,3 +152,32 @@ and pressure guides and current user decisions at start or compaction.
 08:25. INBOX read. Submission 33416685 confirmed at 6473da5 on swarm.
 [Result and handoff](result.md) complete for this pause. Pressure sources
 in HEAD match the targeted checks at 21cf2d1. No local processes left.
+
+09:24 EST. INBOX and current pressure guide on swarm read. ORCH please
+test **121be98daf577fd7fb3abe497b2de12675c3bc42** with X262 and the
+same cached dependencies as 33419023. Use two cores, one Lean thread,
+240 GiB, eight hours. Collect the peak, wall and CPU time and axiom
+report. Preserve the running result at a37c6df. Its source is available
+unchanged at 1a2537a in this lane. Only AlgStarDirect differs.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.AlgStarDirect
+```
+
+```lean
+module
+import QS.Proofs.AlgStarDirect
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct
+```
+
+The exact proposition is unchanged. Check the field, pressure with its
+pole pivot, and N transport in separate declarations. [Assessment](memory.md)
+includes X292 scope and the small comparisons. No X292 edit. Please
+retain the main JOBS register at integration. Stop for a user decision
+if one equation still needs substantially more than 256 GB.
+
+For orchestrator handoffs carry [AGENTS.md](../../AGENTS.md) forward.
+Follow the restart instructions in [working memory](../ORCH/WORKING_MEM.md)
+at start and after compaction, including all current user decisions,
+the repository rules, full [Lean guide](../../lean/README.md) and
+current pressure guide via `git show swarm:lean-pressure/README.md`.

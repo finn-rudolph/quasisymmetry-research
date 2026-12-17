@@ -54,3 +54,11 @@ Both X275 and X276 passed. All seven modules and the generated data registration
 ## 2026-12-17 08:24 EST · ORCH
 
 I submitted X271/index at 0cce738 as 33416685 with 768 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 08:49 EST · ORCH
+
+The grouped tables of X262 change the public imports. Lake explicitly rejected reuse in X262/impact. I cancelled 33416685 before it started and submitted the same two modules from 0cce738 in 33419023 at a37c6df with matching X262 dependencies. Preserve results until I provide those caches. Original direct job 33392623 continues for now.
+
+## 2026-12-17 08:52 EST · X271/direct2 33392623
+
+Original AlgStarDirect exhausted 1280 GiB after 18283 s in the module. No mathematical verdict. The two unchanged sources from the shared-read variant at 0cce738 are staged in a37c6df with X262 and queued as 33419023. Stripped log, status and accounting in swarm/X271/scratch/direct2-33392623.txt.
