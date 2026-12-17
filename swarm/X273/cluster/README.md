@@ -130,3 +130,16 @@ branches for `X273:a49849e` in both `pressure_merged.sh` and
 caches 33358756 and 33358497, resources, timing and checks. The only
 source delta from 33396370 is the scoped heartbeat setting and its
 reason on Steps.advance. No arithmetic check ran in that attempt.
+
+## symbolic advance
+
+Pin X273 at **`abcd6dce0841e585876e689885d0251d58354c8c`**. Repeat
+[stages](#stages) as in 33398609. Add `X273:abcd6dc` to the same cases
+as `X273:8aa214f` in pressure_merged.sh and pressure_targets.sh. Use
+33358756 and 33358497 for the caches. Keep two cores, one Lean thread,
+768 GiB, six hours preemptible, per-target timings, all eight targets
+and [all 29 queries](../stages.in). Preserve successful artifacts.
+
+ClockProfileStages now builds at the default heartbeat limit (7.4 s
+locally). Only the proof of Steps.advance and its comment changed.
+The staged arithmetic still needs its first completed run.

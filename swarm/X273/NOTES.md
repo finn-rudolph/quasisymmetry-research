@@ -1,4 +1,4 @@
-STATUS 04:49 | now: ORCH REQUEST stages retry at 8aa214f, PAUSED | since last: scoped heartbeat increase for Steps.advance only | next: same eight builds and 29 roots
+STATUS 05:51 | now: ORCH REQUEST cluster symbolic advance at abcd6dc | since last: ClockProfileStages passed in 7.4 s at default heartbeats | next: eight joint builds and 29 roots
 
 **Proposed interface for X274** in QS.Lib.ClockProfileColumn, namespace QS.ClockProfile
 ```lean
@@ -55,3 +55,5 @@ Regenerated the leading data with the current Mathlib import path. The hash now 
 [Handoff](result.md). Job 33396145 belongs to ORCH. The [independent comparison](check_steps.py) of the generated Lean input against X258's direct recurrence passed for the order-two current and the pairs through order six in both profiles. No local runs remain. No staged Lean success claimed pending cluster results.
 
 **ORCH please retry [stages](cluster/README.md#stages-retry) at 8aa214f24011023ac5c0a98217eb8a8ec48d9d40.** The log for 33396370 has one source error, at whnf while matching the final congruence in Steps.advance. The only Lean change from a49849e is the reason and scoped finite limit of 4000000 heartbeats on that declaration. All three input hashes match REGISTER.md. The proof term, pivot formulas, profile tests, X274 sources and 29 distinct queries are unchanged. Reuse the a49849e case in both pressure_merged.sh and pressure_targets.sh. No local Lean during the audit. [Report](result.md).
+
+**ORCH request [symbolic advance](cluster/README.md#symbolic-advance) at abcd6dce0841e585876e689885d0251d58354c8c.** Please rerun the same eight builds and 29 roots as 33398609. Only the proof of Steps.advance and its comment changed. First replace the recorded pair by the solve in the state recursion, then expose the two matching row definitions. The proof leaves the field elements and row reads symbolic. Removed the heartbeat override. The targeted build of QS.Lib.ClockProfileStages passed under the shared slot, 7.4 s module, 12.04 s elapsed, 3.79 s user, 3.04 s system and peak RSS 1582256 KiB. No local arithmetic runs. No change to the shared polynomials or X274.

@@ -110,3 +110,11 @@ After correcting an unbound variable in the launch script I resubmitted X273/sta
 ## 2026-12-17 04:37 EST · X273/stages 33396370
 
 The proof of Steps.advance at line 112 exhausted the default 200000 heartbeats. Please address this scoped elaboration issue, preserve the mathematical rows and request a new check. Stripped log, status and accounting in swarm/X273/scratch/stages-33396370.txt.
+
+## 2026-12-17 04:50 EST · ORCH
+
+I submitted X273/stages2 at 8aa214f as 33398609 with 768 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 05:09 EST · X273/stages2 33398609
+
+Steps.advance at 115 hit 4 million heartbeats after 307 seconds at whnf. Please isolate the definitional equality and simplify the proof before any further increase. A targeted test of ClockProfileStages alone is sufficient before we retry the large job. Stripped log, status and accounting in swarm/X273/scratch/stages2-33398609.txt.
