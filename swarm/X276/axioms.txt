@@ -1,0 +1,94 @@
+X276 pressure revision 6bc74f8
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X276 lake build QS.Proofs.AlgStarN
+Final source build, omitting replayed dependency warnings
+✔ [7864/7871] Built QS.Proofs.AlgStarNJets (8.5s)
+✔ [7866/7871] Built QS.Proofs.AlgStarNBand (20s)
+✔ [7868/7871] Built QS.Proofs.AlgStarNIdentity (87s)
+✔ [7870/7871] Built QS.Proofs.AlgStarN (11s)
+Build completed successfully (7871 jobs).
+Cached repeat after commit
+Build completed successfully (7871 jobs).
+
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X276 lake lean scratch/X276.lean
+Input
+module
+
+import QS.Proofs.AlgStarN
+
+open QS.ParticularAlg.Fast.Branch.Signed
+#print axioms StarSeries.Normalization.direct
+#print axioms StarSeries.Normalization.integral_gives
+#print axioms StarSeries.Normalization.restrict_sum
+#print axioms StarSeries.Normalization.source_gives
+#print axioms StarSeries.Normalization.weighted
+#print axioms StarSeries.n_exact
+#print axioms StarSeries.residual_identity
+#print axioms Path.n_normalization
+#print axioms Path.n_reduced
+
+namespace QS.RankTransverse.V.Fast.Angle.Signed
+
+open QS.ParticularAlg QS.ParticularAlg.Fast.Branch.Signed
+open StarSeries
+
+noncomputable section
+
+def source {K : Type} [Field K] [Algebra ℂ K] (i : Input K) (j : ℂ) (v : ℕ → ℂ) :=
+  NRow.formula 0 0 i.y i.x i.t (algebraMap ℂ _ j) (algebraMap ℂ _ (2:ℂ)⁻¹)
+    (fun n => algebraMap ℂ _ (v n))
+    (NRow.jet NRow.euler i.L (i.a-i.b)) (NRow.jet NRow.euler i.L (i.a+i.b))
+
+theorem residual_identity {K : Type} [Field K] [Algebra ℂ K]
+    (i : Input K) (v : ℕ → ℂ) (j : ℂ) (hj : j^2 = -1)
+    (hn : v 2*v 3 = 1) (hd : i.d = algebraMap ℂ K (profileD v))
+    (hh : i.h = algebraMap ℂ K (profileH v)) (hf : i.Flow) :
+    ∃ c : K, c ≠ 0 ∧ source i j v = PowerSeries.C c * i.residual :=
+  StarSeries.residual_identity i v j hj hn hd hh hf
+
+#print axioms residual_identity
+
+end
+
+end QS.RankTransverse.V.Fast.Angle.Signed
+
+namespace QS.ParticularAlg.Fast.Branch.Signed.Path
+
+open StarSeries
+
+variable {K : Type} [Field K] [Algebra ℂ K] {d : PressureData} {J : Set ℝ}
+    {s : ℝ} {h : Chart d J s} {u : Signed (polar h)}
+    {χ : u.horizon →ₐ[ℂ] ℂ} {f : u.Regular} (p : Path f χ (residual d s) K)
+
+example (i : ℕ) (hi : i ≤ 38) : NRow.profile d s i = constants d s i := by
+  rw [NRow.profile,ite_eq_right (by omega : ¬44 ≤ i)]
+
+example (hf : p.sectionInput.Flow) :
+    ∃ c : K, c ≠ 0 ∧ p.nSeries = PowerSeries.C c * p.sectionInput.residual := p.n_reduced hf
+
+end QS.ParticularAlg.Fast.Branch.Signed.Path
+
+Output, omitting replayed dependency warnings
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Normalization.direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Normalization.integral_gives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Normalization.restrict_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Normalization.source_gives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Normalization.weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.n_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.residual_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.RankTransverse.V.Fast.Angle.Signed.residual_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

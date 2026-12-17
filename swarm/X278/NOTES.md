@@ -1,0 +1,3 @@
+STATUS 20:42 | now: DONE | since last: 20 Vertical.line and 13 Fast.vertical_line, Fast.vertical_sign proved, all ten axiom checks clean | next: ORCH integration, see result.md
+
+20 at 7f2994e, 13 at 041f431. The common proof uses a differential quotient at the least normal order, then quotients by the annihilator of the normals. No derivative is taken in the original residue field. The V equations need the stronger error bound proved directly in TransverseVerticalLineRows. See result.md for the two redundant polar checks that ORCH can replace by corollaries. Axioms.lean includes a call from the exact Path context.

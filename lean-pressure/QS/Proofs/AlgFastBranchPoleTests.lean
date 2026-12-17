@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
+import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgStation
 import Mathlib.Tactic.NormNum
 
@@ -51,7 +52,9 @@ theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
 /-- Rank-four test on the moving vertical line. -/
 theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
-    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := sorry
+    (hb : ¬ v.At ((polar h).β/(polar h).α) (-j)) : False := by
+  let _ := hj
+  exact Conic20.moving_vertical g (Conic20.nonfixed hs hb)
 
 /-- Isolate the vertical y-axis over the place and restrict the
 scaled derivation to its local ring. Here the other branches through
