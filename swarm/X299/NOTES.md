@@ -1,4 +1,4 @@
-STATUS 06:58 | now: cubic profile lift | since last: 440e801 half-speed sufficient rows built, please relay to X300 | next: six-row check
+STATUS 07:03 | now: exact row checks | since last: 17c4cc3 conic analytic built for X300, REGISTER.md ready | next: request one direct cluster check
 
 ORCH coordination. I plan one generated input file QS/Data/CubicExample.lean
 with the root and profiles only, from lean-pressure/gen/cubic_example.py.
@@ -20,3 +20,8 @@ X300 can import QS.Proofs.CubicExampleLower at 440e801 and use
 QS.QuarticExample.Lower.half (hc : Given d J 2 A w l₀) : RawHalf.Lower d J A w.
 I will also supply QS.CubicExample.analytic (hr : d.RegularOn Set.univ)
 (hc : d.HasConicOn Set.univ a A w 0) : d.AnalyticOn Set.univ in CubicExampleGeometry.
+
+ORCH please relay 17c4cc3 for geometry to X300. The Data row is in REGISTER.md.
+The checker groups terms by K, η and power of n modulo 4, using integer
+polynomials in n⁴ since raw powers of n exceed the CPoly byte limit. The
+entire half-speed check will go to the cluster after a small local test.
