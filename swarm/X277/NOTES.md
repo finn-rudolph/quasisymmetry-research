@@ -1,0 +1,3 @@
+STATUS 20:30 | now: support for opposite at low Z | since last: shortcut for X279 via ORCH below | next: QC at 1 and 7/5
+
+For ORCH to relay to X279. At full speed spin zero, exclude products at order 2 except 1+1 immediately by Given.below. No need to exclude fractional orders in (1,2). A direct source with one paid clock power only requires the actual order 1, and the borderline second pair multiplies X−1 with zero order-one term, so needs only order 2 of tilt. Use Fits.product with this predicate. My opposite problem has a different spin and needs exclusion only at 7/5, the sole complement of 3/5. I plan no common module edits.
