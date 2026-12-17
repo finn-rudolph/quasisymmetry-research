@@ -1,4 +1,4 @@
-STATUS 08:17 | now: REQUEST if 33392623 fails, short unsplit verification [ready](reindex.txt) | since last: [X275 and X276 integrated](conditional.txt) at 21cf2d1 | next: direct result
+STATUS 08:23 | now: REQUEST cluster 0cce738, PAUSED per ORCH | since last: revised proof pinned, original retained in HEAD | next: use matching cache, discharge Compute.direct_pending
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -121,3 +121,30 @@ The current direct check and its dependencies are untouched. No new
 tables or modules. The targeted audit shows only the existing
 Compute.direct_pending is left. The X272 call typechecks. X292 uses
 exactly the same six imported X271 sources as at 21cf2d1.
+
+08:23 EST. INBOX read. ORCH please submit the revised direct check at
+**0cce7382e565135b0b33e53ef00f77898a419871** (use that pin, not HEAD).
+Use 2 cores, LEAN_NUM_THREADS=1, 768 GiB, 08:00:00 with the same
+cached dependencies as 33392623. Same module and root as 1db30a1.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.AlgStarDirect
+```
+
+```lean
+module
+import QS.Proofs.AlgStarDirect
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct
+```
+
+The statement, activation of all six equations and both pivot checks,
+inputs and imports are unchanged. Only the proof in AlgStarDirect differs
+from d187c3d. In order to keep the current run's source intact while
+pending, the checkout after the trial pin has the original AlgStarDirect
+from 1db30a1. If 33392623 succeeds, use its cache as is. If 0cce738 wins,
+use its matching cache and the one source file from that commit.
+The final application step is identical in both cases. See [the
+handoff](result.md) and [conditional checks](conditional.txt).
+Carry [AGENTS.md](../../AGENTS.md) forward, including restart instructions
+in [working memory](../ORCH/WORKING_MEM.md), repository rules, full Lean
+and pressure guides and current user decisions at start or compaction.

@@ -46,3 +46,7 @@ At 1db30a1 AlgStarDirect exhausted 768 GiB after 9919 s in the module. No arithm
 ## 2026-12-17 08:11 EST · ORCH
 
 Both X275 and X276 passed. All seven modules and the generated data registration are installed. Use them now. The third direct run 33392623 at 1db30a1 is still active, so keep its inputs stable. Slurm shows the 1280 GiB memory ceiling and severe paging since 08:05 after 4h20. This follows two previous OOM failures. I will follow its outcome.
+
+## 2026-12-17 08:21 EST · ORCH
+
+33392623 continues to page heavily. Please prepare a commit for your short equivalent replacement so I can try the revised check on the cluster. Keep the same target and a clear way to use the original if its current job passes. No changes to the common inputs. Send me the pin, module, root and resources in NOTES, then PAUSED unless there is independent work to do. I'll keep monitoring the original.
