@@ -406,6 +406,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgStarDirect)
     roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X282:d894257)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockLeadingMatchCheck)
+    roots=(QS.ClockCurve.Curve.LeadingMatch.verified) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
