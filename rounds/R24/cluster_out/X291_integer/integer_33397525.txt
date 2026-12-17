@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33397525 (request X291/integer), 12-17 05:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33397525|X291-integer|mit_preemptable|CANCELLED by <uid>|0:0|00:44:44|05:00:00|2026-12-17T04:52:49|2026-12-17T05:37:33|0|node2414|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X291/integer/slurm-%j.out
+33397525.batch|batch||CANCELLED|0:15|00:44:51||2026-12-17T04:52:49|2026-12-17T05:37:40||node2414|2||49093684K||
+33397525.extern|extern||COMPLETED|0:0|00:44:52||2026-12-17T04:52:49|2026-12-17T05:37:41||node2414|2||||
+
+== Slurm log slurm-33397525.out (869 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X291/integer/slurm-33397525.out
+host node2414 job 33397525 restart 0 start 2026-12-17T04:52:53-05:00 checkout e8136fa60: swarm/ORCH/cluster/pressure_merged.sh X291 4570e53cadb0b80d8a582d1f4d4a3b520bbdff7c targets integer
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X291/integer 4570e53cadb0b80d8a582d1f4d4a3b520bbdff7c, attempt run-33397525-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33396372, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Lib.ClockOrdinaryPoleIndicialRoots QS.Lib.ClockOrdinaryPoleDivergentRoots QS.Lib.ClockOrdinaryPoleEliminate QS.Proofs.ClockCurveExclusionLocal
+[2026-12-17T05:37:33.161] error: *** JOB 33397525 ON node2414 CANCELLED AT 2026-12-17T05:37:33 DUE to SIGNAL Terminated ***

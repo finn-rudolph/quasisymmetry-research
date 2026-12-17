@@ -17,3 +17,238 @@ but is expected to have type
 error: QS/Lib/ClockOrdinaryPoleCubic.lean:17:27: Tactic `decide` proved that the proposition
   ∀ (a b : Fin 29), 143492 * a ^ 3 - 2805516 * a ^ 2 * b + 16999595 * a * b ^ 2 - 32205205 * b ^ 3 = 0 → a = 0 ∧ b = 0
 is false
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:30:3: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  State.mk T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:30:14: Application type mismatch: The argument
+  A
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  window R A
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:30:51: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  (num 1).plus T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:30:66: Application type mismatch: The argument
+  Y
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  window U Y
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:32:35: overloaded, errors
+  Type mismatch
+    _root_.sq T
+  has type
+    T ^ 2 = T * T
+  of sort `Prop` but is expected to have type
+    Form
+  of sort `Type`
+
+  32:38 Application type mismatch: The argument
+    T
+  has type
+    Curve → ℂ⸨X⸩
+  but is expected to have type
+    Form
+  in the application
+    Form.sq T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:32:59: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  (num 77144).times T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:33:40: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  (num 2474).times T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:34:42: overloaded, errors
+  Type mismatch
+    _root_.sq ?m.9
+  has type
+    ?m.9 ^ 2 = ?m.9 * ?m.9
+  of sort `Prop` but is expected to have type
+    Form
+  of sort `Type`
+
+  34:46 overloaded, errors
+    Type mismatch
+      _root_.sq T
+    has type
+      T ^ 2 = T * T
+    of sort `Prop` but is expected to have type
+      Form
+    of sort `Type`
+
+    34:49 Application type mismatch: The argument
+      T
+    has type
+      Curve → ℂ⸨X⸩
+    but is expected to have type
+      Form
+    in the application
+      Form.sq T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:34:85: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  cube T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:35:30: overloaded, errors
+  Type mismatch
+    _root_.sq T
+  has type
+    T ^ 2 = T * T
+  of sort `Prop` but is expected to have type
+    Form
+  of sort `Type`
+
+  35:33 Application type mismatch: The argument
+    T
+  has type
+    Curve → ℂ⸨X⸩
+  but is expected to have type
+    Form
+  in the application
+    Form.sq T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:35:63: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  (num (-26367223344)).times T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:36:45: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  cube T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:36:75: overloaded, errors
+  Type mismatch
+    _root_.sq T
+  has type
+    T ^ 2 = T * T
+  of sort `Prop` but is expected to have type
+    Form
+  of sort `Type`
+
+  36:78 Application type mismatch: The argument
+    T
+  has type
+    Curve → ℂ⸨X⸩
+  but is expected to have type
+    Form
+  in the application
+    Form.sq T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:37:27: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  (num (-507386475)).times T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:39:40: Application type mismatch: The argument
+  T
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  Form.plus T
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:40:26: Application type mismatch: The argument
+  A
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  List.cons A
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:40:44: Application type mismatch: The argument
+  Y
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  List.cons Y
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:42:31: Application type mismatch: The argument
+  A
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  List.cons A
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:42:48: Application type mismatch: The argument
+  Y
+has type
+  Curve → ℂ⸨X⸩
+but is expected to have type
+  Form
+in the application
+  third.times Y
+error: QS/Lib/ClockOrdinaryPoleDivergentCode.lean:50:47: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (fracTests = true) = true → decide (fracTests = true) = true
+error: QS/Lib/ClockOrdinaryPoleIntegerData.lean:67:2: ring failed, ring expressions not equal
+u : Curve
+v : Place
+h : u.OrdinaryPole v
+a r : ℂ
+w : Approx h a r 0 3
+hn : u.k ≠ 0
+hd : u.P ≠ 0
+hh :
+  Fits h 3
+    (u.x / u.k * (u.x / u.k) + q u ^ 2 * c (u.n ^ 2) + (q u ^ 6 * c (-u.n ^ 2) + q u ^ 3 * (c (2 * u.n) * (u.Y / u.k))))
+    (w.p * (w.x + flow w.x))
+ht : Fits h 3 (q u) X
+he :
+  Fits h 3
+    (u.x / u.k * (u.x / u.k) + q u ^ 2 * c (u.n ^ 2) + (q u ^ 6 * c (-u.n ^ 2) + q u ^ 3 * (c (2 * u.n) * (u.Y / u.k))))
+    (w.x * w.x + X ^ 2 * C (u.n ^ 2) + (X ^ 6 * C (-u.n ^ 2) + X ^ 3 * (C (2 * u.n) * w.y)))
+ee :
+  u.P / u.k * (u.x / u.k + (derivative ℂ) (u.x / u.k) / u.P) =
+    u.x / u.k * (u.x / u.k) + q u ^ 2 * c (u.n ^ 2) + (q u ^ 6 * c (-u.n ^ 2) + q u ^ 3 * (c (2 * u.n) * (u.Y / u.k)))
+hp :
+  ∀ d < 3 + 1,
+    (w.p * (w.x + flow w.x) -
+            (w.x * w.x + X ^ 2 * C (u.n ^ 2) + (X ^ 6 * C (-u.n ^ 2) + X ^ 3 * (C (2 * u.n) * w.y)))).coeff
+        d =
+      0
+h₁ : w.p.coeff 1 * a - (a * w.x.coeff 1 + w.x.coeff 1 * a) = 0
+h₂ :
+  r * (w.x.coeff 2 + -(2 * w.x.coeff 2)) + w.p.coeff 2 * a -
+      (a * w.x.coeff 2 + w.x.coeff 1 * w.x.coeff 1 + w.x.coeff 2 * a + (C u.n ^ 2).coeff 0) =
+    0
+⊢ -u.n ^ 2 + (C u.n ^ 2).coeff 0 = 0
