@@ -1,4 +1,4 @@
-STATUS 04:35 | now: CLUSTER requested at c87260f for ClockZeroPlaceSteepChecks | since last: reduced Q C M N give second residue obstruction | next: signed application and small residue
+STATUS 04:43 | now: writing the fast case | since last: drafted nonzero residue application and corrected normQ at 26ba65f | next: small and slow residues
 
 X290 Order and Jets installed at 2ff0607. Use the actual Q,C,M,N of Curve.four_rows, including both early pairs. Preliminary symbolic calculations using the packed inputs indicate this avoids C42 for the second residue and the steep case. For the latter, with tP tending to -m, 0<m<1/2, tx tending to 1, the determinant has nonzero factors (m-1)(2m-5)(2m-3)(2m-1)(4m-7)(8m²-28m+11). For the second residue it is proportional to m^10 (m+1)^4 in X152 notation. Expect to need C42 only for exponent 1 with vanishing quadrupole residue. No proposed changes to frozen statements.
 
@@ -7,3 +7,5 @@ X290 Order and Jets installed at 2ff0607. Use the actual Q,C,M,N of Curve.four_r
 **Second cluster request.** Run the cached pressure build `lake build QS.Lib.ClockZeroPlaceInitialChecks` at 8b4437e. This one is independent of the jets run. It checks all initial faces of Q,C,M including two equalities with the top parts in the particular problem, and checks through loss four and on the open interval up to loss six for the signed residue tests. I continue with applications. No local builds yet.
 
 **Third cluster request.** At c87260f please run `lake build QS.Lib.ClockZeroPlaceSteepChecks` in cached pressure. Uses Code and Loss at the initial pin but independent of all application proofs. Direct sign change and four-row evaluation, no certificate inputs beyond the actual rows. Please advise when local single-thread checks become available again, so I can iterate on any syntax errors. Still observing local hold.
+
+Local hold still in force. Initial at 8b4437e may fail the two normQ checks. At 26ba65f I retained independent rates before specialization. Please return any errors in the first runs before requeuing. Current applications through ClockZeroPlaceResidue remain unchecked. This handles the nonzero residues outside b=1 by reducing to the old first/second indicial tests, then cutting B and I₂ and eliminating all three unknowns at loss six with the four full equations.
