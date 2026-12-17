@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33403263 (request X291/divergent), 12-17 06:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33403263|X291-divergent|mit_preemptable|FAILED|1:0|00:06:01|08:00:00|2026-12-17T06:32:55|2026-12-17T06:38:56|0|node2115|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X291/divergent/slurm-%j.out
+33403263.batch|batch||FAILED|1:0|00:06:01||2026-12-17T06:32:55|2026-12-17T06:38:56||node2115|2||36100876K||
+33403263.extern|extern||COMPLETED|0:0|00:06:01||2026-12-17T06:32:55|2026-12-17T06:38:56||node2115|2||||
+
+== Slurm log slurm-33403263.out (5554 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X291/divergent/slurm-33403263.out
+host node2115 job 33403263 restart 0 start 2026-12-17T06:32:58-05:00 checkout a3aa12487: swarm/ORCH/cluster/pressure_merged.sh X291 0f788ea7dcb072cf6924907dfe007aca1a9b59e1 targets divergent
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X291/divergent 0f788ea7dcb072cf6924907dfe007aca1a9b59e1, attempt run-33403263-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33397525, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockOrdinaryPoleDivergentCheck
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:130:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:22: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureQuarticKeyLemmas.lean:135:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7320/7473] Replayed QS.Lib.PressureQuarticKeySound
+warning: QS/Lib/PressureQuarticKeySound.lean:80:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:103:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7462/7473] Built QS.Lib.ClockOrdinaryPoleEliminate (17s)
+✔ [7464/7473] Built QS.Lib.ClockOrdinaryPoleProjection (7.4s)
+✔ [7466/7473] Built QS.Lib.ClockOrdinaryPoleDivergentCode (27s)
+✔ [7468/7473] Built QS.Lib.ClockOrdinaryPoleDivergentJets (7.9s)
+✔ [7470/7473] Built QS.Lib.ClockOrdinaryPoleDivergentPlan (7.9s)
+✖ [7472/7473] Building QS.Lib.ClockOrdinaryPoleDivergentCheck (172s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X291/divergent/run-33403263-0/project/lean-pressure/QS/Lib/ClockOrdinaryPoleDivergentCheck.lean -o ~/orcd/scratch/orch/out/X291/divergent/run-33403263-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentCheck.olean -i ~/orcd/scratch/orch/out/X291/divergent/run-33403263-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentCheck.ilean -c ~/orcd/scratch/orch/out/X291/divergent/run-33403263-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockOrdinaryPoleDivergentCheck.c --setup ~/orcd/scratch/orch/out/X291/divergent/run-33403263-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockOrdinaryPoleDivergentCheck.setup.json --json
+error: QS/Lib/ClockOrdinaryPoleDivergentCheck.lean:11:48: (kernel) deterministic timeout
+Some required targets logged failures:
+- QS.Lib.ClockOrdinaryPoleDivergentCheck
+error: build failed
+Command exited with non-zero status 1
+wall 272.78 s, user 168.72 s, system 13.38 s, largest process RSS 25310848 KiB
+rc=1 end 2026-12-17T06:38:56-05:00

@@ -87,7 +87,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   already integrated here. Keep only one copy.
 - Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
   X296 supplies witnesses 25, 29 and the second example for 28.
-  X296 reserved QS/Data/ClockQuadraticExample.lean if needed.
+  X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
+  Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
   X298 handles 30. Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
@@ -107,7 +108,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 verified the actual 13 chart. Its 20 application remains conditional.
-  Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
+  X304/section 33405668 at `4688d68` failed at input.test = true
+  in AlgLargeTiltRowsCheck. Resume X304 to diagnose. Keep its cache.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
   Nine multiplier identities and the conditional application passed.
@@ -155,8 +157,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X291’s linear, steep and integer checks passed and are installed.
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
-  report. Plan passed. Await X291/divergent 33403263 at `0f788ea`
-  with the cache of 33397525. X291's application prerequisites passed
+  report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
+  default heartbeat limit on the combined check at line 11. Resume to
+  resolve. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Preserve result_3.md and review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.

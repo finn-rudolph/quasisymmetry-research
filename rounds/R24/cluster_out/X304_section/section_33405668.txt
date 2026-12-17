@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33405668 (request X304/section), 12-17 06:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33405668|X304-section|mit_preemptable|FAILED|1:0|00:19:39|02:00:00|2026-12-17T06:22:10|2026-12-17T06:41:49|0|node1363|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X304/section/slurm-%j.out
+33405668.batch|batch||FAILED|1:0|00:19:39||2026-12-17T06:22:10|2026-12-17T06:41:49||node1363|2||19469564K||
+33405668.extern|extern||COMPLETED|0:0|00:19:39||2026-12-17T06:22:10|2026-12-17T06:41:49||node1363|2||||
+
+== Slurm log slurm-33405668.out (5891 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X304/section/slurm-33405668.out
+host node1363 job 33405668 restart 0 start 2026-12-17T06:22:14-05:00 checkout c2c8b1a90: swarm/ORCH/cluster/pressure_merged.sh X304 4688d6804d09d0c8b05ff8f6d778c3e9e2fd9705 targets section
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X304/section 4688d6804d09d0c8b05ff8f6d778c3e9e2fd9705, attempt run-33405668-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33359854, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgLargeTiltRowsCheck
+✔ [7387/7405] Built QS.Lib.IndependentClockDimensionGuard (8.0s)
+✔ [7391/7409] Built QS.Lib.IndependentClockDimensionDisk (7.5s)
+✔ [7395/7411] Built QS.Lib.IndependentClockDimensionShellGrade (9.6s)
+✔ [7399/7421] Built QS.Lib.IndependentClockDimensionShellChecks (13s)
+✔ [7405/7421] Built QS.Lib.IndependentClockDimensionShellMembership (8.8s)
+✔ [7406/7423] Built QS.Lib.IndependentClockDimensionShellM (15s)
+✔ [7411/7441] Built QS.Lib.IndependentClockDimensionShellRows (8.7s)
+✔ [7415/7441] Built QS.Lib.ActiveClockFieldTerminal (7.7s)
+✔ [7419/7451] Built QS.Lib.ActiveClockFieldFinite (9.3s)
+✔ [7421/7451] Built QS.Lib.ActiveClockFieldScaledFlow (8.5s)
+✔ [7424/7453] Built QS.Lib.ActiveClockFieldRecovery (8.0s)
+✔ [7427/7453] Built QS.Lib.IndependentClockDimensionDoubleScale (17s)
+✔ [7428/7453] Built QS.Lib.ActiveClockFieldLimitRing (9.7s)
+✔ [7429/7455] Built QS.Lib.ActiveClockFieldTilt (9.4s)
+✔ [7433/7455] Built QS.Lib.ActiveClockFieldEulerOrder (7.3s)
+✔ [7435/7455] Built QS.Lib.IndependentClockDimensionMChecks (18s)
+✔ [7437/7455] Built QS.Lib.IndependentClockDimensionSpecialization (9.4s)
+✔ [7439/7455] Built QS.Lib.IndependentClockDimensionSlice (9.8s)
+✔ [7441/7455] Built QS.Lib.IndependentClockDimensionMotion (10s)
+✔ [7443/7485] Built QS.Lib.IndependentClockDimensionGeneric (9.4s)
+✔ [7445/7485] Built QS.Lib.IndependentClockDimensionScaleChoice (9.2s)
+✔ [7447/7485] Built QS.Lib.ActiveClockFieldLogSplit (7.5s)
+✔ [7449/7485] Built QS.Lib.IndependentClockDimensionShellFlow (10s)
+✔ [7451/7485] Built QS.Lib.IndependentClockDimensionLeading (7.3s)
+✔ [7453/7489] Built QS.Lib.IndependentClockDimensionShellSite (8.2s)
+✔ [7455/7495] Built QS.Lib.IndependentClockDimensionPrincipal (7.4s)
+✔ [7457/7495] Built QS.Lib.AlgLargeTiltFrame (13s)
+✔ [7459/7501] Built QS.Lib.IndependentClockDimensionShellControl (8.7s)
+✔ [7462/7501] Built QS.Lib.IndependentClockDimensionLimits (7.5s)
+✔ [7464/7501] Built QS.Lib.AlgLargeTiltZero (6.9s)
+✔ [7465/7501] Built QS.Lib.AlgLargeTiltChart (7.0s)
+✔ [7466/7501] Built QS.Lib.IndependentClockDimensionShellSystem (10s)
+✔ [7470/7501] Built QS.Lib.IndependentClockDimensionTwoThirds (7.5s)
+✔ [7472/7501] Built QS.Lib.LargeTiltRowsCode (9.2s)
+✔ [7474/7501] Built QS.Lib.IndependentClockDimensionEulerLimits (7.3s)
+✔ [7476/7501] Built QS.Lib.LargeTiltRowsSection (13s)
+✔ [7477/7501] Built QS.Lib.LargeTiltRowsScale (12s)
+✔ [7480/7501] Built QS.Lib.IndependentClockDimensionProbe (6.7s)
+✔ [7482/7501] Built QS.Lib.LargeTiltRowsCheck (8.5s)
+✔ [7484/7501] Built QS.Lib.IndependentClockDimensionLinear (7.7s)
+✔ [7486/7501] Built QS.Lib.IndependentClockDimensionNormal (8.1s)
+✔ [7488/7501] Built QS.Lib.IndependentClockDimensionCompact (9.8s)
+✔ [7490/7501] Built QS.Lib.IndependentClockDimensionEvaluation (9.3s)
+✔ [7492/7501] Built QS.Lib.IndependentClockDimensionResidue (9.1s)
+✔ [7494/7501] Built QS.Lib.IndependentClockDimensionDoublePoint (9.3s)
+✔ [7496/7501] Built QS.Proofs.AlgFastConicScale (42s)
+✔ [7498/7501] Built QS.Proofs.AlgFastConicChart (10s)
+✖ [7500/7501] Building QS.Proofs.AlgLargeTiltRowsCheck (88s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X304/section/run-33405668-0/project/lean-pressure/QS/Proofs/AlgLargeTiltRowsCheck.lean -o ~/orcd/scratch/orch/out/X304/section/run-33405668-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgLargeTiltRowsCheck.olean -i ~/orcd/scratch/orch/out/X304/section/run-33405668-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/AlgLargeTiltRowsCheck.ilean -c ~/orcd/scratch/orch/out/X304/section/run-33405668-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgLargeTiltRowsCheck.c --setup ~/orcd/scratch/orch/out/X304/section/run-33405668-0/project/lean-pressure/.lake/build/ir/QS/Proofs/AlgLargeTiltRowsCheck.setup.json --json
+error: QS/Proofs/AlgLargeTiltRowsCheck.lean:40:43: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (input.test = true) = true → decide (input.test = true) = true
+Some required targets logged failures:
+- QS.Proofs.AlgLargeTiltRowsCheck
+error: build failed
+Command exited with non-zero status 1
+wall 1106.45 s, user 418.25 s, system 42.86 s, largest process RSS 9262040 KiB
+rc=1 end 2026-12-17T06:41:49-05:00
