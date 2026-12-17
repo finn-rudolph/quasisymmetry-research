@@ -98,8 +98,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X294 are handling the large tilt and fixed vertical directions. They
   received 73 and 76 modules respectively from X292 at `298b5e3`.
   Launch X304 and X305 for X293’s two inputs. At launch supply each
-  with AlgLargeTiltFrame and AlgLargeTiltChart from X293 at `40ec621`
-  or a later checked revision. Read X293’s interfaces.md before handoff.
+  with AlgLargeTiltFrame and AlgLargeTiltChart. X304 also needs
+  AlgLargeTiltZero and both Prepared conclusions per X293 at `eeaeee9`.
+  Check for a newer pin and read X293’s interfaces.md before handoff.
+  X293/frameLog 33400066 covers the initial chart and logarithmic jets.
+  X294/order 33400019 checks the shared component theorem.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
