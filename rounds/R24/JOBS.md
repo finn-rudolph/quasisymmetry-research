@@ -828,3 +828,4 @@ report).
 | 12-17 03:28 | X254/pair | NOTE | 33352580 | Removed the redundant .lake/build of run-33352580-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 03:28 | X229/det | NOTE | 33342476 | Preserved the entire cache as out/X229/det/run-33342476-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build. Verified by tar comparison and SHA-256 1d4488d7f7eebf5e00979e1065540af1e35253aeaab221bbf18d6402e95c9c0d. |
 | 12-17 03:28 | X254/pair | NOTE | 33352580 | Preserved the entire cache as out/X254/pair/run-33352580-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build. Verified by tar comparison and SHA-256 975eac0b3e9d41225be13dd071b081602e590f87b25eaae9ce07284c24d0d523. |
+| 12-17 03:32 | X291/combo | REQ | - | c5a4959. Joint N and M comparison for the steep ordinary curvature poles in 25, after the interrupted local run. Requested 2 cores, 128 GiB, 03:00:00. |

@@ -458,6 +458,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockUnitPlaceLiftChecks)
     roots=(QS.ClockCurve.Curve.UnitPlace.Lift.checks) ;;
+  X291:c5a4959)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.ClockOrdinaryPoleComboCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Signed.Combo.verified) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
