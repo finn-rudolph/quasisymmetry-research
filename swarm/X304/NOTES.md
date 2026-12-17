@@ -1,0 +1,2 @@
+STATUS 05:57 | now: derive polar residuals from actual charts | since last: verified X293 interface and read H, V transfer, 20, X226 | next: shared support proof and chart restriction
+Use the final 05:45 Prepared and ZeroLaws. The coefficient −12 recovers w in the chart ring without dividing by its profile. For 20 use Conic20.orbit with the full corrections and the norm guard. In 13 work directly from Correct, including the 6K D₄ adjustment, with the V tilt rate. Target no external coefficient tables.
