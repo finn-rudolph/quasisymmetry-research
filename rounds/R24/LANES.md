@@ -1,4 +1,4 @@
-Last updated 2026-12-16 21:10 by the orchestrator
+Last updated 2026-12-16 21:14 by the orchestrator
 
 # Round 24: lanes
 
@@ -92,8 +92,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X283 reserved for [the exceptional phases in 25](../../swarm/X283/BRIEF.md).
 
 X284 reserved for [the isolated spin direction in 20 and 13](../../swarm/X284/BRIEF.md).
 
@@ -289,4 +287,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X278 | the moving vertical exclusion in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:17, 5 h | ENDED. Integration pending. [Both moving vertical tests proved and their ten axiom reports passed](../../swarm/X278/result.md). Astra 20,561,582 tokens. |
 | X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | ENDED. Integration pending. [Opposite polarization and the first pair proved](../../swarm/X277/result.md). Astra 10,597,653 tokens. |
 | X279 | the two second-pair windows of 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:43, 5 h | ENDED. Integration pending. [Both square windows and statement 28 pass with X277](../../swarm/X279/result.md). Astra 18,406,741 tokens. |
-| X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:46, 5 h | RUNNING. [Brief](../../swarm/X282/BRIEF.md). Prove the two remaining leading identities with the bounded and divergent cases of the third match. |
+| X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:46, 5 h | PAUSED. 276 min left. [Conditional applications checked](../../swarm/X282/NOTES.md). Await 33350317. |
+| X283 | the exceptional phases in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 21:14, 5 h | RUNNING. [Brief](../../swarm/X283/BRIEF.md). Prove both remaining obstructions in the rational and Laurent cases. |
