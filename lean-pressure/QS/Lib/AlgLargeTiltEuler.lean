@@ -27,10 +27,10 @@ def pick (t : ℚ) : PowerSeries K →ₗ[K] K :=
 theorem pick_eq {t : ℚ} {n : ℕ} (ht : t = n) :
     pick (K := K) t = PowerSeries.coeff n := by
   have he : ∃ i : ℕ, t = i := ⟨n,ht⟩
-  rw [pick,dif_pos he,show he.choose = n from Nat.cast_injective (he.choose_spec.symm.trans ht)]
+  rw [pick,dite_eq_left he,show he.choose = n from Nat.cast_injective (he.choose_spec.symm.trans ht)]
 
 theorem pick_zero {t : ℚ} (ht : ¬∃ n : ℕ, t = n) :
-    pick (K := K) t = 0 := by rw [pick,dif_neg ht]
+    pick (K := K) t = 0 := by rw [pick,dite_eq_right ht]
 
 private theorem pick_mul {a b : PowerSeries K} {s t : ℚ}
     (ha : ∀ i : ℕ, s < i → PowerSeries.coeff i a = 0)
@@ -78,7 +78,7 @@ include s in
 include h in
 theorem pick_product (x y : A) (n : ℕ) :
     pick (r*n) (g.logs n (x*y)) =
-      ∑ ij ∈ Finset.antidiagonal n,
+      ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n,
         pick (r*ij.1) (g.logs ij.1 x) * pick (r*ij.2) (g.logs ij.2 y) := by
   rw [g.logs_mul h,map_sum]
   refine Finset.sum_congr rfl fun ij hij => ?_
@@ -104,7 +104,7 @@ theorem scalar (g : Image p K) (r : ℚ) (c : ℂ) (n : ℕ) :
   split
   · next hn =>
     subst n
-    rw [Nat.cast_zero,mul_zero,pick_eq (n := 0) (by simp),coeff_C,if_pos rfl]
+    rw [Nat.cast_zero,mul_zero,pick_eq (n := 0) (by simp),coeff_C,ite_eq_left rfl]
   · rw [map_zero]
 
 def series (s : g.Slope r) (h : p.IntegralRates) : A →ₐ[ℂ] PowerSeries K where
@@ -137,7 +137,7 @@ def series (s : g.Slope r) (h : p.IntegralRates) : A →ₐ[ℂ] PowerSeries K w
 
 theorem value (s : g.Slope r) (h : p.IntegralRates) (n : ℕ) (x : A) :
     PowerSeries.coeff n (s.series h x) = pick (r*n) (g.logs n x) :=
-  PowerSeries.coeff_mk _ _
+  PowerSeries.coeff_mk n (fun i => pick (r*i) (g.logs i x))
 
 def arc (s : g.Slope r) (h : p.IntegralRates) : Arc p K where
   φ := s.series h

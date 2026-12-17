@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.AlgLargeTiltTangent
+public import QS.Lib.AlgLargeTiltEdge
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -17,22 +18,6 @@ noncomputable section
 
 variable {A K : Type} [CommRing A] [Algebra ℂ A] [Field K] [Algebra ℂ K]
   {p : Frame A} {D : Derivation ℂ A A} {d h : ℂ} {w : A} {χ : A →ₐ[ℂ] ℂ}
-
-structure Equations (p : Frame (PowerSeries K)) (d h : K) (w : PowerSeries K) : Prop where
-  c : p.c = 0
-  l : p.l = 0
-  pole : w = 0 ∨ p.y = 0 ∨ p.u^2+p.v^2 = 0
-  du : law p.u ((p.a-1)*p.u-p.b*p.v) 1
-  dv : law p.v ((p.a-1)*p.v+p.b*p.u) 1
-  da : law p.a (p.radial (C d)) 8
-  db : law p.b (p.s-p.b) 1
-  ds : law p.s (p.spin (C d)) 32
-  dy : law p.y (2*(p.u-1-p.a)*p.y) 1
-  dw : law w ((4*p.u-5-2*p.a)*w) 1
-  row : p.pressure (C d) (C h) w = 0
-
-def Moves (p : Frame (PowerSeries K)) : Prop :=
-  ∃ x ∈ p.coords, ∃ n : ℕ, 0 < n ∧ coeff n x ≠ 0
 
 theorem Equations.origin {p : Frame (PowerSeries K)} {d h : K} {w : PowerSeries K}
     (e : Equations p d h w) (hz : ∀ x ∈ p.coords, coeff 0 x = 0)
@@ -78,9 +63,9 @@ theorem eqs : Equations (p.map a.φ) (algebraMap ℂ K d) (algebraMap ℂ K h) (
     lift (by simpa using hz)
   refine ⟨hc,hl,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · rcases e.pole with hz|⟨b,hb,hb'⟩
-    · exact .inl (by rw [hz,map_zero])
+    · exact .inl ((congrArg a.φ hz).trans (map_zero _))
     have hn : algebraMap ℂ (PowerSeries K) b ≠ 0 :=
-      (injective_iff_map_eq_zero _).mp (algebraMap ℂ (PowerSeries K)).injective _ |>.not.mpr hb
+      fun he => hb ((algebraMap ℂ (PowerSeries K)).injective (he.trans (map_zero _).symm))
     have z := congrArg a.φ hb'
     rw [map_mul,hl,zero_mul,map_mul,map_mul,a.φ.commutes,map_pow,map_add,map_pow,map_pow] at z
     rcases mul_eq_zero.mp z.symm with hy|ht
@@ -108,8 +93,8 @@ theorem moves : Moves (p.map a.φ) := by
     apply PowerSeries.ext
     intro n
     rcases Nat.eq_zero_or_pos n with rfl|hn
-    · rw [Isotropic.Arc.value a (χ := χ) rfl,PowerSeries.algebraMap_apply,coeff_C,if_pos rfl]
-    rw [PowerSeries.algebraMap_apply,coeff_C,if_neg hn.ne']
+    · rw [Isotropic.Arc.value a (χ := χ) rfl,PowerSeries.algebraMap_apply,coeff_C,ite_eq_left rfl]
+    rw [PowerSeries.algebraMap_apply,coeff_C,ite_eq_right hn.ne']
     exact not_not.mp (fun h => hm ⟨_,hx,n,hn,h⟩)
   have every := gen.induct (fun x => a.φ x = algebraMap ℂ _ (χ x))
     (fun c => by rw [a.φ.commutes,χ.commutes]; rfl)
@@ -120,7 +105,7 @@ theorem moves : Moves (p.map a.φ) := by
     (val _ (by simp [Frame.coords,Frame.map])) (val _ (by simp [Frame.coords,Frame.map]))
     (val _ (by simp [Frame.coords,Frame.map])) (val _ (by simp [Frame.coords,Frame.map]))
   obtain ⟨x,n,hn,hx⟩ := a.moves
-  exact hx (by rw [every x,PowerSeries.algebraMap_apply,coeff_C,if_neg hn.ne'])
+  exact hx (by rw [every x,PowerSeries.algebraMap_apply,coeff_C,ite_eq_right hn.ne'])
 
 theorem at_origin (ha : χ p.a = 0) (hb : χ p.b = 0) (hy : χ p.y = 0) :
     Solution (p.map a.φ) (algebraMap ℂ K d) (algebraMap ℂ K h) (a.φ w) := by

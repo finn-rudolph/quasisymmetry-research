@@ -87,7 +87,7 @@ theorem stationary : ∀ x, χ (D x) = 0 := by
     · rw [a,b,y] at z; linear_combination z/32
     rw [a] at z
     linear_combination z/32 + χ p.b*r/4
-  · rcases g.shape with ⟨_,_,y⟩|⟨a,_,_⟩ <;> simp [e.dy,g.u,*]
+  · rcases g.shape with ⟨_,_,y⟩|⟨a,_,_⟩ <;> simp [e.dy,g.u, *]
   · obtain ⟨r,hr,_⟩ := e.dc
     rw [hr,map_mul,g.c,mul_zero]
   rw [e.dl,map_mul,g.l,mul_zero]
@@ -114,7 +114,8 @@ def rise (g : Site p d χ) (e : System p D d h w) (gen : Generates p)
   pos := by norm_num
   diff := by
     change (-2:ℂ) • D p.c = _
-    rw [e.dc.choose_spec.1,Algebra.smul_def,map_neg,map_ofNat]
+    conv_lhs => rw [e.dc.choose_spec.1]
+    rw [Algebra.smul_def,map_neg,map_ofNat]
     ring
   value := by
     have hr := kill χ g.c g.l e.dc.choose_spec.2

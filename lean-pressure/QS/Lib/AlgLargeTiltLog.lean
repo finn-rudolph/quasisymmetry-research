@@ -14,7 +14,7 @@ No dimension restriction on the local ring is required. -/
 
 namespace QS.ParticularAlg.Fast.Branch.Fixed.Image
 
-open PowerSeries
+open PowerSeries Module
 
 noncomputable section
 
@@ -46,7 +46,7 @@ def logSlot (n k : ℕ) : A →ₗ[ℂ] K :=
 
 theorem logSlot_eq (n k : ℕ) (x : A) : g.logSlot n k x = PowerSeries.coeff k (g.logs n x) := by
   rw [logs_coeff,logSlot,LinearMap.smul_apply,smul_eq_mul,LinearMap.comp_apply,
-    Module.End.pow_apply_eq_iterate,div_eq_inv_mul]
+    pow_apply_eq_iterate,div_eq_inv_mul]
 
 theorem logs_add (n : ℕ) (x y : A) :
     g.logs n (x+y) = g.logs n x + g.logs n y := by
@@ -72,7 +72,7 @@ theorem logs_deriv (n : ℕ) (x : A) :
 
 include h in
 theorem logs_mul (n : ℕ) (x y : A) :
-    g.logs n (x*y) = ∑ ij ∈ Finset.antidiagonal n, g.logs ij.1 x * g.logs ij.2 y := by
+    g.logs n (x*y) = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, g.logs ij.1 x * g.logs ij.2 y := by
   apply PowerSeries.ext
   intro k
   induction k generalizing x y with
@@ -84,10 +84,10 @@ theorem logs_mul (n : ℕ) (x y : A) :
     rw [← coeff_derivative,← coeff_derivative,g.logs_lower,lower_apply,
       p.D.leibniz,smul_eq_mul,smul_eq_mul,mul_comm y (p.D x),g.logs_sub,g.logs_add,
       g.logs_smul,map_natCast,map_natCast,map_sub,map_add,ih,ih]
-    rw [← map_natCast C n,coeff_C_mul,ih,map_natCast,← coeff_C_mul]
+    rw [← map_natCast C n,coeff_C_mul,ih,← coeff_C_mul]
     rw [map_natCast,← map_add,← map_sub,← Finset.sum_add_distrib,Finset.mul_sum,
-      ← Finset.sum_sub_distrib,map_sum]
-    congr 1
+      ← Finset.sum_sub_distrib,map_sum derivative]
+    apply congrArg (PowerSeries.coeff k)
     refine Finset.sum_congr rfl fun ij hij => ?_
     have e := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
     rw [g.logs_deriv,g.logs_deriv,Derivation.leibniz,smul_eq_mul,smul_eq_mul,
@@ -97,7 +97,7 @@ theorem logs_mul (n : ℕ) (x y : A) :
 include h in
 theorem zero_weight (x : A) (k : ℕ) : PowerSeries.coeff (k+1) (g.logs 0 x) = 0 := by
   rw [logs_coeff,Function.iterate_succ_apply',lower_apply,Nat.cast_zero,zero_smul,sub_zero]
-  let y := (lower p.D (0:ℕ))^[k] x
+  let y := (lower p.D (0:ℂ))^[k] x
   obtain ⟨a,ha⟩ := p.residue y
   have hd := p.stable _ ha
   rw [map_sub,p.D.map_algebraMap,sub_zero] at hd
@@ -121,10 +121,10 @@ theorem logs_scalar (c : ℂ) (n : ℕ) :
     apply PowerSeries.ext
     intro k
     cases k with
-    | zero => rw [g.logs_zero,coeff_C,if_pos rfl]; exact (g.scalar c 0).trans (if_pos rfl)
-    | succ k => rw [g.zero_weight h,coeff_C,if_neg (Nat.succ_ne_zero _)]
+    | zero => rw [g.logs_zero,coeff_C,ite_eq_left rfl]; exact (g.scalar c 0).trans (ite_eq_left rfl)
+    | succ k => rw [g.zero_weight h,coeff_C,ite_eq_right (Nat.succ_ne_zero _)]
   · next hn =>
-    have h₀ : g.term n (algebraMap ℂ A c) = 0 := (g.scalar c n).trans (if_neg hn)
+    have h₀ : g.term n (algebraMap ℂ A c) = 0 := (g.scalar c n).trans (ite_eq_right hn)
     apply PowerSeries.ext
     intro k
     rw [logs_coeff,hc,map_smul,h₀,smul_zero,zero_div,map_zero]

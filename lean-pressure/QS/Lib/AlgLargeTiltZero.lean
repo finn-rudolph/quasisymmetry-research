@@ -47,7 +47,7 @@ structure ZeroLaws (p : Frame A) (D : Derivation ℂ A A) (h : ℂ) (w : A) : Pr
     D p.u = (p.a-r)*p.u-p.b*p.v ∧ D p.v = (p.a-r)*p.v+p.b*p.u ∧
     D p.b = p.s-r*p.b ∧ D w = (4*p.u-4-2*p.a-r)*w
   spin : ∃ z, p.Span p.basic z ∧ z ∈ p.cut ∧
-    32*D p.s-p.spin 0-z ∈ p.cut * p.normal w
+    32*D p.s-p.spin 0-z ∈ p.cut * p.normal w ⊓ p.normal w^2
   corrections : ∃ e f g : ℂ,
     let t := p.l*p.y*(algebraMap ℂ A e*p.u+algebraMap ℂ A f*p.v)
     let k := algebraMap ℂ A g*p.c*p.y

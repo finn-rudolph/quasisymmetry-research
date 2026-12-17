@@ -68,3 +68,31 @@ All higher corrections contain ℓ or c. The slots have logarithmic weights
 at most 7/2 modulo quadratic terms, so their products have weights ≤7.
 We need the unobstructed cubic term of weight 9. This avoids computing
 the projected quadratic identities in all profiles.
+
+## Precision clarification for X304 at 05:21
+
+For the spin correction please use the intersection with N² as well as
+cut*N on the residual. This is what normal.py checks, and ensures the
+full linear part depends only on the indicated seven slots. Here N is
+p.normal w. The statement in AlgLargeTiltZero now makes this explicit.
+
+## Endpoint arc recurrence, independent of X305
+
+The second equilibrium dy=−12 gives a short, uniform alternative to lifting
+the nonzero d branches in X153 L. The finite target is
+
+```lean
+theorem QS.LargeTilt.edgeClassification : QS.LargeTilt.EdgeClassification
+```
+
+See QS.Lib.AlgLargeTiltEdge, imported by QS.Proofs.AlgLargeTiltArc.
+No moves assumption is needed since B=0 covers the constant arc.
+First tests `swarm/sw run X293 swarm/X293/edge.py 10` and
+`swarm/sw run X293 swarm/X293/edge_tail.py 18`. Use the signs and normal
+variables of X153 hnormal.py. The independent linear slots are A at 2 in
+j*v, B at 3 in −j*s+a₀(1+2a₀), C at 6 in u−j*v, W at 6 in w, with a₀=dy/12.
+Set Y=−12/d. At weight 4 either A=0 or Y=16,−3/2. For the latter use
+w=0 or u²+v²=0 to force WC=0, then compare the weight 6,8,10
+residuals. For A=0 use multiples of 3 through weight 18. C=0 should
+follow and W=−32B². All higher coefficients follow by regular recurrence.
+X293 consumes the angular arc with a normal rank test (waxis.py, rank.py).

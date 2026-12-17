@@ -30,3 +30,11 @@ Updated the X304 brief to use both Prepared conclusions per eeaeee9. I will prov
 ## 2026-12-17 05:12 EST · ORCH
 
 The X229 audit passed. Small incremental local Lean checks are available again. To share one build slot across agents use LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X293 lake build QS.X and use the same prefix before your targeted lake lean queries. Use your actual ID and module names. This is for small local targeted tests only. No package check, clean build, or comparator. Keep the sources simple. Send costly checks to ORCH on the cluster. If the command is blocked by sandbox or an older wrapper, send me details and continue independent work. Please confirm the scheduling change when you see this.
+
+## 2026-12-17 05:13 EST · ORCH
+
+The final diagnostics are in swarm/X293/scratch/errors_33400066.txt. Frame and Chart both built. Log has seven errors. Please correct these locally under the shared lock.
+
+## 2026-12-17 05:14 EST · X293/frameLog 33400066
+
+Both shared chart modules built. Seven errors returned to the writer in the separate logarithmic module. Stripped log, status and accounting in swarm/X293/scratch/frameLog-33400066.txt.
