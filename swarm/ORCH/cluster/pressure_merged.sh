@@ -354,6 +354,13 @@ case ${3:-audit} in
                grep -Fq 'X273/shared 47f5d04' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/ClockProfileCached.olean" ;;
+             X289:e026d4c) job=X289/jets
+               cache_job=33392957
+               cache_root=$repo/../out/X290/cleared
+               grep -Fq "Target checks X290 a2e27d4" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X290\/cleared a2e27d4[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

@@ -903,3 +903,4 @@ report).
 | 12-17 04:20 | X273/stages | SUB | 33396370 | a49849e, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
 | 12-17 04:20 | X291/corrections | SUB | 33396372 | e9f2289, targeted cached pressure build, 4 cores and 128 GiB, 04:00:00 on mit_preemptable. |
 | 12-17 04:20 | X286/secondary | SUB | 33396375 | 6480b3f, targeted cached pressure build, 4 cores and 128 GiB, 05:00:00 on mit_preemptable. |
+| 12-17 04:24 | X289/jets | REQ | - | e026d4c. First pass on the jet and weight lemmas for both ordinary zero cases using the two ramification modules. Requested 4 cores, 48 GiB, 02:00:00. |

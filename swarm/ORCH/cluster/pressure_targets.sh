@@ -557,6 +557,10 @@ case "$lane:${revision:0:7}" in
     if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X289:e026d4c)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Lib.ClockZeroPlaceJets)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.{rise_jet,iter_scaled,Frame.slots,center,signed_frame,raw_frame}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
