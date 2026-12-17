@@ -111,7 +111,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   stages into swarm.
 - Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
   four-hour limit without Lean errors. Await X299/witnesses 33436240 at
-  `a5e4a00` (X254stage3). Both witnesses and all imports match X273stage.
+  `a5e4a00` (X254stage3), requeued after preemption in attempt 0.
+  Both witnesses and all imports match X245stage.
   Keep both import moves. Review the polynomial method and resume X299
   after the result. Preserve the witness paths and the lane’s final report.
 - Use one workstation build at a time for small targeted checks. Use
