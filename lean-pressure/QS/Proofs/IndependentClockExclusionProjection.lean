@@ -7,6 +7,7 @@ public import QS.Lib.IndependentClockExclusionStationEnd
 public import QS.Lib.IndependentClockExclusionSquareEnd
 public import QS.Lib.IndependentClockExclusionResonanceRead
 import QS.Lib.ClockColumnApplication
+import QS.Lib.ClockOppositeApplication
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -68,7 +69,9 @@ of the first growing mode vanishes when the Z⁰t² tilt is zero. -/
 theorem opposite_window (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hr : e.speed = 1) (hg : e.spin^2 = -1)
     (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
-    Resonance.Test (e.spin*u.N*B) := sorry
+    Resonance.Test (e.spin*u.N*B) := by
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact Opposite.Full.response ⟨g,hr,hg⟩ p hd
 
 theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hr : e.speed = 1) (hg : e.spin^2 = -1)
