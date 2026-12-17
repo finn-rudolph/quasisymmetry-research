@@ -110,7 +110,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   three sets of applications in ClockCurveExclusionLocal survive the merge.
 - Only witnesses 20 and 26 remain. X299 at `c6f7f64` registered the
   profiles in `727a795` and checked both applications conditional on the
-  six rows at `40597a5`. Await 33409625. Review the polynomial check.
+  six rows at `40597a5`. Await 33409625. Trial X254stage3 at `a5e4a00`
+  adds both applications to X296 with X254 and X262. It updates the two
+  imports in the example and needs a fresh cluster check of the six rows.
+  Use this pin for both witnesses if the old job times out. Review the
+  polynomial check.
   Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
   and formulas at `440e801`, and add X299's calculation index entry.
   The four completed example caches are archived as described below.
@@ -256,7 +260,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
   X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
   X289/disk, X290/cleared, X292/tilt, X289/direct (33402585),
-  X271/direct, X272/right2 (33359854), X309/reads and X271/grouped
+  X271/direct, X272/right2 (33359854), X309/reads, X271/grouped and X263/quartic
   caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
