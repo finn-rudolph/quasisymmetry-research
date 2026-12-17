@@ -88,16 +88,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
   X296 supplies witnesses 25, 29 and the second example for 28.
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
-  Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
+  X296/rows 33407643 passed at `72ba49a`. X296 is checking the
+  final applications. Retain the matching cache.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
   X299’s profile is registered at `727a795`. Await 33409625
   on `40597a5` for the six-row comparison. Keep one copy of X299’s
   half-speed formulas at `440e801` and geometry at `17c4cc3`.
-  X300/rows 33409601 at `58c7a77` passed. X300 handles 22 and the
-  first example for 21. X301 assembles 21 with the modules at `dc9c7cb`.
+  X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
+  X301 assembles 21 with X300’s ten modules at `dc9c7cb`.
   X302 at `565513a` proved witness 24 using X299’s geometry.
-  X303 handles the second half of 27. X297 should assemble 27 as well.
-  Launch X297 for 27 and 28 after X296 hands over its example.
+  X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
+  X303 and the example from X296 at `3bb6666`.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
