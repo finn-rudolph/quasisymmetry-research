@@ -1,0 +1,39 @@
+21cf2d1 and the proposed reindex.txt. Inputs identical in both tests at check 3.
+Degree four was tested with only the proposed rewrite in this session.
+Elapsed time includes slot wait. Peak RSS is for the largest process.
+
+Scratch source for X271Direct3.lean
+module
+
+import QS.Proofs.AlgStarCompute
+
+open QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute
+
+-- Verify the Euler equations through the first free tangent.
+set_option maxHeartbeats 5000000 in
+example : check 3 = true := by decide +kernel
+
+For X271Index3.lean or X271Index5.lean start from reindex.txt, replace (check 23 && pole) with check 3 or check 5 respectively, and remove pole from the unfold list.
+
+Use LEAN_NUM_THREADS=1 SW_MEM_GB=5 /usr/bin/time -v before the recorded commands.
+
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271Direct3.lean"
+	User time (seconds): 7.23
+	System time (seconds): 2.06
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.11
+	Maximum resident set size (kbytes): 2165244
+	Exit status: 0
+
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271Index3.lean"
+	User time (seconds): 3.70
+	System time (seconds): 1.72
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.12
+	Maximum resident set size (kbytes): 1722564
+	Exit status: 0
+
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271Index5.lean"
+	User time (seconds): 4.98
+	System time (seconds): 1.62
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.28
+	Maximum resident set size (kbytes): 1867592
+	Exit status: 0

@@ -1,0 +1,138 @@
+X271 targeted verification at 4639910 with X262 and cached AlgStarCompute and AlgStarDirect from 33419023.
+Both locked commands were run from the worktree root. Timings include lock wait.
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 /usr/bin/time -v flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake build QS.Proofs.AlgStarDirect QS.Proofs.AlgStarTests QS.Proofs.AlgFastBranchStarTests
+
+✔ [7856/7879] Built QS.Proofs.AlgStarAxes (8.5s)
+✔ [7859/7887] Built QS.Proofs.AlgStarMixed (1.9s)
+✔ [7865/7887] Built QS.Proofs.AlgStarUnique (3.5s)
+✔ [7873/7895] Built QS.Proofs.AlgStarRead (2.0s)
+✔ [7877/7901] Built QS.Proofs.AlgStarInitial (2.5s)
+✔ [7883/7901] Built QS.Proofs.AlgStarCompare (2.1s)
+✔ [7891/7911] Built QS.Proofs.AlgStarTests (1.5s)
+✔ [7901/7911] Built QS.Proofs.AlgStarM (3.5s)
+✔ [7903/7911] Built QS.Proofs.AlgStarBand (7.6s)
+✔ [7906/7925] Built QS.Proofs.AlgStarPole (10s)
+✔ [7908/7925] Built QS.Proofs.AlgStarImage (3.0s)
+✔ [7912/7925] Built QS.Proofs.AlgStarPath (11s)
+✔ [7914/7925] Built QS.Proofs.AlgStarNJets (3.4s)
+✔ [7916/7925] Built QS.Proofs.AlgStarNBand (11s)
+✔ [7918/7925] Built QS.Proofs.AlgStarNIdentity (53s)
+✔ [7920/7925] Built QS.Proofs.AlgStarN (2.7s)
+✔ [7922/7925] Built QS.Proofs.AlgStarApplication (1.5s)
+⚠ [7924/7925] Built QS.Proofs.AlgFastBranchStarTests (28s)
+warning: QS/Proofs/AlgFastBranchStarTests.lean:227:8: declaration uses `sorry`
+Build completed successfully (7925 jobs).
+	User time (seconds): 183.35
+	System time (seconds): 18.38
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:44.15
+	Maximum resident set size (kbytes): 4970484
+	Exit status: 0
+
+lean-pressure/scratch/X271verified.lean
+
+module
+
+import QS.Proofs.AlgFastBranchStarTests
+import QS.Proofs.AlgStarApplication
+
+open QS.ParticularAlg.Fast.Branch.Signed
+open StarSeries
+
+#print axioms Compute.direct
+#print axioms Path.mixed_products
+#print axioms Path.axis_products
+#print axioms Path.star_constraints
+#print axioms Path.star_axes
+#print axioms Path.section_center
+#print axioms Path.section_flow
+#print axioms Path.section_pressure
+#print axioms Path.section_m
+#print axioms Path.section_n
+#print axioms Path.section_pole
+#print axioms Path.section_laws
+#print axioms pressure_identity
+#print axioms transverse_identity
+#print axioms Taylor.unique
+#print axioms Compute.pressure_spec
+#print axioms Compute.transport_spec
+#print axioms Compute.pole_spec
+#print axioms Input.constraints
+#print axioms Constraints.axes
+#print axioms Input.axis_tests
+#print axioms Path.n_normalization
+#print axioms Path.n_reduced
+#print axioms Path.star_laws
+#print axioms Constraints.products
+#print axioms Input.tests_of_check
+#print axioms Input.tests
+
+-- Consumer statement from X272, TransverseCenterProducts.
+example {K : Type} [Field K] [Algebra ℂ K] (i : Input K)
+    (c : i.Center) (f : i.Flow) (q : i.Laws) :
+    i.slots.Products ∧ i.slots.Axes := i.tests c f q
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 /usr/bin/time -v flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271verified.lean
+
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct' depends on axioms: [propext, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.mixed_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.axis_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.star_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.star_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.section_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.pressure_identity' depends on axioms: [propext, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.transverse_identity' depends on axioms: [propext, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Taylor.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.pressure_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.transport_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.pole_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.axes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.axis_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.n_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.star_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Constraints.products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.tests_of_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+	User time (seconds): 3.04
+	System time (seconds): 1.97
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.56
+	Maximum resident set size (kbytes): 1667884
+	Exit status: 0
+
+Registered sources, checked by sha256sum
+5dfdb5af34e6668c7a4323c5cc7e4350e97ec04c91cfd6d34ad9001456d15f53  QS/Data/AlgStarInputs.lean
+0e22a5dc7c19290bd0cc3ca23da8a5b804cc8b63e55ebdfb5ee4e64034acca43  QS/Data/AlgStarAxes.lean
+54128eb2de78953ce4690c393293fa47341ab6a1a41b32d3d7618cccc33982fc  QS/Data/AlgStarMixed.lean
+
+Cluster receipt from the main register and stripped log, accessed through git show.
+42932926900c7a5bdeef67adf77aa06a7b717530
+| 12-17 09:49 | X271/grouped | OUT | 33419023 | COMPLETED (exit 0:0) on mit_preemptable, node2437, 2 cores, 768G; start 12-17 08:52, end 12-17 09:43, elapsed 51 min (limit 08:00:00); no restart; batch step peak 364 GB. |
+wall 2974.43 s, user 2708.55 s, system 206.42 s, largest process RSS 354304016 KiB
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct' depends on axioms: [propext, Quot.sound]
+33419023.batch|batch||COMPLETED|0:0|00:51:22||2026-12-17T08:52:34|2026-12-17T09:43:56||node2437|2||363757284K||
