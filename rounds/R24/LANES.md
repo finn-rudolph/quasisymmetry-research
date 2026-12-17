@@ -1,4 +1,4 @@
-Last updated 2026-12-16 23:28 by the orchestrator
+Last updated 2026-12-16 23:30 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,8 +91,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
 X289 reserved for [ordinary zeros of curvature in 25](../../swarm/X289/BRIEF.md).
-
-X291 reserved for [ordinary poles of curvature in 25](../../swarm/X291/BRIEF.md).
 
 X293 reserved for [large tilt in 20 and 13](../../swarm/X293/BRIEF.md).
 
@@ -296,6 +294,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X285 | the pure beta direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:32, 5 h | ENDED. Integration pending. [Both pure beta cases and the application in 13 verified](../../swarm/X285/result.md). Astra 23,131,570 tokens. |
 | X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 22:34, 5 h | PAUSED. 254 min left. [Middle proved, right conditional on the two comparisons](../../swarm/X286/result.md). Await 33359854 and 33360212. |
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. Integration pending. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
-| X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | RUNNING. [Brief](../../swarm/X288/BRIEF.md). Exclude the two zero-velocity directions on the finite conic. |
+| X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. Integration pending. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | RUNNING. [Brief](../../swarm/X292/BRIEF.md). Exclude nonzero tilt on the finite isotropic directions, including the equilibrium and exceptional profiles. |
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. [Brief](../../swarm/X290/BRIEF.md). Prove both ordinary unit estimates including the ramified branches. |
+| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. [Brief](../../swarm/X291/BRIEF.md). Prove the two pole comparisons with the cancellations required for the partner argument. |
