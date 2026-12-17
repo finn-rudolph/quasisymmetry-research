@@ -1,4 +1,4 @@
-Last updated 2026-12-17 09:27 by the orchestrator
+Last updated 2026-12-17 09:28 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,8 +91,6 @@ Credit X290, X291 and X292 the workstation interruption from 00:16 to 03:24 EST 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X308 reserved for the [memory review of 21 and 23](../../swarm/X308/BRIEF.md).
 
 Next free IDs: M273 (Claude, on hold), X309 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -310,3 +308,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | ENDED. Integration pending. [Witness 21 proved with both examples using the verified contraction lemma](../../swarm/X301/result.md). Astra 16,380,761 tokens. |
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |
 | X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | ENDED. Integration pending. [All four exceptional directions excluded and both large tilt applications proved, 19 axiom checks passed](../../swarm/X307/result.md). Astra 4,961,210 tokens. |
+| X308 | memory assessment of the pole and quartic checks for 21 and 23 | worktree, Astra xhigh, 8-9, 5 GB | 2026-12-17 09:28, 5 h | RUNNING. [Brief](../../swarm/X308/BRIEF.md). Assess the peak in 21 and 23, implement easy fixes for 21. |
