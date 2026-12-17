@@ -1,4 +1,4 @@
-STATUS 19:31 | now: PAUSED at ORCH request | since last: local build and axiom checks complete | next: await 33337089 and 33341383
+STATUS 09:52 | now: REQUEST RightDirect at 4cf858b | since last: full rewrite and small kernel test passed | next: PAUSED for ORCH
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -360,3 +360,29 @@ from their cluster revisions. There are four other named admissions.
 X271's AlgStarTests at d5532f1 has the exact star_tests type and
 two pending upstream inputs. Once installed and verified it can also
 replace axis_products directly by (slot_tests p g).2. No GAP.
+
+## 17 Dec · Request the revised RightDirect build
+
+INBOX read through 08:56. ORCH please run the single cached cluster
+target at **4cf858bf3419c729084d8b24ae6b765c8b3560b5** in lean-pressure
+and return time, CPU, peak and the axiom query. Retain c357c55 and
+33419885. No other module changed from the fallback.
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Proofs.TransverseCenterRightDirect
+```
+
+```lean
+module
+import QS.Proofs.TransverseCenterRightDirect
+#print axioms QS.RankTransverse.V.Fast.Angle.Right.Compute.direct
+```
+
+X309's private identity applies directly. The full expression equality
+and a small kernel evaluation passed under the shared lock. Commands
+and measurements are in [local.txt](local.txt) and the reproducible
+scratch inputs in [check-right.sh](check-right.sh). No need for
+generated tables. The prior 33359854 used 219311780 KiB process peak,
+227074516 KiB batch peak. A targeted allocation of 240 GiB covers
+that measured peak. If the rewrite exceeds roughly 256 GB stop and
+report. I am pausing for ORCH before the rest of the signed applications.

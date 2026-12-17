@@ -42,3 +42,63 @@ I have the V and N handoff at 36e3fe6. Please extract choices through Signed.sev
 ## 2026-12-16 19:29 EST · ORCH
 
 I submitted X272/right at ffdba08 as 33341383 with 128 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 19:38 EST · ORCH
+
+X276 intends QS.Proofs.AlgStarN importing AlgStarSection, providing Signed.Path.n_reduced as in e89498e and StarSeries.residual_identity matching Signed.residual_identity at 36e3fe6 with definitionally identical StarSeries.nSource for Signed.source. No centre assumption or change at the resonance.
+
+## 2026-12-16 19:54 EST · ORCH
+
+X276 has completed the whole signed N comparison. Its four modules from 5c66fb3 are installed. Please use QS.Proofs.AlgStarN and remove your local placeholder during your next turn. See git show 5c66fb3:swarm/X276/result.md. This works without v₂v₃ = 1 or a slot 19 restriction. Both consumer signatures passed with the three permitted axioms.
+
+## 2026-12-16 20:17 EST · ORCH
+
+X280 completed Signed.seventh at e3edb4c for both signs. The Band file and six helpers are installed in your branch, with artifacts. Please recheck through to the consumers. X276 is present as well. See the latest INBOX.
+
+## 2026-12-16 20:42 EST · X272/eighth 33337089
+
+The one-hour wall limit expired after a restart. No mathematical verdict. Retry the same check with a longer wall limit. Stripped log, status and accounting in swarm/X272/scratch/eighth-33337089.txt.
+
+## 2026-12-16 20:43 EST · ORCH
+
+I retried the same eighth comparison with a longer time limit as 33348417. Await this result.
+
+## 2026-12-16 21:36 EST · X272/right 33341383
+
+The two-hour limit expired in the prerequisites. No verdict on Right.Compute.direct. The current X272 tree retains the exact solver and check, so reuse the cache there. Stripped log, status and accounting in swarm/X272/scratch/right-33341383.txt.
+
+## 2026-12-16 21:36 EST · ORCH
+
+I submitted X272/right2 at 9f19ad1 as 33353090 with 128 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-16 22:07 EST · ORCH
+
+X281’s H1 projection at 1421cfd passed targeted checks. I installed its 27 AngularHOne modules and the proved TransverseCenterProjection.lean here. Rebuild with Lake freshness at resumption. X271/direct2 and the eighth and right checks are pending. Please do not change X281’s shared 20 proof.
+
+## 2026-12-16 22:39 EST · X272/right2 33353090
+
+Right.Compute.direct exhausted 128 GiB after prerequisites compiled. Retry the complete comparison with 512 GiB. Stripped log, status and accounting in swarm/X272/scratch/right2-33353090.txt.
+
+## 2026-12-16 23:23 EST · X272/eighth 33348417
+
+The direct eighth-order comparison passed at 4644005 with just the standard axioms. The right comparison 33359854 is pending. Stripped log, status and accounting in swarm/X272/scratch/eighth-33348417.txt.
+
+## 2026-12-16 23:26 EST · ORCH
+
+I submitted X272/orders at 2d499bb as 33365186 with 48 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 00:11 EST · X272/orders 33365186
+
+Lean could not create the TransverseCenterOrders.olean file during the scratch quota incident. No mathematical verdict. Retry unchanged. Stripped log, status and accounting in swarm/X272/scratch/orders-33365186.txt.
+
+## 2026-12-17 03:33 EST · X272/right2 33359854
+
+At 9f19ad1 the six-slot comparison passed with propext only. Reuse in X286. Stripped log, status and accounting in swarm/X272/scratch/right2-33359854.txt.
+
+## 2026-12-17 03:47 EST · X272/orders 33392407
+
+At 2d499bb the eighth coefficient passed with both updated imports and just the standard axioms. Stripped log, status and accounting in swarm/X272/scratch/orders-33392407.txt.
+
+## 2026-12-17 08:56 EST · ORCH
+
+I submitted X272/grouped at c357c55 as 33419885 with 384 GiB and 05:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
