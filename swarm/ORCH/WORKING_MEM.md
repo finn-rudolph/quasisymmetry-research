@@ -106,7 +106,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Launch X304–X306 for X293’s three inputs. Supply each with
   AlgLargeTiltFrame. Supply X304 and X305 with AlgLargeTiltChart, X304
   also with AlgLargeTiltZero for the revised Prepared conclusions, and X306
-  with AlgLargeTiltEdge. See X293’s interfaces.md at `0e4b646` and check for
+  with AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
   updates. The frame, chart, logarithmic jets and component lemma built.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
@@ -138,8 +138,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X291’s linear, steep and integer checks passed and are installed.
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
-  report. Use the cache of 33397525 for the direct divergent checks
-  after Plan passes. Run the two final applications on the local warm
+  report. Plan passed. Await X291/divergent 33403263 at `0f788ea`
+  with the cache of 33397525. Run the two final applications on the local warm
   cache and review the new four-row elimination.
 - X273/stages2 33398609 at `8aa214f` hit 4 million heartbeats
   in Steps.advance. Resume to simplify it and check just this module

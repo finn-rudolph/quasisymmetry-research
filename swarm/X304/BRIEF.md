@@ -7,7 +7,8 @@ through `swarm/sw lean-pressure X304`.
 ## Assignment
 
 Prove both `largeTiltReady` theorems from §X304 of X293's interface
-with the 05:09 amendment and 05:21 clarification. Supply `Prepared` in both conclusions. This
+including the final 05:45 correction to `AlgLargeTiltZero`. Keep the
+vanishing factors explicit. Supply `Prepared` in both conclusions. This
 includes the additional `ZeroLaws` for the vanishing profile. Verify the
 normalizations for [13](../../lean-pressure/statements/TransverseKernelRigidity.md)
 and [20](../../lean-pressure/statements/ParticularAlgebraicity.md).
@@ -23,7 +24,7 @@ X293 supplies the rest of the reduction and both applications. X305 handles
 the power series classification.
 
 Read the shared interface with
-`git show 0e4b646:swarm/X293/interfaces.md` and X293’s brief.
+`git show 9c7b21c:swarm/X293/interfaces.md` and X293’s brief.
 ORCH supplies the shared AlgLargeTiltFrame and AlgLargeTiltChart
 modules and AlgLargeTiltZero at launch. Check INBOX for updates to those files.
 Coordinate any required changes through ORCH.
