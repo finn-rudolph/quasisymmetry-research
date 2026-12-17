@@ -1,0 +1,51 @@
+error: QS/Data/TransverseInvPole.lean:409:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QS/Data/TransverseInvPole.lean:668:7: Unknown identifier `poleMd`
+
+Note: It is not possible to treat `poleMd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Data/TransverseInvPole.lean:668:25: Unknown identifier `poleMd`
+
+Note: It is not possible to treat `poleMd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Data/TransverseInvPole.lean:669:13: Unknown identifier `poleMd`
+error: QS/Data/TransverseInvPole.lean:694:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QS/Data/TransverseInvPole.lean:953:7: Unknown identifier `poleN`
+
+Note: It is not possible to treat `poleN` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Data/TransverseInvPole.lean:953:24: Unknown identifier `poleN`
+
+Note: It is not possible to treat `poleN` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Data/TransverseInvPole.lean:954:13: Unknown identifier `poleN`
+error: QS/Data/TransverseInvRawNormal.lean:35:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QS/Data/TransverseInvRawNormal.lean:549:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QS/Data/TransverseInvRawNormal.lean:1396:46: Invalid field `vN31`: The environment does not contain `QS.RankTransverse.V.Jet.vN31`, so it is not possible to project the field `vN31` from an expression
+  z
+of type `Jet F`
+error: QS/Data/TransverseInvRawNormal.lean:1397:22: Unknown constant `QS.RankTransverse.V.Jet.vN31`
+error: QS/Data/TransverseInvRawNormal.lean:1406:64: Invalid field `coN31`: The environment does not contain `QS.RankTransverse.V.Jet.coN31`, so it is not possible to project the field `coN31` from an expression
+  z
+of type `Jet F`
+error: QS/Data/TransverseInvRawNormal.lean:1406:42: Unknown constant `QS.RankTransverse.V.Jet.coN31`
+error: QS/Data/TransverseInvRawNormal.lean:1762:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: QS/Data/TransverseInvRawNormal.lean:2288:64: Invalid field `coN22`: The environment does not contain `QS.RankTransverse.V.Jet.coN22`, so it is not possible to project the field `coN22` from an expression
+  z
+of type `Jet F`
+error: QS/Data/TransverseInvRawNormal.lean:2288:42: Unknown constant `QS.RankTransverse.V.Jet.coN22`

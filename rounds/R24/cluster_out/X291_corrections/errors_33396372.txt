@@ -1,0 +1,94 @@
+error: QS/Lib/ClockOrdinaryPoleIndicialRoots.lean:54:4: ring failed, ring expressions not equal
+u : Curve
+v : Place
+r : ℂ
+hr : r ^ 2 = -1 / 4
+hc : tests false = true
+f : Gap u v
+x✝ : f.m < 3
+b y : ℂ
+z : ℕ → ℂ
+hp : f.Has (u.P / u.k) r b
+hy : f.Has (u.Y / u.k) 0 y
+hm : ∀ (i : ℕ), 19 ≤ i → i < 25 → f.Has (jetVars u.d u.s i) (z i) 0
+hq : check false 4 (state false).slot jet_Q2_0 1 [] (if false = true then qLinear else qFast) = true
+he : check false 5 (state false).slot jet_C_0 1 [] (if false = true then cLinear else cFast) = true
+hn : r ≠ 0
+h₁ : ↑f.order - 1 ≠ 0
+h₂ : ↑f.order - 2 ≠ 0
+h₃ : ↑f.order - 3 ≠ 0
+h₄ : ↑f.order - 4 ≠ 0
+hx : f.Has (u.x / u.k) 0 0
+hh : Input (Probe.gap f) (env u r (↑f.order) 0 b y z) (state false).slot
+ec : Form.val (env u r (↑f.order) 0 b y z) cFast = 0
+eq :
+  b = 0 ∨
+    8 * (r * r * r * (↑f.order * ↑f.order)) +
+        (-(32 * (r * r * r * ↑f.order)) + (32 * (r * r * r) + (-(2 * (r * ↑f.order)) + 4 * r))) =
+      0
+⊢ r * ↑f.order * b - r * b * 2 + r ^ 3 * ↑f.order * b * 16 - r ^ 3 * ↑f.order ^ 2 * b * 4 - r ^ 3 * b * 16 = 0
+error: QS/Lib/ClockOrdinaryPoleIndicialRoots.lean:61:4: ring failed, ring expressions not equal
+u : Curve
+v : Place
+r : ℂ
+hr : r ^ 2 = -1 / 4
+hc : tests false = true
+f : Gap u v
+x✝ : f.m < 3
+b y : ℂ
+z : ℕ → ℂ
+hp : f.Has (u.P / u.k) r b
+hy : f.Has (u.Y / u.k) 0 y
+hm : ∀ (i : ℕ), 19 ≤ i → i < 25 → f.Has (jetVars u.d u.s i) (z i) 0
+hq : check false 4 (state false).slot jet_Q2_0 1 [] (if false = true then qLinear else qFast) = true
+he : check false 5 (state false).slot jet_C_0 1 [] (if false = true then cLinear else cFast) = true
+hn : r ≠ 0
+h₁ : ↑f.order - 1 ≠ 0
+h₂ : ↑f.order - 2 ≠ 0
+h₃ : ↑f.order - 3 ≠ 0
+h₄ : ↑f.order - 4 ≠ 0
+hx : f.Has (u.x / u.k) 0 0
+hh : Input (Probe.gap f) (env u r (↑f.order) 0 b y z) (state false).slot
+eq : Form.val (env u r (↑f.order) 0 b y z) qFast = 0
+ec :
+  y = 0 ∨
+    -1 / 4 * 96 + -1 / 4 * ↑f.order * 6 - -1 / 4 * ↑f.order ^ 2 * 6 + (-1 / 4) ^ 2 * 96 +
+            (-1 / 4) ^ 2 * ↑f.order * 480 -
+          (-1 / 4) ^ 2 * ↑f.order ^ 2 * 216 +
+        (-1 / 4) ^ 2 * ↑f.order ^ 3 * 24 =
+      0
+⊢ ↑f.order * y * 19 - ↑f.order ^ 2 * y * 8 + ↑f.order ^ 3 * y - y * 12 = 0
+error: QS/Lib/ClockOrdinaryPoleIndicialRoots.lean:103:2: ring failed, ring expressions not equal
+u : Curve
+v : Place
+r : ℂ
+hr : r ^ 2 = 5 / 583
+hd : u.d₀ = 8 + 400 / 583
+hc : tests true = true
+f : Gap u v
+hf : f.m < 3
+a y : ℂ
+z : ℕ → ℂ
+hx : f.Has (u.x / u.k) r a
+hy : f.Has (u.Y / u.k) 0 y
+hm : ∀ (i : ℕ), 19 ≤ i → i < 25 → f.Has (jetVars u.d u.s i) (z i) 0
+hq : check false 4 (state true).slot jet_Q2_0 1 [] (if true = true then qLinear else qFast) = true
+he : check false 5 (state true).slot jet_C_0 1 [] (if true = true then cLinear else cFast) = true
+hn : r ≠ 0
+hp : f.Has (u.P / u.k) r ((1 + ↑f.order) * a)
+hh : Input (Probe.gap f) (env u r (↑f.order) a ((1 + ↑f.order) * a) y z) (state true).slot
+eq : Form.val (env u r (↑f.order) a ((1 + ↑f.order) * a) y z) qLinear = 0
+hl : 0 < f.order
+hu : f.order < 3
+ht : ↑f.order + 2 ≠ 0
+ht' : ↑f.order + 3 ≠ 0
+hg : 40 * ↑f.order ^ 2 - 683 * ↑f.order - 200 ≠ 0
+hg' : 40 * ↑f.order ^ 2 - 1243 * ↑f.order + 5529 ≠ 0
+ha : a = 0
+ec :
+  y = 0 ∨
+    5 / 583 * (108642 / 583) - 5 / 583 * ↑f.order ^ 2 * 6 - (5 / 583) ^ 2 * 1824 + (5 / 583) ^ 2 * ↑f.order * 2160 -
+          (5 / 583) ^ 2 * ↑f.order ^ 2 * 648 +
+        (5 / 583) ^ 2 * ↑f.order ^ 3 * 48 =
+      0
+⊢ ↑f.order * y * 1800 - ↑f.order ^ 2 * y * 1123 + ↑f.order ^ 3 * y * 40 + y * 16587 = 0

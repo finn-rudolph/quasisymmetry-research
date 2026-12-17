@@ -1,0 +1,63 @@
+cluster_out.py copy of job 33362312 (request X261/targets), 12-17 04:37 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33362312|X261-targets|mit_preemptable|FAILED|1:0|05:21:22|1-00:00:00|2026-12-16T23:12:34|2026-12-17T04:33:56|0|node2109|16|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X261/targets/slurm-%j.out
+33362312.batch|batch||FAILED|1:0|05:21:22||2026-12-16T23:12:34|2026-12-17T04:33:56||node2109|16||44376876K||
+33362312.extern|extern||COMPLETED|0:0|05:21:22||2026-12-16T23:12:34|2026-12-17T04:33:56||node2109|16||||
+
+== Slurm log slurm-33362312.out (4023 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X261/targets/slurm-33362312.out
+host node2109 job 33362312 restart 0 start 2026-12-16T23:12:37-05:00 checkout 301988d5d: swarm/ORCH/cluster/pressure_merged.sh X261 31875736d96967c07387e1a902ecd96e06fb0a08 targets targets
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X261/targets 31875736d96967c07387e1a902ecd96e06fb0a08, attempt run-33362312-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33321193, 16 threads, address limit (KiB) unlimited
+error: QS/Data/TransverseInvPole.lean:409:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+error: QS/Data/TransverseInvPole.lean:668:7: Unknown identifier `poleMd`
+error: QS/Data/TransverseInvPole.lean:668:25: Unknown identifier `poleMd`
+error: QS/Data/TransverseInvPole.lean:669:13: Unknown identifier `poleMd`
+error: QS/Data/TransverseInvPole.lean:694:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+error: QS/Data/TransverseInvPole.lean:953:7: Unknown identifier `poleN`
+error: QS/Data/TransverseInvPole.lean:953:24: Unknown identifier `poleN`
+error: QS/Data/TransverseInvPole.lean:954:13: Unknown identifier `poleN`
+error: QS/Data/TransverseInvRawNormal.lean:35:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+error: QS/Data/TransverseInvRawNormal.lean:549:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+error: QS/Data/TransverseInvRawNormal.lean:1396:46: Invalid field `vN31`: The environment does not contain `QS.RankTransverse.V.Jet.vN31`, so it is not possible to project the field `vN31` from an expression
+error: QS/Data/TransverseInvRawNormal.lean:1397:22: Unknown constant `QS.RankTransverse.V.Jet.vN31`
+error: QS/Data/TransverseInvRawNormal.lean:1406:64: Invalid field `coN31`: The environment does not contain `QS.RankTransverse.V.Jet.coN31`, so it is not possible to project the field `coN31` from an expression
+error: QS/Data/TransverseInvRawNormal.lean:1406:42: Unknown constant `QS.RankTransverse.V.Jet.coN31`
+error: QS/Data/TransverseInvRawNormal.lean:1762:5: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (30000000) has been reached
+error: QS/Data/TransverseInvRawNormal.lean:2288:64: Invalid field `coN22`: The environment does not contain `QS.RankTransverse.V.Jet.coN22`, so it is not possible to project the field `coN22` from an expression
+error: QS/Data/TransverseInvRawNormal.lean:2288:42: Unknown constant `QS.RankTransverse.V.Jet.coN22`
+error: build failed
+of type `Jet F`
+error: QS/Data/TransverseInvRawNormal.lean:2288:42: Unknown constant `QS.RankTransverse.V.Jet.coN22`
+Some required targets logged failures:
+- QS.Data.TransverseInvPole
+- QS.Data.TransverseInvRawNormal
+error: build failed
+Command exited with non-zero status 1
+	Command being timed: "lake build QS.Proofs.TransverseEndFastGlobal QS.Data.TransverseEndForceElimination QS.Proofs.TransverseInvTests QS.Proofs.TransverseKernelRigidity QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness"
+	User time (seconds): 30463.17
+	System time (seconds): 539.95
+	Percent of CPU this job got: 161%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:20:22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 14441476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 60572
+	Minor (reclaiming a frame) page faults: 252259143
+	Voluntary context switches: 4381135
+	Involuntary context switches: 55435
+	Swaps: 0
+	File system inputs: 6505496
+	File system outputs: 2330496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+rc=1 end 2026-12-17T04:33:56-05:00
