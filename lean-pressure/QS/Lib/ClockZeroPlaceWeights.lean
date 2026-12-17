@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.ClockUnitPlaceJets
+public import QS.Lib.ClockZeroPlaceCode
 public import QS.Lib.ClockPhaseLimits
 import QS.Lib.CertSum
 import Mathlib.Tactic.Ring
@@ -22,10 +23,6 @@ namespace QS.ClockCurve.Curve.ZeroPlace
 open UnitPlace PressurePlace.Face Cert
 
 noncomputable section
-
-abbrev Vec := ℤ × ℤ × ℤ
-
-def dot (a b : Vec) : ℤ := a.1*b.1 + a.2.1*b.2.1 + a.2.2*b.2.2
 
 structure Scales where
   k : Ser
@@ -65,15 +62,6 @@ theorem Scales.nsmul (l : Scales) (a : Vec) (m : ℕ) :
   induction m with
   | zero => rw [zero_smul,l.z,pow_zero]
   | succ m ih => rw [succ_nsmul,l.plus,ih,pow_succ]
-
-def total (W : ℕ → Vec) (m : ℕ) : Vec :=
-  (deg (fun i => (W i).1) m,deg (fun i => (W i).2.1) m,deg (fun i => (W i).2.2) m)
-
-def bound (W : ℕ → Vec) (rs : List Vec) (a : Vec) (p : CPoly) : Bool :=
-  p.all fun e => rs.all fun r => decide (0 ≤ dot (a-total W e.2) r)
-
-def face (W : ℕ → Vec) (a : Vec) (p : CPoly) : CPoly :=
-  p.filter fun e => decide (total W e.2 = a)
 
 def Slots (l : Scales) (v : Place) (W : ℕ → Vec) (z : ℕ → Ser) (y : ℕ → ℂ) : Prop :=
   ∀ i, At v (z i * l.atW (if i < 19 then W i else 0)) (y i)

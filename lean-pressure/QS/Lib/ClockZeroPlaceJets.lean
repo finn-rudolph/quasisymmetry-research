@@ -21,11 +21,6 @@ open LaurentSeries TaylorField ActiveClock UnitPlace PressurePlace.Face Cert Row
 
 noncomputable section
 
-def weights (X P Q D : Vec) (i : ℕ) : Vec :=
-  if i = 0 then (-1,0,0) else if i = 1 then (1,0,0) else
-  if i = 4 then X else if i < 5 then 0 else
-  if i < 12 then P + (i-5) • D else if i < 19 then Q + (i-12) • D else 0
-
 def vals (y : ℕ → ℂ) (X P Q μ a b : ℂ) (i : ℕ) : ℂ :=
   if i < 2 then 1 else if i = 4 then X else if i < 5 then y i else
   if i < 12 then rise μ a P (i-5) else if i < 19 then rise μ b Q (i-12) else y i
