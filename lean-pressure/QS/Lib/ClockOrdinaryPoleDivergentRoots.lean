@@ -111,7 +111,7 @@ theorem no_variation (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
     simp only [List.mem_cons,List.not_mem_nil,or_false] at he
     rcases he with rfl|rfl|rfl|rfl|rfl
     · apply pp_ok
-      exact (Indicial.d_val (u := u) (r := r) z f.order a 0 y).trans hd
+      exact (Indicial.d_val (u := u) (r := r) (a := a) (b := 0) (y := y) z f.order).trans hd
     · exact r_ok hr
     · exact r_ok hr
     · exact u_ok hs
@@ -123,9 +123,11 @@ theorem no_variation (hr : r^2 = -3711/57904) (hs : s^2 = 119795/57904)
   rw [u.four_rows.1.q,zero_div] at hq'
   rw [u.four_rows.1.c,zero_div] at hc'
   have h₁ := Integral.vanishes hv he (by
-    rw [Form.val,hq'.zero 1 (by simp [Probe.depth]),mul_zero])
+    rw [Form.val]
+    exact mul_eq_zero_of_right _ (hq'.zero 1 (by simp [Probe.depth])))
   have h₂ := Integral.vanishes hv ht (by
-    rw [Form.val,hc'.zero 1 (by simp [Probe.depth]),mul_zero])
+    rw [Form.val]
+    exact mul_eq_zero_of_right _ (hc'.zero 1 (by simp [Probe.depth])))
   have ht' : 0 < f.order := lt_of_le_of_lt (by positivity) f.bounds.1
   have h₃ : a = 0 ∧ y = 0 := by
     apply solve ht' hn hs

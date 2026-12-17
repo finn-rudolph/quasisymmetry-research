@@ -72,9 +72,9 @@ def m₆ := clean (applyRules (reduce allSteps
 
 /-- Eliminate b(0)/n³, then W²/n⁴ and W. At order six multiply
 by W² to clear the last bare factor of 1/n⁴. No division by W. -/
-def degreeEight := cross [5] wRelation (removeH (cross [7] m₄ m₅))
+def degreeEight := Eliminate.cross [5] wRelation (removeH (Eliminate.cross [7] m₄ m₅))
 def degreeEleven := reduceDegree [5] wRelation
-  (removeH ((Packed.v 5).sq.times (cross [7] m₄ m₆))) 2
+  (removeH ((Packed.v 5).sq.times (Eliminate.cross [7] m₄ m₆))) 2
 def last := descend 4 (reduceDegree (List.replicate 8 4) degreeEight degreeEleven 4)
   degreeEight 7
 def checkAll := guards && absurdity last
