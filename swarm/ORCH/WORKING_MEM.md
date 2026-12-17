@@ -97,16 +97,14 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
   and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
-  and remaining directions. Resume X295 after the local
-  failure at the Grade binder in TransverseSmallConicRows, line 52.
-  Diagnostics in its scratch directory. No provisional report. X294
+  and remaining directions. X295 is repairing the small moving conic.
+  X294
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  Launch X304–X306 for X293’s three inputs. Supply each with
-  AlgLargeTiltFrame. Supply X304 and X305 with AlgLargeTiltChart, X304
-  also with AlgLargeTiltZero for the revised Prepared conclusions, and X306
-  with AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
+  X304 handles the two Prepared charts. Launch X305 and X306 for X293’s
+  remaining inputs. Supply both with AlgLargeTiltFrame, X305 with
+  AlgLargeTiltChart, and X306 with AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
   updates. The frame, chart, logarithmic jets and component lemma built.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
@@ -119,7 +117,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   to AlgFastBranchStarTests.
 - X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
   applications and all 13 axiom queries passed locally with the matching
-  caches. Resume X286 to finalize. X292 includes
+  caches. X286 completed at `ecbb009`. Its two unproved lemmas are
+  imported unchanged from X272 at `9f19ad1`. Integrate with X272.
+  X292 includes
   X281’s 60 shared modules and six X271 modules through `7163269`.
   Await X292/tilt 33402889 at `a05f818` using 33341256. Direct 33392593
   exceeded 512 GiB. If the 1280 GiB retry fails, seek a mathematical simplification.
@@ -131,21 +131,26 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   ramification modules at `81bd74a`. See X283’s reuse notes.
   X289 removed zero coefficients from exact comparisons and verified the
   initial checks. Await X289/direct 33402585 at `cde1051` for Signed and
-  the remaining tests. Keep 33399723 and 33285112 for reuse.
+  the remaining tests. Signed hit kernel recursion depth. Await the
+  generalized cancellation proof and substitutions in X289/conclusion
+  33403686 at `b332986`. No provisional report. Keep 33399723 and
+  33285112 for reuse.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
-  at `2af08d3` passed. Resume X290 to finalize. Keep 33392957.
+  at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
+  All three change distinct proofs in ClockCurveExclusionLocal. Keep 33392957.
 - X291’s linear, steep and integer checks passed and are installed.
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
   report. Plan passed. Await X291/divergent 33403263 at `0f788ea`
-  with the cache of 33397525. Run the two final applications on the local warm
-  cache and review the new four-row elimination.
-- X273/stages2 33398609 at `8aa214f` hit 4 million heartbeats
-  in Steps.advance. Resume to simplify it and check just this module
-  before the joint job. The triangular recurrence uses the solved increments
+  with the cache of 33397525. X291's application prerequisites passed
+  at `246fd2a`. Run the two final applications on the local warm cache.
+  Preserve result_3.md and review the new four-row elimination.
+- X273 proved Steps.advance symbolically at the default budget.
+  Await X273/symbolic 33403879 at `abcd6dc`. Preserve result_6.md.
+  The triangular recurrence uses the solved increments
   at `e9cbdc6` after two 768 GiB failures. Keep 33358756 and the 33358497
-  archive. X273 paused with all ten X274 modules. Preserve result_5.md. X274’s
+  archive. X273 has all ten X274 modules. X274’s
   shared determinant tests and two conditional applications passed at
   `afd6075` using X273’s seven polynomials per profile. Resume X274 after
   the joint check. Review the certificate method together.
