@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.TransverseCenterBand
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+public import QS.Proofs.AlgStarN
 
 /-! The second residual on the p chart. After the signed lift
 the undifferentiated polynomial vanishes for V, including its resonant
@@ -21,33 +20,15 @@ namespace Signed
 
 variable [CharZero LField] {z : Jet LField}
 
-variable (u : Signed z)
-
-variable {K : Type} [Field K] [Algebra ℂ K] {χ : u.R →ₐ[ℂ] ℂ}
+variable {u : Signed z} {K : Type} [Field K] [Algebra ℂ K] {χ : u.R →ₐ[ℂ] ℂ}
   {h : Path z}
   (p : Chart.Trace u.chart (u.D h) χ K)
-
-def source {K : Type} [Field K] [Algebra ℂ K] (i : Input K) (j : ℂ) (v : ℕ → ℂ) :=
-  NRow.formula 0 0 i.y i.x i.t (algebraMap ℂ _ j) (algebraMap ℂ _ (2:ℂ)⁻¹)
-    (fun n => algebraMap ℂ _ (v n))
-    (NRow.jet NRow.euler i.L (i.a-i.b)) (NRow.jet NRow.euler i.L (i.a+i.b))
-
-/-- Shared specialization of the normalized N expression, X276.
-The computational input is NRow.formula at c=ℓ=0, with its remaining
-jets obtained by the six field equations. -/
-theorem residual_identity {K : Type} [Field K] [Algebra ℂ K]
-    (i : Input K) (v : ℕ → ℂ) (j : ℂ) (hj : j^2 = -1)
-    (hn : v 2*v 3 = 1) (hd : i.d = algebraMap ℂ K (profileD v))
-    (hh : i.h = algebraMap ℂ K (profileH v)) (hf : i.Flow) :
-    ∃ c : K, c ≠ 0 ∧ source i j v = PowerSeries.C c * i.residual := sorry
-
-variable {u}
 
 def shared := p.starInput (z.c.e:ℂ) (z.c.higher 2 2:ℂ)
 
 theorem shared_flow : (shared p).Flow := (section_rows p).star_flow
 
-theorem source_zero : source (shared p) u.j (choices z) = 0 := by
+theorem source_zero : nSource (shared p) u.j (choices z) = 0 := by
   have t := p.boundary (u.seventh h.unit h.N (u.kscale h) (u.plus h) (u.minus h)
     (fun n _ => u.plus_jet h n) (fun n _ => u.minus_jet h n))
   rw [NRow.map_formula,map_zero,p.φ.commutes,p.φ.commutes] at t
@@ -55,11 +36,12 @@ theorem source_zero : source (shared p) u.j (choices z) = 0 := by
   simp only [plus,minus,p.φ.commutes,p.jet_image,sub,map_add] at t
   exact t
 
+/-- The weight-seven lift is 360/480 times the common residual. -/
 theorem residual_zero : (shared p).residual = 0 := by
-  obtain ⟨v,hv,r⟩ := residual_identity (shared p) (choices z) u.j u.sq (by simp [choices])
+  have r := n_exact (shared p) (choices z) u.j u.sq
     (by rw [profile_d]; rfl) (by rw [profile_h]; rfl) (shared_flow p)
   rw [source_zero p] at r
-  exact (mul_eq_zero.mp r.symm).resolve_left (by simpa using hv)
+  exact (mul_eq_zero.mp r.symm).resolve_left (by simp)
 
 theorem residual_law :
     NRow.euler (shared p).residual =

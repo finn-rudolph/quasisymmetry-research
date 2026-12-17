@@ -4,7 +4,6 @@ public import QS.Proofs.TransverseCenterPlane
 public import QS.Proofs.TransverseCenterProjection
 public import QS.Proofs.TransverseCenterCubic
 public import QS.Proofs.TransverseCenterExtra
-public import QS.Proofs.TransverseCenterAlternatives
 public import QS.Proofs.TransverseCenterMiddleHigh
 public import QS.Proofs.TransverseCenterResultant
 public import QS.Proofs.TransverseCenterRightDirect
@@ -36,26 +35,6 @@ namespace Signed
 variable {u : Signed z} {h : Path z}
   {K : Type} [Field K] [Algebra ℂ K] {χ : u.R →ₐ[ℂ] ℂ}
   (p : Chart.Trace u.chart (u.D h) χ K)
-
-theorem axis_products (g : u.chart.Star χ) : p.slots.Axes := by
-  let _ := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
-  have f := u.rules h
-  have circ (x : p.slots.x = 0) (y : p.slots.y = 0) : p.Circle :=
-    ⟨g,f,u.third h,p.moving_x f g x,p.atRate (n := 2) (p.dy f)
-      (by norm_num [map_ofNat,g.x,g.a]) y⟩
-  refine ⟨(slot_tests p g).2.tilt,(slot_tests p g).2.norm,?_,?_,?_⟩
-  · intro x y b
-    exact (circ x y).alternatives.resolve_right (fun k => b k.1)
-  · intro x y b v
-    rcases (circ x y).alternatives with ⟨_,e⟩|⟨_,e⟩
-    · rw [b] at e
-      exact (v (by linear_combination e/16)).elim
-    exact e
-  intro x y _ v
-  rcases (circ x y).alternatives with ⟨a,_⟩|⟨_,a⟩
-  · rw [a]; ring
-  rw [a,v]; ring
-
 
 theorem tilt
     (g : u.chart.Star χ) (hx : p.slots.x ≠ 0) (hy : p.slots.y = 0)
@@ -116,7 +95,7 @@ theorem right_coefficients (g : u.chart.Side χ 3) :
 
 theorem pressure (u : Signed z) (h : Path z) : u.chart.Pressure (u.D h) where
   third := u.third h
-  products p g := ⟨(slot_tests p g).1,axis_products p g⟩
+  products p := slot_tests p
   tilt p := tilt p
   extra p := extra p
   middle p g := (middle_excluded p g).elim

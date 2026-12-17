@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransverseCenterResidual
+import QS.Proofs.AlgStarTests
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -15,8 +16,6 @@ namespace QS.RankTransverse.V.Fast.Angle
 open QS.ParticularAlg.Fast.Branch.Signed.StarSeries
 
 noncomputable section
-
-variable [CharZero LField] {z : Jet LField}
 
 theorem Chart.Trace.multiplier {A : Type} [CommRing A] [Algebra ℂ A]
     {w : Chart A} {D : Derivation ℂ A A} {χ : A →ₐ[ℂ] ℂ}
@@ -42,7 +41,7 @@ theorem Chart.Trace.multiplier {A : Type} [CommRing A] [Algebra ℂ A]
 
 namespace Signed
 
-variable {u : Signed z} {h : Path z}
+variable [CharZero LField] {z : Jet LField} {u : Signed z} {h : Path z}
   {K : Type} [Field K] [Algebra ℂ K] {χ : u.R →ₐ[ℂ] ℂ}
   (p : Chart.Trace u.chart (u.D h) χ K)
 
@@ -77,12 +76,9 @@ theorem shared_laws : (shared p).Laws := by
   intro x y v
   exact (section_rows p).star_zero (no_pole p (mixed_zero p x y v))
 
-/-- Shared with 20, X271's AlgStarTests.Input.tests. -/
-theorem star_tests (i : Input K) (c : i.Center) (f : i.Flow) (q : i.Laws) :
-    i.slots.Products ∧ i.slots.Axes := sorry
-
+/-- Both products and all five axis tests follow from the common section laws of 13 and 20. -/
 theorem slot_tests (g : u.chart.Star χ) : p.slots.Products ∧ p.slots.Axes :=
-  star_tests (shared p) (p.star_center g _ _) (shared_flow p) (shared_laws p)
+  (shared p).tests (p.star_center g _ _) (shared_flow p) (shared_laws p)
 
 end Signed
 end
