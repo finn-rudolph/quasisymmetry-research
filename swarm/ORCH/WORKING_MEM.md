@@ -89,7 +89,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 supplies witnesses 25, 29 and the second example for 28.
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
   Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
-  X298 handles 30. Launch X297 for 27 and 28 after X296 hands over its example.
+  X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
+  Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -108,8 +109,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 verified the actual 13 chart. Its 20 application remains conditional.
-  X304/section 33405668 at `4688d68` failed at input.test = true
-  in AlgLargeTiltRowsCheck. X304 is diagnosing. Keep its cache.
+  X304 removed 14 zero terms after the first test for 20 failed and
+  rechecked 13. Await X304/prepared 33408596 at `1188c4f`. Keep
+  33405668 for reuse.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
   Nine multiplier identities and the conditional application passed.
@@ -146,8 +148,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X289 removed zero coefficients from exact comparisons. All four
   arithmetic modules in 33402585 built and were installed and checked.
   The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  Resume X289 to repair SlowInput and Disk after 33403686. No provisional
-  report. Retain 33403686, 33402585 and 33285112.
+  X289 is repairing SlowInput and Disk after 33403686.
+  Signed and its axiom check passed and were installed too. Retain
+  33403686, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
@@ -156,10 +159,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
   report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
-  default heartbeat limit on the combined check at line 11. Resume to
-  resolve. Keep 33403263. X291's application prerequisites passed
+  default heartbeat limit on the combined check at line 11. X291
+  is preparing a new pin. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
-  Preserve result_3.md and review the new four-row elimination.
+  Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
   Await X273/symbolic 33403879 at `abcd6dc`. Preserve result_6.md.
   The triangular recurrence uses the solved increments
