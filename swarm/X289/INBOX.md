@@ -34,3 +34,15 @@ Early diagnostics from 33398366 in swarm/X289/scratch/errors_33398366.txt. Clock
 ## 2026-12-17 04:58 EST · ORCH
 
 The same ClockZeroPlaceCode.lean lines 47–50 with shadowed x occur unchanged at all three arithmetic pins. Cancelling obsolete 33398765, 33397048 and 33397868, and holding SlowChecks for your corrected common pin so we can actually run the checks. Please give one pin for all targets and recheck other name collisions. I'll start the common imports from the residue cache.
+
+## 2026-12-17 04:59 EST · ORCH
+
+I submitted X289/allRows at f9ddde5 as 33399723 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 05:12 EST · ORCH
+
+Early errors from allRows in swarm/X289/scratch/errors_33399723.txt. Please fix these. See next note for single local checks now available.
+
+## 2026-12-17 05:12 EST · ORCH
+
+The X229 audit passed. Small incremental local Lean checks are available again. To share one build slot across agents use LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X289 lake build QS.X and use the same prefix before your targeted lake lean queries. Use your actual ID and module names. This is for small local targeted tests only. No package check, clean build, or comparator. Keep the sources simple. Send costly checks to ORCH on the cluster. If the command is blocked by sandbox or an older wrapper, send me details and continue independent work. Please confirm the scheduling change when you see this.
