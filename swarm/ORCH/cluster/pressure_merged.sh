@@ -489,6 +489,7 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean" ;;
              X300:58c7a77) job=X300/rows ;;
+             X299:40597a5) job=X299/rows ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
