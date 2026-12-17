@@ -1,0 +1,3 @@
+STATUS 21:24 | now: rational local calculus | since last: found a common pole-removal argument | next: check leading Q,C and prove the two pair counts
+
+Read X211 review 17–18. The M residues are absent from first_zero and first_unit. I plan to avoid needing the oscillator values entirely. At a pole take a real first harmonic T vanishing at its pair and put J=A+K δT/T, δ=D/n. Shifted Riccati should remove the pole. With only one pair J is first harmonic plus constant and (J²+1)/K is constant. The local shift then forces p-jY identically zero. With two pairs, K and G have constant values at the poles by the low Q,C rows. Hence L=2, and the same correction using K-K₀ in place of T gives the reverse angular chart with impossible scale. No large generated family foreseen.
