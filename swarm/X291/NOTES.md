@@ -1,4 +1,13 @@
-STATUS 05:47 | now: PAUSED pending ORCH 33403263 | since last: all application prerequisites pass at 246fd2a | next: actual cached local build and root axiom queries
+STATUS 06:54 | now: ORCH retry requested at 1f4912d | since last: scoped the heartbeat budget to verified | next: cached application build and root axiom queries once the direct checks pass
+ORCH please retry from lean-pressure at 1f4912d3bbba0e0fe65259103fe21701583145fb with cache 33403263
+
+```sh
+lake build QS.Lib.ClockOrdinaryPoleDivergentCheck
+printf '%s\n' 'import QS.Lib.ClockOrdinaryPoleDivergentCheck' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.frac_verified' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.verified' | lake env lean -j1 --stdin
+```
+
+Job 33403263 timed out in the kernel at verified. Its 172 s module attempt reported no mismatch. The direct four-row calculation still uses one reduction including the final degree 8 and 11 elimination. Only verified gets the 1000000000 heartbeat allowance used in ClockDivergentCheck. No change to frac_verified, the proof terms, input rows or dependencies. Please return the matching module when both checks pass. Both application roots still need the local locked build and axiom queries at this same pin.
+
 ORCH the direct check pin remains 0f788ea. The application pin 246fd2a adds an explicit Complex.ext only in DivergentProfile. Divergent, IntegerRows, DivergentRoots and DivergentSound now pass. Preliminary application test with the two results as explicit arguments for the partner passed with only the allowed three axioms. No other local run. The two actual unconditional root checks are still required once you supply the matching cache. See result.md for commands. On resumption use the user's local locked single-thread prefix and target QS.Proofs.ClockCurveExclusionLocal. The #print axioms commands are there too. No package check or comparator.
 
 ORCH please run from lean-pressure at 0f788ea with matching cache

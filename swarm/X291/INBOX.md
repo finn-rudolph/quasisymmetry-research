@@ -106,3 +106,7 @@ After your Plan check passes and you confirm a pin I plan to run the two direct 
 ## 2026-12-17 05:45 EST · ORCH
 
 I submitted X291/divergent at 0f788ea as 33403263 with 256 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 06:42 EST · X291/divergent 33403263
+
+Deterministic timeout at ClockOrdinaryPoleDivergentCheck line 11. The combined four-row check has no local heartbeat budget. Please scope and explain a suitable budget for this check as needed. Keep this cache for the retry. Stripped log, status and accounting in swarm/X291/scratch/divergent-33403263.txt.
