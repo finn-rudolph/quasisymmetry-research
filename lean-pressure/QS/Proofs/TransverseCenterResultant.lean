@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseCenterRightInput
+public import QS.Proofs.TransverseCenterRightOutputs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -66,14 +66,23 @@ structure Rows (y v d : K) : Prop where
 Expansion(q,6,3). With X=1 take M₃, N₄, N₅, N₆−4M₆/15. Here M₆
 uses the logarithmic equation following the resonance, so the last
 combination cancels hV. -/
-theorem coefficients {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
-    (t : Tests i) (hx : PowerSeries.coeff 2 i.x ≠ 0) : Rows (Y i) (V i) i.d := sorry
+theorem coefficients (q : Compute.check = true)
+    {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
+    (t : Tests i) (hx : PowerSeries.coeff 2 i.x ≠ 0) : Rows (Y i) (V i) i.d := by
+  obtain ⟨a,b,c,d⟩ := Compute.equations q t hx
+  simp only [Compute.right3,Compute.right4,Compute.right5,Compute.right6,
+    Compute.line,Compute.params,QS.PressurePlace.Formula.val,
+    QS.ParticularAlg.Fast.Branch.Signed.StarSeries.sc,
+    QS.ParticularAlg.Fast.Branch.Signed.StarSeries.args] at a b c d
+  push_cast at a b c d
+  exact ⟨by linear_combination a,by linear_combination b,
+    by linear_combination c,by linear_combination d⟩
 
 -- Remove the first, second and third powers of the profile in the three N rows.
 set_option maxHeartbeats 1600000 in
-theorem project {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
+theorem project (q : Compute.check = true) {i : QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input K}
     (t : Tests i) (hx : PowerSeries.coeff 2 i.x ≠ 0) : Projected (Y i) (V i) i.d := by
-  suffices ∀ y v d : K, Rows y v d → Projected y v d from this _ _ _ (coefficients t hx)
+  suffices ∀ y v d : K, Rows y v d → Projected y v d from this _ _ _ (coefficients q t hx)
   rintro y v d ⟨m,n,p,q⟩
   have f : (16*y-29)*d = -(204*y^3-1100*y^2+1984*y-1191)/4 := by linear_combination m/4
   have g := congrArg (fun z : K => z^2) f

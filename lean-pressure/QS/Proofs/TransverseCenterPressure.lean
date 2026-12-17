@@ -7,6 +7,7 @@ public import QS.Proofs.TransverseCenterExtra
 public import QS.Proofs.TransverseCenterAlternatives
 public import QS.Proofs.TransverseCenterMiddleHigh
 public import QS.Proofs.TransverseCenterResultant
+public import QS.Proofs.TransverseCenterRightDirect
 
 /-! The normalized section in the V chart, with the finite
 pressure tests as separate inputs. -/
@@ -103,7 +104,7 @@ theorem middle_excluded (g : u.chart.Side χ 2) : False := by
 theorem right_x (g : u.chart.Side χ 3) : p.coeff 2 u.chart.x = 0 := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
   by_contra x
-  exact (Right.project (right_tests p g) x).impossible
+  exact (Right.project Right.Compute.direct (right_tests p g) x).impossible
 
 theorem right_coefficients (g : u.chart.Side χ 3) :
     p.coeff 2 u.chart.x = 0 ∧ 51*p.coeff 2 u.chart.y^3 = 0 := by

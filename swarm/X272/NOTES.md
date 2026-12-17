@@ -1,4 +1,4 @@
-STATUS 19:24 | now: X280 interface at a98b4f8 TransverseCenterBand.lean | since last: application in scratch passed | next: six-slot consumer
+STATUS 19:27 | now: H1 handoff below | since last: all six-slot consumers and X280 interface built | next: conditional target and axiom checks
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -304,3 +304,48 @@ Signed.middle_excluded, the coefficient, Euler and placement maps,
 the determinant and H1 projection consumer all pass. Path.fast_center
 still needs the named obligations. RightVariation passed including
 the uniqueness proof for a model through index twelve.
+
+## 19:27 · Remaining normal calculation for ORCH
+
+INBOX read. All right-site proofs from the exact boolean check have
+built. They consume the unchanged Compute.check of ffdba08, using
+the profile slots X,Y/X,V/X³,d,h and γ=6720. The comparison with the
+trial series uses X271's val_variation over arbitrary fields.
+Current fourth remaining obligation beyond the two cluster checks,
+X271, X276 and X280 is H1. Please share with anyone working on H1
+in 20 or the other H1/H2 applications of 13.
+
+* The exact target is Signed.projection in
+  [TransverseCenterProjection](../../lean-pressure/QS/Proofs/TransverseCenterProjection.lean),
+  at 36e3fe6. This is standalone and builds. It has only the H1
+  point and Path assumptions. Input X153/lifts.md H1 and
+  verify_lifts.py h1(), X157/algebraic.md 227–246. First test the
+  linearized pressure and successive derivatives at x=1 with the
+  five pivot columns A,B,S,V,W. Their first five rows have determinant
+  178905307269312/390625 in X153 coordinates. For the linear ideal
+  membership these data suffice at ℓ=c=0. For the quadratic rows
+  check that projecting the linear part with this fixed pivot
+  inverse gives zero at **every** ℓ. Then use only c=ℓ=0 in the
+  quadratic terms, and normalize Y=1 as a homogeneous substitution.
+  Only degrees five and six of the projection are needed. The
+  first two of X153's three quadratics already have gcd one, proved
+  in Chart.HOne.distinct. Use verify_lifts.txt lines 6–7, not a rank
+  three assumption on the coefficient vectors, which are dependent.
+* On the fibre x=1 we have u=1, and the same Y=k²/G. Signed
+  chart b and s are −j times the ordinary angular coefficients.
+  Work algebraically modulo the two ideals first and second. No
+  division by Y or the angular projection 4d+9. Keep d=2−e. The
+  auxiliary pressure coordinate is −9 times X153's W. The plane
+  comparison of Signed.full_W gives c=ℓ=0 correctly. The extra linear
+  calculation for all ℓ needs the lower bands from the **raw** Q,C,M
+  formulas, not merely their restriction modulo c and ℓ. The
+  correction in X157 (6) only starts in degree two and has no pure
+  c=0 terms. Pivots exclude the c column. The six ideal relations in
+  Chart.HOne.Projection already imply Chart.Quadratic, whence an
+  actual contradiction by HOne.exclude and the crossing lemma.
+* The same projection test is mathematically required in
+  AlgFastBranchStarTests.quadratic of 20, and at the tilt end. Use
+  a common linear/quadratic calculation as in X157 if available.
+  This is the one large remaining normal certificate outside my
+  signed section proof. The other new obligations are the three
+  handoffs above. No GAP.
