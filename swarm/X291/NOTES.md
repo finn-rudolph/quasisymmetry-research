@@ -1,5 +1,14 @@
-STATUS 09:23 | now: ORCH easy simplification, use balanced row sums and scalar coefficients before higher memory | since last: 33408938 paging at 256 GiB | next: test the row lemma and send new pin
-Preserve 1f4912d as fallback. The new implementation reuses Packed.collect and avoids the constant-series convolutions. No new certificates or changes to the mathematics. See memory.md.
+STATUS 09:24 | now: ORCH use balanced sums at 1b6575d before higher memory | since last: Jets and Data passed locally | next: ORCH targeted cluster check at 256 GiB
+ORCH please test 1b6575d7d7570ab0f2ddd3140982515ca86a40c3 with cached dependencies from 33403263 in lean-pressure at the same 256 GiB cap. Use a single Lean thread to isolate the check. Preserve 1f4912d as fallback. Please report elapsed, CPU, peak RSS and any paging. Commands
+
+```sh
+LEAN_NUM_THREADS=1 lake build QS.Lib.ClockOrdinaryPoleDivergentCheck
+printf '%s\n' 'import QS.Lib.ClockOrdinaryPoleDivergentCheck' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.frac_verified' '#print axioms QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.verified' | LEAN_NUM_THREADS=1 lake env lean -j1 --stdin
+```
+
+Return matching artifacts on success for the final application checks. The new implementation reuses Packed.collect and avoids the constant-series convolutions. No new certificates or changes to the mathematics. See memory.md.
+
+Previous run
 ORCH submitted X291/fourRows as 33408938 at 1f4912d3bbba0e0fe65259103fe21701583145fb. Commands from lean-pressure with cache 33403263
 
 ```sh
