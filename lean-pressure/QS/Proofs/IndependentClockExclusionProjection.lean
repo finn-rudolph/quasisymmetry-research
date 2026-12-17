@@ -7,6 +7,8 @@ public import QS.Lib.IndependentClockExclusionStationEnd
 public import QS.Lib.IndependentClockExclusionSquareEnd
 public import QS.Lib.IndependentClockExclusionResonanceRead
 import QS.Lib.ClockColumnApplication
+import QS.Lib.ClockOppositeApplication
+import QS.Lib.ClockSquareApplication
 import Mathlib.Tactic.NormNum
 
 /-! The remaining two-stage comparison statements. All equations refer
@@ -68,7 +70,9 @@ of the first growing mode vanishes when the Z⁰t² tilt is zero. -/
 theorem opposite_window (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hr : e.speed = 1) (hg : e.spin^2 = -1)
     (hd : u.d₀-3*orientation e.rev*u.B₁₁ = 26/3) :
-    Resonance.Test (e.spin*u.N*B) := sorry
+    Resonance.Test (e.spin*u.N*B) := by
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact Opposite.Full.response ⟨g,hr,hg⟩ p hd
 
 theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     (hr : e.speed = 1) (hg : e.spin^2 = -1)
@@ -76,15 +80,19 @@ theorem opposite_column (h : ChartAt e) (p : u.Polar e.rev 1 A B)
     OppositeAtTwo (e.spin*u.N*B) :=
   (opposite_window h p hr hg hd).response
 
-/-- X165 second §2. Weight 3s−a through the Z⁶t² term. Provide
-the raw log equations before bounding their degrees. -/
+/-- X165 second §2. At Z⁶t² it suffices to bound the Z degrees
+of potential complementary orders through 3/2. -/
 theorem half_window (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
-    (hr : e.speed = 1/2) (hg : e.spin = 0) : Square.Response true u.N A := sorry
+    (hr : e.speed = 1/2) (hg : e.spin = 0) : Square.Response true u.N A := by
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact ClockSquare.response (h := true) g ha p hr hg
 
 /-- X165 second §4. Coefficient of Z⁶t² log², allowing logarithms
 in both dimensions. -/
 theorem full_window (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
-    (hr : e.speed = 1) (hg : e.spin = 0) : Square.Response false u.N A := sorry
+    (hr : e.speed = 1) (hg : e.spin = 0) : Square.Response false u.N A := by
+  obtain ⟨_,_,_,_,_,_,_,_,g⟩ := Support.charts h.place h.speeds h.rank
+  exact ClockSquare.response (h := false) g ha p hr hg
 
 theorem half_square (h : ChartAt e) (ha : ¬u.present 1 1) (p : u.Polar e.rev 2 A B)
     (hr : e.speed = 1/2) (hg : e.spin = 0) : ∃ v y, HalfZero u.N A v y :=

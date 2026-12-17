@@ -208,6 +208,34 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X257\/c42 045294c[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X254:6a1dd4d) job=X254/pair
+               cache_job=33337154
+               cache_root=$repo/../out/X254/prod
+               grep -Fq "Target checks X254 af7e725" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X254\/prod af7e725[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X272:9f19ad1) job=X272/right2
+               cache_job=33341383
+               cache_root=$repo/../out/X272/right
+               grep -Fq "DUE TO TIME LIMIT" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X272\/right ffdba08[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X271:1db30a1) job=X271/direct2
+               cache_job=33341256
+               cache_root=$repo/../out/X271/direct
+               grep -Fq "Detected 1 oom_kill" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X271\/direct d5f10ec[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X282:d894257) job=X282/corrected
+               cache_job=33350317
+               cache_root=$repo/../out/X282/direct
+               grep -Fq "test false = true" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X282\/direct b5cfcce[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
