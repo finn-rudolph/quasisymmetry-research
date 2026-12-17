@@ -1,0 +1,2 @@
+STATUS 22:41 | now: checking the two tangent equations at F | since last: reviewed X223 and X226 | next: specialize the completed grading to the section
+Use the seven p-chart coordinates, inverse of 1-x and a root with square p²/K. Directly collect Q,C in the centered radial and curvature variables. Reuse X223's Fixed.Matrix, Grading.series and Two.fiber. Compare the section at the one coefficient of its prescribed weight.
