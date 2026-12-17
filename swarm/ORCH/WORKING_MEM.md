@@ -100,6 +100,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X302 at `565513a` proved witness 24 using X299’s geometry.
   X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
   X303 and the example from X296 at `3bb6666`.
+  X296 at `abc887e` stages its original `83d58ba` with X295, X298,
+  X300, X302 and X303. All matching artifacts installed. Include
+  X299, X297, X301 and the index before a combined audit. No merge yet.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -121,8 +124,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   zero coefficients were removed. X304 completed at `ea09133`.
   Both applications and all five axiom checks passed.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
-  registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
-  Its first attempt was preempted after 20 min.
+  registered at `e4fdb47`. Await X305/series 33411289 at `768625e`.
+  The 64 GiB submission stalled during paging after a preemption.
   Nine multiplier identities and the conditional application passed.
   Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at
