@@ -1,5 +1,3 @@
-STATUS 08:36 | now: assembling Path.no_other | since last: all five inputs and both large tilt roots verified at 88e37d3 | next: check the four alternatives and principal directions
+STATUS 08:41 | now: DONE | since last: Path.no_other proved, all 19 axiom checks clean at 8a116c1 | next: ORCH integration
 
-Lake accepted the cluster artifacts. The two large tilt applications and five inputs have just the three standard axioms.
-Use X295 directly on the conic. On the vertical family split on smallness of a. X285 treats small a and X294 already uses X278 and X292 when a survives. X293 and X284 handle pure X and isolated T respectively.
-Keep the generic-place argument independent of the dimension bound as in X226 §3. Use the targeted checks of lean-pressure/README.md and the slot lock in BRIEF.md.
+Commits 88e37d3 and 8a116c1 close the five large tilt inputs and all four exceptional cases. See result.md and checks.txt for the dependency order, inherited obligations outside these proofs and reproduction commands.
