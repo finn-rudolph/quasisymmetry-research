@@ -107,8 +107,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 #### Statements 13 and 20
 
 - See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
-  and X226’s norm estimates. Use X307 for `Path.no_other` once X292 and
-  X293 supply the inputs. Include X278, X284, X285 and X295 at `ee7a72f`
+  and X226’s norm estimates. X307 has all seven branches at `c6d28e1` and 175 matching
+  compiled modules. X307 assembles `Path.no_other` after closing
+  the five inputs of X293. Add X305’s index entry at integration. Include X278, X284, X285 and X295 at `ee7a72f`
   with the verified small moving conic. Keep the main JOBS register.
   X294 at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
@@ -119,14 +120,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X305/series 33411289 passed at `768625e`. X305 at `94cad0c` proved
   the unconditional classification. Use its calculation index entry and
   the one Data/LargeTiltSeries.lean row at `e4fdb47`. X305’s referee
-  is checking X304–X306 together.
+  accepted all four X304–X306 inputs at `1edfdf9`.
   X306 handles the second endpoint using X293’s guard reductions at
   `e4e1ba6`. X306/endpoint 33407398 at `cd78af9` passed.
   The unconditional endpoint classification passed at `769e0a9`.
   Both use the common frame at `9c7b21c` and share the X305
   Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
-  the reduction conditional on five inputs. X307 will connect them
-  once X292 and X304–X306 have supplied their lemmas.
+  the reduction conditional on five inputs. X307 connects them.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
   products and X276’s four N modules. 33392623 began paging at

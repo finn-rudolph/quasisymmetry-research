@@ -1,4 +1,4 @@
-Last updated 2026-12-17 08:27 by the orchestrator
+Last updated 2026-12-17 08:33 by the orchestrator
 
 # Round 24: lanes
 
@@ -91,8 +91,6 @@ Credit X290, X291 and X292 the workstation interruption from 00:16 to 03:24 EST 
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X307 reserved for [assembling the exceptional directions in 13](../../swarm/X307/BRIEF.md) once X292 and X293 supply the inputs.
 
 Next free IDs: M273 (Claude, on hold), X308 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
@@ -298,9 +296,9 @@ this table: the ID in the first column, the State in the last, starting with END
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:21, 5 h | ENDED. Integration pending. [Moving conic with small p proved in 13, four axiom tests passed](../../swarm/X295/result.md). Astra 20,470,057 tokens. |
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | ENDED. Integration pending. [Both conditional large tilt proofs accepted with five inputs](../../swarm/X293/REVIEW.md). Astra 55,292,025 tokens. Referee 3,485,869 tokens. |
 | X294 | the fixed vertical direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:53, 5 h | ENDED. Integration pending. [Both fixed vertical exclusions checked given the common X292 rigidity test](../../swarm/X294/result.md). Astra 21,858,054 tokens. |
-| X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 05:53, 5 h | ENDED. Integration pending. [Both charts for 13 and 20 proved and all five axiom checks passed](../../swarm/X304/result.md). Astra 46,522,281 tokens. Review with X305 and X306. |
-| X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | REVIEWING. [Unconditional origin classification](../../swarm/X305/result.md). Review X304–X306 together. Astra xhigh since 08:25. |
-| X306 | the second large tilt equilibrium in 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:25, 5 h | ENDED. Integration pending. [Endpoint classification proved for both signs and exceptional profiles, including the constant arc](../../swarm/X306/result.md). Astra 13,200,930 tokens. Review with X304 and X305. |
+| X304 | the two large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 05:53, 5 h | ENDED. Integration pending. [Both charts for 13 and 20 proved and all five axiom checks passed](../../swarm/X304/result.md). Astra 46,522,281 tokens. [Accepted with X305 and X306](../../swarm/X305/REVIEW.md). |
+| X305 | the formal series classification for the large tilt charts in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:02, 5 h | ENDED. Integration pending. [Origin classification and all four inputs from X304–X306 accepted](../../swarm/X305/REVIEW.md). Astra 24,182,799 tokens. Referee 5,138,256 tokens. |
+| X306 | the second large tilt equilibrium in 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:25, 5 h | ENDED. Integration pending. [Endpoint classification proved for both signs and exceptional profiles, including the constant arc](../../swarm/X306/result.md). Astra 13,200,930 tokens. [Accepted with X304 and X305](../../swarm/X305/REVIEW.md). |
 | X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:33, 5 h | ENDED. Integration pending. [Witnesses 25, 28(b) and 29 verified by a single direct recurrence](../../swarm/X296/result.md). Astra 19,005,743 tokens. |
 | X298 | the definite physical example for 30 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:35, 5 h | ENDED. Integration pending. [Witness 30 proved for both orientations and all constant pressures](../../swarm/X298/result.md). Astra 11,238,195 tokens. |
 | X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | PAUSED. 278 min left. [Both applications verified given the six rows](../../swarm/X299/result.md). Await 33409625. Preserve result_1.md. |
@@ -309,3 +307,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
 | X301 | the constant transverse component example for 21 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:17, 5 h | ENDED. Integration pending. [Witness 21 proved with both examples using the verified contraction lemma](../../swarm/X301/result.md). Astra 16,380,761 tokens. |
 | X297 | the two linear examples for 27 and 28 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:25, 5 h | ENDED. Integration pending. [Both witnesses 27 and 28 proved, eleven axiom checks passed](../../swarm/X297/result.md). Astra 8,730,282 tokens. |
+| X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | RUNNING. [Brief](../../swarm/X307/BRIEF.md). Connect five verified inputs and prove Path.no_other. |
