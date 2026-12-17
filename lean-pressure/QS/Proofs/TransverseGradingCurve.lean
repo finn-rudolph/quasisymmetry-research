@@ -17,7 +17,7 @@ open QS.ParticularAlg.Fast.Branch HahnSeries LaurentSeries
 
 noncomputable section
 
-def psOf {B : Type} [CommRing B] [Algebra ℂ B] (ρ : B →ₐ[ℂ] LField)
+def psOf {B : Subalgebra ℂ LField} (ρ : B →ₐ[ℂ] LField)
     (h : ∀ a, Reg (ρ a)) : B →ₐ[ℂ] PowerSeries ℂ where
   toFun a := (powerSeries (h a)).choose
   map_zero' := by
@@ -38,14 +38,21 @@ def psOf {B : Type} [CommRing B] [Algebra ℂ B] (ρ : B →ₐ[ℂ] LField)
     apply ofPowerSeries_injective (Γ := ℤ)
     rw [(powerSeries (h _)).choose_spec,ρ.commutes,HahnSeries.algebraMap_apply']
 
-def origin {B : Type} [CommRing B] [Algebra ℂ B] (ρ : B →ₐ[ℂ] LField)
-    (h : ∀ a, Reg (ρ a)) : B →ₐ[ℂ] ℂ where
+def initial {R : Type} [Field R] [Algebra R LField] {B : Subalgebra R LField}
+    (ρ : B →+* LField)
+    (h : ∀ a, Reg (ρ a)) : B →+* ℂ where
   toFun a := (ρ a).coeff 0
   map_add' a b := by rw [map_add,coeff_add]
   map_mul' a b := by rw [map_mul]; exact (h a).product (h b)
   map_zero' := by rw [map_zero,coeff_zero]
   map_one' := by rw [map_one,← single_zero_one,coeff_single_same]
-  commutes' c := by rw [ρ.commutes,QS.ParticularAlg.Fast.constant_map,coeff_single_same]
+
+def origin {B : Subalgebra ℂ LField} (ρ : B →ₐ[ℂ] LField)
+    (h : ∀ a, Reg (ρ a)) : B →ₐ[ℂ] ℂ where
+  toRingHom := initial (B := B) ρ.toRingHom h
+  commutes' c := by
+    change (ρ (algebraMap ℂ B c)).coeff 0 = _
+    rw [ρ.commutes,QS.ParticularAlg.Fast.constant_map,coeff_single_same]
 
 variable [CharZero LField] {z : Jet LField} {B : Subalgebra ℂ LField}
 
@@ -98,8 +105,7 @@ private theorem scale_aux {F : Type} [Field F] [Algebra ℝ F] {v : Jet F}
   rw [denom,x,y,t,add_sub_cancel_right,neg_sq,one_sub_div hp,
     div_pow (v.p^2),mul_pow k,hk]
   field_simp [hv.spin]
-  <;> rw [Jet.G]
-  <;> ring
+  rw [Jet.G]
 
 theorem scale_root (h : Path z) (hp : z.p ≠ 0) :
     ∃ u, denom (x z) (-t z) (y z)*u^2 = 1 := by
@@ -108,6 +114,7 @@ theorem scale_root (h : Path z) (hp : z.p ≠ 0) :
   have pn := right_ne_zero_of_mul (show 2*z.K*(z.p-z.X) ≠ 0 by rw [← h.dK]; exact h.changeK)
   exact ⟨_,scale_aux h.toCorrect hp hk pn⟩
 
+omit [CharZero LField] in
 theorem realDeriv (h : Path z) (a : ℂ) : z.D (algebraMap ℂ LField a) = 0 := by
   obtain ⟨_,_,rfl⟩ := h.origin
   exact QS.PressurePlace.D_const _

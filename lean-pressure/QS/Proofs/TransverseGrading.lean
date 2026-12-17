@@ -19,14 +19,12 @@ open QS.ParticularAlg.Fast.Branch QS.RankMixed.MixedArc LaurentSeries
 
 noncomputable section
 
-variable [CharZero LField] {z : Jet LField} {B : Subalgebra ℂ LField}
-  {K : Type} [Field K] [Algebra ℂ K] {J : LField}
-
-def Site.frame (w : Site z B) (h : Correct z) (hs : Two B)
+def Site.frame {E K : Type} [Field E] [CharZero E] [Algebra ℝ E] [Algebra ℂ E] [Field K]
+    [Algebra ℂ K] {z : Jet E} {B : Subalgebra ℂ E} (w : Site z B) (h : Correct z) (hs : Two B)
     (g : Fixed.Grading (w.point h hs) K) : Frame g.F where
   L := g.b.L
   x := g.series w.XX
-  v := g.series w.V
+  v := g.series w.speed
   u := g.series w.U
   regular := ⟨g.regular _,g.regular _,g.regular _⟩
   center := by
@@ -40,6 +38,8 @@ def Site.frame (w : Site z B) (h : Correct z) (hs : Two B)
   first := ⟨g.first _,g.first _,g.first _⟩
   nil i := ⟨g.nil _ i,g.nil _ i,g.nil _ i⟩
 
+variable [CharZero LField] {z : Jet LField} {B : Subalgebra ℂ LField} {J : LField}
+
 theorem Curve.visit {w : Site z B} {h : Path z} (q : Curve w h) (hs : Two B) :
     Visit h.toCorrect h.closed := by
   let _ := w.finite
@@ -51,12 +51,12 @@ theorem Curve.visit {w : Site z B} {h : Path z} (q : Curve w h) (hs : Two B) :
   have ep := g.parameter w.Z hz he
   have inj := f.faithful hs g hk (Z := w.Z) (U := w.U) (by rw [ep]; exact mon_ne)
     (q.killed hs) (q.angular hs)
-  let v := w.frame h.toCorrect hs g
+  let v := w.frame (K := L) h.toCorrect hs g
   have zero : f.hom g.b.z = 0 := by rw [← hz,f.hom_embed]; exact q.killed hs
-  obtain ⟨θ,hθ⟩ := f.projection g hk zero w.U w.V (q.angular hs) v rfl rfl rfl
-  letI : Algebra ℝ g.F := ((algebraMap ℂ g.F).comp (algebraMap ℝ ℂ)).toAlgebra
-  letI : IsScalarTower ℝ ℂ g.F := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI : CharZero g.F⸨X⸩ := charZero_of_injective_algebraMap (algebraMap ℝ g.F⸨X⸩).injective
+  obtain ⟨θ,hθ⟩ := f.projection g hk zero w.U w.speed (q.angular hs) v rfl rfl rfl
+  let _ : Algebra ℝ g.F := ((algebraMap ℂ g.F).comp (algebraMap ℝ ℂ)).toAlgebra
+  let _ : IsScalarTower ℝ ℂ g.F := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let _ : CharZero g.F⸨X⸩ := charZero_of_injective_algebraMap (algebraMap ℝ g.F⸨X⸩).injective
   obtain ⟨φ,hφ⟩ := embedding w g.series ep h inj v rfl rfl rfl g.step
   exact ⟨g.F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
     v,Section.regularRing g,φ,hφ,f.r,θ,hθ⟩

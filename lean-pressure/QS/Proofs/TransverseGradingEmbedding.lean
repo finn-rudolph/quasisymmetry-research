@@ -16,7 +16,7 @@ open QS.ParticularAlg.Fast HahnSeries LaurentSeries
 
 noncomputable section
 
-variable {F : Type} [Field F] [Algebra ℂ F]
+variable {F : Type} [Field F]
 
 theorem inv_mon : (mon F 1)⁻¹ = single (-1:ℤ) 1 := by
   apply inv_eq_of_mul_eq_one_right
@@ -27,7 +27,7 @@ theorem mon_ne : mon F 1 ≠ 0 := by
     rw [mon,mon,single_mul_single,add_neg_cancel,one_mul,single_zero_one]
   exact left_ne_zero_of_mul_eq_one e
 
-variable [CharZero LField] {z : Jet LField} {B : Subalgebra ℂ LField}
+variable [Algebra ℂ F] [CharZero LField] {z : Jet LField} {B : Subalgebra ℂ LField}
   (w : Site z B) (σ : B →ₐ[ℂ] F⸨X⸩) (hz : σ w.Z = mon F 1)
   (h : Path z)
 include hz h
@@ -64,7 +64,7 @@ theorem reciprocal : Rel σ z.r (-single (2:ℤ) 1 / 4) := by
 variable [Algebra ℝ F] [IsScalarTower ℝ ℂ F] [CharZero F⸨X⸩]
 
 theorem embedding (inj : Function.Injective σ) (v : Frame F)
-    (hx : v.x = σ w.XX) (hv : v.v = σ w.V) (hu : v.u = σ w.U)
+    (hx : v.x = σ w.XX) (hv : v.v = σ w.speed) (hu : v.u = σ w.U)
     (step : ∀ a : B, σ (w.D h.toCorrect a) = delta v.L (σ a)) :
     ∃ φ : z.orbit →ₐ[ℝ] F⸨X⸩, Maps φ (restriction h.toCorrect h.closed) (v.state z.c) := by
   have x : Rel σ z.X (single (-1:ℤ) 1 * v.x) := by

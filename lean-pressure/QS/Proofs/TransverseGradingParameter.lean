@@ -23,7 +23,7 @@ variable {F : Type} [Field F] [Algebra ℝ F] [Algebra ℂ F]
 def η : B := algebraMap ℂ B (w.χ w.r)⁻¹ * w.r
 def Z : B := w.η*w.C
 def XX : B := w.η*w.X
-def V : B := w.η-w.XX
+def speed : B := w.η-w.XX
 def U : B := -(w.η*w.T)
 
 theorem at_zero {a : B} (h : Van w.m 1 a.val) : w.χ a = 0 := by
@@ -45,16 +45,16 @@ theorem unit : w.χ w.η = 1 := by
   rw [η,map_mul,w.χ.commutes]
   exact inv_mul_cancel₀ (fun e => hn (by rw [e]; norm_num))
 
-theorem centers : w.χ w.XX = 0 ∧ w.χ w.V = 1 ∧ w.χ w.U = 0 := by
-  simp only [V,XX,U,map_sub,map_neg,map_mul,w.unit,w.at_zero (a := w.X) w.vx,
+theorem centers : w.χ w.XX = 0 ∧ w.χ w.speed = 1 ∧ w.χ w.U = 0 := by
+  simp only [speed,XX,U,map_sub,map_neg,map_mul,w.unit,w.at_zero (a := w.X) w.vx,
     w.at_zero (a := w.T) w.vt.neg,one_mul,sub_zero,neg_zero,and_self]
 
 theorem X_val : w.Z.val*z.X = w.XX.val := by
   change w.η.val*z.p⁻¹*z.X = w.η.val*(z.X/z.p)
   rw [div_eq_mul_inv,mul_assoc,mul_comm z.p⁻¹]
 
-theorem p_val : w.Z.val*z.p = (w.XX+w.V).val := by
-  rw [V,add_sub_cancel]
+theorem p_val : w.Z.val*z.p = (w.XX+w.speed).val := by
+  rw [speed,add_sub_cancel]
   change w.η.val*z.p⁻¹*z.p = w.η.val
   rw [mul_assoc,inv_mul_cancel₀ w.pn,mul_one]
 
@@ -110,7 +110,8 @@ private theorem lead {n : ℕ} (a b : PowerSeries ℂ)
     PowerSeries.coeff n (a*b) = PowerSeries.coeff 0 a * PowerSeries.coeff n b := by
   rw [PowerSeries.coeff_mul,Finset.sum_eq_single_of_mem (0,n) (by simp)]
   rintro ⟨i,j⟩ hij ne
-  simp only [Finset.mem_antidiagonal,ne_eq,Prod.mk.injEq] at hij ne
+  simp only [Finset.HasAntidiagonal.mem_antidiagonal,ne_eq,Prod.mk.injEq] at hij ne
+  change i+j = n at hij
   change PowerSeries.coeff i a * PowerSeries.coeff j b = 0
   rw [low j (by omega),mul_zero]
 
@@ -120,7 +121,7 @@ theorem angular :
   have low (i : ℕ) (hi : i < q.n.toNat) : PowerSeries.coeff i (f w.T) = 0 :=
     (q.read _ _).trans (q.low _ (by omega))
   change PowerSeries.coeff q.n.toNat (f w.U) ≠ 0
-  rw [Site.U,map_neg,map_mul,map_neg,lead _ _ low]
+  erw [Site.U,map_neg f,map_mul,map_neg,lead _ _ low]
   unfold f
   rw [q.read,q.read,Nat.cast_zero,q.center,w.unit,q.order,one_mul]
   exact neg_ne_zero.mpr q.move

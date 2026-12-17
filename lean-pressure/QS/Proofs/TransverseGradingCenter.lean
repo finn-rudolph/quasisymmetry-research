@@ -14,6 +14,12 @@ open QS.ParticularAlg.Fast.Branch HahnSeries LaurentSeries
 
 noncomputable section
 
+private theorem initial_values {R : Type} [CommRing R] (α : R →+* ℂ) {X T V L : R}
+    (hx : α X = 0) (ht : α T = 0) (hv : α V = -4) (hl : α L = 1) :
+    α (V+4) = 0 ∧ α (L-1) = 0 ∧ α (denom X (-T) (V+4)) = -4 := by
+  simp [denom,hx,ht,hv,hl]
+  rw [map_ofNat,neg_add_cancel]
+
 variable [CharZero LField] {z : Jet LField} {J : LField}
 
 theorem chart (h : Path z) (hj : J^2 = -1) (hf : Center z J) :
@@ -28,24 +34,10 @@ theorem chart (h : Path z) (hj : J^2 = -1) (hf : Center z J) :
   have hL : L.val = a z := by
     change z.D z.G/(2*z.G*z.p)-1 = (z.D z.G/(2*z.G)-z.p)/z.p
     rw [sub_div,div_self pn,div_div]
-  have td : (φ T).coeff 0 = 0 := low _ pos
-  have yd : (φ Y).coeff 0 = 0 := by
-    unfold Y
-    rw [map_add,map_ofNat,coeff_add,ey,← single_zero_ofNat,coeff_single_same,neg_add_cancel]
-  have ld : (φ L).coeff 0 = 0 := by
-    unfold L
-    erw [map_sub φ,map_one,coeff_sub,ea,← single_zero_one,coeff_single_same,sub_self]
-  have fe : (φ d).coeff 0 = -4 := by
-    have mul (a b : A) : (φ (a*b)).coeff 0 = (φ a).coeff 0 * (φ b).coeff 0 := by
-      rw [map_mul]; exact (reg a).product (reg b)
-    have sq (a : A) : (φ (a^2)).coeff 0 = (φ a).coeff 0^2 := by rw [pow_two,mul,pow_two]
-    have x0 : (φ X).coeff 0 = 0 := ex
-    have sub (a b : A) : (φ (a-b)).coeff 0 = (φ a).coeff 0 - (φ b).coeff 0 := by
-      erw [map_sub φ,coeff_sub]
-    erw [show d = denom X (-T) Y from rfl,denom,mul,mul,sub,sq,sub,yd,x0,
-      map_add,coeff_add,sq,map_neg φ,coeff_neg,td,map_one,map_ofNat,
-      ← single_zero_one,← single_zero_ofNat,coeff_single_same,coeff_single_same]
-    norm_num
+  let α : A →+* ℂ := initial (B := A) φ.toRingHom reg
+  have td : α T = 0 := low _ pos
+  obtain ⟨yd,ld,fe⟩ := initial_values (R := A) α (X := X) (T := T)
+    (V := ⟨_,hy⟩) (L := ⟨_,ha⟩) ex td ey ea
   obtain ⟨v,hv,ve⟩ := root_unit (reg d) fe
   obtain ⟨u₀,he⟩ := scale_root h pn
   obtain ⟨u,hu,un⟩ := Pair.choose (φ := φ) d (u := u₀) he ve
@@ -80,14 +72,15 @@ theorem chart (h : Path z) (hj : J^2 = -1) (hf : Center z J) :
     | mul _ _ _ _ l r => exact ⟨_,l.choose_spec.mul r.choose_spec⟩
   obtain ⟨ρ,hρ⟩ := Pair.extend un const covered
   have hr (a : B) : Reg (ρ a) := (hρ a).regular reg hv
+  let χ : B →ₐ[ℂ] ℂ := origin ρ hr
   have zero {l m} (hl : l ∈ B) (p : Pair φ u v l m) (e : m.coeff 0 = 0) :
-      Van (B := B) (RingHom.ker (origin ρ hr)) 1 l := by
+      Van (B := B) (RingHom.ker χ.toRingHom) 1 l := by
     apply Van.here (a := (⟨l,hl⟩ : B))
     change (ρ ⟨l,hl⟩).coeff 0 = 0
     rw [un _ _ _ (hρ _) p,e]
   have mt : t z ∈ B := neg_mem_iff.mp (gen (by simp [basisSet]))
   let w : Site z B := {
-    χ := origin ρ hr
+    χ := χ
     u := ⟨u,gen (by simp [basisSet])⟩
     gen := rfl
     pn := pn
