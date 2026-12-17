@@ -96,7 +96,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   six rows at `40597a5`. Await 33409625. Review the polynomial check.
   Combine with X296, preserve one copy of X299's geometry at `17c4cc3`
   and formulas at `440e801`, and add X299's calculation index entry.
-  Retain 33407643, 33409601, 33411350 and 33412149 for cache reuse.
+  The four completed example caches are archived as described below.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -110,18 +110,16 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and X226’s norm estimates. Use X307 for `Path.no_other` once X292 and
   X293 supply the inputs. Include X278, X284, X285 and X295 at `ee7a72f`
   with the verified small moving conic. Keep the main JOBS register.
-  X294
-  at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
+  X294 at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 verified both charts. Test 33408596 at `1188c4f` passed after
   zero coefficients were removed. X304 completed at `ea09133`.
   Both applications and all five axiom checks passed.
-  X305 handles the origin. One Data/LargeTiltSeries.lean row
-  registered at `e4fdb47`. Await X305/series 33411289 at `768625e`.
-  The 64 GiB submission stalled during paging after a preemption.
-  Nine multiplier identities and the conditional application passed.
-  Include its index entry. Review the certificate method of X304–X306.
+  X305/series 33411289 passed at `768625e`. X305 at `94cad0c` proved
+  the unconditional classification. Use its calculation index entry and
+  the one Data/LargeTiltSeries.lean row at `e4fdb47`. X305’s referee
+  is checking X304–X306 together.
   X306 handles the second endpoint using X293’s guard reductions at
   `e4e1ba6`. X306/endpoint 33407398 at `cd78af9` passed.
   The unconditional endpoint classification passed at `769e0a9`.
@@ -130,10 +128,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   the reduction conditional on five inputs. X307 will connect them
   once X292 and X304–X306 have supplied their lemmas.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
-  eleventh-order test exhausted 768 GiB. X271 is applying X275’s mixed
+  eleventh-order test exhausted 768 GiB. X271 at `96383e8` applied X275’s mixed
   products and X276’s four N modules. 33392623 began paging at
-  1280 GiB at 08:05. Let the run continue while X271 considers a
-  simpler check if needed. Return X271’s completed signed tests
+  1280 GiB at 08:05. X271/index 33416685 at `0cce738` tests the same
+  direct comparison with shared coefficient reads. If this succeeds
+  instead, supply AlgStarDirect.lean from that pin and its matching cache.
+  Preserve result_2.md and review the new method.
+  Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
 - X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
   projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
@@ -144,8 +145,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   applications and all 13 axiom queries passed locally with the matching
   caches. X286 completed at `ecbb009`. Its two unproved lemmas are
   imported unchanged from X272 at `9f19ad1`. Integrate with X272.
-  X292 includes
-  X281’s 60 shared modules and six X271 modules through `7163269`.
+  X292 includes X281’s 60 shared modules and six X271 modules through `7163269`.
   X292/tilt 33402889 passed at `a05f818` using 33341256. Keep the
   verified build for the joint audit. X292’s two applications and
   all twelve axiom checks passed, accepted at `3d14f22`.
@@ -158,10 +158,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X289 removed zero coefficients from exact comparisons. All four
   arithmetic modules in 33402585 built and were installed and checked.
   The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  X289/subs 33409367 at `d5be35b` passed SlowInput. Four modules
-  installed. Three deterministic timeouts in Disk remain. Keep 33409367.
-  Signed and its axiom check passed and were installed too. Retain
-  33403686, 33402585 and 33285112.
+  X289/disk 33416267 at `477267b` passed the zero classification after
+  three shorter substitutions at the default budget. All 32 compiled
+  modules installed along with the four direct checks. X289 resumed to
+  check Witness and the local applications. Keep 33416267, 33402585
+  and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
@@ -232,7 +233,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X257c42, X257q4 and X257weights for the input checks and X224end for 20.
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. After file quota failures on 17 Dec, the
-  X229/det, X254/pair, X274/shared and X286/extra caches are in
+  X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
+  X300/rows and X296/rows caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
   Avoid duplicating old builds. Use small batches. Live counts via `du --inodes` beat the delayed quotas.
