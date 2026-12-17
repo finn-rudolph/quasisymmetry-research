@@ -1,4 +1,4 @@
-STATUS 23:14 | now: ORCH please share X272 TransverseCenterRightDirect source | since last: middle target built, six-slot elimination built | next: conditional axiom audit and applications
+STATUS 23:21 | now: PAUSED for ORCH jobs 33359854 and 33360212 | since last: both applications committed, conditional build and axioms passed | next: use matching caches for final build and axioms
 
 No INBOX yet. From 9f19ad1 please share QS.Proofs.TransverseCenterMiddleHigh,
 TransverseCenterBridge, TransverseCenterRightModel and dependencies,
@@ -47,3 +47,10 @@ started. The corrected rates are 2*nRate2/X=74−31Y and
 24*nRate4/X²=2766−2168Y+387Y²−128d. The pilot projection.py verifies
 that with y=Y−2 there is no exceptional pivot. Both direct univariate
 Bézout identities built in Lean. No GAP.
+
+23:21. INBOX read through 23:15. Received RightDirect and applied
+both direct results at 197a444. The conditional test of the secondary
+module passed with only standard axioms for both targets and second.
+The first scratch attempt needed public imports for the hypotheses,
+fixed in the test. See result.md and axioms.txt for inputs, output
+and exact restart commands. No local runs left. No GAP.
