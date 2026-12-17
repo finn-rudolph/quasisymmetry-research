@@ -96,8 +96,6 @@ X293 reserved for [large tilt in 20 and 13](../../swarm/X293/BRIEF.md).
 
 X294 reserved for [the fixed vertical direction in 20 and 13](../../swarm/X294/BRIEF.md).
 
-X295 reserved for [the moving conic with small p in 13](../../swarm/X295/BRIEF.md).
-
 X296 reserved for [the quadratic example for 25, 28 and 29](../../swarm/X296/BRIEF.md).
 
 X297 reserved for [the two linear examples for 27 and 28](../../swarm/X297/BRIEF.md).
@@ -315,3 +313,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). Await 33395462 for both unconditional roots. Preserve result_2.md. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 04:10 with 226 min left. [Both direct comparisons passed](cluster_out/X291_combo/combo_33392397.txt). Repair the indicial proof and finish both applications. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
+| X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | RUNNING. [Brief](../../swarm/X295/BRIEF.md). Establish the missing angular conic exclusion for the projective alternatives in 13. |
