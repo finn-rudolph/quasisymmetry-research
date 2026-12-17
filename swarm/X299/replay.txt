@@ -1,0 +1,9 @@
+degree 56, opposite endpoint signs, A>1, pp>0 and bC>0 on [4462,4463]/10000
+n=2w, w*invw=1 modulo H
+Q2 22 raw terms, 5 corrected coefficients all zero modulo H
+C32 103 raw terms, 7 corrected coefficients all zero modulo H
+Q3 179 raw terms, 11 corrected coefficients all zero modulo H
+C42 659 raw terms, 15 corrected coefficients all zero modulo H
+C43 355 raw terms, 13 corrected coefficients all zero modulo H
+Q4 950 raw terms, 19 corrected coefficients all zero modulo H
+PASS including rejection of the opposite C43 sign

@@ -1,0 +1,1 @@
+| `QS/Data/CubicExample.lean` | `QS.CubicExample.Input`, algebraic profiles on the half-speed P5 conic with active cubic | `swarm/sw run X299 lean-pressure/gen/cubic_example.py --emit` | none (inputs for 20 and 26, checked against the six rows including cubic increments) | draft X299 | 166c7287f3c41f0be782b349819079b3187906f7a74990e4c3d6cebf5a699bb4 |
