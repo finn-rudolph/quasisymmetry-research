@@ -468,6 +468,7 @@ case ${3:-audit} in
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X305:768625e) job=X305/series ;;
+             X306:cd78af9) job=X306/endpoint ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
