@@ -97,10 +97,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
   and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
-  and remaining directions. Await X295/application 33397932 on the moving
-  conic at `c17546c`. Resume without moving a report. X293 and
-  X294 are handling the large tilt and fixed vertical directions. They
-  received 73 and 76 modules respectively from X292 at `298b5e3`.
+  and remaining directions. Resume X295 after the local
+  failure at the Grade binder in TransverseSmallConicRows, line 52.
+  Diagnostics in its scratch directory. No provisional report. X294
+  at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
+  Its result explains the two applications and the shared tilt premise.
+  X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   Launch X304–X306 for X293’s three inputs. Supply each with
   AlgLargeTiltFrame. Supply X304 and X305 with AlgLargeTiltChart, X304
   also with AlgLargeTiltZero for the revised Prepared conclusions, and X306
@@ -115,10 +117,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   both installed. Await X271. Retain X280’s report at `6a4dfc3` and X281’s
   at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
   to AlgFastBranchStarTests.
-- X286/secondary 33396375 at `6480b3f` applies RightDirect and the
-  33360212 archive. Both inputs passed and are installed. X292 includes
+- X286 at `6480b3f` applies RightDirect and the 33360212 archive. Both
+  applications and all 13 axiom queries passed locally with the matching
+  caches. Resume X286 to finalize. X292 includes
   X281’s 60 shared modules and six X271 modules through `7163269`.
-  Await X292/tilt 33392593 at `a05f818` using 33341256.
+  Await X292/tilt 33402889 at `a05f818` using 33341256. Direct 33392593
+  exceeded 512 GiB. If the 1280 GiB retry fails, seek a mathematical simplification.
 
 #### Statement 25
 
@@ -126,19 +130,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
   X289 removed zero coefficients from exact comparisons and verified the
-  initial checks. Await X289/direct 33401622 at `cde1051` for Signed and
+  initial checks. Await X289/direct 33402585 at `cde1051` for Signed and
   the remaining tests. Keep 33399723 and 33285112 for reuse.
   X290 cleared an inverse square before substitution
-  in both lift identities. All twenty direct checks passed. Await
-  X290/unit 33395462 at `2af08d3`. Keep 33392957.
-- X291’s linear and steep checks passed and are installed. X291/corrections
-  33396372 at `e9f2289` built State and reported three errors in IndicialRoots.
-  X291/integer 33397525 at `4570e53` fixed IndicialRoots but Lean refuted
-  the draft residue test modulo 29. Every (a,0) vanishes there. ORCH
-  enumeration modulo 31 had only (0,0). Resume X291 after the complete
-  log. Fix Eliminate and the false claim in both source and report.
-  Supersede `775864c` before running the final four-row elimination
-  and both applications. Review the shortcut.
+  in both lift identities. All twenty checks and the two unconditional applications
+  at `2af08d3` passed. Resume X290 to finalize. Keep 33392957.
+- X291’s linear, steep and integer checks passed and are installed.
+  Its draft homogeneous cubic claim was false modulo 29. X291 corrected
+  it to 31 and Lean accepted that test. Preserve the correction to the
+  report. Use the cache of 33397525 for the direct divergent checks
+  after Plan passes. Run the two final applications on the local warm
+  cache and review the new four-row elimination.
 - X273/stages2 33398609 at `8aa214f` hit 4 million heartbeats
   in Steps.advance. Resume to simplify it and check just this module
   before the joint job. The triangular recurrence uses the solved increments
