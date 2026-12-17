@@ -1,10 +1,10 @@
 # X270 / bounded
 
-At `dd02ce8` please build the common C1–C4 test directly on the six disk
-tables, then report both axiom lines and return the artifacts. This requires
-the verified X257 WeightFour and WeightFive rows from e8579f3 and the X266
-jet helpers. It is independent of X257/fiveClean. Use the existing cached
-pressure build with those modules, then from lean-pressure/
+**Completed** in job 33346558 at `dd02ce8`. See the [result](../result.md)
+for the applications. The common C1–C4 test runs directly on six disk
+tables using X257's WeightFour and WeightFive from e8579f3 and X266's
+jet helpers. The check is independent of the verification of the quintic
+recurrence. The original cached build recipe from `lean-pressure/` follows.
 
 ```sh
 export LEAN_NUM_THREADS=1
@@ -14,7 +14,9 @@ printf '%s\n' 'module' 'import QS.Lib.ClockBoundedCheck' '#print axioms QS.Clock
 lake lean scratch/TargetAxioms.lean
 ```
 
-Expect only the three standard axioms. Request 2 cores, 512 GiB, 16 h.
-X266/jets (33313899) took 52 GB for a smaller set of rows at one higher
-order. Here C₅₂ and C₅₄ have about 118k terms combined. All comparisons
-share these projections. No tables of solved Taylor coefficients are needed.
+Only standard axioms occurred. Slurm reserved 2 cores and 512 GiB for up
+to 16 h. The job took 1 h 06 min 46 s, with a reported batch peak of
+127 GB. The build took 3889.10 s wall, 3161.14 s user and 301.01 s system.
+Its largest process reached 117446284 KiB RSS. All four comparisons
+share the C₅₂ and C₅₄ projections. No table of solved Taylor coefficients
+is needed.
