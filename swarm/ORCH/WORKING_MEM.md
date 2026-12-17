@@ -155,14 +155,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289 removed zero coefficients from exact comparisons. All four
-  arithmetic modules in 33402585 built and were installed and checked.
-  The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  X289/disk 33416267 at `477267b` passed the zero classification after
-  three shorter substitutions at the default budget. All 32 compiled
-  modules installed along with the four direct checks. X289 resumed to
-  check Witness and the local applications. Keep 33416267, 33402585
-  and 33285112.
+  X289/disk 33416267 passed at `477267b` with the three shorter
+  substitutions. Both ordinary zero applications and the witness passed
+  all three axiom checks at `735d0c2`. Use the integration section in
+  X289’s report and keep 33416267, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
