@@ -1,4 +1,4 @@
-Last updated 2026-12-16 21:16 by the orchestrator
+Last updated 2026-12-16 21:18 by the orchestrator
 
 # Round 24: lanes
 
@@ -40,9 +40,6 @@ inspect, not how many files to remove.
 The smaller X222, M212 and M233 groups showed no size-driven splits.
 Follow the [large calculation policy](../../lean-pressure/README.md#large-calculations)
 on every branch at integration.
-
-- **Three windows in 28.** Extract the three remaining
-  comparisons using [X269’s column equations](../../swarm/X269/result.md#for-the-three-window-proofs) and [X214’s review](../../swarm/X214/REVIEW_1.md#five-local-admissions).
 
 ### Remaining pressure proof work
 
@@ -95,7 +92,17 @@ X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md
 
 X285 reserved for [the pure beta direction in 20 and 13](../../swarm/X285/BRIEF.md).
 
-Next free IDs: M273 (Claude, on hold), X286 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+X286 reserved for [the secondary equilibria in 20](../../swarm/X286/BRIEF.md).
+
+X287 reserved for [the positive grading and projection in 13](../../swarm/X287/BRIEF.md).
+
+X288 reserved for [the zero-velocity angular axis in 20](../../swarm/X288/BRIEF.md).
+
+X289 reserved for [ordinary zeros of curvature in 25](../../swarm/X289/BRIEF.md).
+
+X290 reserved for [ordinary units of curvature in 25](../../swarm/X290/BRIEF.md).
+
+Next free IDs: M273 (Claude, on hold), X291 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
