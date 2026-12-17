@@ -1,4 +1,4 @@
-Last updated 2026-12-17 06:52 by the orchestrator
+Last updated 2026-12-17 06:55 by the orchestrator
 
 # Round 24: lanes
 
@@ -93,8 +93,6 @@ From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The fo
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
 
 X297 reserved for [the two linear examples for 27 and 28](../../swarm/X297/BRIEF.md).
-
-X300 reserved for [the half-speed example for 21 and 22](../../swarm/X300/BRIEF.md).
 
 X301 reserved for [the constant transverse component example for 21](../../swarm/X301/BRIEF.md).
 
@@ -303,7 +301,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test exceeded 512 GiB. Await 33402889. |
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:28, 5 h | ENDED. Integration pending. [Both unit tests in 25 proved for arbitrary ramification](../../swarm/X290/result.md). Astra 51,809,827 tokens. |
-| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 06:51 with 181 min left. [Direct four-row check exceeded the default budget](cluster_out/X291_divergent/divergent_33403263.txt). |
+| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 177 min left. [Scoped budget on the direct test](../../swarm/X291/result.md). Await 33408938. Preserve result_4.md and review elimination. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. Resumed 12-17 06:52 with 207 min left. [Repair SlowInput and Disk](cluster_out/X289_conclusion/errors_33403686.txt). |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:21, 5 h | ENDED. Integration pending. [Moving conic with small p proved in 13, four axiom tests passed](../../swarm/X295/result.md). Astra 20,470,057 tokens. |
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | ENDED. Integration pending. [Both conditional large tilt proofs accepted with five inputs](../../swarm/X293/REVIEW.md). Astra 55,292,025 tokens. Referee 3,485,869 tokens. |
@@ -314,3 +312,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 06:33, 5 h | PAUSED. 283 min left. [Conditional checks passed for all three examples](../../swarm/X296/result.md). Await 33407643. Preserve result_1.md. |
 | X298 | the definite physical example for 30 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:35, 5 h | ENDED. Integration pending. [Witness 30 proved for both orientations and all constant pressures](../../swarm/X298/result.md). Astra 11,238,195 tokens. |
 | X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | RUNNING. [Brief](../../swarm/X299/BRIEF.md). Verify both witnesses with the existing helix and the shared X158 example. |
+| X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | RUNNING. [Brief](../../swarm/X300/BRIEF.md). Verify the witness for 22 and give the first example for 21. |
