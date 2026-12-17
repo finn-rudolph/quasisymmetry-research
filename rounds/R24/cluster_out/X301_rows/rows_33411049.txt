@@ -1,0 +1,63 @@
+cluster_out.py copy of job 33411049 (request X301/rows), 12-17 07:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33411049|X301-rows|mit_preemptable|FAILED|1:0|00:02:49|01:00:00|2026-12-17T07:35:54|2026-12-17T07:38:43|0|node1632|1|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X301/rows/slurm-%j.out
+33411049.batch|batch||FAILED|1:0|00:02:49||2026-12-17T07:35:54|2026-12-17T07:38:43||node1632|1||14581428K||
+33411049.extern|extern||COMPLETED|0:0|00:02:49||2026-12-17T07:35:54|2026-12-17T07:38:43||node1632|1||||
+
+== Slurm log slurm-33411049.out (4999 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X301/rows/slurm-33411049.out
+host node1632 job 33411049 restart 0 start 2026-12-17T07:35:56-05:00 checkout e09db19cb: swarm/ORCH/cluster/pressure_merged.sh X301 b72b44217d9aed6cc095232ed707251b9663658e targets rows
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1632: 1 CPUs are second threads of a core already in the allocation: workers beyond 1 share cores (sbatch --hint=nomultithread asks for whole cores)
+X301/rows b72b44217d9aed6cc095232ed707251b9663658e, attempt run-33411049-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33408596, 1 threads, address limit (KiB) unlimited
+Building QS.Proofs.ConstantTiltExampleCheck
+✔ [2079/2099] Built QS.Lib.QuarticExampleSubstitution (4.4s)
+✔ [5683/5687] Built QS.Lib.HalfSpeedExampleSubstitution (5.4s)
+✔ [5685/5717] Built QS.Lib.ConstantTiltExampleLaurent (6.1s)
+⚠ [5733/5803] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5782/5815] Built QS.Lib.HalfSpeedExampleContraction (5.9s)
+✔ [5808/5815] Built QS.Lib.HalfSpeedExampleNewton (5.4s)
+✔ [5810/5815] Built QS.Proofs.ConstantTiltExampleRows (6.1s)
+✔ [5812/5815] Built QS.Proofs.ConstantTiltExampleRoot (6.3s)
+✖ [5814/5815] Building QS.Proofs.ConstantTiltExampleCheck (34s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X301/rows/run-33411049-0/project/lean-pressure/QS/Proofs/ConstantTiltExampleCheck.lean -o ~/orcd/scratch/orch/out/X301/rows/run-33411049-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ConstantTiltExampleCheck.olean -i ~/orcd/scratch/orch/out/X301/rows/run-33411049-0/project/lean-pressure/.lake/build/lib/lean/QS/Proofs/ConstantTiltExampleCheck.ilean -c ~/orcd/scratch/orch/out/X301/rows/run-33411049-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ConstantTiltExampleCheck.c --setup ~/orcd/scratch/orch/out/X301/rows/run-33411049-0/project/lean-pressure/.lake/build/ir/QS/Proofs/ConstantTiltExampleCheck.setup.json --json
+error: QS/Proofs/ConstantTiltExampleCheck.lean:10:61: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide
+        (complete = true ∧
+          HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine cTest.num) = true ∧
+            HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine highTest.num) = true ∧
+              HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine lowTest.num) = true ∧
+                HalfSpeedExample.Newton.check (shift cTest.num) (shift highTest.num) (shift lowTest.num) = true) =
+      true →
+    decide
+        (complete = true ∧
+          HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine cTest.num) = true ∧
+            HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine highTest.num) = true ∧
+              HalfSpeedExample.divides common (HalfSpeedExample.parts 0 affine lowTest.num) = true ∧
+                HalfSpeedExample.Newton.check (shift cTest.num) (shift highTest.num) (shift lowTest.num) = true) =
+      true
+Some required targets logged failures:
+- QS.Proofs.ConstantTiltExampleCheck
+error: build failed
+Command exited with non-zero status 1
+wall 103.70 s, user 38.94 s, system 5.27 s, largest process RSS 6203592 KiB
+rc=1 end 2026-12-17T07:38:43-05:00
