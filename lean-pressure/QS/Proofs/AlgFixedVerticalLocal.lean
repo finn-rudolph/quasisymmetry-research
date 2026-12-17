@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.AlgFastBranchVertical
-public import QS.Proofs.AlgFastBranchAffine
+public import QS.Lib.ParticularAlgCollapse
 import QS.Lib.AlgFixedVerticalOrder
 import QS.Proofs.AlgFastBranchGeneric
 import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
@@ -47,7 +47,7 @@ private theorem centre (h : ∀ a ∈ A, OrdGe v.o a 0) :
     zero_mem' := Or.inl rfl
     add_mem' := fun hx hy => Place.Small.add hx hy
     smul_mem' := fun x _ hy => Place.Small.scale hy (h _ x.property) }
-  refine ⟨P,⟨?_,fun _ _ h' => Place.Small.prime h'⟩,fun _ => Iff.rfl⟩
+  refine ⟨P,⟨?_,fun {_ _} h' => Place.Small.prime h'⟩,fun _ => Iff.rfl⟩
   intro ht
   have hh : v.Small 1 := (show (1:A.toSubring) ∈ P by rw [ht];trivial)
   exact one_ne_zero (hh.unique (one_mem _))
@@ -60,10 +60,10 @@ private theorem minimal [Algebra.FiniteType (base k) A] (hg : G ≠ 0)
   have pm : m ∈ P := by
     rw [hp,hm]
     exact .inr (by rw [v.order.inv hg,v.pole]; norm_num)
-  obtain ⟨Q,hQ,hqp⟩ := Ideal.exists_minimalPrimes_le (Ideal.span_singleton_le_iff_mem.mpr pm)
+  obtain ⟨Q,hQ,hqp⟩ := Ideal.exists_minimalPrimes_le (P.span_singleton_le_iff_mem.mpr pm)
   have mn : m ≠ 0 := fun e => inv_ne_zero hg (hm.symm.trans (congrArg Subtype.val e))
   obtain ⟨o,ho,pol,cent⟩ :=
-    component_order (base k) A.val.toRingHom Subtype.val_injective mn hQ
+    component_order (A := ↥A) (base k) A.val.toRingHom Subtype.val_injective mn hQ
   change o m.val = 1 at pol
   rw [hm,ho.inv hg,neg_eq_iff_eq_neg] at pol
   have unit (a : Germ) (ha : a ∈ base k) (hn : a ≠ 0) : o a = 0 := by
@@ -94,7 +94,7 @@ private theorem local_data {R : Subring Germ} [IsNoetherianRing R]
   let B : Subalgebra ℂ Germ := { L.toSubsemiring with algebraMap_mem' := fun c => sub (hc c) }
   let f := algebraMap R L
   let M := P.map f
-  letI : IsNoetherianRing L := IsLocalization.isNoetherianRing P.primeCompl L inferInstance
+  let _ : IsNoetherianRing L := IsLocalization.isNoetherianRing P.primeCompl L inferInstance
   have mem (a : R) : f a ∈ M ↔ a ∈ P := by
     rw [show M = IsLocalRing.maximalIdeal L from IsLocalization.AtPrime.map_eq_maximalIdeal P L]
     exact IsLocalization.AtPrime.to_map_mem_maximal_iff L P a
@@ -138,29 +138,36 @@ private theorem local_data {R : Subring Germ} [IsNoetherianRing R]
     ((sa.scale (vb _ b.property)).sub (sb.scale (vb _ a.property))).scale
       (by simpa using v.order.ge_pow bi 2)⟩
 
+private theorem stable_minimal {C : Type} [CommRing C] [Algebra ℂ C]
+    {I : Ideal C} {t : C} (pm : I ∈ (Ideal.span {t}).minimalPrimes)
+    {δ : Derivation ℂ C C} (eq : δ t = -2*t) : ∀ a ∈ I, δ a ∈ I := by
+  obtain ⟨Q,hQ,hI,hqp,stable⟩ :=
+    subprime δ (Opposite.stable_one eq) pm.isPrime pm.le
+  have le : I ≤ Q := pm.2 ⟨hQ,hI⟩ hqp
+  exact fun a ha => hqp (stable a (le ha))
+
 /-- A minimal prime over the invariant principal ideal is differential.
 In particular there is no need to evaluate the angular acceleration
 row to compute the derivative on the residue field. -/
-private theorem fixed {P : Ideal A.toSubring} [P.IsPrime]
+private theorem fixed {P : Ideal A.toSubring}
     {m : A.toSubring} (hm : m.val = G⁻¹)
     (hp : ∀ a, a ∈ P ↔ v.Small a.val) (pm : P ∈ (Ideal.span {m}).minimalPrimes)
     (D : Derivation ℂ Germ Germ) (hd : ∀ x ∈ A, D x ∈ A) (dm : D G⁻¹ = -2*G⁻¹)
     (db : ∀ x ∈ base k, v.Small (D x)) (res : ∀ x ∈ A, ∃ y ∈ base k, v.Small (x-y)) :
     ∀ x ∈ A, D x ∈ A ∧ v.Small (D x) := by
   let R := A.restrictScalars ℂ
-  let δ := restrictD D R hd
-  have eq : δ m = -2*m := by
+  let δ := EndPoint.restrict (A := R) (EndPoint.laws D) hd
+  let t : R := m
+  have eq : δ t = -2*t := by
     apply Subtype.ext
     change D m.val = -2*m.val
     rw [hm,dm]
-  obtain ⟨Q,hQ,hI,hqp,stable⟩ :=
-    subprime δ (Opposite.stable_one eq) (show (P : Ideal R).IsPrime from inferInstance) pm.le
-  have le : P ≤ Q := pm.2 ⟨hQ,hI⟩ hqp
+  have stable := stable_minimal (C := ↥R) (t := t) (I := P) pm eq
   intro x hx
   obtain ⟨y,hy,s⟩ := res x hx
   have hy' : y ∈ A := A.algebraMap_mem (⟨y,hy⟩ : base k)
   let a : R := ⟨x-y,sub_mem hx hy'⟩
-  have hs : v.Small (D (x-y)) := (hp (δ a)).mp (hqp (stable a (le ((hp a).mpr s))))
+  have hs : v.Small (D (x-y)) := (hp (δ a)).mp (stable a ((hp a).mpr s))
   rw [map_sub] at hs
   exact ⟨hd _ hx,by simpa only [sub_add_cancel] using hs.add (db y hy)⟩
 
@@ -175,7 +182,7 @@ theorem localize [Algebra.FiniteType (base k) A] (hg : G ≠ 0) (hm : G⁻¹ ∈
       A.toSubring ≤ B.toSubring ∧ t.val = G⁻¹ ∧
       (∀ a, a ∈ M ↔ v.Small a.val) ∧ (∃ n : ℕ, M^n ≤ Ideal.span {t}) ∧
       ∀ a ∈ B, D a ∈ B ∧ v.Small (D a) := by
-  letI : IsNoetherianRing A.toSubring := Algebra.FiniteType.isNoetherianRing (base k) A
+  let _ : IsNoetherianRing A.toSubring := Algebra.FiniteType.isNoetherianRing (base k) A
   obtain ⟨P,hP,hp⟩ := centre vb
   have h := minimal hg (m := ⟨_,hm⟩) rfl hp (fun w hw => hw.same (res w hw))
   have fs := fixed rfl hp h D hd dm db (res v ⟨vb,fun _ _ => id⟩)

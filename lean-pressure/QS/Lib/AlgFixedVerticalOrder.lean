@@ -25,7 +25,7 @@ namespace QS.FixedVertical
 
 open MomentField
 
-variable {F A Γ : Type*} [Field F] [CommRing A] [IsDomain A]
+variable {F A Γ : Type*} [Field F] [CommRing A]
   [LinearOrderedCommGroupWithZero Γ]
 
 /-- Divide integer powers of the reference value by their ramification
@@ -95,6 +95,7 @@ private theorem dominate [Algebra A F] [IsFractionRing A F] (P : Ideal A) [P.IsP
     mem_nonunits_iff,mem_nonunits_iff]
   exact not_congr ⟨hf.map_nonunit _,fun h => h.map g⟩
 
+
 /-- An irreducible equation in the polynomial algebra measures all
 values there. Algebraicity then makes the value group rational. -/
 private theorem principal_under (R : Type*) [CommRing R] [IsDomain R]
@@ -111,7 +112,7 @@ private theorem principal_under (R : Type*) [CommRing R] [IsDomain R]
     exact hV _
   have lt : u < 1 := (hv g).2.mpr dvd_rfl
   have inj := (IsFractionRing.injective A F).comp (FaithfulSMul.algebraMap_injective R A)
-  letI : FaithfulSMul R F := (faithfulSMul_iff_algebraMap_injective R F).mpr
+  let _ : FaithfulSMul R F := (faithfulSMul_iff_algebraMap_injective R F).mpr
     (by rw [IsScalarTower.algebraMap_eq R A F]; exact inj)
   have pos : 0 < u := v.pos_iff.mpr ((map_ne_zero_iff _
     (FaithfulSMul.algebraMap_injective R F)).mpr pg.ne_zero)
@@ -119,10 +120,10 @@ private theorem principal_under (R : Type*) [CommRing R] [IsDomain R]
     obtain ⟨b,e,nd⟩ := (pg.finiteMultiplicity_iff_ne_zero.mpr ha).exists_eq_pow_mul_and_not_dvd
     have hb := (hv b).1.eq_or_lt.resolve_right (mt (hv b).2.mp nd)
     refine ⟨multiplicity g a,?_⟩
-    rw [e,map_mul,map_pow,map_mul,map_pow,hb,mul_one]
+    conv_lhs => rw [e,map_mul,map_pow,map_mul,map_pow,hb,mul_one]
   let K := FractionRing R
-  letI : Algebra K F := FractionRing.liftAlgebra R F
-  letI := isAlgebraic_of_isFractionRing R A K F
+  let _ : Algebra K F := FractionRing.liftAlgebra R F
+  let _ := isAlgebraic_of_isFractionRing R A K F
   have power (x : F) (hx : x ≠ 0) : ∃ n : ℕ, ∃ k : ℤ, 0 < n ∧ v x ^ n = u ^ k := by
     obtain ⟨n,y,hn,_,e⟩ := v.exists_map_pow_eq_map_algebraMap_of_isAlgebraic
       (Algebra.IsAlgebraic.isAlgebraic (R := K) x)
@@ -145,17 +146,19 @@ private theorem principal_under (R : Type*) [CommRing R] [IsDomain R]
   exact ⟨h₁.mp (hV a).1,(not_le.symm.trans (not_congr h₂.symm)).trans
     (not_le.trans (hV a).2)⟩
 
+variable [IsDomain A]
+
 private theorem affine (k : Type*) [Field k] [Algebra k A] [Algebra.FiniteType k A]
     (P : Ideal A) [P.IsPrime] (hn : P ≠ ⊥) (h : P.height ≤ 1) :
     ∃ o : FractionRing A → ℚ, IsOrder o ∧ ∀ a : A, a ≠ 0 →
       0 ≤ o (algebraMap A (FractionRing A) a) ∧
       (0 < o (algebraMap A (FractionRing A) a) ↔ a ∈ P) := by
-  letI := Algebra.FiniteType.isNoetherianRing k A
+  let _ := Algebra.FiniteType.isNoetherianRing k A
   obtain ⟨n,f,hf,hi⟩ := exists_integral_inj_algHom_of_fg k A
   let R := MvPolynomial (Fin n) k
-  letI : Algebra R A := f.toRingHom.toAlgebra
-  letI : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective R A).mpr hf
-  letI : Algebra.IsIntegral R A := ⟨hi⟩
+  let _ : Algebra R A := f.toRingHom.toAlgebra
+  let _ : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective R A).mpr hf
+  let _ : Algebra.IsIntegral R A := ⟨hi⟩
   have ht : (P.under R).height = 1 := by
     have hp := Ideal.under_ne_bot R hn
     rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (P.under R) P] at h
@@ -171,8 +174,8 @@ public theorem component_order (k : Type*) [Field k] [Algebra k A] [Algebra.Fini
     {P : Ideal A} (hp : P ∈ (Ideal.span {m}).minimalPrimes) :
     ∃ o : F → ℚ, IsOrder o ∧ o (f m) = 1 ∧
       ∀ a : A, OrdGe o (f a) 0 ∧ (f a = 0 ∨ 0 < o (f a) ↔ a ∈ P) := by
-  letI := Algebra.FiniteType.isNoetherianRing k A
-  letI := hp.isPrime
+  let _ := Algebra.FiniteType.isNoetherianRing k A
+  let _ := hp.isPrime
   have mem := hp.le (Ideal.mem_span_singleton_self m)
   have hn : P ≠ ⊥ := fun h => hm (Ideal.mem_bot.mp (h ▸ mem))
   obtain ⟨o,ho,hs⟩ := affine k P hn

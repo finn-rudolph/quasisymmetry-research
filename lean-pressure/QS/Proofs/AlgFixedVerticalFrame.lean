@@ -160,7 +160,7 @@ theorem Fixed.residue (p : f.Fixed w) (h : f.Regular v) (q : f.Bounds w) :
     rw [show a*b-x*y = a*(b-y)+y*(a-x) by ring]
     exact (sy.scale (h.bounded q _ ma)).add (sx.times _ hy)
 
-theorem Regular.base (h : f.Regular v) : ∀ a ∈ base f.k, f.D a ∈ f.R ∧ v.Small (f.D a) := by
+theorem Regular.on_base (h : f.Regular v) : ∀ a ∈ base f.k, f.D a ∈ f.R ∧ v.Small (f.D a) := by
   have scale {x y} (hx : x ∈ base f.k) (hy : y ∈ f.R ∧ v.Small y) :
       x*y ∈ f.R ∧ v.Small (x*y) := ⟨mul_mem (f.base_mem hx) hy.1,hy.2.times _ hx⟩
   intro a ha
@@ -181,7 +181,7 @@ theorem Regular.stable (h : f.Regular v) : ∀ a ∈ f.R, f.D a ∈ f.R := by
   intro a ha
   induction ha using Algebra.adjoin_induction with
   | mem x hx => exact h.closed x hx
-  | algebraMap a => exact (h.base _ a.property).1
+  | algebraMap a => exact (h.on_base _ a.property).1
   | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
   | mul x y mx my hx hy =>
     rw [f.D.leibniz,smul_eq_mul,smul_eq_mul]
@@ -194,7 +194,6 @@ theorem dm (ha : f.α ≠ 0) (hg : f.G ≠ 0) (dg : derivative ℂ f.G = 2*f.α*
     f.D f.G⁻¹ = -2*f.G⁻¹ := by
   rw [f.apply,inv_derivative,dg,c]
   field_simp
-  <;> ring
 
 theorem db (f : Frame) : f.D f.b = f.s + derivative ℂ f.c*f.b := by
   rw [b,f.D.leibniz,smul_eq_mul,smul_eq_mul,f.apply,f.apply,s]
@@ -210,11 +209,11 @@ theorem Regular.axis (h : f.Regular v) (q : f.Bounds v) (hb : ¬ v.Small f.b)
     have r : f.Bounds w := ⟨g.bounded _ f.mx,g.bounded _ f.mu,g.bounded _ f.mt,
       g.bounded _ f.mb,g.bounded _ f.ms⟩
     exact (test w r (_root_.mt (g.through _ f.mb) hb)).residue h r
-  letI : Algebra.FiniteType (base f.k) f.R := Algebra.FiniteType.adjoin_of_finite
+  let _ : Algebra.FiniteType (base f.k) f.R := Algebra.FiniteType.adjoin_of_finite
     (by simp [gens] : f.gens.Finite)
   obtain ⟨B,hB,P,m,le,hm,hp,pw,hs⟩ := localize h.hg f.mm (h.bounded q) res f.D
-    h.stable (dm h.ha h.hg h.dg) (fun _ hx => (h.base _ hx).2)
-  let δ := restrictD f.D B (fun _ hx => (hs _ hx).1)
+    h.stable (dm h.ha h.hg h.dg) (fun _ hx => (h.on_base _ hx).2)
+  let δ := EndPoint.restrict (A := B) (EndPoint.laws f.D) (fun _ hx => (hs _ hx).1)
   have low : v.Small (derivative ℂ f.c-2) := by
     have s := (hs _ (le f.mb)).2
     rw [db] at s
@@ -244,7 +243,7 @@ theorem Axis.exclude {A : Subalgebra ℂ Germ} [IsNoetherianRing A]
     have h₁ : v.Small 1 := (a.center 1).mp (by rw [ht];trivial)
     exact one_ne_zero (h₁.unique (one_mem _))
   obtain ⟨n,hn⟩ := a.power
-  exact Opposite.impossible hm mn pm pn a.fixed hn he a.low en
+  exact Opposite.impossible (A := A) hm mn pm pn a.fixed hn he a.low en
 
 end Frame
 end
