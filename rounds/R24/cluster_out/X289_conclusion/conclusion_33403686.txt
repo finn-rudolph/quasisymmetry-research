@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33403686 (request X289/conclusion), 12-17 06:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33403686|X289-conclusion|mit_preemptable|FAILED|1:0|00:05:07|06:00:00|2026-12-17T06:39:04|2026-12-17T06:44:11|0|node2106|4|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/conclusion/slurm-%j.out
+33403686.batch|batch||FAILED|1:0|00:05:07||2026-12-17T06:39:04|2026-12-17T06:44:11||node2106|4||21784052K||
+33403686.extern|extern||COMPLETED|0:0|00:05:07||2026-12-17T06:39:04|2026-12-17T06:44:11||node2106|4||||
+
+== Slurm log slurm-33403686.out (7210 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/conclusion/slurm-33403686.out
+host node2106 job 33403686 restart 0 start 2026-12-17T06:39:07-05:00 checkout 5ca61ea38: swarm/ORCH/cluster/pressure_merged.sh X289 b332986d056630c28ac96335b454b1d43cbe141c targets conclusion
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/conclusion b332986d056630c28ac96335b454b1d43cbe141c, attempt run-33403686-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33399723, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceConclusion
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:66:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:72:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [7786/7853] Built QS.Lib.ClockZeroPlaceCode (8.2s)
+✔ [7788/7853] Built QS.Lib.ClockCurveExclusionOrdBounds (8.2s)
+✔ [7790/7853] Built QS.Lib.ClockDiskInputCurve (12s)
+✔ [7792/7853] Built QS.Lib.ClockZeroPlaceLoss (6.8s)
+✔ [7794/7853] Built QS.Lib.ClockZeroPlaceWeights (9.5s)
+✔ [7796/7853] Built QS.Lib.ClockZeroPlaceSteepCode (7.2s)
+✔ [7798/7853] Built QS.Lib.ClockZeroPlaceJets (8.4s)
+✔ [7800/7853] Built QS.Lib.ClockZeroPlaceCombination (7.6s)
+✔ [7802/7853] Built QS.Lib.ClockZeroPlaceRead (8.9s)
+✔ [7804/7853] Built QS.Lib.ClockZeroPlaceSlowCode (7.7s)
+✔ [7806/7853] Built QS.Lib.ClockZeroPlaceSmallCode (9.3s)
+✔ [7808/7853] Built QS.Lib.ClockZeroPlaceInitial (8.5s)
+✔ [7810/7853] Built QS.Lib.ClockZeroPlaceOrder (8.4s)
+✔ [7812/7853] Built QS.Lib.ClockZeroPlaceHigh (7.1s)
+✔ [7814/7853] Built QS.Lib.ClockZeroPlaceSigned (12s)
+✔ [7816/7853] Built QS.Lib.ClockZeroPlaceRoots (6.0s)
+✔ [7818/7853] Built QS.Lib.ClockZeroPlaceSteep (10s)
+✔ [7820/7853] Built QS.Lib.ClockZeroPlaceSpeed (7.9s)
+✔ [7822/7853] Built QS.Lib.ClockZeroPlaceSmallOrder (12s)
+✔ [7824/7853] Built QS.Lib.ClockZeroPlaceResidue (12s)
+✔ [7826/7853] Built QS.Lib.ClockZeroPlaceFastAlgebra (12s)
+✔ [7828/7853] Built QS.Lib.ClockZeroPlaceSmallAlgebra (7.8s)
+✔ [7830/7853] Built QS.Lib.ClockZeroPlaceBand (7.6s)
+✔ [7832/7853] Built QS.Lib.ClockZeroPlaceHalves (6.5s)
+✔ [7834/7853] Built QS.Lib.ClockZeroPlaceQuiet (5.8s)
+✔ [7836/7853] Built QS.Lib.ClockZeroPlaceOpposite (6.3s)
+✔ [7838/7853] Built QS.Lib.ClockZeroPlaceOppositeRows (6.2s)
+✖ [7840/7853] Building QS.Lib.ClockZeroPlaceSlowInput (107s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/QS/Lib/ClockZeroPlaceSlowInput.lean -o ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSlowInput.olean -i ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSlowInput.ilean -c ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSlowInput.c --setup ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSlowInput.setup.json --json
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:118:49: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  4 ≤ a ≤ 18
+where
+ a := ↑i
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:113:8: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:121:8: (kernel) unknown constant 'QS.ClockCurve.Curve.ZeroPlace.Code.Slow.Input.encode_ok'
+✖ [7848/7853] Building QS.Lib.ClockZeroPlaceDisk (106s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/QS/Lib/ClockZeroPlaceDisk.lean -o ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceDisk.olean -i ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceDisk.ilean -c ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceDisk.c --setup ~/orcd/scratch/orch/out/X289/conclusion/run-33403686-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceDisk.setup.json --json
+error: QS/Lib/ClockZeroPlaceDisk.lean:71:8: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:125:8: (kernel) unknown constant 'QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.project_val'
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceSlowInput
+- QS.Lib.ClockZeroPlaceDisk
+error: build failed
+Command exited with non-zero status 1
+wall 244.22 s, user 259.41 s, system 21.39 s, largest process RSS 10282804 KiB
+rc=1 end 2026-12-17T06:44:11-05:00

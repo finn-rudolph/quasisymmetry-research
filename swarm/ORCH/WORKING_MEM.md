@@ -109,7 +109,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 verified the actual 13 chart. Its 20 application remains conditional.
   X304/section 33405668 at `4688d68` failed at input.test = true
-  in AlgLargeTiltRowsCheck. Resume X304 to diagnose. Keep its cache.
+  in AlgLargeTiltRowsCheck. X304 is diagnosing. Keep its cache.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
   Nine multiplier identities and the conditional application passed.
@@ -145,11 +145,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   ramification modules at `81bd74a`. See X283’s reuse notes.
   X289 removed zero coefficients from exact comparisons. All four
   arithmetic modules in 33402585 built and were installed and checked.
-  The seven arithmetic axiom tests passed at `82bfbb6`. Signed hit
-  kernel recursion depth. Await the
-  generalized cancellation proof and substitutions in X289/conclusion
-  33403686 at `b332986`. No provisional report. Keep 33399723 and
-  33285112 for reuse.
+  The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
+  Resume X289 to repair SlowInput and Disk after 33403686. No provisional
+  report. Retain 33403686, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.

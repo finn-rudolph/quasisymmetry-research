@@ -1,0 +1,9 @@
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:118:49: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  4 ≤ a ≤ 18
+where
+ a := ↑i
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:113:8: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceSlowInput.lean:121:8: (kernel) unknown constant 'QS.ClockCurve.Curve.ZeroPlace.Code.Slow.Input.encode_ok'
+error: QS/Lib/ClockZeroPlaceDisk.lean:71:8: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:125:8: (kernel) unknown constant 'QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.project_val'
