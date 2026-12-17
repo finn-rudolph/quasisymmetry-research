@@ -69,7 +69,7 @@ theorem mθ : w.m*w.θ = v.o u.k := div_mul_cancel₀ _ w.pos.ne'
 theorem tP : At v (u.P*w.t) (-(w.m:ℂ)) := by
   have he := w.log u.state.1 u.nk
   rw [UnitPlace.Chart.wt,Rat.cast_neg,mul_comm w.t] at he
-  simpa only [P,div_mul_eq_mul_div] using he
+  simpa only [Curve.P,m,div_mul_eq_mul_div] using he
 
 include w in
 theorem sK : v.small u.K := Or.inr (by rw [ord_K]; linarith [w.hk])

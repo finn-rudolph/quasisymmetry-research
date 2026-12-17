@@ -47,7 +47,11 @@ theorem compact_val (y : ℕ → ℂ) (hk : y 0 * y 1 = 1) (hn : y 2 * y 3 = 1)
     induction l with
     | nil => rfl
     | cons t l ih =>
-      by_cases he : t.1 = 0 <;> simp [List.filter_cons,he,eval_cons,ih]
+      simp only [List.filter_cons,decide_eq_true_eq]
+      split
+      · rw [eval_cons,ih,eval_cons]
+      · rename_i he
+        rw [ih,eval_cons,not_not.mp he,Int.cast_zero,zero_mul,zero_add]
   rw [compact,hf,reduce_eval y hk hn hj]
 
 theorem reads_ok (hh : reads m p f = true) (y : ℕ → ℂ)
@@ -55,8 +59,9 @@ theorem reads_ok (hh : reads m p f = true) (y : ℕ → ℂ)
     eval (vals y (m.x.val y) (m.p.val y) (m.q.val y)
       (m.mu.val y) (m.a.val y) (m.b.val y)) p = f.val y := by
   simp only [reads,Bool.and_eq_true,decide_eq_true_eq] at hh
-  rw [← src_val,← val_substitute y (src m) hh.1.1.1,
-    ← Formula.eval_poly _ hh.1.1.2,← Formula.eval_poly _ hh.1.2,
+  rw [← src_val,← val_substitute y (src m) hh.1.1.1]
+  change (Plug m p).val y = _
+  rw [← Formula.eval_poly _ hh.1.1.2,← Formula.eval_poly _ hh.1.2,
     ← compact_val y hk hn hj,hh.2,compact_val y hk hn hj]
 
 theorem vals_params {j : ℂ} (hj : y 19 = j) (r s t d a b R S T D U V : ℂ) :
