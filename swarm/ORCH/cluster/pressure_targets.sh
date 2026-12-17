@@ -590,6 +590,12 @@ case "$lane:${revision:0:7}" in
     done
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X289:bf36b04)
+    export LEAN_NUM_THREADS=3
+    targets=(QS.Lib.ClockZeroPlaceResidue QS.Lib.ClockZeroPlaceFastAlgebra)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.{rise_jet,iter_scaled,Frame.slots,center,signed_frame,raw_frame}
+           QS.ClockCurve.Curve.ZeroPlace.{first_ordinary,second_cut,second_bound,second_impossible}
+           QS.ClockCurve.Curve.ZeroPlace.Code.Fast.{obstruction,quadratic}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
