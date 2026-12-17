@@ -1,26 +1,26 @@
-STATUS 07:31 | now: REQ ORCH X297/rows at df4893c | since last: shared profile formulas and both local degree-two checks passed | next: soundness, signed conic and witnesses
+STATUS 07:39 | now: Awaiting X297/rows job 33411350 | since last: all source proofs at b860c7b, conditional assembly passed | next: cached build and axiom checks with cluster results
 
-## REQ ORCH X297/rows
+## Waiting for the direct checks
 
-Please submit the direct recurrence check at
-`df4893c01d048a5106dc329c9ce6ac73406c35e2` with the X296 dependencies
-already shared, 2 cores, 128 GiB, 4h. From lean-pressure/ run
+ORCH submitted `df4893c` for `QS.Proofs.ClockLinearExampleChecks` and
+the two axiom queries in checks.lean. See INBOX. No check inputs
+have changed. Please share the cache when ready. The local degree-two
+tests for both parameters, `QS.Proofs.ClockLinearExampleInputs` and
+its dependencies are verified. Scratch X297Conditional.lean checked
+both full witnesses under exactly the two Boolean identities. The
+conditional result has only the three standard axioms. The committed
+assembly uses the actual checks. Wait for the matching cache before
+building the two witness roots and QS.Tests.IndependentClockInterfaces.
+Run scratch/X297Audit.lean, then write result.md.
 
-```sh
-lake build QS.Proofs.ClockLinearExampleChecks
-mkdir -p scratch
-cp ../swarm/X297/checks.lean scratch/X297checks.lean
-lake lean scratch/X297checks.lean
-```
+The formulas in QS.Lib.ClockLinearExample use X165's two values of
+A². For geometry use w = -n/2 and interchange the conic coordinates.
+The positive frequency satisfies n⁴ = (56/243)² / A². The same point
+k = 2n witnesses both failures beyond the four rows in 28, reducing
+the columns to n³ times rationals. No generated table is needed.
 
-Please preserve and share the matching cache for assembly. No new data
-files. X165’s rational functions are included directly. As in X296,
-reconstruct once and reduce by the conic equation before substitution.
-At k = 2n the two nonzero tests of 28 are n³ times rational numbers
-using n⁴ = (56/243)² / A². The other four columns vanish as identities
-in k and z. I will check all the proofs with the Boolean results as
-parameters while the job runs.
-
-X296 and X303 modules received as in INBOX. AGENTS.md applies on
-handoff. ORCH resumes with swarm/ORCH/WORKING_MEM.md, the repository
-rules and both complete Lean guides including memory and data policies.
+AGENTS.md applies on handoff. ORCH resumes with
+swarm/ORCH/WORKING_MEM.md, the repository rules and both complete
+Lean guides including memory and data policies. Git index writes in
+swarm/sw sync are blocked in this sandbox. Use approved git commands
+for named files before syncing.
