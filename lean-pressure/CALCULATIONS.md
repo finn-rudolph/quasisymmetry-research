@@ -262,6 +262,35 @@ lists the generation commands and hashes.
   enter the [mixture argument](QS/Proofs/PlaceMixtureKEnd.lean).
   Both partner calculations use [the same identity checker](QS/Lib/PlaceMixtureHalfUnit.lean).
 
+## 25. Fifth-order inputs and bounded comparisons
+
+[Particular places](statements/ParticularPlaces.md) and
+[clock curve exclusion](statements/ClockCurveExclusion.md)
+share the [unrestricted C₄₂ column](QS/Proofs/ClockDiskInput.lean)
+from [the C₄₂ generator](gen/clock_disk_input.py).
+For 25, [Q₄](gen/clock_disk_q4.py) retains the fourth free
+solve. Lean [checks four changes](QS/Lib/ClockDiskInputFiveShape.lean)
+to the [common shape](gen/clock_disk_shape.py), then
+[compares two curl coefficients](QS/Lib/ClockDiskInputFiveCompare.lean)
+against [C₅₂ and C₅₄](gen/clock_disk_five.py).
+[Omitting the fourth modes](QS/Lib/ClockDiskInputBaseFive.lean)
+recovers the two sine combinations for bounded spin. The
+[register](STATEMENTS.md) gives commands and hashes.
+
+* [ClockBoundedCode](QS/Lib/ClockBoundedCode.lean)
+  defines the projections and five tests for the four cases.
+  [ClockBoundedCheck](QS/Lib/ClockBoundedCheck.lean)
+  proves `width` and `tests` by direct kernel reduction on six existing
+  disk rows. The calculation uses no generated X270 data.
+* [Frame.rows](QS/Lib/ClockBoundedRows.lean) transfers
+  the rows to the actual curve, including X257's
+  [five_identity](QS/Proofs/ClockDiskInputFive.lean)
+  via `u.base_five`. [Frame.valid](QS/Lib/ClockBoundedRules.lean)
+  proves that the elimination rules hold there.
+  [ClockBoundedRead](QS/Lib/ClockBoundedRead.lean)
+  restores the scales. [ClockBoundedApply](QS/Lib/ClockBoundedApply.lean)
+  derives the four results used by `ClockEndBalanceBounded`.
+
 ## 25. Mixed poles
 
 Starting with the [order-six equations](QS/Lib/ClockMixedJetEight.lean),

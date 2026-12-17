@@ -3,6 +3,9 @@ module
 public import QS.Lib.ClockEndBalanceFullEnd
 public import QS.Lib.ClockEndBalanceMatch
 public import QS.Lib.ClockEndBalanceIntegerInput
+import QS.Lib.ClockBoundedApply
+import QS.Lib.ClockBoundedCheck
+import QS.Proofs.ClockDiskInputFive
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -68,7 +71,10 @@ theorem three_quarters_profile (hr : w.index u.k = 3/4) (ha : a = 0) :
 /-- X152 I §4, direct term of h⁵ C₅₄ at h¹, h=1/K. -/
 theorem half_four_raw (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12)) (hn : u.NoEarly)
     (J : IntegerJet w 2 2) (hj : J.Ready u.Y)
-    {v : ℂ} (hv : AtValue w (u.cosMode 4 4/u.k^8) v) : -2*Complex.I*v/3 = 0 := sorry
+    {v : ℂ} (hv : AtValue w (u.cosMode 4 4/u.k^8) v) : -2*Complex.I*v/3 = 0 := by
+  -- The omitted C₅₂ column detects the same amplitude directly.
+  exact Bounded.half_four Bounded.width Bounded.tests
+    (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
 
 /-- X152 I §4, h³ pivots for the index-two degree-four amplitude
 and the last constraint in C₅₂. Here t is the unscaled Y residue. -/
@@ -76,7 +82,9 @@ theorem half_two_raw (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12)) (hn : 
     (J : IntegerJet w 2 2) (hj : J.Ready u.Y)
     (hh : ¬u.present 4 4) {v : ℂ} (hv : AtValue w (u.cosMode 4 2/u.k^4) (Complex.I*(u.n^3*v))) :
     let d := 12*t*u.n+8*u.n*(u.d.profiles.I₂:ℂ)+1
-    v = d/15+1/12 ∧ u.n^3*d/12 = 0 := sorry
+    v = d/15+1/12 ∧ u.n^3*d/12 = 0 := by
+  exact Bounded.half_two Bounded.width Bounded.tests
+    (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hh hv
 
 theorem half_quartics (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12))
     (hn : u.NoEarly)
@@ -101,13 +109,18 @@ theorem half_quartics (hr : w.index u.k = 1/2) (hp : u.Signature 0 (1/12))
 /-- X152 I §4, h³ combination 2 C₅₂ − 3i C₅₃. -/
 theorem three_quarters_raw (hr : w.index u.k = 3/4) (hp : u.Signature (-1/4) (1/16))
     (hm : m = 1/72) (hn : ¬u.present 1 1 ∧ ¬u.present 2 2)
-    (J : IntegerJet w 2 2) (hj : J.Ready u.Y) : 5*u.n^3/96 = 0 := sorry
+    (J : IntegerJet w 2 2) (hj : J.Ready u.Y) : 5*u.n^3/96 = 0 := by
+  -- C₅₂ + 6 C₅₄ cancels (4,4) before projecting to h³.
+  exact Bounded.three_quarters Bounded.width Bounded.tests
+    (u.base_five PressurePlace.Quintic.five_identity) f hr hp hm hn.1 hj
 
 /-- X152 I §4, h³ pivots at unit speed force U=0. -/
 theorem full_four_raw (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6)) (hz : t = 0)
     (hn : ¬u.present 1 1 ∧ ¬u.present 3 3)
     (J : IntegerJet w 2 2) (hj : J.Ready u.Y) (h₂ : J.Good (u.cosMode 2 2/u.K)) {v : ℂ}
-    (hv : AtValue w (u.cosMode 4 4/u.k^4) (Complex.I*(u.n^3*v))) : v = 0 := sorry
+    (hv : AtValue w (u.cosMode 4 4/u.k^4) (Complex.I*(u.n^3*v))) : v = 0 := by
+  exact Bounded.full_four Bounded.width Bounded.tests
+    (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
 
 theorem full_quartic (hr : w.index u.k = 1) (hp : u.Signature (-1/2) (1/6)) (hz : t = 0)
     (hn : ¬u.present 1 1 ∧ ¬u.present 3 3)
