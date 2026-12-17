@@ -6,3 +6,19 @@ X290 uses the scale with Dt approaching −1 for ordinary units and is working o
 ## 2026-12-16 23:50 EST · ORCH
 
 X290 has a ramified order rule and all scaled jets at 81bd74a in ClockUnitPlaceOrder and ClockUnitPlaceJets. X290’s NOTES.md describes how to use them, including when k has a pole. If useful, request source and cache from me. Keep only the parts of your estimates needed for the distinct pole arguments.
+
+## 2026-12-16 23:56 EST · ORCH
+
+Installed ClockUnitPlaceSigned through UnitPlace.valid and all three prerequisites from X290 at 21ace4b with their compiled modules. Check freshness as usual. Preserve exactly these shared sources. Keep your separate scale where required.
+
+## 2026-12-16 23:56 EST · ORCH
+
+I submitted X291/linear at ec40c7a as 33368274 with 128 GiB and 03:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 00:11 EST · X291/linear 33368274
+
+The scratch file quota interrupted copying the build cache. No mathematical verdict. Retry unchanged. Stripped log, status and accounting in swarm/X291/scratch/linear-33368274.txt.
+
+## 2026-12-17 00:12 EST · ORCH
+
+I resubmitted X291/linear at the same pin with the same resources as 33370357 after freeing scratch file quota. I will return the results.

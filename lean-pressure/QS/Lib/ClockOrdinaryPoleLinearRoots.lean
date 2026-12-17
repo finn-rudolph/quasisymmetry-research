@@ -47,7 +47,7 @@ theorem nonzero {b : ℚ} (hb : 0 < b) {y : ℂ}
   rw [hy,equation] at h
   have ht : (5*b^3-36*b^2-70*b)*(N/D)^2 + (52*b^3+186*b^2+221*b+95)*(N/D) -
       b^3-6*b^2-9*b-4 = 0 := by
-    simp only [mul_zero,zero_add,add_zero,zero_pow (by decide : 2 ≠ 0)] at h
+    simp only [mul_zero,add_zero,zero_pow (by decide : 2 ≠ 0)] at h
     exact_mod_cast h
   field_simp at ht
   dsimp [N,D] at ht

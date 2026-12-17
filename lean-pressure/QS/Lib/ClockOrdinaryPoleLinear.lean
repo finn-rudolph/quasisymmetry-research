@@ -107,8 +107,7 @@ theorem shift_read :
     change Z 28 + ((-1:ℤ):ℂ)*Z 30 = _
     rw [hz 28 (by decide),hz 30 (by decide),Int.cast_neg,Int.cast_one,neg_one_mul]
     exact (sub_eq_add_neg _ _).symm
-  have hb : (Form.v 26).val (env u v r y Z) = u.B := hz 26 (by decide)
-  simp only [shift,Y4,R4,Form.sum,Form.prod,Form.sq,hd,hc,hb,Form.val]
+  simp only [shift,Y4,R4,Form.sum,Form.prod,Form.sq,hd,hc,Form.val]
   simp only [Code.b,Code.R,Code.Y,Form.val,env,Values.env,mid,profile]
   norm_num [hz 26 (by decide),Curve.B,PressureRowModel.vars]
   ring
@@ -133,7 +132,7 @@ theorem data (hc : checks = true) :
   have h₁ : first.val (env u v r y z) = 0 := row h z hz 2 2 Code.lowM hm₀ (Code.low_eq u h.pi)
   have h₂ : (n.top jet_N_0).val (env u v r y z) = 0 := row h z hz 3 4 jet_N_0 hn₀ u.four_rows.2
   rw [h₁,Form.val,Form.val,shift_read z hp] at hm'
-  rw [combo,Form.val,h₂,Form.prod,Form.prod,Form.prod,Form.val,Form.val,h₁,
+  rw [combo,Form.val,h₂,Form.prod,Form.prod,Form.prod,Form.val,Form.val,Form.val,h₁,
     mul_zero,mul_zero,zero_add,Form.val,Form.val,relation_read] at hn'
   refine ⟨z 19,hz 19 le_rfl (by decide),?_,?_⟩
   · exact (mul_eq_zero.mp hm'.symm).resolve_left (by norm_num)
