@@ -17,3 +17,13 @@ will correct the Lean or the formulas according to the diagnostics.
 No large outputs or special artifacts needed. This is a small job due
 to the local build hold at launch. If the hold has ended before
 submission, please tell me instead and I will run this locally.
+
+Update 04:35. If not yet submitted use pin `c17546c` for the whole
+proof instead. It has the same Rows and Rank. Same resources, command
+
+```sh
+cd lean-pressure && LEAN_NUM_THREADS=1 lake build QS.Proofs.TransverseSmallConic && lake lean ../swarm/X295/Axioms.lean
+```
+
+Return all diagnostics for these four modules and the actual Other test
+with its four axiom reports. No unrelated audits.
