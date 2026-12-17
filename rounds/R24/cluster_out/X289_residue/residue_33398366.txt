@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33398366 (request X289/residue), 12-17 04:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33398366|X289-residue|mit_preemptable|FAILED|1:0|00:02:55|02:00:00|2026-12-17T04:52:49|2026-12-17T04:55:44|0|node1299|4|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/residue/slurm-%j.out
+33398366.batch|batch||FAILED|1:0|00:02:55||2026-12-17T04:52:49|2026-12-17T04:55:44||node1299|4||12842360K||
+33398366.extern|extern||COMPLETED|0:0|00:02:55||2026-12-17T04:52:49|2026-12-17T04:55:44||node1299|4||||
+
+== Slurm log slurm-33398366.out (2036 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/residue/slurm-33398366.out
+host node1299 job 33398366 restart 0 start 2026-12-17T04:52:53-05:00 checkout e8136fa60: swarm/ORCH/cluster/pressure_merged.sh X289 bf36b04c49b0ac59d37ec6eae4f92c9a5494fea1 targets residue
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/residue bf36b04c49b0ac59d37ec6eae4f92c9a5494fea1, attempt run-33398366-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33396655, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceResidue QS.Lib.ClockZeroPlaceFastAlgebra
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  add B
+error: QS/Lib/ClockZeroPlaceCode.lean:107:27: Application type mismatch: The argument
+  A
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  neg A
+error: QS/Lib/ClockZeroPlaceCode.lean:107:44: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq P
+error: QS/Lib/ClockZeroPlaceCode.lean:107:51: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq Q
+error: QS/Lib/ClockZeroPlaceCode.lean:108:55: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  mul P
+error: QS/Lib/ClockZeroPlaceCode.lean:114:53: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  spinQ Q
+error: QS/Lib/ClockZeroPlaceCode.lean:118:51: Application type mismatch: The argument
+  n
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  normQ n
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceCode
+error: build failed
+Command exited with non-zero status 1
+wall 102.14 s, user 53.95 s, system 10.57 s, largest process RSS 2226188 KiB
+rc=1 end 2026-12-17T04:55:44-05:00

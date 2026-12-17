@@ -1,0 +1,375 @@
+error: QS/Lib/ClockZeroPlaceCode.lean:47:11: failed to synthesize instance of type class
+  OfNat Curve 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:48:12: failed to synthesize instance of type class
+  OfNat Curve 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:49:11: failed to synthesize instance of type class
+  OfNat Curve 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:50:11: failed to synthesize instance of type class
+  OfNat Curve 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:51:11: failed to synthesize instance of type class
+  OfNat Curve 6
+numerals are polymorphic in Lean, but the numeral `6` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:52:11: failed to synthesize instance of type class
+  OfNat Curve 7
+numerals are polymorphic in Lean, but the numeral `7` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:53:11: failed to synthesize instance of type class
+  OfNat Curve 8
+numerals are polymorphic in Lean, but the numeral `8` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:54:11: failed to synthesize instance of type class
+  OfNat Curve 9
+numerals are polymorphic in Lean, but the numeral `9` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:55:11: failed to synthesize instance of type class
+  OfNat Curve 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  Curve
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QS/Lib/ClockZeroPlaceCode.lean:70:22: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  Model.mk X
+error: QS/Lib/ClockZeroPlaceCode.lean:96:20: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq Q
+error: QS/Lib/ClockZeroPlaceCode.lean:96:42: Application type mismatch: The argument
+  μ
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons μ
+error: QS/Lib/ClockZeroPlaceCode.lean:96:44: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons B
+error: QS/Lib/ClockZeroPlaceCode.lean:96:59: Application type mismatch: The argument
+  n
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons n
+error: QS/Lib/ClockZeroPlaceCode.lean:96:68: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  mul P
+error: QS/Lib/ClockZeroPlaceCode.lean:97:16: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons P
+error: QS/Lib/ClockZeroPlaceCode.lean:97:18: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons B
+error: QS/Lib/ClockZeroPlaceCode.lean:97:25: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  mul X
+error: QS/Lib/ClockZeroPlaceCode.lean:97:48: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq B
+error: QS/Lib/ClockZeroPlaceCode.lean:100:23: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  cube Q
+error: QS/Lib/ClockZeroPlaceCode.lean:100:45: Application type mismatch: The argument
+  μ
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons μ
+error: QS/Lib/ClockZeroPlaceCode.lean:100:47: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons B
+error: QS/Lib/ClockZeroPlaceCode.lean:100:63: Application type mismatch: The argument
+  n
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons n
+error: QS/Lib/ClockZeroPlaceCode.lean:100:65: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons Q
+error: QS/Lib/ClockZeroPlaceCode.lean:100:80: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons P
+error: QS/Lib/ClockZeroPlaceCode.lean:100:82: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons X
+error: QS/Lib/ClockZeroPlaceCode.lean:101:17: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons P
+error: QS/Lib/ClockZeroPlaceCode.lean:101:19: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons B
+error: QS/Lib/ClockZeroPlaceCode.lean:101:38: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq X
+error: QS/Lib/ClockZeroPlaceCode.lean:101:54: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons X
+error: QS/Lib/ClockZeroPlaceCode.lean:101:56: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons B
+error: QS/Lib/ClockZeroPlaceCode.lean:101:79: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq B
+error: QS/Lib/ClockZeroPlaceCode.lean:104:70: Application type mismatch: The argument
+  μ
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  (num (-2)).mul μ
+error: QS/Lib/ClockZeroPlaceCode.lean:105:16: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  (num 4).mul P
+error: QS/Lib/ClockZeroPlaceCode.lean:105:18: Application type mismatch: The argument
+  X
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons X
+error: QS/Lib/ClockZeroPlaceCode.lean:106:30: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq P
+error: QS/Lib/ClockZeroPlaceCode.lean:106:36: Application type mismatch: The argument
+  A
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  R A
+error: QS/Lib/ClockZeroPlaceCode.lean:106:47: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq Q
+error: QS/Lib/ClockZeroPlaceCode.lean:106:53: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  R B
+error: QS/Lib/ClockZeroPlaceCode.lean:107:12: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons P
+error: QS/Lib/ClockZeroPlaceCode.lean:107:14: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  List.cons Q
+error: QS/Lib/ClockZeroPlaceCode.lean:107:20: Application type mismatch: The argument
+  B
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  add B
+error: QS/Lib/ClockZeroPlaceCode.lean:107:27: Application type mismatch: The argument
+  A
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  neg A
+error: QS/Lib/ClockZeroPlaceCode.lean:107:44: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq P
+error: QS/Lib/ClockZeroPlaceCode.lean:107:51: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  sq Q
+error: QS/Lib/ClockZeroPlaceCode.lean:108:55: Application type mismatch: The argument
+  P
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  mul P
+error: QS/Lib/ClockZeroPlaceCode.lean:114:53: Application type mismatch: The argument
+  Q
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  spinQ Q
+error: QS/Lib/ClockZeroPlaceCode.lean:118:51: Application type mismatch: The argument
+  n
+has type
+  LaurentSeries ℂ
+but is expected to have type
+  Formula
+in the application
+  normQ n

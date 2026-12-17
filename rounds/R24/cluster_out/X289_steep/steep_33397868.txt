@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33397868 (request X289/steep), 12-17 04:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33397868|X289-steep|mit_preemptable|CANCELLED by <uid>|0:0|00:09:10|06:00:00|2026-12-17T04:48:54|2026-12-17T04:58:04|0|node2114|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/steep/slurm-%j.out
+33397868.batch|batch||CANCELLED|0:15|00:10:14||2026-12-17T04:48:54|2026-12-17T04:59:08||node2114|2||11810412K||
+33397868.extern|extern||COMPLETED|0:0|00:09:41||2026-12-17T04:48:54|2026-12-17T04:58:35||node2114|2||||
+
+== Slurm log slurm-33397868.out (679 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/steep/slurm-33397868.out
+host node2114 job 33397868 restart 0 start 2026-12-17T04:48:58-05:00 checkout e6ca47b42: swarm/ORCH/cluster/pressure_merged.sh X289 c87260f843c23bbd54ecf5045bf89f713f5a0fc8 targets steep
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/steep c87260f843c23bbd54ecf5045bf89f713f5a0fc8, attempt run-33397868-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33392957, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceSteepChecks
+[2026-12-17T04:58:04.431] error: *** JOB 33397868 ON node2114 CANCELLED AT 2026-12-17T04:58:04 DUE to SIGNAL Terminated ***

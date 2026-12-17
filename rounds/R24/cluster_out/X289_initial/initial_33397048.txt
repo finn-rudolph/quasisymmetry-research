@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33397048 (request X289/initial), 12-17 04:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33397048|X289-initial|mit_preemptable|CANCELLED by <uid>|0:0|00:19:36|06:00:00|2026-12-17T04:38:28|2026-12-17T04:58:04|0|node1928|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/initial/slurm-%j.out
+33397048.batch|batch||CANCELLED|0:15|00:19:39||2026-12-17T04:38:28|2026-12-17T04:58:07||node1928|2||9765200K||
+33397048.extern|extern||COMPLETED|0:0|00:19:40||2026-12-17T04:38:28|2026-12-17T04:58:08||node1928|2||||
+
+== Slurm log slurm-33397048.out (685 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/initial/slurm-33397048.out
+host node1928 job 33397048 restart 0 start 2026-12-17T04:38:34-05:00 checkout 58453592c: swarm/ORCH/cluster/pressure_merged.sh X289 8b4437e86c75c511df86c631830fbd5ad3f2afba targets initial
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/initial 8b4437e86c75c511df86c631830fbd5ad3f2afba, attempt run-33397048-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33392957, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceInitialChecks
+[2026-12-17T04:58:04.432] error: *** JOB 33397048 ON node1928 CANCELLED AT 2026-12-17T04:58:04 DUE to SIGNAL Terminated ***
