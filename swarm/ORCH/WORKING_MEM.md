@@ -178,19 +178,23 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   33440778 at `400897f` reuses them to refresh Identity on X262 before
   the combined audit. Keep X273symbolic on the workstation, 33358756
   and the 33358497 archive.
-- X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
-  the pre-solve shape once, then both original terminal coefficients.
-  Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
-  X257 matched 117,857 terms and assessed the peak at `9a2a980` without a provisional
-  report. FiveShape passed all four checks. Await FiveCompare. The
-  alternative at `a7571e1` uses the final X262 inputs. Keep X257/c42 33285112 for reuse.
-- Return the matching modules to X245 and X270. Keep X257’s documented
-  WeightFour and Five at `e8579f3` verified by 33313184. X270 already
-  has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
-  X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
-  Q5 check at `4035d0c`. Compare `06665a1` with X262. Keep 33343084 as fallback. X257/fiveKeys 33424527 and X245/pretrim
-  33441961 test the new versions at `36d025c` with X262. X245 reached
-  its initial 240 GiB reservation. The retry changes resources only.
+- X257/fiveSteps 33394723 at `36ff150` passed all twelve roots including
+  five_identity and five_input. The two terminal rows use the same four
+  shared shape corrections, after 33352105 exhausted 1 TiB. The largest
+  process used 706120692 KiB. The user was asked about this peak should
+  33424527 fail to improve it. Continue applications on the verified
+  version. The alternative `a7571e1` tests individual coefficients and
+  delays curl normalization. X257 at `9a2a980` has 180 min left with no
+  provisional report. Use `11ab002` for the register and the successful
+  package. Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
+- X270 received the verified sources at `6e3150d` and X257fiveSteps
+  artifacts. Both ClockBoundedCheck (33346558) and ClockDiskInputFive
+  are fresh. X266’s `inputs.md` supplies X270. Finish the four applications.
+- X245 has X257’s earlier rows through `35d6fde` and its own matched
+  Q5 check at `4035d0c`. Keep 33343084 as fallback. X257/fiveKeys
+  33424527 and X245/pretrim 33441961 test the new versions at `36d025c`
+  with X262. X245 reached its initial 240 GiB reservation. The retry
+  changes resources only.
   Preserve result_4.md for X245. X245’s Taylor simplification requires specialized p and Y. Refer X245
   and X257 together after both applications pass.
 
