@@ -87,6 +87,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   already integrated here. Keep only one copy.
 - Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
   X296 supplies witnesses 25, 29 and the second example for 28.
+  X296 reserved QS/Data/ClockQuadraticExample.lean if needed.
   X298 handles 30. Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
@@ -112,7 +113,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Nine multiplier identities and the conditional application passed.
   Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at
-  `e4e1ba6`. Both use the common frame at `9c7b21c` and share the X305
+  `e4e1ba6`. Await X306/endpoint 33407398 at `cd78af9`.
+  Both use the common frame at `9c7b21c` and share the X305
   Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
   the reduction conditional on five inputs. X307 will connect them
   once X292 and X304–X306 have supplied their lemmas.
