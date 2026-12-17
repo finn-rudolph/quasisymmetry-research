@@ -84,29 +84,82 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   The public proof has 32 named open dependencies. The audit checked 142,527 declarations and all 136 frozen hashes. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
 - 21 shares C42 with X257. Keep the X257 data and proof through
   `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
-- See [X224’s handoff](../X224/result.md#what-remains-on-20) for X223’s remaining steps.
-- For 13 track X226’s remaining norm estimates. Use X227’s data move notes.
-  For 25 use X211’s division of work and X241’s `certificates.md` with its
-  referee’s qualification for A and shortcut for C. X257 owns the shared rows.
-- For X289 see X283/result.md §Reuse. X264 proves witness 23 with projections to 22, 26 and 29. X267’s report gives additional suggestions for the moving conic in 13. Assemble the 13 cases from X278, X284 and X285 into no_other after the other directions. X292 includes X281’s shared 60 modules, its star quadratic and six X271 modules through `7163269`.
-- X229/det 33342476 at `fbab67f` verified all eight checks including 21. Keep the successful cache. X229 at `1210782` includes X285, X288 and X287 and all eight new draft rows. The combined audit should remove seven public dependencies. X292 is testing the isotropic directions, X290 and X291 the ordinary units and poles. X289 has ClockUnitPlaceOrder and ClockUnitPlaceJets from X290 at `81bd74a`. X291/linear 33370357 at `ec40c7a` and X290/faces 33370356 passed, both installed. X291 has the four unit place modules through signed at `ecffdbd`. X291/combo 33392397 at `c5a4959` passed, installed in X291. X291/corrections 33396372 at `e9f2289` verifies the two revised intermediate modules. Preserve 33370357 and 33392397. If State passes check ClockOrdinaryPoleIntegerCheck at `31ab5aa`, otherwise ask X291 for the next pin. Test both targets in ClockCurveExclusionLocal with ComboCheck after X291 finishes, see NOTES.md. X290 cleared an inverse square before substitution in both rejected lift identities. 33392957 passed at `a2e27d4` and the matching module is installed. Await X290/unit 33395462 at `2af08d3` with that cache. Keep cache 33285112 for both. X292/tilt timed out. Await 33392593 at `a05f818` using 33341256.
-- X273’s direct test exhausted 256 GiB and then 768 GiB in 33346602. X273 paused at `8df6c52`, now has all verified X274 modules at `45d859d`. X273/shared 33358756 at `47f5d04` built Reuse and Cached (both installed) but ClockProfileIdentity exhausted 768 GiB. X273/stages 33396370 at `a49849e` checks the triangular recurrence from the solved increments at `e9cbdc6` using 33358756 and the 33358497 archive. X273 paused at `7123f22`. Preserve result_4.md. Keep 33331043 for that job. X274/direct at `8fa270f` exhausted 256 GiB then 768 GiB in 33342434. X274 paused at `8cca40f`. Both initial Data rows registered. X273’s QS/Data/ClockProfileShared.lean at `884026f`, 597 terms per profile, registered `11e29d2`. X274 uses Kind.cachedRow on the same inputs to avoid rebuilding them across tests. X274/shared 33358497 at `afd6075` passed all four checks including both conditional applications at 44 GiB. Await X273. Review their certificate method together.
-- X263 verified full fourth degree and slice checks, 28 axiom checks. All 15 generated files registered at `4ab98c9`. X274’s Data row is at `8fa270f`.
-- X271’s [interface](../X271/INTERFACE.md) at `e89498e` and registered inputs at `fda8a08` supplied to X272 at `86a9c73`. X272 also has AlgStarJet, AlgStarField and AlgStarVariation at `7f435af`. Use the V and N handoff at `36e3fe6` for X280 and X276. X280’s interface is TransverseCenterBand at `a98b4f8`. Use X272’s 19:27 projection handoff at `9242679` for X281. X271’s second row registered at `47c117f`. X271 is paused at `0a216f0`, X272 at `3d0219a`. X280 proved Signed.seventh at `6a4dfc3`. X272 has it at `9f19ad1`. X281 proved both projected quadratics at `1421cfd` with 33345990. X272 has 27 AngularHOne modules and the actual projection at `2d499bb`. Merge X281’s AlgFastBranchStarTests quadratic with X271’s separate hunks, retain X281's report and X272’s matching TransverseCenter modules. X276 finished at `5c66fb3`. Its four modules are in X271 at `be9cb19` and X272 at `55504b4`. X275/mixed 33343829 at `3cda252` verified both products. Both caches are installed, row registered at `ce038ae`. X275 finished at `41ec5ba`. X271 now has X275 at `1db30a1`. Transfer the complete argument to X272 after comparing all signed modules. Review their new obligations.
-- X272/orders 33392407 at `2d499bb` passed with the revised TransverseCenterCubic and Odd. Installed Orders in X272. Await X271. X272/right2 33359854 at `9f19ad1` passed with propext only. Installed RightDirect in both X272 and X286. X286 has 61 matching X271 and X272 modules including RightCompare at `dbcad2a`. X286/extra 33360212 at `7181fbe` passed and both modules are installed. X286 paused at `6480b3f`, both applications built conditionally. Await X286/secondary 33396375 at `6480b3f`, using 33359854 and the 33360212 archive. X271/direct2 reached 768 GiB. Await 33392623 at `1db30a1`, using cache 33341256. The 11th-order check is unchanged. X254 finished at `97d5d8b`. See its report for the exact X254pair production and witness combination at `6a1dd4d`. Use its QuarticExampleLower.lean at integration and retain the verified cache archive.
-- X257 consolidated the fifth degree rows at `c684289`. Four preliminary checks passed. ClockDiskInputFiveCompare exhausted 1 TiB in 33352105. X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of the pre-solve shape once, then both original terminal coefficients. Inputs unchanged. Shape registered at `11ab002`. X257 matched all 117,857 terms and paused at `a73ca8e` without a provisional report. X245 and X270 are informed.
-  The five weight checks at `e8579f3` passed in 33313184. X270 uses those sources at `a2649ae`. X270/bounded 33346558 at `dd02ce8` passed. Both modules installed in X270. Include X270 when returning the comparison modules. X245 has X257’s
-  earlier rows and proofs at `35d6fde`. X266 took only the shared
-  quartic portion at `c7ff9ab`. Use the later documented X257 version
-  for WeightFour and Five. X266/jets 33313899 passed. Merged the three divergent integer tests with X257’s current generator and its documented WeightFour. X266’s inputs.md supplies X270. Keep X257/c42 through the X245 and X257 calculations.
-  X245’s matched Q5 comparison passed in 33343084 at `4035d0c`. The three modules are installed and fresh. Keep 33343084 for the combined cluster build. Report the comparison to a fresh reviewer with X245’s two proofs after X257. The Taylor reduction does not apply to the free p,Y case in X257. For bounded integer tests see X266’s `inputs.md` at `5833061`.
-- X262 finished at `3af5bb3` after 33300010 passed. The 25 draft rows
-  replace 33. At integration add the index entry from [the report](../X262/result.md#grouping-and-reuse).
-  Recheck with the downstream calculations on the cluster. X261 has 93 verified Data rows. X261/direct 33301253 timed out in the fourth attempt. The combined X261/targets job 33362312 at `3187573` has 24 hours. It already logged two deterministic heartbeat limits in TransverseInvPole at lines 409 and 694. X261 corrected the generator and pole settings at `0e78989`, registered `7ee87dc`. Await X261/pole 33394430 at `0e78989` with 33321193. Reuse 33362312 after it stops plus the result of the new pole comparison for a joint check. Keep the 290 originals until the new checks pass. Return the two additional Flow.val_R43 and Flow.identity_N axiom checks in X261/cluster/README.md after success. It uses the X263/quartic cache 33321193 and includes X263/circle through 16. The three inverse rows feed the direct target too.
-- [X240’s review](../X240/REVIEW.md) supports both endpoint constructions after the direct checks timed out. Use the direct transfer. X254/prod at `af7e725` fixes the application syntax in `faa55ae`. Use X254’s tested patch at `fc17aaa` for X264’s QuarticExampleLower with unchanged assumptions. See X254/joint.md and verify the witness with the production proofs.
-  X254’s half-speed direct trial exceeded 320 GiB. Keep the checked fallback.
-  Defer X250's projection shortcut unless blocked. See the [pressure inventory](../../rounds/R24/LANES.md#lean-proof-organization)
-  for X254, X257, X262 and the subsequent work on 13 and 14. Defer X236 until full profiling.
+- X229 at `1210782` includes X285, X288, X287 and eight new draft rows.
+  X229/det 33342476 verified 21. The combined audit should remove seven
+  public dependencies. Let it finish before further workstation Lean builds.
+  X289, X291 and X295 are using the cluster while disk pressure stays high.
+
+#### Statements 13 and 20
+
+- See [X224’s remaining steps](../X224/result.md#what-remains-on-20)
+  and X226’s norm estimates. Assemble `Path.no_other` from X278, X284, X285
+  and remaining directions. X295 is handling the moving conic. X293 and
+  X294 have briefs for the large tilt and fixed vertical directions.
+- X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
+  eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
+  products and X276’s four N modules. Return X271’s completed signed tests
+  to X272 after comparing all signed modules. Review any new admissions.
+- X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
+  projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
+  both installed. Await X271. Retain X280’s report at `6a4dfc3` and X281’s
+  at `1421cfd`. Preserve both X281’s quadratic and X271’s separate changes
+  to AlgFastBranchStarTests.
+- X286/secondary 33396375 at `6480b3f` applies RightDirect and the
+  33360212 archive. Both inputs passed and are installed. X292 includes
+  X281’s 60 shared modules and six X271 modules through `7163269`.
+  Await X292/tilt 33392593 at `a05f818` using 33341256.
+
+#### Statement 25
+
+- Use X211’s division of work and X241’s `certificates.md` with its
+  referee’s qualification for A and shortcut for C. X289 has X290’s
+  ramification modules at `81bd74a`. See X283’s reuse notes.
+  Await X289/jets 33396655 at `e026d4c`. X290 cleared an inverse square
+  before substitution in both lift identities. All twenty direct checks
+  passed. Await X290/unit 33395462 at `2af08d3`. Both jobs use 33392957.
+- X291’s linear and steep checks passed and are installed. X291/corrections
+  33396372 at `e9f2289` uses 33370357 and 33392397. If State passes, check
+  the integer comparisons and three applications at `d569c35`. Recheck
+  NOTES.md for newer pins. The divergent case is separate.
+- X273/stages 33396370 at `a49849e` builds the triangular recurrence
+  from the solved increments at `e9cbdc6` after two 768 GiB failures.
+  Keep 33358756 and the 33358497 archive. X273 paused at `7123f22`
+  with all ten X274 modules. Preserve result_4.md on resume. X274’s
+  shared determinant tests and two conditional applications passed at
+  `afd6075` using X273’s seven polynomials per profile. Resume X274 after
+  the joint check. Review the certificate method together.
+- X257/fiveSteps 33394723 at `36ff150` checks four shared corrections of
+  the pre-solve shape once, then both original terminal coefficients.
+  Direct 33352105 exhausted 1 TiB. Shape registered at `11ab002`.
+  X257 matched 117,857 terms and paused at `a73ca8e` without a provisional
+  report. Keep X257/c42 33285112 for reuse.
+- Return the matching modules to X245 and X270. Keep X257’s documented
+  WeightFour and Five at `e8579f3` verified by 33313184. X270 already
+  has both, plus the 33346558 comparisons. X266’s `inputs.md` supplies
+  X270. X245 has X257’s earlier rows through `35d6fde` and its own matched
+  Q5 check at `4035d0c`. Keep 33343084 for the combined cluster build.
+  X245’s Taylor simplification requires specialized p and Y. Refer X245
+  and X257 together after both applications pass.
+
+#### Integration of large calculations and witnesses
+
+- Combine the changes for 13, 14 and 23 with X262 in a cached cluster
+  audit. X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
+  [quartic input index entry](../X262/result.md#grouping-and-reuse).
+- X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
+  production and witness checks. Use X254pair’s QuarticExampleLower.lean
+  with the pre-P5 premise and X254’s calculation index section. Retain
+  the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
+  and direct transfer. Defer X250’s shortcut unless blocked.
+- X261/targets 33362312 at `3187573` combines X261’s 93 rows with
+  X263’s 15 rows verified through 15. It also checks X263’s witness 16.
+  Two definitions in TransverseInvPole hit deterministic heartbeat limits.
+  X261 fixed the generator and settings at `0e78989`, registered `7ee87dc`.
+  Await X261/pole 33394430. Both use 33321193. Reuse 33362312 after
+  it stops, plus the new pole module. Check Flow.val_R43 and Flow.identity_N
+  too. Keep all 290 originals until the new checks pass, then resume X261.
+- Group witnesses by shared example as in LANES. X264 proves witness 23
+  with projections to 22, 26 and 29. Defer X236 until full profiling.
 
 ### Recovery
 
