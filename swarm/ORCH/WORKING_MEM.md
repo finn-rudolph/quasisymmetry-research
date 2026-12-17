@@ -90,6 +90,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
   Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
+  Share X299’s half-speed formulas at `440e801` and geometry with X300.
   X300 handles 22 and the first example for 21. Coordinate with X301.
   Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
@@ -109,10 +110,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 verified the actual 13 chart. Its 20 application remains conditional.
-  X304 removed 14 zero terms after the first test for 20 failed and
-  rechecked 13. Await X304/prepared 33408596 at `1188c4f`. Keep
-  33405668 for reuse.
+  X304 verified both charts. Test 33408596 at `1188c4f` passed after
+  zero coefficients were removed. Both matching modules installed.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
   Nine multiplier identities and the conditional application passed.
@@ -149,7 +148,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X289 removed zero coefficients from exact comparisons. All four
   arithmetic modules in 33402585 built and were installed and checked.
   The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  X289 is repairing SlowInput and Disk after 33403686.
+  Await X289/subs 33409367 at `d5be35b` for SlowInput and Disk.
   Signed and its axiom check passed and were installed too. Retain
   33403686, 33402585 and 33285112.
   X290 cleared an inverse square before substitution

@@ -1033,3 +1033,8 @@ report).
 | 12-17 06:55 | X291/fourRows | SUB | 33408938 | 1f4912d, targeted cached pressure build, 2 cores and 256 GiB, 08:00:00 on mit_preemptable. |
 | 12-17 07:01 | X289/subs | REQ | - | d5be35b. Recheck the two substitutions and the conclusion with the verified signed identity. Requested 4 cores, 256 GiB, 06:00:00. |
 | 12-17 07:01 | X289/subs | SUB | 33409367 | d5be35b, targeted cached pressure build, 4 cores and 256 GiB, 06:00:00 on mit_preemptable. |
+| 12-17 07:02 | X304/prepared | OUT | 33408596 | COMPLETED (exit 0:0) on mit_preemptable, node1328, 2 cores, 64G; start 12-17 06:53, end 12-17 06:58, elapsed 300 s (limit 02:00:00); no restart; batch step peak 17.7 GB. No gen_solve output in the log; it ends: `Target checks X304 1188c4fdaff7276371051e9a64c66cb2fdfbd045 passed.`; shell_job rc=0. Logs `rounds/R24/cluster_out/X304_prepared/prepared_33408596.txt`. The exact rows and the large tilt application in 20 passed with the three permitted axioms. The two modules are installed in the lane cache. |
+| 12-17 07:02 | X291/corrections | NOTE | 33396372 | Removed the redundant .lake/build of run-33396372-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 07:02 | X291/integer | NOTE | 33397525 | Removed the redundant .lake/build of run-33397525-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 07:02 | X289/allRows | NOTE | 33399723 | Removed the redundant .lake/build of run-33399723-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 07:02 | X304/section | NOTE | 33405668 | Removed the redundant .lake/build of run-33405668-0 via cluster_rm.sh. Kept inputs, measurements and logs. |

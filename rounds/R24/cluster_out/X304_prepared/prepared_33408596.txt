@@ -1,0 +1,88 @@
+cluster_out.py copy of job 33408596 (request X304/prepared), 12-17 07:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33408596|X304-prepared|mit_preemptable|COMPLETED|0:0|00:05:00|02:00:00|2026-12-17T06:53:18|2026-12-17T06:58:18|0|node1328|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X304/prepared/slurm-%j.out
+33408596.batch|batch||COMPLETED|0:0|00:05:00||2026-12-17T06:53:18|2026-12-17T06:58:18||node1328|2||17733124K||
+33408596.extern|extern||COMPLETED|0:0|00:05:01||2026-12-17T06:53:18|2026-12-17T06:58:19||node1328|2||||
+
+== Slurm log slurm-33408596.out (4445 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X304/prepared/slurm-33408596.out
+host node1328 job 33408596 restart 0 start 2026-12-17T06:53:20-05:00 checkout 9374d1507: swarm/ORCH/cluster/pressure_merged.sh X304 1188c4fdaff7276371051e9a64c66cb2fdfbd045 targets prepared
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X304/prepared 1188c4fdaff7276371051e9a64c66cb2fdfbd045, attempt run-33408596-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33405668, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.AlgLargeTiltRows
+Build completed successfully (7517 jobs).
+wall 185.82 s, user 109.98 s, system 7.59 s, largest process RSS 9558168 KiB
+⚠ [7071/7159] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7225/7275] Replayed QS.Proofs.AlgFastBranchDirection
+warning: QS/Proofs/AlgFastBranchDirection.lean:155:26: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [7229/7275] Replayed QS.Proofs.AlgFastBranchPoint
+warning: QS/Proofs/AlgFastBranchPoint.lean:69:38: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_sub, map_mul, map_one, map_ofNat, map_neg, u.val.x, u.val.t, u.val.a, u.val.b,
+    u.val.s, u.val.y, add_zero, mul_zero, sub_self, neg_add_cancel] at hx hs ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7231/7275] Replayed QS.Proofs.AlgFastBranchConormal
+warning: QS/Proofs/AlgFastBranchConormal.lean:84:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, map_ofNat, map_add, map_mul, map_sub, hH, u.val.i, u.val.rate, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/AlgFastBranchConormal.lean:88:29: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b, map_ofNat, map_add, map_mul, map_pow, u.val.i, u.val.y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7233/7275] Replayed QS.Proofs.AlgFastBranchLinear
+warning: QS/Proofs/AlgFastBranchLinear.lean:65:15: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_ofNat, map_neg] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7259/7275] Replayed QS.Proofs.AlgFastBranchSaddle
+warning: QS/Proofs/AlgFastBranchSaddle.lean:298:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [7263/7341] Replayed QS.Proofs.AlgFastBranchSites
+warning: QS/Proofs/AlgFastBranchSites.lean:67:4: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/AlgFastBranchSites.lean:78:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'QS.ParticularAlg.Fast.Branch.TiltRows.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.largeTiltReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X304 1188c4fdaff7276371051e9a64c66cb2fdfbd045 passed.
+rc=0 end 2026-12-17T06:58:17-05:00
