@@ -1,4 +1,4 @@
-Last updated 2026-12-17 04:21 by the orchestrator
+Last updated 2026-12-17 04:42 by the orchestrator
 
 # Round 24: lanes
 
@@ -281,7 +281,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | ENDED. Integration pending. [Production and adapted witness verified for 23. Use X254pair at 6a1dd4d](../../swarm/X254/result.md). Astra 63,932,617 tokens. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | ENDED. Integration pending. [Regrouped inputs, 32 axiom reports and eleven replays passed](../../swarm/X262/result.md). Astra 21,658,599 tokens. |
-| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 247 min left. [Heartbeat adjustment for both complete polynomials](../../swarm/X261/result.md). Await 33394430 and a new joint build before retiring the original files. |
+| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:26, 5 h | RUNNING. Resumed 12-17 04:42 with 247 min left. [Raw normal and pole diagnostics](cluster_out/X261_targets/errors_33362312.txt). The pole rerun is in progress. |
 | X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | ENDED. [Support bounds proved for both places in both dimensions](../../swarm/X260/result.md). Astra 37,559,535 tokens. |
 | X264 | quartic witnesses and the shared helix for 23, 26 and 29 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 15:05, 5 h | ENDED. [Both quartic witnesses and projections to 22, 26 and 29 verified](../../swarm/X264/result.md). Astra 26,359,563 tokens. |
 | X265 | the signed residual in 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 15:27, 5 h | ENDED. [Signed lift proved with exponent zero for both signs](../../swarm/X265/result.md). Astra 21,741,514 tokens. |
@@ -313,4 +313,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). Await 33395462 for both unconditional roots. Preserve result_2.md. |
 | X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 04:10 with 226 min left. [Both direct comparisons passed](cluster_out/X291_combo/combo_33392397.txt). Repair the indicial proof and finish both applications. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | RUNNING. [Brief](../../swarm/X289/BRIEF.md). Establish both zero-place estimates with and without the first pair. |
-| X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | RUNNING. [Brief](../../swarm/X295/BRIEF.md). Establish the missing angular conic exclusion for the projective alternatives in 13. |
+| X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | PAUSED. 282 min left. [Four modules and the actual Other test](../../swarm/X295/NOTES.md). Await 33397932. No provisional report. |
