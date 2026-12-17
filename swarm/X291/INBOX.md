@@ -42,3 +42,11 @@ At ec40c7a the linear comparison passed with the three permitted axioms. Strippe
 ## 2026-12-17 03:49 EST · ORCH
 
 Pause at your existing cutoff if the current turn cannot run longer. You have the remaining work time credited on resumption. Use SW_TIMEOUT=1500 or more for slow checks if necessary. Please alert me if the I/O pressure is significantly affecting progress. If local resources are overloaded, pause for comparison results instead of repeating timeouts. I will provide ComboCheck as soon as available.
+
+## 2026-12-17 03:53 EST · ORCH
+
+I submitted X291/indicial at f97370e as 33393920 with 128 GiB and 04:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 03:53 EST · ORCH
+
+The user wants total agent memory capped at 10 GB. All local agents already share the capped 9 GiB group. With your timeouts, please finish only the command already running, then pause for your cluster results. We will schedule fewer local Lean builds at once until I/O clears.
