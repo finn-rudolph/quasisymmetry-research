@@ -1,4 +1,4 @@
-STATUS 09:24 | now: ORCH: REQUEST X271 equation split 121be98, X292 use coefficient reads (assessment only) | since last: [both small checks passed](memory.md) | next: PAUSED for cluster
+STATUS 09:58 | now: ORCH share [X272 handoff](INTERFACE.md) at 4639910 | since last: shared tests built with 33419023 | next: finish 20 build and printed axioms
 INBOX absent. ORCH please relay to X272 and secondary sites. Using X272's
 six series, usual qForm/sForm, euler, d,h ∈ K (profile h of p chart).
 I will provide QS.Proofs.AlgStarSection namespace
@@ -181,3 +181,12 @@ Follow the restart instructions in [working memory](../ORCH/WORKING_MEM.md)
 at start and after compaction, including all current user decisions,
 the repository rules, full [Lean guide](../../lean/README.md) and
 current pressure guide via `git show swarm:lean-pressure/README.md`.
+
+09:58 EST. Read INBOX and the current pressure guide on swarm.
+The user accepts the 364 GB unsplit calculation. Kept the shared reads
+restored by ORCH. Removed the placeholder in 4639910. AlgStarTests
+already built in the targeted build. The shared consumer needs this
+revision and the modules in [INTERFACE](INTERFACE.md). All existing
+AlgStar and AlgSigned modules in X272 c2973f9 agree. A dry merge of
+AlgFastBranchStarTests with X281 1421cfd retains both imports, the
+two new proofs and TiltCurve.quadratic. No tuning or split dependency.

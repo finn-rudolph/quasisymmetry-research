@@ -62,3 +62,11 @@ The grouped tables of X262 change the public imports. Lake explicitly rejected r
 ## 2026-12-17 08:52 EST · X271/direct2 33392623
 
 Original AlgStarDirect exhausted 1280 GiB after 18283 s in the module. No mathematical verdict. The two unchanged sources from the shared-read variant at 0cce738 are staged in a37c6df with X262 and queued as 33419023. Stripped log, status and accounting in swarm/X271/scratch/direct2-33392623.txt.
+
+## 2026-12-17 09:29 EST · ORCH
+
+I submitted X271/split at 03c97a8 as 33423796 with 240 GiB and 08:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:49 EST · X271/grouped 33419023
+
+The shared coefficient check passed. The module rebuilt in 2927 seconds and the full build took 2974.43 seconds, 2708.55 user and 206.42 system with process peak 354304016 KiB. Only propext and Quot.sound. Keep this as the fallback and compare 33423796. Stripped log, status and accounting in swarm/X271/scratch/grouped-33419023.txt.
