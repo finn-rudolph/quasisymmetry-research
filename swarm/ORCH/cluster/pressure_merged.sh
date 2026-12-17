@@ -236,6 +236,13 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X282\/direct b5cfcce[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X274:afd6075) job=X274/shared
+               cache_job=33342434
+               cache_root=$repo/../out/X274/direct
+               grep -Fq "oom_kill event" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X274\/direct 8fa270f[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

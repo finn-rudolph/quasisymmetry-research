@@ -410,6 +410,18 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ClockLeadingMatchCheck)
     roots=(QS.ClockCurve.Curve.LeadingMatch.verified) ;;
+  X274:afd6075)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockProfileShared QS.Lib.ClockSylvesterSound
+    build_targets QS.Lib.ClockSylvesterApplication
+    lake env lean --stdin < ../swarm/X274/direct.in | tee "$out/axioms.log"
+    lake env lean --stdin < ../swarm/X274/application.in | tee -a "$out/axioms.log"
+    if grep -Fq sorryAx "$out/axioms.log"; then exit 1; fi
+    for root in QS.ClockProfile.Witness.{fastTests,linearTests} QS.ClockProfile.Kind.{fast_projection,linear_projection}; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log" || exit 1
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
