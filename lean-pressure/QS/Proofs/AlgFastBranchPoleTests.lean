@@ -3,8 +3,12 @@ module
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
 import QS.Proofs.AlgAngleAxis
+import QS.Proofs.AlgIsotropicLimit
+import QS.Proofs.AlgIsotropicRead
+import QS.Proofs.AlgLargeTiltTest
 import QS.Proofs.AlgVerticalLine
 import QS.Proofs.AlgVerticalBeta
+import QS.Proofs.AlgFixedVertical
 import QS.Proofs.AlgStation
 import QS.Proofs.AlgIsolatedParticular
 import Mathlib.Tactic.NormNum
@@ -45,13 +49,16 @@ theorem Angle.axis (f : FiniteFace (polar h) v) (g : Angle (polar h) v)
 
 /-- Isotropic direction with both p and X present. -/
 theorem Isotropic.tilt {u : Signed (polar h)} (f : FiniteFace (polar h) v)
-    (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False := sorry
+    (g : Isotropic v u) (hx : ¬ v.Small (polar h).x) : False :=
+  hx (g.limit f (QS.Isotropic.Check.rigid QS.Isotropic.Check.direct))
 
 /-- Two successive leading systems at the isolated T direction. -/
 theorem Isolated.exclude (g : Isolated (polar h) v) : False := Conic20.isolated g
 
 /-- The starting place in X153 L has unbounded norm at generic k. -/
-theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False := sorry
+theorem LargeTilt.exclude (g : LargeTilt (polar h) v) : False :=
+  g.conditional (LargeTilt.prepared h g.hX) QS.LargeTilt.Inputs.signed
+    QS.LargeTilt.Inputs.origin QS.LargeTilt.Inputs.endpoint
 
 /-- Rank-four test on the moving vertical line. -/
 theorem Vertical.line (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
@@ -66,7 +73,16 @@ the axis must already be excluded by the moving and isotropic tests. -/
 theorem Vertical.axis (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)
     (hs : v.At (LaurentSeries.derivative ℂ (polar h).β/(polar h).α^2) (2*j))
     (hb : v.At ((polar h).β/(polar h).α) (-j)) :
-    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := sorry
+    ∃ (A : Subalgebra ℂ Germ) (_ : IsNoetherianRing A), Nonempty (VerticalAxis (polar h) v A) := by
+  let _ := hs
+  apply Conic20.Fixed.axis g
+  · intro h₀
+    have e := neg_eq_zero.mp (hb.zero h₀)
+    rw [e] at hj
+    norm_num at hj
+  intro w u f i
+  by_contra hx
+  exact i.tilt f hx
 
 /-- The rates of 1/G and 1/α have opposite signs at the fixed point. -/
 theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j^2 = -1)

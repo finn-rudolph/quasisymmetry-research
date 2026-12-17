@@ -739,6 +739,30 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.ConstantTiltExampleCheck)
     roots=(QS.ConstantTiltExample.rows) ;;
+  X297:df4893c)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Proofs.ClockLinearExampleChecks
+    mkdir -p scratch
+    cp ../swarm/X297/checks.lean scratch/X297checks.lean
+    lake lean scratch/X297checks.lean | tee "$out/axioms.log"
+    if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
+    for root in QS.ClockLinearExample.{lower_rows,upper_rows}; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X301:8219824)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ConstantTiltExampleCheck)
+    roots=(QS.ConstantTiltExample.rows) ;;
+  X289:477267b)
+    export LEAN_NUM_THREADS=4
+    targets=(QS.Lib.ClockZeroPlaceConclusion)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.{all_rows,classify}) ;;
+  X271:0cce738)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgStarDirect)
+    roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

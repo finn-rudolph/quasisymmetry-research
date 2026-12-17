@@ -1,0 +1,5 @@
+error: QS/Lib/ClockZeroPlaceDisk.lean:78:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:97:16: (kernel) unknown constant '_private.QS.Lib.ClockZeroPlaceDisk.0.QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.signed_kept'
+error: QS/Lib/ClockZeroPlaceDisk.lean:112:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:135:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:154:8: (kernel) unknown constant '_private.QS.Lib.ClockZeroPlaceDisk.0.QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.tilt'

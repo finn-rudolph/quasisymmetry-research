@@ -497,6 +497,31 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X304\/prepared 1188c4f[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X297:df4893c) job=X297/rows
+               cache_job=33407643
+               cache_root=$repo/../out/X296/rows
+               grep -Fq "Target checks X296 72ba49a" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X296\/rows 72ba49a[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X301:8219824) job=X301/rows2
+               cache_job=33411049
+               cache_root=$repo/../out/X301/rows
+               grep -Fq 'X301/rows b72b442' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ConstantTiltExampleLaurent.olean" ;;
+             X289:477267b) job=X289/disk
+               cache_job=33409367
+               cache_root=$repo/../out/X289/subs
+               grep -Fq 'X289/subs d5be35b' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSlowInput.olean" ;;
+             X271:0cce738) job=X271/index
+               cache_job=33341256
+               cache_root=$repo/../out/X271/direct
+               grep -Fq 'X271/direct d5f10ec' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarCompute.olean" ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
