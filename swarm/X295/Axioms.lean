@@ -4,7 +4,6 @@ import QS.Proofs.TransverseSmallConic
 
 namespace QS.RankTransverse.V
 open Fast
-variable [CharZero LField]
 
 /-- Strip just the angular conic from the first disjunction, using
 the witnesses and bounds supplied by the actual Other hypothesis. -/

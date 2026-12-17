@@ -59,7 +59,7 @@ private theorem units {x a u t b : F} (nz : x = 1 ∨ t = 1 ∨ a = 1 ∨ b = 1)
 def Pivot (z : Jet F) (W r : F) : Prop :=
   r = z.X/W ∨ r = radial z/W ∨ r = ell z/W^2 ∨ r = defect z/W^2 ∨ r = z.r/W
 
-structure Frame (z : Jet F) (v : Place F) (W r : F) extends Correct z where
+structure Frame (z : Jet F) (v : Place F) (W r : F) : Prop extends Correct z where
   ne : W ≠ 0
   nr : r ≠ 0
   pos : 0 < v.ord r
@@ -75,16 +75,19 @@ structure Frame (z : Jet F) (v : Place F) (W r : F) extends Correct z where
   c : v.Bound (defect z) (v.ord r + 2*v.ord W)
   pivot : Pivot z W r
 
+omit [CharZero F] in
 private theorem restore (nw : W ≠ 0) (h : v.Bound (f/W^n) (v.ord r)) :
     v.Bound f (v.ord r + n*v.ord W) := by
   simpa only [div_mul_cancel₀ _ (pow_ne_zero n nw)] using
     h.mul ((v.exact_ord nw).pow n).bound
 
+/-- Choose r of least order among the nonzero scaled normals.
+Including (1/K)/W gives ord r ≤ -ord W, which pays for Grade.up. -/
 theorem frame (h : Correct z) (q : Generic z J v)
     (hw : W ∈ ({z.X,z.T,radial z,angular z} : Set F)) (nw : W ≠ 0)
     (pole : v.ord W < 0) (m : (chart z W).bounded v)
     (hu : v.Small (chart z W).u 0) (a : (chart z W).conic v) :
-    ∃ r, Nonempty (Frame z v W r) := by
+    ∃ r, Frame z v W r := by
   classical
   have eq : (chart z W).a = radial z/W := (div_div _ _ _).symm
   have nz : (chart z W).x = 1 ∨ (chart z W).t = 1 ∨
@@ -140,8 +143,8 @@ theorem frame (h : Correct z) (q : Generic z J v)
     exact .inr (lo _ (Finset.mem_filter.mpr ⟨hy,h₀⟩))
   have one {y : F} (hy : y/W ∈ S) : v.Bound y (v.ord r+v.ord W) := by
     simpa only [div_mul_cancel₀ _ nw] using (ge hy).mul ew.bound
-  refine ⟨r,⟨⟨h,nw,nr,pos,?_,p,exactW st,exactW sb,k,er,one (by simp [S]),
-    one (by simp [S]),?_,?_,pivot⟩⟩⟩
+  refine ⟨r,⟨h,nw,nr,pos,?_,p,exactW st,exactW sb,k,er,one (by simp [S]),
+    one (by simp [S]),?_,?_,pivot⟩⟩
   · have l := e.le (ge (by simp [S]))
     linarith
   · simpa using restore (v := v) (f := ell z) (n := 2) (r := r) nw (ge (by simp [S]))
@@ -152,6 +155,7 @@ namespace Frame
 variable (h : Frame z v W r)
 include h
 
+omit [CharZero F] in
 theorem norm : v.Exact z.G (2*v.ord W) := by
   have e := h.p.mul h.p.bound
   rw [← sq,← two_mul] at e
@@ -164,6 +168,7 @@ theorem moving : v.Exact (z.T*angular z-2*z.p^2) (2*v.ord W) := by
   exact (show v.Exact (z.T*angular z) (2*v.ord W) by rw [two_mul]; exact h.t.mul h.b).sub
     (by simpa using (v.num 2).bound.mulS e)
 
+omit [CharZero F] in
 theorem bound (d : Grade z n i f) :
     v.Bound f (i*v.ord r+n*v.ord W) := by
   induction d with
@@ -208,6 +213,8 @@ def series : Spin.Chart F where
   s := second z
   z := z.r
 
+/-- Divide the j-th derivative by r^i W^(n+j) before taking its residue.
+The same estimate works for every j because Grade.diff preserves i. -/
 theorem jets (d : Grade z n i f) (j : ℕ) :
     v.Bound (z.D^[j] f) (i*v.ord r+(n+j:ℕ)*v.ord W) := by
   apply h.bound
@@ -218,12 +225,12 @@ theorem jets (d : Grade z n i f) (j : ℕ) :
 theorem leading (d : Grade z n 0 f) : ∃ a, Spin.Motion h.series W 1 n f a := by
   obtain ⟨_,ha⟩ := Spin.Lead.exists_of (w := h.series) (n := n) (f := f) one_ne_zero h.ne
     (fun j => by simpa only [show h.series.o 1 = 0 from v.ho.one,Nat.cast_zero,zero_mul]
-      using h.jets d j)
+      using! h.jets d j)
   exact ⟨_,ha.motion⟩
 
 theorem normal (d : Grade z n 1 f) : ∃ a, Spin.Motion h.series W r n f a := by
   obtain ⟨_,ha⟩ := Spin.Lead.exists_of (w := h.series) (n := n) (f := f) h.nr h.ne
-    (fun j => by simpa only [Nat.cast_one,one_mul] using h.jets d j)
+    (fun j => by simpa only [Nat.cast_one,one_mul] using! h.jets d j)
   exact ⟨_,ha.motion⟩
 
 private theorem drop {s : F} (ns : s ≠ 0) (lo : v.ord s < i*v.ord r)

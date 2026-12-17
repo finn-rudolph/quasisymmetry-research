@@ -76,15 +76,16 @@ theorem chart [CharZero K] (hu : u ≠ 0) :
   · change u⁻¹ * D n + _ = _
     rw [s.dn]
     field_simp
-    ring
   · change u⁻¹ * D i + _ = _
     rw [s.di,mul_zero,zero_add]
+    field_simp
   rw [show IndependentClock.Direction.row (t/u) (b/u) a (l/u) (c/u) x n i =
       row u t b a l c x n i / u^3 by
     unfold IndependentClock.Direction.row row
-    field_simp
-    ring,s.pressure,zero_div]
+    field_simp,s.pressure,zero_div]
 
+/-- The derivative of b/u is b(tb−2u²)/u². In characteristic zero
+this rules out algebraicity over the coefficient field. -/
 theorem free [CharZero R] (hb : b ≠ 0) (ht : t*b-2*u^2 ≠ 0) :
     u ≠ 0 ∧ Transcendental R (b/u) := by
   have hu : u ≠ 0 := by

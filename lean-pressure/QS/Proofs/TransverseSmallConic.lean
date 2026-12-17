@@ -129,16 +129,18 @@ theorem system : System h.series.δ s.u s.t s.b s.a s.l s.c s.x s.n s.i := by
   exact s.I.diff.eq (show Spin.Motion h.series W r 2 0 0 from
     ⟨_,Spin.Lead.zero,map_zero _⟩) (h.der.const _)
 
+/-- The rank test kills n first. Since I = (IK)(1/K), its variation i
+then vanishes too. The full vanishing contradicts the choice of r. -/
 theorem impossible : False := by
-  letI := h.series.v.char
-  letI := charZero_of_injective_algebraMap (algebraMap h.series.Res h.series.L).injective
+  let := h.series.v.char
+  let := charZero_of_injective_algebraMap (algebraMap h.series.Res h.series.L).injective
   have b := s.B.nz h.b.ne (by simpa using h.ne)
     (by rw [one_mul,pow_one]; exact h.b.ord_eq)
   have he := h.moving
   have m := ((s.T.mul s.B).sub ((num 2).mul s.U.sq)).nz he.ne
     (by simpa using pow_ne_zero 2 h.ne) (by
       rw [one_mul]
-      exact he.ord_eq.trans (by simpa using ((v.exact_ord h.ne).pow 2).ord_eq.symm))
+      exact he.ord_eq.trans (by simpa using! ((v.exact_ord h.ne).pow 2).ord_eq.symm))
   have hi : s.n = 0 → s.i = 0 := by
     obtain ⟨k,hk⟩ := h.leading (Grade.real z.c.I |>.mul .k)
     have e := s.I.eq (hk.mul s.N) (by rw [mul_assoc,h.unit,mul_one])
@@ -167,18 +169,17 @@ theorem Correct.small_conic {F : Type} [Field F] [Algebra ℝ F] [CharZero F]
     (hw : W ∈ ({z.X,z.T,radial z,angular z} : Set F)) (nw : W ≠ 0)
     (pole : v.ord W < 0) (m : (chart z W).bounded v)
     (hu : v.Small (chart z W).u 0) (a : (chart z W).conic v) : False := by
-  obtain ⟨_,⟨s⟩⟩ := SmallConic.frame h q hw nw pole m hu a
+  obtain ⟨_,s⟩ := SmallConic.frame h q hw nw pole m hu a
   obtain ⟨l⟩ := s.lift
   exact l.impossible
-
-variable [CharZero LField]
 
 theorem Path.small_conic {z : Jet LField} {J W : LField} {v : Place LField}
     (h : Path z) (q : Generic z J v)
     (hw : W ∈ ({z.X,z.T,radial z,angular z} : Set LField)) (nw : W ≠ 0)
     (pole : v.ord W < 0) (m : (chart z W).bounded v)
-    (hu : v.Small (chart z W).u 0) (a : (chart z W).conic v) : False :=
-  h.toCorrect.small_conic q hw nw pole m hu a
+    (hu : v.Small (chart z W).u 0) (a : (chart z W).conic v) : False := by
+  let := charZero_of_injective_algebraMap (algebraMap ℝ LField).injective
+  exact h.toCorrect.small_conic q hw nw pole m hu a
 
 end
 end QS.RankTransverse.V
