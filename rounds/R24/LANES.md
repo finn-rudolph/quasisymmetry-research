@@ -1,4 +1,4 @@
-Last updated 2026-12-17 05:49 by the orchestrator
+Last updated 2026-12-17 05:50 by the orchestrator
 
 # Round 24: lanes
 
@@ -312,8 +312,8 @@ this table: the ID in the first column, the State in the last, starting with END
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | ENDED. [Positive grading and embedding proved given the center](../../swarm/X287/result.md). Astra 31,859,478 tokens. |
 | X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | ENDED. [Both zero-velocity angular cases proved in one second-order comparison](../../swarm/X288/result.md). Astra 29,370,644 tokens. |
 | X292 | the finite isotropic directions in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 23:25, 5 h | PAUSED. 244 min left. [Both conditional arguments verified](../../swarm/X292/result.md). The direct test exceeded 512 GiB. Await 33402889. |
-| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 23:28, 5 h | PAUSED. 207 min left. [All twenty direct checks passed](../../swarm/X290/result.md). [Both unconditional roots passed](cluster_out/X290_unit/local_2af08d3.txt). Finalize. Preserve result_2.md. |
-| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | RUNNING. Resumed 12-17 05:38 with 190 min left. [The cubic claim requires a different prime](cluster_out/X291_integer/errors_33397525.txt). Correct four files and check both applications. |
+| X290 | ordinary units of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:28, 5 h | RUNNING. Resumed 12-17 05:50 with 207 min left. [Both unconditional roots passed](cluster_out/X290_unit/local_2af08d3.txt). Finalize. |
+| X291 | ordinary poles of curvature in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:30, 5 h | PAUSED. 181 min left. [Modulo 31 and prerequisites checked](../../swarm/X291/result.md). Await 33403263. Preserve result_3.md and review elimination. |
 | X289 | ordinary zeros of curvature in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 04:14, 5 h | PAUSED. 207 min left. [Corrected signed reduction](../../swarm/X289/NOTES.md). Await 33402585 and 33403686. No provisional report. |
 | X295 | the moving conic with small p in 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 04:21, 5 h | PAUSED. 282 min left. [Four modules and the actual Other test](../../swarm/X295/NOTES.md). Local build failed at the Grade binder. Resume for repairs. No provisional report. |
 | X293 | large tilt in 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 04:51, 5 h | RUNNING. [Brief](../../swarm/X293/BRIEF.md). Prove the two exclusions and look for a common argument. |
