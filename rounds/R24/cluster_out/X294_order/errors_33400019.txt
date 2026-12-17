@@ -1,0 +1,40 @@
+error: QS/Lib/AlgFixedVerticalOrder.lean:118:74: unsolved goals
+F : Type u_1
+A : Type u_2
+inst✝¹³ : Field F
+inst✝¹² : CommRing A
+inst✝¹¹ : IsDomain A
+R : Type u_4
+inst✝¹⁰ : CommRing R
+inst✝⁹ : IsDomain R
+inst✝⁸ : UniqueFactorizationMonoid R
+inst✝⁷ : Algebra R A
+inst✝⁶ : FaithfulSMul R A
+inst✝⁵ : Algebra.IsIntegral R A
+inst✝⁴ : Algebra A F
+inst✝³ : IsFractionRing A F
+inst✝² : Algebra R F
+inst✝¹ : IsScalarTower R A F
+P : Ideal A
+inst✝ : P.IsPrime
+g : R
+pg : Prime g
+eq : Ideal.under R P = Ideal.span {g}
+V : ValuationSubring F
+hV : ∀ (a : A), V.valuation ((algebraMap A F) a) ≤ 1 ∧ (V.valuation ((algebraMap A F) a) < 1 ↔ a ∈ P)
+v : Valuation F V.ValueGroup := V.valuation
+u : V.ValueGroup := v ((algebraMap R F) g)
+hv : ∀ (x : R), v ((algebraMap R F) x) ≤ 1 ∧ (v ((algebraMap R F) x) < 1 ↔ g ∣ x)
+lt : u < 1
+inj : Function.Injective (⇑(algebraMap A F) ∘ ⇑(algebraMap R A))
+this : FaithfulSMul R F :=
+  (faithfulSMul_iff_algebraMap_injective R F).mpr
+    (Eq.mpr (id (congrArg (fun _a => Function.Injective ⇑_a) (IsScalarTower.algebraMap_eq R A F))) inj)
+pos : 0 < u
+a : R
+ha : a ≠ 0
+b : R
+e : a = g ^ multiplicity g a * b
+nd : ¬g ∣ b
+hb : v ((algebraMap R F) b) = 1
+⊢ v ((algebraMap R F) g) ^ multiplicity g a = u ^ multiplicity g (g ^ multiplicity g a * b)

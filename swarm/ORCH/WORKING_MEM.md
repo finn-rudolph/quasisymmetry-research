@@ -80,14 +80,18 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 ### Integration and handoffs
 
-- Last merged audit at `c9afdea` closed 31 proofs and 34 witnesses.
-  The public proof has 32 named open dependencies. The audit checked 142,527 declarations and all 136 frozen hashes. Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
-- 21 shares C42 with X257. Keep the X257 data and proof through
-  `045294c` once. The combined X229 tree already resolves the X220/X221 overlaps.
-- X229 at `1210782` includes X285, X288, X287 and eight new draft rows.
-  X229/det 33342476 verified 21. The combined audit should remove seven
-  public dependencies. Let it finish before further workstation Lean builds.
-  Use only the cluster for lane builds while disk pressure stays high.
+- Last merged audit at `1210782` (merge `f2f4386`) verified 32 proofs
+  including 21 and 34 witnesses. The public theorem still has 25 named
+  open dependencies. All 136 frozen hashes and the audit of 146,645
+  declarations passed. The X257 C42 calculation through `045294c` is
+  already integrated here. Keep only one copy.
+- Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+- After recent disk contention the three active agents were given one
+  workstation build at a time for small targeted checks. Use
+  `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
+  Use this only for targeted Lake commands, since check.sh takes the lock
+  itself. Check all worktrees share that lock before resuming.
+  Keep large builds on the cluster.
 
 #### Statements 13 and 20
 
@@ -102,7 +106,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   AlgLargeTiltZero and both Prepared conclusions per X293 at `eeaeee9`.
   Check for a newer pin and read X293’s interfaces.md before handoff.
   X293/frameLog 33400066 covers the initial chart and logarithmic jets.
-  X294/order 33400019 checks the shared component theorem.
+  X294/order 33400019 returned one unsolved goal to X294.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
