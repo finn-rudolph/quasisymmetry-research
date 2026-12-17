@@ -1,4 +1,4 @@
-STATUS 19:20 | now: V band and N handoff below on bd7019c | since last: shared application built | next: six-slot checker
+STATUS 19:21 | now: REQUEST RightDirect on cluster | since last: V and N handoff at 36e3fe6, solver and resultant built | next: six-slot application
 INBOX read. No new imports requested yet. X271's star recurrence and
 the H1 test are common to 13 and 20 if phrased for arbitrary series,
 rather than Signed (polar h) which has a different tilt equation.
@@ -275,3 +275,18 @@ I own the remaining applications and will refer to the outside
 writers' results via the two names above. If useful please extract
 the first 60 lines through Signed.seventh as a standalone interface.
 No GAP.
+
+## 19:21 · Direct six-slot cluster request
+
+INBOX read. V and N handoff at 36e3fe6 above, see Signed.seventh
+and Signed.residual_identity in TransverseCenterResidual.
+For the right site please run the direct kernel calculation in the
+commit with this status, command in the cached lean-pressure workspace
+LEAN_NUM_THREADS=1 lake build QS.Proofs.TransverseCenterRightDirect
+with 128 GiB and 2 hours suggested, and if successful print axioms of
+QS.RankTransverse.V.Fast.Angle.Right.Compute.direct. This uses exactly
+X271's Jet and Field, with 6 even slots rather than 11. Coefficients
+are generated on the fly, guarded and compared against four small
+Horner expressions. No large generated files. Send me the first error,
+or the outcome and peak. I am verifying the consumer locally.
+Solver, RightVariation and Resultant built. No GAP.
