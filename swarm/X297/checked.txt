@@ -1,0 +1,18 @@
+Worktree df9a1a1cb57167305fa473d2c80c309e3c9bc29c, Lean sources unchanged since b860c7b.
+
+✔ [7121/7127] Built QS.Proofs.ClockLinearExample (1.7s)
+✔ [7124/7127] Built QS.Proofs.IndependentClockExclusion_witness (1.6s)
+✔ [7125/7127] Built QS.Proofs.IndependentClockDimension_witness (1.3s)
+Build completed successfully (7127 jobs).
+
+'QS.ClockLinearExample.lower_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.upper_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.lifted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockLinearExample.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentExample.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockDimension_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockExclusion_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

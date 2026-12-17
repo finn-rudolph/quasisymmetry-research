@@ -1,26 +1,7 @@
-STATUS 07:40 | now: PAUSED at ORCH request for job 33411350 | since last: provisional result and commands recorded | next: resume with matching cache and verify both roots
+STATUS 07:52 | now: DONE, witnesses 27 and 28 proved | since last: 33411350 passed, final builds and eleven axiom checks passed | next: ORCH integration
 
-## Waiting for the direct checks
-
-ORCH submitted `df4893c` for `QS.Proofs.ClockLinearExampleChecks` and
-the two axiom queries in checks.lean. See INBOX. No check inputs
-have changed. Please share the cache when ready. The local degree-two
-tests for both parameters, `QS.Proofs.ClockLinearExampleInputs` and
-its dependencies are verified. Scratch X297Conditional.lean checked
-both full witnesses under exactly the two Boolean identities. The
-conditional result has only the three standard axioms. The committed
-assembly uses the actual checks. Wait for the matching cache before
-building the two witness roots and QS.Tests.IndependentClockInterfaces.
-Run scratch/X297Audit.lean, then write result.md.
-
-The formulas in QS.Lib.ClockLinearExample use X165's two values of
-A². For geometry use w = -n/2 and interchange the conic coordinates.
-The positive frequency satisfies n⁴ = (56/243)² / A². The same point
-k = 2n witnesses both failures beyond the four rows in 28, reducing
-the columns to n³ times rationals. No generated table is needed.
-
-AGENTS.md applies on handoff. ORCH resumes with
-swarm/ORCH/WORKING_MEM.md, the repository rules and both complete
-Lean guides including memory and data policies. Git index writes in
-swarm/sw sync are blocked in this sandbox. Use approved git commands
-for named files before syncing.
+[Final report](result.md) and [verification output](checked.txt).
+No pending runs, open obligations or frozen edits. Keep the main JOBS
+register. AGENTS.md applies on handoff. ORCH resumes with
+swarm/ORCH/WORKING_MEM.md, the repository rules and both full Lean
+guides including memory, generated data and pressure decisions.
