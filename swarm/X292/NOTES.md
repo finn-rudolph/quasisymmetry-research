@@ -1,4 +1,4 @@
-STATUS 01:44 | now: REQUEST ORCH update on 33367166 | since last: both closure arguments and 20 limit built, tool reset 00:15–01:44 | next: finish 13 place transfer, audit
+STATUS 03:25 | now: REQUEST ORCH update on 33367166 | since last: both closure arguments and both place limits built at fab002e, second clock jump 01:44–03:24 | next: conditional axiom audit and PAUSED for cache
 
 Please run cached lean-pressure at a05f818, LEAN_NUM_THREADS=1 lake build QS.Proofs.AlgIsotropicCheck. Expected build succeeds, #print axioms QS.Isotropic.Check.direct gives standard axioms only. Need compiled artifacts. Workstation exit 137 after 77s for this module. The only post-attempt edit was removing potential zero coefficients in times. The declarations up to the kernel test pass syntax check. No large generated files or new dependencies. All requested X271/X281 sources received, all cached build targets passed.
 
@@ -11,3 +11,5 @@ At χ the tangent rates on c,ℓ,t−1,Y are 2,−6,6,4. A tangent eigenvector o
 At each positive integer n the x,a,b,s block has determinant (n+2)(n³−6n²−n+24)≠0. The arc is determined by U=[z⁴]Y and V=[z⁶]t. The checked trial solves the field through order 18. Order 4 of the pressure defect gives U(4d+9)=0. For U≠0, order 10 then gives V=0 and order 16 gives U=0. With U=0, order 18 gives V=0 for every remaining profile. Uniqueness forces the constant arc, a contradiction.
 
 Tool reset during the local build of TransverseIsotropicLimit, which is still running after recovery. No updates in INBOX since 23:45. Please check 33367166 and send the outcome/cache when available. Cluster-dependent imports are in both consumers, so build the independent targets AlgIsotropicLimit and TransverseIsotropicLimit first while waiting. The scratch check for their conditional combination is lake lean scratch/X292conditional.lean. Run lake build QS.Proofs.AlgFastBranchPoleTests QS.Proofs.TransverseInvPath and lake lean scratch/X292axioms.lean after receiving cached AlgIsotropicCheck. All through the pressure wrapper.
+
+Both finite place interpretations now pass at fab002e, including the signed argument using TransverseIsotropicLimit.chart_limit. Job 33367166 still unreported after the workstation time jumped again. The only modified file left by ORCH is INBOX.md. The cluster source at a05f818 has not changed.
