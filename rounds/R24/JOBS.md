@@ -1122,3 +1122,4 @@ report).
 | 12-17 08:56 | X271/direct2 | NOTE | 33392623 | Removed the redundant .lake/build of run-33392623-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-17 08:56 | X272/grouped | REQ | - | c357c55. Refresh the direct right section after Lake rejected reuse of its solver with the new X262 inputs. Requested 2 cores, 384 GiB, 05:00:00. |
 | 12-17 08:56 | X272/grouped | SUB | 33419885 | c357c55, targeted cached pressure build, 2 cores and 384 GiB, 05:00:00 on mit_preemptable. |
+| 12-17 09:28 | X291/balanced | REQ | - | 1b6575d. Use balanced polynomial sums and scalar shifts for the same divergent tests. Requested 2 cores, 256 GiB, 08:00:00. |
