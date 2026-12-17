@@ -847,3 +847,4 @@ report).
 | 12-17 03:36 | X292/tilt | SUB | 33392593 | a05f818, targeted cached pressure build, 2 cores and 512 GiB, 10:00:00 on mit_preemptable. |
 | 12-17 03:36 | X271/direct2 | SUB | 33392623 | 1db30a1, targeted cached pressure build, 2 cores and 1280 GiB, 10:00:00 on mit_preemptable. |
 | 12-17 03:40 | X290/cleared | REQ | - | a2e27d4. Recheck both signed determinants after clearing the inverse square before substituting the unit curvature relation. Requested 2 cores, 128 GiB, 03:00:00. |
+| 12-17 03:40 | X290/cleared | SUB | 33392957 | a2e27d4, targeted cached pressure build, 2 cores and 128 GiB, 03:00:00 on mit_preemptable. |
