@@ -23,6 +23,7 @@ import QS.Proofs.TransverseIsolated
 import QS.Proofs.TransverseIsotropicLimit
 import QS.Proofs.AlgIsotropicRead
 import QS.Proofs.TransversePolarM
+import QS.Proofs.TransverseCenterPressure
 
 /-! Companion 13. The moving state, retaining the real formal germ and
 the last two V equations. Nontrivial restrictions of ambient orders give
@@ -132,7 +133,8 @@ open QS.RankMixed.MixedArc in
 the invariant section at infinite curvature. Reach F on that section. -/
 theorem Path.fast_center (h : Path z) (hj : J^2 = -1)
     (hg : Transcendental (z.base J) z.G) (hs : z.orbit ≤ closure (pairBase J z.K z.G))
-    (a : Fast.Axis z J) : Fast.Center z J := sorry
+    (a : Fast.Axis z J) : Fast.Center z J :=
+  Fast.Angle.from_tests h hj hs a (fun u => (u.pressure h).tests (u.rules h))
 
 open QS.RankMixed.MixedArc in
 /-- Positive grading of a completed branch at F and survival of an
