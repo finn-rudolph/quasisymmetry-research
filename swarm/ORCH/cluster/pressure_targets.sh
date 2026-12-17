@@ -763,6 +763,20 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.AlgStarDirect)
     roots=(QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct) ;;
+  X262:0607579)
+    # Rebuild just the common inputs of the expensive signed calculations.
+    inputs=$out/../../inputs
+    grep -Fq 'Target checks X262 7d02856' "$inputs/slurm-33300010.out"
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" \
+      "$inputs/run-33300010-0/project/lean-pressure" \
+      '*/PressureQuartic*' '*/RowLift*' '*/PressureInput*' '*/PlaceProjection*' '*/PressureRowModel*'
+    build_targets QS.Proofs.AlgStarField QS.Lib.AlgStarJet
+    test -s .lake/build/lib/lean/QS/Proofs/AlgIsotropicCheck.olean
+    rc=0
+    lake build --no-build QS.Proofs.AlgIsotropicCheck >"$out/freshness.log" 2>&1 || rc=$?
+    tail -10 "$out/freshness.log"
+    echo "Lake freshness probe exit $rc (no compilation of AlgIsotropicCheck)"
+    exit "$rc" ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

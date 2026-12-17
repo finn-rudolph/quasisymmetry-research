@@ -522,6 +522,13 @@ case ${3:-audit} in
                grep -Fq 'X271/direct d5f10ec' "$cache_root/slurm-$cache_job.out"
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarCompute.olean" ;;
+             X262:0607579) job=X262/impact
+               cache_job=33402889
+               cache_root=$repo/../out/X292/tilt
+               grep -Fq "Target checks X292 a05f818" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X292\/tilt a05f818[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
