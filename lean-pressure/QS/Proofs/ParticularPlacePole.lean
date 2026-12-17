@@ -2,6 +2,11 @@ module
 
 public import QS.Proofs.ParticularPlaceTilts
 public import QS.Proofs.ParticularPlaceHalf
+import QS.Proofs.PlaceMixtureLift
+import QS.Proofs.PlaceMixtureCrossElim
+import QS.Proofs.PlaceMixtureJEnd
+import QS.Proofs.PlaceMixturePEnd
+import QS.Proofs.PlaceMixtureKEnd
 
 /-! The global comparison, using the common shifts and compactness. -/
 
@@ -22,7 +27,8 @@ open Pole
 theorem spin_lift {r g : ℂ} (hf : All (d.coord s 0) fun v =>
     Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g) :
     ∃ l α, All (d.coord s 0) fun v => Spin.Lift v d.profiles.n r g l α
-      (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) := sorry
+      (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) :=
+  a.spin_lift_of_tests ⟨LiftJet.Cross.fifth_zero,LiftJet.Cross.half_zero⟩ hf
 
 /-- X151 J from (J1) on. -/
 theorem spin_test {r g l α μ β : ℂ} (hf : All (d.coord s 0) fun v =>
@@ -33,7 +39,9 @@ theorem spin_test {r g l α μ β : ℂ} (hf : All (d.coord s 0) fun v =>
     (he : Spin.mixed d.profiles.n (d.coord s 0) (d.germX s) (d.coord s 2) (d.coord s 3) =
       -algebraMap ℂ (d.germField s) ((1 + r) * (d.profiles.n : ℂ) ^ 2) * (d.coord s 0) ^ 2 +
         algebraMap ℂ (d.germField s) α * Spin.param d.profiles.n (d.coord s 0) (d.germX s) +
-        algebraMap ℂ (d.germField s) β) : False := sorry
+        algebraMap ℂ (d.germField s) β) : False :=
+  LiftJet.Spin.at_end (l := l) (α := α) (μ := μ) (β := β) a a.finite_data
+    ⟨LiftJet.Cross.fifth_zero,LiftJet.Cross.half_zero⟩ LiftJet.Spin.Pull.final_test hf ⟨hg,he⟩
 
 theorem no_spin {r g : ℂ} (hf : All (d.coord s 0) fun v =>
     Sp d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) r g) : False := by
@@ -50,7 +58,8 @@ theorem half_residual
       Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3)) ∨
       (SomeAt (d.coord s 0) fun v => ∃ y,
         Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y))
-    (ht : ThreeRows (dCoef d.profiles) (Hcoef d.profiles) (Wcoef d.profiles)) : False := sorry
+    (ht : ThreeRows (dCoef d.profiles) (Hcoef d.profiles) (Wcoef d.profiles)) : False :=
+  a.half_cases hb hf ht
 
 theorem half_mixture
     (hb : SomeAt (d.coord s 0) (fun v =>
@@ -72,7 +81,8 @@ theorem finite_mixture
     (hf : SomeAt (d.coord s 0) fun v =>
       Fst d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3))
     (hl : SomeAt (d.coord s 0) fun v => ∃ y,
-      Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y) : False := sorry
+      Lin d.profiles v (d.coord s 0) (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) y) : False :=
+  a.finite_cases hf hl
 
 theorem pole (hv : IsPlace v) (hk : 1 < v (d.coord s 0)) :
     BoundedInfinity v d.profiles (d.germX s) (d.coord s 2 - d.germX s) (d.coord s 3) := by

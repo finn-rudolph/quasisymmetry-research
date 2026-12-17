@@ -184,3 +184,23 @@ with the additional pole condition in the second identity. The
 coefficients. The [generator](gen/alg_star_mixed.py) supplies the
 multipliers and clearing factors for the two identities.
 Run `swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py`.
+
+## 21. [Poles of an algebraic solution](statements/ParticularPlaces.md)
+
+The [pole classification](QS/Proofs/ParticularPlacePole.lean) uses
+eight Bézout identities. Each `PlaceMixture` file in `QS/Data` gives
+the coefficients for one exclusion. The [register](STATEMENTS.md)
+lists the generation commands and hashes.
+
+- The spin test uses the [two full-speed cases and the slow case](gen/place_mixture_end.py)
+  in `PlaceMixtureEnd0`, `End1` and `End2`. The [determinant checks](QS/Proofs/PlaceMixtureJCheck.lean)
+  and [Bézout identities](QS/Lib/PlaceMixtureBezout.lean) enter the
+  [last spin comparison](QS/Proofs/PlaceMixtureJEnd.lean).
+- For a half-speed pole, the [partner equations](gen/place_mixture_half.py)
+  give `PlaceMixtureHalfFast`, `HalfLeft` and `HalfRight`. The
+  [three checks](QS/Proofs/PlaceMixtureHalfCheck.lean) feed the
+  [residual test](QS/Proofs/PlaceMixturePEnd.lean).
+- For the two linear partners, the [higher equations](gen/place_mixture_linear.py)
+  give `PlaceMixtureLinearLeft` and `LinearRight`. Their [two checks](QS/Proofs/PlaceMixtureLineCheck.lean)
+  enter the [mixture argument](QS/Proofs/PlaceMixtureKEnd.lean).
+  Both partner calculations use [the same identity checker](QS/Lib/PlaceMixtureHalfUnit.lean).

@@ -1,0 +1,132 @@
+X229. Targeted checks from the X229 worktree on 16 December 2026.
+
+ParticularPlacePole on f33360d, before completing the J, P and K ends.
+The spin_lift proof body and dependency closure have not changed.
+'QS.PressurePlace.Orbit.spin_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Partial checks of imported declarations on b333491. Unchanged in ea5c99e.
+swarm/sw lean-pressure X229 lake lean scratch/Partial.lean
+
+import QS.Proofs.PlaceMixtureCrossElim
+import QS.Proofs.PlaceMixtureLift
+import QS.Proofs.PlaceMixtureSpinEnd
+import QS.Proofs.PlaceMixtureSum
+import QS.Proofs.PlaceMixtureHalfSchedule
+import QS.Proofs.PlaceMixtureLineLower
+import QS.Proofs.PlaceMixtureLineSelect
+import QS.Proofs.PlaceMixtureLineUse
+import QS.Data.PlaceMixtureEnd0
+import QS.Data.PlaceMixtureEnd1
+import QS.Data.PlaceMixtureEnd2
+import QS.Data.PlaceMixtureHalfFast
+import QS.Data.PlaceMixtureHalfLeft
+import QS.Data.PlaceMixtureHalfRight
+import QS.Data.PlaceMixtureLinearLeft
+import QS.Data.PlaceMixtureLinearRight
+
+open QS.PressurePlace
+#print axioms Orbit.spin_lift_of_tests
+#print axioms LiftJet.Cross.fifth_zero
+#print axioms LiftJet.Cross.half_zero
+#print axioms Orbit.finite_data
+#print axioms LiftJet.Spin.at_end
+#print axioms LiftJet.Spin.Pull.take
+#print axioms SpinEnd.Case0.reject
+#print axioms SpinEnd.Case1.reject
+#print axioms SpinEnd.Case2.reject
+#print axioms Orbit.fast_fourth
+#print axioms LiftJet.Line.Mix.test
+#print axioms LiftJet.Line.Mix.lift
+#print axioms LiftJet.Line.Mix.select
+#print axioms LiftJet.Line.Mix.Slope.Given.test_zero
+#print axioms LiftJet.Line.Mix.Slope.Given.unguard
+#print axioms Pole.K.select
+#print axioms Pole.HalfSeries.Input.jet
+#print axioms Pole.HalfSeries.fast
+#print axioms Pole.HalfSeries.linear
+#print axioms Pole.HalfSeries.Partner.Given.test_zero
+#print axioms Pole.HalfSeries.Partner.from_fast
+#print axioms Pole.HalfSeries.Partner.from_linear
+#print axioms HalfUnit.Fast.reject
+#print axioms HalfUnit.Left.reject
+#print axioms HalfUnit.Right.reject
+#print axioms HalfUnit.LinearLeft.reject
+#print axioms HalfUnit.LinearRight.reject
+
+'QS.PressurePlace.Orbit.spin_lift_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Cross.fifth_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Cross.half_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.finite_data' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Spin.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Spin.Pull.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SpinEnd.Case0.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SpinEnd.Case1.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.SpinEnd.Case2.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.fast_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Line.Mix.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Line.Mix.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Line.Mix.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Line.Mix.Slope.Given.test_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.LiftJet.Line.Mix.Slope.Given.unguard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.K.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.Input.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.Partner.Given.test_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.Partner.from_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Pole.HalfSeries.Partner.from_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.HalfUnit.Fast.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.HalfUnit.Left.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.HalfUnit.Right.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.HalfUnit.LinearLeft.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.HalfUnit.LinearRight.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Combined conditional diagnostic on ea5c99e.
+swarm/sw lean-pressure X229 lake lean scratch/Combined.lean
+The following output is for conditional versions, with the three direct
+calculation files turned into explicit Pending propositions, and with
+FiniteData explicit in spin_test. Only spin_lift is unconditional here.
+
+namespace QS.PressurePlace.LiftJet.Spin.Pull.Branch
+
+open SpinEnd Face
+
+structure Pending : Prop where
+  qSlow : slow.slowCheck rowQ (3528^10) (3*3528^9) Case2.p0 Case2.p1 Case2.p2 Case2.p3 = true
+  qMain : main.Qcheck rowQ true (784*3528^5) (392*3528^5) Case0.p0 Case0.p1 Case0.p2 = true
+  qExc : exceptional.Qcheck rowQ false (196*3528^5) (196*3528^5) Case1.p0 Case1.p1 Case1.p2 = true
+  detMain : main.detCheck rowC cleanM true (-196608*3528^26) 5 2 Case0.p3 = true
+  detExc : exceptional.detCheck rowC cleanM false (-393216*3528^26) 0 0 Case1.p3 = true
+
+end QS.PressurePlace.LiftJet.Spin.Pull.Branch
+namespace QS.PressurePlace.Pole.HalfSeries.Partner
+
+open HalfUnit
+
+structure Pending : Prop where
+  fast_ok : fast.test [Fast.p0,Fast.p1,Fast.p2] = true
+  left_ok : left.test [Left.p0,Left.p1,Left.p2,Left.p3] = true
+  right_ok : right.test [Right.p0,Right.p1,Right.p2,Right.p3] = true
+
+end QS.PressurePlace.Pole.HalfSeries.Partner
+namespace QS.PressurePlace.LiftJet.Line.Mix.Slope
+
+open HalfUnit
+
+structure Pending : Prop where
+  left_ok : left.test [LinearLeft.p0,LinearLeft.p1,LinearLeft.p2,LinearLeft.p3] = true
+  right_ok : right.test [guarded LinearRight.p0,guarded LinearRight.p1,guarded LinearRight.p2] = true
+
+end QS.PressurePlace.LiftJet.Line.Mix.Slope
+
+'QS.PressurePlace.Orbit.spin_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.spin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.half_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Orbit.finite_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cache status ea5c99e. Exit 3.
+swarm/sw lean-pressure X229 lake build --no-build QS.Proofs.ParticularPlacePole
+Some required targets logged failures:
+- QS.Proofs.PlaceMixtureJCheck
+- QS.Proofs.PlaceMixtureHalfCheck
+- QS.Proofs.PlaceMixtureLineCheck
