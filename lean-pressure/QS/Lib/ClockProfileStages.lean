@@ -107,10 +107,11 @@ theorem advance (n : ℕ) (h : w.solve (n+2) = w.pair (n+2)) :
     (w.state (n+1)).step (n+2) (w.input (n+2)) = w.state (n+2) := by
   unfold solve at h
   simp only [J.packed_eq] at h
+  conv_rhs => rw [state,ite_eq_right (Nat.succ_ne_zero n)]
   let t := ((w.state (n+1)).tilt (n+2)).phase (n+2)
   exact congrArg (fun p : P s × P s => t.complete (n+2) p.1 p.2) h
 
-structure Valid : Prop where
+structure Valid (w : Steps s) : Prop where
   two : w.solve 2 = w.pair 2
   mix : w.fromMix = w.current
   three : w.solve 3 = w.pair 3

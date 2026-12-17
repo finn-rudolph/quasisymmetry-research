@@ -1,27 +1,31 @@
 module
 
-public import QS.Lib.ClockProfileReuse
+public import QS.Proofs.ClockProfileSteps
 
-/-! One shared computation per profile. Identify all seven witnesses
-from gen/clock_profile_shared.py with the original recurrence, checking
-the Q₃ and M₃ pivots at the same time. Neither application has to
-reconstruct the recurrence again. -/
+/-! Identify the seven witnesses from gen/clock_profile_shared.py with
+the original recurrence and check the Q₃ and M₃ pivots. After rewriting
+via the verified steps only the residuals and projection remain. Both
+applications share this comparison. -/
 
 public section
 namespace QS.ClockProfile.Kind
 
 -- The nested reads of the packed terms exceed the default depth.
 set_option maxRecDepth 1000000 in
--- Reconstruct the eight residuals through order six and compare every term.
-set_option maxHeartbeats 100000000 in
-theorem fast_agrees : fast.Agrees :=
-  @of_decide_eq_true _ fast.agreesTest (by decide +kernel)
+-- Compute all eight residuals from the verified state and compare every term.
+set_option maxHeartbeats 1000000000 in
+theorem fast_agrees : fast.Agrees := by
+  simp only [Agrees,pivotTest,rcTest,rows,project,lower,energy,solution,rest,
+    pivotR,pivotRc,H4,fast_steps.quad,fast_steps.mixed,fast_steps.full]
+  decide +kernel
 
 -- The linear case has the same nested reads.
 set_option maxRecDepth 1000000 in
--- Reconstruct all eight residuals with the larger linear coefficients.
-set_option maxHeartbeats 100000000 in
-theorem linear_agrees : linear.Agrees :=
-  @of_decide_eq_true _ linear.agreesTest (by decide +kernel)
+-- Compute the residuals and projections in the second quadratic field.
+set_option maxHeartbeats 1000000000 in
+theorem linear_agrees : linear.Agrees := by
+  simp only [Agrees,pivotTest,rcTest,rows,project,lower,energy,solution,rest,
+    pivotR,pivotRc,H4,linear_steps.quad,linear_steps.mixed,linear_steps.full]
+  decide +kernel
 
 end QS.ClockProfile.Kind
