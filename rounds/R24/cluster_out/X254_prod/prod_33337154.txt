@@ -1,0 +1,82 @@
+cluster_out.py copy of job 33337154 (request X254/prod), 12-16 21:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33337154|X254-prod|mit_preemptable|COMPLETED|0:0|02:20:11|12:00:00|2026-12-16T19:02:45|2026-12-16T21:22:56|0|node2436|4|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X254/prod/slurm-%j.out
+33337154.batch|batch||COMPLETED|0:0|02:20:11||2026-12-16T19:02:45|2026-12-16T21:22:56||node2436|4||340018532K||
+33337154.extern|extern||COMPLETED|0:0|02:20:11||2026-12-16T19:02:45|2026-12-16T21:22:56||node2436|4||||
+
+== Slurm log slurm-33337154.out (7819 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X254/prod/slurm-33337154.out
+host node2436 job 33337154 restart 0 start 2026-12-16T19:02:47-05:00 checkout c6255087a: swarm/ORCH/cluster/pressure_merged.sh X254 af7e72589f3ca815367b27ced5075e461bcecf26 targets prod
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2436: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X254/prod af7e72589f3ca815367b27ced5075e461bcecf26, attempt run-33337154-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 4 threads, address limit (KiB) unlimited
+warning: QS/Proofs/ParticularPlaceTilts.lean:47:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlaceTilts.lean:64:8: declaration uses `sorry`
+⚠ [8708/8746] Replayed QS.Proofs.ParticularPlacePole
+warning: QS/Proofs/ParticularPlacePole.lean:22:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:28:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/ParticularPlacePole.lean:71:8: declaration uses `sorry`
+⚠ [8740/8746] Replayed QS.Proofs.QuarticRigidityPole
+warning: QS/Proofs/QuarticRigidityPole.lean:25:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'QS.Quartic.Ellipse.Half.pu23_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferRemainder' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.pu23_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferC52' depends on axioms: [propext]
+'QS.QuarticRigidity_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureRows.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularConics.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.QuarticRigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Full.checks5' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.y5_check' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Full.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Full.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Tables.jc32_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq3_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq4_check' depends on axioms: [propext]
+OPEN QS.Quartic.Ellipse.Half.pu23_check []
+OPEN QS.Quartic.Ellipse.Half.pv32_check []
+OPEN QS.Quartic.Ellipse.Half.transferRemainder []
+OPEN QS.Quartic.Ellipse.Half.pu23_rep []
+OPEN QS.Quartic.Ellipse.Half.pv32_rep []
+OPEN QS.Quartic.Ellipse.Half.transferC52 []
+OPEN QS.QuarticRigidity_of []
+OPEN QS.PressureRows.proof []
+OPEN QS.ParticularConics.proof [QS.ParticularAlg.Fast.Branch.Angle.axis, QS.ParticularAlg.Fast.Branch.Angle.moving, QS.ParticularAlg.Fast.Branch.Isolated.exclude, QS.ParticularAlg.Fast.Branch.Isotropic.tilt, QS.ParticularAlg.Fast.Branch.LargeTilt.exclude, QS.ParticularAlg.Fast.Branch.Signed.Path.axis_products, QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series, QS.ParticularAlg.Fast.Branch.Signed.Path.mixed_products, QS.ParticularAlg.Fast.Branch.Signed.Path.right_coefficients, QS.ParticularAlg.Fast.Branch.Signed.TiltCurve.quadratic, QS.ParticularAlg.Fast.Branch.Signed.signed_lift, QS.ParticularAlg.Fast.Branch.Station.first, QS.ParticularAlg.Fast.Branch.Station.second, QS.ParticularAlg.Fast.Branch.Vertical.axis, QS.ParticularAlg.Fast.Branch.Vertical.beta, QS.ParticularAlg.Fast.Branch.Vertical.line, QS.ParticularAlg.Fast.Branch.principal_faces, QS.ParticularAlg.fast_early, QS.ParticularAlg.fast_pair, QS.PressurePlace.Orbit.double_test, QS.PressurePlace.Orbit.fast_coeff, QS.PressurePlace.Orbit.finite_mixture, QS.PressurePlace.Orbit.half_residual, QS.PressurePlace.Orbit.linear_coeff, QS.PressurePlace.Orbit.linear_test, QS.PressurePlace.Orbit.spin_fine, QS.PressurePlace.Orbit.spin_lift, QS.PressurePlace.Orbit.spin_test, QS.PressurePlace.Orbit.tilt_both, QS.PressurePlace.Orbit.zero_one_sided, QS.PressurePlace.Orbit.zero_slow]
+OPEN QS.QuarticRigidity.proof [QS.ParticularAlg.Fast.Branch.Angle.axis, QS.ParticularAlg.Fast.Branch.Angle.moving, QS.ParticularAlg.Fast.Branch.Isolated.exclude, QS.ParticularAlg.Fast.Branch.Isotropic.tilt, QS.ParticularAlg.Fast.Branch.LargeTilt.exclude, QS.ParticularAlg.Fast.Branch.Signed.Path.axis_products, QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series, QS.ParticularAlg.Fast.Branch.Signed.Path.mixed_products, QS.ParticularAlg.Fast.Branch.Signed.Path.right_coefficients, QS.ParticularAlg.Fast.Branch.Signed.TiltCurve.quadratic, QS.ParticularAlg.Fast.Branch.Signed.signed_lift, QS.ParticularAlg.Fast.Branch.Station.first, QS.ParticularAlg.Fast.Branch.Station.second, QS.ParticularAlg.Fast.Branch.Vertical.axis, QS.ParticularAlg.Fast.Branch.Vertical.beta, QS.ParticularAlg.Fast.Branch.Vertical.line, QS.ParticularAlg.Fast.Branch.principal_faces, QS.ParticularAlg.fast_early, QS.ParticularAlg.fast_pair, QS.PressurePlace.Orbit.double_test, QS.PressurePlace.Orbit.fast_coeff, QS.PressurePlace.Orbit.finite_mixture, QS.PressurePlace.Orbit.half_residual, QS.PressurePlace.Orbit.linear_coeff, QS.PressurePlace.Orbit.linear_test, QS.PressurePlace.Orbit.spin_fine, QS.PressurePlace.Orbit.spin_lift, QS.PressurePlace.Orbit.spin_test, QS.PressurePlace.Orbit.tilt_both, QS.PressurePlace.Orbit.zero_one_sided, QS.PressurePlace.Orbit.zero_slow]
+wall 46.91 s, user 10.14 s, system 3.59 s, largest process RSS 2514484 KiB
+'QS.Quartic.Ellipse.Half.pu23_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferRemainder' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.pu23_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.pv32_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.transferC52' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Full.checks5' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Full.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Full.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.y5_check' depends on axioms: [propext]
+'QS.Quartic.Ellipse.Half.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.Half.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Tables.jc32_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq3_check' depends on axioms: [propext]
+'QS.Quartic.Tables.bq4_check' depends on axioms: [propext]
+'QS.QuarticRigidity_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureRows.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticRigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+X254 targeted build and comparison passed
+Target checks X254 af7e72589f3ca815367b27ced5075e461bcecf26 passed.
+rc=0 end 2026-12-16T21:22:56-05:00
