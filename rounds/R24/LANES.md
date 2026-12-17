@@ -1,4 +1,4 @@
-Last updated 2026-12-16 22:39 by the orchestrator
+Last updated 2026-12-16 23:00 by the orchestrator
 
 # Round 24: lanes
 
@@ -89,8 +89,6 @@ The workstation was suspended 13:46–14:17 EST on 15 Dec. X214, X241, X244, X25
 From 14 Dec 19:41 use Astra xhigh for all new work, retries and referees. The four unstarted proof briefs moved from M258–M261 to X187–X190.
 
 X236 reserved for [pressure-only checker optimization](../../swarm/X236/BRIEF.md), Astra xhigh, deferred until full-proof profiling.
-
-X288 reserved for [the zero-velocity angular axis in 20](../../swarm/X288/BRIEF.md).
 
 X289 reserved for [ordinary zeros of curvature in 25](../../swarm/X289/BRIEF.md).
 
@@ -289,6 +287,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 20:46, 5 h | ENDED. Integration pending. [Both leading comparisons proved with all guards retained](../../swarm/X282/REVIEW.md). Astra 26,880,461 tokens. Referee 671,898 tokens. |
 | X283 | the exceptional phases in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 21:14, 5 h | ENDED. Integration pending. [Both exceptional cases proved without first_zero and eight axiom checks passed](../../swarm/X283/result.md). Astra 40,525,634 tokens. |
 | X284 | the isolated spin direction in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 21:16, 5 h | ENDED. Integration pending. [Both isolated spin tests proved and the application in 13 checked](../../swarm/X284/result.md). Astra 37,721,596 tokens. |
-| X285 | the pure beta direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:32, 5 h | RUNNING. [Brief](../../swarm/X285/BRIEF.md). Establish the cyclic leading equations and exclude the pure beta direction in both systems. |
+| X285 | the pure beta direction in 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 22:32, 5 h | ENDED. Integration pending. [Both pure beta cases and the application in 13 verified](../../swarm/X285/result.md). Astra 23,131,570 tokens. |
 | X286 | the secondary equilibria in 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 22:34, 5 h | RUNNING. [Brief](../../swarm/X286/BRIEF.md). Prove the two secondary comparisons, testing reuse of the normalized section for 13. |
 | X287 | the positive grading and projection in 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 22:36, 5 h | RUNNING. [Brief](../../swarm/X287/BRIEF.md). Construct the completed branch, orbit field embedding and angular projection from the given center. |
+| X288 | the zero-velocity angular axis in 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 23:00, 5 h | RUNNING. [Brief](../../swarm/X288/BRIEF.md). Exclude the two zero-velocity directions on the finite conic. |
