@@ -1,4 +1,9 @@
-STATUS 04:21 | now: divergent-spin row | since last: bounded applications at d569c35 | next: test oscillator elimination in divergent case
+STATUS 04:30 | now: divergent integral elimination | since last: new four-row route and divergent indicial at 40de79e | next: solve the integer jets and verify on cluster
+ORCH preferred pin 40de79e if the next stage is not already running. Generalizes the existing lift and includes the divergent indicial test. From lean-pressure please run
+`lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Lib.ClockOrdinaryPoleDivergentRoots QS.Proofs.ClockCurveExclusionLocal`
+after State passes. No changes to the previously verified comparison kernels.
+New shortcut from X152 ordinary.Lift. Using only Q₂,C,M,N, solve M₀ for a, the real part of N₁+8rM₁ for B, then the remaining order one equations for c₁₂,b₂₀. Solve M₂ for I₄, M₃ for c. N₂ and the imaginary part of N₃ relate Δ,W,1/n⁴. Use M₄ to eliminate b. M₅ and M₆ reduce to degree 8 and 11 polynomials in Δ with gcd 1. This avoids the new A₄₂ and B families. Scratch small.py in lean-pressure for exploration. Need certify all pivots, recurrence and eliminations, including n≠0 and r²,y². No GAP. No local Lean.
+
 ORCH preferred pin d569c35 supersedes 31ab5aa. Once State passes, please run from lean-pressure
 `lake build QS.Lib.ClockOrdinaryPoleIntegerRows QS.Lib.ClockOrdinaryPoleIntegerCheck QS.Proofs.ClockCurveExclusionLocal`
 using matching caches, single Lean thread. Includes direct tests and applications. The two verified leading comparisons are unchanged. Linear first order uses N₁ + 8r M₁ − 4A M₀ plus Q₁ and Π, removing both oscillator entries and forcing A = B = 0 without the reduced B calculation. Only divergent_false still has a named admission in the new comparison chain. No local Lean during the audit.
