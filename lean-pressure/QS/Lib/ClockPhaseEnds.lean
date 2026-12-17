@@ -100,7 +100,7 @@ theorem Frame.angle_bound (h : Frame u r L) (hv : v.o u.z < 0) :
 
 theorem Pair.linear (p : Pair u a) (h : Frame u r L) (hv : v.o u.z < 0) :
     lift u (T u a)/u.z ∈ v.reg := by
-  have ht := ((p.leading hv).inv ((map_ne_zero _).mpr p.nz)).reg
+  have ht := ((Pair.leading (a := a) hv).inv ((map_ne_zero _).mpr p.nz)).reg
   have hd : slope u a - c Complex.I*T u a ∈ v.reg := by
     convert v.reg.mul_mem (v.const Complex.I) (v.reg.sub_mem (v.const (s a))
       (v.reg.mul_mem (v.reg.mul_mem (ofNat_mem _ 2) (v.const a)) (v.inv_mem hv.le))) using 1

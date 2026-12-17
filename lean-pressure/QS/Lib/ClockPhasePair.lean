@@ -137,6 +137,7 @@ theorem bad_at (hv : v.o u.z = 0) (ht : v.small (T u a)) : Bad u v := by
   rw [v.bar_mem,u.cF] at hh
   exact ⟨hv,hh⟩
 
+omit p in
 theorem leading (hv : v.o u.z < 0) : Near v (T u a / u.z) (conj a) := by
   have hi := v.small_inv hv
   have hh := hi.mul (v.reg.sub_mem (v.reg.mul_mem (v.const a) hi.regular) (v.const (s a)))
@@ -148,7 +149,7 @@ theorem leading (hv : v.o u.z < 0) : Near v (T u a / u.z) (conj a) := by
 theorem nzT : T u a ≠ 0 := by
   obtain ⟨w,hw⟩ := u.phase.pole
   intro he
-  have hh := p.leading hw
+  have hh := leading (a := a) hw
   rw [he,zero_div] at hh
   exact p.nz ((map_eq_zero _).mp (hh.eq (near_zero w)))
 

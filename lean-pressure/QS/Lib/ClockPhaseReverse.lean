@@ -60,7 +60,7 @@ theorem Two.index (p : Two u a b) (h : Frame u r L) (ht : Tests u k) : L = 2 := 
     rw [sq,← div_div]; exact v.div_mem (hi v hv) hv.le) hz
   obtain ⟨v,hv⟩ := u.phase.pole
   have hd' : d = 0 := by
-    have hh := (Near.const v d).mul ((p.left.leading hv).mul (p.right.leading hv))
+    have hh := (Near.const v d).mul ((Pair.leading (a := a) hv).mul (Pair.leading (a := b) hv))
     rw [div_mul_div_comm,← productLine,← mul_div_assoc,← hd,← div_div] at hh
     have ht' : v.small (f/u.z/u.z) := by
       rw [div_eq_mul_inv,mul_comm]; exact (v.small_inv hv).mul (hi v hv)

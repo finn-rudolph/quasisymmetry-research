@@ -94,8 +94,8 @@ theorem divide (h : Frame u r L) (hf : f ∈ rational u) (hc : laurentConj f = f
       exact hx.divide (mul_mem (T_rat u a) (T_rat u b)) hh.1 hh.2 hf (hz v hb)
     exact v.div_mem (ho v hv) (le_of_not_gt fun hh => ht (Or.inr hh))
   have hi' (v : Place) (hv : v.o u.z < 0) : f/productLine u a b ∈ v.reg := by
-    have hx := ((p.left.leading hv).inv ((map_ne_zero _).mpr p.left.nz)).reg
-    have hy := ((p.right.leading hv).inv ((map_ne_zero _).mpr p.right.nz)).reg
+    have hx := ((Pair.leading (a := a) hv).inv ((map_ne_zero _).mpr p.left.nz)).reg
+    have hy := ((Pair.leading (a := b) hv).inv ((map_ne_zero _).mpr p.right.nz)).reg
     convert v.reg.mul_mem (hi v hv) (v.reg.mul_mem hx hy) using 1
     rw [productLine]
     field_simp [u.nz,p.left.nzT,p.right.nzT]
