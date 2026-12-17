@@ -178,10 +178,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - The X254stage branch at `0607579` is a trial combination of X254
   and X262 on the X307 inputs. Do not merge it directly. X262/impact
-  33417896 checks the effect of regrouping on the shared signed imports
-  and probes the X292 result with Lake --no-build. Keep 33300010 and
-  33402889. If stale, schedule those costly checks individually with the
-  regrouped inputs before the combined cluster audit. Use the source and
+  33417896 rebuilt AlgStarField and AlgStarJet in 109 seconds and
+  Lake confirmed the signed check requires recompilation with X262.
+  Include the regrouping when scheduling the costly calculations
+  individually before the combined cluster audit. Keep 33300010 and
+  the new 33417896 cache. Use the source and
   toolchain checks in [pressure_cache.py](cluster/pressure_cache.py).
   X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
   [quartic input index entry](../X262/result.md#grouping-and-reuse).
@@ -218,7 +219,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Check source hashes and let Lake verify freshness. Reclaim redundant
   private builds promptly. After file quota failures on 17 Dec, the
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
-  X300/rows and X296/rows caches are in
+  X300/rows, X296/rows, X304/prepared, X305/series and X306/endpoint
+  caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
   Avoid duplicating old builds. Use small batches. Live counts via `du --inodes` beat the delayed quotas.

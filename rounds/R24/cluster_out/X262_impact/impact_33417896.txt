@@ -1,0 +1,30 @@
+cluster_out.py copy of job 33417896 (request X262/impact), 12-17 08:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33417896|X262-impact|mit_preemptable|FAILED|3:0|00:03:54|04:00:00|2026-12-17T08:41:54|2026-12-17T08:45:48|0|node2414|4|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X262/impact/slurm-%j.out
+33417896.batch|batch||FAILED|3:0|00:03:54||2026-12-17T08:41:54|2026-12-17T08:45:48||node2414|4||12442116K||
+33417896.extern|extern||COMPLETED|0:0|00:03:54||2026-12-17T08:41:54|2026-12-17T08:45:48||node2414|4||||
+
+== Slurm log slurm-33417896.out (1291 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X262/impact/slurm-33417896.out
+host node2414 job 33417896 restart 0 start 2026-12-17T08:41:57-05:00 checkout 5bee59a83: swarm/ORCH/cluster/pressure_merged.sh X262 0607579db330fd1655ec823d30fc6cca56a96c47 targets impact
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X262/impact 0607579db330fd1655ec823d30fc6cca56a96c47, attempt run-33417896-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33402889, 4 threads, address limit (KiB) unlimited
+Copied 113 modules with matching sources for Lake to check.
+Building QS.Proofs.AlgStarField QS.Lib.AlgStarJet
+Build completed successfully (7849 jobs).
+wall 109.12 s, user 45.99 s, system 7.03 s, largest process RSS 3065220 KiB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, f.δ.leibniz, f.δ.map_natCast, add_zero, smul_eq_mul, hd, map_mul, map_natCast, hc,
+    map_zero, zero_mul] at h₀
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [7850/7851] Building QS.Proofs.AlgIsotropicCheck
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- QS.Proofs.AlgIsotropicCheck
+Lake freshness probe exit 3 (no compilation of AlgIsotropicCheck)
+rc=3 end 2026-12-17T08:45:47-05:00
