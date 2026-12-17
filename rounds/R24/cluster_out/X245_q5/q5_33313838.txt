@@ -1,0 +1,78 @@
+cluster_out.py copy of job 33313838 (request X245/q5), 12-16 19:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33313838|X245-q5|mit_preemptable|OUT_OF_MEMORY|0:125|03:15:38|05:00:00|2026-12-16T16:07:04|2026-12-16T19:22:42|0|node4300|2|800G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-%j.out
+33313838.batch|batch||OUT_OF_MEMORY|0:125|03:15:38||2026-12-16T16:07:04|2026-12-16T19:22:42||node4300|2||838858740K||
+33313838.extern|extern||COMPLETED|0:0|03:15:38||2026-12-16T16:07:04|2026-12-16T19:22:42||node4300|2||||
+
+== Slurm log slurm-33313838.out (5723 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X245/q5/slurm-33313838.out
+host node4300 job 33313838 restart 0 start 2026-12-16T16:07:06-05:00 checkout 27814b68f: swarm/ORCH/cluster/pressure_merged.sh X245 94d8a1a5f61bbb6bc278f46d338c9af5771ab659 targets q5
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node4300: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X245/q5 94d8a1a5f61bbb6bc278f46d338c9af5771ab659, attempt run-33313838-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33285112, 2 threads, address limit (KiB) unlimited
+Building QS.Data.ClockHarmonicMatchedLast
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:115:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:126:86: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:227:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/PressureQuarticKeySound.lean:296:46: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7607/7631] Built QS.Lib.ParticularPlaceCurve (7.6s)
+✔ [7614/7631] Built QS.Data.ClockDiskInputRowQ4 (20s)
+✔ [7617/7631] Built QS.Lib.ClockDiskInputWide (11s)
+✔ [7619/7631] Built QS.Lib.ParticularPlaceGerm (6.5s)
+✔ [7621/7643] Built QS.Lib.ClockDiskInputQ4 (5.9s)
+✔ [7623/7643] Built QS.Lib.ParticularPlaceFormula (6.0s)
+✔ [7625/7643] Built QS.Lib.PlaceProjectionXl (57s)
+✔ [7627/7643] Built QS.Lib.ParticularPlaceEval (6.7s)
+✔ [7629/7643] Built QS.Lib.PlaceProjectionProducts (111s)
+✔ [7631/7657] Built QS.Lib.ClockDiskInputCurve (7.2s)
+✔ [7633/7657] Built QS.Lib.PlaceProjectionLong (22s)
+✔ [7635/7657] Built QS.Lib.ClockDiskInputQ4Curve (6.2s)
+✔ [7637/7661] Built QS.Lib.PlaceProjectionMinors (67s)
+✔ [7639/7663] Built QS.Lib.PlaceProjectionJac (27s)
+✔ [7641/7663] Built QS.Lib.ClockDiskInputJets (7.3s)
+✔ [7643/7673] Built QS.Lib.PlaceProjectionWN (41s)
+✔ [7644/7673] Built QS.Lib.PlaceProjectionBefore (13s)
+✔ [7647/7673] Built QS.Data.ClockDiskInputRow52 (70s)
+✔ [7649/7673] Built QS.Lib.ClockDiskInputSources (14s)
+✔ [7651/7675] Built QS.Data.ClockDiskInputRow54 (24s)
+✔ [7653/7677] Built QS.Lib.PlaceProjectionWL (42s)
+✔ [7657/7689] Built QS.Lib.ClockDiskInputFive (6.4s)
+✔ [7661/7689] Built QS.Lib.PlaceProjectionPu (50s)
+✔ [7665/7689] Built QS.Lib.ClockDiskInputFiveCurve (6.7s)
+✔ [7668/7689] Built QS.Lib.PlaceProjectionPv (64s)
+✔ [7672/7689] Built QS.Lib.PlaceProjectionCompare (13s)
+✔ [7674/7689] Built QS.Proofs.PlaceProjectionQuartic (6.2s)
+✔ [7676/7689] Built QS.Lib.ClockDiskInputBase (7.2s)
+✔ [7678/7689] Built QS.Lib.ClockDiskInputBaseFive (7.2s)
+✔ [7680/7689] Built QS.Lib.ClockHarmonicInput (19s)
+✔ [7682/7689] Built QS.Lib.ClockHarmonicRows (7.6s)
+✔ [7684/7689] Built QS.Lib.ClockHarmonicEleven (19s)
+✔ [7686/7689] Built QS.Lib.ClockHarmonicFifth (6.5s)
+✖ [7688/7689] Building QS.Data.ClockHarmonicMatchedLast (10241s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X245/q5/run-33313838-0/project/lean-pressure/QS/Data/ClockHarmonicMatchedLast.lean -o ~/orcd/scratch/orch/out/X245/q5/run-33313838-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedLast.olean -i ~/orcd/scratch/orch/out/X245/q5/run-33313838-0/project/lean-pressure/.lake/build/lib/lean/QS/Data/ClockHarmonicMatchedLast.ilean -c ~/orcd/scratch/orch/out/X245/q5/run-33313838-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedLast.c --setup ~/orcd/scratch/orch/out/X245/q5/run-33313838-0/project/lean-pressure/.lake/build/ir/QS/Data/ClockHarmonicMatchedLast.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- QS.Data.ClockHarmonicMatchedLast
+error: build failed
+Command exited with non-zero status 1
+wall 11688.08 s, user 6470.57 s, system 4738.79 s, largest process RSS 836871464 KiB
+rc=1 end 2026-12-16T19:22:42-05:00
+[2026-12-16T19:22:42.286] error: Detected 1 oom_kill event in StepId=33313838.batch. Some of the step tasks have been OOM Killed.
