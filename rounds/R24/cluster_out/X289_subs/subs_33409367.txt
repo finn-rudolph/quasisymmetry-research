@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33409367 (request X289/subs), 12-17 08:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33409367|X289-subs|mit_preemptable|FAILED|1:0|00:06:14|06:00:00|2026-12-17T08:02:40|2026-12-17T08:08:54|0|node2602|4|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/subs/slurm-%j.out
+33409367.batch|batch||FAILED|1:0|00:06:14||2026-12-17T08:02:40|2026-12-17T08:08:54||node2602|4||26548168K||
+33409367.extern|extern||COMPLETED|0:0|00:06:14||2026-12-17T08:02:40|2026-12-17T08:08:54||node2602|4||||
+
+== Slurm log slurm-33409367.out (5502 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/subs/slurm-33409367.out
+host node2602 job 33409367 restart 0 start 2026-12-17T08:02:42-05:00 checkout 3ffdcc075: swarm/ORCH/cluster/pressure_merged.sh X289 d5be35bac70858a3981e2e2edd59c1eeca0e454e targets subs
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/subs d5be35bac70858a3981e2e2edd59c1eeca0e454e, attempt run-33409367-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33403686, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceConclusion
+warning: QS/Lib/RankDiskReconstructJet.lean:46:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:46:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:51:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:51:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:56:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:56:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:58:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:62:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:66:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:72:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [7840/7853] Built QS.Lib.ClockZeroPlaceSlowInput (151s)
+✔ [7842/7853] Built QS.Lib.ClockZeroPlaceSlowScale (6.5s)
+✔ [7844/7853] Built QS.Lib.ClockZeroPlaceSlowRegular (5.7s)
+✔ [7846/7853] Built QS.Lib.ClockZeroPlaceSlowLast (5.0s)
+✖ [7848/7853] Building QS.Lib.ClockZeroPlaceDisk (289s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/subs/run-33409367-0/project/lean-pressure/QS/Lib/ClockZeroPlaceDisk.lean -o ~/orcd/scratch/orch/out/X289/subs/run-33409367-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceDisk.olean -i ~/orcd/scratch/orch/out/X289/subs/run-33409367-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceDisk.ilean -c ~/orcd/scratch/orch/out/X289/subs/run-33409367-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceDisk.c --setup ~/orcd/scratch/orch/out/X289/subs/run-33409367-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceDisk.setup.json --json
+error: QS/Lib/ClockZeroPlaceDisk.lean:78:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:97:16: (kernel) unknown constant '_private.QS.Lib.ClockZeroPlaceDisk.0.QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.signed_kept'
+error: QS/Lib/ClockZeroPlaceDisk.lean:112:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:135:16: (kernel) deterministic timeout
+error: QS/Lib/ClockZeroPlaceDisk.lean:154:8: (kernel) unknown constant '_private.QS.Lib.ClockZeroPlaceDisk.0.QS.ClockCurve.Curve.ZeroPlace.Code.Small.Disk.tilt'
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceDisk
+error: build failed
+Command exited with non-zero status 1
+wall 311.87 s, user 430.67 s, system 13.14 s, largest process RSS 14883360 KiB
+rc=1 end 2026-12-17T08:08:53-05:00

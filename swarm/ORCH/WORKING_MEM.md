@@ -130,8 +130,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   the reduction conditional on five inputs. X307 will connect them
   once X292 and X304–X306 have supplied their lemmas.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
-  eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
-  products and X276’s four N modules. Return X271’s completed signed tests
+  eleventh-order test exhausted 768 GiB. X271 is applying X275’s mixed
+  products and X276’s four N modules. 33392623 began paging at
+  1280 GiB at 08:05. Let the run continue while X271 considers a
+  simpler check if needed. Return X271’s completed signed tests
   to X272 after comparing all signed modules. Review any new admissions.
 - X272 at `2d499bb` already has X276, X280’s signed seventh and X281’s
   projected quadratics. Orders 33392407 and RightDirect 33359854 passed,
@@ -145,7 +147,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X292 includes
   X281’s 60 shared modules and six X271 modules through `7163269`.
   X292/tilt 33402889 passed at `a05f818` using 33341256. Keep the
-  verified build for the joint audit. Installed in X292 for the applications.
+  verified build for the joint audit. X292’s two applications and
+  all twelve axiom checks passed, accepted at `3d14f22`.
 
 #### Statement 25
 
@@ -155,7 +158,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X289 removed zero coefficients from exact comparisons. All four
   arithmetic modules in 33402585 built and were installed and checked.
   The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
-  Await X289/subs 33409367 at `d5be35b` for SlowInput and Disk.
+  X289/subs 33409367 at `d5be35b` passed SlowInput. Four modules
+  installed. Three deterministic timeouts in Disk remain. Keep 33409367.
   Signed and its axiom check passed and were installed too. Retain
   33403686, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
