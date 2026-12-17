@@ -120,7 +120,8 @@ theorem half_row {p : CPoly} (hh : Small.halfOk p = true) (hj : j^2 = -1)
   obtain ⟨hb,hs⟩ := Bool.and_eq_true_iff.mp hh
   have hk : data u j 0 * data u j 1 = 1 := by
     change u.k * jetVars u.d u.s 1 = _
-    rw [jet_k_inv u.hr u.hs,mul_inv_cancel₀ u.nk]
+    rw [jet_k_inv u.hr u.hs]
+    exact mul_inv_cancel₀ u.nk
   have hn : data u j 2 * data u j 3 = 1 := by
     change jetVars u.d u.s 2 * jetVars u.d u.s 3 = _
     rw [jet_n,jet_n_inv]
@@ -161,7 +162,7 @@ theorem impossible (h : Quiet u v j) (w : Local u v) (ho : w.θ ≤ v.o u.K) (ch
       (by rw [w.kt_eq]; exact h.tilt) (by rw [w.dt_eq]; exact at_self _ ha)
       (by rw [w.rt_eq]; exact at_self _ hb)
     simpa [points,Small.raw,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.P,Code.B,
-      Formula.val,params,h2] using H'
+      Formula.val,params,h2] using! H'
   have hi := w.pentagon na nb la ua lb ub hs
   obtain ⟨eQ,eC,_⟩ := PhaseTest.signed_rows u h.sign
   exact Small.bad_pair (left_ne_zero_of_mul_eq_one hn) hm hsum

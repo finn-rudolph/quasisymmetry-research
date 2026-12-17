@@ -63,7 +63,7 @@ theorem remove (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) :
   have H : Slots l v Small.cap (shifted u j (-1))
       (points Y Small.small (params Y j x m q 0 0 0)) := by
     simpa [points,Small.small,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.P,Code.Q,Code.X,
-      Code.neg,Formula.val,params,h2,m,x] using h.limits w ho hs w.nt he f ht hp hq hd
+      Code.neg,Formula.val,params,h2,m,x] using! h.limits w ho hs w.nt he f ht hp hq hd
   have hi := w.edge hs (by rw [he]; exact h.pos) (by rw [he]; exact h.upper)
   obtain ⟨eQ,eC,_⟩ := PhaseTest.signed_rows u h.sign
   have hm : 0 < m := div_pos h.pos w.hk
@@ -100,7 +100,7 @@ theorem improve (ho : w.θ ≤ v.o u.K) (ch : Small.Checks)
   have H : Slots l v Small.extend (shifted u j (-1))
       (points Y Small.reverse (params Y j x m 0 0 0 z)) := by
     simpa [points,Small.reverse,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.P,Code.B,Code.X,
-      Code.neg,Formula.val,params,h2,m] using
+      Code.neg,Formula.val,params,h2,m] using!
       h.limits w ho hs hr rfl f ht (at_self v h.np) hq' hd
   obtain ⟨eQ,eC,_⟩ := PhaseTest.signed_rows u h.sign
   have hi := w.box hs hr h.pos h.upper hl hu
@@ -169,7 +169,7 @@ theorem exception (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : Fast.Checks)
   have H : Slots l v Small.last (shifted u j (-1))
       (points Y Small.finalData (params Y j 0 m q 0 0 0)) := by
     simpa [points,Small.finalData,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.P,Code.Q,
-      Code.neg,Formula.val,params,h2,m] using h.limits w ho hs w.nt he f hx hp hq hd
+      Code.neg,Formula.val,params,h2,m] using! h.limits w ho hs w.nt he f hx hp hq hd
   have hi := w.edge hs (by rw [he]; exact h.pos) (by rw [he]; exact h.upper)
   have heq := checks_ok ch.lastRows (h.rows ch cc hB hI) hi hn' h19 h.sign H
   have hm1 := Small.exponent_one (left_ne_zero_of_mul_eq_one hn') hm hh heq

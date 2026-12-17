@@ -83,7 +83,7 @@ theorem cut (ch : Slow.Checks) (hp : u.shift j ∉ v.reg) :
       hb (X := dt) (X₀ := 1) (P₀ := -(w.m:ℂ)) (Q₀ := z)
       (by rw [w.dt_eq]; exact ht.tilt) (by rw [w.dt_eq]; exact w.tP)
       (by rw [l.z,mul_one]; exact hz)
-    simpa [points,Slow.normal,Code.P,Code.Q,Code.neg,num,params,Formula.val] using H'
+    simpa [points,Slow.normal,Code.P,Code.Q,Code.neg,num,params,Formula.val] using! H'
   obtain ⟨eQ,eR,_⟩ := Slow.rows u h.sign ch
   obtain ⟨he,hc⟩ := Slow.obstruction_eq (left_ne_zero_of_mul_eq_one hn) h.sign
     (test_ok ch.qc eQ hi hn h19 h.sign H) (test_ok ch.rc eR hi hn h19 h.sign H)
@@ -123,7 +123,7 @@ theorem irregular (ch : Slow.Checks) (hp : u.shift j ∉ v.reg) : u.IrregularAt 
     have H' := (Slow.frame f).slots w.toChart rfl (w.dt_at w.nt) (w.base_rate (w.dt_at w.nt))
       hb (X := dt) (X₀ := 1) (P₀ := -(w.m:ℂ)) (by rw [w.dt_eq]; exact ht.tilt)
       (by rw [w.dt_eq]; exact w.tP) hq
-    simpa [points,Slow.normal,Code.P,Code.Q,Code.neg,num,params,Formula.val] using H'
+    simpa [points,Slow.normal,Code.P,Code.Q,Code.neg,num,params,Formula.val] using! H'
   obtain ⟨eQ,eR,eE⟩ := Slow.rows u h.sign ch
   obtain ⟨he,ha⟩ := Slow.solve (left_ne_zero_of_mul_eq_one hn) h.sign
     (test_ok ch.qe (Slow.cut_eq hB hI eQ) hi hn h19 h.sign H)

@@ -123,7 +123,8 @@ theorem row_zero (hh : valid p = true) (hj : j^2 = -1) (he : Gives (env u j) p 0
   simp only [valid,Bool.and_eq_true] at hh
   have hk : data u j 0 * data u j 1 = 1 := by
     change u.k * jetVars u.d u.s 1 = _
-    rw [jet_k_inv u.hr u.hs,mul_inv_cancel₀ u.nk]
+    rw [jet_k_inv u.hr u.hs]
+    exact mul_inv_cancel₀ u.nk
   have hn : data u j 2 * data u j 3 = 1 := by
     change jetVars u.d u.s 2 * jetVars u.d u.s 3 = _
     rw [jet_n,jet_n_inv]

@@ -37,18 +37,20 @@ theorem Local.band_cone (w : Local u v) (ho : v.o u.K < w.θ)
   have h₁ : 0 ≤ (i:ℚ)+j*2+k*2 := by exact_mod_cast hb.1
   have h₂ : 0 ≤ (j:ℚ)+k := by exact_mod_cast hb.2.1
   have h₃ : 0 ≤ (i:ℚ)+j*2+k*(-2-d) := by exact_mod_cast hb.2.2.1
-  have h₄ : 0 ≤ (j:ℚ)+ -(k:ℚ) := by exact_mod_cast hb.2.2.2
+  have h₄ : 0 ≤ (j:ℚ)+ -(k:ℚ) := by
+    have he : (k:ℚ) ≤ j := by exact_mod_cast hb.2.2.2
+    linarith
   rcases lt_trichotomy (k:ℚ) 0 with hk|hk|hk
   · nlinarith only [mul_nonneg h₁ w.hk.le,mul_nonneg h₂ (sub_nonneg.mpr ho.le),
       mul_neg_of_neg_of_pos hk (sub_pos.mpr hh)]
   · have hk' : k = 0 := by exact_mod_cast hk
     subst k
-    simp at h₁ h₂ ⊢
+    simp only [Int.cast_zero,zero_mul,add_zero] at h₁ h₂ ⊢
     rcases h₂.eq_or_lt with he|he
     · have h0 : j = 0 := by exact_mod_cast he.symm
       subst j
       have hi : 0 < (i:ℚ) := by
-        simp at h₁
+        simp only [Int.cast_zero,zero_mul,add_zero] at h₁
         exact h₁.lt_of_ne (by
           intro h
           have h' : i = 0 := by exact_mod_cast h.symm
@@ -113,7 +115,7 @@ theorem low_shift (h : Steep w j 0) (ch : Checks) : u.shift j ∈ v.reg := by
     simpa only [← mul_div_assoc,div_mul_cancel₀ _ w.nt] using
       v.reg.mul_mem (h.first (Or.inl rfl) ch) hs.regular
   apply w.shift_reg h.sign _ (v.reg.mul_mem w.st.regular hq)
-  rw [shift,sub_mul,div_mul_eq_mul_div,← mul_div_assoc]
+  rw [shift,sub_mul,div_mul_eq_mul_div,mul_div_assoc]
   exact (At.zero.mp h.tilt).sub (by
     rw [mul_comm (c _)]
     exact hs.mul (v.const _))
@@ -131,7 +133,7 @@ theorem high_cut (h : Steep w j 1) (ch : Checks) : u.B = 0 ∧ u.d.profiles.I₂
     simpa [l,Local.scales,Scales.atW,div_eq_mul_inv] using hq
   have H : Slots l v capQ (PhaseTest.data u j)
       (points Y (input (num 1) (num (-1))) (params Y j 0 w.m q 0 0 0)) := by
-    simpa [points,input,Code.neg,num,Formula.val,Code.P,Code.Q,params,Y,sub_eq_add_neg] using
+    simpa [points,input,Code.neg,num,Formula.val,Code.P,Code.Q,params,Y,sub_eq_add_neg] using!
       f.slots w.toChart rfl (w.dt_at w.nt) (w.base_rate (w.dt_at w.nt)) hb (X := dt)
         (X₀ := 1) (P₀ := 1-w.m) (by rw [w.dt_eq]; exact h.tilt)
         (by rw [w.dt_eq]; exact w.p_at h.tilt) hq'
@@ -170,7 +172,7 @@ theorem second (h : Steep w j x) (hx : x = 0 ∨ x = 1) (ch : Checks) :
         (by rw [Scales.z]; simpa only [Int.cast_one] using ha)
         (by rw [w.dt_eq]; exact w.p_at h.tilt) (by rw [w.rt_eq]; exact at_self _ hq)
       simpa [points,bottom,drop,Code.neg,Code.num,Formula.val,Code.P,Code.Q,Code.B,Code.X,params,Y]
-        using hh
+        using! hh
     exact no_low h.sign w.mpos (w.lt_half h.fast) he
       (test_ok ch.qd (shifted_row ch.mq h.sign eQ) hi hn' h19 h.sign H)
       (test_ok ch.cd (shifted_row ch.mc h.sign eC) hi hn' h19 h.sign H)
@@ -208,7 +210,7 @@ theorem impossible (h : Steep w j x) (hx : x = 0 ∨ x = 1) (ch : Checks) : Fals
         (by rw [Scales.z]; simpa only [Int.cast_one] using ha)
         (by rw [w.dt_eq]; exact w.p_at h.tilt) hq'
       simpa [points,last0,lastB,drop,Code.poly,Face.zeroF,Code.neg,num,Formula.val,Code.P,
-        Code.Q,Code.X,params,Y,mul_comm] using hh
+        Code.Q,Code.X,params,Y,mul_comm] using! hh
     exact no_low_end h.sign w.mpos (w.lt_half h.fast)
       (test_ok ch.qf (shifted_row ch.mq h.sign eQ) hi hn h19 h.sign H)
       (test_ok ch.cf (shifted_row ch.mc h.sign eC) hi hn h19 h.sign H)
@@ -216,7 +218,7 @@ theorem impossible (h : Steep w j x) (hx : x = 0 ∨ x = 1) (ch : Checks) : Fals
   have H : Slots l v (last dt) (PhaseTest.data u j)
       (points Y last1 (params Y j 0 w.m q 0 0 0)) := by
     simpa [points,last1,lastB,Code.poly,Face.zeroF,input,Code.neg,num,Formula.val,
-      Code.P,Code.Q,params,Y,sub_eq_add_neg,mul_comm] using
+      Code.P,Code.Q,params,Y,sub_eq_add_neg,mul_comm] using!
       f.slots w.toChart rfl (w.dt_at w.nt) (w.base_rate (w.dt_at w.nt)) hb (X := dt)
         (X₀ := 1) (P₀ := 1-w.m) (by rw [w.dt_eq]; exact h.tilt)
         (by rw [w.dt_eq]; exact w.p_at h.tilt) hq'

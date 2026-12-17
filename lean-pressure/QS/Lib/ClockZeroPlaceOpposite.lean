@@ -68,7 +68,6 @@ theorem ratio (w : Local u v) (ho : w.θ ≤ v.o u.K)
       unfold PhaseTest.q
       have hk' := u.nK
       field_simp
-      ring
     ring
   have he := hD.eq hv
   have he' : (↑(v.o r/v.o u.k):ℂ) = 2*(↑(v.o r/w.θ):ℂ) := by

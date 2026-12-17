@@ -50,7 +50,7 @@ theorem three_equation (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : Fast.Ch
       (by rw [w.dt_eq]; simpa only [Int.cast_neg,Int.cast_one,neg_one_mul] using e.tilt)
       (by rw [w.dt_eq]; exact e.rate) hq
     simpa [points,Small.special,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.Q,Code.neg,
-      Formula.val,params,h2] using H'
+      Formula.val,params,h2] using! H'
   exact checks_ok ch.three (h.three ch cc e.cut.1 e.cut.2) hi hn h19 h.sign H
 
 theorem impossible_exception (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : Fast.Checks)
@@ -116,7 +116,7 @@ theorem impossible_exception (ho : w.θ ≤ v.o u.K) (ch : Small.Checks) (cc : F
       (points V Small.Disk.atK (params V j x 0 q 0 0 0)) := by
     have H' := g.slots w.toChart rfl hD hp hz hS hr hq
     simpa [points,Small.Disk.atK,Small.jn,Small.two,Code.num,Code.n,Code.J,Code.Q,Code.X,Code.neg,
-      Code.prod,List.foldr,Formula.val,params,h2] using H'
+      Code.prod,List.foldr,Formula.val,params,h2] using! H'
   obtain ⟨hv',hc⟩ := Bool.and_eq_true_iff.mp cd
   have hd' := test_ok hc (Small.Disk.equation hv' h.sign e.cut.1 e.cut.2 h42)
     w.axis_cone hv h19 h.sign H

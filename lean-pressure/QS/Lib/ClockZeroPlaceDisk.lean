@@ -52,7 +52,8 @@ theorem frame (w : Local u v)
   refine ⟨↑(u.d.profiles.b 4 0),d,e,g.k,g.ki,?_,?_,f.ep,f.eq,?_,?_⟩
   · intro i hi
     by_cases h : 20 ≤ i ∧ i ≤ 24
-    · interval_cases i
+    · obtain ⟨hl,hu⟩ := h
+      interval_cases i
       · exact ha
       · exact hb
       · exact At.fixed _ _
@@ -64,8 +65,8 @@ theorem frame (w : Local u v)
     exact g.fixed _ hi
   · change u.shift ((-1:ℤ)*j) = u.shift (-j)
     rw [Int.cast_neg,Int.cast_one,neg_one_mul]
-  · intro i hi; interval_cases i <;> exact f.pf _ (by decide)
-  intro i hi; interval_cases i <;> exact f.qf _ (by decide)
+  · intro i hi; have hp := f.pf i hi; interval_cases i <;> exact hp
+  intro i hi; have hq := f.qf i hi; interval_cases i <;> exact hq
 
 theorem project_val (u : Curve) (hj : j^2 = -1) (i : ℕ) :
     (project i).val (data u j) = u.diskVars i := by
@@ -127,7 +128,8 @@ theorem equation (hh : valid = true) (hj : j^2 = -1)
   obtain ⟨hp,hs⟩ := Bool.and_eq_true_iff.mp hh
   have hk : data u j 0 * data u j 1 = 1 := by
     change u.k * jetVars u.d u.s 1 = _
-    rw [jet_k_inv u.hr u.hs,mul_inv_cancel₀ u.nk]
+    rw [jet_k_inv u.hr u.hs]
+    exact mul_inv_cancel₀ u.nk
   have hn : data u j 2 * data u j 3 = 1 := by
     change jetVars u.d u.s 2 * jetVars u.d u.s 3 = _
     rw [jet_n,jet_n_inv]

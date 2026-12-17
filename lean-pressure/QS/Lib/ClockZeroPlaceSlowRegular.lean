@@ -49,7 +49,7 @@ theorem upper_case (ch : Slow.Checks) {z : ℂ} (hz : At v (Slow.Z u j*a^2) z)
     (by rw [w.dt_eq]; exact w.speed h.ratio) hq
   have H' : Slots l v Slow.cap (Slow.data u j)
       (points Y Slow.edge (params Y j x (-(w.m:ℂ)*μ) z μ 0 0)) := by
-    simpa [points,Slow.edge,Code.num,Code.X,Code.P,Code.Q,Code.μ,Formula.val,params] using H
+    simpa [points,Slow.edge,Code.num,Code.X,Code.P,Code.Q,Code.μ,Formula.val,params] using! H
   obtain ⟨eQ,eR,_⟩ := Slow.rows u h.sign ch
   have eq := test_ok ch.qb eQ hi h23 h19 h.sign H'
   norm_num [Slow.edgeQ,Code.prod,List.foldr,Code.sq,Face.power,Code.num,Code.n,Code.X,
@@ -68,9 +68,8 @@ theorem upper_case (ch : Slow.Checks) {z : ℂ} (hz : At v (Slow.Z u j*a^2) z)
     linear_combination -30*h.sign
   have HH : Slots l v Slow.cap (Slow.data u j)
       (points Y Slow.highR (params Y j 0 (-(w.m:ℂ)) 0 0 0 0)) := by
-    rw [he,hm,hr] at H
-    simpa [points,Slow.highR,Code.prod,List.foldr,Code.num,Code.J,Code.P,Code.ni,Formula.val,params]
-      using H
+    simpa [he,hm,hr,points,Slow.highR,Code.prod,List.foldr,Code.num,Code.J,Code.P,Code.ni,Formula.val,params]
+      using! H
   have ec := test_ok ch.rb eR hi h23 h19 h.sign HH
   norm_num [Code.num,Code.J,Formula.val,params,sign_ne h.sign] at ec
 
@@ -130,7 +129,7 @@ theorem lower_case (ch : Slow.Checks) (hn : Slow.Z u j ≠ 0)
       (X := dt) (X₀ := 3) (P₀ := -(w.m:ℂ)*3) (Q₀ := 1)
       (by rw [w.dt_eq]; exact ha) (by rw [w.dt_eq]; exact w.speed ht')
       (by rw [w.rt_eq]; exact at_self _ hn)
-    simpa [points,Slow.lowR,Code.num,Code.P,Formula.val,params] using H'
+    simpa [points,Slow.lowR,Code.num,Code.P,Formula.val,params] using! H'
   have ec := test_ok ch.ra (Slow.rows u h.sign ch).2.1 hi h23 h19 h.sign H
   norm_num [Code.num,Code.n,Formula.val,params,left_ne_zero_of_mul_eq_one h23] at ec
 
@@ -154,8 +153,9 @@ theorem regular (ch : Slow.Checks) : Slow.Z u j ∈ v.reg := by
 theorem normalized (ch : Slow.Checks) (hp : u.shift j ∉ v.reg) : SlowScale w j w.t 1 1 := by
   obtain ⟨a,μ,x,hs⟩ := h.scale
   have he := hs.z_at.eq (reg_scale (h.regular ch)
-    (show v.small (a^2) by rw [pow_two]; exact (show v.small a from Or.inr hs.pos).mul
-      (Or.inr hs.pos.le)))
+    (show v.small (a^2) by
+      rw [pow_two]
+      exact (show v.small a from Or.inr hs.pos).mul (Or.inr hs.pos.le)))
   have hn : 2*j*u.n ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero (sign_ne h.sign)) u.nn
   have he' := (div_eq_zero_iff.mp he).resolve_right hn
   have hm : μ = 1 := hs.choice.resolve_right (by rintro ⟨rfl,rfl⟩; norm_num at he')

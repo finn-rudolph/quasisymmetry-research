@@ -53,7 +53,7 @@ theorem Local.triangle (w : Local u v) (ha : a ≠ 0) (hr : r ≠ 0)
     nlinarith only [mul_pos h (sub_pos.mpr hh),he']
   rcases hd with ⟨rfl,h,_⟩|⟨rfl,h,_⟩
   · nlinarith only [he,he',mul_pos hk h]
-  norm_num at h₃
+  push_cast at h₃
   nlinarith only [he,mul_nonneg h₃ hp.le,mul_pos hk (sub_pos.mpr h)]
 
 structure SlowScale (w : Local u v) (j : ℂ) (a : Ser) (μ x : ℂ) : Prop where
@@ -133,7 +133,7 @@ theorem open_test (ch : Slow.Checks)
   have hn' := left_ne_zero_of_mul_eq_one h23
   have H : Slots l v middle (Slow.data u j)
       (points Y Slow.start (params Y j x (-(w.m:ℂ)*μ) 0 μ 0 (b*μ))) := by
-    simpa [points,Slow.start,Code.num,Code.X,Code.P,Code.μ,Code.B,Formula.val,params] using
+    simpa [points,Slow.start,Code.num,Code.X,Code.P,Code.μ,Code.B,Formula.val,params] using!
       (Slow.frame f).slots w.toChart rfl (h.D hr) (w.base_rate (h.D hr)) hb'
         (X := dt) (X₀ := x) (P₀ := -(w.m:ℂ)*μ) (Q₀ := 1)
         (by rw [w.dt_eq]; exact h.tilt) (by rw [w.dt_eq]; exact w.speed h.ratio)
@@ -142,8 +142,8 @@ theorem open_test (ch : Slow.Checks)
     have hz := (Slow.rows u h.sign ch).1
     rcases hh with ⟨hl,hh⟩|⟨hl,hh,hB,hI⟩
     · have hi : Inside l v Slow.pole := w.triangle h.na hr h.pos h.upper (d := 4)
-        (Or.inl ⟨rfl,by rw [← hb]; exact mul_pos hl h.pos,by rw [← hb]; exact
-          mul_lt_mul_of_pos_right hh h.pos⟩)
+        (Or.inl ⟨rfl,by rw [← hb]; exact mul_pos hl h.pos,
+          by rw [← hb]; exact mul_lt_mul_of_pos_right hh h.pos⟩)
       exact test_ok ch.qa hz hi h23 h19 h.sign H
     have hi : Inside l v Slow.small := w.triangle h.na hr h.pos h.upper (d := -2)
       (Or.inr ⟨rfl,by rw [← hb]; simpa using mul_lt_mul_of_pos_right hl h.pos,

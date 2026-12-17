@@ -64,7 +64,13 @@ theorem signed_data (u : Curve) (y : ℕ → ℂ) (e : ℤ) (j m d Z : ℂ) :
   match i with
   | 1 => exact inv_one
   | 0 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17
-  | 18 | 19 | _ + 20 => rfl
+  | 18 | 19 | 20 | 21 | 22 | 23 | 24 => rfl
+  | n + 25 =>
+    simp only [atData,putSign,ite_eq_right (by omega : n+25 ≠ 19),vals,
+      ite_eq_right (by omega : ¬ n+25 < 2),ite_eq_right (by omega : n+25 ≠ 4),
+      ite_eq_right (by omega : ¬ n+25 < 5),ite_eq_right (by omega : ¬ n+25 < 12),
+      ite_eq_right (by omega : ¬ n+25 < 19)]
+    rfl
 
 namespace Leading
 
@@ -95,7 +101,7 @@ theorem interior_test (ch : Loss) (ho : w.θ ≤ v.o u.K) {D : ℤ}
       exact_mod_cast (show d*v.o u.k = v.o r from div_mul_cancel₀ _ w.hk.ne')
     rw [Rate,hm,← ht,ord_K]
     push_cast
-    linear_combination 2*(e*m*(j*u.n))*he
+    linear_combination -2*(e*m*(j*u.n))*he
   have hq : At v (PhaseTest.q u j*l.atW (2,0,-1)) (Z*(j*u.n)) := by
     rw [show Z*(j*u.n) = 1 from inv_mul_cancel₀ hn]
     simpa [r,l,Local.scales,Scales.atW,K,mul_assoc] using at_self v hr
@@ -222,10 +228,10 @@ theorem second_impossible (w : Local u v) (ch : Loss) (cc : Fast.Checks)
   have H : Slots l v atSix (PhaseTest.data u j) (points Y Second.data (params Y j 0 m Z 0 0 0)) := by
     norm_num [points,Second.data,Second.rate,Second.jn,Code.poly,Code.prod,List.foldr,
       Face.zeroF,Code.J,Code.P,Code.Q,Code.n,Code.num,Formula.val,params,hn]
-    convert f.slots w.toChart rfl ht' (w.base_rate ht') hb (X := kt)
-      (by rw [hk]; exact h.tilt) (by rw [hk]; exact h.rate) hq using 1
-    unfold Y
-    congr 1 <;> push_cast <;> ring
+    have hsx : 1+m*2 = m+1-(-1:ℤ)*m := by push_cast; ring
+    rw [hsx,add_comm 1 m,← mul_assoc (2:ℂ) m,neg_mul]
+    exact f.slots w.toChart rfl ht' (w.base_rate ht') hb (X := kt)
+      (by rw [hk]; exact h.tilt) (by rw [hk]; exact h.rate) hq
   have hz' : ∀ t ∈ Second.rows, eval (PhaseTest.data u j) t.row = 0 := by
     obtain ⟨hq,hc,hm,hn⟩ := all_rows u cc h.sign
     simp only [Second.rows,List.forall_mem_cons,List.not_mem_nil,false_implies,and_true,
