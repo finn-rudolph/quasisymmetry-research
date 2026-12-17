@@ -21,8 +21,11 @@ result files and application tests. ORCH supplies any pending modules in
 your worktree. Check that the argument is independent of the later
 dimension bound and that none of its inputs depends on `Path.no_other`.
 
-Limit the edit to that proof and imports, with a small helper module in
-`QS.Proofs.TransverseOther` if useful. Keep X292's and X272's edits to the
+First connect the five inputs of X293 in `AlgLargeTiltInputs`,
+`AlgLargeTiltTest` and `TransverseLargeTiltEnd` using the proofs from
+X292 and X304–X306. Check both `Path.pure_x` and `LargeTilt.exclude` in 20.
+Keep the changes to these applications, `Path.no_other` and imports, with
+a small helper module in `QS.Proofs.TransverseOther` if useful. Keep X292's and X272's edits to the
 adjacent proofs. Preserve frozen statements and definitions. The written
 route is guidance. Take a shorter mathematical route when available.
 Test the affected modules and inspect the axiom reports for

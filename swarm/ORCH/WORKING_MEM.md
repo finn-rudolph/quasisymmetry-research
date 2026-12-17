@@ -103,10 +103,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 handles the two Prepared charts and X305 the common series
-  classification. Launch X306 for the second endpoint. Supply it with
-  AlgLargeTiltFrame and AlgLargeTiltEdge. See X293’s interfaces.md at `9c7b21c` and check for
-  updates. The frame, chart, logarithmic jets and component lemma built.
+  X304 handles the two Prepared charts. Its test for 13 passed.
+  Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
+  X305 handles the common series classification. Send X306 the frame
+  and edge modules from X293 at `9c7b21c` and its updated interfaces.md
+  at `cbf4ace`. X307 will connect the five inputs in the shared proof.
 - X271/direct2 33392623 at `1db30a1` uses 33341256 after the direct
   eleventh-order test exhausted 768 GiB. X271 already has X275’s mixed
   products and X276’s four N modules. Return X271’s completed signed tests
