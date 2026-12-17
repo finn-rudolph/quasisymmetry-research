@@ -1,4 +1,4 @@
-Last updated 2026-12-16 21:29 by the orchestrator
+Last updated 2026-12-16 21:37 by the orchestrator
 
 # Round 24: lanes
 
@@ -269,7 +269,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 225 min left. [Taylor reduction checked conditionally](../../swarm/X245/result.md). Four and five passed. Await 33343084 and 33352105. Preserve result_3.md. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | ENDED. [Projection accepted with two exclusions open](../../swarm/X258/REVIEW.md). Astra 22,008,728 tokens. Referee 4,372,894 tokens. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
-| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 226 min left. [Production and tested X264 adaptation](../../swarm/X254/result.md). [Production passed with unchanged dependencies](cluster_out/X254_prod/prod_33337154.txt). Await joint witness check. Preserve result_2.md. |
+| X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 226 min left. [Production and tested X264 adaptation](../../swarm/X254/result.md). [Production passed with unchanged dependencies](cluster_out/X254_prod/prod_33337154.txt). Await joint witness check 33352580. Preserve result_2.md. |
 | X262 | grouping pressure inputs by mathematical identity | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:14, 5 h | ENDED. Integration pending. [Regrouped inputs, 32 axiom reports and eleven replays passed](../../swarm/X262/result.md). Astra 21,658,599 tokens. |
 | X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 8-11, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 251 min left. [Migration comparisons](../../swarm/X261/result.md) at 09b753f. Await 33301253 and then X261/targets with X263 at 3187573 in 33333295. |
 | X260 | support bounds in the slow branch of 28 | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-16 14:47, 5 h | ENDED. [Support bounds proved for both places in both dimensions](../../swarm/X260/result.md). Astra 37,559,535 tokens. |
@@ -280,7 +280,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X267 | projective curves for 13 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:05, 5 h | ENDED. [Projective alternatives, the compact list and path classification proved](../../swarm/X267/result.md). Astra 10,164,193 tokens. |
 | X268 | the two stationary tests in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 16:13, 5 h | ENDED. [Both stationary tests proved](../../swarm/X268/result.md). Astra 24,368,147 tokens. |
 | X269 | the two column tests in 28 | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-16 16:23, 5 h | ENDED. [Both column projections proved](../../swarm/X269/result.md). Astra 29,727,531 tokens. |
-| X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). Await 33348417 and 33341383. Review the four new obligations. |
+| X272 | the normalized section through F in 13 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 16:38, 5 h | PAUSED. 128 min left. [Four shared applications and two cluster checks](../../swarm/X272/result.md). Await 33348417 and 33353090. Review the four new obligations. |
 | X273 | the two polynomial matrices in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 17:09, 5 h | PAUSED. 207 min left. [Both pivot diagnostics passed](../../swarm/X273/result.md). [Retry reached 256 GiB](cluster_out/X273_retry/retry_33341965.txt). Await 33346602 and X274. Preserve result_2.md. |
 | X274 | the two Sylvester tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 18:11, 5 h | PAUSED. 285 min left. [Symbolic checks passed](../../swarm/X274/result.md). [Direct check reached 256 GiB](cluster_out/X274_direct/direct_33334038.txt). Await 33342434 at 768 GiB. |
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). Await 33341256, X275 and X276. Review new obligations. |
