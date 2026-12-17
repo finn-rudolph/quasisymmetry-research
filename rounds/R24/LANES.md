@@ -1,4 +1,4 @@
-Last updated 2026-12-16 22:19 by the orchestrator
+Last updated 2026-12-16 22:27 by the orchestrator
 
 # Round 24: lanes
 
@@ -292,6 +292,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X278 | the moving vertical exclusion in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:17, 5 h | ENDED. [Both moving vertical tests proved and their ten axiom reports passed](../../swarm/X278/result.md). Astra 20,561,582 tokens. |
 | X277 | the opposite-polarization comparison in 28 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 20:28, 5 h | ENDED. [Opposite polarization and the first pair proved](../../swarm/X277/result.md). Astra 10,597,653 tokens. |
 | X279 | the two second-pair windows of 28 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 20:43, 5 h | ENDED. [Both square windows and statement 28 pass with X277](../../swarm/X279/result.md). Astra 18,406,741 tokens. |
-| X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 20:46, 5 h | PAUSED. 267 min left. [Corrected both reductions](../../swarm/X282/NOTES.md). Await 33357121 and review. |
+| X282 | the two leading comparisons in 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 20:46, 5 h | PAUSED. 267 min left. [Corrected both reductions](../../swarm/X282/NOTES.md). [Both corrected tests passed](cluster_out/X282_corrected/corrected_33357121.txt). Verify the downstream proof and review. |
 | X283 | the exceptional phases in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 21:14, 5 h | ENDED. Integration pending. [Both exceptional cases proved without first_zero and eight axiom checks passed](../../swarm/X283/result.md). Astra 40,525,634 tokens. |
 | X284 | the isolated spin direction in 20 and 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 21:16, 5 h | RUNNING. [Brief](../../swarm/X284/BRIEF.md). Prove both isolated direction exclusions, including the small tilt case. |
