@@ -1,0 +1,20 @@
+cluster_out.py copy of job 33409601 (request X300/rows), 12-17 07:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33409601|X300-rows|mit_preemptable|COMPLETED|0:0|00:07:40|01:00:00|2026-12-17T07:09:55|2026-12-17T07:17:35|0|node1404|1|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X300/rows/slurm-%j.out
+33409601.batch|batch||COMPLETED|0:0|00:07:40||2026-12-17T07:09:55|2026-12-17T07:17:35||node1404|1||15807476K||
+33409601.extern|extern||COMPLETED|0:0|00:07:40||2026-12-17T07:09:55|2026-12-17T07:17:35||node1404|1||||
+
+== Slurm log slurm-33409601.out (830 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X300/rows/slurm-33409601.out
+host node1404 job 33409601 restart 0 start 2026-12-17T07:09:59-05:00 checkout 60c5f5d3a: swarm/ORCH/cluster/pressure_merged.sh X300 58c7a77a0f4c12babd2ec3481c29a51d2b9b89ec targets rows
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X300/rows 58c7a77a0f4c12babd2ec3481c29a51d2b9b89ec, attempt run-33409601-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 1 threads, address limit (KiB) unlimited
+Building QS.Proofs.HalfSpeedExampleRows
+Build completed successfully (5775 jobs).
+wall 355.50 s, user 168.93 s, system 18.57 s, largest process RSS 7106724 KiB
+'QS.HalfSpeedExample.rows' depends on axioms: [propext]
+Target checks X300 58c7a77a0f4c12babd2ec3481c29a51d2b9b89ec passed.
+rc=0 end 2026-12-17T07:17:35-05:00

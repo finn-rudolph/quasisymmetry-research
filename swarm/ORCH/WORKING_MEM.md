@@ -90,11 +90,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
   Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
-  X299’s profile is registered at `727a795`. X300 has both the shared
-  formulas at `440e801` and geometry at `17c4cc3`. Await 33409625
-  on `40597a5` and X300/rows 33409601 at `58c7a77`. X300 handles
-  22 and the first example for 21. Coordinate with X301.
-  X302 handles 24, sharing X296 or X299 conic lemmas where useful.
+  X299’s profile is registered at `727a795`. Await 33409625
+  on `40597a5` for the six-row comparison. Keep one copy of X299’s
+  half-speed formulas at `440e801` and geometry at `17c4cc3`.
+  X300/rows 33409601 at `58c7a77` passed. X300 handles 22 and the
+  first example for 21. X301 assembles 21 with the modules at `dc9c7cb`.
+  X302 at `565513a` proved witness 24 using X299’s geometry.
+  X303 handles the second half of 27. X297 should assemble 27 as well.
   Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
