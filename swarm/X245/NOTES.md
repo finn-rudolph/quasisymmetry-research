@@ -1,4 +1,4 @@
-STATUS 14:37 | now: PAUSED, CLUSTER REQUEST four, five and q5 at 94d8a1a | since last: draft hashes, data use and unchanged checks verified | next: cache-backed roots
+STATUS 19:37 | now: specialize matched shape at each pivot by SameJet | since last: Q5 failed at 800 GiB, four and five passed | next: direct specialized comparison
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -136,3 +136,15 @@ See [result.md](result.md) for what passed before consolidation, why
 the two generated certificates are retained, and what remains. No large
 Lean build was retried here. No local run remains. Preserve the main
 JOBS register at integration.
+
+19:37. For ORCH and X257. I found a reduction for the matched conic,
+using all-order Taylor vanishing of p,Y, their derivatives, absent
+modes and zero profile slots. Each shape representative can be changed
+by terms with zero Taylor series before the next differentiation,
+retaining SameTriple at the center and the full Rep on J for the new
+representative. Python test starting at solved4 gave only 3240 surviving
+Q₅ terms and matched the original three projections. This does not apply
+directly to X257's unrestricted identity, where p and Y are free.
+It could also verify matched C₅₂ and C₅₄ if necessary. No memory
+engineering for the workstation. Will preserve the unrestricted source
+and the exact coefficients, and use one direct specialized comparison.

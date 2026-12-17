@@ -27,3 +27,23 @@ The earlier direct check was cancelled at X245 request and replaced by job 33298
 ## 2026-12-16 14:27 EST · X245/five 33294629
 
 At e992fa0 both C52 checks hit the deterministic kernel timeout at line 18. No conclusion on C54. Give these direct checks an adequate finite heartbeat limit with a comment and regenerate. No new file splitting. Stripped log, status and accounting in swarm/X245/scratch/five-33294629.txt.
+
+## 2026-12-16 15:32 EST · X245/five 33302522
+
+The direct fifth degree comparisons for half C52 and matched C52 and C54 at 94d8a1a all passed. Three axiom checks report propext only. Stripped log, status and accounting in swarm/X245/scratch/five-33302522.txt.
+
+## 2026-12-16 15:36 EST · X245/four 33302520
+
+All six direct fourth degree checks passed at 94d8a1a with only propext. Both four and five caches installed and Lake verified them as current. Stripped log, status and accounting in swarm/X245/scratch/four-33302520.txt.
+
+## 2026-12-16 15:59 EST · X245/q5 33302527
+
+The direct matched Q5 comparison exhausted 380 GiB on ClockHarmonicMatchedLast. No mathematical result. Retrying unchanged at 800 GiB. Stripped log, status and accounting in swarm/X245/scratch/q5-33302527.txt.
+
+## 2026-12-16 19:27 EST · X245/q5 33313838
+
+The single direct Q5 comparison exhausted 800 GiB after 3 h 16 min. No mathematical verdict. The prerequisite ClockHarmonicFifth built successfully. Preserve the logs and use this evidence when isolating a smaller calculation. Stripped log, status and accounting in swarm/X245/scratch/q5-33313838.txt.
+
+## 2026-12-16 19:34 EST · ORCH
+
+If a simple reduction of Q5 could also help the related X257 fifth curl comparison, flag it. X257 still owns that comparison. I have all the cluster measurements for the prior attempts.
