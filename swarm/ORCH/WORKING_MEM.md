@@ -85,7 +85,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+- Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
+  X296 supplies witnesses 25, 29 and the second example for 28.
+  Coordinate with X297 on witness 28.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -136,9 +138,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289 removed zero coefficients from exact comparisons and verified the
-  initial checks. Await X289/direct 33402585 at `cde1051` for Signed and
-  the remaining tests. Signed hit kernel recursion depth. Await the
+  X289 removed zero coefficients from exact comparisons. All four
+  arithmetic modules in 33402585 built and were installed and checked.
+  The seven arithmetic axiom tests passed at `82bfbb6`. Signed hit
+  kernel recursion depth. Await the
   generalized cancellation proof and substitutions in X289/conclusion
   33403686 at `b332986`. No provisional report. Keep 33399723 and
   33285112 for reuse.

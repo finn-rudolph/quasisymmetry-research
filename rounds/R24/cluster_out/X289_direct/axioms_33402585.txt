@@ -1,0 +1,23 @@
+ORCH targeted checks at 82bfbb6 using the four arithmetic modules from 33402585 at cde1051.
+Each module passed the source hash check and Lake freshness check.
+All targets up-to-date (7719 jobs).
+
+import QS.Lib.ClockZeroPlaceInitialChecks
+import QS.Lib.ClockZeroPlaceSteepChecks
+import QS.Lib.ClockZeroPlaceSmallChecks
+import QS.Lib.ClockZeroPlaceSlowChecks
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.initial
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.losses
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.Fast.checks
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.Fast.second
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.Small.verified
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.Small.quartic
+#print axioms QS.ClockCurve.Curve.ZeroPlace.Code.Slow.verified
+
+'QS.ClockCurve.Curve.ZeroPlace.Code.initial' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.losses' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.Fast.checks' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.Fast.second' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.Small.verified' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.Small.quartic' depends on axioms: [propext, Quot.sound]
+'QS.ClockCurve.Curve.ZeroPlace.Code.Slow.verified' depends on axioms: [propext, Quot.sound]
