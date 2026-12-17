@@ -3,6 +3,7 @@ module
 public import QS.Proofs.AlgFastBranchVertical
 public import QS.Proofs.AlgFastConicFinish
 import QS.Proofs.AlgVerticalLine
+import QS.Proofs.AlgVerticalBeta
 import QS.Proofs.AlgStation
 import Mathlib.Tactic.NormNum
 
@@ -73,7 +74,7 @@ theorem Vertical.fixed (g : Vertical (polar h) v (polar h).α) (j : ℂ) (hj : j
 
 /-- The cyclic leading equations at the pure beta direction. -/
 theorem Vertical.beta (g : Vertical (polar h) v (polar h).β)
-    (ha : v.Small ((polar h).α/(polar h).β)) : False := sorry
+    (ha : v.Small ((polar h).α/(polar h).β)) : False := Conic20.BetaChart.exclude g ha
 
 /-- Weight-seven evaluations and the corresponding principal
 derivative, with λ=2/3. -/
