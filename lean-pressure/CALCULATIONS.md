@@ -176,3 +176,11 @@ The [normalization proof](QS/Proofs/AlgStarN.lean) identifies the
 source with $3/4$ of the common residual. The relation holds before
 differentiation. In 20 the differentiated equation leaves the resonant
 coefficient of index ten free.
+
+The two [mixed products](QS/Proofs/AlgStarMixed.lean) come from
+[integer linear combinations](QS/Data/AlgStarMixed.lean) of these rows,
+with the additional pole condition in the second identity. The
+[common check](QS/Lib/AlgStarMixedCheck.lean) uses the original
+coefficients. The [generator](gen/alg_star_mixed.py) supplies the
+multipliers and clearing factors for the two identities.
+Run `swarm/sw run X275 lean-pressure/gen/alg_star_mixed.py`.
