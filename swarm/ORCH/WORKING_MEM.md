@@ -90,8 +90,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X257 separated six coefficients and X245 specialized before solving.
   Test all four on the cluster. X309 implements X271’s suggested
   simplification for X292. X308 balanced the sum in 21. X273 separates
-  the parameter terms of M in ClockProfileIdentity. All keep the same targets. Return cases that still need more
-  than about 256 GB with no easy fix to the user.
+  the parameter terms of M in ClockProfileIdentity. All keep the same targets.
+  Ask the user about cases that still need more than about 256 GB when
+  no easy fix remains.
 
 ### Integration and handoffs
 
@@ -250,7 +251,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   private builds promptly. After file quota failures on 17 Dec, the
   X229/det, X254/pair, X274/shared, X286/extra, X297/rows, X301/rows2,
   X300/rows, X296/rows, X304/prepared, X305/series, X306/endpoint,
-  X289/disk, X290/cleared and X292/tilt
+  X289/disk, X290/cleared, X292/tilt, X289/direct (33402585),
+  X271/direct and X272/right2 (33359854)
   caches are in
   `.lake/cached-build.tar` beside the old build paths with hashes in JOBS.
   Extract only as needed. Allow for the project files plus the build per job. The quota report may lag by half an hour.
