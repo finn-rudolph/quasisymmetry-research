@@ -1,4 +1,4 @@
-STATUS 05:55 | now: running the targeted build with the shared lock | since last: resumed on cores 0-1, repaired Grade binders and simplifications | next: check rank, scales and application on Other
+STATUS 06:02 | now: DONE Path.small_conic | since last: targeted build, Other test and four axiom reports passed at 74359f8 | next: ORCH integration, keep main JOBS
 
 Use the original scale W throughout. Give X, α, l = Dβ + 2pβ,
 q = (β+2T)²−2G and 1/K weights 1,1,2,2,1 and normal degree one.
@@ -28,6 +28,6 @@ LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock sw
 
 Append build QS.Proofs.TransverseSmallConic then separately
 lean ../swarm/X295/Axioms.lean. No package check or comparator.
-See scratch/r2.log for the current attempt. The earlier r1 identified
-two Nat.add_zero simplifications needed in Grade.minus and Grade.frac.
-No GAP or frozen changes identified. Keep main JOBS at integration.
+Both checks passed on 74359f8. See [checks.txt](checks.txt) for
+the commands and [result.md](result.md) for proof and application.
+No GAP or frozen changes identified. No outstanding checks in this lane.
