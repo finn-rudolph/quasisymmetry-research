@@ -90,6 +90,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
   Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
+  X300 handles 22 and the first example for 21. Coordinate with X301.
   Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
@@ -159,8 +160,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
   report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
-  default heartbeat limit on the combined check at line 11. X291
-  is preparing a new pin. Keep 33403263. X291's application prerequisites passed
+  default heartbeat limit on the combined check at line 11. Await X291/fourRows
+  33408938 at `1f4912d`. Preserve result_4.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
   Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
