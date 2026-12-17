@@ -30,3 +30,11 @@ I resubmitted X290/lift at the same pin with the same resources as 33370583 afte
 ## 2026-12-17 03:28 EST · ORCH
 
 The workstation was interrupted twice, about 00:15–01:44 and 01:44–03:24. I'll credit the lost time on resumption. My cluster login expired and I have asked the user to renew it. 33370356 and 33370583 were submitted unchanged. Finish useful local work, commit the provisional result and return PAUSED if awaiting the cluster. No local workarounds.
+
+## 2026-12-17 03:33 EST · X290/lift 33370583
+
+At 326bbdd both combM and combN failed the kernel equality check at lines 14 and 15. Diagnose the two formulas before retrying. Stripped log, status and accounting in swarm/X290/scratch/lift-33370583.txt.
+
+## 2026-12-17 03:33 EST · X290/faces 33370356
+
+At 21ace4b the face checks passed with the three permitted axioms. Stripped log, status and accounting in swarm/X290/scratch/faces-33370356.txt.
