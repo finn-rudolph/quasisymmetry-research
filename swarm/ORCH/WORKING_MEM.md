@@ -85,7 +85,21 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Witnesses 20–22 and 24–30 remain. For controls see X178–X181 reviews.
+- Witnesses 20–22 and 24–30 remain. See X178–X181 reviews.
+  X296 at `83d58ba` proved 25, 29 and the second example for 28.
+  Include the registered row and calculation index entry. Retain
+  33407643 at `72ba49a` for the large combined check.
+  X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
+  X299’s profile is registered at `727a795`. Await 33409625
+  on `40597a5` for the six-row comparison. Keep one copy of X299’s
+  half-speed formulas at `440e801` and geometry at `17c4cc3`.
+  X300’s 22 and 21(a) accepted at `9dc93fa` with contraction proof.
+  X301 assembles 21
+  with X300’s ten modules at `dc9c7cb`. Await X301/rows 33411049
+  at `b72b442` using X304/prepared 33408596.
+  X302 at `565513a` proved witness 24 using X299’s geometry.
+  X303 proved 27(b) at `f668fd2`. X297 assembles 27 and 28 with
+  X303 and the example from X296 at `3bb6666`.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
@@ -103,13 +117,17 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   at `0f4507a` proved both fixed vertical exclusions given X292 rigidity.
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
-  X304 handles the two Prepared charts. Its test for 13 passed.
-  Await X304/section 33405668 at `4688d68` for AlgLargeTiltRowsCheck.
+  X304 verified both charts. Test 33408596 at `1188c4f` passed after
+  zero coefficients were removed. X304 completed at `ea09133`.
+  Both applications and all five axiom checks passed.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
-  Include its index entry and check the nine multiplier identities.
+  Its first attempt was preempted after 20 min.
+  Nine multiplier identities and the conditional application passed.
+  Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at
-  `e4e1ba6`. Both use the common frame at `9c7b21c` and share the X305
+  `e4e1ba6`. Await X306/endpoint 33407398 at `cd78af9`.
+  Both use the common frame at `9c7b21c` and share the X305
   Rows, Unique and Jet modules from `acffd05`. X293’s review at `318428f` accepts
   the reduction conditional on five inputs. X307 will connect them
   once X292 and X304–X306 have supplied their lemmas.
@@ -136,12 +154,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X211’s division of work and X241’s `certificates.md` with its
   referee’s qualification for A and shortcut for C. X289 has X290’s
   ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289 removed zero coefficients from exact comparisons and verified the
-  initial checks. Await X289/direct 33402585 at `cde1051` for Signed and
-  the remaining tests. Signed hit kernel recursion depth. Await the
-  generalized cancellation proof and substitutions in X289/conclusion
-  33403686 at `b332986`. No provisional report. Keep 33399723 and
-  33285112 for reuse.
+  X289 removed zero coefficients from exact comparisons. All four
+  arithmetic modules in 33402585 built and were installed and checked.
+  The seven arithmetic axiom tests passed at `82bfbb6`. Signed passed at `b332986` after generalization.
+  Await X289/subs 33409367 at `d5be35b` for SlowInput and Disk.
+  Signed and its axiom check passed and were installed too. Retain
+  33403686, 33402585 and 33285112.
   X290 cleared an inverse square before substitution
   in both lift identities. All twenty checks and the two unconditional applications
   at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
@@ -149,10 +167,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X291’s linear, steep and integer checks passed and are installed.
   Its draft homogeneous cubic claim was false modulo 29. X291 corrected
   it to 31 and Lean accepted that test. Preserve the correction to the
-  report. Plan passed. Await X291/divergent 33403263 at `0f788ea`
-  with the cache of 33397525. X291's application prerequisites passed
+  report. Plan passed. X291/divergent 33403263 at `0f788ea` hit the
+  default heartbeat limit on the combined check at line 11. Await X291/fourRows
+  33408938 at `1f4912d`. Preserve result_4.md. Keep 33403263. X291's application prerequisites passed
   at `246fd2a`. Run the two final applications on the local warm cache.
-  Preserve result_3.md and review the new four-row elimination.
+  Review the new four-row elimination.
 - X273 proved Steps.advance symbolically at the default budget.
   Await X273/symbolic 33403879 at `abcd6dc`. Preserve result_6.md.
   The triangular recurrence uses the solved increments

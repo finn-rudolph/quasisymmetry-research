@@ -1,0 +1,76 @@
+cluster_out.py copy of job 33402585 (request X289/direct), 12-17 06:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33402585|X289-direct|mit_preemptable|FAILED|1:0|00:50:47|06:00:00|2026-12-17T05:41:34|2026-12-17T06:32:21|0|node1907|4|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X289/direct/slurm-%j.out
+33402585.batch|batch||FAILED|1:0|00:50:47||2026-12-17T05:41:34|2026-12-17T06:32:21||node1907|4||190453692K||
+33402585.extern|extern||COMPLETED|0:0|00:50:47||2026-12-17T05:41:34|2026-12-17T06:32:21||node1907|4||||
+
+== Slurm log slurm-33402585.out (5790 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X289/direct/slurm-33402585.out
+host node1907 job 33402585 restart 0 start 2026-12-17T05:41:36-05:00 checkout 893ecaac7: swarm/ORCH/cluster/pressure_merged.sh X289 cde1051f8312a0f504e5dcd3d198fd8db2810d50 targets direct
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X289/direct cde1051f8312a0f504e5dcd3d198fd8db2810d50, attempt run-33402585-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33399723, 4 threads, address limit (KiB) unlimited
+Building QS.Lib.ClockZeroPlaceInitialChecks QS.Lib.ClockZeroPlaceSteepChecks QS.Lib.ClockZeroPlaceSmallChecks QS.Lib.ClockZeroPlaceSlowChecks QS.Lib.ClockZeroPlaceSigned
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:304:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.four_ord`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:391:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg_ord_Y`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:428:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.neg64_ne_ord`:
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Proofs/MomentFieldDependenceChart.lean:433:0: automatically included section variable(s) unused in theorem `QS.PeriodicMoment.IsChart.coef_neg64`:
+  hL
+  hκ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hL hκ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7477/7651] Replayed QS.Proofs.MomentFieldDependence
+warning: QS/Proofs/MomentFieldDependence.lean:44:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7714/7745] Built QS.Lib.ClockZeroPlaceCode (7.9s)
+✔ [7716/7745] Built QS.Lib.ClockZeroPlaceLoss (6.4s)
+✔ [7718/7745] Built QS.Lib.ClockZeroPlaceWeights (10s)
+✔ [7720/7745] Built QS.Lib.ClockZeroPlaceSteepCode (8.4s)
+✔ [7722/7745] Built QS.Lib.ClockZeroPlaceJets (8.2s)
+✔ [7724/7745] Built QS.Lib.ClockZeroPlaceCombination (6.5s)
+✔ [7726/7745] Built QS.Lib.ClockZeroPlaceRead (7.3s)
+✔ [7727/7745] Built QS.Lib.ClockZeroPlaceSmallCode (8.3s)
+✔ [7730/7745] Built QS.Lib.ClockZeroPlaceSlowCode (8.3s)
+✔ [7732/7745] Built QS.Lib.ClockZeroPlaceInitial (6.0s)
+✔ [7734/7745] Built QS.Lib.ClockZeroPlaceInitialChecks (65s)
+✔ [7736/7745] Built QS.Lib.ClockZeroPlaceOrder (6.9s)
+✖ [7738/7745] Building QS.Lib.ClockZeroPlaceSigned (111s)
+trace: .> LEAN_PATH=/orcd~ /orcd~ ~/orcd/scratch/orch/out/X289/direct/run-33402585-0/project/lean-pressure/QS/Lib/ClockZeroPlaceSigned.lean -o ~/orcd/scratch/orch/out/X289/direct/run-33402585-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean -i ~/orcd/scratch/orch/out/X289/direct/run-33402585-0/project/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.ilean -c ~/orcd/scratch/orch/out/X289/direct/run-33402585-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSigned.c --setup ~/orcd/scratch/orch/out/X289/direct/run-33402585-0/project/lean-pressure/.lake/build/ir/QS/Lib/ClockZeroPlaceSigned.setup.json --json
+error: QS/Lib/ClockZeroPlaceSigned.lean:44:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+✔ [7740/7745] Built QS.Lib.ClockZeroPlaceSteepChecks (228s)
+✔ [7742/7745] Built QS.Lib.ClockZeroPlaceSmallChecks (795s)
+✔ [7744/7745] Built QS.Lib.ClockZeroPlaceSlowChecks (2920s)
+Some required targets logged failures:
+- QS.Lib.ClockZeroPlaceSigned
+error: build failed
+Command exited with non-zero status 1
+wall 2985.84 s, user 3617.62 s, system 466.06 s, largest process RSS 190931264 KiB
+rc=1 end 2026-12-17T06:32:21-05:00

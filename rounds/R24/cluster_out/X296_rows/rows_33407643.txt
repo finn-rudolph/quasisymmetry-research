@@ -1,0 +1,22 @@
+cluster_out.py copy of job 33407643 (request X296/rows), 12-17 07:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33407643|X296-rows|mit_preemptable|COMPLETED|0:0|00:38:15|06:00:00|2026-12-17T06:46:06|2026-12-17T07:24:21|0|node1634|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X296/rows/slurm-%j.out
+33407643.batch|batch||COMPLETED|0:0|00:38:15||2026-12-17T06:46:06|2026-12-17T07:24:21||node1634|2||21659028K||
+33407643.extern|extern||COMPLETED|0:0|00:38:15||2026-12-17T06:46:06|2026-12-17T07:24:21||node1634|2||||
+
+== Slurm log slurm-33407643.out (1075 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X296/rows/slurm-33407643.out
+host node1634 job 33407643 restart 0 start 2026-12-17T06:46:08-05:00 checkout fd050338d: swarm/ORCH/cluster/pressure_merged.sh X296 72ba49a10111d789f6bd8895076398371a7cf4de targets rows
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1634: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X296/rows 72ba49a10111d789f6bd8895076398371a7cf4de, attempt run-33407643-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33126660, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.ClockQuadraticExampleChecks
+Build completed successfully (5773 jobs).
+wall 2220.36 s, user 2075.97 s, system 12.33 s, largest process RSS 16428836 KiB
+'QS.ClockQuadraticExample.rows' depends on axioms: [propext]
+'QS.ClockQuadraticExample.inverse' depends on axioms: [propext]
+Target checks X296 72ba49a10111d789f6bd8895076398371a7cf4de passed.
+rc=0 end 2026-12-17T07:24:19-05:00

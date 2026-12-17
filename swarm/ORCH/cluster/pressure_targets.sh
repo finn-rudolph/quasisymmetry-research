@@ -699,6 +699,46 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Data.LargeTiltSeries)
     roots=(QS.LargeTilt.Series.Data.{tests,flow,pressure,verified}) ;;
+  X306:cd78af9)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.LargeTiltEndpointCheck)
+    roots=(QS.LargeTilt.Endpoint.Rows.{first_checked,last_checked}) ;;
+  X296:72ba49a)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Proofs.ClockQuadraticExampleChecks
+    mkdir -p scratch
+    cp ../swarm/X296/checks.lean scratch/X296checks.lean
+    lake lean scratch/X296checks.lean | tee "$out/axioms.log"
+    if grep -Fq 'sorryAx' "$out/axioms.log"; then exit 1; fi
+    for root in QS.ClockQuadraticExample.{rows,inverse}; do
+      grep -Fq "'$root' depends on axioms:" "$out/axioms.log"
+    done
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X304:1188c4f)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgLargeTiltRows)
+    roots=(QS.ParticularAlg.Fast.Branch.{TiltRows.verified,largeTiltReady}) ;;
+  X291:1f4912d)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Lib.ClockOrdinaryPoleDivergentCheck)
+    roots=(QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}) ;;
+  X289:d5be35b)
+    export LEAN_NUM_THREADS=4
+    targets=(QS.Lib.ClockZeroPlaceConclusion)
+    roots=(QS.ClockCurve.Curve.ZeroPlace.{all_rows,classify}) ;;
+  X300:58c7a77)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.HalfSpeedExampleRows)
+    roots=(QS.HalfSpeedExample.rows) ;;
+  X299:40597a5)
+    export LEAN_NUM_THREADS=2
+    targets=(QS.Proofs.CubicExampleRows)
+    roots=(QS.CubicExample.{rows,inverse}) ;;
+  X301:b72b442)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.ConstantTiltExampleCheck)
+    roots=(QS.ConstantTiltExample.rows) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

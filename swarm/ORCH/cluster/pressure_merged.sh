@@ -468,6 +468,35 @@ case ${3:-audit} in
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X305:768625e) job=X305/series ;;
+             X306:cd78af9) job=X306/endpoint ;;
+             X296:72ba49a) job=X296/rows ;;
+             X304:1188c4f) job=X304/prepared
+               cache_job=33405668
+               cache_root=$repo/../out/X304/section
+               grep -Fq 'X304/section 4688d68' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgFastConicChart.olean" ;;
+             X291:1f4912d) job=X291/fourRows
+               cache_job=33403263
+               cache_root=$repo/../out/X291/divergent
+               grep -Fq 'X291/divergent 0f788ea' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockOrdinaryPoleDivergentPlan.olean" ;;
+             X289:d5be35b) job=X289/subs
+               cache_job=33403686
+               cache_root=$repo/../out/X289/conclusion
+               grep -Fq 'X289/conclusion b332986' "$cache_root/slurm-$cache_job.out"
+               cache=$cache_root/run-$cache_job-0/project/lean-pressure
+               test -s "$cache/.lake/build/lib/lean/QS/Lib/ClockZeroPlaceSigned.olean" ;;
+             X300:58c7a77) job=X300/rows ;;
+             X299:40597a5) job=X299/rows ;;
+             X301:b72b442) job=X301/rows
+               cache_job=33408596
+               cache_root=$repo/../out/X304/prepared
+               grep -Fq "Target checks X304 1188c4f" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X304\/prepared 1188c4f[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
