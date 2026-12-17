@@ -362,6 +362,10 @@ case "$lane:${revision:0:7}" in
     roots=(QS.PressurePlace.Orbit.{spin_lift,spin_test,half_residual,finite_mixture,finite_data}
            QS.PressurePlace.LiftJet.Spin.{at_end,Pull.final_test}
            QS.ParticularPlaces.proof) ;;
+  X245:4035d0c)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Data.ClockHarmonicMatchedLast)
+    roots=(QS.ClockCurve.Curve.Harmonic.Matched.checkQ5) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

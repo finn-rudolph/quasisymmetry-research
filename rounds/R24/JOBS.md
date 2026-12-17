@@ -719,3 +719,4 @@ report).
 | 12-16 19:39 | X274/direct | SUB | 33342434 | 8fa270f, targeted cached pressure build, 2 cores and 768 GiB, 06:00:00 on mit_preemptable. |
 | 12-16 19:39 | X229/det | REQ | - | fbab67f. Same joint roots as 33315515 with only the two determinant heartbeat allowances raised and prior completed modules reused. Requested 4 cores, 1024 GiB, 12:00:00. |
 | 12-16 19:40 | X229/det | SUB | 33342476 | fbab67f, targeted cached pressure build, 4 cores and 1024 GiB, 12:00:00 on mit_preemptable. |
+| 12-16 19:45 | X245/trim | REQ | - | 4035d0c. Q5 on the matched Taylor representatives and the identical three projections with the 33313838 prerequisites and the same allocation. Requested 2 cores, 800 GiB, 05:00:00. |
