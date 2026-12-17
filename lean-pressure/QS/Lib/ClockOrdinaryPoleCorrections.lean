@@ -5,6 +5,8 @@ public import QS.Lib.ClockOrdinaryPoleIndicialCheck
 public import QS.Lib.ClockOrdinaryPoleIntegerRows
 public import QS.Lib.ClockOrdinaryPoleIntegerCheck
 public import QS.Lib.ClockOrdinaryPoleTable
+public import QS.Lib.ClockOrdinaryPoleDivergent
+public import QS.Lib.ClockOrdinaryPoleDivergentCheck
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -71,12 +73,16 @@ theorem linear_first (h : LinearTilt u v r 0) (hs : slope u v = 1)
     (Indicial.linear hr hd'' Indicial.linear_verified)
   exact Integral.bounded w hr hd' h.pi Integral.linear_verified
 
-/-- X152 M part 3. The four reduced divergent-spin conditions,
-using the logarithmic profile, B through order four and A₄₂ at three. -/
-theorem divergent_false (h : LinearTilt u v r y) (hs : slope u v = 1)
+/-- X152 M part 3 via the two extra M coefficients. The logarithmic
+profile suffices without nonvanishing assumptions on any amplitude. -/
+theorem divergent_false {t L : ℂ} (h : LinearTilt u v r y) (hs : slope u v = 1)
     (hr : r^2 = -3711/57904) (hy : y^2 = 29/16 - 4*r^2)
-    (hd : u.d₀ = 177/4) (hn : Near v (u.cosMode 1 1) a) (hm : Linear.profile u 1 r y a = 0)
-    (hf : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) : False := sorry
+    (hd : u.d₀ = 177/4) (hf : u.Coeff t L) : False := by
+  have hx := near_tilt h
+  rw [hs,Rat.cast_one,one_mul] at hx
+  have hy' : y^2 = 119795/57904 := by rw [hy,hr]; norm_num
+  exact Divergent.exclude (Chart.toOrdinaryPole h) hx (Chart.R h) (Chart.Y h)
+    hr hy' hd h.pi hf Divergent.verified
 
 theorem fast_real (g : FastTerms u v r a)
     (he : (12*u.Δ+7-u.d₀)*u.n = 12*a*u.B) : u.B = 0 ∧ u.d₀ = 12*u.Δ+7 := by

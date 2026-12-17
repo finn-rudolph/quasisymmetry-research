@@ -44,7 +44,7 @@ theorem table (h : OrdinaryPole u v)
   exact Linear.table g Linear.verified ha hb hc
 
 theorem partner (h : OrdinaryPole u v)
-    (hf : u.Full) (ha : u.present 1 1 ∨ u.present 2 2) :
+    (hf : u.Full) :
     u.AtPole v := by
   obtain ⟨_,_,ht⟩ := hf (Classical.choice u.infinity)
   have hc := ht.toCoeff
@@ -53,13 +53,13 @@ theorem partner (h : OrdinaryPole u v)
     obtain ⟨hb,hh⟩ := fast_real hj he
     have hm := hc.real_C (u.real_g.mpr hb)
     exact ⟨hb,hm,-1/2,1,Or.inl ⟨⟨hh,fast_third g hr hb hm hh⟩,rfl,rfl⟩,hj.cancel h hr⟩
-  obtain ⟨hs,ho,he,a,hn,hm⟩ := Linear.obtain_rows g Linear.verified
+  obtain ⟨hs,ho,he,a,_,hm⟩ := Linear.obtain_rows g Linear.verified
   rcases ho with ⟨hr,rfl⟩|⟨hr,rfl⟩|⟨hr,hy⟩
   · exact (Linear.negative_false hc hr hm).elim
   · obtain ⟨hb,hj⟩ := linear_first g hs hr he
     exact ⟨hb,hc.real_C (u.real_g.mpr hb),20/583,0,
       Or.inr ⟨Linear.positive hb hr hm he,rfl,rfl⟩,hj.cancel h hr⟩
-  exact (divergent_false g hs hr hy (by rw [he,hy]; ring) hn hm hf ha).elim
+  exact (divergent_false g hs hr hy (by rw [he,hy]; ring) hc).elim
 
 end
 

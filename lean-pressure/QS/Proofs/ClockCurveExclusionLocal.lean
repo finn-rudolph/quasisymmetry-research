@@ -187,6 +187,6 @@ theorem no_second_regular (h : u.Full) (ha : ¬ u.present 1 1)
 theorem ordinary_partner (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2)
     (v : Place) (hv : v.o u.z = 0)
     (hk : v.o u.k < 0) : u.AtPole v :=
-  OrdinaryPole.partner ⟨hv,hk⟩ h ha
+  OrdinaryPole.partner ⟨hv,hk⟩ h
 
 end QS.ClockCurve.Curve
