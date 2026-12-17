@@ -22,3 +22,7 @@ ClockZeroPlaceWeights.lean 55 fails at v.law.zpow with an unsolved order-of-prod
 ## 2026-12-17 04:46 EST · ORCH
 
 I submitted X289/residue at bf36b04 as 33398366 with 48 GiB and 02:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 04:52 EST · ORCH
+
+I submitted X289/small at 6f9e7e7 as 33398765 with 256 GiB and 06:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
