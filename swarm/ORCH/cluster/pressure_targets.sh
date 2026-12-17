@@ -442,6 +442,10 @@ case "$lane:${revision:0:7}" in
     export LEAN_NUM_THREADS=1
     targets=(QS.Proofs.TransverseCenterOrders)
     roots=(QS.RankTransverse.V.Fast.Angle.Chart.Trace.Circle.eighth) ;;
+  X292:a05f818)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Proofs.AlgIsotropicCheck)
+    roots=(QS.Isotropic.Check.direct) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
