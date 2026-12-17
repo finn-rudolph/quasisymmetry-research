@@ -34,8 +34,10 @@ theorem cj : conj j = -j := by
 
 theorem project {f : Form} (hp : (Lift.projected f).val (point w j U V 1 z) = 0) :
     f.val (point w j U V 1 z) = 0 := by
-  change ((-1:ℤ):ℂ) * (j * (w.k*w.k * f.val (point w j U V 1 z))) = 0 at hp
-  rw [Int.cast_neg,Int.cast_one,neg_one_mul,neg_eq_zero,← pow_two] at hp
+  change w.k*w.k * (((-1:ℤ):ℂ) * (j * (w.k*w.k * f.val (point w j U V 1 z)))) = 0 at hp
+  rw [← pow_two] at hp
+  have hp := (mul_eq_zero.mp hp).resolve_left w.kn
+  rw [Int.cast_neg,Int.cast_one,neg_one_mul,neg_eq_zero] at hp
   exact (mul_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left (Sample.j_ne e.js))).resolve_left w.kn
 
 theorem B_zero (hp : Lift.detN.val (point w j U V 1 z) = 0) : u.B = 0 := by

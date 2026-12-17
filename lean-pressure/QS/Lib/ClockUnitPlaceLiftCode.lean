@@ -97,12 +97,14 @@ def mTest := Form.plus (prod [num (-1),K,U,sum [times (num 24) (cube m),
     times (num 378) m,num (-1754)]])
 
 /-- At m=1 the coefficients of k₀²U and V in Q,C are (3,12)
-and (-21,396). Eliminate both unknowns before taking imaginary parts. -/
-def combM := Packed.times (Slice.Lift.asPacked (times (num 12) N))
+and (-21,396). Eliminate both unknowns before taking imaginary parts.
+Multiply each identity by the unit K = k₀² first. This clears the
+inverse square from Ds before substituting K = 4(I₂²−3jB). -/
+def combM := Packed.times (Slice.Lift.asPacked (prod [K,num 12,N]))
   (Packed.plus (Packed.times (Packed.const 5) (mRow true))
     (Packed.plus (Packed.times (Packed.const 197) (q true))
       (Packed.times (Packed.const (-44)) (cRow true))))
-def combN := Packed.times (Slice.Lift.asPacked (times (num 3) N))
+def combN := Packed.times (Slice.Lift.asPacked (prod [K,num 3,N]))
   (Packed.plus nRow (Packed.plus (Packed.times (Packed.const 5023) (q true))
     (Packed.times (Packed.const 360) (cRow true))))
 
@@ -114,7 +116,7 @@ def detN := sum [times (num (-7056)) (Form.sq B),prod [num (-48816),J,B,Form.sq 
   prod [num (-34128),I,N],times (num 56448) (Form.sq delta),times (num 42336) (v 25),
   times (num (-21168)) (v 27),times (num 28224) (v 30),num 7056]
 
-def projected (t : Form) := prod [num (-1),J,K,t]
+def projected (t : Form) := prod [K,num (-1),J,K,t]
 
 structure Checks : Prop where
   q_ok : eqn (q false) qTest = true

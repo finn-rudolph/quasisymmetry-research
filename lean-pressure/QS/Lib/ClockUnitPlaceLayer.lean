@@ -130,11 +130,11 @@ theorem projections (h : Variation w j r d true)
   have hN := layer_ok h hi 5 u.four_rows.2
   constructor
   · simpa only [combM,combN,nRow,mul_zero,add_zero] using
-      (Slice.Lift.embed X (Form.times (Form.num 12) N)).mul
+      (Slice.Lift.embed X (Form.prod [K,Form.num 12,N])).mul
         (((Packed.num X 5).mul (M h hi)).add
         (((Packed.num X 197).mul (Q h hi)).add ((Packed.num X (-44)).mul (C h hi))))
   · simpa only [combM,combN,nRow,mul_zero,add_zero] using
-      (Slice.Lift.embed X (Form.times (Form.num 3) N)).mul
+      (Slice.Lift.embed X (Form.prod [K,Form.num 3,N])).mul
         (hN.add (((Packed.num X 5023).mul (Q h hi)).add ((Packed.num X 360).mul (C h hi))))
 
 end Lift
