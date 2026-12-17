@@ -90,8 +90,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X296 registered QS/Data/ClockQuadraticExample.lean at `7d2270f`.
   Await X296/rows 33407643 at `72ba49a`. Retain the matching cache.
   X298 at `4ab370e` verified witness 30. X299 handles 20 and 26.
-  Share X299’s half-speed formulas at `440e801` and geometry with X300.
-  X300 handles 22 and the first example for 21. Coordinate with X301.
+  X299’s profile is registered at `727a795`. X300 has both the shared
+  formulas at `440e801` and geometry at `17c4cc3`. Await 33409625
+  on `40597a5` and X300/rows 33409601 at `58c7a77`. X300 handles
+  22 and the first example for 21. Coordinate with X301.
+  X302 handles 24, sharing X296 or X299 conic lemmas where useful.
   Launch X297 for 27 and 28 after X296 hands over its example.
 - After recent disk contention the three active agents were given one
   workstation build at a time for small targeted checks. Use
@@ -111,9 +114,11 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Its result explains the two applications and the shared tilt premise.
   X293 and X294 received 73 and 76 modules from X292 at `298b5e3`.
   X304 verified both charts. Test 33408596 at `1188c4f` passed after
-  zero coefficients were removed. Both matching modules installed.
+  zero coefficients were removed. X304 completed at `ea09133`.
+  Both applications and all five axiom checks passed.
   X305 handles the origin. One Data/LargeTiltSeries.lean row
   registered at `e4fdb47`. Await X305/series 33406787 at `768625e`.
+  Its first attempt was preempted after 20 min.
   Nine multiplier identities and the conditional application passed.
   Include its index entry. Review the certificate method of X304–X306.
   X306 handles the second endpoint using X293’s guard reductions at

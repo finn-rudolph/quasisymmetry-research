@@ -1042,3 +1042,4 @@ report).
 | 12-17 07:05 | X300/rows | SUB | 33409601 | 58c7a77, targeted cached pressure build, 1 cores and 32 GiB, 01:00:00 on mit_preemptable. |
 | 12-17 07:05 | X299/rows | REQ | - | 40597a5. Verify all six corrected cubic equations and the inverse directly from the profiles for 20 and 26. Requested 2 cores, 128 GiB, 04:00:00. |
 | 12-17 07:05 | X299/rows | SUB | 33409625 | 40597a5, targeted cached pressure build, 2 cores and 128 GiB, 04:00:00 on mit_preemptable. |
+| 12-17 07:07 | X305/series | NOTE | 33406787 | Preempted after 20 min while compiling the multiplier test. Slurm automatically requeued the same job. |
