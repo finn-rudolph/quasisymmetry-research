@@ -890,3 +890,6 @@ report).
 | 12-17 04:12 | X286/secondary | SUB | 33395580 | 6480b3f, targeted cached pressure build, 4 cores and 128 GiB, 05:00:00 on mit_preemptable. |
 | 12-17 04:12 | X291/corrections | REQ | - | e9f2289. Verify corrections at both indicial roots and check that the ordinary table and partner use the two certified projections. Four finite estimates remain in the two applications. Requested 4 cores, 128 GiB, 04:00:00. |
 | 12-17 04:13 | X291/corrections | SUB | 33395651 | e9f2289, targeted cached pressure build, 4 cores and 128 GiB, 04:00:00 on mit_preemptable. |
+| 12-17 04:13 | X272/eighth | NOTE | 33348417 | Removed the redundant .lake/build of run-33348417-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 04:13 | X290/faces | NOTE | 33370356 | Removed the redundant .lake/build of run-33370356-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 04:13 | X291/indicial | NOTE | 33393920 | Removed the redundant .lake/build of run-33393920-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
