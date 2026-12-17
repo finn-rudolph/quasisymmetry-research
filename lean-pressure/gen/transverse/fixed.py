@@ -77,20 +77,22 @@ def pdata():
 
 def pdef(n,f,variables='E A B',mapping=True):
     args='(d : Params R) ('+variables+' : R)'
-    terms=list(f.terms())
+    # These two whole rows exhausted 30M heartbeats in pending metavariable synthesis.
+    budget=350000000 if n in ('poleMd','poleN') else None
     t=''
+    if budget:
+        t+=f'set_option maxHeartbeats {budget} in -- resolve numerals and powers in the complete {n} polynomial\n'
     op=n+' d '+variables
     args1=' '.join('(φ '+v+')' for v in variables.split())
-    parts=[]
     t+=f'def {n} {args} : R :=\n    '
-    t+=(balanced([tag+' d '+variables for tag in parts]) if parts else poly(s,f,nm))+'\n\n'
+    t+=poly(s,f,nm)+'\n\n'
 
     if mapping:
-        t+=f'''set_option maxHeartbeats 3500000 in -- map every monomial of the cleared polynomial
+        t+=f'''set_option maxHeartbeats {budget or 3500000} in -- map every monomial of the cleared polynomial
 theorem map_{n} (φ : R →+* S) {args} :
     φ ({op}) = {n} (d.map φ) {args1} := by
 '''
-        t+=simp([n]+parts+['Params.map']+md)+'\n'
+        t+=simp([n,'Params.map']+md)+'\n'
     return t
 def exp(n):return [n]
 def pc(n,f):
@@ -206,14 +208,17 @@ theorem AtPole.der_{k} (h : AtPole z E A B) :
 '''
     return t+simp(exp(name)+exp(name+'d')+['Jet.params']+dto+['h.dB'])+'  ring\n\n'
 
-def build_fixed():
-    emit('Params','Low Place','Profile parameters of the scaled equations.',pdata())
+def build_poles():
     prev='Params'
     for k in ['C','M','Cd','Md','N']:
         tag='Pole'+k
         body=generic+pdef('pole'+k,ff[k])
         emit(tag,prev,'Cleared polynomial '+k+' in the pole coordinates.',body)
         prev=tag
+
+def build_fixed():
+    emit('Params','Low Place','Profile parameters of the scaled equations.',pdata())
+    build_poles()
     t=scope+diff_stage('p2')+solve_q()
     emit('ScaleQ','Scale PoleN','Solve Q for the scaled torsion acceleration.',t)
     prev='ScaleQ'

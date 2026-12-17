@@ -405,6 +405,7 @@ set_option linter.unusedVariables false
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete poleMd polynomial
 def poleMd (d : Params R) (E A B : R) : R :=
     (((((((((-576) * E ^ 9 * A * d.r ^ 9 + 144 * E ^ 9 * A * d.r ^ 6 * d.e + (-576) * E ^ 9 * A * d.r ^ 5 * d.I
       + 288 * E ^ 9 * A * d.r ^ 5 * d.P + (-9) * E ^ 9 * A * d.r ^ 3 * d.e ^ 2 + 72 * E ^ 9 * A * d.r ^ 2 * d.I * d.e + (-36) * E ^ 9 * A * d.r ^ 2 * d.P * d.e)
@@ -663,7 +664,7 @@ def poleMd (d : Params R) (E A B : R) : R :=
       + (93728 * A ^ 3 * B ^ 2 + (-2272) * A ^ 3 + (-56256) * A ^ 2 * B ^ 3 + (-5152) * A ^ 2 * B
       + 24320 * A * B ^ 4 + 19712 * A * B ^ 2 + (-6144) * B ^ 5 + (-12288) * B ^ 3))))))))
 
-set_option maxHeartbeats 3500000 in -- map every monomial of the cleared polynomial
+set_option maxHeartbeats 350000000 in -- map every monomial of the cleared polynomial
 theorem map_poleMd (φ : R →+* S) (d : Params R) (E A B : R) :
     φ (poleMd d E A B) = poleMd (d.map φ) (φ E) (φ A) (φ B) := by
   simp only [poleMd, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
@@ -690,6 +691,7 @@ set_option linter.unusedVariables false
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete poleN polynomial
 def poleN (d : Params R) (E A B : R) : R :=
     (((((((((-192) * E ^ 9 * A * d.r ^ 9 + (-3072) * E ^ 9 * A * d.r ^ 8 * d.I + 48 * E ^ 9 * A * d.r ^ 6 * d.e
       + 768 * E ^ 9 * A * d.r ^ 5 * d.I * d.e + (-192) * E ^ 9 * A * d.r ^ 5 * d.I + 96 * E ^ 9 * A * d.r ^ 5 * d.P)
@@ -948,7 +950,7 @@ def poleN (d : Params R) (E A B : R) : R :=
       + (566528 * A ^ 3 * B ^ 2 + (-6656) * A ^ 3 + (-450560) * A ^ 2 * B ^ 3
       + (-22016) * A ^ 2 * B + 194048 * A * B ^ 4 + (-5888) * A * B ^ 2 + (-36864) * B ^ 5))))))))
 
-set_option maxHeartbeats 3500000 in -- map every monomial of the cleared polynomial
+set_option maxHeartbeats 350000000 in -- map every monomial of the cleared polynomial
 theorem map_poleN (φ : R →+* S) (d : Params R) (E A B : R) :
     φ (poleN d E A B) = poleN (d.map φ) (φ E) (φ A) (φ B) := by
   simp only [poleN, Params.map, map_add, map_sub, map_mul, map_div₀, map_neg, map_pow, map_ofNat,
