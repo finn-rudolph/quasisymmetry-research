@@ -731,3 +731,7 @@ report).
 | 12-16 20:15 | ORCH/replayM215 | NOTE | 33070847 | Removed the redundant .lake/build of run-33070847-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 20:15 | ORCH/replayM215 | NOTE | 33071369 | Removed the redundant .lake/build of run-33071369-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
 | 12-16 20:19 | X270/bounded | REQ | - | Direct joint bounded integer comparison at dd02ce8, independent of X257/fiveClean. 2 cores, 512 GiB, 16h, one Lean thread. (swarm/X270/cluster/README.md) |
+| 12-16 20:21 | X261/direct | NOTE | 33301253 | Removed the redundant .lake/build of run-33301253-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:21 | X261/direct | NOTE | 33301253 | Removed the redundant .lake/build of run-33301253-1 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:21 | X261/direct | NOTE | 33301253 | Removed the redundant .lake/build of run-33301253-2 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-16 20:21 | X272/eighth | NOTE | 33337089 | Removed the redundant .lake/build of run-33337089-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
