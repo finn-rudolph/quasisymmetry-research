@@ -43,7 +43,7 @@ theorem trans (r : H2 (p.map φ) (algebraMap ℂ _ j) (algebraMap ℂ _ d))
   let i := IsScalarTower.toAlgHom ℂ B (FractionRing B)
   obtain ⟨z,hz'⟩ := complex_of_algebraic (ha.algHom i)
   have he : algebraMap ℂ B z = φ p.y :=
-    IsFractionRing.injective B (i.commutes z |>.trans hz')
+    IsFractionRing.injective B (FractionRing B) (i.commutes z |>.trans hz')
   have z0 : z = 0 := by
     rw [← he,PowerSeries.algebraMap_apply,PowerSeries.coeff_C,ite_eq_left rfl] at hz
     exact (algebraMap ℂ K).injective (hz.trans (map_zero _).symm)
@@ -67,7 +67,7 @@ include r in
 theorem generic (f : Polynomial ℂ) (hf : Polynomial.aeval p.y f ∈ RingHom.ker φ) :
     f = 0 := by
   apply transcendental_iff_injective.mp r.y
-  rw [map_zero,← Polynomial.aeval_algHom_apply]
+  rw [map_zero,Polynomial.aeval_algHom_apply]
   exact hf
 
 include r in
