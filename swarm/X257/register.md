@@ -1,8 +1,8 @@
-# Replacement data rows for ORCH
+# Historical register handoff
 
-For the revised fifth-order check, add `ClockDiskInputShape` and update the
-descriptions of the two unchanged row files. Keep the two C₄₂ and Q₄
-entries as they stand. The register itself stays with ORCH.
+ORCH incorporated these rows at `11ab002`. Keep that register including
+the C₄₂ and Q₄ entries. All five hashes match and no further replacement
+or obsolete path is pending.
 
 | File | Contents | Regenerate | Dependencies | State | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
@@ -19,4 +19,4 @@ entries as they stand. The register itself stays with ORCH.
 * `lean-pressure/QS/Data/ClockDiskInputRow52Part5.lean`
 * `lean-pressure/QS/Data/ClockDiskInputRow54Part1.lean`
 
-The two consolidated files replace the old assembly files under their existing names. Neither the old job nor shared consumers need to change until the new check passes.
+The two consolidated files replaced the old assembly files under their existing names. The verified revision already omits the six obsolete parts.

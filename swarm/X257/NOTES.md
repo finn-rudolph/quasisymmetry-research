@@ -1,3 +1,41 @@
+STATUS 13:56 | now: DONE, X257 shared inputs proved at 36ff150, delivered at a31068e | since last: all 12 queries and X270 uses passed, both comment findings fixed | next: ORCH integrate and refresh after X262
+
+## Final handoff, 17 Dec
+
+Use [result.md](result.md) for the [calculation index entry](result.md#calculation-index-entry-for-21-and-25),
+the proof, application and verified cache directions. [inputs.md](inputs.md)
+lists the 48, 50 and 66 slots, increment identities and weights.
+[verification.txt](verification.txt) contains the saved axiom output,
+registered hashes and the exact two-comment diff from `11ab002`.
+The [cluster assessment](memory.md) records the accepted 673 GiB peak.
+No local run, outstanding X257 request or mathematical GAP remains.
+
+For ORCH, X219 and X220 use the unrestricted 120 C₄₂. For the clock
+calculations use 360 C₄₃ from X218, 60 Q₄ and both full 4320 C₅₂ and
+8640 C₅₄ with their respective jet maps. X245's `before5` is unchanged.
+X270's four applications and both callers passed. Relay this final
+choice to both consumers. The main register at `11ab002` already has
+the five rows. Preserve the integration branch's JOBS. From the
+nonexperimental tree take only the two heartbeat comments.
+
+ORCH owns experiment 33424527 separately. No wait or rerun is requested.
+Refresh the affected cache after X262 and recheck combined callers
+after X282. For any future handoff carry `AGENTS.md`, the repository
+rules, `rules/lean/PROOF_LANE.md`, the full `lean/README.md`, the current
+`git show swarm:lean-pressure/README.md` and the user decisions in
+`swarm/ORCH/WORKING_MEM.md`. The orchestrator follows its restart
+instructions. Use only targeted cached checks. The cluster guideline
+prompts assessment, with no workstation or file-size proof splitting.
+For a future small local check use the shared slot with
+`LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock`
+before `swarm/sw lean-pressure X257` within the shared 10 GB cap.
+This closeout was source and log review only.
+
+## Historical work log
+
+All previous requests, resume instructions and pending statuses below
+are superseded by the final handoff.
+
 STATUS 09:29 | now: ORCH EASY FIX ready, PAUSED for X257/fiveKeys at a7571e1 | since last: split by coefficient, defer curl reduction, local proof passed | next: measure Shape and Compare separately
 
 ORCH please relay b93c6bd to X220 now. Import QS.Data.ClockDiskInputRow42 for QS.PressurePlace.Quartic.row42 : Cert.CPoly. **Scale 120**, as 60 leaves halves. Variables exactly Quartic.expanded, including 31–34, 39–43, 44–47. Collected after only k·ki and n·ni reduction. The expected 2976 terms of weight ≥3 survive the indicated oscillator zeros. X220 supplies the high table and projection. My generator exposes row42(I,F) with I,Y,Z,F = before(). Added one draft row after PlaceProjection in the register.

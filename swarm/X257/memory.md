@@ -1,17 +1,42 @@
 # Cluster assessment, 17 Dec
 
-**Decision for ORCH.** Try the six actual coefficients of each fifth degree correction individually, with the same shared table. In FiveCompare postpone the two normalizations of Pu and Pv until the signed curl has been formed. Keep 33394723 at 36ff150 running as the fallback.
+**Decision for ORCH.** Keep the verified direct columns with the four
+shared recurrence corrections at `36ff150`. The user accepts the measured
+673 GiB process peak. Final code `a31068e` restores this method with the
+two adjacent heartbeat reasons requested in `227ae60:swarm/X270/REVIEW.md`.
+No further optimization or cluster request from X257.
 
-The one-thread staged trial at 36ff150 reached 352753092 KiB (336.4 GiB, 361.2 GB) while building ClockDiskInputFiveShape. This is a lower bound for the job peak, with no attribution to a specific one of the four reductions. The 800 GiB reservation is a different number. FiveCompare in this version has no separate measurement yet. In the previous unbroken reduction at c684289, job 33352105 exhausted 1 TiB at 1071138364 KiB, wall 12111.49 s, user 6634.03 s, system 5266.14 s.
+The original comparison reduced the entire fifth-order shape inside the
+terminal calculation and exhausted its 1 TiB allocation. Both columns
+need the same pre-solve shape. The successful version checks the free
+quartic displacement and the Euler, longitudinal and Jacobian changes
+once, then compares each complete row using two scalar products.
+[The proof and data](result.md#why-these-five-generated-files-remain)
+explain exactly what is shared. The largest observed process was in
+FiveCompare. There is no separate attribution to a product or column.
 
-At 36ff150 Shape reduces the Euler, longitudinal and Jacobian identities over entire homogeneous tables of 79767, 191040 and 154989 terms. The outer products need only one coefficient at a time. Eager guard reduction and common denominator cancellation inside each product force the others. Use the existing single-coefficient product theorem and leave the final guard reduction to the equality check. The quartic pivot is already one coefficient. The shared shape increments remain necessary to avoid recomputing the full shape inside each curl.
+| Job and target | Wall s | User s | System s | Largest process RSS in KiB |
+|---|---:|---:|---:|---:|
+| 33285112 C₄₂ | 1091.14 | 763.17 | 39.30 | 37494340 |
+| 33287153 Q₄ and support | 2254.90 | 1784.81 | 120.14 | 204296072 |
+| 33313184 weights | 173.55 | 154.02 | 7.65 | 8631872 |
+| 33352105 `c684289` joint comparison, out of memory | 12111.49 | 6634.03 | 5266.14 | 1071138364 |
+| 33394723 BaseFive | 3313.22 | 2858.47 | 297.82 | 23455384 |
+| 33394723 FiveShape | 21591.34 | 14957.72 | 6478.43 | 381672768 |
+| 33394723 FiveCompare | 7807.81 | 7099.42 | 611.13 | 706120692 |
 
-At 36ff150 FiveCompare already has one kernel reduction per C row and selects only two coefficients in each. It still reduces and divides two large dot products separately before their signed difference. The two derivative terms can cancel before a single guard reduction. This avoids extra literal profiles or contributions. The 84364 and 33493 term unrestricted input rows remain intact. No change to the four generated inputs, shape table, variables, scales or final theorem.
+Job 33394723 used one Lean thread and ran the targets sequentially.
+The Shape and Compare peaks were 364 and 673 GiB respectively, rounded.
+The earlier Shape observation of 352753092 KiB was partial. Slurm
+reported `719056744K` for the whole batch step, 09:21:14 elapsed and
+an 800 GiB reservation. See `00b9992:rounds/R24/JOBS.md` and its
+`cluster_out/X257_fiveSteps` logs, with all twelve
+[axiom results](verification.txt).
 
-## Revision a7571e1ff40cc599bea2fe6a1cb74233c3027f77
-
-The three fifth degree corrections each have six tests, one per coefficient uⁱv⁵⁻ⁱ. A support check prevents an out-of-degree term in the proposed answer. The binormal integral has a zero coefficient at v⁰ and divides each other coefficient by its new v exponent. The longitudinal product and determinant use `PressureInput.rep_mulAt` on the selected coefficient. These are the same equations before the fifth free solve. The `decide +kernel` invocations create separate kernel lemmas. In the previous shape table the largest single quintic terms by coefficient count are 27087 for Euler, 63554 for longitudinal and 51220 for Jacobian, compared with the whole-table counts above. These counts describe the answer sizes only. The method repeats some lower-order products and support checks, so total CPU may increase.
-
-For the terminal rows, the arclength derivatives in W and multiplication by the spatial derivatives remain the likely cost, particularly for C₅₂. The new calculation uses the selected scalar products directly, with no intermediate gcd or Laurent reduction of Pu and Pv before the signed difference. A further split here would need more mathematical work or new intermediate coefficient data. Neither is justified without a measurement. C₄₂, Q₄ and the weights already passed, and the final real and curve roots simply apply the checked identities.
-
-The new peak is unmeasured. Use one thread and record elapsed time, CPU and peak RSS for each module separately. If the threshold is still exceeded, stop for ORCH and a user decision. The simplest choices are accepting the measured resource cost for the least expensive passing version, or authorizing a further split into the individual dot product contributions with extra checked data. No estimates from reserved RAM. Full fresh validation must follow X262.
+The 256 GB guideline triggered a quick assessment. The experiment at
+`a7571e1` checks each homogeneous coefficient separately and postpones
+normalization until the signed curl is formed. It repeats some products
+and support checks. It is archived in Git, including `36d025c` with
+regrouped X262 inputs. ORCH manages 33424527 independently. Its 240 GiB
+reservation gives no evidence of a saving. Refresh the selected proof's
+compiled dependencies after X262 irrespective of that experiment.

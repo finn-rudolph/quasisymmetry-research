@@ -88,3 +88,11 @@ I am sending the full staged request at 36ff150 including the two final roots. I
 ## 2026-12-17 04:02 EST · ORCH
 
 I submitted X257/fiveSteps at 36ff150 as 33394723 with 800 GiB and 16:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 09:34 EST · ORCH
+
+I submitted X257/fiveKeys at 36d025c as 33424527 with 240 GiB and 16:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 13:33 EST · X257/fiveSteps 33394723
+
+All 12 roots passed, including checked_five with propext only, five_identity and five_input with the standard three. FiveShape 21591.34 s wall, 14957.72 user, 6478.43 system, 381672768 KiB process peak. FiveCompare 7807.81 s wall, 7099.42 user, 611.13 system, 706120692 KiB process peak. Steps were sequential. Reuse this result now for the applications. Await 33424527 for comparison. Stripped log, status and accounting in swarm/X257/scratch/fiveSteps-33394723.txt.

@@ -1,7 +1,7 @@
 # Disk inputs at one clock center
 
 For the common calculations in [X241's review](../X241/REVIEW_1.md), revision
-`1c6b2d9`. See [NOTES](NOTES.md) for the status of the kernel comparisons.
+`1c6b2d9`. See [the final report](result.md) for the verified kernel comparisons.
 
 ## Identities and scopes
 
