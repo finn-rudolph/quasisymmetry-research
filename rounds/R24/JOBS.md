@@ -969,3 +969,5 @@ report).
 | 12-17 04:51 | X261/normal | SUB | 33398643 | fbed7e3, targeted cached pressure build, 8 cores and 256 GiB, 24:00:00 on mit_preemptable. |
 | 12-17 04:52 | X289/small | REQ | - | 6f9e7e7. Direct signed checks at zero spin residue, including the exceptional case with the full C42 input of X257. Requested 2 cores, 256 GiB, 06:00:00. |
 | 12-17 04:52 | X289/small | SUB | 33398765 | 6f9e7e7, targeted cached pressure build, 2 cores and 256 GiB, 06:00:00 on mit_preemptable. |
+| 12-17 04:54 | X291/linear | NOTE | 33370357 | Removed the redundant .lake/build of run-33370357-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
+| 12-17 04:54 | X291/combo | NOTE | 33392397 | Removed the redundant .lake/build of run-33392397-0 via cluster_rm.sh. Kept inputs, measurements and logs. |
