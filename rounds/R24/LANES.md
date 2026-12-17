@@ -1,4 +1,4 @@
-Last updated 2026-12-16 19:40 by the orchestrator
+Last updated 2026-12-16 19:47 by the orchestrator
 
 # Round 24: lanes
 
@@ -100,8 +100,6 @@ X277 reserved for [the opposite polarization in 28](../../swarm/X277/BRIEF.md).
 X278 reserved for [the moving vertical line in 20 and 13](../../swarm/X278/BRIEF.md).
 
 X279 reserved for [the two second-pair comparisons in 28](../../swarm/X279/BRIEF.md).
-
-X280 reserved for [the signed weight-seven comparison in 13](../../swarm/X280/BRIEF.md).
 
 X281 reserved for [the common H1 projection for 13 and 20](../../swarm/X281/BRIEF.md).
 
@@ -269,7 +267,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X257 | the shared unrestricted C42 row for 21 and 25 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 12:09, 5 h | PAUSED. 217 min left. [Eight files consolidated into two](../../swarm/X257/register.md). [Five weight checks passed](cluster_out/X257_guards/guards_33313184.txt). Await 33314448. |
 | X255 | expansions at the two prescribed places in 28 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-16 12:37, 5 h | ENDED. [Joint import and expansion checked](../../swarm/X255/result.md). Five comparisons open. Astra 38,321,928 tokens. |
 | X246 | the rational function obstructions in 25 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 13:04, 5 h | ENDED. [Both rational exclusions proved and all six outputs reproduced](../../swarm/X246/result.md). Astra 43,520,035 tokens. |
-| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:17, 5 h | RUNNING. Resumed 12-16 19:32 with 239 min left. [Q5 exhausted 800 GiB](cluster_out/X245_q5/q5_33313838.txt). Four and five passed. Complete the matched comparison. |
+| X245 | the two harmonic filters in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:17, 5 h | PAUSED. 225 min left. [Taylor reduction checked conditionally](../../swarm/X245/result.md). Four and five passed. Await 33343084 and 33314448. Preserve result_3.md. |
 | X258 | the shared equations for four mixed pole tests in 25 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 13:29, 5 h | ENDED. [Projection accepted with two exclusions open](../../swarm/X258/REVIEW.md). Astra 22,008,728 tokens. Referee 4,372,894 tokens. |
 | X259 | projective directions and the moving conic in 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:32, 5 h | ENDED. [Principal faces and the moving conic proved](../../swarm/X259/result.md). Astra 31,898,338 tokens. |
 | X254 | moving the large checks for 23 to Data | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 13:41, 5 h | PAUSED. 226 min left. [Production and tested X264 adaptation](../../swarm/X254/result.md). Await 33337154. Preserve result_2.md. |
@@ -289,3 +287,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X271 | the mixed and axial products for 20 and 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 18:50, 5 h | PAUSED. 260 min left. [Shared laws and all ten axis checks passed](../../swarm/X271/result.md). Await 33341256, X275 and X276. Review new obligations. |
 | X276 | the common signed N reduction for 13 and 20 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 19:33, 5 h | RUNNING. [Brief](../../swarm/X276/BRIEF.md). Specialize the weight-seven identity for both branches and their secondary sites. |
 | X275 | the shared mixed matrices for 20 and 13 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-16 19:36, 5 h | RUNNING. [Brief](../../swarm/X275/BRIEF.md). Prove the two mixed implications in the signed charts. |
+| X280 | the signed weight-seven comparison in 13 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-16 19:47, 5 h | RUNNING. [Brief](../../swarm/X280/BRIEF.md). Connect the corrected N row to the shared pressure polynomial. |
