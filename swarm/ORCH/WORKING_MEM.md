@@ -224,7 +224,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
   X261/normal 33398643 at `fbed7e3` (attempt 3) passed all four modules
   and seven axiom queries in 18 h 59 min. Await X261/combined 33577967
-  at `fc8f27f` with both caches. Verify all 12 roots, the six path lemmas
+  at `fc8f27f` with both caches. Attempt 2 was preempted after producing
+  PoleLimits, Origin and Weights. Preserve this build until combined passes.
+  Verify all 12 roots, the six path lemmas
   and the five inherited obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
   until the checks pass. Trial `c0994ed` joins X245stage with X261 at
   `fc8f27f` and omits the 290 originals. All 136 frozen and 211 draft
