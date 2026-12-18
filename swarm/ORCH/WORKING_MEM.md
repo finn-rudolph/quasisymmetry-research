@@ -18,13 +18,13 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 18 Dec 2026, 17:27 EST
+## Active work · 18 Dec 2026, 18:20 EST
 
-**Two queued copies, none running.** `X261/combined` at `fc8f27f` is Slurm job `33577967`
-(36 h, pending on priority after three requeues) and its 12 h copy `33631594` (expected 5–8 h).
-The copy exits at start if 33577967 runs and otherwise cancels it. If 33577967 starts first,
-cancel 33631594. If the copy times out, resubmit with the limit its log suggests. Preserve attempt 2
-(PoleLimits, Origin, Weights) and donors 33362312, 33394430 and 33398643-3 until it passes.
+**One job running.** `X261/combined` at `fc8f27f`, Slurm job `33577967`, started attempt 3
+at 18:06 on node2601 (36 h limit, expected 5–8 h). Its 12 h copy 33631594 started later and
+exited by its guard. If 33577967 is preempted again, consider another guarded short copy.
+Preserve attempt 2 (PoleLimits, Origin, Weights) and donors 33362312, 33394430 and
+33398643-3 until it passes.
 X261 is paused with 237 minutes left. Its notes predate the normal check, which passed.
 
 1. Check eight transverse inputs, 12 axiom queries, six path lemmas, interface tests and exactly
