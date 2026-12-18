@@ -78,7 +78,7 @@ variable {Δ : Derivation ℤ R R} {X : ℕ → R} {π : R →+* S}
   (o : System Δ X) (h : Cut s) (he : Matches π X s)
 include o h he
 
-theorem sweep_zero (k i : ℕ) (hk : k ≤ 5) (hi : i ≤ 7) : Gives s (sweep k i) 0 := by
+theorem sweep_zero (k i : ℕ) (hk : k ≤ 5) (hi : i ≤ 6) : Gives s (sweep k i) 0 := by
   induction k generalizing i with
   | zero => exact residual_zero o h he i hi
   | succ k ih =>
@@ -94,18 +94,18 @@ include hu
 theorem first_zero (ht : verify = true) (hf : First s) (i : ℕ) (hi : i < 4) :
     s (i+1) = 0 := by
   simp only [verify,Bool.and_eq_true] at ht
-  have hl := List.all_eq_true.mp ht.1.1.1 i (List.mem_range.mpr hi)
+  have hl := List.all_eq_true.mp ht.1.1 i (List.mem_range.mpr hi)
   exact test_val hu (fun _ => dropped hf) (sweep_zero o h he 5 i le_rfl (by omega))
     (var s _) hl
 
 theorem quad_zero (ht : verify = true) :
-    value s targetP = 0 ∧ value s targetQ = 0 ∧ value s third = 0 := by
+    value s targetP = 0 ∧ value s targetQ = 0 := by
   simp only [verify,Bool.and_eq_true] at ht
-  have aux (i : ℕ) (p : Term) (hi : i ≤ 7) (hc : projected i p = true) :
+  have aux (i : ℕ) (p : Term) (hi : i ≤ 6) (hc : projected i p = true) :
       value s p = 0 := by
     exact test_val (drop := fun _ => false) hu (by simp)
       (sweep_zero o h he 5 i le_rfl hi) (sound _ p) hc
-  exact ⟨aux 5 _ (by decide) ht.1.1.2,aux 6 _ (by decide) ht.1.2,aux 7 _ le_rfl ht.2⟩
+  exact ⟨aux 5 _ (by decide) ht.1.2,aux 6 _ le_rfl ht.2⟩
 
 end Test
 end QS.IndependentClock.Horizon.Fiber

@@ -52,13 +52,13 @@ def seed (i : ℕ) := pack (initialForm i)
 def Matches {R S : Type*} [CommRing R] [CommRing S] (π : R →+* S) (X : ℕ → R) (s : ℕ → S) :=
   ∀ i, primary i → value s (initialForm i) = π (X i)
 
-def residual := Jet.jets seed 7
+def residual := Jet.jets seed 6
 
 theorem residual_zero {R S : Type*} [CommRing R] [CommRing S]
     {Δ : Derivation ℤ R R} {X : ℕ → R} {s : ℕ → S} {π : R →+* S}
-    (o : System Δ X) (h : Cut s) (he : Matches π X s) (i : ℕ) (hi : i ≤ 7) :
+    (o : System Δ X) (h : Cut s) (he : Matches π X s) (i : ℕ) (hi : i ≤ 6) :
     Packed.Gives s (residual i) 0 :=
-  Jet.jets_val h o (fun j hj => (he j hj) ▸ sound s (initialForm j)) 7 i hi
+  Jet.jets_val h o (fun j hj => (he j hj) ▸ sound s (initialForm j)) 6 i hi
 
 end
 end QS.IndependentClock.Horizon.Fiber
