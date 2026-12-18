@@ -1,4 +1,4 @@
-STATUS 09:30 | now: ORCH easy fix at 06665a1, CLUSTER REQUEST X245/pretrim | since last: 627 GiB fallback, before-free input 76774 to 24384 terms | next: PAUSED pending cluster
+STATUS 01:22 | now: DONE both filters and exclusions at 95f28bb | since last: 20 harmonic and 14 combined axiom queries passed | next: ORCH integration using 33517375 attempt 2
 
 Need ClockDiskInputBase, ClockDiskInputBaseFive and dependencies, plus raw C42,Q4,C52,C54 identities once checked. Can use *_of_checks before final checks. Matched additionally needs C53 and Q5 unless a shorter projection works. Investigating.
 
@@ -223,3 +223,12 @@ The previous 800 GiB reservation and five hours are sufficient for
 comparison if available. There is no estimate that the new peak falls
 below 256 GB. Keep the successful 4035d0c implementation as fallback.
 No Data row or register edit. ORCH handles X262 grouping and integration.
+
+18 Dec 01:22. Final proof pin `95f28bbe45155cf6085d81273fcf40ec9ae2cc7c`.
+X245/harmonic 33459018 attempt 0 verified the 16 row comparisons, two
+unit checks and both end lemmas. X270/clock 33517375 attempt 2 verified
+both filters, both applications, statement 25 and its witness among 14
+queries. The shared fifth-order input is now discharged. Keep the early
+Taylor substitution. All eleven generated file hashes match the register.
+See [result.md](result.md) for the calculation index entry and evidence.
+No new builds or tuning. ORCH retains the main JOBS register at integration.
