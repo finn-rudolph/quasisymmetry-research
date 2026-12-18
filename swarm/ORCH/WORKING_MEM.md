@@ -93,8 +93,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Use **X308stage at `38846df`** for the next combined base. It includes
-  X308 at `579373d` over X245stage at `95f28bb`. The latter contains
+- Use **X299stage at `43b1fbb`** for the next combined base. It includes
+  the revised witness applications and index over X308stage at `38846df`,
+  X308 at `579373d` and X245stage at `95f28bb`. The latter contains
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
   X299, X254, X262, the signed proofs for 13 and 20, X309, X273,
   X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
@@ -115,14 +116,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   archive digest in JOBS. Let Lake check freshness of the overlays.
   Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
   the first comparator attempt. This is a reservation, not a measured peak.
-- X299/witnesses 33436240 at `a5e4a00` built CubicExampleRows
-  in 29084.59 s. Keep attempt 1 to avoid repeating the computation.
-  CubicExampleLower used old half-speed lemmas after the X254 move.
-  X299 updated both applications at `b59fccc`. Await X299/application
-  33527830 for the 16 roots and arithmetic controls in
-  swarm/X299/audit.lean, plus witnesses 21 and 22 which share the proof.
-  Resume X299 with 272 minutes and preserve result_2.md. Include both
-  revised example applications and the index after a fresh review.
+- All 44 witnesses passed targeted checks. [X299’s referee](../X299/REVIEW.md)
+  accepted the shared applications before P5 at `b606fe8`. X299/application
+  33527830 at `b59fccc` passed all 18 queries including witnesses 20, 21,
+  22 and 26. All 215 dependencies still match. Preserve attempt 0 for
+  the combined audit. The check of CubicExampleRows took 29084.59 s
+  in 33436240 attempt 1 and Lake confirmed freshness in 33527830.
 - Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock

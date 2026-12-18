@@ -1,4 +1,4 @@
-Last updated 2026-12-18 00:36 by the orchestrator
+Last updated 2026-12-18 00:44 by the orchestrator
 
 # Round 24: lanes
 
@@ -301,7 +301,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X306 | the second large tilt equilibrium in 13 and 20 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:25, 5 h | ENDED. Integration pending. [Endpoint classification proved for both signs and exceptional profiles, including the constant arc](../../swarm/X306/result.md). Astra 13,200,930 tokens. [Accepted with X304 and X305](../../swarm/X305/REVIEW.md). |
 | X296 | the quadratic example for 25, 28 and 29 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:33, 5 h | ENDED. Integration pending. [Witnesses 25, 28(b) and 29 verified by a single direct recurrence](../../swarm/X296/result.md). Astra 19,005,743 tokens. |
 | X298 | the definite physical example for 30 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:35, 5 h | ENDED. Integration pending. [Witness 30 proved for both orientations and all constant pressures](../../swarm/X298/result.md). Astra 11,238,195 tokens. |
-| X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | REVIEWING. [Both witnesses and two other callers passed](../../swarm/X299/result.md). Astra xhigh since 00:36. |
+| X299 | the particular and cubic examples for 20 and 26 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 06:52, 5 h | ENDED. Integration pending. [Both cubic witnesses and two shared applications accepted](../../swarm/X299/REVIEW.md). Astra 21,751,186 tokens. Referee 2,970,557 tokens. |
 | X300 | the half-speed example for 21 and 22 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-17 06:55, 5 h | ENDED. Integration pending. [22 and 21(a) accepted including the contraction argument](../../swarm/X300/REVIEW.md). Astra 22,082,060 tokens. Referee 1,439,674 tokens. |
 | X302 | the quadratic turning example for 24 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 07:05, 5 h | ENDED. Integration pending. [Witness 24 proved by specializing the three P4 jets, with nine axiom checks](../../swarm/X302/result.md). Astra 6,878,027 tokens. |
 | X303 | the independent exponential example for 27 | worktree, Astra xhigh, 4-5, 5 GB | 2026-12-17 07:15, 5 h | ENDED. Integration pending. [Second example of 27 proved including both transcendence assertions](../../swarm/X303/result.md). Astra 4,694,819 tokens. |
