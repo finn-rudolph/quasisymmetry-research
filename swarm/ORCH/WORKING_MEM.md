@@ -52,6 +52,10 @@ and current user decisions into every handoff.
 - **No workstation memory target for proof design.** The old 4 GB and 64 GB thresholds are
   obsolete. Local caps only schedule jobs. Try the simplest direct check on
   the cluster first. During outages defer large builds. Take simple speedups.
+- When a cluster check takes more than 15 minutes, ask its author whether
+  there is a simple way to speed it up. Separate the cost of the calculation
+  from its imports and queue time. Keep the existing proof available and
+  measure a promising small change on the same target. Skip elaborate work.
 - **Cluster memory guidance, clarified 17 Dec.** Roughly 256 GB prompts
   a quick assessment. The user expressly accepts X271 at 364 GB and
   X257 at 706120692 KiB (673 GiB) if the simple alternative is unhelpful. Keep
@@ -209,7 +213,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X263’s 15 rows verified through 15. It also checks X263’s witness 16.
   Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
   limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
-  Await X261/normal 33398643 at `fbed7e3` (attempt 3). The six hashes are
+  X261/normal 33398643 at `fbed7e3` (attempt 3) built RawNormal in
+  45354 s. Await the three subsequent modules. The six hashes are
   registered at `fc8f27f`. Rerun the eight inputs together on that pin
   with both caches. Include all 12 roots, the driver and five inherited
   obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals

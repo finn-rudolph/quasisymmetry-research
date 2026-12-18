@@ -72,6 +72,10 @@ tables of coefficients or old lane reports.
   continue its applications. Look for an easy simplification or natural split,
   especially one that also saves time. Do not complicate a proof or delay it
   to meet a memory number.
+- When a cluster check takes more than 15 minutes, ask its author whether
+  there is a simple way to speed it up. Separate the cost of the calculation
+  from its imports and queue time. Keep the existing proof available and
+  measure a promising small change on the same target. Skip elaborate work.
 - Compare changes on the same target. Record inputs, elapsed and CPU times
   and peak memory. Distinguish reservations from actual use and overlapping
   jobs from individual checks. For substantially larger peaks without a simple
