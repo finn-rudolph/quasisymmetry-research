@@ -1,4 +1,4 @@
-Last updated 2026-12-18 16:14 by the orchestrator
+Last updated 2026-12-18 17:27 by the orchestrator
 
 # Pressure verification between rounds
 
@@ -24,4 +24,4 @@ Before merging the selected combination, verify all 44 proofs and
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 237 min left. [All four normal and area calculations passed](../R24/cluster_out/X261_normal/timings_33398643.txt). Await 33577967 on all eight inputs. Preserve result_3.md. |
+| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 237 min left. [All four normal and area calculations passed](../R24/cluster_out/X261_normal/timings_33398643.txt). Await 33577967 or its 12 h copy 33631594 on all eight inputs. Preserve result_3.md. |
