@@ -26,7 +26,15 @@ The module took [1,266 s](../cluster_out/X310_section/timings_33547450.txt).
 Total build user CPU time fell from 2,154 to 1,818 s and peak process
 RSS from 155,314,588 to 116,027,844 KiB. System CPU time rose from
 112 to 593 s. The shorter argument removes the third quadratic.
-No elapsed speedup was observed. Statement 25 is still being checked.
+No elapsed speedup was observed.
+
+[All 24 checks for 25 passed](../cluster_out/X310_clock/clock_33547453.txt).
+The two trial modules took [8,417 and 206 s](../cluster_out/X310_clock/timings_33547453.txt)
+respectively. The original pole series recursion is simpler. User CPU
+time for the build including dependencies was 8,096 s originally
+and 8,184 s in the trial. The unit calculation now proves the
+contradiction with one identity. Keep both proof deletions and drop the exponent-one special
+case. The selected combination still needs the joint audit.
 
 ## Other findings
 

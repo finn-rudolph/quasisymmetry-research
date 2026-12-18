@@ -97,8 +97,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Use **X245stage2 at `964f873`** for the next combined base. It adds
-  X245’s review and index over X299stage at `43b1fbb`. This includes
+- Use **X310stage at `9de681f`** for the next combined base. It adds
+  the two verified deletions in 25 and 27 over X245stage2 at `964f873`.
+  It includes X245’s review and index over X299stage at `43b1fbb`. This includes
   the revised witness applications and index over X308stage at `38846df`,
   X308 at `579373d` and X245stage at `95f28bb`. The latter contains
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
@@ -116,8 +117,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   explicit Lean application at each registered type. Verify the final
   success message. Reserve the comparator for the same pin afterwards.
   For the combined build take the X270/clock cache, then matching modules
-  from X261/combined, X308/balanced, X254/endpoints, X299/application and
-  the archived X271/grouped, X272/reads and X309/reads checks. Verify each
+  from X261/combined, X308/balanced, X254/endpoints, X299/application,
+  X310 as below and the archived X271/grouped, X272/reads and X309/reads checks. Verify each
   archive digest in JOBS. Let Lake check freshness of the overlays.
   Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
   the first comparator attempt. This is a reservation, not a measured peak.
@@ -133,13 +134,13 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   itself. Check all worktrees share that lock before resuming.
   Keep large builds on the cluster.
 
-- [X310](../X310/BRIEF.md) is testing three small changes on a private
-  combination of `964f873` and administration at `de7af1a`. See the
-  [timing review](../../rounds/R24/formalization/check_times.md) for
-  baselines. Accept the shorter calculation of 27 at `5b52491`.
-  Preserve 33547450 attempt 0 for the final cache. All six roots passed.
-  Await 33547453 (clock at `20d4375`, 24 roots). Verify the individual
-  timings and axiom lists. No wider tuning or delay to the joint audit.
+- [X310](../X310/result.md) ended. After the [timing review](../../rounds/R24/formalization/check_times.md)
+  keep the two shorter arguments. No further tuning. X310stage matches
+  `b979284` in lean-pressure. The combined trial with X261 is `5d9d712`.
+  Preserve 33547450 attempt 0 for 27 (six roots) and 33547453 attempt 0
+  for ClockUnitPlace only (24 roots). Retain the original pole recurrence
+  from X270/clock. The dependency sets of both new checks and the
+  original pole check match the selected inputs. Recheck all together.
 
 #### Statements 13 and 20
 
@@ -222,7 +223,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
   limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
   X261/normal 33398643 at `fbed7e3` (attempt 3) built RawNormal in
-  45354 s. Await the three subsequent modules. The six hashes are
+  45354 s and RawArea in 9012 s. Await RawR43 and N. The six hashes are
   registered at `fc8f27f`. Rerun the eight inputs together on that pin
   with both caches. Include all 12 roots, the driver and five inherited
   obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
