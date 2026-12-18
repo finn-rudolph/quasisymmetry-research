@@ -136,8 +136,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - [X310](../X310/BRIEF.md) is testing three small changes on a private
   combination of `964f873` and administration at `de7af1a`. See the
   [timing review](../../rounds/R24/formalization/check_times.md) for
-  baselines. Use X270/clock 33517375 attempt 2 as cache. Keep prior proofs
-  available. No wider tuning or delay to the joint audit.
+  baselines. Jobs 33547450 (section at `5b52491`, six roots) and 33547453
+  (clock at `20d4375`, 24 roots) use X270/clock 33517375 attempt 2 as
+  cache. Preserve both originals. Compare the individual Lake module
+  times and axiom lists. No wider tuning or delay to the joint audit.
 
 #### Statements 13 and 20
 
@@ -174,7 +176,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   proofs and the full statement and witness of 25 (14 queries). **Preserve
   attempt 2** for the final audit. Its build holds X245/harmonic 33459018
   (20 queries), X270/joint 33458156 (32), X291/ordinary 33458989 (11) and
-  X273/integrated 33440778 (29). The first two donors are now archived.
+  X273/integrated 33440778 (29). All four donors are now archived.
 - X257 and X270 are [reviewed](../X270/REVIEW.md). The user accepts the
   direct recurrence at 673 GiB. Keep it. The optional X257/fiveKeys was
   still paging at 9 h 15 min and ORCH stopped it. Keep X245’s early

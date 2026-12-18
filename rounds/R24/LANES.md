@@ -1,4 +1,4 @@
-Last updated 2026-12-18 02:55 by the orchestrator
+Last updated 2026-12-18 02:59 by the orchestrator
 
 # Round 24: lanes
 
@@ -311,4 +311,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X307 | the exceptional directions in 13 and 20 | worktree, Astra xhigh, 0-1, 5 GB | 2026-12-17 08:33, 5 h | ENDED. Integration pending. [All four exceptional directions excluded and both large tilt applications proved, 19 axiom checks passed](../../swarm/X307/result.md). Astra 4,961,210 tokens. |
 | X308 | memory assessment of the pole and quartic checks for 21 and 23 | worktree, Astra xhigh, 8-9, 5 GB | 2026-12-17 09:28, 5 h | ENDED. Integration pending. [Faster determinant and all of 21 verified, serial checks for 23 retained](../../swarm/X308/result.md). Astra 6,757,084 tokens. |
 | X309 | reducing the memory of the isotropic check in 13 and 20 | worktree, Astra xhigh, 6-7, 5 GB | 2026-12-17 09:31, 5 h | ENDED. Integration pending. [Same isotropic test proved in 38 s, seven checks passed including a separate application for 20](../../swarm/X309/result.md). Astra 10,422,426 tokens. [Method accepted by X271’s referee](../../swarm/X271/REVIEW.md). |
-| X310 | unused derivatives and redundant arithmetic in 25 and 27 | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-18 02:51, 1 h | RUNNING. [Brief](../../swarm/X310/BRIEF.md). Three small checks requested by the authors. Keep verified calculations available. |
+| X310 | unused derivatives and redundant arithmetic in 25 and 27 | worktree, Astra xhigh, 0-3, 4 GB | 2026-12-18 02:51, 1 h | PAUSED. 55 min left. [Test plan](../../swarm/X310/cluster/README.md). Await 33547450 for 27 and 33547453 for 25. Preserve result_1.md. |
