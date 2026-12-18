@@ -121,7 +121,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X299 updated both applications at `b59fccc`. Await X299/application
   33527830 for the 16 roots and arithmetic controls in
   swarm/X299/audit.lean, plus witnesses 21 and 22 which share the proof.
-  Include X299’s final changes and index after a fresh review.
+  Resume X299 with 272 minutes and preserve result_2.md. Include both
+  revised example applications and the index after a fresh review.
 - Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
@@ -197,7 +198,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
   X270/joint 33458156 at `0b6cd0c` passed 32 axiom checks on X262,
   including classify and stationary_parameters with X282. Keep attempt 1.
-  Keep X257fiveSteps and 33346558 for X266’s earlier inputs.
+  The earlier X257/fiveSteps cache is archived. Keep 33346558 for X266.
 - Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
   Earlier substitution of the matched Taylor data passed in 33441961
   with 567440056 KiB peak process RSS in 5690.67 s. It needs both
