@@ -222,11 +222,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   X263’s 15 rows verified through 15. It also checks X263’s witness 16.
   Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
   limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
-  X261/normal 33398643 at `fbed7e3` (attempt 3) built RawNormal in
-  45354 s and RawArea in 9012 s. Await RawR43 and N. The six hashes are
-  registered at `fc8f27f`. Rerun the eight inputs together on that pin
-  with both caches. Include all 12 roots, the driver and five inherited
-  obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
+  X261/normal 33398643 at `fbed7e3` (attempt 3) passed all four modules
+  and seven axiom queries in 18 h 59 min. Await X261/combined 33577967
+  at `fc8f27f` with both caches. Verify all 12 roots, the six path lemmas
+  and the five inherited obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
   until the checks pass. Trial `c0994ed` joins X245stage with X261 at
   `fc8f27f` and omits the 290 originals. All 136 frozen and 211 draft
   hashes match. No source admissions, static rule violations or broken
