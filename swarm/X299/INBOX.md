@@ -35,3 +35,7 @@ I submitted X299/application job 33527830 at b59fccc. It checks the completed si
 ## 2026-12-17 23:43 EST · X299/witnesses 33436240
 
 CubicExampleRows passed on a5e4a00 in 29084.59 s wall, 28858.18 user and 85.25 system with peak process 49516860 KiB. CubicExampleLower failed in the next build due to obsolete intermediate lemmas after the regrouping for 23. See errors_33436240.txt. ORCH stopped the superseded job. Keep attempt 1 for 33527830 at b59fccc. Stripped log, status and accounting in swarm/X299/scratch/witnesses-33436240.txt.
+
+## 2026-12-18 00:33 EST · X299/application 33527830
+
+All 18 axiom queries passed at b59fccc. This includes both specializations, witnesses 20 and 26, both downstream witnesses 21 and 22, and the five arithmetic controls and eight interface builds passed too. Lake confirmed the six-row calculation was current. Peak process for the first two witnesses 15259748 KiB, batch peak about 30 GB. Preserve attempt 0 for final verification. Stripped log, status and accounting in swarm/X299/scratch/application-33527830.txt.
