@@ -204,7 +204,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   33459018 passed all 20 queries on the common inputs. Keep attempt 0.
   Verify both applications, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
-- Await X270/clock 33517375 at `95f28bb` for both filters, all six local
+- Await X270/clock 33517375 at `95f28bb` (requeued after attempt 0)
+  for both filters, all six local
   proofs and the full statement and witness of 25 (14 queries). It uses
   X270/joint, X245/harmonic, X291/ordinary 33458989 (11 queries)
   and X273/integrated 33440778 (29). Keep its build for the final audit.
