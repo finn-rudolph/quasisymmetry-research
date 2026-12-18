@@ -20,9 +20,13 @@ and their consuming proofs before adopting an edit.
 | X291 | ClockOrdinaryPoleDivergentCheck | 8,155 s in [33458989](../cluster_out/X291_ordinary/timings_33458989.txt) | Return the series itself at exponent one. |
 | X290 | ClockUnitPlaceChecks | 96 s in [33458989](../cluster_out/X291_ordinary/timings_33458989.txt) | Remove the unused midQ identity if midC alone gives the contradiction. Include this with the preceding test of 25. |
 
-[X310](../../../swarm/X310/BRIEF.md) is testing these changes in a private
-worktree. Preserve the verified revisions and caches. A failed trial
-does not block the combined proof.
+[X310](../../../swarm/X310/BRIEF.md) verified 27 through order six.
+[All six checks passed](../cluster_out/X310_section/section_33547450.txt).
+The module took [1,266 s](../cluster_out/X310_section/timings_33547450.txt).
+Total build user CPU time fell from 2,154 to 1,818 s and peak process
+RSS from 155,314,588 to 116,027,844 KiB. System CPU time rose from
+112 to 593 s. The shorter argument removes the third quadratic.
+No elapsed speedup was observed. Statement 25 is still being checked.
 
 ## Other findings
 

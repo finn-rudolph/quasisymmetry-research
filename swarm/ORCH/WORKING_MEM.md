@@ -136,10 +136,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - [X310](../X310/BRIEF.md) is testing three small changes on a private
   combination of `964f873` and administration at `de7af1a`. See the
   [timing review](../../rounds/R24/formalization/check_times.md) for
-  baselines. Jobs 33547450 (section at `5b52491`, six roots) and 33547453
-  (clock at `20d4375`, 24 roots) use X270/clock 33517375 attempt 2 as
-  cache. Preserve both originals. Compare the individual Lake module
-  times and axiom lists. No wider tuning or delay to the joint audit.
+  baselines. Accept the shorter calculation of 27 at `5b52491`.
+  Preserve 33547450 attempt 0 for the final cache. All six roots passed.
+  Await 33547453 (clock at `20d4375`, 24 roots). Verify the individual
+  timings and axiom lists. No wider tuning or delay to the joint audit.
 
 #### Statements 13 and 20
 
