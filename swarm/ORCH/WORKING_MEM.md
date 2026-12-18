@@ -86,11 +86,6 @@ next IDs. [JOBS](../../rounds/R24/JOBS.md) records submission IDs and results. U
 [proof plan](../../rounds/R24/formalization/README.md), [dependencies](../../lean-pressure/DEPENDENCIES.md)
 and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier rounds are frozen.
 
-### Memory reviews pending
-
-- Compare the pending X257 variant with the accepted direct proof.
-  Keep the simplest passing method. No new tuning efforts.
-
 ### Integration and handoffs
 
 - Last merged audit at `1210782` (merge `f2f4386`) verified 32 proofs
@@ -192,10 +187,9 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X257/fiveSteps 33394723 at `36ff150` passed all twelve roots including
   five_identity and five_input. The two terminal rows use the same four
   shared shape corrections, after 33352105 exhausted 1 TiB. The largest
-  process used 706120692 KiB. The user accepts this peak should
-  33424527 fail to improve it. Continue applications on the verified
-  version. The alternative `a7571e1` tests individual coefficients and
-  delays curl normalization.
+  process used 706120692 KiB. Keep the approved direct method. The
+  optional variant `a7571e1` was still paging after 9 h 15 min. ORCH
+  stopped 33424527. No further tuning.
 - [X270's referee](../X270/REVIEW.md) at `227ae60` accepted X257
   and all four bounded comparisons and both callers. X257 at `a5b56be`
   delivered the direct proof with just two new comments at `a31068e`.
