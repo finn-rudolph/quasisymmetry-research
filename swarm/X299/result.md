@@ -84,9 +84,11 @@ The [earlier check](pending.txt) at `14c193a` used the six-row equality
 as an explicit hypothesis. Job 33409625 reached its four-hour limit.
 [ORCH reports](INBOX.md) that job 33436240 attempt 1 built
 `QS.Proofs.CubicExampleRows` at `a5e4a00` in 29,084.59 s before the stale
-application failed. This was the direct kernel calculation. The job
-reserved 160 GiB. Separate peak and CPU measurements for that calculation
-have not been relayed.
+application failed. The direct calculation used 28,858.18 s user and
+85.25 s system CPU with a largest process RSS of 49,516,860 KiB
+(47.2 GiB). The full batch including the subsequent builds peaked at
+110 GB against a 160 GiB reservation according to the main JOBS log.
+ORCH stopped the superseded job and retained the successful cache.
 
 At `b59fccc` these commands passed. The first reproduced the [registered
 digest](REGISTER.md). The second matched [the internal replay](replay.txt)
