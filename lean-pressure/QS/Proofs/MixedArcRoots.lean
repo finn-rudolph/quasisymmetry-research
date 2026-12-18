@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.MixedArcFace
+public import QS.Data.MixedArcFace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

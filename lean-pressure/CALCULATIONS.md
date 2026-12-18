@@ -109,7 +109,7 @@ These preserve the original comparison against any target by checking
 [ordered replacements](QS/Proofs/QuarticRigidityHalfSplit.lean),
 [support](QS/Proofs/QuarticRigidityHalfSplitGuards.lean) and
 [scale recovery](QS/Proofs/QuarticRigidityHalfSplitScale.lean).
-The only remaining obligations in 23 come through
+The argument uses
 [companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
 
 ## 25. [Ordinary curvature poles](statements/ClockCurveExclusion.md)
@@ -133,73 +133,106 @@ The [periodic proof](QS/Proofs/TransverseKernelRigidity.lean) uses
 [invariants](QS/Proofs/RankTransverseOpen.lean) obtained from Taylor series
 at each center.
 
-**Corrected equations.** The [gauge V recurrence](../swarm/X204/gen.py)
-and [triangular solves](../swarm/X204/reduce.py) give
+The [generator](gen/transverse.py) builds all three families from
+[the disk, multipliers and chart inputs](gen/transverse/README.md).
+
+**Corrected equations.** The [gauge V recurrence](gen/transverse/gen.py)
+and [triangular solves](gen/transverse/reduce.py) give
 [six raw rows](QS/Proofs/TransverseInvSystem.lean).
 For $K=k^2$, $Kr=1$ and $G=p^2+T^2\ne0$,
 [`Flow.correct`](QS/Proofs/TransverseInvCorrect.lean) uses
-[polynomial identities](../swarm/X204/correct.py) to turn
+[the first three corrections](QS/Data/TransverseInvCorrections.lean)
+and [`Flow.identity_N`](QS/Data/TransverseInvN.lean) to turn
 $R_{20},R_{32},R_{30},R_{43}$ into $Q,C,M,N$.
-[`Flow.identity_N`](QS/Proofs/TransverseInvN.lean#L960) checks the
-[subtraction](../swarm/X204/nrow.py) involving derivatives of the first
-three equations using `ring` and `linear_combination`.
-The bounded case retains $R_{40},R_{42}$.
+The [differential subtraction](gen/transverse/correct.py) uses $Q$ through
+its third derivative and $C,M$ through their first. The bounded case
+retains $R_{40},R_{42}$.
 
 **Pole tests.** For constant $K$, [`Correct.constant`](QS/Proofs/TransverseInvConstant.lean)
-excludes a pole of $T$ using [scaled jets](../swarm/X204/fixed.py)
-and [leading forms](../swarm/X204/face.py). For moving $K$,
-[`Sample.laws`](QS/Proofs/TransverseAlgSignedRows.lean#L3462) checks the
-[signed leading forms](../swarm/X226/face.py) for each choice of square root of $-1$.
-At the fast point, [`Rows.moments`](QS/Proofs/TransverseAlgTableRows.lean#L2355)
-extracts [Laurent coefficients](../swarm/X226/table.py).
+excludes a pole of $T$ using [scaled jets](QS/Data/TransverseInvScaledJets.lean)
+and [leading forms](QS/Data/TransverseInvPole.lean). For moving $K$,
+[`Sample.laws`](QS/Proofs/TransverseAlgSignedRows.lean) uses
+[the signed leading coefficients](QS/Data/TransverseAlgSignedHeads.lean)
+for each choice of square root of $-1$. At the fast point,
+[`Rows.moments`](QS/Proofs/TransverseAlgTableRows.lean) extracts
+[twenty Laurent coefficients](QS/Data/TransverseAlgTaylorRows.lean).
 [`Fast.pair` and `Fast.exclude`](QS/Proofs/TransverseAlgBranch.lean)
-combine the [higher equations](../swarm/X226/generate_high.py) and
-[elimination](../swarm/X226/late.py) to exclude a graded branch with
-the required angular coordinate.
+combine the [higher equations](gen/transverse/curve/fast_higher.py) and
+[elimination](QS/Data/TransverseAlgEliminate.lean) to exclude a graded
+branch with the required angular coordinate.
 
-**Polar equations and local tests.** [The polar equations](QS/Proofs/TransverseInvPath.lean#L56)
-and [six local tests](QS/Proofs/TransverseInvTests.lean) are proved. The
-five additional endpoint arguments treat [zero curvature](QS/Proofs/TransverseEndSlowFinal.lean),
-[bounded decay](QS/Proofs/TransverseEndBounded.lean), the [fast](QS/Proofs/TransverseEndFastLocal.lean)
-and [linear](QS/Proofs/TransverseEndLinear.lean) cases, and the
-[lift](QS/Proofs/TransverseEndLift.lean). See the
-[generator map](../swarm/X227/result.md#pointers-for-a-later-data-move).
+**Polar equations and local tests.** [The orbit field](QS/Proofs/TransverseInvOrbit.lean)
+uses [the highest derivatives of $Q,C$](QS/Data/TransverseInvPolar.lean).
+[`Path.polar_rows`](QS/Proofs/TransverseInvPath.lean) gets the
+[chart polynomials](QS/Data/TransverseAlgQuartic.lean) from
+[`angularLow`](QS/Proofs/TransversePolarC.lean) and
+[`quarticLow`](QS/Proofs/TransversePolarM.lean).
+The [six local tests](QS/Proofs/TransverseInvTests.lean) start with
+the [unit case](QS/Data/TransverseInvResonance.lean).
+For the other five, [the ordinary](QS/Proofs/TransverseEndLayers.lean)
+and [signed](QS/Proofs/TransverseEndSignedLayers.lean) decompositions
+apply the [weight calculations](gen/transverse/ends/rows.py).
 
-The audit at `11c9f0d` leaves five obligations for
-[`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.
-These are [`Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
-`Path.no_other`, `Path.iso_limit`, `Path.fast_center` and `Path.fast_grading`.
+| Local lemma | Argument | Checked calculation |
+| --- | --- | --- |
+| `Path.zero_bounds` | [Zero curvature](QS/Proofs/TransverseEndSlowFinal.lean) | [Slow substitution](QS/Data/TransverseEndSlowRules.lean) |
+| `Path.bounded_decay` | [Bounded decay](QS/Proofs/TransverseEndBounded.lean) | [Fourth-degree slices](QS/Data/TransverseEndSliceFour.lean) |
+| `Path.fast_test` | [Fast pole](QS/Proofs/TransverseEndFastLocal.lean) | [Speed defects](QS/Data/TransverseEndForceElimination.lean) |
+| `Path.linear_test` | [Linear end](QS/Proofs/TransverseEndLinear.lean) | [Mixed profile](QS/Data/TransverseEndMixRemove.lean) |
+| `Path.lift_test` | [Lift](QS/Proofs/TransverseEndLift.lean) | [Second-order terms](QS/Data/TransverseEndSecond.lean) |
+
+The [algebraicity argument](QS/Proofs/TransverseInvPath.lean) combines
+[the projective curves](QS/Proofs/TransverseAlgFamilies.lean) with the
+four local lemmas `Path.no_other`, `Path.iso_limit`, `Path.fast_center`
+and `Path.fast_grading`.
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 
-**Reduced rows.** In gauge L with $e\ne0$ and $w=k^2>0$,
-[`row32_identity` and `reduced_rows`](QS/Proofs/RankMixedRows.lean)
-connect the disk recurrence to [polynomials on jets](QS/Data/RankMixedRowData.lean)
-from [`rank_mixed_rows.py`](gen/rank_mixed_rows.py).
-[`row32_exact`](QS/Proofs/RankMixedLowThree.lean) uses a
-[polynomial cofactor](../swarm/M245/scripts/gen_ring3.py) of $w w^{-1}-1$
-in the [generated proof](../swarm/M245/scripts/gen_final3.py). It gives $Da=\varphi$
-when $R_{20}=R_{21}=R_{32}=0$ on the open arc.
-Solving $R_{20}=R_{30}=0$ with [pivots](QS/Proofs/RankMixedFourPivot.lean)
-$2w,3w$ throughout the arc permits differentiation of the formulas for
-$Df_2,Df_3$.
-The [cubic](../swarm/M245/scripts/gen_ring31.py) and
-[fourth-degree](../swarm/X190/emit.py) generators produce the comparisons
-[`row31_point`](QS/Proofs/RankMixedLowThreeOne.lean),
-[`eqR42`](QS/Proofs/RankMixedFourRow42.lean) and
-[`eqR43`](QS/Proofs/RankMixedFourRow43.lean).
+**From the disk to the rows.** Start at
+[`row32_identity` and `reduced_rows`](QS/Proofs/RankMixedRows.lean).
+The [disk generator](gen/rank_mixed_disk.py) supplies
+[coefficients of the sources](QS/Data/RankRowsSources.lean) and
+[smooth representatives of the triangular solves](QS/Data/RankMixedCubic.lean).
+Lean extracts each coefficient from the recurrence and uses `Rep.deriv`
+on earlier solves. The two cubic rows still have free derivatives of $f_2$.
+This also gives [the three scaled rows of 15](QS/Proofs/RankMixedLowSlice.lean)
+at $e=d_3=0$, with factors $w,3w,6w$ for $w=k^2$.
 
-**Moving arcs.** [`MixedArc.formal`](QS/Proofs/MixedArcFinish.lean) uses
-[pole comparisons](../swarm/X201/rows.py) and [weight bounds](../swarm/X201/weights.py).
-In the high projection case, the poles of $x^2$ and $y^2$ cancel at
-leading order in $G=x^2+y^2$. With $w/G$ and $G/m^2$ independent,
-the [leading equation](../swarm/X201/face.py) leaves three branches.
-[`Point.impossible`](QS/Proofs/MixedArcHigh.lean)
-excludes each by [generated Taylor comparisons](../swarm/X201/branches.py).
-For example, [branch zero](QS/Proofs/MixedArcBranch0.lean) uses
-[`nonzero_det` and `obstruction`](QS/Proofs/MixedArcBranch0Matrix.lean).
-These calculations have no open steps in the
-[proof of 14](QS/Proofs/BinormalMixedRigidity.lean).
+For $e\ne0$, [`row32_exact`](QS/Proofs/RankMixedLowThree.lean)
+keeps the correction $(w/6)D^2 R_{20}$ until $R_{20}=0$ is imposed
+on the arc. Together with $R_{21}=R_{32}=0$ it gives $Da=\varphi$,
+even at $G=x^2+y^2=0$. The pivots $2w,3w$ prescribe
+[$Df_2$](QS/Proofs/RankMixedLowThreeOne.lean) and
+[$Df_3$](QS/Proofs/RankMixedFourPivot.lean) on the open set.
+The latter uses [the initial curl](QS/Data/RankMixedInitial.lean).
+[`row31_point`](QS/Proofs/RankMixedLowThreeOne.lean) and
+[`eqR42`, `eqR43`](QS/Data/RankMixedQuartic.lean) identify the actual
+rows with [polynomials on jets](QS/Data/RankMixedRowData.lean) from
+[`rank_mixed_rows.py`](gen/rank_mixed_rows.py).
+
+**Moving arcs.** [`MixedArc.formal`](QS/Proofs/MixedArcFinish.lean)
+uses [curve expansions](QS/Data/MixedArcCurveRows.lean),
+[orders at poles](QS/Data/MixedArcOrders.lean) and
+[two simultaneous weights](QS/Data/MixedArcWeights.lean).
+[One generator](gen/rank_mixed_orders.py) checks each comparison
+against the complete row, using the pole hypotheses for its factors.
+
+**High projection.** The leading poles of $x^2$ and $y^2$ cancel in $G$.
+For independent $w/G,G/m^2$, the [pullback](QS/Data/MixedArcPullback.lean)
+and [differentiated equation](QS/Data/MixedArcCompatibility.lean)
+give the [angular equation](QS/Proofs/MixedArcFrame.lean).
+The [leading equations](QS/Data/MixedArcFace.lean)
+from [pseudo-division](gen/rank_mixed_face.py) leave
+[three roots](QS/Proofs/MixedArcRoots.lean).
+[`Point.impossible`](QS/Proofs/MixedArcHigh.lean) uses the common
+[Taylor comparison](QS/Data/MixedArcAngularJets.lean) and the obstructions
+at [root zero](QS/Data/MixedArcObstruction0.lean),
+[one](QS/Data/MixedArcObstruction1.lean) and
+[two](QS/Data/MixedArcObstruction2.lean). The
+[projection generator](gen/rank_mixed_projection.py) supplies the
+pullback, compatibility equation, Taylor coefficients and branch checks.
+For instance, [branch zero](QS/Proofs/MixedArcBranch0.lean) uses
+`row_eq`, `turn_eq`, `torque_eq` and `obstruction` at the first deviation.
 
 ## 13 and 20. The signed pressure equation
 

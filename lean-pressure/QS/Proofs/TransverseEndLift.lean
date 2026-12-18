@@ -2,9 +2,8 @@ module
 
 public import QS.Proofs.TransverseEndPure
 public import QS.Proofs.TransverseEndTransport
-public import QS.Proofs.TransverseEndSolutions
-public import QS.Proofs.TransverseEndSecondM
-public import QS.Proofs.TransverseEndSecondN
+public import QS.Data.TransverseEndSolutions
+public import QS.Data.TransverseEndSecond
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

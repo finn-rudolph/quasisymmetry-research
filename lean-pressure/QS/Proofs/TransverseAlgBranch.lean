@@ -3,9 +3,9 @@ module
 public import QS.Proofs.TransverseAlgEmbedding
 public import QS.Proofs.TransverseAlgTableRows
 public import QS.Proofs.TransverseAlgProjection
-public import QS.Proofs.TransverseAlgEliminate
+public import QS.Data.TransverseAlgEliminate
 public import QS.Proofs.TransverseAlgRestriction
-public import QS.Proofs.TransverseAlgResiduals
+public import QS.Data.TransverseAlgTaylorSolve
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 

@@ -1,9 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndTiltQ
-public import QS.Proofs.TransverseEndTiltC
-public import QS.Proofs.TransverseEndTiltM
-public import QS.Proofs.TransverseEndTiltN
+public import QS.Data.TransverseEndTilt
 public import QS.Proofs.TransverseEndTiltData
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

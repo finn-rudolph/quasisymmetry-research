@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseAlgQuartic
+public import QS.Data.TransverseAlgQuartic
 public import QS.Proofs.TransverseAlgStill
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring

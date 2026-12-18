@@ -1,0 +1,46 @@
+module
+
+import QS.Data.RankMixedQuartic
+import QS.Data.MixedArcOrders
+import QS.Data.MixedArcCurveRows
+import QS.Data.MixedArcWeights
+import QS.Proofs.MixedArcFinish
+import QS.Lib.RankRowsSrc4
+import QS.Proofs.RankMixedLowSlice
+import QS.Proofs.RankSliceJets
+import QS.Proofs.RankSliceRows
+import QS.Proofs.RankMixedRows
+import QS.Proofs.MixedArcHigh
+import QS.Proofs.BinormalMixedRigidity
+import QS.Proofs.BinormalMixedRigidity_witness
+import QS.Proofs.BinormalSliceRigidity
+import QS.Proofs.BinormalSliceRigidity_witness
+
+#print axioms QS.RankRows.cf_invF_30
+#print axioms QS.RankRows.cf_invF_40
+#print axioms QS.RankRows.rep_eR31
+#print axioms QS.RankRows.rep_eR32
+#print axioms QS.RankMixed.row20_identity
+#print axioms QS.RankMixed.row32_exact
+#print axioms QS.RankMixed.row32_identity
+#print axioms QS.RankMixed.row31_reduced
+#print axioms QS.RankMixed.Four.On.dg
+#print axioms QS.RankMixed.Four.eqR42
+#print axioms QS.RankMixed.Four.eqR43
+#print axioms QS.RankMixed.reduced_rows
+#print axioms QS.RankMixed.MixedArc.RegularJets.r43_expansion
+#print axioms QS.RankMixed.MixedArc.SlowJets.r31_expansion
+#print axioms QS.RankMixed.MixedArc.WeightedInputs.r42_part
+#print axioms QS.RankMixed.MixedArc.LastInputs.r42_sum
+#print axioms QS.RankMixed.MixedArc.RiseInputs.spin
+#print axioms QS.RankMixed.MixedArc.exclude
+#print axioms QS.RankMixed.MixedArc.Angular.Point.impossible
+#print axioms QS.RankMixed.formal_moving_arc
+#print axioms QS.RankMixed.moving_arc_algebra
+#print axioms QS.BinormalMixedRigidity.proof
+#print axioms QS.BinormalMixedRigidity_witness.proof
+#print axioms QS.RankSlice.row_jets
+#print axioms QS.RankSlice.row_identities
+#print axioms QS.RankSlice.moment_laws
+#print axioms QS.BinormalSliceRigidity.proof
+#print axioms QS.BinormalSliceRigidity_witness.proof

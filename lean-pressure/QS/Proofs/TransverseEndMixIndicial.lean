@@ -1,7 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndMixQ
-public import QS.Proofs.TransverseEndMixC
+public import QS.Data.TransverseEndMixFirst
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

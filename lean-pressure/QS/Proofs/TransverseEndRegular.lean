@@ -1,9 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndCoolQ
-public import QS.Proofs.TransverseEndCoolC
-public import QS.Proofs.TransverseEndCoolM
-public import QS.Proofs.TransverseEndCoolN
+public import QS.Data.TransverseEndCool
 public import QS.Proofs.TransverseEndDominant
 public import QS.Proofs.TransverseEndSub
 import Mathlib.Tactic.Linarith

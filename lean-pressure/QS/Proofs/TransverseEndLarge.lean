@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndMatch
+public import QS.Data.TransverseEndBalance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvInitialN
+public import QS.Data.TransverseInvResonance
 public import QS.Proofs.TransverseInvSingle
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith

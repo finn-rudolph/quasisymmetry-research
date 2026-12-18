@@ -81,6 +81,8 @@ theorem deriv_field {L : IntermediateField ℝ K} (hC : IsComplexConstants D I)
   exact fun a ha => deriv_alg hC.deriv hkl (P := fun z => z ∈ L) (zero_mem _)
     (fun h1 h2 => add_mem h1 h2) (fun h1 h2 => mul_mem h1 h2) hk ha (halg a ha)
 
+-- Compare the two evaluations of the full affine row.
+set_option maxHeartbeats 1500000 in
 /-- The pivot in R₃₁ is the *only* term involving f. -/
 theorem solve_f (h : IsMovingArc D c w iw m f x y) (he : c.e ≠ 0) :
     f = Data.r31 c w iw m 0 (fun i => D^[i] x) (fun i => D^[i] y) /
@@ -89,13 +91,8 @@ theorem solve_f (h : IsMovingArc D c w iw m f x y) (he : c.e ≠ 0) :
   have h₁ := (map_ne_zero_iff _ (algebraMap ℝ K).injective).mpr he
   apply (eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num : (6:K) ≠ 0) h₁) h₀)).2
   have hr := h.r31
-  -- r31_0 and r31_1 are definitionally independent of f.
-  rw [show Data.r31 c w iw m f (fun i => D^[i] x) (fun i => D^[i] y) =
-      Data.r31_0 c w iw m 0 (fun i => D^[i] x) (fun i => D^[i] y) +
-      Data.r31_1 c w iw m 0 (fun i => D^[i] x) (fun i => D^[i] y) +
-      Data.r31_2 c w iw m f (fun i => D^[i] x) (fun i => D^[i] y) by rfl] at hr
-  unfold Data.r31
-  simp only [Data.r31_2, map_mul, map_neg, map_ofNat] at hr ⊢
+  -- Only the mixed pivot −6ew multiplies the free coefficient.
+  simp only [Data.r31, map_mul, map_neg, map_ofNat] at hr ⊢
   linear_combination -hr
 
 theorem f_mem {L : IntermediateField ℝ K} (h : IsMovingArc D c w iw m f x y) (he : c.e ≠ 0)

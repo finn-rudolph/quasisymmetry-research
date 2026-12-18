@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.MixedArcHalfRow
+public import QS.Data.MixedArcOrders
 public import QS.Proofs.MixedArcMedium
 public import QS.Proofs.MixedArcSecondBalance
 import Mathlib.Tactic.Linarith

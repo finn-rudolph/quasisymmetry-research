@@ -11,7 +11,7 @@ For data `d` in L: `w = k²`, `x = Dk/k`, `y = τ - I`, `m = -s`, `G = x² + y²
 and `Q = 4 DE + 2 e w m`, which is `R₂₁` in L with `e ≠ 0` (`RankMixedRows.row21_eq`).
 All are functions of arclength; `D` is `deriv`, meaningful on the open set of the hypotheses.
 
-The open steps of 14 are recorded here as propositions with exact hypotheses:
+The propositions below have their proofs in `RankMixedRows`.
 * `Row32Identity` (exact computation): the identity of X177/result §14 (X157/lpole.py `energy`) expressing the
   actual row `R₃₂` of `QS.RankOne.Data.row` through `Da - φ`, `Q` and `DQ`, after `R₂₀ = 0`;
 * `ReducedRows` (exact computation): `Df₂`, `R₃₁`, `R₄₂`, `R₄₃` after `R₂₀ = R₃₀ = 0` are the generated

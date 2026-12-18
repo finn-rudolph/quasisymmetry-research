@@ -1,10 +1,12 @@
 module
 
-public import QS.Proofs.TransverseInvN
+public import QS.Data.TransverseInvN
 public import QS.Proofs.TransverseInvAssemble
 
 /-! Companion 13. Corrected V rows. The two other degree-four raw rows
-are retained through System for use in the bounded case. -/
+are retained through System for use in the bounded case. The four identities
+come from QS.Data.TransverseInvCorrections and QS.Data.TransverseInvN
+(see `gen/transverse/correct.py`). -/
 
 @[expose] public section
 

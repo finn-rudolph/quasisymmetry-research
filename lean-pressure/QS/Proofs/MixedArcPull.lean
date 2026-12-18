@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.MixedArcPullNormal
+public import QS.Data.MixedArcPullback
 public import QS.Proofs.MixedArcReduction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

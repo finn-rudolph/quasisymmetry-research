@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndGrowth
-public import QS.Proofs.TransverseEndCancel
+public import QS.Data.TransverseEndCancel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

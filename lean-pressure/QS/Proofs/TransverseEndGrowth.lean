@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndSpin
+public import QS.Data.TransverseEndBalance
 public import QS.Proofs.TransverseEndLarge
 public import QS.Proofs.TransverseEndChoose
 import Mathlib.Tactic.Linarith
