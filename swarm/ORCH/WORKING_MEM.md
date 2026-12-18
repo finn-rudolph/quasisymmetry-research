@@ -133,6 +133,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   itself. Check all worktrees share that lock before resuming.
   Keep large builds on the cluster.
 
+- [X310](../X310/BRIEF.md) is testing three small changes on a private
+  combination of `964f873` and administration at `de7af1a`. See the
+  [timing review](../../rounds/R24/formalization/check_times.md) for
+  baselines. Use X270/clock 33517375 attempt 2 as cache. Keep prior proofs
+  available. No wider tuning or delay to the joint audit.
+
 #### Statements 13 and 20
 
 - X307 at `78a5d06` proved all four exceptional cases and both

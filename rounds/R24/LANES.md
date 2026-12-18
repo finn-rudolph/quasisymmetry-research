@@ -1,4 +1,4 @@
-Last updated 2026-12-18 02:51 by the orchestrator
+Last updated 2026-12-18 02:55 by the orchestrator
 
 # Round 24: lanes
 
@@ -39,7 +39,8 @@ inspect, not how many files to remove.
 
 The smaller X222, M212 and M233 groups showed no size-driven splits.
 Follow the [large calculation policy](../../lean-pressure/README.md#large-calculations)
-on every branch at integration.
+on every branch at integration. The [timing review](formalization/check_times.md)
+records the authors’ suggestions and the limited trials for 25 and 27.
 
 ### Remaining pressure proof work
 
