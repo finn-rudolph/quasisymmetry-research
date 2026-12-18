@@ -5,7 +5,7 @@ kind = "open question"
 group = "One flux surface"
 tags = ["MHS", "constr"]
 status = "proved"
-updated = "2026-12-13 18:50 by the graph merge of round 23 (Claude Opus 5.5)"
+updated = "2026-12-18 by the graph merge of round 24 (Codex)"
 statement = """
 Can the exterior collar in each of [[a808ac75|Transverse QH in a filled force-free equilibrium at (1,2m) (X144)]]
 and [[987793c5|Transverse force-free QH at (4,5m) passing shear compatibility (X144)]] be chosen so its selected
@@ -45,3 +45,5 @@ depends_on = [
 X144 REVIEW, open question 3. Answered yes in round 23. Complements [[78db043f|Isolation of the resonant vacuum leaf
 even across labels (X141)]] and [[d4dd018b|Isolated transverse QA and QH pressure tori with arbitrary finite rank
 (X148)]].
+For spatial analyticity including the axis see [[2c218e3f|Analytic transverse force-free examples through the
+axis]].

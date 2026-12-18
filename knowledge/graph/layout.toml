@@ -1,4 +1,4 @@
-# Last updated 2026-12-13 18:53 by the graph merge of round 23 (Claude Opus 5.5)
+# Last updated 2026-12-18 by the graph merge of round 24 (Codex)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -149,6 +149,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c2bc9c13",  # Necessary tilt poles with first transport in dimension two
   "dd58d814",  # Four longitudinal identities exclude first transport on an algebraic surface
   "c85d154f",  # P4 bounds the dimension when an early transported pair is active
+  "98f8da11",  # Eight points suffice for the normalized ten-jet test
   "f7336e11",  # Four rows force an active early transported pair onto a clock curve
   "497c0ed0",  # First-pair dimension reduction at P5 and exclusion at P6
   "cba99382",  # P5 rules out the first pair and determines the active quadratic pair
@@ -182,6 +183,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Angular fillings" = [
   "9bf982ee",  # Angular QS on a filled solid forces one rotation of the field and the given tori
   "347df7d1",  # Angular fillings with isolated isodynamic tori are rotational
+  "fc0f10e6",  # Rotation of the smooth filling with arbitrary isodynamic tori
   "da88e81d",  # Real-analytic fillings with an angular shell are rotational
   "90812a34",  # Infinitely many angular tori in a compact part of an analytic filling
   "c3193767",  # Analytic angular collars without an interior foliation
@@ -190,8 +192,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5a3f3149",  # Angular action, axial regularity and phase periods
   "a2d18233",  # Smooth multiplier for the angular defect and averaged current profiles
   "b018fce0",  # A whole resonant angular interval is azimuthal
+  "41bcef7b",  # Resonance and ambient rank in an analytic angular filling
   "af045b2a",  # Smooth strain continuation without a shear guard
   "6102a54e",  # Magnetic-time analyticity in the interior
+  "e762b657",  # Interior analyticity near the rapid-rotation seed
+  "b86537e1",  # Force-free interior analyticity from common return
   "776ed0e6",  # Continuation through a regular zero of the pairing
   "22ddbfcd",  # Propagation of a fixed rotation across an angular interval
   "adc439ff",  # One torus of revolution with rotational strength in an angular band
@@ -199,9 +204,13 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "809fb40f",  # A circular axis forces smooth rotation in every Hessian rank
   "b3bc4b4a",  # Finite slow order, smooth roots and analytic rotational controls
   "d6b9fd70",  # Can a flat primitive coexist with pressure variation arbitrarily near the core?
+  "8eb46483",  # Analytic return excludes infinite-order slowing along a regular curve
   "19da6db2",  # Continuation across one isodynamic leaf
   "f78b2eda",  # A fixed rotation continues across an isolated isodynamic torus
   "cb833b77",  # Rotation across accumulating isodynamic tori
+  "458d64a3",  # Uniform continuation estimates at a flat isodynamic frontier
+  "df0ad718",  # No shrinking isodynamic sequence at a magnetic axis
+  "d38432cd",  # Starting rotation on an angular or isodynamic collar
   "68049543",  # Rigidity of the two current-dependent moment equations
   "fa7660ff",  # Zero primitive Hessian gives two mean-subtracted moments
   "fbde3d73",  # Zero primitive Hessian forces a circle and a round quartic
@@ -209,6 +218,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "59416ee3",  # Rank-one primitive forces a circle in both kernel orientations
   "4d7e1b87",  # Periodic formal rank-one travelling waves
   "75fd8d98",  # Definite labels, polar coverage and the plateau condition
+  "a0ec4287",  # Eliminating transport before the circle tests for analytic fields
   "6b5184aa",  # Pressure flow and sufficient contact orders four and six
   "46338eb0",  # Axial derivative and line-circulation criteria before the first-pair exclusion
 ]
@@ -582,6 +592,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "eb941ee0",  # M152's certificate checker check.py (format M152/1)
   "dc6ef8d6",  # M155's certificate checker check.py (format M155/1, commit 4534478)
   "b5a0c4ca",  # M155's certificate checker check.py (format M155/1)
+  "016b5e0e",  # Direct dependency cache in the pressure audit
+  "f10b0d60",  # Direct graph check of the 88 pressure roots at b063dca5
 ]
 "External tools" = [
   "e6534b44",  # python-flint
@@ -886,20 +898,50 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "a03ad950",  # Finite normal tests on a single resonant vacuum torus (X140)
   "719ec79c",  # Can a fully flat vacuum filling have shrinking transverse QS tori?
   "3c2a0e8c",  # A transverse vacuum torus in a smooth nested filling
+  "d01b8151",  # Reversing isometries of a vacuum solid and stability near a mirror
+  "006b0dde",  # The potential disk and the periodic vacuum chart
+  "d67c0230",  # Peak geometry and scale symmetry on one vacuum torus
+  "071d8d30",  # Finite vacuum return and line integrals on one nonresonant section
+  "20aa020c",  # Normal shear and the forced section angle on a rational vacuum torus
+  "409b46e4",  # A rational vacuum trace with the forced angle
+  "62354fd4",  # Single-harmonic obstruction to second-order return in a periodic cylinder
+  "abf3517c",  # Several harmonics with a common winding phase
+  "1fde7c4e",  # Return and strength in a regular many-period vacuum expansion
+  "0061cc15",  # Bifurcation of the reduced helical cell
 ]
 
 "One flux surface" = [
   "caa0259d",  # Angular QS, resonance and common time profiles on one torus (X145)
+  "60bf0101",  # Intrinsic uniqueness for a resonant trace
+  "8115bb9a",  # Resonant and transverse QA traces on tori of revolution
+  "5b9fce30",  # The indicial exception for transverse QA on one rotational torus
+  "0b4ac231",  # Physical azimuthal modes of transverse QS on a torus of revolution
+  "f483dbba",  # Reversal and aspect bound for a constant Beltrami multiplier
+  "4465763a",  # Rational orbits of an isometric circle action
+  "dbb32847",  # Irrational transform excludes finite generator spectrum
+  "d5878711",  # Finite generator degree at rational transverse transform
+  "1f502959",  # Transverse shear and the first radial embedding derivative
+  "b8c95b83",  # Elliptical phase circles give rotation on the torus
+  "a6b9ce39",  # A single angular torus in an analytic rotational field
+  "bc9ba7a0",  # Angular subsolid and individual tori in a larger analytic domain
+  "902caeca",  # One angular torus with dependent ambient invariants
+  "f8a0624e",  # One angular leaf in an analytic filling by planar trajectories
+  "005bec5b",  # Planar sheets near one angular torus
+  "9d82e1fc",  # A transverse linked planar trace determines the field
+  "74af2f38",  # A current-carrying planar QA leaf
   "a257f78d",  # Analytic moving inverse for one resonant vacuum trace (X141)
   "99f4cd15",  # One resonant angular QA leaf in a nonsymmetric filled vacuum (X141)
   "78db043f",  # Isolation of the resonant vacuum leaf even across labels (X141)
   "975cd330",  # Arbitrary finite rank through one resonant QA vacuum field
   "a808ac75",  # Transverse QH in a filled force-free equilibrium at (1,2m) (X144)
   "8f47a28f",  # Resonant QH on a force-free two-strand cable (X144)
+  "336b6a3b",  # No angular pair on a thin multiple cable
   "987793c5",  # Transverse force-free QH at (4,5m) passing shear compatibility (X144)
   "c9eb1d1c",  # Isolation of the two transverse force-free examples across foliations
+  "2c218e3f",  # Analytic transverse force-free examples through the axis
   "da2d4203",  # Rank of the transverse force-free examples
   "d4dd018b",  # Isolated transverse QA and QH pressure tori with arbitrary finite rank (X148)
+  "7a6b145b",  # Analytic isolated pressure tori and finite-rank families
   "3899a3d5",  # Angular QS throughout an interior shell of a filled equilibrium
   "5a842a33",  # A smooth filling with a sheared QA interval that loses rotation outward
   "ea11d2b1",  # Local loss of rotation, finite rank and the last QA torus
@@ -912,12 +954,28 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 
 "Shear and bending" = [
   "07660800",  # Rational shear compatibility and local exclusion near (1,2m) (X144)
+  "07dbe8a0",  # Return and line averages on a rational magnetic torus
+  "a63fcd5b",  # Trigonometric resonant orbits at nonzero shear
+  "86e5c8f1",  # Can higher radial harmonics or a resonant logarithm occur?
+  "71828523",  # Finite embedding in uniform magnetic time precludes shear
+  "26c2e7eb",  # Finite embedding in joint Boozer angles
+  "2bc5eeb3",  # No first-harmonic Boozer embedding on a sheared analytic collar
+  "465e16da",  # The force-free exception for a finite embedding
   "0abde6c6",  # Approximate sheared QH with force flat on the design torus (X144)
   "e8033b21",  # Transport and homogeneous cylindrical crossing tests (X144)
   "531372d5",  # Stress projection and the cylindrical energy constraint on QH (X144)
   "f870c0a6",  # Sheared cylindrical bending jets away from design resonances (X144)
   "7b714b57",  # Formal shear from either active-pressure example (X148)
   "6b43c62c",  # Exact transverse QH with nonzero shear on the selected torus
+  "2baabc0b",  # One angular torus with shear in a nonsymmetric analytic filling
+  "8b534d33",  # First normal drift on a sheared resonant leaf
+  "63f3e5d1",  # Resonant shear requires growth of the angular spectrum
+  "c8f8fa67",  # Transform range with a finite angular spectrum
+  "97d4a312",  # Collisions of Laurent factors at high rational directions
+  "dc3a7b73",  # Moving poles and two-sided rational projections at resonance
+  "64ad5656",  # Simple central roots and the extremal resonant width
+  "e7405adc",  # Orders of entry excluding resonant shear
+  "c63bd144",  # Moving aligned crossings at equality
   "9a2eb965",  # Flat resonant first variations in a periodic cylinder
   "a50197fe",  # Flat outward first variations at an isolated toroidal resonance
   "77616434",  # Forced crossing identity in a frozen-flux cell (X150)
@@ -934,12 +992,31 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Two flux surfaces" = [
   "9e00924f",  # Two distinct nested angular QS leaves in the same equilibrium
   "f0b0d07a",  # Two isolated angular QS tori in one filled equilibrium
+  "43164507",  # Two angular tori in a nonsymmetric real-analytic filling
+  "f89768ea",  # Two isolated transverse traces with analytic pressure profile
+  "6d354fd3",  # Common helicity and exceptional pairs near the rotating pressure cylinder
+  "01cd1a04",  # Two pressure levels at square-root size and a shrinking single level
+  "a86dba7a",  # Crossings and waveform indices for asymmetric pressure pairs
+  "c61a35b0",  # Adjacent pressure pairs under expansion or waveform bounds
+  "0964d8c5",  # Pressure pairs without waveform bounds
+  "62bf5a16",  # Quadratic matches and cubic obstructions for pressure pairs
+  "4f2f5851",  # Simultaneous cubic tests for adjacent pressure pairs
+  "f7a71af7",  # Outer frequency growth and flat bending in pressure pairs
   "2229f7c4",  # Two angular tori in the single-chart harmonic-morphism vacuum
   "ce40b8f3",  # Two angular tori in the general harmonic-morphism vacuum class
   "93bf8dad",  # Selection of angular QS circles in a force-free one-turn product
   "549111d3",  # First-order restrictions on two rapid-spin circles
+  "94fc7088",  # Modulus, winding and spacing on two harmonic disk circles
   "d63ddb2c",  # Harmonic disk maps with constant modulus on two circles
+  "117ac6c5",  # Two harmonic disk circles with monotone high winding
+  "175b00be",  # Two force-free rapid-spin sections on an analytic branch
+  "1101e4c0",  # Uniform complex domains in the force-free pair problem
+  "a532fade",  # Rotation without a relative growth bound
   "a182afb1",  # Two-surface criterion for branches from the toroidal vacuum (X142)
+  "c3f29126",  # Second-order vacuum return about the azimuthal field
+  "5ffe399b",  # One-boundary test for vacuum perturbations of grad(phi)
+  "66496788",  # Phase locking and exact reversible vacuum branches
+  "50b206bf",  # First loss of reflection at a new vacuum frequency
   "2edd558b",  # One circle, circular pairs and zero-loop exclusions (X142)
   "fa467271",  # Generic and special inner curves with zero simultaneous kernel (X142)
   "90709e25",  # Resonance separation and Schwarz continuation for a circular outer trace (X142)
@@ -968,9 +1045,15 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c88d7cfc",  # Single-torus classification of annular López vacuum fields and covers (X145)
   "fed719ab",  # Single-torus rank test with a varying normal map
   "a712a9f3",  # Return intervals in the undeformed Jacobi vacuum charts (X146)
+  "bc93c8f2",  # Finite nonidentity vacuum return without a reversing mirror
   "b640a3af",  # No angular QS torus for either undeformed Jacobi vacuum in its chart (X146)
   "4638890e",  # Weak rank obstruction and individual returns in the Jacobi vacua
   "0d9f7da2",  # Angular QS in the Gardner deformation of the reference ellipsoid
+  "6ab1c0a5",  # Gardner exclusion off alignment in the ellipsoidal web
+  "94f033be",  # Vertical energy classification at nonconstant pressure
+  "9fb472d0",  # Separated total pressure and two clocks
+  "c472ccd6",  # One current-free orbit and a fixed Hessian direction
+  "428d5b59",  # Fold equations for separated total pressure
   "3019087f",  # Real separated ellipsoidal Beltrami fields and all chart tori (X147)
   "0c055d3d",  # No angular QS leaf of the separated ellipsoidal Beltrami fields (X147)
   "69402b6b",  # Certified unit crossing E1 in the ellipsoidal Beltrami family (X147)

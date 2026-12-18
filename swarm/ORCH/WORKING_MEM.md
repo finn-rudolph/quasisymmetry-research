@@ -14,10 +14,12 @@ and current user decisions into every handoff.
    For pressure work also read `rules/lean/*.md` and the full
    [pressure guide](../../lean-pressure/README.md). Avoid truncated reads.
 2. Run `git log --oneline -30` and `git status -sb`. Check `rounds/CURRENT`.
-   Read the current round’s `aim.md`, `LANES.md` and the tail of `JOBS.md`.
+   Read the latest round’s `aim.md`, `LANES.md` and the tail of `JOBS.md`.
+   Between rounds use the live registers below for current work.
    Check each active worktree’s status, `NOTES.md`, pending requests, launcher
    exit and referee log.
-3. Run `swarm/sw status` and `swarm/ORCH/watch_round.sh status`. Start the service
+3. Run `swarm/sw status --tsv rounds/pressure-verification/LANES.md` and
+   `swarm/ORCH/watch_round.sh status`. Start the service
    if inactive. Process pending events before acknowledging them. During monitoring
    block on watcher events. Check worktree requests too. See [HOWTO](HOWTO.md#watcher).
 4. Run `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. Reconcile jobs
@@ -83,161 +85,86 @@ and current user decisions into every handoff.
   Never push `pre-squash-swarm` or M197's private history. Do not issue new
   certificates via M152 or M155's Python checkers. Edit shared scripts atomically.
 
-## [R24](../../rounds/R24/aim.md) on branch `swarm`
+## Pressure verification between rounds on branch `swarm`
 
-[LANES](../../rounds/R24/LANES.md) lists assignments, remaining time, proposals and
-next IDs. [JOBS](../../rounds/R24/JOBS.md) records submission IDs and results. Use the
-[proof plan](../../rounds/R24/formalization/README.md), [dependencies](../../lean-pressure/DEPENDENCIES.md)
-and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier rounds are frozen.
+- The user closed [R24](../../rounds/R24/RESULTS.md) and expressly left
+  R25 unopened. Keep `rounds/CURRENT` at R24 for the watcher. **Freeze
+  R24, including LANES, JOBS and logs.** Use the [live lanes](../../rounds/pressure-verification/LANES.md)
+  and [job log](../../rounds/pressure-verification/JOBS.md). Collect new
+  results with `cluster_out.py --jobs-md rounds/pressure-verification/JOBS.md`
+  and an explicit `--dest rounds/pressure-verification/cluster_out/<ID>_<tag>`
+  with `--append` for the final OUT. Use both registers for the history.
+  The watcher still tracks Slurm and exits. Check active worktree requests
+  directly and copy them only to the live log. Next unused ID X311.
+- Keep the user's local deletion of `AGENTS.md` untouched. Its former
+  instructions no longer apply. Do not stage it. Follow the user’s
+  instructions above on every restart.
+- For research proposals use [R24's list](../../rounds/R24/LANES.md#next-lanes).
+  No new research during verification. Ask for the next aim only when
+  the user wants a new round. For pressure sources see the [plan](../../rounds/R24/formalization/README.md),
+  [dependencies](../../lean-pressure/DEPENDENCIES.md) and [register](../../lean-pressure/STATEMENTS.md).
+  The smooth isodynamic extension in [X186](../X186/REVIEW.md) is outside the frozen
+  theorem. For publication distinguish (N), the resonant axis and the shell
+  or accumulation results in X140. Check the duplicate symbols in
+  [X165’s review](../X165/REVIEW_1.md) before reusing X161’s pole test.
 
-### Integration and handoffs
+### Finishing the proof
 
-- Last merged audit at `1210782` (merge `f2f4386`) verified 32 proofs
-  including 21 and 34 witnesses. The public theorem still has 25 named
-  open dependencies. All 136 frozen hashes and the audit of 146,645
-  declarations passed. The X257 C42 calculation through `045294c` is
-  already integrated here. Keep only one copy.
-- Use **X310stage at `9de681f`** for the next combined base. It adds
-  the two verified deletions in 25 and 27 over X245stage2 at `964f873`.
-  It includes X245’s review and index over X299stage at `43b1fbb`. This includes
-  the revised witness applications and index over X308stage at `38846df`,
-  X308 at `579373d` and X245stage at `95f28bb`. The latter contains
-  X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
-  X299, X254, X262, the signed proofs for 13 and 20, X309, X273,
-  X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
-  the reviewed X291stage `c3f6d54` and X245. Source scan passed. No
-  combined Lean check yet. Add X261 with X263, then administration.
-  Preserve all six local
-  applications and X299’s witness import moves. Merge current administration
-  and pressure guide before the joint cluster audit. Never merge unchecked
-  stages into swarm.
-- Pass `final` as argument 3 of `pressure_merged.sh` for the combined
-  cluster audit. After the ordinary check this requires all 88 roots in
-  the expected modules, no admissions anywhere in the axiom audit and an
-  explicit Lean application at each registered type. Verify the final
-  success message. Reserve the comparator for the same pin afterwards.
-  For the combined build take the X270/clock cache, then matching modules
-  from X261/combined, X308/balanced, X254/endpoints, X299/application,
-  X310 as below and the archived X271/grouped, X272/reads and X309/reads checks. Verify each
-  archive digest in JOBS. Let Lake check freshness of the overlays.
-  Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
-  the first comparator attempt. This is a reservation, not a measured peak.
-- All 44 witnesses passed targeted checks. [X299’s referee](../X299/REVIEW.md)
-  accepted the shared applications before P5 at `b606fe8`. X299/application
-  33527830 at `b59fccc` passed all 18 queries including witnesses 20, 21,
-  22 and 26. All 215 dependencies still match. Preserve attempt 0 for
-  the combined audit. The check of CubicExampleRows took 29084.59 s
-  in 33436240 attempt 1 and Lake confirmed freshness in 33527830.
-- Use one workstation build at a time for small targeted checks. Use
-  `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
-  Use this only for targeted Lake commands, since check.sh takes the lock
-  itself. Check all worktrees share that lock before resuming.
-  Keep large builds on the cluster.
+- The last merged audit `1210782` (merge `f2f4386`) verified 32 proofs
+  and 34 witnesses. The public theorem still had 25 named open dependencies.
+  All 136 frozen hashes and the audit of 146,645 declarations passed.
+  All 44 witnesses now have targeted checks. Wait for the combined audit.
+- Use **X310stage at `9de681f`**. This includes all completed pressure
+  work except X261 and X263. It adds the two proof deletions for 25 and
+  27 over X245stage2 at `964f873`. See [timings](../../rounds/R24/formalization/check_times.md).
+  No further optimization planned. Full private trial `5d9d712` combines
+  that stage with X261 at `fc8f27f` and omits the 290 originals. Join
+  X261's final report and removals first, then current administration.
+  Verify that the combined revision preserves the closed R24 files and
+  the graph. Use only the selected applications and calculation index.
+  Never merge an unchecked proof stage into swarm.
+- X261 is paused with 237 minutes left. It includes X263. Pole passed
+  33394430 at `0e78989`. Normal passed 33398643 attempt 3 at `fbed7e3`
+  in 18 h 59 min. Retain both caches and 33362312 until X261/combined
+  33577967 passes on `fc8f27f`. Preserve its preempted attempt 2 with
+  three completed modules. Verify eight inputs, 12 axiom queries, the six path
+  lemmas, interface tests and exactly five inherited dependencies at this private revision.
+  Resume X261 with result_3.md to retire 290 outdated files. Use all
+  93 X261 and 15 X263 Data rows, dropping the one prior M232 row.
+  The final joint audit must close all five inherited dependencies.
+- For the combined cluster audit use `pressure_merged.sh` argument 3
+  `final`. Require the ordinary success, no admissions anywhere, and the
+  success line after all 88 explicit Lean applications at the frozen types.
+  Include lean/check.py and lean/check.sh in the archive with lean-pressure.
+  Use the base and overlays below, verify digests and let Lake check freshness.
+  Check the FullFifth and HalfLast modules separately with one thread as
+  X308 advises. Run one joint incremental check before merging. No clean
+  workstation build. Use `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`
+  only for small targeted checks. Never wrap check.sh in that lock.
+- After the joint audit, merge the checked sources unchanged, stop launching
+  lanes and submit the full cluster comparator on that exact pin. Pass all
+  88 statement filenames without extensions, including PressureRigidity and
+  all 44 witnesses. Reserve 48 h and 1536 GiB. This is a request only.
+  Check six accepted kernels and the final pass. An interrupted or timed-out
+  replay is inconclusive.
 
-- [X310](../X310/result.md) ended. After the [timing review](../../rounds/R24/formalization/check_times.md)
-  keep the two shorter arguments. No further tuning. X310stage matches
-  `b979284` in lean-pressure. The combined trial with X261 is `5d9d712`.
-  Preserve 33547450 attempt 0 for 27 (six roots) and 33547453 attempt 0
-  for ClockUnitPlace only (24 roots). Retain the original pole recurrence
-  from X270/clock. The dependency sets of both new checks and the
-  original pole check match the selected inputs. Recheck all together.
+### Preserve for the joint audit
 
-#### Statements 13 and 20
+Use private copies from `out/<ID>/<tag>/run-<job>-<attempt>/project/lean-pressure`.
+The [R24 register](../../rounds/R24/JOBS.md) has the archive hashes.
 
-- X307 at `78a5d06` proved all four exceptional cases and both
-  large tilt applications. All 19 axiom checks passed. It includes the
-  seven branches joined at `c6d28e1`, X292’s signed rigidity accepted at
-  `3d14f22` and X304–X306’s four inputs accepted at `1edfdf9`. See X307’s
-  [handoff](../X307/result.md#inherited-obligations-and-handoff) for
-  adjacent obligations. Preserve the existing TiltCurve.quadratic when
-  adding X271. Retain the X292/tilt 33402889 cache.
-- [X271’s referee](../X271/REVIEW.md) at `783d0ee` accepted both signed
-  products of 20, the common test for 13 and 20 and the reuse in X309.
-  The user approves the direct proof at `fb229e0` even with the 364 GB
-  peak in 33419023. The optional split 33423796 failed in 240 GiB
-  after more time than the successful combined proof. Keep the latter.
-  Include AlgStarDirect, AlgStarAxes, X275’s mixed test and generators
-  in the calculation index. Preserve X276 and both signed imports.
-  X272 received all twelve common modules from `4639910` at `f745a98`.
-  Both draft rows match and Lake found AlgStarTests fresh.
-- [X272’s referee](../X272/REVIEW.md) at `0320f2c` accepted the center
-  of 13 and X286’s two secondary cases in 20. Use X272’s center files,
-  including RightDirect at `4cf858b` (33426199, 198 s versus 1851 s on
-  the same grouped inputs). Retain X286’s six AlgSecondary files and
-  consumer at `ecbb009`. Its 33360212 cache predates X262. Rebuild any
-  stale modules on the cluster. Keep 33392407 and both signed products.
-- X272stage2 at `18aaf17` is part of X273stage. It preserves X281’s
-  quadratic, X271's products, the distinct resonances in 20, X272’s
-  three replacements of old X286 files, X309’s single Lean change and
-  the reports at X280 `6a4dfc3`, X281 `1421cfd` and X309 `1670f69`.
-
-#### Statement 25
-
-- X270/clock 33517375 at `95f28bb` verified both filters, all six local
-  proofs and the full statement and witness of 25 (14 queries). **Preserve
-  attempt 2** for the final audit. Its build holds X245/harmonic 33459018
-  (20 queries), X270/joint 33458156 (32), X291/ordinary 33458989 (11) and
-  X273/integrated 33440778 (29). All four donors are now archived.
-- X257 and X270 are [reviewed](../X270/REVIEW.md). The user accepts the
-  direct recurrence at 673 GiB. Keep it. The optional X257/fiveKeys was
-  still paging at 9 h 15 min and ORCH stopped it. Keep X245’s early
-  Taylor specialization of both p and Y. [X245’s referee](../X245/REVIEW.md)
-  accepted both filters and applications at `8371e62`.
-- Preserve the four-row elimination modulo 31 per [X291](../X291/REVIEW.md)
-  and the two mixed exclusions per [X274](../X274/REVIEW.md). For earlier
-  inputs see [X241](../X241/certificates.md) with its referee’s qualifications.
-
-#### Integration of large calculations and witnesses
-
-- The X254stage branch at `0607579` is a trial combination of X254
-  and X262 on the X307 inputs. Do not merge it directly. X262/impact
-  33417896 rebuilt AlgStarField and AlgStarJet in 109 seconds and
-  Lake confirmed the signed check requires recompilation with X262.
-  Include the regrouping when scheduling the costly calculations
-  individually before the combined cluster audit. Keep 33300010 and
-  the new 33417896 cache. X292/grouped 33419056 was stopped to make
-  room for X309/reads 33424912 at `2a6e901`. X309 passed the same
-  theorem and cut the module from 7976 to 38 seconds. The artifact is
-  installed. At integration take only AlgIsotropicCheck.lean and the
-  X309 lane folder from `1670f69`. All seven axiom checks passed, one
-  application tested in isolation. Keep 33424912. The earlier 33402889
-  remains archived. X308/balanced 33424971 at `4fccae1` passed all
-  16 queries including 21. Keep the two `PlaceMixtureSubst` files
-  at `3991304`. Its target process used 160424496 KiB vs 313614272 KiB.
-  Job 33424971 attempt 1 matches all 583 modules in the closure of
-  ParticularPlaces after this change. Preserve it for integration.
-  Check source and toolchain with [pressure_cache.py](cluster/pressure_cache.py).
-  X262 at `3af5bb3` replaces 33 draft rows with 25. Include the
-  [quartic input index entry](../X262/result.md#grouping-and-reuse).
-- X254 at `97d5d8b` and its X254pair branch at `6a1dd4d` passed the
-  production and witness checks. The branch now includes `89d96ea`
-  which runs the first two builds for 23 sequentially per X308. Use
-  separate invocations with one Lean thread. X254/endpoints 33459110
-  passed all 16 axiom checks on `95f28bb` after X262. Reuse attempt 0.
-  Use X254pair’s QuarticExampleLower.lean
-  with the pre-P5 premise and X254’s calculation index section. Retain
-  the cache archive. [X240](../X240/REVIEW.md) supports both endpoints
-  and direct transfer. Defer X250’s shortcut unless blocked.
-- X261/targets 33362312 at `3187573` combines X261’s 93 rows with
-  X263’s 15 rows verified through 15. It also checks X263’s witness 16.
-  Only TransverseInvPole and TransverseInvRawNormal failed on heartbeat
-  limits. X261/pole 33394430 passed at `0e78989`, registered `7ee87dc`.
-  X261/normal 33398643 at `fbed7e3` (attempt 3) passed all four modules
-  and seven axiom queries in 18 h 59 min. Await X261/combined 33577967
-  at `fc8f27f` with both caches. Attempt 2 was preempted after producing
-  PoleLimits, Origin and Weights. Preserve this build until combined passes.
-  Verify all 12 roots, the six path lemmas
-  and the five inherited obligations per X261 NOTES. Keep 33362312, 33321193 and all 290 originals
-  until the checks pass. Trial `c0994ed` joins X245stage with X261 at
-  `fc8f27f` and omits the 290 originals. All 136 frozen and 211 draft
-  hashes match. No source admissions, static rule violations or broken
-  calculation index links. Proofs has 284,902 lines, largest file 947.
-  These numbers describe the trial. The live swarm checkout still has
-  the original 1,263,493 lines pending the combined audit. The follow-up
-  trial `e77173d` also includes both X308 and X299 revisions and the
-  X245 calculation index entry. Merge-tree with current admin is clean.
-- Group witnesses by shared example as in LANES. X264 proves witness 23
-  with projections to 22, 26 and 29. Defer X236 until full profiling.
+| Source | Job and attempt | Reuse |
+|---|---|---|
+| X270/clock | 33517375-2 | Base including direct X257 and X245 fifth-order calculations and original X291 recurrence |
+| X261/combined | 33577967, successful attempt pending | Transverse and rank inputs including X263 |
+| X310/section | 33547450-0 | HorizonSection, IndependentClockDimension and section checks |
+| X310/clock | 33547453-0 | ClockUnitPlace only. Drop the series shortcut |
+| X308/balanced | 33424971-1 | Place and ParticularPlace |
+| X254/endpoints | 33459110-0 | QuarticRigidity |
+| X299/application | 33527830-0 | Cubic and quartic examples and witness applications |
+| X271/grouped | 33419023-0 archived | Alg |
+| X272/reads | 33426199-0 archived | TransverseCenter |
+| X309/reads | 33424912-0 archived | AlgIsotropicCheck |
 
 ### Recovery
 
@@ -245,8 +172,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 - Use [HOWTO](HOWTO.md#pressure-formalization) for launches and caches.
   Resume paused threads with the time in LANES. Preserve provisional reports
-  under the next numbered name. Keep the main append-only JOBS register when
-  combining branches after checking all requests are recorded.
+  under the next numbered name. When combining branches, preserve closed registers and check that all
+  new requests are recorded in the live job log.
 - Preserve the base cache `out/ORCH/checkX190/run-33126660-0/project/lean-pressure`
   and successful attempts needed for pending merges. Check file counts in
   `~/orcd/.quota`. Use [cluster rules](../../rules/CLUSTER.md) for cleanup.
@@ -266,18 +193,3 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - The [vacuum comparator diagnosis](../../rounds/R24/N_comparator.md) is separate.
   Standard Lean passed. Independent replay ran out of memory. Preserve
   `out/ORCH/final/export-32790516/` and `~/lean/final_dc8f180/`. No retry requested.
-
-### Before closing R24
-
-- Redirect the old scratch paths in `84837dc3` and `7be14893` to the
-  [pool archive](HOWTO.md#archived-certificates). Filenames and file hashes are unchanged.
-- Use X169 and X170 reviews for graph qualifications. Keep the general pair
-  questions open. Use M187's corrected interior proof. Review M187's product
-  extension and the M188 and M189 referee extensions before relying on them.
-- Use [X186's review](../X186/REVIEW.md) for the smooth isodynamic extension.
-  Update `cb833b77`, `347df7d1`, `9bf982ee` and `8ecf4f4c` within its scope.
-  Keep this extension separate from the frozen theorem. Qualify the real
-  zero-norm subcase of `c85d154f` per [X180](../X180/REVIEW.md).
-- For publication distinguish (N), the resonant axis and shell or accumulation
-  results. See X140's review. Before reusing X161's pole test, check the
-  duplicate symbols in [X165's review](../X165/REVIEW_1.md).
