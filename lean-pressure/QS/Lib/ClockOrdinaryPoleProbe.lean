@@ -35,7 +35,8 @@ def mul (p s : Seq) : Seq := fun i => sum (fun j => .times (p j) (s (i-j))) (i+1
 
 def pow (p : Seq) : ℕ → Seq
   | 0 => cn (.num 1)
-  | j+1 => mul (pow p j) p
+  | 1 => p
+  | j+2 => mul (pow p (j+1)) p
 
 def diff (a : Form) (p : Seq) : Seq := fun i => .times (.times (.num (-(i:ℤ))) a) (p i)
 
@@ -150,7 +151,15 @@ theorem Has.mul (hx : t.Has z x p) (hy : t.Has z y s) : t.Has z (x*y) (Seq.mul p
 theorem Has.pow (hx : t.Has z x p) (n : ℕ) : t.Has z (x^n) (Seq.pow p n) := by
   induction n with
   | zero => rw [pow_zero,Seq.pow]; exact t.one z
-  | succ n ih => rw [pow_succ,Seq.pow]; exact ih.mul hx
+  | succ n ih =>
+    cases n with
+    | zero =>
+      change t.Has z (x^1) p
+      rw [pow_one]
+      exact hx
+    | succ j =>
+      rw [Seq.pow,pow_succ x (j+1)]
+      exact ih.mul hx
 
 theorem Has.shift (hx : t.Has z x p) (n : ℕ) :
     t.Has z (q u^n*x) (Seq.shift t.keep n p) := by
