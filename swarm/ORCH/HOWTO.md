@@ -416,8 +416,7 @@ behind named lemmas. Trust standard cached builds unless there is evidence
 of a problem. For each batch, combine compatible changes in a private worktree.
 Run `swarm/sw lean-pressure ORCH check.sh` once on the combined revision
 before merging. Record the revision, changes in open dependencies and result.
-Keep comparator runs for the final revision on the cluster. The older
-`pressure_replay.sh` tests named proofs only.
+The older `pressure_replay.sh` tests named proofs only.
 
 For the pressure builds deferred during maintenance, archive the
 full revision specified below with `git archive <rev> lean-pressure` plus
