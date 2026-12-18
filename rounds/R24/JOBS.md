@@ -1230,3 +1230,4 @@ report).
 | 12-18 08:41 | X261/combined | REQ | - | fc8f27f. Verify eight transverse input modules, twelve local roots, the six path lemmas and five inherited obligations. Include the X263 witness test. Requested 16 cores, 256 GiB, 36:00:00. |
 | 12-18 08:42 | X261/combined | SUB | 33577967 | fc8f27f, targeted cached pressure build, 16 cores and 256 GiB, 36:00:00 on mit_preemptable. |
 | 12-18 08:43 | X299/witnesses | NOTE | 33436240 | Preserved the entire cache as out/X299/witnesses/run-33436240-1/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build with cluster_rm.sh. Verified by tar comparison and SHA-256 1847b53ed8e0c66e82727ab4cb3c1c807f60ad68413ce27c18d0dca70477a332. |
+| 12-18 09:15 | X261/combined | NOTE | 33577967 | Removed the redundant .lake/build of run-33577967-0 via cluster_rm.sh. Node failure after 22 min. Slurm requeued the same job. Kept the original caches, inputs and logs. |
