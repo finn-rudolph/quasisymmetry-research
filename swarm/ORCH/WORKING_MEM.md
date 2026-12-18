@@ -194,9 +194,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   and all four bounded comparisons and both callers. X257 at `a5b56be`
   delivered the direct proof with just two new comments at `a31068e`.
   Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
-  X270/joint 33458156 at `0b6cd0c` (requeued after attempt 0)
-  refreshes these on X262 and checks
-  classify and stationary_parameters on integration with X282.
+  X270/joint 33458156 at `0b6cd0c` passed 32 axiom checks on X262,
+  including classify and stationary_parameters with X282. Keep attempt 1.
   Keep X257fiveSteps and 33346558 for X266’s earlier inputs.
 - Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
   Earlier substitution of the matched Taylor data passed in 33441961
@@ -205,11 +204,10 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   33459018 passed all 20 queries on the common inputs. Keep attempt 0.
   Verify both applications, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
-- For both filters and the full 25 check on `95f28bb`, wait for
-  X270/joint 33458156. Reuse that and the passing X245/harmonic
-  builds and the passing X291/ordinary 33458989 (all 11 queries)
-  and X273/integrated 33440778 (all 29). Then
-  check 14 roots including the six local and both filter proofs.
+- Await X270/clock 33517375 at `95f28bb` for both filters, all six local
+  proofs and the full statement and witness of 25 (14 queries). It uses
+  X270/joint, X245/harmonic, X291/ordinary 33458989 (11 queries)
+  and X273/integrated 33440778 (29). Keep its build for the final audit.
 
 #### Integration of large calculations and witnesses
 
