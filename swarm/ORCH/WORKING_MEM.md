@@ -93,15 +93,16 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   open dependencies. All 136 frozen hashes and the audit of 146,645
   declarations passed. The X257 C42 calculation through `045294c` is
   already integrated here. Keep only one copy.
-- Use **X299stage at `43b1fbb`** for the next combined base. It includes
+- Use **X245stage2 at `964f873`** for the next combined base. It adds
+  X245’s review and index over X299stage at `43b1fbb`. This includes
   the revised witness applications and index over X308stage at `38846df`,
   X308 at `579373d` and X245stage at `95f28bb`. The latter contains
   X273stage at `400897f`, X296 (X289, X290, X292–X298 and X300–X307),
   X299, X254, X262, the signed proofs for 13 and 20, X309, X273,
   X274, the data rows, calculation index, X257 and X270 at `0b6cd0c`,
   the reviewed X291stage `c3f6d54` and X245. Source scan passed. No
-  combined Lean check yet. Add X245’s final report and index, X261
-  with X263. Preserve all six local
+  combined Lean check yet. Add X261 with X263, then administration.
+  Preserve all six local
   applications and X299’s witness import moves. Merge current administration
   and pressure guide before the joint cluster audit. Never merge unchecked
   stages into swarm.
@@ -167,8 +168,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - X257 and X270 are [reviewed](../X270/REVIEW.md). The user accepts the
   direct recurrence at 673 GiB. Keep it. The optional X257/fiveKeys was
   still paging at 9 h 15 min and ORCH stopped it. Keep X245’s early
-  Taylor specialization of both p and Y. X245 at `885e176` has the final
-  report and a proposed calculation index entry. Review in progress.
+  Taylor specialization of both p and Y. [X245’s referee](../X245/REVIEW.md)
+  accepted both filters and applications at `8371e62`.
 - Preserve the four-row elimination modulo 31 per [X291](../X291/REVIEW.md)
   and the two mixed exclusions per [X274](../X274/REVIEW.md). For earlier
   inputs see [X241](../X241/certificates.md) with its referee’s qualifications.
@@ -218,7 +219,8 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   calculation index links. Proofs has 284,902 lines, largest file 947.
   These numbers describe the trial. The live swarm checkout still has
   the original 1,263,493 lines pending the combined audit. The follow-up
-  trial `b00fb11` includes the two X308 changes. No other package difference.
+  trial `e77173d` also includes both X308 and X299 revisions and the
+  X245 calculation index entry. Merge-tree with current admin is clean.
 - Group witnesses by shared example as in LANES. X264 proves witness 23
   with projections to 22, 26 and 29. Defer X236 until full profiling.
 
