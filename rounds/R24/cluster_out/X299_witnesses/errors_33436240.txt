@@ -1,0 +1,42 @@
+error: QS/Proofs/CubicExampleLower.lean:20:47: Unknown identifier `x2`
+
+Note: It is not possible to treat `x2` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Proofs/CubicExampleLower.lean:24:51: Unknown identifier `x2_check`
+error: QS/Proofs/CubicExampleLower.lean:27:4: Unknown identifier `Three`
+
+Note: It is not possible to treat `Three` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Proofs/CubicExampleLower.lean:30:75: Unknown identifier `t3_check`
+error: QS/Proofs/CubicExampleLower.lean:30:84: Unknown identifier `a3_check`
+error: QS/Proofs/CubicExampleLower.lean:30:93: Unknown identifier `b3_check`
+error: QS/Proofs/CubicExampleLower.lean:27:32: unsolved goals
+d : PressureData
+J : Set ℝ
+A w l₀ : ℝ
+h : Given d J (↑2) A w l₀
+hi : InsOk (vars d A w) J d 3 (input 2 3)
+hg : Guards (vars d A w) J
+⊢ sorry
+error: QS/Proofs/CubicExampleLower.lean:37:67: Unknown identifier `Three`
+
+Note: It is not possible to treat `Three` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Proofs/CubicExampleLower.lean:38:4: Unknown identifier `Ready`
+
+Note: It is not possible to treat `Ready` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: QS/Proofs/CubicExampleLower.lean:41:21: Unknown identifier `pu3`
+error: QS/Proofs/CubicExampleLower.lean:41:35: Unknown identifier `pv3`
+error: QS/Proofs/CubicExampleLower.lean:43:69: Unknown identifier `t4`
+error: QS/Proofs/CubicExampleLower.lean:44:32: Expected type must not contain metavariables
+  ?m.71 ≠ 0
+error: QS/Proofs/CubicExampleLower.lean:71:50: Expected type must not contain metavariables
+  3 - 1 ≤ ?m.72
+error: QS/Proofs/CubicExampleLower.lean:66:66: unsolved goals
+d : PressureData
+J : Set ℝ
+A w l₀ : ℝ
+hc : Given d J 2 A w l₀
+h : Given d J (↑2) A w l₀
+h2 : InsOk (vars d A w) J d 2 (input 2 2)
+ht2 : Rep (vars d A w) J 2 (Pressure.terminal d (Pressure.shape d 2) 2) (terminalO 2 (input 2 2) sorry 2)
+h3 : sorry
+⊢ RawHalf.Lower d J A w
+error: QS/Proofs/CubicExampleLower.lean:66:8: (kernel) unknown constant '_private.QS.Proofs.CubicExampleLower.0.QS.QuarticExample.Lower.halfShape3'

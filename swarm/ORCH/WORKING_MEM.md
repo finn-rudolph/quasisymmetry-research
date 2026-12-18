@@ -110,17 +110,18 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   explicit Lean application at each registered type. Verify the final
   success message. Reserve the comparator for the same pin afterwards.
   For the combined build take the X270/clock cache, then matching modules
-  from X261/combined, X308/balanced, X254/endpoints, X299/witnesses and
+  from X261/combined, X308/balanced, X254/endpoints, X299/application and
   the archived X271/grouped, X272/reads and X309/reads checks. Verify each
   archive digest in JOBS. Let Lake check freshness of the overlays.
   Allow multiple days and a possible timeout. Plan 48 h and 1536 GiB for
   the first comparator attempt. This is a reservation, not a measured peak.
-- Only witnesses 20 and 26 still need targeted checks. X299/rows hit its
-  four-hour limit without Lean errors. Await X299/witnesses 33436240 at
-  `a5e4a00` (X254stage3), requeued after preemption in attempt 0.
-  Both witnesses and all imports match X245stage.
-  Keep both import moves. Review the polynomial method and resume X299
-  after the result. Preserve the witness paths and the lane’s final report.
+- X299/witnesses 33436240 at `a5e4a00` built CubicExampleRows
+  in 29084.59 s. Keep attempt 1 to avoid repeating the computation.
+  CubicExampleLower used old half-speed lemmas after the X254 move.
+  X299 updated both applications at `b59fccc`. Await X299/application
+  33527830 for the 16 roots and arithmetic controls in
+  swarm/X299/audit.lean, plus witnesses 21 and 22 which share the proof.
+  Include X299’s final changes and index after a fresh review.
 - Use one workstation build at a time for small targeted checks. Use
   `LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure ID lake build ...`.
   Use this only for targeted Lake commands, since check.sh takes the lock
@@ -204,7 +205,7 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
   33459018 passed all 20 queries on the common inputs. Keep attempt 0.
   Verify both applications, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
-- Await X270/clock 33517375 at `95f28bb` (requeued after attempt 0)
+- Await X270/clock 33517375 at `95f28bb` (requeued after attempts 0 and 1)
   for both filters, all six local
   proofs and the full statement and witness of 25 (14 queries). It uses
   X270/joint, X245/harmonic, X291/ordinary 33458989 (11 queries)

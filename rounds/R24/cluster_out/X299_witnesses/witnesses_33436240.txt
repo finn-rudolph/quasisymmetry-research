@@ -1,0 +1,19 @@
+cluster_out.py copy of job 33436240 (request X299/witnesses), 12-17 23:43 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33436240|X299-witnesses|mit_preemptable|CANCELLED by <uid>|0:0|08:34:12|16:00:00|2026-12-17T15:08:12|2026-12-17T23:42:24|1|node2414|2|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X299/witnesses/slurm-%j.out
+33436240.batch|batch||CANCELLED|0:15|08:34:21||2026-12-17T15:08:12|2026-12-17T23:42:33||node2414|2||110259068K||
+33436240.extern|extern||COMPLETED|0:0|08:34:26||2026-12-17T15:08:12|2026-12-17T23:42:38||node2414|2||||
+
+== Slurm log slurm-33436240.out (971 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X299/witnesses/slurm-33436240.out
+host node2414 job 33436240 restart 1 start 2026-12-17T15:08:15-05:00 checkout c27c5e5d3: swarm/ORCH/cluster/pressure_merged.sh X299 a5e4a0063900ea4dce7ebc86c2bf7eada1887775 targets witnesses
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X299/witnesses a5e4a0063900ea4dce7ebc86c2bf7eada1887775, attempt run-33436240-1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33417896, 2 threads, address limit (KiB) unlimited
+Building QS.Proofs.CubicExampleRows
+Build completed successfully (5773 jobs).
+wall 29084.59 s, user 28858.18 s, system 85.25 s, largest process RSS 49516860 KiB
+Building QS.Proofs.CubicExample QS.Proofs.CubicExampleRoot QS.Proofs.CubicExampleRows QS.Proofs.ParticularAlgebraicity_witness QS.Proofs.CubicFirstExclusion_witness
+[2026-12-17T23:42:24.436] error: *** JOB 33436240 ON node2414 CANCELLED AT 2026-12-17T23:42:24 DUE to SIGNAL Terminated ***
