@@ -159,57 +159,19 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 
 #### Statement 25
 
-- Use X211’s division of work and X241’s `certificates.md` with its
-  referee’s qualification for A and shortcut for C. X289 has X290’s
-  ramification modules at `81bd74a`. See X283’s reuse notes.
-  X289/disk 33416267 passed at `477267b` with the three shorter
-  substitutions. Both ordinary zero applications and the witness passed
-  all three axiom checks at `735d0c2`. Use the integration section in
-  X289’s report and keep 33416267, 33402585 and 33285112.
-  X290 cleared an inverse square before substitution
-  in both lift identities. All twenty checks and the two unconditional applications
-  at `2af08d3` passed. Integrate X290 at `1b28943` with X289 and X291.
-  All three change distinct proofs in ClockCurveExclusionLocal. Keep 33392957.
-- X291’s linear, steep and integer checks passed and are installed.
-  Its draft homogeneous cubic claim was false modulo 29. X291 corrected
-  it to 31 and Lean accepted that test. Preserve the correction.
-  X291/balanced 33423701 at `1b6575d` passed both checks. The four
-  compiled modules in X291balanced are installed and fresh. Both roots
-  passed. [X291’s referee](../X291/REVIEW.md) accepted the new elimination
-  and both applications at `d071958`. Retain 33423701.
-- [X274’s joint review](../X274/REVIEW.md) at `cb75ed9` accepted both
-  mixed exclusions and their callers. X273 at `e1e225b` matches `abcd6dc`
-  exactly. 33403879 verified all 29 roots. Identity took 7672 s with
-  a 401794724 KiB process peak. X273/parameter 33424951 exhausted
-  240 GiB on the optional extra table. Keep the simpler version. Its
-  Steps inputs match the passing modules from attempt 1. X273/integrated
-  33440778 at `400897f` passed on X262. All 29 axiom reports match.
-  Retain attempt 0 for the final 25 check.
-- X257/fiveSteps 33394723 at `36ff150` passed all twelve roots including
-  five_identity and five_input. The two terminal rows use the same four
-  shared shape corrections, after 33352105 exhausted 1 TiB. The largest
-  process used 706120692 KiB. Keep the approved direct method. The
-  optional variant `a7571e1` was still paging after 9 h 15 min. ORCH
-  stopped 33424527. No further tuning.
-- [X270's referee](../X270/REVIEW.md) at `227ae60` accepted X257
-  and all four bounded comparisons and both callers. X257 at `a5b56be`
-  delivered the direct proof with just two new comments at `a31068e`.
-  Preserve the WeightFour and Five guards at `e8579f3` and 33285112.
-  X270/joint 33458156 at `0b6cd0c` passed 32 axiom checks on X262,
-  including classify and stationary_parameters with X282. Keep attempt 1.
-  The earlier X257/fiveSteps cache is archived. Keep 33346558 for X266.
-- Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
-  Earlier substitution of the matched Taylor data passed in 33441961
-  with 567440056 KiB peak process RSS in 5690.67 s. It needs both
-  specialized p and Y. Keep 33343084 as fallback. X245/harmonic
-  33459018 passed all 20 queries on the common inputs. Keep attempt 0.
-  Verify both applications, then resume X245 with 222 minutes
-  and preserve result_4.md. Request a referee for X245’s use of X257.
-- Await X270/clock 33517375 at `95f28bb` (requeued after attempts 0 and 1)
-  for both filters, all six local
-  proofs and the full statement and witness of 25 (14 queries). It uses
-  X270/joint, X245/harmonic, X291/ordinary 33458989 (11 queries)
-  and X273/integrated 33440778 (29). Keep its build for the final audit.
+- X270/clock 33517375 at `95f28bb` verified both filters, all six local
+  proofs and the full statement and witness of 25 (14 queries). **Preserve
+  attempt 2** for the final audit. Its build holds X245/harmonic 33459018
+  (20 queries), X270/joint 33458156 (32), X291/ordinary 33458989 (11) and
+  X273/integrated 33440778 (29). The first two donors are now archived.
+- X257 and X270 are [reviewed](../X270/REVIEW.md). The user accepts the
+  direct recurrence at 673 GiB. Keep it. The optional X257/fiveKeys was
+  still paging at 9 h 15 min and ORCH stopped it. Keep X245’s early
+  Taylor specialization of both p and Y. X245 at `885e176` has the final
+  report and a proposed calculation index entry. Review in progress.
+- Preserve the four-row elimination modulo 31 per [X291](../X291/REVIEW.md)
+  and the two mixed exclusions per [X274](../X274/REVIEW.md). For earlier
+  inputs see [X241](../X241/certificates.md) with its referee’s qualifications.
 
 #### Integration of large calculations and witnesses
 
