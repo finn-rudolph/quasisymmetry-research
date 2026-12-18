@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
 /-! The slow chart. With a pole p but t p tending to zero, use the
-bilinear parts of Q and C, then their boundary values at q = O(t).
+bilinear part of C, then both Q and C at the boundary q = O(t).
 This avoids the polar reduction and division by G in X151 E. -/
 
 @[expose] public section
@@ -76,11 +76,9 @@ theorem mid_false (hj : j^2 = -1)
       rw [pscale,Int.cast_one]; exact at_self _ hp
     · change At v (component u j*l.atG Y) ((1:ℤ):ℂ)
       rw [yscale,Int.cast_one]; exact at_self _ hq
-  have hq₀ := h.read hc.midQ_ok (by simp) u.four_rows.1.q
   have hC := h.read hc.midC_ok (by simp) u.four_rows.1.c
-  simp only [midQ,midC,prod,sum,Form.val,Face.one,L,Face.J] at hq₀ hC
-  push_cast at hq₀ hC
-  change 8*(((m:ℂ)+n)*((m:ℂ)+(n+1))) = 0 at hq₀
+  simp only [midC,prod,sum,Form.val,Face.one,L,Face.J] at hC
+  push_cast at hC
   change 24*(j*(((m:ℂ)+ -1*n)*((m+(n+1))*(m+(n+2))))) = 0 at hC
   have hmp := (w.interval hm h₁ h₂).1
   have hn' : -1 < n := by

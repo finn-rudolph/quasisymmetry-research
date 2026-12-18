@@ -105,7 +105,6 @@ def wideQ := sum [times (num 16) (Form.sq T),times (num 8) T,prod [num (-20),T,X
 def tiedC := prod [num (-216),A,Form.plus (Form.sq A) one]
 def tiedN := prod [num (-4320),Form.plus (Form.sq A) one,Form.plus (times (num 3) (Form.sq A)) (num 32)]
 def subQ := prod [num 8,L,Form.plus (times (num 2) L) one,Form.plus (Form.sq Z) (Form.sq A)]
-def midQ := prod [num 8,Form.plus L T,sum [L,T,one]]
 def midC := prod [num 24,J,Form.plus L (times (num (-1)) T),sum [L,T,one],sum [L,T,num 2]]
 def underQ := prod [num 2,L,sum [prod [num 4,A,L],times (num (-4)) A,K]]
 def underC := prod [num 6,J,L,Form.plus L one,sum [prod [num 4,A,L],times (num 4) A,K]]
@@ -133,7 +132,6 @@ structure Checks : Prop where
   tiedC_ok : tied.run (plain 5) jet_C_0 tiedC = true
   tiedN_ok : tied.run (plain 7) jet_N_0 tiedN = true
   subQ_ok : sub.run ⟨2,2,0⟩ jet_Q2_0 subQ = true
-  midQ_ok : mid.run ⟨2,1,1⟩ jet_Q2_0 midQ = true
   midC_ok : mid.run ⟨3,1,1⟩ jet_C_0 midC = true
   underQ_ok : under.run ⟨1,1,0⟩ jet_Q2_0 underQ = true
   underC_ok : under.run ⟨2,1,0⟩ jet_C_0 underC = true

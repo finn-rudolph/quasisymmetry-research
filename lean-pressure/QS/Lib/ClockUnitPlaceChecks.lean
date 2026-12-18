@@ -18,7 +18,6 @@ theorem wideQ_ok : wide.run ⟨2,0,2⟩ jet_Q2_0 wideQ = true := by decide +kern
 theorem tiedC_ok : tied.run (plain 5) jet_C_0 tiedC = true := by decide +kernel
 theorem tiedN_ok : tied.run (plain 7) jet_N_0 tiedN = true := by decide +kernel
 theorem subQ_ok : sub.run ⟨2,2,0⟩ jet_Q2_0 subQ = true := by decide +kernel
-theorem midQ_ok : mid.run ⟨2,1,1⟩ jet_Q2_0 midQ = true := by decide +kernel
 theorem midC_ok : mid.run ⟨3,1,1⟩ jet_C_0 midC = true := by decide +kernel
 theorem underQ_ok : under.run ⟨1,1,0⟩ jet_Q2_0 underQ = true := by decide +kernel
 theorem underC_ok : under.run ⟨2,1,0⟩ jet_C_0 underC = true := by decide +kernel
@@ -34,7 +33,6 @@ theorem checks : Checks := ⟨tiltQ_ok,
   tiedC_ok,
   tiedN_ok,
   subQ_ok,
-  midQ_ok,
   midC_ok,
   underQ_ok,
   underC_ok,
