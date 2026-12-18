@@ -646,6 +646,13 @@ case ${3:-audit} in
                cache=$cache_root/run-$cache_job-0/project/lean-pressure
                test -s "$cache/.lake/build/lib/lean/QS/Proofs/AlgStarField.olean"
                grep -Fq 'Lake freshness probe exit 3' "$cache_root/slurm-$cache_job.out" ;;
+             X270:95f28bb) job=X270/clock
+               cache_job=33458156
+               cache_root=$repo/../out/X270/joint
+               grep -Fq "Target checks X270 0b6cd0c" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X270\/joint 0b6cd0c[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

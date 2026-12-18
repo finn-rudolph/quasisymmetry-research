@@ -974,6 +974,36 @@ case "$lane:${revision:0:7}" in
     roots=(QS.Quartic.Ellipse.Half.{pu23_check,pv32_check,transferRemainder,pu23_rep,pv32_rep,transferC52,y5_check,lower,last}
            QS.Quartic.Ellipse.Full.{checks5,lower,last}
            QS.Quartic.Tables.{jc32_check,bq3_check,bq4_check,bsum_check}) ;;
+  X270:95f28bb)
+    export LEAN_NUM_THREADS=2
+    cache_job=33440778
+    cache_root=$out/../../../X273/integrated
+    grep -Fq "Target checks X273 400897f" "$cache_root/slurm-$cache_job.out"
+    attempt=$(sed -n "s/^X273\/integrated 400897f[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+    [[ $attempt =~ ^[0-9]+$ ]]
+    cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" "$cache" '*/ClockProfile*' '*/ClockMixed*' '*/ClockSylvester*'
+    cache_job=33458989
+    cache_root=$out/../../../X291/ordinary
+    grep -Fq "Target checks X291 c3f6d54" "$cache_root/slurm-$cache_job.out"
+    attempt=$(sed -n "s/^X291\/ordinary c3f6d54[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+    [[ $attempt =~ ^[0-9]+$ ]]
+    cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" "$cache" '*/ClockOrdinary*' '*/ClockZero*' '*/ClockUnit*' '*/ClockPhase*'
+    cache_job=33459018
+    cache_root=$out/../../../X245/harmonic
+    grep -Fq "Target checks X245 95f28bb" "$cache_root/slurm-$cache_job.out"
+    attempt=$(sed -n "s/^X245\/harmonic 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+    [[ $attempt =~ ^[0-9]+$ ]]
+    cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" "$cache" '*/ClockHarmonic*'
+    build_targets QS.Proofs.ClockCurveExclusionLocal
+    build_targets QS.Proofs.ClockCurveExclusionFilters
+    targets=(QS.Proofs.ClockCurveExclusionLocal QS.Proofs.ClockCurveExclusionFilters
+             QS.Proofs.ClockCurveExclusion QS.Proofs.ClockCurveExclusion_witness)
+    roots=(QS.ClockCurve.Curve.{finite_zero,first_zero,finite_unit,first_unit,ordinary_table,ordinary_partner}
+           QS.ClockCurve.Curve.{Half.filter,Matched.filter,Half.exclude,Matched.exclude,Full.exclude,exclude}
+           QS.ClockCurveExclusion.proof QS.ClockCurveExclusion_witness.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
