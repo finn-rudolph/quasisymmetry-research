@@ -1,31 +1,14 @@
-STATUS 02:58 | now: PAUSED for X310/section 5b52491 and X310/clock 20d4375 | since last: three independent edits committed | next: ORCH run the two pinned checks with X270/clock attempt 2
+STATUS 06:41 | now: DONE, selected tree equals b979284 | since last: 6 and 24 queries passed, original Seq.pow restored at c2d4b30 | next: ORCH combined audit
 
-**RESUME HERE** · Read INBOX through 02:54. [Both requests](cluster/README.md)
-are for ORCH. Use the private cache from 33517375 attempt 2. Keep the main
-JOBS register with ORCH. No local job is running. [Provisional report](result.md).
-No GAP identified.
+Read INBOX through 06:39. [Final report](result.md) supersedes the
+[provisional report](result_1.md). Keep 5b52491 for 27 and b979284 for
+25. The two test pins were 5b52491 (33547450) and 20d4375 (33547453).
+The latter included the slower special case, now removed. ORCH will audit
+the selected combination. Keep the main JOBS register. No pending runs.
 
-* **X310/section** at `5b52491ad69c1e6d41f1ff24d560f663c055c4d4`
-  repeats X238/joint's four targets and six roots exactly. If tracing
-  failures, the internal steps under `QS.IndependentClock.Horizon.Fiber`
-  are `residual_zero`, `Test.sweep_zero`, `Test.first_zero`, `Test.quad_zero`
-  and `Orders.second`. The two retained projections use derivatives 0–6.
-* **X310/clock** at `20d437549e99d8e48903b6e8ff9fa8c3d939e69a`
-  includes `b979284` for midQ and `20d4375` for Seq.pow. It repeats
-  the two X291/balanced roots, X290 Face and Lift checks and all 14
-  X270/clock roots. Six additional roots under `QS.ClockCurve.Curve`
-  are `UnitPlace.Sample.mid_false`, `OrdinaryPole.Series.Probe.Has.pow`
-  and both `fast_verified` and `linear_verified` in each of
-  `OrdinaryPole.Series.Indicial` and `OrdinaryPole.Series.Integral`.
-  These checks already feed the ordinary partner proof.
-
-On resumption compare individual Lake module times from ORCH with the
-[INBOX](INBOX.md) baselines. HorizonSectionCheck took 1114 s in 33299413.
-In 33458989 ClockUnitPlaceChecks took 96 s and
-ClockOrdinaryPoleDivergentCheck took 8155 s. Keep the three changes
-separable. If a check fails or the change is unhelpful, report the
-affected commit and retain the prior verified proof. No further tuning.
-Record the actual axiom lists and timings in the final report.
+[ORCH module timings](INBOX.md) give the earlier HorizonSectionCheck
+time of 1114 s in 33299413. ClockUnitPlaceChecks took 96 s and
+ClockOrdinaryPoleDivergentCheck took 8155 s in 33458989.
 
 ### Prior cached builds, including dependencies
 
