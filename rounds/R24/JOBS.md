@@ -1222,3 +1222,5 @@ report).
 | 12-18 02:55 | X291/ordinary | NOTE | 33458989 | Preserved the entire cache as out/X291/ordinary/run-33458989-0/project/lean-pressure/.lake/cached-build.tar before removing the redundant unpacked build with cluster_rm.sh. Verified by tar comparison and SHA-256 63e00d08d718674dd2667e5d422486cf7e9c562a801fb38e123116c67728a03c. |
 | 12-18 02:59 | X310/section | REQ | - | 5b52491. Check the two required quadratics at H1 with the same six roots through statement 27 as X238 joint. Requested 2 cores, 256 GiB, 03:00:00. |
 | 12-18 02:59 | X310/clock | REQ | - | 20d4375. Check the two reductions in 25, both applications and the complete clock proof and witness. Requested 2 cores, 256 GiB, 10:00:00. |
+| 12-18 02:59 | X310/section | SUB | 33547450 | 5b52491, targeted cached pressure build, 2 cores and 256 GiB, 03:00:00 on mit_preemptable. |
+| 12-18 02:59 | X310/clock | SUB | 33547453 | 20d4375, targeted cached pressure build, 2 cores and 256 GiB, 10:00:00 on mit_preemptable. |
