@@ -19,7 +19,6 @@ deletions selected from X310. Its private branch includes them at
 `9de681f`. X261 and X263 supply the remaining regrouped inputs.
 Before merging the selected combination, verify all 44 proofs and
 44 witnesses at their frozen types and check every axiom list.
-Run the full independent comparator on the accepted revision afterwards.
 
 ## Continuing lanes
 

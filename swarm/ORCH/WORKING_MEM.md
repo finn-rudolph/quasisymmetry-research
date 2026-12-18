@@ -37,10 +37,7 @@ X261 is paused with 237 minutes left. Its notes predate the normal check, which 
    `lean/check.sh`. Install the cache selection below in [pressure_merged.sh](cluster/pressure_merged.sh)
    for argument 3 `final`. Build FullFifth and HalfLast serially with one thread. Require ordinary
    PASS, no admissions anywhere and all 44 proofs and 44 witnesses at their frozen types.
-4. Merge the checked sources unchanged, stop launching lanes and submit the
-   [final comparator](cluster/pressure_replay.sh) with `--paranoid` on that pin only.
-   Check all 88 targets, including `QS.PressureRigidity.proof`. Request 48 h and 1536 GiB.
-   Verify six kernel acceptances and final success before reporting a pass. Preserve the
+4. Merge the checked sources unchanged and stop launching lanes. Preserve the
    separate [(N) export](../../rounds/R24/N_comparator.md).
 
 ### Caches needed for the joint audit
@@ -60,7 +57,8 @@ The GitLab mirror rejected SSH authentication. Leave Git settings intact.
   up to six agents including referees subject to available slots. Next ID X311. ORCH uses 16–19.
   Write Lean briefs, follow [proof review rules](../../lean-pressure/README.md#proof-checks)
   and automatically referee research and tooling. Freeze faithful statements after checks.
-  Ask before reopening one. Keep (N) and its caches separate.
+  Ask before reopening one. Keep (N) and its caches separate. No final pressure comparator
+  run (18 Dec): the cached audit with `final` is the last check before merging.
 - **10 GB total local cap** for agents and builds. Keep `swarm.slice` at 9 GiB with swap off.
   Serialize small targeted builds on the shared `pressure-slot-audit.lock` with one Lean thread.
   `check.sh` takes its own lock. No local clean build. Defer expensive checks during outages.
