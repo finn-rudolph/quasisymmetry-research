@@ -1023,6 +1023,34 @@ case "$lane:${revision:0:7}" in
     if grep -Fq 'sorryAx' "$out/cubic.log"; then exit 1; fi
     targets=(QS.Proofs.ParticularPlaces_witness QS.Proofs.ParticularConics_witness)
     roots=(QS.ParticularPlaces_witness.proof QS.ParticularConics_witness.proof) ;;
+  X310:5b52491)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude} QS.IndependentClockDimension.proof) ;;
+  X310:20d4375)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockOrdinaryPoleProbe
+    build_targets QS.Lib.ClockUnitPlaceChecks
+    build_targets QS.Lib.ClockUnitPlaceLiftChecks
+    build_targets QS.Lib.ClockOrdinaryPoleDivergentCheck
+    build_targets QS.Proofs.ClockCurveExclusionLocal
+    build_targets QS.Proofs.ClockCurveExclusionFilters
+    targets=(QS.Proofs.ClockCurveExclusion QS.Lib.ClockUnitPlaceChecks QS.Lib.ClockUnitPlaceLiftChecks
+             QS.Lib.ClockOrdinaryPoleDivergentCheck
+             QS.Proofs.ClockCurveExclusionLocal QS.Proofs.ClockCurveExclusionFilters
+             QS.Proofs.ClockCurveExclusion_witness
+             QS.Lib.ClockUnitPlaceSlow QS.Lib.ClockOrdinaryPoleProbe
+             QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleIntegerCheck)
+    roots=(QS.ClockCurve.Curve.UnitPlace.{Face.checks,Lift.checks}
+           QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}
+           QS.ClockCurve.Curve.{finite_zero,first_zero,finite_unit,first_unit,ordinary_table,ordinary_partner}
+           QS.ClockCurve.Curve.{Half.filter,Matched.filter,Half.exclude,Matched.exclude,Full.exclude,exclude}
+           QS.ClockCurveExclusion.proof QS.ClockCurveExclusion_witness.proof
+           QS.ClockCurve.Curve.UnitPlace.Sample.mid_false
+           QS.ClockCurve.Curve.OrdinaryPole.Series.Probe.Has.pow
+           QS.ClockCurve.Curve.OrdinaryPole.Series.{Indicial,Integral}.{fast_verified,linear_verified}) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

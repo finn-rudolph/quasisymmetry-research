@@ -660,6 +660,20 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X254\/endpoints 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X310:5b52491) job=X310/section
+               cache_job=33517375
+               cache_root=$repo/../out/X270/clock
+               grep -Fq "Target checks X270 95f28bb" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X270\/clock 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X310:20d4375) job=X310/clock
+               cache_job=33517375
+               cache_root=$repo/../out/X270/clock
+               grep -Fq "Target checks X270 95f28bb" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X270\/clock 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;
