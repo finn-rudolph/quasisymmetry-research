@@ -320,6 +320,22 @@ check [Sylvester witnesses](gen/clock_sylvester.py)
 and [exclude a common zero](QS/Lib/ClockSylvesterApplication.lean),
 giving both [mixed exclusions](QS/Lib/ClockMixedPoleProjection.lean).
 
+## 25. [Half and matched harmonic filters](statements/ClockCurveExclusion.md)
+
+The [two filters](QS/Proofs/ClockCurveExclusionFilters.lean) exclude
+the conics with waves $Uz$ and $Uz^2$. [Reflection](QS/Lib/ClockHarmonicReflection.lean)
+separates the two coefficient lists. The [row substitutions](QS/Lib/ClockHarmonicRows.lean)
+retain both phases of each allowed pair. At matched speed the
+[solved fifth row](QS/Lib/ClockHarmonicReduced.lean) uses equality of
+Taylor series before and after solving the free coefficient.
+
+The [generator](gen/clock_harmonic.py) supplies the [half](QS/Data/ClockHarmonicHalf.lean)
+and [matched](QS/Data/ClockHarmonicMatched.lean) coefficients and Laurent
+identities. [Lean checks](QS/Lib/ClockHarmonicCheck.lean) the projections
+and derives 1 from each system in [the final argument](QS/Lib/ClockHarmonicFinish.lean).
+Replay from the repository root in a disposable copy with
+`swarm/sw run X245 lean-pressure/gen/clock_harmonic.py`.
+
 ## Examples for the companion statements
 
 **20 and 26, witnesses.** The [generator](gen/cubic_example.py) supplies only [profiles and a
