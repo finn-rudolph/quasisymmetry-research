@@ -79,7 +79,7 @@ The [target lists](cluster/README.md) identify all roots. Logs are on
 `swarm` at `a46ae1b`. Both delivered logs match those records byte for
 byte. Preserve the main JOBS register. No further Lean runs were made.
 
-For ORCH on restart or compaction, follow [AGENTS.md](../../AGENTS.md)
-and [working memory](../ORCH/WORKING_MEM.md), rereading the rules,
+For ORCH on restart or compaction, follow
+[working memory](../ORCH/WORKING_MEM.md), rereading the rules,
 both full Lean guides including memory and generated data, and current
 pressure decisions.

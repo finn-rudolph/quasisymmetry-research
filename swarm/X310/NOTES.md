@@ -24,8 +24,8 @@ ClockOrdinaryPoleDivergentCheck took 8155 s in 33458989.
 | 33517375 filters | 721.94 | 891.88 | 65.55 | 27109716 |
 | 33517375 final four targets | 1566.35 | 1636.10 | 52.71 | 22732212 |
 
-For ORCH at restart or compaction, follow [AGENTS.md](../../AGENTS.md)
-and [working memory](../ORCH/WORKING_MEM.md), including the repository
+For ORCH at restart or compaction, follow
+[working memory](../ORCH/WORKING_MEM.md), including the repository
 rules, full [Lean guide](../../lean/README.md) on memory and generated
 data, full [pressure guide](../../lean-pressure/README.md) and current
 user decisions. Keep the shared local cap of 10 GB. The cluster's

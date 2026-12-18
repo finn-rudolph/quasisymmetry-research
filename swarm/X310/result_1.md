@@ -43,6 +43,6 @@ rebuilding RowLift dependencies. I stopped it before reaching the edits
 (exit 130). Local clock dependencies were absent. No Lean verdict or new
 timing is claimed. ORCH owns both cluster runs and the combined audit.
 
-For ORCH at restart or compaction follow [AGENTS.md](../../AGENTS.md) and
+For ORCH at restart or compaction follow
 [working memory](../ORCH/WORKING_MEM.md), rereading the rules, both full
 Lean guides including memory and generated data, and current pressure decisions.
