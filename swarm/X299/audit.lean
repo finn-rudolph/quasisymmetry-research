@@ -7,6 +7,8 @@ import QS.Proofs.ParticularAlgebraicity_witness
 import QS.Proofs.CubicFirstExclusion_witness
 
 open QS
+#print axioms QuarticExample.Lower.terminals
+#print axioms QuarticExample.Lower.lower
 #print axioms QuarticExample.Lower.half
 #print axioms CubicExample.analytic
 #print axioms CubicExample.root

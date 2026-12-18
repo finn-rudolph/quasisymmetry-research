@@ -1,113 +1,162 @@
 # X299 · Witnesses for 20 and 26
 
-**PAUSED at [ORCH’s request](INBOX.md).** ORCH submitted and monitors
-X299/rows, job 33409625 at `40597a5`, for the direct kernel calculation
-[`QS.CubicExample.rows`](../../lean-pressure/QS/Proofs/CubicExampleRows.lean).
-All my local commands have ended. The Lean sources at `14c193a` contain
-both proof terms with no admissions. The two unconditional witness builds
-and their final axiom reports await the matching cache.
+**Both witnesses proved at `b59fccc`.** Job 33527830 completed with exit
+code 0. Both proof roots depend only on `propext`, `Classical.choice` and
+`Quot.sound`. All 18 axiom queries, eight test modules and five arithmetic
+controls passed.
 
-- [20](../../lean-pressure/QS/Proofs/ParticularAlgebraicity_witness.lean).
-  The full-speed clause uses already checked X264 data. The active-cubic
-  clause has passed with the six-row equality as an explicit hypothesis.
-- [26](../../lean-pressure/QS/Proofs/CubicFirstExclusion_witness.lean).
-  The helix uses X264. Both moving examples have passed with the same
-  equality as an explicit hypothesis. The proof that late modes preserve
-  P4 is unconditional.
+- [20, ParticularAlgebraicity_witness](../../lean-pressure/QS/Proofs/ParticularAlgebraicity_witness.lean) **proved**.
+  The full-speed clause reuses the example of 23. The half-speed clause
+  gives a nonconstant trigonometric residual of the required sign.
+- [26, CubicFirstExclusion_witness](../../lean-pressure/QS/Proofs/CubicFirstExclusion_witness.lean) **proved**.
+  The helix reaches P6. The same half-speed example has an everywhere
+  active cubic at P5. Replacing all four later pairs preserves P4.
 
-No mathematical gap, new named `sorry`, inherited hole in the checked
-dependencies or proposed change of statement. All frozen files are untouched.
+There are no mathematical gaps, new or inherited open obligations, or
+proposed statement changes. The two frozen witness hashes match the register.
+The integration fix changes two handwritten application files and the lane
+audit. It leaves all frozen files, imported calculations and the entire
+dependency tree of `CubicExampleRows` unchanged.
 
-## Route
+## Regrouped application
 
-[20(a)](../../lean-pressure/QS/Proofs/ParticularAlgebraicity_witness.lean)
-uses `QuarticExample.fullSpeed` from X264. It already gives P5. The conic
-form gives $G_c=0$ and [analyticity](../../lean-pressure/QS/Proofs/CubicExampleGeometry.lean)
-on the entire line. Both cubic pairs are absent, so the residual vanishes
-by `P5.cubic_residual`. The same X264 helix as in 23(a) gives 26(a).
+At `a5e4a00` the X254 grouping replaced separate shape and column checks.
+The arithmetic built, but the old half-speed application referred to
+`x2`, `Three`, `Ready` and other removed names. Using the rigidity
+theorem directly would require P5 at the point where both examples
+still need to prove it.
 
-[20(b) and 26(b)](../../lean-pressure/QS/Proofs/CubicExample.lean)
-share one realization of [X158 S](../X158/sharpness.md) with $c_{03}=0$.
-I use $t=n=2w$ and represent each profile by $t^r f(t^4)/d$. The
-[generator](../../lean-pressure/gen/cubic_example.py) changes basis from
-X158's lift in $A,v,w$ using the fact that $w^4$ generates the even
-power basis. Lean only needs the printed inputs. It proves existence by
-[opposite signs and monomial bounds](../../lean-pressure/QS/Proofs/CubicExampleRoot.lean)
-on $[4462,4463]/10000$, with $A>1$, $b_C>0$, $\mathrm{pp}>0$. Uniqueness,
-the elimination argument and spatial closure are unnecessary.
+At `b59fccc`, [`QuarticExample.Lower.terminals`](../../lean-pressure/QS/Proofs/QuarticExampleLower.lean)
+represents degrees two through four for either speed using only regularity,
+particularity through degree three and the conic. Both applications read the
+same recurrence using their respective grouped checks. Degree four uses
+scale five in both the jet and transfer. The two smaller degrees use one.
+[`Lower.half`](../../lean-pressure/QS/Proofs/CubicExampleLower.lean) keeps
+the exact type `Given d J 2 A w l₀ → RawHalf.Lower d J A w`.
+Both [`CubicExample.target`](../../lean-pressure/QS/Proofs/CubicExampleMoving.lean)
+and [X300’s P5 proof](../../lean-pressure/QS/Proofs/HalfSpeedExample.lean)
+apply it unchanged. No other callers of `Lower.half` were found.
 
-* [`QuarticExample.Lower.half`](../../lean-pressure/QS/Proofs/CubicExampleLower.lean)
-  reuses X264's `Given` with the existing half-speed recurrence and basis
-  change. It supplies the six unforced formulas **before** assuming P5.
-  X300 has this and the conic analyticity lemma.
-* The [substitution](../../lean-pressure/QS/Proofs/CubicExampleSubstitution.lean)
-  leaves $K=k^2$ and $\eta=-kDk/w$ free. Powers of $t$ in intermediate
-  products exceed the byte range of a single CPoly variable. The
-  [arithmetic](../../lean-pressure/QS/Lib/CubicExampleArithmetic.lean)
-  groups by $K,\eta$ and the exponent of $t$ modulo four. It uses dense
-  integer polynomials in $t^4$, checks the denominators and cancels lowest
-  powers by exact division. The [application](../../lean-pressure/QS/Proofs/CubicExampleMoving.lean)
-  verifies the inverse and each input slot. It cancels $2160K^{10}$ for
-  five rows and $2160K^9$ for the last.
-* [`force_P5`](../../lean-pressure/QS/Proofs/CubicExampleTransport.lean)
-  uses 19's `DiskRows.increments`. For $(a_{31},b_{31})=b_C(-\eta,K-A)$
-  the increments of $C_{42}$ and $C_{43}$ are $b_C(K-A)/5$ and
-  $b_C\eta/5$. Using $Kp_D=w\eta$ and $\eta^2=2AK-K^2-1$ gives
-  $K\Delta Q_4=b_Cw(10K^2-12AK+2)/5$. Consequently the **particular**
-  residual is $a_{31}/5$. Its derivative is nonzero at the initial turn
-  since $\xi(0)=\sqrt{A^2-1}$. The pair stays active by the circle identity.
-* [26(c)](../../lean-pressure/QS/Proofs/CubicExampleModes.lean) changes
-  all four late pairs on the same conic to unit oscillators. `column_eq`
-  proves that suppressing any tested degree $j$ leaves every column with
-  $1\le m\le j$ unchanged. It uses the shape and curl order estimates
-  of 19. No regularity or vanishing of previous pairs is needed for this
-  identity or for `lower_P4`.
+## Argument and reuse
 
-## Checks and resumption
+20(a) uses X264’s full-speed conic with all pairs through four absent.
+[Analyticity and zero Gc](../../lean-pressure/QS/Proofs/CubicExampleGeometry.lean)
+follow from the conic form. The particular residual vanishes by the cubic
+increment identity. 26(a) uses X264’s helix.
 
-The [pending check](pending.sh) derives the exact two proof bodies from
-the sources with just `rows : allRows = true` as a hypothesis. At
-`14c193a` [all thirteen axiom queries](pending.txt) use only the permitted
-three axioms. The inverse check, the first row separately and all five
-arithmetic controls passed in the kernel. The six-row Boolean evaluated
-to true locally. The [internal replay](replay.py) gave
-[70 zero remainders](replay.txt) by ordinary division in $\mathbb Q[n]$
-and rejected the opposite residual sign. The generator reproduced the
-registered digest. Eight relevant tests passed with 6927 cached jobs.
+For 20(b) and 26(b), [`CubicExample.halfSpeed`](../../lean-pressure/QS/Proofs/CubicExample.lean)
+realizes [X158 S](../X158/sharpness.md) with $c_{03}=0$. The profile
+representation $t^r f(t^4)/d$ uses $t=n=2w$. The intermediate value theorem
+and monomial bounds on $[4462,4463]/10000$ give a root with $A>1$,
+$\mathrm{pp}>0$ and $b_C>0$. Root uniqueness and the derivation of the
+eliminant are unnecessary. The only generated file for this lane is the
+[84,940-byte input](../../lean-pressure/QS/Data/CubicExample.lean). The
+root proof uses the defining polynomial and the guard profiles. The
+substitution and realized field need the other profile coefficients.
+No intermediate coefficient tables are retained.
+
+The [substitution](../../lean-pressure/QS/Proofs/CubicExampleSubstitution.lean)
+leaves $K=k^2$ and $\eta=-kDk/w$ free. Since intermediate powers of $t$
+exceed the byte range of one CPoly slot, the
+[arithmetic](../../lean-pressure/QS/Lib/CubicExampleArithmetic.lean)
+groups by $K,\eta$ and the exponent of $t$ modulo four. It uses dense
+integer polynomials in $t^4$, checks denominators and verifies divisibility.
+For a fresh review the key links are `subst_ok`, `check_ok` and `target`.
+The last cancels $2160K^{10}$ for five rows and $2160K^9$ for the last.
+
+[`force_P5`](../../lean-pressure/QS/Proofs/CubicExampleTransport.lean)
+uses 19’s increments for $(a_{31},b_{31})=b_C(-\eta,K-A)$. The changes
+to $C_{42}$ and $C_{43}$ are $b_C(K-A)/5$ and $b_C\eta/5$.
+The relations $Kp_D=w\eta$ and $\eta^2=2AK-K^2-1$ yield
+$K\Delta Q_4=b_Cw(10K^2-12AK+2)/5$. Thus the particular residual equals
+$a_{31}/5$. Its derivative is nonzero at the initial turn, and the circle
+identity gives activity at every point.
+
+[26(c)](../../lean-pressure/QS/Proofs/CubicExampleModes.lean) replaces all
+four later pairs by unit oscillators. `column_eq` proves that removing a
+degree $1\le j\le4$ leaves each column of degree $1\le m\le j$ unchanged,
+using the shape and curl order estimates of 19. Neither that lemma nor
+`lower_P4` needs regularity or vanishing of previous pairs.
+
+## Targeted verification
+
+The [application log](../../rounds/R24/cluster_out/X299_application/application_33527830.txt)
+on `swarm` matches the copy relayed by ORCH. Job 33527830 attempt 0 ran
+Lean 4.36.0 on `b59fccc3b2d17a37c44df6f8af1105ca8cc0877f` with two threads.
+On the X254 cache from job 33459110, Lake confirmed the four transferred
+modules were current with `lake build --no-build QS.Proofs.CubicExampleRows`.
+The [build commands](NOTES.md#targeted-checks-on-the-cluster) and
+[audit](audit.lean) cover the updated application and its consumers.
+
+- `QS.ParticularAlgebraicity_witness.proof` and
+  `QS.CubicFirstExclusion_witness.proof` passed unconditionally. The
+  shared recurrence, both speed specializations and all eleven queried
+  cubic lemmas passed. `CubicExample.inverse` and `CubicExample.rows` use
+  only `propext`. The other queries use exactly the three permitted axioms.
+- All eight interface and control modules built. The five kernel controls
+  rejected a changed inverse equation, an unsupported variable, a zero
+  denominator and incomplete division, and accepted exact division.
+- The downstream builds of `QS.Proofs.ParticularPlaces_witness` (21)
+  and `QS.Proofs.ParticularConics_witness` (22) passed with their two
+  axiom checks. This covers the other use of `Lower.half` in X300.
+
+The whole application job took 43 min 32 s on two cores. The batch peak
+was 30,049,116 KiB against a reservation of 224 GiB. Each row below gives
+the largest single process in that build, separate from the batch peak.
+
+| Cached build | Wall s | User s | System s | Largest RSS KiB |
+|---|---:|---:|---:|---:|
+| `CubicExampleLower` | 72.88 | 4.97 | 4.00 | 1,356,052 |
+| Cubic example, root and witnesses 20 and 26 | 2,086.54 | 2,034.49 | 15.13 | 15,259,748 |
+| Eight test modules | 21.27 | 1.57 | 2.90 | 888,064 |
+| Witnesses 21 and 22 | 174.63 | 166.60 | 13.95 | 7,105,688 |
+
+ORCH should preserve attempt 0 for final verification and keep the main
+JOBS register at integration. The pressure package and audit are unchanged
+since the tested revision.
+
+### Direct calculation and replay
+
+The [earlier check](pending.txt) at `14c193a` used the six-row equality
+as an explicit hypothesis. Job 33409625 reached its four-hour limit.
+[Job 33436240](../../rounds/R24/cluster_out/X299_witnesses/witnesses_33436240.txt)
+attempt 1 ran `lake build QS.Proofs.CubicExampleRows` at `a5e4a00`.
+It passed in 29,084.59 s before the stale application failed in the
+following build. The direct calculation used 28,858.18 s user and
+85.25 s system CPU with a largest process RSS of 49,516,860 KiB
+(47.2 GiB). The full batch including the subsequent builds peaked at
+110 GB against a 160 GiB reservation according to the main JOBS log.
+ORCH stopped the superseded job and retained the successful cache.
+
+At `b59fccc` these commands passed. The first reproduced the [registered
+digest](REGISTER.md). The second matched [the internal replay](replay.txt)
+byte for byte, using ordinary division in $\mathbb Q[n]$ for all 70
+corrected coefficients of 2,268 terms and rejecting the opposite sign
+in $C_{43}$.
 
 ```sh
 swarm/sw run X299 lean-pressure/gen/cubic_example.py
 swarm/sw run X299 swarm/X299/replay.py
-bash swarm/X299/pending.sh
-LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X299 lake lean scratch/X299pending.lean
 ```
-
-With the matching `QS.Proofs.CubicExampleRows` cache from ORCH, finish with
-the following checks and save the final axiom output.
-
-```sh
-LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X299 lake build \
-  QS.Proofs.ParticularAlgebraicity_witness QS.Proofs.CubicFirstExclusion_witness \
-  QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces QS.Tests.PressureP6Interfaces \
-  QS.Tests.PressureInterfaces QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls \
-  QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
-cp swarm/X299/audit.lean lean-pressure/scratch/X299.lean
-LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X299 lake lean scratch/X299.lean
-```
-
-For ORCH integration follow [AGENTS.md](../../AGENTS.md) and
-[the restart instructions](../ORCH/WORKING_MEM.md), including current user
-decisions and both full guides [Lean](../../lean/README.md) and
-[pressure](../../lean-pressure/README.md). Preserve the main JOBS register.
 
 ## Calculation index text for ORCH
 
-**20 and 26, witnesses.** The [generator](../../lean-pressure/gen/cubic_example.py)
-supplies only [the defining polynomial and profiles](../../lean-pressure/QS/Data/CubicExample.lean)
-of the half-speed example with an active cubic. To compare the 84,940 input
-bytes run `swarm/sw run X299 lean-pressure/gen/cubic_example.py`. The
-[root bounds](../../lean-pressure/QS/Proofs/CubicExampleRoot.lean) give positive
-frequency, pressure slope and amplitude. [Direct substitution](../../lean-pressure/QS/Proofs/CubicExampleRows.lean)
-combines all six [unforced formulas](../../lean-pressure/QS/Proofs/CubicExampleLower.lean)
-with [19's cubic increments](../../lean-pressure/QS/Proofs/CubicExampleTransport.lean).
-The calculation stores no intermediate coefficient tables.
+The following Markdown uses paths relative to `lean-pressure/CALCULATIONS.md`.
+
+```md
+## 20 and 26. Witnesses with an active cubic
+
+The [generator](gen/cubic_example.py) supplies only [profiles and a
+polynomial](QS/Data/CubicExample.lean) in $n^4$ for the half-speed conic
+with $n=2w$. To compare these inputs byte for byte run
+`swarm/sw run X299 lean-pressure/gen/cubic_example.py`.
+[The root bounds](QS/Proofs/CubicExampleRoot.lean) give positive frequency,
+pressure slope and cubic amplitude, with $A>1$.
+[The grouped recurrence](QS/Proofs/QuarticExampleLower.lean) gives the
+[six formulas](QS/Proofs/CubicExampleLower.lean) before P5 is imposed.
+[Direct substitution](QS/Proofs/CubicExampleRows.lean) leaves $K,\eta$
+free and includes [19’s cubic increments](QS/Proofs/CubicExampleTransport.lean).
+[The moving example](QS/Proofs/CubicExample.lean) has nonconstant
+particular residual $a_{31}/5$. [Changing the four late pairs](QS/Proofs/CubicExampleModes.lean)
+preserves P4. The other witnesses reuse the full-speed conic and helix of 23.
+```

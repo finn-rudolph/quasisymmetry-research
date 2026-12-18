@@ -323,7 +323,7 @@ variable {p q j : CPoly} {m i : ℕ} {t : OTab}
 /- Read any terminal column with the same scale in its jet and transfer.
 Degree four uses scale five, while the two smaller degrees use one. -/
 
-private theorem q_row {L : ℕ} (h : Given d J a A w l₀) (hm : 2 ≤ m) (hL : L ≠ 0)
+theorem q_row {L : ℕ} (h : Given d J a A w l₀) (hm : 2 ≤ m) (hL : L ≠ 0)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
     (hj : finalCheck 64 64 j (↑(2160*L*a*(m-1) : ℕ)) (256^2) (m-1) 0 t = true)
     (hp : transfer p j q L = true) : Raw.Formula d J A w 2160 p (Pressure.Q d m) := by
@@ -337,7 +337,7 @@ private theorem q_row {L : ℕ} (h : Given d J a A w l₀) (hm : 2 ≤ m) (hL : 
   push_cast [Nat.cast_sub (show 1 ≤ m by omega)]
   ring
 
-private theorem c_row {L : ℕ} (h : Given d J a A w l₀) (hi : i < m) (hL : L ≠ 0)
+theorem c_row {L : ℕ} (h : Given d J a A w l₀) (hi : i < m) (hL : L ≠ 0)
     (ht : Rep (vars d A w) J m (Pressure.terminal d (Pressure.shape d m) m) t)
     (hj : finalCheck 64 64 j (↑(2160*L : ℕ)) 0 (m-1-i) i t = true)
     (hp : transfer p j q L = true) : Raw.Formula d J A w 2160 p (Pressure.C d m i) := by
@@ -403,21 +403,32 @@ private theorem advance_given (h : Given d J a A w l₀)
   have hp := rep_terminal hi (hb.mono (by omega)) le_rfl (by omega)
   exact rep_advance hb (rep_pivot h hp (by omega) hm)
 
-/-- All six full-speed formulas without any prior row vanishing. -/
-theorem lower (hc : Given d J 1 A w l₀) : RawFull.Lower d J A w := by
-  have h : Given d J (↑(1 : ℕ)) A w l₀ := by simpa using hc
+/-- The three terminal tables represent the actual recurrence for either
+speed before any of the six rows are assumed to vanish. -/
+theorem terminals (h : Given d J a A w l₀) :
+    Rep (vars d A w) J 2 (Pressure.terminal d (Pressure.shape d 2) 2)
+      (terminalO 2 (input a 2) (two a) 2) ∧
+    Rep (vars d A w) J 3 (Pressure.terminal d (Pressure.shape d 3) 3)
+      (terminalO 3 (input a 3) (three a) 3) ∧
+    Rep (vars d A w) J 4 (Pressure.terminal d (Pressure.shape d 4) 4)
+      (terminalO 4 (input a 4) (four a) 4) := by
   have i2 := input_ok h (n := 2) (by decide) (by decide)
   have i3 := input_ok h (n := 3) (by decide) (by decide)
   have i4 := input_ok h (n := 4) (by decide) (by decide)
-  have s2 : RepT (vars d A w) J B (Pressure.shape d 2) (two 1) :=
+  have s2 : RepT (vars d A w) J B (Pressure.shape d 2) (two a) :=
     advance_given (m := 2) h (by decide) (by decide) (rep_leading i2)
-  have s3 : RepT (vars d A w) J B (Pressure.shape d 3) (three 1) :=
+  have s3 : RepT (vars d A w) J B (Pressure.shape d 3) (three a) :=
     advance_given (m := 3) h (by decide) (by decide) s2
-  have s4 : RepT (vars d A w) J B (Pressure.shape d 4) (four 1) :=
+  have s4 : RepT (vars d A w) J B (Pressure.shape d 4) (four a) :=
     advance_given (m := 4) h (by decide) (by decide) s3
-  have t2 := rep_terminal i2 (s2.mono (by decide)) le_rfl (by decide)
-  have t3 := rep_terminal i3 (s3.mono (by decide)) le_rfl (by decide)
-  have t4 := rep_terminal i4 (s4.mono (by decide)) le_rfl (by decide)
+  exact ⟨rep_terminal i2 (s2.mono (by decide)) le_rfl (by decide),
+    rep_terminal i3 (s3.mono (by decide)) le_rfl (by decide),
+    rep_terminal i4 (s4.mono (by decide)) le_rfl (by decide)⟩
+
+/-- All six full-speed formulas without any prior row vanishing. -/
+theorem lower (hc : Given d J 1 A w l₀) : RawFull.Lower d J A w := by
+  have h : Given d J (↑(1 : ℕ)) A w l₀ := by simpa using hc
+  obtain ⟨t2,t3,t4⟩ := terminals h
   obtain ⟨hq3,hc32⟩ := Bool.and_eq_true_iff.mp checks3
   obtain ⟨h4,hc43⟩ := Bool.and_eq_true_iff.mp checks4
   obtain ⟨hq4,hc42⟩ := Bool.and_eq_true_iff.mp h4

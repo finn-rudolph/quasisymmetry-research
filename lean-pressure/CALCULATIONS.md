@@ -322,15 +322,21 @@ giving both [mixed exclusions](QS/Lib/ClockMixedPoleProjection.lean).
 
 ## Examples for the companion statements
 
-**20 and 26, witnesses.** The [generator](gen/cubic_example.py)
-supplies only [the defining polynomial and profiles](QS/Data/CubicExample.lean)
-of the half-speed example with an active cubic. To compare the 84,940 input
-bytes run `swarm/sw run X299 lean-pressure/gen/cubic_example.py`. The
-[root bounds](QS/Proofs/CubicExampleRoot.lean) give positive
-frequency, pressure slope and amplitude. [Direct substitution](QS/Proofs/CubicExampleRows.lean)
-combines all six [unforced formulas](QS/Proofs/CubicExampleLower.lean)
-with [19's cubic increments](QS/Proofs/CubicExampleTransport.lean).
-The calculation stores no intermediate coefficient tables.
+**20 and 26, witnesses.** The [generator](gen/cubic_example.py) supplies only [profiles and a
+polynomial](QS/Data/CubicExample.lean) in $n^4$ for the half-speed conic
+with $n=2w$. To compare these inputs byte for byte run
+`swarm/sw run X299 lean-pressure/gen/cubic_example.py`.
+[The root bounds](QS/Proofs/CubicExampleRoot.lean) give positive frequency,
+pressure slope and cubic amplitude, with $A>1$.
+[The grouped recurrence](QS/Proofs/QuarticExampleLower.lean) gives the
+[six formulas](QS/Proofs/CubicExampleLower.lean) before P5 is imposed.
+[Direct substitution](QS/Proofs/CubicExampleRows.lean) leaves $K,\eta$
+free and includes [19’s cubic increments](QS/Proofs/CubicExampleTransport.lean).
+In [the application](QS/Proofs/CubicExampleMoving.lean), `assignment` and `identify`
+connect those coefficients to the six equations proved in `target`.
+[The moving example](QS/Proofs/CubicExample.lean) has nonconstant
+particular residual $a_{31}/5$. [Changing the four late pairs](QS/Proofs/CubicExampleModes.lean)
+preserves P4. The other witnesses reuse the full-speed conic and helix of 23.
 
 **21(a) and 22(b).** The [half-speed conic](QS/Proofs/HalfSpeedExample.lean)
 uses the three integer polynomials in the
