@@ -1,0 +1,26 @@
+module
+import QS.Lib.ClockSylvesterSound
+open QS.ClockProfile
+#print axioms Sylvester.project
+#print axioms Sylvester.resultant_bound
+#print axioms Sylvester.lift
+#print axioms Sylvester.reduced_quotient
+#print axioms Kind.prime_valid
+#print axioms Kind.three_minors
+#print axioms Kind.projection_of_sylvester
+#print axioms Modular.resLoop_sound
+#print axioms Modular.detLoop_sound
+#print axioms Modular.coprime_sound
+#print axioms Kind.minorTest_sound
+#print axioms Kind.resultTest_sound
+#print axioms Kind.lastTest_sound
+#print axioms Kind.tests.sylvester
+#print axioms Kind.tests.projection
+
+-- The two wrappers, conditional on the closed data checks.
+example (c : Candidates) (r : Fin 22 → P Kind.fast) (hc : Kind.fast.tests r c)
+    (h : Kind.fast.row = r) : Kind.fast.Projection :=
+  Kind.tests.projection hc h
+example (c : Candidates) (r : Fin 22 → P Kind.linear) (hc : Kind.linear.tests r c)
+    (h : Kind.linear.row = r) : Kind.linear.Projection :=
+  Kind.tests.projection hc h

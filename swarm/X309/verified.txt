@@ -1,0 +1,65 @@
+X309 targeted verification. Lean source 2a6e90110797adf969b3217ca63c37a7d5df4e26.
+Local checkout b0aca9a6885aec351485b5e4739a35e2a0041e4e has the same lean-pressure tree.
+72a65011d0e9742777e575a034cb35e760c8d8ebe252d4d72a031a74a1b49054  lean-pressure/QS/Proofs/AlgIsotropicCheck.lean
+
+Cluster excerpts from 55a7f7b, rounds/R24/cluster_out. Module times are in INBOX.md and JOBS.md.
+
+X292_tilt/tilt_33402889.txt
+33402889.batch|batch||COMPLETED|0:0|02:15:14||2026-12-17T05:45:28|2026-12-17T08:00:42||node2501|2||726725372K||
+X292/tilt a05f818dcd56c17e7b82e2fad270e07cafecadff, attempt run-33402889-0
+Building QS.Proofs.AlgIsotropicCheck
+Build completed successfully (7867 jobs).
+wall 8014.54 s, user 5710.98 s, system 2185.50 s, largest process RSS 726188160 KiB
+'QS.Isotropic.Check.direct' depends on axioms: [propext]
+Target checks X292 a05f818dcd56c17e7b82e2fad270e07cafecadff passed.
+
+X292_grouped/grouped_33419056.txt
+33419056.batch|batch||CANCELLED|0:15|00:46:21||2026-12-17T08:52:34|2026-12-17T09:38:55||node2501|2||393878304K||
+X292/grouped 0607579db330fd1655ec823d30fc6cca56a96c47, attempt run-33419056-0
+Building QS.Proofs.AlgIsotropicCheck
+
+X309_reads/reads_33424912.txt
+33424912.batch|batch||COMPLETED|0:0|00:03:50||2026-12-17T09:45:10|2026-12-17T09:49:00||node1386|2||14373724K||
+X309/reads 2a6e90110797adf969b3217ca63c37a7d5df4e26, attempt run-33424912-0
+Building QS.Proofs.AlgIsotropicCheck
+Build completed successfully (7851 jobs).
+wall 106.20 s, user 18.59 s, system 6.32 s, largest process RSS 3235072 KiB
+'QS.Isotropic.Check.direct' depends on axioms: [propext, Quot.sound]
+Target checks X309 2a6e90110797adf969b3217ca63c37a7d5df4e26 passed.
+
+Local commands from the worktree root on the matching private cache
+bash swarm/X309/audit-inputs.sh
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake build --no-build QS.Proofs.AlgIsotropicCheck
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake build QS.Proofs.AlgIsotropicCheck QS.Proofs.AlgIsotropicRead
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake build QS.Proofs.AlgIsotropicLimit QS.Proofs.TransverseIsotropicLimit QS.Proofs.TransverseInvPath
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake lean scratch/X309Applications.lean
+
+Cached build excerpts and axiom checks, exit 0 for each command above
+7895caf835d64f778977b150ee21fe7d167073a087db3630de8851a23e98d9e6  lean-pressure/scratch/X309Applications.lean
+All targets up-to-date (7851 jobs).
+✔ [7874/7875] Built QS.Proofs.AlgIsotropicRead (3.2s)
+Build completed successfully (7875 jobs).
+✔ [7921/8021] Built QS.Proofs.AlgIsotropicLimit (3.3s)
+warning: QS/Proofs/AlgFastBranchStarTests.lean:42:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchStarTests.lean:45:8: declaration uses `sorry`
+⚠ [8661/8741] Built QS.Proofs.TransverseIsotropicLimit (2.9s)
+⚠ [8920/8921] Built QS.Proofs.TransverseInvPath (5.1s)
+warning: QS/Proofs/TransverseInvPath.lean:81:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:117:8: declaration uses `sorry`
+Build completed successfully (8921 jobs).
+'QS.Isotropic.Check.direct' depends on axioms: [propext, Quot.sound]
+'QS.Isotropic.Check.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isotropicRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Isotropic.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Isotropic.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.iso_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate cache probe, exit 3. No compilation requested.
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake build --no-build QS.Proofs.AlgFastBranchPoleTests
+Out-of-date modules
+- QS.Lib.IndependentClockExclusionRows
+- QS.Proofs.AlgLargeTiltTangent
+- QS.Proofs.AlgLargeTiltInputs
+- QS.Proofs.AlgStationSeven
+X309Applications checks the exact Isotropic.tilt declaration from this file.

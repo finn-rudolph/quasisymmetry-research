@@ -1,0 +1,16 @@
+X300 targeted checks at dc9c7cb, Lean sources eaa9f75
+lake build QS.Proofs.ParticularConics_witness QS.Proofs.HalfSpeedExampleWitness QS.Tests.ParticularInterfaces
+✔ [6902/6915] Built QS.Proofs.HalfSpeedExample (6.7s)
+✔ [6909/7083] Built QS.Proofs.ParticularConics_witness (1.4s)
+✔ [7230/7241] Built QS.Proofs.HalfSpeedExampleWitness (1.5s)
+Build completed successfully (7241 jobs).
+lake lean scratch/X300Audit.lean (copy of swarm/X300/audit.lean)
+'QS.HalfSpeedExample.Newton.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedExample.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedExample.rows' depends on axioms: [propext]
+'QS.HalfSpeedExample.halfSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedExample.conicAlgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedExample.fourPlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedExample.places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularConics_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 for each command.

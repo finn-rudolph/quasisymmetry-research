@@ -1,0 +1,28 @@
+'QS.ClockQuadraticExample.inverse' depends on axioms: [propext]
+QS.ClockQuadraticExample.moving (rows : QS.ClockQuadraticExample.check = true) :
+  ∃ d,
+    d.RegularOn Set.univ ∧
+      d.CompatibleOn Set.univ ∧
+        d.AnalyticOn Set.univ ∧
+          d.MovesOn Set.univ ∧
+            QS.Pressure.P5 d Set.univ ∧
+              0 < d.profiles.n ∧
+                d.profiles.g * d.profiles.n = 1 / 2 ∧
+                  d.profiles.pp = 0 ∧
+                    d.profiles.pp2 < 0 ∧
+                      deriv d.k 0 = 0 ∧
+                        ∀ (s : ℝ),
+                          IsAlgebraic (↥(d.pairClockField s)) (QS.Pressure.taylorAt d.k s) ∧
+                            IsAlgebraic (↥(d.clockField s)) (QS.Pressure.taylorAt d.k s) ∧
+                              d.Gc s = 0 ∧
+                                d.modes.ActiveAt s 2 2 ∧
+                                  d.modes.a 4 2 s ^ 2 + d.modes.b 4 2 s ^ 2 = 1 ∧
+                                    d.modes.a 4 4 s ^ 2 + d.modes.b 4 4 s ^ 2 = 1
+'QS.ClockQuadraticExample.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.Parameters.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.Parameters.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.Parameters.p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP6Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

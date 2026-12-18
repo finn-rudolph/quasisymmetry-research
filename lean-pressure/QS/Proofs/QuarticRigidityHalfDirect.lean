@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.QuarticRigidityHalfLong5Part0
+public import QS.Data.QuarticRigidityHalfY5
+public import QS.Proofs.QuarticRigidityHalfLower
 
 /-! A symbolic fifth-degree shape for the half-speed calculation.
 Leave the longitudinal and Jacobian operations unevaluated here. This
@@ -48,7 +49,7 @@ theorem raw_before_rep {d : PressureData} {J : Set ℝ} {A ω l₀ : ℝ}
   have hi := fifth_ok h
   have hg := hi.env.guards
   have hy : RepT (vars d A ω) J B (Y d) y5 :=
-    Ellipse.rep_Y (stage4 h).shape (t5_rep h)
+    repT_eqv hg (start5_ok h) y5_check
   have hl : RepT (vars d A ω) J 5 (Pressure.Xl d (Y d)) ar :=
     repT_eqv hg (rep_xlP hi (hy.mono (by decide)))
       (triple_check arN_check arL_check arT_check)

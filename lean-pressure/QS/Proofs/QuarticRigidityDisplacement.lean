@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.QuarticRigidityQuintic
-public import QS.Lib.QuarticRigidityGrade
-public import QS.Lib.QuarticRigidityEntries
+public import QS.Lib.PressureQuarticKeyLemmas
 
 /-! Degree-five corrections. In the Jacobian the minors involve
 the updated normal displacement. Its degree is five, so the
@@ -36,8 +35,8 @@ def mTab (t : TTab) : TTab :=
     subO (mulO 4 a.T b.N) (mulO 4 a.N b.T),
     subO (mulO 4 a.N b.L) (mulO 4 a.L b.N)⟩
 
-variable {d : PressureData} {J : Set ℝ} {a : ℕ} {A w l₀ : ℝ}
-  {x : ℕ → ℝ → ℝ} {t y zt m l r : TTab} {tt b c e : OTab}
+variable {d : PressureData} {J : Set ℝ}
+  {x : ℕ → ℝ → ℝ} {t y l : TTab} {tt c : OTab}
 
 theorem rep_Y (h4 : RepT x J B (Pressure.shape d 4) t)
     (ht : Rep x J B (Pressure.scalar (1 / ((5 : ℕ) : ℝ)) *
@@ -45,21 +44,25 @@ theorem rep_Y (h4 : RepT x J B (Pressure.shape d 4) t)
     RepT x J B (Y d) ⟨t.N,t.L,subO t.T tt⟩ :=
   ⟨h4.1, h4.2.1, rep_sub h4.2.2 ht⟩
 
+/-- At the fifth step Euler uses the pressure through degree four. -/
+def start5 (x : TTab) : TTab :=
+  let u := PuO 4 (input 2 4) x
+  let v := PvO 4 (input 2 4) x
+  let e := addO (shiftUO u) (shiftVO v)
+  ⟨x.N, x.L, subO x.T (mulO B (cstO 5 [(1,0)]) (hcO 5 e))⟩
+
+theorem start5_ok {A w l₀ : ℝ} (h : ConicInput d J (↑(2 : ℕ)) A w l₀) :
+    RepT (vars d A w) J B (Y d) (start5 (four 2)) := by
+  have hi := input_ok h (n := 4) (by decide) le_rfl
+  have hx := (four_ok h).mono (m := 4+1) (by decide)
+  have he : Rep (vars d A w) J 5 (Pressure.euler d (Pressure.shape d 4))
+      (addO (shiftUO (PuO 4 (input 2 4) (four 2))) (shiftVO (PvO 4 (input 2 4) (four 2)))) :=
+    rep_add (rep_shiftU (rep_Pu hi hx)) (rep_shiftV (rep_Pv hi hx))
+  exact rep_Y (four_ok h) (rep_mul (rep_scalar_inv (by decide)) (rep_hc he le_rfl))
+
 theorem rep_Z (hy : RepT x J B (Y d) y) (hn : Rep x J B (normal d) c) :
     RepT x J B (Z d) ⟨addO y.N c,y.L,y.T⟩ :=
   ⟨rep_add hy.1 hn, hy.2.1, hy.2.2⟩
-
-theorem rep_normal (h : ConicInput d J a A w l₀)
-    (hl : RepT (vars d A w) J 5 (Pressure.Xl d (Y d)) l)
-    (hw : RepT (vars d A w) J 5 (Pressure.W d (Y d)) r)
-    (he : eqvO (hcO 5 (lonOf 5 (fifth a) r l)) e = true)
-    (ha : eqvO (mulO B (fifth a).k2i e) c = true) :
-    Rep (vars d A w) J B (normal d) c := by
-  have hi := fifth_ok h
-  have hg := hi.env.guards
-  have hr : Rep (vars d A w) J 5 (Pressure.longResidual d (Y d)) (lonOf 5 (fifth a) r l) :=
-    rep_sub (rep_dotP hw hl) (rep_mul hi.density hi.longitudinal)
-  exact rep_eqv hg (rep_mul (hi.k2i B) (rep_eqv hg (rep_hc (n' := B) hr le_rfl) he)) ha
 
 theorem rep_change {f g : Pressure.Poly} {n : ℕ} (hf : Rep x J n f c) (hd : DegEq n f g) :
     Rep x J n g c := by
@@ -81,17 +84,6 @@ theorem rep_Zl (hl : RepT x J 5 (Pressure.Xl d (Y d)) l) :
     rep_change hu.2.1 ((DegEq.refl _ _).add ((DegEq.refl _ _).mul hn)),
     rep_change hu.2.2 ((DegEq.refl _ _).sub ((DegEq.refl _ _).mul hn))⟩
 
-theorem rep_minors (g : Guards x J) (hz : RepT x J B (Z d) zt)
-    (hm : eqvT (mTab zt) m = true) :
-    RepT x J 4 (minors (Pressure.Xu (Z d)) (Pressure.Xv (Z d))) m := by
-  have hx := hz.mono (m := 4+1) (by decide)
-  have hu := rep_Xu hx
-  have hv := rep_Xv hx
-  exact repT_eqv (a := mTab zt) g
-    ⟨rep_sub (rep_mul hu.2.1 hv.2.2) (rep_mul hu.2.2 hv.2.1),
-      rep_sub (rep_mul hu.2.2 hv.1) (rep_mul hu.1 hv.2.2),
-      rep_sub (rep_mul hu.1 hv.2.1) (rep_mul hu.2.1 hv.1)⟩ hm
-
 theorem jac_eq (d : PressureData) (X : Pressure.Triple) :
     Pressure.jacResidual d X = Pressure.dot (minors (Pressure.Xu X) (Pressure.Xv X))
       (Pressure.Xl d X) - Pressure.density d.profiles := rfl
@@ -99,22 +91,6 @@ theorem jac_eq (d : PressureData) (X : Pressure.Triple) :
 theorem before_eq (d : PressureData) :
     before5 d = ⟨(Z d).N, (Z d).L - Pressure.axial d.k *
       Pressure.integralV (Pressure.degreePart (Pressure.jacResidual d (Z d)) 4), (Z d).T⟩ := rfl
-
-theorem rep_before5 {I : Ins} (hi : InsOk (vars d A w) J d 5 I)
-    (hz : RepT (vars d A w) J B (Z d) zt)
-    (hl : RepT (vars d A w) J 5 (Pressure.Xl d (Y d)) l)
-    (hm : eqvT (mTab zt) m = true)
-    (he : eqvO (hcO 4 (subO (dotP 4 m (clip 4 l)) I.density)) e = true)
-    (hb : eqvO (mulO B I.k (intVO (Nat.factorial 5) e)) b = true) :
-    RepT (vars d A w) J B (before5 d) ⟨zt.N,subO zt.L b,zt.T⟩ := by
-  have hg := hi.env.guards
-  have hr : Rep (vars d A w) J 4 (Pressure.jacResidual d (Z d))
-      (subO (dotP 4 m (clip 4 l)) I.density) := by
-    rw [jac_eq]
-    exact rep_sub (rep_dotP (rep_minors hg hz hm) (rep_Zl hl)) (hi.density.mono (by decide))
-  rw [before_eq]
-  exact ⟨hz.1, rep_sub hz.2.1 (rep_eqv hg (rep_mul (hi.k B) (rep_intV (n := 63)
-    (rep_eqv hg (rep_hc hr le_rfl) he))) hb), hz.2.2⟩
 
 end
 

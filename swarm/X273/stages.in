@@ -1,0 +1,38 @@
+module
+import QS.Lib.ClockMixedPoleProjection
+import QS.Proofs.ClockProfileDirect
+import QS.Data.ClockSylvesterTests
+import QS.Lib.ClockSylvesterApplication
+
+open QS.ClockProfile
+#print axioms J.packed_eq
+#print axioms Steps.advance
+#print axioms Steps.Valid.full
+#print axioms Steps.Valid.quad
+#print axioms Steps.Valid.mixed
+#print axioms Kind.fast_steps
+#print axioms Kind.linear_steps
+#print axioms Kind.fast_agrees
+#print axioms Kind.linear_agrees
+#print axioms Kind.fast_cached
+#print axioms Kind.linear_cached
+#print axioms Kind.fast_checked
+#print axioms Kind.linear_checked
+#print axioms Witness.fastTests
+#print axioms Witness.linearTests
+#print axioms Kind.fast_projection
+#print axioms Kind.linear_projection
+#print axioms Kind.fast_exclusion
+#print axioms Kind.linear_exclusion
+
+open QS.ClockCurve.Curve.Mixed
+#print axioms Jet.exclude_fast
+#print axioms Jet.exclude_linear
+#print axioms certificate_fast_absent
+#print axioms certificate_fast_present
+#print axioms certificate_linear_absent
+#print axioms certificate_linear_present
+#print axioms fast_absent
+#print axioms fast_present
+#print axioms linear_absent
+#print axioms linear_present

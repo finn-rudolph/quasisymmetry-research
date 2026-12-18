@@ -1,0 +1,138 @@
+X272 final checks on dcdac2951fec93461374f446bd88ff11e5fa4b51, 17 Dec 2026.
+Local commands run from the worktree root. Timings include the shared lock.
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X272 lake build QS.Proofs.TransverseCenterProducts QS.Proofs.TransverseCenterPressure QS.Proofs.TransverseInvPath QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseKernelRigidity
+Incremental build of the final proof sources at a4285ff, before retiring unused files
+⚠ [8398/8411] Built QS.Proofs.TransverseCenterResidual (4.5s)
+⚠ [8402/8463] Built QS.Proofs.TransverseCenterProducts (3.0s)
+⚠ [8447/8467] Built QS.Proofs.TransverseCenterRightInput (4.2s)
+✔ [8457/8467] Built QS.Proofs.TransverseCenterRightCompare (2.0s)
+⚠ [8461/8479] Built QS.Proofs.TransverseCenterRightOutputs (1.7s)
+✔ [8463/8481] Built QS.Proofs.TransverseCenterResultant (4.6s)
+⚠ [8467/8703] Built QS.Proofs.TransverseCenterPressure (9.6s)
+⚠ [8701/8993] Built QS.Proofs.TransverseInvPath (4.7s)
+⚠ [9131/9183] Built QS.Proofs.TransverseEndFastGlobal (2.5s)
+⚠ [9404/9411] Built QS.Proofs.TransverseInvTests (2.4s)
+⚠ [9406/9411] Built QS.Proofs.TransverseInvMoving (2.2s)
+✔ [9408/9411] Built QS.Proofs.RankTransverseOpen (1.4s)
+✔ [9410/9411] Built QS.Proofs.TransverseKernelRigidity (1.3s)
+Build completed successfully (9411 jobs).
+wall 47.97 s, user 56.57 s, system 8.07 s, peak 1892504 KiB
+Same command after removing the superseded argument at dcdac29
+Build completed successfully (9411 jobs).
+wall 2.84 s, user 2.34 s, system 0.84 s, peak 963136 KiB
+
+Save this Lean input as lean-pressure/scratch/X272Results.lean
+module
+
+import QS.Proofs.TransverseInvPath
+import QS.Proofs.TransverseCenterPressure
+import QS.Proofs.AlgStarTests
+import QS.Proofs.TransverseEndFastGlobal
+import QS.Proofs.TransverseKernelRigidity
+import QS.Proofs.RankTransverseOpen
+import QS.Proofs.TransverseAlgFamilies
+open QS.RankTransverse.V
+open QS.RankTransverse.V.Fast.Angle
+
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.n_exact
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.tests
+#print axioms Signed.seventh
+#print axioms Signed.source_zero
+#print axioms Signed.residual_zero
+#print axioms Signed.shared_laws
+#print axioms Signed.slot_tests
+#print axioms Signed.projection
+#print axioms Signed.tilt
+#print axioms Signed.extra
+#print axioms Signed.middle_excluded
+#print axioms Right.Compute.direct
+#print axioms Right.project
+#print axioms Signed.right_coefficients
+#print axioms Signed.pressure
+#print axioms Chart.Pressure.tests
+#print axioms Chart.select
+#print axioms QS.RankTransverse.V.Fast.Angle.normalize
+#print axioms Arc.angular
+#print axioms Map.center
+#print axioms Signed.center
+#print axioms from_tests
+#print axioms Path.fast_center
+#print axioms Signed.plus_jet
+#print axioms Signed.minus_jet
+#print axioms Right.Model.agree
+#print axioms Right.following
+#print axioms Right.coefficients
+#print axioms Right.Projected.impossible
+#print axioms Signed.right_tests
+
+-- Other lanes and the downstream application on this checkout.
+#print axioms Fast.Projective.curves
+#print axioms Path.projective
+#print axioms Path.no_other
+#print axioms Path.iso_limit
+#print axioms Path.fast_grading
+#print axioms Path.norm_algebraic
+#print axioms Path.algebraic
+#print axioms Path.place
+#print axioms Path.conclusion
+#print axioms formalMoving
+#print axioms QS.RankTransverse.movingInvariants
+#print axioms QS.RankTransverse.constantInvariants
+#print axioms QS.TransverseKernelRigidity.proof
+#print axioms Path.fastCoefficient
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X272 lake lean scratch/X272Results.lean
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.n_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Input.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.source_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.shared_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.slot_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.middle_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.direct' depends on axioms: [propext, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.right_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Chart.Pressure.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Chart.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Arc.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Map.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fast_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.plus_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.minus_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Model.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.following' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Projected.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Signed.right_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.curves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.projective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.no_other' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.iso_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fast_grading' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.norm_algebraic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.algebraic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.place' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.conclusion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.formalMoving' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.movingInvariants' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.constantInvariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fastCoefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall 4.28 s, user 3.29 s, system 1.36 s, peak 1795820 KiB
+exit 0
+
+Cluster job 33426199. Selected fields from the stripped log delivered by ORCH.
+Project cache 33417896, 2 threads, address limit (KiB) unlimited
+wall 251.10 s, user 196.88 s, system 6.95 s, largest process RSS 6355696 KiB
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.direct' depends on axioms: [propext, Quot.sound]
+Target checks X272 4cf858bf3419c729084d8b24ae6b765c8b3560b5 passed.
+Batch RSS (sacct): 10388368K

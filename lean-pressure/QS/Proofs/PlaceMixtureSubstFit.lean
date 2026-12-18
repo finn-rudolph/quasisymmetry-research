@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.PlaceMixtureSubstitute
+import QS.Lib.CertSum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -139,6 +140,16 @@ theorem drop_zero (u : ℕ → ℂ) (p : CPoly) :
     simp at ih
     by_cases h : e.1 = 0 <;> simp [h,ih]
 
+theorem cleaned_eval (u : ℕ → ℂ) {p : CPoly}
+    (hs : p.all (fun t => (b.rawTerm t).safe) = true) :
+    eval u (b.cleaned p) = (substitute vector 39 p).val (fun i => (b.subst i).val u) := by
+  rw [cleaned,drop_zero,eval_sumAll]
+  induction p with
+  | nil => simp [substitute,zeroF,val]
+  | cons t p ih =>
+    rw [List.all_cons,Bool.and_eq_true] at hs
+    rw [List.map_cons,sumEval_cons,eval_poly _ hs.1,rawTerm,rebase_ok,ih hs.2,substitute,val]
+
 theorem normalized_zero (hp : Parameters e b.R g a V M) (h : b.tail e g a V)
     {p : CPoly} (hc : b.good p = true)
     (hk : k ≠ 0) (hD : a*k^2 = t*(t-V)-V*M) (hz : z^2 = t*(1-t)+M)
@@ -146,7 +157,7 @@ theorem normalized_zero (hp : Parameters e b.R g a V M) (h : b.tail e g a V)
     eval (b.data e V M t k z a g) (b.normalized p) = 0 := by
   simp only [good,Bool.and_eq_true] at hc
   apply reduce_zero (moves_good hp h hk hD hz hn _) hc.2
-  rw [cleaned,drop_zero,eval_poly _ hc.1.2,raw,rebase_ok,match_args hp h,val_substitute _ _ hc.1.1]
+  rw [cleaned_eval _ hc.1.2,match_args hp h,val_substitute _ _ hc.1.1]
   exact he
 
 

@@ -1,0 +1,99 @@
+X257 | Extracts from the original targeted checks, with no rebuild on a31068e.
+Cluster sources at 00b9992 under rounds/R24/cluster_out/X257_*
+
+c42-33285112
+wall 1091.14 s, user 763.17 s, system 39.30 s, largest process RSS 37494340 KiB
+'QS.PressurePlace.Quartic.c42_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.before_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X257 045294c02c2f2920617a63d3126f8c18284222e6 passed.
+
+q4-33287153
+wall 2254.90 s, user 1784.81 s, system 120.14 s, largest process RSS 204296072 KiB
+'QS.PressurePlace.Quartic.checked_q4' depends on axioms: [propext]
+'QS.PressurePlace.Quartic.checked_support' depends on axioms: [propext]
+'QS.PressurePlace.Quartic.q4_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.q4_input_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X257 ed68689756bfae36f17ea8f857c15330da454a0e passed.
+
+guards-33313184
+wall 173.55 s, user 154.02 s, system 7.65 s, largest process RSS 8631872 KiB
+'QS.PressurePlace.DiskWeight.check42' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check43' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.checkQ4' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check52' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check54' depends on axioms: [propext]
+Target checks X257 e8579f3e65a0a2bf4840183db09c3cf63f3843b3 passed.
+
+Cached Lean queries from lean-pressure/scratch/{auditfourfinal,auditinc,auditbase,localscale}.log
+'QS.ClockCurve.Curve.base_c42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_c43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_combinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_four_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_four_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.c42_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.c42_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.c43_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.q4_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.DiskWeight.bounded_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.DiskWeight.check42' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.check43' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.checkQ4' depends on axioms: [propext]
+'QS.PressurePlace.DiskWeight.divergent_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.DiskWeight.scale_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.DiskWeight.scale_divergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.before_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.c42_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quartic.q4_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+fiveSteps-33394723 | complete axioms_33394723.txt
+'QS.PressurePlace.Quintic.Corrections.rep_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quintic.Corrections.column_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quintic.five_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.five_input_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_combinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressurePlace.Quintic.checked_five' depends on axioms: [propext]
+'QS.PressurePlace.Quintic.checked_pivot4' depends on axioms: [propext]
+'QS.PressurePlace.Quintic.checked_euler5' depends on axioms: [propext]
+'QS.PressurePlace.Quintic.checked_long5' depends on axioms: [propext]
+'QS.PressurePlace.Quintic.checked_jac5' depends on axioms: [propext]
+'QS.PressurePlace.Quintic.five_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.five_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X257 36ff1507ab73d3d0a303101cc4946285bd8c478e passed.
+
+X270 | 6e3150d | select entries in 227ae60:swarm/X270/final_verification.txt
+'QS.ClockCurve.Curve.Rates.Stationary.half_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_two_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_quartics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Static check at a31068e | all five SHA-256 values match STATEMENTS.md at 11ab002
+ed61e9f56f827fadd99432573608548917e6b2379405528ff6f07904785e320d  lean-pressure/QS/Data/ClockDiskInputRow42.lean
+2651a39a03a6e56e3a9ef2fa776fbc9300834b6b3a9eb1c61210ac86df89fe93  lean-pressure/QS/Data/ClockDiskInputRowQ4.lean
+9c25d23d062c4b8bbf4dcedd25b31101952bebd56d622d25af604037d4a0a6a4  lean-pressure/QS/Data/ClockDiskInputRow52.lean
+2e459294d49307a17213d671e9c3625d007985f5f09b006a272ff9e0f6db9c2e  lean-pressure/QS/Data/ClockDiskInputRow54.lean
+848d8523179a81e3eb014dff0b37c65c40a55916e87190e2e13b01892fd57bb1  lean-pressure/QS/Data/ClockDiskInputShape.lean
+
+Complete diff for lean-pressure against 11ab002
+diff --git a/lean-pressure/QS/Lib/ClockDiskInputFiveCompare.lean b/lean-pressure/QS/Lib/ClockDiskInputFiveCompare.lean
+index 1c6280c..37da77d 100644
+--- a/lean-pressure/QS/Lib/ClockDiskInputFiveCompare.lean
++++ b/lean-pressure/QS/Lib/ClockDiskInputFiveCompare.lean
+@@ -12,2 +12,3 @@ namespace QS.PressurePlace.Quintic
+
++-- Each kernel check expands both scalar products and compares the full 84364- or 33493-term row.
+ set_option maxHeartbeats 1000000000
+diff --git a/lean-pressure/QS/Lib/ClockDiskInputFiveShape.lean b/lean-pressure/QS/Lib/ClockDiskInputFiveShape.lean
+index f4844f1..58152ee 100644
+--- a/lean-pressure/QS/Lib/ClockDiskInputFiveShape.lean
++++ b/lean-pressure/QS/Lib/ClockDiskInputFiveShape.lean
+@@ -11,2 +11,3 @@ namespace QS.PressurePlace.Quintic
+
++-- Kernel reduction checks the quartic pivot and all 425796 terms of the three quintic corrections.
+ set_option maxHeartbeats 1000000000

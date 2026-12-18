@@ -1,5 +1,5 @@
 """Proofs transporting the pressure jets to X151's Laurent basis.
-Run swarm/sw run X209 lean-pressure/gen/quartic_basis.py.
+Run swarm/sw run X254 lean-pressure/gen/quartic_basis.py.
 """
 from quartic_conic import Curve, mon, b, define
 from quartic_pivots import Rows, mul, add, minus, scale
@@ -37,13 +37,13 @@ def basis(c,r,names):
   decide +kernel
 ''')
     c.emit('Basis',out,f'''public import QS.Proofs.QuarticRigidityRecode
-public import QS.Proofs.QuarticRigidity{c.ns}Raw''')
+public import QS.Data.QuarticRigidity{c.ns}Raw''')
 
 
 if __name__ == '__main__':
     for a in (1,2):
         c = Curve(a)
-        c.fourth(*c.small())
+        c.lower()
         r = Rows(a)
         r.prepare()
         basis(c,r,c.jets)

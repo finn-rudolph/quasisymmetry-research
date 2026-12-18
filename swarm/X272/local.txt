@@ -1,0 +1,16 @@
+Old direct check. Selected fields from job 33359854 at 9f19ad1.
+Project cache 33341383, 2 threads, address limit (KiB) unlimited
+wall 2780.57 s, user 2366.89 s, system 160.53 s, largest process RSS 219311780 KiB
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.direct' depends on axioms: [propext]
+Target checks X272 9f19ad1fd355b34272129f472038d2caa953713c passed.
+Batch RSS (KiB, sacct)
+227074516
+
+Dec 17 09:52 EST. Full equality plus small kernel test, including lock and Lake.
+bash swarm/X272/check-right.sh
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X272 lake lean scratch/X272Indexed.lean
+✔ [7850/7852] Built QS.Proofs.TransverseCenterSolver (6.9s)
+'_private._unknown.0.QS.RankTransverse.V.Fast.Angle.Right.Compute.reindex' depends on axioms: [propext, Quot.sound]
+'_private._unknown.0.QS.RankTransverse.V.Fast.Angle.Right.Compute.small' depends on axioms: [propext, Quot.sound]
+wall 14.18 s, user 5.59 s, system 3.80 s, peak 1752344 KiB
+exit 0

@@ -1,0 +1,26 @@
+Small tests of the common X271 check, with X262 and cached AlgStarCompute.
+From the root recreate both scratch files and run each serially.
+
+for entry in 1a2537a:X271SmallJoint 121be98:X271Small; do
+  revision=${entry%:*}
+  file=scratch/${entry#*:}.lean
+  git show "$revision":lean-pressure/QS/Proofs/AlgStarDirect.lean |
+    sed -e 's/\b23\b/5/g; s/\bpole\b/probe/g' -e '/^-- Substitute six jets\|^-- The logarithmic law/i public def probe : Bool := (modelM 4).equal (Value.raw [])\n' > "lean-pressure/$file"
+  echo '#print axioms QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct' >> "lean-pressure/$file"
+  LEAN_NUM_THREADS=1 SW_MEM_GB=5 /usr/bin/time -v flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean "$file"
+done
+
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct' depends on axioms: [propext, Quot.sound]
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271SmallJoint.lean"
+	User time (seconds): 5.16
+	System time (seconds): 1.82
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.67
+	Maximum resident set size (kbytes): 1886544
+	Exit status: 0
+'QS.ParticularAlg.Fast.Branch.Signed.StarSeries.Compute.direct' depends on axioms: [propext, Quot.sound]
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X271 lake lean scratch/X271Small.lean"
+	User time (seconds): 5.09
+	System time (seconds): 1.82
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.00
+	Maximum resident set size (kbytes): 1805368
+	Exit status: 0

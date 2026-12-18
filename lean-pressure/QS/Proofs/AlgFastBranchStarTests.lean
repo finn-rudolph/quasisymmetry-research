@@ -3,8 +3,10 @@ module
 public import QS.Proofs.AlgFastBranchTilt
 public import QS.Proofs.AlgFastBranchExtra
 public import QS.Proofs.AlgFastBranchCrossing
+import QS.Proofs.AngularHOneBranch
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import QS.Proofs.AlgStarApplication
 
 /-! The outstanding series and rank calculations at the first site.
 The free slots use powers 2 and 4 of the rate-one parameter.
@@ -38,10 +40,12 @@ variable (p : Path f χ (residual d s) K)
 
 /-- X158 mixed systems through order eleven, including the condition
 on W from the squared pressure relation. -/
-theorem mixed_products (g : u.Star χ) : p.slots.Products := sorry
+theorem mixed_products (g : u.Star χ) : p.slots.Products :=
+  (p.star_constraints g StarSeries.Compute.direct).products
 
 /-- The smaller homogeneous systems with X or Y zero. -/
-theorem axis_products (g : u.Star χ) : p.slots.Axes := sorry
+theorem axis_products (g : u.Star χ) : p.slots.Axes :=
+  p.star_axes g StarSeries.Compute.direct
 
 /-- The b-resonance from R₂ at vanishing tilt. This is the only
 extra slot needed for all the angular and linear matches. -/
@@ -230,7 +234,10 @@ theorem quadratic (f : u.Regular) (χ : u.horizon →ₐ[ℂ] ℂ)
     let C := Ideal.span {u.c₀}
     let Y := Ideal.span {u.y₀}
     let m := RingHom.ker χ
-    J ≤ X ⊔ ((C ⊔ Y) ⊔ m*J) ∧ Y*Y ≤ X ⊔ (J*C ⊔ m*(J*J)) := sorry
+    J ≤ X ⊔ ((C ⊔ Y) ⊔ m*J) ∧ Y*Y ≤ X ⊔ (J*C ⊔ m*(J*J)) := by
+  obtain ⟨W,laws⟩ := f.laws
+  have t : u.frame.Point χ := ⟨hx,ht,ha,hb,hs,hy,hc,hl⟩
+  exact (AngularHOne.project t laws).conclusion
 
 theorem square (u : Signed w) (χ : u.horizon →ₐ[ℂ] ℂ) (hl : χ u.ℓ = 0) :
     Ideal.span {u.c₀} * Ideal.span {u.c₀} ≤ RingHom.ker χ * (normals u * normals u) := by

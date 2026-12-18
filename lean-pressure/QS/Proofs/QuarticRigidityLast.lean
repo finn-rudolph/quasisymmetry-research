@@ -3,9 +3,7 @@ module
 public import QS.Proofs.QuarticRigidityDisplacement
 import Mathlib.Tactic.Ring
 
-/-! Final P6 columns from the two checked entries. Only Q₅ asks
-for a coefficient after inserting the free term, whose contribution
-to W is supplied by PressureInput.rep_WaddL. -/
+/-! Recover the half-speed C₅₂ formula from its two endpoint checks. -/
 
 @[expose] public section
 
@@ -16,7 +14,7 @@ open QS.Cert Tables PressureInput
 noncomputable section
 
 variable {d : PressureData} {J : Set ℝ} {a i j : ℕ} {A w l₀ : ℝ}
-  {x : ℕ → ℝ → ℝ} {t y : TTab} {u v f : OTab}
+  {x : ℕ → ℝ → ℝ} {u v : OTab}
 
 theorem rep_row5 {X : Pressure.Triple} (he : i + j + 1 = 5)
     (hu : Rep x J B (Pressure.axial (Pressure.coeff (Pressure.Pu d X) i (j+1))) u)
@@ -50,21 +48,6 @@ theorem c5 (h : ConicInput d J a A w l₀) {p r q : CPoly} {L : ℕ} (hL : L ≠
   rw [ha]
   push_cast
   ring
-
-def g5 (f : OTab) : OTab := mulO B f (powO B uO 5)
-
-theorem add5 (h : ConicInput d J a A w l₀) (hb : Before d J A w t y)
-    (hu : Rep (vars d A w) J B (Pressure.axial (Pressure.coeff (Pressure.Pu d (before5 d)) 3 2)) u)
-    (hv : Rep (vars d A w) J B (Pressure.axial (Pressure.coeff (Pressure.Pv d (before5 d)) 4 1)) v)
-    (hf : eqvO (mulO B (cstO (a*5*4) [(1,256^1+256^3)]) (curl 3 1 u v)) f = true)
-    (ht : scaleOk t.L = true) (hg : scaleOk (g5 f) = true) :
-    Ready d J A w 5 (addFree t 5 f) (WaddLO 5 (fifth a) y (g5 f)) := by
-  have he := rep_row5 (i := 3) (j := 1) (by decide) hu hv
-  have hfree := rep_free_column h (m := 5) he hf (by decide)
-  have hi := fifth_ok h
-  have h5 := hb.shape.mono (m := 5) (by decide)
-  exact ⟨rep_advance (X := Pressure.shape d 4) (m := 5) hb.shape hfree,
-    rep_WaddL hi h5 ht hb.W ((rep_mul hfree (rep_pow rep_u 5)).mono (by decide)) hg⟩
 
 end
 

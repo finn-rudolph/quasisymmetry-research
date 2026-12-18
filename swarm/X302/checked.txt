@@ -1,0 +1,10 @@
+Build completed successfully (7079 jobs).
+'QS.ClockTurnExample.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.square_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockTurnExample.p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ActiveClockField_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

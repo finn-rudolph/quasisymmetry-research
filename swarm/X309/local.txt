@@ -1,0 +1,38 @@
+X309 at 2a6e901. Cached local tests from the checkout root.
+Command and axiom excerpts from the three consecutive warm runs.
+The first two use the same test through order 4. The last proves
+equality of the two order-18 expressions without evaluating them.
+
+bash swarm/X309/audit-inputs.sh
+for test in Base Small Logic; do
+  LEAN_NUM_THREADS=1 SW_MEM_GB=5 /usr/bin/time -v flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake lean "scratch/X309$test.lean"
+done
+
+0e5d5387fbf456536ce3620e5c0794e96b5ab0062ad3aa0a500abb838c11ef3f  lean-pressure/scratch/X309Base.lean
+2405dde6824caeffc0a7ab6cb5872ef4aedbaf51ef4c3ff28cd1387c54ad413f  lean-pressure/scratch/X309Small.lean
+82d821d6183eebf6f90c08b05817207a4b9366aeda25b277b6cc0d1922d6667f  lean-pressure/scratch/X309Logic.lean
+2da1c3fd943206b7b86f458a45d683dcc3b629812dbf6372e21b047629616ab3  lean-pressure/scratch/X309Axioms.lean
+
+'QS.Isotropic.Check.direct' depends on axioms: [propext]
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake lean scratch/X309Base.lean"
+	User time (seconds): 8.27
+	System time (seconds): 2.04
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.01
+	Maximum resident set size (kbytes): 2356600
+	Exit status: 0
+
+'QS.Isotropic.Check.direct' depends on axioms: [propext, Quot.sound]
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake lean scratch/X309Small.lean"
+	User time (seconds): 3.82
+	System time (seconds): 1.73
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.15
+	Maximum resident set size (kbytes): 1761644
+	Exit status: 0
+
+'_private._unknown.0.QS.Isotropic.Check.reindex' depends on axioms: [propext, Quot.sound]
+	Command being timed: "flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X309 lake lean scratch/X309Logic.lean"
+	User time (seconds): 3.44
+	System time (seconds): 1.43
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.34
+	Maximum resident set size (kbytes): 1684592
+	Exit status: 0

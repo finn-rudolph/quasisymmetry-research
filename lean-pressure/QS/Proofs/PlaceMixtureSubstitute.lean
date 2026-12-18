@@ -93,7 +93,11 @@ def subst (b : Branch) : ℕ → Formula
   | 37 => subF (add (subF (c 2) (sc 2 b.b20)) (sc 2 b.gap)) b.d
   | i => x (18+i)
 
-def raw (b : Branch) (p : CPoly) := rebase b.subst (substitute vector 39 p)
+/-- Expand one term of the original row. Adding all the terms through
+`substitute` would merge each expansion into the entire remaining sum.
+Use the balanced `Cert.sumAll` below, with the same per-term carry tests. -/
+def rawTerm (b : Branch) (t : ℤ × ℕ) :=
+  rebase b.subst (mul (c t.1) (substituteM vector t.2 39))
 
 def D₀ := subF (mul (x 3) (subF (x 3) (x 0))) (mul (x 0) (x 1))
 def circle := add (mul (x 3) (subF (c 1) (x 3))) (x 1)
@@ -132,10 +136,11 @@ def moves (b : Branch) (p : CPoly) : List Move :=
   let g := clear p 14 1 b.amp b.den
   [s,k,n,z,a,g]
 
-def cleaned (b : Branch) (p : CPoly) := (b.raw p).poly.filter (fun t => decide (t.1 ≠ 0))
+def cleaned (b : Branch) (p : CPoly) :=
+  (sumAll (p.map fun t => (b.rawTerm t).poly)).filter (fun t => decide (t.1 ≠ 0))
 
 def good (b : Branch) (p : CPoly) :=
-  p.all (fun e => decide (e.2 < 256^39)) && (b.raw p).safe &&
+  p.all (fun e => decide (e.2 < 256^39)) && p.all (fun t => (b.rawTerm t).safe) &&
     checked (b.moves (b.cleaned p)) (b.cleaned p)
 
 def normalized (b : Branch) (p : CPoly) := applyAll (b.moves (b.cleaned p)) (b.cleaned p)

@@ -2,16 +2,19 @@ module
 
 public import QS.Proofs.QuarticRigidityDeep
 public import QS.Lib.QuarticRigidityGerm
+public import QS.Lib.QuarticRigidityJacobian
 import QS.Lib.PressureRowModelVars
 import Mathlib.Tactic.IntervalCases
 
-/-! Extend only the terminal jet environment. Before degree four's last
-W all the tables use the original environment. The two unused slots
-are identified by kernel checks of the support. -/
+/-! The bounded terminal uses derivatives seven and eight. In the
+Jacobian only Xl takes the degree-three truncation. -/
 
-public section
+@[expose] public section
+
 
 namespace QS.Quartic.Tables
+
+noncomputable section
 
 open PressureInput PressureRowModel Cert Pole
 open scoped ContDiff
@@ -97,5 +100,40 @@ theorem deep_ok (h : FixedK d J k) : InsOk (deep d) J d 4 deepIns := by
   rw [hi.nk l hl]
   symm
   exact short_eval (fun i r u => congrFun (deep_eq d i r u) l) (by decide)
+
+def clipped4 (I : Ins) (x : TTab) : TTab :=
+  let t := mulO B (cstO 4 [(1,0)]) (hcO 4 (eulerO 4 I x))
+  let y : TTab := ⟨x.N, x.L, subO x.T t⟩
+  let a := mulR B I.k2i (hcO 4 (longO 4 I y))
+  let z : TTab := ⟨addO x.N a, x.L, y.T⟩
+  let det := jacOf 3 I z (xlP 3 I (clip 3 z))
+  let b := mulR B I.k (intVO (Nat.factorial 4) (hcO 3 det))
+  ⟨z.N, subO z.L b, z.T⟩
+
+theorem clipped4_ok {d : PressureData} {J : Set ℝ} {x : ℕ → ℝ → ℝ} {I : Ins} {t : TTab}
+    (hi : InsOk x J d 4 I) (hx : RepT x J B (Pressure.shape d 3) t) :
+    RepT x J B (Pressure.beforeFree d 4 (Pressure.shape d 3)) (clipped4 I t) := by
+  have he := rep_euler hi (hx.mono (by decide))
+  unfold clipped4
+  refine rep_beforeAB (n := 4) hx (rep_mul (rep_scalar_inv (by decide)) (rep_hc he le_rfl)) ?_ ?_
+  · intro X hX
+    exact rep_mulR hi.env.guards (hi.k2i B) (rep_hc (rep_long hi (hX.mono (by decide))) le_rfl)
+  · intro X hX
+    have hk := hi.mono (k := 3) (by decide) (by decide)
+    have hd := rep_xlP hk (rep_clip (hX.mono (by decide)))
+    have hy := hX.mono (m := 3+1) (by decide)
+    exact rep_mulR hi.env.guards (hi.k B) (rep_intV (n := 63)
+      (rep_hc (rep_sub (rep_detP (rep_Xu hy) (rep_Xv hy) hd) hk.density) le_rfl))
+
+def bounded := clipped4 deepIns (shapeO 4 deepIns 3)
+
+theorem bounded_row {d : PressureData} {J : Set ℝ} {k : ℝ} (h : FixedK d J k) :
+    Rep (deep d) J 4 (Pressure.terminal d (Pressure.shape d 4) 4)
+      (terminalO 4 deepIns (advT 4 deepIns 4 bounded) 4) := by
+  have hi := deep_ok h
+  have hx := rep_advT hi (clipped4_ok hi (rep_shape hi (by decide) 3 (by decide))) le_rfl (by decide) (by decide)
+  exact rep_terminal hi (hx.mono (by decide)) le_rfl (by decide)
+
+end
 
 end QS.Quartic.Tables

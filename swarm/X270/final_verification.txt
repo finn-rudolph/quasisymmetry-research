@@ -1,0 +1,48 @@
+X270 targeted checks on the pressure tree at 6e3150d991aee7771b05e17794cbdb813fd26a9a
+17 Dec 2026, 13:37-13:39 EST. Selected output. All three commands exited 0.
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=300 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X270 lake build --no-build QS.Proofs.ClockDiskInputFive QS.Lib.ClockBoundedCheck QS.Lib.ClockEndBalanceFullEnd QS.Lib.ClockEndBalanceMatch QS.Lib.ClockEndBalanceIntegerInput QS.Lib.ClockDivergentRows QS.Lib.ClockDivergentGuards QS.Proofs.ClockDiskInputCurve QS.Proofs.ClockDiskInputQ4
+All targets up-to-date (8019 jobs).
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=300 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X270 lake build QS.Lib.ClockEndBalanceBounded
+✔ [8011/8033] Built QS.Lib.ClockBoundedSlots (19s)
+✔ [8026/8041] Built QS.Lib.ClockBoundedRows (2.3s)
+✔ [8028/8041] Built QS.Lib.ClockBoundedRules (1.6s)
+✔ [8029/8041] Built QS.Lib.ClockBoundedRead (1.6s)
+✔ [8034/8041] Built QS.Lib.ClockBoundedApply (2.1s)
+⚠ [8040/8041] Built QS.Lib.ClockEndBalanceBounded (2.3s)
+warning: QS/Lib/ClockEndBalanceBounded.lean:118:78: Variable name `hz` is not explicitly referenced.
+warning: QS/Lib/ClockEndBalanceBounded.lean:120:47: Variable name `h₂` is not explicitly referenced.
+Build completed successfully (8041 jobs).
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 SW_TIMEOUT=300 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X270 lake lean ../swarm/X270/Final.lean
+'QS.PressurePlace.Quintic.five_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.width' depends on axioms: [propext]
+'QS.ClockCurve.Curve.Bounded.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.Frame.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.Frame.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.half_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.half_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.full_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_two_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_quartics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.third_projection_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.negative_half_raw' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.speeds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.classify' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.stationary_parameters' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+sha256sum lean-pressure/QS/Data/ClockDiskInput{Row42,RowQ4,Row52,Row54,Shape}.lean
+ed61e9f56f827fadd99432573608548917e6b2379405528ff6f07904785e320d  lean-pressure/QS/Data/ClockDiskInputRow42.lean
+2651a39a03a6e56e3a9ef2fa776fbc9300834b6b3a9eb1c61210ac86df89fe93  lean-pressure/QS/Data/ClockDiskInputRowQ4.lean
+9c25d23d062c4b8bbf4dcedd25b31101952bebd56d622d25af604037d4a0a6a4  lean-pressure/QS/Data/ClockDiskInputRow52.lean
+2e459294d49307a17213d671e9c3625d007985f5f09b006a272ff9e0f6db9c2e  lean-pressure/QS/Data/ClockDiskInputRow54.lean
+848d8523179a81e3eb014dff0b37c65c40a55916e87190e2e13b01892fd57bb1  lean-pressure/QS/Data/ClockDiskInputShape.lean
