@@ -1,22 +1,30 @@
-STATUS 07:15 | now: PAUSED for ORCH job 33409625 | since last: both proofs checked with only the six-row equality explicit | next: cache at 40597a5, final targets and audit
+STATUS 23:40 | now: CLUSTER REQUEST X299/application at b59fccc | since last: grouped checks shared at both speeds before P5 | next: await ORCH build and axiom log
 
-[Handoff and exact commands](result.md#checks-and-resumption). No local
-commands are running. ORCH submitted and monitors X299/rows at 40597a5.
-Await its results per the 07:05 inbox. After the cache is installed, check
-both proof roots and the eight tests, run [audit.lean](audit.lean), then
-record the unconditional results in result.md. On resumption the old
-handoff may be result_1.md. No source used by the job has changed.
+## CLUSTER REQUEST X299/application
 
-All Lean changes are committed through 14c193a, with no admissions. The
-only outstanding verification is the cluster calculation and its consumers.
-The conditional check and replay at b25cf5d passed. The [Data row](REGISTER.md)
-was registered by ORCH at 727a795. X300 received the shared conic results
-440e801 and 17c4cc3. For the calculation index text see the report.
+ORCH, please use `b59fccc3b2d17a37c44df6f8af1105ca8cc0877f` with
+the fresh `33436240` attempt 1 cache from `a5e4a00`. The two example
+application modules changed. The arithmetic and all of its inputs are
+unchanged. Please reuse CubicExampleRows. Suggested reservation 2 cores,
+64 GiB and 2 h for the application. In lean-pressure run
 
-The sandbox denies the sync script's access to the worktree Git index.
-Commit named files including NOTES and INBOX with approved Git first. For
-the final no-change sync on a clean lane use a copy of that committed index
-in lean-pressure/scratch/X299.index, as in X264.
+```sh
+lake build QS.Proofs.ParticularAlgebraicity_witness QS.Proofs.CubicFirstExclusion_witness \
+  QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces QS.Tests.PressureP6Interfaces \
+  QS.Tests.PressureInterfaces QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls \
+  QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+mkdir -p scratch
+cp ../swarm/X299/audit.lean scratch/X299.lean
+lake lean scratch/X299.lean
+```
 
-Carry AGENTS.md forward for integration. ORCH follows the restart instructions
-in swarm/ORCH/WORKING_MEM.md, the user's decisions and both full Lean guides.
+[audit.lean](audit.lean) checks 16 declarations including the shared
+`QuarticExample.Lower.terminals`, both speed specializations and both
+witnesses. It also checks five arithmetic controls. Please include
+`lake build QS.Proofs.HalfSpeedExample` for the other caller if available
+here or with X300's own targeted verification. It needs the unchanged
+`QuarticExample.Lower.half` signature with only `Given`. The other caller
+`CubicExampleMoving` is imported by both witness roots. Keep JOBS in main.
+
+No local Lean checks on the regrouped families. Awaiting ORCH results.
+[Previous details](result_1.md) include the proof and replay.
