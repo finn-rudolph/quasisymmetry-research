@@ -1004,6 +1004,25 @@ case "$lane:${revision:0:7}" in
     roots=(QS.ClockCurve.Curve.{finite_zero,first_zero,finite_unit,first_unit,ordinary_table,ordinary_partner}
            QS.ClockCurve.Curve.{Half.filter,Matched.filter,Half.exclude,Matched.exclude,Full.exclude,exclude}
            QS.ClockCurveExclusion.proof QS.ClockCurveExclusion_witness.proof) ;;
+  X299:b59fccc)
+    export LEAN_NUM_THREADS=2
+    # Reuse the completed six-row target only. The previous application used retired lemmas.
+    prior="$out/../../../X299/witnesses/run-33436240-1"
+    grep -Fq 'Built QS.Proofs.CubicExampleRows (' "$prior/QS.Proofs.CubicExampleRows.log"
+    python3 "$out/../../../../mhd/swarm/ORCH/cluster/pressure_cache.py" "$prior/project/lean-pressure" \
+      Lib/CubicExampleArithmetic Data/CubicExample Proofs/CubicExampleSubstitution Proofs/CubicExampleRows
+    lake build --no-build QS.Proofs.CubicExampleRows >"$out/rows.log" 2>&1 || { tail -18 "$out/rows.log"; exit 1; }
+    echo "The six-row calculation is current."
+    build_targets QS.Proofs.CubicExampleLower
+    build_targets QS.Proofs.CubicExample QS.Proofs.CubicExampleRoot QS.Proofs.ParticularAlgebraicity_witness QS.Proofs.CubicFirstExclusion_witness
+    build_targets QS.Tests.ParticularInterfaces QS.Tests.ClockInterfaces QS.Tests.PressureP6Interfaces QS.Tests.PressureInterfaces QS.Tests.PressureInputControls QS.Tests.PressureQuarticControls QS.Tests.PressureQuarticKeyControls QS.Tests.PressureRowModelControls
+    mkdir -p scratch
+    cp ../swarm/X299/audit.lean scratch/X299.lean
+    lake lean scratch/X299.lean |tee "$out/cubic.log"
+    test "$(grep -c 'depends on axioms:' "$out/cubic.log")" = 16
+    if grep -Fq 'sorryAx' "$out/cubic.log"; then exit 1; fi
+    targets=(QS.Proofs.ParticularPlaces_witness QS.Proofs.ParticularConics_witness)
+    roots=(QS.ParticularPlaces_witness.proof QS.ParticularConics_witness.proof) ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

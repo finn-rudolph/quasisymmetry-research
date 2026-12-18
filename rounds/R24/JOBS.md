@@ -1208,3 +1208,4 @@ report).
 | 12-17 22:06 | X270/clock | REQ | - | 95f28bb. Verify both harmonic filters unconditionally with X245 and six local applications of X289 through X291, then test the full statement and witness of 25. Requested 2 cores, 256 GiB, 10:00:00. |
 | 12-17 22:06 | X270/clock | SUB | 33517375 | 95f28bb, targeted cached pressure build, 2 cores and 256 GiB, 10:00:00 on mit_preemptable. |
 | 12-17 23:06 | X270/clock | NOTE | 33517375 | Removed the redundant .lake/build of run-33517375-0 via cluster_rm.sh. Preempted attempt only. New run separate. Kept inputs and logs. |
+| 12-17 23:41 | X299/application | REQ | - | b59fccc. Verify the updated half-speed application in the cubic example, check the sixteen roots, eight interface tests and arithmetic controls, and check both downstream half-speed witnesses. Requested 2 cores, 224 GiB, 10:00:00. |
