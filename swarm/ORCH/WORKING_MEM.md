@@ -207,11 +207,12 @@ and [register](../../lean-pressure/STATEMENTS.md) for proof scope. Earlier round
 - Use X245 at `3c364b4` with X257’s direct input, as in `95f28bb`.
   Earlier substitution of the matched Taylor data passed in 33441961
   with 567440056 KiB peak process RSS in 5690.67 s. It needs both
-  specialized p and Y. Keep 33343084 as fallback. Verify both
-  applications on the joint cache, then resume X245 with 222 minutes
+  specialized p and Y. Keep 33343084 as fallback. X245/harmonic
+  33459018 passed all 20 queries on the common inputs. Keep attempt 0.
+  Verify both applications, then resume X245 with 222 minutes
   and preserve result_4.md. Request a referee for X245’s use of X257.
 - For both filters and the full 25 check on `95f28bb`, wait for
-  X270/joint 33458156 and X245/harmonic 33459018. Reuse those two
+  X270/joint 33458156. Reuse that and the passing X245/harmonic
   builds and the passing X291/ordinary 33458989 (all 11 queries)
   and X273/integrated 33440778 (all 29). Then
   check 14 roots including the six local and both filter proofs.
