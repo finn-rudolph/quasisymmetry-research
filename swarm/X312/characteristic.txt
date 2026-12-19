@@ -1,0 +1,5 @@
+Three commutators and no inverse of A, including Xs and Xh.
+Weights, the two commuting symbols and the leading constraint.
+Trace identity and agreement with the old row, for arbitrary lower coefficients.
+Cyclic vector determinant B*beta**2
+PASS. No subleading geometry entered the characteristic calculation.

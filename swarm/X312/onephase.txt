@@ -1,0 +1,12 @@
+Cubic increment and the growing Z^2 t response verified.
+  degree 4 Q -4/3*T*v4 - 8/3*T*h4 + 1/6*amp^2 - 20/9*x4 + 2*u4
+  degree 4 C -11/2*T*v4 - 37/4*T*h4 + 31/16*amp^2 - 13/2*x4 + 33/4*u4
+  degree 4 M T*n*amp*x3 + 120*T*v4 + 219*T*h4 - 39*amp^2 + 148*x4 - 180*u4
+  degree 4 N -2/15*T*n*amp*x3 + 712/45*T*v4 + 1298/45*T*h4 - 217/90*amp^2 + 3152/135*x4 - 356/15*u4
+  degree 5 Q -4/3*T*v5 - 8/3*T*h5 - 20/9*x5 + 2*u5
+  degree 5 C -11/2*T*v5 - 37/4*T*h5 - 13/2*x5 + 33/4*u5
+  degree 5 M T*n*amp*x4 + 120*T*v5 + 219*T*h5 + 148*x5 - 180*u5
+  degree 5 N -2/15*T*n*amp*x4 + 712/45*T*v5 + 1298/45*T*h5 + 3152/135*x5 - 356/15*u5
+determinant 224/45
+response [33/128, -1711/1344, -31/28, 453/32]
+PASS. Degree four forces a nonzero x4, degree five forces zero.

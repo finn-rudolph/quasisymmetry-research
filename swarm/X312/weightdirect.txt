@@ -1,0 +1,19 @@
+g -1
+  degree 1 unscaled QC determinant 2*nu^4
+  degree 2 unscaled QC determinant 2*nu^4
+  Z^2 t M 0
+  Z^2 t N 0
+  Z^2 t A 0
+  Z^2 t B 0
+  degree one (U,T) response -ni*g41*I6 + 28/3*ni*g41 1/2*ni*I6 - 5*ni
+  (U,T) response -1/2*pp4 -1/2*g41*pp4
+g 1/2
+  degree 1 unscaled QC determinant 2*nu^4
+  degree 2 unscaled QC determinant 2*nu^4
+  Z^2 t M 0
+  Z^2 t N 0
+  Z^2 t A 0
+  Z^2 t B 0
+  degree one (U,T) response ni*g41*I6 + 61/12*ni*g41 1/2*ni*I6 + 19/8*ni
+  (U,T) response 1/4*pp4 1/4*g41*pp4
+PASS. Direct substitution with free growing amplitude. Both signs of each spin.

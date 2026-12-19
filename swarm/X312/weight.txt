@@ -1,0 +1,9 @@
+A 5742 {'': 0, 'b': 1, 'a': 1, 'd': 2, 'c': 2, 'aa': 4, 'bb': 4, 'ab': 4, 'b3': 4, 'd3': 4}
+  loss 0 size 454 k^4 nu^4 ni x^4 P0^4 P1^2 P2 P3 T0^4 T1^4 T2^2 T3 T4 b20^2 b11^2 b02^2 c30 c21 c12 I2 pp^2
+  loss 1 size 551 k^2 ki^2 nu^3 ni^2 x^4 P0^4 P1^2 P2 P3 T0^5 T1^3 T2^2 T3 T4 a b b20^2 b11^2 b02^2 c30 c21 c12 I2 pp^2
+  loss 2 size 1157 k^2 ki^4 nu^5 ni^3 x^6 P0^5 P1^3 P2^2 P3 P4 P5 T0^6 T1^2 T2^2 T3^2 T4 T5 T6 a b c d b20^2 b11^3 b02^3 c30 c21 c12 e40 e31 e22 e13 e04 I2^3 I4 pp^3 pp2
+B 18832 {'': 0, 'b': 1, 'a': 1, 'd': 2, 'c': 2, 'aa': 4, 'bb': 4, 'ab': 4, 'ac': 6, 'b3': 4, 'd3': 4, 'a3': 4, 'c3': 4}
+  loss 0 size 1629 k^4 ki^2 nu^5 ni^2 x^6 P0^5 P1^3 P2^2 P3 P4 P5 T0^6 T1^4 T2^3 T3^2 T4 T5 T6 b20^2 b11^3 b02^3 c30 c21 c12 I2 pp^3
+  loss 1 size 1949 k^2 ki^4 nu^5 ni^3 x^6 P0^5 P1^3 P2^2 P3 P4 P5 T0^7 T1^4 T2^3 T3^2 T4 T5 T6 a b b20^2 b11^2 b02^3 c30 c21 c12 I2^2 pp^3
+  loss 2 size 3342 k^2 ki^4 nu^6 ni^3 x^8 P0^6 P1^4 P2^2 P3^2 P4 P5 P6 T0^6 T1^4 T2^2 T3^2 T4 T5 T6 T7 a b c d b20^3 b11^3 b02^3 c30 c21 c12 e40 e31 e22 e13 I2^3 I4 pp^3 pp2
+PASS. Both extra rows have weight four after subtraction on free jets.

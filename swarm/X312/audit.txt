@@ -1,0 +1,33 @@
+NOTES.md lines 72 links 60
+characteristic.md lines 101 links 11
+clock.md lines 117 links 35
+conics.md lines 137 links 23
+frame.md lines 73 links 15
+harmonic.md lines 83 links 8
+independent.md lines 106 links 26
+jacobi.md lines 114 links 22
+math_cost_map.md lines 352 links 212
+metric.md lines 144 links 16
+mixedcircle.md lines 56 links 7
+onephase.md lines 92 links 21
+poloidal.md lines 72 links 8
+returnmode.md lines 43 links 7
+scalar.md lines 116 links 20
+sections.md lines 133 links 32
+symbol.md lines 123 links 9
+transverse.md lines 114 links 18
+waves.md lines 295 links 17
+links 567 failures 2 manual notes 2
+NOTES.md#43 missing result.md
+math_cost_map.md#343 table expected 3 got 5
+clock.md#7 punctuation [25](../../lean-pressure/statements/ClockCurveExclusion.md) asks for *ev
+math_cost_map.md#253 punctuation [Full proof, source and guards](conics.md) • [exact run](conic.txt). **X
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X312/audit.py", line 87, in <module>
+    try:run()
+        ^^^^^
+  File "/home/d92/Code/mhd/swarm/X312/audit.py", line 83, in run
+    if bad:raise ArithmeticError("Fix document checks above.")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: Fix document checks above.
+FAIL. Document checks incomplete or failed.
