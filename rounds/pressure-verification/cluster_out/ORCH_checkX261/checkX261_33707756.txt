@@ -1,0 +1,127 @@
+cluster_out.py copy of job 33707756 (request ORCH/checkX261), 12-19 09:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33707756|ORCH-checkX261|mit_preemptable|COMPLETED|0:0|00:32:20|1-00:00:00|2026-12-19T08:58:18|2026-12-19T09:30:38|0|node1620|16|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkX261/slurm-%j.out
+33707756.batch|batch||COMPLETED|0:0|00:32:20||2026-12-19T08:58:18|2026-12-19T09:30:38||node1620|16||51858756K||
+33707756.extern|extern||COMPLETED|0:0|00:32:20||2026-12-19T08:58:18|2026-12-19T09:30:38||node1620|16||||
+
+== Slurm log slurm-33707756.out (6810 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkX261/slurm-33707756.out
+host node1620 job 33707756 restart 0 start 2026-12-19T08:58:20-05:00 checkout db199da0a: export TMPDIR=$HOME/orcd/pool/orch/tmp; swarm/ORCH/cluster/pressure_merged.sh X261 621db2ed122a3fef67b5cd575a0cc8147b8bd3c6 final "" pool
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1620: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH/checkX261 621db2ed122a3fef67b5cd575a0cc8147b8bd3c6, attempt run-33707756-0
+Private project in pool/out/ORCH/checkX261/run-33707756-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33701935, 16 threads, address limit (KiB) unlimited
+== lean/check.sh in project/lean-pressure
+
+== 1. register and hashes
+  347 rows, 136 frozen; 4311 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 0
+
+== 4. axioms (every declaration outside QS/Tests/)
+  137311 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.ActiveClockField.proof                frozen   proved
+  QS.ActiveClockField_witness.proof        frozen   proved
+  QS.AngularDefect.proof                   frozen   proved
+  QS.AngularDefect_witness.proof           frozen   proved
+  QS.AngularRigidity.proof                 frozen   proved
+  QS.AngularRigidity_witness_resonant.proof frozen   proved
+  QS.AngularRigidity_witness_varying.proof frozen   proved
+  QS.AxialStrength.proof                   frozen   proved
+  QS.AxialStrength_witness.proof           frozen   proved
+  QS.BinormalKernelRotation.proof          frozen   proved
+  QS.BinormalKernelRotation_witness.proof  frozen   proved
+  QS.BinormalMixedRigidity.proof           frozen   proved
+  QS.BinormalMixedRigidity_witness.proof   frozen   proved
+  QS.BinormalSliceRigidity.proof           frozen   proved
+  QS.BinormalSliceRigidity_witness.proof   frozen   proved
+  QS.BinormalTraceRotation.proof           frozen   proved
+  QS.BinormalTraceRotation_witness.proof   frozen   proved
+  QS.CircleRotation.proof                  frozen   proved
+  QS.CircleRotation_witness.proof          frozen   proved
+  QS.ClockCurveExclusion.proof             frozen   proved
+  QS.ClockCurveExclusion_witness.proof     frozen   proved
+  QS.ClosedFrenetCircle.proof              frozen   proved
+  QS.ClosedFrenetCircle_witness.proof      frozen   proved
+  QS.CoreActionExtension.proof             frozen   proved
+  QS.CoreActionExtension_witness.proof     frozen   proved
+  QS.CubicFirstExclusion.proof             frozen   proved
+  QS.CubicFirstExclusion_witness.proof     frozen   proved
+  QS.DefiniteBoozerDisk.proof              frozen   proved
+  QS.DefiniteBoozerDisk_witness.proof      frozen   proved
+  QS.DefiniteCircle.proof                  frozen   proved
+  QS.DefiniteCircle_witness.proof          frozen   proved
+  QS.ForceFreeProfile.proof                frozen   proved
+  QS.ForceFreeProfile_witness.proof        frozen   proved
+  QS.FormalRotation.proof                  frozen   proved
+  QS.FormalRotation_witness.proof          frozen   proved
+  QS.IndependentClockDimension.proof       frozen   proved
+  QS.IndependentClockDimension_witness.proof frozen   proved
+  QS.IndependentClockExclusion.proof       frozen   proved
+  QS.IndependentClockExclusion_witness.proof frozen   proved
+  QS.JointBoozerAtlas.proof                frozen   proved
+  QS.JointBoozerAtlas_witness.proof        frozen   proved
+  QS.MagneticTimeAnalytic.proof            frozen   proved
+  QS.MagneticTimeAnalytic_witness.proof    frozen   proved
+  QS.NonzeroPairingJoin.proof              frozen   proved
+  QS.NonzeroPairingJoin_witness.proof      frozen   proved
+  QS.ParticularAlgebraicity.proof          frozen   proved
+  QS.ParticularAlgebraicity_witness.proof  frozen   proved
+  QS.ParticularConics.proof                frozen   proved
+  QS.ParticularConics_witness.proof        frozen   proved
+  QS.ParticularPlaces.proof                frozen   proved
+  QS.ParticularPlaces_witness.proof        frozen   proved
+  QS.PeriodicMomentRigidity.proof          frozen   proved
+  QS.PeriodicMomentRigidity_witness.proof  frozen   proved
+  QS.PreferredHelicity.proof               frozen   proved
+  QS.PressureP6Rigidity.proof              frozen   proved
+  QS.PressureP6Rigidity_witness.proof      frozen   proved
+  QS.PressureRigidity.proof                frozen   proved
+  QS.PressureRows.proof                    frozen   proved
+  QS.PressureRows_witness.proof            frozen   proved
+  QS.PrimitiveRanks.proof                  frozen   proved
+  QS.PrimitiveRanks_witness.proof          frozen   proved
+  QS.PropagateRotation.proof               frozen   proved
+  QS.PropagateRotation_witness.proof       frozen   proved
+  QS.QuarticRigidity.proof                 frozen   proved
+  QS.QuarticRigidity_witness.proof         frozen   proved
+  QS.RadialTransport.proof                 frozen   proved
+  QS.RadialTransport_witness.proof         frozen   proved
+  QS.RankOneCircle.proof                   frozen   proved
+  QS.RankOneCircle_witness.proof           frozen   proved
+  QS.RankOneDisk.proof                     frozen   proved
+  QS.RankOneDisk_witness.proof             frozen   proved
+  QS.RegularAngularAction.proof            frozen   proved
+  QS.RegularAngularAction_witness.proof    frozen   proved
+  QS.ResonantAzimuthal.proof               frozen   proved
+  QS.ResonantAzimuthal_witness.proof       frozen   proved
+  QS.SingularDefectBounds.proof            frozen   proved
+  QS.SingularDefectBounds_witness.proof    frozen   proved
+  QS.TransverseKernelRigidity.proof        frozen   proved
+  QS.TransverseKernelRigidity_witness.proof frozen   proved
+  QS.ZeroHessianCircle.proof               frozen   proved
+  QS.ZeroHessianCircle_witness.proof       frozen   proved
+  QS.ZeroHessianMoments.proof              frozen   proved
+  QS.ZeroHessianMoments_witness.proof      frozen   proved
+  QS.ZeroHessianRotation.proof             frozen   proved
+  QS.ZeroHessianRotation_witness.proof     frozen   proved
+  QS.ZeroHessianRotation_witness_quartic.proof frozen   proved
+  QS.ZeroPairingJoin.proof                 frozen   proved
+  QS.ZeroPairingJoin_witness.proof         frozen   proved
+
+== result
+  PASS
+check wall 1343.84 s, user 2054.52 s, system 110.48 s, largest process RSS 13227664 KiB
+Verified all 44 statements and 44 witnesses at their frozen types without admissions.
+Integrated check X261 621db2ed122a3fef67b5cd575a0cc8147b8bd3c6 passed.
+rc=0 end 2026-12-19T09:30:37-05:00
+
