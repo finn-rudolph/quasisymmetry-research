@@ -20,6 +20,10 @@ are frozen from the opening of R25.
    46 h recorded, a lower bound for any cold build; 25 and 21 come next. Expect a cluster request
    M273/main = 33713390 submitted 10:15 (32 cores, 384 GiB, 12 h). M273/giants (512 GB, 24 h) held
    until the map is in (the user, 19 Dec); then decide with the user.
+3. **X312** (mathematical cost map; the user, 19 Dec: separate lane, Astra persistent): ranks the
+   written proof by mathematical cost (case distinctions, explicit calculations vs principles,
+   definitions, objects; not lines). Opus brief writer running since 10:45; then row
+   `repository, Astra persistent, 8-11, 2 GB, cluster`, 5 h, `launch_research.sh X312`.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
