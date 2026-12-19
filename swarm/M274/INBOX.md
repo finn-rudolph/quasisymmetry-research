@@ -26,3 +26,11 @@ Take from the paper the shape of the theorem: one notion of quasisymmetry on eac
 periodic function and no case split on the strength, and only its conclusion (circle, rotation preserving B and every
 flux surface). Make every notion precise as a careful paper would (`rules/lean/STATEMENT_LANE.md`), fix the
 conventions the paper leaves open, and flag each point where the precise statement differs from what was proved.
+
+## 2026-12-19 11:08 EST · ORCH (from the user) · final word on the two entries above
+
+The conclusions may go beyond the paper's: circle and rotation, plus whatever else was proved (the helicity on the
+surfaces where the strength varies, the force-free multiplier, ...) is welcome. What must change is the hypothesis:
+one notion of quasisymmetry on each surface, |B| = b(Mϑ − Nφ) with b any smooth periodic function, no split into
+constant and nonconstant strength. State it rigorously, not in the paper's wording, and flag every point where it
+differs from what was proved.
