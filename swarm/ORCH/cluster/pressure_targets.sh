@@ -1082,6 +1082,17 @@ case "$lane:${revision:0:7}" in
     bash ../swarm/X261/cluster/targets.sh "$out"
     echo "Target checks $lane $revision passed."
     exit 0 ;;
+  X261:1c07432)
+    export LEAN_NUM_THREADS=16
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    mkdir -p scratch
+    rt=(QS.RankTransverse.V.Fast.Rows.{rowN,moments})
+    { echo module; echo 'import QS.Proofs.TransverseAlgTableRows'; printf '#print axioms %s\n' "${rt[@]}"; } >scratch/X261Taylor.lean
+    lake lean scratch/X261Taylor.lean |tee "$out/X261-taylor.log"
+    for root in "${rt[@]}"; do grep -Fq "'$root'" "$out/X261-taylor.log";done
+    if grep -F "'${rt[0]}'" "$out/X261-taylor.log" | grep -Fq sorryAx; then exit 1;fi
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)
