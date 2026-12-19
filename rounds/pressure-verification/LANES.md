@@ -1,4 +1,4 @@
-Last updated 2026-12-18 18:20 by the orchestrator
+Last updated 2026-12-19 01:35 by the orchestrator
 
 # Pressure verification between rounds
 
@@ -24,4 +24,4 @@ Before merging the selected combination, verify all 44 proofs and
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:26, 5 h | PAUSED. 237 min left. [All four normal and area calculations passed](../R24/cluster_out/X261_normal/timings_33398643.txt). 33577967 running since 12-18 18:06 on all eight inputs. Preserve result_3.md. |
+| X261 | grouping the transverse calculations for 13 | worktree, Astra xhigh, 2-3, 5 GB | 2026-12-16 14:26, 5 h | RESUMED 2026-12-19 01:35 with 237 min. [Combined check 33577967](cluster_out/X261_combined/combined_33577967.txt) passed stage 1 and failed only in the draft TransverseAlgTaylorRows. Fix it and repin. Preserve result_3.md. |

@@ -18,23 +18,20 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 18 Dec 2026, 18:20 EST
+## Active work · 19 Dec 2026, 01:35 EST
 
-**One job running.** `X261/combined` at `fc8f27f`, Slurm job `33577967`, started attempt 3
-at 18:06 on node2601 (36 h limit, expected 5–8 h). Its 12 h copy 33631594 started later and
-exited by its guard. If 33577967 is preempted again, consider another guarded short copy.
-22:50: stage 1 passed (all eight inputs, 12 axiom queries standard). Stage 2 failed in X261's
-own draft `QS.Data.TransverseAlgTaylorRows` (first build ever, line 1959: `simp` max steps).
-Let the job finish to collect every error, then send logs to X261 and resume it. Keep
-run-33577967-3's build as the cache for the fixed revision.
-Preserve attempt 2 (PoleLimits, Origin, Weights) and donors 33362312, 33394430 and
-33398643-3 until it passes.
-X261 is paused with 237 minutes left. Its notes predate the normal check, which passed.
+**X261 running, no cluster job.** [33577967](../../rounds/pressure-verification/JOBS.md)
+at `fc8f27f` failed after 7 h 20 min. Stage 1 passed: all eight transverse inputs and 12
+standard axiom queries. Stage 2 failed only in X261's draft `QS.Data.TransverseAlgTaylorRows`
+(1959:2, `simp` maximum steps, its first build). The Path roots and five inherited obligations
+were not reached. X261 resumed at 01:35 on cores 2–3 with 237 min to fix the generator and
+repin (thread in `swarm/.state/X261.thread`, report `result_3.md`, logs in its scratch).
 
-1. Check eight transverse inputs, 12 axiom queries, six path lemmas, interface tests and exactly
-   five inherited obligations on this pin. All five must close in the joint audit.
-   Send stripped logs to X261, save its provisional report as `result_3.md` and resume it
-   on cores 2–3. Retire the 290 originals only on success.
+1. When X261 asks, submit the fixed pin from the build of run-33577967-3 (add a
+   `pressure_merged.sh` case; Lake checks freshness), guarded short copy optional. Check the
+   remaining targets, the six Path roots and exactly five inherited obligations. All five must
+   close in the joint audit. Retire the 290 originals only on success. Keep run-33577967-3,
+   attempt 2 and donors 33362312, 33394430 and 33398643-3 until then.
 2. Join final X261 including X263 to `X310stage` at `9de681f`, then current administration.
    Trial `5d9d712` has the intended layout. Keep 93 X261 and 15 X263 Data rows, drop the old
    M232 row and verify frozen files and the R24 record are unchanged. The last merged audit
