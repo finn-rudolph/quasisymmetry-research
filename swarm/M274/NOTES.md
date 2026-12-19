@@ -1,4 +1,4 @@
-STATUS 11:41 | now: final review of the restated statement against the English text | since last: restated QS.Rigidity committed (0d44a0e), witness proved, result.md written with the list of differences from what was proved | next: optional Lean lemma on zeros of the field, final sync
+STATUS 11:45 | now: final read of result.md | since last: proved that the field is identically zero or nowhere zero on each flux surface (QS/Proofs/RigidityZeros.lean); result.md updated | next: final commit and sync
 
 ## For a fresh agent
 
@@ -15,6 +15,8 @@ STATUS 11:41 | now: final review of the restated statement against the English t
   surfaces. `result.md` lists each difference from fc0f10e6, X186 and 9bf982ee.
 - Witness: the resonant field of 41 only. Its strength profile is smooth: `QS.FillingExample.contDiff_resStrength` in
   `QS/Proofs/RigidityScope.lean` (the inverse of the normalized primitive of a smooth weight is smooth).
+- `QS/Proofs/RigidityZeros.lean` (proved): on each flux surface of a quasisymmetric filling the field is identically
+  zero or nowhere zero. The open case of the missing hypothesis `B ≠ 0` is therefore a whole surface of zeros.
 - `QS/Proofs/RigidityCompare.lean` is deleted: the restated theorem does not formally imply frozen 44 (smooth profile,
   normalized label) nor follow from it (zeros of the field, pressure).
 - The full `check.sh` cannot run here (50 heavy modules are not compiled in the worktree). `swarm/M274/partial_check.py`

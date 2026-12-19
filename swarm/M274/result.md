@@ -24,8 +24,9 @@ The earlier report, on the reading with a split hypothesis, is `result_1.md`. It
 | definitions `QS.HasConstantStrength`, `IsMagnetohydrostatic`, `IsFluxLabel`, `IsQuasisymmetricOn`, `IsQuasisymmetricFilling`, `HasPreferredPhase` | `lean-pressure/QS/Defs/QuasisymmetricFilling.lean` | the same file | the paper; fc0f10e6 |
 
 Proof files: `QS/Proofs/Rigidity.lean` (`QS.Rigidity.proof := sorry`), `QS/Proofs/Rigidity_witness.lean` (proved),
-`QS/Proofs/RigidityScope.lean` (proved lemmas for the witness). `QS/Proofs/RigidityCompare.lean` is deleted (flag 9).
-Three rows `draft M274` in `lean-pressure/STATEMENTS.md` are updated. Lean commit `0d44a0e`.
+`QS/Proofs/RigidityScope.lean` (proved lemmas for the witness), `QS/Proofs/RigidityZeros.lean` (proved, flag 2).
+`QS/Proofs/RigidityCompare.lean` is deleted (flag 9).
+Three rows `draft M274` in `lean-pressure/STATEMENTS.md` are updated. Lean commits `0d44a0e` and `5adbd52`.
 
 **Hypothesis**, `IsQuasisymmetricFilling U Γ B p s`:
 
@@ -50,12 +51,13 @@ Proved: fc0f10e6 with X186 (accepted), and 9bf982ee with the frozen `QS.Pressure
 *The statement asks more (a gap, left open, not repaired):*
 
 1. **Field nowhere zero.** Proved with `B ≠ 0` on all of `U`; here `B ≠ 0` only on `Γ` (a closed field line).
-2. **Zeros can only be whole surfaces, and a band of them would break conclusion 2.** By hand: on a flux surface
-   with Boozer angles, `B` is nowhere zero or identically zero (a zero gives `I = G = 0`, so the tangent field `B` is
-   orthogonal to both coordinate directions). Where `B ≡ 0` on an open band, any label and any angles satisfy the
-   hypotheses with `b = 0`, so a label without symmetry there would contradict "every flux surface is preserved".
-   Whether an equilibrium with an axis can vanish on a band was not decided. Smooth equilibria that vanish on open
-   sets exist (Gavrilov, Constantin–La–Vicol, sources below); I did not check whether one fits these hypotheses.
+2. **Zeros can only be whole surfaces, and a band of them would break conclusion 2.** Proved in Lean
+   (`QS.IsQuasisymmetricFilling.field_zero_or_ne_zero`, `QS/Proofs/RigidityZeros.lean`): on each flux surface of a
+   quasisymmetric filling, `B` is identically zero or nowhere zero. So the gap of flag 1 is exactly the surfaces on
+   which `B ≡ 0`. By hand: where `B ≡ 0` on an open band, any label and any angles satisfy the hypotheses with
+   `b = 0`, so a label without symmetry there would contradict "every flux surface is preserved". Whether an
+   equilibrium with an axis can vanish on a band was not decided. Smooth equilibria that vanish on open sets exist
+   (Gavrilov, Constantin–La–Vicol, sources below); I did not check whether one fits these hypotheses.
 3. **Conclusion 6 on a surface where `B ≡ 0`.** There the equation `curl B = λB` leaves `λ` free, so conclusion 6
    would fail on such a surface; under the proved hypotheses there is none.
 4. **Pressure constant on each flux surface.** Assumed in the proved theorems (`IsRegularLabel.pressure`); not
@@ -136,17 +138,17 @@ are not restated: each needs the smoothness of its own profile.
 ## Not stated, not done
 
 - Nothing in the theorem was left unstated. No library was missing.
-- The two arguments by hand in flags 2 and 4 are internally checked and not in Lean.
+- The arguments by hand in flag 2 (a band of zeros) and flag 4 (pressure) are internally checked and not in Lean.
 - No referee has read the restated statement. The blind packet is regenerated in `swarm/M274/review/blind/`
   (11 files; the statements import frozen definition files and the new one, no companion statement).
 
 ## Checks
 
 - Targeted `lake build` of `QS.Defs.QuasisymmetricFilling`, `QS.Statements.Rigidity`,
-  `QS.Statements.Rigidity_witness`, `QS.Proofs.Rigidity`, `QS.Proofs.RigidityScope`, `QS.Proofs.Rigidity_witness`:
-  all built; the only warning is the `sorry` of `QS.Rigidity.proof`.
-- `#print axioms` (`lean-pressure/scratch/M274.lean`): `QS.Rigidity.proof` uses `sorryAx`; the witness proof and the
-  four audited lemmas of `RigidityScope` use only `propext`, `Classical.choice`, `Quot.sound`.
+  `QS.Statements.Rigidity_witness`, `QS.Proofs.Rigidity`, `QS.Proofs.RigidityScope`, `QS.Proofs.Rigidity_witness`,
+  `QS.Proofs.RigidityZeros`: all built; the only warning is the `sorry` of `QS.Rigidity.proof`.
+- `#print axioms` (`lean-pressure/scratch/M274.lean`): `QS.Rigidity.proof` uses `sorryAx`; the witness proof, the
+  four audited lemmas of `RigidityScope` and the two of `RigidityZeros` use only `propext`, `Classical.choice`, `Quot.sound`.
 - `python3 swarm/M274/partial_check.py` (steps 1 and 2 of `check.py` on the whole package): pass; 350 rows, 136
   frozen with matching hashes, no forbidden construct, the three M274 rows match their files.
 - Full `lean-pressure/check.sh`: **not run**.
