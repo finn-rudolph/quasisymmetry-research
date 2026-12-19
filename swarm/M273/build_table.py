@@ -1,0 +1,206 @@
+"""M273 module table and cost aggregates for lean-pressure.
+
+Joins, per module of lean-pressure (QS.lean and QS/**.lean at the checkout):
+- imports (the module graph), source size, directory;
+- every recorded module time in the committed pressure logs (Lake "Built/Compiled/Replayed X (t)" lines in
+  rounds/R24/cluster_out and rounds/pressure-verification/cluster_out) and the register texts, each with its file;
+- the companion proofs whose import closure contains it (users) and its home: the lowest such companions;
+- its calculation family (CALCULATIONS.md sections, by module-name rules below);
+- the uniform cluster measurement, if present (scratch/M273/<request>/modules/*.json from measure.py).
+Writes swarm/M273/modules.tsv and prints the aggregates used in cost_map.md.
+Usage: python swarm/M273/build_table.py [--measured DIR ...]
+"""
+import collections, glob, json, os, re, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+LP = os.path.join(ROOT, 'lean-pressure')
+OUT = os.path.join(ROOT, 'swarm', 'M273')
+
+# --- modules and imports -------------------------------------------------------------------------------------
+mods = {'QS': os.path.join(LP, 'QS.lean')}
+for dp, _, fs in os.walk(os.path.join(LP, 'QS')):
+    for f in fs:
+        if f.endswith('.lean'):
+            p = os.path.join(dp, f)
+            mods[os.path.relpath(p, LP)[:-5].replace('/', '.')] = p
+imp_re = re.compile(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)', re.M)
+deps, size = {}, {}
+for m, p in mods.items():
+    src = open(p, encoding='utf-8', errors='replace').read()
+    size[m] = len(src.encode())
+    deps[m] = sorted({d for d in imp_re.findall(src) if d in mods})
+rdeps = collections.defaultdict(set)
+for m, ds in deps.items():
+    for d in ds:
+        rdeps[d].add(m)
+
+
+def closure(roots):
+    seen, st = set(), list(roots)
+    while st:
+        x = st.pop()
+        if x not in seen:
+            seen.add(x)
+            st.extend(deps[x])
+    return seen
+
+
+# --- recorded times with provenance --------------------------------------------------------------------------
+t_re = re.compile(r'(?:Built|Compiled|Replayed) (QS\.[\w.]+) \((\d+(?:\.\d+)?)(ms|s)\)')
+rec = collections.defaultdict(list)          # module -> [(seconds, file, kind)]
+for base in ['rounds/R24/cluster_out', 'rounds/pressure-verification/cluster_out']:
+    for p in sorted(glob.glob(os.path.join(ROOT, base, '**', '*'), recursive=True)):
+        if not os.path.isfile(p) or 'ORCH_comparator' in p:
+            continue
+        txt = open(p, encoding='utf-8', errors='replace').read()
+        for m, v, u in t_re.findall(txt):
+            rec[m].append((float(v) / (1000 if u == 'ms' else 1), os.path.relpath(p, ROOT), 'lake log'))
+# Times stated in register text with a short name (brief/register_extra.py; X261/combined 12-19 01:29 and
+# pressure-verification JOBS rows): one build each, the module alone at the end of a targeted build.
+REG = {'QS.Data.TransverseInvPoleLimits': 855, 'QS.Data.TransverseInvOrigin': 2709,
+       'QS.Data.TransverseInvWeights': 5068, 'QS.Data.TransverseInvIsotropic': 8497,
+       'QS.Data.TransverseInvSignedForms': 13963, 'QS.Data.TransverseInvScaledRows': 10058,
+       'QS.Data.TransverseEndForceN': 4778, 'QS.Data.TransverseEndSlowQuartic': 3420,
+       'QS.Data.TransverseInvPole': 13182, 'QS.Proofs.PlaceMixtureJCheck': 11146,
+       'QS.Lib.HorizonSectionCheck': 1266, 'QS.Data.TransverseAlgTaylorRows': 203}
+for m, s in REG.items():
+    rec[m].append((float(s), 'rounds/R24/JOBS.md or rounds/pressure-verification/JOBS.md', 'register text'))
+
+# --- companions ----------------------------------------------------------------------------------------------
+names = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(LP, 'QS/Statements/*.lean')))
+comp = [n for n in names if '_witness' not in n]
+NUM = {'JointBoozerAtlas': 1, 'RegularAngularAction': 2, 'AngularDefect': 3, 'AxialStrength': 4,
+       'CoreActionExtension': 5, 'PrimitiveRanks': 6, 'SingularDefectBounds': 7, 'ClosedFrenetCircle': 8,
+       'ZeroHessianMoments': 9, 'PeriodicMomentRigidity': 10, 'ZeroHessianCircle': 11, 'RankOneDisk': 12,
+       'TransverseKernelRigidity': 13, 'BinormalMixedRigidity': 14, 'BinormalSliceRigidity': 15,
+       'RankOneCircle': 16, 'DefiniteBoozerDisk': 17, 'RadialTransport': 18, 'PressureRows': 19,
+       'ParticularAlgebraicity': 20, 'ParticularPlaces': 21, 'ParticularConics': 22, 'QuarticRigidity': 23,
+       'ActiveClockField': 24, 'ClockCurveExclusion': 25, 'CubicFirstExclusion': 26,
+       'IndependentClockDimension': 27, 'IndependentClockExclusion': 28, 'PressureP6Rigidity': 29,
+       'DefiniteCircle': 30, 'MagneticTimeAnalytic': 31, 'ResonantAzimuthal': 32, 'NonzeroPairingJoin': 33,
+       'ZeroPairingJoin': 34, 'PropagateRotation': 35, 'FormalRotation': 36, 'BinormalTraceRotation': 37,
+       'BinormalKernelRotation': 38, 'ZeroHessianRotation': 39, 'CircleRotation': 40, 'AngularRigidity': 41,
+       'PreferredHelicity': 42, 'ForceFreeProfile': 43, 'PressureRigidity': 44}
+cl = {n: closure(['QS.Proofs.' + n]) for n in comp}
+wit = [n for n in names if '_witness' in n]
+wcl = closure(['QS.Proofs.' + n for n in wit])
+top = cl['PressureRigidity']
+
+
+def home_of(m):
+    cs = [n for n in comp if m in cl[n]]
+    return cs, [n for n in cs if not any(o != n and ('QS.Proofs.' + o) in cl[n] for o in cs)]
+
+
+# --- families (CALCULATIONS.md sections; first matching rule wins) -------------------------------------------
+FAM = [
+    (r'TransverseInv(Raw|N$|Corrections|System|Correct)', '13 corrected rows (raw rows R20..R43 -> Q,C,M,N)'),
+    (r'TransverseInv(Scaled|Pole|Origin|Isotropic|Constant|Local)', '13 pole tests at constant K'),
+    (r'TransverseInv(Weights|SignedForms|SignedLaws|Resonance|Tests|Decay|Terminal|Path)|TransverseEnd',
+     '13 local tests and ends'),
+    (r'TransverseAlg', '13 moving K (fast point, signed heads, projective)'),
+    (r'Transverse', '13 polar, center and projective rows'),
+    (r'AlgStar|AlgSecondary|AlgIsotropic|AlgFastBranch|AlgFastConic', '13+20 signed pressure equation (AlgStar)'),
+    (r'LargeTilt', '13+20 large tilt at the origin'),
+    (r'ParticularAlg|^Alg', '20 particular algebraicity'),
+    (r'PlaceMixture|ParticularPlace|PlaceProjection|PlaceSpin|PlaceZero|Place', '21 places (Bezout mixtures)'),
+    (r'QuarticRigidity|QuarticExample', '23 quartic transport'),
+    (r'ClockOrdinaryPole|RowLift', '25 ordinary curvature poles'),
+    (r'ClockDiskInput|ClockBounded|ClockRationalProjection', '25 fifth-order inputs, bounded comparisons'),
+    (r'ClockMixed|ClockProfile|ClockSylvester', '25 mixed poles'),
+    (r'ClockHarmonic', '25 harmonic filters'),
+    (r'ClockZeroPlace|ClockUnitPlace|ClockPhase', '25 zero and unit places'),
+    (r'ClockCurveExclusion|ClockEnd|Clock', '25 other clock arguments'),
+    (r'PressureQuartic|PressureInput|PressurePlace', 'quartic input shared by the pole tests (C43)'),
+    (r'IndependentClockDimension|Horizon', '27 independent clock dimension'),
+    (r'IndependentClockExclusion', '28 independent clock exclusion'),
+    (r'RankMixed|MixedArc|RankRows', '14 binormal mixed cubic'),
+    (r'CubicExample|HalfSpeedExample|ClockQuadraticExample', 'examples for witnesses'),
+]
+
+
+def family(m):
+    short = m.split('.')[-1]
+    for pat, f in FAM:
+        if re.search(pat, short):
+            return f
+    return ''
+
+
+# --- uniform measurement, if returned ------------------------------------------------------------------------
+meas = {}
+mdirs = sys.argv[sys.argv.index('--measured') + 1:] if '--measured' in sys.argv else \
+    sorted(glob.glob(os.path.join(ROOT, 'scratch', 'M273', '*', 'modules')))
+for d in mdirs:
+    for p in glob.glob(os.path.join(d, '*.json')):
+        r = json.load(open(p))
+        if r.get('status') in ('ok', 'timeout'):
+            meas[r['module']] = r
+
+# --- table ---------------------------------------------------------------------------------------------------
+rows = []
+for m in sorted(mods):
+    users, home = home_of(m)
+    rs = rec.get(m, [])
+    lo = min(rs)[0] if rs else None
+    hi = max(rs)[0] if rs else None
+    src = max(rs)[1] if rs else ''
+    me = meas.get(m, {})
+    mm = me.get('main') or {}
+    hh = me.get('header') or {}
+    pr = mm.get('profile') or {}
+    where = ('top' if m in top else 'witness' if m in wcl else 'test' if m.startswith('QS.Tests') else
+             'unused')
+    rows.append(dict(
+        module=m, dir=m.split('.')[1] if '.' in m else 'root', where=where,
+        home='+'.join('%d %s' % (NUM[h], h) for h in sorted(home, key=lambda h: NUM[h])),
+        n_users=len(users), family=family(m), source_kb=round(size[m] / 1e3, 1),
+        rec_n=len(rs), rec_min_s=lo, rec_max_s=hi, rec_file=src,
+        meas_status=me.get('status', ''), elapsed_s=mm.get('wall'),
+        cpu_s=round(mm['user'] + mm['sys'], 1) if mm else None,
+        peak_rss_gb=round(mm['maxrss_kb'] / 2 ** 20, 2) if mm else None,
+        anon_peak_gb=round(mm.get('anon_peak_kb', 0) / 2 ** 20, 2) if mm else None,
+        import_only_s=hh.get('wall'), kernel_s=pr.get('type checking'), threads=me.get('threads'),
+        meas_job=me.get('job', '')))
+cols = list(rows[0].keys())
+with open(os.path.join(OUT, 'modules.tsv'), 'w') as f:
+    f.write('# M273 module table (build_table.py). rec_*: recorded Lake times in committed logs and registers '
+            '(min, max over records; rec_file = file of the max). elapsed/cpu/peak: uniform measurement '
+            '(measure.py, one process per module) where returned. home: lowest companions whose proof imports '
+            'the module.\n')
+    f.write('\t'.join(cols) + '\n')
+    for r in rows:
+        f.write('\t'.join('' if r[c] is None else str(r[c]) for c in cols) + '\n')
+json.dump({'deps': deps, 'size': size}, open(os.path.join(ROOT, 'scratch', 'M273', 'graph.json'), 'w'))
+
+# --- aggregates ----------------------------------------------------------------------------------------------
+def cost(r, which):
+    if which == 'meas':
+        return r['elapsed_s'] or 0.0
+    return r['rec_max_s'] or 0.0
+
+
+print('modules', len(rows), collections.Counter(r['where'] for r in rows))
+print('recorded modules', sum(1 for r in rows if r['rec_n']), '; measured', sum(1 for r in rows if r['meas_status']))
+for which in (['rec', 'meas'] if meas else ['rec']):
+    tot = sum(cost(r, which) for r in rows)
+    print('\n== by home companion (%s; seconds, share, modules, source MB)' % which)
+    agg = collections.defaultdict(lambda: [0.0, 0, 0.0])
+    for r in rows:
+        k = r['home'] or '(%s)' % r['where']
+        agg[k][0] += cost(r, which)
+        agg[k][1] += 1
+        agg[k][2] += r['source_kb'] / 1e3
+    for k, (s, n, mb) in sorted(agg.items(), key=lambda kv: -kv[1][0])[:25]:
+        print('  %9.0f s %5.1f%%  %5d  %6.1f MB  %s' % (s, 100 * s / max(tot, 1), n, mb, k))
+    print('\n== by family (%s)' % which)
+    agg = collections.defaultdict(lambda: [0.0, 0, 0.0])
+    for r in rows:
+        k = r['family'] or '(no family: ' + r['dir'] + ')'
+        agg[k][0] += cost(r, which)
+        agg[k][1] += 1
+        agg[k][2] += r['source_kb'] / 1e3
+    for k, (s, n, mb) in sorted(agg.items(), key=lambda kv: -kv[1][0]):
+        print('  %9.0f s %5.1f%%  %5d  %6.1f MB  %s' % (s, 100 * s / max(tot, 1), n, mb, k))
+unf = [r for r in rows if r['dir'] == 'Data' and not r['family']]
+print('\nData modules without a family:', len(unf), ' '.join(r['module'].split('.')[-1] for r in unf[:60]))
