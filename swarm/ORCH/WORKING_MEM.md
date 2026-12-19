@@ -18,18 +18,19 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 01:41 EST
+## Active work · 19 Dec 2026, 06:10 EST
 
-**One job queued, X261 paused with 233 min.** [33577967](../../rounds/pressure-verification/JOBS.md)
-at `fc8f27f` passed stage 1 and failed only in X261's draft `TransverseAlgTaylorRows`.
-X261 raised the local `simp` step limit for `rowN` at `1c07432` (only that file and its
-generator). Rerun `X261/stage2` is job `33677465` (12 h, 128 GiB) from the build of
-run-33577967-3. X261's report of the old pin is `result_3.md`.
+**X261 running, no cluster job.** The combined check passed: stage 1 of
+[33577967](../../rounds/pressure-verification/JOBS.md) at `fc8f27f` and the stage-2 rerun
+33677465 at `1c07432` (seven targets, six Path roots, `rowN` and `moments` standard, exactly
+five inherited obligations). X261 resumed at 06:05 on cores 2–3 with 233 min and 3 GB to retire
+the 290 originals statically and write its final report. Earlier reports: `result_3.md`, `result_4.md`.
+The cluster login expired overnight and needed the user's Duo: check ssh at every check-in.
 
-1. When 33677465 passes: check the seven targets, the six Path roots, exactly five inherited
-   obligations and the rowN query, relay the stripped logs to X261 and resume it (cores 2–3).
-   All five obligations must close in the joint audit. Retire the 290 originals only on
-   success. Keep run-33577967-3, attempt 2 and donors 33362312, 33394430 and 33398643-3 until then.
+1. When X261 ends: read its result. Proof referee only if it reports a new open lemma, gap,
+   change of meaning or unfamiliar certificate method. All five inherited obligations must
+   close in the joint audit. Keep run-33577967-3, run-33677465-0, attempt 2 and donors
+   33362312, 33394430 and 33398643-3 until the joint audit passes.
 2. Join final X261 including X263 to `X310stage` at `9de681f`, then current administration.
    Trial `5d9d712` has the intended layout. Keep 93 X261 and 15 X263 Data rows, drop the old
    M232 row and verify frozen files and the R24 record are unchanged. The last merged audit
