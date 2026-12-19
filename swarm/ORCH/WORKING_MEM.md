@@ -9,7 +9,7 @@ with `open_round.sh 25` after the joint audit passes and the join is merged. The
 start these two at the opening: a cost map by build time, peak memory and
 past attempts (Opus); a careful statement of the X186 theorem (Fable, careful review);
 then, to agree later, independent Fable lanes on new proofs of the costliest parts and a
-build-speed lane (Opus). The new theorem's name: proposed `QS.PressureRigidityIsodynamic`.
+build-speed lane (Opus). The new theorem's name: `QS.Rigidity` (the user, 19 Dec).
 
 ## After every compaction or restart
 
