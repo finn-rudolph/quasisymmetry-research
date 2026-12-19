@@ -1,14 +1,26 @@
 # M274 · QS.Rigidity in the shape of the paper's theorem, with a nowhere-zero field
 
-**Stated, with one witness proved; the theorem itself is a `sorry`.** This report carries over `result_2.md` and
-adds the one edit the user decided on 19 Dec 2026 (INBOX 12:00): `QS.Rigidity` now assumes that `B` is nowhere zero
-on `U`. Nothing else in the statement changed. What needs attention:
+**Stated, with one witness proved; the theorem itself is a `sorry`.** The careful referee found both statements and
+all six definitions FAITHFUL (`REVIEW.md`, at `1269938`). This report carries over `result_3.md` with the text
+corrections that review recommends. No Lean file changed since `d7710d9`. What needs attention:
 
-1. **One difference from what was proved remains on the side of asking more:** the pressure is not assumed constant
-   on the flux surfaces (flag 4). It closes by a short argument by hand, which is not in Lean.
-2. **Conclusions 3 to 6 go beyond the paper's theorem.** They are proved in fc0f10e6, whose hypotheses now differ
-   from these on the side of asking more only by flag 4.
+1. **One explicit hypothesis of the proved theorems is not assumed here:** pressure constant on each flux surface
+   (flag 4). It follows from the chart equations; the referee verified the argument, also for `C¹` angles. It is not
+   in Lean, and a proof of `QS.Rigidity` from X186 must supply it.
+2. **Conclusions 3 to 6 go beyond the paper's theorem.** They are those of fc0f10e6, which needs flag 4 and no more.
 3. **The full `check.sh` was not run** (as before: 50 heavy modules are not compiled in this worktree).
+
+## The text corrections of this revision
+
+All from `REVIEW.md`. They touch `lean-pressure/statements/Rigidity.md` and this report only.
+
+- **Flag 9 and the comparison in `Rigidity.md` replaced.** My claim that the restated theorem does not imply frozen
+  44 was wrong: `QS.Rigidity` implies `QS.PressureRigidity` mathematically. The referee's text is used in both places.
+- **The witness's preferred chart.** `Rigidity.md` now says "a periodic function of the first angle (automatically
+  smooth here)", which is what `HasPreferredPhase` asks.
+- **The reading of "surrounding".** My claim that a weaker reading would widen the hypothesis was wrong (Readings).
+- **Smoothness of profiles.** Not flagged before: under the hypotheses every represented profile is smooth, so the
+  smooth `b` of the hypothesis and the merely periodic `b` of conclusions 4 and 5 differ only literally (flag 6).
 
 ## The edit of 12:00
 
@@ -19,7 +31,7 @@ on `U`. Nothing else in the statement changed. What needs attention:
 - The witness proof supplies the new field from the resonant filling (`h.equilibrium.nonzero`). It is still proved.
 - `lean-pressure/statements/Rigidity.md`: a sixth property "Nonzero field" of a quasisymmetric filling; the theorem
   sentence; a line under the exact source saying that the excerpt does not state it and that it is the user's
-  decision; the sentences that allowed zeros removed; "Relation to what was proved" now lists four differing respects.
+  decision; the sentences that allowed zeros removed. (Its comparison paragraph has since been replaced, see above.)
 - Register: the hash of the definitions row, and the source cells of the definitions and theorem rows.
 - Comments that the edit made false are corrected (header and two docstrings of the definitions file,
   `QS/Proofs/Rigidity.lean`, `QS/Proofs/RigidityZeros.lean`). In `RigidityZeros.lean` the corollary for a filling is
@@ -38,7 +50,7 @@ on `U`. Nothing else in the statement changed. What needs attention:
 Proof files: `QS/Proofs/Rigidity.lean` (`QS.Rigidity.proof := sorry`), `QS/Proofs/Rigidity_witness.lean` (proved),
 `QS/Proofs/RigidityScope.lean` (proved lemmas for the witness), `QS/Proofs/RigidityZeros.lean` (proved, not used by
 the statement, see flag 2). Three rows `draft M274` in `lean-pressure/STATEMENTS.md`. Commits `0d44a0e`, `5adbd52`,
-`c4882cf` (the restatement) and `d7710d9` (this edit).
+`c4882cf` (the restatement), `d7710d9` (the nowhere-zero field) and `d901d87` (text corrections, no Lean change).
 
 **Hypothesis**, `IsQuasisymmetricFilling U Γ B p s`:
 
@@ -53,14 +65,14 @@ the statement, see flag 2). Three rows `draft M274` in `lean-pressure/STATEMENTS
 | quasisymmetric on every flux surface | `∀ t ∈ s '' (U \ Γ), IsQuasisymmetricOn (leaf (U \ Γ) s t) B s`: a chart, `Nat.Coprime M.natAbs N.natAbs`, `ContDiff ℝ ∞ b`, `b` periodic, `‖B (X u)‖ = b (M u.1 − N u.2)` |
 
 **Conclusion**, for one `o`, `e`, `r`, with `t` over `s '' (U \ Γ)`: (1) `IsAxisCircle Γ o e r`; (2)
-`IsRotationSymmetry U Γ B s (s '' (U \ Γ)) o e`; (3) the strength is not constant on the levels below some `t₀`;
+`IsRotationSymmetry U Γ B s (s '' (U \ Γ)) o e`; (3) the strength is not constant on the levels at or below some attained `t₀`;
 (4) `HasPreferredHelicity` on every level of nonconstant strength; (5) `HasPreferredPhase` on every level of constant
 strength; (6) `ForceFreeProfileOn U Γ B s (s '' (U \ Γ))`. Items 1, 2, 4 and 6 use frozen predicates.
 
 ## Where the precise statement differs from what was proved
 
 Proved: fc0f10e6 with X186 (accepted), and 9bf982ee with the frozen `QS.PressureRigidity`. One line each. The
-numbering is that of `result_2.md`.
+numbering is that of `result_2.md` and of `REVIEW.md`.
 
 *The statement asked more; closed by the user's decision of 19 Dec 2026 (`B` nowhere zero on `U`):*
 
@@ -70,26 +82,34 @@ numbering is that of `result_2.md`.
    regular level with Boozer angles the field is identically zero or nowhere zero.
 3. **Conclusion 6 on a surface where `B ≡ 0`. Closed.** For the same reason.
 
-*The statement asks more (a gap, left open, not repaired):*
+*An explicit hypothesis of the proved theorems that is not assumed here, and follows:*
 
 4. **Pressure constant on each flux surface.** Assumed in the proved theorems (`IsRegularLabel.pressure`); not
-   assumed here. By hand it follows from the angles: `β = I dϑ + G dφ` is closed, so `curl B` is tangent to the
-   surface, so `∇p = curl B × B` is normal to it and `p` is constant on the connected surface. Not formalized.
-5. **Conclusions 3 to 6.** The paper's theorem claims only conclusions 1 and 2. In fc0f10e6 conclusions 3 to 6 are
-   proved with the pressure condition of flag 4; that is now the only hypothesis they would need beyond these.
+   assumed here. It follows from the chart equations: with `B ≠ 0` they make the angles smooth, the covariant row is
+   closed, so `curl B` is tangent to the surface, `∇p = curl B × B` is normal to it and `p` is constant on the
+   connected surface. The referee verified this (`REVIEW.md`, 4 and 6) and names the lemmas a proof can use. Not
+   formalized. The referee's finding: no mathematical hypothesis is outstanding for X186.
+5. **Conclusions 3 to 6.** The paper's theorem claims only conclusions 1 and 2. fc0f10e6 gives all six with the
+   pressure condition of flag 4, which follows here.
 
 *The statement asks less (hypothesis narrower than what was proved; no gap):*
 
-6. **Smooth profile.** Here `b` is `C^∞`; proved for any `2π`-periodic function `b`.
+6. **Smooth profile.** Here `b` is `C^∞`; proved for any `2π`-periodic function `b`. This is a literal difference
+   only: under the other hypotheses the angles `X` are smooth and `b(z) = |B(X(Mz/d, −Nz/d))|` with `d = M² + N²`,
+   so every represented profile is smooth and no example is lost.
 7. **Normalized label.** Here `s` is positive and bounded with infimum `0`, so its values are `(0, c)`; proved for a
    label with any open interval of values. "Surrounding" and "shrinking" are otherwise the same conditions.
-8. **Angles on every surface.** Here Boozer angles are assumed on every surface; fc0f10e6 assumes none on a surface of
-   constant strength (X186 constructs them), and 9bf982ee has no such surface.
+8. **Angles on every surface.** Here Boozer angles are assumed on every surface; fc0f10e6 needs them supplied only on
+   surfaces of varying strength (X186's own wording assumes them on all), and 9bf982ee has no other surface.
 
-*Neither direction:*
+*Comparison (the referee's text, replacing my earlier flag 9):*
 
-9. **No formal comparison with frozen 44.** Because of 4, 6 and 7 the restated theorem neither implies
-   `QS.PressureRigidity` in Lean nor follows from it. No comparison lemma is provided.
+9. The accepted extension fc0f10e6 gives all six conclusions with leafwise pressure explicitly assumed. This pressure
+   property follows here from the chart equations. The extension requires supplied angles only on varying leaves.
+   Frozen 44 requires varying strength on every leaf, so its inner variation is automatic and its constant-leaf case
+   empty. Both older formulations permit general open label intervals and require no explicit smoothness of the
+   periodic profiles. After smooth relabeling and the chart regularity argument, the new theorem implies 44
+   mathematically. No Lean comparison is supplied.
 
 *Same as proved, though the paper words it differently:* Boozer angles (`C¹` diffeomorphism with constants `I, G, O,
 R` is the frozen `IsJointChart`, signs as in the table); the axis; the solid torus; the levels as compact connected
@@ -105,10 +125,12 @@ Those marked **(changes the theorem)** alter what is asserted; the others fix no
   exists, and is quasisymmetric on every flux surface. I quantify over every label: for each regular flux label on
   whose levels `B` is quasisymmetric, the rotation preserves each of its levels. Where all field lines are closed
   (the witness) labels with different levels exist, so "every flux surface" needs the label named.
-- **Surrounding and shrinking (changes the theorem).** "An embedded torus surrounding `Γ`" and "shrink to `Γ` as
-  `s → 0`" are read as in 9bf982ee: the axis with all levels up to `t` is a compact neighbourhood of the axis, the
-  infimum of `s` is `0`, and small values of `s` occur only near the axis. A weaker reading of "surrounding" (the
-  axis in the bounded side of each torus) would widen the hypothesis.
+- **Shrinking (changes the theorem).** "Shrink to `Γ` as `s → 0`" is read without vacuity: the infimum of `s` is `0`
+  and small values of `s` occur only near the axis. A limit that may be vacuous would widen the hypothesis.
+- **Surrounding.** "An embedded torus surrounding `Γ`" is read as in 9bf982ee: the axis with all levels up to `t` is
+  a compact neighbourhood of the axis. Corrected: I had written that a weaker reading of "surrounding" would widen
+  the hypothesis. It would not. The referee shows that this condition follows from the others, the shrinking
+  included (`REVIEW.md`, 7). It is kept in the definition for clarity.
 - **Nowhere zero.** `B(x) ≠ 0` at every point of `U`, the axis included.
 - **Closed field line.** A periodic orbit that is not a point, embedded as a `C¹` closed curve.
 - **`B·∇s = 0` "in `U`".** Asked on `U \ Γ`, where `s` is defined.
@@ -127,7 +149,7 @@ Those marked **(changes the theorem)** alter what is asserted; the others fix no
 `Γ` the unit circle: the hypothesis holds for every constant pressure, the nowhere-zero field included; the values of
 the label are `(0, 1/4)`; the axis is the unit circle; the rotations about the vertical axis are symmetries in the
 sense of conclusion 2; no level has constant strength; every level has Boozer angles in the preferred marking with
-strength a function of the first angle. The hypothesis asks for a smooth profile, which the existing example proofs
+strength a periodic function of the first angle (automatically smooth here). The hypothesis asks for a smooth profile, which the existing example proofs
 did not give: I proved that the inverse of the normalized primitive of a smooth positive periodic weight is smooth
 (`QS.FillingExample.contDiff_reparam_infty`) and from it `contDiff_resStrength`.
 
@@ -145,16 +167,19 @@ needs the smoothness of its own profile.
   hypotheses make an open interval.
 - `HasPreferredPhase` asks only that its `b` be periodic; on a surface of constant strength it is constant.
 - Conclusion 4 quantifies over the frozen primitive representations, whose `b` need not be smooth; on a surface of
-  nonconstant strength the data of the hypothesis are one.
+  nonconstant strength the data of the hypothesis are one. In both places smoothness is automatic (flag 6).
 
 ## Not stated, not done
 
 - Nothing in the theorem was left unstated. No library was missing.
-- The argument by hand in flag 4 (pressure) is internally checked and not in Lean.
-- Blind packets: `swarm/M274/review/blind/` holds the earlier revision and is left untouched, since a referee is
-  reading it; `swarm/M274/review/blind_2/` holds this revision (11 files). They differ in the one line named above.
+- The pressure argument of flag 4 is not in Lean. It is checked by me and by the careful referee.
+- Blind packets: `swarm/M274/review/blind_2/` holds the current Lean revision (11 files); `review/blind/` holds the
+  one before the edit of 12:00. They differ in the one line named above.
 
-## Checks, rerun after the edit
+## Checks
+
+Run after the edit of 12:00 (`d7710d9`); the referee repeated the first two at `1269938` with the same outcome. No
+Lean file changed since, so the builds were not run again for the text corrections. The register check was.
 
 - Targeted `lake build` of `QS.Defs.QuasisymmetricFilling`, `QS.Statements.Rigidity`,
   `QS.Statements.Rigidity_witness`, `QS.Proofs.Rigidity`, `QS.Proofs.RigidityScope`, `QS.Proofs.Rigidity_witness`,
