@@ -1,0 +1,12 @@
+Sheared source lengths [((2, 0), 32), ((3, 0), 669), ((3, 2), 218), ((4, 0), 8025), ((4, 2), 3266), ((4, 3), 1619)]
+Fixed-disk sizes [((2, 0), 23), ((3, 0), 184), ((3, 2), 107), ((4, 0), 832), ((4, 2), 662), ((4, 3), 360)]
+Rows two and three agree as polynomials before imposing the lower equations.
+R20 fixes P. For b != -1 it also gives j=0 and R i^2 = 3-2b-2e.
+The projected R30 gives the same conclusions at b = -1.
+H40=H13=0, H22=e/4, solve P1 and i. Remaining equation (b+1)L=0.
+All fourth projections agree after R32 and the displayed lower substitutions.
+b = -1 -2*(e - 2)*(9*e**2 - 30*e + 23)/3 -2*e*(3*e**2 - 21*e + 32)/3
+  degrees 3 3 checked gcd 1
+b != -1 2*(s - 2)*(3*s - 4)*(4*s**4 - 35*s**3 + 94*s**2 - 106*s + 44) 3*(s - 2)**2*(s**2 - 2)
+  degrees 6 4 checked gcd s - 2
+PASS. No moving affine V branch, with arbitrary real profiles and either sign of the slope.

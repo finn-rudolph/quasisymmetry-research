@@ -1,0 +1,3 @@
+  ratio 1 primitive tests 1 - 2*d 180*d**3 + 10599*d**2 - 2661*d + 703 checked gcd 1
+  ratio 9943617/973973 primitive tests 2785971426400*d**2 - 8862175375458*d + 5301703758479 -3218180539469440*d**4 + 18951586205575860*d**3 - 17757180465419849*d**2 + 6732546396764281*d + 3727097742210737 checked gcd 1
+PASS. Neither possible lift at y=5/583 satisfies R20.
