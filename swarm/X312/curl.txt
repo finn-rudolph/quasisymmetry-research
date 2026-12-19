@@ -1,0 +1,24 @@
+speed 1 shape 2 costs 10 0 1 7 2 14 terms
+speed 1 shape 3 costs 134 59 59 88 153 205 terms
+speed 1 shape 4 costs 1394 687 926 1017 1803 1768 terms
+speed 1 shape 5 costs 8514 4728 7876 7181 12720 11480 terms
+Q2 terms 11 degrees B,K,Ki (1, 1, 0)
+Q3 terms 89 degrees B,K,Ki (1, 2, 2)
+C32 terms 62 degrees B,K,Ki (1, 2, 0)
+Q4 terms 672 degrees B,K,Ki (1, 3, 5)
+C42 terms 444 degrees B,K,Ki (1, 3, 3)
+C43 terms 216 degrees B,K,Ki (1, 3, 2)
+H terms 388 degrees B,K,Ki (0, 0, 0)
+L terms 496 degrees B,K,Ki (0, 0, 0)
+speed 2 shape 2 costs 24 4 1 9 26 27 terms
+speed 2 shape 3 costs 263 110 183 136 368 363 terms
+speed 2 shape 4 costs 2160 1001 1814 1474 2922 2648 terms
+speed 2 shape 5 costs 11700 6350 11825 9015 16304 14253 terms
+Q2 terms 22 degrees B,K,Ki (1, 1, 1)
+Q3 terms 177 degrees B,K,Ki (1, 1, 4)
+C32 terms 102 degrees B,K,Ki (1, 1, 2)
+Q4 terms 930 degrees B,K,Ki (1, 2, 7)
+C42 terms 650 degrees B,K,Ki (1, 2, 5)
+C43 terms 331 degrees B,K,Ki (1, 2, 4)
+B terms 90 degrees B,K,Ki (0, 0, 0)
+PASS. Direct scalar recurrences executed for both speeds.

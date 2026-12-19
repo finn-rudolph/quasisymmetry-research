@@ -1,0 +1,4 @@
+Frenet to harmonic frame, speed factors and constant normal spin verified.
+Two semisimple endpoint matrices with norm (a^2-a^-2)/4.
+Constant rotation and translation = bracket with either endpoint.
+PASS. Nonzero endpoint cross product = -i e3/2.

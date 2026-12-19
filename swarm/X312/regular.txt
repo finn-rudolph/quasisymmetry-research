@@ -1,0 +1,57 @@
+Pole test j = 3 verified: 12/5*B*Ki^2*om^2*I2^2*U + 18/5*B*Ki*A*om^2*I2^2*U - 3*B*Ki*om^2*U - 12/5*Ki^2*om^2*I2^2*V - 6/5*Ki*A*om^2*I2^2*V + 3*Ki*om^2*V
+Pole test j = 4 verified: 8/3*B*Ki^2*om^2*I2^2*U + 16/3*B*Ki*A*om^2*I2^2*U - 4*B*Ki*om^2*U - 8/3*Ki^2*om^2*I2^2*V - 8/3*Ki*A*om^2*I2^2*V + 4*Ki*om^2*V
+Speed 1
+pivot Q2 (0, 1) b11 -2*om^2 to 0 terms
+pivot C32 (0, 1) c21 -3/2*om to 1 terms
+pivot Q2 (1, 0) b02 -2*om^2 to 2 terms
+pivot Q3 (-1, 0) b20 -4*om^2 to 3 terms
+pivot C32 (1, 0) j2 -1/2 to 5 terms
+pivot Q3 (1, 0) c12 -12*om^2 to 2 terms
+pivot Q2 (0, 0) pp -2/3 to 4 terms
+pivot C32 (0, 0) I4 -1 to 16 terms
+pivot Q3 (0, 0) c30 -8*A*om^2 to 13 terms
+pivot Q3 (0, 1) U -4*om to 0 terms
+Third binormal pole 12 terms; I=0 gives 1/3*A*om^2 - 1/3*Ai*om^2 + 1/2
+pivot C43 (0, 0) e13 2*A*om to 0 terms
+pivot C42 (0, 1) e31 -18/5*om to 0 terms
+pivot C43 (0, 1) e04 8/5*om to 37 terms
+pivot C42 (1, 0) e22 -6/5*om to 37 terms
+pivot Q4 (1, 0) e40 -12*om^2 to 35 terms
+pivot Q4 (0, 0) pp2 -6/5 to 42 terms
+Regular shape 4; y4 pole 28 D 40
+remaining Q4 terms 12 degrees (0, 2, 0)
+remaining C42 terms 52 degrees (0, 2, 0)
+remaining C43 terms 12 degrees (1, 1, 0)
+shape 1 terms 1 1 0 degrees (0, 0, 0) (0, 0, 0) (-1, -1, -1)
+shape 2 terms 7 5 0 degrees (1, 1, 0) (1, 1, 0) (-1, -1, -1)
+shape 3 terms 46 45 20 degrees (1, 1, 0) (1, 1, 0) (1, 1, 0)
+shape 4 terms 214 190 105 degrees (1, 2, 0) (1, 2, 0) (1, 1, 0)
+last work 696 455 542 642 724 954
+last projection 82 terms, variables ['A', 'Ai', 'om', 'I2', 'V']
+Speed 2
+pivot Q2 (0, 1) b11 -8*om^2 to 0 terms
+pivot C32 (0, 1) c21 -3*om to 0 terms
+pivot Q2 (1, 0) b02 -8*om^2 to 1 terms
+pivot C32 (1, 0) j2 -1/2 to 5 terms
+pivot Q3 (1, 0) c12 -48*om^2 to 2 terms
+pivot Q2 (-1, 0) b20 16/3*om^2 to 7 terms
+pivot Q2 (0, 0) pp -2/3 to 8 terms
+pivot Q3 (-1, 0) c30 16*om^2 to 19 terms
+pivot C32 (0, 0) I4 -1 to 25 terms
+pivot C43 (0, 0) e13 4*A*om to 1 terms
+pivot C42 (0, 1) e31 -36/5*om to 1 terms
+pivot C43 (0, 1) e04 16/5*om to 55 terms
+pivot C42 (1, 0) e22 -12/5*om to 56 terms
+pivot Q4 (1, 0) e40 -48*om^2 to 55 terms
+pivot Q4 (0, 0) pp2 -6/5 to 57 terms
+pivot C43 (1, 0) U -2/15 to 0 terms
+remaining Q3 terms 25 degrees (0, 0, 0)
+remaining Q4 terms 47 degrees (0, 0, 1)
+remaining C42 terms 54 degrees (0, 0, 0)
+shape 1 terms 1 1 0 degrees (0, 0, 0) (0, 0, 0) (-1, -1, -1)
+shape 2 terms 21 17 4 degrees (1, 1, 0) (1, 1, 0) (1, 1, 0)
+shape 3 terms 107 106 47 degrees (1, 2, 0) (1, 2, 0) (1, 1, 0)
+shape 4 terms 387 388 183 degrees (1, 3, 0) (1, 3, 1) (1, 2, 0)
+last work 1332 751 993 876 1844 1670
+last projection 6 terms, variables ['A', 'om', 'I2']
+PASS. Pole responses and regularity-pruned calculations.

@@ -1,0 +1,5 @@
+Both shape recurrences and six lower rows match at speed 1
+All projected coefficients before any lower pivots agree: [('H', 388), ('L', 496)]
+Both shape recurrences and six lower rows match at speed 2
+All projected coefficients before any lower pivots agree: [('B', 90)]
+PASS. Internal comparison using K,B and k,w respectively.
