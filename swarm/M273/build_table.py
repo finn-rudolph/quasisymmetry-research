@@ -65,6 +65,32 @@ REG = {'QS.Data.TransverseInvPoleLimits': 855, 'QS.Data.TransverseInvOrigin': 27
        'QS.Lib.HorizonSectionCheck': 1266, 'QS.Data.TransverseAlgTaylorRows': 203}
 for m, s in REG.items():
     rec[m].append((float(s), 'rounds/R24/JOBS.md or rounds/pressure-verification/JOBS.md', 'register text'))
+# Dedicated module timings and process peaks stated in register prose (register_times.py lists the rows): module ->
+# (elapsed s, CPU s or None, process peak GiB or None, job, note). Latest passing version found in the register;
+# the current file may differ from the version timed.
+REGP = {
+    'QS.Lib.ClockDiskInputFiveShape': (21591, 21436, 364, 33394723, 'X257/fiveSteps; steps sequential'),
+    'QS.Lib.ClockDiskInputFiveCompare': (7808, 7711, 673, 33394723,
+                                         'X257/fiveSteps; X270/joint 33458156: 7302 s, 673 GiB'),
+    'QS.Proofs.ClockProfileIdentity': (10621, 8821, 380, 33440778, 'X273/integrated'),
+    'QS.Data.ClockHarmonicMatchedLast': (12373, 12179, 540, 33459018,
+                                         'X245/harmonic; 7407 s of it system time'),
+    'QS.Proofs.AlgStarDirect': (2927, 2915, 338, 33419023, 'X271/grouped (combined test kept)'),
+    'QS.Proofs.CubicExampleRows': (29085, 28943, 47, 33436240, 'X299/witnesses; witness of 20/26'),
+    'QS.Data.QuarticRigidityFullFifth': (2602, 2468, 239, 33459110, 'X254/endpoints'),
+    'QS.Proofs.QuarticRigidityHalfLast': (4837, 4857, 92, 33459110, 'X254/endpoints'),
+    'QS.Proofs.PlaceMixtureJCheck': (11146, 11076, 153, 33424971, 'X308/balanced; build 11175 s wall'),
+    'QS.Lib.ClockOrdinaryPoleDivergentCheck': (8417, 8334, 130, 33547453, 'X310/clock; build CPU incl. deps'),
+    'QS.Lib.HorizonSectionCheck': (1266, 2411, 111, 33547450, 'X310/section; CPU and peak of the whole build'),
+    'QS.Proofs.TransverseCenterRightDirect': (198, None, 6, 33419885, 'X272/grouped, shared reads kept'),
+    'QS.Proofs.AlgIsotropicCheck': (38, None, 3, 33424912, 'X309/reads; 7976 s and 693 GiB before X309'),
+    'QS.Data.TransverseInvRawNormal': (45354, None, 87.7, 33398643,
+                                       'X261/normal, 8 cores; peak is the batch peak 91986872 KiB of the chain build'),
+}
+rec_peak = {}
+for m, (s, cpu, pk, jid, note) in REGP.items():
+    rec[m].append((float(s), 'register job %d (%s)' % (jid, note), 'register text'))
+    rec_peak[m] = (pk, cpu, jid)
 
 # --- companions ----------------------------------------------------------------------------------------------
 names = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(LP, 'QS/Statements/*.lean')))
@@ -103,7 +129,7 @@ FAM = [
     (r'AlgStar|AlgSecondary|AlgIsotropic|AlgFastBranch|AlgFastConic', '13+20 signed pressure equation (AlgStar)'),
     (r'LargeTilt', '13+20 large tilt at the origin'),
     (r'ParticularAlg|^Alg', '20 particular algebraicity'),
-    (r'PlaceMixture|ParticularPlace|PlaceProjection|PlaceSpin|PlaceZero|Place', '21 places (Bezout mixtures)'),
+    (r'^(PlaceMixture|ParticularPlace|Place)', '21 places (Bezout mixtures)'),
     (r'QuarticRigidity|QuarticExample', '23 quartic transport'),
     (r'ClockOrdinaryPole|RowLift', '25 ordinary curvature poles'),
     (r'ClockDiskInput|ClockBounded|ClockRationalProjection', '25 fifth-order inputs, bounded comparisons'),
@@ -156,6 +182,7 @@ for m in sorted(mods):
         home='+'.join('%d %s' % (NUM[h], h) for h in sorted(home, key=lambda h: NUM[h])),
         n_users=len(users), family=family(m), source_kb=round(size[m] / 1e3, 1),
         rec_n=len(rs), rec_min_s=lo, rec_max_s=hi, rec_file=src,
+        rec_cpu_s=rec_peak.get(m, (None, None, None))[1], rec_peak_gib=rec_peak.get(m, (None,))[0],
         meas_status=me.get('status', ''), elapsed_s=mm.get('wall'),
         cpu_s=round(mm['user'] + mm['sys'], 1) if mm else None,
         peak_rss_gb=round(mm['maxrss_kb'] / 2 ** 20, 2) if mm else None,

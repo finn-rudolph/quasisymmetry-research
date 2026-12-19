@@ -1,0 +1,46 @@
+# M273 per-companion summary (companions.py). home: modules whose lowest companion users include it (a shared module counts for each of its home companions). Seconds: measured elapsed where returned, else the largest recorded time; 0 = unknown.
+num	companion	closure	home_modules	home_seconds	home_peak_gib	chain_into_proof_s	shared_home	closure_seconds	imports_proofs_of	proof_imported_by	direct_imports	direct_consumers	witness_own_seconds	witness_chain_s	top_modules
+1	JointBoozerAtlas	22	22	0	0.0	0	11	0		2,41,42,43,44		2,42	0	0	
+2	RegularAngularAction	35	13	0	0.0	0	4	0	1	41,43,44	1	41	0	0	
+3	AngularDefect	17	17	0	0.0	0	10	0		6,7,9,11,12,16,17,30,32,33,34,35,36,37,38,39,40,41,43,44		6,7,17,32,34,36	0	0	
+4	AxialStrength	19	19	0	0.0	0	16	0		5,41,43,44		5	0	0	
+5	CoreActionExtension	42	23	0	0.0	0	11	0	4	41,43,44	4	41	0	0	
+6	PrimitiveRanks	38	21	0	0.0	0	18	0	3	9,11,37,38,39,40,41,43,44	3	9,37,38,39	0	0	
+7	SingularDefectBounds	38	21	0	0.0	0	9	0	3	12,16,39,40,41,43,44	3	12,39	0	0	
+8	ClosedFrenetCircle	14	14	0	0.0	0	10	0		11,16,30,32,33,35,36,39,40,41,43,44		11,16,30,32,36	0	0	
+9	ZeroHessianMoments	82	44	0	0.0	0	13	0	3,6	11,41,43,44	6	11	0	0	
+10	PeriodicMomentRigidity	60	60	0	0.0	0	57	0		11,41,43,44		11	0	0	
+11	ZeroHessianCircle	153	6	0	0.0	0	0	0	3,6,8,9,10	41,43,44	8,9,10	41	0	0	
+12	RankOneDisk	140	102	0	0.0	0	77	0	3,7	16,41,43,44	7	16	0	0	
+13	TransverseKernelRigidity	1230	1230	136217	338.0	82188	922	136217		16,41,43,44		16	0	0	TransverseInvRawNormal 45354, TransverseInvSignedForms 13963, TransverseInvPole 13182
+14	BinormalMixedRigidity	222	222	0	0.0	0	143	0		16,41,43,44		16	0	0	
+15	BinormalSliceRigidity	169	169	0	0.0	0	125	0		16,41,43,44		16	9	9	
+16	RankOneCircle	1483	7	7	0.0	82195	1	136224	3,7,8,12,13,14,15	41,43,44	8,12,13,14,15	41	0	0	RankOneCircle 7
+17	DefiniteBoozerDisk	75	58	0	0.0	0	34	0	3	30,41,43,44	3	30	0	0	
+18	RadialTransport	27	27	0	0.0	0	14	0		19,22,23,24,25,26,29,30,41,43,44		19	0	0	
+19	PressureRows	99	72	0	0.0	0	55	0	18	22,23,24,25,26,29,30,41,43,44	18	22,24	0	0	
+20	ParticularAlgebraicity	1224	1224	73773	338.0	68283	1044	73773		22,23,26,29,30,41,43,44		22,26	29499	29275	TransverseInvRawNormal 45354, TransverseInvRawR43 11310, TransverseInvRawArea 9012
+21	ParticularPlaces	583	583	15464	153.0	12251	291	15464		22,23,29,30,41,43,44		22	473	309	PlaceMixtureJCheck 11146, PlaceMixtureHalfCheck 916, PlaceMixtureLineCheck 506
+22	ParticularConics	1601	16	40	0.0	68283	3	87923	18,19,20,21	23,29,30,41,43,44	19,20,21	23	455	309	ParticularConicRates 19, ParticularConicBounds 14, ParticularConicCurve 6
+23	QuarticRigidity	1694	93	7964	239.0	68283	1	95886	18,19,20,21,22	29,30,41,43,44	22	29	13	317	QuarticRigidityHalfLast 4837, QuarticRigidityFullFifth 2602, QuarticRigidityTop 63
+24	ActiveClockField	276	177	507	0.0	411	175	507	18,19	25,26,29,30,41,43,44	19	25	23	278	ActiveClockFieldInfinity 104, PressureInputRow3PU 38, PressureInputRow3X3 36
+25	ClockCurveExclusion	1133	857	71261	673.0	29746	200	71768	18,19,24	26,29,30,41,43,44	24	26	414	309	ClockDiskInputFiveShape 21591, ClockHarmonicMatchedLast 12373, ClockProfileIdentity 10621
+26	CubicFirstExclusion	1960	5	23	0.0	68283	1	144192	18,19,20,24,25	29,30,41,43,44	20,25	29	29472	29275	QuarticRigidityPhases 23
+27	IndependentClockDimension	352	352	2080	111.0	1639	283	2080		28,29,30,41,43,44		28	414	309	HorizonSectionCheck 1266, ActiveClockFieldInfinity 104, PressureInputRow3PU 38
+28	IndependentClockExclusion	726	374	58	0.0	1639	93	2138	27	29,30,41,43,44	27	29	414	309	ParticularPlaceLimits 17, ParticularPlaceGerm 8, ParticularPlaceWeight 8
+29	PressureP6Rigidity	2709	2	0	0.0	68283	0	166987	18,19,20,21,22,23,24,25,26,27,28	30,41,43,44	23,26,28	30	4	309	
+30	DefiniteCircle	2776	3	0	0.0	68283	1	166987	3,8,17,18,19,20,21,22,23,24,25,26,27,28,29	41,43,44	8,17,29	41	0	0	
+31	MagneticTimeAnalytic	16	16	0	0.0	0	3	0		33,34,35,39,40,41,43,44		33,34	0	0	
+32	ResonantAzimuthal	59	34	0	0.0	0	7	0	3,8	33,35,39,40,41,43,44	3,8	33	0	0	
+33	NonzeroPairingJoin	99	25	0	0.0	0	5	0	3,8,31,32	35,39,40,41,43,44	31,32	35,39	0	0	
+34	ZeroPairingJoin	153	121	0	0.0	0	7	0	3,31	35,41,43,44	3,31	35	0	0	
+35	PropagateRotation	217	3	0	0.0	0	0	0	3,8,31,32,33,34	41,43,44	33,34	41	0	0	
+36	FormalRotation	50	25	0	0.0	0	6	0	3,8	40,41,43,44	3,8	40	0	0	
+37	BinormalTraceRotation	92	54	0	0.0	0	30	0	3,6	40,41,43,44	6	40	0	0	
+38	BinormalKernelRotation	116	78	0	0.0	0	30	0	3,6	40,41,43,44	6	40	0	0	
+39	ZeroHessianRotation	471	335	0	0.0	0	27	0	3,6,7,8,31,32,33	40,41,43,44	6,7,33	40	0	0	
+40	CircleRotation	566	4	0	0.0	0	0	0	3,6,7,8,31,32,33,36,37,38,39	41,43,44	36,37,38,39	41	0	0	
+41	AngularRigidity	3980	4	0	0.0	82195	0	229727	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40	43,44	2,5,11,16,30,35,40	43			
+42	PreferredHelicity	27	5	10	0.0	10	2	10	1	44	1	44			PreferredHelicity 10
+43	ForceFreeProfile	3986	6	0	0.0	82195	0	229727	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41	44	41	44	0	0	
+44	PressureRigidity	3991	2	0	0.0	82195	0	229737	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43		42,43				

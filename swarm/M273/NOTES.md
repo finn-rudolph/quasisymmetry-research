@@ -1,4 +1,4 @@
-STATUS 10:18 | now: writing cost_map.md from records + structure | since last: main submitted as 33713390 (pending); giants held for the user; def/proof-split what-if 22.8 h -> 19.0 h | next: cost_map.md, ranked list, result.md; merge main when it returns
+STATUS 10:32 | now: cost_map.md drafted from records (ranked lanes, build targets, gaps); syncing | since last: companions.tsv gains direct companion edges, closure and witness costs; RawNormal peak unit fixed (87.7 GiB batch); INBOX read (nothing new) | next: result.md; poll 33713390, merge when it returns
 
 # M273 notes
 
@@ -46,3 +46,14 @@ Start 2026-12-19 09:56 EST; 4 h budget (cluster pauses do not count).
 - 23's final split route (X225, 33144386): three checks passed on 2 cores, 32 GB, 4 h 04 including
   dependencies, peak 21.7 GB. Earlier 23 routes: 395 GB (X240/stack), OOM at 320 GB (X254/half).
 - Join job 33701935 timed FullFifth and HalfLast one-thread, but both were cache hits (user 2 s): no measurement.
+
+## 10:32 · cost_map.md (records only)
+- companions.py now also writes closure_seconds, direct companion imports/consumers (transitive reduction of
+  proof-module imports) and witness costs. Only 20's and 26's witnesses are costly (CubicExampleRows).
+- build_table.py: RawNormal's REGP peak is the X261/normal batch peak 91,986,872 KiB = 87.7 GiB (was written 92).
+- Caveat found in X261/result_3.md: the chain's definitions (vN31, coN31, coN22, ...) exhausted 30M heartbeats in
+  pending-mvar synthesis and carry 350M budgets. whatif.py takes the definitions module as free, so its split gain
+  (22.8 h -> 19.0 h) is an upper bound until RawNormal's declaration profile is measured.
+- X257/fiveClean 33314448: TIMEOUT at 5 h with batch peak 797 GB of 800 GiB (not "1 TiB exhausted").
+- TransverseInvPole does not import ScaledRows (imports TransverseInvParams only).
+- X186 route: 41's statement on the inner solid + df0ad718 + cb833b77 (collar). Needs all costly branches.

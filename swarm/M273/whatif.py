@@ -107,3 +107,25 @@ for n in ['TransverseKernelRigidity', 'ParticularAlgebraicity', 'ParticularConic
           'CubicFirstExclusion', 'PressureP6Rigidity', 'RankOneCircle', 'DefiniteCircle']:
     print('   %-26s before %-5s after %s' % (n, 'QS.Data.TransverseInvRawNormal' in closure(deps, 'QS.Proofs.' + n),
                                          'QS.Data.TransverseInvRawNormal' in closure(new, 'QS.Proofs.' + n)))
+
+
+def chain_to(dep, c, root):
+    sys.setrecursionlimit(100000)
+    memo = {}
+
+    def fin(m):
+        if m not in memo:
+            pre = max((fin(x) for x in dep[m]), default=(0.0, ()))
+            memo[m] = (pre[0] + c.get(m, 0.0), pre[1] + ((m,) if c.get(m, 0) > 0 else ()))
+        return memo[m]
+    return fin(root)
+
+
+print('\nlongest recorded chain into each costly companion proof (before -> after the split):')
+for n in ['TransverseKernelRigidity', 'ParticularAlgebraicity', 'ParticularPlaces', 'ParticularConics',
+          'QuarticRigidity', 'ClockCurveExclusion', 'CubicFirstExclusion', 'IndependentClockDimension',
+          'IndependentClockExclusion', 'PressureP6Rigidity', 'DefiniteCircle', 'RankOneCircle', 'AngularRigidity',
+          'PressureRigidity', 'ParticularAlgebraicity_witness', 'CubicFirstExclusion_witness']:
+    r = 'QS.Proofs.' + n
+    b, a2 = chain_to(deps, cost, r), chain_to(new, cost, r)
+    print('  %-32s %7.0f s -> %7.0f s   %s' % (n, b[0], a2[0], ' > '.join(x.split('.')[-1] for x in a2[1] if cost.get(x, 0) >= 500)))
