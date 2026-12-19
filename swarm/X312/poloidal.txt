@@ -1,0 +1,1 @@
+PASS. Grad-Shafranov sign, dimension-five potential, base Hessian and both action rows.
