@@ -1,4 +1,4 @@
-STATUS 15:41 | now: checking all 49 mathematical programs and final text | since last: finite interval meetings, any return at the largest exceeds 10^69260 cells | next: rerun, audit and handoff
+STATUS 15:47 | now: final reproduction and editorial audit | since last: all-order pure-strength uniqueness, even in the smooth model | next: check summary, boundaries, and delivery
 # X312 work log
 
 Working window 11:02–16:02 EST 2026-12-19. No Lean, edits only in this directory. Use `SW_MEM_GB=2 swarm/sw run X312 ...` for computations. No cluster requests or pending runs. Inbox absent at 11:03.
@@ -124,3 +124,9 @@ Inbox absent. [nearrows.md](nearrows.md) derives the differential of cell angle 
 ## 15:41 EST
 
 Inbox absent. [Three finite enclosures](orbit.md#5-three-finite-enclosures-without-resolving-an-angle-by-subtraction) by [late.py](late.py) and [exact output](late.txt) give actual meetings with $j=100,1000,10000$ without an asymptotic threshold. Normalize the central mode to one and test just one scalar Schur complement. The displacement and norm bounds then need 256 bits even when the sine starts with more than 69,000 zeros. The largest tested meeting forces more than $10^{69260}$ cells for **any** return. No arithmetic verdict. The earlier summary “any five” means exactly the three choices listed in the 15:34 entry. It does not concern omitting one of the first three. Repaired a table delimiter, [audit](audit.txt) passes again. All current runs ended, no cluster requests. Next rerun all linked programs for byte comparison.
+
+## 15:47 EST
+
+Inbox absent. [Pure strength](pure.md) gives a converse to [waves.md](waves.md). For an arbitrary periodic formal solution the current is recovered at every order by $D E=0$ at one point with $D\tau\ne0$. All longitudinal primitives follow from one normal integration and the binormal flow, up to disk coordinates. For a smooth field with $H$ a function of strength on the entire disk, the current could initially depend on the binormal time $z$ with period of order $u$. In C3 coordinates $DE=I_z/2$, so energy is affine along a magnetic line and one commutation bounds $E_{zz}$ by the first derivatives and the derivative of this slope. Two evaluations and the short period rule out the whole fluctuation. The same canonical construction and profiles are then forced. Scope excludes an $H$ with even flat dependence on the other coordinate in the smooth claim. The first free-jet derivative comparison found an extra factor of two on $I\,DE$ in my preliminary formula. Corrected the term to $-2I a_0$ in (3), including the correction in $D\lambda$. [pure.py](pure.py) now passes [all exact identities](pure.txt). The written implications remain CLAIM. No change to the strict nesting conclusion.
+
+First reproduction passed all 49 programs present before the new converse. Launching one complete final reproduction including the new check. The preceding runs all finished, no cluster requests.

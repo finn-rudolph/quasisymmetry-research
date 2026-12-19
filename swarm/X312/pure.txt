@@ -1,0 +1,5 @@
+unrestricted D h_z - (D h)_z and energy derivative identities passed
+affine energy and first order s,z systems agree on r != 0
+commuting derivatives determine L_z, coefficient r
+D(L_z)=(D L)_z has coefficient 1/(2r) on E_zz and no constant forcing
+PASS. Exact compatibility checks for the short-period argument.

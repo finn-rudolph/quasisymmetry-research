@@ -1,4 +1,5 @@
 MATCH affine
+MATCH angles
 MATCH characteristic
 MATCH compare
 MATCH conic
@@ -7,7 +8,10 @@ MATCH eliminate
 MATCH frame
 MATCH harmonic
 MATCH jacobi
+MATCH late
 MATCH linear
+MATCH linearends
+MATCH lperiod
 MATCH meeting
 MATCH metric
 MATCH metricd
@@ -30,6 +34,7 @@ MATCH returnmode
 MATCH rod
 MATCH section
 MATCH shared
+MATCH shortrows
 MATCH sinusoid
 MATCH six
 MATCH symbol

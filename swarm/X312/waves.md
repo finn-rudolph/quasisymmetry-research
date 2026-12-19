@@ -6,7 +6,9 @@
 
 In particular no number of formal equations of this kind, even with spatial closure, can replace the use of strict nesting. In the example $H$ vanishes along an entire line in the disk. Its zero level is not a single axis, and the surface levels of the shell are isodynamic. Persistence of a **strict** minimum, including a flat remaining minimum, is the point of X157's estimate.
 
-The proof has two parts. First one can change the strength of a unit isodynamic field so that **two** profiles descend through a quadratic critical point. This and a rotational example already give the obstruction to shortening 15. The rest constructs the local unit field for an arbitrary wave and proves the full statement.
+[An additional converse](pure.md) gives uniqueness of the periodic formal extension up to coordinate choices, and even smooth uniqueness if $H$ is a function of strength throughout the disk. Its formal part follows by recovering the current at each step from the same energy identity.
+
+The existence proof has two parts. First one can change the strength of a unit isodynamic field so that **two** profiles descend through a quadratic critical point. This and a rotational example already give the obstruction to shortening 15. The rest constructs the local unit field for an arbitrary wave and proves the full statement.
 
 ## 1. Two profiles at a quadratic critical point
 
