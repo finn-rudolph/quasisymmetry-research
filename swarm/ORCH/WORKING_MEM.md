@@ -6,17 +6,17 @@ standard axioms; merged into `swarm` at `e5ac75e`. [R24](../../rounds/R24/RESULT
 `aa79c34`; its files and those of [pressure verification](../../rounds/pressure-verification/LANES.md)
 are frozen from the opening of R25.
 
-**Next: open R25** with `open_round.sh 25` (its [aim and decisions](../../rounds/R25/aim.md),
-agreed 19 Dec), restart the watcher, commit. Then launch, with the user's go of 19 Dec:
-1. **Cost map** (repository lane, Opus xhigh, cores 0-3, 2 GB, 4 h, brief writer
-   `rules/BRIEF_REPO.md`, Astra referee): per companion statement and calculation family, what it
-   proves and where it is used, measured build time and peak memory, past simplification
-   attempts and their barriers, the most promising cuts.
-2. **Statement of `QS.Rigidity`** (name: the user, 19 Dec), the X186 theorem beside
-   `QS.PressureRigidity` (Lean statement lane, Fable xhigh, cores 4-7, 3 GB, 4 h, own worktree,
-   brief by ORCH from `rules/templates/LEAN_BRIEF.md`, careful review by Astra xhigh, frozen
-   only with the user's go). Its source: [X186](../X186/result.md), fact `fc0f10e6`. Flag the
-   force-free conclusion (λ a flux profile), absent from X186's wording; the user wants a view.
+**R25 open** (19 Dec 09:46, [LANES](../../rounds/R25/LANES.md), aim and decisions in
+[aim.md](../../rounds/R25/aim.md)); the watcher watches R25.
+1. **M274** (statement of `QS.Rigidity`, the X186 theorem; name by the user) RUNNING since 09:50:
+   Fable 5.2 xhigh, cores 4-7, 3 GB, 4 h, worktree `~/Code/mhd_wt/M274`, launched with
+   `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M274`. When it ends: careful review by a
+   fresh Astra xhigh referee (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`; `pressure_review.sh` is
+   for Fable reviews of Astra lanes, so launch it by hand); freeze only with the user's go.
+   The force-free conclusion is part of fact `fc0f10e6` (ACCEPTED), so no question for the user.
+2. **M273** (cost map): the Opus brief writer runs in the ORCH session (Agent tool). Then
+   read the brief critically, add the row `repository, Opus xhigh, 0-3, 2 GB, cluster`, commit and
+   `swarm/ORCH/launch_research.sh M273` (it queues the Astra referee).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
