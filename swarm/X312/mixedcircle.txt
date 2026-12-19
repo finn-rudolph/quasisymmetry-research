@@ -12,6 +12,7 @@ linear (4, 2) 57 terms
 base (4, 1) pivot on H41 12*w
 linear (4, 1) 96 terms
 base (4, 0) pivot on H50 -5
+Alternative R42 pivot on H32 for symmetric backgrounds 6*K
 B (N*w/4 - e/2)/(N*w**2 + e) V diff -(4*N**3*w**6 + 16*N**2*e*w**4 - 4*N**2*w**6 - N**2*w**5 + 24*N*e**2*w**2 - 3*N*e*w**4 + 12*e**3 + 2*e**2*w**3)/(96*(N*w**2 + e))
 V diff at w=1 -(4*N**2 + 12*N*e - 5*N + 12*e**2 + 2*e)/96
 P coefficient -2*l*(N**2*w**3 + N*e*w**2 + 3*e**2)/(N*w*(N*w**2 + e))

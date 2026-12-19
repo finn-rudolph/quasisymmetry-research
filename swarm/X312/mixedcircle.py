@@ -67,6 +67,10 @@ def run():
             eq = sp.factor(sp.rem(p,l*l+N*w,l)/q)
             print('linear',key,len(sp.expand(eq).as_ordered_terms()),'terms')
             lin[key] = eq
+    wK=z.K
+    # Identification of the mixed physical backgrounds in vcircle.md.
+    assert z.diff(z.rows[4,2],"H32")==6*wK
+    print("Alternative R42 pivot on H32 for symmetric backgrounds",6*wK)
     H13,H04,H22,e,P = (g[n] for n in ('H13','H04','H22','e','P'))
     # Odd and even parts separate as all coefficients are real and l is imaginary.
     solB = sp.solve(lin[2,1],B)[0]
