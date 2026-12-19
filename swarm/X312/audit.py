@@ -1,5 +1,6 @@
 """Check lane links, tables and display boundaries. Read only."""
 from pathlib import Path
+import csv
 import sys
 import re
 import traceback
@@ -76,7 +77,50 @@ def check(f):
     print(f.name,"lines",len(data.splitlines()),"links",nlink)
     return nlink
 
+def tsv(name):
+    with open(home.parent/"M273"/name) as f:
+        return list(csv.DictReader((s for s in f if not s.startswith("#")),delimiter="\t"))
+
+def crosswalk():
+    ranked=[line.split("|") for line in (home/"math_cost_map.md").read_text().splitlines()
+            if re.match(r"^\| \[\d+\]\(#",line)]
+    if len(ranked)!=11:raise ArithmeticError("Rank table missing a row.")
+    nums=set()
+    for row in ranked:
+        label=re.sub(r"\]\([^)]*\)","]",row[2])
+        for a,b in re.findall(r"(?<!\d)(\d{2})(?:–(\d{2}))?(?!\d)",label):
+            nums.update(range(int(a),int(b or a)+1))
+    records=tsv("companions.tsv")
+    if nums!=set(range(1,45)) or nums!={int(c["num"]) for c in records}:
+        raise ArithmeticError(("Companion coverage mismatch",nums))
+    times={int(n):int(s.replace(",","")) for row in ranked
+           for n,s in re.findall(r"\b(\d{2}) ([\d,]+)",row[4])}
+    for c in records:
+        i=int(c["num"])
+        filename=Path("lean-pressure/statements")/(c["companion"]+".md")
+        if not filename.read_text().startswith(f"# {i:02}."):
+            raise ArithmeticError(("Companion number",i,filename))
+        if int(c["home_seconds"])!=times.get(i,0):
+            raise ArithmeticError(("M273 home times changed",i,times.get(i),c["home_seconds"]))
+    mod=tsv("modules.tsv")
+    count=sum(1 for c in mod if int(c["rec_n"])>0)
+    seconds=next(c["closure_seconds"] for c in records if c["num"]=="44")
+    print("rank table and statement numbering",len(nums),"companions,",len(times),"nonzero home times")
+    print("M273 timed records",count,"of",len(mod),"closure seconds",seconds)
+    if (count,len(mod),seconds)!=(504,4311,"229737"):
+        raise ArithmeticError("The cited snapshot has changed. Check the build crosswalk.")
+    tasks={f.stem for f in home.glob("*.py")}-{"gram","boundeval","audit"}
+    log=(home/"recheck.txt").read_text()
+    if (set(re.findall(r"^MATCH (\w+)$",log,re.M))!=tasks or
+        "PASS. All mathematical scripts" not in log):
+        raise ArithmeticError("The reproduction log does not cover the programs.")
+    for name in sorted(tasks):
+        if not (home/(name+".txt")).stat().st_size:
+            raise ArithmeticError(("Empty calculation output",name))
+    print("reproduction log covers",len(tasks),"calculation programs")
+
 def run():
+    crosswalk()
     n=sum(check(f) for f in sorted(home.glob("*.md")) if f.name not in skip)
     print("links",n,"failures",len(bad),"manual notes",len(notes))
     for z in bad+notes:print(*z)

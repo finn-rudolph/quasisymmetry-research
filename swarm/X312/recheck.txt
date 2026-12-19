@@ -26,6 +26,7 @@ MATCH nonreal
 MATCH odd
 MATCH onephase
 MATCH poloidal
+MATCH pure
 MATCH realend
 MATCH regular
 MATCH residue
