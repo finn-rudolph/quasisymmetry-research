@@ -8,21 +8,9 @@ are frozen from the opening of R25.
 
 **R25 open** (19 Dec 09:46, [LANES](../../rounds/R25/LANES.md), aim and decisions in
 [aim.md](../../rounds/R25/aim.md)); the watcher watches R25.
-1. **M274** (statement of `QS.Rigidity`, the X186 theorem; name by the user) RUNNING since 09:50:
-   Fable 5.2 xhigh, cores 4-7, 3 GB, 4 h, worktree `~/Code/mhd_wt/M274`, launched with
-   `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M274`. When it ends: careful review by a
-   fresh Astra xhigh referee (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`; `pressure_review.sh` is
-   for Fable reviews of Astra lanes, so launch it by hand); freeze only with the user's go.
-   **The user, 10:55-11:08 (M274 INBOX 10:58, 11:05, 11:08):** take the shape of Theorem `thm:main` of
-   `~/Code/qs-paper/quasisymmetry.tex` (excerpt `swarm/M274/paper_main.tex` on branch M274): one notion of
-   quasisymmetry per surface, b any smooth periodic function, no constant/nonconstant split. State it with
-   rigor, not in the paper's wording; conclusions beyond the paper's (helicity, force-free) are welcome;
-   flag every difference from what was proved. The referee compares with this.
-   ENDED 11:47 at 2558f0f; the user (11:52) adds "B nowhere zero on U": M274 resumed 11:52 for 40 min
-   for that edit (INBOX 12:00). Careful Astra referee: blind phase running (codex thread in
-   `swarm/.state/codex_referee_M274.thread`, cores 4-7). Phase 2: `codex exec resume <thread>` with the
-   comparison and mechanical phases on M274's final commit (targeted builds, not the package check),
-   source = the user's theorem as restated in INBOX 10:58-12:00; verdicts in `swarm/M274/REVIEW.md`.
+1. **M274** ENDED: `QS.Rigidity` (with B nowhere zero), its witness and definitions frozen with the
+   user's go and merged at `3e39862`; review FAITHFUL; the referee shows it implies `QS.PressureRigidity`.
+   Its source cites the excerpt `swarm/M274/paper_main.tex` of the user's paper. Proof lane later.
 2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
