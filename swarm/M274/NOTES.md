@@ -1,4 +1,4 @@
-STATUS 11:45 | now: final read of result.md | since last: proved that the field is identically zero or nowhere zero on each flux surface (QS/Proofs/RigidityZeros.lean); result.md updated | next: final commit and sync
+STATUS 11:47 | now: done; result.md is final | since last: English text corrected (c4882cf), result.md completed | next: a careful referee reads the restated statement (blind packet in review/blind)
 
 ## For a fresh agent
 

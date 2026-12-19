@@ -26,7 +26,7 @@ The earlier report, on the reading with a split hypothesis, is `result_1.md`. It
 Proof files: `QS/Proofs/Rigidity.lean` (`QS.Rigidity.proof := sorry`), `QS/Proofs/Rigidity_witness.lean` (proved),
 `QS/Proofs/RigidityScope.lean` (proved lemmas for the witness), `QS/Proofs/RigidityZeros.lean` (proved, flag 2).
 `QS/Proofs/RigidityCompare.lean` is deleted (flag 9).
-Three rows `draft M274` in `lean-pressure/STATEMENTS.md` are updated. Lean commits `0d44a0e` and `5adbd52`.
+Three rows `draft M274` in `lean-pressure/STATEMENTS.md` are updated. Commits `0d44a0e`, `5adbd52` and `c4882cf`.
 
 **Hypothesis**, `IsQuasisymmetricFilling U Γ B p s`:
 
