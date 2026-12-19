@@ -12,3 +12,6 @@ The user, 19 December 2026. Agreed the same day:
 - The extension of [X186](../../swarm/X186/result.md) (fact `fc0f10e6`: constant field strength
   allowed on regular tori) becomes a new theorem beside `QS.PressureRigidity`. Its proof need
   not go through `QS.PressureRigidity`.
+- `QS.Rigidity` takes the shape of Theorem `thm:main` of the user's paper, stated rigorously: one notion of
+  quasisymmetry on each flux surface, with no split by strength. It assumes that B is nowhere zero on U.
+  Conclusions beyond the paper's are welcome where proved.

@@ -18,6 +18,11 @@ are frozen from the opening of R25.
    quasisymmetry per surface, b any smooth periodic function, no constant/nonconstant split. State it with
    rigor, not in the paper's wording; conclusions beyond the paper's (helicity, force-free) are welcome;
    flag every difference from what was proved. The referee compares with this.
+   ENDED 11:47 at 2558f0f; the user (11:52) adds "B nowhere zero on U": M274 resumed 11:52 for 40 min
+   for that edit (INBOX 12:00). Careful Astra referee: blind phase running (codex thread in
+   `swarm/.state/codex_referee_M274.thread`, cores 4-7). Phase 2: `codex exec resume <thread>` with the
+   comparison and mechanical phases on M274's final commit (targeted builds, not the package check),
+   source = the user's theorem as restated in INBOX 10:58-12:00; verdicts in `swarm/M274/REVIEW.md`.
 2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
