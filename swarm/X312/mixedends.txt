@@ -1,0 +1,14 @@
+H2 derivative 188327/857758*g - 27561/1715516
+first cosine 786/307*g*D - 4288/307*g + 3/307*D - 171/614 no restriction on D
+M3M4H4Z4Pf W degree 7 total 11 over Q(g) 136 rational coefficients
+M3M4H4Z4P3 W degree 4 total 9 over Q(g) 80 rational coefficients
+M3M4H4Z4P4+M3M4H4P3Pf W degree 6 total 11 over Q(g) 126 rational coefficients
+p,g 65519 30538
+projection attained bound 79
+projection attained bound 101
+Bezout checked, gcd degree 0
+p,g 65497 28398
+projection attained bound 79
+projection attained bound 101
+Bezout checked, gcd degree 0
+All checks passed. Full-degree reduction certifies no common zero in characteristic zero.

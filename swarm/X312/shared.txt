@@ -1,0 +1,5 @@
+Both lower orders and Riccati verified.
+dependent quadratic -3/5*j*e31 + 7/5*j*e13 + 62/15*L^2 + 44/15*L*W - 164/15*L + 2/3*W^2 - 22/5*W + 2/15*pp2 + 88/15*c12 + 16/15*e22 - 8/5*e04 + 724/45
+Same projection on the independent-clock columns of (1).
+  projection Matrix([[0, 0, 14/15, 0, 31/30]])
+PASS. The same row gives both resonant scalars.

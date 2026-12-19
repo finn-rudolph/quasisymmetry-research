@@ -1,0 +1,10 @@
+N 2392
+A 5817
+B 16964
+fast ordinary orders three and four unchanged
+first allowed, linear pole combination 34255157266/170246125*a
+first absent, linear pole M3 -6*c
+H2 derivative 1466933475726513067/17466219031140550*g + 217178685279163791512/5091402847577470325
+linear second growing amplitude 1992741881/212430625*g + 923778801232/123847054375
+linear h2 and rising second amplitude both invertible
+checks passed
