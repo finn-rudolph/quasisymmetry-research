@@ -125,11 +125,15 @@ def witness(f,k):
     terms=[term(m,c,k) for m,c in f.terms()]
     return combine(terms)
 
-def expand(d):
+def expand(k):
+    d=5 if k=='N' else 3
+    # Expanding slots 4 and 6 of the 1136-term N row exceeded 100000
+    # steps. The profile simplification traverses the same expansion.
+    simp='simp (maxSteps := 1000000)' if k=='N' else 'simp'
     known=', '.join('Frame.coeff'+t+str(i)+' s' for t in 'pt' for i in range(1,d+1))
-    return f'''  simp only [{slots},
+    return f'''  {simp} only [{slots},
       {known},{center},s.flat,{arith}] at u
-  simp only [profile,{maps},{arith}] at u ⊢
+  {simp} only [profile,{maps},{arith}] at u ⊢
 '''
 
 def equations(k):
@@ -165,7 +169,7 @@ theorem row{k} :
   simp only [{logs},{arith}] at u
   simp only [{maps},Int.cast_sub,Int.cast_one,Int.cast_ofNat,Int.cast_zero,{arith}] at u ⊢
 '''
-    else:a+=expand(5 if k=='N' else 3)
+    else:a+=expand(k)
     a+='  obtain ⟨'+','.join('e'+str(i) for i in js)+'⟩ := u\n'
     a+='  refine ⟨'+','.join('?_' for i in js)+'⟩\n'
     for i in js:a+='  · linear_combination e'+str(i)+'\n'

@@ -1956,12 +1956,12 @@ theorem rowN :
   have g := f.vanish h.N
   have u := (And.intro (g 4)
     (g 6))
-  simp only [Tape.get_add,Tape.get_series,Tape.pow,
+  simp (maxSteps := 1000000) only [Tape.get_add,Tape.get_series,Tape.pow,
       Tape.product0, Tape.product1, Tape.product2, Tape.product3, Tape.product4, Tape.product5, Tape.product6, Tape.product7, Tape.product8, Tape.product9, Tape.upper0, Tape.upper1, Tape.upper2, Tape.upper3, Tape.upper4, Tape.upper5, Tape.upper6, Tape.upper7, Tape.upper8, Tape.upper9, Tape.constant0, Tape.constant1, Tape.constant2, Tape.constant3, Tape.constant4, Tape.constant5, Tape.constant6, Tape.constant7, Tape.constant8, Tape.constant9,
       Tape.pure_mul,Tape.mul_pure,
       Frame.coeffp1 s, Frame.coeffp2 s, Frame.coeffp3 s, Frame.coeffp4 s, Frame.coeffp5 s, Frame.coefft1 s, Frame.coefft2 s, Frame.coefft3 s, Frame.coefft4 s, Frame.coefft5 s,w.center.1,w.center.2.1,w.center.2.2,s.x₁,s.x₂,s.x₃,s.v₁,s.v₃,s.u₂,s.flat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero] at u
-  simp only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
+  simp (maxSteps := 1000000) only [profile,map_sub,map_add,map_mul,map_div₀,map_pow,map_neg,map_zero,map_one,map_ofNat,Nat.reduceSub,map_zero,map_one,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
       zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add,neg_zero] at u ⊢
   obtain ⟨e4,e6⟩ := u
   refine ⟨?_,?_⟩
