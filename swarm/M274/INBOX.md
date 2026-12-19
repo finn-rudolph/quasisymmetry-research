@@ -34,3 +34,10 @@ surfaces where the strength varies, the force-free multiplier, ...) is welcome. 
 one notion of quasisymmetry on each surface, |B| = b(Mϑ − Nφ) with b any smooth periodic function, no split into
 constant and nonconstant strength. State it rigorously, not in the paper's wording, and flag every point where it
 differs from what was proved.
+
+## 2026-12-19 12:00 EST · ORCH (from the user) · add a hypothesis
+
+The user decided: `QS.Rigidity` assumes that B is nowhere zero on U (the user's paper will assume it too). Add this
+hypothesis, update the English text, the register rows and `result.md` (the differences it closes, marked as the
+user's decision of 19 Dec), keep the witness valid and rerun the targeted builds and the axiom check. Change nothing
+else. A careful referee is reading the earlier revision blind and will check this diff.
