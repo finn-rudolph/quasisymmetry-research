@@ -1,0 +1,307 @@
+cluster_out.py copy of job 33701935 (request ORCH/checkX261), 12-19 08:31 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33701935|ORCH-checkX261|mit_preemptable|FAILED|1:0|00:54:18|1-00:00:00|2026-12-19T07:34:15|2026-12-19T08:28:33|0|node2809|8|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkX261/slurm-%j.out
+33701935.batch|batch||FAILED|1:0|00:54:18||2026-12-19T07:34:15|2026-12-19T08:28:33||node2809|8||195886956K||
+33701935.extern|extern||COMPLETED|0:0|00:54:18||2026-12-19T07:34:15|2026-12-19T08:28:33||node2809|8||||
+
+== Slurm log slurm-33701935.out (17400 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkX261/slurm-33701935.out
+host node2809 job 33701935 restart 0 start 2026-12-19T07:34:18-05:00 checkout fc41c3bcf: export TMPDIR=$HOME/orcd/pool/orch/tmp; swarm/ORCH/cluster/pressure_merged.sh X261 375a79e300c0ad833744e41048a784043860a3d0 final '' pool
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2809: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH/checkX261 375a79e300c0ad833744e41048a784043860a3d0, attempt run-33701935-0
+Private project in pool/out/ORCH/checkX261/run-33701935-0
+55ab32902a757bd6a7061ce76a0b5045e8be2d8551d541579904c122afa1061f  ORCH-X261-375a79e300c0ad833744e41048a784043860a3d0.tar
+ba71436ffcade8a14f171754d6ed8b26844fc45faeccb1d7e3c297b38499fe90  ORCH-X261-1c07432fa9167d662bc5356fab7c6c22286f4f49.tar
+X270/clock run-33517375-2: 2052 matching modules
+X261/stage2 run-33677465-0: 559 matching modules
+X310/section run-33547450-0: 143 matching modules
+X310/clock run-33547453-0: 24 matching modules
+X308/balanced run-33424971-1: 448 matching modules
+X254/endpoints run-33459110-0: 83 matching modules
+X299/application run-33527830-0: 27 matching modules
+Checking X271/grouped run-33419023-0 archive
+f8e36726ae3f3b922cdae043b203819b7cc73215db10dac73408be92d220d55d  cached-build.tar
+X271/grouped run-33419023-0: 98 matching modules
+Checking X272/reads run-33426199-0 archive
+1ae5f3e4faad26d44fd940347d58062c1b385d331c4cb4f0a038aad152f9fcc7  cached-build.tar
+X272/reads run-33426199-0: 2 matching modules
+Checking X309/reads run-33424912-0 archive
+546b0f49c2c8b243e7319301537baae4f6806d4bcf46f7abc4bf5b2bb0a736ad  cached-build.tar
+X309/reads run-33424912-0: 1 matching modules
+X270/clock: 1646 selected after overlays
+X261/stage2: 559 selected after overlays
+X310/section: 143 selected after overlays
+X310/clock: 24 selected after overlays
+X308/balanced: 447 selected after overlays
+X254/endpoints: 83 selected after overlays
+X299/application: 27 selected after overlays
+X271/grouped: 98 selected after overlays
+X272/reads: 2 selected after overlays
+X309/reads: 1 selected after overlays
+3030 of 4310 modules selected, subject to Lake freshness.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33517375, 8 threads, address limit (KiB) unlimited
+Building QS.Data.QuarticRigidityFullFifth with one thread
+Build completed successfully (5785 jobs).
+wall 81.53 s, user 2.30 s, system 3.84 s, largest process RSS 867112 KiB
+Building QS.Proofs.QuarticRigidityHalfLast with one thread
+Build completed successfully (5919 jobs).
+wall 24.94 s, user 1.71 s, system 2.83 s, largest process RSS 916400 KiB
+== lean/check.sh in project/lean-pressure
+
+== 1. register and hashes
+  347 rows, 136 frozen; 4311 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+    ⚠ [4757/4893] Replayed QS.Lib.RankDiskOrder
+    warning: QS/Lib/RankDiskOrder.lean:41:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskOrder.lean:92:12: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+    
+    Hint: Replace the deprecated name:
+      coeff_X'̵
+    warning: QS/Lib/RankDiskOrder.lean:143:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskOrder.lean:143:57: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskOrder.lean:192:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskOrder.lean:199:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskOrder.lean:202:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskOrder.lean:213:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskOrder.lean:227:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskOrder.lean:246:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    ⚠ [4761/4893] Replayed QS.Lib.RankDiskChange
+    warning: QS/Lib/RankDiskChange.lean:186:42: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+    
+    Hint: Replace the deprecated name:
+      coeff_X'̵
+    warning: QS/Lib/RankDiskChange.lean:283:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskChange.lean:473:37: This simp argument is unused:
+      du_neg
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [du_add, du_sub, du_mul, du_pow, du_u, du_v, du_axial, du_scalar, du_one, du_zero, du_natCast,
+        dv_add, dv_sub, dv_mul, dv_neg, dv_pow, dv_u, dv_v, dv_axial, dv_scalar, dv_one, dv_zero, dv_natCast, dv_ell,
+        du_dv_H₂, dv_H₂]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskChange.lean:474:33: This simp argument is unused:
+      dv_sub
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [du_add, du_sub, du_mul, du_neg, du_pow, du_u, du_v, du_axial, du_scalar, du_one, du_zero,
+        du_natCast, dv_add, dv_mul, dv_neg, dv_pow, dv_u, dv_v, dv_axial, dv_scalar, dv_one, dv_zero, dv_natCast, dv_ell,
+        du_dv_H₂, dv_H₂]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskChange.lean:474:71: This simp argument is unused:
+      dv_v
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [du_add, du_sub, du_mul, du_neg, du_pow, du_u, du_v, du_axial, du_scalar, du_one, du_zero,
+        du_natCast, dv_add, dv_sub, dv_mul, dv_neg, dv_pow, dv_u, dv_axial, dv_scalar, dv_one, dv_zero, dv_natCast, dv_ell,
+        du_dv_H₂, dv_H₂]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskChange.lean:474:87: This simp argument is unused:
+      dv_scalar
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [du_add, du_sub, du_mul, du_neg, du_pow, du_u, du_v, du_axial, du_scalar, du_one, du_zero,
+        du_natCast, dv_add, dv_sub, dv_mul, dv_neg, dv_pow, dv_u, dv_v, dv_axial, dv_one, dv_zero, dv_natCast, dv_ell,
+        du_dv_H₂, dv_H₂]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskChange.lean:475:41: This simp argument is unused:
+      du_dv_H₂
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [du_add, du_sub, du_mul, du_neg, du_pow, du_u, du_v, du_axial, du_scalar, du_one, du_zero,
+        du_natCast, dv_add, dv_sub, dv_mul, dv_neg, dv_pow, dv_u, dv_v, dv_axial, dv_scalar, dv_one, dv_zero, dv_natCast,
+        dv_ell, dv_H₂]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    ⚠ [4763/4893] Replayed QS.Lib.RankDiskJet
+    warning: QS/Lib/RankDiskJet.lean:49:39: `if_false` has been deprecated: Use `ite_false` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+    warning: QS/Lib/RankDiskJet.lean:49:26: This simp argument is unused:
+      one_ne_zero
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [zero_add, Finsupp.coe_zero, Pi.zero_apply, Nat.cast_zero, Finsupp.single_apply, if_false, mul_one]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskJet.lean:49:39: This simp argument is unused:
+      if_false
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [zero_add, Finsupp.coe_zero, Pi.zero_apply, Nat.cast_zero, Finsupp.single_apply, one_ne_zero,
+        mul_one]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskJet.lean:105:27: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskJet.lean:144:13: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+    
+    Hint: Replace the deprecated name:
+      coeff_X'̵
+    warning: QS/Lib/RankDiskJet.lean:186:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    warning: QS/Lib/RankDiskJet.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskJet.lean:197:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    warning: QS/Lib/RankDiskJet.lean:199:10: This simp argument is unused:
+      coeff
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp [notMem_support_iff.mp hx]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/RankDiskJet.lean:243:52: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+    
+    Hint: Replace the deprecated name:
+      monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+    warning: QS/Lib/RankDiskJet.lean:246:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskJet.lean:246:30: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+    
+    Note: The updated constant has a different type:
+      ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+    instead of
+      ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+        (p + q).coeff m = p.coeff m + q.coeff m
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+    warning: QS/Lib/RankDiskJet.lean:264:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskJet.lean:264:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/RankDiskJet.lean:265:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+    ... (35088 more lines in the log)
+  exit 1; declarations that use sorry: 0
+
+== 4. axioms (every declaration outside QS/Tests/)
+  skipped: the build failed
+
+== status of the statements (X.proof)
+  (no X.proof yet)
+
+== result
+  note: axioms not checked: the build failed
+  FAIL: lake build failed (exit 1); the log: .lake/check/build.log
+  FAIL (1)
+Command exited with non-zero status 1
+check wall 3014.86 s, user 6366.42 s, system 974.76 s, largest process RSS 97580168 KiB
+error: QS/Proofs/TransverseVerticalLineRows.lean:324:30: Unknown constant `QS.RankTransverse.V.Jet.M_12`
+error: QS/Proofs/TransverseVerticalLineRows.lean:324:39: Unknown constant `QS.RankTransverse.V.Jet.M_13`
+error: QS/Proofs/TransverseVerticalLineRows.lean:324:48: Unknown constant `QS.RankTransverse.V.Jet.M_14`
+error: QS/Proofs/TransverseVerticalLineRows.lean:324:57: Unknown constant `QS.RankTransverse.V.Jet.M_15`
+error: QS/Proofs/TransverseVerticalLineRows.lean:324:66: Unknown constant `QS.RankTransverse.V.Jet.M_16`
+✔ [12538/16218] Built QS.Lib.ParticularAlgCorner (8.3s)
+✔ [12539/16218] Built QS.Lib.ParticularAlgAxis (6.3s)
+✔ [12540/16218] Built QS.Proofs.HalfSpeedExampleRoot (24s)
+--
+error: QS/Proofs/TransverseCenterWeight.lean:127:19: Unknown constant `QS.RankTransverse.V.Jet.C_0`
+error: QS/Proofs/TransverseCenterWeight.lean:127:27: Unknown constant `QS.RankTransverse.V.Jet.C_1`
+error: QS/Proofs/TransverseCenterWeight.lean:127:35: Unknown constant `QS.RankTransverse.V.Jet.C_2`
+error: QS/Proofs/TransverseCenterWeight.lean:127:43: Unknown constant `QS.RankTransverse.V.Jet.C_3`
+error: QS/Proofs/TransverseCenterWeight.lean:127:51: Unknown constant `QS.RankTransverse.V.Jet.C_4`
+error: QS/Proofs/TransverseCenterWeight.lean:127:59: Unknown constant `QS.RankTransverse.V.Jet.C_5`
+✔ [12582/16218] Built QS.Proofs.QuarticRigidity_witness (8.3s)
+✔ [12587/16218] Built QS.Proofs.BinormalSliceRigidityWitnessLocal (9.4s)
+✔ [12623/16218] Built QS.Proofs.PreferredHelicity (10s)
+--
+error: QS/Proofs/TransverseIsolatedRows.lean:92:19: Unknown constant `QS.RankTransverse.V.Jet.C_0`
+error: QS/Proofs/TransverseIsolatedRows.lean:92:27: Unknown constant `QS.RankTransverse.V.Jet.C_1`
+error: QS/Proofs/TransverseIsolatedRows.lean:92:35: Unknown constant `QS.RankTransverse.V.Jet.C_2`
+error: QS/Proofs/TransverseIsolatedRows.lean:92:43: Unknown constant `QS.RankTransverse.V.Jet.C_3`
+error: QS/Proofs/TransverseIsolatedRows.lean:92:51: Unknown constant `QS.RankTransverse.V.Jet.C_4`
+error: QS/Proofs/TransverseIsolatedRows.lean:92:59: Unknown constant `QS.RankTransverse.V.Jet.C_5`
+⚠ [12738/16218] Replayed QS.Lib.ClockEndBalanceIntegerDomain
+warning: QS/Lib/ClockEndBalanceIntegerDomain.lean:56:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+--
+error: build failed
+rc=1 end 2026-12-19T08:28:33-05:00
+

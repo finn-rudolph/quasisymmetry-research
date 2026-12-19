@@ -23,18 +23,20 @@ then independent Fable lanes on new proofs of the costliest parts and a build-sp
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 07:30 EST
+## Active work · 19 Dec 2026, 08:35 EST
 
-**Joint audit queued: `ORCH/checkX261` = Slurm `33701935`** (8 cores, 384 GiB, 24 h, project
-and TMPDIR on pool) of join261 at `375a79e` with `final`. Preflight passed: 3030 of 4310
-modules from cache, every required heavy module included. Pass requires exit 0, `  PASS`,
-"Verified all 44 statements and 44 witnesses…" and "Integrated check X261 375a79e… passed."
-If a heavy module unexpectedly rebuilds and memory runs out, resubmit with 768–1024 GiB (the
-user's sizing rule). Scratch files were at 96 % of quota: keep heavy projects on pool.
-The cluster login needs the user's Duo every few hours: check ssh at every check-in.
+**Joint audit `ORCH/checkX261` = Slurm `33701935` FAILED after 54 min** (OUT row in JOBS):
+six trial modules from the X278, X281 and X284 lines use `Jet.C_0..C_5`, `Jet.M_0..M_16` and
+`Jet.Qd_0..Qd_2`, which X261's 2e3e3c4 removed. 86 modules depend on them, PressureRigidity
+included. No sorry. **X261 resumed 08:32 for 2 h in worktree `join261`** (cores 2-3, 3 GB,
+`swarm/.state/X261.worktree` points there) to adapt them and check statically for other removed
+names. Then rerun the audit on the cached build of run-33701935-0 (12738 of 16218 jobs done; keep
+it) by extending the join path in `pressure_merged.sh` to the new revision. Pass requires exit 0,
+`  PASS`, "Verified all 44 statements and 44 witnesses…" and "Integrated check X261 <rev> passed."
+Memory: 384 GiB suffices (peak 196 GB). The cluster login needs the user's Duo every few hours.
 
-1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 (the X261 cache of the audit)
-   until the audit passes; the other X261 builds were removed as redundant (JOBS NOTE rows).
+1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 and run-33701935-0 (caches of
+   the audit) until the audit passes; the other X261 builds were removed as redundant (JOBS NOTE rows).
 2. **Done 06:30:** join branch `join261` in worktree `~/Code/mhd_wt/join261` (local only,
    not pushed). `301b462` merges final X261 `458f73c` into trial `5d9d712` (one prose conflict
    in CALCULATIONS.md, X261's text kept); `375a79e` merges current `swarm` (clean). Checked:
