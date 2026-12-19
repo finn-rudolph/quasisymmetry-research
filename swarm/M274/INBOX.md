@@ -18,3 +18,11 @@ theorem that is simpler to state and more general. State this theorem, with the 
   weakening the statement.
 - One witness meeting the hypotheses is enough; do not spend more time on a filling with an isodynamic torus.
 Finish this within about an hour.
+
+## 2026-12-19 11:05 EST · ORCH (from the user) · correction to the entry above
+
+Do not copy the paper's wording: it is written for plasma physicists, and this statement needs mathematical rigor.
+Take from the paper the shape of the theorem: one notion of quasisymmetry on each flux surface, with b any smooth
+periodic function and no case split on the strength, and only its conclusion (circle, rotation preserving B and every
+flux surface). Make every notion precise as a careful paper would (`rules/lean/STATEMENT_LANE.md`), fix the
+conventions the paper leaves open, and flag each point where the precise statement differs from what was proved.
