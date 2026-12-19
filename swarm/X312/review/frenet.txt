@@ -1,0 +1,8 @@
+Frenet speed 1 ten rows [11, 89, 62, 672, 444, 216, 3388, 2536, 1487, 1471]
+polar response 3 OK
+polar response 4 OK
+All shapes through 4, P5 rows and projections agree [('H', 388), ('L', 496)]
+All ten unpivoted rows agree with conic.py, including the unused terms
+Frenet speed 2 ten rows [22, 177, 102, 930, 650, 331, 3885, 3034, 1894, 1948]
+All shapes through 4, P5 rows and projections agree [('B', 90)]
+All ten unpivoted rows agree with conic.py, including the unused terms
