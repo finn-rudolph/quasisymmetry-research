@@ -1,0 +1,72 @@
+family 1 level 2 raw terms [('Q2', 11)]
+identical to Frenet, level 2
+family 1 level 3 raw terms [('C32', 62), ('Q3', 89)]
+identical to Frenet, level 3
+pivot ('Q2', 1, 1) b11 -2*om terms 0
+pivot ('C32', 1, 1) c21 -3/2 terms 1
+pivot ('Q2', 2, 0) b02 -2*om^2 terms 2
+pivot ('Q3', -2, 0) b20 -4*om^2 terms 3
+pivot ('C32', 2, 0) j2 -1/2 terms 5
+pivot ('Q3', 2, 0) c12 -12*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 4
+pivot ('C32', 0, 0) I4 -1 terms 16
+pivot ('Q3', 0, 0) c30 -8*A*om^2 terms 13
+family 1 level 4 raw terms [('C42', 444), ('C43', 216), ('Q4', 672)]
+identical to Frenet, level 4
+pivot ('C43', 0, 0) e13 2*A*om terms 5
+pivot ('C42', 1, 1) e31 -18/5 terms 6
+pivot ('C43', 1, 1) e04 8/5 terms 28
+pivot ('C42', 2, 0) e22 -6/5*om terms 27
+pivot ('Q4', 2, 0) e40 -12*om^2 terms 23
+pivot ('Q4', 0, 0) pp2 -6/5 terms 29
+family 1 level 5 raw terms [('C52', 2536), ('C53', 1487), ('C54', 1471), ('Q5', 3388)]
+Q5[-4,0] and Q5[0,0] agree with the undifferentiated projections
+identical to Frenet, level 5
+Both frames, all Laurent coefficients rechecked after 15 lower pivots: 140
+Full speed. U = 0 and j2 + V = -1/2*A*om*I2^2 + 1/4*om
+Full, particular
+  Scaled F, D, H, L terms 12 22 11 43
+  Sylvester size 3 remaining degrees (0, 6, 6)
+  Sylvester size 5 remaining degrees (0, 9, 10)
+  Sylvester size 5 remaining degrees (0, 12, 12)
+  Sylvester size 15 remaining degrees (0, 0, 72)
+  Sylvester size 18 remaining degrees (0, 0, 85)
+  Degrees 72 85 checked Bezout gcd 1
+  Q5[-2,0] and C52[-2,0] reduce to zero modulo F,D,H
+Full, quadratic
+  Scaled F, D, H, L terms 12 22 11 42
+  Sylvester size 3 remaining degrees (0, 6, 6)
+  Sylvester size 5 remaining degrees (0, 9, 10)
+  Sylvester size 5 remaining degrees (0, 12, 12)
+  Sylvester size 15 remaining degrees (0, 0, 72)
+  Sylvester size 18 remaining degrees (0, 0, 85)
+  Degrees 72 85 checked Bezout gcd 1
+  Q5[-2,0] and C52[-2,0] reduce to zero modulo F,D,H
+family 2 level 2 raw terms [('Q2', 22)]
+identical to Frenet, level 2
+family 2 level 3 raw terms [('C32', 102), ('Q3', 177)]
+identical to Frenet, level 3
+pivot ('Q2', 1, 1) b11 -8*om terms 0
+pivot ('C32', 1, 1) c21 -3 terms 0
+pivot ('Q2', 2, 0) b02 -8*om^2 terms 1
+pivot ('C32', 2, 0) j2 -1/2 terms 5
+pivot ('Q3', 2, 0) c12 -48*om^2 terms 2
+pivot ('Q2', -2, 0) b20 16/3*om^2 terms 7
+pivot ('Q2', 0, 0) pp -2/3 terms 8
+pivot ('Q3', -2, 0) c30 16*om^2 terms 19
+pivot ('C32', 0, 0) I4 -1 terms 25
+family 2 level 4 raw terms [('C42', 650), ('C43', 331), ('Q4', 930)]
+identical to Frenet, level 4
+pivot ('C43', 0, 0) e13 4*A*om terms 1
+pivot ('C42', 1, 1) e31 -36/5 terms 1
+pivot ('C43', 1, 1) e04 16/5 terms 55
+pivot ('C42', 2, 0) e22 -12/5*om terms 56
+pivot ('Q4', 2, 0) e40 -48*om^2 terms 55
+pivot ('Q4', 0, 0) pp2 -6/5 terms 57
+family 2 level 5 raw terms [('C52', 3034), ('C53', 1894), ('C54', 1948), ('Q5', 3885)]
+identical to Frenet, level 5
+Both frames, all Laurent coefficients rechecked after 15 lower pivots: 168
+Half speed. U = 0. Projection = -2 om^3 (S om^2 - 2)/3
+  Bidegrees (3, 5) (4, 7) (4, 8)
+  Degrees 40 44 checked Bezout gcd A**2*(A - 1)**2*(A + 1)**2*(36*A**2 + 25)/36
+PASS. Conic tests for both speeds, including quadratic and cubic transport.
