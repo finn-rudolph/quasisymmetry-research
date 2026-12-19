@@ -1,0 +1,27 @@
+pivot Q2 (0, 1) b11 -2*om^2 to 0 terms
+pivot C32 (0, 1) c21 -3/2*om to 1 terms
+pivot Q2 (1, 0) b02 -2*om^2 to 2 terms
+pivot Q3 (-1, 0) b20 -4*om^2 to 3 terms
+pivot C32 (1, 0) j2 -1/2 to 5 terms
+pivot Q3 (1, 0) c12 -12*om^2 to 2 terms
+pivot Q2 (0, 0) pp -2/3 to 4 terms
+pivot C32 (0, 0) I4 -1 to 16 terms
+pivot Q3 (0, 0) c30 -8*A*om^2 to 13 terms
+pivot Q3 (0, 1) U -4*om to 0 terms
+Third binormal pole 12 terms; I=0 gives 1/3*A*om^2 - 1/3*Ai*om^2 + 1/2
+even response Matrix([[0, 12*A, -48*A, -6*A - 6/n**2], [0, -18, 12, -6], [-24*A, 16*A, 0, 2*A - 2/n**2], [12, -14, 24, 2], [8, -16/3, 0, -2/3]])
+odd response Matrix([[12, -18], [12, -18], [10*A, 0], [-7, 3]])
+even rank 4, odd rank 2 for A n units, one even compatibility
+target (L,M,N) (2A-K) pairs with compatibility by (4M-L)/6
+both first derivative projections and constant rational second derivative projection verified
+pivot C43 (0, 0) e13 2*A*om to 0 terms
+pivot C42 (0, 1) e31 -18/5*om to 0 terms
+pivot C43 (0, 1) e04 8/5*om to 28 terms
+pivot C42 (1, 0) e22 -6/5*om to 27 terms
+pivot Q4 (1, 0) e40 -12*om^2 to 23 terms
+pivot Q4 (0, 0) pp2 -6/5 to 29 terms
+family 0 canonical q,c,d exact F factor, D/(3A), 0
+family 1 canonical q,c,d exact F factor, D/(3A), 0
+helix 1 X 64/231 D1 -34795/5929 V/n 71/308 slope 16/231
+helix 2 X 64/999 D1 -164089/36963 V/n 109/444 slope 16/999
+PASS. Exact rows, projections and nonzero helix inputs for the analytic construction.

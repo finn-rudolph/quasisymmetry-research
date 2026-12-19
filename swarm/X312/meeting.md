@@ -1,6 +1,6 @@
 # Infinitely many spatial meetings in both nonzero-slope P5 families
 
-**X312 • CLAIM, internally checked.** A consequence of studying how much a proof based on closure could save in [30](math_cost_map.md#an-even-smaller-physical-test-using-spatial-closure). The high-frequency coordinates of [the conic frame](harmonic.md) turn the numerical sequences in [M185's first test](../M185/BRIEF_NOTES.md#first-test) into two asymptotic problems. This gives infinitely many genuine meetings, with control of the angle even in the nearly parallel sequence. It **leaves [b99627ae](../../knowledge/graph/b99627ae.md) open**. There is no claim of a rational angle or of embeddedness here. No numerical scan enters the proof.
+**X312 • CLAIM, internally checked.** A consequence of studying how much a proof based on closure could save in [30](math_cost_map.md#an-even-smaller-physical-test-using-spatial-closure). The high-frequency coordinates of [the conic frame](harmonic.md) turn the numerical sequences in [M185's first test](../M185/BRIEF_NOTES.md#first-test) into two asymptotic problems. This gives infinitely many genuine meetings, with control of the angle even in the nearly parallel sequence. It **leaves [b99627ae](../../knowledge/graph/b99627ae.md) open**. There is no claim of a rational angle. [A conditional embeddedness result](orbit.md#4-a-conditional-embeddedness-result) applies at one end. No numerical scan enters the proof.
 
 ## Statement
 
@@ -30,7 +30,7 @@ These too exhaust the meetings on this end. Their angle obeys
 $$
               \log\sin\Theta_j=-\tfrac34 h_j\log h_j+O(h_j).       \tag{1}
 $$
-In particular the normals become nearly parallel faster than any power of $1/h_j$. They are never exactly parallel. The denominator of a rational return must have logarithm at least $\tfrac34 h_j\log h_j-O(h_j)$.
+In particular the normals become nearly parallel faster than any power of $1/h_j$. They are never exactly parallel. The [sharper equivalent](orbit.md) is $2\sqrt{3j}\exp(803/2592)(\exp(2)/(36\sqrt3\,j^{3/2}))^j$. The denominator of a rational return must have logarithm at least $\tfrac34 h_j\log h_j-O(h_j)$.
 
 Here “branch” refers to the specified asymptotic arc. No assertion about all the other arcs is needed. The statements do not estimate how early the asymptotics apply. The slope is $p_\psi(0)$ in the pressure convention of X164.
 
@@ -122,78 +122,11 @@ $$
 $$
 Again Cauchy's estimate controls the derivative of the error. As in §2 there is precisely one simple meeting per sufficiently late zero of the sine with the asserted locations. In particular at those meetings $h$ stays a fixed positive distance from every odd integer. This last assertion is important for the lower bound in (1). The leading sine alone gives no accurate estimate of how nearly parallel the lines are.
 
-## 4. A Fourier estimate of the nearly parallel angle
+## 4. The angle from one positive Fourier coefficient
 
-Here and below take $h=h_j$ at one of the late meetings. Constants are uniform as $h\to\infty$ on this sequence. Return to the one-harmonic frame, which equals the Frenet frame at $\theta=0$. Let $Q$ be the one-cell rotation. The fixed direction $e$ of $Q$ is perpendicular to $Y$ since it is parallel to $N_0\times N_1$. Thus
-$$
-                |e\cdot e_3|=O(h^{-1/2}).
-$$
-Write $\epsilon=\sin\Theta>0$. We will bound it from above and below by the same dominant power of $h$.
+[The reconstruction note](orbit.md) gives the calculation and a conditional embedding test. Its key observation works at any nonparallel meeting. In the one-harmonic frame take the coordinates $w$ of the fixed unit direction $e$ and form their strictly positive Fourier part $w_+$. In space, $B w_+$ has derivative $i\eta T$ for a real constant $\eta\ne0$, since the only term cut by truncating the Fourier equations is the constant in the tangent component. Thus $\Gamma=\Im(B w_+)/\eta$ is the position relative to the intersection. Its mean square distance from that point is $1/(4\eta^2)$ by taking the bilinear square. Off the odd integers, $2\eta=-C_0 z_2$ with $C_0$ the off-diagonal in the Fourier test and $z_2$ the first positive coefficient of $e\cdot T$.
 
-Use exactly [(1) and (2) of the Fourier test](jacobi.md#1-the-geometric-test), with $r=-h$, $\omega^2=X=t/h$. For clarity, $z_m$ denotes the tangent Fourier coefficient at even index $m$, with $P_l,W_l$ the two complex normal coordinates at odd $l$. In the following estimates $C_m,D_m$ are the off-diagonal and diagonal in that test,
-$$
- C_m=\frac{\Delta}{X}\frac{m+1}{(m+1)^2-h^2},\qquad
- D_m=2m-\frac{p^2}{m-1-h}-\frac{q^2}{m+1-h}
-           -\frac{q^2}{m-1+h}-\frac{p^2}{m+1+h},
-$$
-where $p^2=(A+1)/(2X)$, $q^2=(A-1)/(2X)$. In particular $p^2=O(h)$, $q^2=O(1)$ and $\Delta/X$ is between two positive constants times $\sqrt h$.
-
-### Upper bound by a nearly fixed direction
-
-Let $M$ be the largest even integer at most $h-3$. Construct finite real symmetric coefficients with $z_0=1$, $z_{M+2}=0$, all higher coefficients zero and
-$$
- D_m z_m=C_{m-2}z_{m-2}+C_m z_{m+2},\qquad 2\le m\le M,\quad m\text{ even}.
-$$
-For these indices $D_m\ge 2m$. In the combined fraction of [equation (2)](jacobi.md#1-the-geometric-test), the denominator is positive and $A(m^2-1-h^2)+2h<0$. Also
-$$
- \frac{|C_{m-2}|+|C_m|}{D_m}
-           \le\frac{c}{\sqrt h\, (h-m-1)} .
-$$
-Thus the backwards ratios $R_{M+2}=0$, $R_m=C_{m-2}/(D_m-C_m R_{m+2})$ exist and are bounded in modulus by twice the right side. Set $z_m=R_m z_{m-2}$. With $k=M/2=h/2+O(1)$,
-$$
- |z_M|\le \frac{(2c/\sqrt h)^k}{2^k k!}
- \le \exp\big(-\tfrac34 h\log h+O(h)\big).
-$$
-Indeed the $k$ factors $h-m-1$ in descending order are at least $2k,2k-2,\ldots,2$. Also $\sum_{m>0}|z_m|=O(h^{-3/2})$ from the first ratio and the geometric bound for the rest.
-
-Recover all odd coefficients from the first two equations of (1) in the Fourier test. They have the real-vector symmetry $W_l=\overline{P_{-l}}$ and total absolute sum $O(h^{-1/2})$. For the contributions from $z_0$ the denominators are of order $h$, and for all the others the fixed distance to odd integers suffices. The third equation holds at zero by symmetry, for $0<|m|\le M$ by construction, and has errors only at $m=\pm(M+2)$, bounded by $|C_M z_M|$. The negative-index equations follow by conjugation.
-
-The resulting trigonometric vector in moving coordinates, transported to physical space, has derivative bounded by a constant times $|C_M z_M|$, since the three Fourier equations were obtained by just this differentiation. At zero its value $v$ is $e_3+O(h^{-1/2})$. At $\pi$ it is $Qv$ by the even and odd indices of its components. Thus
-$$
- 2\epsilon|e\times v|=|(Q-I)v|\le C |C_M z_M| .
-$$
-Here $|e\times v|$ stays bounded below by the estimate on $e\cdot e_3$, and $|C_M|=O(\sqrt h)$. This proves the upper bound in (1).
-
-### Lower bound by the exact fixed direction
-
-Now use the **exact** coefficients of the constant unit vector $e$ in the moving frame. They satisfy (1) and (2) of the Fourier test, with $z_0=0$ since $e\cdot Y=0$ and the other half of the cell is its reflected copy. More explicitly the second half displacement is minus the half-turn about $N_1$ applied to the first, so its component along $e$ is also zero.
-
-By the distance to the odd integers, the first two equations give
-$$
- \sum_l (|P_l|^2+|W_l|^2)\le C h\sum_m |z_m|^2 .
-$$
-Consequently Parseval gives $\sum_m |z_m|^2\ge c/h$ for some $c>0$. For $m\ge h+c_*$ with $c_*$ a sufficiently large fixed constant, $D_m\ge m$ and $|C_m|+|C_{m-2}|\le m/4$. The first inequality follows by bounding each subtracted fraction by $O(h)/(m-1-h)$, the second by the explicit off-diagonal. Summing the squares of the recurrence after division by $D_m$ over this tail bounds its squared norm by at most $1/4$ of the whole positive-index squared norm. Hence some positive $m\le h+c_*$ has $|z_m|\ge c'/h$.
-
-For $2\le m\le h+c_*$,
-$$
-       |D_m|\le C m,\qquad
-       |C_m|\ge c(m+1)h^{-3/2},\qquad |C_{m-2}|\le C\sqrt h .
-$$
-For the first bound split at $h/2$ and use the distance to odd integers on the upper part. The last bound can be sharpened to $|C_{m-2}/C_m|\le C$ in this range. Indeed neighboring arguments of the factors $m\pm1-h$ differ by two and both are bounded away from zero. Recursing forward therefore multiplies the maximum of the previous two moduli by at most $C h^{3/2}$ at each step. The preceding lower bound at some $m$ implies
-$$
-              |z_2|\ge \exp\big(-\tfrac34 h\log h-O(h)\big).        \tag{2}
-$$
-
-To relate this small coefficient to the angle, take the moving coordinates of the constant vector $e_3$ and form coefficients $\widetilde z_m,\widetilde P_l,\widetilde W_l$ by integrating over $[0,\pi]$ with the same parity conventions. Their endpoint mismatches from periodic or antiperiodic values are at most $2\epsilon$ since $\|Q-I\|=2\epsilon$. Thus integration by parts gives the three unreduced equations with additive errors of size at most $C\epsilon$ in **each** mode. After eliminating the two normal coordinates the positive-index equations are
-$$
- D_m\widetilde z_m-C_{m-2}\widetilde z_{m-2}-C_m\widetilde z_{m+2}=E_m,\qquad
- |E_m|\le C\sqrt h\,\epsilon .
-$$
-Again the normal denominators are separated from zero. Multiply by $\bar z_m$ of the exact fixed direction and sum over the positive even indices. Symmetry of the tridiagonal matrix and $z_0=0$ give
-$$
- |C_0 z_2\widetilde z_0|\le C\sqrt h\,\epsilon\sum_{m>0}|z_m|.
-$$
-Here $C_0$ on the left denotes the off-diagonal at zero, of magnitude comparable to $h^{-3/2}$. The exact coordinates have derivative $O(h)$, so Cauchy–Schwarz and Parseval give $\sum_{m>0}|z_m|=O(h)$, justifying the summation as well. The estimate on $B$ in §3 gives $\widetilde z_0=1+O(h^{-1/2})$. It follows that $\epsilon\ge c h^{-3}|z_2|$. With (2) this gives the lower bound in (1). Finally $\sin(p\pi/q)\ge 2/q$ for $0<p<q$ relatively prime, giving the denominator claim.
+At the singular meetings the even index $N=2j$ carries the dominant tangent coefficient, of size $(6h)^{-1/2}(1+O(h^{-1/2}))$. All the diagonal entries except that one dominate the adjacent entries by a factor at least of order $\sqrt h$. The ratios up to $N-2$ recover $z_2$ with relative error $O(1/h)$ from a product of the off-diagonal to diagonal ratios times $z_N$. Replacing $h$ by $2j-4/3$ in the denominators allows an exact cancellation, with relative error $O(\log j/\sqrt j)$. Finally the displacement in a cell is $\pi+O(1/h)$ in magnitude, and equals $2\sin\Theta\,|\Gamma(0)|$. The resulting [equivalent with its constant](orbit.md#3-the-near-parallel-angle-including-its-constant) implies (1).
 
 ## Consequence for the cost map
 
