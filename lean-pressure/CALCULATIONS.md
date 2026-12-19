@@ -197,10 +197,20 @@ apply the [weight calculations](gen/transverse/ends/rows.py).
 | `Path.linear_test` | [Linear end](QS/Proofs/TransverseEndLinear.lean) | [Mixed profile](QS/Data/TransverseEndMixRemove.lean) |
 | `Path.lift_test` | [Lift](QS/Proofs/TransverseEndLift.lean) | [Second-order terms](QS/Data/TransverseEndSecond.lean) |
 
-The dependency check at `1c07432` found five inherited obligations for
-[`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.
-These are [`Fast.Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
-`Path.no_other`, `Path.iso_limit`, `Path.fast_center` and `Path.fast_grading`.
+**Projective directions.** [`Fast.Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean)
+classifies the directions used in [`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean).
+The [large tilt calculation](QS/Proofs/TransverseLargeTiltRowsInputs.lean)
+reads $Q,DQ,C,M$ in polar coordinates. The [small conic](QS/Proofs/TransverseSmallConicRows.lean),
+[vertical line](QS/Proofs/TransverseVerticalLineRows.lean) and
+[isolated point](QS/Proofs/TransverseIsolatedRows.lean) tests use $C,M$
+directly, including the [isolated pressure row](QS/Proofs/TransverseIsolatedPressure.lean).
+
+The angular argument uses [weights for $C$](QS/Proofs/TransverseCenterWeight.lean),
+[homogeneous parts of $M$](QS/Proofs/TransverseCenterM.lean) and
+[one further weight for both](QS/Proofs/AngularHOneVBand.lean).
+[`Read.corrected`](QS/Proofs/TransverseSeventhRead.lean) reads $360N$ and
+checks the signed weight bounds. The [tangent rows at the fast point](QS/Proofs/TransverseGradingRows.lean)
+use $C$ in the grading argument.
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 

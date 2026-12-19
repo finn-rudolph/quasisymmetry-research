@@ -98,7 +98,7 @@ theorem spin {z : Jet F} (h : Correct z) :
     obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
     obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
     obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
-    simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5,sK,Tilt.d]
+    simp only [Jet.C,sK,Tilt.d]
     rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
     simp only [Jet.G,Projective.radial₂,angular₂,Projective.radial₃,angular₃,radialError,angularError,
       principalA,rate,sTop,sLow,cThree,cRem,cQuot]
@@ -122,8 +122,7 @@ theorem magnetic {z : Jet F} (h : Correct z) :
   obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
   obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
-  simp only [Jet.M,Jet.M_0,Jet.M_1,Jet.M_2,Jet.M_3,Jet.M_4,Jet.M_5,Jet.M_6,Jet.M_7,Jet.M_8,
-    Jet.M_9,Jet.M_10,Jet.M_11,Jet.M_12,Jet.M_13,Jet.M_14,Jet.M_15,Jet.M_16,M.six,M.four,
+  simp only [Jet.M,M.six,M.four,
     M.cross,M.shift,M.pi,M.two,mFour,mRem,mQuot,mQ]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
   simp only [Jet.G,radial₂,angular₂,radial₃,angular₃,M.five,M.leading,radialError,principalA]

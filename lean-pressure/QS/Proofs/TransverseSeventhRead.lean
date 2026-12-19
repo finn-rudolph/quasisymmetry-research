@@ -136,14 +136,7 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 12000000 in
 theorem corrected : Checked z (360 * z.N) := by
   change Checked z (scaled z z.N)
-  simp only [Jet.N,Jet.Ng0,Jet.Ng1,Jet.Ng2,Jet.Ng3,
-    Jet.Ng0_0,Jet.Ng0_1,Jet.Ng0_2,Jet.Ng0_3,Jet.Ng0_4,Jet.Ng0_5,Jet.Ng0_6,
-    Jet.Ng0_7,Jet.Ng0_8,Jet.Ng0_9,Jet.Ng0_10,
-    Jet.Ng1_0,Jet.Ng1_1,Jet.Ng1_2,Jet.Ng1_3,Jet.Ng1_4,Jet.Ng1_5,Jet.Ng1_6,
-    Jet.Ng1_7,Jet.Ng1_8,Jet.Ng1_9,Jet.Ng1_10,Jet.Ng1_11,Jet.Ng1_12,Jet.Ng1_13,
-    Jet.Ng1_14,Jet.Ng1_15,Jet.Ng2_0,Jet.Ng2_1,Jet.Ng2_2,Jet.Ng2_3,Jet.Ng2_4,
-    Jet.Ng2_5,Jet.Ng2_6,Jet.Ng2_7,Jet.Ng2_8,Jet.Ng2_9,Jet.Ng2_10,
-    Jet.Ng3_0,Jet.Ng3_1,Jet.Ng3_2,Jet.Ng3_3,Jet.Ng3_4]
+  simp only [Jet.N]
   simp (disch := decide) only [↓plus,↓times,↓fraction,rest,one,number,negative,exponent,
     fields,profiles,remaining,join,prod,exp]
   apply finish

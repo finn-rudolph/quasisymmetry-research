@@ -89,7 +89,7 @@ theorem angular_row (h : Correct z) :
   obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
   obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
-  simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5]
+  simp only [Jet.C]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht,firstC,Jet.G]
   simp only [radial₂,angular₂,radial₃,angular₃,
     show z.D (radial z) = e₀ z + z.p^2 by simp [e₀]]

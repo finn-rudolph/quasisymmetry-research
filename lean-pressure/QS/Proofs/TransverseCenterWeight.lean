@@ -124,7 +124,7 @@ theorem s_tail (h : Correct z) :
   obtain ⟨hp,ht⟩ := component_rates h.toFlow h.spin
   obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
-  simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5,sK,Tilt.d]
+  simp only [Jet.C,sK,Tilt.d]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
   simp only [Jet.G,Projective.radial₂,angular₂,Projective.radial₃,angular₃,radialError,angularError,
     principalA,rate,sTop,sLow]
