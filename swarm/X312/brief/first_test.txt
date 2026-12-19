@@ -1,0 +1,74 @@
+# X312 brief first test, 2026-12-19 11:00, at 5efc12e
+# python3 swarm/X312/brief/groups.py
+part                                        pages%   Lean%  splits%
+action, extension, disk (1-8, 17-19)           4.9     0.0      2.4
+singular Hessians (9-16)                      19.1    44.3     27.3
+particular algebra and quartic (20-23)        24.0    31.6     32.7
+transport in degrees 1-3 (24-30)              33.3    24.0     30.3
+rotation and continuation (31-40)             18.7     0.0      7.2
+
+Spearman(splits, Lean seconds), 44 companions: 0.49
+Companions with >= 3 % of the splits and < 1 % of the Lean seconds:
+  24: splits 3.4 %, Lean 0.16 %
+  27: splits 7.2 %, Lean 0.68 %
+  28: splits 5.8 %, Lean 0.02 %
+  39: splits 5.3 %, Lean 0.00 %
+Companions with >= 3 % of the Lean seconds:
+  13: Lean 44.3 %, splits 20.1 %
+  20: Lean 24.0 %, splits 23.2 %
+  21: Lean 5.0 %, splits 7.6 %
+  25: Lean 23.2 %, splits 13.8 %
+
+# python3 swarm/X312/brief/cases.py (per companion; shared modules counted for each home)
+num  modules  theorems  splits  split%
+  1       14       173      28    0.1
+  2       11       152      32    0.1
+  3        8       149       8    0.0
+  4       10       133      21    0.1
+  5       21       118      58    0.2
+  6       15       164      49    0.2
+  7       15       147      41    0.1
+  8        6        59      10    0.0
+  9       40       388      42    0.1
+ 10       58       517     417    1.3
+ 11        5        46       0    0.0
+ 12       83      1257     246    0.8
+ 13     1072      8503    6215   20.1
+ 14      178      1705     882    2.9
+ 15      135      1615     634    2.1
+ 16        6        38       8    0.0
+ 17       49       430      73    0.2
+ 18       18       114      42    0.1
+ 19       51       955     375    1.2
+ 20     1144      8742    7161   23.2
+ 21      515      2875    2354    7.6
+ 22       15        86      37    0.1
+ 23       62       378     543    1.8
+ 24      156      1420    1055    3.4
+ 25      819      4654    4277   13.8
+ 26        4        16      11    0.0
+ 27      315      2399    2235    7.2
+ 28      365      2194    1782    5.8
+ 29        1         1       6    0.0
+ 30        2        15       4    0.0
+ 31       13       163      63    0.2
+ 32       31       227      35    0.1
+ 33       23       226      31    0.1
+ 34      117      1208     165    0.5
+ 35        2         8       6    0.0
+ 36       19       146      61    0.2
+ 37       46       566      92    0.3
+ 38       70       649     155    0.5
+ 39      332      3497    1626    5.3
+ 40        3         0       5    0.0
+ 41        3        12       4    0.0
+ 42        3        70      15    0.0
+ 43        5        28       1    0.0
+ 44        1         0       0    0.0
+
+  action/extension/disk (1-8,17-19)          splits   2.4 %   theorems 2594
+  singular Hessians (9-16)                   splits  27.3 %   theorems 14069
+  particular algebra and quartic (20-23)     splits  32.7 %   theorems 12081
+  transport degrees 1-3 (24-30)              splits  30.3 %   theorems 10699
+  rotation and continuation (31-40)          splits   7.2 %   theorems 6690
+  public (41-44)                             splits   0.1 %   theorems 110

@@ -43,12 +43,13 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M275 (Claude), X312 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M275 (Claude), X313 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X312 | mathematical cost map of the pressure proof: case distinctions and calculations against principles, definitions and objects ([brief](../../swarm/X312/BRIEF.md)) | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-19 11:02, 5 h | RUNNING. |
 | M273 | cost map of the pressure proof: time, memory and conceptual weight per companion and calculation family ([brief](../../swarm/M273/BRIEF.md)) | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-19 09:56, 4 h | PAUSED 10:38 for M273/main (33713390); map from the records written. |
 | M274 | statement of `QS.Rigidity`, the X186 extension beside `QS.PressureRigidity` ([brief](../../swarm/M274/BRIEF.md)) | worktree, Fable 5.2 xhigh, 4-7, 3 GB | 2026-12-19 09:48, 4 h | RUNNING. |
