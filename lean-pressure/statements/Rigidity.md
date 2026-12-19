@@ -1,125 +1,172 @@
-# Rigidity of quasisymmetric fillings
+# Rigidity of quasisymmetric equilibria with nested flux surfaces
 
-**Exact source.** [fc0f10e6, statement](../../knowledge/graph/fc0f10e6.md):
+**Exact source.** The user's paper, Theorem `thm:main` with its definitions, as excerpted in
+[`swarm/M274/paper_main.tex`](../../swarm/M274/paper_main.tex) (commit ac2ac2b of the paper):
 
-> In the smooth nonvanishing filling of [9bf982ee] allow constant strength on any regular tori. On each remaining torus supply a nonconstant profile in one primitive integral phase of joint Boozer angles, separately if desired. The axis is a circle. One Euclidean rotation group preserves B and all prescribed tori. Strength varies on an inner interval. Every varying torus has helicity ±(1,0) in the positive meridian and zero-linking longitude. Constant profiles admit the same choice. Pressure may be constant throughout. For J = lambda B the multiplier is a smooth flux profile on the regular interval.
+> Let $U \subset \mathbb R^3$ be a solid torus. [Footnote: A *solid torus* is the image of a
+> smooth embedding $S^1 \times D^2 \to \mathbb R^3$, where $S^1$ is the circle and $D^2$ the
+> open unit disk.] The ideal MHD equilibrium equations on $U$ are
+> $(\nabla \times B) \times B = \nabla p$, $\nabla \cdot B = 0$ in $U$. […]
+> The magnetic axis $\Gamma \subset U$ is a closed field line of $B$. […]
+>
+> **Theorem.** Let $B \in C^\infty(U; \mathbb R^3)$ and $p \in C^\infty(U)$ solve the ideal
+> MHD equilibrium equations. If $B$ has nested flux surfaces and is quasisymmetric, then
+> $\Gamma$ is a circle and the rotation around its center preserves $B$ and every flux
+> surface.
+>
+> A *regular flux surface label* is a bounded, smooth function
+> $s : U \setminus \Gamma \to (0, \infty)$ such that (1) $B \cdot \nabla s = 0$ in $U$,
+> (2) $\nabla s \ne 0$ in $U \setminus \Gamma$, (3) every level set of $s$ is an embedded
+> torus surrounding $\Gamma$, (4) these tori shrink to $\Gamma$ as $s \to 0$. We say that $B$
+> has *nested flux surfaces* if there exists a regular flux surface label for $B$.
+>
+> Let $S_s$ be a flux surface and define the 1-forms
+> $\beta := B \cdot dx\,|_{S_s}$,
+> $\gamma := \frac{\nabla s \times B}{|\nabla s|^2} \cdot dx\,|_{S_s}$.
+>
+> **Definition (Boozer angles).** A $C^1$-diffeomorphism
+> $(\vartheta, \varphi) : S_s \to \mathbb T^2$ is a system of Boozer angles on $S_s$ if
+> $\beta = I \, d\vartheta + G \, d\varphi$ and $\gamma = O \, d\varphi - R \, d\vartheta$
+> for some constants $I, G, O, R \in \mathbb R$.
+>
+> **Definition (Quasisymmetry).** Assume that $(\vartheta, \varphi)$ are Boozer angles on
+> $S_s$. The field $B$ is *quasisymmetric* on $S_s$ if there are coprime integers $M, N$ and
+> a smooth, $2\pi$-periodic function $b$ such that
+> $|B(s, \vartheta, \varphi)| = b(M\vartheta - N\varphi)$ on $S_s$. We say $B$ is
+> quasisymmetric on $U$ if $B$ is quasisymmetric on every flux surface.
+>
+> […] $M, N$ and the Boozer angles may be chosen independently on each flux surface. Even
+> isodynamic surfaces are allowed, on which the helicity is undetermined. […] To distinguish
+> toroidal and poloidal directions, we adopt the convention that $\vartheta$ is a meridian of
+> $S_s$ and $\varphi$ is a longitude of $S_s$, and curves of constant $\vartheta$ have zero
+> linking number with the magnetic axis.
 
-See [X186, suggested paper wording](../../swarm/X186/result.md#suggested-paper-wording),
-[proof §1](../../swarm/X186/proof.md#1-statement-and-reduction-to-a-regular-torus) and
-[review](../../swarm/X186/REVIEW.md#verdicts): the filling scope, the last row of the
-verdicts, and the paragraph on the force-free multiplier under
-[Relation to the graph](../../swarm/X186/REVIEW.md#relation-to-the-graph). The filling is
-that of [9bf982ee](../../knowledge/graph/9bf982ee.md), with the conventions of
-[X162, geometry §§1 and 5](../../swarm/X162/geometry.md).
+The statement below takes the shape of this theorem, not its wording. Conclusions 3 to 6 are
+added from [fc0f10e6](../../knowledge/graph/fc0f10e6.md), where they are proved under
+stronger hypotheses; see [Relation to what was proved](#relation-to-what-was-proved).
 
-**Theorem.** Let $U,\Gamma,B,p,s,I$ be a [quasisymmetric filling](#quasisymmetric-fillings):
-a smooth scalar-pressure equilibrium with nowhere-zero field on a solid torus, whose regular
-magnetic tori $S_t$, $t\in I$, fill the complement of a closed magnetic axis $\Gamma$, and
-on each torus the strength $|B|$ is either constant or a nonconstant periodic function of one
-primitive integral phase of joint Boozer angles. There exist a point $o$, a unit vector $e$
-and a radius $r>0$ for which all the following hold.
+**Theorem.** Let $U,\Gamma,B,p,s$ be a [quasisymmetric filling](#quasisymmetric-fillings):
+a smooth scalar-pressure equilibrium on a solid torus $U$ with a closed field line $\Gamma$
+as axis and a regular flux label $s$ on $U\setminus\Gamma$, such that $B$ is
+[quasisymmetric](#quasisymmetry-on-a-flux-surface) on every flux surface $S_t$: in some
+Boozer angles $(\theta,\phi)$ of $S_t$ the strength is $|B|=b(M\theta-N\phi)$ for a coprime
+pair of integers $M,N$ and a smooth $2\pi$-periodic function $b$, which may be constant.
+There exist a point $o$, a unit vector $e$ and a radius $r>0$ for which all the following
+hold. Here $t$ ranges over the values $s(U\setminus\Gamma)$ of the label.
 
 1. **Circle.** The axis $\Gamma$ is exactly the circle of radius $r$ about $o$ in the plane
    through $o$ normal to $e$.
 2. **Rotation.** At every angle $v$ the [rotation](#the-rotation) $T_v$ about the line
    $o+\mathbb R e$ maps $U$ onto itself, satisfies $B(T_vx)=Q_vB(x)$ for every $x\in U$, and
-   maps each torus $S_t$, $t\in I$, onto itself, whether its strength is constant or not.
-3. **Inner interval.** There is $t_0\in I$ such that the strength is not constant on $S_t$
-   for every $t\in I$ with $t\le t_0$.
-4. **Helicity where the strength varies.** Let $t\in I$ with $|B|$ not constant on $S_t$.
-   With this same circle and line, $S_t$ has a primitive representation in the
-   [preferred marking](#windings-and-the-preferred-marking). In every primitive
+   maps each flux surface $S_t$ onto itself.
+3. **Inner interval.** There is a value $t_0$ of the label such that the strength is not
+   constant on $S_t$ for every value $t\le t_0$.
+4. **Helicity where the strength varies.** Let $|B|$ be not constant on $S_t$. With this
+   same circle and line, $S_t$ has a [primitive representation](#primitive-representations)
+   in the [preferred marking](#windings-and-the-preferred-marking). In every primitive
    representation $(X,M,N,b)$ on $S_t$ the two windings of $W_e$ on the ordered coordinate
    cycles of $X$ are $\pm(M,-N)$, with one overall sign. In every primitive representation
    in the preferred marking, $(M,N)=\pm(1,0)$.
-5. **The same phase where the strength is constant.** Let $t\in I$ with $|B|$ constant on
-   $S_t$. Then $S_t$ has a joint Boozer chart $X$ in the preferred marking. In it the
-   strength is a $2\pi$-periodic function of the first angle alone,
-   $|B(X(\theta,\phi))|=b(\theta)$, here a constant one. This is the phase $M\theta-N\phi$
-   with $(M,N)=(1,0)$ found on the varying tori.
+5. **The same phase where the strength is constant.** Let $|B|$ be constant on $S_t$. Then
+   $S_t$ has Boozer angles $X$ in the preferred marking. In them the strength is a
+   $2\pi$-periodic function of the first angle alone, $|B(X(\theta,\phi))|=b(\theta)$, here
+   a constant one.
 6. **Force-free multiplier.** For every function $\lambda:U\to\mathbb R$ with
-   $\operatorname{curl}B(x)=\lambda(x)B(x)$ for all $x\in U$ there is a smooth
-   $L:I\to\mathbb R$ with $\lambda(x)=L(s(x))$ for all $x\in U\setminus\Gamma$.
+   $\operatorname{curl}B(x)=\lambda(x)B(x)$ for all $x\in U$ there is a smooth function $L$
+   on $s(U\setminus\Gamma)$ with $\lambda(x)=L(s(x))$ for all $x\in U\setminus\Gamma$.
 
-The point, the vector and the radius are the same in all six conclusions.
+The point, the vector and the radius are the same in all six conclusions. Conclusions 1 and
+2 are the conclusion of the source.
 
 ## Quasisymmetric fillings
 
 Use oriented Euclidean three-space with the standard inner product and
-$e_1\times e_2=e_3$ in the standard basis. A quasisymmetric filling consists of an open set
-$U\subset\mathbb R^3$, a subset $\Gamma\subset U$, a vector field $B$, real functions $p$
-and $s$, and a set $I\subset\mathbb R$ with the following properties. The first four
-paragraphs are those of the angular filling of [9bf982ee](../../knowledge/graph/9bf982ee.md).
-Only the last paragraph differs.
+$e_1\times e_2=e_3$ in the standard basis. A quasisymmetric filling consists of a set
+$U\subset\mathbb R^3$, a subset $\Gamma\subset U$, a vector field $B$ and real functions $p$
+and $s$ with the following five properties. Write $V=U\setminus\Gamma$.
 
-**Solid and equilibrium.** The set $U$ is the image of a smooth embedding of
-$S^1\times D^2$, where $D^2$ is the open unit disk: there is a smooth map on
-$\mathbb R\times D^2$ onto $U$ with invertible differential everywhere, and two inputs have
-the same image exactly when their disk coordinates agree and their first coordinates differ
-by an integer multiple of $2\pi$. The embedding need not follow the axis or the tori. On
-$U$ the field $B$ and the pressure $p$ are smooth and
-$$
- B\ne0,\qquad \operatorname{div}B=0,\qquad
- (\operatorname{curl}B)\times B=\nabla p .
-$$
+**Solid torus.** The set $U$ is the image of a smooth embedding of $S^1\times D^2$, where
+$D^2$ is the open unit disk: there is a smooth map on $\mathbb R\times D^2$ onto $U$ with
+invertible differential everywhere, and two inputs have the same image exactly when their
+disk coordinates agree and their first coordinates differ by an integer multiple of $2\pi$.
+The embedding need not follow the axis or the flux surfaces.
 
-**Axis.** The set $\Gamma$ is the image of an embedded closed field line: of a $C^1$ curve
-$\gamma:\mathbb R\to\mathbb R^3$ of some period $L>0$, injective on $[0,L)$, with
-$\gamma'(u)=B(\gamma(u))$ for every $u$.
-
-**Regular levels.** The set $V=U\setminus\Gamma$ is open. On $V$ the function $s$ is smooth
-with
+**Equilibrium.** The set $U$ is open, and on $U$ the field $B$ and the pressure $p$ are
+smooth with
 $$
- \nabla s\ne0,\qquad B\cdot\nabla s=0,
+ \operatorname{div}B=0,\qquad (\operatorname{curl}B)\times B=\nabla p .
 $$
-and its image $s(V)=I$ is a nonempty open interval, possibly unbounded. For each $t\in I$
-the full level $S_t=\{x\in V:s(x)=t\}$ is compact and connected, and any two points of $S_t$
-have equal pressure. Each $S_t$ is then an embedded torus, since it is a compact connected
-regular level carrying the nowhere-zero tangent field $B$. Pressure can repeat between tori
-and can be constant on bands or on all of $U$.
+The field may vanish in $U$. The pressure is not assumed constant on the flux surfaces.
 
-**The label increases outwards.** For every $t\in I$ the set
+**Axis.** The set $\Gamma$ is the image of a closed field line that is not a point: of a
+$C^1$ curve $\gamma:\mathbb R\to\mathbb R^3$ of some period $L>0$, injective on $[0,L)$,
+with $\gamma'(u)=B(\gamma(u))\ne0$ for every $u$. In particular $B\ne0$ on $\Gamma$.
+
+**Regular flux label.** On $V$ the function $s$ is smooth, positive and bounded above, with
+$$
+ \nabla s\ne0,\qquad B\cdot\nabla s=0\qquad\text{on }V .
+$$
+For a value $t\in s(V)$ the *flux surface* is the full level $S_t=\{x\in V:s(x)=t\}$. Each
+flux surface is compact and connected. It surrounds the axis in the following sense: the set
 $$
  D_t=\Gamma\cup\{x\in V:s(x)\le t\}
 $$
-is compact and contains a neighborhood of $\Gamma$. Every open set containing $\Gamma$
-contains some $D_t$, hence all smaller ones. No extension of $s$ to the axis is required.
+is compact and contains a neighbourhood of $\Gamma$. The flux surfaces shrink to the axis as
+$s\to0$: the label takes values below every $\varepsilon>0$, and for every open set
+$W\supset\Gamma$ there is $\varepsilon>0$ such that every $x\in V$ with $s(x)<\varepsilon$
+lies in $W$. No extension of $s$ to the axis is required.
 
-**Strength on each torus.** For each $t\in I$ at least one of the following holds.
+**Quasisymmetry.** For every value $t\in s(V)$ the field is
+[quasisymmetric on $S_t$](#quasisymmetry-on-a-flux-surface).
 
-* *Constant strength.* $|B(x)|=|B(y)|$ for all $x,y\in S_t$.
-* *Primitive representation.* There are a [joint Boozer chart](#joint-boozer-charts) $X$ of
-  $S_t$, integers $M,N$ with $\gcd(|M|,|N|)=1$ and a nonconstant $2\pi$-periodic function
-  $b:\mathbb R\to\mathbb R$ with
-  $$
-   |B(X(\theta,\phi))|=b(M\theta-N\phi)\qquad\text{for all }(\theta,\phi)\in\mathbb R^2 .
-  $$
+Each flux surface is a compact regular level of a smooth function, hence a smooth embedded
+surface, and the Boozer angles of the last property identify it with the torus. So every
+flux surface of a quasisymmetric filling is an embedded torus.
 
-A chart maps onto $S_t$, so the two cases exclude each other. Call $S_t$ a torus of
-*constant strength* in the first case and a *varying* torus otherwise. The chart, the pair
-and the function can be chosen separately on each varying torus. The period of $b$ need not
-be least. Closed magnetic lines and a phase constant along magnetic lines are allowed.
-Nothing is assumed about the set of $t$ with $S_t$ of constant strength: it may have
-interior, accumulate, and need not be discrete. No chart is assumed on a torus of constant
-strength.
+## Boozer angles
 
-## Joint Boozer charts
-
-On $S_t$ a chart is a $C^1$ map $X:\mathbb R^2\to\mathbb R^3$ with image exactly $S_t$,
-with independent partial derivatives everywhere and
+On a flux surface $S_t$, a system of *Boozer angles* is given by its inverse, lifted to the
+plane: a $C^1$ map $X:\mathbb R^2\to\mathbb R^3$ with image exactly $S_t$, with independent
+partial derivatives everywhere and
 $$
- X(u)=X(v)\quad\Longleftrightarrow\quad u-v\in(2\pi\mathbb Z)^2 .
+ X(u)=X(v)\quad\Longleftrightarrow\quad u-v\in(2\pi\mathbb Z)^2 ,
 $$
-Write $u=(\theta,\phi)$ and $X_i=\partial_iX$ for $i=\theta,\phi$. In a *joint Boozer
-chart* both pairs of coefficients
+such that, writing $u=(\theta,\phi)$ and $X_i=\partial_iX$ for $i=\theta,\phi$, the four
+functions
 $$
  b_i=B(X)\cdot X_i,\qquad
  c_i=\frac{\nabla s(X)\cdot(B(X)\times X_i)}{|\nabla s(X)|^2}
 $$
-are constant in both angles. The first pair says that the angles are covariant Boozer
-angles, the second that they are contravariant ones for the label $s$: its sign and size
-correspond to inserting $B$ into the first slot of the oriented area form of the torus
-divided by $|\nabla s|$.
+are constant in both angles. With the 1-forms $\beta=B\cdot dx$ and
+$\gamma=|\nabla s|^{-2}(\nabla s\times B)\cdot dx$ on $S_t$, these are
+$b_i=\beta(X_i)$ and $c_i=\gamma(X_i)$, so that
+$$
+ \beta=b_\theta\,d\theta+b_\phi\,d\phi,\qquad \gamma=c_\theta\,d\theta+c_\phi\,d\phi .
+$$
+In the notation of the source, $I=b_\theta$, $G=b_\phi$, $R=-c_\theta$ and $O=c_\phi$. No
+condition is put on which of the two angles is a meridian or a longitude.
+
+## Quasisymmetry on a flux surface
+
+The field is *quasisymmetric on $S_t$* if there are Boozer angles $X$ on $S_t$, integers
+$M,N$ with $\gcd(|M|,|N|)=1$ and a smooth $2\pi$-periodic function $b:\mathbb R\to\mathbb R$
+with
+$$
+ |B(X(\theta,\phi))|=b(M\theta-N\phi)\qquad\text{for all }(\theta,\phi)\in\mathbb R^2 .
+$$
+This is one notion for every flux surface. The function $b$ may be constant, so surfaces of
+constant strength are included, and then every coprime pair serves. The angles, the pair and
+the function are chosen separately on each surface, with no dependence on $t$ assumed. The
+period of $b$ need not be least. Closed field lines and a phase constant along field lines
+are allowed, and so is $B=0$ on a flux surface.
+
+## Primitive representations
+
+Conclusion 4 quantifies over a wider class than the hypothesis. A *primitive representation*
+on $S_t$ consists of Boozer angles $X$ on $S_t$, integers $M,N$ with $\gcd(|M|,|N|)=1$ and a
+$2\pi$-periodic function $b$ that is not constant, with $|B(X(\theta,\phi))|=b(M\theta-N\phi)$
+everywhere. Smoothness of $b$ is not required. If the strength is not constant on $S_t$,
+the data of the hypothesis on $S_t$ form a primitive representation.
 
 ## The rotation
 
@@ -130,7 +177,7 @@ $$
 $$
 Conclusion 1 says $\Gamma=\{x:(x-o)\cdot e=0,\ |x-o|=r\}$, and conclusion 2 says
 $$
- T_v(U)=U,\qquad B(T_vx)=Q_vB(x)\quad(x\in U),\qquad T_v(S_t)=S_t\quad(t\in I)
+ T_v(U)=U,\qquad B(T_vx)=Q_vB(x)\quad(x\in U),\qquad T_v(S_t)=S_t\quad(t\in s(V))
 $$
 for every real $v$.
 
@@ -164,43 +211,49 @@ Thus the first angle runs once around the positive meridian and makes no turn ab
 rotation line. The second runs along a longitude that does not link the core and turns once
 about the line in the direction of the field on the core.
 
-## Scope
+## Conventions fixed
 
-* **Relation to [44](PressureRigidity.md).** An angular filling is a quasisymmetric filling
-  in which every torus is varying. For it, conclusions 1, 2, 4 and 6 are the conclusions of
-  44, conclusion 3 holds with any $t_0$ and conclusion 5 is empty. Tori of constant strength
-  are the new case. On them no primitive representation exists, so conclusion 4 is not
-  asserted and the data single out no line: every primitive pair $(M,N)$ represents a
-  constant profile in every joint chart. Conclusion 5 states what remains, the existence of
-  joint angles in the preferred marking, in which the constant profile is in particular a
-  function of the phase with $(M,N)=(1,0)$.
-* **The paper wording.** X186 words the hypothesis as: on each torus $|B|$ is a periodic
-  function, possibly constant, of a primitive integral phase in a joint Boozer chart. This
-  implies the hypothesis above: if the function is constant then so is the strength on the
-  torus, and otherwise it is a primitive representation. The hypothesis above asks for no
-  chart on the tori of constant strength. The proof of X186 constructs the joint angles on
-  every regular torus from the equilibrium equations.
+The source leaves the following open. Each is settled as stated.
+
+* **Closed field line.** A periodic orbit of $B$ that is not a point, embedded as a closed
+  curve. The field is therefore nonzero on the axis, and only there by assumption.
+* **Condition (1) of the label.** $B\cdot\nabla s=0$ is asked on $U\setminus\Gamma$, where
+  $s$ is defined.
+* **Embedded torus surrounding the axis.** Each level is compact and connected, and with
+  the axis and the lower levels it forms a compact neighbourhood $D_t$ of the axis. That it
+  is a torus comes from the Boozer angles.
+* **Shrinking as $s\to0$.** The infimum of $s$ is $0$, and small values of $s$ occur only
+  near the axis. With boundedness, the values of the label then form an interval $(0,c)$.
+* **Boozer angles.** Given through the inverse map $X$. No meridian or longitude condition
+  enters the hypothesis; each system of angles differs from one satisfying the source's
+  convention by an integral change of angles, which keeps the form of the hypothesis. The
+  convention enters conclusions 4 and 5 as the preferred marking.
+* **The rotation around the centre.** The rotations about the line through the centre of
+  the circle normal to its plane, at every angle. They preserve $U$ as well.
+
+## Relation to what was proved
+
+* **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** These
+  prove the six conclusions under hypotheses that differ in four respects. There the field
+  is nowhere zero on $U$ and the pressure is constant on each flux surface; neither is
+  assumed here. There the label has any open interval of values and the profile $b$ is any
+  periodic function; here the label is positive and bounded with infimum $0$ and $b$ is
+  smooth. In fc0f10e6 no angles are assumed on a surface of constant strength; here Boozer
+  angles are assumed on every surface.
+* **Surfaces of constant strength.** On them every coprime pair represents the constant
+  profile in all Boozer angles, so the hypothesis singles out no helicity and conclusion 4
+  is not asserted. Conclusion 5 states what remains.
 * **What is not claimed.** The theorem does not assert that a quasisymmetric filling with a
-  torus of constant strength exists. By conclusion 3 the tori of constant strength stay away
-  from the axis.
+  surface of constant strength exists. By conclusion 3 such surfaces stay away from the axis.
 
-## Witnesses
+## Witness
 
-The hypotheses are met by the three fillings used for 41–44. In cylindrical coordinates
-$(R,\varphi,z)$ put $q=R^2$.
-
-* **Resonant.** $s=(q-1)^2+qz^2$, $U=\{s<1/4\}$, $\Gamma=\{q=1,\ z=0\}$, $I=(0,1/4)$,
-  $B=e_\varphi/R$ and $p=p_0$ for any real $p_0$. The curl vanishes on $U$. Conclusions 1
-  and 2 hold with $(o,e,r)=(0,e_z,1)$, and every torus has a joint Boozer chart in the
-  preferred marking in which $|B|$ is a periodic function of the first angle.
-* **Varying pressure.** The same $s,U,\Gamma,I$ with
-  $B=-2Rz\,e_R+e_\varphi/R+(4(q-1)+2z^2)e_z$ and $p=p_0-10s$. Here $\nabla p\ne0$ on
-  $U\setminus\Gamma$.
-* **Force-free.** There is a quasisymmetric filling with $p=0$ and
-  $\operatorname{curl}B=\lambda B$ on $U$, with $\lambda$ nowhere zero and taking different
-  values at two points off the axis. It is the
-  [example of 43](ForceFreeProfile.md#witnesses).
-
-In the first two fillings every torus is varying. They are angular fillings, and so is the
-filling that proves the third item. No witness has a torus of constant strength. The
-alternative of constant strength is therefore not shown to occur in any filling.
+In cylindrical coordinates $(R,\varphi,z)$ put $q=R^2$. Let
+$$
+ s=(q-1)^2+qz^2,\qquad U=\{s<1/4\},\qquad \Gamma=\{q=1,\ z=0\},\qquad B=e_\varphi/R,
+$$
+and $p=p_0$ for any real $p_0$. This is a quasisymmetric filling, and
+$s(U\setminus\Gamma)=(0,1/4)$. Conclusions 1 and 2 hold with $(o,e,r)=(0,e_z,1)$. No flux
+surface has constant strength, and every flux surface has Boozer angles in the preferred
+marking in which $|B|$ is a smooth periodic function of the first angle. No witness has a
+surface of constant strength or a zero of the field.
