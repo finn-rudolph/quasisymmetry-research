@@ -158,7 +158,8 @@ This is one notion for every flux surface. The function $b$ may be constant, so 
 constant strength are included, and then every coprime pair serves. The angles, the pair and
 the function are chosen separately on each surface, with no dependence on $t$ assumed. The
 period of $b$ need not be least. Closed field lines and a phase constant along field lines
-are allowed, and so is $B=0$ on a flux surface.
+are allowed, and so is $B=0$ on a flux surface. On each flux surface the field is then
+identically zero or nowhere zero.
 
 ## Primitive representations
 
@@ -234,7 +235,7 @@ The source leaves the following open. Each is settled as stated.
 ## Relation to what was proved
 
 * **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** These
-  prove the six conclusions under hypotheses that differ in four respects. There the field
+  prove the six conclusions under hypotheses that differ in five respects. There the field
   is nowhere zero on $U$ and the pressure is constant on each flux surface; neither is
   assumed here. There the label has any open interval of values and the profile $b$ is any
   periodic function; here the label is positive and bounded with infimum $0$ and $b$ is
