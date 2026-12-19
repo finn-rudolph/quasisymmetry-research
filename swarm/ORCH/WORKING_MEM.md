@@ -10,7 +10,8 @@ are frozen from the opening of R25.
 [aim.md](../../rounds/R25/aim.md)); the watcher watches R25.
 1. **M274** ENDED: `QS.Rigidity` (with B nowhere zero), its witness and definitions frozen with the
    user's go and merged at `3e39862`; review FAITHFUL; the referee shows it implies `QS.PressureRigidity`.
-   Its source cites the excerpt `swarm/M274/paper_main.tex` of the user's paper. Proof lane later.
+   `statements/Rigidity.md` is its source of truth; the paper excerpt `swarm/M274/paper_main.tex` is only its
+   origin (the user). No cluster check for this merge (the user, 19 Dec). Proof lane later.
 2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
