@@ -13,7 +13,10 @@ are frozen from the opening of R25.
    `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M274`. When it ends: careful review by a
    fresh Astra xhigh referee (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`; `pressure_review.sh` is
    for Fable reviews of Astra lanes, so launch it by hand); freeze only with the user's go.
-   The force-free conclusion is part of fact `fc0f10e6` (ACCEPTED), so no question for the user.
+   **Source changed (the user, 10:55):** Theorem `thm:main` of `~/Code/qs-paper/quasisymmetry.tex`
+   with its definitions (excerpt `swarm/M274/paper_main.tex` on branch M274; INBOX 10:58): no
+   constant/nonconstant split, only circle and rotation; gaps against what was proved go into
+   `result.md`, not into a weaker statement. The referee compares with the paper's theorem.
 2. **M273** (cost map) RUNNING since 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
