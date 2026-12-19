@@ -12,9 +12,7 @@ are frozen from the opening of R25.
    user's go and merged at `3e39862`; review FAITHFUL; the referee shows it implies `QS.PressureRigidity`.
    `statements/Rigidity.md` is its source of truth; the paper excerpt `swarm/M274/paper_main.tex` is only its
    origin (the user). No cluster check for this merge (the user, 19 Dec). Proof lane later.
-1b. **M275** (definitions lane, agreed with the user 19 Dec): independent, Fable 5.2 xhigh, cores 4-7, 3 GB, 5 h.
-   Brief writer started ~14:55 (OPEN_QUESTIONS.md answers to 2, 2.a-c as tests; X312's test table if it recommends).
-   Launch when X312 ends, without asking the user again; compare the brief's X312 rows with X312's final table first.
+1b. **M275** (definitions lane): independent, Fable 5.2 xhigh, cores 4-7, 3 GB, 5 h, started 2026-12-19 15:08. pyenv copied from M163.
 2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
