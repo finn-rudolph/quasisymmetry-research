@@ -1,0 +1,20 @@
+
+## 2026-12-19 10:58 EST · ORCH (from the user) · URGENT: change of source
+
+The source of `QS.Rigidity` is now **Theorem `thm:main` of the user's paper** with its definitions
+([excerpt](paper_main.tex), from `~/Code/qs-paper/quasisymmetry.tex`): smooth B and p solve the ideal MHD equations
+on a solid torus; B has nested flux surfaces (a regular flux surface label) and is quasisymmetric on every flux
+surface (Boozer angles on that surface, coprime M, N, a smooth 2π-periodic b with |B| = b(Mϑ − Nφ)); then Γ is a
+circle and the rotation around its center preserves B and every flux surface. The point of the extension is a
+theorem that is simpler to state and more general. State this theorem, with the paper's definitions:
+- No case split on the strength. "Constant or a nonconstant function" is wrong: b is any smooth periodic function,
+  constants included, and M, N and the angles are chosen on each surface separately.
+- Only the paper's conclusion (circle, rotation preserving B and every flux surface). Drop the inner interval, the
+  helicity, the phase on constant tori and the force-free multiplier; they are not part of this theorem.
+- Then compare with what was proved (fc0f10e6, X186, 9bf982ee and the frozen `QS.PressureRigidity`). Wherever the
+  paper's theorem asks for more than was proved (for example: B nowhere zero is not assumed; pressure constant on
+  each surface is not assumed; s on U∖Γ, its bounds and regularity; C¹ Boozer angles with constants I, G, O, R),
+  say so plainly in `result.md`, one line each, and state the paper's theorem anyway. Flag a gap; do not repair it by
+  weakening the statement.
+- One witness meeting the hypotheses is enough; do not spend more time on a filling with an isodynamic torus.
+Finish this within about an hour.

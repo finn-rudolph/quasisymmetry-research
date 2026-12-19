@@ -1,0 +1,109 @@
+% Excerpt of the user's paper ~/Code/qs-paper/quasisymmetry.tex at commit ac2ac2b (19 Dec 2026), lines 100-206:
+% the setting, Theorem thm:main and Definitions of nested flux surfaces, Boozer angles and quasisymmetry.
+
+\section{Introduction}
+
+Let $U \subset \R^3$ be a solid torus.\footnote{
+    A \emph{solid torus} is the image of a smooth embedding 
+    $S^1 \times D^2 \to \R^3$, where $S^1$ is the circle and $D^2$ the open unit disk.
+}
+The ideal MHD equilibrium equations on $U$ are
+\begin{align}
+    (\nabla \times \B) \times \B = \nabla p, \quad \nabla \cdot \B = 0
+    \qquad \text{in $U$,}
+    \label{eq:mhd}
+\end{align}
+where $\B$ is the magnetic field and $p$ is pressure. 
+In 1967, Grad suggested that there are no smooth families of solutions to (\ref{eq:mhd})
+if the level sets of $p$ form nested toroidal surfaces, unless $\B$ is axisymmetric \cite{gra67}.
+In fall 2026, several counterexamples to this conjecture were discovered.
+Gómez-Serrano et al. proved the existence of smooth, nonaxisymmetric solutions with nested 
+flux surfaces, and Landreman described two explicit families \cite{gom26,lan26}. 
+Later, examples without stellarator symmetry and examples with $\nabla \times \B = 0$ 
+were discovered, too \cite{is26,lop26,sen26}. 
+
+A natural question is whether there are any quasisymmetric solutions of (\ref{eq:mhd})
+that are not axisymmetric. Several arguments have suggested that this is not the case:
+Garren and Boozer showed that the system of Taylor coefficients in an expansion around
+the magnetic axis becomes overdetermined at third order \cite{gb91}.
+Plunk and Helander found that, to first order in the deviation from axisymmetry, 
+quasi-axisymmetric deformations of an axsisymmetric vacuum field preserve axisymmetry 
+\cite[Appendix F]{ph18}.
+
+\cite{ipw20}
+
+\section{The main result}
+\label{sec:result}
+
+The magnetic axis $\Gamma \subset U$ is a closed field line of $\B$. The terms used in the following theorem are
+defined precisely below.
+
+\begin{theorem}
+    \label{thm:main}
+    Let $\B \in C^\infty(U; \R^3)$ and $p \in C^\infty(U)$ solve the ideal MHD equilibrium equations.
+    If $\B$ has nested flux surfaces and is quasisymmetric, then $\Gamma$ is a circle and the rotation around its
+    center preserves $\B$ and every flux surface.
+\end{theorem}
+
+% TODO: this sounds backwards
+Our definition of Boozer coordinates uses a general flux surface label $s$.
+Neither the toroidal flux nor the pressure is required to be a regular flux surface label.
+In particular, either may be constant on an interval of flux surfaces.
+A \emph{regular flux surface label} is a bounded, smooth function $s : U \setminus \Gamma \to (0, \infty)$
+such that 
+\begin{enumerate}
+    \item $\B \cdot \nabla s = 0$ in $U$,
+    \item $\nabla s \ne 0$ in $U \setminus \Gamma$,
+    \item every level set of $s$ is an embedded torus surrounding $\Gamma$,
+    \item these tori shrink to $\Gamma$ as $s \to 0$.
+\end{enumerate}
+We say that $\B$ has \emph{nested flux surfaces} if there exists a regular flux surface label for $\B$.
+
+Let $S_s$ be a flux surface and define the 1-forms
+\begin{align*}
+    \beta \coloneqq \B \cdot d\pt \, |_{S_s} \qquad 
+    \gamma \coloneq \frac{\nabla s \times \B}{\abs{\nabla s}^2} \cdot d\pt \, |_{S_s} \,.
+\end{align*}
+
+\begin{definition}[Boozer angles]
+    \label{def:boozer}
+    A $C^1$-diffeomeorphism $(\vartheta, \varphi) : S_s \to \tor$ is a system of Boozer angles
+    on $S_s$ if
+    \begin{align*}
+        \beta &= I \, d\vartheta + G \, d\varphi \\ 
+        \gamma &= O \, d\varphi - R \, d\vartheta
+    \end{align*}
+   for some constants $I, G, O, R \in \R$.
+\end{definition}
+
+This definition of Boozer angles works entirely on a single flux surface, no smooth
+dependence of the four coefficients on $s$ is assumed. The classical definition is recovered 
+if $R = 1, \, O = \iota$ and $s = \psi$, the toroidal flux divided by $2\pi$. Using the 
+contravariant representation $\B = \nabla \psi \times \nabla \vartheta - \iota \nabla \psi \times \nabla \varphi$
+and the triple product identity,
+\begin{align*}
+    \frac{\nabla \psi \times \B}{|\nabla \psi|^2} \cdot d\pt \, \bigg|_{S_s} 
+    = -d\vartheta + \iota \, d \varphi \,.
+\end{align*}
+The covariant representation $\B(\psi, \vartheta, \varphi) 
+= I(\psi)\nabla \vartheta + G(\psi)\nabla \varphi + K(\psi, \vartheta, \varphi) \nabla \psi$
+gives the formula for $\beta$.
+
+\begin{definition}[Quasisymmetry]
+    \label{def:quasisymmetry}
+    Assume that $(\vartheta, \varphi)$ are Boozer angles on $S_s$. The field $\B$ is \emph{quasisymmetric} 
+    on $S_s$ if there are coprime integers $M, N$ and a smooth, $2\pi$-periodic function $b$ 
+    such that 
+    \begin{align*}
+        |\B(s, \vartheta, \varphi)| = b(M\vartheta - N\varphi) \quad \text{on $S_s$.}
+    \end{align*} 
+    We say $\B$ is quasisymmetric on $U$ if $\B$ is quasisymmetric on every flux surface.
+\end{definition}
+
+The definition works entirely on a single flux surface, too.
+$M, N$ and the Boozer angles may be chosen independently on each flux surface.
+Even isodynamic surfaces are allowed, on which the helicity is undetermined.
+In Definitions \ref{def:boozer} and \ref{def:quasisymmetry}, $\vartheta$ and $\varphi$ have symmetric roles.
+To distinguish toroidal and poloidal directions, we adopt the convention that $\vartheta$ is a meridian of $S_s$
+and $\varphi$ is a longitude of $S_s$, and curves of constant $\vartheta$ have zero linking number with the magnetic
+axis.
