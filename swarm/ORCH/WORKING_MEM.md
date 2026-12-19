@@ -18,20 +18,18 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 01:35 EST
+## Active work · 19 Dec 2026, 01:41 EST
 
-**X261 running, no cluster job.** [33577967](../../rounds/pressure-verification/JOBS.md)
-at `fc8f27f` failed after 7 h 20 min. Stage 1 passed: all eight transverse inputs and 12
-standard axiom queries. Stage 2 failed only in X261's draft `QS.Data.TransverseAlgTaylorRows`
-(1959:2, `simp` maximum steps, its first build). The Path roots and five inherited obligations
-were not reached. X261 resumed at 01:35 on cores 2–3 with 237 min to fix the generator and
-repin (thread in `swarm/.state/X261.thread`, report `result_3.md`, logs in its scratch).
+**One job queued, X261 paused with 233 min.** [33577967](../../rounds/pressure-verification/JOBS.md)
+at `fc8f27f` passed stage 1 and failed only in X261's draft `TransverseAlgTaylorRows`.
+X261 raised the local `simp` step limit for `rowN` at `1c07432` (only that file and its
+generator). Rerun `X261/stage2` is job `33677465` (12 h, 128 GiB) from the build of
+run-33577967-3. X261's report of the old pin is `result_3.md`.
 
-1. When X261 asks, submit the fixed pin from the build of run-33577967-3 (add a
-   `pressure_merged.sh` case; Lake checks freshness), guarded short copy optional. Check the
-   remaining targets, the six Path roots and exactly five inherited obligations. All five must
-   close in the joint audit. Retire the 290 originals only on success. Keep run-33577967-3,
-   attempt 2 and donors 33362312, 33394430 and 33398643-3 until then.
+1. When 33677465 passes: check the seven targets, the six Path roots, exactly five inherited
+   obligations and the rowN query, relay the stripped logs to X261 and resume it (cores 2–3).
+   All five obligations must close in the joint audit. Retire the 290 originals only on
+   success. Keep run-33577967-3, attempt 2 and donors 33362312, 33394430 and 33398643-3 until then.
 2. Join final X261 including X263 to `X310stage` at `9de681f`, then current administration.
    Trial `5d9d712` has the intended layout. Keep 93 X261 and 15 X263 Data rows, drop the old
    M232 row and verify frozen files and the R24 record are unchanged. The last merged audit
