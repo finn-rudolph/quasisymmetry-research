@@ -9,9 +9,11 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! Zeros of the field on a flux surface with Boozer angles (lane M274).
 
-`QS.Rigidity` does not assume that the field is nonzero. On a regular level with Boozer angles a
-zero of the tangent field makes both covariant coefficients vanish, so the field is orthogonal
-to both coordinate directions and to the gradient of the label, hence zero on the whole level. -/
+Since the user's decision of 19 Dec 2026 `QS.Rigidity` assumes that the field is nowhere zero,
+and this file is not used by the statement or its witness. It records what the hypothesis
+excludes: on a regular level with Boozer angles a zero of the tangent field makes both covariant
+coefficients vanish, so the field is orthogonal to both coordinate directions and to the
+gradient of the label, hence zero on the whole level. -/
 
 public section
 
@@ -105,13 +107,5 @@ theorem IsJointChart.field_zero_or_ne_zero (hreg : ∀ x ∈ V, gradient s x ≠
   have hself : B (X u) ∈ LinearMap.ker (innerₛₗ ℝ (B (X u))) := hker (hspan ▸ Submodule.mem_top)
   rw [LinearMap.mem_ker, innerₛₗ_apply_apply] at hself
   exact inner_self_eq_zero.1 hself
-
-/-- In a quasisymmetric filling the field is identically zero or nowhere zero on each flux
-surface. -/
-theorem IsQuasisymmetricFilling.field_zero_or_ne_zero {U Γ : Set E3} {p : E3 → ℝ}
-    (h : IsQuasisymmetricFilling U Γ B p s) {t : ℝ} (ht : t ∈ s '' (U \ Γ)) :
-    (∀ x ∈ leaf (U \ Γ) s t, B x = 0) ∨ ∀ x ∈ leaf (U \ Γ) s t, B x ≠ 0 := by
-  obtain ⟨X, M, N, b, hX, -⟩ := h.quasisymmetric t ht
-  exact hX.field_zero_or_ne_zero h.label.regular h.label.tangent
 
 end QS

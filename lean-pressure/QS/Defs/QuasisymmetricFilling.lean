@@ -5,8 +5,8 @@ public import QS.Defs.Rotation
 
 /-! The quasisymmetric filling of `statements/Rigidity.md`: a smooth equilibrium in a solid
 torus with nested flux surfaces and one notion of quasisymmetry on every flux surface.
-The field may vanish, the pressure is not tied to the label, and the strength profile of a
-surface may be constant. -/
+The field is nowhere zero, the pressure is not tied to the label, and the strength profile of
+a surface may be constant. -/
 
 @[expose] public section
 
@@ -19,7 +19,7 @@ def HasConstantStrength (S : Set E3) (B : E3 → E3) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, ‖B x‖ = ‖B y‖
 
 /-- A smooth solenoidal field with a smooth scalar pressure in force balance.
-The field may vanish. -/
+This structure does not ask that the field be nonzero. -/
 structure IsMagnetohydrostatic (U : Set E3) (B : E3 → E3) (p : E3 → ℝ) : Prop where
   isOpen : IsOpen U
   field_smooth : ContDiffOn ℝ ∞ B U
@@ -51,11 +51,13 @@ def IsQuasisymmetricOn (S : Set E3) (B : E3 → E3) (s : E3 → ℝ) : Prop :=
     Nat.Coprime M.natAbs N.natAbs ∧ ContDiff ℝ ∞ b ∧ Function.Periodic b (2 * Real.pi) ∧
     ∀ u : ℝ × ℝ, ‖B (X u)‖ = b ((M : ℝ) * u.1 - (N : ℝ) * u.2)
 
-/-- A smooth equilibrium in a solid torus with a magnetic axis, nested flux surfaces and
-quasisymmetry on every flux surface. Each surface has its own angles, pair and profile. -/
+/-- A smooth equilibrium with nowhere-zero field in a solid torus with a magnetic axis, nested
+flux surfaces and quasisymmetry on every flux surface. Each surface has its own angles, pair
+and profile. -/
 structure IsQuasisymmetricFilling (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) : Prop where
   solid : IsOpenSolidTorus U
   equilibrium : IsMagnetohydrostatic U B p
+  nonzero : ∀ x ∈ U, B x ≠ 0
   axis : IsMagneticAxis U Γ B
   label : IsFluxLabel U Γ B s
   quasisymmetric : ∀ t ∈ s '' (U \ Γ), IsQuasisymmetricOn (leaf (U \ Γ) s t) B s

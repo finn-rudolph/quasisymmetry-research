@@ -41,13 +41,16 @@
 > $S_s$ and $\varphi$ is a longitude of $S_s$, and curves of constant $\vartheta$ have zero
 > linking number with the magnetic axis.
 
-The statement below takes the shape of this theorem, not its wording. Conclusions 3 to 6 are
-added from [fc0f10e6](../../knowledge/graph/fc0f10e6.md), where they are proved under
-stronger hypotheses; see [Relation to what was proved](#relation-to-what-was-proved).
+The statement below takes the shape of this theorem, not its wording. By the user's decision
+of 19 Dec 2026 it also assumes that $B$ is nowhere zero on $U$, which the excerpt does not
+state. Conclusions 3 to 6 are added from [fc0f10e6](../../knowledge/graph/fc0f10e6.md),
+where they are proved under a stronger hypothesis; see
+[Relation to what was proved](#relation-to-what-was-proved).
 
 **Theorem.** Let $U,\Gamma,B,p,s$ be a [quasisymmetric filling](#quasisymmetric-fillings):
-a smooth scalar-pressure equilibrium on a solid torus $U$ with a closed field line $\Gamma$
-as axis and a regular flux label $s$ on $U\setminus\Gamma$, such that $B$ is
+a smooth scalar-pressure equilibrium with nowhere-zero field on a solid torus $U$ with a
+closed field line $\Gamma$ as axis and a regular flux label $s$ on $U\setminus\Gamma$,
+such that $B$ is
 [quasisymmetric](#quasisymmetry-on-a-flux-surface) on every flux surface $S_t$: in some
 Boozer angles $(\theta,\phi)$ of $S_t$ the strength is $|B|=b(M\theta-N\phi)$ for a coprime
 pair of integers $M,N$ and a smooth $2\pi$-periodic function $b$, which may be constant.
@@ -83,7 +86,7 @@ The point, the vector and the radius are the same in all six conclusions. Conclu
 Use oriented Euclidean three-space with the standard inner product and
 $e_1\times e_2=e_3$ in the standard basis. A quasisymmetric filling consists of a set
 $U\subset\mathbb R^3$, a subset $\Gamma\subset U$, a vector field $B$ and real functions $p$
-and $s$ with the following five properties. Write $V=U\setminus\Gamma$.
+and $s$ with the following six properties. Write $V=U\setminus\Gamma$.
 
 **Solid torus.** The set $U$ is the image of a smooth embedding of $S^1\times D^2$, where
 $D^2$ is the open unit disk: there is a smooth map on $\mathbb R\times D^2$ onto $U$ with
@@ -96,7 +99,9 @@ smooth with
 $$
  \operatorname{div}B=0,\qquad (\operatorname{curl}B)\times B=\nabla p .
 $$
-The field may vanish in $U$. The pressure is not assumed constant on the flux surfaces.
+The pressure is not assumed constant on the flux surfaces.
+
+**Nonzero field.** $B(x)\ne0$ for every $x\in U$.
 
 **Axis.** The set $\Gamma$ is the image of a closed field line that is not a point: of a
 $C^1$ curve $\gamma:\mathbb R\to\mathbb R^3$ of some period $L>0$, injective on $[0,L)$,
@@ -158,8 +163,7 @@ This is one notion for every flux surface. The function $b$ may be constant, so 
 constant strength are included, and then every coprime pair serves. The angles, the pair and
 the function are chosen separately on each surface, with no dependence on $t$ assumed. The
 period of $b$ need not be least. Closed field lines and a phase constant along field lines
-are allowed, and so is $B=0$ on a flux surface. On each flux surface the field is then
-identically zero or nowhere zero.
+are allowed.
 
 ## Primitive representations
 
@@ -217,7 +221,7 @@ about the line in the direction of the field on the core.
 The source leaves the following open. Each is settled as stated.
 
 * **Closed field line.** A periodic orbit of $B$ that is not a point, embedded as a closed
-  curve. The field is therefore nonzero on the axis, and only there by assumption.
+  curve.
 * **Condition (1) of the label.** $B\cdot\nabla s=0$ is asked on $U\setminus\Gamma$, where
   $s$ is defined.
 * **Embedded torus surrounding the axis.** Each level is compact and connected, and with
@@ -235,9 +239,9 @@ The source leaves the following open. Each is settled as stated.
 ## Relation to what was proved
 
 * **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** These
-  prove the six conclusions under hypotheses that differ in five respects. There the field
-  is nowhere zero on $U$ and the pressure is constant on each flux surface; neither is
-  assumed here. There the label has any open interval of values and the profile $b$ is any
+  prove the six conclusions under hypotheses that differ in four respects. There the
+  pressure is constant on each flux surface; this is not assumed here. There the label has
+  any open interval of values and the profile $b$ is any
   periodic function; here the label is positive and bounded with infimum $0$ and $b$ is
   smooth. In fc0f10e6 no angles are assumed on a surface of constant strength; here Boozer
   angles are assumed on every surface.
@@ -257,4 +261,4 @@ and $p=p_0$ for any real $p_0$. This is a quasisymmetric filling, and
 $s(U\setminus\Gamma)=(0,1/4)$. Conclusions 1 and 2 hold with $(o,e,r)=(0,e_z,1)$. No flux
 surface has constant strength, and every flux surface has Boozer angles in the preferred
 marking in which $|B|$ is a smooth periodic function of the first angle. No witness has a
-surface of constant strength or a zero of the field.
+surface of constant strength.

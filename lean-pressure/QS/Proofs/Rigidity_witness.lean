@@ -52,6 +52,7 @@ theorem isQuasisymmetricFilling_resonant (p₀ : ℝ) :
       pressure_smooth := h.equilibrium.pressure_smooth
       solenoidal := h.equilibrium.solenoidal
       balance := h.equilibrium.balance }
+    nonzero := h.equilibrium.nonzero
     axis := h.axis
     label := isFluxLabel_resonant
     quasisymmetric := fun t ht => by
