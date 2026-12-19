@@ -27,7 +27,8 @@ Files beside this map:
    - Ten modules hold 158,610 s, 69 % of the closure (§3).
 2. **The cold build is serial in 13's corrected-row chain.**
    - The critical path is 82,195 s (22.8 h), from records: `RawNormal` 45,354 s → `RawArea` 9,012 → `RawR43` 11,310
-     → `TransverseInvN` 2,549 → `SignedForms` 13,963 → 13 → 16 → 41 → 44.
+     → `TransverseInvN` 2,549 → `SignedForms` 13,963 → 13's proof → 16 → 41 → 44, whose own modules have no
+     record.
    - The whole recorded closure on 32 cores would take 2.0 h if perfectly parallel. The critical path, not the core
      count, sets the time.
 3. **20 waits for 13's chain proofs that it does not use**, as far as the text shows.
@@ -43,7 +44,8 @@ Files beside this map:
    - Elsewhere: `AlgStarDirect` 338 (13 + 20), `FullFifth` 239 (23), `JCheck` 153 (21), `DivergentCheck` 130 (25),
      `HorizonSectionCheck` 111 (27).
    - 13's chain build had a batch peak of 87.7 GiB.
-   - Each of these modules needs a node to itself. Together they set the memory of any full build.
+   - The four in 25 and `AlgStarDirect` each fill most of a 380 GB node, and two of them exceed it. Together these
+     nine set the memory of any full build.
 5. **25 has three heavy chains, each over 2.5 h.**
    - `FiveShape` → `FiveCompare` is serial: 29,399 s (8.2 h).
    - `MatchedLast` is 12,373 s, of which 7,407 s is system time: page traffic, not reasoning.
@@ -57,11 +59,13 @@ Files beside this map:
    41's internal statement) to the inner solid, so it needs all three circle proofs, including 13 and 20–30. It then
    continues the rotation through the regular collar with df0ad718 and cb833b77, beyond 33–35. A cheaper replacement
    of 13, 20–23 or 25 pays off twice.
-8. **Earlier cuts that worked were changes of method, not regrouping.**
+8. **The one large cut on record changed the method.**
    - X309 cut `AlgIsotropicCheck` from 7,976 s and 693 GiB to 38 s. It used one `decide +kernel` over a recurrence
      that shares coefficient reads.
-   - Regrouping and split attempts were neutral or failed: X261 on 13's chain, X310 on 27 and 25, X240 and X254 on
-     23. They gave no elapsed gain or reached the memory ceiling.
+   - Regrouping alone has no elapsed gain on record. X310 measured none on 27 and 25. X261 kept 13's grouping and
+     changed only heartbeat budgets.
+   - In 23, splits decided whether a route passed at all. X225's split route passed at a 21.7 GB peak. X240's stack
+     (395 GB) and X254's half route (OOM at 320 GB) did not. The current `FullFifth` still peaks at 239 GiB.
 9. **The ranked lanes are in §6; the build-speed targets are in §7.**
    - Fresh proofs, ranked: (1) 13's corrected rows and pole tests at constant K; (2) 25's fifth-order inputs; (3) 25's
      harmonic filter and mixed pole profile; (4) 21's J mixture; (5) the witnesses of 20 and 26.
@@ -92,8 +96,12 @@ Files beside this map:
   - cumulative profile categories, including kernel type checking, and declarations over 2 s;
   - an olean byte-identical to the cache's (faithfulness) and the source sha256 against the task list (provenance).
 - Then 16 modules run twice, with and without profiling, two at a time, to calibrate profile overhead and contention.
-- The task timeout is 7,200 s. The modules recorded above 2,000 s will report `timeout`, or `error` on OOM, and
-  their register records stand. A separate giants request (15 modules, 512 GB, 24 h) is held for the user.
+- The task timeout is 7,200 s.
+  - The 15 modules recorded at 2,000 s or more in the Lake logs are not in main. They form the giants request (512
+    GB, 24 h), held for the user; §8 gives a narrower version.
+  - Ten modules known as heavy only from register prose are in main with low priors. Those beyond 2 h or the job's
+    384 GiB (`FiveShape`, `FiveCompare`, `MatchedLast`, `ProfileIdentity`, `CubicExampleRows`, probably
+    `AlgStarDirect`) will give `timeout` or `error` rows, and their register records stand.
 
 **Attribution.**
 - *Home companion*: the lowest companions whose proof imports the module, so that no other user's proof lies below
@@ -120,7 +128,7 @@ Files beside this map:
 | home sets containing none of them (1–12, 14–19, 22, 24, 26, 28–43 alone or together) | 17 | 0.0 % | 1,319 |
 | witnesses (outside 44's closure) | 29,166 | — | 241 |
 
-The ten heaviest modules, with the five further ones that exceed 100 GiB or 4,000 s:
+The 14 modules with the longest recorded times, and `AlgStarDirect` for its peak:
 
 | Module | Companion · family | Elapsed s | CPU s | Peak | Source |
 |---|---|---:|---:|---:|---|
@@ -177,28 +185,28 @@ something else applies.
 | 6 | PrimitiveRanks | constant Hessian rank and signature | 3 → 9, 37–39 | — | — | via 41 |
 | 7 | SingularDefectBounds | h, r_h flat in \|dΨ\| at rank ≤ 1 | 3 → 12, 39 | — | — | via 41 |
 | 8 | ClosedFrenetCircle | constant κ, τ closed curve is a circle | — → 11, 16, 30, 32, 36 | — | — | via 41 |
-| 9 | ZeroHessianMoments | rank-zero periodic moment data | 3, 6 → 11 | — | — | via 41 |
+| 9 | ZeroHessianMoments | rank-zero periodic moment data | 6 → 11 | — | — | via 41 |
 | 10 | PeriodicMomentRigidity | moment equations force x = y = 0 | — → 11 | — | — | via 41 |
 | 11 | ZeroHessianCircle | rank zero: circle | 8, 9, 10 → 41 | — | — | via 41 |
 | 12 | RankOneDisk | rank-one disk rows, V and L gauges | 7 → 16 | — | — | via 41 |
 | **13** | **TransverseKernelRigidity** | V rows: k, τ constant | — → 16 | **136,217 s, 338 GiB** | **82,188 s** | via 41 |
 | 14 | BinormalMixedRigidity | L with e ≠ 0: k, τ constant | — → 16 | — | — | via 41 |
 | 15 | BinormalSliceRigidity | L with e = 0: no travelling wave | — → 16 | — | — | via 41 |
-| 16 | RankOneCircle | rank one: circle | 7, 8, 12–15 → 41 | 7 s | 82,195 s | via 41 |
+| 16 | RankOneCircle | rank one: circle | 8, 12–15 → 41 | 7 s | 82,195 s | via 41 |
 | 17 | DefiniteBoozerDisk | Cartesian disk on the definite branch | 3 → 30 | — | — | via 41 |
 | 18 | RadialTransport | radial force, centered β, rational w | — → 19 | — | — | via 41 |
 | 19 | PressureRows | the ten pressure rows and Riccati | 18 → 22, 24 | — | — | via 41 |
 | **20** | **ParticularAlgebraicity** | particular P4, C43 ⇒ algebraic state | — → 22, 26 | **73,773 s** shared with 13, 338 GiB | **68,283 s** (3,800 after split) | via 41 |
 | **21** | **ParticularPlaces** | poles and zeros of algebraic P5 data | — → 22 | **15,464 s, 153 GiB** | 12,251 s | via 41 |
-| 22 | ParticularConics | moving P5 arcs are the two conics | 18–21 → 23 | 40 s | 68,283 s (12,251 after split) | via 41 |
-| **23** | **QuarticRigidity** | P6: constant k, τ, σ | 18–22 → 29 | **7,964 s, 239 GiB** | 68,283 s (12,251) | via 41 |
-| 24 | ActiveClockField | clock algebraic over k's field | 18, 19 → 25 | 507 s | 411 s | via 41 |
+| 22 | ParticularConics | moving P5 arcs are the two conics | 19, 20, 21 → 23 | 40 s | 68,283 s (12,251 after split) | via 41 |
+| **23** | **QuarticRigidity** | P6: constant k, τ, σ | 22 → 29 | **7,964 s, 239 GiB** | 68,283 s (12,251) | via 41 |
+| 24 | ActiveClockField | clock algebraic over k's field | 19 → 25 | 507 s | 411 s | via 41 |
 | **25** | **ClockCurveExclusion** | active pair with k algebraic over u impossible | 24 → 26 | **71,261 s, 673 GiB** | 29,746 s | via 41 |
-| 26 | CubicFirstExclusion | P6 without degrees 1–2 excludes a cubic | 20, 24, 25 → 29 | 23 s | 68,283 s (29,746) | via 41 |
+| 26 | CubicFirstExclusion | P6 without degrees 1–2 excludes a cubic | 20, 25 → 29 | 23 s | 68,283 s (29,746) | via 41 |
 | 27 | IndependentClockDimension | transcendence degree ≤ 3 | — → 28 | 2,080 s, 111 GiB | 1,639 s | via 41 |
 | 28 | IndependentClockExclusion | four rows exclude both early pairs | 27 → 29 | 58 s | 1,639 s | via 41 |
-| 29 | PressureP6Rigidity | P6 rigidity by first degree | 18–28 → 30 | — | 68,283 s (29,746) | via 41 |
-| 30 | DefiniteCircle | definite branch: circle | 3, 8, 17–29 → 41 | — | 68,283 s (29,746) | via 41 |
+| 29 | PressureP6Rigidity | P6 rigidity by first degree | 23, 26, 28 → 30 | — | 68,283 s (29,746) | via 41 |
+| 30 | DefiniteCircle | definite branch: circle | 8, 17, 29 → 41 | — | 68,283 s (29,746) | via 41 |
 | 31 | MagneticTimeAnalytic | trajectories analytic in time | — → 33, 34 | — | — | via 41 |
 | 32 | ResonantAzimuthal | zero phase-speed band is azimuthal | 3, 8 → 33 | — | — | via 41 |
 | 33 | NonzeroPairingJoin | K = R through a collar, A ≠ 0 | 31, 32 → 35, 39 | — | — | via 41 |
@@ -212,7 +220,7 @@ something else applies.
 | 41 | AngularRigidity | circle and one rotation (public) | 2, 5, 11, 16, 30, 35, 40 → 43 | — | 82,195 s | yes: X186 applies it on the inner solid |
 | 42 | PreferredHelicity | helicity in the preferred marking | 1 → 44 | 10 s | 10 s | not on X186's route; M274 flags how QS.Rigidity's helicity differs |
 | 43 | ForceFreeProfile | λ is a profile under J = λB | 41 → 44 | — | 82,195 s | its conclusion is in QS.Rigidity |
-| 44 | PressureRigidity | frozen conjunction | 41–43 → — | — | 82,195 s | no; stays frozen with its witness |
+| 44 | PressureRigidity | frozen conjunction | 42, 43 → — | — | 82,195 s | no; stays frozen with its witness |
 
 **Beyond 41, X186's route adds two accepted facts.**
 - df0ad718: no shrinking isodynamic sequence at the axis.
@@ -225,7 +233,9 @@ collar argument of the 31–35 kind, which has no slow record.
 **Imports versus the register's Uses lists.**
 - 20 has "Uses —" and imports no other companion proof. Yet 1,044 of its 1,224 closure modules have a shared home,
   most of them with 13. They include the whole raw-row chain (§4.1).
-- 22 and 23 import 18–19's proofs for the row system. 37–38 import 6. 39 imports 33. 42 does not import 41's proof.
+- 22 and 24 import 19's proof, and so 18's, for the row system.
+- 37–39 import 6 but not 36's proof, although the register lists 36 under their Uses. 39 imports 33.
+- 42 does not import 41's proof.
 - None of these deviations is costly except 20's.
 
 **Witnesses** (`witness_*` in `companions.tsv`):
@@ -300,7 +310,7 @@ interface is. Each entry gives the interface, where the cost sits, the earlier a
 The statement of 13 is unchanged, so its users (16 → 41) are unaffected.
 
 **Cost.**
-- Rows: 68,225 s, the whole critical path today.
+- Rows: 68,225 s, 83 % of today's critical path (the rest is `SignedForms`, which reads their definitions).
 - Pole tests: 35,301 s.
 - Local tests that read the rows' definitions: 27,229 s.
 - Together 130,755 s, 57 % of 44's closure.
@@ -313,7 +323,7 @@ The statement of 13 is unchanged, so its users (16 → 41) are unaffected.
 **Attempts.**
 - X261 found the elaboration limits: 30M heartbeats exhausted in pending metavariable synthesis of `Jet.vN31`,
   `coN31`, `coN22`. It pinned 350M budgets and kept the grouping: "no further split on present evidence".
-- ORCH (X261 INBOX) asked whether the checks above 15 minutes, including `Origin` (2,425 s) and the `RawNormal`
+- ORCH (X261 INBOX) asked whether the checks above 15 minutes, including `Origin` (2,425 s in that run) and the `RawNormal`
   successors, can avoid redundant work. No edits followed.
 - X250 §1 accepted a different route for 13's `Fast.Projective.curves`: the ten-jet weighted section, with a modular
   rank check. That touches the moving-K family, not the corrected rows.
@@ -342,8 +352,8 @@ The statement of 13 is unchanged, so its users (16 → 41) are unaffected.
 - The family has 68 modules with 31,081 s recorded. `ClockDiskInputShape` alone is a 49 MB source.
 
 **Attempts.**
-- X257's fiveSteps (33394723) passed after the clean single-shot version timed out: fiveClean 33314448 reached 797 GB
-  batch in 5 h of an 800 GiB, 5 h job.
+- X257/fiveClean (33314448) timed out at its 5 h limit with a 797 GB batch peak of 800 GiB. X257/fiveSteps
+  (33394723), with the shape changes as sequential steps, passed at the times above.
 - X270 (bounded integer comparisons) and X273 (mixed profiles) proved downstream users without touching the inputs.
 - X310 restored `ClockOrdinaryPoleProbe` to its original recurrence: no elapsed gain.
 
@@ -352,7 +362,7 @@ The statement of 13 is unchanged, so its users (16 → 41) are unaffected.
   (`ClockDiskInputBaseFive`). A lane should ask which of 25's users need the full C52 and C54 and which need only the
   projection: the same question X250 §5 answered for 23.
 - **Build.** A kernel-evaluated recurrence for the four shape changes in place of materialized fifth-order tables,
-  following X309. 7,407 s of system time in `MatchedLast` says memory traffic, not search, dominates this family.
+  following X309.
 
 **X186.** Needed (definite branch via 29).
 
@@ -369,8 +379,12 @@ on its own node.
 Taylor series before and after solving the free coefficient. X273 proved the
 mixed profiles and accepted them as they stand. No attempt to shrink either has been recorded.
 
-**Cuts.** The same reflective evaluator. For `MatchedLast`, check whether "equality of Taylor series before and
-after solving the free coefficient" can be done at a lower order.
+**Cuts.**
+- The same reflective evaluator.
+- `MatchedLast` spent 7,407 s of its 12,373 s in system time, which points to memory traffic rather than search. An
+  evaluator that never materializes the expanded series should help most there.
+- Check whether "equality of Taylor series before and after solving the free coefficient" can be done at a lower
+  order.
 
 **X186.** Needed.
 
@@ -378,8 +392,8 @@ after solving the free coefficient" can be done at a lower order.
 
 **Interface.** The last spin comparison `PlaceMixtureJEnd`, through the determinant checks of `PlaceMixtureJCheck`.
 
-**Cost.** 11,146 s (CPU 11,076) at 153 GiB. This chain sets the critical path into 22, 23, 29 and 30 once 13's chain
-is split off (12,251 s).
+**Cost.** 11,146 s (CPU 11,076) at 153 GiB. Once 13's chain is split off, this chain sets the critical path into 22
+and 23 (12,251 s); 29 and 30 then wait for 25's `FiveShape` → `FiveCompare` (29,746 s).
 
 **Attempts.**
 - X229: OOM and heartbeats, then 1,024 GiB requests.
@@ -399,16 +413,19 @@ the nonvanishing needed, would replace the full expansion.
 
 **Attempts.** X299 proved both witnesses at this cost.
 
-**Cut.** If 20 or 26 is replaced or merged, drop or rebuild its witness with the half-speed example (`HalfSpeedExample`,
-under 500 s), as 21 and 22 do.
+**Cuts.**
+- If 20 or 26 is replaced or merged, its witness goes with it. A new statement's witness should be costed before it
+  is written; those of 21 and 22 cost under 500 s.
+- The moving example needs a nonconstant particular residual, so the half-speed conic cannot simply replace it.
+- If kept, `CubicExampleRows` is direct substitution, and the evaluator of rank 1 applies.
 
 **X186.** Not needed: witnesses are not on any proof path.
 
 ### 6.6 Smaller costly branches, no lane needed now
 
 - **23 QuarticRigidity: 7,964 s, peak 239 GiB.**
-  - X225's split route passed on 2 cores in 4 h 04 at 21.7 GB, after earlier routes hit 395 GB (X240) and OOM at
-    320 GB (X254).
+  - X225's split route passed on 2 cores in 4 h 04 at 21.7 GB. Other routes hit 395 GB (X240's stack) and OOM at
+    320 GB (X254's half route).
   - X250 §5 accepted a projected half-speed calculation; "no Lean saving has been measured".
   - Measure 33713390's rows first. 23 then becomes a candidate only if the projection removes `FullFifth`'s 1.7 MB
     data file.
@@ -446,9 +463,7 @@ The lane may edit Lean without changing proofs' meaning. The numbers are records
 5. **Memory scheduling.**
    - Nine modules exceed 100 GiB: 673, 540, 380, 364, 338, 239, 153, 130 and 111 GiB.
    - A full build must run each alone or with only small modules beside it. Lake schedules by imports, not memory.
-   - A wrapper that serializes these nine, or a node of at least 1 TiB, is required today. A per-module memory guard
-     in the measurement driver would need a 5th task column; that edit was denied while 33713390 runs from
-     `cluster/`.
+   - A wrapper that serializes these nine, or a node of at least 1 TiB, is required today.
 6. **Imports that pull heavy modules into branches that do not use them.**
    - 20 → 13's chain proofs (item 1) is the only large case the text shows.
    - 26, 29 and 30 inherit it through 20 and 23.
@@ -459,8 +474,8 @@ The lane may edit Lean without changing proofs' meaning. The numbers are records
 | Gap | Effect on the map | Closes it |
 |---|---|---|
 | No uniform per-module times; 3,807 modules have no record | cheap companions are "—"; records mix loads and file versions | 33713390 (pending; merged by `build_table.py --measured`) |
-| Modules above 7,200 s will time out in 33713390 | the 15 giants keep register records only; no CPU or profile for 13's chain | giants request (held), or narrowed to the 5 chain modules plus `Pole`, `SignedForms`, `ScaledRows` |
-| Definition versus theorem cost inside 13's chain | whatif's split gain is an upper bound | profile of `RawNormal` (declarations over 2 s), from the narrowed giants run |
+| The 15 giants are outside main; register-prose giants in main will time out or hit the memory limit | these keep elapsed records only; no CPU, own peak or profile for 13's chain | giants (held, about 500 core-hours), or giants narrowed to 13's chain: `tasks_giants.txt` trimmed to `RawNormal`, `RawR43`, `RawArea`, `TransverseInvN`, run on 16 cores (the driver then takes 2 workers × 8 threads), 192 GB, 18 h, about 210 core-hours |
+| Definition versus theorem cost inside 13's chain | whatif's split gain is an upper bound | cumulative profile of `RawNormal` (elaboration and typeclass time for the definitions, tactic time for the theorems), from giants, whole or narrowed |
 | Constant-level use | 20 needs only definitions on text evidence | a Lean checker of `getUsedConstantsAsSet` reachability (`check.py`'s traversal) from `QS.ParticularAlgebraicity.proof` to the 14 chain theorems; a lane allowed to write Lean |
 | Kernel replay of the merged tree | kernel type-checking time unknown except in profiles | comparator replay (only early small companions replayed, about 12 min each) |
 | Generator times | regeneration cost unknown | time `gen/` commands when a lane next regenerates |
