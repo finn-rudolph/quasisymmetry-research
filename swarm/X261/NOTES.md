@@ -1,19 +1,48 @@
-STATUS 06:10 | now: COMPLETE at 34751fe | since last: stage 2 passed, retired 290 originals and verified all 116 regenerated outputs and 93 hashes | next: ORCH joint cached audit and merge
+STATUS 08:42 | now: join261 ready at 1d57250 | since last: repaired six failures and four more uses, verified the row expressions and scanned the join | next: ORCH cached joint audit on run-33701935-0
 
-## 2026-12-19 · Statement 13
+## 2026-12-19 · Joint audit of statement 13
+
+Audit `1d57250189528213fd192ae0f5bcf1daed442ccc` on `join261` using
+the preserved build of `run-33701935-0`. The [failed audit](INBOX.md)
+at `375a79e` stopped during the build. ORCH owns the rerun, including the
+downstream roots `QS.Proofs.TransverseKernelRigidity` and
+`QS.Proofs.PressureRigidity`, the axiom audit and the dependency report.
+The [join report](result.md) records the static checks. No separate job
+was requested.
+
+The six failed modules were
+
+```text
+QS.Proofs.TransverseCenterWeight
+QS.Proofs.TransverseGradingRows
+QS.Proofs.TransverseIsolatedRows
+QS.Proofs.TransverseLargeTiltRowsInputs
+QS.Proofs.TransverseSmallConicRows
+QS.Proofs.TransverseVerticalLineRows
+```
+
+The join scan found four more modules with the same issue
+
+```text
+QS.Proofs.AngularHOneVBand
+QS.Proofs.TransverseCenterM
+QS.Proofs.TransverseIsolatedPressure
+QS.Proofs.TransverseSeventhRead
+```
+
+## 2026-12-19 · Before the join, on the X261 branch
 
 Integration pin `34751fe453a2dcd8f96df20c4d9f761a30cc47ab` includes
-the X263 inputs already on this branch. See [result.md](result.md) and
+the X263 inputs already on that branch. See [result_5.md](result_5.md) and
 [the verification record](integration.txt) for the retirement and precise
-scope of the two cluster stages. All retained Lean files match `1c07432`.
-Only the five inherited obligations remain. No review referral is needed.
+scope of the two cluster stages. All retained Lean files matched `1c07432`.
+The five obligations from that check have proof bodies in the join.
 
 [Stage 1](INBOX.md) passed in job 33577967 at `fc8f27f`. After the
 TaylorRows step-limit fix, job 33677465 at
 `1c07432fa9167d662bc5356fab7c6c22286f4f49` passed stage 2 on
-`run-33577967-3`. ORCH can reuse the resulting cache from
-`run-33677465-0` for the combined audit. The [package register](../../lean-pressure/STATEMENTS.md)
-now matches all 93 [X261 rows](REGISTER.md). The status of frozen files
+`run-33577967-3`. The [package register](../../lean-pressure/STATEMENTS.md)
+matches all 93 [X261 rows](REGISTER.md). The status of frozen files
 and aggregate project counts is for ORCH's joint audit.
 
 ## Completed stage-2 checks
