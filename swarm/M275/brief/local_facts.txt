@@ -1,0 +1,24 @@
+(a) no force balance, planar shear family, Gam = y^2/2, f = sin, k = 1 + t^2 (t = psi)
+  div B = 0: True
+  div u = 0: True
+  [u,B] = 0: True
+  (sym grad u) B = 0: True
+  u.grad|B|^2 = 0: True
+  B.grad psi = u.grad psi = 0: True
+  u not Killing (strain nonzero): True
+  |B| varies on the level set of psi (sample point): True
+  J.B = 0: True
+  J x B is not a gradient (curl nonzero at sample point): True
+(b) force balance, translation-invariant B, non-Killing u
+  div B = 0: True
+  J x B = grad p: True
+  div u = 0: True
+  [u,B] = 0: True
+  (sym grad u) B = 0: True
+  u.grad|B|^2 = 0: True
+  u.B = A^2 alpha k: True
+  u not Killing (strain nonzero): True
+  d_z B = 0: True
+  grad p has nonzero z component (no compact pressure surfaces): True
+  B.grad|B|^2 = 2 A^3 alpha^2 r L: True
+all checks passed

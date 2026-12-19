@@ -1,4 +1,4 @@
-Last updated 2026-12-07 by the brief writer of M163 (Claude Opus 5.5)
+Last updated 2026-12-19 by the brief writer of M275 (Claude Opus 5.5)
 
 # statements/
 
@@ -50,6 +50,9 @@ The statements:
   origin of D and the rows (pairs, profile constants, levels, the reduction to the chart, constant solutions =
   Killing). For M163's conceptualization lane. Rows: `swarm/M146/attach/rows/`; source rows of levels 3-4:
   `swarm/M150/attach/source_rows/` (staged by `swarm/M163/brief/stage.sh`).
+- `qs_filling_rigidity.md` states `QS.Rigidity` (fc0f10e6, frozen in `lean-pressure/statements/Rigidity.md`, which
+  stays the source of truth) without project links, as a known theorem: quasisymmetric fillings, Boozer angles, the
+  six conclusions. For M275's definitions lane.
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 
