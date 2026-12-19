@@ -1,0 +1,7 @@
+first Fourier coefficient identities checked including r = +-1
+scaled F,D1 Jacobian Matrix([[54, 32/3], [0, 72]])
+slope and squared wave amplitude limits -2*t d*t**3/2
+angle one-form divided by h (-2*d*dt + dd*t)/(2*d*t) on F=0 and D1=0 -2/t 1/(2*d)
+Q4/F at the limiting geometry 3*t**2/5
+cubic R determinant 9
+PASS. Exact algebra for the angle variation and the three controls.

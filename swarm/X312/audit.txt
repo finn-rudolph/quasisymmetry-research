@@ -1,4 +1,4 @@
-NOTES.md lines 114 links 105
+NOTES.md lines 118 links 107
 characteristic.md lines 101 links 11
 clock.md lines 119 links 41
 conics.md lines 137 links 23
@@ -7,26 +7,36 @@ harmonic.md lines 83 links 8
 independent.md lines 106 links 26
 jacobi.md lines 114 links 25
 lperiod.md lines 93 links 9
-math_cost_map.md lines 364 links 232
-meeting.md lines 135 links 17
+math_cost_map.md lines 366 links 237
+meeting.md lines 135 links 18
 metric.md lines 144 links 16
-mixedcircle.md lines 56 links 8
+mixedcircle.md lines 56 links 9
 mixedends.md lines 128 links 18
+nearrows.md lines 166 links 20
 nonreal.md lines 96 links 15
 onephase.md lines 92 links 21
 orbit.md lines 172 links 10
 poloidal.md lines 72 links 8
-result.md lines 46 links 46
+result.md lines 47 links 50
 returnarea.md lines 105 links 12
 returnexample.md lines 188 links 14
 returnmode.md lines 43 links 7
 scalar.md lines 116 links 20
 sections.md lines 133 links 32
 sheets.md lines 75 links 14
-shortrows.md lines 94 links 15
+shortrows.md lines 94 links 16
 symbol.md lines 123 links 9
 transverse.md lines 114 links 18
 vcircle.md lines 140 links 17
 waves.md lines 295 links 17
-links 829 failures 0 manual notes 0
-PASS.
+links 863 failures 1 manual notes 0
+math_cost_map.md#73 table expected 3 got 5
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X312/audit.py", line 87, in <module>
+    try:run()
+        ^^^^^
+  File "/home/d92/Code/mhd/swarm/X312/audit.py", line 83, in run
+    if bad:raise ArithmeticError("Fix document checks above.")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: Fix document checks above.
+FAIL. Document checks incomplete or failed.

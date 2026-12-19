@@ -1,4 +1,4 @@
-STATUS 15:30 | now: closing tests and lane review | since last: four low rows isolate every binormal unit circle | next: check scope of closure criterion, reproducibility and costs
+STATUS 15:34 | now: checking the complete report | since last: embedded near misses with five P5 rows at slope tending to -3 | next: quantitative verification, final rerun and handoff
 # X312 work log
 
 Working window 11:02–16:02 EST 2026-12-19. No Lean, edits only in this directory. Use `SW_MEM_GB=2 swarm/sw run X312 ...` for computations. No cluster requests or pending runs. Inbox absent at 11:03.
@@ -116,3 +116,7 @@ Inbox absent. [shortrows.md](shortrows.md) isolates each of the last three P5 ro
 ## 15:30 EST
 
 Inbox absent. [lperiod.md](lperiod.md) proves a local periodic analogue of 14 near every constant L datum of curvature one, zero torsion and period $2\pi$. Use just tilt with $R_{20},R_{21},R_{32},R_{31}$, including perturbed constants and periods. A constant shear fixed by a mean works through $e=0$. The linearization forces $H_{13}=0$ and has at most one frequency, including when $e=-N$ and the curvature variation vanishes. At the physical inequality the regular frequencies left are 1 and 2, the second and third harmonic tests have coprime degrees 8 and 11. At $e=-N$ the second determinant has strict sign from frequency 2 on, and an alternative two-row pivot handles $N=1,v=1/16$ in the extension without the inequality. The first attempt using the same two rows had a zero denominator there. [Exact inputs and tests](lperiod.txt), internal. This leaves rigidity far from the circle open at the reduced interface, no restriction on the earlier reviewed argument for 14. The latest status has no active runs or cluster requests.
+
+## 15:34 EST
+
+Inbox absent. [nearrows.md](nearrows.md) derives the differential of cell angle by the first Fourier coefficient of the fixed direction. Every meeting is simple in $X=n^2$ at fixed $A,r$, even at odd resonances. On the singular sequence of [meeting.md](meeting.md), retain either scalar obstruction and adjust the acute angle to $\pi/m$ for an even repeat count $m$. One gets embedded controls with pressure slope approaching $-3$, nonvanishing wave amplitude approaching $1/2$ and **any one** of $Q_4,C_{42},C_{43}$ as the sole failure. In their 19 normalizations it is comparable to $1/m$ or $\sqrt h/m$, hence superpolynomially small in $1/h$ for $h=-I_2/n$. Smooth extensions on shrinking tubes also have exact normalized magnetic return, averaged force and all angular jets. Force first fails in degree four with quantitative coefficient estimate. **No** uniform thickness, no resolution of b99627ae. [Exact inputs](angles.txt), written proof internally checked. No active run or cluster request.
