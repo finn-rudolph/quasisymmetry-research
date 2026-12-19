@@ -190,7 +190,9 @@ The hypotheses are met by the three fillings used for 41–44. In cylindrical co
 $(R,\varphi,z)$ put $q=R^2$.
 
 * **Resonant.** $s=(q-1)^2+qz^2$, $U=\{s<1/4\}$, $\Gamma=\{q=1,\ z=0\}$, $I=(0,1/4)$,
-  $B=e_\varphi/R$ and $p=p_0$ for any real $p_0$. The curl vanishes on $U$.
+  $B=e_\varphi/R$ and $p=p_0$ for any real $p_0$. The curl vanishes on $U$. Conclusions 1
+  and 2 hold with $(o,e,r)=(0,e_z,1)$, and every torus has a joint Boozer chart in the
+  preferred marking in which $|B|$ is a periodic function of the first angle.
 * **Varying pressure.** The same $s,U,\Gamma,I$ with
   $B=-2Rz\,e_R+e_\varphi/R+(4(q-1)+2z^2)e_z$ and $p=p_0-10s$. Here $\nabla p\ne0$ on
   $U\setminus\Gamma$.

@@ -71,6 +71,12 @@ theorem IsAngularFilling.not_hasConstantStrength (h : IsAngularFilling U Γ B p 
   obtain ⟨X, M, N, b, hrep⟩ := h.angular t ht
   exact hrep.not_hasConstantStrength
 
+/-- A representation with the pair `(1, 0)` in the preferred marking is a preferred phase. -/
+theorem IsPrimitiveRepresentation.hasPreferredPhase
+    (h : IsPrimitiveRepresentation S B s X 1 0 b) (hmark : IsPreferredMarking B o e r X) :
+    HasPreferredPhase S B s o e r :=
+  ⟨X, b, h.1, hmark, h.2.2.1, fun u => by simpa using h.2.2.2.2 u⟩
+
 /-- The preferred helicity of a varying level contains the phase `(1, 0)` that `QS.Rigidity`
 asserts on the levels of constant strength. -/
 theorem HasPreferredHelicity.hasPreferredPhase (h : HasPreferredHelicity S B s o e r) :
