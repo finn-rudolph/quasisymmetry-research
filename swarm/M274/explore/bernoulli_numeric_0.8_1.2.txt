@@ -1,0 +1,7 @@
+UNFINISHED: this run (orders up to 26 requested) was stopped at order 14 when the search was called off (INBOX 10:58). Not a result.
+K= 4  max relative residual on the level 7.957e-03 at 179.9 deg  pins 1.5e-05 1.1e-05  kappa=0.7880997944483  F^2=0.1505383241899  (status 2, 11 evaluations)
+K= 6  max relative residual on the level 8.226e-04 at 179.9 deg  pins 2.8e-07 1.7e-07  kappa=0.7869893925297  F^2=0.1503567210173  (status 3, 8 evaluations)
+K= 8  max relative residual on the level 9.305e-05 at 179.9 deg  pins 5.6e-09 3.1e-09  kappa=0.7869173050298  F^2=0.1503482460892  (status 4, 5 evaluations)
+K=10  max relative residual on the level 1.113e-05 at 179.9 deg  pins 1.1e-10 6.0e-11  kappa=0.7869114172373  F^2=0.1503476180314  (status 3, 7 evaluations)
+K=12  max relative residual on the level 1.380e-06 at 179.9 deg  pins 2.4e-12 1.2e-12  kappa=0.7869108648700  F^2=0.1503475601640  (status 3, 6 evaluations)
+K=14  max relative residual on the level 1.758e-07 at 179.9 deg  pins 5.1e-14 2.5e-14  kappa=0.7869108084246  F^2=0.1503475542637  (status 3, 9 evaluations)

@@ -1,0 +1,9 @@
+Delta* psi = 2*g + q*(8*a + 2*d)   (= -q p' - (F^2)'/2)
+degree in q: 5
+leading coefficient: 4*a*d**2*(a - d)
+branch a = d = 1 : coefficients [-4*(c - g), -4*c*g + 4*g**2 - kappa + 12*psi1, F1sq + 4*c*g**2 - 4*g**3 - 2*g*kappa + 28*g*psi1, 2*F1sq*g + 4*c**2*g**2 - 4*c*g**3 + 8*c*g*psi1 - g**2*kappa + 12*g**2*psi1 + 4*psi1**2, g**2*(F1sq + 4*g*psi1)]
+   solutions: [{F1sq: 0, c: g, kappa: 0, psi1: 0}]
+branch d = 0 : coefficients [16*a**2*g**2, 4*a*g**2*(4*c - g), g**2*(4*c**2 - 4*c*g - kappa), g**2*(F1sq + 4*g*psi1)]
+   solutions: [{g: 0}, {a: 0, g: 0}, {F1sq: 0, a: 0, g: 0}, {F1sq: -4*g*psi1, a: 0, kappa: 4*c*(c - g)}]
+branch a = 0 : coefficients [-4*c*d**3, -d**2*(12*c*g - 4*d*psi1 + kappa), -d*(-F1sq*d + 12*c*g**2 - 12*d*g*psi1 + 2*g*kappa), 2*F1sq*d*g + 4*c**2*g**2 + 8*c*d*g*psi1 - 4*c*g**3 + 4*d**2*psi1**2 + 12*d*g**2*psi1 - g**2*kappa, g**2*(F1sq + 4*g*psi1)]
+   solutions: [{d: 0, g: 0}, {F1sq: 0, d: 0, g: 0}, {F1sq: -4*g*psi1, d: 0, kappa: 4*c*(c - g)}, {c: 0, d: 0, g: 0}, {F1sq: 0, c: 0, d: 0, g: 0}, {F1sq: 0, c: 0, kappa: 0, psi1: 0}, {F1sq: -4*g*psi1, c: 0, d: 0, kappa: 0}, {F1sq: -4*g*psi1, c: 0, d: 0, kappa: 0}, {c: 0, d: 0, g: 0, kappa: 0}]
