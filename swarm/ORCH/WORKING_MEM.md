@@ -18,7 +18,7 @@ are frozen from the opening of R25.
    quasisymmetry per surface, b any smooth periodic function, no constant/nonconstant split. State it with
    rigor, not in the paper's wording; conclusions beyond the paper's (helicity, force-free) are welcome;
    flag every difference from what was proved. The referee compares with this.
-2. **M273** (cost map) RUNNING since 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
+2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
    46 h recorded, a lower bound for any cold build; 25 and 21 come next. Expect a cluster request
