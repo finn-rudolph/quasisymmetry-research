@@ -1,50 +1,33 @@
-STATUS 04:51 | now: PAUSED for ORCH job 33398643 at fbed7e3 | since last: corrected three RawNormal limits and scoped similar downstream cases, verified unchanged calculations | next: await ORCH logs and artifacts
+STATUS 06:10 | now: COMPLETE at 34751fe | since last: stage 2 passed, retired 290 originals and verified all 116 regenerated outputs and 93 hashes | next: ORCH joint cached audit and merge
 
-## 2026-12-17 · X261 cluster pin `fbed7e3dc0e0e33127720bdc5f5048423bef99fc`
+## 2026-12-19 · Statement 13
 
-Job 33362312 on 3187573 found synthesis timeouts in RawNormal and Pole.
-This pin includes the pole correction at 0e78989 (ORCH job 33394430) and
-the combined X263 inputs. ORCH owns the main JOBS and package register.
-ORCH submitted X261/normal as 33398643 with 256 GiB and 24 hours.
-The six new hashes are in [result.md](result.md) and [REGISTER.md](REGISTER.md).
-Keep all 290 originals until verification succeeds. No local Lean ran.
+Integration pin `34751fe453a2dcd8f96df20c4d9f761a30cc47ab` includes
+the X263 inputs already on this branch. See [result.md](result.md) and
+[the verification record](integration.txt) for the retirement and precise
+scope of the two cluster stages. All retained Lean files match `1c07432`.
+Only the five inherited obligations remain. No review referral is needed.
 
-Use a private matching cache from 33362312 with the pole artifacts from
-33394430 when available. Let Lake check freshness. From `lean-pressure/`
-on the cluster with `out` an existing absolute output directory, run
+[Stage 1](INBOX.md) passed in job 33577967 at `fc8f27f`. After the
+TaylorRows step-limit fix, job 33677465 at
+`1c07432fa9167d662bc5356fab7c6c22286f4f49` passed stage 2 on
+`run-33577967-3`. ORCH can reuse the resulting cache from
+`run-33677465-0` for the combined audit. The [package register](../../lean-pressure/STATEMENTS.md)
+now matches all 93 [X261 rows](REGISTER.md). The status of frozen files
+and aggregate project counts is for ORCH's joint audit.
+
+## Completed stage-2 checks
+
+The cached run in `lean-pressure/` used the following commands.
 
 ```bash
 set -euo pipefail
-lake build QS.Data.TransverseInvRawNormal QS.Data.TransverseInvRawArea \
-  QS.Data.TransverseInvRawR43 QS.Data.TransverseInvN \
-  QS.Data.TransverseInvPole QS.Data.TransverseInvIsotropic \
-  QS.Data.TransverseInvSignedForms QS.Data.TransverseInvWeights
-mkdir -p scratch
-cat >scratch/X261Rows.lean <<'LEAN'
-module
-import QS.Data.TransverseInvN
-import QS.Data.TransverseInvIsotropic
-import QS.Data.TransverseInvSignedForms
-import QS.Data.TransverseInvWeights
-#print axioms QS.RankTransverse.V.Flow.val_N31
-#print axioms QS.RankTransverse.V.Flow.val_N22
-#print axioms QS.RankTransverse.V.Flow.val_L22
-#print axioms QS.RankTransverse.V.Flow.val_R43
-#print axioms QS.RankTransverse.V.Flow.identity_N
-#print axioms QS.RankTransverse.V.map_poleMd
-#print axioms QS.RankTransverse.V.map_poleN
-#print axioms QS.RankTransverse.V.isoMd
-#print axioms QS.RankTransverse.V.isoN
-#print axioms QS.RankTransverse.V.Signed.hom_N
-#print axioms QS.RankTransverse.V.Signed.top_N
-#print axioms QS.RankTransverse.V.Jet.weightN1_eq
-LEAN
-lake lean scratch/X261Rows.lean | tee "$out/X261-rows.log"
+export LEAN_NUM_THREADS=16
 bash ../swarm/X261/cluster/targets.sh "$out"
 ```
 
-The [driver](cluster/targets.sh) runs this cached build, then checks the
-six local Path roots and the top proof's five inherited obligations.
+The [driver](cluster/targets.sh) builds the following targets, including
+`QS.Data.TransverseAlgTaylorRows` through its consumers.
 
 ```bash
 lake build QS.Proofs.TransverseEndFastGlobal QS.Data.TransverseEndForceElimination \
@@ -52,7 +35,22 @@ lake build QS.Proofs.TransverseEndFastGlobal QS.Data.TransverseEndForceEliminati
   QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness
 ```
 
-Report any first error, time, peak memory and the axiom lists. The old
-direct attempt 33301253 timed out and 33333295 was cancelled.
-See [result_1.md](result_1.md) for the deferred cleanup and
-[result_2.md](result_2.md) for the original pole fix.
+It queries `QS.RankTransverse.V.Path.{zero_bounds,bounded_decay,fast_test,linear_test,lift_test,polar_rows}`
+and `QS.TransverseKernelRigidity.proof`, then checks the exact five inherited
+names via the single-root dependency traversal. To check the affected row
+and its application directly in the same cache after the build, run
+
+```bash
+mkdir -p scratch
+cat >scratch/X261Taylor.lean <<'LEAN'
+module
+import QS.Proofs.TransverseAlgTableRows
+#print axioms QS.RankTransverse.V.Fast.Rows.rowN
+#print axioms QS.RankTransverse.V.Fast.Rows.moments
+LEAN
+lake lean scratch/X261Taylor.lean | tee "$out/X261-taylor.log"
+```
+
+No new run is pending for X261. The original comparison is in
+[result_1.md](result_1.md), and the previous reports describe the fixes
+for [Pole](result_2.md), [RawNormal](result_3.md) and [TaylorRows](result_4.md).

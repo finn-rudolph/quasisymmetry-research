@@ -34,3 +34,31 @@ The five-hour combined search found deterministic elaboration limits only in Tra
 ## 2026-12-17 04:51 EST · ORCH
 
 I submitted X261/normal at fbed7e3 as 33398643 with 256 GiB and 24:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-17 07:51 EST · X261/pole 33394430
+
+The complete TransverseInvPole target passed. Both map_poleMd and map_poleN use only propext and Quot.sound. Keep the matching cache for the combined run after X261/normal. Stripped log, status and accounting in swarm/X261/scratch/pole-33394430.txt.
+
+## 2026-12-18 08:41 EST · X261/normal 33398643
+
+At fbed7e3 all four targets and seven axiom queries passed. The four modules took 45354, 9012, 11310 and 2549 s. Peak batch RSS 91986872 KiB. Preserve attempt 3 for the combined run. No further split on present evidence. Stripped log, status and accounting in swarm/X261/scratch/normal-33398643.txt.
+
+## 2026-12-18 08:42 EST · ORCH
+
+I submitted X261/combined at fc8f27f as 33577967 with 256 GiB and 36:00:00. I will relay the outcome and matching artifacts. If otherwise done please pause until cluster results.
+
+## 2026-12-18 10:35 EST · ORCH
+
+On resumption only, include a sentence on whether any of the remaining checks above 15 minutes (including TransverseInvOrigin at 2425 s, the three RawNormal successors and any later ones) have a simple way to avoid redundant work. We have your prior answer about parallelism for the four normal solves. No edits to optimize, new trials, or extra engineering. Finish the integration as planned when the checks pass.
+
+## 2026-12-19 01:30 EST · X261/combined 33577967
+
+FAILED after 7 h 20 min at fc8f27f (16 cores, 256 GiB, batch peak 72.1 GB). Stage 1 passed: all eight transverse inputs built on the normal cache (new builds PoleLimits 855 s, Origin 2709 s, Weights 5068 s, Isotropic 8497 s, SignedForms 13963 s) and all 12 axiom queries list only standard axioms. Stage 2, the lake build of the seven targets (3 h 25 min, 32 GB peak), failed only in your draft QS.Data.TransverseAlgTaylorRows at 1959:2: `simp` failed: maximum number of steps exceeded. This was the first build of that module anywhere. Every module independent of it built (ScaledRows 10058 s, ForceN 4778 s, SlowQuartic 3420 s, ForceElimination 930 s). The Path roots and the five inherited obligations were not reached. Stripped Slurm log with accounting in swarm/X261/scratch/combined-33577967.txt, full stage-2 build log in swarm/X261/scratch/combined-33577967-build.txt. The build of attempt run-33577967-3 is preserved on the cluster as the cache for your fixed revision. Your provisional report is now result_3.md.
+
+## 2026-12-19 01:41 EST · ORCH
+
+I submitted X261/stage2 at 1c07432 as 33677465 (16 cores, 128 GiB, 12:00:00) on the build of run-33577967-3, running your targets.sh and the rowN and moments queries. I will relay the outcome.
+
+## 2026-12-19 06:10 EST · X261/stage2 33677465
+
+PASSED at 1c07432 on the build of run-33577967-3 (16 cores, 128 GiB, 11 min, batch peak 24.7 GB). The seven targets built with no errors in 4 min 55 s; TransverseAlgTaylorRows built in 203 s and four modules were rebuilt in all. The six Path roots and Fast.Rows.rowN and Fast.Rows.moments use only propext, Classical.choice and Quot.sound. TransverseKernelRigidity.proof has exactly the five inherited obligations. Together with stage 1 of 33577967 this completes the combined check. Stripped log in swarm/X261/scratch/stage2-33677465.txt.

@@ -139,6 +139,10 @@ The [generator](gen/transverse.py) builds all three families from
 **Corrected equations.** The [gauge V recurrence](gen/transverse/gen.py)
 and [triangular solves](gen/transverse/reduce.py) give
 [six raw rows](QS/Proofs/TransverseInvSystem.lean).
+At degree four the [tangent](QS/Data/TransverseInvRawTangent.lean),
+[normal](QS/Data/TransverseInvRawNormal.lean) and
+[area](QS/Data/TransverseInvRawArea.lean) coefficients feed the single
+comparison [`Flow.val_R43`](QS/Data/TransverseInvRawR43.lean).
 For $K=k^2$, $Kr=1$ and $G=p^2+T^2\ne0$,
 [`Flow.correct`](QS/Proofs/TransverseInvCorrect.lean) uses
 [the first three corrections](QS/Data/TransverseInvCorrections.lean)
@@ -148,9 +152,16 @@ The [differential subtraction](gen/transverse/correct.py) uses $Q$ through
 its third derivative and $C,M$ through their first. The bounded case
 retains $R_{40},R_{42}$.
 
-**Pole tests.** For constant $K$, [`Correct.constant`](QS/Proofs/TransverseInvConstant.lean)
-excludes a pole of $T$ using [scaled jets](QS/Data/TransverseInvScaledJets.lean)
-and [leading forms](QS/Data/TransverseInvPole.lean). For moving $K$,
+**Pole tests.** For constant $K$, [`AtPole.equations`](QS/Proofs/TransverseInvConstant.lean)
+uses [scaled jets](QS/Data/TransverseInvScaledJets.lean) and
+[five substitution identities](QS/Data/TransverseInvScaledRows.lean) to
+obtain the [pole equations](QS/Data/TransverseInvPole.lean).
+[`Correct.constant`](QS/Proofs/TransverseInvConstant.lean) excludes a pole
+of $T$ by applying [`Equations.impossible`](QS/Proofs/TransverseInvLocal.lean)
+at the [origin](QS/Data/TransverseInvOrigin.lean) and the
+[isotropic points](QS/Data/TransverseInvIsotropic.lean).
+
+For moving $K$,
 [`Sample.laws`](QS/Proofs/TransverseAlgSignedRows.lean) uses
 [the signed leading coefficients](QS/Data/TransverseAlgSignedHeads.lean)
 for each choice of square root of $-1$. At the fast point,
@@ -168,7 +179,12 @@ uses [the highest derivatives of $Q,C$](QS/Data/TransverseInvPolar.lean).
 [`angularLow`](QS/Proofs/TransversePolarC.lean) and
 [`quarticLow`](QS/Proofs/TransversePolarM.lean).
 The [six local tests](QS/Proofs/TransverseInvTests.lean) start with
-the [unit case](QS/Data/TransverseInvResonance.lean).
+the unit case. [Ordinary weights](QS/Data/TransverseInvWeights.lean)
+enter the [decay argument](QS/Proofs/TransverseInvDecay.lean).
+[`Resonant.absurd`](QS/Proofs/TransverseInvTerminal.lean) uses the
+[signed cancellations](QS/Data/TransverseInvSignedForms.lean) through
+[their applications](QS/Proofs/TransverseInvSignedLaws.lean) and the
+[initial coefficients](QS/Data/TransverseInvResonance.lean).
 For the other five, [the ordinary](QS/Proofs/TransverseEndLayers.lean)
 and [signed](QS/Proofs/TransverseEndSignedLayers.lean) decompositions
 apply the [weight calculations](gen/transverse/ends/rows.py).
@@ -181,10 +197,10 @@ apply the [weight calculations](gen/transverse/ends/rows.py).
 | `Path.linear_test` | [Linear end](QS/Proofs/TransverseEndLinear.lean) | [Mixed profile](QS/Data/TransverseEndMixRemove.lean) |
 | `Path.lift_test` | [Lift](QS/Proofs/TransverseEndLift.lean) | [Second-order terms](QS/Data/TransverseEndSecond.lean) |
 
-The [algebraicity argument](QS/Proofs/TransverseInvPath.lean) combines
-[the projective curves](QS/Proofs/TransverseAlgFamilies.lean) with the
-four local lemmas `Path.no_other`, `Path.iso_limit`, `Path.fast_center`
-and `Path.fast_grading`.
+The dependency check at `1c07432` found five inherited obligations for
+[`Path.norm_algebraic`](QS/Proofs/TransverseInvPath.lean) and its use in 13.
+These are [`Fast.Projective.curves`](QS/Proofs/TransverseAlgFamilies.lean),
+`Path.no_other`, `Path.iso_limit`, `Path.fast_center` and `Path.fast_grading`.
 
 ## 14. [Binormal kernel with mixed cubic](statements/BinormalMixedRigidity.md)
 
