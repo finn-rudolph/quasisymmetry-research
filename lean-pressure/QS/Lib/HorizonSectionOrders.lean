@@ -137,10 +137,8 @@ theorem second :
   let π := Ideal.Quotient.mk J
   have hc := d.cut le_rfl le_rfl d.mixed (d.first sys ht)
   have he : π t = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr d.section_mem
-  obtain ⟨hp,hq,_⟩ := Test.quad_zero sys hc
+  exact Test.quad_zero sys hc
     (d.ready.matches π he (j := sign v k) hc.sq) (d.number J) ht
-  exact ⟨hp,hq⟩
-
 
 theorem linear {L : Ideal R} (hl : E ≤ L) (hy : Y ∈ L) :
     let π := Ideal.Quotient.mk L

@@ -2,25 +2,21 @@ module
 
 public import QS.Statements.BinormalSliceRigidity
 public import QS.Statements.RankOneDisk
-import QS.Proofs.RankOneDisk
+import QS.Lib.RankDiskFree
 import QS.Proofs.RankSliceDrift
 import QS.Proofs.RankSlicePhysical
 
-/-! Companion 15 (lane M233). Both parts use 12 only through its second conjunct, the free
-identities `FreeIdentitiesOn`, and from them only the recentered `R₂₁`, which gives
-`4E' = -w d₃`.
+/-! Companion 15. Both parts use the recentered R₂₁ from
+`RankDisk.freeIdentitiesOn` to get `4E' = -w d₃`.
 
-* Part one: `RankSlice.part_one` (`RankSliceDrift.lean`), open through `RankSlice.row_identities`
-  (`RankSliceRows.lean`, the exact evaluation of `R₃₂, R₃₁`; `moment_laws` is proved from it) and
-  `RankSlice.drift_arc_S_const` (`RankSliceForcing.lean`, X156 §§2–4 with the drift).
-* Part two: `RankSlice.part_two` (`RankSlicePhysical.lean`), open in addition through
-  `RankSlice.slice_vanishes` (X157 §§1 (5), 2, 3, the slice estimate).
+* `RankSlice.part_one` uses `RankSlice.row_identities` and
+  `RankSlice.drift_arc_S_const`. The evaluations `row_jets` in
+  `RankSliceJets` use the common free cubic rows in `QS.Data.RankMixedCubic`
+  from `gen/rank_mixed_disk.py`, with `e = d₃ = 0`.
+* `RankSlice.part_two` also uses the slice estimate `RankSlice.slice_vanishes`.
 
-`binormalSliceRigidity_of_free` takes the free identities alone. Lane M225 proves them without
-`sorry` (`QS.RankDisk.freeIdentitiesOn` in `QS/Lib/RankDiskFree.lean`, same type as the
-hypothesis). Once that module is integrated, `proof` can be
-`binormalSliceRigidity_of_free QS.RankDisk.freeIdentitiesOn`. Then 15 no longer depends on the
-open physical lemmas of 12. -/
+The application to companion 12 remains available as `binormalSliceRigidity_of`.
+The proof uses the free identities directly, as in companion 14. -/
 
 namespace QS.RankSlice
 
@@ -37,4 +33,4 @@ public theorem binormalSliceRigidity_of (h12 : RankOneDisk) : BinormalSliceRigid
 end QS.RankSlice
 
 public theorem QS.BinormalSliceRigidity.proof : QS.BinormalSliceRigidity :=
-  QS.RankSlice.binormalSliceRigidity_of QS.RankOneDisk.proof
+  QS.RankSlice.binormalSliceRigidity_of_free QS.RankDisk.freeIdentitiesOn

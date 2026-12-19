@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndDet
-public import QS.Proofs.TransverseEndHighN
+public import QS.Data.TransverseEndHighN
 public import QS.Proofs.TransverseEndRoots
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

@@ -16,7 +16,7 @@ class ReadOnly(Curve):
 
 
 def literal(module, name):
-    path = b.LP / f'QS/Proofs/QuarticRigidityHalf{module}.lean'
+    path = b.LP / f'QS/Data/QuarticRigidityHalf{module}.lean'
     text = path.read_text().split(f'def {name}_0 : CPoly :=')[1].split(f'def {name} : CPoly :=')[0]
     rows = re.findall(r'\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)', text)
     assert len(rows) == text.count('(Int.') > 0
@@ -27,8 +27,8 @@ def literal(module, name):
 
 def remainder():
     p = literal('Raw','pC52')
-    q = literal('QuotC52','quotC52')
-    jet = literal('JetC52','jetC52')
+    q = literal('C52','quotC52')
+    jet = literal('C52','jetC52')
     face = {2:1, mon(1,1):1, mon(5):-2, mon(6,6):1}
     shift = {code(m): 48*n for m,n in p.items()}
     assert len(shift) == len(p)
@@ -38,7 +38,7 @@ def remainder():
 
 
 def compare(entry, value):
-    path = b.LP / f'QS/Proofs/QuarticRigidityHalf{entry.upper()}.lean'
+    path = b.LP / f'QS/Data/QuarticRigidityHalf{entry.upper()}.lean'
     src = path.read_text().split(f'theorem {entry}_check')[0]
     scale = int(re.search(rf'def {entry}_N : ℕ := nat_lit (\d+)', src)[1])
     assert scale > 0 and value[0] > 0
@@ -56,7 +56,7 @@ def compare(entry, value):
 def main():
     remainder()
     c = ReadOnly(2)
-    x,pu,pv = c.fourth(*c.small())
+    x,pu,pv = c.lower()
     I = fifth(2)
     e = b.hcO(5,b.addO(b.shiftUO(pu),b.shiftVO(pv)))
     y = (x[0],x[1],b.subO(x[2],b.mulO(b.B,b.cstO(5,b.const(1)),e)))

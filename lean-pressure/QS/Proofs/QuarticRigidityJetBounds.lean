@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.QuarticRigidityEdges
+public import QS.Data.QuarticRigidityEdges
 public import QS.Lib.QuarticRigidityNormPole
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

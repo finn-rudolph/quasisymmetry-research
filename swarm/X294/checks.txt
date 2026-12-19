@@ -1,0 +1,20 @@
+748f7ed31b4116da371504d586f0c16ad918bbfd
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X294 lake build QS.Lib.AlgFixedVerticalOrder QS.Proofs.AlgFixedVerticalLocal QS.Proofs.AlgFixedVerticalFrame QS.Proofs.AlgFixedVertical QS.Proofs.AlgFastBranchPoleTests QS.Proofs.AlgFastBranchPrincipal QS.Proofs.TransverseFixedVertical QS.Tests.ParticularInterfaces QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:41:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:52:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchPoleTests.lean:86:8: declaration uses `sorry`
+Build completed successfully (9535 jobs).
+Exit 0
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X294 lake lean ../swarm/X294/Axioms.lean
+'QS.FixedVertical.component_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FixedVertical.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FixedVertical.Frame.Regular.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FixedVertical.Frame.Axis.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic20.Fixed.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic20.Fixed.of_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Isotropic.tilt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Vertical.axis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Vertical.fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

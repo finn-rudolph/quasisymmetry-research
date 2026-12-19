@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndSmall
-public import QS.Proofs.TransverseEndOuter
+public import QS.Data.TransverseEndOuter
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

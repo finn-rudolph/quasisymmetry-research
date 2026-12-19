@@ -18,7 +18,7 @@ import Mathlib.Tactic.Linarith
 /-! Companion 15, part one: the two moment laws from the third-degree rows `R₃₂`, `R₃₁`
 (X157/constant (2)–(3), X157/REVIEW §3, X177/result §15).
 
-`row_identities` is proved from the open evaluation `row_jets` (`RankSliceJets.lean`); `moment_laws`
+`row_identities` is proved from the evaluation `row_jets` (`RankSliceJets.lean`); `moment_laws`
 follows from it.
 
 **What `row_identities` says.** In L (`h = 1`, `b = j = 0`) with `e = d₃ = 0`, on the whole line,
@@ -130,7 +130,7 @@ theorem δ_ofNat {J : Set ℝ} (hJ : IsOpen J) (n : ℕ) [n.AtLeastTwo] :
 -- certificates (256 and 182 terms) of `swarm/M233/wavecert.py` exceed the default budget.
 set_option maxHeartbeats 4000000 in
 /-- The exact third-degree row identities of companion 15 at a point with `r > 0`, from the
-evaluation `row_jets` of the rows (open, `RankSliceJets.lean`). -/
+evaluation `row_jets` of the rows (`RankSliceJets.lean`, via the shared cubic solves in `QS.Data.RankMixedCubic`). -/
 public theorem row_identities (d : RankOne.Data) (E : ℝ) (hL : d.c.InL) (he : d.c.e = 0)
     (hd : d.c.d₃ = 0) (reg : d.RegularOn Set.univ) (ric : d.RiccatiOn Set.univ)
     (r20 : ∀ l, d.row 2 0 l = 0) (hE : ∀ l, d.energy l = E)

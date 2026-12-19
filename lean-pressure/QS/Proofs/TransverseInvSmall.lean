@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvSignedC
+public import QS.Proofs.TransverseInvSignedLaws
 public import QS.Proofs.TransverseInvReduction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -32,11 +32,11 @@ theorem Initial.determinant (h : Initial f m g θ) (u : f.U = 0) (d : Params L) 
     norm_num [signedFrontQ,u,h.E,h.P,h.B,falling]
     <;> ring
   have b : signedBaseC d f = 6*f.I*d.K*m*((m:L)-θ) := by
-    norm_num [signedBaseC,signedBaseC_0,signedBaseC_1,signedBaseC_2,signedBaseC_3,
+    norm_num [signedBaseC,
       u,h.T,h.P,falling]
     <;> ring
   have c : signedFrontC d f = 24*f.I*(2*(m:L)-g)*((g:L)-θ)*((g:L)-2*θ) := by
-    norm_num [signedFrontC,signedFrontC_0,signedFrontC_1,signedFrontC_2,
+    norm_num [signedFrontC,
       u,h.E,h.P,h.B,falling]
     <;> ring
   rw [h.first u d,q,b,c]

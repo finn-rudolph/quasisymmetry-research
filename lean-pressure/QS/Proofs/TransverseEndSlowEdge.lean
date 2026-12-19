@@ -1,9 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndDominant
-public import QS.Proofs.TransverseEndSlowQ
-public import QS.Proofs.TransverseEndSlowC
-public import QS.Proofs.TransverseEndSlowM
+public import QS.Data.TransverseEndSlowLimits
 public import QS.Proofs.TransverseEndZero
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

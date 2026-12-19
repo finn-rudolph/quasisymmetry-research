@@ -1,0 +1,18 @@
+module
+import QS.Proofs.ClockProfileCached
+import QS.Proofs.ClockProfileIdentity
+open QS.ClockProfile.Kind
+
+#print axioms fast_agrees
+#print axioms linear_agrees
+#print axioms fast_cached
+#print axioms linear_cached
+
+theorem fast_join (hp : fast.row = fast.cachedRow → fast.Projection) :
+    fast.Checked ∧ fast.Projection := fast_agrees.apply_both fast_cached hp
+
+theorem linear_join (hp : linear.row = linear.cachedRow → linear.Projection) :
+    linear.Checked ∧ linear.Projection := linear_agrees.apply_both linear_cached hp
+
+#print axioms fast_join
+#print axioms linear_join

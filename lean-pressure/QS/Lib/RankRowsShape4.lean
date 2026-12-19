@@ -2,7 +2,6 @@ module
 
 public import QS.Lib.RankRowsShape3
 public import QS.Lib.RankRowsJet4
-public import QS.Lib.RankRowsSrc4b
 import Mathlib.Tactic.Ring
 
 /-! M245. **The shape through degree four** of the recursion of 12 for `b = 0`: `shape 3 = S₃` (with the free

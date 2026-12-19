@@ -37,34 +37,6 @@ theorem before5_eq (d : PressureData) {i j : ℕ} (h : i+j+1 = 5) (hj : 2 ≤ j)
   rw [huu, hvv]
   rfl
 
-variable {d : PressureData} {J : Set ℝ} {a i j : ℕ} {A w l₀ : ℝ}
-
-structure Before (d : PressureData) (J : Set ℝ) (A w : ℝ) (t y : TTab) : Prop where
-  shape : RepT (vars d A w) J B (before5 d) t
-  W : RepT (vars d A w) J 5 (Pressure.W d (before5 d)) y
-
-theorem before_curl (h : ConicInput d J a A w l₀) {t y : TTab} {u v : OTab}
-    (ht : Before d J A w t y)
-    (hij : i+j+1 = 5) (hj : 2 ≤ j)
-    (hu : eqvO (coeffO i (j+1) (puP 5 (fifth a) y t)) u = true)
-    (hv : eqvO (coeffO (i+1) j (pvP 5 (fifth a) y t)) v = true) :
-    Rep (vars d A w) J B (Pressure.axial fun l => ((5 : ℕ) + (1 : ℝ)) *
-      Pressure.coeff (Pressure.terminal d (Pressure.shape d 5) 5) i j l) (curl i j u v) := by
-  rw [before5_eq d hij hj]
-  exact rep_curl (fifth_ok h) (ht.shape.mono (by decide)) ht.W hij hu hv
-
-theorem rep_t5 (h : ConicInput d J a A w l₀) {t y : TTab} {e : OTab}
-    (ht : Ready d J A w 4 t y)
-    (he : eqvO (hcO 5 (addO (shiftUO (puP 4 (input a 4) y t))
-      (shiftVO (pvP 4 (input a 4) y t)))) e = true) :
-    Rep (vars d A w) J B (Pressure.scalar (1 / ((5 : ℕ) : ℝ)) *
-      Pressure.degreePart (Pressure.euler d (Pressure.shape d 4)) 5)
-      (mulO B (cstO 5 [(1,0)]) e) := by
-  have hi := input_ok h (n := 4) (by decide) le_rfl
-  have hx := ht.shape.mono (m := 4+1) (by decide)
-  exact rep_mul (rep_scalar_inv (by decide)) (rep_eqv hi.env.guards (rep_hc (n' := B)
-    (rep_add (rep_shiftU (rep_puP hi ht.W hx)) (rep_shiftV (rep_pvP hi ht.W hx))) le_rfl) he)
-
 end
 
 end QS.Quartic.Ellipse

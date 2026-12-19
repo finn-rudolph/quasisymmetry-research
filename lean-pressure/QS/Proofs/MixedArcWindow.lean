@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcSweep
-public import QS.Proofs.MixedArcRiseRow
+public import QS.Data.MixedArcOrders
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

@@ -1,0 +1,19 @@
+Conditional application at 5b87ca1, selected output of bash swarm/X270/conditional.sh
+The four raw lemmas and their two consumers take Width, Tests and Quintic.checkFive = true.
+All six declarations in Bounded are from the committed modules.
+
+Build completed successfully (7925 jobs).
+X270Conditional.lean:128:78: warning: Variable name `hz` is not explicitly referenced.
+X270Conditional.lean:130:47: warning: Variable name `h₂` is not explicitly referenced.
+'QS.ClockCurve.Curve.Rates.Stationary.half_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_two_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_four_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_quartics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.Frame.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.Frame.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.half_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.half_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Bounded.full_four' depends on axioms: [propext, Classical.choice, Quot.sound]

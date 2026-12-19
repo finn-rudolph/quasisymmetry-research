@@ -53,15 +53,13 @@ def quadratic (a b c : ℤ) : Term :=
 
 def targetP := quadratic 168096940864 480201974100 235197037281
 def targetQ := quadratic 227240713397184 649687482039196 318167615745387
-def third := quadratic 3357882101758656 9604797011321228 4703348087179767
 
 def projected (i : ℕ) (p : Term) :=
   test (fun _ => false) (2*256^7+2*256^37) (sweep 5 i) (pack p)
 
-/-- The four linear solutions and the three projected equations from
-X153. Only P and Q are needed in the final argument. -/
-def verify := (List.range 4).all linear && projected 5 targetP &&
-  projected 6 targetQ && projected 7 third
+/-- The four linear solutions and the two projected equations used at H1.
+The five pivots use rows 0 through 4, so P and Q need jets only through order 6. -/
+def verify := (List.range 4).all linear && projected 5 targetP && projected 6 targetQ
 
 end
 end QS.IndependentClock.Horizon.Fiber.Test

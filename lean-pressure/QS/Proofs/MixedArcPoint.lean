@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcHighField
-public import QS.Proofs.MixedArcChart
+public import QS.Data.MixedArcCompatibility
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

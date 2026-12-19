@@ -1,8 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndTieQ
-public import QS.Proofs.TransverseEndTieN
-public import QS.Proofs.TransverseEndTieM
+public import QS.Data.TransverseEndTieCoefficients
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

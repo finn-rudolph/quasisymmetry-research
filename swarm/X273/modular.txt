@@ -1,0 +1,22 @@
+Q2 48 terms, weight loss <=6: 48
+C 269 terms, weight loss <=6: 259
+M 881 terms, weight loss <=6: 811
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 Q3 shifted R pivot -1451879/82583*g - 69863/165166 M3 RC -4583680/601799*g + 108304/601799
+3 entire F^3 column divisible by D-beta
+3 quadratic ring 3684 172 reduction 65519 30538
+case 3 prime 65519 scaled roots 25245 62767 factor x^2 + 43026*x + 41419
+omit (20, 21) total 37 W 25 at (1,1) 7466
+omit (2, 6) total 38 W 25 at (1,1) 65105
+omit (18, 21) total 36 W 24 at (1,1) 27696
+scaled Sylvesters 1248 1184 gcd 1
+1 Q3 shifted R pivot -324330224776528/5359771453575*g - 19968393786105088/446392393919175 M3 RC -2168606553062866/132720873079917*g + 97091821135075088/77376269005591611
+1 entire F^3 column divisible by D-beta
+1 quadratic ring -48148811695600 -14984849 reduction 65449 28575
+case 1 prime 65449 scaled roots 45583 47393 factor x^2 + 37922*x + 39976
+omit (20, 21) total 37 W 25 at (1,1) 25221
+omit (2, 6) total 38 W 25 at (1,1) 41427
+omit (18, 21) total 36 W 24 at (1,1) 44843
+scaled Sylvesters 1248 1184 gcd 1

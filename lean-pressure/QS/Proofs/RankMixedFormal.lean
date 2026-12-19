@@ -27,7 +27,7 @@ analyticity is needed.
   `r₃₁ = r₄₂ = r₄₃ = 0`, with the jets `x i = Dⁱx`, `y i = Dⁱy`.
 * `isMovingArc_taylor`: the Taylor series at any center of an arc as in `MovingArcAlgebra` satisfy it in
   `ℝ⟦X⟧` with `D = d⁄dX`, and `w(s₀) > 0`, `x(s₀) ≠ 0`.
-* `FormalMovingArc` (open, X157): no real power series satisfy it with `w(0) > 0`, `x(0) ≠ 0`.
+* `FormalMovingArc` (proved in `MixedArcFinish`, X157) states that no real power series satisfy it with `w(0) > 0`, `x(0) ≠ 0`.
 * `movingArcAlgebra_of_formal`: `MovingArcAlgebra` from `FormalMovingArc`.
 * `IsMovingArc.flow` (`SixStateFlow`): in any field with a derivation and `x² + y² ≠ 0`, the six-state flow of
   X157/lproject (1) for `w, m, x, y, T, A = S'`, from the undivided `R₂₁` and `R₃₂`.
@@ -92,7 +92,7 @@ structure IsMovingArc (D : R → R) (c : Profile) (w iw m f x y : R) : Prop wher
 
 end Formal
 
-/-- **The open step of 14 (X157/lproject, lsurface, lcurve), formally at one real center.** In L with
+/-- **The moving-arc exclusion of 14 (X157/lproject, lsurface, lcurve), formally at one real center.** In L with
 `e ≠ 0`, no real power series satisfy the moving-arc system with `w(0) > 0` and `x(0) ≠ 0`. -/
 def FormalMovingArc : Prop :=
   ∀ (c : Profile), c.InL → c.e ≠ 0 → ∀ w iw m f x y : ℝ⟦X⟧,

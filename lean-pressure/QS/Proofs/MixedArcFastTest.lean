@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcCorrection
-public import QS.Proofs.MixedArcRegularRows
+public import QS.Data.MixedArcCurveRows
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

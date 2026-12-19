@@ -1,8 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcOrbit
-public import QS.Proofs.MixedArcWeightR31
-public import QS.Proofs.MixedArcWeightFd2
+public import QS.Data.MixedArcWeights
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

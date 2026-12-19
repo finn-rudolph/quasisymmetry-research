@@ -1,0 +1,34 @@
+checked Q2 48 terms, factor 3
+checked C 269 terms, factor 24
+checked M 881 terms, factor 12
+3 Q3 shifted R pivot -1451879/82583*g - 69863/165166 M3 RC -4583680/601799*g + 108304/601799
+3 entire F^3 column divisible by D-beta
+3 quadratic ring 3684 172 reduction 65519 30538
+fast f total 3 replacements, 66 terms
+fast f height 1 replacements, 3 terms
+fast f alpha 2 replacements, 15 terms
+fast f beta 2 replacements, 20 terms
+fast h total 4 replacements, 49 terms
+fast h height 2 replacements, 8 terms
+fast h alpha 3 replacements, 12 terms
+fast h beta 3 replacements, 10 terms
+fast k total 3 replacements, 53 terms
+fast k height 2 replacements, 5 terms
+fast k alpha 3 replacements, 18 terms
+fast k beta 3 replacements, 22 terms
+1 Q3 shifted R pivot -324330224776528/5359771453575*g - 19968393786105088/446392393919175 M3 RC -2168606553062866/132720873079917*g + 97091821135075088/77376269005591611
+1 entire F^3 column divisible by D-beta
+1 quadratic ring -48148811695600 -14984849 reduction 65449 28575
+linear f total 3 replacements, 66 terms
+linear f height 1 replacements, 3 terms
+linear f alpha 2 replacements, 15 terms
+linear f beta 2 replacements, 20 terms
+linear h total 4 replacements, 49 terms
+linear h height 2 replacements, 8 terms
+linear h alpha 3 replacements, 12 terms
+linear h beta 3 replacements, 10 terms
+linear k total 3 replacements, 53 terms
+linear k height 2 replacements, 5 terms
+linear k alpha 3 replacements, 18 terms
+linear k beta 3 replacements, 22 terms
+verified entry bounds for all six minors and wrote lean-pressure/QS/Data/ClockProfileLeading.lean

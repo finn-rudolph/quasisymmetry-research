@@ -1,6 +1,6 @@
 """Generate the last exact integer identities for X85 at constant real norm.
 
-swarm/sw run X209 lean-pressure/gen/quartic_circle.py
+swarm/sw run X254 lean-pressure/gen/quartic_circle.py
 This also regenerates quartic_fixed.py's checkpoints. The only pressure
 row polynomials used in the proof are the kernel-checked jq2 and jc32.
 """

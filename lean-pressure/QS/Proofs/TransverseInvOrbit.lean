@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvPolar
+public import QS.Data.TransverseInvPolar
 public import QS.Lib.MomentFieldOrder
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

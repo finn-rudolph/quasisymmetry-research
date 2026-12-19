@@ -1,8 +1,8 @@
 module
 
 public import QS.Proofs.TransverseEndQuadratic
-public import QS.Proofs.TransverseEndMixTrial
-public import QS.Proofs.TransverseEndMixRemove
+public import QS.Data.TransverseEndMixTrial
+public import QS.Data.TransverseEndMixRemove
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

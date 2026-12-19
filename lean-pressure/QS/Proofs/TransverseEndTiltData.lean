@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndPivot
+public import QS.Data.TransverseEndPivot
 public import QS.Proofs.TransverseEndGrowth
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

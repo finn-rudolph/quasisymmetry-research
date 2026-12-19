@@ -36,8 +36,7 @@ theorem pressure_tail : h.Grade 6 (i+1) (2*z.M-z.G*(z.r*principal z)) := by
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
   have hi := q.hi
   have lo := q.lo
-  simp only [Jet.M,Jet.M_0,Jet.M_1,Jet.M_2,Jet.M_3,Jet.M_4,Jet.M_5,Jet.M_6,Jet.M_7,Jet.M_8,
-    Jet.M_9,Jet.M_10,Jet.M_11,Jet.M_12,Jet.M_13,Jet.M_14,Jet.M_15,Jet.M_16]
+  simp only [Jet.M]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
   simp only [Jet.G,radial₂,angular₂,radial₃,angular₃,principal,Spin.quad,radialError,principalA]
   ring_nf

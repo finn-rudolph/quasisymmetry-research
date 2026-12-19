@@ -1,5 +1,5 @@
 """Eliminate higher T derivatives, then U, without divisions on the arc.
-Run swarm/sw run X209 lean-pressure/gen/quartic_flow.py
+Run swarm/sw run X254 lean-pressure/gen/quartic_flow.py
 This also regenerates the checkpoints from quartic_fixed.py. The weighted
 terms are obtained from the pressure tables, with no X85 polynomial input.
 """
@@ -110,16 +110,14 @@ def flow():
     r, qs = divide(b.pmul(c, {mon(4, 4): 4}), rules)
     vanish(out, 'flowR', r, [{mon(4, 4): -4}]+qs, ['jc32', 'ddq', 'dq', 'jq2', 'guardK', 'guardN'])
     aa = face(out, 'flowR', r, 11, 3)
-    emit('FlowR', 'Circle', '\n'.join(out), 'public import QS.Lib.QuarticRigidityFace')
-    out = []
     dr = deriv(out, r, 'flowR', 'dr')
     s, qs = divide(b.pmul(dr, {mon(4): 2}), rules[2:])
     vanish(out, 'flowS', s, [{mon(4): -2}]+qs, ['dr', 'jq2', 'guardK', 'guardN'])
     bb = face(out, 'flowS', s, 14, 4)
-    emit('FlowS', 'FlowR', '\n'.join(out))
+    emit('Flow', 'Circle', '\n'.join(out), 'public import QS.Lib.QuarticRigidityFace')
     out = ['open Face\n']
     eliminate(out, 11, 14, aa, bb)
-    emit('Eliminate', 'FlowS', '\n'.join(out), 'import Mathlib.Tactic.LinearCombination')
+    emit('Eliminate', 'Flow', '\n'.join(out), 'import Mathlib.Tactic.LinearCombination')
 
 
 if __name__ == '__main__':

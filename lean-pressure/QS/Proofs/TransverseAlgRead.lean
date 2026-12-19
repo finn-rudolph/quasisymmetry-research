@@ -1,8 +1,8 @@
 module
 
 public import QS.Proofs.TransverseAlgView
-public import QS.Proofs.TransverseAlgEdges
-public import QS.Proofs.TransverseAlgMap
+public import QS.Data.TransverseAlgEdges
+public import QS.Data.TransverseAlgMap
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring

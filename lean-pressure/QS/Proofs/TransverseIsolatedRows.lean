@@ -89,7 +89,7 @@ theorem angular_tail : h.Grade 4 i (-2*z.C-z.G*correction z) := by
   obtain ⟨hp₂,ht₂⟩ := components₂ h.toFlow h.spin
   obtain ⟨hp₃,ht₃⟩ := components₃ h.toFlow h.spin
   have hi := q.hi
-  simp only [Jet.C,Jet.C_0,Jet.C_1,Jet.C_2,Jet.C_3,Jet.C_4,Jet.C_5]
+  simp only [Jet.C]
   rw [hp₃,ht₃,hp₂,ht₂,hp,ht]
   simp only [Jet.G,radial₂,angular₂,radial₃,angular₃,correction,radialError,
     angularError,principalA,rate]

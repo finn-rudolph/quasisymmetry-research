@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndBilinear
-public import QS.Proofs.TransverseEndMinorM
+public import QS.Data.TransverseEndMinor
 public import QS.Proofs.TransverseEndMinorAlg
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

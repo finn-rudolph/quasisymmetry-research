@@ -6,8 +6,7 @@ import QS.Lib.CertSum
 /-! Exact intermediate comparisons for the half-speed entries.
 The operations before the final comparison keep the original scale, key
 order, coefficients and unreduced codes. This allows replacement even under
-the support and carry checks. A consecutive block with empty Laurent
-reduction leaves no state for the insertion of the preceding terms. -/
+the support and carry checks. -/
 
 @[expose] public section
 
@@ -32,21 +31,6 @@ theorem sameP_eq {p q : CPoly} (h : sameP p q = true) : p = q := by
       change (Nat.beq t.2 u.2 && intIsZero (t.1 + -u.1) && sameP ts us) = true at h
       simp only [Bool.and_eq_true, Nat.beq_eq, intIsZero_iff, ← sub_eq_add_neg, sub_eq_zero] at h
       rw [ih h.2, Prod.ext h.1.2 h.1.1]
-
-theorem empty_append {p q : CPoly} (hp : isNil (redP p) = true)
-    (hq : isNil (redP q) = true) : isNil (redP (p ++ q)) = true := by
-  have aux : redP (p ++ q) = redP p := by
-    clear hp
-    induction p with
-    | nil => exact isNil_eq_true hq
-    | cons t ts ih =>
-      exact congrArg (addAux (t.1, redCode t.2) (fun ys => ys)) ih
-  exact aux.symm ▸ hp
-
-theorem empty_split {p : CPoly} (n : ℕ) (h : isNil (redP (p.take n)) = true)
-    (k : isNil (redP (p.drop n)) = true) : isNil (redP p) = true := by
-  simpa only [List.take_append_drop] using empty_append h k
-
 
 /-- Require a listed key and compare its unmodified rows with a literal.
 Repeated keys must match at every occurrence. -/

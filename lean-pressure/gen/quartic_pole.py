@@ -1,5 +1,5 @@
 """The constant-curvature balances, from the pressure charts only.
-swarm/sw run X209 lean-pressure/gen/quartic_pole.py
+swarm/sw run X254 lean-pressure/gen/quartic_pole.py
 """
 from quartic_fixed import b, mon, emit, jet_tables
 from quartic_circle import divide, define
@@ -70,4 +70,4 @@ if __name__ == '__main__':
         n = max(cost(m,z) for m in r)
         split(out,'flowR',f'edge{z}',r,z,n)
     emit('Edges','Algebraic','\n'.join(out),
-      'public import QS.Lib.QuarticRigidityWeight\nimport Mathlib.Tactic.LinearCombination')
+      'public import QS.Lib.QuarticRigidityWeight\npublic import Mathlib.Tactic.LinearCombination')

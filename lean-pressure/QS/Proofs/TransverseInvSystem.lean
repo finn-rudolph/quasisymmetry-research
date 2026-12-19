@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvFourRows
+public import QS.Data.TransverseInvDegreeFour
 public import QS.Proofs.TransverseInvTaylor
 
 /-! Companion 13. The post-solve V equations in differential algebras,

@@ -1,0 +1,88 @@
+X286 targeted checks for 20
+
+Before the two direct imports, cached build at the source of 4782211
+except for its final right_of_checks wrapper (built in the next command).
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X286 lake build QS.Proofs.AlgSecondaryEliminate QS.Proofs.AlgFastBranchSecondary
+warning: QS/Proofs/AlgFastBranchSecondary.lean:227:8: declaration uses `sorry`
+✔ [8602/8609] Built QS.Proofs.AlgSecondaryTransport (11s)
+✔ [8606/8609] Built QS.Proofs.AlgSecondaryCompare (7.7s)
+✔ [8608/8609] Built QS.Proofs.AlgSecondaryEliminate (13s)
+Build completed successfully (8609 jobs).
+
+At fd16c2b, with right_of_checks and the original right_coefficients placeholder.
+The shared direct source added by 5252346 was outside the import closure.
+From the checkout root, the scratch commands are
+
+mkdir -p lean-pressure/scratch
+cat > lean-pressure/scratch/X286_Axioms.lean <<'END'
+module
+
+import QS.Proofs.AlgSecondaryEliminate
+import QS.Proofs.AlgFastBranchSecondary
+
+open QS.ParticularAlg.Fast.Branch.Signed.Path
+open QS.RankTransverse.V.Fast.Angle.Right.Compute
+
+#print axioms angular_section
+#print axioms side_pole
+#print axioms middle_impossible
+#print axioms middle_series
+#print axioms right_cubic
+#print axioms right_transport
+#print axioms relations
+#print axioms Relations.impossible
+#print axioms right_of_checks
+#print axioms right_coefficients
+#print axioms QS.ParticularAlg.Fast.Branch.Signed.Path.second
+END
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X286 lake lean scratch/X286_Axioms.lean
+
+Relevant output
+✔ [8608/8610] Built QS.Proofs.AlgSecondaryEliminate (29s)
+'QS.ParticularAlg.Fast.Branch.Signed.Path.angular_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.side_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.Relations.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_coefficients' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.second' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+At 197a444 the source applies the two direct results. For this local test
+only, replace them with their precise hypotheses in the two consumers.
+No assumption is added to middle_series or right_of_checks.
+An initial scratch run failed because the new public hypotheses referenced
+privately imported constants. Export their defining module for this test.
+
+sed -e 's/^import QS.Proofs.AlgSecondaryDirect$/public import QS.Proofs.AlgSecondaryExtra/' \
+    -e '/^import QS.Proofs.TransverseCenterRightDirect$/d' \
+    -e '/^theorem \(right_coefficients\|second\) (g/s/ (g/ (q : QS.RankTransverse.V.Fast.Angle.Right.Compute.check = true) (z : QS.RankTransverse.V.Fast.Angle.Right.Compute.extra = true) (g/' \
+    -e 's/QS.RankTransverse.V.Fast.Angle.Right.Compute.direct$/q/' \
+    -e 's/QS.RankTransverse.V.Fast.Angle.Right.Compute.extra_checked$/z/' \
+    -e 's/p.right_coefficients g/p.right_coefficients q z g/' \
+    lean-pressure/QS/Proofs/AlgFastBranchSecondary.lean > lean-pressure/scratch/X286_Verify.lean
+sed -n '/^open QS.ParticularAlg/,$p' lean-pressure/scratch/X286_Axioms.lean >> lean-pressure/scratch/X286_Verify.lean
+SW_MEM_GB=5 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X286 lake lean scratch/X286_Verify.lean
+
+Relevant output
+'QS.ParticularAlg.Fast.Branch.Signed.Path.angular_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.side_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.middle_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.Right.Compute.Relations.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.right_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.Signed.Path.second' depends on axioms: [propext, Classical.choice, Quot.sound]

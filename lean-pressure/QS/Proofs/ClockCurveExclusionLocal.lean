@@ -6,6 +6,7 @@ public import QS.Lib.ClockCurveExclusionFrameEnd
 public import QS.Lib.ClockCurveExclusionShiftEnd
 public import QS.Lib.ClockCurveExclusionMissing
 public import QS.Lib.ClockCurveExclusionOrdBounds
+public import QS.Lib.ClockZeroPlaceWitness
 public import QS.Lib.ClockCurveExclusionLift
 public import QS.Lib.ClockCurveExclusionBelow
 public import QS.Lib.ClockCurveExclusionLeadingEnd
@@ -17,6 +18,10 @@ public import QS.Lib.ClockEndBalanceReverseLarge
 public import QS.Lib.ClockEndBalanceFullLarge
 public import QS.Lib.ClockEndBalanceCoupledLarge
 public import QS.Lib.ClockEndBalanceInnerLarge
+import QS.Lib.ClockUnitPlaceEnd
+import QS.Lib.ClockUnitPlaceChecks
+import QS.Lib.ClockUnitPlaceLiftChecks
+public import QS.Lib.ClockOrdinaryPoleComparison
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -134,12 +139,14 @@ end EndPlace
 
 /-- J §1 at zero. X151 D with the bounded forced additions. -/
 theorem finite_zero (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
-    (hk : 0 < v.o u.k) : ∃ j, ZeroOrd u v j := sorry
+    (hk : 0 < v.o u.k) : ∃ j, ZeroOrd u v j :=
+  ZeroPlace.finite (ZeroPlace.ordinary hv hk) ha
 
 /-- J §1 at finite nonzero curvature. X151 C and E with the
 bounded forced additions. Trivial restrictions are allowed. -/
 theorem finite_unit (ha : ¬u.present 1 1) (v : Place) (hv : v.o u.z = 0)
-    (hk : v.o u.k = 0) : u.x ∈ v.reg ∧ u.p ∈ v.reg ∧ u.Y ∈ v.reg := sorry
+    (hk : v.o u.k = 0) : u.x ∈ v.reg ∧ u.p ∈ v.reg ∧ u.Y ∈ v.reg :=
+  UnitPlace.absent UnitPlace.Face.checks hv hk ha
 
 theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
   intro v hv hk
@@ -149,12 +156,14 @@ theorem finite_ord (ha : ¬u.present 1 1) : u.FiniteOrd := by
 
 /-- M part 1, including the exceptional shift 33/16 and the bound on Kp for P. -/
 theorem first_zero (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : 0 < v.o u.k) :
-    u.K*u.p ∈ v.reg ∧ u.A ∈ v.reg ∧ u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+    u.K*u.p ∈ v.reg ∧ u.A ∈ v.reg ∧ u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) :=
+  ZeroPlace.first (ZeroPlace.ordinary hv hk)
 
 /-- M part 2, including the exceptional shift 3 and regularity of p,Y in P. -/
 theorem first_unit (ha : u.present 1 1) (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k = 0) :
     (u.d₀ = 26/3 → u.p ∈ v.reg ∧ u.Y ∈ v.reg) ∧
-      u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) := sorry
+      u.G ∈ v.reg ∧ (u.F ∈ v.reg ∨ u.IrregularAt v) :=
+  UnitPlace.bounds UnitPlace.Face.checks UnitPlace.Lift.checks hv hk
 
 theorem finite_bounds : u.FiniteBounds := by
   by_cases ha : u.present 1 1
@@ -166,7 +175,8 @@ theorem finite_bounds : u.FiniteBounds := by
 
 /-- J §1, including the three linear rows before the mixed test. -/
 theorem ordinary_table (ha : ¬ u.present 1 1) (hb : u.B = 0) (hc : u.C₂₁ = 0)
-    (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0) : u.OrdinaryTable := sorry
+    (v : Place) (hv : v.o u.z = 0) (hk : v.o u.k < 0) : u.OrdinaryTable :=
+  OrdinaryPole.table ⟨hv,hk⟩ ha hb hc
 
 theorem small_regular (h : u.SmallType) (ha : ¬ u.present 1 1) : u.NoPole := by
   intro v hv
@@ -184,6 +194,7 @@ theorem no_second_regular (h : u.Full) (ha : ¬ u.present 1 1)
 /-- L §1 and M part 3. Includes cancellation of the first two polar terms. -/
 theorem ordinary_partner (h : u.Full) (ha : u.present 1 1 ∨ u.present 2 2)
     (v : Place) (hv : v.o u.z = 0)
-    (hk : v.o u.k < 0) : u.AtPole v := sorry
+    (hk : v.o u.k < 0) : u.AtPole v :=
+  OrdinaryPole.partner ⟨hv,hk⟩ h
 
 end QS.ClockCurve.Curve

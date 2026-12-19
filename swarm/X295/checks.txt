@@ -1,0 +1,23 @@
+X295 targeted checks at 74359f86d3c45b4eec3f07a3f57b3f821c0380c6
+Filtered Lake output, omitting replayed dependency lints
+
+$ LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X295 lake build QS.Proofs.TransverseSmallConic
+✔ [7678/7695] Built QS.Proofs.TransverseSmallConicScale (3.7s)
+✔ [7692/7695] Built QS.Proofs.TransverseSmallConicRank (2.7s)
+✔ [7694/7695] Built QS.Proofs.TransverseSmallConic (4.3s)
+Build completed successfully (7695 jobs).
+Exit 0
+
+$ LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X295 lake lean ../swarm/X295/Axioms.lean
+'QS.RankTransverse.V.Fast.Projective.SmallConic.pressure_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Projective.SmallConic.System.vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QS.RankTransverse.V.Correct.small_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.small_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+The final build reused the unchanged Rows dependency. Earlier output
+at 323d7fd31a3181fe869b69cba996d9b5f74b653f with the same build command
+(the overall build then failed in Scale and Rank)
+✔ [7679/7695] Built QS.Proofs.TransverseSmallConicRows (81s)

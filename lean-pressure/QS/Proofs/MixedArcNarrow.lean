@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.MixedArcLineCoeff
-public import QS.Proofs.MixedArcNarrowFd2
+public import QS.Data.MixedArcOrders
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseEndWeakZero
+public import QS.Data.TransverseEndWeakZero
 public import QS.Proofs.TransverseEndGrowth
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

@@ -1,0 +1,35 @@
+X307 targeted writer checks at 8a116c19683623a9cc8bd3175b593cdd84bee5d3
+Selected build output and all #print axioms results
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X307 lake build QS.Proofs.AlgLargeTiltInputs QS.Proofs.AlgLargeTiltTest QS.Proofs.TransverseLargeTiltEnd QS.Proofs.AlgFastBranchPoleTests QS.Proofs.AlgFastBranchPrincipal QS.Proofs.TransverseInvPath QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.ParticularInterfaces
+warning: QS/Proofs/AlgFastBranchStarTests.lean:42:8: declaration uses `sorry`
+warning: QS/Proofs/AlgFastBranchStarTests.lean:45:8: declaration uses `sorry`
+warning: QS/Proofs/TransverseInvPath.lean:87:5: Variable name `hg` is not explicitly referenced.
+warning: QS/Proofs/TransverseInvPath.lean:133:8: declaration uses `sorry`
+Build completed successfully (10043 jobs).
+Exit 0
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X307 lake lean ../swarm/X307/Inputs.lean
+'QS.LargeTilt.Inputs.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Inputs.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.LargeTilt.Inputs.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.LargeTilt.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.PureX.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.small_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Angle.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.vertical_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.pure_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+LEAN_NUM_THREADS=1 SW_MEM_GB=5 flock -x swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X307 lake lean ../swarm/X307/Axioms.lean
+'QS.ParticularAlg.Fast.Branch.LargeTilt.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ParticularAlg.Fast.Branch.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.no_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.conic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.iso_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.principal_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

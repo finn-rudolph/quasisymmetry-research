@@ -1,0 +1,77 @@
+Statement 13. Selected lines from the two ORCH cluster logs.
+The first run passed stage 1 and stopped in stage 2 at TaylorRows.
+The second reran stage 2 after the two local simp step limit changes.
+See INBOX.md for allocations, batch peaks and the four rebuilt modules.
+
+X261/combined fc8f27f1422e2edb5eb3c2c93e924436a83b3f40, attempt run-33577967-3
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33398643, 16 threads, address limit (KiB) unlimited
+Building QS.Data.TransverseInvRawNormal QS.Data.TransverseInvRawArea QS.Data.TransverseInvRawR43 QS.Data.TransverseInvN QS.Data.TransverseInvPole QS.Data.TransverseInvIsotropic QS.Data.TransverseInvSignedForms QS.Data.TransverseInvWeights
+Build completed successfully (7031 jobs).
+wall 13982.81 s, user 30047.89 s, system 1037.79 s, largest process RSS 23528308 KiB
+'QS.RankTransverse.V.Flow.val_N31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.val_N22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.val_L22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.val_R43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Flow.identity_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.map_poleMd' depends on axioms: [propext, Quot.sound]
+'QS.RankTransverse.V.map_poleN' depends on axioms: [propext, Quot.sound]
+'QS.RankTransverse.V.isoMd' depends on axioms: [propext, Quot.sound]
+'QS.RankTransverse.V.isoN' depends on axioms: [propext, Quot.sound]
+'QS.RankTransverse.V.Signed.hom_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Signed.top_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Jet.weightN1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: QS/Data/TransverseAlgTaylorRows.lean:1959:2: `simp` failed: maximum number of steps exceeded
+
+X261/stage2 1c07432fa9167d662bc5356fab7c6c22286f4f49, attempt run-33677465-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33577967, 16 threads, address limit (KiB) unlimited
+Build completed successfully (8601 jobs).
+	Command being timed: "lake build QS.Proofs.TransverseEndFastGlobal QS.Data.TransverseEndForceElimination QS.Proofs.TransverseInvTests QS.Proofs.TransverseKernelRigidity QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness"
+	User time (seconds): 325.06
+	System time (seconds): 16.19
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:55.44
+	Maximum resident set size (kbytes): 4098416
+	Exit status: 0
+'QS.RankTransverse.V.Path.zero_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.bounded_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.fast_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.linear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.lift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Path.polar_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TransverseKernelRigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+PROOF	QS.TransverseKernelRigidity.proof	QS.RankTransverse.V.Fast.Projective.curves,QS.RankTransverse.V.Path.iso_limit,QS.RankTransverse.V.Path.no_other,QS.RankTransverse.V.Path.fast_grading,QS.RankTransverse.V.Path.fast_center
+Six local closures use only the standard axioms. The top proof has exactly the five inherited obligations.
+'QS.RankTransverse.V.Fast.Rows.rowN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Fast.Rows.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X261 1c07432fa9167d662bc5356fab7c6c22286f4f49 passed.
+rc=0 end 2026-12-19T01:57:58-05:00
+
+Static checks for 34751fe453a2dcd8f96df20c4d9f761a30cc47ab
+The first check ran before deleting the original files, with the corrected
+TaylorRows register entry and the combined calculation index.
+
+SW_MEM_GB=3 SW_THREADS=1 swarm/sw run X261 swarm/X261/verify.py --obsolete
+3752 retained Lean files checked, no references to the 290 old modules
+290 superseded historical modules on disk, none in the target closures
+Checked imports and namespaces for 93 Data and 23 Proofs outputs
+Register matches all 93 drafts
+Passed targeted forbidden scan on 162 files
+Checked local links and calculation index scope
+
+git diff --diff-filter=D --name-only 1c07432 34751fe -- lean-pressure | sha256sum
+85e32bd69d0f6e635d4f04c6ffeeff63d491975acf7630fcd789f81e04fe80a5  -
+The digest matches the sorted list from --obsolete (290 paths).
+
+After deletion
+SW_MEM_GB=3 SW_THREADS=1 swarm/sw run X261 lean-pressure/gen/transverse.py --check
+Exit 0. SHA-256 of the 116 output hash lines, including trailing newlines
+2400e921a69f1f309b6cbd79d01123dc309977f4bd85cb1f969bc48d78ce25e9
+
+SW_MEM_GB=3 SW_THREADS=1 swarm/sw run X261 swarm/X261/verify.py
+3752 retained Lean files checked, no references to the 290 old modules
+0 superseded historical modules on disk, none in the target closures
+Checked imports and namespaces for 93 Data and 23 Proofs outputs
+Register matches all 93 drafts
+Passed targeted forbidden scan on 162 files
+Checked local links and calculation index scope

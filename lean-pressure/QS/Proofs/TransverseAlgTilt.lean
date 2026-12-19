@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseAlgProject
-public import QS.Proofs.TransverseAlgRows
+public import QS.Data.TransverseAlgRows
 public import QS.Proofs.TransverseAlgCoeff
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination

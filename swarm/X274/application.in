@@ -1,0 +1,16 @@
+module
+import QS.Lib.ClockSylvesterApplication
+open QS.ClockProfile
+open QS.ClockCurve.Curve.Mixed
+#print axioms Kind.fast_projection
+#print axioms Kind.linear_projection
+
+example (hc : Kind.fast.Checked) (h : Kind.fast.rows = Kind.fast.cachedRows)
+    {g D W E F R c : ℂ} (hg : QS.ClockCurve.Curve.fastEq g = 0)
+    (hj : Jet.Eight (Jet.fast g D W E F c) R) : False :=
+  Kind.fast_exclusion hc (Kind.fast_projection (Kind.row_eq_cached h)) hg hj
+
+example (hc : Kind.linear.Checked) (h : Kind.linear.rows = Kind.linear.cachedRows)
+    {g D W E F R c : ℂ} (hg : QS.ClockCurve.Curve.linearEq g = 0)
+    (hj : Jet.Eight (Jet.linear g D W E F c) R) : False :=
+  Kind.linear_exclusion hc (Kind.linear_projection (Kind.row_eq_cached h)) hg hj

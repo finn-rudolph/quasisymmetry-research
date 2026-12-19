@@ -1,18 +1,12 @@
 module
 
 public import QS.Proofs.TransverseEndTieLast
-public import QS.Proofs.TransverseEndInteriorQ
-public import QS.Proofs.TransverseEndInteriorM
-public import QS.Proofs.TransverseEndInteriorN
+public import QS.Data.TransverseEndInterior
 public import QS.Proofs.TransverseEndInteriorAlg
-public import QS.Proofs.TransverseEndMeetingQ
-public import QS.Proofs.TransverseEndMeetingC
-public import QS.Proofs.TransverseEndMeetingM
-public import QS.Proofs.TransverseEndMeetingN
-public import QS.Proofs.TransverseEndMeetingR40
-public import QS.Proofs.TransverseEndMeetingR42
+public import QS.Data.TransverseEndMeeting
+public import QS.Data.TransverseEndMeetingRaw
 public import QS.Proofs.TransverseEndThirdAlg
-public import QS.Proofs.TransverseEndCornerAlg
+public import QS.Data.TransverseEndCornerAlg
 public import QS.Proofs.TransverseInvEnds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseAlgDifferentiate
-public import QS.Proofs.TransverseAlgLifted
+public import QS.Data.TransverseAlgLifted
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
