@@ -744,6 +744,13 @@ if [[ $1:$2:${3:-} == X261:375a79e300c0ad833744e41048a784043860a3d0:final ]]; th
   cd project/lean-pressure
   ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
 else
+  if [[ $1:$2:${3:-} == X261:621db2ed122a3fef67b5cd575a0cc8147b8bd3c6:final ]]; then
+    # X261's join repair: start from the build of the failed 375a79e audit. Lake checks freshness.
+    cache_job=33701935
+    cache_root=$repo/../out/ORCH/checkX261
+    grep -Fqx "ORCH/checkX261 375a79e300c0ad833744e41048a784043860a3d0, attempt run-$cache_job-0" "$cache_root/slurm-$cache_job.out"
+    cache=$cache_root/run-$cache_job-0/project/lean-pressure
+  fi
   tar -xf "$input.tar" -C project
   cd project/lean-pressure
   for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
