@@ -1,6 +1,39 @@
-STATUS 10:40 | now: cost_map.md complete from records (sections 1-9, giants decision with a narrowed option); writing result.md | since last: user holds giants until the map is in (jobs NOTE 10:32); INBOX read | next: result.md, sync; poll 33713390 and merge when it returns
+STATUS 10:46 | now: PAUSED for M273/main (33713390) and the user's giants decision | since last: result.md written; cost_map.md complete from records | next: on return, merge main per RESUME HERE
 
 # M273 notes
+
+## RESUME HERE (paused 10:46; about 50 min of the 4 h budget used)
+Waiting for: M273/main = 33713390 (pending since 10:10), and the user's decision on M273/giants (held "until the
+cost map is in"; cost_map.md section 9 recommends the narrowed run).
+1. Read INBOX.md and `swarm/sw jobs M273`. Strip any user names or home paths from logs before committing anything.
+2. **main returned.**
+   - Extract `../out/M273/main/M273_main.tgz` into `scratch/M273/main/`. Check the smoke results, the number of
+     `ok` / `timeout` / `error` / `mismatch` rows and `olean_matches_cache`.
+   - Run, all via `swarm/sw run M273`: `build_table.py --measured scratch/M273/main/modules`, `companions.py`,
+     `whatif.py --measured`.
+   - Calibration: compare `calib_prof` with `calib_plain`, and both with main, for profile overhead and contention.
+     State the factor before comparing modules.
+   - Update cost_map.md:
+     - the status line;
+     - §1 (shares, measured critical path);
+     - §3 (add CPU, own peak, import-only time, kernel time; the top-15 table becomes measured where `ok`);
+     - §4 (cheap companions get numbers);
+     - §5 (family peaks);
+     - §7 (re-rank the targets by measured time; check whether any module outside 13, 20–23, 25, 27 is slow).
+   - Register-prose giants in main (`FiveShape`, `FiveCompare`, `MatchedLast`, `ProfileIdentity`,
+     `CubicExampleRows`, maybe `AlgStarDirect`) will be timeout or error rows: keep their register records and say
+     so.
+   - Then update result.md: measured evidence level; unfinished runs.
+3. **main failed** (smoke exit 3, or the cache checks): read the Slurm log tail and fix nothing in `cluster/` while a
+   job may restart from it. Report the failure in result.md and propose a fix as a new request only after a local
+   stand-in test.
+4. **The user chose giants.**
+   - Narrowed: trim `cluster/tasks_giants.txt` to its 4 chain lines (RawNormal, RawR43, RawArea, TransverseInvN).
+     Update the giants section of `cluster/README.md` (16 cores, 256 GB, 20 h). Run `swarm/sw ask M273 giants "..."`.
+   - Full: nothing to change.
+   - On return: the same merge as main (`--measured scratch/M273/giants/modules`). Add the profile split for the
+     chain to cost_map §7.1, which decides whether the definition/proof split shortens the critical path.
+5. Sync and return "DONE", or "PAUSED: waiting for ..." if giants is still running.
 
 Start 2026-12-19 09:56 EST; 4 h budget (cluster pauses do not count).
 
