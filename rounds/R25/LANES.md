@@ -50,5 +50,5 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M273 | cost map of the pressure proof: time, memory and conceptual weight per companion and calculation family ([brief](../../swarm/M273/BRIEF.md)) | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-19 09:56, 4 h | RUNNING. |
+| M273 | cost map of the pressure proof: time, memory and conceptual weight per companion and calculation family ([brief](../../swarm/M273/BRIEF.md)) | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-19 09:56, 4 h | PAUSED 10:38 for M273/main (33713390); map from the records written. |
 | M274 | statement of `QS.Rigidity`, the X186 extension beside `QS.PressureRigidity` ([brief](../../swarm/M274/BRIEF.md)) | worktree, Fable 5.2 xhigh, 4-7, 3 GB | 2026-12-19 09:48, 4 h | RUNNING. |
