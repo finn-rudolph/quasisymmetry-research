@@ -23,6 +23,10 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
 **One job running.** `X261/combined` at `fc8f27f`, Slurm job `33577967`, started attempt 3
 at 18:06 on node2601 (36 h limit, expected 5–8 h). Its 12 h copy 33631594 started later and
 exited by its guard. If 33577967 is preempted again, consider another guarded short copy.
+22:50: stage 1 passed (all eight inputs, 12 axiom queries standard). Stage 2 failed in X261's
+own draft `QS.Data.TransverseAlgTaylorRows` (first build ever, line 1959: `simp` max steps).
+Let the job finish to collect every error, then send logs to X261 and resume it. Keep
+run-33577967-3's build as the cache for the fixed revision.
 Preserve attempt 2 (PoleLimits, Origin, Weights) and donors 33362312, 33394430 and
 33398643-3 until it passes.
 X261 is paused with 237 minutes left. Its notes predate the normal check, which passed.
