@@ -43,9 +43,10 @@
 
 The statement below takes the shape of this theorem, not its wording. By the user's decision
 of 19 Dec 2026 it also assumes that $B$ is nowhere zero on $U$, which the excerpt does not
-state. Conclusions 3 to 6 are added from [fc0f10e6](../../knowledge/graph/fc0f10e6.md),
-where they are proved under a stronger hypothesis; see
-[Relation to what was proved](#relation-to-what-was-proved).
+state. Conclusions 3 to 6 are added from the accepted extension
+[fc0f10e6](../../knowledge/graph/fc0f10e6.md), which gives all six conclusions with leafwise
+pressure explicitly assumed; this pressure property follows here from the chart equations.
+See [Relation to what was proved](#relation-to-what-was-proved).
 
 **Theorem.** Let $U,\Gamma,B,p,s$ be a [quasisymmetric filling](#quasisymmetric-fillings):
 a smooth scalar-pressure equilibrium with nowhere-zero field on a solid torus $U$ with a
@@ -167,10 +168,14 @@ are allowed.
 
 ## Primitive representations
 
-Conclusion 4 quantifies over a wider class than the hypothesis. A *primitive representation*
+Conclusion 4 quantifies over a literally wider class than the hypothesis. A *primitive
+representation*
 on $S_t$ consists of Boozer angles $X$ on $S_t$, integers $M,N$ with $\gcd(|M|,|N|)=1$ and a
 $2\pi$-periodic function $b$ that is not constant, with $|B(X(\theta,\phi))|=b(M\theta-N\phi)$
-everywhere. Smoothness of $b$ is not required. If the strength is not constant on $S_t$,
+everywhere. Smoothness of $b$ is not required. In a quasisymmetric filling this adds no
+example: the chart equations make every system of Boozer angles smooth, and
+$b(z)=|B(X(Mz/d,-Nz/d))|$ with $d=M^2+N^2$, so every such $b$ is smooth. If the strength is
+not constant on $S_t$,
 the data of the hypothesis on $S_t$ form a primitive representation.
 
 ## The rotation
@@ -238,13 +243,14 @@ The source leaves the following open. Each is settled as stated.
 
 ## Relation to what was proved
 
-* **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** These
-  prove the six conclusions under hypotheses that differ in four respects. There the
-  pressure is constant on each flux surface; this is not assumed here. There the label has
-  any open interval of values and the profile $b$ is any
-  periodic function; here the label is positive and bounded with infimum $0$ and $b$ is
-  smooth. In fc0f10e6 no angles are assumed on a surface of constant strength; here Boozer
-  angles are assumed on every surface.
+* **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** The
+  accepted extension fc0f10e6 gives all six conclusions with leafwise pressure explicitly
+  assumed. This pressure property follows here from the chart equations. The extension
+  requires supplied angles only on varying leaves. Frozen 44 requires varying strength on
+  every leaf, so its inner variation is automatic and its constant-leaf case empty. Both
+  older formulations permit general open label intervals and require no explicit smoothness
+  of the periodic profiles. After smooth relabeling and the chart regularity argument, the
+  new theorem implies 44 mathematically. No Lean comparison is supplied.
 * **Surfaces of constant strength.** On them every coprime pair represents the constant
   profile in all Boozer angles, so the hypothesis singles out no helicity and conclusion 4
   is not asserted. Conclusion 5 states what remains.
@@ -260,5 +266,6 @@ $$
 and $p=p_0$ for any real $p_0$. This is a quasisymmetric filling, and
 $s(U\setminus\Gamma)=(0,1/4)$. Conclusions 1 and 2 hold with $(o,e,r)=(0,e_z,1)$. No flux
 surface has constant strength, and every flux surface has Boozer angles in the preferred
-marking in which $|B|$ is a smooth periodic function of the first angle. No witness has a
+marking in which $|B|$ is a periodic function of the first angle (automatically smooth
+here). No witness has a
 surface of constant strength.
