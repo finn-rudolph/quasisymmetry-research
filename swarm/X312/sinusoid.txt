@@ -1,0 +1,16 @@
+Q2 parities (0, 0, 0) denominator shifts 1 0 0 terms 57
+C32 parities (0, 1, 1) denominator shifts 2 -1 -1 terms 471
+Q3 parities (0, 0, 0) denominator shifts 4 0 -1 terms 1726
+  pivot c12 16*g
+  pivot I -16*g
+  pivot d -1/32*v*m + 1/32*m
+  256 P = 256*v^3*m + 64*v^3 - 320*v^2*m - 80*v^2 + 4*v*m*W^2 - 32*v*m*W + 128*v*m + v*W^2 - 8*v*W + 32*v - m*W^2
+  quadratic pivot verified
+  linear remainders [(('Q3', 3, 1), 178), (('Q3', 3, 0), 117), (('Q3', 4, 0), 199)]
+  degrees in v, y and total 15 12 16 terms 127
+  degrees in v, y and total 21 17 21 terms 219
+  degrees in v, y and total 22 16 22 terms 223
+  Sylvester size 28 degree 304 checked at 329 points
+  Sylvester size 29 degree 290 checked at 321 points
+  monic gcd checked by Bezout. Degree 116
+PASS. Real sinusoid. No split at 4vm+v-m=0.
