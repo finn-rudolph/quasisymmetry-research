@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a committed pressure lane. The brief identifies statements or proofs.
-# Usage: pressure_lane.sh X187. Older Opus and Fable paths require explicit opt-in.
+# Usage: pressure_lane.sh X187. Claude lanes (Opus, Fable 5.2) require PRESSURE_ALLOW_CLAUDE=1.
 set -euo pipefail
 umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -17,21 +17,22 @@ for f in "$reg" "$brief"; do
   git cat-file -e "HEAD:$f" && git diff --quiet HEAD -- "$f" || fail "check committed $f"
 done
 row=$(grep "^| $id |" "$reg")
-pattern="worktree, (Astra|Opus) xhigh, ([0-9]+-[0-9]+), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
+pattern="worktree, (Astra|Opus|Fable 5[.]2) xhigh, ([0-9]+-[0-9]+), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
 [[ $row =~ $pattern ]] || fail 'check launch row'
 model=${BASH_REMATCH[1]}
 cores=${BASH_REMATCH[2]}
 mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
-[[ $id == X* && $model == Astra || $id == M* && $model == Opus ]] || fail 'check model'
+[[ $id == X* && $model == Astra || $id == M* && $model != Astra ]] || fail 'check model'
 case "$(head -n 1 "$brief")" in
   "# Lean proof lane $id "*) rules=rules/lean/PROOF_LANE.md ;;
   "# Lean statement lane $id "*) rules=rules/lean/STATEMENT_LANE.md ;;
   *) fail "check proof or statement heading for $id" ;;
 esac
-if [[ $model == Opus ]]; then
-  [[ $rules == rules/lean/PROOF_LANE.md && ${PRESSURE_ALLOW_CLAUDE:-0} == 1 ]] ||
-    fail 'use an Astra proof lane while Claude is disabled'
+if [[ $model != Astra ]]; then
+  [[ ${PRESSURE_ALLOW_CLAUDE:-0} == 1 ]] || fail 'set PRESSURE_ALLOW_CLAUDE=1 for a Claude lane'
+  [[ $model == Opus && $rules == rules/lean/PROOF_LANE.md || $model == Fable* ]] ||
+    fail 'Opus only for proof lanes'
 fi
 [[ ! -e $wt && ! -e $s/$id.pid && ! -e $s/$id.worktree && ! -e $s/$id.stop ]] || fail 'use resume for an existing lane'
 swarm/ORCH/check_lane_slot.sh "$id" "$cores"
@@ -87,8 +88,10 @@ if [[ $model == Astra ]]; then
   echo "$pid" > "$s/$id.pid"
   log=$s/codex_$id.log
 else
-  export CLAUDE_MEM_GB=$mem CLAUDE_HOURS=$hours CLAUDE_MODEL=claude-opus-5-5 CLAUDE_EFFORT=xhigh
-  export CLAUDE_RULES=rules/lean/PROOF_LANE.md CLAUDE_WORKTREE="$wt"
+  claude_model=claude-opus-5-5
+  [[ $model == Opus ]] || claude_model=claude-fable-5-2
+  export CLAUDE_MEM_GB=$mem CLAUDE_HOURS=$hours CLAUDE_MODEL=$claude_model CLAUDE_EFFORT=xhigh
+  export CLAUDE_RULES="$rules" CLAUDE_WORKTREE="$wt"
   setsid nohup swarm/ORCH/claude_lane.sh "$id" "$cores" 3 8>&- </dev/null >"$s/$id.launcher.log" 2>&1 &
   pid=$!
   log=$s/claude_$id.log
