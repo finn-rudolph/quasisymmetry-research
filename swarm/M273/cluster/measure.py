@@ -85,14 +85,33 @@ LEAN_PATH = os.pathsep.join(lp)
 opts = ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false']          # lakefile.toml [leanOptions]
 prof = [] if a.no_profile else ['--profile', '-Dprofiler.threshold=2000']  # cumulative profile; decls over 2 s
 
-cpus = sorted(os.sched_getaffinity(0))
+def physical_cores(allowed):
+    """One CPU per physical core in the allocation (the lowest-numbered hyperthread), and the number of
+    allowed CPUs that are second threads of an allowed core. Workers are pinned to distinct physical cores only:
+    the cluster's allocations can contain both threads of a core (the PIN WARNING of shell_job.sbatch)."""
+    seen, firsts = set(), []
+    for c in sorted(allowed):
+        try:
+            base = '/sys/devices/system/cpu/cpu%d/topology/' % c
+            key = (open(base + 'physical_package_id').read().strip(), open(base + 'core_id').read().strip())
+        except OSError:
+            key = ('?', c)
+        if key not in seen:
+            seen.add(key)
+            firsts.append(c)
+    return firsts, len(allowed) - len(firsts)
+
+
+allowed = sorted(os.sched_getaffinity(0))
+cpus, siblings = physical_cores(allowed)
 W = a.workers or max(1, len(cpus) // a.threads)
 if W * a.threads > len(cpus):
-    sys.exit('need %d CPUs for %d workers x %d threads, have %d' % (W * a.threads, W, a.threads, len(cpus)))
+    sys.exit('need %d physical cores for %d workers x %d threads, have %d (of %d allowed CPUs)' %
+             (W * a.threads, W, a.threads, len(cpus), len(allowed)))
 slots = [cpus[i * a.threads:(i + 1) * a.threads] for i in range(W)]
 mem_bytes = a.mem_gb * 2 ** 30 if a.mem_gb else float(os.environ.get('SLURM_MEM_PER_NODE', '0')) * 2 ** 20
-log('start job', job, 'restart', restart, 'host', host, 'cpu', cpu_model(), 'allowed cpus', len(cpus),
-    'workers', W, 'threads', a.threads, 'mem limit GB', round(mem_bytes / 2 ** 30, 1), 'lean', lean, version)
+log('start job', job, 'restart', restart, 'host', host, 'cpu', cpu_model(), 'allowed cpus', len(allowed),
+    'physical cores', len(cpus), 'idle second threads', siblings, 'workers', W, 'threads', a.threads, 'mem limit GB', round(mem_bytes / 2 ** 30, 1), 'lean', lean, version)
 log('LEAN_PATH', LEAN_PATH)
 
 # --- tasks ---------------------------------------------------------------------------------------------------

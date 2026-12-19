@@ -19,6 +19,10 @@ build benchmark adds, `scripts/bench/build/fake-root/bin/lean` of the pinned Mat
 - whether the olean it writes is byte-identical to the cache's (evidence that the invocation is Lake's);
 - the sha256 of the source, which must equal the task list's (the tree on `swarm` at this checkout).
 
+Workers are pinned to **distinct physical cores** (one hyperthread per core; the other thread stays idle), since
+allocations here can contain both threads of a core (the `PIN WARNING` in 33707756). Please submit with
+`--hint=nomultithread` (whole cores); the core counts below are physical cores.
+
 Each module's result is one JSON file written atomically, so a preempted or timed-out job is simply rerun with the
 same command and skips finished modules. The script ends with `summarize.py` (totals, slowest, largest peaks) and
 one tarball. Workstation test: the whole job script ran on a simulated layout with a stand-in `lean` (no Lean
