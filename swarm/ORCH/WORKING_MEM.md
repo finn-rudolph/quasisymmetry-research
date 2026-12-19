@@ -28,7 +28,7 @@ If a heavy module unexpectedly rebuilds and memory runs out, resubmit with 768â€
 user's sizing rule). Scratch files were at 96 % of quota: keep heavy projects on pool.
 The cluster login needs the user's Duo every few hours: check ssh at every check-in.
 
-1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 and attempt 2 of 33577967
+1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 (the X261 cache of the audit)
    until the audit passes; the other X261 builds were removed as redundant (JOBS NOTE rows).
 2. **Done 06:30:** join branch `join261` in worktree `~/Code/mhd_wt/join261` (local only,
    not pushed). `301b462` merges final X261 `458f73c` into trial `5d9d712` (one prose conflict
