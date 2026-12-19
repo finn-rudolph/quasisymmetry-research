@@ -1,0 +1,11 @@
+first divergence ok
+first force ok
+first pairing ok
+horizontal ok
+vertical ok
+current ok
+transport ok
+horizontal derivative ok
+closure ok
+scalar elimination ok
+complex differentiation ok
