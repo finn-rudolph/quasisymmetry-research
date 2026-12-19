@@ -1,0 +1,52 @@
+Last updated 2026-12-19 09:46 by the orchestrator (swarm/ORCH/open_round.sh)
+
+# Round 25: lanes
+
+Last merge commit: `e5ac75e758397e31688307ea60056a9fea059914` (2026-12-19 09:42, "[ORCH] Merge the verified X261 join at 621db2e").
+
+Status: opened 19 Dec 09:46 after round 24's close and the [completed pressure verification](../pressure-verification/LANES.md). Agreed with the user: [simplify the proof and formalization of the pressure theorem + formalize the extension of X186](aim.md).
+
+## Open items carried over
+
+- Cluster cleanup of the builds made redundant by the verified audit 33707756 ([working memory](../../swarm/ORCH/WORKING_MEM.md)).
+- R24's analytic-field proposals below are outside this round's aim; keep them for a later round.
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
+(`rules/ORCH.md`, A lane's life). Source in brackets.
+
+### Proposals for this round's aim
+
+- **New proofs of the costliest parts.** Independent Fable lanes, one per expensive branch the cost map names
+  (ORCH and the user, 19 Dec).
+- **Build speed.** An Opus lane on the slowest checks the cost map measures (ORCH and the user, 19 Dec).
+- **Proof of `QS.Rigidity`.** Once its statement is frozen and the new structure is clear (ORCH and the user, 19 Dec).
+
+### Proposals for analytic fields
+
+- **Finiteness of QS tori.** Check [M180’s referee extension](../../swarm/M180/REVIEW.md#open-questions-and-next-steps)
+  on degenerate accumulation. The case of all lines closed, constant pressure and an axis with only flat
+  defining labels is [open](../../knowledge/graph/d26e56f8.md).
+- **Two-surface vacuum bound.** Can two tori give a uniform fourth-order estimate?
+  See [X166’s referee](../../swarm/X166/REVIEW.md#next-steps) on the two-ellipse residual.
+- **Analyticity from a common return period.** Check the [M187 referee's proposed extension](../../swarm/M187/review/product.md) to force-free fields, including the resonant cable.
+- **Transverse vacuum traces.** Check the [six exceptional radii](../../swarm/M188/review/modes.md) and [mirror criterion](../../swarm/M188/review/paraboloid.md) from the M188 referee, then assess the nonlinear problem.
+- **Analytic action and isolated tori.** Check [M189’s referee extensions](../../swarm/M189/review/extensions.md), especially the proposed removal of the rank condition in a filling.
+- **Early transport for closed lines.** [M189’s referee](../../swarm/M189/REVIEW.md#open-questions-and-next-steps) suggests a shorter argument for the all-closed case with a definite Hessian.
+- **Shear at a resonance.** [X170’s referee](../../swarm/X170/REVIEW.md#next-steps) suggests studying cancellation near a simple zero at the threshold of the bandwidth bound.
+- **Two pressure tori.** [X169’s referee](../../swarm/X169/REVIEW.md#next-steps) proposes searching for profiles satisfying the simultaneous mixed and signed constraints of R11.
+
+### Smooth follow-up to X186
+
+- **Start rotation from one isodynamic torus.** Check [the referee’s argument](../../swarm/X186/review/one_leaf.md) for an infinitely flat isodynamic torus of revolution in a QS collar. At finite transverse order it is open whether one such torus suffices. No such input is needed in a filling.
+
+## Lanes
+
+Next free IDs: M273 (Claude), X312 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
