@@ -18,18 +18,18 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 06:20 EST
+## Active work · 19 Dec 2026, 07:30 EST
 
-**No lane or cluster job running.** X261 ended complete on branch `X261` at `458f73c`.
-Both cluster stages passed (33577967 stage 1 at `fc8f27f`, 33677465 stage 2 at `1c07432`).
-After `1c07432` it only deleted 290 unregistered `QS/Proofs` modules (no remaining imports)
-and updated one draft register row and the calculation index. Exactly five inherited
-obligations remain in statement 13. No referee needed. The cluster login expired once
-overnight and needed the user's Duo: check ssh at every check-in.
+**Joint audit queued: `ORCH/checkX261` = Slurm `33701935`** (8 cores, 384 GiB, 24 h, project
+and TMPDIR on pool) of join261 at `375a79e` with `final`. Preflight passed: 3030 of 4310
+modules from cache, every required heavy module included. Pass requires exit 0, `  PASS`,
+"Verified all 44 statements and 44 witnesses…" and "Integrated check X261 375a79e… passed."
+If a heavy module unexpectedly rebuilds and memory runs out, resubmit with 768–1024 GiB (the
+user's sizing rule). Scratch files were at 96 % of quota: keep heavy projects on pool.
+The cluster login needs the user's Duo every few hours: check ssh at every check-in.
 
-1. Keep run-33577967-3, run-33677465-0, attempt 2 of 33577967 and donors 33362312,
-   33394430 and 33398643-3 until the joint audit passes. All five inherited obligations
-   must close in it.
+1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 and attempt 2 of 33577967
+   until the audit passes; the other X261 builds were removed as redundant (JOBS NOTE rows).
 2. **Done 06:30:** join branch `join261` in worktree `~/Code/mhd_wt/join261` (local only,
    not pushed). `301b462` merges final X261 `458f73c` into trial `5d9d712` (one prose conflict
    in CALCULATIONS.md, X261's text kept); `375a79e` merges current `swarm` (clean). Checked:
