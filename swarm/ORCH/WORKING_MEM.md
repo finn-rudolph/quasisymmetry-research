@@ -1,9 +1,14 @@
 # Orchestrator working memory
 
 **Between rounds on `swarm`.** [R24](../../rounds/R24/RESULTS.md) closed at `aa79c34`.
-Freeze its files, keep `rounds/CURRENT` at R24 for the watcher and leave R25 unopened.
-Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
-[jobs](../../rounds/pressure-verification/JOBS.md) for new verification work.
+Freeze its files and keep `rounds/CURRENT` at R24 for the watcher. Use only the live
+[lanes](../../rounds/pressure-verification/LANES.md) and
+[jobs](../../rounds/pressure-verification/JOBS.md) for verification work.
+**R25:** the user agreed its [aim and decisions](../../rounds/R25/aim.md) on 19 Dec. Open it
+with `open_round.sh 25` after the joint audit passes and the join is merged. Agree each
+lane's setup with the user first. Proposed: a cost map by build time, peak memory and
+past attempts (Opus); a careful statement of the X186 theorem (Fable, careful review);
+then independent Fable lanes on new proofs of the costliest parts and a build-speed lane (Opus).
 
 ## After every compaction or restart
 
@@ -61,7 +66,9 @@ The GitLab mirror rejected SSH authentication. Leave Git settings intact.
 
 ## Decisions of the user
 
-- Continue only work needed to finish smooth pressure verification. Astra xhigh for all roles,
+- R25 (19 Dec): see its [aim](../../rounds/R25/aim.md). Only `QS.PressureRigidity` and its
+  witness stay frozen; the X186 theorem sits beside it; lines do not matter, build time does.
+- Until R25 opens: continue only work needed to finish smooth pressure verification. Astra xhigh for all roles,
   up to six agents including referees subject to available slots. Next ID X311. ORCH uses 16–19.
   Write Lean briefs, follow [proof review rules](../../lean-pressure/README.md#proof-checks)
   and automatically referee research and tooling. Freeze faithful statements after checks.
