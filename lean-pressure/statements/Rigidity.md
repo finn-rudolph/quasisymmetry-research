@@ -1,47 +1,11 @@
 # Rigidity of quasisymmetric equilibria with nested flux surfaces
 
-**Exact source.** The user's paper, Theorem `thm:main` with its definitions, as excerpted in
-[`swarm/M274/paper_main.tex`](../../swarm/M274/paper_main.tex) (commit ac2ac2b of the paper):
+**Source of truth.** This file. Its shape follows Theorem `thm:main` of the user's paper (a copy of
+the excerpt at the paper's commit ac2ac2b is [`swarm/M274/paper_main.tex`](../../swarm/M274/paper_main.tex)),
+by the user's decisions of 19 Dec 2026 ([R25 aim](../../rounds/R25/aim.md)). The paper does not define this
+statement.
 
-> Let $U \subset \mathbb R^3$ be a solid torus. [Footnote: A *solid torus* is the image of a
-> smooth embedding $S^1 \times D^2 \to \mathbb R^3$, where $S^1$ is the circle and $D^2$ the
-> open unit disk.] The ideal MHD equilibrium equations on $U$ are
-> $(\nabla \times B) \times B = \nabla p$, $\nabla \cdot B = 0$ in $U$. […]
-> The magnetic axis $\Gamma \subset U$ is a closed field line of $B$. […]
->
-> **Theorem.** Let $B \in C^\infty(U; \mathbb R^3)$ and $p \in C^\infty(U)$ solve the ideal
-> MHD equilibrium equations. If $B$ has nested flux surfaces and is quasisymmetric, then
-> $\Gamma$ is a circle and the rotation around its center preserves $B$ and every flux
-> surface.
->
-> A *regular flux surface label* is a bounded, smooth function
-> $s : U \setminus \Gamma \to (0, \infty)$ such that (1) $B \cdot \nabla s = 0$ in $U$,
-> (2) $\nabla s \ne 0$ in $U \setminus \Gamma$, (3) every level set of $s$ is an embedded
-> torus surrounding $\Gamma$, (4) these tori shrink to $\Gamma$ as $s \to 0$. We say that $B$
-> has *nested flux surfaces* if there exists a regular flux surface label for $B$.
->
-> Let $S_s$ be a flux surface and define the 1-forms
-> $\beta := B \cdot dx\,|_{S_s}$,
-> $\gamma := \frac{\nabla s \times B}{|\nabla s|^2} \cdot dx\,|_{S_s}$.
->
-> **Definition (Boozer angles).** A $C^1$-diffeomorphism
-> $(\vartheta, \varphi) : S_s \to \mathbb T^2$ is a system of Boozer angles on $S_s$ if
-> $\beta = I \, d\vartheta + G \, d\varphi$ and $\gamma = O \, d\varphi - R \, d\vartheta$
-> for some constants $I, G, O, R \in \mathbb R$.
->
-> **Definition (Quasisymmetry).** Assume that $(\vartheta, \varphi)$ are Boozer angles on
-> $S_s$. The field $B$ is *quasisymmetric* on $S_s$ if there are coprime integers $M, N$ and
-> a smooth, $2\pi$-periodic function $b$ such that
-> $|B(s, \vartheta, \varphi)| = b(M\vartheta - N\varphi)$ on $S_s$. We say $B$ is
-> quasisymmetric on $U$ if $B$ is quasisymmetric on every flux surface.
->
-> […] $M, N$ and the Boozer angles may be chosen independently on each flux surface. Even
-> isodynamic surfaces are allowed, on which the helicity is undetermined. […] To distinguish
-> toroidal and poloidal directions, we adopt the convention that $\vartheta$ is a meridian of
-> $S_s$ and $\varphi$ is a longitude of $S_s$, and curves of constant $\vartheta$ have zero
-> linking number with the magnetic axis.
-
-The statement below takes the shape of this theorem, not its wording. By the user's decision
+The statement takes the shape of that theorem, not its wording. By the user's decision
 of 19 Dec 2026 it also assumes that $B$ is nowhere zero on $U$, which the excerpt does not
 state. Conclusions 3 to 6 are added from the accepted extension
 [fc0f10e6](../../knowledge/graph/fc0f10e6.md), which gives all six conclusions with leafwise
