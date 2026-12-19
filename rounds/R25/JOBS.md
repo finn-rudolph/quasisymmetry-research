@@ -14,3 +14,4 @@ report).
 | 12-19 10:08 | M273/giants | REQ | - | Lower priority than main: the 15 modules recorded at >= 2,000 s (13's raw rows and pole, JCheck, DivergentCheck, SlowChecks) for CPU, own peak and tactic/kernel split. 32 cores (4x8), 512 GB, 24 h, non-preemptible preferred; expect 13-16 h. (swarm/M273/cluster/README.md) |
 | 12-19 10:10 | M273/main | SUB | 33713390 | at 5a74eef: 32 cores (--hint=nomultithread), 384 GiB, 12:00:00 on mit_preemptable, resumable; reads run-33707756-0 only. A restart runs the checkout of its restart time. |
 | 12-19 10:10 | M273/giants | NOTE | - | Held for the user: 512 GB and 24 h on top of main (about 500 core-hours). |
+| 12-19 10:32 | M273/giants | NOTE | - | The user, 19 Dec: hold until the cost map is in; decide then. |

@@ -18,7 +18,8 @@ are frozen from the opening of R25.
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
    46 h recorded, a lower bound for any cold build; 25 and 21 come next. Expect a cluster request
-   for a uniform per-module measurement from `run-33707756-0`: check its cost, ask the user if large.
+   M273/main = 33713390 submitted 10:15 (32 cores, 384 GiB, 12 h). M273/giants (512 GB, 24 h) held
+   until the map is in (the user, 19 Dec); then decide with the user.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
