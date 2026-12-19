@@ -1,0 +1,4 @@
+Area frame, strain determinant, conserved energy reduction verified
+Change in curl / u**(m-1) = k**2*m*(-b*f*m*v + 2*b*f*s*u + b*f*v + df*u)/u
+Remaining curl = (m-1)b c0 + (D-2p)c1
+PASS. Common formula for arbitrary diagonal Hessian.

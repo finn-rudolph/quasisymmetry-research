@@ -1,0 +1,10 @@
+Both derivatives preserve the energy. Commutator on k,x correct.
+Moving-frame compatibility for gamma, tangent, normal, binormal verified.
+Ambient Killing field and dilation law verified. Norm and pitch verified.
+Normal derivative of the tilt period checked modulo a total derivative.
+Return field t'+t+2 I m=0 and m'' at the chosen leaf checked.
+Profile jets at unit h. Terms P, A1, P1 (A,U,c,I) = 8 116 117
+Agrees with the degree 3 disk solve for P
+Agrees with the degree 4 disk solve for A1
+Agrees with the degree 5 disk solve for P1
+PASS. Exact identities checked, no parameter samples.
