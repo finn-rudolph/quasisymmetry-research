@@ -1,0 +1,36 @@
+base (2, 0) pivot on a -1/2
+linear (2, 1) 4 terms
+base (3, 0) pivot on H40 -4
+base (3, 1) pivot on H31 6*w
+linear (3, 1) 25 terms
+base (3, 2) pivot on H22 2*w
+linear (3, 2) 10 terms
+base (4, 3) pivot on H05 20/w
+linear (4, 3) 42 terms
+base (4, 2) pivot on H14 12/w
+linear (4, 2) 57 terms
+base (4, 1) pivot on H41 12*w
+linear (4, 1) 96 terms
+base (4, 0) pivot on H50 -5
+B (N*w/4 - e/2)/(N*w**2 + e) V diff -(4*N**3*w**6 + 16*N**2*e*w**4 - 4*N**2*w**6 - N**2*w**5 + 24*N*e**2*w**2 - 3*N*e*w**4 + 12*e**3 + 2*e**2*w**3)/(96*(N*w**2 + e))
+V diff at w=1 -(4*N**2 + 12*N*e - 5*N + 12*e**2 + 2*e)/96
+P coefficient -2*l*(N**2*w**3 + N*e*w**2 + 3*e**2)/(N*w*(N*w**2 + e))
+at point 1
+at point 7/12
+at point -3/5
+remaining
+(4, 3) -(25*A1 - 150*H32 - 488)/50
+(4, 2) -(5*A1 - 60*H32 - 282)/5
+(4, 1) (25*A1 - 225*H32 - 2389)/25
+pivot (0, 1) e*w**3*(2*w + 1)/(N*w**2 + e)
+pivot (1, 2) -3*(2*N**2*w**3 + 6*N*e*w**2 + N*e*w + 8*e**2)/(N*(N*w**2 + e))
+pivot (0, 2) -w**2*(2*w + 1)*(N*w + 4*e)/(N*(N*w**2 + e))
+terms in det 112
+degree P 2
+e=-N w^2/2. Fourth compatibility (-32*N**2*w**7 - 88*N**2*w**6 + 4*N**2*w**5 + 24*N**2*w**4 + 366*N*w**8 + 905*N*w**7 + 638*N*w**6 + 11*N*w**5 - 100*N*w**4 - 24*N*w**3 - 548*w**9 - 1708*w**8 - 1903*w**7 - 417*w**6 + 328*w**5 + 216*w**4 + 48*w**3)/(2*w + 8)
+At zero, leading coefficient 6 - 3*N
+At upper end N*(51*N**4 + 110*N**3 - 1636*N**2 + 3241*N - 1908)/(2*(N - 2)**8*(4*N - 7))
+Verified signs, pivots, and quartic remainder.
+Unit circle at N=4 -(24*e**7 + 442*e**6 + 3399*e**5 + 12449*e**4 + 28765*e**3 + 44262*e**2 + 56144*e + 35904)/((e + 4)**2*(3*e**2 + 4*e + 16))
+Unit circle. Interior root for e in -14/11 -19/15
+PASS. Linearized equations through degree four.

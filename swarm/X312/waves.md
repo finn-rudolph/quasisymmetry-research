@@ -2,7 +2,7 @@
 
 **X312 • CLAIM, internally checked.** A proposed answer to [4d7e1b87](../../knowledge/graph/4d7e1b87.md), obtained while testing a possible simplification of [15](../../lean-pressure/statements/BinormalSliceRigidity.md). [Exact checks](rod.py), [output](rod.txt). This is a lower bound on the information needed at a particular interface in the [cost map](math_cost_map.md). It is **not** a counterexample to rigidity.
 
-**Result.** Every nonconstant periodic travelling wave of [X157 (4)](../X157/constant.md#L149) with the necessary period condition for the tilt admits a pure-strength disk satisfying the equations to **all orders**, with periodic tilt and all $f_m$ periodic. The germs can be analytic. Here pure strength means $H=H(x_d)$ with $H''(0)=1$, allowing higher coefficients in the strength coordinate $x_d=|B|-1$. The pairing and physical pressure are single analytic functions of **this same** $H$ on both sides of the critical value. Only intrinsic periodicity of the curve is assumed for this assertion. The position and frame of the immersion have the original rigid monodromy. A scalar mean and an angle integral below decide spatial return. Examples with a closed embedded line and a genuine tubular disk follow also from the reviewed rotational isodynamic shells.
+**Result.** Every nonconstant periodic travelling wave of [X157 (4)](../X157/constant.md#L149) with the necessary period condition for the tilt admits a pure-strength disk satisfying the equations to **all orders**, with periodic tilt and all $f_m$ periodic. The germs can be analytic. Here pure strength means $H=H(x_d)$ with $H''(0)=1$, allowing higher coefficients in the strength coordinate $x_d=|B|-1$. The pairing and physical pressure are single analytic functions of **this same** $H$ on both sides of the critical value. Only intrinsic periodicity of the curve is assumed for this assertion. The position and frame of the immersion have the original rigid monodromy. A scalar mean and an angle integral below decide spatial return. Sections 2 and 3 give closed embedded lines and genuine tubular disks. They include examples with **nonzero pitch** of the reference screw.
 
 In particular no number of formal equations of this kind, even with spatial closure, can replace the use of strict nesting. In the example $H$ vanishes along an entire line in the disk. Its zero level is not a single axis, and the surface levels of the shell are isodynamic. Persistence of a **strict** minimum, including a flat remaining minimum, is the point of X157's estimate.
 
@@ -10,7 +10,7 @@ The proof has two parts. First one can change the strength of a unit isodynamic 
 
 ## 1. Two profiles at a quadratic critical point
 
-Take a unit field $T$ in Euclidean space with
+Assume analytic data throughout this construction. Take a unit field $T$ in Euclidean space with
 $$
  \operatorname{div}T=0,\qquad \nabla_T T=\nabla u,\qquad
  T u=0,\qquad |\nabla u|=k>0 .
@@ -21,7 +21,7 @@ $$
  T\cdot\operatorname{curl} T=\Omega(u),\qquad
  m(0)=0,\quad m'(0)=1 .
 $$
-Here primes denote derivatives in $u$. The equality $\mathcal L_Z T^\flat=0$ gives
+Here primes denote derivatives in $u$. In the presence of the period, $\mathcal L_Z T^\flat=0$, giving
 $$
                          t'=-t-\Omega m . \tag{1}
 $$
@@ -87,7 +87,9 @@ $$
  A^2 K_\psi-AA_\psi K=K^2-1,\qquad
  2K_\psi=4KP-3A^2P^2/2+AA_\psi P .
 $$
-Thus the example belongs to the travelling family. In what follows $A$ denotes $A_*$, not the rotational pairing.
+Indeed the norm residual $(C^2-A_*c-vc/2-P^2)/P^2$ is
+$K^2-1+AA_\psi K-A^2(2KP-3A^2P^2/4+AA_\psi P/2)$.
+Thus the example belongs to the travelling family. The signed dilation preserves the wave equations with the induced scaling of arclength, signed torsion and coefficients. In what follows $A$ denotes the constant in $2AT+k\mathbf L$.
 
 
 ## 3. Seed data and exact return criteria
@@ -128,7 +130,43 @@ $$
  \frac{|\mathbf b|\,\mathbf b\cdot(V\times DV)}
       {|\mathbf b|^2-(\mathbf b\cdot V)^2}\,ds                    \tag{7}
 $$
-is the angular change of the nonzero projection of $V$ normal to $\mathbf b$. All entries of the integrand are functions of (4) and $e$, without any integration of the Frenet frame. The screw axis is the line of least norm of $\mathcal R$. A motion preserving that field preserves the oriented line, so the two tests are sufficient as well as necessary. Return in one chosen period is equivalent to $C=-c$ and $\Theta/(2\pi)\in\mathbb Z$. Return in some multiple is equivalent to $C=-c$ and $\Theta/(2\pi)\in\mathbb Q$. This is an exact integral criterion, not a decision procedure for rationality of transcendental numbers or a classification of self-intersections. Section 2 supplies actual embedded returning examples.
+is the angular change of the nonzero projection of $V$ normal to $\mathbf b$. All entries of the integrand are functions of (4) and $e$, without any integration of the Frenet frame. The screw axis is the line of least norm of $\mathcal R$. A motion preserving that field preserves the oriented line, so the two tests are sufficient as well as necessary. Return in one chosen period is equivalent to $C=-c$ and $\Theta/(2\pi)\in\mathbb Z$. Return in some multiple is equivalent to $C=-c$ and $\Theta/(2\pi)\in\mathbb Q$. This is an exact integral criterion. Determining rationality of a given period integral and checking for self-intersections are separate questions.
+
+### Parametrization and embedded returns, including screws of nonzero pitch
+
+Here is a direct existence argument using (4)–(7) alone. It also indicates exactly how many real parameters remain in the return test. Its scalar closure integral is closely related to [M186](../M186/review/shell.md#closure-and-shear).
+
+Write the roots of (6) as $-m r,m(1-e),m(1+e)$, $m,r>0$, $0<e<1$. Set $z=1+e\cos t$ on $[0,\pi]$. Let $\mu$ be the mean of $z$ with weight $(r+z)^{-1/2}$. The change $w=m z$ gives $|ds/dt|=1/\sqrt{m(r+z)}$ on either half-period. Comparing coefficients, imposing (5) and then $C=-c$ gives
+$$
+ \begin{aligned}
+ \sqrt m&=\frac{\mu}{2\sqrt{r(1-e^2)}},&
+ c&=-m\mu/2,& U&=m(2-r)/4,\\
+ v&=\frac{\sqrt m(2r-1+e^2)}{2\sqrt{r(1-e^2)}},&
+ A^2&=\frac{\mu^2}{16(1-e^2)}
+             \left(1+\frac{2(\mu-1)}r\right),& I&=A-v/2.
+ \end{aligned}
+$$
+Conversely use either real sign for $A$, $w=m z$ over a full turn of $t$, and $x=Dw/(2w)$. The simple turning roots give (4) also at the turns by continuity. The remaining return test is exactly (7). For fixed $e$, $\mu<1$ by reflection of the two half intervals. Its $r$ derivative is $-\operatorname{Cov}(z,(r+z)^{-1})/2>0$. Thus $r+2(\mu-1)$ increases strictly through zero, and thereafter $A^2$ increases strictly with positive derivative from zero to $1/(16(1-e^2))$. There is a unique analytic $r(e)$ giving $A=-1/4$. This is precisely zero pitch since $\mathbf b\cdot\mathcal R=C(2A+1/2)$ and $C>0$.
+
+At this value of $A$, take the axis of $\mathcal R$ as vertical and $B_0=|\mathbf b|$. Use cylindrical radius $\rho$, height $h_0$, azimuth $\varphi$ about this axis. Since $\mathcal R=\mathbf b\times(\gamma-O)$ for a point $O$ on the axis, one has
+$$
+ \rho^2=(w+1/4)/B_0^2,\qquad
+ Dh_0=(C-w/2)/B_0,\qquad D\varphi=-B_0/[2(w+1/4)] .
+$$
+The meridian is embedded. The signed height change is zero on each half-period by the mean. As a function of $w$ on one half-period the height derivative changes sign once. Thus the two arcs between turns are reflected graphs with disjoint interiors. The velocity is regular also at the turns since $Dh_0$ is nonzero there.
+
+To see that the azimuthal advance varies, put
+$$
+ M=m+1/4,\qquad e_* =me/M,\qquad v_*=(mr-1/4)/M.
+$$
+The cubic of (6) has value $-B_0^2$ at $w=-1/4$ by $C=-c$, $A=-1/4$. Thus $v_*>0$ and $B_0^2=M^3 v_*(1-e_*^2)$. In $w+1/4$ the three roots are $-M v_*,M(1\pm e_*)$. Their sum is $4U+3/4=4C+1/2$, twice the mean of $w+1/4$. Therefore $0<v_*<2e_*$. The absolute advance per period is
+$$
+ \sqrt{v_*(1-e_*^2)}
+   \int_0^\pi\frac{dt}{(1+e_*\cos t)\sqrt{1+e_*\cos t+v_*}} .
+$$
+This positive analytic function tends to zero as $e\downarrow0$ because $e_*<e$. On an open subinterval it has nonzero derivative. Pick a rational nonzero advance in turns on that subinterval, with denominator $q$. The curve closes embedded after $q$ periods since its meridian is embedded and the $q$ azimuths at any one meridional phase are distinct.
+
+Finally $(e,A)$ give analytic parameters near this choice by the positive $r$ derivative. The angle in (7) for a fixed admissible triple is analytic there. Along $A=-1/4$ it agrees modulo $2\pi$ with the signed advance just calculated. Hence its $e$ derivative is nonzero. Vary $A$ slightly and adjust $e$ by the implicit function theorem to keep exactly this angle. Closure after $q$ periods persists, as does embeddedness by $C^1$ openness for a compact circle (rescale the arclength interval to fixed length). These new curves have **nonzero** pitch. With $L_0$ chosen to include all $q$ periods the construction below has identity monodromy. Its local diffeomorphism gives a genuine embedded tube after shrinking, by compactness and injectivity on the central circle. The screw is used on the tube for small flow times only. No global torus invariance under a noncompact screw is implied.
 
 ## 4. A unit shell on the cover of an arbitrary such wave
 

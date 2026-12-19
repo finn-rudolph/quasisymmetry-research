@@ -77,6 +77,31 @@ def check():
     eq(Om.dot(Om),C**2-A*c-c*v/2)
     print("Ambient Killing field and dilation law verified. Norm and pitch verified.")
 
+    # Rotational unit shell before scaling. ka is the meridional integral.
+    a,ap,P,ka = sp.symbols("a ap P ka")
+    Cs = P*ka-P**2*a**2/2
+    As = -P*a/2
+    cs = 4*As*Cs
+    norm = (Cs**2-As*cs-ap*cs/2-P**2)/P**2
+    eq(norm,ka**2-1+a*ap*ka-a**2*(2*ka*P-3*a**2*P**2/4+a*ap*P/2))
+    print("Rotation norm agrees with the unit shell equations.")
+
+    # Shifted cubic for the explicit return test.
+    W,ee,r,mu,d0,g0 = sp.symbols("W ee r mu d0 g0")
+    # d0=sqrt(m), g0=sqrt(r(1-e^2)), 2*d0*g0=mu
+    c0 = -d0**3*g0
+    v0 = d0*(2*r-1+ee**2)/(2*g0)
+    U0 = d0**2*(2-r)/4
+    cubic = -W**3+4*U0*W**2-2*c0*v0*W-c0**2
+    roots = -(W+d0**2*r)*((W-d0**2)**2-d0**4*ee**2)
+    eq(sp.expand(cubic-roots).subs(g0**2,r*(1-ee**2)))
+    eq((-c0-U0).subs(g0,mu/(2*d0)), d0**2*(2*mu-2+r)/4)
+    poly = -W**3+4*U*W**2-2*c*v*W-c**2
+    shift = {U:-c-sp.Rational(1,16),A:-sp.Rational(1,4)}
+    eq((poly.subs(W,-sp.Rational(1,4))+C**2-A*c-v*c/2).subs(shift))
+    eq((4*U+sp.Rational(3,4)+4*c-sp.Rational(1,2)).subs(shift))
+    print("Closure parametrization and both shifted cubic identities verified.")
+
     # derivative of period integral J, modulo a total derivative
     D0 = E-I**2
     eq(normal(hp)-d*hp,(1-dot[c]/c)*hp-D0/c
