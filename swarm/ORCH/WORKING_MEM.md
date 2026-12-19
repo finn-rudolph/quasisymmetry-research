@@ -30,10 +30,12 @@ overnight and needed the user's Duo: check ssh at every check-in.
 1. Keep run-33577967-3, run-33677465-0, attempt 2 of 33577967 and donors 33362312,
    33394430 and 33398643-3 until the joint audit passes. All five inherited obligations
    must close in it.
-2. Join final X261 including X263 to `X310stage` at `9de681f`, then current administration.
-   Trial `5d9d712` has the intended layout. Keep 93 X261 and 15 X263 Data rows, drop the old
-   M232 row and verify frozen files and the R24 record are unchanged. The last merged audit
-   covered 32 proofs and 34 witnesses. Targeted results do not advance those counts.
+2. **Done 06:30:** join branch `join261` in worktree `~/Code/mhd_wt/join261` (local only,
+   not pushed). `301b462` merges final X261 `458f73c` into trial `5d9d712` (one prose conflict
+   in CALCULATIONS.md, X261's text kept); `375a79e` merges current `swarm` (clean). Checked:
+   93 X261 and 15 X263 Data rows, no M232 row, 136 frozen rows with identical content and
+   hashes, R24 record, `rules/` and administration identical to `swarm`. No `sorry` in any
+   Lean source; the five X261 obligations are proved there (X272, X292, X307).
 3. Run **one cached cluster audit** before merging. Archive `lean-pressure`, `lean/check.py` and
    `lean/check.sh`. Install the cache selection below in [pressure_merged.sh](cluster/pressure_merged.sh)
    for argument 3 `final`. Build FullFifth and HalfLast serially with one thread. Require ordinary
