@@ -13,10 +13,11 @@ are frozen from the opening of R25.
    `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh M274`. When it ends: careful review by a
    fresh Astra xhigh referee (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`; `pressure_review.sh` is
    for Fable reviews of Astra lanes, so launch it by hand); freeze only with the user's go.
-   **Source changed (the user, 10:55):** Theorem `thm:main` of `~/Code/qs-paper/quasisymmetry.tex`
-   with its definitions (excerpt `swarm/M274/paper_main.tex` on branch M274; INBOX 10:58): no
-   constant/nonconstant split, only circle and rotation; gaps against what was proved go into
-   `result.md`, not into a weaker statement. The referee compares with the paper's theorem.
+   **The user, 10:55-11:08 (M274 INBOX 10:58, 11:05, 11:08):** take the shape of Theorem `thm:main` of
+   `~/Code/qs-paper/quasisymmetry.tex` (excerpt `swarm/M274/paper_main.tex` on branch M274): one notion of
+   quasisymmetry per surface, b any smooth periodic function, no constant/nonconstant split. State it with
+   rigor, not in the paper's wording; conclusions beyond the paper's (helicity, force-free) are welcome;
+   flag every difference from what was proved. The referee compares with this.
 2. **M273** (cost map) RUNNING since 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
@@ -25,8 +26,7 @@ are frozen from the opening of R25.
    until the map is in (the user, 19 Dec); then decide with the user.
 3. **X312** (mathematical cost map; the user, 19 Dec: separate lane, Astra persistent): ranks the
    written proof by mathematical cost (case distinctions, explicit calculations vs principles,
-   definitions, objects; not lines). Opus brief writer running since 10:45; then row
-   `repository, Astra persistent, 8-11, 2 GB, cluster`, 5 h, `launch_research.sh X312`.
+   definitions, objects; not lines). RUNNING since 11:02, cores 8-11, 2 GB, 5 h; Astra referee queued.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
