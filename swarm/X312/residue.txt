@@ -1,0 +1,8 @@
+f,f',pivot,f'' [0, 0, -2, -181/50]
+small z, r u C -5/13 -5/13 1161/1352
+large z, equations 136*r**2 + 42*r - 5 1436*r**2 + 416*r - 45
+constant X, equations 169*X**4 - 104*X**2 + 64 -1521*X**4 + 3042*X**2 + 768
+degree 5 den 1600 at X=1 mod 7 Poly(3*h**5 - 3*h**4 + 2*h**3 - h**2 - 3*h + 3, h, modulus=7)
+degree 7 den 16000 at X=1 mod 7 Poly(3*h**7 - h**6 + 3*h**5 + 3*h**4 - 2*h**3 - 2*h**2 - h + 2, h, modulus=7)
+Bezout Poly(-h**6 - h**5 + h**4 + 3*h**3 + 3*h**2 + 3*h - 2, h, modulus=7) Poly(h**4 - 2*h**3 - 3*h**2 + 3*h, h, modulus=7)
+PASS
