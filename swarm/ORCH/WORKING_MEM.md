@@ -5,10 +5,11 @@ Freeze its files and keep `rounds/CURRENT` at R24 for the watcher. Use only the 
 [lanes](../../rounds/pressure-verification/LANES.md) and
 [jobs](../../rounds/pressure-verification/JOBS.md) for verification work.
 **R25:** the user agreed its [aim and decisions](../../rounds/R25/aim.md) on 19 Dec. Open it
-with `open_round.sh 25` after the joint audit passes and the join is merged. Agree each
-lane's setup with the user first. Proposed: a cost map by build time, peak memory and
+with `open_round.sh 25` after the joint audit passes and the join is merged. The user's go (19 Dec):
+start these two at the opening: a cost map by build time, peak memory and
 past attempts (Opus); a careful statement of the X186 theorem (Fable, careful review);
-then independent Fable lanes on new proofs of the costliest parts and a build-speed lane (Opus).
+then, to agree later, independent Fable lanes on new proofs of the costliest parts and a
+build-speed lane (Opus). The new theorem's name: proposed `QS.PressureRigidityIsodynamic`.
 
 ## After every compaction or restart
 
