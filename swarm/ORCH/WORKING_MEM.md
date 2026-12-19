@@ -36,10 +36,11 @@ overnight and needed the user's Duo: check ssh at every check-in.
    93 X261 and 15 X263 Data rows, no M232 row, 136 frozen rows with identical content and
    hashes, R24 record, `rules/` and administration identical to `swarm`. No `sorry` in any
    Lean source; the five X261 obligations are proved there (X272, X292, X307).
-   **X311** (Astra xhigh tooling agent, not a lane; the user's go 19 Dec) started 06:40 on cores
-   0–3, 3 GB, 3 h, thread in `swarm/.state/X311.thread`. It installs the cache selection and a
-   read-only preflight without committing; report in `swarm/X311/result.md`. Review its diff,
-   run the preflight on the login node, then archive `375a79e` and submit step 3 yourself.
+   **X311** (Astra xhigh tooling agent, not a lane; the user's go 19 Dec) ended 06:52 after
+   12 min, 4,319,585 tokens. [Report](../X311/result.md): `pressure_merged.sh` path for
+   `X261 375a79e… final` only, helper `pressure_join.py`, read-only `pressure_preflight.sh`,
+   39 fake-tree tests passed. It recommends 8 cores, 1024 GiB, 24 h. Next: run the preflight
+   (it hashes three cached-build tars; set TMPDIR to scratch), then archive and submit.
 3. Run **one cached cluster audit** before merging. Archive `lean-pressure`, `lean/check.py` and
    `lean/check.sh`. Install the cache selection below in [pressure_merged.sh](cluster/pressure_merged.sh)
    for argument 3 `final`. Build FullFifth and HalfLast serially with one thread. Require ordinary

@@ -735,18 +735,36 @@ if [[ ${5:-} == pool ]]; then
 else
   mkdir project
 fi
-tar -xf "$input.tar" -C project
-cd project/lean-pressure
-for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
-for f in QS/Lib/PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}.lean; do cmp "$cache/$f" "$f"; done
-mkdir .lake
-ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
-cp -a "$cache/.lake/build" .lake/
+join=0
+if [[ $1:$2:${3:-} == X261:375a79e300c0ad833744e41048a784043860a3d0:final ]]; then
+  # The login-node preflight uses this same source archive and cache selection.
+  join=1
+  cache_job=33517375
+  (cd project && python3 -B "$repo/swarm/ORCH/cluster/pressure_join.py" "$repo" --install)
+  cd project/lean-pressure
+  ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
+else
+  tar -xf "$input.tar" -C project
+  cd project/lean-pressure
+  for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
+  for f in QS/Lib/PressureQuarticKey{XN,XL,XT,PN,PL,PT,A,M,B,WN,WL}.lean; do cmp "$cache/$f" "$f"; done
+  mkdir .lake
+  ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages
+  cp -a "$cache/.lake/build" .lake/
+fi
 export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 lean --version
 echo "Project cache $cache_job, $LEAN_NUM_THREADS threads, address limit (KiB) $(ulimit -v)"
 if [[ ${3:-audit} == targets ]]; then
   exec bash "$repo/swarm/ORCH/cluster/pressure_targets.sh" "$1" "$2" "$out"
+fi
+if (( join )); then
+  for module in QS.Data.QuarticRigidityFullFifth QS.Proofs.QuarticRigidityHalfLast; do
+    echo "Building $module with one thread"
+    LEAN_NUM_THREADS=1 /usr/bin/time -f 'wall %e s, user %U s, system %S s, largest process RSS %M KiB' \
+      lake build "$module" >"$out/$module.log" 2>&1 || { tail -60 "$out/$module.log"; exit 1; }
+    tail -2 "$out/$module.log"
+  done
 fi
 rc=0
 /usr/bin/time -f 'check wall %e s, user %U s, system %S s, largest process RSS %M KiB' ./check.sh >"$out/check.log" 2>&1 || rc=$?
