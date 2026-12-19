@@ -1,0 +1,201 @@
+# M273 first test, 2026-12-19 09:54, lean-pressure at 5950fbc (same tree as 621db2e)
+
+## swarm/sw run M273 swarm/M273/brief/coverage.py --top 25
+current modules 4310 by dir Counter({'Proofs': 2097, 'Lib': 1827, 'Data': 211, 'Statements': 88, 'Defs': 48, 'Tests': 39})
+modules with a Lake time in a committed log: 483 ; only a time in a register text: 3 ; logged modules no longer in the tree: 145
+sum of max known times over current modules: 117501 s (32.6 h)
+
+Top modules by largest recorded time:
+     45354 s  QS.Data.TransverseInvRawNormal                             0.6 MB  rounds/R24/cluster_out/X261_normal/timings_33398643.txt
+     13182 s  QS.Data.TransverseInvPole                                  0.1 MB  rounds/pressure-verification/JOBS.md
+     11310 s  QS.Data.TransverseInvRawR43                                0.2 MB  rounds/R24/cluster_out/X261_normal/timings_33398643.txt
+     11146 s  QS.Proofs.PlaceMixtureJCheck                               0.0 MB  rounds/R24/JOBS.md
+      9012 s  QS.Data.TransverseInvRawArea                               0.3 MB  rounds/R24/cluster_out/X261_normal/timings_33398643.txt
+      8417 s  QS.Lib.ClockOrdinaryPoleDivergentCheck                     0.0 MB  rounds/R24/cluster_out/X291_ordinary/timings_33458989.txt
+      2920 s  QS.Lib.ClockZeroPlaceSlowChecks                            0.0 MB  rounds/R24/cluster_out/X289_direct/direct_33402585.txt
+      2549 s  QS.Data.TransverseInvN                                     0.1 MB  rounds/R24/cluster_out/X261_normal/timings_33398643.txt
+      1266 s  QS.Lib.HorizonSectionCheck                                 0.0 MB  rounds/R24/JOBS.md
+       916 s  QS.Proofs.PlaceMixtureHalfCheck                            0.0 MB  rounds/R24/cluster_out/X229_joint/joint_33315515.txt
+       795 s  QS.Lib.ClockZeroPlaceSmallChecks                           0.0 MB  rounds/R24/cluster_out/X289_direct/direct_33402585.txt
+       506 s  QS.Proofs.PlaceMixtureLineCheck                            0.0 MB  rounds/R24/cluster_out/X229_joint/joint_33315515.txt
+       478 s  QS.Data.ClockRationalProjectionWindowChecks                0.0 MB  rounds/R24/cluster_out/X246_roots/roots_33295924.txt
+       339 s  QS.Data.ClockDiskInputShape                               49.4 MB  rounds/R24/cluster_out/X245_pretrim/pretrim_33424579.txt
+       228 s  QS.Lib.ClockZeroPlaceSteepChecks                           0.0 MB  rounds/R24/cluster_out/X289_direct/direct_33402585.txt
+       222 s  QS.Lib.ClockDiskInputCompare                               0.0 MB  rounds/R24/cluster_out/X245_pretrim/pretrim_33424579.txt
+       206 s  QS.Lib.ClockUnitPlaceChecks                                0.0 MB  rounds/R24/cluster_out/X291_ordinary/timings_33458989.txt
+       203 s  QS.Data.TransverseAlgTaylorRows                            0.3 MB  rounds/pressure-verification/JOBS.md
+       169 s  QS.Lib.ClockUnitPlaceLiftChecks                            0.0 MB  rounds/R24/cluster_out/X310_clock/timings_33547453.txt
+       167 s  QS.Lib.ClockDiskInputJac                                   0.0 MB  rounds/R24/cluster_out/X245_pretrim/pretrim_33424579.txt
+       151 s  QS.Lib.ClockZeroPlaceSlowInput                             0.0 MB  rounds/R24/cluster_out/X289_subs/subs_33409367.txt
+       127 s  QS.Lib.ClockCurveExclusionLiftCheck                        0.0 MB  rounds/R24/cluster_out/X241_third/third_33138838.txt
+       112 s  QS.Lib.ClockDiskInputLong                                  0.0 MB  rounds/R24/cluster_out/X245_pretrim/pretrim_33424579.txt
+       111 s  QS.Lib.PlaceProjectionProducts                             0.0 MB  rounds/R24/cluster_out/X229_cross/cross_33287405.txt
+       110 s  QS.Lib.ClockCurveExclusionFirstSpeed                       0.0 MB  rounds/R24/cluster_out/X241_third/third_33138838.txt
+
+Largest source files (MB) and whether they have a time:
+    49.4 MB  QS.Data.ClockDiskInputShape                             339 s
+    24.1 MB  QS.Data.AlgStarMixed                                    NO TIME
+    22.5 MB  QS.Data.QuarticRigidityHalfSplitOUTU                    NO TIME
+    21.9 MB  QS.Data.QuarticRigidityHalfSplitWind                    NO TIME
+    18.0 MB  QS.Data.QuarticRigidityHalfSplitOUTV                    NO TIME
+    13.0 MB  QS.Data.QuarticRigidityHalfSplitBinormal                NO TIME
+     9.8 MB  QS.Data.ClockDiskInputRow52                             70 s
+     8.5 MB  QS.Data.QuarticRigidityHalfY5                           NO TIME
+     3.9 MB  QS.Data.ClockDiskInputRow54                             29 s
+     3.6 MB  QS.Data.QuarticRigidityHalfSplitNormal                  NO TIME
+     2.5 MB  QS.Data.PressureQuarticKeyDataP                         NO TIME
+     2.1 MB  QS.Data.PressureQuarticDataS                            NO TIME
+     2.1 MB  QS.Data.PressureQuarticDataWv                           NO TIME
+     2.0 MB  QS.Data.PressureQuarticKeyDataX                         NO TIME
+     1.9 MB  QS.Data.ClockDiskInputRowQ4                             20 s
+     1.7 MB  QS.Data.QuarticRigidityFullFifth                        NO TIME
+     1.7 MB  QS.Data.PressureQuarticDataA                            NO TIME
+     1.5 MB  QS.Data.PlaceMixtureHalfRight                           NO TIME
+     1.4 MB  QS.Data.PressureQuarticKeyDataM                         NO TIME
+     1.3 MB  QS.Data.PressureQuarticDataB                            NO TIME
+     1.2 MB  QS.Data.PressureQuarticDataE                            NO TIME
+     1.2 MB  QS.Data.TransverseEndSliceFour                          NO TIME
+     1.1 MB  QS.Data.QuarticRigidityFullRaw                          NO TIME
+     1.0 MB  QS.Data.PressureInputRow3Data                           NO TIME
+     0.9 MB  QS.Data.PressureInputRow3DataX                          NO TIME
+
+Per companion: closure size, MB of source, timed modules in closure, known seconds (sum of max), own modules (used by no other companion... closure-exclusive), own known seconds
+  PressureRigidity             closure  3991    242.7 MB  timed  473  known   117394 s | own    2         0 s     0.0 MB
+  AngularRigidity              closure  3980    242.6 MB  timed  472  known   117384 s | own    0         0 s     0.0 MB
+  ForceFreeProfile             closure  3986    242.7 MB  timed  472  known   117384 s | own    0         0 s     0.0 MB
+  DefiniteCircle               closure  2776    225.5 MB  timed  469  known   103992 s | own    0         0 s     0.0 MB
+  PressureP6Rigidity           closure  2709    224.9 MB  timed  469  known   103992 s | own    0         0 s     0.0 MB
+  CubicFirstExclusion          closure  1960    123.9 MB  timed  366  known    88636 s | own    0         0 s     0.0 MB
+  QuarticRigidity              closure  1694    153.8 MB  timed  286  known    85284 s | own    0         0 s     0.0 MB
+  ParticularConics             closure  1601     58.1 MB  timed  254  known    84760 s | own    0         0 s     0.0 MB
+  RankOneCircle                closure  1483     64.8 MB  timed  159  known    83713 s | own    0         0 s     0.0 MB
+  TransverseKernelRigidity     closure  1230     62.5 MB  timed  158  known    83706 s | own    0         0 s     0.0 MB
+  ParticularAlgebraicity       closure  1224     52.7 MB  timed  174  known    70610 s | own    0         0 s     0.0 MB
+  ClockCurveExclusion          closure  1133     92.2 MB  timed  266  known    19375 s | own    0         0 s     0.0 MB
+  ParticularPlaces             closure   583     25.1 MB  timed  157  known    15464 s | own    0         0 s     0.0 MB
+  IndependentClockExclusion    closure   726     21.6 MB  timed   70  known     2138 s | own    0         0 s     0.0 MB
+  IndependentClockDimension    closure   352      6.0 MB  timed   63  known     2080 s | own    0         0 s     0.0 MB
+  ActiveClockField             closure   276      6.0 MB  timed   31  known      507 s | own    0         0 s     0.0 MB
+  PreferredHelicity            closure    27      0.2 MB  timed    1  known       10 s | own    0         0 s     0.0 MB
+  AngularDefect                closure    17      0.1 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  AxialStrength                closure    19      0.1 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  BinormalKernelRotation       closure   116      0.8 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  BinormalMixedRigidity        closure   222      2.2 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  BinormalSliceRigidity        closure   169      1.7 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  BinormalTraceRotation        closure    92      0.7 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  CircleRotation               closure   566      3.5 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ClosedFrenetCircle           closure    14      0.0 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  CoreActionExtension          closure    42      0.4 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  DefiniteBoozerDisk           closure    75      0.6 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  FormalRotation               closure    50      0.3 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  JointBoozerAtlas             closure    22      0.2 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  MagneticTimeAnalytic         closure    16      0.2 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  NonzeroPairingJoin           closure    99      0.8 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  PeriodicMomentRigidity       closure    60      0.7 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  PressureRows                 closure    99      0.7 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  PrimitiveRanks               closure    38      0.3 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  PropagateRotation            closure   217      1.4 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  RadialTransport              closure    27      0.2 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  RankOneDisk                  closure   140      1.2 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  RegularAngularAction         closure    35      0.3 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ResonantAzimuthal            closure    59      0.4 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  SingularDefectBounds         closure    38      0.3 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ZeroHessianCircle            closure   153      1.5 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ZeroHessianMoments           closure    82      0.7 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ZeroHessianRotation          closure   471      3.0 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+  ZeroPairingJoin              closure   153      1.0 MB  timed    0  known        0 s | own    0         0 s     0.0 MB
+
+modules reachable from QS.Proofs.PressureRigidity: 3991 of 4310 ; source MB 242.7 of 244.8
+non-test, non-witness modules not reachable from the top proof: 192 ; known seconds in them: 99
+
+Home attribution (each module to the lowest companions whose proof imports it; shared modules split):
+  TransverseKernelRigidity     modules    649  source   30.4 MB (untimed   29.1 MB)  known    48152 s
+  ParticularAlgebraicity       modules    568  source   20.4 MB (untimed   19.4 MB)  known    34919 s
+  ClockCurveExclusion          modules    708  source   73.4 MB (untimed    5.9 MB)  known    17936 s
+  ParticularPlaces             modules    361  source    8.6 MB (untimed    7.8 MB)  known    14187 s
+  IndependentClockDimension    modules    151  source    1.5 MB (untimed    1.4 MB)  known     1502 s
+  QuarticRigidity              modules     92  source   95.7 MB (untimed   95.5 MB)  known      513 s
+  ActiveClockField             modules     46  source    1.1 MB (untimed    1.1 MB)  known      124 s
+  ParticularConics             modules     14  source    0.1 MB (untimed    0.0 MB)  known       20 s
+  IndependentClockExclusion    modules    312  source    3.9 MB (untimed    3.9 MB)  known       12 s
+  CubicFirstExclusion          modules      4  source    0.0 MB (untimed    0.0 MB)  known       12 s
+  PreferredHelicity            modules      3  source    0.1 MB (untimed    0.0 MB)  known       10 s
+  RankOneCircle                modules      6  source    0.0 MB (untimed    0.0 MB)  known        7 s
+  AngularDefect                modules      8  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  AngularRigidity              modules      4  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  AxialStrength                modules      6  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  BinormalKernelRotation       modules     56  source    0.3 MB (untimed    0.3 MB)  known        0 s
+  BinormalMixedRigidity        modules    114  source    1.1 MB (untimed    1.1 MB)  known        0 s
+  BinormalSliceRigidity        modules     69  source    0.7 MB (untimed    0.7 MB)  known        0 s
+  BinormalTraceRotation        modules     32  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  CircleRotation               modules      4  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  ClosedFrenetCircle           modules      5  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  CoreActionExtension          modules     16  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  DefiniteBoozerDisk           modules     35  source    0.3 MB (untimed    0.3 MB)  known        0 s
+  DefiniteCircle               modules      2  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  ForceFreeProfile             modules      6  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  FormalRotation               modules     20  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  JointBoozerAtlas             modules     13  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  MagneticTimeAnalytic         modules     14  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  NonzeroPairingJoin           modules     22  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  PeriodicMomentRigidity       modules     13  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  PressureP6Rigidity           modules      2  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  PressureRigidity             modules      2  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  PressureRows                 modules     31  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  PrimitiveRanks               modules      8  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  PropagateRotation            modules      3  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  RadialTransport              modules     16  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  RankOneDisk                  modules     49  source    0.4 MB (untimed    0.4 MB)  known        0 s
+  RegularAngularAction         modules     10  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  ResonantAzimuthal            modules     29  source    0.2 MB (untimed    0.2 MB)  known        0 s
+  SingularDefectBounds         modules     14  source    0.1 MB (untimed    0.1 MB)  known        0 s
+  ZeroHessianCircle            modules      6  source    0.0 MB (untimed    0.0 MB)  known        0 s
+  ZeroHessianMoments           modules     34  source    0.3 MB (untimed    0.3 MB)  known        0 s
+  ZeroHessianRotation          modules    317  source    1.7 MB (untimed    1.7 MB)  known        0 s
+  ZeroPairingJoin              modules    116  source    0.6 MB (untimed    0.6 MB)  known        0 s
+
+witness closures add 241 modules beyond the top proof, source 1.3 MB, known 81 s
+modules used by no proof or witness proof (Tests excluded): 39 source 0.6 MB
+
+## swarm/sw run M273 swarm/M273/brief/register_extra.py
+recorded total with register additions: 166849 s (46.3 h)
+     68676 s   41.2%  ParticularAlgebraicity + TransverseKernelRigidity
+     62733 s   37.6%  TransverseKernelRigidity
+     17442 s   10.5%  ClockCurveExclusion
+     13588 s    8.1%  ParticularPlaces
+      1266 s    0.8%  IndependentClockDimension
+       787 s    0.5%  ClockCurveExclusion + ParticularAlgebraicity + ParticularPlaces + TransverseKernelRigidity
+       522 s    0.3%  ClockCurveExclusion + ParticularPlaces
+       502 s    0.3%  QuarticRigidity
+       286 s    0.2%  ActiveClockField + IndependentClockDimension + ParticularAlgebraicity + ParticularPlaces + TransverseKernelRigidity
+       215 s    0.1%  IndependentClockDimension + ParticularAlgebraicity + TransverseKernelRigidity
+       209 s    0.1%  ParticularAlgebraicity + ParticularPlaces + TransverseKernelRigidity
+       144 s    0.1%  ActiveClockField + IndependentClockDimension + ParticularAlgebraicity
+top 20 modules: 156721 s = 94% of recorded
+
+## swarm/sw run M273 swarm/M273/brief/critical.py
+longest recorded chain 82195 s (22.8 h), ending at QS.Proofs.RankOneCircle
+     45354 s  QS.Data.TransverseInvRawNormal
+      9012 s  QS.Data.TransverseInvRawArea
+     11310 s  QS.Data.TransverseInvRawR43
+      2549 s  QS.Data.TransverseInvN
+     13963 s  QS.Data.TransverseInvSignedForms
+         7 s  QS.Proofs.RankOneCircle
+sum of all recorded times 166849 s; share of the chain 49%
+
+## swarm/sw run M273 swarm/M273/brief/users.py QS.Data.TransverseInvRawNormal QS.Data.AlgStarMixed QS.Data.QuarticRigidityHalfSplitOUTU QS.Proofs.PlaceMixtureJCheck QS.Lib.ClockOrdinaryPoleDivergentCheck
+QS.Data.TransverseInvRawNormal 
+  lowest users: ['ParticularAlgebraicity', 'TransverseKernelRigidity'] 
+  all users: 11
+QS.Data.AlgStarMixed 
+  lowest users: ['ParticularAlgebraicity', 'TransverseKernelRigidity'] 
+  all users: 11
+QS.Data.QuarticRigidityHalfSplitOUTU 
+  lowest users: ['QuarticRigidity'] 
+  all users: 6
+QS.Proofs.PlaceMixtureJCheck 
+  lowest users: ['ParticularPlaces'] 
+  all users: 8
+QS.Lib.ClockOrdinaryPoleDivergentCheck 
+  lowest users: ['ClockCurveExclusion'] 
+  all users: 7
