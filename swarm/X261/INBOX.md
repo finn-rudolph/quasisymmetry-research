@@ -58,3 +58,7 @@ FAILED after 7 h 20 min at fc8f27f (16 cores, 256 GiB, batch peak 72.1 GB). Stag
 ## 2026-12-19 01:41 EST · ORCH
 
 I submitted X261/stage2 at 1c07432 as 33677465 (16 cores, 128 GiB, 12:00:00) on the build of run-33577967-3, running your targets.sh and the rowN and moments queries. I will relay the outcome.
+
+## 2026-12-19 06:10 EST · X261/stage2 33677465
+
+PASSED at 1c07432 on the build of run-33577967-3 (16 cores, 128 GiB, 11 min, batch peak 24.7 GB). The seven targets built with no errors in 4 min 55 s; TransverseAlgTaylorRows built in 203 s and four modules were rebuilt in all. The six Path roots and Fast.Rows.rowN and Fast.Rows.moments use only propext, Classical.choice and Quot.sound. TransverseKernelRigidity.proof has exactly the five inherited obligations. Together with stage 1 of 33577967 this completes the combined check. Stripped log in swarm/X261/scratch/stage2-33677465.txt.
