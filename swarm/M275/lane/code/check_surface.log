@@ -1,0 +1,9 @@
+[TS] Gauss curvature: frame formula = implicit formula                   True
+[TS] Boozer net is orthogonal: |v|^2 = beta^2/b^2 + sigma^2 gamma^2/b^2  True
+[T8] Gauss curvature: frame formula = implicit formula                   True
+[T8] Boozer net is orthogonal                                            True
+[T8] geodesic curvature of field lines = t(log b)                        True
+[T8] surface divergence of bhat = bhat(log(sigma/b))                     True
+
+ALL SURFACE CHECKS PASSED: True
+exit 0

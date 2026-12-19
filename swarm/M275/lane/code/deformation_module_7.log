@@ -1,0 +1,9 @@
+
+Background 7: toroidal vacuum field e_phi/R (the brief's Example)
+  system (Q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 11]   (all truncated solutions: 28)
+  system (Q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 11]   (all truncated solutions: 32)
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 11]   (all truncated solutions: 36)
+  system (q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [2, 3, 4]   (all truncated solutions: 13)
+  system (q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [2, 3, 4]   (all truncated solutions: 17)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [2, 3, 4]   (all truncated solutions: 21)
+exit 0

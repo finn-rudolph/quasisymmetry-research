@@ -1,0 +1,79 @@
+[T8] div B = 0                                                           True
+[T8] force balance J x B = grad p                                        True
+[T8] div u = 0                                                           True
+[T8] [u,B] = 0                                                           True
+[T8] h B = 0  (L_u B^flat = 0)                                           True
+[T8] u.grad|B|^2 = 0                                                     True
+[T8] B x u = grad psi                                                    True
+[T8] u.B = C                                                             True
+[T8] J = -C'(psi) B - p'(psi) u                                          True
+[T8] [u,J] = 0                                                           True
+[T8] u x J = grad C  (i.e. dC = -i_u i_J Omega)                          True
+[T8] |u|^2 |B|^2 = C^2 + |grad psi|^2                                    True
+[T8] (B.grad)B = grad P                                                  True
+[T8] Jacobi: (B.grad)^2 u = Hess(P) u                                    True
+[T8] u.grad P = 0                                                        True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e1                            True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e1 x X                        True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e2                            True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e2 x X                        True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e3                            True
+[T8] Noether: B.grad(B.xi) = xi.grad P, xi=e3 x X                        True
+[T8] E = (u.grad)u + grad|u|^2/2                                         True
+[T8] E = w x u + grad|u|^2                                               True
+[T8] E.B = 0                                                             True
+[T8] E.u = u.grad|u|^2                                                   True
+[T8] curl E = [u, curl u]                                                True
+[T8] div E = |h|^2/2 + u.Lap(u)                                          True
+[T8] |h|^2/2 - |curl u|^2 = 2 div E - Lap|u|^2                           True
+[T8] h J = -p' E                                                         True
+[T8] curl(h J) = [u, curl J]                                             True
+[T8] curl(p' E) = [u, Lap B]                                             True
+[T8] h(grad psi, grad psi) = -u(grad psi.grad psi)                       True
+[T8] h(grad psi, grad |B|^2) = -u(grad psi.grad |B|^2)                   True
+[T8] h(grad |B|^2, grad psi) = -u(grad |B|^2.grad psi)                   True
+[T8] h(grad |B|^2, grad |B|^2) = -u(grad |B|^2.grad |B|^2)               True
+[T8] [L_u, Lap] f = -div(h grad f), f = x^2 y + z^3                      True
+[T8] GGS: Lap psi + B.curl u + C C' + p'|u|^2 = 0                        True
+[T8] h != 0 (u is not Killing):                                          True
+[T4] div B = 0                                                           True
+[T4] force balance J x B = grad p                                        True
+[T4] div u = 0                                                           True
+[T4] [u,B] = 0                                                           True
+[T4] h B = 0  (L_u B^flat = 0)                                           True
+[T4] u.grad|B|^2 = 0                                                     True
+[T4] B x u = grad psi                                                    True
+[T4] u.B = C                                                             True
+[T4] J = -C'(psi) B - p'(psi) u                                          True
+[T4] [u,J] = 0                                                           True
+[T4] u x J = grad C  (i.e. dC = -i_u i_J Omega)                          True
+[T4] |u|^2 |B|^2 = C^2 + |grad psi|^2                                    True
+[T4] (B.grad)B = grad P                                                  True
+[T4] Jacobi: (B.grad)^2 u = Hess(P) u                                    True
+[T4] u.grad P = 0                                                        True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e1                            True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e1 x X                        True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e2                            True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e2 x X                        True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e3                            True
+[T4] Noether: B.grad(B.xi) = xi.grad P, xi=e3 x X                        True
+[T4] E = (u.grad)u + grad|u|^2/2                                         True
+[T4] E = w x u + grad|u|^2                                               True
+[T4] E.B = 0                                                             True
+[T4] E.u = u.grad|u|^2                                                   True
+[T4] curl E = [u, curl u]                                                True
+[T4] div E = |h|^2/2 + u.Lap(u)                                          True
+[T4] |h|^2/2 - |curl u|^2 = 2 div E - Lap|u|^2                           True
+[T4] h J = -p' E                                                         True
+[T4] curl(h J) = [u, curl J]                                             True
+[T4] curl(p' E) = [u, Lap B]                                             True
+[T4] h(grad psi, grad psi) = -u(grad psi.grad psi)                       True
+[T4] h(grad psi, grad |B|^2) = -u(grad psi.grad |B|^2)                   True
+[T4] h(grad |B|^2, grad psi) = -u(grad |B|^2.grad psi)                   True
+[T4] h(grad |B|^2, grad |B|^2) = -u(grad |B|^2.grad |B|^2)               True
+[T4] [L_u, Lap] f = -div(h grad f), f = x^2 y + z^3                      True
+[T4] GGS: Lap psi + B.curl u + C C' + p'|u|^2 = 0                        True
+[T4] h != 0 (u is not Killing):                                          True
+
+ALL IDENTITY CHECKS PASSED: True
+exit 0

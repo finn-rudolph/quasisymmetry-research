@@ -1,0 +1,20 @@
+(A) order 0: force balance True  J0.B0 = 0 True
+(A) order 1: div B1 = 0 True
+(A) order 1: J1 x B0 + J0 x B1 = grad p1 True
+(A) order 1: J1.B0 + J0.B1 = 0 True
+
+(B) harmonics of the sources present:
+    S_perp: 0-part [-X**4 + X*Y**3, X**3*Y - Y**4]
+    S_perp: cos-part [-X**4 + X*Y**3, X**3*Y - Y**4]  sin-part zero: True
+    S_z: sin-part sqrt(3)*X**4/2 - sqrt(3)*X**2*Y**2 + sqrt(3)*Y**4/2  0- and cos-part zero: True
+    Q = J1.B1: sin-part -sqrt(3)*X**3*Y + sqrt(3)*X*Y**3  0- and cos-part zero: True
+
+(B0) curl_2 <(J1 x B1)_perp> = 3*X**3*Y - 3*X*Y**3  -> solvable: False
+
+(B2) transport equation:  (2/(m w)) (w_y Pi_x - w_x Pi_y) + T = 0  with T = -sqrt(3)*X*Y*(X - Y)*(5*X**2 + 14*X*Y + 5*Y**2)/(6*(X + Y))
+     dPi/dd (fixed s) = d*(-d**2 + 6*s**2)/4
+     particular solution Pi_part(s,d) = d**2*(-d**2 + 12*s**2)/16
+
+(B2) closure equation residual in (s,d), with unknown F(s):
+     13*d**2*s**2/32 + d**2*Derivative(F(s), s)/(12*s) - 3*s**4/32 + (-d**2/24 - s**2/24)*Derivative(F(s), (s, 2)) + F(s)
+exit 0

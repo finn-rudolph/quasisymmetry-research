@@ -1,0 +1,7 @@
+(1) div B1 = 0  [uses Laplace(w) = w]                                                  True
+(1) J1 x B0 + J0 x B1 = grad p1                                                        True
+(1) J1.B0 + J0.B1 = 0                                                                  True
+(2) curl_2 <(J1 x B1)_perp> = -(3/2) w {w, |grad w|^2}                                 True
+
+ALL CHECKS PASSED: True
+exit 0

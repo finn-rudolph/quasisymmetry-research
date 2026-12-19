@@ -1,0 +1,13 @@
+
+Background 1: generic polynomial div-free field (no equilibrium, no symmetry)   [base point (7/5, 1/3, -2/7)]
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 6, 6]   (all truncated solutions: 24)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [0, 0, 0]   (all truncated solutions: 11)
+
+Background 2: generic vacuum field grad(harmonic polynomial) (no symmetry)   [base point (7/5, 1/3, -2/7)]
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 6, 6]   (all truncated solutions: 24)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [0, 0, 0]   (all truncated solutions: 12)
+
+Background 4: Solov'ev axisymmetric equilibrium, F = 3 (pressure, shear)   [base point (7/5, 1/3, -2/7)]
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 6, 6]   (all truncated solutions: 24)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [1, 1, 1]   (all truncated solutions: 12)
+exit 0

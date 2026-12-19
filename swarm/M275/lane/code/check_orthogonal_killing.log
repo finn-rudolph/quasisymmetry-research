@@ -1,0 +1,53 @@
+(1) K = a + w x X is Killing                                                           True
+(1) h_{fK} B = (B.grad f) K + (K.B) grad f                                             True
+(1) div(fK) = K.grad f                                                                 True
+(2) curl B = 0                                                                         True
+(2) K preserves B: [K,B] = 0                                                           True
+(2) div B = 0                                                                          True
+(2) div u = 0                                                                          True
+(2) [u,B] = 0                                                                          True
+(2) (grad u + grad u^T) B = 0                                                          True
+(2) u.grad|B|^2 = 0                                                                    True
+(2) curl(B x u) = 0  (B x u is locally a gradient)                                     True
+(2) u.B = 0                                                                            True
+(2) u is not Killing (h_u != 0)                                                        True
+(2) d|B|^2 ^ d(B.grad|B|^2) != 0                                                       True
+(2, f = t^2 + 3t) div B = 0                                                            True
+(2, f = t^2 + 3t) div u = 0                                                            True
+(2, f = t^2 + 3t) [u,B] = 0                                                            True
+(2, f = t^2 + 3t) (grad u + grad u^T) B = 0                                            True
+(2, f = t^2 + 3t) u.grad|B|^2 = 0                                                      True
+(2, f = t^2 + 3t) curl(B x u) = 0  (B x u is locally a gradient)                       True
+(2, f = t^2 + 3t) u.B = 0                                                              True
+(2, f = t^2 + 3t) u is not Killing (h_u != 0)                                          True
+(3) div B = 0                                                                          True
+(3) div u = 0                                                                          True
+(3) [u,B] = 0                                                                          True
+(3) (grad u + grad u^T) B = 0                                                          True
+(3) u.grad|B|^2 = 0                                                                    True
+(3) curl(B x u) = 0  (B x u is locally a gradient)                                     True
+(3) u.B = 0                                                                            True
+(3) u is not Killing (h_u != 0)                                                        True
+(3) B x u = -f(A) grad A                                                               True
+(3) J x B = -Lap(A) grad A                                                             True
+(4) div B = 0                                                                          True
+(4) div u = 0                                                                          True
+(4) [u,B] = 0                                                                          True
+(4) (grad u + grad u^T) B = 0                                                          True
+(4) u.grad|B|^2 = 0                                                                    True
+(4) curl(B x u) = 0  (B x u is locally a gradient)                                     True
+(4) u.B = 0                                                                            True
+(4) u is not Killing (h_u != 0)                                                        True
+(4) force balance J x B = grad(-10 s)                                                  True
+(5) div B = 0                                                                          True
+(5) curl(J x B) = 0 (force balance with p = p(r))                                      True
+(5) div u = 0                                                                          True
+(5) [u,B] = 0                                                                          True
+(5) (grad u + grad u^T) B = 0                                                          True
+(5) u.grad|B|^2 = 0                                                                    True
+(5) u.B != 0                                                                           True
+(5) u is not Killing (h_u != 0)                                                        True
+(5) B.grad|B|^2 = 0  (so d|B|^2 ^ d(B.grad|B|^2) = 0)                                  True
+
+ALL CHECKS PASSED: True
+exit 0

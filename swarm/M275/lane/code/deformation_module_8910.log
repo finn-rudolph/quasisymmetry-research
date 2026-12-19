@@ -1,0 +1,25 @@
+
+Background 8: Solov'ev equilibrium with F = 0 (purely poloidal: B . K = 0 for the rotation K)
+  system (Q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 12]   (all truncated solutions: 28)
+  system (Q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 9]   (all truncated solutions: 28)
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 9]   (all truncated solutions: 32)
+  system (q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 12)
+  system (q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 16)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 20)
+
+Background 9: vacuum field (-x, -y, 2z) (poloidal: B . K = 0 for the rotation K)
+  system (Q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 12]   (all truncated solutions: 28)
+  system (Q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 11]   (all truncated solutions: 30)
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 11]   (all truncated solutions: 34)
+  system (q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 12)
+  system (q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 16)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 20)
+
+Background 10: planar field (A_y, -A_x, 0), A = x^2 y + y^3/3 + x - y^2: B . K = 0 for K = e_z
+  system (Q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 12]   (all truncated solutions: 28)
+  system (Q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 9]   (all truncated solutions: 28)
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 9]   (all truncated solutions: 32)
+  system (q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 12)
+  system (q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 16)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [1, 2, 3]   (all truncated solutions: 20)
+exit 0

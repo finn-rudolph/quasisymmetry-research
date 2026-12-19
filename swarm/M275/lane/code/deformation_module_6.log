@@ -1,0 +1,11 @@
+
+Background 6: item 8 of the brief (force balance, non-Killing quasisymmetry u = -curl B)
+  system (Q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 12]   (all truncated solutions: 28)
+  system (Q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [3, 8, 8]   (all truncated solutions: 24)
+  system (Q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 7]   (all truncated solutions: 25)
+  system (Q)  d=11   dim of m-jets of truncated solutions, m=0,1,2: [3, 7, 7]   (all truncated solutions: 27)
+  system (q)  d= 5   dim of m-jets of truncated solutions, m=0,1,2: [2, 2, 2]   (all truncated solutions: 9)
+  system (q)  d= 7   dim of m-jets of truncated solutions, m=0,1,2: [2, 2, 2]   (all truncated solutions: 11)
+  system (q)  d= 9   dim of m-jets of truncated solutions, m=0,1,2: [2, 2, 2]   (all truncated solutions: 13)
+  system (q)  d=11   dim of m-jets of truncated solutions, m=0,1,2: [2, 2, 2]   (all truncated solutions: 15)
+exit 0

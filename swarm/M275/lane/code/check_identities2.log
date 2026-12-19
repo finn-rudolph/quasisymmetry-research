@@ -1,0 +1,13 @@
+[T8] div u = 0 and h B = 0                                                     True
+[T8] (a) (B.grad)u = (curl u x B)/2                                            True
+[T8] (b) B.(B.grad)Lap u = h_ij d_k B_i d_k B_j                                True
+[T8] (c) |grad h|^2 - 2|div h|^2 = div(grad|h|^2/2 - 2 h div h)                True
+[T8] (d) L_B L_B g = 2 Hess P + 2 grad B^T grad B                              True
+[T4] div u = 0 and h B = 0                                                     True
+[T4] (a) (B.grad)u = (curl u x B)/2                                            True
+[T4] (b) B.(B.grad)Lap u = h_ij d_k B_i d_k B_j                                True
+[T4] (c) |grad h|^2 - 2|div h|^2 = div(grad|h|^2/2 - 2 h div h)                True
+[T4] (d) L_B L_B g = 2 Hess P + 2 grad B^T grad B                              True
+
+ALL CHECKS PASSED: True
+exit 0

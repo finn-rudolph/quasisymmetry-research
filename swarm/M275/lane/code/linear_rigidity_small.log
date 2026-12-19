@@ -1,0 +1,41 @@
+
+Background: toroidal vacuum  psi=0, F=1
+  k=0  d= 5  dim(truncated solutions)=  13   dim of m-jets, m=0..3: [2, 3, 4, 5]
+  k=0  d= 8  dim(truncated solutions)=  19   dim of m-jets, m=0..3: [2, 3, 4, 5]
+  k=1  d= 5  dim(truncated solutions)=   9   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 8  dim(truncated solutions)=  12   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 5  dim(truncated solutions)=   7   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=2  d= 8  dim(truncated solutions)=  10   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=3  d= 5  dim(truncated solutions)=   7   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=3  d= 8  dim(truncated solutions)=  10   dim of m-jets, m=0..3: [0, 0, 0, 0]
+
+Background: Solov'ev equilibrium  psi=(R^2-1)^2+R^2 z^2, F=3
+  k=0  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=0  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=3  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=3  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+
+Background: Solov'ev equilibrium with F F' != 0
+  k=0  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=0  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=3  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=3  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+
+Background: non-equilibrium axisymmetric  psi=(R^2-1)^2+R^2 z^2+R^3 z, F=2+psi
+  k=0  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=0  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=1  d= 8  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=2  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+  k=3  d= 5  dim(truncated solutions)=   3   dim of m-jets, m=0..3: [2, 2, 2, 2]
+  k=3  d= 8  dim(truncated solutions)=   1   dim of m-jets, m=0..3: [0, 0, 0, 0]
+done

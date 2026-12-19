@@ -1,0 +1,36 @@
+(Q) holds for f(R) e_z, f = R^3 + 2R                                           True
+   B.Lap(Y) = -h_ij d_i B_j for f(R) e_z, f = R^3 + 2R                         True
+   h != 0 for f(R) e_z, f = R^3 + 2R                                           True
+(Q) holds for f(R) e_z, f = exp(R)/R                                           True
+   B.Lap(Y) = -h_ij d_i B_j for f(R) e_z, f = exp(R)/R                         True
+   h != 0 for f(R) e_z, f = exp(R)/R                                           True
+(Q) holds for b0: R phi e_phi - R e_R + z e_z                                  True
+   B.Lap(Y) = -h_ij d_i B_j for b0: R phi e_phi - R e_R + z e_z                True
+   h != 0 for b0: R phi e_phi - R e_R + z e_z                                  True
+(Q) holds for a1: R z e_phi - R^2 phi e_z                                      True
+   B.Lap(Y) = -h_ij d_i B_j for a1: R z e_phi - R^2 phi e_z                    True
+   h != 0 for a1: R z e_phi - R^2 phi e_z                                      True
+(Q) holds for b1: R z phi e_phi - R z e_R + (z^2 - R^2 phi^2)/2 e_z            True
+   B.Lap(Y) = -h_ij d_i B_j for b1: R z phi e_phi - R z e_R + (z^2 - R^2 phi^2)/2 e_z True
+   h != 0 for b1: R z phi e_phi - R z e_R + (z^2 - R^2 phi^2)/2 e_z            True
+(Q) holds for translation e1                                                   True
+   B.Lap(Y) = -h_ij d_i B_j for translation e1                                 True
+(Q) holds for rotation e1 x X                                                  True
+   B.Lap(Y) = -h_ij d_i B_j for rotation e1 x X                                True
+(Q) holds for translation e2                                                   True
+   B.Lap(Y) = -h_ij d_i B_j for translation e2                                 True
+(Q) holds for rotation e2 x X                                                  True
+   B.Lap(Y) = -h_ij d_i B_j for rotation e2 x X                                True
+(Q) holds for translation e3                                                   True
+   B.Lap(Y) = -h_ij d_i B_j for translation e3                                 True
+(Q) holds for rotation e3 x X                                                  True
+   B.Lap(Y) = -h_ij d_i B_j for rotation e3 x X                                True
+test 8: B.Lap(u) = -h_ij d_i B_j                                               True
+cone map preserves the volume form                                             True
+cone map: (phi^* g)(B, .) = dphi                                               True
+cone map is not an isometry for lambda != 1                                    True
+symbol of (Q): a 3x3 minor equals 2 xi_3^3 (injective when xi_3 != 0)          True
+symbol of (Q): rank 2 when xi_3 = 0, xi != 0                                   True
+
+ALL CHECKS PASSED: True
+exit 0

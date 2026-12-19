@@ -1,0 +1,18 @@
+# How you work
+
+You work alone on the problem in `BRIEF.md`. Nobody answers questions; decide for yourself. You may use the tools on
+this machine (for example Python and computer algebra) and web search. Work only inside this directory, and do not
+search the rest of the file system.
+
+- **Prove rigorously.** Write `result.md`: what you proved, with complete arguments, and what remains open. Put the
+  code you rely on next to it, with the command that checks it. Never report a computation's result before the
+  computation has finished.
+- **Status line.** Keep the first line of `NOTES.md` current, at least every hour:
+  `STATUS HH:MM | now: ... | since last: ... | next: ...`.
+- **Inbox.** Read `INBOX.md` at every status update; it may hold messages for you.
+- **Time limit.** `BRIEF.md` gives it, with the start time. Before it runs out, bring `result.md` up to date with
+  everything you have.
+- **Resources.** `BRIEF.md` gives your cores and memory. A process that exceeds the memory is killed, but you keep
+  running. Simple fixes to make a computation fit are fine; never spend hours making the same computation fit:
+  reformulate the mathematics, or write down what it would need and move on.
+- **At the end,** add to `result.md` the ideas you did not pursue and what you would try next.

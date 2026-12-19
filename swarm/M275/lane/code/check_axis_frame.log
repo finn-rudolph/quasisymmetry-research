@@ -1,0 +1,29 @@
+O6.3(1): the matrix A
+ A t = w d(t)/dl: True
+ (A + A^T) t = 0: True
+ trace A = 0: True
+ kappa A^T n + w d(kappa n)/dl = 0: True
+ h = w [[0,0,0],[0,-2k'/k,a-tau],[0,a-tau,2k'/k]]: True
+O6.3(2): the linearised flow is a shear in (xi, eta)
+ w dV/dl = A V: True
+O6.3(3): the shape loop
+ v_n^2 + v_b^2 = |eta0 + z xi|^2 / Im z: True
+ hyperbolic speed^2 = (a-tau)^2 + 4 k'^2/k^2: True
+ |h|^2 = 2 w^2 speed^2: True
+O6.3(4): invariant quadratic form and the Riccati equation
+ H_nn: True
+ H_bb: True
+ H(V(l)) is constant along the flow: True
+ rot(E H) = -trace H: True
+ rot(A_perp) = w (a + tau): True
+ Riccati equation for Theta: True
+Examples
+ helix: a = b.A n / w = torsion: True
+ helix: n.A b = -w tau: True
+ helix: t.A n = -w kappa: True
+  grad u on the circle: [[0, -1, 0], [1, 0, 0], [fp, 0, 0]]
+ circle with f: b.A n = -f'(R0)  (a = -f'/R0, w = R0): True
+ circle with f: n.A n = 0, n.A b = 0: True
+ circle with f: t.A n = -w kappa = -1, n.A t = 1: True
+ circle with f: h(n,b) = -f'(R0): True
+ALL CHECKS PASSED: True

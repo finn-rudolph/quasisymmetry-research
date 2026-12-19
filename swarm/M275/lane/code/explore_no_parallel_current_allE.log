@@ -1,0 +1,10 @@
+(0) background: J0 x B0 = grad p0, J0.B0 = 0                                           True
+(1) div B1 = 0                                                                         True
+(1) J1 x B0 + J0 x B1 = grad p1                                                        True
+(1) J1.B0 + J0.B1 = 0                                                                  True
+(2) curl_2 <(J1 x B1)_perp> = Lambda {w, tau} with Lambda a function of w alone        True
+    Lambda = -m*m1/(2*k**2)
+    Lambda for E = w^3, k^2 = 3 (m = sqrt(3) w, g = w^2/sqrt(3)): -w/2
+
+ALL CHECKS PASSED: True
+exit 0

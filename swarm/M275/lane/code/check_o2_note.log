@@ -1,0 +1,9 @@
+B x u = grad psi                                             True
+grad(psi) x B = |B|^2 u - C B                                True
+grad(psi) x u = C u - |u|^2 B                                True
+Lap B = p' curl u  (C' = C'' = p'' = 0 here)                 True
+[u, Lap B] = p' [u, curl u]                                  True
+grad(psi) x E = -(E.u) B                                     True
+
+ALL CHECKS PASSED: True
+exit 0

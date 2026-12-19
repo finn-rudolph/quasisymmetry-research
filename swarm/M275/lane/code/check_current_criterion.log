@@ -1,0 +1,45 @@
+(1) h_J B + [J,B] = grad(J.B) for arbitrary B                                            True
+(1) h_B B = (B.grad)B + grad|B|^2/2 for arbitrary B                                      True
+(1) L_{lam B} beta = lam (J x B + grad|B|^2) + |B|^2 grad lam for arbitrary B, lam       True
+(1) L_{f Y} beta = f L_Y beta + (Y.B) grad f for arbitrary B, Y, f                       True
+(1) curl(J x B) = [B,J] + (div B) J for arbitrary B (not assumed solenoidal)             True
+(1) L_{aB+cJ} beta = grad(a|B|^2 + c J.B) + a J x B for arbitrary B, a, c  (O9.1)        True
+(1) J.grad|B|^2 - B.grad(J.B) = B.[J,B] for arbitrary B                                  True
+T8  force balance                                                                        True
+T8  [J,B] = 0                                                                            True
+T8  J.B = -A^2 alpha k (constant)                                                        True
+T8  u = -J: div u = 0                                                                    True
+T8  u = -J: [u,B] = 0                                                                    True
+T8  u = -J: (grad u + grad u^T) B = 0                                                    True
+T8  K = e_z: div u = 0                                                                   True
+T8  K = e_z: [u,B] = 0                                                                   True
+T8  K = e_z: (grad u + grad u^T) B = 0                                                   True
+T8  e_z.grad p = A^2 alpha != 0  (a symmetry of the data that is not tangent to the pressure surfaces) True
+T8  J.grad|grad p|^2 != 0  (|grad p| is not symmetric: u = -J is not Killing)            True
+T8  J.grad|B|^2 = 0                                                                      True
+TS0 force balance J x B = grad(-10 s)                                                    True
+TS0 J.B = -p' C = -30                                                                    True
+TS0 -(J + C'B)/p' = rotation field                                                       True
+TS0 J.grad|grad p|^2 = 0                                                                 True
+TS0 (O9.7) D = gamma(K) = -1                                                             True
+TS0 (O9.7) (C B + D grad s x B)/|B|^2 = rotation field                                   True
+TS0 (O9.7) kappa = (D J.B + p~'(s) C)/|B|^2 = 0 = -C'(s)                                 True
+TSn force balance J x B = grad(-10 s)  [3 points, 40 digits]                             True
+TSn J.B + C'|B|^2 + p'C = 0            [3 points, 40 digits]                             True
+TSn -(J + C'B)/p' = rotation field     [3 points, 40 digits]                             True
+TSn (O9.7) D = gamma(K) = -1               [3 points, 40 digits]                         True
+TSn (O9.7) (C B + D grad s x B)/|B|^2 = K  [3 points, 40 digits]                         True
+TSn (O9.7) kappa = (D J.B + p~' C)/|B|^2 = -dF/ds = 1/F  [3 points, 40 digits]           True
+S0  J.B = 0                                                                              True
+S0  -J/p' = rotation field (p' = 10)                                                     True
+UD  div B = 0                                                                            True
+UD  force balance J x B = grad(-mu^2/2)                                                  True
+UD  J.B = 0                                                                              True
+UD  u = -J: div u = 0                                                                    True
+UD  u = -J: [u,B] = 0                                                                    True
+UD  u = -J: (grad u + grad u^T) B = 0                                                    True
+UD  B x u = grad p                                                                       True
+UD  u = -J is not Killing for generic mu                                                 True
+
+ALL CHECKS PASSED: True
+exit 0
