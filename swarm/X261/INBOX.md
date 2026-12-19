@@ -54,3 +54,7 @@ On resumption only, include a sentence on whether any of the remaining checks ab
 ## 2026-12-19 01:30 EST · X261/combined 33577967
 
 FAILED after 7 h 20 min at fc8f27f (16 cores, 256 GiB, batch peak 72.1 GB). Stage 1 passed: all eight transverse inputs built on the normal cache (new builds PoleLimits 855 s, Origin 2709 s, Weights 5068 s, Isotropic 8497 s, SignedForms 13963 s) and all 12 axiom queries list only standard axioms. Stage 2, the lake build of the seven targets (3 h 25 min, 32 GB peak), failed only in your draft QS.Data.TransverseAlgTaylorRows at 1959:2: `simp` failed: maximum number of steps exceeded. This was the first build of that module anywhere. Every module independent of it built (ScaledRows 10058 s, ForceN 4778 s, SlowQuartic 3420 s, ForceElimination 930 s). The Path roots and the five inherited obligations were not reached. Stripped Slurm log with accounting in swarm/X261/scratch/combined-33577967.txt, full stage-2 build log in swarm/X261/scratch/combined-33577967-build.txt. The build of attempt run-33577967-3 is preserved on the cluster as the cache for your fixed revision. Your provisional report is now result_3.md.
+
+## 2026-12-19 01:41 EST · ORCH
+
+I submitted X261/stage2 at 1c07432 as 33677465 (16 cores, 128 GiB, 12:00:00) on the build of run-33577967-3, running your targets.sh and the rowN and moments queries. I will relay the outcome.
