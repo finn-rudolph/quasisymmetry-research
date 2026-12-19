@@ -170,3 +170,37 @@ Two distinct points in one closing period can coincide only at equal azimuth, at
 
 The asymptotic statements and the geometric argument are written proofs pending review. [Exact inputs and product checks](meeting.txt) can be reproduced from the repository root with `SW_ULIMIT=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X312 -u swarm/X312/meeting.py`.
 
+
+## 5. Three finite enclosures without resolving an angle by subtraction
+
+**Exact interval checks, mathematical conclusion CLAIM.** At each of the following three frequencies there is at least one meeting of the P5 quadratic family in the specified tiny box. The endpoints of the enclosures below are rounded outwards. A cell has length $\pi/n$. The repeat bound is conditional on a return.
+
+| $j$ | $h$ to the nearest $0.001$ | Pressure slope | $\log_{10}\sin\Theta$ | Any closing repeat count exceeds |
+|---:|---:|---:|---:|---:|
+| 100 | 198.667 | $(-2.988,-2.987)$ | $(-390.97,-390.95)$ | $10^{390}$ |
+| 1000 | 1998.667 | $(-2.999,-2.998)$ | $(-5424.102,-5424.100)$ | $10^{5424}$ |
+| 10000 | 19998.667 | $(-3,-2.999)$ | $(-69260.068,-69260.067)$ | $10^{69260}$ |
+
+These use [late.py](late.py) and [its output](late.txt) at 256 bits, independently of any threshold in §§2–4. The example at $j=10000$ agrees with the leading prediction (8) to relative error below $0.00033$. The representation as a product of nonzero factors permits working precision much lower than the number of zeros after the decimal point. No assertion of simple roots, uniqueness in these boxes or irrationality is needed.
+
+**P5 and a scalar equation for a meeting.** Take $N=2j$ and $(h,d,t)=(-r,h(A-1),hX)$. Use the three integer centers printed for each $j$ divided by $10^{25}$, with radii $10^{-10},10^{-12},10^{-12}$. The optional finite truncation in `center` located the centers. The verification starts at those rationals. Form the pair $U=(F/h,D_1/h^2)$ as polynomials in $1/h,d,t$ and take $B$ to be the inverse of the limiting Jacobian in $(d,t)$, given by
+$$
+ B(u,v)=((u-4v/27)/54,v/72).
+$$
+For all $h$ in the interval the map $(d,t)\mapsto(d,t)-BU$ has derivative of row sum norm below $1/2$ throughout the box and moves its center by less than half the radius in maximum norm. Thus it gives one continuous solution of P5 there. The pressure slope is negative and the squared amplitude $\Delta^2 X(V/n)^2$ is positive throughout.
+
+Use (3) and put $\rho=1/50$. With $z_N=1$ the left recursion in §3 gives $a_m=z_m/z_{m+2}$, $2\le m\le N-2$. Every denominator is positive and $0<|a_m|<\rho$. On the right solve for $b_m=z_m/z_{m-2}$ by
+$$
+ b_m=C_{m-2}/(D_m-C_m b_{m+2}),\qquad m\ge N+2.
+$$
+Here $D_m$ is positive increasing and $C_{m-2}$ is positive decreasing by (3). The check $C_N<\rho(D_{N+2}-\rho C_N)$ makes this a strict contraction of the closed radius-$\rho$ ball of bounded sequences into itself, with factor at most $\rho^2$. The unique solution depends continuously on the parameters by uniform convergence of the iterates. Enclose $b_{N+34}$ by that whole interval and recurse back. The Schur complement
+$$
+        D_N-C_{N-2}a_{N-2}-C_N b_{N+2}
+$$
+is strictly positive at the left endpoint in $h$ and strictly negative at the right, even allowing the entire $(d,t)$ box. Thus it vanishes somewhere on the P5 solution.
+
+Extend the resulting $z_m$ evenly to negative frequencies with $z_0=0$ and use [the normal equations (1)](jacobi.md#1-the-geometric-test). All coefficients decay exponentially. The zero row holds by symmetry, so this gives a genuine solution of the frame system of positive constant norm $\nu$. The vector is fixed in space and by $Q$, with zero mean tangent projection. Its projection of the half-cell displacement vanishes by evenness and periodicity. The nonparallel normal lines are perpendicular to that fixed vector by the half-turn formula, so they meet.
+
+**Normalization and size.** In this normalization $K_0=|C_0|\prod |a_m|$, $R_*=\nu/K_0$. To enclose $\nu^2$ sum the squares of all $z_m$ and the squared magnitudes of all $P_l$. Include $z_{\pm N}$ and their neighbors at distance two. The remaining squared norm is at most $4\rho^4/(1-\rho^2)$. For $P_l$ take the four odd frequencies around each peak at distances one and three. Use $|z_{\pm N\pm4}|\le\rho^2$ there. For the other $P_l$ multiply the bound on the remaining squared norm by $(p+q)^2/(N-1-h)^2$, by the triangle inequality and the least odd denominator.
+
+In the length units of (1) the speed is one, so $||\Gamma(0)|-R_*|\le\pi$. For the Frenet binormal $L$ one has $T'=c L'$ with $c=\sqrt{K/X}/(h+1/K)$. The function $c$ increases with $K$, so its total variation on the cell is at most $2\max c$. Integrate by parts to get $|T-T(0)|\le4\max c$. Projecting onto $T(0)$ bounds the numerator of (2) between $\pi(1-8(A+\Delta)/(ht))$ and $\pi$. These inequalities give the table. Finally $\sin\Theta=\sin\delta\ge2\delta/\pi\ge2/Q_0$ for a return. For reproduction use `SW_ULIMIT=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X312 -u swarm/X312/late.py`.

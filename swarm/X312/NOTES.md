@@ -1,4 +1,4 @@
-STATUS 15:34 | now: checking the complete report | since last: embedded near misses with five P5 rows at slope tending to -3 | next: quantitative verification, final rerun and handoff
+STATUS 15:41 | now: checking all 49 mathematical programs and final text | since last: finite interval meetings, any return at the largest exceeds 10^69260 cells | next: rerun, audit and handoff
 # X312 work log
 
 Working window 11:02–16:02 EST 2026-12-19. No Lean, edits only in this directory. Use `SW_MEM_GB=2 swarm/sw run X312 ...` for computations. No cluster requests or pending runs. Inbox absent at 11:03.
@@ -120,3 +120,7 @@ Inbox absent. [lperiod.md](lperiod.md) proves a local periodic analogue of 14 ne
 ## 15:34 EST
 
 Inbox absent. [nearrows.md](nearrows.md) derives the differential of cell angle by the first Fourier coefficient of the fixed direction. Every meeting is simple in $X=n^2$ at fixed $A,r$, even at odd resonances. On the singular sequence of [meeting.md](meeting.md), retain either scalar obstruction and adjust the acute angle to $\pi/m$ for an even repeat count $m$. One gets embedded controls with pressure slope approaching $-3$, nonvanishing wave amplitude approaching $1/2$ and **any one** of $Q_4,C_{42},C_{43}$ as the sole failure. In their 19 normalizations it is comparable to $1/m$ or $\sqrt h/m$, hence superpolynomially small in $1/h$ for $h=-I_2/n$. Smooth extensions on shrinking tubes also have exact normalized magnetic return, averaged force and all angular jets. Force first fails in degree four with quantitative coefficient estimate. **No** uniform thickness, no resolution of b99627ae. [Exact inputs](angles.txt), written proof internally checked. No active run or cluster request.
+
+## 15:41 EST
+
+Inbox absent. [Three finite enclosures](orbit.md#5-three-finite-enclosures-without-resolving-an-angle-by-subtraction) by [late.py](late.py) and [exact output](late.txt) give actual meetings with $j=100,1000,10000$ without an asymptotic threshold. Normalize the central mode to one and test just one scalar Schur complement. The displacement and norm bounds then need 256 bits even when the sine starts with more than 69,000 zeros. The largest tested meeting forces more than $10^{69260}$ cells for **any** return. No arithmetic verdict. The earlier summary “any five” means exactly the three choices listed in the 15:34 entry. It does not concern omitting one of the first three. Repaired a table delimiter, [audit](audit.txt) passes again. All current runs ended, no cluster requests. Next rerun all linked programs for byte comparison.

@@ -1,0 +1,19 @@
+j 100 integer centers / 10^25 1986669322169803383206744277 1487101295662755021724528 14935545016797548030687628
+uniform contraction passed, pressure slope [-2.987529964 +/- 4.99e-10] wave^2 [0.2473559923 +/- 1.28e-11]
+endpoint Schur signs [1.20e-7 +/- 5.00e-10] [-1.20e-7 +/- 5.00e-10]
+absolute C_0 z_2 at z_N=1 [2.44496297e-390 +/- 3.83e-399]
+sin(Theta) [1.1e-391 +/- 2.35e-393] ratio to asymptotic [1e+0 +/- 0.0333]
+log10 sin(Theta) [-390.96 +/- 7.96e-3]
+j 1000 integer centers / 10^25 19986666924695191579746311537 1482051064962792767659348 14993522089103145158991675
+uniform contraction passed, pressure slope [-2.998746126 +/- 4.17e-10] wave^2 [0.2497351913 +/- 3.73e-12]
+endpoint Schur signs [1.20e-6 +/- 2.90e-9] [-1.20e-6 +/- 2.90e-9]
+absolute C_0 z_2 at z_N=1 [5.5366949e-5423 +/- 5.09e-5431]
+sin(Theta) [7.9e-5425 +/- 3.86e-5427] ratio to asymptotic [1.0 +/- 3.24e-3]
+log10 sin(Theta) [-5424.101 +/- 7.41e-4]
+j 10000 integer centers / 10^25 199986666692395092138822592892 1481538514775652779919683 14999351887530201615808189
+uniform contraction passed, pressure slope [-2.999874545 +/- 4.21e-10] wave^2 [0.2499735151 +/- 9.09e-12]
+endpoint Schur signs [1.20e-5 +/- 2.69e-8] [-1.20e-5 +/- 2.69e-8]
+absolute C_0 z_2 at z_N=1 [1.887745e-69258 +/- 3.15e-69265]
+sin(Theta) [8.56e-69261 +/- 2.40e-69264] ratio to asymptotic [1.00 +/- 3.22e-4]
+log10 sin(Theta) [-69260.0676 +/- 6.87e-5]
+PASS. Existence by sign and contraction. No rationality test.
