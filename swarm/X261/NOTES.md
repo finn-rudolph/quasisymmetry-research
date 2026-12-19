@@ -1,19 +1,24 @@
-STATUS 01:35 | now: PAUSED for ORCH cached check at 1c07432 | since last: scoped the rowN simp budgets and verified all generator outputs | next: rerun stage 2 from run-33577967-3 and check Path roots and five inherited obligations
+STATUS 06:10 | now: COMPLETE at 34751fe | since last: stage 2 passed, retired 290 originals and verified all 116 regenerated outputs and 93 hashes | next: ORCH joint cached audit and merge
 
-## 2026-12-19 · X261 cluster pin `1c07432fa9167d662bc5356fab7c6c22286f4f49`
+## 2026-12-19 · Statement 13
 
-[Job 33577967](INBOX.md) on `fc8f27f` passed stage 1 and all twelve
-axiom probes. Stage 2 had one failure at `TransverseAlgTaylorRows.lean:1959`.
-Only that Lean file and [its generator](../../lean-pressure/gen/transverse/curve/table.py)
-changed. ORCH owns the main JOBS and package register. The new draft hash is
+Integration pin `34751fe453a2dcd8f96df20c4d9f761a30cc47ab` includes
+the X263 inputs already on this branch. See [result.md](result.md) and
+[the verification record](integration.txt) for the retirement and precise
+scope of the two cluster stages. All retained Lean files match `1c07432`.
+Only the five inherited obligations remain. No review referral is needed.
 
-```text
-7ef7a81032b741794a302f649b184a6a0555a737186a5e4420033098a72288ee  QS/Data/TransverseAlgTaylorRows.lean
-```
+[Stage 1](INBOX.md) passed in job 33577967 at `fc8f27f`. After the
+TaylorRows step-limit fix, job 33677465 at
+`1c07432fa9167d662bc5356fab7c6c22286f4f49` passed stage 2 on
+`run-33577967-3`. ORCH can reuse the resulting cache from
+`run-33677465-0` for the combined audit. The [package register](../../lean-pressure/STATEMENTS.md)
+now matches all 93 [X261 rows](REGISTER.md). The status of frozen files
+and aggregate project counts is for ORCH's joint audit.
 
-From the pinned `lean-pressure/` directory on the cluster use the preserved
-`run-33577967-3` build in a private cache and let Lake check freshness.
-With `out` an existing absolute output directory, rerun stage 2 only.
+## Completed stage-2 checks
+
+The cached run in `lean-pressure/` used the following commands.
 
 ```bash
 set -euo pipefail
@@ -46,10 +51,6 @@ LEAN
 lake lean scratch/X261Taylor.lean | tee "$out/X261-taylor.log"
 ```
 
-Keep all 290 originals until verification passes. No local Lean ran because
-the workstation lacks the matching RawNormal and N prerequisites.
-See [result.md](result.md) for reproduction and the status of statement 13,
-[result_1.md](result_1.md) for the deferred cleanup and
-[result_3.md](result_3.md) for the previous pin.
-
-The one potential saving I see among the checks over 15 minutes is to reuse `Jet.weightC1_eq` and `Jet.weightN1_eq` at `H = E` in ScaledRows for its C and N homogenizations (rescaling by 32/24 and 960/180 respectively), with no measured speedup and no similar shortcut apparent for Origin, Isotropic, SignedForms, the RawNormal successors, ForceN or the other distinct substitutions and bounds.
+No new run is pending for X261. The original comparison is in
+[result_1.md](result_1.md), and the previous reports describe the fixes
+for [Pole](result_2.md), [RawNormal](result_3.md) and [TaylorRows](result_4.md).
