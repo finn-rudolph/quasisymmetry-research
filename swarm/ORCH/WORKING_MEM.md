@@ -24,17 +24,16 @@ build-speed lane (Opus). The new theorem's name: `QS.Rigidity` (the user, 19 Dec
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 08:35 EST
+## Active work · 19 Dec 2026, 08:55 EST
 
-**Joint audit `ORCH/checkX261` = Slurm `33701935` FAILED after 54 min** (OUT row in JOBS):
-six trial modules from the X278, X281 and X284 lines use `Jet.C_0..C_5`, `Jet.M_0..M_16` and
-`Jet.Qd_0..Qd_2`, which X261's 2e3e3c4 removed. 86 modules depend on them, PressureRigidity
-included. No sorry. **X261 resumed 08:32 for 2 h in worktree `join261`** (cores 2-3, 3 GB,
-`swarm/.state/X261.worktree` points there) to adapt them and check statically for other removed
-names. Then rerun the audit on the cached build of run-33701935-0 (12738 of 16218 jobs done; keep
-it) by extending the join path in `pressure_merged.sh` to the new revision. Pass requires exit 0,
-`  PASS`, "Verified all 44 statements and 44 witnesses…" and "Integrated check X261 <rev> passed."
-Memory: 384 GiB suffices (peak 196 GB). The cluster login needs the user's Duo every few hours.
+**Rerun of the joint audit `ORCH/checkX261` = Slurm `33707756`** (16 cores, 384 GiB, 24 h, pool)
+at **621db2e** on `join261`, from the build of the failed run-33701935-0 (keep it until this passes).
+33701935 had failed on names removed by X261's 2e3e3c4 in six trial modules. X261 (resumed
+08:32, ended 08:44 after 11 min) removed the 194 references from 15 `simp only` lists in ten proofs;
+its static scan of the join found no other removed name; no frozen file changed; no referral.
+Pass requires exit 0, `  PASS`, "Verified all 44 statements and 44 witnesses…" and
+"Integrated check X261 621db2ed… passed." Then merge join261 unchanged into `swarm`, open R25.
+The cluster login needs the user's Duo every few hours.
 
 1. X261 ended complete at `458f73c`. Keep stage-2 run-33677465-0 and run-33701935-0 (caches of
    the audit) until the audit passes; the other X261 builds were removed as redundant (JOBS NOTE rows).
