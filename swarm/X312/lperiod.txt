@@ -1,0 +1,27 @@
+two regular modes require polynomial of degree 4 identically 1 modulo 2
+regular plus lost pivot forces square discriminant -64*N**2 + 400*N + 441 at N=1,4 777 1017 negative from 9
+physical regular inequality 4*N**2 + 12*N*e - 5*N + 12*e**2 + 2*e <= 0 excludes N >= 9
+R (2, 1) linear B*(-4*l - 4*e*l/N) + C*(l - 2*e*l/N)
+R (3, 2) linear B*(-12*H*l/N + 13*N/3 + 13*e/3) + C*(-6*H*l/N - N**2 - 3*N*e + N/6 - 24*V + 5*e/3)
+R (3, 1) linear B*(-16*N*l/3 - 4*P*l + 8*e*l/3 + 14*l/3 + 4*P*e*l/N + 96*V*l/N + 86*e*l/(3*N)) + C*(-12*H + 16*N*l/3 - P*l + 13*e*l/3 - 2*l/3 - 4*P*e*l/N + 48*V*l/N + 6*e**2*l/N + 34*e*l/(3*N))
+first pivot -2*(N**2 + N*e + 3*e**2)/(N*(N + e))
+substitution {C: 1, B: (N - 2*e)/(4*N + 4*e), V: -(4*N**2 + 12*N*e - 5*N + 2*e)/96, P: (4*N**3 + 16*N**2*e + 17*N**2 + 36*N*e**2 + 56*N*e + 24*e**3 - 12*e**2)/(8*(N**2 + N*e + 3*e**2))}
+second pivot -3*(4*N + e)*(20*N + 12*e - 5)/2
+second numerator degrees N,e,V [9, 8, 0]
+third determinant terms 69 denominator 72*N**2*(N + e)**3*(4*N + e)*(20*N + 12*e - 5)*(N**2 + N*e + 3*e**2)
+physical N 1 regular second degree 8 third degree 11 coprime
+physical N 4 regular second degree 8 third degree 11 coprime
+pivot resultant N degree 17 rational roots {713/100: 1, 0: 5}
+third resultant N degree 110 rational roots {5/4: 1, 0: 41}
+first pivot -8
+substitution {C: 0, B: 1, e: -N, P: -(N**2 + 3*N - 12*V)/N}
+second pivot -3*(8*N**2 - 11*N + 48*V)
+physical exception N>=4 excluded by 560*N**5 - 1853*N**4 + 4608*N**3*V + 1221*N**3 - 5784*N**2*V + 9216*N*V**2 + 528*N*V - 1152*V**2
+second numerator degrees N,e,V [5, 0, 2]
+third determinant terms 15 denominator 9*N**3*(8*N**2 - 11*N + 48*V)
+exceptional N=1 V=1/16 matrix Matrix([[3, -6, 8], [-13/2, 13, -52/3], [63/2, -35/2, 310/3]])
+exceptional third -85789024/819
+N=1 pivot and third possible only at V=1/16, checked separately
+pivot resultant N degree 4 rational roots {1: 1, -11/80: 1, 0: 2}
+third resultant N degree 18 rational roots {1: 1, 0: 8}
+PASS. No single-mode lift for any square frequency on the unit circle.

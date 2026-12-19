@@ -1,4 +1,4 @@
-NOTES.md lines 108 links 100
+NOTES.md lines 114 links 105
 characteristic.md lines 101 links 11
 clock.md lines 119 links 41
 conics.md lines 137 links 23
@@ -6,6 +6,7 @@ frame.md lines 73 links 15
 harmonic.md lines 83 links 8
 independent.md lines 106 links 26
 jacobi.md lines 114 links 25
+lperiod.md lines 93 links 9
 math_cost_map.md lines 364 links 232
 meeting.md lines 135 links 17
 metric.md lines 144 links 16
@@ -27,5 +28,5 @@ symbol.md lines 123 links 9
 transverse.md lines 114 links 18
 vcircle.md lines 140 links 17
 waves.md lines 295 links 17
-links 815 failures 0 manual notes 0
+links 829 failures 0 manual notes 0
 PASS.
