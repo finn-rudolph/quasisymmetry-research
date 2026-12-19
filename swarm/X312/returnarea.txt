@@ -1,0 +1,11 @@
+Signed area equals the transverse commutator on every first metric.
+Off the first pairing, correction is twice its v component.
+Pointwise circulation equation equals the disk curl at degree one.
+Integrated spherical contribution by parts verified.
+Terminal displacement response at arbitrary degree verified.
+mode 1 coefficient -aa
+mode 2 coefficient -4*aa
+mode 3 coefficient -9*aa
+mode 4 coefficient -16*aa
+One-mode determinant A**2*P**2/4 - A**2*R**2/4 - A**2*S**2/4 + 1
+PASS.

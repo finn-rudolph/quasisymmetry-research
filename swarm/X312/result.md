@@ -2,7 +2,11 @@
 
 [**Mathematical cost map of all 44 companions**](math_cost_map.md) · [Ranked questions for new lanes](math_cost_map.md#fresh-proof-lanes-in-order-of-expected-payoff) · [Boundary of each proposed shortcut](math_cost_map.md#tests-any-such-proposal-has-to-pass) · [Log](NOTES.md)
 
-**Two findings change what I would ask a new lane to prove.** First, [the pure-strength waves](waves.md) give a proposed answer to [4d7e1b87](../../knowledge/graph/4d7e1b87.md). Even all formal disk equations, the periodic primitives and spatial closure can hold at 15. The remaining minimum is a whole line. Keep strict nesting and a real slice. Second, [one singular coefficient and a closure test](jacobi.md) appear to suffice after P5 on the moving conics in 30. The pressure proof can probably stop computing general rows earlier. Both findings are **CLAIM, internally checked**.
+**Three findings change what I would ask a new lane to prove.** Each is a **CLAIM, internally checked**.
+
+1. [The pure-strength waves](waves.md) give a proposed answer to [4d7e1b87](../../knowledge/graph/4d7e1b87.md). Even all formal disk equations, the periodic primitives and spatial closure can hold at 15. The remaining minimum is a whole line. Keep strict nesting and a real slice.
+2. [One singular coefficient and a closure test](jacobi.md) appear to suffice after P5 on moving conics in 30. A direct closure test using P5 alone faces [infinitely many simple meetings](meeting.md) and an unresolved arithmetic question about their angles.
+3. [Exact magnetic return with averaged force](returnexample.md) can miss the first sinusoid. A new lane on the closed-line filling should keep the pointwise radial force equation.
 
 ## Judgment and scope
 
@@ -23,7 +27,7 @@ All mathematical additions below are **CLAIM** pending review. Arithmetic in the
 | 13, 20, 27 | A scaled observation extends through the large-tilt chart. Two exceptional sections admit shorter coefficient tests. The last V alternatives also fail locally conditional on the earlier compactness and classification. | [Sections](sections.md), [transverse kernel](transverse.md) |
 | 28 | A sample proves a needed polynomial nonzero over a transcendental base. At the final growing resonance one polarization already contradicts two orders of the same four-row matrix, allowing logarithms. | [Residue test](independent.md), [single polarization](onephase.md), [common projection in 25](shared.txt) |
 | 13–14 | At actual rotational backgrounds of either rank-one type any fixed index at least two can pass all linearized equations through degree four, after choosing the profiles. The tested families fail at twice the frequency. Near every even transverse circle at $K=2$, the three lowest equations alone imply periodic rigidity. | [Transverse case and realization](vcircle.md), [mixed case](mixedcircle.md), [period tests](vperiod.txt) |
-| 17–18 | A definite first wave survives linearized P5 at nonzero slope with common magnetic return and spatial closure. It fails nonlinear tests. | [Definite case](returnmode.md) |
+| 17–18 | Circulation sees a signed area and an average of local curl. Its first matrix can be singular on a strictly convex axis. A smooth control has equal magnetic periods, exact averaged force, nonzero $\chi$ and angular jets to every order, but fails pointwise force in degree two. A separate first wave survives linearized P5 at nonzero slope with common magnetic return and spatial closure. It fails nonlinear tests. | [Area test](returnarea.md), [exact return](returnexample.md), [linearized case](returnmode.md) |
 | 34 | The principal commutator can be projected without computing the lower block. Full varying fillings can have arbitrary closed zero sets of the pairing away from the core. | [Characteristic matrices](characteristic.md), [rotational construction](poloidal.md) |
 | P5 closure | A rotating normal frame has just one harmonic. It excludes algebraic conserved axes for the moving conics. The Fourier recurrence excludes parallel extremal normals. There are **infinitely many simple nonparallel meetings on both P5 families**. The angle tends alternately to either side of $\pi/2$ on the large-$A$ arcs. On the singular quadratic arc $h=-r\to\infty$, $\log\sin\Theta=-\tfrac34 h\log h+O(h)$. | [Frame](harmonic.md), [monodromy](jacobi.md), [asymptotics](meeting.md) |
 

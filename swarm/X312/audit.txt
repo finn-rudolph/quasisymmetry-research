@@ -1,4 +1,4 @@
-NOTES.md lines 84 links 73
+NOTES.md lines 96 links 88
 characteristic.md lines 101 links 11
 clock.md lines 119 links 41
 conics.md lines 137 links 23
@@ -6,21 +6,24 @@ frame.md lines 73 links 15
 harmonic.md lines 83 links 8
 independent.md lines 106 links 26
 jacobi.md lines 114 links 23
-math_cost_map.md lines 354 links 219
+math_cost_map.md lines 361 links 227
 meeting.md lines 202 links 15
 metric.md lines 144 links 16
-mixedcircle.md lines 56 links 7
+mixedcircle.md lines 56 links 8
 mixedends.md lines 81 links 13
 nonreal.md lines 96 links 15
 onephase.md lines 92 links 21
 poloidal.md lines 72 links 8
-result.md lines 40 links 37
+result.md lines 45 links 43
+returnarea.md lines 105 links 12
+returnexample.md lines 148 links 9
 returnmode.md lines 43 links 7
 scalar.md lines 116 links 20
 sections.md lines 133 links 32
 sheets.md lines 75 links 14
 symbol.md lines 123 links 9
 transverse.md lines 114 links 18
+vcircle.md lines 140 links 17
 waves.md lines 295 links 17
-links 688 failures 0 manual notes 0
+links 756 failures 0 manual notes 0
 PASS.
