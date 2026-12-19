@@ -1,7 +1,7 @@
 rank table and statement numbering 44 companions, 12 nonzero home times
 M273 timed records 504 of 4311 closure seconds 229737
 reproduction log covers 50 calculation programs
-NOTES.md lines 132 links 118
+NOTES.md lines 136 links 122
 characteristic.md lines 101 links 11
 clock.md lines 119 links 41
 conics.md lines 137 links 23
@@ -10,12 +10,12 @@ harmonic.md lines 83 links 8
 independent.md lines 106 links 26
 jacobi.md lines 114 links 25
 lperiod.md lines 93 links 9
-math_cost_map.md lines 400 links 246
+math_cost_map.md lines 402 links 247
 meeting.md lines 135 links 18
 metric.md lines 144 links 16
 mixedcircle.md lines 56 links 9
 mixedends.md lines 128 links 18
-moment.md lines 54 links 4
+moment.md lines 161 links 6
 nearrows.md lines 166 links 20
 nonreal.md lines 96 links 15
 onephase.md lines 92 links 21
@@ -34,5 +34,5 @@ symbol.md lines 123 links 9
 transverse.md lines 114 links 18
 vcircle.md lines 140 links 17
 waves.md lines 297 links 18
-links 914 failures 0 manual notes 0
+links 921 failures 0 manual notes 0
 PASS.
