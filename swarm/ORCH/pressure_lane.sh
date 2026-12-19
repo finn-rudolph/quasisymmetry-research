@@ -25,8 +25,8 @@ mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
 [[ $id == X* && $model == Astra || $id == M* && $model != Astra ]] || fail 'check model'
 case "$(head -n 1 "$brief")" in
-  "# Lean proof lane $id "*) rules=rules/lean/PROOF_LANE.md ;;
-  "# Lean statement lane $id "*) rules=rules/lean/STATEMENT_LANE.md ;;
+  "# Lean proof lane $id"[:\ ]*) rules=rules/lean/PROOF_LANE.md ;;
+  "# Lean statement lane $id"[:\ ]*) rules=rules/lean/STATEMENT_LANE.md ;;
   *) fail "check proof or statement heading for $id" ;;
 esac
 if [[ $model != Astra ]]; then
