@@ -10,3 +10,4 @@ report).
 | time | request | event | job IDs | details |
 |---|---|---|---|---|
 | 12-19 09:46 | - | NOTE | - | Round 25 log opened. Jobs of earlier rounds still running: none (squeue at 12-19 09:46) |
+| 12-19 10:08 | M273/main | REQ | - | Uniform per-module measurement of lean-pressure from run-33707756-0 (read only): smoke test, 4,296 modules one process each (elapsed, CPU, peak RSS, import share, kernel profile), calibration. 32 cores, 384 GB, 12 h, preemptible ok; expect 4-6 h. (swarm/M273/cluster/README.md) |
