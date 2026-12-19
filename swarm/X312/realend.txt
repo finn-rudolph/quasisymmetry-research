@@ -1,0 +1,7 @@
+Q2 parities (0, 0, 0) denominator shifts 1 0 0 terms 57
+C32 parities (0, 1, 1) denominator shifts 2 -1 -1 terms 471
+Q3 parities (0, 0, 0) denominator shifts 4 0 -1 terms 1726
+Q orders 0 to 2 98 terms 0 mismatches
+C orders 4 to 5 99 terms 0 mismatches
+M orders 6 to 8 323 terms 0 mismatches
+All eight real coefficients match at one end.

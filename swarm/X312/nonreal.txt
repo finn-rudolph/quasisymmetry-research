@@ -1,0 +1,43 @@
+Q 2 terms 25 J degree 0
+Q 1 terms 46 J degree 0
+C 5 terms 33 J degree 0
+C 4 terms 94 J degree 0
+build Q 48
+bounds 4 0 11
+pull 3282
+reduced 217 1 0
+Q -2 25 terms 25 
+Q -1 46 terms 46 
+Q 0 75 terms 75 
+Q 1 46 terms 46 
+Q 2 25 terms 25 
+build C 269
+bounds 5 -1 18
+pull 19567
+reduced 2389 2 -1
+C -5 33 terms 33 
+C -4 94 terms 94 
+C -3 163 terms 163 
+C -2 283 terms 283 
+C -1 376 terms 376 
+C 0 491 terms 491 
+C 1 376 terms 376 
+C 2 283 terms 283 
+C 3 163 terms 163 
+C 4 94 terms 94 
+C 5 33 terms 33 
+unit ('Q', 2) g
+unit ('Q', 1) g
+unit ('C', 5) g^3
+unit ('C', 4) g^2
+Both leading harmonics at both ends agree with the full pullback.
+pivot ('C', 5, 0) 4
+pivot ('C', 4, 0) -1
+D pivot -6
+two lines and three quadratics [14, 10, 17, 17, 26]
+345678 R power 2 terms 44 bidegree 7 6
+245678 R power 1 terms 47 bidegree 9 5
+034568 R power 2 terms 51 bidegree 8 6
+  Sylvester size 11 degree 71 checked at 81 points
+  Sylvester size 12 degree 72 checked at 91 points
+Bezout checked. No nonreal g in the product chart.
