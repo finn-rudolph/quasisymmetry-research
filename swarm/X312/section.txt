@@ -1,0 +1,11 @@
+Prime 65521
+smaller weight (modular only) quartic+derivative 12 (985, 1036, 'at least 51')
+weight quartic+derivative 13 rows, columns, corank (1501, 1344, 8)
+smaller weight (modular only) quartic+weight5 11 (736, 784, 'at least 48')
+weight quartic+weight5 12 rows, columns, corank (1161, 1036, 8)
+Prime 65519
+smaller weight (modular only) quartic+derivative 12 (985, 1036, 'at least 51')
+weight quartic+derivative 13 rows, columns, corank (1501, 1344, 8)
+smaller weight (modular only) quartic+weight5 11 (736, 784, 'at least 48')
+weight quartic+weight5 12 rows, columns, corank (1161, 1036, 8)
+PASS

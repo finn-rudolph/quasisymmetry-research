@@ -1,0 +1,14 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+full linear identities for N and R passed, all ell, y and profiles
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+profile conversion and boundary through degree two agree
+E {14: 182*J**2, 13: 369*J*V/8, 12: -(220*H*U**2 - 220*H*V**2 - 129*U**2)/40, 11: 100*J*W, 10: 18*V*W, 9: -123*J*V/2, 8: -(47*U**2 - 20*V**2 - 35*W**2)/10}
+L {14: -364*J**2, 13: -1107*J*V/16, 12: (220*H*U**2 - 220*H*V**2 - 129*U**2)/40, 11: -50*J*W, 9: -123*J*V/4, 8: -(47*U**2 - 20*V**2 - 35*W**2)/10}
+D {14: -1792*J**2/15, 13: -927*J*V/40, 12: (116*H*U**2 - 116*H*V**2 - 69*U**2)/60, 11: -272*J*W/15, 9: -137*J*V/10, 8: -(47*U**2 - 20*V**2 - 35*W**2)/15}
+PASS

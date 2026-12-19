@@ -1,0 +1,18 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+exact graph and order-four defect checked
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+full linear rank -12256768125/1073741824 linear projection vanishes for all ell
+z(ell) * -I*(-12*I*I2**2*m + 36*b11*m + 5*I)/5 = -17*I*(120*I2 + 1280*b02**2*ni - 2560*b02*b20*ni - 480*b02*ni - 160*b11**2*ni + 96*I*b11*n + 1280*b20**2*ni + 960*b20*ni + 640*c12*ni + 480*j2*ni**2 - 1265*ni)/480
+U_c/w_c = -144/17 (cross product checked)
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+[cV]R 5 = 15*(44400384*H - 29998363)/1061888 * z(0)
+[cV]R 6 = -75*(1013393664*H - 684362029)/4247552 * z(0)
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+[V^4]R 5 867195/244
+[V^4]R 6 -98964225/976
+two remaining equations [15*(44400384*H - 14273227)/66368, -75*(1013393664*H - 325451773)/265472]
+PASS

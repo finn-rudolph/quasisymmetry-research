@@ -1,0 +1,12 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+first jet 78
+N d=0 projected [0, 0, 0, 0, 0, 0, 0]
+N odd projected [0, 0, 0, 0, 0, 0, 0]
+D d=0 projected [0, 0, 0, 0, 0, 0, 0]
+D odd projected [0, 0, 0, 0, 0, 0, 0]
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+PASS
