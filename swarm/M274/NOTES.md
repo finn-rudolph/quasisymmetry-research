@@ -1,4 +1,4 @@
-STATUS 11:38 | now: writing result.md for the restated QS.Rigidity | since last: change of task read (INBOX 10:58, 11:05, 11:08); hypothesis restated as one notion of quasisymmetry on every flux surface (smooth periodic profile, constants included), field may vanish, pressure free; witness proved; English text, register rows, blind packet redone; numerical search stopped | next: commit, sync, result.md
+STATUS 11:41 | now: final review of the restated statement against the English text | since last: restated QS.Rigidity committed (0d44a0e), witness proved, result.md written with the list of differences from what was proved | next: optional Lean lemma on zeros of the field, final sync
 
 ## For a fresh agent
 
