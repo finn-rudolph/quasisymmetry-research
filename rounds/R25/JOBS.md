@@ -15,3 +15,4 @@ report).
 | 12-19 10:10 | M273/main | SUB | 33713390 | at 5a74eef: 32 cores (--hint=nomultithread), 384 GiB, 12:00:00 on mit_preemptable, resumable; reads run-33707756-0 only. A restart runs the checkout of its restart time. |
 | 12-19 10:10 | M273/giants | NOTE | - | Held for the user: 512 GB and 24 h on top of main (about 500 core-hours). |
 | 12-19 10:32 | M273/giants | NOTE | - | The user, 19 Dec: hold until the cost map is in; decide then. |
+| 12-19 13:38 | M273/main | NOTE | 33713390 | Preempted twice; restart 2 at 13:31 on node2433 (Xeon 8580) after node2316 and node2303, so module times come from different nodes. 770 of 4,296 modules done. mit_normal would start only on 26 Dec (sbatch --test-only), so it stays on mit_preemptable. |
