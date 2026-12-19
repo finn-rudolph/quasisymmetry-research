@@ -1,0 +1,12 @@
+Reconstructed three linear rows and the second harmonic separately.
+Numerator terms before pivots 190
+Case {w: 1, N: 4}
+second harmonic augmented determinant 3*(108*e**8 + 3147*e**7 + 19644*e**6 - 282154*e**5 - 5595025*e**4 - 38030145*e**3 - 123554314*e**2 - 204279808*e - 121156992)/(16*(e + 4)**2*(3*e**2 + 4*e + 16))
+No quadratic lift at any of the unit-circle roots.
+at e -2 3340707/80
+Case {e: -N*w**2/2}
+second harmonic augmented determinant 3*w**3*(-11872*N**4*w**4 - 15232*N**4*w**3 + 40569*N**3*w**5 + 116542*N**3*w**4 + 67840*N**3*w**3 + 13184*N**3*w**2 - 21552*N**2*w**6 - 108022*N**2*w**5 - 192254*N**2*w**4 - 95724*N**2*w**3 - 9184*N**2*w**2 + 1920*N**2*w - 852*N*w**7 + 11412*N*w**6 + 57289*N*w**5 + 74265*N*w**4 + 33533*N*w**3 + 2210*N*w**2 - 640*N*w + 128*N + 96*w**8 - 888*w**7 + 660*w**6 + 5962*w**5 + 6337*w**4 + 1771*w**3 - 640*w**2 - 436*w - 64)/(32*(w + 4))
+eliminate w, degree in N 28
+rational roots {0: 1, -203/36: 1}
+No quadratic lift in the any-frequency family.
+PASS. Exact second harmonic obstruction.

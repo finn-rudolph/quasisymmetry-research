@@ -1,0 +1,7 @@
+Free jets V 1 through 3 agree.
+Free jets L 1 through 3 agree.
+h,b,X,K 2 2 -3 1 d  1  2  3  4  5  6  7 agree.
+h,b,X,K -1 -1 1 2 d  1  2  3  4  5  6  7 agree.
+h,b,X,K 0 1 2 1 d  1  2  3  4  5  6  7 agree.
+h,b,X,K 1 0 0 1 d  1  2  3  4  5 agree.
+PASS. All tested derivative orders and highest terms.

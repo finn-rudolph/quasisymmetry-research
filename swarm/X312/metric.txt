@@ -1,0 +1,19 @@
+  Only last column, block terms [3578, 1753, 2307]
+V shapes [[13, 24, 13], [437, 498, 298], [6640, 7295, 4264]]
+  row (terms, top differential index) metric vs embedding
+(2, 0) (32, 2) (32, 2) same
+(3, 0) (596, 4) (669, 4) 
+(3, 2) (144, 3) (218, 4) 
+(4, 0) (7127, 6) (8025, 6) 
+(4, 2) (2231, 5) (3266, 6) 
+(4, 3) (1082, 5) (1619, 5) 
+  Only last column, block terms [624, 357, 455]
+L shapes [[10, 6, 10], [111, 68, 90], [903, 636, 728]]
+  row (terms, top differential index) metric vs embedding
+(2, 1) (5, 1) (5, 1) same
+(3, 1) (58, 3) (62, 3) 
+(3, 2) (38, 3) (41, 3) 
+(4, 1) (460, 5) (466, 5) 
+(4, 2) (339, 5) (363, 5) 
+(4, 3) (183, 5) (265, 5) 
+PASS. Metric construction and unrestricted first rows.

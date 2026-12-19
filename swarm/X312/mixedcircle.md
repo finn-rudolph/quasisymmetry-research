@@ -38,3 +38,19 @@ SW_ULIMIT=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X312 -u swarm/X312/mixedcircle
 ~~~
 
 The source rows use [X157's recurrence](../X157/disk.py). This checks all coefficients over rational functions, with no numerical choice of the real root.
+
+## A second harmonic detects the failure
+
+For both families just constructed, **none** of these single-mode perturbations lifts to second order in its amplitude. Indeed the obstruction now only uses rows of degrees two and three. Take a nonzero complex coefficient for frequency $n$ and absorb it into $t$, a multiple of $\exp(\lambda l)$, so $D t=\lambda t$. At frequency $2n$ a real deformation has the same equations as a complex one using the positive frequency alone. Its negative frequency cannot enter this particular coefficient. Include arbitrary second-order corrections $u,v_2$ there,
+$$
+ K=w(1+t+u t^2),\qquad y=w(-1/2+B t+v_2 t^2),\quad
+ s=\frac{\lambda}{Nw}\left((1+2B)t+
+                   \frac{u+2v_2-1-2B}{2}t^2\right).
+$$
+Only the indicated frequency in each order is displayed. The formula for $s$ comes from tilt. Constant changes including a change in the period at first order affect other frequencies only.
+
+[The quadratic test](mixedquadratic.py) starts afresh from the degree-three recurrence. Solve $Df_2$ in these two frequencies and the base rows as above. The $2n$ coefficients of $R_{21},R_{32},R_{31}$ are linear in $(u,v_2)$, after dividing the first and third by $\lambda$. The augmented determinant must vanish. At $w=1,N=4$ its numerator in $e$ has degree eight, coprime to the degree-seven numerator of $D$. It is also nonzero at $e=-2$. In the family $e=-Nw^2/2$ the two numerators after stripping powers of $w$ have degrees eight and six in $w$. The resultant in $N$ has degree 28 and rational roots only $0,-203/36$. This excludes all the stated $N$. [Exact output](mixedquadratic.txt). This does not classify general modes, combinations of modes or deformations at other constants.
+
+~~~sh
+SW_ULIMIT=1 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X312 -u swarm/X312/mixedquadratic.py
+~~~

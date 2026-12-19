@@ -1,0 +1,25 @@
+All pairs [('Q', 48), ('C', 269), ('M', 881), ('N', 2392)]
+  Only last column, block terms [8103, 3823, 4861]
+first block sizes [[19, 33, 19], [727, 865, 513], [14487, 15888, 8964]]
+Fixed coordinates, sizes [('Q2', 48, None), ('C32', 249, None), ('Q3', 969, None), ('C42', 5437, None), ('C43', 2343, None), ('Q4', 16580, None)]
+C32 249
+top 3 T0 -P0
+Q3 969
+top 4 -2*ki^2*P0 - 2*ni*x*T0 - 4*ni*P0*T0 -2*ki^2*T0 + 2*ni*x*P0 - 4*ni*T0^2
+C43 2343
+top 5 -4/15*P0 -4/15*T0
+Residual C 130
+Q0 3 remainder 0
+remainder 0
+Residual M 1209
+degree 4 Q 2 -3/4*ki^2 - 3/2*ni*T0 C 1 -2*ni*x
+degree 3 Q 8 -11/4*ki^2*x + 3/2*ni^2*x*b02 + 3/4*ni^2*x*pp + 3/2*ni*x*T0 + 3/2*ni*x*I2 + 6*ni*P0*T0 - 9/2*ni*T1 + 3/4*ni*b11 C 5 14*ki^4*nu - 16*ki^2*T0 - 4*ki^2*I2 + 4*ni*x*P0 - 2*nu
+Q0 21 remainder 0
+remainder 0
+Residual N 2558
+degree 5 Q 1 1/120 C 0 0
+degree 4 Q 2 -23/40*x + 37/60*P0 C 2 29/15*ki^2*nu - 8/3*T0
+degree 3 Q 25 59/120*ki^4*nu^2 - 31/60*ki^2*nu*T0 - 4/15*ki^2*nu*I2 - 2/5*ki^2*b02 - 1/5*ki^2*pp + 3/5*ni^2*k^2*x^2*b02 + 3/10*ni^2*k^2*x^2*pp + 3/5*ni*k^2*x*b11 - 4/5*ni*T0* C 9 148/15*ki^2*nu*x - 128/15*ki^2*nu*P0 - 8/5*ni*x*b02 - 4/5*ni*x*pp - 136/15*x*T0 - 8/5*x*I2 + 16/3*P0*T0 + 16/15*P0*I2 - 32/15*T1
+Q0 54 remainder 0
+remainder 0
+PASS. Metric Q,C,M,N give every reduced identity tested, with free jet symbols.
