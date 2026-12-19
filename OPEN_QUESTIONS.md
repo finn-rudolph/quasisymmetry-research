@@ -26,13 +26,15 @@ at every point of $S_s$. The requirement that $b_s$ vary with its argument exclu
 
 If an MHD equilibrium is exactly quasisymmetric on every regular flux surface in $U$ with one fixed helicity $(M,N)$, must it be axisymmetric?
 
-**Yes.** For a smooth filling by nested regular magnetic tori throughout $U\setminus\Gamma$, the axis is a circle and one rotation group preserves $\mathbf B$ and every given torus. This includes degenerate axes, closed field lines and [constant pressure with nonzero current](swarm/X164/REVIEW.md#L5). [Proof](swarm/X162/proof.md) · [Hypotheses and review](swarm/X162/REVIEW.md#L13). The conclusion still holds with [isolated exceptions where strength is constant on the torus](swarm/M186/REVIEW.md#L78), even when the angular variation vanishes to infinite order. In vacuum, [QS on a shell of positive thickness](swarm/X140/REVIEW.md#L184) already forces $\mathbf B=c\nabla\phi$ about a line. See also [theorem (N)](lean/statements/N.md#L15) and the [resonant-axis theorem](swarm/X140/REVIEW.md#L38).
+**Yes.** For a smooth filling by nested regular magnetic tori throughout $U\setminus\Gamma$, the axis is a circle and one rotation group preserves $\mathbf B$ and every given torus. This includes degenerate axes, closed field lines and [constant pressure with nonzero current](swarm/X164/REVIEW.md#L5). [Proof](swarm/X162/proof.md) · [Hypotheses and review](swarm/X162/REVIEW.md#L13). The [smooth extension](swarm/X186/REVIEW.md#L5) allows constant strength on an arbitrary set of regular tori. On the other tori one may choose the helicity separately in joint covariant and contravariant Boozer angles. One rotation still preserves the field and all the prescribed tori. In vacuum, [QS on a shell of positive thickness](swarm/X140/REVIEW.md#L184) already forces $\mathbf B=c\nabla\phi$ about a line. See also [theorem (N)](lean/statements/N.md#L15) and the [resonant-axis theorem](swarm/X140/REVIEW.md#L38).
 
 ## 2. Can a non-axisymmetric equilibrium be exactly quasisymmetric on one flux surface?
 
 Does there exist a non-axisymmetric MHD equilibrium on $U$ and a regular value $s_0\in(0,s_*)$ for which $S_{s_0}$ is exactly quasisymmetric? Here the field itself must not be axisymmetric: there is no line such that $\mathbf B$ is invariant under all rotations about it. An axisymmetric field with a non-symmetric choice of flux surfaces does not count; with constant pressure the field need not determine its surfaces, so such choices exist. The equilibrium must be smooth and satisfy force balance all the way to $\Gamma$, with nested flux tori filling the punctured neighborhood. Quasisymmetry is required only on $S_{s_0}$. The vacuum surface-expansion construction gives numerical solutions of the surface equations in toroidal geometry and leaves their realization in an equilibrium containing the axis open. [Sengupta, Paul, Weitzner and Bhattacharjee](refs/Exact_QS_surface.tex)
 
 **Yes.** Fully nested examples include [resonant quasi-axisymmetry (QA) in vacuum](swarm/X141/REVIEW.md#L5), [non-resonant quasi-helical symmetry (QH) in a force-free field](swarm/X144/REVIEW.md#L5), and separate [QA and QH examples with nonzero pressure gradient](swarm/X148/REVIEW.md#L5). Non-resonance means $M\iota-N\ne0$ on the chosen torus, even when all field lines close.
+
+**Yes also for real-analytic fields.** The non-resonant force-free QH examples and both examples with pressure gradient are [analytic in physical space through the axis](swarm/M187/REVIEW.md#L7). They have closed field lines and constant rotational transform. See the [corrected interior proof](swarm/M187/review/interior.md).
 
 ### 2.a. Can quasisymmetry hold on an interval of flux values?
 
@@ -44,13 +46,13 @@ If Question 2 has a positive answer, can one such equilibrium have $0<s_1<s_2<s_
 
 If Question 2 has a positive answer and 2.a has a negative answer, can the **same equilibrium** be exactly quasisymmetric on two distinct nested tori $S_{s_1}$ and $S_{s_2}$, with $0<s_1<s_2<s_*$? The intervening surfaces need only satisfy the equilibrium assumptions. One can ask this first allowing each torus its own helicity, and then with the additional requirement that the two helicities agree.
 
-**Yes if a shell counts.** The [smooth QA interval](swarm/X167/REVIEW.md#L23) supplies arbitrarily many tori of the same helicity, so the negative premise about 2.a fails in general. Two isolated QS tori and two genuinely different helicities remain open. See [vacuum exclusions in a special class](swarm/M183/REVIEW.md#L113) and [the perturbative obstruction](swarm/X142/REVIEW.md#L5).
+**Yes if a shell counts.** The [smooth QA interval](swarm/X167/REVIEW.md#L23) supplies arbitrarily many tori of the same helicity, so the negative premise about 2.a fails in general. Two isolated QS tori and two genuinely different helicities remain open. For [real-analytic fields](swarm/X169/REVIEW.md#L210), even two distinct QS tori with the same helicity remain open. If each field line is planar, a [single QS torus](swarm/X169/REVIEW.md#L9) in an analytic vacuum filling forces $\mathbf B=c\nabla\phi$ about a line. See [vacuum exclusions in a special class](swarm/M183/REVIEW.md#L113) and [the perturbative obstruction](swarm/X142/REVIEW.md#L5).
 
 ### 2.c. Does quasisymmetry on one flux surface force zero magnetic shear there?
 
 In a non-axisymmetric equilibrium as in Question 2, let $\iota(s)$ be the rotational transform on $S_s$. If $S_{s_0}$ is exactly quasisymmetric, must $\iota'(s_0)=0$? We allow any helicity and make no assumption about quasisymmetry on neighboring tori.
 
-**No.** In the [smooth QA example](swarm/X167/REVIEW.md#L23), $\iota'(s)\ne0$ throughout the selected interval. The corresponding questions for an isolated QS torus and for a [non-resonant QH torus](swarm/X150/REVIEW.md#L219) remain open.
+**No.** In the [smooth QA example](swarm/X167/REVIEW.md#L23), $\iota'(s)\ne0$ throughout the selected interval. The corresponding questions for an isolated QS torus and for a [non-resonant QH torus](swarm/X150/REVIEW.md#L219) remain open. The [real-analytic case](swarm/X170/REVIEW.md#L9) is also open. There are [restrictions at resonance](swarm/X170/REVIEW.md#L19) when pressure is nonconstant and $|\mathbf B|^{2/k}$ has uniformly bounded Fourier support in joint Boozer angles on a collar for some positive integer $k$.
 
 ## 3. How large is the space of equilibria without imposing quasisymmetry?
 

@@ -1023,6 +1023,76 @@ case "$lane:${revision:0:7}" in
     if grep -Fq 'sorryAx' "$out/cubic.log"; then exit 1; fi
     targets=(QS.Proofs.ParticularPlaces_witness QS.Proofs.ParticularConics_witness)
     roots=(QS.ParticularPlaces_witness.proof QS.ParticularConics_witness.proof) ;;
+  X310:5b52491)
+    export LEAN_NUM_THREADS=1
+    targets=(QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply
+             QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension)
+    roots=(QS.IndependentClock.Horizon.Fiber.{Test.verified,linear_section,quadratic_sections}
+           QS.IndependentClock.Horizon.{h1_section,exclude} QS.IndependentClockDimension.proof) ;;
+  X310:20d4375)
+    export LEAN_NUM_THREADS=1
+    build_targets QS.Lib.ClockOrdinaryPoleProbe
+    build_targets QS.Lib.ClockUnitPlaceChecks
+    build_targets QS.Lib.ClockUnitPlaceLiftChecks
+    build_targets QS.Lib.ClockOrdinaryPoleDivergentCheck
+    build_targets QS.Proofs.ClockCurveExclusionLocal
+    build_targets QS.Proofs.ClockCurveExclusionFilters
+    targets=(QS.Proofs.ClockCurveExclusion QS.Lib.ClockUnitPlaceChecks QS.Lib.ClockUnitPlaceLiftChecks
+             QS.Lib.ClockOrdinaryPoleDivergentCheck
+             QS.Proofs.ClockCurveExclusionLocal QS.Proofs.ClockCurveExclusionFilters
+             QS.Proofs.ClockCurveExclusion_witness
+             QS.Lib.ClockUnitPlaceSlow QS.Lib.ClockOrdinaryPoleProbe
+             QS.Lib.ClockOrdinaryPoleIndicialCheck QS.Lib.ClockOrdinaryPoleIntegerCheck)
+    roots=(QS.ClockCurve.Curve.UnitPlace.{Face.checks,Lift.checks}
+           QS.ClockCurve.Curve.OrdinaryPole.Series.Divergent.{frac_verified,verified}
+           QS.ClockCurve.Curve.{finite_zero,first_zero,finite_unit,first_unit,ordinary_table,ordinary_partner}
+           QS.ClockCurve.Curve.{Half.filter,Matched.filter,Half.exclude,Matched.exclude,Full.exclude,exclude}
+           QS.ClockCurveExclusion.proof QS.ClockCurveExclusion_witness.proof
+           QS.ClockCurve.Curve.UnitPlace.Sample.mid_false
+           QS.ClockCurve.Curve.OrdinaryPole.Series.Probe.Has.pow
+           QS.ClockCurve.Curve.OrdinaryPole.Series.{Indicial,Integral}.{fast_verified,linear_verified}) ;;
+  X261:fc8f27f)
+    export LEAN_NUM_THREADS=16
+    first="$out/../../../X261/pole"
+    grep -Fq 'Target checks X261 0e78989' "$first/slurm-33394430.out"
+    p=$(sed -n 's|^X261/pole 0e78989[0-9a-f]*, attempt run-33394430-\([0-9]*\)$|\1|p' "$first/slurm-33394430.out" |tail -1)
+    [[ $p =~ ^[0-9]+$ ]]
+    src="$first/run-33394430-$p/project/lean-pressure"
+    cmp "$src/QS/Data/TransverseInvPole.lean" QS/Data/TransverseInvPole.lean
+    for part in lib/lean ir; do
+      d="$src/.lake/build/$part/QS/Data"
+      if compgen -G "$d/TransverseInvPole.*" >/dev/null; then
+        mkdir -p ".lake/build/$part/QS/Data"
+        cp -a "$d"/TransverseInvPole.* ".lake/build/$part/QS/Data/"
+      fi
+    done
+    names=(QS.Data.TransverseInv{RawNormal,RawArea,RawR43,N,Pole,Isotropic,SignedForms,Weights})
+    build_targets "${names[@]}"
+    mkdir -p scratch
+    rt=(QS.RankTransverse.V.Flow.{val_N31,val_N22,val_L22,val_R43,identity_N}
+        QS.RankTransverse.V.{map_poleMd,map_poleN,isoMd,isoN,Signed.hom_N,Signed.top_N,Jet.weightN1_eq})
+    {
+      echo module
+      printf 'import %s\n' "${names[@]}"
+      printf '#print axioms %s\n' "${rt[@]}"
+    } >scratch/X261Rows.lean
+    lake lean scratch/X261Rows.lean |tee "$out/X261-rows.log"
+    if grep -Fq 'sorryAx' "$out/X261-rows.log"; then exit 1;fi
+    for root in "${rt[@]}"; do grep -Fq "'$root'" "$out/X261-rows.log";done
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
+  X261:1c07432)
+    export LEAN_NUM_THREADS=16
+    bash ../swarm/X261/cluster/targets.sh "$out"
+    mkdir -p scratch
+    rt=(QS.RankTransverse.V.Fast.Rows.{rowN,moments})
+    { echo module; echo 'import QS.Proofs.TransverseAlgTableRows'; printf '#print axioms %s\n' "${rt[@]}"; } >scratch/X261Taylor.lean
+    lake lean scratch/X261Taylor.lean |tee "$out/X261-taylor.log"
+    for root in "${rt[@]}"; do grep -Fq "'$root'" "$out/X261-taylor.log";done
+    if grep -F "'${rt[0]}'" "$out/X261-taylor.log" | grep -Fq sorryAx; then exit 1;fi
+    echo "Target checks $lane $revision passed."
+    exit 0 ;;
   X251:cddfb51)
     export LEAN_NUM_THREADS=1
     targets=(QS.Lib.ShellDirectionCut QS.Lib.ShellCutCheck)

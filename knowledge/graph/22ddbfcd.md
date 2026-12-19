@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Angular fillings"
 tags = ["MHS", "QS", "pressure"]
 status = "proved"
-updated = "2026-12-13 18:52 by the graph merge of round 23 (Claude Opus 5.5)"
+updated = "2026-12-18 by the graph merge of round 24 (Codex)"
 statement = """
 On the regular angular interval of [[5a3f3149|Angular action, axial regularity and phase periods]], if K agrees with
 one rotation on any open shell then K equals that rotation throughout the connected interval. B and each given leaf
@@ -37,3 +37,5 @@ torus]]; across a regular torus without QS on the far side see [[ff24018c|Contin
 regular torus without QS on the far side]]; finite differentiability: [[bdd533f4|Finite-order propagation of a fixed
 rotation]]. Beyond the interval, rotation can be lost: [[5a842a33|A smooth filling with a sheared QA interval that
 loses rotation outward]].
+Round 24 Lean steps. For the normalized system and transverse orbit in the nonzero case see swarm/M249/REVIEW.md
+at 3ca7df54. These steps assume the indicated inputs.

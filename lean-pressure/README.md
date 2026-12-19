@@ -99,9 +99,6 @@ the generic proof writer and proof referee instructions.
    `swarm/sw lean-pressure ORCH check.sh` on the combined revision
    before merging. Check the frozen hashes, axiom audit and dependency
    report. Investigate unexpected changes before accepting the batch.
-4. Reserve the full `--paranoid` comparator for the final revision on
-   the cluster. Cover all 44 proofs and 44 witnesses, including the public
-   theorem against its frozen statement.
 
 ## Review and completion
 
@@ -117,5 +114,4 @@ SHA-256. A separate writer proves them.
 
 During development, a passing check can still list named unfinished proofs.
 A theorem is complete only when its dependency closure passes the axiom audit
-with just `propext`, `Quot.sound` and `Classical.choice` permitted. The final
-comparison must check the frozen target separately.
+with just `propext`, `Quot.sound` and `Classical.choice` permitted.

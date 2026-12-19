@@ -1,0 +1,14 @@
+cluster_out.py copy of job 33631594 (request X261/combined), 12-18 18:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33631594|X261-comb12h|mit_preemptable|COMPLETED|0:0|00:00:05|12:00:00|2026-12-18T18:15:38|2026-12-18T18:15:43|0|node2614|16|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X261/combined/slurm-%j.out
+33631594.batch|batch||COMPLETED|0:0|00:00:05||2026-12-18T18:15:38|2026-12-18T18:15:43||node2614|16||184208K||
+33631594.extern|extern||COMPLETED|0:0|00:00:05||2026-12-18T18:15:38|2026-12-18T18:15:43||node2614|16||||
+
+== Slurm log slurm-33631594.out (593 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X261/combined/slurm-33631594.out
+host node2614 job 33631594 restart 0 start 2026-12-18T18:15:42-05:00 checkout a8871e169: if squeue -h -j 33577967 -t CONFIGURING,RUNNING,COMPLETING 2>/dev/null | grep -q .; then echo "Sibling 33577967 is running: exit without building."; exit 0; fi; scancel 33577967 2>/dev/null && echo "Cancelled sibling 33577967." || true; swarm/ORCH/cluster/pressure_merged.sh X261 fc8f27f1422e2edb5eb3c2c93e924436a83b3f40 targets combined
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Sibling 33577967 is running: exit without building.
+rc=0 end 2026-12-18T18:15:43-05:00
+

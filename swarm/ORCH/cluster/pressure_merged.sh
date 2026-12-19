@@ -660,6 +660,34 @@ case ${3:-audit} in
                attempt=$(sed -n "s/^X254\/endpoints 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
                [[ $attempt =~ ^[0-9]+$ ]]
                cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X310:5b52491) job=X310/section
+               cache_job=33517375
+               cache_root=$repo/../out/X270/clock
+               grep -Fq "Target checks X270 95f28bb" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X270\/clock 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X310:20d4375) job=X310/clock
+               cache_job=33517375
+               cache_root=$repo/../out/X270/clock
+               grep -Fq "Target checks X270 95f28bb" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X270\/clock 95f28bb[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X261:fc8f27f) job=X261/combined
+               cache_job=33398643
+               cache_root=$repo/../out/X261/normal
+               grep -Fq "Target checks X261 fbed7e3" "$cache_root/slurm-$cache_job.out"
+               attempt=$(sed -n "s/^X261\/normal fbed7e3[0-9a-f]*, attempt run-$cache_job-\([0-9]*\)$/\1/p" "$cache_root/slurm-$cache_job.out" | tail -1)
+               [[ $attempt =~ ^[0-9]+$ ]]
+               cache=$cache_root/run-$cache_job-$attempt/project/lean-pressure ;;
+             X261:1c07432) job=X261/stage2
+               # Stage 2 only, from the build of the failed fc8f27f attempt. Lake checks freshness.
+               cache_job=33577967
+               cache_root=$repo/../out/X261/combined
+               grep -Fqx "X261/combined fc8f27f1422e2edb5eb3c2c93e924436a83b3f40, attempt run-$cache_job-3" "$cache_root/slurm-$cache_job.out"
+               grep -Fq "Built QS.Data.TransverseInvScaledRows" "$cache_root/run-$cache_job-3/X261-build.log"
+               cache=$cache_root/run-$cache_job-3/project/lean-pressure ;;
              X251:cddfb51) job=X251/section ;;
            esac ;;
   *) exit 2 ;;

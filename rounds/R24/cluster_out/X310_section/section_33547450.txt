@@ -1,0 +1,39 @@
+cluster_out.py copy of job 33547450 (request X310/section), 12-18 04:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33547450|X310-section|mit_preemptable|COMPLETED|0:0|00:53:02|03:00:00|2026-12-18T03:23:09|2026-12-18T04:16:11|0|node1632|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X310/section/slurm-%j.out
+33547450.batch|batch||COMPLETED|0:0|00:53:02||2026-12-18T03:23:09|2026-12-18T04:16:11||node1632|2||131059776K||
+33547450.extern|extern||COMPLETED|0:0|00:53:02||2026-12-18T03:23:09|2026-12-18T04:16:11||node1632|2||||
+
+== Slurm log slurm-33547450.out (2381 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X310/section/slurm-33547450.out
+host node1632 job 33547450 restart 0 start 2026-12-18T03:23:11-05:00 checkout 21d50f40f: swarm/ORCH/cluster/pressure_merged.sh X310 5b52491ad69c1e6d41f1ff24d560f663c055c4d4 targets section
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1632: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X310/section 5b52491ad69c1e6d41f1ff24d560f663c055c4d4, attempt run-33547450-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33517375, 2 threads, address limit (KiB) unlimited
+Building QS.Lib.HorizonSectionCheck QS.Lib.HorizonSectionApply QS.Lib.IndependentClockDimensionLocus QS.Proofs.IndependentClockDimension
+Build completed successfully (7595 jobs).
+wall 3046.97 s, user 1817.80 s, system 593.49 s, largest process RSS 116027844 KiB
+⚠ [7019/7073] Replayed QS.Lib.PressureInputPilot
+warning: QS/Lib/PressureInputPilot.lean:147:20: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QS/Lib/PressureInputPilot.lean:148:21: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.IndependentClock.Horizon.Fiber.Test.verified' depends on axioms: [propext, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.linear_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.Fiber.quadratic_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.h1_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClock.Horizon.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockDimension.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target checks X310 5b52491ad69c1e6d41f1ff24d560f663c055c4d4 passed.
+rc=0 end 2026-12-18T04:16:11-05:00

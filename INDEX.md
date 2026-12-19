@@ -18,7 +18,8 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rules/close/` | prompts for a round's close: `GRAPH_MERGE.md`, `RECORD.md`, `RECORD_REFEREE.md` | closing agents |
 | `rules/templates/REVIEW_LANE.md` | brief template for a review lane | orchestrator |
 | `swarm/ORCH/HOWTO.md` | the orchestrator's commands (launching, watching, resuming, cluster, rounds) | orchestrator |
-| `rounds/CURRENT` | name of the active round (one at a time) | everyone |
+| `rounds/CURRENT` | current round, or the last closed round between rounds | everyone |
+| [Pressure verification](rounds/pressure-verification/LANES.md) | ongoing Lean work and [cluster checks](rounds/pressure-verification/JOBS.md) after R24 | orchestrator |
 | `swarm/sw facts render --index` | what is proved, claimed and open: generated from the knowledge graph `knowledge/graph/` (one file per fact; `README.md` there); `--topic <tag>`, `show <id>` for detail; a snapshot `rounds/R<n>/STATUS.md` is generated at a round's close | everyone |
 | `statements/` | clean, self-contained statements of open questions, each with a dictionary to the graph (`README.md`) | brief writers, referees |
 | `rounds/<round>/LANES.md` | the round's lanes and next lanes; the last merge commit at the top (from R13) | everyone |
