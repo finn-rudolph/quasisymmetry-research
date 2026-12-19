@@ -474,9 +474,26 @@ The lane may edit Lean without changing proofs' meaning. The numbers are records
 | Gap | Effect on the map | Closes it |
 |---|---|---|
 | No uniform per-module times; 3,807 modules have no record | cheap companions are "—"; records mix loads and file versions | 33713390 (pending; merged by `build_table.py --measured`) |
-| The 15 giants are outside main; register-prose giants in main will time out or hit the memory limit | these keep elapsed records only; no CPU, own peak or profile for 13's chain | giants (held, about 500 core-hours), or giants narrowed to 13's chain: `tasks_giants.txt` trimmed to `RawNormal`, `RawR43`, `RawArea`, `TransverseInvN`, run on 16 cores (the driver then takes 2 workers × 8 threads), 192 GB, 18 h, about 210 core-hours |
+| The 15 giants are outside main; register-prose giants in main will time out or hit the memory limit | these keep elapsed records only; no CPU, own peak or profile for 13's chain | giants (held, about 500 core-hours), or giants narrowed to 13's chain: `tasks_giants.txt` trimmed to `RawNormal`, `RawR43`, `RawArea`, `TransverseInvN`, run on 16 cores (the driver then takes 2 workers × 8 threads), 256 GB, 20 h; expected about 13 h, about 210 core-hours (§9) |
 | Definition versus theorem cost inside 13's chain | whatif's split gain is an upper bound | cumulative profile of `RawNormal` (elaboration and typeclass time for the definitions, tactic time for the theorems), from giants, whole or narrowed |
 | Constant-level use | 20 needs only definitions on text evidence | a Lean checker of `getUsedConstantsAsSet` reachability (`check.py`'s traversal) from `QS.ParticularAlgebraicity.proof` to the 14 chain theorems; a lane allowed to write Lean |
 | Kernel replay of the merged tree | kernel type-checking time unknown except in profiles | comparator replay (only early small companions replayed, about 12 min each) |
 | Generator times | regeneration cost unknown | time `gen/` commands when a lane next regenerates |
 | Peaks are per job for most modules | memory targets rest on 14 register rows | 33713390's `maxrss` and anonymous RSS per module |
+
+## 9. The giants decision
+
+The user holds `giants` until this map is in. What each choice buys:
+
+| Choice | Resources | What it adds to the map | What it decides |
+|---|---|---|---|
+| **None** | 0 | Nothing. Elapsed records stand for the 15 modules. | The build lane measures its own targets as it edits them. |
+| **Narrowed: 13's chain** (recommended) | 16 cores, 256 GB, 20 h; about 13 h and 210 core-hours used | For `RawNormal`, `RawR43`, `RawArea` and `TransverseInvN`: CPU over elapsed at 8 threads, own peak, and the profile split between definition elaboration, tactic time and kernel checking | Whether the definition/proof split (§7.1) saves time on the critical path or only frees 20. Whether one file per theorem helps (§7.2). Whether a reflective evaluator (§6.1) would cut tactic or kernel time. |
+| **Full giants** | 32 cores, 512 GB, 24 h; about 500 core-hours | The above, plus the same for 13's pole and local tests (`Pole`, `SignedForms`, `ScaledRows`, `Isotropic`, `Weights`, `EndForceN`, `EndSlowQuartic`, `Origin`) and 21's and 25's `JCheck`, `DivergentCheck`, `ZeroPlaceSlowChecks` | Also where rank 1's evaluator lane should start inside the pole tests. Registers already give CPU and peak for `JCheck` and `DivergentCheck`. |
+
+**Recommendation: the narrowed run.** The chain is the critical path, and every cut in §7 depends on how its time
+splits. The other giants have elapsed records, and a fresh-proof lane would replace them rather than tune them. To
+run it, the lane trims `cluster/tasks_giants.txt` to the four chain lines and ORCH submits
+`bash swarm/M273/cluster/measure_job.sh giants` on 16 cores. This uses the same driver as main, which was tested on
+the workstation with a stand-in `lean`. The driver sizes its workers from the cores it is given (16 / 8 = 2). The trim
+waits for the user's choice.

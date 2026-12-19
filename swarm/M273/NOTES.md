@@ -1,4 +1,4 @@
-STATUS 10:32 | now: cost_map.md drafted from records (ranked lanes, build targets, gaps); syncing | since last: companions.tsv gains direct companion edges, closure and witness costs; RawNormal peak unit fixed (87.7 GiB batch); INBOX read (nothing new) | next: result.md; poll 33713390, merge when it returns
+STATUS 10:40 | now: cost_map.md complete from records (sections 1-9, giants decision with a narrowed option); writing result.md | since last: user holds giants until the map is in (jobs NOTE 10:32); INBOX read | next: result.md, sync; poll 33713390 and merge when it returns
 
 # M273 notes
 
