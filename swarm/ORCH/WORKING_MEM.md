@@ -14,16 +14,18 @@ are frozen from the opening of R25.
    fresh Astra xhigh referee (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`; `pressure_review.sh` is
    for Fable reviews of Astra lanes, so launch it by hand); freeze only with the user's go.
    The force-free conclusion is part of fact `fc0f10e6` (ACCEPTED), so no question for the user.
-2. **M273** (cost map): the Opus brief writer runs in the ORCH session (Agent tool). Then
-   read the brief critically, add the row `repository, Opus xhigh, 0-3, 2 GB, cluster`, commit and
-   `swarm/ORCH/launch_research.sh M273` (it queues the Astra referee).
+2. **M273** (cost map) RUNNING since 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
+   launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
+   13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
+   46 h recorded, a lower bound for any cold build; 25 and 21 come next. Expect a cluster request
+   for a uniform per-module measurement from `run-33707756-0`: check its cost, ask the user if large.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
 **Cluster cleanup** (redundant now; `cluster_rm.sh`, a NOTE row each): run-33701935-0
 (pool, 21 GB, superseded by run-33707756-0, the verified build to keep), X261 stage-2
 run-33677465-0 and the donor builds of the joint audit. Keep ORCH/checkX190 33126660-0:
-`pressure_merged.sh` checks it at every start. The local worktree `join261` can go after the push.
+`pressure_merged.sh` checks it at every start. Keep `run-33707756-0` (M273 measures from it). The local worktree `join261` can go.
 
 ## After every compaction or restart
 
