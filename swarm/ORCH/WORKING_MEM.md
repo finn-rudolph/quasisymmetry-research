@@ -18,19 +18,18 @@ Use only the live [lanes](../../rounds/pressure-verification/LANES.md) and
    Check `swarm/ORCH/watch_round.sh status`. Keep the [watcher](HOWTO.md#watcher) and turn
    active. Check live worktree requests separately. Process events before acknowledging them.
 
-## Active work · 19 Dec 2026, 06:10 EST
+## Active work · 19 Dec 2026, 06:20 EST
 
-**X261 running, no cluster job.** The combined check passed: stage 1 of
-[33577967](../../rounds/pressure-verification/JOBS.md) at `fc8f27f` and the stage-2 rerun
-33677465 at `1c07432` (seven targets, six Path roots, `rowN` and `moments` standard, exactly
-five inherited obligations). X261 resumed at 06:05 on cores 2–3 with 233 min and 3 GB to retire
-the 290 originals statically and write its final report. Earlier reports: `result_3.md`, `result_4.md`.
-The cluster login expired overnight and needed the user's Duo: check ssh at every check-in.
+**No lane or cluster job running.** X261 ended complete on branch `X261` at `458f73c`.
+Both cluster stages passed (33577967 stage 1 at `fc8f27f`, 33677465 stage 2 at `1c07432`).
+After `1c07432` it only deleted 290 unregistered `QS/Proofs` modules (no remaining imports)
+and updated one draft register row and the calculation index. Exactly five inherited
+obligations remain in statement 13. No referee needed. The cluster login expired once
+overnight and needed the user's Duo: check ssh at every check-in.
 
-1. When X261 ends: read its result. Proof referee only if it reports a new open lemma, gap,
-   change of meaning or unfamiliar certificate method. All five inherited obligations must
-   close in the joint audit. Keep run-33577967-3, run-33677465-0, attempt 2 and donors
-   33362312, 33394430 and 33398643-3 until the joint audit passes.
+1. Keep run-33577967-3, run-33677465-0, attempt 2 of 33577967 and donors 33362312,
+   33394430 and 33398643-3 until the joint audit passes. All five inherited obligations
+   must close in it.
 2. Join final X261 including X263 to `X310stage` at `9de681f`, then current administration.
    Trial `5d9d712` has the intended layout. Keep 93 X261 and 15 X263 Data rows, drop the old
    M232 row and verify frozen files and the R24 record are unchanged. The last merged audit
