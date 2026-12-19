@@ -59,10 +59,10 @@ def reduction(p,r,pol):
     return [nmod_poly([x%p for x in z],p) for z in cs]
 
 
-def project(p,r,left,right):
+def project(p,r,left,right,loss=0):
     a,m,x=left
     b,n,y=right
-    bound=m*y+n*x-m*n
+    bound=m*y+n*x-m*n-loss
     f=reduction(p,r,left)
     g=reduction(p,r,right)
     u=nmod_poly([],p)

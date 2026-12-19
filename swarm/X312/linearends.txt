@@ -1,0 +1,18 @@
+H2 derivative 1466933475726513067/17466219031140550*g + 217178685279163791512/5091402847577470325
+M3 54 [('g', 1), ('W', 4), ('D', 4), ('T', 2)]
+M4 72 [('g', 1), ('W', 4), ('D', 5), ('T', 2)]
+H4 96 [('g', 1), ('W', 5), ('D', 5), ('T', 3)]
+Z4 128 [('g', 1), ('W', 6), ('D', 6), ('T', 3)]
+0124 total degree 12 W degree 8 162 rational coefficients
+0123+0145 total degree 13 W degree 8 180 rational coefficients
+0234 total degree 13 W degree 10 198 rational coefficients
+All projected forms at D=infinity divisible by the same monic quadratic over Q(g)
+p,g 65449 28575
+projection attained bound 134
+projection attained bound 142
+Bezout checked, gcd degree 0
+p,g 65437 17855
+projection attained bound 134
+projection attained bound 142
+Bezout checked, gcd degree 0
+PASS. Both first-amplitude cases excluded with no sharing or counting of ordinary poles.

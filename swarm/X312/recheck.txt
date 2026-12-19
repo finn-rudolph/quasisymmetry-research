@@ -8,6 +8,7 @@ MATCH frame
 MATCH harmonic
 MATCH jacobi
 MATCH linear
+MATCH meeting
 MATCH metric
 MATCH metricd
 MATCH metricv
@@ -24,6 +25,7 @@ MATCH poloidal
 MATCH realend
 MATCH regular
 MATCH residue
+MATCH returnarea
 MATCH returnmode
 MATCH rod
 MATCH section
@@ -33,6 +35,8 @@ MATCH six
 MATCH symbol
 MATCH tilt
 MATCH tiltfull
+MATCH vcircle
+MATCH vperiod
 MATCH weight
 MATCH weightcheck
 MATCH weightdirect
