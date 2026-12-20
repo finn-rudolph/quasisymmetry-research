@@ -1,4 +1,4 @@
-STATUS 12:58 | now: writing result.md | since last: P* exact mod 41, 47, 53, 73, 79 (pstar_modp10.txt); Q(0)->0 valleys are row-scaling artefacts (unscaled xi_2 = O(0.1), boundary2.txt); mpmath LM and sheet landing do not converge from 1e-3 / 1e-2 perturbations of the conic either (lmmp_conic.txt, sheetmp_conic.txt): no decision tool for interior near-solutions | next: result.md, final sync by 15:10
+STATUS 13:15 | now: full-rigidity test at the conic (rigid_mp.py, mpmath, background); floored scans of boxes A, B (to ~13:30); result.md drafted | since last: NEW: P* is rigid among ALL level-<=4 solutions (16 unknowns: state + all 7 constants), Jacobian of X^k Xi_4 (k <= 16..24) of rank 13 = 16 - (flow, rotation, scaling), exact mod 41, 53, 73, 89 (rigid_modp.txt) | next: conic rank, finish result.md, final sync
 
 # M300 notes
 
@@ -28,6 +28,11 @@ Cores 14-15. No INBOX.md so far.
 - `orbits.py` (`orbits.txt`): P* and the conic as orbits; `screw.py` (`screw.txt`): the cell's screw motion.
 
 ## Results
+0. **P* is rigid among all solutions of levels <= 4** (exact mod 41, 53, 73, 89; `rigid_modp.py` -> `rigid_modp.txt`):
+   16 unknowns (9 state coordinates as independent complex variables, 7 constants), rows c_k = [t^k] Xi_4(x(t)) =
+   X^k Xi_4/k!, k = 1..24, jets over F_p. c_k = 0 (control); flow, rotation, scaling in the kernel exactly; rank 13
+   for n = 16..24 rows (11, 12, 12 for n = 13, 14, 15). Hence near P* the solution set is the 3-dim orbit of flow,
+   rotation, scaling: no deformation, symmetric or not. mpmath control at P*: `rigid_mp_test.txt`.
 1. **P* is a regular isolated point of V_sigma (exact mod p).** `pstar_modp.py` -> `pstar_modp.txt` (p = 47, 53,
    67, 73; and p = 41 in a first run with m <= 8): at the reduction of P*, xi_2m = 0 mod p for m = 1..11 (positive
    control), Jacobian of xi_2..xi_16 in w of rank 8 with det = 32, 39, 25, 69 mod 41, 47, 53, 73 (det = 0 mod 67,
