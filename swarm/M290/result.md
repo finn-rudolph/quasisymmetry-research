@@ -19,6 +19,8 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
    - **E3:** $B_0=bL$ (Lundquist), $\mathbf B_1=b\,(L(\cdot-a)-L)$, which is $z$-invariant, and $\mathbf B_2=\mathrm{Re}[cN_0]$. The sum is
      invariant under the screw about the axis through $a$.
 
+   If "screw" is read strictly ($m_ik_i\ne0$), E1 alone remains: its summands are the genuine screws $(1,\lambda)$ and
+   $(2,\lambda)$. E2 uses a rotation and E3 a translation.
    All three are Killing-QS, so none is a non-Killing example. Among Euclidean images of symmetric fields these are
    the only ones whose decomposition about the axis has exactly two symmetry classes (Prop. B5). Vacuum has none. Every
    other sum tested is not weakly QS (exact certificates, §5.4–5.5). These certificates cover all amplitudes, except
