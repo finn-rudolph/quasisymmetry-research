@@ -1,4 +1,4 @@
-STATUS 09:59 | now: X315/weights requested for last 1715 s module | since last: 2df7ddd passed 17 axiom checks, 20 loses all 9 late imports, 8ba1846 types wC | next: analyze weights and finish
+STATUS 10:03 | now: PAUSED waiting for X315/weights on 8ba1846 | since last: all 117 outputs checked, all 19 affected modules covered by requested targets | next: analyze weights and finish
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
 frozen files. Deadlines use workstation time, 13:55 on resumption, cores 12-13 (shared) and 4 GB.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
@@ -28,7 +28,7 @@ Use one thread under the shared pressure-slot-audit.lock for small Lean jobs.
   erasing the numeric ascriptions. The complete RawTangent has the exact
   same hash as bench's typed candidate. Mid types one extra final constant
   1. Baseline generator --check took 36.57 s. Full candidate --check passed
-  all 116 outputs in 36.15 s (34.72 user, 1.34 system, 198432 KiB).
+  all 117 outputs in 36.15 s (34.72 user, 1.34 system, 198432 KiB).
   Reproduce with `swarm/sw run X315 lean-pressure/gen/transverse.py --check`,
   `swarm/sw run X315 swarm/X315/terms.py` and
   `swarm/sw run X315 swarm/X315/audit.py`. After regeneration with --out,
@@ -41,7 +41,7 @@ Use one thread under the shared pressure-slot-audit.lock for small Lean jobs.
   as required and check git status. ORCH has taken the bench request from
   this worktree.
 
-## RESUME HERE
+## First pause (resolved)
 
 Paused at 05:18 on 20 Dec under rules/LANE.md (Cluster 3). The
 orchestrator owns the three cluster submissions. No local processes
@@ -108,3 +108,48 @@ write result.md. Keep the raw exports and build logs out of git.
   against 2df7ddd in one job. All scripts passed their small rehearsal,
   including the real Nat.add_comm axiom report. The 2df7ddd project is
   read only. Only keep the extension with a successful build and gains.
+
+## RESUME HERE
+
+Paused at 10:03 on 20 Dec under rules/LANE.md (Cluster 3). X315/weights
+requested in 5798962 at 09:59, awaiting ORCH. All local runs have ended.
+Time limit on this resumption was 13:55. Use the updated time limit and
+core override supplied by ORCH. No GAP. No new or inherited obligations
+on the tested roots at 2df7ddd. The additional revision 8ba1846 is a
+candidate until the last job returns. No result.md until then.
+
+* Generator --check on 8ba1846 matched --out exactly across 117 outputs
+  (94 Data, 23 Proofs). The earlier note saying 116 overlooked the extra
+  equations module. Time 74.54 s, 71.40 user, 2.61 system, 204816 KiB on
+  shared cores 12–13. [Coverage](coverage.txt) checked all imports with
+  check.import_graph, in agreement with [audit](audit.txt) on 4320 modules.
+  Run `swarm/sw run X315 swarm/X315/build_coverage.py` to reproduce. Both
+  complete scripts cover all their targets. The 19 modules affected by
+  the final change are 13-only or downstream, none in 20. The only test
+  affected is OneCircleWitness. No more local builds required.
+* Read [INBOX](INBOX.md), [brief](BRIEF.md), [measurements](measurements.md)
+  and [the outstanding request](cluster/README.md#weights). The first
+  three results are already summarized. Reproduced bench.txt, families.txt,
+  terms.txt and build.txt from the returned files, all clean. The raw
+  .tsv and build logs stay in cluster_out/ ignored. Keep the main branch
+  JOBS.md on merge and leave the orchestrator's modified swarm/sw alone.
+  The worktree index restrictions described above still apply.
+* For weights use the following commands at the root, replacing the paths
+  with the returned results/ and logs/ directories and the Slurm log.
+  Prefix with SW_CORES and SW_MEM_GB as applicable. Preserve the small
+  JSON files under evidence/weights/ like bench and families. No large logs.
+
+```bash
+swarm/sw run X315 swarm/X315/results.py RESULTS --weights 8ba1846 > swarm/X315/weights.txt
+swarm/sw run X315 swarm/X315/weight_build.py LOGS SLURM_TXT > swarm/X315/weight_build.txt
+```
+
+* The job first runs Lake then the pairs. The Lake and axiom stage is
+  independently usable if a profile times out. Inspect the Slurm status
+  and six matched times and memory peaks, staying clear about any failed
+  checks. If an issue is trivial repair it, otherwise the earlier passing
+  2df7ddd remains a verified alternative. Use the same frozen interfaces.
+  If the build passes with the expected gains, no further tuning. Report
+  job results per root in result.md as PROOF_LANE End and pressure guide
+  say, then commit, sync and finish. The orchestrator runs the integrated
+  check before merging. Make no claims of independent review.

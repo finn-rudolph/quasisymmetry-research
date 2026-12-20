@@ -29,8 +29,8 @@ and changes the printed monomials. For example, give the exponent in
 | Whole InvMid, both | 98.83 | 178.44 | 8.36 | 20.9 | 8.45 | 5.68 |
 
 Definitions alone reproduce 99.1% of the original whole-file typeclass
-counter and 95.6% of CPU. The full file uses 24.2× less CPU after the
-change. Its wall time falls by a factor of 44.6, or 47.3 subtracting the
+counter and 95.6% of CPU. The full file's CPU time falls by a factor
+of 24.2. Its wall time falls by a factor of 44.6, or 47.3 subtracting the
 import counter of each run. Its checking time barely moves. This isolates
 the main cost to resolving overloaded arithmetic in definitions.
 The counts support using **both** annotations. The first run of the
@@ -75,8 +75,8 @@ in either environment. The interface serves other declarations in
 files imported by 20. For example [radial](../../lean-pressure/QS/Proofs/TransverseAlgForced.lean)
 uses `h.Q` and [Path](../../lean-pressure/QS/Proofs/TransverseInvPathBase.lean)
 extends `Correct`. These data distinguish compilation dependencies from
-proof dependencies. This comparison checks dependency edges, not equality
-of terms.
+proof dependencies. This comparison checks dependency edges. It does
+not establish equality of proof terms.
 
 ## 3. Other generated rows, pole tests and local calculations
 
