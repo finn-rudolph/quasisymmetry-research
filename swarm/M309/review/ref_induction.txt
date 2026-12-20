@@ -1,0 +1,13 @@
+m=2 c20: coefficient of f2' = 2/3; other f_(>=m) jets: []
+m=2: induction step holds
+m=3 c30: coefficient of f3' = 3/4; other f_(>=m) jets: []
+m=3: induction step holds
+m=4 c40: coefficient of f4' = 4/5; other f_(>=m) jets: []
+m=4: induction step holds
+m=5 c50: coefficient of f5' = 5/6; other f_(>=m) jets: []
+m=5: induction step holds
+m=6 c60: coefficient of f6' = 6/7; other f_(>=m) jets: []
+m=6: induction step holds
+m=7 c70: coefficient of f7' = 7/8; other f_(>=m) jets: []
+m=7: induction step holds
+PASS induction m = 2..7: constant data are forced

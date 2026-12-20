@@ -1,0 +1,26 @@
+F1 = [0, 0, -1/25, 23/375]
+eps^1: free parameters ['r14', 't12', 't13', 't14', 'z11', 'z12', 'z13', 'z14']  those entering orders < 7: ['z11']
+  b1_r(l=1) leading: [0, -22325625000000000000*I/3657594384281291407, 11162812500000000000*I/3657594384281291407]
+  x1 (tilt) leading: [0, 0, -558140625000000000000/3657594384281291407, -576745312500000000000/3657594384281291407]   -> tilt order j0 = 2 expected
+eps^2: radial l=0 constraint <nu1 b1_r> = [0, 0, 0, 0, 0, 0, 0]
+  l=2 forced system consistent: True
+  l=2 free parameters: ['r14', 't12', 't13', 't14', 'z11', 'z12', 'z13', 'z14']
+  l=0 forced system consistent: True
+  l=0 free parameters: ['n0', 'n1', 'n10', 'n11', 'n12', 'n13', 'n14', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'r14', 't14', 'z14']
+  profile equations solvable: True
+  profile residual after substitution (x^0..x^11): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  leftover (top-order) parameters set to 0: ['n12', 'n13', 'n14', 'r14', 't14', 'z14']
+  n0 (mean lambda change at eps^2, x^0..x^6): [0, 0, 0, -1196240475937500000000000000000000000000000/13377996679926039197100441431652039649, -3568784086546875000000000000000000000000000/13377996679926039197100441431652039649, 44748254840625000000000000000000000000000/13377996679926039197100441431652039649, 8942018138672787000000000000000000000000000/13377996679926039197100441431652039649]
+  b2_0 leading (theta, z): [0, 0, 0, 0, -299060118984375000000000000000000000000000/13377996679926039197100441431652039649] [0, 0, 0, 0, 149530059492187500000000000000000000000000/13377996679926039197100441431652039649]
+  dLam2 (change of Lambda~ at eps^2): [0, 0, 0, -717744285562500000000000000000000000000000/13377996679926039197100441431652039649, -2260894499521875000000000000000000000000000/13377996679926039197100441431652039649, 136725855879375000000000000000000000000000/13377996679926039197100441431652039649, 6323232165450795000000000000000000000000000/13377996679926039197100441431652039649]
+eps^3: l=1 lowest x-order of the forcing: 3
+eps^3: l=1 forced system consistent: True
+  l=1 free parameters: ['r14', 't12', 't13', 't14', 'z11', 'z12', 'z13', 'z14']
+eps^3: l=3 lowest x-order of the forcing: 3
+eps^3: l=3 forced system consistent: True
+  l=3 free parameters: ['r14', 't12', 't13', 't14', 'z11', 'z12', 'z13', 'z14']
+lowest x-order of a nonzero residual, per eps power (None = none below x^12): {1: 11, 2: 11, 3: 11}
+lowest x-order of x_p, per (eps power, harmonic): {(1, 1): 2, (1, -1): 2, (2, 0): 3, (2, 2): 2, (2, -2): 2, (3, 1): 2, (3, -1): 2, (3, 3): 2, (3, -3): 2}
+ADMISSIBLE (all x_p = O(x)): True
+FINAL: nonzero residual coefficients (x^0..x^6, eps^1..eps^3, all harmonics): 0
+FINAL: forced systems consistent at eps^2 (l=0,2) and eps^3 (l=1,3): True

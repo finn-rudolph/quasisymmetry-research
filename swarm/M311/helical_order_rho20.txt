@@ -1,4 +1,4 @@
-P = 4  N = 15  lam1 = -16/45  mode b = O(x^4)  trusted orders x^0..x^6
+P = 4  N = 15  lam1 = -16/45  mode b = O(x^4)  trusted orders x^0..x^6  gauge: free symbols = 0
 eps^1: mode amplitude symbol zm_11 ; b1_r leading (x^KM, x^KM+1) [0, 1609052445000000000*I/100853603961256241]
 eps^2: l=2: forcing from x^5; system consistent: True
 eps^2: l=0 radial constraint (must vanish): [0, 0, 0, 0, 0, 0, 0]

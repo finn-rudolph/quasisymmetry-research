@@ -1,0 +1,9 @@
+rows with j2 and cubic pair: {'Q': 46, 'C': 260, 'M': 813, 'N': 2243, 'A': 5310, 'B': 15311} 1 s
+Q: pair part 0 terms, variables []
+C: pair part 0 terms, variables []
+M: pair part 0 terms, variables []
+N: pair part 2 terms, variables ['a3', 'c3'] | minus X158 (1): 0 terms
+A: pair part 2 terms, variables ['b3', 'd3'] | minus X158 (1): 0 terms
+B: pair part 4 terms, variables ['P0', 'a3', 'b3', 'c3', 'd3', 'nu'] | minus X158 (1): 0 terms
+done 1 s
+EXIT 0
