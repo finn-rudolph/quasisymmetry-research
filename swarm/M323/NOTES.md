@@ -1,13 +1,17 @@
-STATUS 16:56 | now: shear_formula proved up to 1 named lemma advance_first_variation (FV identity, C.1-C.3) | since last: 7.3 fully proved (advance_known_leaf, winding_integral, advance_continuousOn); Theta differentiable under the integral (advance_hasDerivAt_integral); origin/swarm merged | next: scope FV, end checks at 18:05, result.md
+STATUS 17:06 | now: shear_formula proved up to 1 named lemma advance_first_variation (FV pointwise variation + C.2 F2/F3) | since last: C.3 algebra and C.2 (F1) proved as lemmas (shear_algebra, leaf_shear_integrand, inner_gradient_xsq, integral_deriv_periodic); M322 merged (done) | next: root build, end checks at 18:05, result.md
 
 # M323 notes
 
 Target: `QS.JoinShear.shear_formula` (`QS/Proofs/IsodynamicJoinShearGeometry.lean`, M306's named lemma).
-State (HEAD of branch M323): proved except for two named lemmas in
+State (HEAD of branch M323): proved except for ONE named lemma in
 `QS/Proofs/IsodynamicJoinShearTransfer.lean`:
-* `advance_eq_rotation` (M286 7.3): on (t0-delta, t0), Theta = 2 pi sigma q_B + C.
-* `advance_hasDerivAt_density` (M286 7.4-7.5 Lemma FV with C.1-C.3): Theta'(t0) = w int shearDensity * speed.
-Everything else is proved (axioms: propext, Classical.choice, Quot.sound only).
+* `advance_first_variation` (M286 7.4-7.5 Lemma FV with C.1-C.2): the integrated t-derivative of the
+  integrand of Theta equals w int shearDensity * speed.
+Proved since 16:00: advance_eq_rotation (7.3), advance_hasDerivAt_integral (differentiation under the
+integral), advance_hasDerivAt_density (from FV), and the FV/C.2/C.3 pieces shear_algebra (C.3),
+shearDensity_eq, advanceDensity_eq, leaf_shear_integrand, inner_gradient_xsq (C.2 F1),
+integral_deriv_periodic (FV beta term). M322 merged at 17:05 (meridian_closure, profile_row_middle
+proved there); conflict only in the imports of IsodynamicJoinShearGeometry.lean, both kept.
 
 Files:
 * `QS/Proofs/IsodynamicJoinShearTransfer.lean` (new): rotation number, advance, Binet-Cauchy quotient,
@@ -29,6 +33,10 @@ Route (departs from M286 7.1-7.2):
   constant. C.4 in one variable via the angle phi (cos phi = (2x-a-b)/(b-a)); first return via the
   height z = <gamma - o, e> (z' = -mu (K - P x/2)) and the Rodrigues form of the Z-orbit.
 
-To continue: the two named lemmas. 7.3 needs the field-line azimuth lift on known leaves
-(QS.exists_azimuth_lift), R-invariance of A/(|B|^2 rho^2) and an integer winding. FV needs
-differentiation under the integral in t (joint smoothness of X) and the C.2 identities on S0.
+To continue: `advance_first_variation`. Missing: (i) the pointwise first variation along
+gamma_t = X t (u0 + th k') with the projected speed |pi_perp gamma'| (frame N = BxZ/G, T = E x N, E;
+d_t gamma = alpha N + beta T + eps E with alpha = w/G; the E-term vanishes since R omega = 0 on the
+join by Cl; dN_T gives -alpha k |sigma|; the beta-term is a th-derivative, integral_deriv_periodic);
+(ii) C.2 (F2) X(G^2) = F0 Xx + x Phi1 - 2 A A1 (needs X F = Phi1, X<B,Z> = A1 from the 1-jet and Cl
+for |Z|^2 = x across S0) and (F3) l k = P x/G^2 + A^2 U/G^4 (from (N): nabla_B B = P G N_perp);
+(F1) is inner_gradient_xsq, C.3 is leaf_shear_integrand.
