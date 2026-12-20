@@ -20,10 +20,12 @@ are frozen from the opening of R25.
    definitions, objects; not lines). ENDED 16:01; review ACCEPTED (7d22e23).
 4. **X313** (route 19→30, X312 review next step 2; repository, Astra xhigh, 8-11, 2 GB, 5 h) and
    **M276** (fresh proof of 30 on the closed-line plateau, next step 1; repository, Fable 5.2 xhigh,
-   12-15, 2 GB, 4 h): brief writers started 12-20 03:35. The user, 20 Dec: launch each when its
+   12-15, 2 GB, 4 h): brief writers started 12-20 03:35. X313 LAUNCHED 03:47 (referee queued). The user, 20 Dec: launch each when its
    brief is ready (no further go needed). Both writers are pointed to the user's remark that there
-   are counterexamples in R^{2,1} (positive definiteness, not flatness, matters; no source in the
-   repository); each decides whether its brief uses it.
+   are counterexamples in R^{2,1} (positive definiteness, not flatness, matters); each decides whether
+   its brief uses it. Correction (X313's writer): the repository records one, M126 Theorem 2
+   (reports/geometric.tex, "Why positivity is necessary"): Lorentz-invariant vacuum field with a closed
+   elliptic axis; it refutes "symmetric => no closed elliptic axis", not the pressure theorem itself.
 5. **X314** (outside the R25 aim, the user wants it, 20 Dec): analytic fields, QS on two flux surfaces ⇒
    axisymmetry, or a counterexample (OPEN_QUESTIONS 2.b, analytic case; tried before without success).
    Repository, Astra persistent, cores 4-7, 2 GB, 6 h. Brief writer started 12-20 03:58; launch when the
