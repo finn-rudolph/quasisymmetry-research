@@ -1,4 +1,4 @@
-STATUS 16:00 | now: CK.sumSolves (evaluation of the formal solution) | since last: phi_bound proved, so CK.formalSolution is complete; quasilinearLocal now depends only on CK.sumSolves | next: decompose and prove sumSolves
+STATUS 16:35 | now: proving the evaluation lemmas of QS/Lib/DoubleSeriesEval.lean | since last: sumSolves proved from 8 named evaluation lemmas (Cauchy products, substitution, termwise derivatives, analyticity) | next: prove them
 
 ## Layout (M324)
 - `lean-pressure/QS/Lib/CauchyKovalevskayaLocal.lean`: `CK.quasilinearLocal` proved from `CK.quasilinearZero`
