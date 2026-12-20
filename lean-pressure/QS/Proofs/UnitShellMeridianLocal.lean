@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.UnitShellMeridianCurve
+public import QS.Proofs.UnitShellMeridianHodograph
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -14,13 +14,11 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! Lane M327. M186's integrable solution near one point of the meridian (`swarm/M186/review/
-shell.md`, "What must hold at the join"): with `f = ρ(K(ψ) - P(ψ)ρ²/2)` and
-`c = ρ² - a(ψ) - f²`, the lifts `∂ρ + f ∂ψ`, `∂z + √c ∂ψ` commute when the normalized profile
-system `K² - 1 - aK' + Ka'/2 = 0`, `K' - 2KP + aP'/2 - Pa'/4 = 0`, `3P²/4 - P'/2 = 0` holds. Then a
-solution with `∇φ = (f, √c)` exists near a moving point of the meridian. It is built as the
-inverse of `(ψ, t) ↦ (ρ(t), z(t) + Y(ψ, t))`, where `Y_ψ = 1/√c(ρ(t), ψ)` and `Y(0, ·) = 0`
-(analytic parametric primitive, `QS.AnalyticODE`), by the analytic inverse function theorem. -/
+/-! Lane M327. M186's profiles and integrable solution at the point `t = π/2` of the meridian
+(`swarm/M186/review/shell.md`, "What must hold at the join"): the pressure `P = P₀/(1 - 3P₀ψ/2)`,
+the normalized profiles `(K, a)` from the analytic ODE (`QS.AnalyticODE`), the closed form
+`c = (L sin t / 2)²(1 + v + cos t / 2)` at flux `0`, the curve equation `z' = -ρ' f/√c`, and the
+generic hodograph construction `integrable_solution` (`UnitShellMeridianHodograph.lean`). -/
 
 @[expose] public section
 
@@ -29,12 +27,6 @@ namespace QS.UnitShell.Meridian
 open Set Filter Topology Real QS.CK
 
 noncomputable section
-
-/-- M186's `f = ψ_ρ = ρ(K - Px/2)`. -/
-def fF (K P : ℝ → ℝ) (ρ ψ : ℝ) : ℝ := ρ * (K ψ - P ψ * ρ ^ 2 / 2)
-
-/-- M186's `c = x - a - f² = ψ_z²` (`Φ = 1`). -/
-def cF (K P a : ℝ → ℝ) (ρ ψ : ℝ) : ℝ := ρ ^ 2 - a ψ - fF K P ρ ψ ^ 2
 
 /-- The pressure profile `P = P₀/(1 - 3P₀ψ/2)`, the solution of `P' = 3P²/2`. -/
 def Pf (v ψ : ℝ) : ℝ := P0 v / (1 - 3 * P0 v * ψ / 2)
@@ -145,30 +137,6 @@ theorem profiles {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) :
     fun ψ hψ => analyticAt_snd.comp (hy ψ (hsub ψ hψ).1), by simp only [hy0], by simp only [hy0],
     fun ψ hψ => ⟨(hyd ψ (hsub ψ hψ).1).fst, (hyd ψ (hsub ψ hψ).1).snd,
       (hδb ψ (hsub ψ hψ).2).2.ne', (hδb ψ (hsub ψ hψ).2).1.ne'⟩⟩
-
-/-! ### The integrable solution -/
-
-/-- **Commuting lifts give a local solution** (M186: "The commuting lifts give a solution on an
-arc and imply `Δ*ψ = f_ρ - f/ρ - a'/2 = -xP - a'/2`"). Generic in the profiles and in the curve
-`(r, z)`, which must solve `z' = -r' f/√c` at flux `0` near a point with `r' ≠ 0`. -/
-theorem integrable_solution {K a P K' a' P' : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
-    (hK : AnalyticOnNhd ℝ K (Ioo (-ε) ε)) (ha : AnalyticOnNhd ℝ a (Ioo (-ε) ε))
-    (hP : AnalyticOnNhd ℝ P (Ioo (-ε) ε))
-    (dK : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt K (K' ψ) ψ)
-    (da : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt a (a' ψ) ψ)
-    (dP : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt P (P' ψ) ψ)
-    (e0 : ∀ ψ ∈ Ioo (-ε) ε, K ψ ^ 2 - 1 - a ψ * K' ψ + K ψ * a' ψ / 2 = 0)
-    (e1 : ∀ ψ ∈ Ioo (-ε) ε, K' ψ - 2 * K ψ * P ψ + a ψ * P' ψ / 2 - P ψ * a' ψ / 4 = 0)
-    (e2 : ∀ ψ ∈ Ioo (-ε) ε, 3 * P ψ ^ 2 / 4 - P' ψ / 2 = 0)
-    {r z r' z' : ℝ → ℝ} {t₀ : ℝ} (hr : AnalyticAt ℝ r t₀) (hz : AnalyticAt ℝ z t₀)
-    (dr : ∀ᶠ t in 𝓝 t₀, HasDerivAt r (r' t) t) (dz : ∀ᶠ t in 𝓝 t₀, HasDerivAt z (z' t) t)
-    (hr' : r' t₀ ≠ 0) (hr0 : 0 < r t₀) (hc : 0 < cF K P a (r t₀) 0)
-    (curve : ∀ᶠ t in 𝓝 t₀, z' t = -r' t * fF K P (r t) 0 / Real.sqrt (cF K P a (r t) 0)) :
-    ∃ φ : ℝ × ℝ → ℝ, AnalyticAt ℝ φ (r t₀, z t₀) ∧
-      (∀ᶠ y in 𝓝 (r t₀, z t₀), d₁ (d₁ φ) y + d₂ (d₂ φ) y =
-        d₁ φ y / y.1 - y.1 ^ 2 * P (φ y) - deriv a (φ y) / 2) ∧
-      (∀ᶠ t in 𝓝 t₀, φ (r t, z t) = 0) ∧
-      ∀ᶠ y in 𝓝 (r t₀, z t₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := sorry
 
 /-! ### The application to the meridian -/
 
