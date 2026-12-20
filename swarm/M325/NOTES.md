@@ -1,4 +1,4 @@
-STATUS 15:47 | now: the Boozer family `exists_boozerFamily` (only new sorry) | since last: CK existence, Map/Field/Join/IsoJoin for m = 1 all proved, circularVacuum_one wired | next: prove exists_boozerFamily (parametric integral + inverse)
+STATUS 16:16 | now: end checks and result.md | since last: Boozer charts and reparametrization lemma proved (commits 59146b7, 3bf8512), origin/swarm merged (f0ed024); circularVacuum_one rests only on the inherited QS.CK.quasilinearLocal (M324) | next: result.md, commit, sync
 
 # M325 notes (`IsoJoin.circularVacuum_one`, pairing one)
 
@@ -27,3 +27,19 @@ STATUS 15:47 | now: the Boozer family `exists_boozerFamily` (only new sorry) | s
   `rJ 0 ≠ rJ π`, rotation action, assembly. All proved.
 - `QS.IsoJoin.circularVacuum_one` now lives in QS/Proofs/CircularVacuumOneIsoJoin.lean, proved
   from `QS.CircularVacuumOne.exists_boozerFamily` (named sorry, the Boozer charts).
+
+## State at 16:16
+
+- `QS/Proofs/CircularVacuumOneBoozer.lean`: forms `b = -a⁻¹ dθ + dφ`, `c = κ dθ + dφ` in the
+  flux chart (`boozer_b`, `boozer_c`), the Boozer chart `chartB` of a leaf (joint chart,
+  rotation orbit), and `exists_boozerFamily`, from `exists_reparam`.
+- `QS/Proofs/CircularVacuumOneReparam.lean` (`Reparam.exists_inverse`): parametric primitive
+  `θ ∫₀¹ w(t, θ s) ds` (`ContDiffOn.parametric_intervalIntegral`), normalized, leafwise inverse
+  by `Function.invFun`, smoothness by the inverse function theorem for `(t, θ) ↦ (t, nprim)`,
+  derivative by `HasDerivAt.of_local_left_inverse`. No sorry.
+- `#print axioms QS.IsoJoin.circularVacuum_one`: propext, sorryAx, Classical.choice, Quot.sound;
+  the only `sorry` in the import closure is `QS.CK.quasilinearLocal` (M324's statement), by the
+  build log of all five Isodynamic*_witness modules after merging origin/swarm.
+- No analytic-ODE lemma was written (M327's request): the route uses `QS.CauchyKovalevskaya`
+  directly and needs no ODE.
+
