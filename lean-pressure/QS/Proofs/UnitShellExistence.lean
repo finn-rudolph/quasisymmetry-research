@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.UnitShell
 public import QS.Lib.CauchyKovalevskayaCurve
+public import QS.Proofs.UnitShellFlow
 public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Analytic.Constructions
@@ -21,7 +22,7 @@ and profiles (fact [0eb11dc3], M186 `review/shell.md` lines 22–30 and §"Closu
 Grad–Shafranov Cauchy problem along it solved by X320's `QS.CauchyKovalevskaya` through
 `QS.CK.normalCoordinates` (application `unitStrength`, from `swarm/X320/fit.lean`), unit strength
 extended from M186's integrable arc solution by analytic continuation, and the normal-flow flux
-coordinates of the solution. -/
+coordinates of the solution (`QS.UnitShell.Flow.normalFlow`, `UnitShellFlow.lean`). -/
 
 @[expose] public section
 
@@ -111,24 +112,6 @@ theorem meridian : ∃ (L : ℝ) (γ ν : ℝ → ℝ × ℝ) (P a : ℝ → ℝ
       CurveSolutionAt γ ν (shellRHS P a) (fun _ => 0) (shellNormal γ a) s₀ φ ∧
       ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := sorry
 
-/-- **Normal-flow flux coordinates** around a closed regular level curve of an analytic function:
-the flow of `∇ψ/|∇ψ|²` from the curve, for flux times in a small interval. -/
-theorem normalFlow {L : ℝ} {γ : ℝ → ℝ × ℝ} {U : Set (ℝ × ℝ)} {ψ : ℝ × ℝ → ℝ}
-    (hL : 0 < L) (per : Function.Periodic γ L) (hγ : ∀ s, AnalyticAt ℝ γ s)
-    (emb : ∀ s r, γ s = γ r → ∃ k : ℤ, s - r = (k : ℝ) * L) (imm : ∀ s, deriv γ s ≠ 0)
-    (hU : IsOpen U) (sub : Set.range γ ⊆ U) (hψ : AnalyticOnNhd ℝ ψ U)
-    (val : ∀ s, ψ (γ s) = 0) (reg : ∀ y ∈ U, d₁ ψ y ^ 2 + d₂ ψ y ^ 2 ≠ 0) :
-    ∃ δ > 0, ∃ Y : ℝ × ℝ → ℝ × ℝ,
-      ContDiffOn ℝ ∞ Y (Set.Ioo (-δ) δ ×ˢ Set.univ) ∧
-      Y '' (Set.Ioo (-δ) δ ×ˢ Set.univ) ⊆ U ∧ IsOpen (Y '' (Set.Ioo (-δ) δ ×ˢ Set.univ)) ∧
-      (∀ m, fderiv ℝ Y (0, m) (0, 1) = deriv γ m) ∧
-      (∀ r ∈ Set.Ioo (-δ) δ, ∀ m, ψ (Y (r, m)) = r) ∧ (∀ r m, Y (r, m + L) = Y (r, m)) ∧
-      (∀ r ∈ Set.Ioo (-δ) δ, ∀ m m', Y (r, m) = Y (r, m') → ∃ i : ℤ, m - m' = (i : ℝ) * L) ∧
-      (∀ r ∈ Set.Ioo (-δ) δ, ∀ m, fderiv ℝ Y (r, m) (0, 1) ≠ 0) ∧
-      ∀ r ∈ Set.Ioo (-δ) δ, ∀ m, fderiv ℝ Y (r, m) (1, 0) =
-        (d₁ ψ (Y (r, m)) ^ 2 + d₂ ψ (Y (r, m)) ^ 2)⁻¹ • (d₁ ψ (Y (r, m)), d₂ ψ (Y (r, m))) :=
-  sorry
-
 /-- Unit strength holds near one point of the curve, hence on the component of the curve by the
 identity theorem. -/
 theorem unit_extend {γ : ℝ → ℝ × ℝ} {U : Set (ℝ × ℝ)} {ψ : ℝ × ℝ → ℝ} {a : ℝ → ℝ}
@@ -203,6 +186,7 @@ theorem profiles {P a : ℝ → ℝ} {δ₀ : ℝ}
 /-- Assembly of a valid shell from the curve solution, its unit strength and flux coordinates. -/
 theorem assemble {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {P a : ℝ → ℝ} {U : Set (ℝ × ℝ)} {ψ : ℝ × ℝ → ℝ}
     {δ₀ : ℝ} (C : NormalCurve L γ ν) (speed : ∀ s, lengthSq (deriv γ s) = 1)
+    (gap : ∀ s, a 0 < (γ s).1 ^ 2)
     (sol : CurveSolution γ ν (shellRHS P a) (fun _ => 0) (shellNormal γ a) U ψ)
     (hU : ∀ y ∈ U, 0 < y.1)
     (prof : ∀ r ∈ Set.Ioo (-δ₀) δ₀, AnalyticAt ℝ P r ∧ AnalyticAt ℝ a r ∧ 0 < a r)
@@ -210,9 +194,8 @@ theorem assemble {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {P a : ℝ → ℝ} {U :
     (band : ∀ y ∈ U, ψ y ∈ Set.Ioo (-δ₀) δ₀) (reg : ∀ y ∈ U, d₁ ψ y ^ 2 + d₂ ψ y ^ 2 ≠ 0) :
     ∃ S : UnitShell, S.Valid := by
   obtain ⟨δ, hδ, Y, hYs, hYU, hYo, hY0, hlev, hper, hemb, himm, hflow⟩ :=
-    normalFlow C.period_pos C.periodic C.analytic C.embedded
-      (fun s h => by have := C.regular s; rw [h] at this; simp [lengthSq] at this)
-      sol.isOpen sol.contains sol.analytic sol.value reg
+    Flow.normalFlow C sol.isOpen sol.contains sol.analytic sol.value
+      (fun s => by rw [sol.normal s]; exact Real.sqrt_pos.mpr (sub_pos.mpr (gap s)))
   have hJ : ∀ r ∈ Set.Ioo (-δ) δ, r ∈ Set.Ioo (-δ₀) δ₀ := fun r hr => by
     have := band _ (hYU ⟨(r, 0), ⟨hr, trivial⟩, rfl⟩)
     rwa [hlev r hr 0] at this
@@ -300,7 +283,7 @@ public theorem UnitShell.exists_valid : ∃ S : UnitShell, S.Valid := by
   have solW : CurveSolution γ ν (shellRHS P a) (fun _ => 0) (shellNormal γ a) W ψ :=
     ⟨hWo, hγW, fun y hy => sol.analytic y (hsub hy.1.1), fun y hy => sol.equation y (hsub hy.1.1),
       sol.value, sol.normal⟩
-  exact assemble C speed solW (fun y hy => (hU y (hsub hy.1.1)).1) prof
+  exact assemble C speed gap solW (fun y hy => (hU y (hsub hy.1.1)).1) prof
     (fun y hy => hunit' y hy.1.1) (fun y hy => hy.1.2) (fun y hy => hy.2)
 
 end QS
