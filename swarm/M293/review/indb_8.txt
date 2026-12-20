@@ -1,0 +1,58 @@
+rows: {'Q': 46, 'C': 260, 'M': 813}
+order s^0: nonzero {'Q': 4, 'C': 25, 'M': 18} | 2 s
+   solve c30 from M0 (17 terms)
+   solve b02 from Q0 (3 terms)
+   c30 = -S*c21 + S*c03 + c12 + 1/16
+   b02 = S*b11 + b20 - 1/4
+   left at order 0: C0 1/8*nu^2*I2 + 1/8*nu*b20 + 1/16*nu*pp + 1/8*nu*Z - 1/16*nu - 1/2*j2
+   pool: [('C0', 6)]
+order s^1: nonzero {'Q': 4, 'C': 20, 'M': 10, 'Ric': 1} | 2 s
+   solve X1 from Ric1 (0 terms)
+   solve V1 from Q1 (0 terms)
+   solve U1 from C1 (0 terms)
+   pool: [('C0', 6)]
+order s^2: nonzero {'Q': 4, 'C': 20, 'M': 10, 'Ric': 1} | 2 s
+   solve X2 from Ric2 (0 terms)
+   solve V2 from Q2 (0 terms)
+   solve U2 from C2 (0 terms)
+   pool: [('C0', 6)]
+order s^3: nonzero {'Q': 12, 'C': 49, 'M': 31, 'Ric': 2} | 2 s
+   solve X3 from Ric3 (1 terms)
+   solve V3 from Q3 (8 terms)
+   solve U3 from C3 (31 terms)
+   pool: [('C0', 6), ('M3', 16)]
+order s^4: nonzero {'Q': 4, 'C': 20, 'M': 10} | 2 s
+   solve V4 from Q4 (3 terms)
+   solve U4 from C4 (14 terms)
+   pool: [('C0', 6), ('M3', 16), ('M4', 4)]
+order s^5: nonzero {'Q': 4, 'C': 20, 'M': 10, 'Ric': 1} | 2 s
+   solve X5 from Ric5 (0 terms)
+   solve V5 from Q5 (0 terms)
+   solve U5 from C5 (0 terms)
+   pool: [('C0', 6), ('M3', 16), ('M4', 4)]
+order s^6: nonzero {'Q': 73, 'C': 209, 'M': 161, 'Ric': 32} | 2 s
+   solve X6 from Ric6 (31 terms)
+   solve U6 from C6 (223 terms)
+   pool: [('C0', 6), ('M3', 16), ('M4', 4), ('Q6', 31), ('M6', 173)]
+order s^7: nonzero {'Q': 46, 'C': 131, 'M': 81, 'Ric': 18} | 2 s
+   solve X7 from Ric7 (17 terms)
+   solve V7 from Q7 (42 terms)
+   solve U7 from C7 (114 terms)
+   pool: [('C0', 6), ('M3', 16), ('M4', 4), ('Q6', 31), ('M6', 173), ('M7', 59)]
+order s^8: nonzero {'Q': 10, 'C': 48, 'M': 17, 'Ric': 4} | 2 s
+   solve X8 from Ric8 (3 terms)
+   solve V8 from Q8 (6 terms)
+   solve U8 from C8 (28 terms)
+   pool: [('C0', 6), ('M3', 16), ('M4', 4), ('Q6', 31), ('M6', 173), ('M7', 59), ('M8', 9)]
+   solve I4 from M3 (15 terms)
+   solve pp from C0 (5 terms)
+solved: ['c30', 'b02', 'X1', 'V1', 'U1', 'X2', 'V2', 'U2', 'X3', 'V3', 'U3', 'V4', 'U4', 'X5', 'V5', 'U5', 'X6', 'U6', 'X7', 'V7', 'U7', 'X8', 'V8', 'U8', 'I4', 'pp']
+free series coefficients: ['V6', 'X4']
+   M4 4 ['nu', 'X4', 'I2', 'j2', 'Z'] -4*nu^3*X4*I2 - 4*nu^2*X4*Z + nu^2*X4 + 10*nu*X4*j2
+   Q6 33 ['nu', 'ni', 'b20', 'c12', 'I2', 'j2', 'Z'] 10/9*nu^3*I2 - 1/9*nu^2*b20 + 3/2*nu^2*Z - 103/144*nu^2 + 16/9*nu*I2^3 - 47/9*nu*j2 - 512/9*ni^4*j2^2*Z + 3328/27*ni^4*j2^2 + 512/9*ni^3*b20*j2*Z - 1088/27*ni^3*b20*j2 - 1424/9*ni^3*j2*Z^2 + 752/9*ni^3*j2*Z + 1232/135*ni^3*j2 + 64/27*ni^2*b20^2 - 112/9*ni^2*b20*Z^2 - 56/3*ni^2*b20*Z + 52/135*ni^2*b2
+   M6 122 ['nu', 'ni', 'V6', 'b20', 'c12', 'I2', 'j2', 'Z'] 
+   M7 40 ['nu', 'ni', 'X4', 'b20', 'c12', 'I2', 'j2', 'Z'] 
+   M8 10 ['nu', 'X4', 'I2', 'j2', 'Z'] -32/3*nu^4*X4^2*I2^2 - 64/3*nu^3*X4^2*I2*Z + 4/3*nu^3*X4^2*I2 + 208/3*nu^2*X4^2*I2*j2 - 32/3*nu^2*X4^2*Z^2 + 4/3*nu^2*X4^2*Z + 1/3*nu^2*X4^2 + 208/3*nu*X4^2*j2*Z - 4/3*nu*X4^2*j2 - 320/3*X4^2*j2^2
+X_{4/3} = X4
+RESULT (j2 != 0 and X_{4/3} != 0 through s^8): UNIT, so X_{4/3} = 0 | 2 s
+EXIT 0
