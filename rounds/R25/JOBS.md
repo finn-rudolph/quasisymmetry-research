@@ -22,3 +22,4 @@ report).
 | 12-20 03:50 | M273/giants | NOTE | - | Dropped by the user (20 Dec), on M273's recommendation (cost_map §9): the measured run already shows the mechanism of every heavy family; the open question (where 13's typeclass time sits) needs a Lean experiment, not this measurement. Never submitted. |
 | 12-20 04:35 | X315/bench | REQ | - | 16 physical cores 80G 3h; matched RawTangent whole vs defs and typed syntax, second row Mid. Read-only 33707756, 4x4 cores. (swarm/X315/cluster/README.md) |
 | 12-20 04:47 | X315/build | REQ | - | 12 cores 192G 8h. Private cached Lake on 2df7ddd (stage ORCH tar), all affected roots, axiom checks and X235 traversal of 20. Can run beside bench. (swarm/X315/cluster/README.md) |
+| 12-20 04:48 | X315/families | REQ | - | Same tar as build. 16 physical cores, 96G, 3h. Matched per-family measurements for 6 selected modules, 4x4 cores, no M273 giants. (swarm/X315/cluster/README.md) |

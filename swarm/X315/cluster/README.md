@@ -80,3 +80,35 @@ Do not send the large raw exports, absolute path lists or build products.
 The workstation rehearsal `bash swarm/X315/cluster/build.sh --small` used
 the cached `+QS:leanArts`, the same X235 exporter, and a real axiom report
 on `Nat.add_comm`. It walked 47 names and passed.
+
+## families
+
+Use the same pinned tar as for **build** (2df7ddd), no further staging of
+Lean sources. From the repository root in conda env `qs` with the updated
+`swarm/X315/cluster/{bench.py,families.py,families.sh}`, run
+
+```bash
+bash swarm/X315/cluster/families.sh
+```
+
+**Resources** are one node, 16 physical cores (`--hint=nomultithread`),
+96 GiB and 3 h, preemptible, same resume protocol as bench. Expect 30–60
+minutes. Use the same read-only 33707756 cache, same options and same CPU
+set within each pair. The two jobs share no outputs. Use the candidate's
+complete source from the archive and the cache's matching original. Check
+that erasing the numeric annotations gives identical files. Alternate which
+source goes first. The small test `bash swarm/X315/cluster/families.sh --small`
+exercised both sources, all pairs and timing on the workstation with the
+same stand-in as bench.
+
+**Question.** Does the simple change transfer to the other large generators?
+Measure the initial real recurrence (`InvDegreeFour`), field and integral
+pole tests (`InvScaledJets`, `InvPoleLimits`), and the differentiated,
+projected and eliminated local rows (`EndSlowRules`, `EndSliceFour`,
+`EndForceElimination`). These are six completed M273 targets. No M273 giants
+are replayed here. A material regression should be isolated to the relevant
+printer before merging. Any nonzero exit leaves that pair unverified.
+The separate build job checks the imports of the actual combined revision.
+
+**Return** Slurm log and `../out/X315/families/families.tgz`, or the available
+`results/` files on error.

@@ -66,8 +66,14 @@ def cores():
     return list(found.values())
 
 
-def run(cache, out, small):
-    tasks = dict(cases(cache, small))
+def run(cache, out, small, plan=None):
+    if plan is None:
+        tasks = dict(cases(cache, small))
+        chunks = [['whole-orig', 'whole-typed'], ['defs-orig', 'defs-typed'],
+                  ['mid-orig', 'mid-typed'], ['vW40-orig', 'vW40-typed', 'vW40-exp']]
+    else:
+        tasks,chunks = plan
+    assert len(chunks)==4 and sorted(sum(chunks,[])+['header'])==sorted(tasks)
     if small:
         print('Local rehearsal only. No cluster measurements.')
         chunks = [list(tasks)]
@@ -76,8 +82,6 @@ def run(cache, out, small):
         cpu = cores()
         assert len(cpu) >= 16
         slots = [cpu[i:i+4] for i in range(0,16,4)]
-        chunks = [['whole-orig', 'whole-typed'], ['defs-orig', 'defs-typed'],
-                  ['mid-orig', 'mid-typed'], ['vW40-orig', 'vW40-typed', 'vW40-exp']]
         print(subprocess.check_output(['lean','--version'],cwd=cache,text=True).strip())
     paths = [cache/'.lake/build/lib/lean']
     paths.extend(sorted(cache.glob('.lake/packages/*/.lake/build/lib/lean')))
