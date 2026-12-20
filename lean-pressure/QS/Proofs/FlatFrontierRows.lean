@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -13,7 +14,7 @@ here as a module of the pressure package with unchanged statements and proofs.
 Names follow `QS.Meridian.High.Data` (ZeroJoinHighSystem); the variables are unscaled, `D = i n`
 is a field of `Data`, and the rows carry forcing terms `φ₁..φ₄, φh`. -/
 
-public section
+@[expose] public section
 
 namespace QS.FlatRows
 

@@ -1,4 +1,4 @@
-STATUS 16:41 | now: shared statements at 6826987, G S O.3 proved | since last: E2a for both sources from R, HighModes from three frame bounds | next: E1 and R
+STATUS 18:19 | now: SOLVED, shared statements at bfe5600 | since last: R closed, flat_highModes and FlatFrontier.proof on standard axioms | next: independent review
 
 # X321 · B4.5 high modes
 
@@ -114,3 +114,59 @@ W comparable to the maximum, which bounds the big component from below
 up to a power of Λ. The critical point test for Im Z + n X S then only
 needs Y=O(Λ) times max. Revisit R (the named exists_model) after E1 and
 push for the complete statement before cutoff 19:31 EST.
+
+17:20. No GAP. Merged X322 through 5fa1827 and extended Shell with the
+pressure pivot from J1. b6649f0 builds QS.Proofs.FlatFrontier with high
+modes now from two named obligations on R, FrontierRows.exists_model
+(reduced rows with sources) and FrontierOrbit.exists_full (full rows).
+Proved the shorter E1 above in FlatFrontierRotation, using a local interval
+of size 1/Λ near the simple zeros of Ld itself, and the same two by two
+identities evaluated for unit real directions at the join plus compactness
+for the inverse. The inverse of the normalized system solves the slow
+column uniformly because only the first two right hand sides are nonzero.
+No logarithmic losses, no integration in ψ, and no exponent bookkeeping
+besides some gain over 1. Printed axioms of FrontierOrbit.rotation, prepare,
+R_bound, driven, all just the three standard axioms. Verified the full
+root with SW_MEM_GB=4 swarm/sw lean-pressure X321 lake build QS.Proofs.FlatFrontier.
+No change to the G, S, O statements.
+
+R work at 9bb918b. Kernel is the homogeneous normalized row recurrence
+with Boolean flag to keep/drop the slow column. K.A is the normalized
+transport t M, t=λ⁻¹, K.b,K.p the W transport, K.C, K.H the constraint.
+K.cancel = (K.C K.A)/t by R.5, taken as smooth on the disk. From the
+leading terms at t=0 (Leading in KernelShape), KernelBlock and KernelPivot
+give the needed E1b inputs and reduced pivot by evaluation at t=ψ=0.
+Next add the inhomogeneous recurrence for (19), justify the error calculus
+for the iterates, and work on evaluating R at the physical fields. Time
+limit 19:31 EST with end checks from 19:11. INBOX read through 16:08.
+
+17:58. No GAP. Merged origin/swarm at 2229503 including the fixed mode
+solution. At 6757001 the two pending lemmas for R are proved from one
+named primitive_rows in FlatFrontierPrimitive, and the error propagation
+in both recurrences is proved. The input is the homogeneous system R,
+inhomogeneous symbol I including the exact V transport, and the order
+bounds for the initial equations only. At 3f79667 I have proved the
+actual system R with all its required leading data. This uses the ring
+of restrictions of smooth periodic functions on the closed strip,
+Strip.C in FlatFrontierStripRing. It carries two derivations, which give
+M310's Concrete using the metric bracket and K identities. I use M310's
+A1–3, derive A4–5 with unexpanded coefficients, and use K8, L_d, L_u.
+The scale changes for all the equations are proved. The V transport N is
+proved and the mixed derivative estimates from Gain are in place, as is
+S.7 times the unscaled slow coordinate. Built with
+SW_MEM_GB=4 swarm/sw lean-pressure X321 lake build QS.Proofs.FlatFrontierScaleConstraint QS.Proofs.FlatFrontierLeading QS.Proofs.FlatFrontierTrackBundle QS.Proofs.FlatFrontierStripError.
+Printed axioms of FrontierRows.Strip.regular, leading, fast_eq,
+constraint_eq, slow_eq, and FrontierRows.transport_V, err_sources, err_HW,
+forcing, valid. All just the three standard axioms. Next derive the
+forcing estimates of (4) and the explicit symbols for (15)–(16), then
+assemble primitive_rows. INBOX read through 17:24. Deadline 19:31 EST.
+
+18:19. End. No GAP. 682d26b resolves both input systems from the four
+strain estimates. 9d9cf68 proves those by projection on the closed strip,
+and 8573f87 closes FrontierRows.primitive_rows with only the zeroth jet
+needed for the central vanishing of H. This completes the high-mode proof
+and the shared model. Merged origin/swarm at 22391ed after the 18:14 inbox
+message about J2. The eight cached targets passed at bfe5600 (7819 jobs).
+Of 51 axiom queries, 48 including QS.FlatFrontier.proof are on the standard
+three, and the other three use the inherited QS.FiniteOrderFrontier.proof
+outside this lane. See result.md and axioms.txt. No remaining X321 work.

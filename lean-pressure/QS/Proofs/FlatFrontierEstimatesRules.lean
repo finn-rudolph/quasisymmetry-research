@@ -42,7 +42,7 @@ theorem sum_choose_real (i : ℕ) :
   exact_mod_cast Nat.sum_range_choose i
 
 /-- A Leibniz bound with a bounded factor and a factor bounded by `A`. -/
-theorem norm_iteratedFDeriv_mul_le_of_bounds {f g : E → ℂ} {x : E} (i : ℕ)
+public theorem norm_iteratedFDeriv_mul_le_of_bounds {f g : E → ℂ} {x : E} (i : ℕ)
     (hf : ContDiffAt ℝ ∞ f x) (hg : ContDiffAt ℝ ∞ g x) {K A : ℝ}
     (hK : ∀ l ≤ i, ‖iteratedFDeriv ℝ l f x‖ ≤ K) (hA : ∀ l ≤ i, ‖iteratedFDeriv ℝ l g x‖ ≤ A) :
     ‖iteratedFDeriv ℝ i (f * g) x‖ ≤ 2 ^ i * (K * A) := by
@@ -56,7 +56,7 @@ theorem norm_iteratedFDeriv_mul_le_of_bounds {f g : E → ℂ} {x : E} (i : ℕ)
     (norm_nonneg _) hK0) (Nat.cast_nonneg _)
 
 /-- The derivative in a fixed direction costs one order and the length of the direction. -/
-theorem norm_iteratedFDeriv_fderiv_apply_le {f : E → ℂ} {x : E} (i : ℕ) (w : E)
+public theorem norm_iteratedFDeriv_fderiv_apply_le {f : E → ℂ} {x : E} (i : ℕ) (w : E)
     (hf : ContDiffAt ℝ ∞ f x) :
     ‖iteratedFDeriv ℝ i (fun y => fderiv ℝ f y w) x‖ ≤
       ‖w‖ * ‖iteratedFDeriv ℝ (i + 1) f x‖ := by
@@ -72,7 +72,7 @@ theorem norm_iteratedFDeriv_fderiv_apply_le {f : E → ℂ} {x : E} (i : ℕ) (w
   exact L.le_opNorm w
 
 /-- Smoothness of a fixed directional derivative. -/
-theorem contDiffAt_fderiv_apply {f : E → ℂ} {x : E} (w : E) (hf : ContDiffAt ℝ ∞ f x) :
+public theorem contDiffAt_fderiv_apply {f : E → ℂ} {x : E} (w : E) (hf : ContDiffAt ℝ ∞ f x) :
     ContDiffAt ℝ ∞ (fun y => fderiv ℝ f y w) x :=
   (hf.fderiv_right (by simp)).clm_apply contDiffAt_const
 
