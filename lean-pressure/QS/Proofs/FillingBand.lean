@@ -1,7 +1,7 @@
 module
 
 public import QS.Statements.FillingBand
-import QS.Proofs.JointBoozerChange
+public import QS.Proofs.JointBoozerChange
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -19,14 +19,19 @@ Route (M274 REVIEW, items 4, 6 and 7):
 * **bootstrap** (`chart_contDiff`): in a joint chart `∂_i X = W_i ∘ X` with the smooth frame
   fields `W_i = frameField B s b_i c_i` of `JointBoozerFrame` (`chart_fderiv`), so `C^n` gives
   `C^(n+1)`;
-* **current** (`inner_curl_gradient`): in a `C²` chart the constant rows `B(X)·∂_θX = b_θ`,
-  `B(X)·∂_φX = b_φ` and the symmetry of `∂_θ∂_φX` give `curl B · (∂_θX × ∂_φX) = 0`, and
-  `∂_θX × ∂_φX = (det / |B|²) ∇s` with `det ≠ 0`;
-* **pressure** (`pressure_leaf`): `∇p = curl B × B` is normal to the leaf, so `p ∘ X` has zero
+* **current** (`inner_curl_gradient_of_chart`): in a `C²` chart the constant rows
+  `B(X)·∂_θX = b_θ`, `B(X)·∂_φX = b_φ` and the symmetry of `∂_θ∂_φX` give
+  `curl B · (∂_θX × ∂_φX) = 0` (`row_deriv`, `inner_sub_inner_eq_curl`), and
+  `∂_θX × ∂_φX = (det / |B|²) ∇s` with `det ≠ 0` (`cross_frameField_frameField`);
+* **pressure** (`pressure_chart`): `∇p = curl B × B` is normal to the leaf, so `p ∘ X` has zero
   derivative;
 * **interval** (`image_eq_Ioo`): `s(V)` is open (submersion), and order connected since `s`
   extended by `0` on `Γ` is continuous on the connected `U` (enclosed sublevels at arbitrarily
-  small values); `inf = 0` by `small`, bounded by `bounded`. -/
+  small values); `inf = 0` by `small`, bounded by `bounded`.
+
+The bootstrap and the current tangency use only `FrameHyp`, not the pressure. They are exported
+as `QS.JointBoozer.contDiff_of_isJointChart` and
+`QS.JointBoozer.inner_curl_gradient_of_isJointChart` for the other bridges. -/
 
 namespace QS.FillingBandProof
 
@@ -340,6 +345,28 @@ private theorem image_eq_Ioo (h : IsQuasisymmetricFilling U Γ B p s) :
     exact hJc.out ⟨y, hy, rfl⟩ hb ⟨hyz.le, hzb.le⟩
 
 end QS.FillingBandProof
+
+/-! ### Reusable consequences of `FrameHyp` alone (no leafwise pressure) -/
+
+open scoped ContDiff in
+open QS QS.JointBoozer in
+/-- Every joint chart on a leaf of a region with `FrameHyp` is smooth (the bootstrap of
+M274 REVIEW, item 4). No pressure condition is used. -/
+public theorem QS.JointBoozer.contDiff_of_isJointChart {V : Set E3} {B : E3 → E3} {s : E3 → ℝ}
+    {t : ℝ} {X : ℝ × ℝ → E3} (hF : FrameHyp V B s) (hX : IsJointChart (leaf V s t) B s X) :
+    ContDiff ℝ ∞ X :=
+  QS.FillingBandProof.chart_contDiff hF hX
+
+open QS QS.JointBoozer in
+/-- On a leaf that carries a joint chart, the current is tangent: `curl B · ∇s = 0`
+(M274 REVIEW, item 6). No pressure condition is used. -/
+public theorem QS.JointBoozer.inner_curl_gradient_of_isJointChart {V : Set E3} {B : E3 → E3}
+    {s : E3 → ℝ} {t : ℝ} {X : ℝ × ℝ → E3} (hF : FrameHyp V B s)
+    (hX : IsJointChart (leaf V s t) B s X) {x : E3} (hx : x ∈ leaf V s t) :
+    inner ℝ (curl B x) (gradient s x) = 0 := by
+  rw [← hX.range_eq] at hx
+  obtain ⟨u, rfl⟩ := hx
+  exact QS.FillingBandProof.inner_curl_gradient_of_chart hF hX u
 
 open QS QS.FillingBandProof in
 public theorem QS.FillingBand.proof : QS.FillingBand := by
