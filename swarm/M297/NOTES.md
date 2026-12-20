@@ -1,4 +1,4 @@
-STATUS 13:54 | now: writing up | since last: 21 complete mod p for all g (two ends, QCMN, order 5); 25 all pairs inconsistent at order 6 at g=4/49,9/25,-1/9,1/4,1,-4,-1 | next: sync, return
+STATUS 14:03 | now: done | since last: 21 confirmed at second prime 65521 (all g); result.md final | next: none (see result.md next steps)
 
 # M297 notes
 
@@ -90,3 +90,8 @@ lam' = conj lam, O' = conj O: weaker system, so inconsistency is the stronger st
 - A command to test g = 1/2 in 25 (irrational t_0, via a fixed T in F_p) was denied; not retried.
 
 Result: [result.md](result.md).
+
+### 14:00 second prime
+
+`elimp.py 21 5 QCMN + 65521`, `QP=65521 resms.py ... n1`, `fac.py`, `guardtest.py`: 33 pivot factors, residual
+polynomial of degree 30 with all factors among them, all 33 inconsistent at order 5. 21 holds modulo two primes.
