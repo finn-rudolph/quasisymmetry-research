@@ -1,4 +1,4 @@
-STATUS 13:00 | now: X158 Sec.5 with H for the third harmonic: bounded r=-3/4 poles vs ordinary partners (partner34.py order 4 running); quadratic-field slices running | since last: symbolic-g eqs to cluster (3 requests, jobs 33844568/70/72/73/849), slices -1/7 -1 -29/16 -1/13 UNIT, g=-1/4 den=2 UNIT, bounded r=-3/4: X_{4/3}=0 if H!=0 | next: partner result, result.md
+STATUS 13:02 | now: fast partner beside bounded r=-3/4 poles (bounded side through h^5, partner34.py 5 f); quadratic-field slices over Q | since last: both linear-tilt partners EXCLUDED (unit ideal, bounded through h^4); fast partner dim 0 at h^4; result.md drafted | next: fast partner, finish result.md
 
 # M293 notes
 
@@ -78,5 +78,10 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
   H=-72608895/5438224. Groebner: dim 2 / 1 / 1, not yet a contradiction (out/partner34_2.txt).
 - X85 (constant curvature, cubic pair, shear): X85's engine keeps j2 free (cc_jets.py PROFILES), statement "for all
   profile constants"; cubic increments contain no j2 (M278 brief/cubic_shear.txt). Transfers (by reading).
+
+- partner34.py 4 (out/partner34_4.txt): bounded side Q,C,M through h^4 (C0 M0 M3 Q6 M6 M9 M12) + partner.
+  Linear Y^2=-1/9: UNIT (21 s). Linear Y^2=5/583: UNIT (53 s). Fast (d=4, H=-65/48): dim 0, not unit.
+- Quadratic field 2g^2+21g+2 (order 6): UNIT mod 32003 (2 s); over Q running.
+- result.md drafted (PENDING marks to fill).
 
 ## Running / next
