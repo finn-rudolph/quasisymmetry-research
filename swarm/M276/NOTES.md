@@ -1,4 +1,4 @@
-STATUS 04:22 | now: looking for structure in the raw degree-1 curl (the source of Q2) and in the pair content of the P5 rows | since last: read brief + statements + X312 controls; engine runs (rows4.py, pairparts.py); several global identities derived, all so far tautological or equivalent to the rows | next: raw curl in the complex strain variable; then decide between an integral identity and a written negative
+STATUS 04:47 | now: deciding the last experiment (complex/periodic controls for the P5 exclusion) before the write-up | since last: raw-curl structure of the rows (rawcurl.py, PASS); null-conic test done: the first pair dies at P5 there too, by X165's three residues 36-37v, 36-7v, 36+38v (nullelim.py) | next: one more structural probe until about 06:10, then result.md
 
 # M276 notes
 
@@ -20,6 +20,10 @@ Start 03:52 EST 20 Dec; deadline 07:52.
   Item 1 is the statement "Delta B has no principal-normal component on the axis".
 - **Exact identity on the whole solid** (from `J = -f K - (D_0+h) B` only):
   `F K(h) = f B(|K|^2) - grad Psi . Delta B`. Multiplying by `K h` and integrating gives a tautology.
+- **Where the rows come from** (`rawcurl.py`, exact, all checks PASS): at step m the rows `C_mi`, i >= 2, are the
+  raw curl coefficients and do not contain the free binormal term; `Q_m = (m-1) n c0 + (D - 2p) c1` (m = 2,3,4).
+  In the raw m = 2 coefficients the first pair enters as `c1 = (4/3) G' - a/3 + ...`, `c0 = b/3 + ...`
+  (G = p^2 + Y^2).
 
 ## Dead ends (with the reason)
 
@@ -31,8 +35,17 @@ Start 03:52 EST 20 Dec; deadline 07:52.
 - Commutator identities (`K(Delta P) = -div(h_K grad P)`, `L_B h_K = L_K h_B`): need the unknown entries of `h_K`.
 - Hopf argument on a flux torus for the conformal metric `|B|^2 g_T` (field lines are its geodesics,
   `|B|^2 g_T = (H dl + I dTheta)^2 + dTheta^2/|grad psi|^2`): returns Gauss-Bonnet only.
-- Lorentzian/complex null-strain branch (G=0 with p = +-Y_L): not run; the null conics are exponential, not
-  periodic, so they would not be controls for periodic-integral arguments.
+- Complex null conic (G = p^2+Y^2 = 0, Y = j p, K = 1 + xi, D xi = j n xi, one-sided pairs; `nullconic.py`,
+  `nullelim.py`, outputs `nullconic_raw.txt`, `nullelim_P4.txt`, `nullelim_P5.txt`; exact). At P4 a curve of
+  solutions with al != 0 remains (`Q3[2]`: 1087 n^4/16 + 61 n^2 pp/4 + 7 pp^2/4 = 14 n^2; al from `C32[0]`); it
+  contains the A = 1 limit of X165's first-pair family (n^2 = 56/243, pp = -28/243, v = -81/247, checked by hand).
+  At P5 the three top equations C43[4], C42[4], Q4[4] become, with v = al/(j n),
+  `-j n^3 (36-37v)/30`, `-n^3 (36-7v)/10`, `n^4 (36+38v)/5`: X165's three residues, verbatim. So no first pair on
+  the null conic: the hoped-for complex control does not exist in this ansatz. Reading: on the conic class the
+  P5 obstruction is three linear conditions on one amplitude with rational coefficients; it does not see reality
+  or signature. The ansatz is restricted (one exponential, one-sided pairs).
+- `nullsolve.py` (general Groebner basis in Singular of the same 43 equations): UNFINISHED, stopped by its 780 s
+  limit; replaced by the triangular elimination `nullelim.py` (0.3 s after the rows are built).
 
 ## Tool note
 

@@ -1,0 +1,20 @@
+stage P4 equations 15
+solved b20 from Q2[2] | value terms 4 | nonzero equations left 13
+solved ga from C32[4] | value terms 0 | nonzero equations left 12
+solved b11 from Q2[-2] | value terms 5 | nonzero equations left 6
+solved I2 from Q2[0] | value terms 2 | nonzero equations left 5
+solved c30 from C32[2] | value terms 9 | nonzero equations left 4
+solved c21 from Q3[-2] | value terms 12 | nonzero equations left 3
+solved b02 from Q3[0] | value terms 11 | nonzero equations left 2
+
+VALUE b20 (from Q2[2]) = -1831/128*j*n^3*ali - 69/64*j*n*ali*pp - 3/8*j*n*ali + 1/16*j*ni^3*ali*pp^3 - 1/24*j*ni*al + 11/32*j*ni*ali*pp^2 - 13/8*j*ni*ali*pp + j*ali*I4 - 43/16*n^2 - 1/4*ni^2*pp^2 - 3/2*pp + 19/16
+VALUE ga (from C32[4]) = 0
+VALUE b11 (from Q2[-2]) = -37/16*j*n^2 - 1/4*j*ni^2*pp^2 - 1/4*j*pp - 5/8*j + 1831/64*n^3*ali + 69/32*n*ali*pp + 3/4*n*ali - 1/8*ni^3*ali*pp^3 - 1/12*ni*al - 11/16*ni*ali*pp^2 + 13/4*ni*ali*pp - 2*ali*I4
+VALUE I2 (from Q2[0]) = 7/4*n + 1/2*ni*pp
+VALUE c30 (from C32[2]) = -78733/768*j*n^3*ali + 37/36*j*n*al - 989/128*j*n*ali*pp - 43/16*j*n*ali + 1/9*j*ni^3*al*pp^2 + 43/96*j*ni^3*ali*pp^3 + 1/9*j*ni*al*pp - 1/48*j*ni*al + 473/192*j*ni*ali*pp^2 - 559/48*j*ni*ali*pp + 43/6*j*ali*I4 - 1043/288*n^2 + 1/72*ni^4*pp^3 - 10/9*ni^2*pp^2 - 13/36*ni^2*pp + 2/9*ni*I4 - 1/3*c12 - 113/96*pp - 247/96
+VALUE c21 (from Q3[-2]) = 1175/576*j*n^2 + 1/72*j*ni^4*pp^3 - 139/144*j*ni^2*pp^2 - 13/36*j*ni^2*pp + 2/9*j*ni*I4 - 4/3*j*c12 + 3/32*j*pp - 165/32*j + 78733/768*n^3*ali - 17/18*n*al + 989/128*n*ali*pp + 43/16*n*ali - 1/9*ni^3*al*pp^2 - 43/96*ni^3*ali*pp^3 + 1/18*ni*al*pp + 1/16*ni*al - 473/192*ni*ali*pp^2 + 559/48*ni*ali*pp - 43/6*ali*I4
+VALUE b02 (from Q3[0]) = 1831/128*j*n^3*ali + 69/64*j*n*ali*pp + 3/8*j*n*ali - 1/16*j*ni^3*ali*pp^3 + 1/24*j*ni*al - 11/32*j*ni*ali*pp^2 + 13/8*j*ni*ali*pp - j*ali*I4 - 3/8*n^2 - 5/4*pp + 45/16
+
+REMAINING 2 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2

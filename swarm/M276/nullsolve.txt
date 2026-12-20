@@ -1,0 +1,7 @@
+row Q2 equations 3
+row C32 equations 5
+row Q3 equations 7
+row C43 equations 8
+row C42 equations 9
+row Q4 equations 11
+singular ok: False | reason: timeout after 780 s (killed) | seconds: 780.1 | peak rss kB: 366608
