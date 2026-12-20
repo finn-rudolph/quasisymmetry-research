@@ -37,3 +37,4 @@ report).
 | 12-20 09:51 | M279/bench | SUB | 33831723 | 9e1beb0 on branch M279 (cluster worktree ../mhd-M279 from a bundle; the user's go for 380 GB, 24 h): 8 cores (--hint=nomultithread), 380 GiB, 24:00:00 on mit_preemptable, resumable; reads run-33707756-0 only. |
 | 12-20 09:51 | M279/bench-e | SUB | 33831724 | 9e1beb0, same worktree (the user's go): 4 cores (--hint=nomultithread), 380 GiB, 08:00:00 on mit_preemptable, resumable. |
 | 12-20 09:51 | M279 | NOTE | - | Cluster worktree ../mhd-M279 (detached at refs/lanes/M279) holds the bench checkout; remove it with git worktree remove once both jobs are collected. |
+| 12-20 09:59 | X315/weights | REQ | - | 16 physical cores 96G 4h. EndForceN alone still 1715 s. Type wC in six modules, paired profiles and cached Lake plus axioms on 8ba1846 from X315/build 33815017. Stage archive as for build. (swarm/X315/cluster/README.md) |
