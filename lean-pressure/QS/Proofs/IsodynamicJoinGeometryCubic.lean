@@ -230,4 +230,45 @@ theorem cubic_roots {F₀ A K P xs : ℝ} (hP : P ≠ 0) (hA : A ≠ 0) (hF : 0 
     rw [h1]
     exact mul_ne_zero hA (mul_ne_zero hP h2.ne')
 
+/-- J1.3, the algebra: with `A = 0`, `q² = x (F₀ - U²)`, the derivative along `B` of
+`z + ν q + μ q / x` is `-U + ν dq + μ (dq / x - 2q² / x²)`, and
+`D P x · (that) = -2 P² U² x + (F₀ - U²)(4KP - 2PU - D) < 0`. -/
+theorem j13_algebra {P K F₀ x U q dq ν μ : ℝ} (hP : P ≠ 0) (hx : 0 < x) (hF : 0 < F₀)
+    (hU : U = K - P * x / 2) (hq : q ^ 2 = x * (F₀ - U ^ 2)) (hdq : dq = P * x * U + F₀ - U ^ 2)
+    (hν : ν = P / (2 * K ^ 2 + 3 * P ^ 2 + F₀ + 1)) (hμ : μ = (1 - 2 * K * ν) / P)
+    (h0 : -U + ν * dq + μ * (q * (-(x ^ 2)⁻¹ * (2 * q)) + x⁻¹ * dq) = 0) : False := by
+  have hD : 0 < 2 * K ^ 2 + 3 * P ^ 2 + F₀ + 1 := by positivity
+  set D := 2 * K ^ 2 + 3 * P ^ 2 + F₀ + 1 with hDdef
+  have key : D * P * x * (-U + ν * dq + μ * (q * (-(x ^ 2)⁻¹ * (2 * q)) + x⁻¹ * dq)) =
+      -2 * P ^ 2 * U ^ 2 * x + (F₀ - U ^ 2) * (4 * K * P - 2 * P * U - D) := by
+    have hqq : q * (-(x ^ 2)⁻¹ * (2 * q)) = -(2 * q ^ 2) / x ^ 2 := by ring
+    rw [hqq, hq, hμ, hν, hdq]
+    have hDne : D ≠ 0 := hD.ne'
+    have hxne : x ≠ 0 := hx.ne'
+    rw [hU]
+    field_simp
+    ring
+  rw [h0, mul_zero] at key
+  have hFU : 0 ≤ F₀ - U ^ 2 := by
+    have := sq_nonneg q
+    rw [hq] at this
+    exact (mul_nonneg_iff_of_pos_left hx).1 this
+  have hneg : 4 * K * P - 2 * P * U - D < 0 := by
+    rw [hDdef]; nlinarith [sq_nonneg (K - P), sq_nonneg (P + U)]
+  have hP2 : 0 < P ^ 2 := by positivity
+  have t1 : 0 ≤ P ^ 2 * U ^ 2 * x := by positivity
+  have t2 : 0 ≤ (F₀ - U ^ 2) * -(4 * K * P - 2 * P * U - D) :=
+    mul_nonneg hFU (neg_nonneg.2 hneg.le)
+  have e1 : P ^ 2 * U ^ 2 * x = 0 := by linarith
+  have e2 : (F₀ - U ^ 2) * -(4 * K * P - 2 * P * U - D) = 0 := by linarith
+  have hU0 : U = 0 := by
+    rcases mul_eq_zero.1 e1 with h1 | h1
+    · rcases mul_eq_zero.1 h1 with h2 | h2
+      · exact absurd h2 hP2.ne'
+      · exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h2
+    · exact absurd h1 hx.ne'
+  rcases mul_eq_zero.1 e2 with h1 | h1
+  · rw [hU0] at h1; linarith
+  · linarith
+
 end QS.IsodynamicJoin
