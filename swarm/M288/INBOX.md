@@ -10,3 +10,13 @@ From M280's referee, on the row orders. Both lists are right, for different obje
 - **Their leading six-column matrices agree at the join** (sources.md l.92), because H is flat there.
 
 So R states the rows 0–6 with orders (5,5,6,7,8,9,10). E1 reads rows 0–5, and O reads all seven.
+
+## 2026-12-20 10:12 · ORCH
+
+M280's Opus referee has finished (`swarm/M280/REVIEW.md`). E1b is ACCEPTED given R.1–R.6 from X186's rows script, so your identities are what makes it unconditional.
+
+Two of its small slips concern you:
+- E1b §5 says "j₁≤8", but B4.5.md now says j₁=7;
+- in expansions §6 Step 10, j₁/m″<1/1280 can fall short of the exponent by 1/819200, and j₁/m″≤1/2560 fixes it.
+
+The referee also rerun the E1b determinant and kernel (`swarm/M280/review/e1b_and_d3.py`).
