@@ -49,7 +49,9 @@ B4.4c, and a cost statement.
    polynomial loss in $N$, uniform in $nA$, exists on one arc (item 6) and extends to the meridian
    for $h,R$ (item 7). For $(Y,s,W)$ on the whole meridian the loss is $F^{-\delta J_0}$ through
    the node lemma: polynomial in $N$ only where $|J|\ge c$ on the whole join (item 9). It gives
-   the high-mode step of B4.4b (item 7).
+   the high-mode step of B4.4b (item 7). The known side is not used: only flatness on
+   $S_{t_0}$ enters, through X155's error calculus (1)–(2). So the route serves the two-sided 34
+   as well as the one-sided form that 41 consumes.
 2. **B4.4c (nonzero pairing, finite order).** Yes, for every $j\ge1$, including $j=1$ with zeros
    of $J$. The route needs **none** of $A(t_0)\ne0$, $|J|\ge c$ on the join, shear or simple
    turns. It needs analyticity along the join, M181 Lemma 2 ($F_j$ nonconstant), first-factor
