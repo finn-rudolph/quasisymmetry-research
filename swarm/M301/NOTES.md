@@ -1,4 +1,4 @@
-STATUS 12:15 | now: result.md written; optional third-order look at (I)-(III) | since last: Theorem B, Prop 4, waveform-chart form, order-2 freedom (exact bookkeeping), rank-one normal form and axis tests | next: decide on order-3 attempt, finalize
+STATUS 12:25 | now: done, final sync | since last: result.md complete; symmetry and counterexample-location remarks | next: none (lane ends; next steps in result.md)
 
 # M301 notes
 
@@ -28,6 +28,16 @@ Start 11:06 EST, deadline 15:06 EST. Cores 0-1, 3 GB.
    unchanged, lam0 drops out; the linear return condition becomes oint (lam0 - 2 tau)/beta^2 = 0.
    No contradiction found.
 - check_model.py / .txt: exact sympy checks of the algebra in 3, 4 (ALL OK). sha256 3428aba7...
+
+5. **(W*) as PDE system** (reduction.md §5): embedding X(t, z) with |X_t|^2 = Phi^2/c^2,
+   X_tt.X_j = d_j(Phi^2)/(2c^2), det = rho(z); (E) <=> rho radial. Overdetermined from degree 3 on.
+   Through degree 2 the linear part of rho is free (order2.py / .txt, ALL OK).
+6. planar_axis.py / .txt: planar wavy circles pass the rank-one axis tests (float64 sample check).
+
+## Decision on order 3 (12:25)
+Not attempted. At degree 3 the system is overdetermined by one function of t, but at that point the axis (kappa, tau)
+and s(t) are still free functions, so one compatibility relation will most likely not force delta_0 = 0. The decisive
+orders are where the free functions run out (about 4-5). That needs a dedicated lane (result.md, next step 1).
 
 ## Dead ends
 - Sign of C_G on levels (u^t = -ubar(phi)): kills even d (same as winding 0), not odd d (needs only definite

@@ -166,8 +166,9 @@ foliation of $s$ that is $C^\infty$ through $\Gamma$ is flat there.
   relabeling $\Lambda(S)$ keeps all this.
 - **(E) fails.** If $C\neq C(G)$, then (E) fails by Theorem B(a). The algebra of (a) uses only the data of the
   proposition.
-- **No rotation symmetry.** A rotation $R$ with $[R,B]=0$ annihilates all $\tilde F_k$, so $R=\mu u$ on the rank-two
-  set. Also $\alpha(R)$ is $R$-invariant, so $u/C=R/\alpha(R)$ is divergence-free, which is (E).
+- **No continuous Euclidean symmetry.** A Euclidean Killing field $V$ (rotation, translation or screw) with
+  $[V,B]=0$ annihilates all $\tilde F_k$, so $V=\mu u$ on the rank-two set. Also $\alpha(V)$ is $V$-invariant, since
+  $L_V\alpha=0$. So $u/C=V/\alpha(V)$ is divergence-free, which is (E).
 - **Flatness.** Let a label be $C^\infty$ through $\Gamma$ and define this foliation. It has the $T_i$ as levels with
   the spacing of (b). If its jet were nonzero at a core point, the jet argument of
   [M180 analytic.md, Accumulation](../M180/review/analytic.md#accumulation) would give (E). $\square$

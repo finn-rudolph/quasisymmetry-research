@@ -59,6 +59,19 @@ The rank-one normal form of row 10:
   the vacuum one with $\lambda_0$ entering only the return condition. No obstruction appears through the axis tests.
   The brief's heuristic "pinching beyond $O(R^2)$" is confirmed (width $R^d$, $d\ge3$ odd); "to every order" is false.
 
+**Where a counterexample to `d26e56f8` can live** (the brief's "say which"). B is not obtainable from the selection,
+so (E) is the open point. A counterexample needs:
+- a force-free analytic all-closed field near an axis, (W) for its canonical $G$, with $B\cdot u$ not a flux function
+  (equivalently, non-radial flux density in the waveform chart);
+- such a field automatically has no continuous Euclidean symmetry (reduction.md Prop. 4);
+- it may have rank one, with the normal form of rank_one.md, or rank two.
+
+For the other settings:
+- **Inside $Z$.** As before (90812a34).
+- **Vacuum.** `719ec79c`, with the same structure (X140 flat.md).
+- **Smooth, non-analytic fields.** Nothing here applies: the planar lemma fails, $G$ is only smooth, and the $T_i$
+  need not lie in one foliation of nested tori. Selections alone then constrain only one torus at a time.
+
 ## What failed, with scope
 
 - **No proof of A.** Nothing up to the axis tests (R1)–(R4) excludes rank one. A sign argument for $C=B\cdot u$ on

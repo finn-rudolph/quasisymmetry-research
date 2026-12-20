@@ -28,8 +28,9 @@ In (S) with all lines closed:
      along the transported binormal line $\ker\lambda$ and width $\asymp R^d$. Hence
      $$r_i=O(R_i^{\,d})\subset O(R_i^3),$$
      which sharpens the quadratic thinning of selections.md part 2.
-   - (c) **Winding.** On each level the waveform phase winds once, by $\pm2\pi/n$. The QS generator $K_i$ then has
-     class $n[\text{meridian}]\pm[Y\text{-orbit}]$. Its degree along the core is $\pm1$.
+   - (c) **Winding.** On each level in $D$ the waveform phase winds once, by $\pm2\pi/n$. For $P=I$ the QS
+     generator $K_i$ then has class $n[\text{meridian}]\pm[Y\text{-orbit}]$, with degree $\pm1$ along the core. For
+     $P=-I$ the same holds on the double cover.
    - (d) **Axis tests.** Take the signed Frenet frame, periodic over the $q$-fold cover; $B_0=1$, $x=\beta'/\beta$,
      $y=\tau$. Then:
      - (R1) $k_s=c\,\beta$ with $\beta>0$ analytic;
