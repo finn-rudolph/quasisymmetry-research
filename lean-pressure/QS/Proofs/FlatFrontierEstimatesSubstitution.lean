@@ -83,7 +83,7 @@ theorem norm_iteratedFDeriv_pi_le {q l : ℕ} {f : ℝ × ℝ × ℝ → Fin q �
   rw [hc] at h3
   exact h3
 
-theorem norm_iteratedFDeriv_id_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {l : ℕ}
+public theorem norm_iteratedFDeriv_id_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {l : ℕ}
     (hl : 1 ≤ l) (x : E) : ‖iteratedFDeriv ℝ l (id : E → E) x‖ ≤ 1 := by
   obtain ⟨k, rfl⟩ : ∃ k, l = k + 1 := ⟨l - 1, by omega⟩
   have hfid : fderiv ℝ (id : E → E) = fun _ => ContinuousLinearMap.id ℝ _ :=
