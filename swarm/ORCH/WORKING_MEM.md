@@ -21,7 +21,13 @@ are frozen from the opening of R25.
    until the map is in (the user, 19 Dec); then decide with the user.
 3. **X312** (mathematical cost map; the user, 19 Dec: separate lane, Astra persistent): ranks the
    written proof by mathematical cost (case distinctions, explicit calculations vs principles,
-   definitions, objects; not lines). RUNNING since 11:02, cores 8-11, 2 GB, 5 h; Astra referee queued.
+   definitions, objects; not lines). ENDED 16:01; review ACCEPTED (7d22e23).
+4. **X313** (route 19→30, X312 review next step 2; repository, Astra xhigh, 8-11, 2 GB, 5 h) and
+   **M276** (fresh proof of 30 on the closed-line plateau, next step 1; repository, Fable 5.2 xhigh,
+   12-15, 2 GB, 4 h): brief writers started 12-20 03:35. The user, 20 Dec: launch each when its
+   brief is ready (no further go needed). Both writers are pointed to the user's remark that there
+   are counterexamples in R^{2,1} (positive definiteness, not flatness, matters; no source in the
+   repository); each decides whether its brief uses it.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
