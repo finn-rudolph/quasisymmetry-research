@@ -55,14 +55,15 @@ The R files are not yet used by the open lemmas. They are inputs for E1/E2b.
 **Checks** (README "Proof checks"; cached Lake build of the affected roots, cores 12–13, 4 GB; no local clean
 build):
 
-* Revision: merge commit `770fc80` (origin/swarm into M310). The M310 Lean files are unchanged since `6b33f48`.
-  This file is committed after the merge. All checks below were run after the merge.
+* Revision: commit `efb2cd9` on branch M310. It is the merge `770fc80` of origin/swarm plus a docstring rewrap
+  in FlatFrontierCollar.lean. This file is committed after it. All checks below were run after the merge.
+  After the rewrap, `QS.Proofs.FlatFrontier` was rebuilt and `check.forbidden` rerun.
 * Build:
   `swarm/sw lean-pressure M310 lake build QS.Proofs.FlatFrontier QS.Proofs.FlatFrontierRowsDet QS.Proofs.IsodynamicContinuation QS.Proofs.IsodynamicContinuation_of_witness`
   passes (exit 0; 7,323 jobs; it compiled the merged C and J1 files). The last two are the existing importers of
   `QS.Proofs.FlatFrontier`.
   * In the eight M310 files, the only warnings are `declaration uses sorry` for the three open lemmas
-    (`FlatFrontierCollar.lean:74`, `FlatFrontier.lean:90`, `:96`).
+    (`FlatFrontierCollar.lean:75`, `FlatFrontier.lean:90`, `:96`).
   * J2's `.proof` warns in its own file.
 * Axioms: `#print axioms` on the 30 main declarations and the five companions' `.proof`
   (`lean-pressure/scratch/M310.lean`, not in git; exit 0).
