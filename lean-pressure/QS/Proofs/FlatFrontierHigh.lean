@@ -1,0 +1,37 @@
+module
+
+public import QS.Proofs.FlatFrontierSum
+public import QS.Statements.IsodynamicJoinGeometry
+public import QS.Statements.IsodynamicJoinShear
+public import QS.Statements.FlatFrontierEstimates
+import QS.Proofs.FlatFrontierFullInput
+import QS.Proofs.FlatFrontierFullTests
+import QS.Proofs.FlatFrontierSourceGain
+import QS.Proofs.FlatFrontierRowInput
+
+/-! B4.5, E1 with E2a. A reduced seven-row system controls the source
+modes. In the full six-row system the dominant slow mode would contradict
+the shear via a periodic critical point. -/
+
+public section
+
+namespace QS.FlatFrontierProof
+
+open FlatCollar FlatFrontierComponents FlatFrontierLevel FrontierOrbit FrontierRows FrontierSeq
+
+theorem high (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
+    (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
+    (hj : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.HighModes := by
+  obtain ⟨ε,G,hG⟩ := exists_levelMap hC d hv hj
+  obtain ⟨k,hk⟩ := exists_complement hv
+  obtain ⟨θ,γ,hθ⟩ := exists_angleLift hv hG hk
+  obtain ⟨c⟩ := FlatFixed.shell_exists hv hJ1 hC hj hG
+  obtain ⟨η,U,hu,hp,hj'⟩ := exists_model hC hJ2 hv hj hG hk hθ
+  obtain ⟨hσ,hh⟩ := sources_gain hJ1 hJ2 hC hv hj hG hk hθ hu hp (hj' hJ1)
+  obtain ⟨W,s,M,hw,hb,hf⟩ := exists_full hC hv hj hG hσ hh
+  have ha := prepare (S := alignment d k θ γ) hv c hC hj ⟨hG.width,hG.le_width⟩
+    (fun n _ => U_period hv hG n) (W_period hv hG) hb (driven hv hG hw hC hj hh hf)
+  exact high_sum hC hv hj (rotation hv ha (aligned hv hG hk hθ) hG.width
+    (shear_bound hv hG hk hθ hJ2 hj))
+
+end QS.FlatFrontierProof
