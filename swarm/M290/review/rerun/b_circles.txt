@@ -1,0 +1,8 @@
+== controls (same axis; T = 0 expected)
+  pt [0.31, 0.22, 0.4] | S1 coaxial circles T=0e-60 0? (|T|<=7e-61) | S2 coaxial equal-pitch helices T=0e-61 0? (|T|<=3e-62) | curl 1.1e-61 div 1.1e-62
+  pt [-0.2, 0.45, -1.1] | S1 coaxial circles T=0e-60 0? (|T|<=3e-61) | S2 coaxial equal-pitch helices T=0e-61 0? (|T|<=1e-61) | curl 7.0e-62 div 7.5e-63
+  pt [0.15, -0.33, 2.3] | S1 coaxial circles T=0e-60 0? (|T|<=2e-61) | S2 coaxial equal-pitch helices T=0e-61 0? (|T|<=2e-62) | curl 1.1e-61 div 9.9e-63
+== different axes (T != 0 expected)
+  pt [0.31, 0.22, 0.4] | C1 T=-0.000187 NZ | C2 T=0.00467 NZ | C3 T=0.00319 NZ | single tilted S: 0e-60 0? (|T|<=2e-61) | curl(C2) 1.9e-61
+  pt [-0.2, 0.45, -1.1] | C1 T=0.000384 NZ | C2 T=0.0204 NZ | C3 T=-0.00797 NZ | single tilted S: 0e-61 0? (|T|<=5e-62) | curl(C2) 1.8e-61
+  pt [0.15, -0.33, 2.3] | C1 T=1.92e-5 NZ | C2 T=-0.00884 NZ | C3 T=0.00104 NZ | single tilted S: 0e-62 0? (|T|<=2e-63) | curl(C2) 1.7e-61
