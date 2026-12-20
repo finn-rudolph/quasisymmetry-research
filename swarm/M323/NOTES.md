@@ -1,4 +1,4 @@
-STATUS 17:57 | now: session 2, proving advance_first_variation_frame via 2D reduction (fv_point pointwise identity in scratch) | since last: meridian_loop exports g, z', DX k'; FV file (mixed_partials, fv_plane); integrability from advance_hasDerivAt_integral; frame_expand, decomp_2d, curv_identity (F3 1D form) in scratch | next: finish fv_point, assemble FTC + periodicity, move into Transfer
+STATUS 18:12 | now: advance_first_variation_frame proved; QS.IsodynamicJoinShear builds with no sorry, axioms standard | since last: fv_point (pointwise Lemma FV), curv_point (F3), fv_algebra, fvQ_periodic, FTC assembly; moved into Transfer | next: result.md, final sync
 
 # M323 notes
 
@@ -48,3 +48,4 @@ for |Z|^2 = x across S0) and (F3) l k = P x/G^2 + A^2 U/G^4 (from (N): nabla_B B
 ## Session 2 (17:30-20:50)
 
 - Route for `advance_first_variation_frame`: 2D reduction in the parameter plane (t, ϑ). φ₁ = ρ∘Γ, φ₂ = z∘Γ, Ω = ω∘Γ. Generic first variation `fv_plane` (new file `IsodynamicJoinShearFV.lean`). Then pointwise identity `fv_point`: ∂_t(ΩS) − ∂_ϑQ = w·(Xω/|G|² − ω ℓk)·S, with E1 (Dω(V) = β̃Dω(W) + (w/H)Dω(G), rest along R, `leaf_Romega`), α relation (`leaf_alpha` + frame), `decomp_2d`, and F3 as `curv_identity` (Gr c1 + Gz c2 = H ℓk S²; orientation checked: b = l·(−Gz, Gr) with l = −μ/ρ).
+- 18:10 frame lemma proved and moved into `IsodynamicJoinShearTransfer.lean` (imports `IsodynamicJoinShearFV`). Helper lemmas mentioning `rperp` are `private` (it is imported privately). `QS.contDiff_rotationField` from PropagateFlat reused. Build of `QS.Proofs.IsodynamicJoinShear` OK; `#print axioms` on `QS.IsodynamicJoinShear.proof`, `shear_formula`, `advance_first_variation_frame`, `fv_point`, `fvQ_periodic`, `fv_plane`: propext, Classical.choice, Quot.sound.

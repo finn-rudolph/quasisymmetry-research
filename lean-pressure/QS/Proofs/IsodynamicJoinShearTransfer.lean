@@ -2355,12 +2355,12 @@ theorem fvQ_periodic (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
 /-- **Lemma FV on the join with C.2 (F3)** (M286 7.4–7.5, Lemma FV, C.1, C.2 (F3)): the
 `t`-derivative of the integrand of `Θ` at `t₀`, integrated over the loop, is
 `w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
-join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
-`N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
-`∂_t γ = αN + βT + εE`, `α = w/G` (`leaf_alpha`), the `β`-term a `ϑ`-derivative of a periodic function
-(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join (`leaf_Romega`)) gives
-the integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
-C.2 facts and C.3 are proved (`leaf_Xomega`). -/
+join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3).
+Proof in the meridian half-plane: pointwise `∂_t(ω |π_⊥ γ'|) = ∂_ϑ Q + w (Xω - ℓk ω) |π_⊥ γ'|`
+(`fv_point`: `α = w/G` from `leaf_alpha`, the `E`-term `0` from `leaf_Romega`, (F3) as
+`curv_point`), then the fundamental theorem of calculus with `Q(2π) = Q(0)` (`fvQ_periodic`).
+Integrability: `advance_hasDerivAt_integral` for the left side, continuity of
+`shearDensity x · |π_⊥ γ'|` (`leaf_Xomega`, `meridian_loop`) for the right side. -/
 theorem advance_first_variation_frame (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
