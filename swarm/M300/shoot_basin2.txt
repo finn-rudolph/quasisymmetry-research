@@ -1,4 +1,4 @@
-/home/d92/Code/mhd/swarm/M300/code/shoot.py:265: RuntimeWarning: overflow encountered in square
+~/Code/mhd/swarm/M300/code/shoot.py:265: RuntimeWarning: overflow encountered in square
   cost = np.sum((r * D_)**2, axis=1)
 basin of the conic, relative perturbation 0.03 of all 9 unknowns, deflation True: 16 starts; end points with scaled residual < 1e-8 within 1e-2 of the conic: 0; other end points with scaled residual < 1e-06: 3; dead 8   (345 s)
    res 4.78e-08  |KC| 0.138  max relative distance to the conic 1.19e-01  T 4.0494

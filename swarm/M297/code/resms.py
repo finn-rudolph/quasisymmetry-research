@@ -3,7 +3,8 @@ import sys, os, pickle, time
 sys.path.insert(0, ".")
 from flint import nmod_mpoly_ctx
 from qslib import msolve
-P = 65537
+import os
+P = int(os.environ.get('QP', '65537'))
 d = pickle.load(open(sys.argv[1], "rb"))
 setn = len(sys.argv) > 2 and sys.argv[2] == "n1"
 pv = d["pv"]

@@ -1,0 +1,4 @@
+0.01 four largest gaps/2pi [0.001 0.001 0.001 0.001] sum of three 0.003
+0.0118 four largest gaps/2pi [0.2753 0.2753 0.271  0.0005] sum of three 0.822
+0.012 four largest gaps/2pi [0.2479 0.2479 0.2436 0.0004] sum of three 0.739
+0.0124 four largest gaps/2pi [0.0023 0.0023 0.0023 0.0023] sum of three 0.007

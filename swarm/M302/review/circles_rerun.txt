@@ -1,0 +1,37 @@
+PASS 0  Maurer-Cartan convention d_s xi^sig - d_sig xi^s + [xi^s,xi^sig] = 0
+PASS 1a th_tau = Lam(cosh chi - sinh chi sin th), th_s = chi' cos th commute
+PASS 1b (cosh chi - sinh chi sin th)(cosh chi + sinh chi sin phi) = 1 on the boost
+PASS 1c d th/d phi = (cosh chi - sinh chi sin th)
+PASS 2a beta_sig identity <=> (O3, w1, w2) = b_sig (C, rho S, 0); w3, O1, O2 free
+PASS 2b beta_s identity <=> (P3, z1, z2) = (b_s C, b_s rho S, -rho chi')
+   volume modes: {'1': -(-Lambda*O2*b_s*rho(s)**2*sinh(chi(s)) + Lambda*P2*b_sig*rho(s)**2*sinh(chi(s)) + 2*Lambda*om*rho(s)*cosh(chi(s)) - O1*rho(s)**2*Derivative(chi(s), s) + 2*w3*Derivative(rho(s), s))/2, 'c1': (-Lambda*b_s*w3*sinh(chi(s)) + Lambda*b_sig*z3*sinh(chi(s)) + O2*Derivative(rho(s), s))*rho(s), 's1': (Lambda*om*sinh(chi(s)) - O1*Derivative(rho(s), s) + w3*Derivative(chi(s), s))*rho(s), 'c2': -(-Lambda*O2*b_s*sinh(chi(s)) + Lambda*P2*b_sig*sinh(chi(s)) + O1*Derivative(chi(s), s))*rho(s)**2/2, 's2': -(Lambda*O1*b_s*sinh(chi(s)) - Lambda*P1*b_sig*sinh(chi(s)) + O2*Derivative(chi(s), s))*rho(s)**2/2}
+PASS 3a cos2, sin2, cos modes determine (P1, P2, z3) uniquely (b_sig S rho != 0)
+PASS 3b P1 = (b_s/b_sig) O1 + chi' O2/(b_sig S), P2 = (b_s/b_sig) O2 - chi' O1/(b_sig S), z3 = (b_s/b_sig) w3 - rho' O2/(b_sig S)
+   constant and sin modes after that: [-Lambda*om*rho(s)*cosh(chi(s)) + O1*rho(s)**2*Derivative(chi(s), s) - w3*Derivative(rho(s), s), (Lambda*om*sinh(chi(s)) - O1*Derivative(rho(s), s) + w3*Derivative(chi(s), s))*rho(s)]
+   det of the (w3, O1) system: -(rho(s)*Derivative(chi(s), s) - Derivative(rho(s), s))*(rho(s)*Derivative(chi(s), s) + Derivative(rho(s), s))*rho(s)
+PASS 3c the (w3, O1) system has determinant proportional to rho^2 chi'^2 - rho'^2
+   w3 = -Lambda*om*(rho(s)*sinh(chi(s))*Derivative(chi(s), s) - cosh(chi(s))*Derivative(rho(s), s))*rho(s)/((rho(s)*Derivative(chi(s), s) - Derivative(rho(s), s))*(rho(s)*Derivative(chi(s), s) + Derivative(rho(s), s))) ; O1 = Lambda*om*(rho(s)*cosh(chi(s))*Derivative(chi(s), s) - sinh(chi(s))*Derivative(rho(s), s))/((rho(s)*Derivative(chi(s), s) - Derivative(rho(s), s))*(rho(s)*Derivative(chi(s), s) + Derivative(rho(s), s)))
+PASS 3d w3, O1 are om times functions of s only (no O2, b_s, b_sig dependence except om, b_sig)
+PASS 3e degenerate case rho' = +1 rho chi': consistency gives om*(nonzero) = 0: -Lambda*om*rho(s)*exp(-chi(s))
+PASS 3e degenerate case rho' = -1 rho chi': consistency gives om*(nonzero) = 0: Lambda*om*rho(s)*exp(chi(s))
+PASS 4.0 jet form of the constant and sin volume modes agrees with Part 3
+PASS 4a MC w2 row = -Om2 (rho' Om1 + chi' W)/(I S)
+   (rho' Om1 + chi' W)/Om = -Lambda*(E*r0*x1 - E*r1 - r0*x1 - r1)*(E*r0*x1 - E*r1 + r0*x1 + r1)/(2*E*(r0*x1 - r1)*(r0*x1 + r1))
+PASS 4b' Om3 and w1 rows are affine in d_sig beta_s with coefficients -C, -rho S
+PASS 4b'' the elimination is free of d_sig beta_s and of all s- and sig-derivatives of Om2, beta_s
+PASS 4b I S (rho S row_Om3 - C row_w1) = (rho S chi' - C rho')(Om1^2+Om2^2+I^2 S^2) + C Om1 (rho' Om1 + chi' W) [sign: elim = -rho S row_Om3 + C row_w1]
+   numerator of (rho'Om1+chi'W)/Om at rho' = rho chi' tanh chi: 4*E**2*Lambda*r0**2*x1**2*(E - 1)*(E + 1)/(E**2 + 1)**2
+PASS 4c at rho' = rho chi' tanh chi the w2 condition reads chi'^2 * (nonzero, chi'-free) = 0
+PASS 4c' chi' = 0 and rho' = 0: sin volume mode gives Lam Om sinh chi = 0
+   Om2 = 0: d_sig beta_s = (E**4*I0**2*r0**4*x1**5 - 2*E**4*I0**2*r0**2*r1**2*x1**3 + E**4*I0**2*r1**4*x1 + E**4*I0*I1*r0**4*x1**4 - 2*E**4*I0*I1*r0**2*r1**2*x1**2 + E**4*I0*I1*r1**4 + E**4*M0**2*r0**2*x1**3 - 2*E**4*M0**2*r0*r1*x1**2 + E**4*M0**2*r1**2*x1 - 2*E**2*I0**2*r0**4*x1**5 + 4*E**2*I0**2*r0**2*r1**2*x1**3 - 2*E**2*I0**2*r1**4*x1 + 2*E**2*M0**2*r0**2*x1**3 - 2*E**2*M0**2*r1**2*x1 + I0**2*r0**4*x1**5 - 2*I0**2*r0**2*r1**2*x1**3 + I0**2*r1**4*x1 - I0*I1*r0**4*x1**4 + 2*I0*I1*r0**2*r1**2*x1**2 - I0*I1*r1**4 + M0**2*r0**2*x1**3 + 2*M0**2*r0*r1*x1**2 + M0**2*r1**2*x1)/(I0*(E - 1)*(E + 1)*(E**2 + 1)*(r0*x1 - r1)**2*(r0*x1 + r1)**2)
+PASS 4d Om2 = 0: the Om3 row gives d_sig beta_s as a function of s only (so 0 by periodicity)
+PASS 4e Om2 = 0, d_sig beta_s = 0: d_sig xi^s = d_sig xi^sig = 0, so zeta = Ad_g xi^sig is constant
+   I=0 branch, degree-2 modes of the volume identity: [-(-Lambda*O2*b_s*sinh(chi(s)) + O1*Derivative(chi(s), s))*rho(s)**2/2, -(Lambda*O1*b_s*sinh(chi(s)) + O2*Derivative(chi(s), s))*rho(s)**2/2]
+PASS 5a I=0: degree-2 part = -(A1 cos + A2 sin)(B1 cos + B2 sin) top modes; zero iff A=0 or B=0
+   I=0, O1=O2=0: cos mode -Lambda*b_s*w3*rho(s)*sinh(chi(s))
+PASS 5b I=0, O1=O2=0: cos mode = -b_s rho S w3 (so b_s = 0 unless w3 = 0; w3 = 0 gives om = 0)
+ALL PASS
+
+real	0m12.505s
+user	0m12.095s
+sys	0m0.287s

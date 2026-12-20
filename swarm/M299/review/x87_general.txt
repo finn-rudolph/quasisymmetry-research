@@ -1,0 +1,6 @@
+level 2 0.0 s
+level 3 0.2 s {'Q2': 111, 'C32': 723, 'Q3': 1889}
+Q2 terms 111 parity of net k-power: {0} uses: ['L', 'ni', 'k', 'nu', 'X0', 'X1', 'X2', 'X3', 'h1', 'h2', 'h3', 'b20', 'b11', 'b02', 'I2', 'pp']
+C32 terms 723 parity of net k-power: {0} uses: ['L', 'ni', 'k', 'nu', 'X0', 'X1', 'X2', 'X3', 'X4', 'X5', 'h1', 'h2', 'h3', 'h4', 'h5', 'b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'I4', 'pp']
+Q3 terms 1889 parity of net k-power: {0} uses: ['L', 'ni', 'k', 'nu', 'X0', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'I4', 'pp']
+done 0.4 s

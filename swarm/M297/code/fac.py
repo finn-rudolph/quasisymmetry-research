@@ -1,7 +1,8 @@
 """M297. Factor the univariate elimination polynomial of a resms run mod p; print coefficient lists (low..high)."""
 import sys, re
 from flint import nmod_poly
-P = 65537
+import os
+P = int(os.environ.get('QP', '65537'))
 txt = open(sys.argv[1]).read()
 m = re.search(r"basis=\('([^']*)'", txt)
 s = m.group(1)

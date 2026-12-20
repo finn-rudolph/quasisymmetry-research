@@ -1,0 +1,16 @@
+Y: from l^-2, [l^-1]Y = y  [l^-2]Y = 0
+Q2 from l^-6 (< l^3), C32 from l^-8 (< l^1), Q3 from l^-10 (< l^-1)
+[l^-6] Q2 = 0
+[l^-5] Q2 = 0
+[l^-4] Q2 = 0
+[l^-3] Q2 = 22/3*K0i*y^3*n - 2/3*K0i*y^2*K1 - 6*ni*K0*y*x1 + 22/3*K0i*y*n + 2*K0*y*n + 16/3*K0i*K1
+[l^-8] C32 = 0
+[l^-7] C32 = 0
+[l^-6] C32 = 0
+[l^-5] C32 = -15/2*ni^2*K0^2*y*x1 - 5/6*ni*y^2*K1 + 5/2*K0^2*y + 1/6*y^3 + 20/3*ni*K1 + 1/6*y
+[l^-10] Q3 = 0
+[l^-9] Q3 = 0
+[l^-8] Q3 = 0
+[l^-7] Q3 = 18*ni^3*K0^2*y*x1 + 2*ni^2*y^2*K1 - 6*ni*K0^2*y + 32*ni*y^3 - 16*ni^2*K1 + 32*ni*y
+G' C32 identity holds: True | Q3 identity holds: True
+[l^-3]Q2 at y = 0 (read off above): 16 K1/(3 K0)
