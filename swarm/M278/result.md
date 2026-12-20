@@ -15,7 +15,12 @@ Lane M278, 20 Dec 2026. All levels below are **internally checked** (CLAIM until
      non-circular axes exist. One example: 3 periods, $w_0=3/2$, embedded, all six rows zero to 50 digits in X162's
      engine ([§3.6](#36-quadratic-first-transport-with-shear-the-surface-sigma)).
    - With the degree-4 radial equation imposed, $\Sigma$ collapses to $\Gamma_1$ and the expected picture returns.
-   - The same pitfall exists one order down (third order: a first pair with shear). M277 should check it.
+   - The same happens one order down. On the matched conic the relation $V+j_2=\tfrac n4(1-2AI_2^2)$ comes from
+     $C_{32}$ alone, and with it all third-order rows hold for every $(n,A,I_2,j_2)$ (exact,
+     [quad_shear.txt](quad_shear.txt)). So at third order M277's `m23` ($V=0$) and `t_second` ($j_2=0$) are two
+     sections of one four-parameter family. M277 has since recorded it (`m23_pair_shear`, its
+     [pairs.md](../M277/pairs.md)). At third order this family is legitimate in both conventions when
+     $p_\psi(0)\ne0$: the degree-4 radial equation then involves $b_4$, which a third-order jet does not fix.
 2. **Cubic-first transport with shear is a curve $\Gamma_3$, not a point** (on the conic ansatz).
    - $\lambda=n/\omega=2$, index-one pair, $j_2=\omega(H\omega^2-1)/2$, two equations $F_s=G_s=0$ in $(A,v,\omega^2)$.
    - Its section $j_2=0$ is X158's point (`ad58b373`). Its section $b_C=0$ (no pair) is X31's $a=2$ point
@@ -129,8 +134,15 @@ F_q:=(A^2-1)\big[4y^2v^2(3Av^2+A-2v)+2y(4v^2-1)\big]-3A+8v=0,\qquad V+j_2=\tfrac
 
 with $y=n^2$, $v=I_2/n$, and $j_2$ the rational function of $(A,v,n)$ in [sigma_scan.txt](sigma_scan.txt) (pivot
 $48A^2(3AI_2^2-1)$). This surface $\Sigma$ has closed embedded non-circular members. So **literal P5 does not force
-axisymmetry on a closed axis**. (Exact for the rows; numerical for closure. The reduction of quadratic-first
-transport with shear to the matched conic is not proved, so $\Sigma$ may not be all of it.)
+axisymmetry on a closed axis**. (Exact for the rows; numerical for closure.)
+
+On conics $\Sigma$ is all of it. By M277's Theorem F ([pairs.md](../M277/pairs.md), exact, a parallel lane's CLAIM) a
+pair of degree at most two passes literal third order on a conic only in four cases. Second pair at $\omega=n$:
+this is $\Sigma$'s family. Second pair at $\omega=-n$: fails level 4 for every pair and shear, since
+$C_{42}[4,0]=\tfrac{48}5\omega^3$, $C_{43}[3,1]=-\tfrac{16}5\omega^2$ (exact,
+[quad_shear_m1.py](quad_shear_m1.py) → [quad_shear_m1.txt](quad_shear_m1.txt)). First pair at $\omega=\pm n/2$: the
+degree-3 radial equation is inside P5 and gives $j_2=0$, then `cba99382`. Off the conics the reduction of
+quadratic-first transport with shear is not proved.
 
 ## 3. Proofs and evidence
 
@@ -140,7 +152,7 @@ Let $k$ be constant and $\tau=0$.
 
 1. *The tilt is constant.* Riccati is $Dx=x^2+c_0$ with $x=-n\sigma$ and
    $c_0=n^2(1-K^{-2})+2n(n/K-I_2)/K$ constant. A periodic solution of an autonomous scalar equation is constant.
-   Then Riccati is relation (C).
+   Then Riccati is the relation $2I_2=n(k^{-2}+k^2(1+\sigma^2))$ of Theorem 1(a).
 2. *No pair survives.* All particular rows are now constants. The pairs enter their first rows linearly, with
    coefficients that do not contain $j_2$ (exact, X162's engine on constant data with free shear:
    [circle_pairs.py](circle_pairs.py) → [circle_pairs.txt](circle_pairs.txt)):
@@ -222,6 +234,7 @@ Q_3[-2,0]=\frac{2W}{15A}\,H(\tfrac43W,W,A,Wv)\quad(\lambda=\tfrac43).
 
 So $F_s=H/W$ at $\omega=n/2$: $\Gamma_3$ is the curve cut out of X31's third-order surface at $\omega=n/2$ by the one
 fourth-order equation $G_s=0$, the pair and the shear being solved.
+
 $\operatorname{Res}_y(F_s,G_s)=A^2(A^2-1)^2(v^2+1)\,P(A,v)$ with $P$ irreducible over $\mathbb Q$ of bidegree $(7,13)$.
 
 Real points with $A>1$, $W>0$ (numerical continuation, [closure_scan2.txt](closure_scan2.txt)): two components.
@@ -314,7 +327,8 @@ curvature (checked by the engine): this is (J4) with ratio $-1$.
    $c^{58}(c^2-1)^{104}(c^2+3)^2(7c^2+9)^4$.
 
 So a solution needs $c\in\{0,\pm1\}$ or $c^2\in\{-3,-9/7\}$. None has a real moving arc:
-- $c=0$ is not in the family; $c=\pm1$ gives $f=\mp2$ constant, hence $K=1$, no motion;
+- $c=0$ is not in the family; $c=\pm1$ gives $f=\mp2$ constant, and $f=K(1+\sigma^2)+1/K\ge2$ with equality only
+  at $K=1$, $\sigma=0$: no motion;
 - on a real moving arc $f$ is real and not constant, $T-1=(f+c+1/c)/\alpha$ with $\alpha=(1-c^2)/(cM)$, and $K$ is a
   real quadratic in $f$ with leading coefficient $1/(\alpha(1-c^2))$ and next coefficient
   $(\alpha+2(c+1/c))/(\alpha(1-c^2))$. For $c^2$ real this makes $\alpha$ and $c+1/c$ real; for $c^2<0$ that
@@ -344,6 +358,12 @@ Two remarks that locate the open case.
   does not reach order one, so **with shear such a place needs a third harmonic**; then the $N$ equation fixes its
   amplitude instead. The open configuration is therefore exactly: $(a_3,b_3)$ of index three active, $j_2\ne0$, and
   at least one logarithmic place with $T/k\to t\ne0$ and ratio $-1$.
+- The place is consistent at order one. On a solution $N=(a_1-3a_3)/5$ and $DN=nA'$, so the dominant third
+  harmonic cancels in $A'+3JN$ and the particular series must have $(A'+3JN)_1=0$. This is the test that excludes
+  ratio $-3/4$ (X158 (5)). At ratio $-1$ it holds identically once $C_1=0$: $A'_1=-3JN_1$, $N_1=-\tfrac{2i}5Hn^3$
+  (exact, [audit_lift2.py](audit_lift2.py) → [audit_lift2.txt](audit_lift2.txt)). So no order-one obstruction
+  exists; at order two the resonant coefficient $\mathcal X_2$ and new profile constants enter, and a local
+  contradiction is not to be expected without the global argument.
 - For a closed axis (K) would follow from M277's statement (*) "every real periodic third-order solution with moving
   curvature on the particular branch is a conic" ([M277 classification.md §5](../M277/classification.md)), because
   the cubic pairs do not enter levels 2 and 3. (*) is unproved as well.
@@ -375,9 +395,16 @@ $z=0$, angle $=2\pi/3$:
 | $j_2$, $V$, $p_\psi(0)$, $p_{\psi\psi}$-coefficient pp2 | $0.8036056501$, $-0.7154295112$, $0.2516890467$, $0.3051253214$ |
 | periods, length, $w_0$ | 3, $11.5843613$, $3/2$ |
 | closure defect, Frenet frame defect | $1\cdot10^{-11}$, $2\cdot10^{-11}$ ([frenet_check.py](frenet_check.py), plain Frenet RK4, two step sizes) |
+| the same in 40-digit arithmetic | residual of the two closure equations $2\cdot10^{-41}$; closure defect $1.6\cdot10^{-40}$; Jacobian determinant $-0.6156$, singular values $6.27,\ 0.098$ ([sigma_closed_hp.txt](sigma_closed_hp.txt)) |
 | curvature range | $[0.530,\ 1.887]$ |
 | least distance between non-neighbouring points | $0.153$ (diameter $2.43$): embedded |
 | strength profile | $b_{11}=c_{21}=e_{31}=e_{13}=0$ (stellarator symmetric), rest in [cross_check_sigma.txt](cross_check_sigma.txt) |
+
+[sigma_closed_hp.py](sigma_closed_hp.py) repeats the Newton iteration with mpmath's Taylor integrator: quadratic
+convergence to $A=1.920607394135041561166478321688787$, $v=0.4720172312968257813072123537077473$,
+$n=0.8135776925337082721107413930689633$. The root is nondegenerate, so it persists under small errors: this is
+strong numerical evidence, not an interval proof. Embeddedness: arcs shorter than $\pi/k_{\max}=1.66$ cannot meet
+themselves, and sampled points further apart than $L/40=0.29$ stay $0.153$ apart (sample spacing $0.016$).
 
 [cross_check_sigma.py](cross_check_sigma.py): X162's Cartesian engine with free shear and the quadratic kernel; the
 six raw rows vanish at this point to 50 digits ($<10^{-48}$) at three arclengths.
@@ -410,23 +437,25 @@ $\Gamma_0,\Gamma_1$ this is in `3a5e47e5`, `cba99382`. At $n=0$ the same holds w
 | Level-3 constraint $=$ X31's $H$ at $\lambda=2,4/3$ | exact | [x31_match.txt](x31_match.txt) |
 | $\lambda=4$, $2/3$ impossible | exact | `conic_shear.py` |
 | Meeting points on $\Gamma_3$; none at the $4/3$ points | numerical (RK4) | [closure_scan2.txt](closure_scan2.txt), `points43.py` |
-| X158 L with shear: which faces change | exact | `audit_log.py`, `audit_lift.py` |
+| X158 L with shear: which faces change; order-one consistency of the open place | exact | `audit_log.py`, `audit_lift.py`, [audit_lift2.txt](audit_lift2.txt) |
 | Sinusoid (J4): no third-order solution on a real arc | exact | [sinusoid_solve_3.txt](sinusoid_solve_3.txt), [sinusoid_p4.txt](sinusoid_p4.txt), [sinusoid_p4_gcd.txt](sinusoid_p4_gcd.txt) |
 | Sinusoid rows in a second engine | numerical, 50 digits | [cross_check_sinusoid.txt](cross_check_sinusoid.txt) |
 | $\Sigma$: pivots, $F_q$, $V+j_2$ | exact | [quad_shear.txt](quad_shear.txt), [sigma_scan.txt](sigma_scan.txt) |
-| Closed embedded example on $\Sigma$ | numerical ($10^{-11}$) | [sigma_closed_2_3.txt](sigma_closed_2_3.txt) |
+| No literal jet with a second pair at $\omega=-n$ | exact | [quad_shear_m1.txt](quad_shear_m1.txt) |
+| Closed embedded example on $\Sigma$ | numerical ($10^{-40}$, nondegenerate root) | [sigma_closed_2_3.txt](sigma_closed_2_3.txt), [sigma_closed_hp.txt](sigma_closed_hp.txt) |
 | Its rows in a second engine | numerical, 50 digits | [cross_check_sigma.txt](cross_check_sigma.txt) |
 
 Reproduce, from the repository root (each a few seconds to two minutes; `closure_scan2.py` ten minutes):
 
 ~~~sh
 export SW_MEM_GB=2
-for f in circle0 circle_pairs curve cross_check x31_match res43 points43 cross_check_43 audit_log audit_lift quad_shear sigma_scan closure_scan2
+for f in circle0 circle_pairs curve cross_check x31_match res43 points43 cross_check_43 audit_log audit_lift audit_lift2 quad_shear quad_shear_m1 sigma_scan closure_scan2
 do swarm/sw run M278 swarm/M278/$f.py || exit 3; done
 swarm/sw run M278 swarm/M278/conic_shear.py 4 1
 swarm/sw run M278 swarm/M278/conic_shear.py 2/3 3
 swarm/sw run M278 swarm/M278/sigma_closed.py 1.92 0.472 2 3
 swarm/sw run M278 swarm/M278/frenet_check.py swarm/M278/sigma_closed_2_3.json
+swarm/sw run M278 swarm/M278/sigma_closed_hp.py swarm/M278/sigma_closed_2_3.json
 swarm/sw run M278 swarm/M278/sinusoid.py 2,3,4 1 3
 swarm/sw run M278 swarm/M278/sinusoid_solve.py swarm/M278/sinusoid_eqs_2,3,4_13.json 3
 swarm/sw run M278 swarm/M278/sinusoid_p4.py swarm/M278/sinusoid_solved_2,3,4_13.json
@@ -446,6 +475,10 @@ swarm/sw run M278 swarm/M278/cross_check_sigma.py swarm/M278/sigma_closed_2_3.js
 - **$\Gamma_0$ and $\Gamma_1$ are two sections of one surface**, by the exact relation $V+j_2=\frac n4(1-2AI_2^2)$
   (exact). Likewise X31's point and X158's point are two points of one curve $\Gamma_3$ (exact rows, numerical
   identification).
+- **Each fourth-order stratum is a third-order family cut by fourth-order equations.** $\Gamma_3$ and the
+  $\lambda=4/3$ points lie on X31's third-order surface $H=0$ at $\omega=n/2$ and $3n/4$ (exact); $\Sigma$ lies in the
+  four-parameter third-order family on the matched conic. The cubic pair and the shear are then solved, and one
+  ($\Sigma$, $\Gamma_3$) or three ($\lambda=4/3$) fourth-order equations remain.
 - Every moving fourth-order geometry found so far is a conic: an ellipse of constant shape $A$ turning at the rate
   $\omega=n/\lambda$ against the Frenet frame, $\lambda\in\{1,2,4/3\}$.
 - For the main goal nothing changes: exact fields are rigid (`9bf982ee`), and (R4) holds for any actual field.
@@ -457,13 +490,17 @@ swarm/sw run M278 swarm/M278/cross_check_sigma.py swarm/M278/sigma_closed_2_3.js
   empty (Proposition 3). Not shown: the three transfer steps listed at the end of
   [§3.5](#35-the-reduction-to-the-conic-with-shear). Until then case (b) of Theorem 1 may miss cubic-first
   geometries with a third harmonic and shear.
-- **Quadratic-first with shear off the matched conic** (literal jets only): not examined.
+- **Quadratic-first with shear off the conics** (literal jets only): no reduction to a conic is proved. On conics
+  $\Sigma$ is complete (Proposition 2).
 - **$w_0=0$ forces a circle** is taken from `365e972e`, proved for fields with $E=o(r^3)$. Its proof (X156's two
   moments) uses finite-order inputs, so the jet version is plausible, but I did not re-derive it for jets.
 - **Constant-curvature arcs with a cubic pair and shear**: X158 T §2 through X85. X85 is stated "for all profile
-  constants"; I did not verify that $j_2$ is among them.
-- No interval certificate for any meeting point or for the closed example on $\Sigma$. Embeddedness is a sampled
-  distance, not a proof.
+  constants" and its engine keeps $j_2$ free (`swarm/X85/cc_jets.py`); the pair increments contain no shear
+  ([cubic_shear.txt](brief/cubic_shear.txt)). So this step transfers; I did not rerun X85.
+- **X158 L §4, ratios $-2/3$ and $-7/16$ with shear**: their exclusion uses indicial minors of the leading faces of
+  $Q,C,M$, which contain no $j_2$ (audit above). Not rerun.
+- No interval certificate for any meeting point or for the closed example on $\Sigma$ (40 digits and a nondegenerate
+  Jacobian, but no enclosure). Embeddedness is a sampled distance with a margin, not a proof.
 - Runs stopped by a limit (not results): the sympy Gröbner basis in `conic_solve43.py` (replaced by `res43.py`);
   `closure_scan.py` at $A>100$, under-resolved (replaced by `closure_scan2.py`).
 - No cluster request was made.
@@ -477,8 +514,7 @@ swarm/sw run M278 swarm/M278/cross_check_sigma.py swarm/M278/sigma_closed_2_3.js
 2. The level-4 equations on the sinusoid are computed (`sinusoid_eqs_2,3,4_13.json`, 103 equations) but not needed.
 3. **Decide the convention with the user**, then certify the closed example on $\Sigma$ by interval Taylor
    integration (X158's `closure.py` does this for one point). Half a day.
-4. **Third order (M277):** look for first-pair transport with shear at literal P4; by the pattern above it should add
-   a parameter to the P4 families.
+4. Third order: done by M277 during this run ([pairs.md](../M277/pairs.md), Theorem F).
 5. Meeting points on $\Gamma_3$ with intervals, and the $A\to\infty$ asymptotics of the meeting angles (they
    approach $\pi/2$ on $\alpha$).
 

@@ -1,4 +1,4 @@
-STATUS 08:27 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: full reproduction pass (all commands of result.md pass; closure_scan2 rerun going), final review of result.md | since last: lambda = 4/3 points confirmed in X162's engine (50 digits); F_s = H/W with X31's third-order H (exact); circle fibre pair increments with shear (exact); (K) located: third harmonic + shear + ratio -1 divergent-spin place; (K) would follow from M277's (*) | next: final sync and return
+STATUS 08:36 | URGENT (unchanged, M277 has answered it): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members | now: waiting for the closure_scan2 rerun (integrity check), then final sync | since last: closed example on Sigma to 40 digits, nondegenerate root; (A'+3JN)_1 = 0 identically at the open ratio -1 place (no order-one obstruction); omega = -n conic with second pair fails level 4 for every shear, so on conics Sigma is the whole literal quadratic-first set (with M277 Theorem F); X85 keeps j2 | next: final sync and return
 
 # M278 notes
 
@@ -83,3 +83,11 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
   implies my (K) for closed axes. X151 spin.md local equations: C_1 gives 4H = (2g+1)(2Pg-P-g+1), N_1 gives 0 = same on
   the particular branch -> with shear a ratio -1 divergent-spin place needs the third harmonic.
 - 08:22-08:27 reproduction pass of every command in result.md Sec. 4: all rc = 0, PASS lines present.
+- 08:31 `sigma_closed_hp.py` (mpmath Taylor integrator, 40 digits): Newton quadratic, residual 2e-41, closure defect
+  1.6e-40, det J = -0.6156, singular values 6.27, 0.098. A = 1.920607394135041561166478321688787,
+  v = 0.4720172312968257813072123537077473, n = 0.8135776925337082721107413930689633.
+- 08:33 `audit_lift2.py`: at ratio -1 divergent spin with H: C_1 = 0 <=> 4H = (2g+1)(2Pg-P-g+1); then
+  N_1 = -(2i/5) H n^3, A'_1 = -3 J N_1, so (A'+3JN)_1 = 0 identically. The test that kills ratio -3/4 gives nothing here.
+- 08:35 `quad_shear_m1.py`: second pair + shear on the omega = -n conic: third order leaves X31's H (pair free, as
+  M277 S-); level 4 top coefficients C42[4,0] = 48 om^3/5, C43[3,1] = -16 om^2/5, Q4[4,0] = 48 om^4/5: impossible.
+  M277 pairs.md Theorem F: pairs of degree <= 2 on conics at literal P4 only at lambda = 1, -1 (second), -2, 2 (first).
