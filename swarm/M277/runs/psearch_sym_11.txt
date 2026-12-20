@@ -1,0 +1,5 @@
+mode sym, NH 5, NG 40, jets to order 5, unknowns 13, residuals 120
+  0 no convergence: residual 3.60e-08 (nfev 1839) outside the box (degenerate limit)
+  1 no convergence: residual 2.22e-07 (nfev 190) outside the box (degenerate limit)
+  2 no convergence: residual 1.60e-08 (nfev 92) outside the box (degenerate limit)
+  3 no convergence: residual 3.70e-06 (nfev 122) outside the box (degenerate limit)

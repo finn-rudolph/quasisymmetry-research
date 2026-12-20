@@ -10,6 +10,8 @@ Unknowns: Fourier coefficients (NH harmonics; a_1 is fixed at a random nonzero a
 data and fixes the phase), n, I2, om0.  For each trial point the constants are eliminated by the two staged linear
 least-squares problems (Q2 affine in b20, b02, b11, pp; C32, Q3 affine in c30, c21, c12, I4, j2; gauge c03 = 0),
 and scipy's least_squares minimizes the remaining residual of Q2, C32, Q3 on NG grid points.
+Jets of p and Y are computed by exact truncated Taylor arithmetic at every grid point from the trigonometric
+polynomials K and S (no spectral differentiation of rational functions).
 A converged point is classified by its distance from a conic: harmonics m >= 2 of K, and the variation of
 G = p^2 + Y^2 and of E = K (1 + sigma^2) + 1/K (both constant on conics).
 Output: one line per start; lines 'FOUND' for converged non-conic solutions.
@@ -27,6 +29,8 @@ NSTART = int(sys.argv[2])
 SEED = int(sys.argv[3])
 NH = int(sys.argv[4]) if len(sys.argv) > 4 else 5
 NG = int(sys.argv[5]) if len(sys.argv) > 5 else 64
+PERT = float(sys.argv[6]) if len(sys.argv) > 6 else 0.05
+MAXFEV = 1500
 rng = np.random.default_rng(SEED)
 LIN2 = ["b20", "b02", "b11", "pp"]
 LIN3 = ["c30", "c21", "c12", "I4", "j2"]
@@ -83,6 +87,9 @@ def evalpart(part, pw):
     return out.sum(axis=0)
 
 
+MS_DEFAULT = JMAX + 2      # p needs DK, Y needs Dx: two more orders than the highest jet
+
+
 def powers(vals):
     """vals: dict name -> array(NG) or scalar.  Returns pw[j][e] = value^e."""
     pw = np.ones((len(USED), MAXE + 1, NG))
@@ -94,7 +101,6 @@ def powers(vals):
 
 
 TH = 2 * np.pi * np.arange(NG) / NG
-MC = min(NG // 2 - 1, 24)   # band limit of the spectral derivatives (limits the amplification of rounding noise)
 FREQ = np.fft.fftfreq(NG, d=1.0 / NG)  # integer wave numbers
 
 
@@ -105,55 +111,107 @@ def ddth(f, order=1):
 
 
 def nparam():
-    if MODE in ("sym", "vac", "check"):
+    if MODE in ("sym", "vac", "check", "near"):
         return (NH + 1) - 1 + NH + 3      # a_0, a_2..a_NH; d_1..d_NH; n, I2, om0
     if MODE == "gen":
-        return (2 * NH + 1) - 2 + (2 * NH + 1) + 3   # a_0, a_2.., b_2.. ; sigma all; n, I2, om0
+        return (2 * NH + 1) - 2 + (2 * NH + 1) + 3   # a_0, a_2.., b_2.. ; S all; n, I2, om0
     if MODE == "cc":
         return 1 + (2 * NH + 1) + 3
 
 
+MS = MS_DEFAULT
+
+
+def trig_series(cosc, sinc, om0):
+    """Local Taylor coefficients (in l) at every grid point of sum_m cosc[m] cos(m th) + sinc[m] sin(m th), th = om0 l.
+    Returns array (MS + 1, NG): entry j is (1/j!) d^j/dl^j."""
+    out = np.zeros((MS + 1, NG))
+    fact = 1.0
+    for j in range(MS + 1):
+        if j:
+            fact *= j
+        acc = np.zeros(NG)
+        for m in range(len(cosc)):
+            if cosc[m] == 0 and sinc[m] == 0:
+                continue
+            w = (m * om0) ** j
+            ph = m * TH + j * np.pi / 2      # d^j cos(u) = cos(u + j pi/2), d^j sin(u) = sin(u + j pi/2)
+            acc += w * (cosc[m] * np.cos(ph) + sinc[m] * np.sin(ph))
+        out[j] = acc / fact
+    return out
+
+
+def smul(a, b):
+    out = np.zeros_like(a)
+    for i in range(MS + 1):
+        for j in range(i + 1):
+            out[i] += a[j] * b[i - j]
+    return out
+
+
+def sinv(a):
+    out = np.zeros_like(a)
+    out[0] = 1 / a[0]
+    for i in range(1, MS + 1):
+        acc = np.zeros(NG)
+        for j in range(1, i + 1):
+            acc += a[j] * out[i - j]
+        out[i] = -acc * out[0]
+    return out
+
+
+def sder(a):
+    out = np.zeros_like(a)
+    for j in range(MS):
+        out[j] = (j + 1) * a[j + 1]
+    return out   # exact to order MS - 1
+
+
 def unpack(u, a1):
+    """Fourier coefficients of K and of S = K sigma (on a conic S = -e sin th exactly)."""
+    z = np.zeros(NH + 1)
     if MODE in ("sym", "vac"):
-        a = np.concatenate([[u[0], a1], u[1:NH]])
-        d = u[NH:2 * NH]
+        Kc = np.concatenate([[u[0], a1], u[1:NH]]); Ks = z
+        Sc = z; Ss = np.concatenate([[0.0], u[NH:2 * NH]])
         n, I2, om0 = u[2 * NH:2 * NH + 3]
-        K = sum(a[m] * np.cos(m * TH) for m in range(NH + 1))
-        sig = sum(d[m - 1] * np.sin(m * TH) for m in range(1, NH + 1))
     elif MODE == "gen":
-        a = np.concatenate([[u[0], a1], u[1:NH]])
-        b = np.concatenate([[0.0, 0.0], u[NH:2 * NH - 1]])
-        c = u[2 * NH - 1:3 * NH]
-        d = u[3 * NH:4 * NH]
+        Kc = np.concatenate([[u[0], a1], u[1:NH]])
+        Ks = np.concatenate([[0.0, 0.0], u[NH:2 * NH - 1]])
+        Sc = u[2 * NH - 1:3 * NH]
+        Ss = np.concatenate([[0.0], u[3 * NH:4 * NH]])
         n, I2, om0 = u[4 * NH:4 * NH + 3]
-        K = sum(a[m] * np.cos(m * TH) + b[m] * np.sin(m * TH) for m in range(NH + 1))
-        sig = c[0] + sum(c[m] * np.cos(m * TH) + d[m - 1] * np.sin(m * TH) for m in range(1, NH + 1))
-    else:  # cc: K constant, sigma general with fixed first cosine amplitude a1
-        K = np.full(NG, u[0])
-        c = np.concatenate([[u[1], a1], u[2:NH + 1]])
-        d = u[NH + 1:2 * NH + 1]
+    else:  # cc: K constant, S general with fixed first cosine amplitude a1
+        Kc = np.concatenate([[u[0]], np.zeros(NH)]); Ks = z
+        Sc = np.concatenate([[u[1], a1], u[2:NH + 1]])
+        Ss = np.concatenate([[0.0], u[NH + 1:2 * NH + 1]])
         n, I2, om0 = u[2 * NH + 1:2 * NH + 4]
-        sig = c[0] + sum(c[m] * np.cos(m * TH) for m in range(1, NH + 1)) + sum(d[m - 1] * np.sin(m * TH) for m in range(1, NH + 1))
     if MODE == "vac":
         I2 = 0.0
-    # the Fourier series above is S = K sigma (on a conic S = -e sin th exactly), so:
-    sig = sig / K
-    return K, sig, n, I2, om0
+    return Kc, Ks, Sc, Ss, n, I2, om0
 
 
 def state(u, a1):
-    K, sig, n, I2, om0 = unpack(u, a1)
-    if np.min(K) <= 0.02 or abs(n) < 1e-3 or abs(om0) < 1e-3:
+    Kc, Ks, Sc, Ss, n, I2, om0 = unpack(u, a1)
+    if abs(n) < 1e-3 or abs(om0) < 1e-3:
         return None
-    D = lambda f, o=1: om0 ** o * ddth(f, o)
+    K = trig_series(Kc, Ks, om0)
+    if np.min(K[0]) <= 0.02:
+        return None
+    S = trig_series(Sc, Ss, om0)
+    Ki = sinv(K)
+    sig = smul(S, Ki)
     x = -n * sig
-    p = D(K) / (2 * K) + x
-    Y = (K / (2 * n)) * (D(x) - x * x - n * n * (1 - 1 / K ** 2))
-    vals = {"k": np.sqrt(K), "ki": 1 / np.sqrt(K), "nu": n, "ni": 1 / n, "x": x, "I2": I2, "c03": 0.0}
+    p = 0.5 * smul(sder(K), Ki) + x
+    one = np.zeros_like(K); one[0] = 1.0
+    Y = smul(K, sder(x) - smul(x, x) - n * n * (one - smul(Ki, Ki))) / (2 * n)
+    vals = {"k": np.sqrt(K[0]), "ki": 1 / np.sqrt(K[0]), "nu": n, "ni": 1 / n, "x": x[0], "I2": I2, "c03": 0.0}
+    fact = 1.0
     for j in range(JMAX + 1):
-        vals[f"P{j}"] = D(p, j) if j else p
-        vals[f"T{j}"] = D(Y, j) if j else Y
-    return vals, K, sig, p, Y, n, I2, om0
+        if j:
+            fact *= j
+        vals[f"P{j}"] = fact * p[j]
+        vals[f"T{j}"] = fact * Y[j]
+    return vals, K[0], sig[0], p[0], Y[0], n, I2, om0
 
 
 def project(vals):
@@ -172,6 +230,32 @@ def project(vals):
     res3 = A3 @ c3 + r3
     consts = {**dict(zip(LIN2, c2)), **dict(zip(LIN3, c3))}
     return np.concatenate([res2, res3]), consts
+
+
+BOX = {-3: (0.15, 4.0), -2: (-6.0, 6.0), -1: (0.4, 8.0), 0: (0.3, 6.0)}   # |n|, I2, om0, mean K
+SGN = 1.0
+
+
+def box(v):
+    """Unconstrained optimizer variables -> parameters inside the box (sigmoid maps); n keeps the sign SGN."""
+    u = np.array(v, dtype=float)
+    for i, (lo_, hi_) in BOX.items():
+        u[i] = lo_ + (hi_ - lo_) / (1 + np.exp(-v[i]))
+    u[-3] *= SGN
+    return u
+
+
+def unbox(u):
+    v = np.array(u, dtype=float)
+    for i, (lo_, hi_) in BOX.items():
+        t = (abs(u[i]) if i == -3 else u[i])
+        t = min(max((t - lo_) / (hi_ - lo_), 1e-6), 1 - 1e-6)
+        v[i] = np.log(t / (1 - t))
+    return v
+
+
+def resid_v(v, a1):
+    return resid(box(v), a1)
 
 
 def resid(u, a1):
@@ -232,11 +316,43 @@ if MODE == "check":
     u2 = u.copy(); u2[-2] += 0.1
     print("control (I2 + 0.1): residual norm", float(np.sqrt(np.sum(resid(u2, e_) ** 2))))
     sys.exit(0)
+NEAR = None
+if MODE == "near":
+    # optimizer test: start from perturbed exact X31 conics (H = 0 solved numerically for n)
+    import json
+    import sympy as sp
+    from scipy.optimize import brentq
+    MODE = "sym"
+    data = json.load(open("swarm/X31/runs/pressure_frequency_solutions.json"))
+    Hf = sp.lambdify(sp.symbols("A J nu om"), sp.sympify(data["residuals"][0]), "numpy")
+    NEAR = []
+    while len(NEAR) < NSTART:
+        A_, om_, J_ = rng.uniform(1.05, 1.6), rng.uniform(0.5, 1.5), rng.uniform(-1, 1)
+        grid = np.linspace(0.2, 3.0, 400)
+        hv = Hf(A_, J_, grid, om_)
+        idx = [i for i in range(len(grid) - 1) if hv[i] * hv[i + 1] < 0 and abs(grid[i] - om_) > 0.05]
+        if not idx:
+            continue
+        i = idx[rng.integers(len(idx))]
+        n_ = brentq(lambda t: Hf(A_, J_, t, om_), grid[i], grid[i + 1], xtol=1e-14)
+        e_ = np.sqrt(A_ * A_ - 1)
+        u = np.concatenate([[A_], np.zeros(NH - 1), [-e_] + [0.0] * (NH - 1), [n_, J_ + (n_ - om_) * A_, 2 * om_]])
+        NEAR.append((u, e_))
+    r0 = [float(np.sqrt(np.sum(resid(u, a) ** 2))) for u, a in NEAR]
+    for (u, a), r in zip(NEAR, r0):
+        rr = resid(u, a)
+        print(f"  A = {u[0]:.5f}, om = {u[-1] / 2:.5f}, n = {u[-3]:.6f}, I2 = {u[-2]:.5f}, J = {u[-2] - (u[-3] - u[-1] / 2) * u[0]:.5f}: "
+              f"H = {float(Hf(u[0], u[-2] - (u[-3] - u[-1] / 2) * u[0], u[-3], u[-1] / 2)):.2e}; residual Q2 {np.linalg.norm(rr[:NG]):.1e}, "
+              f"C32 {np.linalg.norm(rr[NG:2 * NG]):.1e}, Q3 {np.linalg.norm(rr[2 * NG:]):.1e}", flush=True)
+    print("near mode: residuals at the exact conics", ["%.1e" % r for r in r0], flush=True)
 print(f"mode {MODE}, NH {NH}, NG {NG}, jets to order {JMAX}, unknowns {nparam()}, residuals {3 * NG}", flush=True)
 t0 = time.time()
 nconic = nfound = nfail = 0
 for it in range(NSTART):
     u0, a1 = start()
+    if NEAR is not None:
+        u0, a1 = NEAR[it]
+        u0 = u0 * (1 + PERT * rng.normal(size=len(u0))) + PERT * 0.1 * rng.normal(size=len(u0))
     lo = np.full(len(u0), -np.inf); hi = np.full(len(u0), np.inf)
     sgn = np.sign(u0[-3])
     lo[-3], hi[-3] = (0.15, 4.0) if sgn > 0 else (-4.0, -0.15)     # n keeps its sign and stays away from 0
@@ -244,17 +360,20 @@ for it in range(NSTART):
     lo[-1], hi[-1] = 0.4, 8.0                                       # om0 (om0 -> 0 is the adiabatic Killing limit)
     lo[0], hi[0] = 0.3, 6.0                                         # mean of K
     try:
-        sol = least_squares(resid, u0, args=(a1,), method="trf", x_scale="jac", max_nfev=300, xtol=1e-14, ftol=1e-14,
-                            gtol=1e-14, bounds=(lo, hi))
+        # MINPACK Levenberg-Marquardt in the unconstrained variables of `box`
+        SGN = 1.0 if u0[-3] > 0 else -1.0
+        sol = least_squares(resid_v, unbox(u0), args=(a1,), method="lm", x_scale="jac", max_nfev=MAXFEV, xtol=1e-15,
+                            ftol=1e-15, gtol=1e-15)
+        sol.x = box(sol.x)
     except Exception as exc:  # noqa: BLE001
         print(it, "error", repr(exc)[:80], flush=True)
         nfail += 1
         continue
     rn = float(np.sqrt(np.sum(sol.fun ** 2)))
-    atbound = bool(np.any(np.isclose(sol.x, lo, atol=1e-6) | np.isclose(sol.x, hi, atol=1e-6)))
-    if rn > 1e-7 or state(sol.x, a1) is None or atbound:
+    atbound = any(abs(abs(sol.x[i]) - b) < 1e-3 * (hi_ - lo_) for i, (lo_, hi_) in BOX.items() for b in (lo_, hi_))
+    if rn > 1e-9 or state(sol.x, a1) is None or atbound:
         nfail += 1
-        print(f"{it:3d} no convergence: residual {rn:.2e} (nfev {sol.nfev}){' at a bound' if atbound else ''}", flush=True)
+        print(f"{it:3d} no convergence: residual {rn:.2e} (nfev {sol.nfev}){' at the edge of the box (degenerate limit)' if atbound else ''}", flush=True)
         continue
     c = classify(sol.x, a1)
     conic = c["Khigh"] < 1e-5 and c["Gvar"] < 1e-5 * max(1.0, c["Gmean"]) and c["Evar"] < 1e-5
