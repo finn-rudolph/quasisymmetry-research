@@ -1,4 +1,4 @@
-STATUS 16:45 | now: proving CK.phi_bound (weighted a priori bound) | since last: quasilinearLocal reduced to CK.quasilinearZero (proved), formalSolution proved from phi_bound, DoubleSeries estimates proved | next: phi_bound, then sumSolves pieces
+STATUS 16:00 | now: CK.sumSolves (evaluation of the formal solution) | since last: phi_bound proved, so CK.formalSolution is complete; quasilinearLocal now depends only on CK.sumSolves | next: decompose and prove sumSolves
 
 ## Layout (M324)
 - `lean-pressure/QS/Lib/CauchyKovalevskayaLocal.lean`: `CK.quasilinearLocal` proved from `CK.quasilinearZero`
