@@ -1,0 +1,13 @@
+free symbols R20: ['I', 'P', 'e', 'p0', 'p1', 'p2', 't0', 't1', 't2']
+constants R32: ['A1', 'H04', 'H22', 'I', 'P', 'P1', 'e']
+base: P = -5/4  A1 = -8*H22 - 165/16 (H22 still free)
+R20 kernel: B=1, Cx = 7*sqrt(2)*I/96
+R32 first harmonic on the kernel: 4*H22 + 2475/16
+H22 = -2475/64  (imag part 0 )
+constants used: {'I': '1/4', 'e': '-3', 'H04': '0', 'P1': '0', 'P': '-5/4', 'A1': '4785/16', 'H22': '-2475/64'}
+amp 0.002: fsolve ier=1 max shooting residual 2.14e-12; period 2.221491896156 (linear 2.221441469079); P=-1.249988468100
+   closure after a full period 2.09e-09; max|R20| 2.44e-13; max|R32| 5.40e-14
+   spectral check from K,X only (128 points): max|R20| 3.22e-06  max|R32| 8.72e-04
+   K in [1.992003,2.008000]  F in [0.498008,0.502007]  G in [0.061433,0.063600]  max|X| 0.000412
+   (R30-12 K H40)/K: min -1.918910e+01 max -1.874290e+01 spread 4.462e-01  [R30=0 for some H40 iff spread=0]  (1s)
+done

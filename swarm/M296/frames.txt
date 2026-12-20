@@ -1,0 +1,10 @@
+Dw = w^2 - 2i Im(w) zeta : True
+F = |w|^2/Im w           : True
+DF/2 = a p + 2XY         : True
+Dz = 2zp+2Y-F            : True
+|u| = 1                  : True
+u = -i(z+i)/(z-i)        : True
+zeta = u (A+iB)          : True
+G = A^2+B^2              : True
+Lambda:=(Dz)^2-DK DF = 4G - 4F A + F^2 : True
+constant state p=X, Y=-a/2: A = F/2, B = 0 : True True
