@@ -1,0 +1,18 @@
+Q2 21 [-1, 0, 1]
+Q3 188 [-4, -3, -2, -1, 0, 1, 2]
+C32 109 [-2, -1, 0, 1, 2]
+Q4 979 [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3]
+C42 691 [-5, -4, -3, -2, -1, 0, 1, 2, 3]
+C43 425 [-4, -3, -2, -1, 0, 1, 2, 3]
+pivot Q2 1 b20 2*n^2
+pivot Q2 -1 b11 -2*j*n^2
+pivot Q2 0 I2 4/3*n
+pivot C32 2 ga 1/2*j
+pivot C32 1 c30 3/2*n
+pivot Q3 -1 c21 -9*j*n^2
+pivot Q3 0 I4 -2*n
+C43 K^3: 3/5*ga3
+C42 K^3: 9/5*j*ga3
+Q4 K^3: -9/5*j*n*ga3
+pivot C43 3 ga3 3/5
+Both P4 equations and all residues verified, also v=0.

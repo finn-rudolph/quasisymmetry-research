@@ -1,0 +1,6 @@
+Q2 48 exact match
+Q3 1319 exact match
+C32 402 exact match
+Q4 17527 exact match
+C42 7693 exact match
+C43 3576 exact match

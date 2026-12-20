@@ -1,0 +1,95 @@
+rows4  1.8 s
+matches rows4 ignoring times
+q2form  3.9 s
+matches q2form ignoring times
+PASS
+p5profiles  3.57 s
+matches p5profiles ignoring times
+pairparts  2.3 s
+matches pairparts ignoring times
+rawcurl  3.43 s
+matches rawcurl ignoring times
+nullbranch  2.08 s
+matches nullbranch ignoring times
+nullcheck  0.1 s
+matches nullcheck ignoring times
+PASS
+nullconic  1.93 s
+matches nullconic_raw ignoring times
+nullelim P4 1.79 s
+matches nullelim_P4 ignoring times
+REMAINING 2 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+nullelim P5 1.53 s
+matches nullelim_P5 ignoring times
+REMAINING 5 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+nullelim C43 0.4 s
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+nullelim C42 0.52 s
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+nullelim Q4 0.78 s
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+nullelim C43,C42 0.8 s
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+nullelim C43,Q4 1.1 s
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+nullelim C42,Q4 1.21 s
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+circlerank return 10.56 s
+matches circlerank_return ignoring times
+STAGE 1 (three old minors, 3 parts): gcd = n^220 times irreducible factors of degrees [(4, 25), (26, 1)] | 10 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = n^220 times irreducible factors of degrees [(4, 25)]
+RESULT: the gcd has no real zero other than 0: no common zero of L and the ten minors at any real n != 0, so no second-order lift for this wave at any real n != 0 (complex v, pp)
+   remaining factor without real zeros, multiplicity 25: 396*x^4 + (-36)*x^2 + 5
+circlerank null 11.54 s
+matches circlerank_null ignoring times
+STAGE 1 (three old minors, 3 parts): gcd = n^528 times irreducible factors of degrees [(22, 1)] | 11 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^528
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+circlerank x1=0,-2 80.47 s
+matches circlerank_x1=0,-2 ignoring times
+STAGE 1 (three old minors, 3 parts): gcd = n^288 times irreducible factors of degrees [(4, 36), (26, 1)] | 11 s
+STAGE 2 (all ten minors; 42 further pairs used): gcd = n^288 times irreducible factors of degrees [(4, 36)]
+RESULT: the gcd keeps other factors; rational roots other than 0: [] | no lift at integer n >= 1
+circlerank x1=0,1/2 12.19 s
+matches circlerank_sweep ignoring times
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+circlem1  38.93 s
+matches circlem1 ignoring times
+RESULT branch A (b11 = 0): the gcd is a constant times a power of n: no second-order lift at any n != 0
+RESULT branch B (b11 != 0): the gcd is a constant times a power of n: no second-order lift at any n != 0
+circleA return 2 22.62 s
+matches circleA_runs ignoring times
+STAGE 1 (three old minors, 3 parts): gcd = n^480 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 4 | 17 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^480
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0

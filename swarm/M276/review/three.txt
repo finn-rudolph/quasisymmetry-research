@@ -1,0 +1,18 @@
+4.67s 0 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+4.67s 0 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+4.67s 0 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+4.98s 0 no nonzero rational roots of any pair resultant
+4.99s 0 F degree 26 real roots 4
+34.01s 0 joint gcd linear, relation regular, rank(Q2,Q3)=1 modulo F
+34.08s 1 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+34.08s 1 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+34.08s 1 degree in remaining variable 11 leading coefficient factors [] nonzero real roots of leading coefficient 0
+34.49s 1 no nonzero rational roots of any pair resultant
+34.50s 1 F degree 22 real roots 4
+49.63s 1 joint gcd linear, relation regular, rank(Q2,Q3)=1 modulo F
+49.70s -2 degree in remaining variable 12 leading coefficient factors [] nonzero real roots of leading coefficient 0
+49.70s -2 degree in remaining variable 12 leading coefficient factors [] nonzero real roots of leading coefficient 0
+49.70s -2 degree in remaining variable 12 leading coefficient factors [] nonzero real roots of leading coefficient 0
+50.42s -2 no nonzero rational roots of any pair resultant
+50.43s -2 F degree 26 real roots 4
+124.85s -2 joint gcd linear, relation regular, rank(Q2,Q3)=1 modulo F
