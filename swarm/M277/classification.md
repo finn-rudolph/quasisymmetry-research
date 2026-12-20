@@ -70,6 +70,14 @@ Details, constants and check commands: [components.md](components.md).
 | 5 | `arc` | particular | algebraic, $Y$ constant, $Dp>0$ | 0 | none | none |
 | 6a | `t_second` | plateau, second pair | conic, $\omega=n$ ($G\equiv0$) | 3 | all | every large $m$ at $\mathrm{pp}=0$ (X165) |
 | 6b | `t_first` | plateau, first pair | conic, $\omega=-n/2$ | 2 | all | every large $m$, $\mathrm{pp}\ne0$ (X165) |
+| 7a | `m23_pair_shear` (S+) | second pair **with shear**; literal, and radial if $\mathrm{pp}\ne0$ | conic, $\omega=n$; contains 2 and 6a | 4 | all | every closed M23 conic, for all $j_2$ |
+| 7b | `x31_m1_pair` (S−) | second pair, both phases free, shear of `x31`; literal, radial if $\mathrm{pp}\ne0$; plateau slice real | conic, $\omega=-n$, $H=0$ | 4 | all | not computed |
+| 7c | `first_pair_m2_shear` (F−) | first pair **with shear**; literal only | every conic with $\omega=-n/2$; contains 6b | 3 | all | curves per rational angle (not computed) |
+| 7d | `first_pair_p2` (F+) | first pair; literal (3), plateau = radial slice (2, new) | conic, $\omega=n/2$ | 3 | all | not computed |
+
+Rows 7a–7d were added at 08:22 in answer to M278's pitfall (pairs with shear at the literal order); they are
+Theorem F of [pairs.md](pairs.md), which also defines the three conventions (literal, plateau, radial). Rows 1–5 have
+no pair and are the same in all conventions; 6a, 6b are plateau slices of 7a, 7c.
 
 ## 3. What is complete (theorems on stated parts)
 
@@ -84,6 +92,17 @@ including the control off $H=0$).
 conic. On a plateau the same conic carries `t_second`.
 
 **Theorem C (vacuum on the conic stratum; new, CLAIM).** §4.
+
+**Theorem F (conic stratum with transported pairs, with or without shear; new, exact, two engines).**
+[pairs.md](pairs.md). On a conic a nonzero pair passes the three rows only in four cases: the second pair at
+$\omega=n$ (S+) and $\omega=-n$ (S−), the first pair at $\omega=-n/2$ (F−) and $\omega=n/2$ (F+); never both pairs.
+The rows contain no monomial with both $j_2$ and a pair variable, so the plateau convention is the slice $j_2=0$.
+S+ is a line in $j_2$ through `m23` and `t_second` over every M23 conic ($V=\tfrac n4(1-2AI_2^2)-j_2$,
+$I_4$ shifted by $A\,\delta j_2$, nothing else changes). On S− the pair is free and only moves
+$c_{21},c_{30},c_{12}$. On F− every conic with $\omega=-n/2$ passes, with pair amplitude $2H/(WD)$: X31's
+obstruction $H$ is absorbed by the first pair, at the price of a prescribed shear. Together with Theorem A this
+**completes the conic stratum on all branches** at third order, in each of the three conventions (the exclusion of
+pairs of index $|d|>5$ rests on X152 §4's degree count).
 
 **Theorem D ($\eta=0$).** With a closed axis this stratum is empty: on a magnetic axis $\nabla p=0$, so force balance
 gives $\nabla_\perp|B|=|B|\,k\,N_f$; zero linear strength means $k\equiv0$, a straight line, which does not close.
@@ -122,7 +141,8 @@ with $q(A)=0$, $q$ irreducible of degree 20 (degree 10 in $A^2$, [vacuum_point.t
 $b_{20}=0.52191921\ldots$, $b_{02}=-0.06310355\ldots$, $c_{30}=0.20074289\ldots$, $c_{12}=-0.02983449\ldots$,
 $j_2=-0.04000939\ldots$, $b_{11}=c_{21}=c_{03}=0$. Its curvature moves, $K\in[0.1359,7.3604]$, all data are periodic
 with period $\pi/\omega=2.8259\ldots$, and it is not Killing. **Its axis does not close**: a cell is a screw motion with
-translation $0.0990$ and normal-line angle $0.5880\,\pi$ (numerical, 25 digits). It is isolated among all vacuum P4
+translation $0.0990$ and normal-line angle $0.5880\,\pi$ (certified in interval arithmetic,
+[vacuum_certify.txt](vacuum_certify.txt)). It is isolated among all vacuum P4
 solutions (tangent test), so no nearby vacuum solution closes either. It fails P5 (X151 Theorem P needs
 $\omega/n\in\{1,\tfrac12\}$).
 
@@ -144,7 +164,23 @@ one has $A>1$; there $h,g$ have one common real root $s$, and $N>0$. ([vacuum_x3
    ([vacuum_tower.txt](vacuum_tower.txt)).
 3. X162's rows in 60-digit real arithmetic at four $l$: $|{\rm row}|/|{\rm largest\ term}|\le6\cdot10^{-59}$
    ([vacuum_real.txt](vacuum_real.txt)).
-4. Closure: [vacuum_closure.txt](vacuum_closure.txt), with the control.
+4. Closure, numerical: [vacuum_closure.txt](vacuum_closure.txt) (mpmath, 25 digits, with a closed control): line
+   distance $d=0.049508\ldots$, angle $0.588038\,\pi$.
+
+*Interval certificate* ([vacuum_certify.py](vacuum_certify.py), [vacuum_certify.txt](vacuum_certify.txt); Arb balls and
+exact root isolation, nothing decided in floating point). (i) $\operatorname{Res}_s(h,g)=c\,A^2(A^2-1)^2(A^2+1)q(A)$
+exactly, and the leading coefficients of $h,g$ in $s$ have no common zero. (ii) $q$ has exactly four real roots, one
+with $A>1$ (exact isolation). (iii) A Krawczyk test on a box of radius $10^{-40}$ about the 50-digit point proves one
+real zero of $(h,g)$ there. (iv) At that $A$, $h(A,\cdot)$ has five real roots (sign changes, and $h\ne0$ elsewhere
+by subdivision and a Cauchy bound); at the other four $g\ne0$. (v) $n^2\in[1.0497682502\ldots\pm5\cdot10^{-39}]>0$.
+(vi) X31's validated closing map ([closure_arb.py](../X31/closure_arb.py), the integrator of X31's closure proof) at
+$a=\alpha/\omega=2.44042\ldots$, $b=1/(\alpha\omega)=0.33156\ldots$, $\rho=J/\omega=0.29370\ldots$
+($\alpha^2=A+e$) encloses the coplanarity triple product of the two normal lines:
+$f_1=-0.0529460927\ldots\pm2\cdot10^{-32}\ne0$. So the lines are skew, the cell motion $\rho_1\rho_0$ is a screw with
+translation $2d\ne0$, and $r(l+m\pi/\omega)\ne r(l)$ for every $m\ge1$; a closed axis would have length a multiple
+of the period $\pi/|\omega|$ of $K$. The two closure computations agree: $|f_1|/\sin\theta=0.055038=\omega d$ (X31's
+map is in the unit $1/\omega$), $|\cos\theta|=0.273066$. Grade of (i)–(vi): exact / interval arithmetic, internally
+checked; (vi) relies on X31's integrator.
 
 *Why the censuses missed it.* At M132's census primes $13,\dots,61$ the locus has no $\mathbb F_p$-point with
 $n,e\in\mathbb F_p$ ([vacuum_smallp.py](vacuum_smallp.py)): $q$ has roots only at 29 and 41, and there $n^2$ and
@@ -169,10 +205,11 @@ census at small primes.
 | particular, conic ($G$ constant, ellipse of constant shape) | **complete** (Theorem A): `m23`, `x31` |
 | particular, moving, not a conic | **open**. Known: `arc` only (not periodic). A periodic one would have to be a new component: X31 and the arc are full local components. This is where [`e34df4c1`](../../knowledge/graph/e34df4c1.md) lives. |
 | particular, constant curvature | Killing and `helical` known. Complete list at P4 **open**: X85 proves $T$ algebraic over $\mathbb C(x)$ and classifies the places, and needs $Q_4$ only where $T$ stays bounded at a pole of $x$. With closure: `helical` never closes; a periodic non-Killing constant-curvature orbit is **not excluded** by a proof. |
-| transported, conic | first pair at $\omega=-n/2$ (`t_first`), second pair at $\omega=n$ (`t_second`); the frequency filters are X152 §4. Not re-derived here. |
+| transported, conic | **complete** (Theorem F, [pairs.md](pairs.md)): S+, S−, F−, F+ in the literal convention; their slices $j_2=0$ on a plateau (`t_second`, a real curve×plane in S−, `t_first`, a real surface in F+); in the radial convention the second-pair families wherever $\mathrm{pp}\ne0$ and the plateau slices of the first-pair families. (An earlier version of this row listed only `t_first` and `t_second` and cited X152 §4 without re-deriving it; that was incomplete even on a plateau.) |
 | transported, not a conic | **open** ([`fec04cd5`](../../knowledge/graph/fec04cd5.md)); dimension bound [`c85d154f`](../../knowledge/graph/c85d154f.md). |
-| vacuum ($\mathrm{pp}=I_2=I_4=0$) | particular branch only. Killing helices, P* (`helical` ∩ vacuum), and the vacuum conic (Theorem C). **No closed member known; none on the conic stratum** (Theorem C, closure numerical). Off the conics open (Q8). |
-| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$. `t_second`: closed members for every large $m$ (X165). |
+| vacuum ($\mathrm{pp}=I_2=I_4=0$) | particular branch only. Killing helices, P* (`helical` ∩ vacuum), and the vacuum conic (Theorem C). **No closed member known; none on the conic stratum** (Theorem C, non-closure certified in interval arithmetic). Off the conics open (Q8). |
+| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$; closed members: §7 (numerical). `t_second`: closed members for every large $m$ (X165). With a second pair the radial convention needs $j_2V=0$ at $\mathrm{pp}=0$. |
+| current-free with pressure ($I_2=I_4=0$, $\mathrm{pp}\ne0$) | `m23`: **none** (at $I_2=0$, $I_4=An/8\ne0$; Theorem 6). `x31`: the curve $H=I_2=I_4=0$; closure is two more conditions, so no closed member is expected; not computed. |
 | $\eta=0$ | **empty** with a closed axis (Theorem D) |
 | $n=0$ | **excluded, open**. The elimination divides by $n$ at every level (pivot $m(m-1)nk$ of the free function), the particular $\beta$ has $\omega$ in the denominator, and every index resonates ($mw=0$), so pairs of all indices are stationary. First order alone: $\sigma'=-2(\tau-I_2)/K$, solvable iff $\oint(\tau-I_2)/K\,dl=0$, with $\sigma$ free up to a constant. No rows have been derived. |
 

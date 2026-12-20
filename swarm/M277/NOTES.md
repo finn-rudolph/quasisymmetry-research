@@ -1,4 +1,4 @@
-STATUS 07:31 | IMPORTANT: new real non-Killing VACUUM third-order solution with periodic data (conic, A=3.7481.., om/n=1.0850.., n^2=1.0498.., degree 20; pp=I2=I4=0); four checks agree (X31 formulas, X162 rows mod p, X87/polar chart mod p, 60-digit real); rigid among vacuum solutions; its axis does NOT close (screw, translation 0.099, numerical). Answers 85a384b9 negatively; Q8 stays open | now: periodic search off the conics (first runs: no convergence, tuning), classification write-up | since last: vacuum_real.py (1e-58), vacuum rigidity (tangent dim 2), psearch.py | next: classification.md, constant-curvature closed case
+STATUS 08:24 | ANSWER to INBOX 07:55 (pairs with shear): pairs.md, Theorem F. On conics, literal P4 admits a pair in exactly four cases: second pair at om=n (line in j2 through m23 and t_second) and om=-n (pair free on x31), first pair at om=-n/2 (EVERY such conic, amplitude = X31's H) and om=n/2. My earlier list was incomplete even on a plateau (second pair at om=-n, first pair at om=n/2 are real plateau families; X152 4.1 kills them only at level 4). Every components entry now states its convention; four entries added 08:22 | still standing: new real VACUUM conic, non-closure certified | now: closed force-free members of x31 (41 candidates from scan, polishing), final write-up | since last: pairs_shear.py (44 exact runs), pairs_analyze (13 two-engine points pass), vacuum_certify | next: polish force-free candidates, result.md
 
 # M277 notes
 
@@ -38,6 +38,19 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   om/n = 1 or 1/2). On the conic stratum the vacuum slice is exactly this orbit (X31's theorem is an iff; M23's class
   om = n has no vacuum member, Lemma 5).
 
+- **classification.md, result.md draft (07:40).** Strata table, Theorems A-E, statement (*) that would complete the
+  particular branch.
+- **Interval certificate for the vacuum conic (07:45).** vacuum_certify.py/.txt: resultant identity exact; q has
+  exactly one real root A > 1 (exact isolation); Krawczyk box of radius 1e-40 for (A, s); the other four real roots s of
+  h(A*, .) have g != 0; n^2 > 0; X31's validated closing map (closure_arb.py) gives the coplanarity triple product
+  f1 = -0.0529460927... +- 2e-32 != 0: the normal lines are skew, the axis is not closed. Agrees with the mpmath
+  numbers (|f1|/sin theta = om d = 0.055038; |cos theta| = 0.273066). Evidence: exact / interval arithmetic, internally
+  checked; relies on X31's integrator.
+- **M23 has no current-free member (07:50, from Theorem 6):** at I2 = 0, I4 = A n/8 != 0 (and pp = -A n^2/2).
+- **row_shape.txt (07:55):** the top jets enter the three rows only through p D^j p + Y D^j Y (j = 2, 4, 5): Q2 has
+  (8/3)(p p'' + Y Y''), C32 has (K/3n)(p p'''' + Y Y''''), Q3 has -(2 K x/3 n^2)(p p^(5) + Y Y^(5)). This is why X151's
+  polar chart closes on (k, x, p, Y, alpha, beta, D beta) with one residual.
+
 ## Observations (structure)
 
 - Every known moving periodic solution (m23, x31, t_second, t_first) is a *conic*:
@@ -55,7 +68,18 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
 
 ## Dead ends
 
-(none yet)
+- **psearch.py from random starts (07:30-08:23).** Fourier collocation with exact pointwise Taylor jets is validated
+  (residual 1e-11..1e-15 at exact conics; solved constants reproduce X31's). Near conics (perturbation 3-5 %) LM
+  returns to a conic in 3 of 4 starts. From random starts it does not converge: unboxed run `sym 150 11` (runs/
+  psearch_sym_11.txt): every start drifts to a degenerate limit (n -> 0 or om0 -> 0, residual 1e-6..1e-7) or stalls.
+  So the search says nothing yet about periodic solutions off the conics. Earlier versions failed for stated reasons:
+  the Fourier series of sigma converges slowly (use S = K sigma, exact on conics); FFT differentiation of the rational
+  functions p, Y gives truncation noise (use Taylor arithmetic); scipy's bounded `trf` stalls (use MINPACK LM with a
+  sigmoid box).
+- **forcefree_scan.py v1 (07:49-08:04):** scipy solve_ivp + fsolve per start was far too slow (one line of output in
+  15 min, stopped by the limit; unfinished, no result). Replaced by a vectorized RK4 + Newton version.
+- A background sw run cannot be killed from a later command (each sandboxed command has its own PID namespace); the
+  only stop is SW_TIMEOUT. Set it tight.
 
 ## Next
 

@@ -1,0 +1,117 @@
+# Transported pairs with shear at third order: three conventions, and the complete list on conics
+
+Lane M277, 20 December 2026, in answer to ORCH's note of 07:55 (M278's pitfall). Scripts:
+[pairs_shear.py](pairs_shear.py) (X87 engine, exact over $\mathbb Q$; outputs in [pairs/](pairs/)),
+[pairs_analyze.py](pairs_analyze.py) → [pairs_analyze.txt](pairs_analyze.txt) (reduction, real points, and the check
+with X162's engine), [pair_parts.py](pair_parts.py) → [pair_parts.txt](pair_parts.txt).
+
+## 1. The three conventions
+
+The first pair $(a,b)$, $D(a+ib)=in(a+ib)$, is the kernel of the transport of $\beta_1$; the second pair $(c,d)$,
+$D(c+id)=2in(c+id)$, that of $\beta_2$. The shear $j_2$ meets a pair of degree $j$ first in the radial force equation
+of degree $j+2$ (the term $j_2\,q\,R\,\ker_j$), which has no periodic solution unless it is balanced.
+
+| Convention | What is imposed | Pairs and shear |
+|---|---|---|
+| **literal** | only the rows $Q_2,C_{32},Q_3$ (they read $b$ through degree 3 and $\beta$ through degree 2) | independent unknowns |
+| **plateau** | X162's `raw(plateau=True)`: a pair is admitted only with $j_2=0$ | all entries of `components.json` before 08:30 with a pair |
+| **radial** | literal, and the radial equation $(D+\omega R)H=p_\psi(S-S_*)$ of [X166 core.md (3)](../X166/core.md) solvable in periodic functions through degree $b_*$, where $b_*=3$, and $b_*=5$ if $\mathrm{pp}=0$ | first pair $\ne0\Rightarrow j_2=0$ (always, $1+2\le3$); second pair $\ne0\Rightarrow j_2=0$ **only if** $\mathrm{pp}=0$ ($2+2\le b_*$ needs $b_*=5$) |
+
+The radial convention is the one that follows from "$|B|$ is quasisymmetric through $r^3$ for an actual equilibrium
+with a closed axis" by X166 §2 (CLAIM there). Under it a second pair with shear is **allowed** when
+$\mathrm{pp}\ne0$: the degree-4 radial equation then has the free non-symmetric part of $b_4$ on its right side.
+
+**Fact (exact, [pair_parts.txt](pair_parts.txt)).** In X162's rows with free shear and both kernels,
+$$
+ Q_2\ni\tfrac23\,(p\,a+n\,b),\qquad C_{32}\ni-\tfrac12 d+(\text{21 terms linear in }a,b),\qquad
+ Q_3\ni 2p\,c+3n\,d+\tfrac{1}{2K}a^2+(\text{91 terms linear in }a,b),
+$$
+and **no monomial contains both $j_2$ and a pair variable**. So at literal P4 the shear and the pairs do not interact;
+the plateau convention is the slice $j_2=0$ of the literal one.
+
+## 2. Theorem F: conics with pairs, literal P4
+
+Conic: $K=A+e\cos2\omega l$, $\sigma=D\log k/\omega$, $\tau=J-\omega/K$, $I_2=J+(n-\omega)A$; $\lambda=n/\omega$,
+$W=\omega$. Put $\xi+i\eta=(K-A)+i(-kk'/\omega)=e\,e^{2i\omega l}$.
+
+**Theorem F (exact; two engines for the four families, internally checked).** On a conic, a nonzero pair satisfies
+literal P4 only in the following four cases, and never two pairs at once.
+
+| | pair | $\lambda=n/\omega$ | form | literal family | dim | plateau slice ($j_2=0$) | radial convention |
+|---|---|---|---|---|---|---|---|
+| **S+** | second | $1$ | $(c+id)=iV(\xi+i\eta)$ | all $(n,A,I_2,j_2)$; $V=\tfrac n4(1-2AI_2^2)-j_2$ | 4 | `t_second` (dim 3) | all members with $\mathrm{pp}\ne0$; at $\mathrm{pp}=0$: $j_2V=0$ |
+| **S−** | second | $-1$ | $(c+id)=(U+iV)(\xi-i\eta)$ | conics with $H_{-1}(A,W,I_2)=0$ (X31's condition at $\lambda=-1$); $U,V$ **both free** | 4 | $H_{-1}=F_{-1}=0$, a real curve of conics, $U,V$ free (dim 3) | as S+ |
+| **F−** | first | $-2$ | $(a+ib)=iV_1(\xi-i\eta)$ | **every** conic with $\omega=-n/2$: all $(A,W,I_2)$ | 3 | `t_first` (dim 2) | `t_first` only |
+| **F+** | first | $2$ | $(a+ib)=iV_1(\xi+i\eta)$ | $(A,W,I_2)$ and a real root $\mathrm{pp}$ of a quadratic | 3 | $\Phi(A,W,I_2)=0$, real surface with $V_1\ne0$ (dim 2) | the plateau slice only |
+
+Details (complete expressions in `pairs/pairs_<λ>_<pairs>_shear.json`, key `solved`):
+
+- **S+.** $U=0$; $b_{11}=0$, $c_{21}=c_{03}$, $b_{20}=b_{02}+\tfrac12$, $c_{30}=c_{12}+\tfrac16$, and
+  $b_{02},\mathrm{pp},c_{12}$ are M23's (Theorem 6); only $I_4$ and $V$ contain $j_2$:
+  $I_4=I_4^{\rm M23}+A\,(j_2-j_2^{\rm M23})$, $V=j_2^{\rm M23}-j_2$, $j_2^{\rm M23}=\tfrac n4(1-2AI_2^2)$.
+  `m23` is $V=0$, `t_second` is $j_2=0$. This is X152 §4.2's "shear compensation" and the degree-3 instance of the
+  exact-gradient trade of [X166 core.md §4](../X166/core.md) ($j_2\mapsto j_2+\delta$, $I_4\mapsto I_4+A\delta$,
+  $V\mapsto V-\delta$); M278 found the same line one order up (`swarm/M278/quad_shear.txt`).
+- **S−.** The only remaining equation is X31's $H$ at $(n,\omega,J)=(-W,W,I_2+2AW)$, unchanged by the pair. The pair
+  enters only through $c_{21}-c_{03}=U/(3W)$ and $c_{30}$ (affine in $V$; $c_{12}$ follows $c_{30}$). $j_2=-\tfrac W4F_{-1}$,
+  $F_{-1}=40A^3W^2+40A^2I_2W+10AI_2^2+56AW^2-48I_2W-25$; $\mathrm{pp}$, $b_{20}$, $b_{02}$, $I_4$ are X31's.
+  So on every $\lambda=-1$ member of `x31` the second pair is a free two-parameter addition, traded against the
+  third-degree strength coefficients. X152 §4.1 removes this case at the next level ($C_{42}[4,0]=-48n^3/5$).
+- **F−.** $b_{11}=0$ and $U_1=0$ (the factor $D=54A^4W^2+36A^3I_2W+6A^2I_2^2+72A^2W^2+12AI_2W+5A+2I_2^2+18W^2$ is
+  positive); $b_{20}$ is solved from $Q_3[0,0]$ (coefficient $12W^2D$); then
+  $$
+   V_1=\frac{2\,H_{-2}(A,W,I_2)}{W\,D},\qquad j_2=-\tfrac W2\big(63A^3W^2+42A^2I_2W+7AI_2^2+81AW^2-54I_2W-14\big),
+  $$
+  with $H_{-2}$ = X31's $H$ at $\lambda=-2$. So **the pair amplitude is X31's obstruction**: `x31`$\cap\{\lambda=-2\}$
+  is $V_1=0$, and `t_first` is $j_2=0$ (its condition $14=W^2D_*$).
+- **F+.** $U_1=0$, $b_{11}=0$; $C_{32}[0,0]$ is a quadratic in $\mathrm{pp}$ with leading coefficient $-1$; real roots
+  exist on an open set of $(A,W,I_2)$ and not on another (four sample points, two with two real roots, two with
+  none); $V_1=(8A^4W^4-16A^3I_2W^3+8A^2I_2^2W^2+16AI_2W^3-6AW^2-8I_2^2W^2+4I_2W-8W^4-\mathrm{pp})/(2AW)$.
+  On the plateau a second quadratic ($Q_3[2,0]$) gives $\mathrm{pp}$ rationally and one equation $\Phi(A,W,I_2)=0$;
+  2252 real grid points with $1<A<5$, all with $V_1\ne0$ (numerical). X152 §4.1 removes $R=\tfrac12$ at the next level
+  ($Q_4[4,0]=6V_1n^3/5$).
+
+*Proof.* (i) *Frequencies.* On a conic all pair-free terms have period $T=\pi/|\omega|$. If the first pair is not
+$T$-periodic, its part $\tfrac23\operatorname{Re}[(p-in)z_1e^{inl}]$ of $Q_2$ has Floquet multiplier $e^{inT}\ne1$
+and must vanish by itself (for multiplier $-1$ this would need $p=n\tan(nl+c)$, unbounded); $p-in\ne0$, so $z_1=0$.
+Hence $\lambda\in2\mathbb Z$ for the first pair. Then all first-pair terms are $T$-periodic, and the part
+$-\tfrac12\operatorname{Im}[z_2e^{2inl}]$ of $C_{32}$ gives $z_2=0$ unless $\lambda\in\mathbb Z$.
+(ii) *Degrees.* With $d_1=\lambda/2$, $d_2=\lambda$ the pairs are $z_h(\xi\pm i\eta)^{|d_h|}$, of Laurent degree
+exactly $2|d_h|$ in $k$. The pair-free rows have degree $\le2$ in $k$ on a conic. Computed: for $d_2=\pm2,\dots,\pm5$
+the top coefficients of $C_{32},Q_3$ are nonzero constants times $U,V$ (so the second pair vanishes), and for
+$d_1=\pm2,\pm3,\pm4$ those of $Q_2$ (so the first pair vanishes); at $\lambda=\pm2,\pm4$ with both pairs symbolic the
+second pair vanishes. For larger $|d|$ the same count is X152 §4 ("compare highest powers"); **not recomputed here
+beyond $|d|\le5$.** (iii) The four remaining cases are solved exactly by `pairs_shear.py` (monomial pivots, then the
+displayed non-monomial steps in `pairs_analyze.py`). $\square$
+
+*Checks.* The solved constants and pair amplitudes of all four families (literal), and of the two new plateau
+slices, were substituted into **X162's independent rows** with free shear and both kernels, on the conic in 40-digit
+arithmetic, at 2–4 real parameter points each: $|\text{row}|/|\text{largest term}|\le2\cdot10^{-39}$, 13 points, all
+pass ([pairs_analyze.txt](pairs_analyze.txt)). Controls inside the same computation: S+ at $j_2=0$ reproduces
+`t_second`, F− at $j_2=0$ reproduces `t_first`'s condition, S− and F− at zero amplitude reproduce X31's $H$ exactly.
+
+## 3. What this changes in the classification
+
+1. **Coverage.** `components.json` before 08:30 listed pairs only in the plateau convention, and only `t_first`
+   ($\lambda=-2$) and `t_second` ($\lambda=1$). That list was incomplete **even in the plateau convention**: the
+   plateau slices of S− (second pair at $\omega=-n$) and F+ (first pair at $\omega=n/2$) are real families at third
+   order. Both are known to X152 §4.1 as cases that die at level 4; they had not been recorded as third-order
+   solutions.
+2. **M278's pitfall, one order down.** A first pair with shear at literal third order exists on every
+   $\omega=-n/2$ conic (F−, three parameters) and on $\omega=n/2$ conics (F+). Under the radial convention these
+   reduce to their plateau slices.
+3. **A second pair with shear is not a convention artefact when $\mathrm{pp}\ne0$**: S+ and S− pass the radial
+   convention too. In particular `m23` and `t_second` are two points of one line ($j_2$ free) over every M23 conic,
+   and every **closed** M23 conic (M23 §8; three certified in X31 closure_proof.md, with
+   $\mathrm{pp}=-0.666,-0.336,+0.079$) carries that whole line: closed third-order solutions with an active second
+   pair and nonzero shear. The line is the exact-gradient trade of X166 §4, so its members share the geometry through
+   the degrees tested; they separate at fourth order (M278's surface $\Sigma$).
+4. Every entry of `components.json` now states its convention.
+
+## 4. Open
+
+- Pairs on orbits that are not conics (all conventions).
+- Closed members of S−, F− and F+ beyond what the conic closure condition gives in general: not computed (S− and
+  the plateau slice of F+ have two-dimensional sets of conics, so closure gives isolated geometries per rational
+  angle; F− literal and F+ literal give curves).
+- The degree count for $|d|>5$ rests on X152 §4.
