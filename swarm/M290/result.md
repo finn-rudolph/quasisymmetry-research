@@ -323,6 +323,15 @@ Derivatives preserve modes. $\square$
   - $(M_n,N_{j\ge1})$ with $n\ge1$: 2 or 4 of 8 on the $+$ edge.
   - The 5 pairs $(M_n,N_0)$ and $(M_0,N_j)$ have both edges $\equiv0$. As for $(N_0,N_j)$, $F,G,H$ then depend only
     on $(\bar w,z)$.
+- **Census** ([code/b_census.py](code/b_census.py), [out/b_census.txt](out/b_census.txt), seed 290). The modes are
+  40 random CK modes with $m\in[-3,8]$ and rational $k$ ($|k|\le3$, denominator $\le6$), plus $N_j,M_n$ for
+  $j,n\le5$. 354 non-parallel pairs:
+  - Every pair containing a CK mode has at least 5 of 8 certified coefficients on both edges.
+  - The 16 pairs without any certified edge coefficient are all of the structural types $(N_0,N_j)$, $(N_0,M_n)$ and
+    $(N_j,M_0)$.
+  - These 16 were evaluated at the amplitude pair $(1,0.7+0.4i)$ at two points, with $B_0=0$ and $B_0=L$. Only
+    E1 $=(N_0,N_1)$ and E2 $=(N_0,M_0)$ with $B_0=0$ give $T$ in a ball containing 0 ($\le10^{-59}$). The other 60
+    evaluations are certified nonzero.
 
 **5.5 The $\gamma=0$ modes (exact).** For $k=+\lambda$, curl $\mathbf B=\lambda\mathbf B$ forces $\partial_wB_z=0$ and
 $P=\partial_yB_z/\lambda$ (with $P=B_x+iB_y$, $Q=B_x-iB_y$), and div fixes $Q$ up to a holomorphic function. So the
@@ -406,6 +415,7 @@ symmetric field, i.e. E1, E2 or E3.
     the null + CK pairs).
   - The sub-edge and dilation arguments for $N$-pairs.
   - Sample-amplitude certificates for the $(M_n,N_0)$ and $(M_0,N_j)$ pairs.
+  - The random census of 354 pairs (§5.4), in which no exception other than E1 and E2 appeared.
   - E2 was found only because the $M_n$ family was added during the write-up. This is a warning that the mode
     census decides the list.
 - *Not proved:* all mode pairs at finite amplitude. The edge coefficients are not proved nonzero in general.
@@ -514,10 +524,12 @@ directions differ?").
   degenerate: all modes with $m\ge1$ are asymptotically null and parallel, and so are traveling waves at large $r$.
   The certificates cover the listed finite sets of $(m,k)$ only. Isolated mode pairs outside the table are not
   excluded.
-- **$\gamma=0$ pairs with vanishing edges, at all amplitudes: not certified.** The pairs are $(M_1,N_0)$, $(M_2,N_0)$,
-  $(M_0,N_1)$ and $(M_0,N_2)$ with $B_0=0$, and all five $(M_n,N_0)$, $(M_0,N_j)$ on a Lundquist background. $T\ne0$
-  is certified at one amplitude pair only for $M_0+N_1$, $M_1+N_0$ ($B_0=0$) and $L+M_0+N_0$
-  ([out/b_bz.txt](out/b_bz.txt)). $M_2+N_0$ and $M_0+N_2$ were not evaluated at finite amplitude.
+- **$\gamma=0$ pairs with vanishing edges, at all amplitudes: not certified.**
+  - The pairs are $(N_0,M_n)$ for $n\ge1$ and $(N_j,M_0)$ for $j\ge1$, with $B_0=0$ or $B_0=L$, and $(N_0,M_0)$ with
+    $B_0=L$.
+  - For $n,j\le5$, $T\ne0$ is certified only at one or two sample amplitude pairs ([out/b_bz.txt](out/b_bz.txt),
+    [out/b_census.txt](out/b_census.txt)).
+  - The pairs $(N_0,N_j)$ are covered: by the sub-edge for $B_0\ne0$, and by dilation for $B_0=0$.
   The script for the amplitude-free certificates, [code/b_bz2.py](code/b_bz2.py), was written but **not run**: the tool
   call was denied and, by the lane rules, not retried. It computes the sub-edge on Lundquist and the resultant of
   $T(\mathrm{Re}\,M_n+t\,\mathrm{Re}\,N_j)/t$ at two points, where the phases are removed by a rotation and a $z$-shift.
@@ -538,8 +550,8 @@ directions differ?").
   $(m_1,m_2)$. Use the exact formula $\beta\cdot\beta=\gamma^4e^{2i\chi}(J_m^2-J_{m-1}J_{m+1})$ to see past the null
   cancellation.
 - **Next 2 (about 1 h).** Vacuum order 4 in closed form for $|k_1|=|k_2|$, by the same bookkeeping as 5.3.
-- **Next 3 (about 1 h).** Random certification over $m\le8$ and random rational $k$, together with all $N_j$, $M_n$
-  ($j,n\le5$), to test the claim for isolated failures. Each edge pair takes about 0.2 s.
+- **Next 3 (done in part).** The census of §5.4 (354 pairs) ran in 10 s. A larger census, with more random $k$,
+  $|m|\le15$ and more points for the flagged pairs, costs minutes.
 - **Next 4 (open-ended).** Decide S1 and S2 of (A). A transverse partner there would be a non-Killing $\mathbf u$ with two
   flux-surface families.
 - **Idea not pursued.** Sums in the nonlinear class with pressure and different $\mathbf u$. Lemma B7 extends: the
@@ -551,10 +563,11 @@ directions differ?").
   [code/test_jets.py](code/test_jets.py), [code/a2_check_jets.py](code/a2_check_jets.py), [code/b_modes.py](code/b_modes.py),
   [code/b_table.py](code/b_table.py), [code/b_null.py](code/b_null.py), [code/b_subedge.py](code/b_subedge.py),
   [code/b_axes.py](code/b_axes.py), [code/g_leading.py](code/g_leading.py), [code/vac_order3.py](code/vac_order3.py),
-  [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2); [code/b_bz2.py](code/b_bz2.py) (not run).
+  [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2), [code/b_census.py](code/b_census.py) (random census);
+  [code/b_bz2.py](code/b_bz2.py) (not run).
 - Outputs: [out/](out/), one `.txt` per script (`out/test_jets.txt`, `out/a2_check_jets.txt`, `out/b_modes.txt`,
   `out/b_table.txt`, `out/b_null.txt`, `out/b_subedge.txt`, `out/b_axes.txt`, `out/g_leading.txt`,
-  `out/vac_order3.txt`, `out/b_bz.txt`).
+  `out/vac_order3.txt`, `out/b_bz.txt`, `out/b_census.txt`).
   Run any script from the repository root with
   `swarm/sw run M290 swarm/M290/code/<script>.py > swarm/M290/out/<script>.txt`. Each ran within the default 15 min
   limit of `sw run` (most in seconds). `b_bz2.py` imports `b_bz.py`, which reruns its own tests first.

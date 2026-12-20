@@ -1,4 +1,4 @@
-STATUS 11:43 | now: result.md proofread, final sync | since last: E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
+STATUS 11:47 | now: final sync | since last: census of 354 random mode pairs (out/b_census.txt): no exception besides E1, E2; all CK pairs >= 5/8 edge coefficients;  E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
 
 # M290 notes
 
@@ -68,3 +68,7 @@ Start 10:12 EST, time limit 4 h (deadline 14:12). Cores 6-7, 3 GB.
   tau = 0; minus edge of (N_0, N_j) vanishes because F, G, H depend on (wbar, z) only (not H = 0); dilation:
   T_{Phi_* B} = |mu|^4 T o Phi^{-1} (push-forward, B_z = 0); "shared symmetry iff" weakened to the list of
   configurations; "certified T = 0" replaced by "ball contains 0"; removed an unchecked claim on the E3 magnetic axis.
+- 11:45 code/b_census.py -> out/b_census.txt (10 s): 40 random CK modes (m in -3..8, rational k, seed 290) + N_j, M_n
+  (j, n <= 5); 354 non-parallel pairs. Every pair with a CK mode: >= 5 of 8 certified on both edges. 16 pairs with no
+  certified edge coefficient, all of type (N_0,N_j), (N_0,M_n), (N_j,M_0); at amplitude (1, 0.7+0.4i), two points,
+  B0 = 0 and L: only E1 (N_0,N_1) and E2 (N_0,M_0) with B0 = 0 give T ~ 0; the other 60 evaluations NZ.
