@@ -2,8 +2,8 @@
 
 **Evidence.** Theorems 1–3, Corollary 4: CLAIM, a complete internal proof, not refereed. The case-3
 leading-order equations are checked exactly on two models of a different kind ([slab_xi.py](slab_xi.py),
-[cyl_kernel.py](cyl_kernel.py); §7). Proposition 5 (§7.1) is exact computation to finite order, plus a heuristic
-for all orders.
+[cyl_kernel.py](cyl_kernel.py); §7). Proposition 5 (§7.1) is exact computation to finite order. For all orders
+(formally) it has a proof sketch, CLAIM; for convergence there are numerical growth data and a heuristic.
 
 ## 0. Statements
 
@@ -362,9 +362,9 @@ $j_0\ge1$ never resonate in the slab: its "case 3 mode" is the excluded $j_0=0$.
 ($k=4$), there is a formal series $\tilde{\mathbf B}(\varepsilon)=\mathbf B+\sum_{p\ge1}\varepsilon^p\mathbf b_p$.
 Each $\mathbf b_p$ is helically symmetric (harmonics $e^{i\ell u}$, $u=\theta+\kappa z$, $\ell\equiv p\bmod 2$,
 $|\ell|\le p$) and $\mathbf b_1\ne0$ is the (E$_k$) mode at $\ell=\pm1$. Through the order computed, it satisfies
-(H1)–(H6) as formal identities in $\varepsilon$, with Taylor coefficients in $x$ exact through $x^6$ (in fact through
-$x^{10}$). The orders are $\varepsilon^{12}$ for $k=3$ (harmonics up to $\pm12$) and $\varepsilon^4$ for $k=4$. In
-detail:
+(H1)–(H6) as formal identities in $\varepsilon$. The Taylor coefficients in $x$ are exact through $x^6$ in the
+default-gauge runs, and through $x^{N-5}$ in the canonical runs ($x^{18}$ at $N=23$). The orders are $\varepsilon^{12}$ for $k=3$ (harmonics up to $\pm12$) and $\varepsilon^7$ for $k=4$ (canonical gauge
+below; $\varepsilon^4$ in the default gauge). In detail:
 - $\operatorname{curl}\tilde{\mathbf B}=\tilde\lambda\tilde{\mathbf B}$ and $\operatorname{div}\tilde{\mathbf B}=0$;
 - $\tilde\lambda=\tilde\Lambda(\tilde x)$ with $\tilde x=\chi_h^{-1}(\tilde\chi_h)$, $\tilde\chi_h$ the helical flux of
   $\tilde{\mathbf B}$ and $\tilde\Lambda=\Lambda+\varepsilon^2\delta\Lambda_2+\varepsilon^4\delta\Lambda_4+\dots$;
@@ -394,7 +394,8 @@ helical one.
   the $\varepsilon^2$ system at $\ell=2$ inconsistent. This is the obstruction predicted in §7 from
   $-(1-W)^2(W+2)=0$.
 
-*Why it persists (HEURISTIC, all orders).* The linearised operator at a harmonic $\ell\ne0$ is of Euler type when
+*Why it persists (overview, heuristic; the solvability at $\ell\ne0$ below is a CLAIM with a proof sketch).* The
+linearised operator at a harmonic $\ell\ne0$ is of Euler type when
 $b_r$ is given weight one more than $b_\theta,b_z$. In the admissible range it has the single indicial exponent
 $k$, the (E$_k$) resonance. This is the linearisation of §6: a linear perturbation of order $n$ at a harmonic
 $\ell\ne0$ needs $\rho=n(n+1)$ ($n\ge2$), and $n=1$ never occurs. The argument is local in $\alpha$, so it does not
@@ -431,13 +432,37 @@ $x^{2k-3}$ (at $x^3$ for $k=3$, $x^5$ for $k=4$, $x^1$ for the control $k=2$). T
   $-B_{z0}x_{p,0}$, whose coefficient is nonzero ($B_{z0}-\kappa B_{\theta0}=5/4$). So the profile equation is
   triangular with nonzero diagonal and fixes $n_0$ order by order.
 
+*Solvability at $\ell\ne0$, every order (CLAIM, proof sketch).*
+- *Levels.* Order the unknowns of $\mathbf b_p$ at harmonic $\ell$ by level $n$:
+  $(b_r[n+1],b_\theta[n],b_z[n])$. In the equations multiplied by $r^2F_1$, the rows of level $n$ are
+  $\theta$ and $z$ at $x^{n+1}$, $r$ at $x^{n+2}$, and div at $x^n$. Inspection of the terms
+  ($F_1=f_2x^2+\dots$, $r=1+x$, $\lambda=\lambda_0+\lambda_1x$) shows that these rows involve the level-$n$
+  unknowns only through the matrix $M(n)$ above, and otherwise only unknowns of lower levels. So the recursion is
+  triangular by level. [level_check.py](level_check.py) → [level_check.txt](level_check.txt) verifies exactly, for
+  $\ell=1..4$ and $n=1..10$, the triangularity, the block $M(n)$, the minor below and the row dependency.
+- *Rank.* The minor of $M(n)$ on the rows $\{z,r,\mathrm{div}\}$ is
+  $(\ell f_2/i)\,(\lambda_1B_{z0}(1+\kappa^2)-n(n+1)f_2)$, nonzero for $n\ne k$. The rows of $M(n)$ have exactly one
+  dependency, $\theta+\kappa z+(n/i\ell)\,r=0$.
+- *Compatibility.* The same combination of the full rows is, at leading order, $(f_2/i\ell)\,(\operatorname{div}\mathbf E)[n-1]$,
+  where $\mathbf E=\operatorname{curl}\mathbf b_p-[\tilde\lambda\tilde{\mathbf B}]_p$. Now
+  $\operatorname{div}\mathbf E=-[\tilde{\mathbf B}\cdot\nabla\tilde\lambda]_p$ up to terms in
+  $\operatorname{div}\mathbf b_q$. That vanishes identically: $\tilde\lambda=\tilde\Lambda(\tilde x)$, $\tilde x$ is a
+  function of the helical flux, and $\tilde{\mathbf B}\cdot\nabla\tilde\chi_h=0$ once the div rows hold. So the
+  compatibility condition at level $n$ follows from the div rows of lower levels.
+- *No resonance.* Hence each level $n\ne k$ is uniquely solvable. Level $k$ has a one-dimensional kernel (the free
+  mode) and one extra solvability condition. That condition is met if no forcing reaches level $k$. The $\theta,z$
+  forcing is $O(x^{2k-3})$ and enters at levels $\ge2k-2>k$. The $r$-forcing is $\sum_a\nu_ab_{p-a,r}=O(x^{2k})$,
+  because $B_r=0$, and enters at levels $\ge2k$. This is the inductive bound above.
+
 What is missing for a proof:
-- the weighted indicial polynomial for every $\ell$;
-- solvability of the profile equation at every even order;
-- convergence. In $x$ at each order, a regular-singular system should give it. In $\varepsilon$ it is open: the
+- *Bookkeeping.* The level structure should be shown for every $\ell$ and $n$ (it is checked exactly for
+  $\ell\le4$, $n\le10$), and the order bounds of the induction ($\mathbf b_q=O(x^k)$, $x_q=O(x^{k-1})$, $\delta\Lambda_q=O(x^{2k-3})$) should be verified at $\ell=0$
+  through the profile recursion at every even order. Exact through $\varepsilon^{12}$ ($k=3$) and $\varepsilon^7$
+  ($k=4$).
+- *Convergence.* In $x$ at each order, a regular-singular system should give it. In $\varepsilon$ it is open: the
   helical Grad–Shafranov problem is Fuchsian at $S$, because $\tilde\lambda$ is not a smooth function of
-  $\tilde\chi_h\sim x^3$, so Cauchy–Kovalevskaya does not apply and a Baouendi–Goulaouic-type theorem would be
-  needed.
+  $\tilde\chi_h\sim x^3$. Cauchy–Kovalevskaya does not apply, and a Baouendi–Goulaouic / Gérard–Tahara-type theorem
+  would be needed. See the growth data below.
 
 *Gauge, structure and growth.*
 - *The gauge.* At every order the (E$_k$) mode of every harmonic can be added. The default runs add it with a
@@ -449,6 +474,13 @@ What is missing for a proof:
 - *Structure (exact to $\varepsilon^{12}$).* In this gauge $\mathbf b_p=O(x^{p+2})$, $x_p=O(x^{p+1})$ and
   $\delta\Lambda_{2q}=O(x^{2q+1})$. So the family is a double series in $\varepsilon x$ and $x$:
   $\tilde{\mathbf B}-\mathbf B=x^2\Phi(\varepsilon x,x,u)$ and $\tilde\Lambda(s)-\Lambda(s)=s\,\Psi(\varepsilon^2s^2,s)$.
+  For $k=4$ ([helical_order_rho20_P8c_N21.txt](helical_order_rho20_P8c_N21.txt), all checks pass):
+  $\mathbf b_p=O(x^{2p+2})$, $x_p=O(x^{2p+1})$ and $\delta\Lambda_{2q}=O(x^{4q+1})$, a series in $\varepsilon x^2$.
+  This is nontrivial through $\varepsilon^7$; $\mathbf b_8$ starts at $x^{18}$, beyond the truncation. In general the
+  family is a series in $\varepsilon x^{k-2}$. That is the mechanism behind the dichotomy:
+  - for $k=2$ there is no gain in $x$ per order, and the quadratic forcing lands on the resonance;
+  - for $k\ge3$ every order gains $k-2$ powers of $x$. The $x$-orders $n\ge(k-2)p+2$ of $\mathbf b_p$ have indicial
+    factor $(n-k)(n+k+1)\ne0$ for $p\ge2$.
 - *Independence of $N$.* Every reported coefficient agrees exactly for $N=19$ and $N=21$ through $\varepsilon^8$
   ([helical_order_P8c_N19.txt](helical_order_P8c_N19.txt), [helical_order_P8c_N21.txt](helical_order_P8c_N21.txt)),
   and for $N=21$ and $N=23$ through $\varepsilon^{12}$
