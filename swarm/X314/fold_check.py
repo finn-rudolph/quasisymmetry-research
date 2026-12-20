@@ -1,9 +1,9 @@
-"""Exact Taylor check of (3) and (4) in point-fold.md. Coefficients in Q[b,c,s,p,d,f2,f4]."""
+"""Taylor checks in point-fold.md, including the variable normal derivative extension."""
 import sympy as sp
 import sys
 import traceback
 
-N = 4
+N = 6
 c,b,x,z,p,d = sp.symbols("c b x z p d")
 F = sp.symbols("f0:"+str(N+2))
 def simp(a): return sp.expand(a)
@@ -92,6 +92,22 @@ def build():
         if coef and r%2:raise ValueError("parity")
         poly+=coef*(1-s*s)**(r//2)
     test("cubic coefficient",sp.Poly(poly,s).nth(3),-b*F[2]*f**2*(10*b*b-3)/12)
+    # Allow all three coefficients of FC, FG, G to change independently
+    # on the initial circle. Remove the single factor of c at degree five
+    # and the single factor of b from the FC column.
+    def normalized_entry(val,i,col):
+        ans=0
+        for (u,r),coef in sp.Poly(simp(val),b,c).terms():
+            if not coef:continue
+            if u%2!=int(col==1) or r%2!=i%2:raise ValueError("matrix parity")
+            ans+=coef*sp.Rational(3,4)**(u//2)*(1-s*s)**(r//2)
+        return simp(ans)
+    cols=[lhs0,times(rhs1,s),mul(fval,G),G]
+    matrix=sp.Matrix([[normalized_entry(vals[i],i,col) for col,vals in enumerate(cols)]
+                      for i in [2,4,5,6]])
+    det=sp.Poly(matrix.det(method='domain-ge'),s)
+    test("variable-coefficient determinant, fifth power",det.nth(5),
+         sp.Rational(4537890,22118400)*F[2]**3)
     print("All identities passed over Q.")
 if __name__=="__main__":
     try:build()

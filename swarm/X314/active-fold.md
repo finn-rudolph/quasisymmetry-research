@@ -180,3 +180,13 @@ Hence $Q$ locally depends on $r$ alone. By analyticity $\partial_z Q=0$ througho
 The proof is symbolic. Selected algebra in (1), (4) and §§5–6 also has **exact** internal checks in [active_check.py](active_check.py), [output](active_check.txt). Run
 
     SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X314 swarm/X314/active_check.py
+
+## 7. A local alternative at the last cancellation
+
+Here is a further observation used when the two signs at the end of §6 are not available. The final parameter values of §6 imply $G(0)=X=e/\Gamma$. At degree $2m_*+1$ in the Gram equation the coefficient of the possible odd change of $1/F$ is therefore zero. All lower terms of $F$ are even through degree $2m_*-1$ since $r$ through that degree is given by the autonomous radial equation with initial $\dot r=0$. The coefficient of the odd term of $r^2$ at degree $2m_*+1$ is zero in the combined equation by the same cancellation as at degree $2m_*$. There is no contribution of $|q_\alpha|^2$ since $q_{\alpha,r}=O(t^{2m_*})$ and $q_{\alpha,z}=-s_0+O(t^{2m_*+2})$.
+
+The surviving term is the change of $\partial_\alpha\phi$ multiplied by
+$$
+            r_0^2(2J_0 s_0^2+b)=-J_0\ne0 .
+$$
+This change at degree $2m_*+1$ is a nonzero constant times the derivative of $Q_{m_*}(z(0))$ by $\dot\phi=1/r^2$, contradicting its nonconstancy. Thus §6 works with **one** fold and the two equations (1), even when their coefficient $b$ is not the limiting $w_0$. Sections 2–5 likewise do not require the sign of any other fold.
