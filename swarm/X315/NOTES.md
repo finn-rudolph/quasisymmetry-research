@@ -1,6 +1,6 @@
-STATUS 05:18 | now: PAUSED waiting for X315/bench, X315/build and X315/families | since last: all three submitted, all workstation runs ended | next: analyze profiles and verify Lake plus axioms on 2df7ddd
+STATUS 09:48 | now: checking compiled imports, build and residual costs | since last: all jobs rc 0, RawTangent 5088 to 114 s, 17 standard axiom reports | next: inspect EndForceN and record evidence
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
-frozen files. Deadlines use workstation time, 09:31 unless paused.
+frozen files. Deadlines use workstation time, 13:55 on resumption, cores 12-13 (shared) and 4 GB.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
 rules/LANE.md (cluster), both Lean guides and carry AGENTS.md to every handoff.
 ORCH follows its working memory on restart. No local clean build.
@@ -73,3 +73,14 @@ corrected command uses +QS:leanArts.
 * Until the jobs finish there is no verdict on the candidate. At the end
   report the proof status for 13, 20 and downstream roots and any gaps in
   result.md. Only ORCH performs the integrated check.
+
+## 09:48 resumed
+
+Read the 09:50 inbox entry. All jobs finished. [bench](bench.txt) and
+[families](families.txt) validate every paired source hash and complete
+measurement. Use SW_CORES=12-13 SW_MEM_GB=4 for sw run here. All eight
+paired whole modules got faster, including the six additional family
+targets. EndSliceFour had a small peak increase. Only EndForceN in the
+cached Lake check still took over 15 minutes. Check the raw traversal
+files, validate the build results, examine that remaining cost and
+write result.md. Keep the raw exports and build logs out of git.
