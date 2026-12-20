@@ -5,9 +5,9 @@ public import QS.Statements.IsodynamicJoinShear
 public import QS.Statements.FlatFrontierEstimates
 public import QS.Proofs.FlatFrontierSum
 public import QS.Proofs.ZeroJoinMeridianModes
-public import Mathlib.Data.Fin.VecNotation
 public import QS.Proofs.FlatFrontierFixedRegular
 import QS.Proofs.FlatFrontierFixedIntegrate
+import QS.Proofs.FlatFrontierFixedFlat
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! Lane M321, B4.5 **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b): each fixed nonzero mode of the
@@ -28,42 +28,21 @@ The claim (25) holds for one exactly when it holds for the other, with another c
 **Route** (M280 B4.5_expansions §7, "E2b, the final integration"):
 1. (25) at every level (`body`, open: cases (i)–(iii) of B4.5_E2b §§1–4, from R, S, O.4, C, J1,
    J2);
-2. the amplitudes are flat at the join and differentiable in `ψ` (`amp_flat`, `amp_diff`, open);
+2. the amplitudes are flat at the join and differentiable in `ψ` (`FlatFixedFlat.amp_flat`,
+   `amp_diff`, proved: the six fields are in the class 𝔏 of C, FlatFrontierFixedFlat);
 3. the final integration (`FlatFixed.flat_integration`, proved) gives `Y₀(ξ) ≤ D ξ^{M₁}` with
    `D = C F_τ^{3/2}`, then (25) gives `|u| ≤ C ξ^{M₁ - 1} F_τ^{3/2}`;
 4. the Cartesian modes are bounded combinations of the `y, d, u` modes
    (`Meridian.Regular.mode_bound`, ZeroJoinMeridianModes, on the regular collar of
    `FlatFrontierFixedRegular`).
 
-`fixedModes_of` is steps 3 and 4, proved. -/
+`fixedMode_of` is steps 3 and 4, proved; `fixedModes` is E2b from `body`. -/
 
 @[expose] public section
 
 namespace QS.FlatFixed
 
 open Set
-
-noncomputable section
-
-/-- The derivative of a scalar field `g` along a vector field `W`. -/
-def along (W : E3 → E3) (g : E3 → ℝ) (x : E3) : ℝ := fderiv ℝ g x (W x)
-
-/-- The five fields of `Y₀` (M280 B4.5_E2b §0): `y`, `d`, `e = P d`, `P e`, and the source
-`σ_a = Z log |B|²` (`translationSigma`). -/
-def ampField (d : FlatCollar) : Fin 5 → E3 → ℝ :=
-  ![(merid d).y d.departure, (merid d).d d.departure,
-    along (merid d).P ((merid d).d d.departure),
-    along (merid d).P (along (merid d).P ((merid d).d d.departure)),
-    translationSigma d.B d.Z]
-
-/-- The component `u` of the departure on `R`. -/
-def uField (d : FlatCollar) : E3 → ℝ := (merid d).u d.departure
-
-/-- The `n`-th azimuthal mode of `g` at the chart point `χ(ψ, m, φ)`. -/
-def chartMode (d : FlatCollar) (g : E3 → ℝ) (n : ℤ) (q : ℝ × ℝ × ℝ) : ℂ :=
-  (merid d).mode g (d.χ q) n
-
-end
 
 /-- **(25)** of M280 B4.5_E2b §0, for one mode `n ≠ 0`: for `γ ∈ (0, 1/2)` there are `C` and
 `ε'` such that at every level `ξ ∈ (0, ε']`, if all five amplitudes `y, d, e, Pe, σ` of the level
@@ -78,17 +57,6 @@ def BodyEstimate (d : FlatCollar) (n : ℤ) : Prop :=
       ∀ k : Fin 5, ‖deriv (fun r => chartMode d (ampField d k) n (r, m, φ)) ξ‖ ≤
         C * ξ⁻¹ * (A + d.F ξ ^ (2 - γ))
 
-/-- The amplitudes and `u` are flat at the join, uniformly on the meridian. -/
-def AmpFlat (d : FlatCollar) (n : ℤ) : Prop :=
-  ∀ M : ℕ, ∃ K : ℝ, ∃ ε' ∈ Ioc 0 d.ε, ∀ ξ ∈ Icc 0 ε', ∀ m φ : ℝ,
-    ‖chartMode d (uField d) n (ξ, m, φ)‖ ≤ K * ξ ^ M ∧
-    ∀ k : Fin 5, ‖chartMode d (ampField d k) n (ξ, m, φ)‖ ≤ K * ξ ^ M
-
-/-- The amplitudes are differentiable in `ψ` on the unknown side of the collar. -/
-def AmpDiff (d : FlatCollar) (n : ℤ) : Prop :=
-  ∃ ε' ∈ Ioc 0 d.ε, ∀ k : Fin 5, ∀ m φ : ℝ, ∀ ξ ∈ Ioc 0 ε',
-    DifferentiableAt ℝ (fun r => chartMode d (ampField d k) n (r, m, φ)) ξ
-
 /-- **(25)**, the body of E2b (M280 proofs/B4.5_E2b §§1–4: case (i) no source in the mode,
 case (ii) large slopes with the three-point inverse of O.4 and the absorption, case (iii) the
 finitely many bounded slopes with the two amplitudes and the two-point relation (29), using
@@ -98,18 +66,6 @@ theorem body (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShear)
     (_hC : FlatFrontierEstimates) (d : FlatCollar) (_hv : d.Valid)
     (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) (_hn : n ≠ 0) :
     BodyEstimate d n := sorry
-
-/-- The amplitudes are flat at the join (M280 B4.5_expansions §7: "`y*` finite because the fields
-are flat at the join"). Open: `v` and its derivatives vanish on the join (B4.4a Step 6), so each
-amplitude field vanishes to all orders there, and Taylor's formula in `ψ` with a bound uniform in
-`(m, φ)` (one period of both angles is compact) gives `K ξ^M`. -/
-theorem amp_flat (_hC : FlatFrontierEstimates) (d : FlatCollar) (_hv : d.Valid)
-    (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) : AmpFlat d n := sorry
-
-/-- The amplitudes are differentiable in `ψ` (a Fourier coefficient of a smooth function of
-`(ψ, φ)`; differentiation under the integral). Open: needs the smoothness of the five fields on
-the regular collar. -/
-theorem amp_diff (d : FlatCollar) (_hv : d.Valid) (n : ℤ) : AmpDiff d n := sorry
 
 section Assembly
 
@@ -280,14 +236,16 @@ theorem fixedMode_of (hv : d.Valid)
 end Assembly
 
 /-- **E2b** (M280 proofs/B4.5 §2), from (25) (`body`), the flat and differentiable amplitudes
-(`amp_flat`, `amp_diff`), C.1 and the Cartesian frame bound (`FlatFrontierFixedRegular`). -/
+(`FlatFixedFlat.amp_flat`, `amp_diff`), C.1 and the Cartesian frame bound
+(`FlatFixedRegular.mode_link`). -/
 theorem fixedModes (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
     (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
     (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.FixedModes := by
   intro n hn M
   obtain ⟨hC1, -⟩ := hC d hv hjet
   exact fixedMode_of hv hC1 (FlatFixedRegular.mode_link hv)
-    (body hJ1 hJ2 hC d hv hjet n hn) (amp_flat hC d hv hjet n) (amp_diff d hv n) M
+    (body hJ1 hJ2 hC d hv hjet n hn) (FlatFixedFlat.amp_flat hC hv hjet n)
+    (FlatFixedFlat.amp_diff hC hv hjet hn) M
 
 end QS.FlatFixed
 

@@ -1,4 +1,4 @@
-STATUS 14:37 | now: E2b reduced to (25) | since last: FlatFrontierFixed{,Integrate,Regular}.lean build; flat_fixedModes := FlatFixed.fixedModes from named lemmas body (25), amp_flat, amp_diff | next: prove amp_diff/amp_flat, abstract case (ii)/(iii) lemmas
+STATUS 14:58 | now: E2b proved except (25) (`FlatFixed.body`) | since last: amp_flat, amp_diff proved (FlatFrontierFixedFlat: six fields in 𝔏 via M307's rules on a thinner collar) | next: axioms check, split body further / abstract case lemmas, result.md
 
 # M321 notes (B4.5 E2b, `QS.FlatFrontierProof.flat_fixedModes`)
 

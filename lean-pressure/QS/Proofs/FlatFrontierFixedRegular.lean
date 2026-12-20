@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.FlatFrontierSum
 public import QS.Proofs.ZeroJoinMeridianModes
+public import Mathlib.Data.Fin.VecNotation
 import QS.Proofs.FlatFrontierCollar
 import QS.Proofs.FlatFrontierMean
 import QS.Proofs.ZeroJoinReference
@@ -29,6 +30,43 @@ namespace QS.FlatFixed
 /-- The meridian frame of the collar: reference flux `ψ̄ = d.mean`, pairing profile `A`
 (M280 proofs/B4.5 §1, "Reference field"). -/
 noncomputable def merid (d : FlatCollar) : Meridian := ⟨d.o, d.e, d.mean, d.A⟩
+
+open Set
+
+noncomputable section
+
+/-- The derivative of a scalar field `g` along a vector field `W`. -/
+def along (W : E3 → E3) (g : E3 → ℝ) (x : E3) : ℝ := fderiv ℝ g x (W x)
+
+/-- The five fields of `Y₀` (M280 B4.5_E2b §0): `y`, `d`, `e = P d`, `P e`, and the source
+`σ_a = Z log |B|²` (`translationSigma`). -/
+def ampField (d : FlatCollar) : Fin 5 → E3 → ℝ :=
+  ![(merid d).y d.departure, (merid d).d d.departure,
+    along (merid d).P ((merid d).d d.departure),
+    along (merid d).P (along (merid d).P ((merid d).d d.departure)),
+    translationSigma d.B d.Z]
+
+/-- The component `u` of the departure on `R`. -/
+def uField (d : FlatCollar) : E3 → ℝ := (merid d).u d.departure
+
+/-- The `n`-th azimuthal mode of `g` at the chart point `χ(ψ, m, φ)`. -/
+def chartMode (d : FlatCollar) (g : E3 → ℝ) (n : ℤ) (q : ℝ × ℝ × ℝ) : ℂ :=
+  (merid d).mode g (d.χ q) n
+
+end
+
+
+/-- The amplitudes and `u` are flat at the join, uniformly on the meridian. -/
+def AmpFlat (d : FlatCollar) (n : ℤ) : Prop :=
+  ∀ M : ℕ, ∃ K : ℝ, ∃ ε' ∈ Ioc 0 d.ε, ∀ ξ ∈ Icc 0 ε', ∀ m φ : ℝ,
+    ‖chartMode d (uField d) n (ξ, m, φ)‖ ≤ K * ξ ^ M ∧
+    ∀ k : Fin 5, ‖chartMode d (ampField d k) n (ξ, m, φ)‖ ≤ K * ξ ^ M
+
+/-- The amplitudes are differentiable in `ψ` on the unknown side of the collar. -/
+def AmpDiff (d : FlatCollar) (n : ℤ) : Prop :=
+  ∃ ε' ∈ Ioc 0 d.ε, ∀ k : Fin 5, ∀ m φ : ℝ, ∀ ξ ∈ Ioc 0 ε',
+    DifferentiableAt ℝ (fun r => chartMode d (ampField d k) n (r, m, φ)) ξ
+
 
 end QS.FlatFixed
 
@@ -148,6 +186,23 @@ theorem exists_slab_subset (hv : d.Valid) :
   apply hball
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hu.1]
   exact lt_of_le_of_lt (hu.2.trans (min_le_left _ _)) (by linarith)
+
+/-- The open two-sided collar of width `ε₁` is mapped into the regular collar. -/
+theorem exists_chart_collar (hv : d.Valid) :
+    ∃ ε₁ ∈ Ioc 0 d.ε, ∀ y : ℝ × ℝ × ℝ, |y.1| < ε₁ → d.χ y ∈ collar d := by
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 isOpen_interior 0 (zero_mem_interior hv)
+  refine ⟨min δ d.ε, ⟨lt_min hδ hv.width, min_le_right _ _⟩, fun y hy => ?_⟩
+  have hbox : y ∈ d.box :=
+    ⟨⟨by linarith [(abs_lt.mp hy).1, min_le_right δ d.ε],
+      by linarith [(abs_lt.mp hy).2, min_le_right δ d.ε]⟩, mem_univ _⟩
+  obtain ⟨-, -, hW, hm, hg⟩ := hv.chart y hbox
+  refine ⟨hW, hg, ?_⟩
+  rw [hm]
+  apply hball
+  rw [Metric.mem_ball, Real.dist_eq, sub_zero]
+  exact hy.trans_le (min_le_left _ _)
+
+theorem collar_isOpen (hv : d.Valid) : IsOpen (collar d) := collar_open hv
 
 /-- **Frame modes control the Cartesian modes** on a slab: there are `τ₀` and `L` with
 `‖v_{n,i}(x)‖ ≤ L a` whenever the `y, d, u` modes at `x ∈ D_τ₀` are at most `a`. -/
