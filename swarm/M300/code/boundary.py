@@ -62,12 +62,13 @@ def minimise(v, bet, iters=80):
     return v[0], np.sqrt(cost)
 
 
-for ci in (0, 1, 3):
-    w = np.array(C[ci]['w'][:8])
-    print('end point [%d] of scanA_B (float residual %.2e): w = %s' % (ci, C[ci]['res'], np.array2string(w, precision=6)))
-    v = np.delete(w, 1)
-    b0 = w[1]
-    for f in (8, 4, 2, 1, 0.5, 0.25, 0.125, 0.0625):
-        bet = b0 * f
-        v, res = minimise(v, bet)
-        print('   bet = %+.3e: min scaled residual %.2e;  (gam, rho, hF, hFF, omF, lFF, lGG) = %s' % (bet, res, np.array2string(v, precision=6)), flush=True)
+if __name__ == '__main__':
+    for ci in (0, 1, 3):
+        w = np.array(C[ci]['w'][:8])
+        print('end point [%d] of scanA_B (float residual %.2e): w = %s' % (ci, C[ci]['res'], np.array2string(w, precision=6)))
+        v = np.delete(w, 1)
+        b0 = w[1]
+        for f in (8, 4, 2, 1, 0.5, 0.25, 0.125, 0.0625):
+            bet = b0 * f
+            v, res = minimise(v, bet)
+            print('   bet = %+.3e: min scaled residual %.2e;  (gam, rho, hF, hFF, omF, lFF, lGG) = %s' % (bet, res, np.array2string(v, precision=6)), flush=True)

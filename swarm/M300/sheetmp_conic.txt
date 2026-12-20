@@ -1,0 +1,4 @@
+conic perturbed by 1e-2: start ['-0.05182236', '-0.05733092', '0.01413855', '-0.1405866', '-0.7457849', '4.036537', '-4.21008', '0.1748228']
+   landed on S: False, scaled residual 9.41e-5  (148 s)
+   relative distance of the end point to the conic: 0.703
+time 148 s

@@ -1,4 +1,4 @@
-STATUS 12:50 | now: mpmath LM on the conic (control) and on an interior float end point; floored rescan of box B | since last: P* is a regular isolated point of V_sigma, EXACT mod 41, 47, 53, 73 (pstar_modp.txt); scan end points are boundary valleys (min residual ~ bet^4 as bet -> 0, boundary.txt) or the W = 0 locus | next: decide interior end points, result.md, final sync by 15:10
+STATUS 12:58 | now: writing result.md | since last: P* exact mod 41, 47, 53, 73, 79 (pstar_modp10.txt); Q(0)->0 valleys are row-scaling artefacts (unscaled xi_2 = O(0.1), boundary2.txt); mpmath LM and sheet landing do not converge from 1e-3 / 1e-2 perturbations of the conic either (lmmp_conic.txt, sheetmp_conic.txt): no decision tool for interior near-solutions | next: result.md, final sync by 15:10
 
 # M300 notes
 
