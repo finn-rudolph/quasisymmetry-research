@@ -1,11 +1,11 @@
-STATUS 13:42 | now: returning | since last: RK4 step doubling (scan_eps005_h256.txt) leaves the 2/3 plateau unchanged (differences at most 1.3e-6); result.md, kam.md complete; no run pending | next: none (lane ends)
+STATUS 13:40 | now: returning | since last: RK4 step doubling (scan_eps005_h256.txt) leaves the 2/3 plateau unchanged (differences at most 1.3e-6); result.md, kam.md complete; no run pending | next: none (lane ends)
 
 # M289 notes
 
 Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:35. Clock times in this file are from
 `date`; the first two status lines of
 the morning carried estimated times that were wrong (real times 10:06 and 10:27), the 12:42 line
-committed in 29c92d9 was written at 12:37, and the 13:01 line of 78ebced at 12:59.
+committed in 29c92d9 was written at 12:37, the 13:01 line of 78ebced at 12:59, and the 13:42 line of 3667ea8 at 13:40.
 
 ## Orientation (10:10)
 - On an irrational torus QS depends only on the trace B|_S (invariant measure unique). So the problem is a normal
@@ -181,7 +181,7 @@ a boundary case. No later message (checked 10:55).
 - Heuristic labels added where the Jordan-block reading of trace_probe.py was stated as fact (kam.md,
   result.md).
 
-## 13:24–13:42
+## 13:24–13:40
 - extend.py got an option steps=N (RK4 steps per turn, default 128, printed in the output). scan_eps005_h256.txt
   (256 steps, same 33 lines, 400 turns, 13:28 to 13:40): differences to scan_eps005.txt at most 1.3e-6 (read off
   the tables), plateau extremes +3.310e-4 / -3.301e-4. The run passed the 10-minute foreground limit and
