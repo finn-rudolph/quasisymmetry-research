@@ -1,4 +1,4 @@
-STATUS 16:20 | now: fixed row assembly, O.4 | since last: Lean checked periodic shear, Pu Ph Py Xy Xd and abstract solve | next: limiting observations and body
+STATUS 16:40 | now: row 6 near vertical slopes | since last: O.4 and fixed rows proved, slopeG_lt and slopeG_gap at f20df35 for X321 | next: solve and assemble body
 
 # X322 · fixed nonzero modes
 
@@ -67,3 +67,24 @@ order equation, hence reflection. Alternatively the determinant alone
 follows by ruling out G+j²=Cj+D at the minimum of G (x maximal). A
 maximum of (j−C/2)² forces j′=0 there and then j″=0 since j′ is a smooth
 function of x, impossible since G″≠0. Prove j nonconstant via (22c).
+
+**16:40.** INBOX read. No GAP. Merged X321 through 6969768. Derive and
+all of O.4 checked with no new obligations. For X321, commit f20df35
+has (22a,b) and the uniform gap, FlatFrontierFixedGap.lean, namespace
+QS.FlatFixed.Shell. For any u,v with squareR d u < squareR d v, use
+s.slopeG_lt hv hG hk hθ hp h (any p ≠ 0) and s.slopeG_gap hv hG hk hθ h
+(uniform for all unit p). Obtain s : Shell d from shell_exists hv hJ hC
+hjet hG. The pointwise formula for slopeC and all first jets are there too.
+Unlike X321's E2a the fixed argument has no control of a third source jet,
+so uses all three samples.
+
+O.4 at 6378892. FixedAxis traces the gradient. Shell applies J1 and Shape
+gets ℓ k by differentiating b Nρ = K − P x/2 on S₀. Reflect uses simple
+turns to differentiate the first integral for x, ODE uniqueness for the
+arclength reflection, and a maximum to compare the periodic primitive
+at the turns. Rate uses the first flux jet and level map for Φ₁ and
+differentiates xΦ = xb² + A². Primitive and Polynomial derive (22c),
+Turns rules out vanishing on a whole arc by interpolation of that quadratic.
+Rank proves the exact determinant and both end_rank and aligned_rank.
+Matrix now uses the shift in X321 FlatFrontierDephase.lean, simplifying
+the extension of the phase differences to the closed semicircle.
