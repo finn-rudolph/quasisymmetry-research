@@ -1,4 +1,4 @@
-STATUS 09:32 | now: proof audits and remaining variable momentum | since last: a moving regular fold forces a whole exceptional orbit even for variable angular momentum | next: check structural proof chains and look for endpoint obstructions
+STATUS 09:45 | now: shape and pressure condition at a single closed-line trace | since last: a scalar trace and orbit class determine the full analytic closed force-free field, mirror criterion for vacuum | next: remove pressure derivatives from the extension criterion
 
 # X314 working record
 
@@ -134,3 +134,11 @@ No active runs, cluster requests or inbox messages. Both unrestricted versions o
 This does not yet rule out termination at a reversal of the projected family. Opposite passes now have Jacobi variation $W$ with $R\cdot\dot W-\dot R\cdot W=\ell_\alpha$, possibly nonzero. The auxiliary rotational extension used in the constant momentum argument has current factor proportional to $\ell_\alpha/U$ in this case, and the two volume equations no longer yield the same Gram relation for free. If two projected arcs coincide up to rotation, the difference of the spatial field derivatives on them gives a traceless matrix killing $B$ and solving the difference of two Riccati equations. At a regular fold of that family $W=0$ and the derivative difference maps $R$ to a nonzero multiple of $\dot W$. At zero pressure derivative the difference divided by speed in a parallel normal frame is constant as in Lemma 9. Critical-time folds alone are another open alternative.
 
 No active runs, cluster requests or inbox messages. Both unrestricted versions of 2.b remain open. Local cutoff 10:23 EST. Next audit existing proof chains and explore further obstructions.
+
+## 09:45
+
+**CLAIM**, [trace.md](trace.md) Theorem Q and Corollary 14. For **all** analytic closed-line force-free fillings, strength as a function on one physical regular torus and oriented primitive orbit class determine the field uniquely. This works locally even on a collar with no matched filling. No QS is needed. For a resonant selection, even just the embedded surface and line class determine the field up to scale, by combining with X170 intrinsic. A mirror preserving the strength and reversing the class forces vacuum, with no current-sign hypothesis. The same uniqueness holds at nonconstant pressure for identical spatial pressure up to additive constants, or for two constant-period fields. In general the first differing coefficient is a tangent variation whose covector is intrinsically transported. Positive definiteness of the return form forces period and pressure differences of the same order with an explicit positive ratio. Any isometry of the scalar trace and orbit class extends to a field symmetry (up to reversal) except possibly at this prescribed slope of period against pressure.
+
+I reread and internally audited the main chains for H, P, N, D and the finite trajectory statements. Clarified the independent scalings of units in orthogonal.md and the supplied regular torus in finite.md §4. I found no further issue in these checks. These remain long claims needing independent verification.
+
+Next express the exceptional slope condition by normal geometry of one regular torus. Both unrestricted versions of 2.b remain open. No active runs, cluster requests or inbox messages. Local cutoff 10:23 EST.

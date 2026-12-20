@@ -56,7 +56,7 @@ $$
 $$
 Since $Y$ has a simple zero at a common time, the right side has residue $ab$ in $\tau$, in the sense of the coefficient of $1/\tau$. The analytic $h'$ therefore has a simple zero.
 
-Choose length units so $h(0)=1$, preserving unit angular speed by also scaling all three coordinates by the same factor. Under that change the three length factors scale alike, and (1) retains its form with rescaled $A,B$. In the following formulas letters on the right without derivatives denote values at zero whenever we evaluate a derivative there. Write
+Choose Cartesian length units so $h(0)=1$, keeping the parameters $\sigma,x,y$ fixed. Under that change the three length factors scale alike, the rotation still has unit angular speed, and (1) retains its form with rescaled $A,B$. In the following formulas letters on the right without derivatives denote values at zero whenever we evaluate a derivative there. Write
 $$
        d=A X,\quad v=z_1-d,\quad H=h''(0).
 $$

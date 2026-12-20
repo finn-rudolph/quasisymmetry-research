@@ -88,7 +88,7 @@ So $p_1=p_2=0$ everywhere. The planes have fixed normal, since its derivative pa
 
 ## 4. A continuation lemma for arbitrary finite support
 
-**Lemma 2.** Suppose the Cartesian trajectories have finite magnetic-time support as in §1, without a bound of two. Suppose one invariant regular torus is rotational and carries a rotational trace with both azimuthal and meridional speeds nonzero. Then the physical rotation $R$ commutes with $B$ throughout the connected analytic domain. This requires no symmetry of $Q$.
+**Lemma 2.** Suppose the Cartesian trajectories have finite magnetic-time support as in §1, without a bound of two. Suppose one supplied regular torus is rotational and carries a rotational trace with both azimuthal and meridional speeds nonzero. Then the physical rotation $R$ commutes with $B$ throughout the connected analytic domain. This requires no symmetry of $Q$.
 
 First consider the trace orbits. Take the rotation line as vertical and the same coordinates $r,\phi,z$ as in [rotation.md](rotation.md). By closedness of $B^\flat$ on the torus the physical angular momentum $B\cdot R=\ell$ is a nonzero constant. The normalized horizontal position $q=(X_1,X_2)$ thus has $\det(q,q')=\ell/\omega\ne0$, with prime denoting $\theta$ derivative and $\omega$ constant along an orbit. The Laurent argument leading to (4) gives
 $$
