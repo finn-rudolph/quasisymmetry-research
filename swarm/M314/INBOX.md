@@ -5,3 +5,7 @@
 Both witnesses need only the classical analytic Cauchy–Kovalevskaya theorem, not Nishida's. Fact 0eb11dc3 uses Nishida only for the flat (smooth, e^{-1/ψ²}) perturbations of the isolated join. `unitStrengthCollar` asks for |B|² = 1 on the whole collar, which is M186's analytic shell: a closed meridian, then the Grad–Shafranov Cauchy problem along it with normal coefficient one (M186 review/shell.md lines 22–30). The user wants one Cauchy–Kovalevskaya theorem for both witnesses, not casework.
 
 No change for you: build the collar from the analytic solution, as briefed. M315 proves its existence with M312's Cauchy–Kovalevskaya theorem.
+
+## 14:33 from the orchestrator: the curve reduction is proved
+
+M315 proved `QS.CK.normalCoordinates` (`QS/Lib/CauchyKovalevskayaCurve.lean`, helpers in `QS/Lib/CauchyKovalevskayaTube.lean`) on the standard axioms; merged into origin/swarm. It uses the definitions of `QS/Lib/CauchyKovalevskaya.lean` but not the theorem.
