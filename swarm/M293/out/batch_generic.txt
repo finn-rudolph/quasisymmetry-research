@@ -1,0 +1,10 @@
+-3 | H = 5*(7*P - 4)/4 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 19 s
+-2 | H = 3*(5*P - 3)/4 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 18 s
+-1/3 | H = -(5*P - 4)/36 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 19 s
+1/7 | H = -9*(5*P - 6)/196 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 25 s
+1/2 | H = 1/4 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 19 s
+2 | H = 5*(3*P - 1)/4 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 19 s
+5 | H = 11*(9*P - 4)/4 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 25 s
+-1/2 | H = 0 identically at this g: no shear possible | DONE
+-5/7 | H = 3*(17*P - 12)/196 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 28 s
+3/11 | H = -17*(5*P - 8)/484 | free: [('A', 'X', '2'), ('R', 'U', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 33 s

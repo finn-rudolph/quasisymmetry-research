@@ -1,0 +1,1 @@
+Singular NOT OK: FAILED (timeout after 400 s (killed)); script sha256 2e3051d30a0b66d6; Singular 4.4.1 /usr/bin/Singular; 400.2 s; peak 0.80 GB

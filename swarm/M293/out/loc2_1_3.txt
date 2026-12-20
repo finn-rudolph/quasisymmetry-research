@@ -1,0 +1,29 @@
+index 1 residuals: {}
+index 2 (z^2) : coefficient X is free -> A
+index 2 residuals: {'M': 10, 'N': 16}
+index 3 (z^3) : coefficient U is free -> R
+index 3 residuals: {'Q': 9, 'M': 35, 'N': 30, 'A': 9, 'B': 9}
+index 4 residuals: {'M': 61, 'N': 67, 'A': 17, 'B': 21}
+index 5 residuals: {'M': 151, 'N': 165, 'A': 42, 'B': 50}
+index 6 residuals: {'M': 279, 'N': 381, 'A': 80, 'B': 116}
+H = -5*(P - 2)/36 | N_1 = I*(P - 2)/(162*nu) | free coefficients: [('A', 'X', 2), ('R', 'U', 3)]
+eliminate c12 from Q3 8
+eliminate I4 from M2 8
+eliminate c21 from N2 13
+eliminate e40 from A4 13
+eliminate e31 from B4 11
+eliminate L from N3 24
+eliminate e22 from A5 33
+eliminate e04 from N4 62
+eliminate pp2 from A6 41
+eliminate Y from N5 114
+   M3 31 ['nu', 'W', 'P', 'A', 'R']
+   M4 41 ['nu', 'W', 'P', 'A', 'R']
+   M5 97 ['nu', 'W', 'P', 'A', 'R']
+   B5 31 ['nu', 'W', 'P', 'A', 'R']
+   M6 176 ['nu', 'W', 'P', 'A', 'R']
+   N6 200 ['S', 'nu', 'ni', 'W', 'P', 'A', 'R']
+   B6 41 ['nu', 'W', 'P', 'A', 'R']
+variables ['Si', 'vnu', 'vni', 'vW', 'vP', 'vA', 'vR', 'zh'] | equations ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | 9.0 s
+dim -1 size 1
+UNIT
