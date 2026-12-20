@@ -111,6 +111,7 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    rational meeting angles, b99627ae; Fable xhigh) brief writer started 10:26. M291: waiting for the user to confirm
    candidate 1 (cb049dac). Cluster: all four jobs FAILED 10:10 with Disk quota exceeded = file count (scratch out/ has
    890k files); clean redundant project copies of ended lanes, then resubmit M282/build, M279/bench(-e), X315/weights.
+21. **The user, 10:32: no NOTE rows for cluster deletions in JOBS.md** (cluster_rm.sh's own log suffices). Removed today's 21.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
