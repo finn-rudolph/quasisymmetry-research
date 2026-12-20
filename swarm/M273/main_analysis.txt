@@ -1,0 +1,241 @@
+== 1. status, nodes
+modules 4296 Counter({'ok': 4289, 'timeout': 4, 'error': 3})
+by host and CPU: Counter({('node2433', 'INTEL(R) XEON(R) PLATINUM 8580'): 3592, ('node2303', 'AMD EPYC 7763 64-Core Processor'): 630, ('node2316', 'AMD EPYC 7543 32-Core Processor'): 74})
+by restart: Counter({'2': 3592, '1': 630, '0': 74})
+threads: Counter({4: 4296})
+
+== 2. totals over 4289 ok modules
+elapsed 153260 s (42.6 h), CPU 75016 s (20.8 h), import-only 91942 s (25.5 h), own 65383 s (18.2 h)
+import-only per module: median 23.0 s, 90% 28.5 s, max 79.9 s
+modules with own < 60 s: 4201, their elapsed 97691 s, of which import 90244 s
+import-only CPU 5796 s vs import-only elapsed 91942 s (the rest is waiting on storage)
+
+== 3. calibration (16 modules; main ran 8 workers x 4 threads, calib 2 workers x 4 threads)
+module                                                 main     prof    plain   p/pl    m/p
+QS.Data.TransverseEndSlowCubic                        370.8    186.9    185.1   1.01   1.98  CPU main 401.5 prof 201.4 plain 199.4  main host node2303
+QS.Lib.ClockCurveExclusionExceptional                  27.1      6.2      5.6   1.11   4.37  CPU main 1.3 prof 1.6 plain 1.4  main host node2433
+QS.Lib.ClockEndBalanceCoupledHigh                      28.2      7.7      7.1   1.08   3.66  CPU main 2.5 prof 2.6 plain 2.4  main host node2433
+QS.Lib.ClockOrdinaryPoleIndicialCheck                  18.9     16.7     14.0   1.19   1.13  CPU main 12.3 prof 11.7 plain 9.4  main host node2433
+QS.Lib.IndependentClockExclusionJetStrip               23.1      6.2      6.5   0.95   3.72  CPU main 1.8 prof 1.5 plain 1.7  main host node2433
+QS.Lib.IndependentClockExclusionLinearProfile          24.1      8.3      8.0   1.04   2.89  CPU main 3.9 prof 3.5 plain 3.5  main host node2433
+QS.Lib.ParticularAlgFlow                               26.3      7.4      6.8   1.09   3.55  CPU main 2.5 prof 2.4 plain 2.4  main host node2433
+QS.Lib.ParticularPlaceLinearShift                      16.2      9.5     10.1   0.94   1.70  CPU main 5.4 prof 4.5 plain 4.9  main host node2433
+QS.Lib.ParticularPlacePairTest                         32.9     17.9     20.6   0.87   1.83  CPU main 13.1 prof 11.4 plain 14.2  main host node2433
+QS.Lib.SmoothFlowDeriv                                 10.0      7.4      7.4   1.00   1.35  CPU main 2.9 prof 3.1 plain 3.4  main host node2433
+QS.Proofs.CoreZeroExterior                             20.8      6.2      5.9   1.05   3.35  CPU main 2.5 prof 2.5 plain 2.3  main host node2433
+QS.Proofs.JointBoozerChange                            13.0      7.1      6.8   1.04   1.83  CPU main 2.8 prof 3.2 plain 3.1  main host node2433
+QS.Proofs.MixedArcField                                25.6      7.1      6.8   1.04   3.59  CPU main 3.5 prof 3.8 plain 3.6  main host node2433
+QS.Proofs.MixedArcRadial                               24.9      5.9      6.2   0.95   4.21  CPU main 2.0 prof 1.9 plain 2.2  main host node2433
+QS.Proofs.TransverseCenterResidual                     29.7     11.3      8.6   1.31   2.62  CPU main 3.8 prof 3.4 plain 3.7  main host node2433
+QS.Proofs.ZeroHessianMoments_witness                   22.0      7.4      5.6   1.32   2.97  CPU main 1.5 prof 1.4 plain 1.1  main host node2433
+profile overhead prof/plain: median 1.044 (min 0.869, max 1.322)
+main/calib elapsed: median 2.932 (min 1.127, max 4.368); CPU ratio median 1.038
+calib own-time ratio main/prof (elapsed - import): 1.93 0.18 0.74 0.69 0.00 0.00 0.07 0.00 0.55 0.00 0.03 0.44 0.34 0.32 0.14 0.00
+
+== 4. faithfulness: measured elapsed / largest recorded Lake time (modules with a record >= 60 s)
+n 46; elapsed ratio median 0.51, quartiles 0.19 1.04; own ratio median 0.43
+lowest and highest ratios (measured, record max, record min, host):
+   0.00  QS.Proofs.QuarticRigidityHalfLast                        11     4837     4837 node2433
+   0.08  QS.Lib.ClockCurveExclusionTiltPole                        9      107        8 node2316
+   0.11  QS.Lib.ClockCurveExclusionJetIter                        11      104        7 node2316
+   0.12  QS.Lib.ClockCurveExclusionFirstTilt                      13      104        7 node2316
+   0.13  QS.Lib.ClockCurveExclusionShiftEval                      13      104        6 node2316
+   0.13  QS.Lib.ClockCurveExclusionLiftData                       13      104        8 node2316
+   1.07  QS.Proofs.PlaceMixtureHalfCheck                         984      916      916 node2316
+   1.08  QS.Proofs.PlaceMixtureLineCheck                         545      506      506 node2316
+   1.09  QS.Data.ClockDiskInputShape                             370      339      339 node2316
+   1.10  QS.Proofs.PlaceSpinLiftSpinMinor                         80       73       73 node2316
+   1.11  QS.Lib.PlaceProjectionMinors                             84       76       67 node2316
+   1.15  QS.Data.QuarticRigidityFullFifth                       2994     2602     2602 node2303
+   1.27  QS.Data.ClockHarmonicMatched                             81       64       63 node2316
+   1.56  QS.Lib.ClockDiskInputCompare                            347      222      222 node2316
+
+== 5. per node
+node2303: 630 ok modules; elapsed/record median 1.15 (n 1); import-only median 17.2 s; own total 20825 s
+node2316: 74 ok modules; elapsed/record median 0.52 (n 43); import-only median 15.2 s; own total 9468 s
+node2433: 3585 ok modules; elapsed/record median 0.25 (n 2); import-only median 23.9 s; own total 35090 s
+
+== 6. profile coverage of (elapsed - import) for ok modules with own >= 300 s
+n 39; covered share median 1.05, quartiles 1.01 1.55; kernel share median 1.00
+lowest coverage (covered, kernel, elaboration shares; own s; CPU/elapsed):
+  1.00 1.00 0.00  QS.Data.ClockHarmonicHalfFive                        655  0.98
+  1.00 1.00 0.00  QS.Lib.ShellCutCheck                                 639  0.99
+  1.00 1.00 0.00  QS.Lib.ClockDivergentCheck                          1541  0.99
+  1.00 1.00 0.00  QS.Lib.ClockDiskInputQ4Compare                      1872  0.99
+  1.00 1.00 0.00  QS.Proofs.QuarticExampleRows                        1520  0.90
+  1.00 1.00 0.00  QS.Data.QuarticRigidityBoundQ4                      1655  0.98
+  1.00 1.00 0.00  QS.Lib.ClockBoundedCheck                            4987  0.73
+  1.00 1.00 0.00  QS.Lib.HorizonSectionCheck                           942  0.96
+  1.00 1.00 0.00  QS.Lib.ClockDiskInputCompare                         339  0.97
+  1.01 1.00 0.00  QS.Proofs.PlaceSpinLiftDropVerify                   2382  0.87
+  1.02 0.00 0.07  QS.Data.TransverseEndSlowRules                       949  1.00
+  1.02 1.02 0.00  QS.Proofs.ClockQuadraticExampleChecks               1121  0.98
+highest coverage:
+  4.93 1.00 0.00  QS.Data.QuarticRigidityFullFifth                    2979  0.97
+  6.28 0.97 0.04  QS.Data.QuarticRigidityHalfY5                        951  1.03
+  13.30 1.05 0.03  QS.Data.QuarticRigidityHalfSplitOUTV                 408  1.02
+  13.93 0.94 0.02  QS.Data.QuarticRigidityHalfSplitOUTU                 634  1.01
+  26.09 0.99 0.02  QS.Data.QuarticRigidityHalfSplitBinormal             587  1.01
+  45.96 0.96 0.02  QS.Data.QuarticRigidityHalfSplitWind                 933  1.01
+CPU/elapsed for these modules: median 0.99, max 2.35 (4 threads allowed)
+own time of ok modules with own >= 60 s by class (n, own, kernel, other profiled, unattributed):
+  kernel >= 80 %         n   58  own   36352  kernel   36183  other     160  unattributed       9
+  mixed                  n   30  own   17519  kernel     418  other   17098  unattributed       3
+largest unattributed modules (own, kernel, other, unattributed; family):
+       46       0       1      45  QS.Lib.ClockCurveExclusionShiftRules             25 other clock arguments
+       40       0       0      40  QS.Statements.NonzeroPairingJoin                 
+       31       0       1      29  QS.Lib.ClockCurveExclusionJetModes               25 other clock arguments
+       29       0       1      29  QS.Lib.ClockUnitPlaceLiftCode                    25 zero and unit places
+       22       0       1      21  QS.Proofs.CoreZeroReturnFit                      
+       21       0       1      20  QS.Lib.ClockUnitPlaceWeight                      25 zero and unit places
+       20       0       1      19  QS.Proofs.CoreZeroGainRealCoefficients           
+       53      35       2      15  QS.Proofs.PlaceSpinLiftSevenCheck                21 places (Bezout mixtures)
+       17       0       3      14  QS.Lib.ParticularPlaceSignTransfer               21 places (Bezout mixtures)
+       11       0       0      11  QS.Tests.DiskInterfaces                          
+       12       0       1      10  QS.Lib.ParticularPlaceLargeChart                 21 places (Bezout mixtures)
+       13       0       3      10  QS.Proofs.TransversePolarRadial                  13 polar, center and projective rows
+       11       0       1      10  QS.Lib.IndependentClockExclusionFibreDynamics    25 other clock arguments
+       10       0       0       9  QS.Defs.PhysicalMoments                          
+       10       0       1       9  QS.Lib.ParticularPlaceSublineValue               21 places (Bezout mixtures)
+
+== 7. slowest by own time (all statuses; elapsed, own, CPU, peak GB, kernel s, record max, status)
+      7211     7204     4738   276.0       -  12373.0  timeout  QS.Data.ClockHarmonicMatchedLast
+      7204     7197     7167    46.8       -  29085.0  timeout  QS.Proofs.CubicExampleRows
+      7204     7196     4921   127.2       -  21591.0  timeout  QS.Lib.ClockDiskInputFiveShape
+      7204     7181     5668   127.1       -        -  timeout  QS.Proofs.ClockProfileSteps
+      5003     4987     3644   111.2    4990        -  ok       QS.Lib.ClockBoundedCheck
+      2994     2979     2898   237.0    2970   2602.0  ok       QS.Data.QuarticRigidityFullFifth
+      2737     2694     2803     7.7      15        -  ok       QS.Data.TransverseInvRawTangent
+      2396     2382     2091   179.8    2390        -  ok       QS.Proofs.PlaceSpinLiftDropVerify
+      2222     2216     2306     6.2      15        -  ok       QS.Data.TransverseInvMid
+      2185     2142     2153    37.9    2160        -  ok       QS.Data.ClockSylvesterTests
+      1979     1965     1678   169.2       -  10621.0  error    QS.Proofs.ClockProfileIdentity
+      1880     1872     1867   194.9    1870        -  ok       QS.Lib.ClockDiskInputQ4Compare
+      1889     1868     1721   160.7       -   2927.0  error    QS.Proofs.AlgStarDirect
+      1801     1758     1797    10.0       6        -  ok       QS.Data.TransverseInvCorrections
+      1668     1655     1628   130.7    1650        -  ok       QS.Data.QuarticRigidityBoundQ4
+      1556     1541     1539    39.3    1540        -  ok       QS.Lib.ClockDivergentCheck
+      1534     1520     1382    14.7    1520        -  ok       QS.Proofs.QuarticExampleRows
+      1416     1399     1745    12.3      46        -  ok       QS.Data.TransverseEndSliceFour
+      1457     1397     1453     7.6       4        -  ok       QS.Data.TransverseInvScaledJets
+      1344     1326     1994     5.7      11        -  ok       QS.Data.TransverseEndForceElimination
+      1283     1255     3022    15.4      67        -  ok       QS.Data.RankMixedQuartic
+      1260     1245     1040   147.3       -   7808.0  error    QS.Lib.ClockDiskInputFiveCompare
+      1163     1121     1140    15.7    1140        -  ok       QS.Proofs.ClockQuadraticExampleChecks
+       984      954      949    64.4     956    916.0  ok       QS.Proofs.PlaceMixtureHalfCheck
+      1014      951     1041    91.9     921        -  ok       QS.Data.QuarticRigidityHalfY5
+       957      949      957     4.9       2        -  ok       QS.Data.TransverseEndSlowRules
+       971      942      937   109.7     944   1266.0  ok       QS.Lib.HorizonSectionCheck
+       940      933      946     6.7     894        -  ok       QS.Data.QuarticRigidityHalfSplitWind
+       925      918      748    41.2     915        -  ok       QS.Proofs.ClockLinearExampleChecks
+       938      917      904    93.1     912        -  ok       QS.Data.LargeTiltSeries
+largest peaks (GB):
+    276.0  timeout  QS.Data.ClockHarmonicMatchedLast
+    237.0  ok       QS.Data.QuarticRigidityFullFifth
+    194.9  ok       QS.Lib.ClockDiskInputQ4Compare
+    179.8  ok       QS.Proofs.PlaceSpinLiftDropVerify
+    169.2  error    QS.Proofs.ClockProfileIdentity
+    160.7  error    QS.Proofs.AlgStarDirect
+    147.3  error    QS.Lib.ClockDiskInputFiveCompare
+    130.7  ok       QS.Data.QuarticRigidityBoundQ4
+    127.2  timeout  QS.Lib.ClockDiskInputFiveShape
+    127.1  timeout  QS.Proofs.ClockProfileSteps
+    113.8  ok       QS.Proofs.PlaceZeroSignedQuarticCheck
+    111.2  ok       QS.Lib.ClockBoundedCheck
+    109.7  ok       QS.Lib.HorizonSectionCheck
+     93.6  ok       QS.Data.ClockHarmonicHalfFive
+     93.1  ok       QS.Data.LargeTiltSeries
+slow in main (own >= 600 s) without any record:
+      7181 s own,  127.1 GB  QS.Proofs.ClockProfileSteps  [25 mixed poles]
+      4987 s own,  111.2 GB  QS.Lib.ClockBoundedCheck  [25 fifth-order inputs, bounded comparisons]
+      2694 s own,    7.7 GB  QS.Data.TransverseInvRawTangent  [13 corrected rows (raw rows R20..R43 -> Q,C,M,N)]
+      2382 s own,  179.8 GB  QS.Proofs.PlaceSpinLiftDropVerify  [21 places (Bezout mixtures)]
+      2216 s own,    6.2 GB  QS.Data.TransverseInvMid  [13 corrected rows (raw rows R20..R43 -> Q,C,M,N)]
+      2142 s own,   37.9 GB  QS.Data.ClockSylvesterTests  [25 mixed poles]
+      1872 s own,  194.9 GB  QS.Lib.ClockDiskInputQ4Compare  [25 fifth-order inputs, bounded comparisons]
+      1758 s own,   10.0 GB  QS.Data.TransverseInvCorrections  [13 corrected rows (raw rows R20..R43 -> Q,C,M,N)]
+      1655 s own,  130.7 GB  QS.Data.QuarticRigidityBoundQ4  [23 quartic transport]
+      1541 s own,   39.3 GB  QS.Lib.ClockDivergentCheck  [25 other clock arguments]
+      1520 s own,   14.7 GB  QS.Proofs.QuarticExampleRows  [23 quartic transport]
+      1399 s own,   12.3 GB  QS.Data.TransverseEndSliceFour  [13 local tests and ends]
+      1397 s own,    7.6 GB  QS.Data.TransverseInvScaledJets  [13 pole tests at constant K]
+      1326 s own,    5.7 GB  QS.Data.TransverseEndForceElimination  [13 local tests and ends]
+      1255 s own,   15.4 GB  QS.Data.RankMixedQuartic  [14 binormal mixed cubic]
+      1121 s own,   15.7 GB  QS.Proofs.ClockQuadraticExampleChecks  [25 other clock arguments]
+       951 s own,   91.9 GB  QS.Data.QuarticRigidityHalfY5  [23 quartic transport]
+       949 s own,    4.9 GB  QS.Data.TransverseEndSlowRules  [13 local tests and ends]
+       933 s own,    6.7 GB  QS.Data.QuarticRigidityHalfSplitWind  [23 quartic transport]
+       918 s own,   41.2 GB  QS.Proofs.ClockLinearExampleChecks  [25 other clock arguments]
+       917 s own,   93.1 GB  QS.Data.LargeTiltSeries  [13+20 large tilt at the origin]
+       869 s own,   88.0 GB  QS.Data.QuarticRigidityHalfLowerJets  [23 quartic transport]
+       698 s own,  113.8 GB  QS.Proofs.PlaceZeroSignedQuarticCheck  [21 places (Bezout mixtures)]
+       663 s own,    3.7 GB  QS.Data.TransverseEndForceM  [13 local tests and ends]
+       655 s own,   93.6 GB  QS.Data.ClockHarmonicHalfFive  [25 harmonic filters]
+       639 s own,   67.5 GB  QS.Lib.ShellCutCheck  [13 TransverseKernelRigidity+20 ParticularAlgebraicity+27 IndependentClockDimension]
+       634 s own,    8.0 GB  QS.Data.QuarticRigidityHalfSplitOUTU  [23 quartic transport]
+
+== 9. modules with own >= 300 s whose profile covers < 5 %: profile size, CPU, sys, output end
+
+== 10. own time from the main process's own import entry (profile "import"), where profiled
+profiled ok modules 4289; sum own (header-based) 65383 s, sum own (own import entry) 69448 s
+main-process import entry: median 21.5 s; header import-only wall median 23.0 s
+
+== 11. faithfulness against the fastest and the slowest record (records >= 60 s)
+{'below 0.67 x fastest record': 9, 'within [0.67 min, 1.5 max]': 36, 'above 1.5 x slowest record': 1}
+  QS.Proofs.QuarticRigidityHalfLast                  measured      11 record min    4837 max    4837 host node2433
+  QS.Lib.ClockUnitPlaceFaces                         measured      14 record min     104 max     104 host node2316
+  QS.Lib.ClockUnitPlaceSigned                        measured      28 record min     105 max     105 host node2316
+  QS.Lib.ClockUnitPlaceWeight                        measured      43 record min     102 max     102 host node2316
+  QS.Lib.ClockUnitPlaceLiftCode                      measured      47 record min     103 max     103 host node2316
+  QS.Data.ClockRationalProjectionWindowChecks        measured     230 record min     478 max     478 host node2316
+  QS.Proofs.TransverseCenterRightDirect              measured      98 record min     198 max     198 host node2433
+  QS.Lib.ClockCurveExclusionShiftRules               measured      54 record min     106 max     106 host node2316
+  QS.Lib.ClockUnitPlaceLiftChecks                    measured      88 record min     169 max     169 host node2316
+  QS.Lib.ClockDiskInputCompare                       measured     347 record min     222 max     222 host node2316
+
+== 12. profile entries recovered from e-notation, and the largest categories, for selected modules
+  QS.Data.TransverseInvRawTangent own 2694 CPU 2803; recovered {'typeclass inference': 2480}; top [('typeclass inference', 2480.0), ('elaboration', 179.0), ('process pre-definitions', 57.9), ('ring', 27.8), ('share common exprs', 24.4), ('import', 22.8), ('type checking', 15.2)]
+  QS.Data.TransverseInvMid own 2216 CPU 2306; recovered {'typeclass inference': 2020}; top [('typeclass inference', 2020.0), ('elaboration', 161.0), ('ring', 35.8), ('process pre-definitions', 29.2), ('share common exprs', 22.8), ('type checking', 15.0), ('.olean serialization', 9.5)]
+  QS.Data.TransverseInvCorrections own 1758 CPU 1797; recovered {'typeclass inference': 1620}; top [('typeclass inference', 1620.0), ('elaboration', 115.0), ('process pre-definitions', 29.7), ('import', 22.8), ('ring', 12.9), ('share common exprs', 7.7), ('type checking', 5.8)]
+  QS.Data.QuarticRigidityFullFifth own 2979 CPU 2898; recovered {'blocked (unaccounted)': 11700, 'type checking': 2970}; top [('blocked (unaccounted)', 11700.0), ('type checking', 2970.0), ('import', 8.5), ('elaboration', 7.4), ('.olean serialization', 3.4), ('process pre-definitions', 3.2), ('interpretation', 3.2)]
+  QS.Data.QuarticRigidityHalfSplitWind own 933 CPU 946; recovered {'blocked (unaccounted)': 41900}; top [('blocked (unaccounted)', 41900.0), ('type checking', 894.0), ('elaboration', 16.9), ('C code generation', 11.6), ('compilation (LCNF mono)', 10.1), ('interpretation', 9.1), ('import', 6.6)]
+  QS.Lib.ClockBoundedCheck own 4987 CPU 3644; recovered {'type checking': 4990}; top [('type checking', 4990.0), ('import', 13.8), ('blocked (unaccounted)', 9.9), ('process pre-definitions', 0.3), ('interpretation', 0.2), ('initialization', 0.0), ('.olean serialization', 0.0)]
+  QS.Data.TransverseEndSliceFour own 1399 CPU 1745; recovered {'typeclass inference': 1250}; top [('typeclass inference', 1250.0), ('elaboration', 125.0), ('ring', 121.0), ('share common exprs', 63.3), ('tactic execution', 62.0), ('interpretation', 47.5), ('type checking', 46.0)]
+  QS.Data.RankMixedQuartic own 1255 CPU 3022; recovered {'interpretation': 2330}; top [('interpretation', 2330.0), ('typeclass inference', 454.0), ('simp', 307.0), ('elaboration', 102.0), ('share common exprs', 84.9), ('type checking', 67.4), ('ring', 66.5)]
+  QS.Data.TransverseInvScaledJets own 1397 CPU 1453; recovered {'typeclass inference': 1290}; top [('typeclass inference', 1290.0), ('elaboration', 138.0), ('import', 14.1), ('ring', 7.3), ('share common exprs', 7.3), ('type checking', 4.2), ('interpretation', 2.9)]
+
+== 13. own time by dominant profile category (ok modules, own >= 60 s; "blocked (unaccounted)" and import excluded: waiting time that overlaps the rest)
+  dominant type checking        n   59 own    36547 s
+  dominant typeclass inference  n   19 own    14835 s
+  dominant interpretation       n    2 own     1321 s
+  dominant other                n    8 own     1168 s
+by family (own s; shares kernel / typeclass / interpretation / other / unattributed):
+     11173  0.99 0.00 0.00 0.01 0.00  23 quartic transport
+      8118  0.96 0.00 0.01 0.04 0.00  25 fifth-order inputs, bounded comparisons
+      7244  0.01 0.92 0.00 0.07 0.00  13 corrected rows (raw rows R20..R43 -> Q,C,M,N)
+      5081  0.02 0.90 0.02 0.06 0.00  13 local tests and ends
+      5079  1.00 0.00 0.00 0.00 0.00  21 places (Bezout mixtures)
+      4025  1.00 0.00 0.00 0.00 0.00  25 other clock arguments
+      2277  1.00 0.00 0.00 0.00 0.00  25 mixed poles
+      2221  0.00 0.93 0.00 0.07 0.00  13 pole tests at constant K
+      1501  0.95 0.04 0.00 0.00 0.00  25 harmonic filters
+      1470  0.05 0.44 0.50 0.01 0.00  14 binormal mixed cubic
+      1200  1.00 0.00 0.00 0.00 0.00  25 zero and unit places
+      1036  1.00 0.00 0.00 0.00 0.00  13+20 large tilt at the origin
+       980  0.93 0.01 0.00 0.05 0.00  (no family)
+       942  1.00 0.00 0.00 0.00 0.00  27 independent clock dimension
+       490  0.04 0.17 0.04 0.75 0.00  13 moving K (fast point, signed heads, projective)
+       395  0.21 0.18 0.20 0.41 0.01  13 polar, center and projective rows
+       345  0.87 0.00 0.00 0.13 0.00  13+20 signed pressure equation (AlgStar)
+       224  0.97 0.00 0.00 0.00 0.03  25 ordinary curvature poles
+        71  1.00 0.00 0.00 0.00 0.00  20 particular algebraicity
+all ok modules: own 65383 s; kernel 40656, typeclass 16152, interpretation 2185, other 3590, unattributed 2801
+
+== 8. timeouts and OOM kills
+  error    QS.Proofs.AlgStarDirect                       elapsed    1889 peak  160.7 GB host node2433 running_at_start 7 started 2026-12-19T19:01:49 finished 2026-12-19T19:33:40
+  error    QS.Proofs.ClockProfileIdentity                elapsed    1979 peak  169.2 GB host node2433 running_at_start 7 started 2026-12-19T19:14:33 finished 2026-12-19T19:47:46
+  error    QS.Lib.ClockDiskInputFiveCompare              elapsed    1260 peak  147.3 GB host node2433 running_at_start 7 started 2026-12-19T19:59:56 finished 2026-12-19T20:21:12
+  timeout  QS.Proofs.ClockProfileSteps                   elapsed    7204 peak  127.1 GB host node2433 running_at_start 7 started 2026-12-19T19:17:03 finished 2026-12-19T21:17:30
+  timeout  QS.Lib.ClockDiskInputFiveShape                elapsed    7204 peak  127.2 GB host node2433 running_at_start 7 started 2026-12-19T20:05:48 finished 2026-12-19T22:06:00
+  timeout  QS.Data.ClockHarmonicMatchedLast              elapsed    7211 peak  276.0 GB host node2433 running_at_start 7 started 2026-12-19T20:08:19 finished 2026-12-19T22:08:36
+  timeout  QS.Proofs.CubicExampleRows                    elapsed    7204 peak   46.8 GB host node2433 running_at_start 7 started 2026-12-19T22:12:01 finished 2026-12-20T00:12:13

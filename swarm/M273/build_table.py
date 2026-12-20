@@ -121,7 +121,8 @@ def home_of(m):
 
 # --- families (CALCULATIONS.md sections; first matching rule wins) -------------------------------------------
 FAM = [
-    (r'TransverseInv(Raw|N$|Corrections|System|Correct)', '13 corrected rows (raw rows R20..R43 -> Q,C,M,N)'),
+    (r'TransverseInv(Raw|Mid|Degree|N$|Corrections|System|Correct)',
+     '13 corrected rows (raw rows R20..R43 -> Q,C,M,N)'),
     (r'TransverseInv(Scaled|Pole|Origin|Isotropic|Constant|Local)', '13 pole tests at constant K'),
     (r'TransverseInv(Weights|SignedForms|SignedLaws|Resonance|Tests|Decay|Terminal|Path)|TransverseEnd',
      '13 local tests and ends'),
