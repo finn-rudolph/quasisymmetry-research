@@ -4,8 +4,10 @@ Lane M302, 20 Dec 2026, 11:07 to 15:07 EST, cores 12-13, 3 GB. Brief: a closed-f
 
 **Outcome: (N).** I found no (A0) and no (A1). The brief suggested class K (constant pressure, zero shear, closed
 lines) with congruent lines X = Z(s,sig) + R(s,sig) Y(s,tau). That class cannot give property 3. Every QS band in it
-(property 2) has a nonzero Euclidean Killing field commuting with B on an open set. No analyticity is assumed. For
-**circle lines** the exclusion does not assume congruence: when I != 0, QS forces it.
+(property 2) has a nonzero Euclidean Killing field commuting with B on an open set. No analyticity is assumed. The
+open set is a subshell (whole tori over an s-interval), and the field is a rotation, so by fact 22ddbfcd (the
+brief's item 1) it fills the connected shell. For **circle lines** the exclusion does not assume congruence: when
+I != 0, QS forces it.
 
 ## Results
 
@@ -80,8 +82,11 @@ along each torus while their |B| profile stays the same up to a phase shift. Cir
   - Lines congruent on each torus up to a rigid motion and a section change; discrete line symmetries are allowed.
   - Band tori with b_s nonconstant (property 2).
   - Smooth fields; no analyticity assumed.
-  - The conclusion is a symmetry on an open subset: an open s-interval on which the type of the line (dim ker L,
-    planarity, kernel type) is constant.
+  - The conclusion is a symmetry on an open subshell: an open s-interval on which the type of the line (dim ker L,
+    planarity, kernel type) is constant. Extending it to the whole shell uses fact 22ddbfcd, not this lane.
+  - Not covered: lines whose shape varies along the torus (`NOTES.md` §4). The sliding sub-class, where the shape is
+    fixed and the speed profile slides along it, is covered for planar shapes, except case B with turning
+    number 0.
 - **Still possible:** non-congruent lines in K. The lines on each torus would share a speed profile up to a phase
   shift, F(s, tau + k(sig)), while their shapes (curvature, torsion) vary with sigma. In addition K(|K|^2) != 0 is
   needed (fact 6628b8e7), and lambda must vary along the tori.
@@ -99,7 +104,11 @@ None. Every run finished: circles.py exit 0, congruent.py exit 0. No cluster req
    non-rigid shape flow keep h th_tau in the 6-dimensional space h_s Aff(Y) + h_tau Aff(Y), and satisfy the
    Maurer-Cartan equations? The linearized flow is of mixed type, which suggests such flows are rare. At the speed
    critical points the argument of R3 no longer closes, because the curve point moves with sigma.
-2. **Linear analysis** about the rotational congruent bands of R1/R3 (about a day). Inside K, look for first-order
+2. **Sliding lines** (same shape, speed profile sliding along it; outside the brief's ansatz). For planar shapes,
+   the beta_sig identity alone reduces this to circles, in case B for turning number +-1 and always in case A (CLAIM,
+   sketch, `NOTES.md` §4). Next: the turning-number-0 planar case and non-planar shapes, where
+   span{<T0, zeta Y0>} has dimension 6.
+3. **Linear analysis** about the rotational congruent bands of R1/R3 (about a day). Inside K, look for first-order
    directions in which the shape varies along the torus. The brief's item 3 says rigidity fails only at zero shear
    with constant rational transform, which is exactly K. Use the M281 transport set-up.
 

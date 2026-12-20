@@ -198,3 +198,21 @@ Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau
 - The linearized shape flow about a rigid profile: phi_sig = I [phi_tau - (1/h) d_tau((h_tau/th0_tau^2) phi_tau)] is
   of mixed type (the diffusion coefficient -h_tau/(h th0_tau^2) changes sign), so sigma-periodic shape changes are
   very constrained; whether the volume condition and MC leave any is the open question.
+- **Sliding sub-class (same shape, sliding speed profile; not covered by section 2).** X = g(s,sig) Y0(s, phi),
+  phi = S0(s,sig) + V(s,tau) (arclength phi, V_tau = v): F = 1/v^2 is QS automatically, but the parametrized lines
+  are not congruent when S0 varies (unless Y0 is a circle). beta_sig identity: <T0, xi^sig Y0>(phi) =
+  beta_sig w0(phi - S0) - S0_sig, w0 = v o V^-1 (the speed as a function of the curve point). If S0 varies, the
+  translates of w0 lie in the finite-dimensional space Tg + R, Tg = {<T0, zeta Y0>: zeta in se(3)} (dim <= 6), so
+  w0 is a trigonometric polynomial in 2 pi phi/length, and for each frequency k present, cos and sin of
+  2 pi k phi/length are tangential components of Killing fields along Y0 (plus constants). For planar Y0,
+  Tg + R = span{1, cos Th, sin Th, x sin Th - y cos Th} (4-dim), so k-harmonics in arclength must lie there:
+  true for circles. Partial proof (CLAIM, sketch, 12:35), planar Y0:
+  * Case B: E_k = span{cos k~phi, sin k~phi} (k~ = 2 pi k/length) lies in A = span{1, cos Th, sin Th, H}. If H is
+    dependent on the others, or else taking the element of the 2-dim E_k with zero H-coefficient, some
+    A cos(k~ phi - a) = alpha + B cos(Th - Th1). If Th covers a full turn (turning number +-1), comparing ranges gives
+    alpha = 0, |A| = |B|, so Th = Th1 +- (k~ phi - a): constant curvature, a circle. Turning number 0 (figure-eight
+    type) not finished: the relation then allows g'^2 = k~^2 (1 + 2 alpha/(B(1 + cos g))), g = Th - Th1.
+  * Case A: <T0, eps Y0> = -S0_sig is constant along Y0 with eps in se(2); a rotation about p gives a constant
+    support function about p, hence a circle (curvature in {0, 1/r}); a translation makes <Y0, w> monotone.
+    So S0 is constant unless Y0 is a circle.
+  So planar sliding lines reduce to circles (then 1.2) for turning number +-1 in case B, and always in case A.
