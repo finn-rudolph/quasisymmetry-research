@@ -1,4 +1,4 @@
-STATUS 13:15 | now: helical formal test of persistence at (E_3) in the cylinder | since last: proof.md written (Thms 1-3, case-3 classification, tests) | next: helical_formal.py, then result.md
+STATUS 13:33 | now: generic order-by-order helical check to eps^4-5 | since last: helical_formal.py: (E_3) mode persists formally to eps^3, exact, admissible | next: helical_order.py, then result.md
 
 # M311 notes
 
@@ -48,3 +48,13 @@ The key steps, from my own derivation (to be written out in proof.md):
     nonlinearly. At rho = 12, 20: (E_3), (E_4) hold; leading order free; persistence open.
 - Helical-symmetry remark: CK for helical GS does NOT exclude a helical B~ because lambda is not a smooth function
   of the helical flux at a degenerate level (chi_h ~ x^3): the GS nonlinearity is singular, the problem is Fuchsian.
+- 13:31 `helical_formal.py` -> `helical_formal.txt` (exact over Q(i), N = 15, trusted x^0..x^6; residual is zero
+  through x^10, first nonzero at the truncation edge x^11). Cylinder of cyl_kernel at lam1 = -48/125 (rho = 12,
+  (E_3)). Helically symmetric B~ = B + eps b1 + eps^2 b2 + eps^3 b3, b1 = the (E_3) mode at l = +-1,
+  lambda~ = Lambda~(x~) with x~ = chi_h^{-1}(chi~_h), the profile psi~(S~_c) = psi(c) imposed at eps^2 (automatic
+  at eps^3 by parity). Every forced system is consistent (eps^2: l = 0, 2; eps^3: l = 1, 3), the l = 0 radial
+  constraint <nu1 b1_r> vanishes, the profile is solvable, and every x_p = O(x^2) (admissible: S is a regular level
+  of B~'s collar, the tilt is j0 = 2). Lambda~ changes at eps^2 from x^3 on. So the (E_3) leading-order freedom
+  persists formally through eps^3. The eps^3 forcing starts at x^3, one order above the resonant forcing order x^2.
+  Bugs fixed on the way: a float 1/a[0] in inv (first run found nothing); unsubstituted chi2_0 in the eps^3 forcing
+  (second run reported a false inconsistency at eps^3, l = 1).
