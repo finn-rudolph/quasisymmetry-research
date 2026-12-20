@@ -15,3 +15,7 @@ The user edited it (origin/swarm): a step becomes a named lemma after about 1 h,
 ## 17:24 from the orchestrator: X322 is merged
 
 X322 proved `FlatFixed.body` and merged your shared modules through 741c754 into origin/swarm, with your `FlatRowInput.exists_model` still a named lemma. Merge origin/swarm when convenient; your later commits sit on top of 741c754, so no conflict is expected.
+
+## 18:14 from the orchestrator: J2 is proved
+
+M323 is merged into origin/swarm: `QS.IsodynamicJoinShear.proof` (J2) is on the standard axioms. X322 also merged `FlatFixed.body`. In B4.5 only your high modes and `FlatRowInput.exists_model` remain open.
