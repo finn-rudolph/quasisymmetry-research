@@ -69,13 +69,13 @@ public theorem periodic_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 
 /-! ### The chart of a valid collar -/
 
-theorem strip_mono' {a b : ℝ} (h : a ≤ b) : strip a ⊆ strip b :=
+public theorem strip_mono' {a b : ℝ} (h : a ≤ b) : strip a ⊆ strip b :=
   fun _ hy => ⟨⟨hy.1.1, hy.1.2.trans h⟩, hy.2⟩
 
-theorem mem_box_of_abs_lt (d : FlatCollar) {y : ℝ × ℝ × ℝ} (hy : |y.1| < d.ε) : y ∈ d.box :=
+public theorem mem_box_of_abs_lt (d : FlatCollar) {y : ℝ × ℝ × ℝ} (hy : |y.1| < d.ε) : y ∈ d.box :=
   ⟨⟨(abs_lt.mp hy).1.le, (abs_lt.mp hy).2.le⟩, trivial⟩
 
-theorem mem_box_of_strip (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} {τ : ℝ}
+public theorem mem_box_of_strip (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} {τ : ℝ}
     (hτ : τ ≤ d.ε) (hy : y ∈ strip τ) : y ∈ d.box :=
   ⟨⟨(neg_nonpos.mpr hd.width.le).trans hy.1.1, hy.1.2.trans hτ⟩, trivial⟩
 

@@ -3,10 +3,11 @@ module
 public import QS.Statements.FlatFrontierEstimates
 import QS.Proofs.FlatFrontierEstimatesRules
 import QS.Proofs.FlatFrontierEstimatesChart
+import QS.Proofs.FlatFrontierEstimatesInterpolate
 
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
 The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, the chart facts
-and C.1 in `FlatFrontierEstimatesChart`.
+and C.1 in `FlatFrontierEstimatesChart`, C.2 in `FlatFrontierEstimatesInterpolate`.
 None of the parts reads the flux jets: they use only `FlatCollar.Valid`. -/
 
 namespace QS.FlatCollar
@@ -14,10 +15,6 @@ namespace QS.FlatCollar
 open Set
 
 /-! ### Open parts, each with its exact statement -/
-
-/-- C.2. Interpolation, B4.5 §3.3 I1–I3, with the order of choices given there. -/
-public theorem departure_bound (d : FlatCollar) (hd : d.Valid) :
-    d.VectorBound 1 d.departure := sorry
 
 /-- C.3, first item: the flux minus its rotation average. -/
 public theorem mean_bound (d : FlatCollar) (hd : d.Valid) :
@@ -59,13 +56,6 @@ public theorem displacedEvaluation_of (d : FlatCollar) (hd : d.Valid) :
 
 /-! ### Assembly -/
 
-/-- Slab maxima are nonnegative. -/
-public theorem F_nonneg (d : FlatCollar) (hd : d.Valid) : ∀ τ ∈ Ioc 0 d.ε, 0 ≤ d.F τ := by
-  intro τ hτ
-  obtain ⟨x, -, hx⟩ := (hd.maximum τ hτ).1
-  rw [← hx]
-  exact norm_nonneg _
-
 /-- Slab maxima tend to zero, from C.1 with `M = 1`. -/
 public theorem F_small (d : FlatCollar) (hd : d.Valid) :
     ∀ c > 0, ∃ η ∈ Ioc 0 d.ε, ∀ τ ∈ Ioc 0 η, d.F τ ≤ c := by
@@ -86,9 +76,9 @@ public theorem closureRules_of (d : FlatCollar) (hd : d.Valid) : d.ClosureRules 
   mode_add k _ := modeBound_add d k
   mode_coeff k _ := modeBound_coeff d k
   mode_diff k _ := modeBound_diff d k
-  product := bound_product d (F_nonneg d hd)
-  weaken := bound_weaken d (F_nonneg d hd) (F_small d hd 1 one_pos)
-  smooth := smoothSubstitution_of d (F_nonneg d hd) (F_small d hd)
+  product := bound_product d (F_nonneg_of_valid d hd)
+  weaken := bound_weaken d (F_nonneg_of_valid d hd) (F_small d hd 1 one_pos)
+  smooth := smoothSubstitution_of d (F_nonneg_of_valid d hd) (F_small d hd)
   modes := modes_of d
   polynomial k _ := modeBound_polynomial d k
   displace := displacedEvaluation_of d hd
@@ -98,5 +88,5 @@ end QS.FlatCollar
 open QS.FlatCollar in
 public theorem QS.FlatFrontierEstimates.proof : QS.FlatFrontierEstimates := by
   intro d hd _
-  exact ⟨departure_flat_of_valid d hd, departure_bound d hd, mean_bound d hd, star_bound d hd,
+  exact ⟨departure_flat_of_valid d hd, departure_bound_of_valid d hd, mean_bound d hd, star_bound d hd,
     sigma_bound d hd, source_bound d hd, closureRules_of d hd, rotatingMean_bound d hd⟩
