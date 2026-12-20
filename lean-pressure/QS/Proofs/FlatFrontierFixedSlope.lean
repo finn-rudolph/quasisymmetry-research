@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.FlatFrontierFixedAxis
-public import QS.Proofs.FlatFrontierRowInput
+public import QS.Proofs.FlatFrontierPrincipal
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
