@@ -20,7 +20,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 - **New proofs of the costliest parts.** Independent Fable lanes, one per expensive branch the cost map names
   (ORCH and the user, 19 Dec).
-- **Build speed.** An Opus lane on the slowest checks the cost map measures (ORCH and the user, 19 Dec).
 - **Proof of `QS.Rigidity`.** Once its statement is frozen and the new structure is clear (ORCH and the user, 19 Dec).
 
 ### Proposals for analytic fields
@@ -43,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M277 (Claude), X315 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M277 (Claude), X316 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -57,3 +56,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X313 | the definite branch from 19 to 30 with level six used only on the conics that survive P5: route, coverage, pricing ([brief](../../swarm/X313/BRIEF.md)) | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-20 03:47, 5 h | ENDED 04:19 after 31 min: P5 first, then three local tests; no uncovered case of 29; 101 modules of 23 and 25 would leave the closure; 18,633,806 tokens. Referee running (cores 8-11). |
 | M276 | on a definite closed-line plateau, exclude the first and second transported pairs by a new argument, without 24–28 ([brief](../../swarm/M276/BRIEF.md)) | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-20 03:52, 4 h | RUNNING. |
 | X314 | outside the aim (the user): in a real-analytic filling, do two QS tori of one helicity force a rotation commuting with B, or is there an example ([brief](../../swarm/X314/BRIEF.md)) | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-20 04:23, 6 h | RUNNING. |
+| X315 | build speed: where 13's typeclass time sits (`RawTangent`), then the definition/proof split so 20 stops waiting on 13's chain ([brief](../../swarm/X315/BRIEF.md)) | worktree, Astra xhigh, 0-3, 3 GB | 2026-12-20 04:30, 5 h | RUNNING. |
