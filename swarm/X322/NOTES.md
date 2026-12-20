@@ -1,4 +1,4 @@
-STATUS 17:15 | now: end checks | since last: (25) and fixedModes proved without sorryAx at 3066df4, merged X321 through 741c754 | next: check affected roots at a6fbe35
+STATUS 17:19 | now: DONE | since last: 1e9e566 fixed theorem and E2b checked with only standard axioms, affected roots build | next: independent review
 
 # X322 · fixed nonzero modes
 
@@ -134,3 +134,9 @@ commits dbfcc7d (constraint), 4cc8b32 (active remainder jets), 5aad0c4
 The allowance is b³(K/b+|σ|) where this time K already includes ψ⁻¹.
 End checks on a6fbe35 are in progress. The old time limit is 20:43,
 but no named obligation remains in this lane.
+
+**17:19.** INBOX read. End checks complete after a final simplification
+of the derivative closure in FixedSystem. Lean at 1e9e566. All four
+affected roots built. The fixed theorem, fixedModes and flat_fixedModes
+have just the standard axioms. See result.md for the method, axiom
+audit and inherited obligations. No GAP or new named obligation.
