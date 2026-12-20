@@ -24,5 +24,5 @@ of its end checks.
 
 **Small proofs:** none.
 
-**Setup:** cores 2-3, memory 4 GB, worktree `~/Code/mhd_wt/M285`, time limit 4 h from the start in
+**Setup:** cores 0-1, memory 4 GB, worktree `~/Code/mhd_wt/M285`, time limit 4 h from the start in
 `rounds/R25/LANES.md`.
