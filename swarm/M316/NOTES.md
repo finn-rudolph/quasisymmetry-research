@@ -1,4 +1,4 @@
-STATUS 15:05 | now: A4 IsodynamicJoinInputs proof file building | since last: FiniteOrderFrontier_of proved (standard axioms, bf1bd07); A4 copies of 34 (JoinInputsSetting, JoinInputsMeridian) build | next: A4 build, axioms, result.md
+STATUS 14:12 | now: done | since last: A4 IsodynamicJoinInputs proved (standard axioms, a49be3d); result.md written | next: none
 # M316 notes
 
 Brief: swarm/M316/BRIEF.md. Two statements: FiniteOrderFrontier_of (M308 fit), IsodynamicJoinInputs (A4).
