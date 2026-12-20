@@ -1,12 +1,14 @@
-STATUS 17:06 | now: shear_formula proved up to 1 named lemma advance_first_variation (FV pointwise variation + C.2 F2/F3) | since last: C.3 algebra and C.2 (F1) proved as lemmas (shear_algebra, leaf_shear_integrand, inner_gradient_xsq, integral_deriv_periodic); M322 merged (done) | next: root build, end checks at 18:05, result.md
+STATUS 17:18 | now: end checks done (root build OK, axioms), result.md final; shear_formula proved up to 1 named lemma advance_first_variation_frame (FV + C.2 F3) | since last: C.2 F1/F2 and C.3 with X log omega proved (leaf_XG2, leaf_Xomega), advance_first_variation proved from the frame lemma; M322 merged | next: E-term (R omega = 0 on the join) as a helper if time, final sync by 18:05
 
 # M323 notes
 
 Target: `QS.JoinShear.shear_formula` (`QS/Proofs/IsodynamicJoinShearGeometry.lean`, M306's named lemma).
 State (HEAD of branch M323): proved except for ONE named lemma in
 `QS/Proofs/IsodynamicJoinShearTransfer.lean`:
-* `advance_first_variation` (M286 7.4-7.5 Lemma FV with C.1-C.2): the integrated t-derivative of the
-  integrand of Theta equals w int shearDensity * speed.
+* `advance_first_variation_frame` (M286 7.4-7.5 Lemma FV with C.1 and C.2 (F3)): the integrated
+  t-derivative of the integrand of Theta equals w int (X omega - omega (Px/G^2 + A^2U/G^4)) * speed.
+  `advance_first_variation` (the same in x, shearDensity) is proved from it with leaf_Xomega
+  (17:14; C.3 via the quotient rule, F1 inner_gradient_xsq, F2 leaf_XG2).
 Proved since 16:00: advance_eq_rotation (7.3), advance_hasDerivAt_integral (differentiation under the
 integral), advance_hasDerivAt_density (from FV), and the FV/C.2/C.3 pieces shear_algebra (C.3),
 shearDensity_eq, advanceDensity_eq, leaf_shear_integrand, inner_gradient_xsq (C.2 F1),
@@ -33,7 +35,7 @@ Route (departs from M286 7.1-7.2):
   constant. C.4 in one variable via the angle phi (cos phi = (2x-a-b)/(b-a)); first return via the
   height z = <gamma - o, e> (z' = -mu (K - P x/2)) and the Rodrigues form of the Z-orbit.
 
-To continue: `advance_first_variation`. Missing: (i) the pointwise first variation along
+To continue: `advance_first_variation_frame`. Missing: (i) the pointwise first variation along
 gamma_t = X t (u0 + th k') with the projected speed |pi_perp gamma'| (frame N = BxZ/G, T = E x N, E;
 d_t gamma = alpha N + beta T + eps E with alpha = w/G; the E-term vanishes since R omega = 0 on the
 join by Cl; dN_T gives -alpha k |sigma|; the beta-term is a th-derivative, integral_deriv_periodic);
