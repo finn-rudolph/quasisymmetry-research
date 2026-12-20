@@ -1,8 +1,8 @@
-STATUS 17:32 | now: end checks | since last: core and Proposition B proved at 6976aaf with just standard axioms | next: verify B4.4c and B4.4
+STATUS 17:37 | now: finished | since last: B4.4c, B4.4 and witnesses checked, no GAP or sorry | next: ORCH combined check
 
 X323 on branch X323, cutoff 22:15 EST, cores 14-15 shared, memory 4 GB.
 Work in lean-pressure. Only targeted cached Lake builds via swarm/sw
-lean-pressure X323. Read INBOX at every update. No inbox at 17:32.
+lean-pressure X323. Read INBOX at every update. No inbox at 17:37.
 
 No GAP. Merged cd0aabd in 7f88e89 as assigned. Changes after that merge
 only affect IsodynamicFixedModesCore.lean and new IsoFixed*.lean modules.
@@ -23,5 +23,7 @@ derivative gives n B δ A |hₙ|²/b²=0. The product of the Ph error with
 A Xu/b² costs the square of the target scale, affordable at every
 positive loss. See IsodynamicFixedModesCore.lean for a file map.
 
-At 6976aaf the cached build and #print axioms on core and the frozen
-proposition (scratch/X323.lean) passed, no sorryAx. End checks in progress.
+Completed the targeted cached build at Lean revision 6976aaf. The audit
+of 17 declarations, including the core, Proposition B, B4.4c and B4.4,
+reported only the three standard axioms. See result.md and axioms.txt.
+The frozen files are unchanged. No pending runs or named obligations.
