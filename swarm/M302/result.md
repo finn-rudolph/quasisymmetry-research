@@ -6,8 +6,8 @@ Lane M302, 20 Dec 2026, 11:07 to 15:07 EST, cores 12-13, 3 GB. Brief: a closed-f
 lines) with congruent lines X = Z(s,sig) + R(s,sig) Y(s,tau). That class cannot give property 3. Every QS band in it
 (property 2) has a nonzero Euclidean Killing field commuting with B on an open set. No analyticity is assumed. The
 open set is a subshell (whole tori over an s-interval), and the field is a rotation, so by fact 22ddbfcd (the
-brief's item 1) it fills the connected shell. For **circle lines** the exclusion does not assume congruence: when
-I != 0, QS forces it.
+brief's item 1) it fills the connected shell. For **circle lines** the exclusion does not assume congruence, because QS
+forces it.
 
 ## Results
 
@@ -21,12 +21,11 @@ Lines: Y = rho(s)(cos th, sin th, 0) with the Möbius speed law th_tau = Lam(cos
 - I = 0: beta = 0, so the field is vacuum. It is also symmetric, by the planar case A argument of R3.
 - chi = 0 on an interval makes |B| constant on those tori. Property 2 forbids that, so nothing more is needed.
 
-**R2. Every circle line reduces to R1.** Evidence: CLAIM, short written proof (`NOTES.md` §1.2), using the brief's
-`circle_kernel.txt`. Where beta_sig != 0, the beta_sig identity forces the Möbius law. Then |B| on a circle has one
-harmonic, and its mean and amplitude fix (rho, chi). QS on a torus forces rho and chi to be constant on it, so the
-circles are congruent after a section change. With I = 0, either d_sig beta_s != 0, which gives the same reduction
-and then a contradiction, or lambda = 0. Vacuum with non-congruent circles is left to the brief's item 2
-(constant lambda, M289 Theorem V, CLAIM).
+**R2. Every circle line reduces to R1.** Evidence: CLAIM, short written proof (`NOTES.md` §1.2). Take the section in
+which the speed v = |X_tau| depends on (s, tau) only (QS). The beta_sig identity makes th_sig an explicit first
+harmonic in th. The compatibility d_sig th_tau = d_tau th_sig then forces d_sig rho = 0, in both cases (I = 0
+and I != 0). So th_tau = v/rho does not depend on sigma, and the circles on each torus are congruent as parametrized
+curves. R1 and R3 apply: **every circle-line QS band in K is symmetric.**
 
 **R3. General congruent lines: always symmetric.** Evidence: CLAIM, written proof (`proof.md`, the clean version
 for a referee; working notes in `NOTES.md` §2).

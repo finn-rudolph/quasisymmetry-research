@@ -1,4 +1,4 @@
-STATUS 12:28 | now: reviewing the proof; planar non-congruent lines (hand-off in section 4) | since last: pure-rotation sub-case closed (congruent-line QS bands in K always symmetric, CLAIM); density fixes in planar case B (ii); section 4 reduction of planar lines with varying shape | next: test the section 4 flow on an explicit profile, final result.md
+STATUS 12:40 | now: final checks | since last: all circle-line QS bands in K are congruent, hence symmetric (short proof, NOTES 1.2); shape-flow probe (numerical): linearized planar shape flow has imaginary spectrum, so planar lines with varying shape are not excluded by the flow alone | next: final result.md pass, sync
 
 # M302 notes
 
@@ -43,15 +43,19 @@ On s-intervals with chi != 0 (chi = 0 on an interval violates property 2):
 - I = 0 branch: degree-2 part of the volume identity is the product of two first harmonics [5a]; both options give
   beta_s = 0 [5a, 5b], so beta = 0, lambda = 0: vacuum (and symmetric by the planar case A argument of section 2).
 
-### 1.2 All circle lines (not assumed congruent) reduce to 1.1
-For circle lines the beta_sig identity reads rho th_tau beta_sig = -w1 sin th + w2 cos th + rho Om3 (brief's
-circle_kernel.txt), so where beta_sig != 0 the speed law is a first harmonic: th_tau = Lam(cosh chi - sinh chi
-sin(th - th0)) (Lam fixed by the common line-time period T0). Then F = (cosh chi + sinh chi sin(Lam tau'))^2/(rho Lam)^2
-in the boost time tau' = tau + k: one harmonic whose mean and amplitude fix rho and chi. QS (F|_S = b(tau + k(sig)))
-forces rho, chi to be constant on each torus; th0 is absorbed into R and k into a section change. So every circle-line
-QS band in K with I != 0 is congruent (1.1): a rotation. With I = 0 and d_sig beta_s != 0 the beta_s identity forces
-the same law and the same reduction, and 1.1 (Part 5) gives beta_s = 0, a contradiction; so I = 0 means
-d_sig beta_s = 0, lambda = 0 (vacuum; brief item 2 already excludes constant lambda, M289 Theorem V, CLAIM).
+### 1.2 All circle lines (not assumed congruent) are congruent (CLAIM, short proof; revised 12:45)
+Lines X = Z + R rho(s,sig)(cos th, sin th, 0), th = th(s,sig,tau). Section with k = 0, so the speed
+v = rho th_tau = |X_tau| is a function of (s, tau) (QS), and beta_sig = I alpha'-type: case A beta_sig = 0, case B
+beta_sig = I after reparametrizing sigma. Body frame: <e_th, xi^sig Y + Y_sig> rho th_tau = beta_sig v^2 reads
+  -w1 sin th + w2 cos th + rho Om3 + rho th_sig = beta_sig v,
+so th_sig = (beta_sig v + w1 sin th - w2 cos th)/rho - Om3. Compatibility d_sig th_tau = d_tau th_sig with
+th_tau = v/rho (v sigma-independent):  -rho_sig = beta_sig rho v_tau/v + w1 cos th + w2 sin th.
+- Case A: rho_sig + w1 cos th + w2 sin th = 0 for all th: rho_sig = 0, w1 = w2 = 0, th_sig = -Om3.
+- Case B: multiply by th_tau = v/rho and integrate over a period: the left side gives -2 pi rho_sig, the v_tau term
+  integrates to 0, the harmonics integrate to 0 (d th = th_tau d tau): rho_sig = 0.
+In both cases th_tau = v/rho is sigma-independent, so th(s,sig,tau) = th(s,sig0,tau) + f(s,sig): the circles on a torus
+are congruent as parametrized curves (the rotation f is absorbed into R). So every circle-line QS band in K falls
+under 1.1 and section 2: symmetric. (The Möbius law is not needed for this step; it follows in case B.)
 
 ## 2. General congruent lines X = g(s,sig) Y(s,tau): every QS band in K is a rotation or vacuum (hand proof)
 
@@ -216,3 +220,16 @@ Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau
     support function about p, hence a circle (curvature in {0, 1/r}); a translation makes <Y0, w> monotone.
     So S0 is constant unless Y0 is a circle.
   So planar sliding lines reduce to circles (then 1.2) for turning number +-1 in case B, and always in case A.
+- **Numerical probe of the shape flow** (`code/shapeflow.py` -> `code/shapeflow.txt`, float64 Fourier collocation,
+  N = 192; numerical, rigidity residual max|Phi - 1| ~ 1e-5): linearization L about rigid ellipse profiles
+  (p = centre, omega0 = 1, a = 1, b = 0.8 and 0.6).
+  * The low spectrum is purely imaginary (|Re| < 1e-6): all 16 lowest eigenvalues for b = 0.8, 6 of 16 for b = 0.6
+    (higher modes there come in quadruplets +-x +-iy, the mixed-type instability). The flow is reversible (tau -> -tau
+    with sigma -> -sigma for symmetric profiles), so imaginary eigenvalues are robust: sigma-periodic non-rigid
+    shape oscillations exist at linear order of the shape flow alone, with the frequency tunable through I.
+  * The first nonzero pair is +-i (a^2 + b^2)/(2ab) (2 pi/T0) to 8 digits, so it looks exact. Its eigenvector is
+    not an affine-plus-sliding deformation of the ellipse, and that span is not invariant (relative residuals 1.0,
+    0.2-0.4), so ellipses are not preserved. The origin of the exact frequency is not understood.
+  * Consequence for the hand-off: the shape flow does not exclude planar lines with varying shape. The volume
+    condition (h th_tau in h_s Aff(Y) + h_tau Aff(Y)) and MC must do it, if anything does; testing them at linear
+    order needs a base congruent band with its s-dependence (h_s), which I did not construct.

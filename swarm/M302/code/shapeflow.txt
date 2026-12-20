@@ -1,0 +1,36 @@
+ellipse a=1.00 b=0.80: T0=6.440265, max|Phi-1| = 2.27e-06
+   eig/(2pi/T0) = +0.000000 +0.000000i
+   eig/(2pi/T0) = -0.000000 +0.000000i
+   eig/(2pi/T0) = -0.000000 -1.025000i
+   eig/(2pi/T0) = -0.000000 +1.025000i
+   eig/(2pi/T0) = -0.000000 -2.282525i
+   eig/(2pi/T0) = -0.000000 +2.282525i
+   eig/(2pi/T0) = +0.000000 -3.860093i
+   eig/(2pi/T0) = +0.000000 +3.860093i
+   eig/(2pi/T0) = +0.000000 -5.773560i
+   eig/(2pi/T0) = +0.000000 +5.773560i
+   eig/(2pi/T0) = -0.000000 -8.589725i
+   eig/(2pi/T0) = -0.000000 +8.589725i
+   eig/(2pi/T0) = +0.000000 -9.500692i
+   eig/(2pi/T0) = +0.000000 +9.500692i
+   low eigenvalues with |Re| < 1e-6 and Im != 0: 14 of 16
+ellipse a=1.00 b=0.60: T0=7.120943, max|Phi-1| = 1.17e-05
+   eig/(2pi/T0) = +0.000000 +0.000000i
+   eig/(2pi/T0) = -0.000000 +0.000000i
+   eig/(2pi/T0) = -0.000000 -1.133333i
+   eig/(2pi/T0) = -0.000000 +1.133333i
+   eig/(2pi/T0) = -0.000000 -3.228010i
+   eig/(2pi/T0) = -0.000000 +3.228010i
+   eig/(2pi/T0) = -0.000000 -4.165159i
+   eig/(2pi/T0) = -0.000000 +4.165159i
+   eig/(2pi/T0) = +7.561111 -5.258808i
+   eig/(2pi/T0) = +7.561111 +5.258808i
+   eig/(2pi/T0) = -7.561111 -5.258808i
+   eig/(2pi/T0) = -7.561111 +5.258808i
+   eig/(2pi/T0) = -3.063259 +10.433653i
+   eig/(2pi/T0) = -3.063259 -10.433653i
+   low eigenvalues with |Re| < 1e-6 and Im != 0: 6 of 16
+ellipse 1.00 x 0.80: eigenvalue/(2pi/T0) = 1.02500000 i (expected (a^2+b^2)/(2ab) = 1.02500000); eigenvector residual off the affine+sliding span: 1.00e+00
+   L maps the affine+sliding span into itself? relative residual 2.00e-01
+ellipse 1.00 x 0.60: eigenvalue/(2pi/T0) = 1.13333333 i (expected (a^2+b^2)/(2ab) = 1.13333333); eigenvector residual off the affine+sliding span: 1.00e+00
+   L maps the affine+sliding span into itself? relative residual 3.75e-01

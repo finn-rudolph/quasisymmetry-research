@@ -259,8 +259,14 @@ For circles Y = rho(s)(cos th, sin th, 0) with the Möbius law (forced where bet
 Here p = (0, rho tanh chi, 0). The critical points of |Y - p| are th = +-pi/2, which are collinear, eta1 is the
 rotation about the x2-axis, and c is the tilt rate Om2.
 
-QS forces any circle-line band with I != 0 to be congruent: the one-harmonic |B| fixes (rho, chi) on each torus
-(`NOTES.md` §1.2). So circles are excluded without assuming congruence when I != 0. With I = 0 the field is vacuum.
+**Circles need no congruence assumption.** Let X = Z + R rho(s,sig)(cos th, sin th, 0), and choose the section in
+which v = |X_tau| = rho th_tau depends on (s, tau) only, as QS allows. The beta_sig identity reads
+-w1 sin th + w2 cos th + rho Om3 + rho th_sig = beta_sig v. Then d_sig th_tau = d_tau th_sig gives
+-rho_sig = beta_sig rho v_tau/v + w1 cos th + w2 sin th.
+- Case A (beta_sig = 0): comparing modes in th gives rho_sig = 0.
+- Case B: multiply by th_tau = v/rho and integrate over a period; this gives rho_sig = 0.
+So th_tau does not depend on sigma, and the circles are congruent as parametrized curves (`NOTES.md` §1.2). Every
+circle-line QS band in K is therefore symmetric.
 
 ## 7. The condition that fails
 
