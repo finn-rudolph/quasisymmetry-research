@@ -22,7 +22,8 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
    and $\dot B_n=[B_0,W_n]$. Conversely every solution is a first-order QS deformation. No small divisors arise and
    no Boozer coordinates of the perturbed field are used. Only the direction $b$ of $B_0$ enters; the pressure enters
    only through the background. If the linear problem is rigid for all $n\ne0$, every $C^\infty$ branch has
-   axisymmetric Taylor jets after rigid motions, and an analytic branch is axisymmetric (proved, as in C7).
+   axisymmetric Taylor jets after rigid motions, and an analytic branch is axisymmetric (proved in outline, as in
+   C7's induction; not written in full).
 3. **Sheared slab** (proved; §3). Rigid for every mode with shear. The tangential equations are algebraic with
    determinant $2k_\parallel^2$.
 4. **Screw pinch** (proved by hand; 40-digit check `cylinder_check.py`; §3). Mode $(m,k)$ has a non-rigid solution
@@ -50,7 +51,8 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
      The rigid motions ($n=1$) sit at $10^{-14}$.
    - $\mathcal J^1$ is injective too, but nearly singular for small $\iota/n$: $3\cdot10^{-8}$, stable in $M$, at
      $n=2$, $\iota=0.76$. One approximate solution survives the first normal order; the second removes it with an
-     $O(10^{-1})$ gap.
+     $O(10^{-1})$ gap. That approximate solution is a quasi-mode localized on the **outboard** side, with poloidal
+     harmonics $|m|\approx4$–$10$ (`jet1_vector.txt`).
    - The obstruction needs neither shear nor an irrational transform. It is the brief's "exact local obstruction"
      for first variations: **normal order 2** (order 1 where $\iota/n$ is large).
 
@@ -58,13 +60,15 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
 
 - (proved) The small-amplitude problem is a clean linear overdetermined system: 4 equations, 3 unknowns, only $b$
   enters. The brief's count ("one more function of two angles per torus") is exactly its overdetermination.
-- (numerical) In toroidal geometry the system is rigid already per torus, with no profile genericity and no shear.
-  The screw pinch shows that rigidity is not a property of the operator in general. Toroidal coupling of the poloidal
-  harmonics turns the one-number condition per surface into a whole function of $\theta$ at order 2.
-- (heuristic) So profile tuning cannot produce first-order QA deformations on a toroidal shell, unlike the cylinder.
-  A useful shell must be far from axisymmetry: the QA error of a weakly non-axisymmetric equilibrium on any shell is
-  at least $c\,\varepsilon\|W\|$ on the shells tested, with $c$ the gap above. This is consistent with Plunk (2020), who gets first-order
-  QA on one surface only.
+- (numerical) In toroidal geometry the system is rigid already per torus, on every torus tested, without profile
+  tuning and without using shear. The screw pinch shows that rigidity is not a property of the operator in general.
+- (heuristic) Toroidal coupling of the poloidal harmonics turns the one-number condition per surface of the screw
+  pinch into a whole function of $\theta$ at order 2. So profile tuning should not produce first-order QA
+  deformations on a toroidal shell, unlike the cylinder. The parameter lines with no dip agree.
+- (heuristic) A useful shell must be far from axisymmetry. On the shells tested, the defect of a first-order
+  deformation in the two QS conditions ($B$-isometry and volume) is at least $c\,\varepsilon\|W_{n\ne0}\|$, with $c$
+  the gap above; a weakly non-axisymmetric equilibrium therefore carries a first-order QA defect on such shells. This
+  is consistent with Plunk (2020), who gets first-order QA on one surface only.
 - Where a useful shell could still live: at finite amplitude (nothing here applies); on shells with constant rational
   transform where the tangential operator degenerates on every torus (not tested; one resonant torus was tested and
   was rigid); near non-axisymmetric QS backgrounds (none known).
