@@ -102,6 +102,6 @@ None.
   * `fv_plane` and `mixed_partials` (first variation of any weighted planar length);
   * `join_frame_expand` and `meridianSpeed_eq`;
   * `fvQ_periodic` / `fv_periodic`.
-* Session 1 estimated about 100+ lines per part. The whole of session 2 is about 1100 lines,
-  including the generic plane lemma.
+* Session 1 estimated about 100+ lines per part. Session 2 adds about 960 lines, including the
+  generic plane lemma (130 lines).
 * The lane ends at 18:15, about 2.5 h before the limit, because no named lemma remains.
