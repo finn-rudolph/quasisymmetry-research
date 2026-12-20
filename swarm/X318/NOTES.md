@@ -1,0 +1,3 @@
+STATUS 11:37 | now: designing B4.4b,c, assembly and A/B/A4 | since last: read frozen interfaces, M280, M181 and M287 | next: English versions and witnesses, then Lean
+Work in X318, lean-pressure only. Start revision 98db867. Brief limits this to statements with proof stubs and small witness proofs. Cores 10-11, 4 GB, deadline 15:35. Check INBOX at every update. No clean or full local build.
+M280 §2 as written for b. M287 review Important 2 for c passes the entire IsFamilyTranslation already available in B4.4. No speed premise in either. Use M287 §1.1 at A, M181 §4 at B (including infinite order), both pairings at A4. 34's Tests, Inputs and the reference live in proof files. Keep the statements independent of proofs and check the correspondence against 34 in scratch.
