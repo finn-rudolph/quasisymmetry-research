@@ -36,21 +36,21 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW30_1 (z : Jet F) : F := (((-1) * z.r * z.X * z.adjust ^ 3 + (-4) * z.r * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-1) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (1/2) * z.X * z.adjust + (-1) * z.p * z.adjust))
+def pieceW30_1 (z : Jet F) : F := (((-1 : F) * z.r * z.X * z.adjust ^ (3 : ℕ) + (-4 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1 : F) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (1/2 : F) * z.X * z.adjust + (-1 : F) * z.p * z.adjust))
 
-def pieceW30_0 (z : Jet F) : F := (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust
+def pieceW30_0 (z : Jet F) : F := (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust
 
-def pieceW30_m1 (z : Jet F) : F := (((1/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (4/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust) +
-    ((1/3) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-1/6) * z.X * algebraMap ℝ F (z.c.I) + (1/3) * algebraMap ℝ F (z.c.I) * z.p))
+def pieceW30_m1 (z : Jet F) : F := (((1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust) +
+    ((1/3 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-1/6 : F) * z.X * algebraMap ℝ F (z.c.I) + (1/3 : F) * algebraMap ℝ F (z.c.I) * z.p))
 
-def pieceW30_m2 (z : Jet F) : F := (1/6) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)
+def pieceW30_m2 (z : Jet F) : F := (1/6 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)
 
-def pieceW30_m3 (z : Jet F) : F := (z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1/6) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P))
+def pieceW30_m3 (z : Jet F) : F := (z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P))
 
-def pieceW30_m5 (z : Jet F) : F := (((-17/3) * z.r ^ 2 * z.X * z.adjust ^ 2 + (25/6) * z.r ^ 2 * z.p * z.adjust ^ 2 + (-29/6) * z.r ^ 2 * z.adjust * z.D (z.adjust) + (-1/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3) +
-    (((-1/2) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-1) * z.r * z.X * z.p ^ 2 * z.adjust) +
-    ((5/12) * z.r * z.X + (-4) * z.r * z.p * z.D (z.p) * z.adjust + (2/3) * z.r * z.p)))
+def pieceW30_m5 (z : Jet F) : F := (((-17/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (25/6 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-29/6 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ)) +
+    (((-1/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-1 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust) +
+    ((5/12 : F) * z.r * z.X + (-4 : F) * z.r * z.p * z.D (z.p) * z.adjust + (2/3 : F) * z.r * z.p)))
 
 def termsW30_1 (z : Jet F) : F := algebraMap ℝ F ((-1)) * z.K * z.r * z.adjust * piecef2_m1 z
 
@@ -59,8 +59,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_1 :
     termsW30_1 z = pieceW30_1 z := by
   simp only [piecef2_m1,termsW30_1,pieceW30_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-1) * z.r * z.X * z.adjust ^ 3 + (-4) * z.r * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-1) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (1/2) * z.X * z.adjust + (-1) * z.p * z.adjust)))*d.data.flow.unit
+  linear_combination ((((-1 : F) * z.r * z.X * z.adjust ^ (3 : ℕ) + (-4 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1 : F) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (1/2 : F) * z.X * z.adjust + (-1 : F) * z.p * z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_1 :
@@ -75,7 +75,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_0 :
     termsW30_0 z = pieceW30_0 z := by
   simp only [piecef2_m2,termsW30_0,pieceW30_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_0 :
@@ -90,8 +90,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_m1 :
     termsW30_m1 z = pieceW30_m1 z := by
   simp only [piecef2_m1,piecef2_m3,termsW30_m1,pieceW30_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((1/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (4/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust) +
-    ((1/3) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-1/6) * z.X * algebraMap ℝ F (z.c.I) + (1/3) * algebraMap ℝ F (z.c.I) * z.p)))*d.data.flow.unit
+  linear_combination ((((1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust) +
+    ((1/3 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (-1/6 : F) * z.X * algebraMap ℝ F (z.c.I) + (1/3 : F) * algebraMap ℝ F (z.c.I) * z.p)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_m1 :
@@ -106,7 +106,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_m2 :
     termsW30_m2 z = pieceW30_m2 z := by
   simp only [piecef2_m2,termsW30_m2,pieceW30_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/6) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j))*d.data.flow.unit
+  linear_combination ((1/6 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_m2 :
@@ -121,7 +121,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_m3 :
     termsW30_m3 z = pieceW30_m3 z := by
   simp only [piecef2_m3,piecef2_m5,termsW30_m3,pieceW30_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1/6) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)))*d.data.flow.unit
+  linear_combination ((z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_m3 :
@@ -139,8 +139,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsW30_m5 :
     termsW30_m5 z = pieceW30_m5 z := by
   simp only [pieceN11_1,pieceN20_0,pieceW20_m5,piecef2_m1,piecef2_m5,piecef2_m7,termsW30_m5,pieceW30_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-31/6) * z.r ^ 2 * z.X * z.adjust ^ 2 + 3 * z.r ^ 2 * z.p * z.adjust ^ 2 + (-19/6) * z.r ^ 2 * z.adjust * z.D (z.adjust) + (-1/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3) +
-    ((-1/6) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-1) * z.r * z.X * z.p ^ 2 * z.adjust + (1/12) * z.r * z.X + (-4) * z.r * z.p * z.D (z.p) * z.adjust)))*d.data.flow.unit
+  linear_combination ((((-31/6 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (3 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-19/6 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ)) +
+    ((-1/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-1 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust + (1/12 : F) * z.r * z.X + (-4 : F) * z.r * z.p * z.D (z.p) * z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW30_m5 :
@@ -231,21 +231,21 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW21_2 (z : Jet F) : F := ((((-1/6) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) + (1/3) * z.K * z.X ^ 2 + z.K * z.X * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-3/2) * z.K * z.X * z.p + z.K * z.p ^ 2 + (1/3) * z.K * z.D (z.p) + (-9/2) * z.r * z.adjust ^ 3)) +
-    (((1/3) * z.X * z.p * z.adjust ^ 2 + (-2/3) * z.X * z.adjust * z.D (z.adjust) + (2/3) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((4/3) * z.p * z.adjust * z.D (z.adjust) + (4/3) * z.adjust * z.D (z.D (z.adjust)) + (-2) * z.adjust + (4/3) * z.D (z.adjust) ^ 2)))
+def pieceW21_2 (z : Jet F) : F := ((((-1/6 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) + (1/3 : F) * z.K * z.X ^ (2 : ℕ) + z.K * z.X * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-3/2 : F) * z.K * z.X * z.p + z.K * z.p ^ (2 : ℕ) + (1/3 : F) * z.K * z.D (z.p) + (-9/2 : F) * z.r * z.adjust ^ (3 : ℕ))) +
+    (((1/3 : F) * z.X * z.p * z.adjust ^ (2 : ℕ) + (-2/3 : F) * z.X * z.adjust * z.D (z.adjust) + (2/3 : F) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((4/3 : F) * z.p * z.adjust * z.D (z.adjust) + (4/3 : F) * z.adjust * z.D (z.D (z.adjust)) + (-2 : F) * z.adjust + (4/3 : F) * z.D (z.adjust) ^ (2 : ℕ))))
 
-def pieceW21_1 (z : Jet F) : F := ((1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.p + (2/3) * z.X * algebraMap ℝ F (z.c.j) * z.adjust)
+def pieceW21_1 (z : Jet F) : F := ((1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.p + (2/3 : F) * z.X * algebraMap ℝ F (z.c.j) * z.adjust)
 
-def pieceW21_0 (z : Jet F) : F := ((-1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.p + (-17/6) * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust + (2/3) * algebraMap ℝ F (z.c.I))
+def pieceW21_0 (z : Jet F) : F := ((-1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.p + (-17/6 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (2/3 : F) * algebraMap ℝ F (z.c.I))
 
-def pieceW21_m2 (z : Jet F) : F := ((7/6) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1/3) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p)
+def pieceW21_m2 (z : Jet F) : F := ((7/6 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1/3 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p)
 
-def pieceW21_m4 (z : Jet F) : F := ((((15/4) * z.r ^ 2 * z.adjust ^ 2 + (10/3) * z.r * z.X ^ 2 * z.adjust + (-2) * z.r * z.X * z.p * z.adjust + (17/6) * z.r * z.X * z.D (z.adjust)) +
-    ((-1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 3 + (-1/3) * z.r * algebraMap ℝ F (z.c.e) + (-7/6) * z.r * z.p ^ 2 * z.adjust + (-13/6) * z.r * z.p * z.D (z.adjust))) +
-    (((11/6) * z.r * z.D (z.p) * z.adjust + (7/6) * z.r * z.D (z.D (z.adjust)) + (5/6) * z.r + (1/3) * z.X * z.p ^ 3) +
-    ((-2/3) * z.X * z.p * z.D (z.p) + (4/3) * z.p ^ 2 * z.D (z.p) + (4/3) * z.p * z.D (z.D (z.p)) + (4/3) * z.D (z.p) ^ 2)))
+def pieceW21_m4 (z : Jet F) : F := ((((15/4 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (10/3 : F) * z.r * z.X ^ (2 : ℕ) * z.adjust + (-2 : F) * z.r * z.X * z.p * z.adjust + (17/6 : F) * z.r * z.X * z.D (z.adjust)) +
+    ((-1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (-1/3 : F) * z.r * algebraMap ℝ F (z.c.e) + (-7/6 : F) * z.r * z.p ^ (2 : ℕ) * z.adjust + (-13/6 : F) * z.r * z.p * z.D (z.adjust))) +
+    (((11/6 : F) * z.r * z.D (z.p) * z.adjust + (7/6 : F) * z.r * z.D (z.D (z.adjust)) + (5/6 : F) * z.r + (1/3 : F) * z.X * z.p ^ (3 : ℕ)) +
+    ((-2/3 : F) * z.X * z.p * z.D (z.p) + (4/3 : F) * z.p ^ (2 : ℕ) * z.D (z.p) + (4/3 : F) * z.p * z.D (z.D (z.p)) + (4/3 : F) * z.D (z.p) ^ (2 : ℕ))))
 
 def termsW21_2 (z : Jet F) : F := ((algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN20_0 z + algebraMap ℝ F ((5/3)) * z.K * z.r * z.adjust * pieceL11_0 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * pieceW11_2 z + algebraMap ℝ F ((1/2) * z.c.e) * z.K * z.X * z.X) +
     ((algebraMap ℝ F ((-1)) * z.K * z.X * piecef2_m1 z + algebraMap ℝ F ((1)) * z.K * z.p * piecef2_m1 z) +
@@ -256,8 +256,8 @@ set_option maxHeartbeats 6000000 in -- collect this weight after the unit and de
 theorem eq_termsW21_2 :
     termsW21_2 z = pieceW21_2 z := by
   simp only [pieceL11_0,pieceN02_8,pieceN20_0,pieceW11_2,piecef2_m1,termsW21_2,pieceW21_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-9/2) * z.r * z.adjust ^ 3 + (1/3) * z.X * z.p * z.adjust ^ 2 + (-2/3) * z.X * z.adjust * z.D (z.adjust) + (2/3) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((4/3) * z.p * z.adjust * z.D (z.adjust) + (4/3) * z.adjust * z.D (z.D (z.adjust)) + (-4/3) * z.adjust + (4/3) * z.D (z.adjust) ^ 2)))*d.data.flow.unit
+  linear_combination ((((-9/2 : F) * z.r * z.adjust ^ (3 : ℕ) + (1/3 : F) * z.X * z.p * z.adjust ^ (2 : ℕ) + (-2/3 : F) * z.X * z.adjust * z.D (z.adjust) + (2/3 : F) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((4/3 : F) * z.p * z.adjust * z.D (z.adjust) + (4/3 : F) * z.adjust * z.D (z.D (z.adjust)) + (-4/3 : F) * z.adjust + (4/3 : F) * z.D (z.adjust) ^ (2 : ℕ))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW21_2 :
@@ -274,7 +274,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW21_1 :
     termsW21_1 z = pieceW21_1 z := by
   simp only [piecef2_m2,termsW21_1,pieceW21_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((2/3) * z.X * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
+  linear_combination ((2/3 : F) * z.X * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW21_1 :
@@ -290,7 +290,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsW21_0 :
     termsW21_0 z = pieceW21_0 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceN02_6,pieceN20_0,pieceN20_m2,piecef2_m3,termsW21_0,pieceW21_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-17/6) * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust + (2/3) * algebraMap ℝ F (z.c.I)))*d.data.flow.unit
+  linear_combination (((-17/6 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (2/3 : F) * algebraMap ℝ F (z.c.I)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW21_0 :
@@ -307,7 +307,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsW21_m2 :
     termsW21_m2 z = pieceW21_m2 z := by
   simp only [pieceL11_m2,pieceL11_m4,pieceN02_4,pieceN20_m2,pieceN20_m4,piecef2_m5,termsW21_m2,pieceW21_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((7/6) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1/3) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p))*d.data.flow.unit
+  linear_combination (((7/6 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1/3 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW21_m2 :
@@ -327,10 +327,10 @@ set_option maxHeartbeats 7000000 in -- collect this weight after the unit and de
 theorem eq_termsW21_m4 :
     termsW21_m4 z = pieceW21_m4 z := by
   simp only [pieceL11_0,pieceL11_m4,pieceL11_m6,pieceN02_2,pieceN11_1,pieceN20_0,pieceN20_m4,pieceN20_m6,pieceW11_m4,piecef2_m7,termsW21_m4,pieceW21_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((13/12) * z.r ^ 2 * z.adjust ^ 2 + (10/3) * z.r * z.X ^ 2 * z.adjust + (-8/3) * z.r * z.X * z.p * z.adjust) +
-    ((5/2) * z.r * z.X * z.D (z.adjust) + (-1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 3 + (5/6) * z.r * z.p ^ 2 * z.adjust + (-11/6) * z.r * z.p * z.D (z.adjust))) +
-    (((7/6) * z.r * z.D (z.p) * z.adjust + (5/6) * z.r * z.D (z.D (z.adjust)) + (-1/6) * z.r + (1/3) * z.X * z.p ^ 3) +
-    ((-2/3) * z.X * z.p * z.D (z.p) + (4/3) * z.p ^ 2 * z.D (z.p) + (4/3) * z.p * z.D (z.D (z.p)) + (4/3) * z.D (z.p) ^ 2))))*d.data.flow.unit
+  linear_combination (((((13/12 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (10/3 : F) * z.r * z.X ^ (2 : ℕ) * z.adjust + (-8/3 : F) * z.r * z.X * z.p * z.adjust) +
+    ((5/2 : F) * z.r * z.X * z.D (z.adjust) + (-1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (5/6 : F) * z.r * z.p ^ (2 : ℕ) * z.adjust + (-11/6 : F) * z.r * z.p * z.D (z.adjust))) +
+    (((7/6 : F) * z.r * z.D (z.p) * z.adjust + (5/6 : F) * z.r * z.D (z.D (z.adjust)) + (-1/6 : F) * z.r + (1/3 : F) * z.X * z.p ^ (3 : ℕ)) +
+    ((-2/3 : F) * z.X * z.p * z.D (z.p) + (4/3 : F) * z.p ^ (2 : ℕ) * z.D (z.p) + (4/3 : F) * z.p * z.D (z.D (z.p)) + (4/3 : F) * z.D (z.p) ^ (2 : ℕ)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW21_m4 :
@@ -419,15 +419,15 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW12_3 (z : Jet F) : F := ((1/2) * z.K * z.p + (1/2) * z.X * z.adjust ^ 2 + (5/2) * z.p * z.adjust ^ 2 + (1/2) * z.adjust * z.D (z.adjust))
+def pieceW12_3 (z : Jet F) : F := ((1/2 : F) * z.K * z.p + (1/2 : F) * z.X * z.adjust ^ (2 : ℕ) + (5/2 : F) * z.p * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.adjust * z.D (z.adjust))
 
-def pieceW12_1 (z : Jet F) : F := (((-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p + z.X * algebraMap ℝ F (z.c.I) * z.adjust) +
-    ((-1/2) * z.X * algebraMap ℝ F (z.c.P) * z.adjust + algebraMap ℝ F (z.c.I) * z.p * z.adjust + (1/2) * algebraMap ℝ F (z.c.I) * z.D (z.adjust)))
+def pieceW12_1 (z : Jet F) : F := (((-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p + z.X * algebraMap ℝ F (z.c.I) * z.adjust) +
+    ((-1/2 : F) * z.X * algebraMap ℝ F (z.c.P) * z.adjust + algebraMap ℝ F (z.c.I) * z.p * z.adjust + (1/2 : F) * algebraMap ℝ F (z.c.I) * z.D (z.adjust)))
 
-def pieceW12_m1 (z : Jet F) : F := ((1/2) * z.X * algebraMap ℝ F (z.c.I) ^ 2 + (-1/2) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-3/2) * algebraMap ℝ F (z.c.I) ^ 2 * z.p)
+def pieceW12_m1 (z : Jet F) : F := ((1/2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1/2 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-3/2 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p)
 
-def pieceW12_m3 (z : Jet F) : F := (((-2) * z.r * z.X * z.adjust + (-1) * z.r * z.p * z.adjust + (-9/4) * z.r * z.D (z.adjust) + (-1/2) * z.X * z.p ^ 2) +
-    ((-1/2) * z.X * z.D (z.p) + (1/2) * z.p ^ 3 + (-5/2) * z.p * z.D (z.p) + (-1/2) * z.D (z.D (z.p))))
+def pieceW12_m3 (z : Jet F) : F := (((-2 : F) * z.r * z.X * z.adjust + (-1 : F) * z.r * z.p * z.adjust + (-9/4 : F) * z.r * z.D (z.adjust) + (-1/2 : F) * z.X * z.p ^ (2 : ℕ)) +
+    ((-1/2 : F) * z.X * z.D (z.p) + (1/2 : F) * z.p ^ (3 : ℕ) + (-5/2 : F) * z.p * z.D (z.p) + (-1/2 : F) * z.D (z.D (z.p))))
 
 def termsW12_3 (z : Jet F) : F := (((algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN11_1 z + algebraMap ℝ F ((7/3)) * z.K * z.r * z.adjust * pieceL02_1 z + algebraMap ℝ F ((-1/3)) * z.K * z.r * pieceW02_3 z) +
     (algebraMap ℝ F ((2/3) * z.c.e) * z.K * z.X + algebraMap ℝ F ((1/3)) * z.K * z.X * pieceL11_0 z + algebraMap ℝ F ((-1)) * z.K * z.p * pieceL11_0 z)) +
@@ -439,7 +439,7 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsW12_3 :
     termsW12_3 z = pieceW12_3 z := by
   simp only [pieceL02_1,pieceL11_0,pieceN02_8,pieceN11_1,pieceW02_3,piecef2_m1,termsW12_3,pieceW12_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1/6) * z.K * z.p + (1/2) * z.X * z.adjust ^ 2 + (5/2) * z.p * z.adjust ^ 2 + (1/2) * z.adjust * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-1/6 : F) * z.K * z.p + (1/2 : F) * z.X * z.adjust ^ (2 : ℕ) + (5/2 : F) * z.p * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.adjust * z.D (z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW12_3 :
@@ -469,7 +469,7 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsW12_1 :
     termsW12_1 z = pieceW12_1 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL11_m2,pieceN02_6,pieceN11_1,pieceN11_m1,piecef2_m3,termsW12_1,pieceW12_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((z.X * algebraMap ℝ F (z.c.I) * z.adjust + (-1/2) * z.X * algebraMap ℝ F (z.c.P) * z.adjust + algebraMap ℝ F (z.c.I) * z.p * z.adjust + (1/2) * algebraMap ℝ F (z.c.I) * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination ((z.X * algebraMap ℝ F (z.c.I) * z.adjust + (-1/2 : F) * z.X * algebraMap ℝ F (z.c.P) * z.adjust + algebraMap ℝ F (z.c.I) * z.p * z.adjust + (1/2 : F) * algebraMap ℝ F (z.c.I) * z.D (z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW12_1 :
@@ -489,7 +489,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsW12_m1 :
     termsW12_m1 z = pieceW12_m1 z := by
   simp only [pieceL02_m1,pieceL11_m4,pieceN02_4,pieceN11_m1,piecef2_m5,termsW12_m1,pieceW12_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((1/2) * z.X * algebraMap ℝ F (z.c.I) ^ 2 + (-1/2) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-3/2) * algebraMap ℝ F (z.c.I) ^ 2 * z.p))*d.data.flow.unit
+  linear_combination (((1/2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1/2 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-3/2 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW12_m1 :
@@ -509,8 +509,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsW12_m3 :
     termsW12_m3 z = pieceW12_m3 z := by
   simp only [pieceL02_1,pieceL02_m5,pieceL11_m6,pieceN02_2,pieceN11_1,pieceN11_m5,piecef2_m7,termsW12_m3,pieceW12_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-3/2) * z.r * z.X * z.adjust + (1/2) * z.r * z.p * z.adjust + (-13/12) * z.r * z.D (z.adjust) + (-1/2) * z.X * z.p ^ 2) +
-    ((-1/2) * z.X * z.D (z.p) + (1/2) * z.p ^ 3 + (-5/2) * z.p * z.D (z.p) + (-1/2) * z.D (z.D (z.p)))))*d.data.flow.unit
+  linear_combination ((((-3/2 : F) * z.r * z.X * z.adjust + (1/2 : F) * z.r * z.p * z.adjust + (-13/12 : F) * z.r * z.D (z.adjust) + (-1/2 : F) * z.X * z.p ^ (2 : ℕ)) +
+    ((-1/2 : F) * z.X * z.D (z.p) + (1/2 : F) * z.p ^ (3 : ℕ) + (-5/2 : F) * z.p * z.D (z.p) + (-1/2 : F) * z.D (z.D (z.p)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW12_m3 :
@@ -585,16 +585,16 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW03_10 (z : Jet F) : F := (-1/6) * z.K * z.adjust ^ 3
+def pieceW03_10 (z : Jet F) : F := (-1/6 : F) * z.K * z.adjust ^ (3 : ℕ)
 
-def pieceW03_8 (z : Jet F) : F := (-1/2) * z.K * algebraMap ℝ F (z.c.I) * z.adjust ^ 2
+def pieceW03_8 (z : Jet F) : F := (-1/2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ)
 
-def pieceW03_6 (z : Jet F) : F := (-1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust
+def pieceW03_6 (z : Jet F) : F := (-1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust
 
-def pieceW03_4 (z : Jet F) : F := ((((-1/3) * z.K * z.X * z.p * z.adjust + (-1/6) * z.K * z.X * z.D (z.adjust)) +
-    ((-1/6) * z.K * algebraMap ℝ F (z.c.I) ^ 3 + (1/6) * z.K * algebraMap ℝ F (z.c.e) + (-5/6) * z.K * z.p ^ 2 * z.adjust)) +
-    (((-5/6) * z.K * z.p * z.D (z.adjust) + (-1/6) * z.K * z.D (z.p) * z.adjust) +
-    ((-1/6) * z.K * z.D (z.D (z.adjust)) + (-1/3) * z.K + (-13/12) * z.adjust ^ 2)))
+def pieceW03_4 (z : Jet F) : F := ((((-1/3 : F) * z.K * z.X * z.p * z.adjust + (-1/6 : F) * z.K * z.X * z.D (z.adjust)) +
+    ((-1/6 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (1/6 : F) * z.K * algebraMap ℝ F (z.c.e) + (-5/6 : F) * z.K * z.p ^ (2 : ℕ) * z.adjust)) +
+    (((-5/6 : F) * z.K * z.p * z.D (z.adjust) + (-1/6 : F) * z.K * z.D (z.p) * z.adjust) +
+    ((-1/6 : F) * z.K * z.D (z.D (z.adjust)) + (-1/3 : F) * z.K + (-13/12 : F) * z.adjust ^ (2 : ℕ))))
 
 def termsW03_10 (z : Jet F) : F := algebraMap ℝ F ((-1/3)) * z.K * z.r * z.adjust * pieceN02_8 z
 
@@ -603,7 +603,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW03_10 :
     termsW03_10 z = pieceW03_10 z := by
   simp only [pieceN02_8,termsW03_10,pieceW03_10,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/6) * z.K * z.adjust ^ 3)*d.data.flow.unit
+  linear_combination ((-1/6 : F) * z.K * z.adjust ^ (3 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW03_10 :
@@ -618,7 +618,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW03_8 :
     termsW03_8 z = pieceW03_8 z := by
   simp only [pieceN02_6,pieceN02_8,termsW03_8,pieceW03_8,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.K * algebraMap ℝ F (z.c.I) * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW03_8 :
@@ -633,7 +633,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW03_6 :
     termsW03_6 z = pieceW03_6 z := by
   simp only [pieceN02_4,pieceN02_6,termsW03_6,pieceW03_6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust)*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW03_6 :
@@ -650,8 +650,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsW03_4 :
     termsW03_4 z = pieceW03_4 z := by
   simp only [pieceL02_1,pieceL11_0,pieceN02_2,pieceN02_4,pieceN02_8,termsW03_4,pieceW03_4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((1/12) * z.K * z.r * z.adjust ^ 2 + (-1/6) * z.K * algebraMap ℝ F (z.c.I) ^ 3) +
-    ((1/6) * z.K * z.p ^ 2 * z.adjust + (1/6) * z.K * z.D (z.p) * z.adjust + (-13/12) * z.adjust ^ 2)))*d.data.flow.unit
+  linear_combination ((((1/12 : F) * z.K * z.r * z.adjust ^ (2 : ℕ) + (-1/6 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (3 : ℕ)) +
+    ((1/6 : F) * z.K * z.p ^ (2 : ℕ) * z.adjust + (1/6 : F) * z.K * z.D (z.p) * z.adjust + (-13/12 : F) * z.adjust ^ (2 : ℕ))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW03_4 :
@@ -732,36 +732,36 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN30_0 (z : Jet F) : F := ((((-3/2) * z.r ^ 2 * z.adjust ^ 4 + (2/3) * z.r * z.X * z.p * z.adjust ^ 3 + (-1/3) * z.r * z.X * z.adjust ^ 2 * z.D (z.adjust) + (4/3) * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ 2) +
-    (((8/3) * z.r * z.p * z.adjust ^ 2 * z.D (z.adjust) + (8/3) * z.r * z.adjust ^ 2 * z.D (z.D (z.adjust))) +
-    ((-1/2) * z.r * z.adjust ^ 2 + (20/3) * z.r * z.adjust * z.D (z.adjust) ^ 2 + (-1/3) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust))) +
-    (((2/3) * z.X ^ 2 * z.adjust + 2 * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + z.X * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-3) * z.X * z.p * z.adjust) +
-    (((-1/2) * z.X * z.D (z.adjust) + 2 * z.p ^ 2 * z.adjust) +
-    (z.p * z.D (z.adjust) + (2/3) * z.D (z.p) * z.adjust + 1))))
+def pieceN30_0 (z : Jet F) : F := ((((-3/2 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (4 : ℕ) + (2/3 : F) * z.r * z.X * z.p * z.adjust ^ (3 : ℕ) + (-1/3 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (4/3 : F) * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ)) +
+    (((8/3 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (8/3 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust))) +
+    ((-1/2 : F) * z.r * z.adjust ^ (2 : ℕ) + (20/3 : F) * z.r * z.adjust * z.D (z.adjust) ^ (2 : ℕ) + (-1/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust))) +
+    (((2/3 : F) * z.X ^ (2 : ℕ) * z.adjust + (2 : F) * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + z.X * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-3 : F) * z.X * z.p * z.adjust) +
+    (((-1/2 : F) * z.X * z.D (z.adjust) + (2 : F) * z.p ^ (2 : ℕ) * z.adjust) +
+    (z.p * z.D (z.adjust) + (2/3 : F) * z.D (z.p) * z.adjust + (1 : F)))))
 
-def pieceN30_m1 (z : Jet F) : F := ((4/3) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.p * z.adjust + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
+def pieceN30_m1 (z : Jet F) : F := ((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.p * z.adjust + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
 
-def pieceN30_m2 (z : Jet F) : F := ((((-16/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (-3/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (2/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (-4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
-    (((4/3) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (8/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
-    ((8/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-7/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (8/3) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ 2))) +
-    ((((-1) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.D (z.adjust)) +
-    ((-1/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))) +
-    (((-7/6) * z.X ^ 2 * algebraMap ℝ F (z.c.P) + 2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-3) * z.X * algebraMap ℝ F (z.c.I) * z.p + 2 * algebraMap ℝ F (z.c.I) * z.p ^ 2 + (2/3) * algebraMap ℝ F (z.c.I) * z.D (z.p)))))
+def pieceN30_m2 (z : Jet F) : F := ((((-16/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (-3/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (2/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (-4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
+    (((4/3 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (8/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
+    ((8/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-7/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (8/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ (2 : ℕ)))) +
+    ((((-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.D (z.adjust)) +
+    ((-1/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))) +
+    (((-7/6 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (2 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-3 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p + (2 : F) * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) + (2/3 : F) * algebraMap ℝ F (z.c.I) * z.D (z.p)))))
 
-def pieceN30_m3 (z : Jet F) : F := ((4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/6) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) + z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p)
+def pieceN30_m3 (z : Jet F) : F := ((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p)
 
-def pieceN30_m4 (z : Jet F) : F := (((-17/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + (-1) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-2/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust) +
-    ((-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust) + (-1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-1) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p))
+def pieceN30_m4 (z : Jet F) : F := (((-17/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-1 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-2/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust) +
+    ((-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust) + (-1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p))
 
-def pieceN30_m6 (z : Jet F) : F := (((((40/3) * z.r ^ 3 * z.adjust ^ 3 + 8 * z.r ^ 2 * z.X ^ 2 * z.adjust ^ 2 + (-19/3) * z.r ^ 2 * z.X * z.p * z.adjust ^ 2) +
-    ((46/3) * z.r ^ 2 * z.X * z.adjust * z.D (z.adjust) + (-4/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (-2/3) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust)) +
-    (((13/3) * z.r ^ 2 * z.p ^ 2 * z.adjust ^ 2 + (-14) * z.r ^ 2 * z.p * z.adjust * z.D (z.adjust) + (8/3) * z.r ^ 2 * z.adjust * z.D (z.D (z.adjust))) +
-    ((17/6) * z.r ^ 2 * z.adjust + (17/6) * z.r ^ 2 * z.D (z.adjust) ^ 2 + (1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e)))) +
-    ((((-1/2) * z.r * z.X ^ 2 + (-2/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.p + (-2) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p) +
-    ((2/3) * z.r * z.X * z.p ^ 3 * z.adjust + z.r * z.X * z.p ^ 2 * z.D (z.adjust) + (-4/3) * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
-    (((5/2) * z.r * z.X * z.p + (8/3) * z.r * z.p ^ 2 * z.D (z.p) * z.adjust + (-2/3) * z.r * z.p ^ 2) +
-    (4 * z.r * z.p * z.D (z.p) * z.D (z.adjust) + (8/3) * z.r * z.p * z.D (z.D (z.p)) * z.adjust + (8/3) * z.r * z.D (z.p) ^ 2 * z.adjust + (-7/6) * z.r * z.D (z.p)))))
+def pieceN30_m6 (z : Jet F) : F := (((((40/3 : F) * z.r ^ (3 : ℕ) * z.adjust ^ (3 : ℕ) + (8 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-19/3 : F) * z.r ^ (2 : ℕ) * z.X * z.p * z.adjust ^ (2 : ℕ)) +
+    ((46/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust * z.D (z.adjust) + (-4/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (-2/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust)) +
+    (((13/3 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-14 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust * z.D (z.adjust) + (8/3 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.D (z.adjust))) +
+    ((17/6 : F) * z.r ^ (2 : ℕ) * z.adjust + (17/6 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) ^ (2 : ℕ) + (1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e)))) +
+    ((((-1/2 : F) * z.r * z.X ^ (2 : ℕ) + (-2/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p) +
+    ((2/3 : F) * z.r * z.X * z.p ^ (3 : ℕ) * z.adjust + z.r * z.X * z.p ^ (2 : ℕ) * z.D (z.adjust) + (-4/3 : F) * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
+    (((5/2 : F) * z.r * z.X * z.p + (8/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust + (-2/3 : F) * z.r * z.p ^ (2 : ℕ)) +
+    ((4 : F) * z.r * z.p * z.D (z.p) * z.D (z.adjust) + (8/3 : F) * z.r * z.p * z.D (z.D (z.p)) * z.adjust + (8/3 : F) * z.r * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-7/6 : F) * z.r * z.D (z.p)))))
 
 def termsN30_0 (z : Jet F) : F := (((algebraMap ℝ F ((-1)) * z.K * z.r * z.r * z.adjust * z.adjust * pieceN20_0 z + algebraMap ℝ F ((-2)) * z.K * z.r * z.r * z.adjust * z.adjust * pieceL11_0 z + algebraMap ℝ F ((-3/2) * z.c.e) * z.K * z.r * z.X * z.X * z.adjust) +
     (algebraMap ℝ F ((3)) * z.K * z.r * z.X * z.adjust * piecef2_m1 z + algebraMap ℝ F ((-1)) * z.K * z.r * z.adjust * z.D (piecef2_m1 z) + algebraMap ℝ F ((-2)) * z.r * z.adjust * pieceW11_2 z)) +
@@ -773,10 +773,10 @@ set_option maxHeartbeats 7000000 in -- collect this weight after the unit and de
 theorem eq_termsN30_0 :
     termsN30_0 z = pieceN30_0 z := by
   simp only [pieceL11_0,pieceN20_0,pieceW11_2,pieceW21_2,pieceW30_1,piecef2_m1,termsN30_0,pieceN30_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((11/2) * z.r ^ 2 * z.adjust ^ 4 + 2 * z.r * z.X * z.p * z.adjust ^ 3 + 2 * z.r * z.X * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-2) * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ 2 + 8 * z.r * z.p * z.adjust ^ 2 * z.D (z.adjust) + (-4) * z.r * z.adjust ^ 2 * z.D (z.D (z.adjust)))) +
-    ((4 * z.r * z.adjust ^ 2 + (-4) * z.r * z.adjust * z.D (z.adjust) ^ 2 + (1/6) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((-1/3) * z.X ^ 2 * z.adjust + 2 * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + 2 * z.p ^ 2 * z.adjust + (-1/3) * z.D (z.p) * z.adjust))))*d.data.flow.unit
+  linear_combination (((((11/2 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (4 : ℕ) + (2 : F) * z.r * z.X * z.p * z.adjust ^ (3 : ℕ) + (2 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-2 : F) * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ) + (8 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (-4 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust)))) +
+    (((4 : F) * z.r * z.adjust ^ (2 : ℕ) + (-4 : F) * z.r * z.adjust * z.D (z.adjust) ^ (2 : ℕ) + (1/6 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((-1/3 : F) * z.X ^ (2 : ℕ) * z.adjust + (2 : F) * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (2 : F) * z.p ^ (2 : ℕ) * z.adjust + (-1/3 : F) * z.D (z.p) * z.adjust))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_0 :
@@ -795,7 +795,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN30_m1 :
     termsN30_m1 z = pieceN30_m1 z := by
   simp only [pieceW11_2,pieceW21_1,pieceW30_0,piecef2_m2,termsN30_m1,pieceN30_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-2) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.p * z.adjust))*d.data.flow.unit
+  linear_combination (((-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.p * z.adjust))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_m1 :
@@ -814,10 +814,10 @@ set_option maxHeartbeats 7000000 in -- collect this weight after the unit and de
 theorem eq_termsN30_m2 :
     termsN30_m2 z = pieceN30_m2 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceN20_m2,pieceW21_0,pieceW30_m1,piecef2_m1,piecef2_m3,termsN30_m2,pieceN30_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-2) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
-    (2 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + 4 * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + 4 * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ 2)) +
-    (((-1) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + z.X ^ 2 * algebraMap ℝ F (z.c.I)) +
-    (2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-4) * z.X * algebraMap ℝ F (z.c.I) * z.p + 2 * algebraMap ℝ F (z.c.I) * z.p ^ 2 + algebraMap ℝ F (z.c.I) * z.D (z.p)))))*d.data.flow.unit
+  linear_combination ((((z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
+    ((2 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (4 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (4 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ (2 : ℕ))) +
+    (((-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I)) +
+    ((2 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-4 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p + (2 : F) * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) + algebraMap ℝ F (z.c.I) * z.D (z.p)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_m2 :
@@ -836,7 +836,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN30_m3 :
     termsN30_m3 z = pieceN30_m3 z := by
   simp only [pieceW30_m2,piecef2_m2,termsN30_m3,pieceN30_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((2 * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p))*d.data.flow.unit
+  linear_combination (((2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_m3 :
@@ -855,8 +855,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsN30_m4 :
     termsN30_m4 z = pieceN30_m4 z := by
   simp only [pieceL11_m2,pieceL11_m4,pieceN20_0,pieceN20_m4,pieceW21_m2,pieceW30_m3,piecef2_m3,piecef2_m5,termsN30_m4,pieceN30_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-6) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + (-1) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust) +
-    ((-2) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-1) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-1) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p)))*d.data.flow.unit
+  linear_combination ((((-6 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-1 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust) +
+    ((-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-1 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_m4 :
@@ -881,14 +881,14 @@ set_option maxHeartbeats 10000000 in -- collect this weight after the unit and d
 theorem eq_termsN30_m6 :
     termsN30_m6 z = pieceN30_m6 z := by
   simp only [pieceL11_0,pieceL11_m4,pieceL11_m6,pieceN11_1,pieceN20_0,pieceN20_m2,pieceN20_m6,pieceW11_m4,pieceW20_m5,pieceW21_m4,pieceW30_m5,piecef2_m1,piecef2_m5,piecef2_m7,termsN30_m6,pieceN30_m6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((((-11/2) * z.r ^ 3 * z.adjust ^ 3 + (-10) * z.r ^ 2 * z.X ^ 2 * z.adjust ^ 2 + 23 * z.r ^ 2 * z.X * z.p * z.adjust ^ 2) +
-    ((-13/2) * z.r ^ 2 * z.X * z.adjust * z.D (z.adjust) + (-1) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (-1) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust)) +
-    (((-23/2) * z.r ^ 2 * z.p ^ 2 * z.adjust ^ 2 + 13 * z.r ^ 2 * z.p * z.adjust * z.D (z.adjust) + (1/2) * z.r ^ 2 * z.D (z.p) * z.adjust ^ 2) +
-    ((-9/2) * z.r ^ 2 * z.adjust * z.D (z.D (z.adjust)) + (3/2) * z.r ^ 2 * z.adjust + (-2) * z.r ^ 2 * z.D (z.adjust) ^ 2))) +
-    ((((1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (1/4) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e) + (-1/2) * z.r * z.X ^ 2) +
-    ((-1) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p + 2 * z.r * z.X * z.p ^ 3 * z.adjust + 2 * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
-    ((2 * z.r * z.X * z.p + 8 * z.r * z.p ^ 2 * z.D (z.p) * z.adjust + (-3/2) * z.r * z.p ^ 2) +
-    ((-4) * z.r * z.p * z.D (z.D (z.p)) * z.adjust + (-4) * z.r * z.D (z.p) ^ 2 * z.adjust + (-1/2) * z.r * z.D (z.p))))))*d.data.flow.unit
+  linear_combination ((((((-11/2 : F) * z.r ^ (3 : ℕ) * z.adjust ^ (3 : ℕ) + (-10 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (23 : F) * z.r ^ (2 : ℕ) * z.X * z.p * z.adjust ^ (2 : ℕ)) +
+    ((-13/2 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust * z.D (z.adjust) + (-1 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (-1 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust)) +
+    (((-23/2 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (13 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust * z.D (z.adjust) + (1/2 : F) * z.r ^ (2 : ℕ) * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((-9/2 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.D (z.adjust)) + (3/2 : F) * z.r ^ (2 : ℕ) * z.adjust + (-2 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) ^ (2 : ℕ)))) +
+    ((((1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (1/4 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) + (-1/2 : F) * z.r * z.X ^ (2 : ℕ)) +
+    ((-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p + (2 : F) * z.r * z.X * z.p ^ (3 : ℕ) * z.adjust + (2 : F) * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
+    (((2 : F) * z.r * z.X * z.p + (8 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust + (-3/2 : F) * z.r * z.p ^ (2 : ℕ)) +
+    ((-4 : F) * z.r * z.p * z.D (z.D (z.p)) * z.adjust + (-4 : F) * z.r * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-1/2 : F) * z.r * z.D (z.p))))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN30_m6 :
@@ -981,55 +981,55 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN21_7 (z : Jet F) : F := ((z.K * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ 2 + (-1/2) * z.K * z.X * z.adjust ^ 2) +
-    (z.K * z.p * z.adjust ^ 2 + z.X * z.adjust ^ 4 + 4 * z.adjust ^ 3 * z.D (z.adjust)))
+def pieceN21_7 (z : Jet F) : F := ((z.K * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ) + (-1/2 : F) * z.K * z.X * z.adjust ^ (2 : ℕ)) +
+    (z.K * z.p * z.adjust ^ (2 : ℕ) + z.X * z.adjust ^ (4 : ℕ) + (4 : F) * z.adjust ^ (3 : ℕ) * z.D (z.adjust)))
 
-def pieceN21_6 (z : Jet F) : F := (1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2
+def pieceN21_6 (z : Jet F) : F := (1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ)
 
-def pieceN21_5 (z : Jet F) : F := (((-1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + 2 * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust) +
-    (2 * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust + 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + 8 * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust)))
+def pieceN21_5 (z : Jet F) : F := (((-1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust) +
+    ((2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust + (2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (8 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)))
 
-def pieceN21_4 (z : Jet F) : F := z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust
+def pieceN21_4 (z : Jet F) : F := z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust
 
-def pieceN21_3 (z : Jet F) : F := (((-1) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) +
-    ((-1/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 + z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.p + 4 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust)))
+def pieceN21_3 (z : Jet F) : F := (((-1 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.e)) +
+    ((-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p + (4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust)))
 
-def pieceN21_2 (z : Jet F) : F := (1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j)
+def pieceN21_2 (z : Jet F) : F := (1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
 
-def pieceN21_1 (z : Jet F) : F := (((((-1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (-1/6) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) + (1/3) * z.K * z.X ^ 3 + (1/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-8/3) * z.K * z.X ^ 2 * z.p + (-1) * z.K * z.X * algebraMap ℝ F (z.c.e) * z.p ^ 2 + (-1) * z.K * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p) + (5/2) * z.K * z.X * z.p ^ 2)) +
-    (((5/2) * z.K * z.X * z.D (z.p) + (-1) * z.K * z.p ^ 3 + (-5/3) * z.K * z.p * z.D (z.p) + (-1/3) * z.K * z.D (z.D (z.p))) +
-    (9 * z.r * z.X * z.adjust ^ 3 + (-20/3) * z.r * z.p * z.adjust ^ 3 + (34/3) * z.r * z.adjust ^ 2 * z.D (z.adjust) + (-2) * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust))) +
-    ((((1/3) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-4/3) * z.X * z.p * z.adjust * z.D (z.adjust) + (-1/3) * z.X * z.D (z.p) * z.adjust ^ 2 + 2 * z.X * z.adjust * z.D (z.D (z.adjust))) +
-    ((-17/6) * z.X * z.adjust + 2 * z.X * z.D (z.adjust) ^ 2 + (-2/3) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-4) * z.p ^ 2 * z.adjust * z.D (z.adjust))) +
-    ((4 * z.p * z.D (z.p) * z.adjust ^ 2 + (8/3) * z.p * z.adjust * z.D (z.D (z.adjust)) + (-5/2) * z.p * z.adjust + (8/3) * z.p * z.D (z.adjust) ^ 2) +
-    ((-4/3) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-4) * z.D (z.adjust) * z.D (z.D (z.adjust)) + 2 * z.D (z.adjust)))))
+def pieceN21_1 (z : Jet F) : F := (((((-1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-1/6 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) + (1/3 : F) * z.K * z.X ^ (3 : ℕ) + (1/3 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-8/3 : F) * z.K * z.X ^ (2 : ℕ) * z.p + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.e) * z.p ^ (2 : ℕ) + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p) + (5/2 : F) * z.K * z.X * z.p ^ (2 : ℕ))) +
+    (((5/2 : F) * z.K * z.X * z.D (z.p) + (-1 : F) * z.K * z.p ^ (3 : ℕ) + (-5/3 : F) * z.K * z.p * z.D (z.p) + (-1/3 : F) * z.K * z.D (z.D (z.p))) +
+    ((9 : F) * z.r * z.X * z.adjust ^ (3 : ℕ) + (-20/3 : F) * z.r * z.p * z.adjust ^ (3 : ℕ) + (34/3 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (-2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust))) +
+    ((((1/3 : F) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-4/3 : F) * z.X * z.p * z.adjust * z.D (z.adjust) + (-1/3 : F) * z.X * z.D (z.p) * z.adjust ^ (2 : ℕ) + (2 : F) * z.X * z.adjust * z.D (z.D (z.adjust))) +
+    ((-17/6 : F) * z.X * z.adjust + (2 : F) * z.X * z.D (z.adjust) ^ (2 : ℕ) + (-2/3 : F) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-4 : F) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust))) +
+    (((4 : F) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ) + (8/3 : F) * z.p * z.adjust * z.D (z.D (z.adjust)) + (-5/2 : F) * z.p * z.adjust + (8/3 : F) * z.p * z.D (z.adjust) ^ (2 : ℕ)) +
+    ((-4/3 : F) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3 : F) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-4 : F) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (2 : F) * z.D (z.adjust)))))
 
-def pieceN21_0 (z : Jet F) : F := (((-1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.p ^ 2 + (-1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.D (z.p)) +
-    ((-5/6) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust + (-2/3) * z.X * algebraMap ℝ F (z.c.j) * z.D (z.adjust)))
+def pieceN21_0 (z : Jet F) : F := (((-1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.p ^ (2 : ℕ) + (-1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.D (z.p)) +
+    ((-5/6 : F) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust + (-2/3 : F) * z.X * algebraMap ℝ F (z.c.j) * z.D (z.adjust)))
 
-def pieceN21_m1 (z : Jet F) : F := ((((1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.p ^ 2 + (1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.D (z.p) + (58/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (-3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 2) +
-    ((-20/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (62/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust + (-1) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p * z.adjust)) +
-    (((-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.D (z.adjust) + (-1) * z.X * algebraMap ℝ F (z.c.I) ^ 4 + z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + 2 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust) +
-    (((-5/6) * z.X * algebraMap ℝ F (z.c.I) + z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) +
-    ((-7/3) * z.X * algebraMap ℝ F (z.c.P) + 8 * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (1/2) * algebraMap ℝ F (z.c.I) * z.p))))
+def pieceN21_m1 (z : Jet F) : F := ((((1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.p ^ (2 : ℕ) + (1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.D (z.p) + (58/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (-3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ)) +
+    ((-20/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (62/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust)) +
+    (((-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.D (z.adjust) + (-1 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (4 : ℕ) + z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust) +
+    (((-5/6 : F) * z.X * algebraMap ℝ F (z.c.I) + z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) +
+    ((-7/3 : F) * z.X * algebraMap ℝ F (z.c.P) + (8 : F) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (1/2 : F) * algebraMap ℝ F (z.c.I) * z.p))))
 
-def pieceN21_m2 (z : Jet F) : F := (z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))
+def pieceN21_m2 (z : Jet F) : F := (z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))
 
-def pieceN21_m3 (z : Jet F) : F := (((31/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-2) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + 4 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (16/3) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust)) +
-    (((-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p) +
-    (2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p ^ 2 + (1/3) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p) + 4 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.p))))
+def pieceN21_m3 (z : Jet F) : F := (((31/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (16/3 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust)) +
+    (((-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p) +
+    ((2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (1/3 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p) + (4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.p))))
 
-def pieceN21_m4 (z : Jet F) : F := (1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j)
+def pieceN21_m4 (z : Jet F) : F := (1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
 
-def pieceN21_m5 (z : Jet F) : F := (((((-118/3) * z.r ^ 2 * z.X * z.adjust ^ 2 + 23 * z.r ^ 2 * z.p * z.adjust ^ 2 + (-92/3) * z.r ^ 2 * z.adjust * z.D (z.adjust) + (-10) * z.r * z.X ^ 3 * z.adjust) +
-    ((62/3) * z.r * z.X ^ 2 * z.p * z.adjust + (-9) * z.r * z.X ^ 2 * z.D (z.adjust) + z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (-5/12) * z.r * z.X * algebraMap ℝ F (z.c.e))) +
-    (((-79/3) * z.r * z.X * z.p ^ 2 * z.adjust + (49/3) * z.r * z.X * z.p * z.D (z.adjust) + (-4/3) * z.r * z.X * z.D (z.p) * z.adjust + (-4) * z.r * z.X * z.D (z.D (z.adjust))) +
-    ((1/24) * z.r * z.X + 4 * z.r * algebraMap ℝ F (z.c.I) ^ 3 * z.p + (-2/3) * z.r * algebraMap ℝ F (z.c.e) * z.p + 8 * z.r * z.p ^ 3 * z.adjust))) +
-    ((((-44/3) * z.r * z.p ^ 2 * z.D (z.adjust) + (-38/3) * z.r * z.p * z.D (z.p) * z.adjust + 6 * z.r * z.p * z.D (z.D (z.adjust)) + (2/3) * z.r * z.p) +
-    ((1/3) * z.r * z.D (z.p) * z.D (z.adjust) + (-10/3) * z.r * z.D (z.D (z.p)) * z.adjust + (-7/6) * z.r * z.D (z.D (z.D (z.adjust))) + (-1) * z.X * z.p ^ 4)) +
-    (((-5/3) * z.X * z.p ^ 2 * z.D (z.p) + 2 * z.X * z.p * z.D (z.D (z.p)) + 2 * z.X * z.D (z.p) ^ 2 + (-4) * z.p ^ 3 * z.D (z.p)) +
-    ((8/3) * z.p ^ 2 * z.D (z.D (z.p)) + (4/3) * z.p * z.D (z.p) ^ 2 + (-4/3) * z.p * z.D (z.D (z.D (z.p))) + (-4) * z.D (z.p) * z.D (z.D (z.p))))))
+def pieceN21_m5 (z : Jet F) : F := (((((-118/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (23 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-92/3 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-10 : F) * z.r * z.X ^ (3 : ℕ) * z.adjust) +
+    ((62/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust + (-9 : F) * z.r * z.X ^ (2 : ℕ) * z.D (z.adjust) + z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-5/12 : F) * z.r * z.X * algebraMap ℝ F (z.c.e))) +
+    (((-79/3 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust + (49/3 : F) * z.r * z.X * z.p * z.D (z.adjust) + (-4/3 : F) * z.r * z.X * z.D (z.p) * z.adjust + (-4 : F) * z.r * z.X * z.D (z.D (z.adjust))) +
+    ((1/24 : F) * z.r * z.X + (4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (-2/3 : F) * z.r * algebraMap ℝ F (z.c.e) * z.p + (8 : F) * z.r * z.p ^ (3 : ℕ) * z.adjust))) +
+    ((((-44/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.adjust) + (-38/3 : F) * z.r * z.p * z.D (z.p) * z.adjust + (6 : F) * z.r * z.p * z.D (z.D (z.adjust)) + (2/3 : F) * z.r * z.p) +
+    ((1/3 : F) * z.r * z.D (z.p) * z.D (z.adjust) + (-10/3 : F) * z.r * z.D (z.D (z.p)) * z.adjust + (-7/6 : F) * z.r * z.D (z.D (z.D (z.adjust))) + (-1 : F) * z.X * z.p ^ (4 : ℕ))) +
+    (((-5/3 : F) * z.X * z.p ^ (2 : ℕ) * z.D (z.p) + (2 : F) * z.X * z.p * z.D (z.D (z.p)) + (2 : F) * z.X * z.D (z.p) ^ (2 : ℕ) + (-4 : F) * z.p ^ (3 : ℕ) * z.D (z.p)) +
+    ((8/3 : F) * z.p ^ (2 : ℕ) * z.D (z.D (z.p)) + (4/3 : F) * z.p * z.D (z.p) ^ (2 : ℕ) + (-4/3 : F) * z.p * z.D (z.D (z.D (z.p))) + (-4 : F) * z.D (z.p) * z.D (z.D (z.p))))))
 
 def termsN21_7 (z : Jet F) : F := algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * z.adjust * piecef2_m1 z
 
@@ -1038,8 +1038,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_7 :
     termsN21_7 z = pieceN21_7 z := by
   simp only [piecef2_m1,termsN21_7,pieceN21_7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((z.K * z.r * z.X * z.adjust ^ 4 + 4 * z.K * z.r * z.adjust ^ 3 * z.D (z.adjust) + z.K * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ 2) +
-    ((-1/2) * z.K * z.X * z.adjust ^ 2 + z.K * z.p * z.adjust ^ 2 + z.X * z.adjust ^ 4 + 4 * z.adjust ^ 3 * z.D (z.adjust))))*d.data.flow.unit
+  linear_combination (((z.K * z.r * z.X * z.adjust ^ (4 : ℕ) + (4 : F) * z.K * z.r * z.adjust ^ (3 : ℕ) * z.D (z.adjust) + z.K * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ)) +
+    ((-1/2 : F) * z.K * z.X * z.adjust ^ (2 : ℕ) + z.K * z.p * z.adjust ^ (2 : ℕ) + z.X * z.adjust ^ (4 : ℕ) + (4 : F) * z.adjust ^ (3 : ℕ) * z.D (z.adjust))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_7 :
@@ -1054,7 +1054,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_6 :
     termsN21_6 z = pieceN21_6 z := by
   simp only [piecef2_m2,termsN21_6,pieceN21_6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_6 :
@@ -1069,8 +1069,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_5 :
     termsN21_5 z = pieceN21_5 z := by
   simp only [piecef2_m1,piecef2_m3,termsN21_5,pieceN21_5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((2 * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + 8 * z.K * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust) + (-1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + 2 * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust + 2 * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust + 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + 8 * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust))))*d.data.flow.unit
+  linear_combination ((((2 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (8 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (-1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust + (2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust + (2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (8 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_5 :
@@ -1085,7 +1085,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_4 :
     termsN21_4 z = pieceN21_4 z := by
   simp only [piecef2_m2,termsN21_4,pieceN21_4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
+  linear_combination (z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_4 :
@@ -1100,8 +1100,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_3 :
     termsN21_3 z = pieceN21_3 z := by
   simp only [piecef2_m1,piecef2_m3,piecef2_m5,termsN21_3,pieceN21_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((4 * z.K * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust) + (-1) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e)) +
-    ((-1/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 + z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.p + 4 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust))))*d.data.flow.unit
+  linear_combination ((((4 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-1 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.e)) +
+    ((-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p + (4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_3 :
@@ -1116,7 +1116,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_2 :
     termsN21_2 z = pieceN21_2 z := by
   simp only [piecef2_m2,termsN21_2,pieceN21_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j))*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_2 :
@@ -1138,14 +1138,14 @@ set_option maxHeartbeats 11000000 in -- collect this weight after the unit and d
 theorem eq_termsN21_1 :
     termsN21_1 z = pieceN21_1 z := by
   simp only [pieceL02_1,pieceL11_0,pieceN02_8,pieceN11_1,pieceN20_0,pieceW02_3,pieceW11_2,pieceW12_3,pieceW20_m5,pieceW21_2,pieceW30_1,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,termsN21_1,pieceN21_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((4 * z.K * z.r ^ 2 * z.X * z.adjust ^ 3 + (-3) * z.K * z.r ^ 2 * z.p * z.adjust ^ 3) +
-    ((-3/2) * z.K * z.r ^ 2 * z.adjust ^ 2 * z.D (z.adjust) + (-2) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (-1) * z.K * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust)) +
-    ((z.K * z.r * z.X * z.p ^ 2 * z.adjust ^ 2 + (1/2) * z.K * z.r * z.X * z.adjust + 4 * z.K * z.r * z.p * z.D (z.p) * z.adjust ^ 2) +
-    ((-3/2) * z.K * z.r * z.p * z.adjust + (-1/2) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (11/2) * z.r * z.X * z.adjust ^ 3))) +
-    ((((-7) * z.r * z.p * z.adjust ^ 3 + (13/2) * z.r * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-2) * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (5/3) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-2) * z.X * z.p * z.adjust * z.D (z.adjust))) +
-    (((-7/3) * z.X * z.adjust + (-4) * z.p ^ 2 * z.adjust * z.D (z.adjust) + 4 * z.p * z.D (z.p) * z.adjust ^ 2) +
-    (4 * z.p * z.adjust * z.D (z.D (z.adjust)) + (-3/2) * z.p * z.adjust + 4 * z.p * z.D (z.adjust) ^ 2)))))*d.data.flow.unit
+  linear_combination ((((((4 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (3 : ℕ) + (-3 : F) * z.K * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (3 : ℕ)) +
+    ((-3/2 : F) * z.K * z.r ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (-2 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (-1 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust)) +
+    ((z.K * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.K * z.r * z.X * z.adjust + (4 : F) * z.K * z.r * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((-3/2 : F) * z.K * z.r * z.p * z.adjust + (-1/2 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (11/2 : F) * z.r * z.X * z.adjust ^ (3 : ℕ)))) +
+    ((((-7 : F) * z.r * z.p * z.adjust ^ (3 : ℕ) + (13/2 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (5/3 : F) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-2 : F) * z.X * z.p * z.adjust * z.D (z.adjust))) +
+    (((-7/3 : F) * z.X * z.adjust + (-4 : F) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (4 : F) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((4 : F) * z.p * z.adjust * z.D (z.D (z.adjust)) + (-3/2 : F) * z.p * z.adjust + (4 : F) * z.p * z.D (z.adjust) ^ (2 : ℕ))))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_1 :
@@ -1170,7 +1170,7 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_0 :
     termsN21_0 z = pieceN21_0 z := by
   simp only [pieceW02_3,pieceW11_2,pieceW21_1,pieceW30_0,piecef2_m2,piecef2_m8,termsN21_0,pieceN21_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((1/2) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-1/2) * z.K * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust + (1/2) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust))*d.data.flow.unit
+  linear_combination (((1/2 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-1/2 : F) * z.K * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2 : F) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_0 :
@@ -1200,14 +1200,14 @@ set_option maxHeartbeats 10000000 in -- collect this weight after the unit and d
 theorem eq_termsN21_m1 :
     termsN21_m1 z = pieceN21_m1 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL11_0,pieceL11_m2,pieceN02_6,pieceN11_1,pieceN11_m1,pieceN20_0,pieceN20_m2,pieceW12_1,pieceW20_m5,pieceW21_0,pieceW30_m1,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsN21_m1,pieceN21_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((9 * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (-5) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2) +
-    (z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2) * z.K * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust + (-1) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 4)) +
-    (((-1) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + 2 * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust + (1/2) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I)) +
-    (8 * z.K * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (-3/2) * z.K * z.r * algebraMap ℝ F (z.c.I) * z.p + (23/2) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2))) +
-    (((z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-5) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2) +
-    (9 * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust + (-1) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p * z.adjust)) +
-    (((-1) * z.X * algebraMap ℝ F (z.c.I) ^ 4 + z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + 2 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust) +
-    ((-1) * z.X * algebraMap ℝ F (z.c.I) + 8 * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (-5/2) * algebraMap ℝ F (z.c.I) * z.p)))))*d.data.flow.unit
+  linear_combination ((((((9 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (-5 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ)) +
+    (z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (1/2 : F) * z.K * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (-1 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (4 : ℕ))) +
+    (((-1 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust + (1/2 : F) * z.K * z.r * z.X * algebraMap ℝ F (z.c.I)) +
+    ((8 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (-3/2 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) * z.p + (23/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ)))) +
+    (((z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-5 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ)) +
+    ((9 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust)) +
+    (((-1 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (4 : ℕ) + z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust) +
+    ((-1 : F) * z.X * algebraMap ℝ F (z.c.I) + (8 : F) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + (-5/2 : F) * algebraMap ℝ F (z.c.I) * z.p)))))*d.data.flow.unit
 
 set_option maxHeartbeats 3000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_m1 :
@@ -1235,7 +1235,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_m2 :
     termsN21_m2 z = pieceN21_m2 z := by
   simp only [pieceW30_m2,piecef2_m2,piecef2_m8,termsN21_m2,pieceN21_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (-1/2) * z.K * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) + z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
+  linear_combination ((z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (-1/2 : F) * z.K * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) + z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_m2 :
@@ -1258,10 +1258,10 @@ set_option maxHeartbeats 8000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_m3 :
     termsN21_m3 z = pieceN21_m3 z := by
   simp only [pieceL02_m1,pieceL11_m2,pieceL11_m4,pieceN02_4,pieceN11_1,pieceN11_m1,pieceN20_m2,pieceN20_m4,pieceW12_m1,pieceW21_m2,pieceW30_m3,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsN21_m3,pieceN21_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((6 * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (5/2) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust)) +
-    ((1/2) * z.K * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p ^ 2 + 4 * z.K * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.p) + (13/2) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust)) +
-    (((-2) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + 7 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (13/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust)) +
-    ((-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p + 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p ^ 2 + 4 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.p)))))*d.data.flow.unit
+  linear_combination (((((6 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (5/2 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((1/2 : F) * z.K * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + z.K * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (4 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.p) + (13/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust)) +
+    (((-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (7 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (13/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p + (2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.p)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_m3 :
@@ -1283,7 +1283,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN21_m4 :
     termsN21_m4 z = pieceN21_m4 z := by
   simp only [piecef2_m8,termsN21_m4,pieceN21_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((1/2) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) + (1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
+  linear_combination (((1/2 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) + (1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_m4 :
@@ -1313,14 +1313,14 @@ set_option maxHeartbeats 15000000 in -- collect this weight after the unit and d
 theorem eq_termsN21_m5 :
     termsN21_m5 z = pieceN21_m5 z := by
   simp only [pieceL02_1,pieceL02_m5,pieceL11_0,pieceL11_m4,pieceL11_m6,pieceN02_2,pieceN11_1,pieceN11_m1,pieceN11_m5,pieceN20_0,pieceN20_m4,pieceN20_m6,pieceW11_m4,pieceW12_m3,pieceW20_m5,pieceW21_m4,pieceW30_m5,piecef2_m1,piecef2_m13,piecef2_m5,piecef2_m7,piecef2_m9,termsN21_m5,pieceN21_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((((-2) * z.K * z.r ^ 3 * z.X * z.adjust ^ 2 + (-3/2) * z.K * z.r ^ 3 * z.adjust * z.D (z.adjust) + z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3) +
-    ((1/4) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.e) + (-1) * z.K * z.r ^ 2 * z.X * z.p ^ 2 * z.adjust + (-1/8) * z.K * z.r ^ 2 * z.X + z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.p)) +
-    (((-4) * z.K * z.r ^ 2 * z.p * z.D (z.p) * z.adjust + (1/2) * z.K * z.r ^ 2 * z.p + (35/4) * z.r ^ 2 * z.X * z.adjust ^ 2 + z.r ^ 2 * z.p * z.adjust ^ 2) +
-    (z.r ^ 2 * z.adjust * z.D (z.adjust) + 10 * z.r * z.X ^ 2 * z.p * z.adjust + (1/2) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 + z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P)))) +
-    ((((-3/4) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-33/2) * z.r * z.X * z.p ^ 2 * z.adjust + (15/2) * z.r * z.X * z.p * z.D (z.adjust) + (1/2) * z.r * z.X * z.D (z.p) * z.adjust) +
-    ((5/8) * z.r * z.X + 5 * z.r * algebraMap ℝ F (z.c.I) ^ 3 * z.p + 7 * z.r * z.p ^ 3 * z.adjust + (-21/2) * z.r * z.p ^ 2 * z.D (z.adjust))) +
-    ((4 * z.r * z.p * z.D (z.p) * z.adjust + (5/2) * z.r * z.p * z.D (z.D (z.adjust)) + (1/2) * z.r * z.D (z.D (z.p)) * z.adjust + (-1) * z.X * z.p ^ 4) +
-    ((-2) * z.X * z.p ^ 2 * z.D (z.p) + (-4) * z.p ^ 3 * z.D (z.p) + 4 * z.p ^ 2 * z.D (z.D (z.p)) + 4 * z.p * z.D (z.p) ^ 2)))))*d.data.flow.unit
+  linear_combination ((((((-2 : F) * z.K * z.r ^ (3 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (-3/2 : F) * z.K * z.r ^ (3 : ℕ) * z.adjust * z.D (z.adjust) + z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ)) +
+    ((1/4 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.e) + (-1 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.p ^ (2 : ℕ) * z.adjust + (-1/8 : F) * z.K * z.r ^ (2 : ℕ) * z.X + z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p)) +
+    (((-4 : F) * z.K * z.r ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust + (1/2 : F) * z.K * z.r ^ (2 : ℕ) * z.p + (35/4 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ)) +
+    (z.r ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (10 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust + (1/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P)))) +
+    ((((-3/4 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-33/2 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust + (15/2 : F) * z.r * z.X * z.p * z.D (z.adjust) + (1/2 : F) * z.r * z.X * z.D (z.p) * z.adjust) +
+    ((5/8 : F) * z.r * z.X + (5 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (7 : F) * z.r * z.p ^ (3 : ℕ) * z.adjust + (-21/2 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.adjust))) +
+    (((4 : F) * z.r * z.p * z.D (z.p) * z.adjust + (5/2 : F) * z.r * z.p * z.D (z.D (z.adjust)) + (1/2 : F) * z.r * z.D (z.D (z.p)) * z.adjust + (-1 : F) * z.X * z.p ^ (4 : ℕ)) +
+    ((-2 : F) * z.X * z.p ^ (2 : ℕ) * z.D (z.p) + (-4 : F) * z.p ^ (3 : ℕ) * z.D (z.p) + (4 : F) * z.p ^ (2 : ℕ) * z.D (z.D (z.p)) + (4 : F) * z.p * z.D (z.p) ^ (2 : ℕ))))))*d.data.flow.unit
 
 set_option maxHeartbeats 4000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN21_m5 :
@@ -1511,18 +1511,18 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN12_8 (z : Jet F) : F := ((1/2) * z.K * z.adjust ^ 2 + (7/2) * z.adjust ^ 4)
+def pieceN12_8 (z : Jet F) : F := ((1/2 : F) * z.K * z.adjust ^ (2 : ℕ) + (7/2 : F) * z.adjust ^ (4 : ℕ))
 
-def pieceN12_6 (z : Jet F) : F := ((-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + 2 * z.K * algebraMap ℝ F (z.c.I) * z.adjust + 10 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3)
+def pieceN12_6 (z : Jet F) : F := ((-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.adjust + (10 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ))
 
-def pieceN12_4 (z : Jet F) : F := ((-2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (3/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 + 9 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2)
+def pieceN12_4 (z : Jet F) : F := ((-2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (3/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (9 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ))
 
-def pieceN12_2 (z : Jet F) : F := ((((-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (-1/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) + (2/3) * z.K * z.X ^ 2 + (-5/2) * z.K * z.X * z.p) +
-    ((z.K * z.p ^ 2 + (1/6) * z.K * z.D (z.p)) +
-    ((-16) * z.r * z.adjust ^ 3 + (-1) * z.X ^ 2 * z.adjust ^ 2 + (-13/3) * z.X * z.p * z.adjust ^ 2))) +
-    (((-13/3) * z.X * z.adjust * z.D (z.adjust) + 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (7/3) * algebraMap ℝ F (z.c.e) * z.adjust + (-1) * z.p ^ 2 * z.adjust ^ 2) +
-    (((-22/3) * z.p * z.adjust * z.D (z.adjust) + (-7) * z.D (z.p) * z.adjust ^ 2) +
-    ((2/3) * z.adjust * z.D (z.D (z.adjust)) + (-15/2) * z.adjust + (13/6) * z.D (z.adjust) ^ 2))))
+def pieceN12_2 (z : Jet F) : F := ((((-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-1/3 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) + (2/3 : F) * z.K * z.X ^ (2 : ℕ) + (-5/2 : F) * z.K * z.X * z.p) +
+    ((z.K * z.p ^ (2 : ℕ) + (1/6 : F) * z.K * z.D (z.p)) +
+    ((-16 : F) * z.r * z.adjust ^ (3 : ℕ) + (-1 : F) * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-13/3 : F) * z.X * z.p * z.adjust ^ (2 : ℕ)))) +
+    (((-13/3 : F) * z.X * z.adjust * z.D (z.adjust) + (2 : F) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (7/3 : F) * algebraMap ℝ F (z.c.e) * z.adjust + (-1 : F) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)) +
+    (((-22/3 : F) * z.p * z.adjust * z.D (z.adjust) + (-7 : F) * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((2/3 : F) * z.adjust * z.D (z.D (z.adjust)) + (-15/2 : F) * z.adjust + (13/6 : F) * z.D (z.adjust) ^ (2 : ℕ)))))
 
 def termsN12_8 (z : Jet F) : F := ((algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.adjust * z.adjust * pieceL11_0 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * pieceW11_2 z) +
     (algebraMap ℝ F ((3)) * z.K * z.r * z.r * z.adjust * z.adjust * pieceN02_8 z + algebraMap ℝ F ((6)) * z.r * z.adjust * pieceW03_10 z + algebraMap ℝ F ((1)) * pieceN02_8 z))
@@ -1532,7 +1532,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN12_8 :
     termsN12_8 z = pieceN12_8 z := by
   simp only [pieceL11_0,pieceN02_8,pieceW03_10,pieceW11_2,termsN12_8,pieceN12_8,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((9/2) * z.K * z.r * z.adjust ^ 4 + (7/2) * z.adjust ^ 4))*d.data.flow.unit
+  linear_combination (((9/2 : F) * z.K * z.r * z.adjust ^ (4 : ℕ) + (7/2 : F) * z.adjust ^ (4 : ℕ)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN12_8 :
@@ -1549,7 +1549,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN12_6 :
     termsN12_6 z = pieceN12_6 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceN02_6,pieceN02_8,pieceW03_8,pieceW11_2,termsN12_6,pieceN12_6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((13 * z.K * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + z.K * algebraMap ℝ F (z.c.I) * z.adjust + 10 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3))*d.data.flow.unit
+  linear_combination (((13 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + z.K * algebraMap ℝ F (z.c.I) * z.adjust + (10 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN12_6 :
@@ -1566,7 +1566,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN12_4 :
     termsN12_4 z = pieceN12_4 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceL11_m4,pieceN02_4,pieceN02_6,pieceN02_8,pieceW03_6,termsN12_4,pieceN12_4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((12 * z.K * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + (-2) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * algebraMap ℝ F (z.c.I) ^ 2 + 9 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2))*d.data.flow.unit
+  linear_combination (((12 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-2 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (9 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN12_4 :
@@ -1597,11 +1597,11 @@ set_option maxHeartbeats 10000000 in -- collect this weight after the unit and d
 theorem eq_termsN12_2 :
     termsN12_2 z = pieceN12_2 z := by
   simp only [pieceL02_1,pieceL11_0,pieceL11_m2,pieceL11_m4,pieceL11_m6,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN11_1,pieceN20_0,pieceW02_3,pieceW03_4,pieceW11_2,pieceW11_m4,pieceW12_3,pieceW21_2,piecef2_m1,termsN12_2,pieceN12_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((-3) * z.K * z.r ^ 2 * z.adjust ^ 3 + 3 * z.K * z.r * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (-1/2) * z.K * z.r * z.p ^ 2 * z.adjust ^ 2 + (-5/2) * z.K * z.r * z.D (z.p) * z.adjust ^ 2) +
-    ((-1) * z.K * z.r * z.adjust + (-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (1/2) * z.K * z.p ^ 2 + (1/2) * z.r * z.adjust ^ 3)) +
-    (((-5/2) * z.X * z.p * z.adjust ^ 2 + (-3/2) * z.X * z.adjust * z.D (z.adjust) + 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (3/2) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    (((-1) * z.p ^ 2 * z.adjust ^ 2 + (-5) * z.p * z.adjust * z.D (z.adjust)) +
-    ((-9/2) * z.D (z.p) * z.adjust ^ 2 + (-3/2) * z.adjust * z.D (z.D (z.adjust)) + (-4) * z.adjust)))))*d.data.flow.unit
+  linear_combination (((((-3 : F) * z.K * z.r ^ (2 : ℕ) * z.adjust ^ (3 : ℕ) + (3 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (-1/2 : F) * z.K * z.r * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-5/2 : F) * z.K * z.r * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((-1 : F) * z.K * z.r * z.adjust + (-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (1/2 : F) * z.K * z.p ^ (2 : ℕ) + (1/2 : F) * z.r * z.adjust ^ (3 : ℕ))) +
+    (((-5/2 : F) * z.X * z.p * z.adjust ^ (2 : ℕ) + (-3/2 : F) * z.X * z.adjust * z.D (z.adjust) + (2 : F) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (3/2 : F) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    (((-1 : F) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-5 : F) * z.p * z.adjust * z.D (z.adjust)) +
+    ((-9/2 : F) * z.D (z.p) * z.adjust ^ (2 : ℕ) + (-3/2 : F) * z.adjust * z.D (z.D (z.adjust)) + (-4 : F) * z.adjust)))))*d.data.flow.unit
 
 set_option maxHeartbeats 3000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN12_2 :
@@ -1723,21 +1723,21 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN03_9 (z : Jet F) : F := ((1/2) * z.K ^ 2 * z.p * z.adjust + (-1/3) * z.K * z.X * z.adjust ^ 3 + (-2/3) * z.K * z.p * z.adjust ^ 3 + (-1) * z.K * z.adjust ^ 2 * z.D (z.adjust))
+def pieceN03_9 (z : Jet F) : F := ((1/2 : F) * z.K ^ (2 : ℕ) * z.p * z.adjust + (-1/3 : F) * z.K * z.X * z.adjust ^ (3 : ℕ) + (-2/3 : F) * z.K * z.p * z.adjust ^ (3 : ℕ) + (-1 : F) * z.K * z.adjust ^ (2 : ℕ) * z.D (z.adjust))
 
-def pieceN03_7 (z : Jet F) : F := (((1/2) * z.K ^ 2 * algebraMap ℝ F (z.c.I) * z.p + (-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2) +
-    ((-1/2) * z.K * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-2) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (-2) * z.K * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)))
+def pieceN03_7 (z : Jet F) : F := (((1/2 : F) * z.K ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ)) +
+    ((-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (-2 : F) * z.K * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)))
 
-def pieceN03_5 (z : Jet F) : F := ((-1) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-1) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust))
+def pieceN03_5 (z : Jet F) : F := ((-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-1 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust))
 
-def pieceN03_3 (z : Jet F) : F := (((((2/3) * z.K * z.X ^ 2 * z.p * z.adjust + (1/3) * z.K * z.X ^ 2 * z.D (z.adjust)) +
-    ((-1/3) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 3 + (-1/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (-1/6) * z.K * z.X * algebraMap ℝ F (z.c.e))) +
-    ((z.K * z.X * z.p ^ 2 * z.adjust + z.K * z.X * z.p * z.D (z.adjust) + z.K * z.X * z.D (z.p) * z.adjust) +
-    ((1/3) * z.K * z.X * z.D (z.D (z.adjust)) + (1/3) * z.K * z.X + (-2/3) * z.K * algebraMap ℝ F (z.c.I) ^ 3 * z.p))) +
-    ((((-1/3) * z.K * algebraMap ℝ F (z.c.e) * z.p + (2/3) * z.K * z.p ^ 3 * z.adjust + z.K * z.p ^ 2 * z.D (z.adjust)) +
-    (2 * z.K * z.p * z.D (z.p) * z.adjust + (2/3) * z.K * z.p * z.D (z.D (z.adjust)) + (5/12) * z.K * z.p)) +
-    ((z.K * z.D (z.p) * z.D (z.adjust) + (2/3) * z.K * z.D (z.D (z.p)) * z.adjust + (1/6) * z.K * z.D (z.D (z.D (z.adjust)))) +
-    ((9/2) * z.X * z.adjust ^ 2 + (5/3) * z.p * z.adjust ^ 2 + 4 * z.adjust * z.D (z.adjust)))))
+def pieceN03_3 (z : Jet F) : F := (((((2/3 : F) * z.K * z.X ^ (2 : ℕ) * z.p * z.adjust + (1/3 : F) * z.K * z.X ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1/3 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-1/6 : F) * z.K * z.X * algebraMap ℝ F (z.c.e))) +
+    ((z.K * z.X * z.p ^ (2 : ℕ) * z.adjust + z.K * z.X * z.p * z.D (z.adjust) + z.K * z.X * z.D (z.p) * z.adjust) +
+    ((1/3 : F) * z.K * z.X * z.D (z.D (z.adjust)) + (1/3 : F) * z.K * z.X + (-2/3 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p))) +
+    ((((-1/3 : F) * z.K * algebraMap ℝ F (z.c.e) * z.p + (2/3 : F) * z.K * z.p ^ (3 : ℕ) * z.adjust + z.K * z.p ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((2 : F) * z.K * z.p * z.D (z.p) * z.adjust + (2/3 : F) * z.K * z.p * z.D (z.D (z.adjust)) + (5/12 : F) * z.K * z.p)) +
+    ((z.K * z.D (z.p) * z.D (z.adjust) + (2/3 : F) * z.K * z.D (z.D (z.p)) * z.adjust + (1/6 : F) * z.K * z.D (z.D (z.D (z.adjust)))) +
+    ((9/2 : F) * z.X * z.adjust ^ (2 : ℕ) + (5/3 : F) * z.p * z.adjust ^ (2 : ℕ) + (4 : F) * z.adjust * z.D (z.adjust)))))
 
 def termsN03_9 (z : Jet F) : F := ((algebraMap ℝ F ((-1)) * z.K * z.K * z.r * z.adjust * z.adjust * pieceL02_1 z + algebraMap ℝ F ((1)) * z.K * z.K * z.r * z.adjust * pieceW02_3 z + algebraMap ℝ F ((-3)) * z.K * z.r * z.X * z.adjust * pieceN02_8 z) +
     (algebraMap ℝ F ((2)) * z.K * z.r * z.p * z.adjust * pieceN02_8 z + algebraMap ℝ F ((-1)) * z.K * z.r * z.adjust * z.D (pieceN02_8 z) + algebraMap ℝ F ((-3)) * z.X * pieceW03_10 z + algebraMap ℝ F ((-1)) * z.D (pieceW03_10 z)))
@@ -1747,7 +1747,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN03_9 :
     termsN03_9 z = pieceN03_9 z := by
   simp only [pieceL02_1,pieceN02_8,pieceW02_3,pieceW03_10,termsN03_9,pieceN03_9,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((1/2) * z.K ^ 2 * z.p * z.adjust + (-1/2) * z.K * z.X * z.adjust ^ 3 + (-1) * z.K * z.p * z.adjust ^ 3 + (-3/2) * z.K * z.adjust ^ 2 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((1/2 : F) * z.K ^ (2 : ℕ) * z.p * z.adjust + (-1/2 : F) * z.K * z.X * z.adjust ^ (3 : ℕ) + (-1 : F) * z.K * z.p * z.adjust ^ (3 : ℕ) + (-3/2 : F) * z.K * z.adjust ^ (2 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN03_9 :
@@ -1766,8 +1766,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsN03_7 :
     termsN03_7 z = pieceN03_7 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceN02_6,pieceN02_8,pieceW02_3,pieceW03_8,termsN03_7,pieceN03_7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((1/2) * z.K ^ 2 * algebraMap ℝ F (z.c.I) * z.p + (-3/2) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2) +
-    ((-1/2) * z.K * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-3) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (-3) * z.K * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust))))*d.data.flow.unit
+  linear_combination ((((1/2 : F) * z.K ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p + (-3/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ)) +
+    ((-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-3 : F) * z.K * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (-3 : F) * z.K * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN03_7 :
@@ -1788,7 +1788,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN03_5 :
     termsN03_5 z = pieceN03_5 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceN02_4,pieceN02_6,pieceW03_6,termsN03_5,pieceN03_5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-3/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-3) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-3/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-3/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-3 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-3/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN03_5 :
@@ -1813,10 +1813,10 @@ set_option maxHeartbeats 9000000 in -- collect this weight after the unit and de
 theorem eq_termsN03_3 :
     termsN03_3 z = pieceN03_3 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL02_m5,pieceL11_0,pieceN02_2,pieceN02_4,pieceN02_8,pieceN11_1,pieceW02_3,pieceW03_4,pieceW12_3,termsN03_3,pieceN03_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((-1/4) * z.K ^ 2 * z.r * z.p + (-1/4) * z.K * z.r * z.X * z.adjust ^ 2 + 2 * z.K * z.r * z.p * z.adjust ^ 2) +
-    (z.K * z.r * z.adjust * z.D (z.adjust) + (-1/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 3 + (-1/2) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (1/2) * z.K * z.X * z.p ^ 2 * z.adjust)) +
-    (((1/2) * z.K * z.X * z.D (z.p) * z.adjust + (-1) * z.K * algebraMap ℝ F (z.c.I) ^ 3 * z.p + z.K * z.p * z.D (z.p) * z.adjust + (1/4) * z.K * z.p) +
-    ((1/2) * z.K * z.D (z.D (z.p)) * z.adjust + (3/4) * z.X * z.adjust ^ 2 + (-5/6) * z.p * z.adjust ^ 2 + (4/3) * z.adjust * z.D (z.adjust)))))*d.data.flow.unit
+  linear_combination (((((-1/4 : F) * z.K ^ (2 : ℕ) * z.r * z.p + (-1/4 : F) * z.K * z.r * z.X * z.adjust ^ (2 : ℕ) + (2 : F) * z.K * z.r * z.p * z.adjust ^ (2 : ℕ)) +
+    (z.K * z.r * z.adjust * z.D (z.adjust) + (-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (-1/2 : F) * z.K * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (1/2 : F) * z.K * z.X * z.p ^ (2 : ℕ) * z.adjust)) +
+    (((1/2 : F) * z.K * z.X * z.D (z.p) * z.adjust + (-1 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + z.K * z.p * z.D (z.p) * z.adjust + (1/4 : F) * z.K * z.p) +
+    ((1/2 : F) * z.K * z.D (z.D (z.p)) * z.adjust + (3/4 : F) * z.X * z.adjust ^ (2 : ℕ) + (-5/6 : F) * z.p * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.adjust * z.D (z.adjust)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN03_3 :
@@ -1906,36 +1906,36 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceL21_0 (z : Jet F) : F := ((((-27/2) * z.r ^ 2 * z.adjust ^ 4 + (-2) * z.r * z.X * z.p * z.adjust ^ 3 + (-3) * z.r * z.X * z.adjust ^ 2 * z.D (z.adjust) + 4 * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ 2) +
-    ((-8) * z.r * z.p * z.adjust ^ 2 * z.D (z.adjust) + 8 * z.r * z.adjust ^ 2 * z.D (z.D (z.adjust)) + (-10) * z.r * z.adjust ^ 2 + 12 * z.r * z.adjust * z.D (z.adjust) ^ 2)) +
-    (((-1) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust + 2 * z.X ^ 2 * z.adjust + 2 * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + z.X * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
-    (((-7) * z.X * z.p * z.adjust + (-1/2) * z.X * z.D (z.adjust)) +
-    (2 * z.p ^ 2 * z.adjust + z.p * z.D (z.adjust) + 2 * z.D (z.p) * z.adjust))))
+def pieceL21_0 (z : Jet F) : F := ((((-27/2 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (4 : ℕ) + (-2 : F) * z.r * z.X * z.p * z.adjust ^ (3 : ℕ) + (-3 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (4 : F) * z.r * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ)) +
+    ((-8 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (8 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust)) + (-10 : F) * z.r * z.adjust ^ (2 : ℕ) + (12 : F) * z.r * z.adjust * z.D (z.adjust) ^ (2 : ℕ))) +
+    (((-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust + (2 : F) * z.X ^ (2 : ℕ) * z.adjust + (2 : F) * z.X * algebraMap ℝ F (z.c.e) * z.p * z.adjust + z.X * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
+    (((-7 : F) * z.X * z.p * z.adjust + (-1/2 : F) * z.X * z.D (z.adjust)) +
+    ((2 : F) * z.p ^ (2 : ℕ) * z.adjust + z.p * z.D (z.adjust) + (2 : F) * z.D (z.p) * z.adjust))))
 
-def pieceL21_m1 (z : Jet F) : F := (4 * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.p * z.adjust + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
+def pieceL21_m1 (z : Jet F) : F := ((4 : F) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.p * z.adjust + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
 
-def pieceL21_m2 (z : Jet F) : F := (((((-28) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (-1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2) +
-    ((-2) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (-4) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-8) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust))) +
-    ((4 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (-8) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
-    (8 * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-13) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + 8 * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ 2))) +
-    ((((-1) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.D (z.adjust)) +
-    ((-1) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + 2 * z.X ^ 2 * algebraMap ℝ F (z.c.I) + (-1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))) +
-    ((2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-7) * z.X * algebraMap ℝ F (z.c.I) * z.p) +
-    ((-2) * z.X * algebraMap ℝ F (z.c.P) * z.p + 2 * algebraMap ℝ F (z.c.I) * z.p ^ 2 + 2 * algebraMap ℝ F (z.c.I) * z.D (z.p)))))
+def pieceL21_m2 (z : Jet F) : F := (((((-28 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (-1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ)) +
+    ((-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (-4 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-8 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust))) +
+    (((4 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
+    ((8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-13 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ (2 : ℕ)))) +
+    ((((-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.D (z.adjust)) +
+    ((-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) + (2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) + (-1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e))) +
+    (((2 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-7 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p) +
+    ((-2 : F) * z.X * algebraMap ℝ F (z.c.P) * z.p + (2 : F) * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) + (2 : F) * algebraMap ℝ F (z.c.I) * z.D (z.p)))))
 
-def pieceL21_m3 (z : Jet F) : F := (4 * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) + z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p)
+def pieceL21_m3 (z : Jet F) : F := ((4 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.p)
 
-def pieceL21_m4 (z : Jet F) : F := (((-15) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + 2 * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust) +
-    ((-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust) + z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-1) * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p))
+def pieceL21_m4 (z : Jet F) : F := (((-15 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust) +
+    ((-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust) + z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p))
 
-def pieceL21_m6 (z : Jet F) : F := ((((34 * z.r ^ 3 * z.adjust ^ 3 + 22 * z.r ^ 2 * z.X ^ 2 * z.adjust ^ 2 + (-35) * z.r ^ 2 * z.X * z.p * z.adjust ^ 2) +
-    (28 * z.r ^ 2 * z.X * z.adjust * z.D (z.adjust) + (-2) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.adjust + 19 * z.r ^ 2 * z.p ^ 2 * z.adjust ^ 2)) +
-    (((-30) * z.r ^ 2 * z.p * z.adjust * z.D (z.adjust) + 6 * z.r ^ 2 * z.D (z.p) * z.adjust ^ 2 + 8 * z.r ^ 2 * z.adjust * z.D (z.D (z.adjust))) +
-    (6 * z.r ^ 2 * z.adjust + (7/2) * z.r ^ 2 * z.D (z.adjust) ^ 2 + (3/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e)))) +
-    ((((-1/2) * z.r * z.X ^ 2 + 2 * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.p + (-2) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-2) * z.r * z.X * z.p ^ 3 * z.adjust + z.r * z.X * z.p ^ 2 * z.D (z.adjust) + (-4) * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
-    (((7/2) * z.r * z.X * z.p + (-8) * z.r * z.p ^ 2 * z.D (z.p) * z.adjust + (-1/2) * z.r * z.p ^ 2) +
-    (4 * z.r * z.p * z.D (z.p) * z.D (z.adjust) + 8 * z.r * z.p * z.D (z.D (z.p)) * z.adjust + 8 * z.r * z.D (z.p) ^ 2 * z.adjust + (-1/2) * z.r * z.D (z.p)))))
+def pieceL21_m6 (z : Jet F) : F := (((((34 : F) * z.r ^ (3 : ℕ) * z.adjust ^ (3 : ℕ) + (22 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-35 : F) * z.r ^ (2 : ℕ) * z.X * z.p * z.adjust ^ (2 : ℕ)) +
+    ((28 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust * z.D (z.adjust) + (-2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust + (19 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ))) +
+    (((-30 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust * z.D (z.adjust) + (6 : F) * z.r ^ (2 : ℕ) * z.D (z.p) * z.adjust ^ (2 : ℕ) + (8 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.D (z.adjust))) +
+    ((6 : F) * z.r ^ (2 : ℕ) * z.adjust + (7/2 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) ^ (2 : ℕ) + (3/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e)))) +
+    ((((-1/2 : F) * z.r * z.X ^ (2 : ℕ) + (2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-2 : F) * z.r * z.X * z.p ^ (3 : ℕ) * z.adjust + z.r * z.X * z.p ^ (2 : ℕ) * z.D (z.adjust) + (-4 : F) * z.r * z.X * z.p * z.D (z.p) * z.adjust)) +
+    (((7/2 : F) * z.r * z.X * z.p + (-8 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust + (-1/2 : F) * z.r * z.p ^ (2 : ℕ)) +
+    ((4 : F) * z.r * z.p * z.D (z.p) * z.D (z.adjust) + (8 : F) * z.r * z.p * z.D (z.D (z.p)) * z.adjust + (8 : F) * z.r * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-1/2 : F) * z.r * z.D (z.p)))))
 
 def termsL21_0 (z : Jet F) : F := ((algebraMap ℝ F ((1)) * z.r * z.adjust * pieceW11_2 z + algebraMap ℝ F ((-2)) * pieceN11_1 z * piecef2_m1 z + algebraMap ℝ F ((-2)) * pieceN20_0 z * pieceL11_0 z) +
     (algebraMap ℝ F ((-3)) * pieceN20_0 z + algebraMap ℝ F ((1)) * pieceL11_0 z + algebraMap ℝ F ((3)) * pieceN30_0 z + algebraMap ℝ F ((-3))))
@@ -2119,33 +2119,33 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceL12_1 (z : Jet F) : F := (((((-1/6) * z.K * z.X ^ 3 * algebraMap ℝ F (z.c.e) + (1/3) * z.K * z.X ^ 3 + (1/3) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-8/3) * z.K * z.X ^ 2 * z.p + 2 * z.K * z.X * z.p ^ 2 + 2 * z.K * z.X * z.D (z.p))) +
-    (((-2/3) * z.K * z.p * z.D (z.p) + (-1/3) * z.K * z.D (z.D (z.p)) + 5 * z.r * z.X * z.adjust ^ 3) +
-    ((-2/3) * z.r * z.p * z.adjust ^ 3 + (43/3) * z.r * z.adjust ^ 2 * z.D (z.adjust) + (4/3) * z.X * algebraMap ℝ F (z.c.e) * z.adjust))) +
-    ((((-4/3) * z.X * z.p * z.adjust * z.D (z.adjust) + (2/3) * z.X * z.D (z.p) * z.adjust ^ 2 + 2 * z.X * z.adjust * z.D (z.D (z.adjust))) +
-    ((-10/3) * z.X * z.adjust + 2 * z.X * z.D (z.adjust) ^ 2 + (-2/3) * algebraMap ℝ F (z.c.e) * z.D (z.adjust))) +
-    (((8/3) * z.p * z.adjust * z.D (z.D (z.adjust)) + (1/2) * z.p * z.adjust + (8/3) * z.p * z.D (z.adjust) ^ 2) +
-    ((8/3) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-4) * z.D (z.adjust) * z.D (z.D (z.adjust)) + 3 * z.D (z.adjust)))))
+def pieceL12_1 (z : Jet F) : F := (((((-1/6 : F) * z.K * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) + (1/3 : F) * z.K * z.X ^ (3 : ℕ) + (1/3 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-8/3 : F) * z.K * z.X ^ (2 : ℕ) * z.p + (2 : F) * z.K * z.X * z.p ^ (2 : ℕ) + (2 : F) * z.K * z.X * z.D (z.p))) +
+    (((-2/3 : F) * z.K * z.p * z.D (z.p) + (-1/3 : F) * z.K * z.D (z.D (z.p)) + (5 : F) * z.r * z.X * z.adjust ^ (3 : ℕ)) +
+    ((-2/3 : F) * z.r * z.p * z.adjust ^ (3 : ℕ) + (43/3 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (4/3 : F) * z.X * algebraMap ℝ F (z.c.e) * z.adjust))) +
+    ((((-4/3 : F) * z.X * z.p * z.adjust * z.D (z.adjust) + (2/3 : F) * z.X * z.D (z.p) * z.adjust ^ (2 : ℕ) + (2 : F) * z.X * z.adjust * z.D (z.D (z.adjust))) +
+    ((-10/3 : F) * z.X * z.adjust + (2 : F) * z.X * z.D (z.adjust) ^ (2 : ℕ) + (-2/3 : F) * algebraMap ℝ F (z.c.e) * z.D (z.adjust))) +
+    (((8/3 : F) * z.p * z.adjust * z.D (z.D (z.adjust)) + (1/2 : F) * z.p * z.adjust + (8/3 : F) * z.p * z.D (z.adjust) ^ (2 : ℕ)) +
+    ((8/3 : F) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3 : F) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-4 : F) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (3 : F) * z.D (z.adjust)))))
 
-def pieceL12_0 (z : Jet F) : F := ((-4/3) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-2/3) * z.X * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
+def pieceL12_0 (z : Jet F) : F := ((-4/3 : F) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-2/3 : F) * z.X * algebraMap ℝ F (z.c.j) * z.D (z.adjust))
 
-def pieceL12_m1 (z : Jet F) : F := ((((25/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + (-5/2) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 2) +
-    ((10/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (38/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-4) * z.r * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust))) +
-    (((-2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1) * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.D (z.adjust) + (-1/3) * z.X * algebraMap ℝ F (z.c.I)) +
-    ((-4/3) * z.X * algebraMap ℝ F (z.c.P) + (3/2) * algebraMap ℝ F (z.c.I) * z.p + (-1) * algebraMap ℝ F (z.c.P) * z.p)))
+def pieceL12_m1 (z : Jet F) : F := ((((25/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (-5/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ)) +
+    ((10/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (38/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-4 : F) * z.r * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust))) +
+    (((-2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust + (-1 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.D (z.adjust) + (-1/3 : F) * z.X * algebraMap ℝ F (z.c.I)) +
+    ((-4/3 : F) * z.X * algebraMap ℝ F (z.c.P) + (3/2 : F) * algebraMap ℝ F (z.c.I) * z.p + (-1 : F) * algebraMap ℝ F (z.c.P) * z.p)))
 
-def pieceL12_m3 (z : Jet F) : F := (((13/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + (-1) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + 6 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust) +
-    ((7/3) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust) + (-2) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p + (-2/3) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p)))
+def pieceL12_m3 (z : Jet F) : F := (((13/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (6 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust) +
+    ((7/3 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust) + (-2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.p + (-2/3 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p)))
 
-def pieceL12_m5 (z : Jet F) : F := (((((-209/6) * z.r ^ 2 * z.X * z.adjust ^ 2 + 21 * z.r ^ 2 * z.p * z.adjust ^ 2 + (-74/3) * z.r ^ 2 * z.adjust * z.D (z.adjust)) +
-    ((-10) * z.r * z.X ^ 3 * z.adjust + (62/3) * z.r * z.X ^ 2 * z.p * z.adjust + (-9) * z.r * z.X ^ 2 * z.D (z.adjust) + z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3)) +
-    (((3/2) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (1/3) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-61/3) * z.r * z.X * z.p ^ 2 * z.adjust + (49/3) * z.r * z.X * z.p * z.D (z.adjust)) +
-    ((11/3) * z.r * z.X * z.D (z.p) * z.adjust + (-4) * z.r * z.X * z.D (z.D (z.adjust)) + (2/3) * z.r * z.X + 2 * z.r * algebraMap ℝ F (z.c.I) ^ 3 * z.p))) +
-    ((((-2/3) * z.r * algebraMap ℝ F (z.c.e) * z.p + 6 * z.r * z.p ^ 3 * z.adjust + (-35/3) * z.r * z.p ^ 2 * z.D (z.adjust) + (-38/3) * z.r * z.p * z.D (z.p) * z.adjust) +
-    (6 * z.r * z.p * z.D (z.D (z.adjust)) + (-7/12) * z.r * z.p + (7/3) * z.r * z.D (z.p) * z.D (z.adjust) + (-10/3) * z.r * z.D (z.D (z.p)) * z.adjust)) +
-    (((-7/6) * z.r * z.D (z.D (z.D (z.adjust))) + (-2/3) * z.X * z.p ^ 2 * z.D (z.p) + 2 * z.X * z.p * z.D (z.D (z.p)) + 2 * z.X * z.D (z.p) ^ 2) +
-    ((8/3) * z.p ^ 2 * z.D (z.D (z.p)) + (16/3) * z.p * z.D (z.p) ^ 2 + (-4/3) * z.p * z.D (z.D (z.D (z.p))) + (-4) * z.D (z.p) * z.D (z.D (z.p))))))
+def pieceL12_m5 (z : Jet F) : F := (((((-209/6 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (21 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-74/3 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.adjust)) +
+    ((-10 : F) * z.r * z.X ^ (3 : ℕ) * z.adjust + (62/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust + (-9 : F) * z.r * z.X ^ (2 : ℕ) * z.D (z.adjust) + z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ))) +
+    (((3/2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) + (-61/3 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust + (49/3 : F) * z.r * z.X * z.p * z.D (z.adjust)) +
+    ((11/3 : F) * z.r * z.X * z.D (z.p) * z.adjust + (-4 : F) * z.r * z.X * z.D (z.D (z.adjust)) + (2/3 : F) * z.r * z.X + (2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p))) +
+    ((((-2/3 : F) * z.r * algebraMap ℝ F (z.c.e) * z.p + (6 : F) * z.r * z.p ^ (3 : ℕ) * z.adjust + (-35/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.adjust) + (-38/3 : F) * z.r * z.p * z.D (z.p) * z.adjust) +
+    ((6 : F) * z.r * z.p * z.D (z.D (z.adjust)) + (-7/12 : F) * z.r * z.p + (7/3 : F) * z.r * z.D (z.p) * z.D (z.adjust) + (-10/3 : F) * z.r * z.D (z.D (z.p)) * z.adjust)) +
+    (((-7/6 : F) * z.r * z.D (z.D (z.D (z.adjust))) + (-2/3 : F) * z.X * z.p ^ (2 : ℕ) * z.D (z.p) + (2 : F) * z.X * z.p * z.D (z.D (z.p)) + (2 : F) * z.X * z.D (z.p) ^ (2 : ℕ)) +
+    ((8/3 : F) * z.p ^ (2 : ℕ) * z.D (z.D (z.p)) + (16/3 : F) * z.p * z.D (z.p) ^ (2 : ℕ) + (-4/3 : F) * z.p * z.D (z.D (z.D (z.p))) + (-4 : F) * z.D (z.p) * z.D (z.D (z.p))))))
 
 def termsL12_7 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_8 z * piecef2_m1 z + algebraMap ℝ F ((1)) * pieceN21_7 z)
 
@@ -2154,7 +2154,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_7 :
     termsL12_7 z = 0 := by
   simp only [pieceN02_8,pieceN21_7,piecef2_m1,termsL12_7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1) * z.X * z.adjust ^ 4 + (-4) * z.adjust ^ 3 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-1 : F) * z.X * z.adjust ^ (4 : ℕ) + (-4 : F) * z.adjust ^ (3 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 def termsL12_6 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_8 z * piecef2_m2 z + algebraMap ℝ F ((1)) * pieceN21_6 z)
 
@@ -2172,7 +2172,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_5 :
     termsL12_5 z = 0 := by
   simp only [pieceN02_6,pieceN02_8,pieceN21_5,piecef2_m1,piecef2_m3,termsL12_5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-2) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (-8) * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (-8 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 def termsL12_4 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_6 z * piecef2_m2 z + algebraMap ℝ F ((1)) * pieceN21_4 z)
 
@@ -2190,7 +2190,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_3 :
     termsL12_3 z = 0 := by
   simp only [pieceN02_4,pieceN02_6,pieceN02_8,pieceN21_3,piecef2_m1,piecef2_m3,piecef2_m5,termsL12_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-4) * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust))*d.data.flow.unit
+  linear_combination ((-4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust))*d.data.flow.unit
 
 def termsL12_2 (z : Jet F) : F := (algebraMap ℝ F ((-2)) * pieceN02_4 z * piecef2_m2 z + algebraMap ℝ F ((1)) * pieceN21_2 z)
 
@@ -2211,9 +2211,9 @@ set_option maxHeartbeats 7000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_1 :
     termsL12_1 z = pieceL12_1 z := by
   simp only [pieceL02_1,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN11_1,pieceN20_0,pieceN21_1,pieceW02_3,pieceW11_2,pieceW20_m5,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,termsL12_1,pieceL12_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-5) * z.r * z.X * z.adjust ^ 3 + 3 * z.r * z.p * z.adjust ^ 3 + (-5/2) * z.r * z.adjust ^ 2 * z.D (z.adjust) + 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust) +
-    ((z.X * z.D (z.p) * z.adjust ^ 2 + 4 * z.p ^ 2 * z.adjust * z.D (z.adjust)) +
-    ((-4) * z.p * z.D (z.p) * z.adjust ^ 2 + z.p * z.adjust + 4 * z.D (z.p) * z.adjust * z.D (z.adjust)))))*d.data.flow.unit
+  linear_combination ((((-5 : F) * z.r * z.X * z.adjust ^ (3 : ℕ) + (3 : F) * z.r * z.p * z.adjust ^ (3 : ℕ) + (-5/2 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust) +
+    ((z.X * z.D (z.p) * z.adjust ^ (2 : ℕ) + (4 : F) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust)) +
+    ((-4 : F) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ) + z.p * z.adjust + (4 : F) * z.D (z.p) * z.adjust * z.D (z.adjust)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL12_1 :
@@ -2231,7 +2231,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_0 :
     termsL12_0 z = pieceL12_0 z := by
   simp only [pieceN02_2,pieceN02_8,pieceN21_0,piecef2_m2,piecef2_m8,termsL12_0,pieceL12_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.r * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL12_0 :
@@ -2249,8 +2249,8 @@ set_option maxHeartbeats 6000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_m1 :
     termsL12_m1 z = pieceL12_m1 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN11_m1,pieceN20_0,pieceN20_m2,pieceN21_m1,pieceW02_3,pieceW20_m5,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsL12_m1,pieceL12_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-10) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 + 5 * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (-5) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
-    (z.X * algebraMap ℝ F (z.c.I) ^ 4 + (-2) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust + (-8) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + algebraMap ℝ F (z.c.I) * z.p)))*d.data.flow.unit
+  linear_combination ((((-10 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) + (5 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (-5 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust)) +
+    (z.X * algebraMap ℝ F (z.c.I) ^ (4 : ℕ) + (-2 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust + (-8 : F) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust + algebraMap ℝ F (z.c.I) * z.p)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL12_m1 :
@@ -2268,7 +2268,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_m2 :
     termsL12_m2 z = 0 := by
   simp only [pieceN02_0,pieceN02_6,pieceN21_m2,piecef2_m2,piecef2_m8,termsL12_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust)*d.data.flow.unit
 
 def termsL12_m3 (z : Jet F) : F := ((algebraMap ℝ F ((-2)) * pieceN02_6 z * piecef2_m9 z + algebraMap ℝ F ((-2)) * pieceN02_4 z * piecef2_m7 z + algebraMap ℝ F ((-2)) * pieceN02_2 z * piecef2_m5 z) +
     (algebraMap ℝ F ((-2)) * pieceN02_0 z * piecef2_m3 z + algebraMap ℝ F ((-2)) * pieceL02_1 z * pieceN20_m4 z + algebraMap ℝ F ((-2)) * pieceL02_m1 z * pieceN20_m2 z + algebraMap ℝ F ((1)) * pieceN21_m3 z))
@@ -2278,8 +2278,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_m3 :
     termsL12_m3 z = pieceL12_m3 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN20_m2,pieceN20_m4,pieceN21_m3,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsL12_m3,pieceL12_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-5) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust + z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-5/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.adjust)) +
-    ((-2) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p ^ 2 + (-1) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p) + (-4) * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.p))))*d.data.flow.unit
+  linear_combination ((((-5 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust + z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-5/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (-1 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p) + (-4 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.p))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL12_m3 :
@@ -2295,7 +2295,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_m4 :
     termsL12_m4 z = 0 := by
   simp only [pieceN02_4,pieceN21_m4,piecef2_m8,termsL12_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j))*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j))*d.data.flow.unit
 
 def termsL12_m5 (z : Jet F) : F := (((algebraMap ℝ F ((1/2)) * z.K * z.r * pieceW20_m5 z + algebraMap ℝ F ((-1/2)) * z.r * z.r * pieceW02_3 z + algebraMap ℝ F ((-2)) * pieceN02_8 z * piecef2_m13 z) +
     (algebraMap ℝ F ((-2)) * pieceN02_4 z * piecef2_m9 z + algebraMap ℝ F ((-2)) * pieceN02_2 z * piecef2_m7 z + algebraMap ℝ F ((-2)) * pieceN02_0 z * piecef2_m5 z + algebraMap ℝ F ((-2)) * pieceN02_m4 z * piecef2_m1 z)) +
@@ -2307,10 +2307,10 @@ set_option maxHeartbeats 8000000 in -- collect this weight after the unit and de
 theorem eq_termsL12_m5 :
     termsL12_m5 z = pieceL12_m5 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL02_m5,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_8,pieceN02_m4,pieceN11_m5,pieceN20_0,pieceN20_m4,pieceN20_m6,pieceN21_m5,pieceW02_3,pieceW11_m4,pieceW20_m5,piecef2_m1,piecef2_m13,piecef2_m5,piecef2_m7,piecef2_m9,termsL12_m5,pieceL12_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((-11/4) * z.r ^ 2 * z.X * z.adjust ^ 2 + 3 * z.r ^ 2 * z.p * z.adjust ^ 2 + 5 * z.r * z.X * z.p ^ 2 * z.adjust) +
-    (5 * z.r * z.X * z.D (z.p) * z.adjust + (-1) * z.r * algebraMap ℝ F (z.c.I) ^ 3 * z.p + (-3) * z.r * z.p ^ 3 * z.adjust + (5/2) * z.r * z.p ^ 2 * z.D (z.adjust))) +
-    (((-3) * z.r * z.p * z.D (z.p) * z.adjust + (-1/2) * z.r * z.p + (5/2) * z.r * z.D (z.p) * z.D (z.adjust)) +
-    (z.X * z.p ^ 4 + z.X * z.p ^ 2 * z.D (z.p) + 4 * z.p ^ 3 * z.D (z.p) + 4 * z.p * z.D (z.p) ^ 2))))*d.data.flow.unit
+  linear_combination (((((-11/4 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (2 : ℕ) + (3 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (5 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust) +
+    ((5 : F) * z.r * z.X * z.D (z.p) * z.adjust + (-1 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (-3 : F) * z.r * z.p ^ (3 : ℕ) * z.adjust + (5/2 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.adjust))) +
+    (((-3 : F) * z.r * z.p * z.D (z.p) * z.adjust + (-1/2 : F) * z.r * z.p + (5/2 : F) * z.r * z.D (z.p) * z.D (z.adjust)) +
+    (z.X * z.p ^ (4 : ℕ) + z.X * z.p ^ (2 : ℕ) * z.D (z.p) + (4 : F) * z.p ^ (3 : ℕ) * z.D (z.p) + (4 : F) * z.p * z.D (z.p) ^ (2 : ℕ)))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL12_m5 :
@@ -2390,17 +2390,17 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceL03_8 (z : Jet F) : F := (1/6) * z.adjust ^ 4
+def pieceL03_8 (z : Jet F) : F := (1/6 : F) * z.adjust ^ (4 : ℕ)
 
-def pieceL03_6 (z : Jet F) : F := (2/3) * algebraMap ℝ F (z.c.I) * z.adjust ^ 3
+def pieceL03_6 (z : Jet F) : F := (2/3 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ)
 
-def pieceL03_4 (z : Jet F) : F := algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2
+def pieceL03_4 (z : Jet F) : F := algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)
 
-def pieceL03_2 (z : Jet F) : F := ((((-1/9) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) + (2/9) * z.K * z.X ^ 2 + (-5/6) * z.K * z.X * z.p + (5/6) * z.K * z.p ^ 2) +
-    ((7/18) * z.K * z.D (z.p) + (-14/3) * z.r * z.adjust ^ 3 + (-1/3) * z.X ^ 2 * z.adjust ^ 2 + (-13/9) * z.X * z.p * z.adjust ^ 2)) +
-    (((-13/9) * z.X * z.adjust * z.D (z.adjust) + (2/3) * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust + (7/9) * algebraMap ℝ F (z.c.e) * z.adjust + (-1) * z.p ^ 2 * z.adjust ^ 2) +
-    (((-34/9) * z.p * z.adjust * z.D (z.adjust) + (-1) * z.D (z.p) * z.adjust ^ 2) +
-    ((2/9) * z.adjust * z.D (z.D (z.adjust)) + (-2) * z.adjust + (7/18) * z.D (z.adjust) ^ 2))))
+def pieceL03_2 (z : Jet F) : F := ((((-1/9 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) + (2/9 : F) * z.K * z.X ^ (2 : ℕ) + (-5/6 : F) * z.K * z.X * z.p + (5/6 : F) * z.K * z.p ^ (2 : ℕ)) +
+    ((7/18 : F) * z.K * z.D (z.p) + (-14/3 : F) * z.r * z.adjust ^ (3 : ℕ) + (-1/3 : F) * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-13/9 : F) * z.X * z.p * z.adjust ^ (2 : ℕ))) +
+    (((-13/9 : F) * z.X * z.adjust * z.D (z.adjust) + (2/3 : F) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust + (7/9 : F) * algebraMap ℝ F (z.c.e) * z.adjust + (-1 : F) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)) +
+    (((-34/9 : F) * z.p * z.adjust * z.D (z.adjust) + (-1 : F) * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((2/9 : F) * z.adjust * z.D (z.D (z.adjust)) + (-2 : F) * z.adjust + (7/18 : F) * z.D (z.adjust) ^ (2 : ℕ)))))
 
 def termsL03_8 (z : Jet F) : F := (algebraMap ℝ F ((-1/3)) * z.K * z.adjust * pieceW11_2 z + algebraMap ℝ F ((2/3)) * pieceN02_8 z * pieceL11_0 z + algebraMap ℝ F ((-1/3)) * pieceN02_8 z + algebraMap ℝ F ((1/3)) * pieceN12_8 z)
 
@@ -2409,7 +2409,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL03_8 :
     termsL03_8 z = pieceL03_8 z := by
   simp only [pieceL11_0,pieceN02_8,pieceN12_8,pieceW11_2,termsL03_8,pieceL03_8,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.adjust ^ 4)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.adjust ^ (4 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL03_8 :
@@ -2425,7 +2425,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL03_6 :
     termsL03_6 z = pieceL03_6 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceN02_6,pieceN02_8,pieceN12_6,pieceW11_2,termsL03_6,pieceL03_6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-8/3) * algebraMap ℝ F (z.c.I) * z.adjust ^ 3)*d.data.flow.unit
+  linear_combination ((-8/3 : F) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL03_6 :
@@ -2442,7 +2442,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsL03_4 :
     termsL03_4 z = pieceL03_4 z := by
   simp only [pieceL11_0,pieceL11_m2,pieceL11_m4,pieceN02_4,pieceN02_6,pieceN02_8,pieceN12_4,termsL03_4,pieceL03_4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-2) * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((-2 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL03_4 :
@@ -2461,7 +2461,7 @@ set_option maxHeartbeats 6000000 in -- collect this weight after the unit and de
 theorem eq_termsL03_2 :
     termsL03_2 z = pieceL03_2 z := by
   simp only [pieceL02_1,pieceL11_0,pieceL11_m2,pieceL11_m4,pieceL11_m6,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN11_1,pieceN12_2,pieceW02_3,pieceW11_2,pieceW11_m4,termsL03_2,pieceL03_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1/3) * z.r * z.adjust ^ 3 + (2/3) * z.p ^ 2 * z.adjust ^ 2 + (4/3) * z.D (z.p) * z.adjust ^ 2))*d.data.flow.unit
+  linear_combination (((-1/3 : F) * z.r * z.adjust ^ (3 : ℕ) + (2/3 : F) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.D (z.p) * z.adjust ^ (2 : ℕ)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceL03_2 :
@@ -2546,66 +2546,66 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def piecef3_m1 (z : Jet F) : F := ((((19 * z.r ^ 2 * z.X * z.adjust ^ 4 + (-16) * z.r ^ 2 * z.p * z.adjust ^ 4 + (164/3) * z.r ^ 2 * z.adjust ^ 3 * z.D (z.adjust) + (4/3) * z.r * z.X ^ 2 * z.p * z.adjust ^ 3) +
-    (((4/3) * z.r * z.X ^ 2 * z.adjust ^ 2 * z.D (z.adjust) + 6 * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ 2) +
-    ((8/3) * z.r * z.X * z.p * z.adjust ^ 2 * z.D (z.adjust) + (8/3) * z.r * z.X * z.D (z.p) * z.adjust ^ 3 + (16/3) * z.r * z.X * z.adjust ^ 2 * z.D (z.D (z.adjust))))) +
-    ((((-55/6) * z.r * z.X * z.adjust ^ 2 + 8 * z.r * z.X * z.adjust * z.D (z.adjust) ^ 2) +
-    ((-28/3) * z.r * algebraMap ℝ F (z.c.e) * z.adjust * z.D (z.adjust) + (32/3) * z.r * z.p * z.adjust ^ 2 * z.D (z.D (z.adjust)) + 7 * z.r * z.p * z.adjust ^ 2)) +
-    (((64/3) * z.r * z.p * z.adjust * z.D (z.adjust) ^ 2 + (32/3) * z.r * z.D (z.p) * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-16/3) * z.r * z.adjust ^ 2 * z.D (z.D (z.D (z.adjust))) + (-64/3) * z.r * z.adjust * z.D (z.adjust) * z.D (z.D (z.adjust)) + (52/3) * z.r * z.adjust * z.D (z.adjust))))) +
-    ((((-16/3) * z.r * z.D (z.adjust) ^ 3 + (-1/3) * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.adjust + (2/3) * z.X ^ 3 * z.adjust + (4/3) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p * z.adjust) +
-    (((2/3) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-26/3) * z.X ^ 2 * z.p * z.adjust) +
-    ((-4/3) * z.X ^ 2 * z.D (z.adjust) + (-1) * z.X * algebraMap ℝ F (z.c.e) ^ 2 + (3/2) * z.X * algebraMap ℝ F (z.c.e)))) +
-    (((2 * z.X * algebraMap ℝ F (z.c.higher 2 2) + 8 * z.X * z.p ^ 2 * z.adjust) +
-    (4 * z.X * z.p * z.D (z.adjust) + (22/3) * z.X * z.D (z.p) * z.adjust + (-1/3) * z.X)) +
-    (((-1) * algebraMap ℝ F (z.c.e) * z.p + (-8/3) * z.p * z.D (z.p) * z.adjust) +
-    ((1/3) * z.p + (-4/3) * z.D (z.p) * z.D (z.adjust) + (-4/3) * z.D (z.D (z.p)) * z.adjust)))))
+def piecef3_m1 (z : Jet F) : F := (((((19 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (4 : ℕ) + (-16 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (4 : ℕ) + (164/3 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (3 : ℕ) * z.D (z.adjust) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust ^ (3 : ℕ)) +
+    (((4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (6 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ)) +
+    ((8/3 : F) * z.r * z.X * z.p * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (8/3 : F) * z.r * z.X * z.D (z.p) * z.adjust ^ (3 : ℕ) + (16/3 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust))))) +
+    ((((-55/6 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) + (8 : F) * z.r * z.X * z.adjust * z.D (z.adjust) ^ (2 : ℕ)) +
+    ((-28/3 : F) * z.r * algebraMap ℝ F (z.c.e) * z.adjust * z.D (z.adjust) + (32/3 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust)) + (7 : F) * z.r * z.p * z.adjust ^ (2 : ℕ))) +
+    (((64/3 : F) * z.r * z.p * z.adjust * z.D (z.adjust) ^ (2 : ℕ) + (32/3 : F) * z.r * z.D (z.p) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-16/3 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.D (z.D (z.adjust))) + (-64/3 : F) * z.r * z.adjust * z.D (z.adjust) * z.D (z.D (z.adjust)) + (52/3 : F) * z.r * z.adjust * z.D (z.adjust))))) +
+    ((((-16/3 : F) * z.r * z.D (z.adjust) ^ (3 : ℕ) + (-1/3 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust + (2/3 : F) * z.X ^ (3 : ℕ) * z.adjust + (4/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p * z.adjust) +
+    (((2/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-26/3 : F) * z.X ^ (2 : ℕ) * z.p * z.adjust) +
+    ((-4/3 : F) * z.X ^ (2 : ℕ) * z.D (z.adjust) + (-1 : F) * z.X * algebraMap ℝ F (z.c.e) ^ (2 : ℕ) + (3/2 : F) * z.X * algebraMap ℝ F (z.c.e)))) +
+    ((((2 : F) * z.X * algebraMap ℝ F (z.c.higher 2 2) + (8 : F) * z.X * z.p ^ (2 : ℕ) * z.adjust) +
+    ((4 : F) * z.X * z.p * z.D (z.adjust) + (22/3 : F) * z.X * z.D (z.p) * z.adjust + (-1/3 : F) * z.X)) +
+    (((-1 : F) * algebraMap ℝ F (z.c.e) * z.p + (-8/3 : F) * z.p * z.D (z.p) * z.adjust) +
+    ((1/3 : F) * z.p + (-4/3 : F) * z.D (z.p) * z.D (z.adjust) + (-4/3 : F) * z.D (z.D (z.p)) * z.adjust)))))
 
-def piecef3_m2 (z : Jet F) : F := (((-16/3) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3 + (-5/6) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-28/3) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust * z.D (z.adjust)) +
-    ((-3/2) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) + z.X ^ 2 * algebraMap ℝ F (z.c.j) + 3 * z.X ^ 2 * algebraMap ℝ F (z.c.higher 1 3) + (-1) * z.X * algebraMap ℝ F (z.c.j) * z.p))
+def piecef3_m2 (z : Jet F) : F := (((-16/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (3 : ℕ) + (-5/6 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-28/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust * z.D (z.adjust)) +
+    ((-3/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) + (3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.higher 1 3) + (-1 : F) * z.X * algebraMap ℝ F (z.c.j) * z.p))
 
-def piecef3_m3 (z : Jet F) : F := ((((30 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (-2) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 3 + (-80/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 3 + (164/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust)) +
-    (((-1/2) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2) +
-    ((4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p * z.adjust ^ 2 + (10/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust)))) +
-    ((((10/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
-    ((4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ 2 + (4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust)) +
-    (((4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ 2 + (2/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((-8/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.p * z.adjust * z.D (z.adjust) + (4/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.D (z.adjust)) + (-2) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust)))) +
-    (((((4/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.D (z.adjust) ^ 2 + (-4/3) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
-    ((16/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.D (z.adjust)) + 6 * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust + (16/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.adjust) ^ 2)) +
-    (((16/3) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-8/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.D (z.adjust)))) +
-    ((-8) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (14/3) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) + (-1/6) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)))) +
-    ((((-7/6) * z.X ^ 3 * algebraMap ℝ F (z.c.P) + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.j) ^ 2) +
-    (4 * z.X ^ 3 * algebraMap ℝ F (z.c.higher 0 4) + (2/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-10/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p)) +
-    ((4 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 + (10/3) * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p)) +
-    ((1/3) * z.X * algebraMap ℝ F (z.c.P) * z.D (z.p) + (-4/3) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) + (-2/3) * algebraMap ℝ F (z.c.I) * z.D (z.D (z.p)))))))
+def piecef3_m3 (z : Jet F) : F := (((((30 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (-2 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (3 : ℕ) + (-80/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (3 : ℕ) + (164/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    (((-1/2 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ)) +
+    ((4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust) + (-2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust ^ (2 : ℕ) + (10/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust)))) +
+    ((((10/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust + (8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust)) +
+    ((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust)) +
+    (((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ (2 : ℕ) + (2/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.p * z.adjust * z.D (z.adjust) + (4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.D (z.adjust)) + (-2 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust)))) +
+    (((((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.D (z.adjust) ^ (2 : ℕ) + (-4/3 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.D (z.adjust)) +
+    ((16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.D (z.adjust)) + (6 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust + (16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.adjust) ^ (2 : ℕ))) +
+    (((16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-8/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.D (z.adjust)))) +
+    ((-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (14/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) + (-1/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)))) +
+    ((((-7/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.j) ^ (2 : ℕ)) +
+    ((4 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.higher 0 4) + (2/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-10/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p)) +
+    (((4 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) + (10/3 : F) * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p)) +
+    ((1/3 : F) * z.X * algebraMap ℝ F (z.c.P) * z.D (z.p) + (-4/3 : F) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) + (-2/3 : F) * algebraMap ℝ F (z.c.I) * z.D (z.D (z.p)))))))
 
-def piecef3_m4 (z : Jet F) : F := (((-8/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-1/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust) +
-    ((2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * z.adjust + (-4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.D (z.adjust) + (1/3) * z.X ^ 4 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j)))
+def piecef3_m4 (z : Jet F) : F := (((-8/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-1/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust) +
+    ((2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * z.adjust + (-4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.D (z.adjust) + (1/3 : F) * z.X ^ (4 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j)))
 
-def piecef3_m5 (z : Jet F) : F := (((8 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + (-4/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-32/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust ^ 2) +
-    ((20/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust) + (-1) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.adjust))) +
-    (((-8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p) * z.adjust + (1/6) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 + (1/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
-    ((-1/6) * z.r * z.X * algebraMap ℝ F (z.c.P) ^ 2 + (1/6) * z.r * z.X * algebraMap ℝ F (z.c.P₁) + (1/6) * z.r * z.X * algebraMap ℝ F (z.c.A₁) + (1/3) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p)))
+def piecef3_m5 (z : Jet F) : F := ((((8 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (-4/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-32/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ)) +
+    ((20/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-1 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust + (-4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.adjust))) +
+    (((-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p) * z.adjust + (1/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (1/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
+    ((-1/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) + (1/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.P₁) + (1/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.A₁) + (1/3 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p)))
 
-def piecef3_m6 (z : Jet F) : F := (1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j)
+def piecef3_m6 (z : Jet F) : F := (1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
 
-def piecef3_m7 (z : Jet F) : F := ((((((-93) * z.r ^ 3 * z.X * z.adjust ^ 3 + (980/9) * z.r ^ 3 * z.p * z.adjust ^ 3 + (-502/9) * z.r ^ 3 * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-140/3) * z.r ^ 2 * z.X ^ 3 * z.adjust ^ 2 + 106 * z.r ^ 2 * z.X ^ 2 * z.p * z.adjust ^ 2 + (-152/3) * z.r ^ 2 * z.X ^ 2 * z.adjust * z.D (z.adjust) + (-10/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust)) +
-    (((2/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust + (-31/9) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-244/3) * z.r ^ 2 * z.X * z.p ^ 2 * z.adjust ^ 2) +
-    ((1072/9) * z.r ^ 2 * z.X * z.p * z.adjust * z.D (z.adjust) + (223/9) * z.r ^ 2 * z.X * z.D (z.p) * z.adjust ^ 2 + (-56/3) * z.r ^ 2 * z.X * z.adjust * z.D (z.D (z.adjust)) + (17/18) * z.r ^ 2 * z.X * z.adjust))) +
-    ((((-38/3) * z.r ^ 2 * z.X * z.D (z.adjust) ^ 2 + (-4/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.adjust) + (4/3) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.p * z.adjust) +
-    ((-28/9) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + 32 * z.r ^ 2 * z.p ^ 3 * z.adjust ^ 2 + (-212/3) * z.r ^ 2 * z.p ^ 2 * z.adjust * z.D (z.adjust) + (-44/3) * z.r ^ 2 * z.p * z.D (z.p) * z.adjust ^ 2)) +
-    (((352/9) * z.r ^ 2 * z.p * z.adjust * z.D (z.D (z.adjust)) + (-1/6) * z.r ^ 2 * z.p * z.adjust + (256/9) * z.r ^ 2 * z.p * z.D (z.adjust) ^ 2 + (148/9) * z.r ^ 2 * z.D (z.p) * z.adjust * z.D (z.adjust)) +
-    ((-16/3) * z.r ^ 2 * z.D (z.D (z.p)) * z.adjust ^ 2 + (-56/9) * z.r ^ 2 * z.adjust * z.D (z.D (z.D (z.adjust))) + (-32/3) * z.r ^ 2 * z.D (z.adjust) * z.D (z.D (z.adjust)) + (5/3) * z.r ^ 2 * z.D (z.adjust))))) +
-    (((((-1/2) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) + (7/18) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.e) + (-7/9) * z.r * z.X ^ 3) +
-    ((-4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.p + (2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * z.p + (-1/9) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p + (4/3) * z.r * z.X ^ 2 * z.p ^ 3 * z.adjust)) +
-    (((4/3) * z.r * z.X ^ 2 * z.p * z.D (z.p) * z.adjust + (5/9) * z.r * z.X ^ 2 * z.p + (-4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.p)) +
-    ((-1) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p) + (8/3) * z.r * z.X * z.p ^ 3 * z.D (z.adjust) + (8/3) * z.r * z.X * z.p ^ 2 * z.D (z.p) * z.adjust + (1/2) * z.r * z.X * z.p ^ 2))) +
-    ((((8/3) * z.r * z.X * z.p * z.D (z.p) * z.D (z.adjust) + (16/3) * z.r * z.X * z.p * z.D (z.D (z.p)) * z.adjust + (16/3) * z.r * z.X * z.D (z.p) ^ 2 * z.adjust) +
-    ((3/2) * z.r * z.X * z.D (z.p) + (-4) * z.r * algebraMap ℝ F (z.c.e) * z.p * z.D (z.p) + (-1/3) * z.r * z.p ^ 3 + (32/3) * z.r * z.p ^ 2 * z.D (z.p) * z.D (z.adjust))) +
-    (((32/3) * z.r * z.p ^ 2 * z.D (z.D (z.p)) * z.adjust + (64/3) * z.r * z.p * z.D (z.p) ^ 2 * z.adjust + (-31/9) * z.r * z.p * z.D (z.p) + (-16/3) * z.r * z.p * z.D (z.D (z.p)) * z.D (z.adjust)) +
-    ((-16/3) * z.r * z.p * z.D (z.D (z.D (z.p))) * z.adjust + (-16/3) * z.r * z.D (z.p) ^ 2 * z.D (z.adjust) + (-16) * z.r * z.D (z.p) * z.D (z.D (z.p)) * z.adjust + (-8/9) * z.r * z.D (z.D (z.p)))))))
+def piecef3_m7 (z : Jet F) : F := ((((((-93 : F) * z.r ^ (3 : ℕ) * z.X * z.adjust ^ (3 : ℕ) + (980/9 : F) * z.r ^ (3 : ℕ) * z.p * z.adjust ^ (3 : ℕ) + (-502/9 : F) * z.r ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-140/3 : F) * z.r ^ (2 : ℕ) * z.X ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) + (106 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-152/3 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-10/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust)) +
+    (((2/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (-31/9 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.e) * z.adjust + (-244/3 : F) * z.r ^ (2 : ℕ) * z.X * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)) +
+    ((1072/9 : F) * z.r ^ (2 : ℕ) * z.X * z.p * z.adjust * z.D (z.adjust) + (223/9 : F) * z.r ^ (2 : ℕ) * z.X * z.D (z.p) * z.adjust ^ (2 : ℕ) + (-56/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust * z.D (z.D (z.adjust)) + (17/18 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust))) +
+    ((((-38/3 : F) * z.r ^ (2 : ℕ) * z.X * z.D (z.adjust) ^ (2 : ℕ) + (-4/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.adjust) + (4/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p * z.adjust) +
+    ((-28/9 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (32 : F) * z.r ^ (2 : ℕ) * z.p ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) + (-212/3 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-44/3 : F) * z.r ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ))) +
+    (((352/9 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust * z.D (z.D (z.adjust)) + (-1/6 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust + (256/9 : F) * z.r ^ (2 : ℕ) * z.p * z.D (z.adjust) ^ (2 : ℕ) + (148/9 : F) * z.r ^ (2 : ℕ) * z.D (z.p) * z.adjust * z.D (z.adjust)) +
+    ((-16/3 : F) * z.r ^ (2 : ℕ) * z.D (z.D (z.p)) * z.adjust ^ (2 : ℕ) + (-56/9 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-32/3 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (5/3 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust))))) +
+    (((((-1/2 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (7/18 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) + (-7/9 : F) * z.r * z.X ^ (3 : ℕ)) +
+    ((-4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p + (2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p + (-1/9 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p ^ (3 : ℕ) * z.adjust)) +
+    (((4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust + (5/9 : F) * z.r * z.X ^ (2 : ℕ) * z.p + (-4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.p)) +
+    ((-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p) + (8/3 : F) * z.r * z.X * z.p ^ (3 : ℕ) * z.D (z.adjust) + (8/3 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust + (1/2 : F) * z.r * z.X * z.p ^ (2 : ℕ)))) +
+    ((((8/3 : F) * z.r * z.X * z.p * z.D (z.p) * z.D (z.adjust) + (16/3 : F) * z.r * z.X * z.p * z.D (z.D (z.p)) * z.adjust + (16/3 : F) * z.r * z.X * z.D (z.p) ^ (2 : ℕ) * z.adjust) +
+    ((3/2 : F) * z.r * z.X * z.D (z.p) + (-4 : F) * z.r * algebraMap ℝ F (z.c.e) * z.p * z.D (z.p) + (-1/3 : F) * z.r * z.p ^ (3 : ℕ) + (32/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.p) * z.D (z.adjust))) +
+    (((32/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.D (z.p)) * z.adjust + (64/3 : F) * z.r * z.p * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-31/9 : F) * z.r * z.p * z.D (z.p) + (-16/3 : F) * z.r * z.p * z.D (z.D (z.p)) * z.D (z.adjust)) +
+    ((-16/3 : F) * z.r * z.p * z.D (z.D (z.D (z.p))) * z.adjust + (-16/3 : F) * z.r * z.D (z.p) ^ (2 : ℕ) * z.D (z.adjust) + (-16 : F) * z.r * z.D (z.p) * z.D (z.D (z.p)) * z.adjust + (-8/9 : F) * z.r * z.D (z.D (z.p)))))))
 
 def termsf3_5 (z : Jet F) : F := (algebraMap ℝ F ((-4/3)) * z.K * z.r * z.r * z.adjust * pieceN02_8 z * piecef2_m1 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.adjust * pieceN21_7 z)
 
@@ -2614,7 +2614,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_5 :
     termsf3_5 z = 0 := by
   simp only [pieceN02_8,pieceN21_7,piecef2_m1,termsf3_5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-2/3) * z.K * z.r ^ 2 * z.X * z.adjust ^ 5 + (-8/3) * z.K * z.r ^ 2 * z.adjust ^ 4 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (5 : ℕ) + (-8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.adjust ^ (4 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 def termsf3_4 (z : Jet F) : F := (algebraMap ℝ F ((-4/3)) * z.K * z.r * z.r * z.adjust * pieceN02_8 z * piecef2_m2 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.adjust * pieceN21_6 z)
 
@@ -2633,7 +2633,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_3 :
     termsf3_3 z = 0 := by
   simp only [pieceN02_6,pieceN02_8,pieceN21_5,pieceN21_7,piecef2_m1,piecef2_m3,termsf3_3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-2) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 4 + (-8) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-2 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (4 : ℕ) + (-8 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 def termsf3_2 (z : Jet F) : F := (algebraMap ℝ F ((-4/3) * z.c.I) * z.K * z.r * z.r * pieceN02_8 z * piecef2_m2 z + algebraMap ℝ F ((2/3) * z.c.I) * z.K * z.r * z.r * pieceN21_6 z + algebraMap ℝ F ((-4/3)) * z.K * z.r * z.r * z.adjust * pieceN02_6 z * piecef2_m2 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.adjust * pieceN21_4 z)
 
@@ -2652,7 +2652,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_1 :
     termsf3_1 z = 0 := by
   simp only [pieceN02_4,pieceN02_6,pieceN02_8,pieceN21_3,pieceN21_5,piecef2_m1,piecef2_m3,piecef2_m5,termsf3_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-4/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 3 + (-8) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 * z.D (z.adjust)))*d.data.flow.unit
+  linear_combination (((-4/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (3 : ℕ) + (-8 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)))*d.data.flow.unit
 
 def termsf3_0 (z : Jet F) : F := (algebraMap ℝ F ((-4/3) * z.c.I) * z.K * z.r * z.r * pieceN02_6 z * piecef2_m2 z + algebraMap ℝ F ((2/3) * z.c.I) * z.K * z.r * z.r * pieceN21_4 z + algebraMap ℝ F ((-4/3)) * z.K * z.r * z.r * z.adjust * pieceN02_4 z * piecef2_m2 z + algebraMap ℝ F ((2/3)) * z.K * z.r * z.r * z.adjust * pieceN21_2 z)
 
@@ -2685,22 +2685,22 @@ set_option maxHeartbeats 16000000 in -- collect this weight after the unit and d
 theorem eq_termsf3_m1 :
     termsf3_m1 z = piecef3_m1 z := by
   simp only [pieceL02_1,pieceL11_0,pieceL12_1,pieceL21_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN03_9,pieceN11_1,pieceN12_8,pieceN20_0,pieceN21_1,pieceN21_3,pieceN21_7,pieceW02_3,pieceW11_2,pieceW12_3,pieceW20_m5,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,termsf3_m1,piecef3_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((((-3) * z.K * z.r ^ 3 * z.X * z.adjust ^ 4 + 2 * z.K * z.r ^ 3 * z.p * z.adjust ^ 4 + (-1/3) * z.K * z.r ^ 3 * z.adjust ^ 3 * z.D (z.adjust)) +
-    ((4/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust ^ 2 + (2/3) * z.K * z.r ^ 2 * z.X * z.D (z.p) * z.adjust ^ 3 + (-8/3) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust * z.D (z.adjust) + (8/3) * z.K * z.r ^ 2 * z.p ^ 2 * z.adjust ^ 2 * z.D (z.adjust))) +
-    (((-8/3) * z.K * z.r ^ 2 * z.p * z.D (z.p) * z.adjust ^ 3 + (2/3) * z.K * z.r ^ 2 * z.p * z.adjust ^ 2 + (8/3) * z.K * z.r ^ 2 * z.D (z.p) * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-1/3) * z.K * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.adjust + (2/3) * z.K * z.r * z.X ^ 3 * z.adjust + (2/3) * z.K * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-16/3) * z.K * z.r * z.X ^ 2 * z.p * z.adjust))) +
-    (((4 * z.K * z.r * z.X * z.p ^ 2 * z.adjust + 4 * z.K * z.r * z.X * z.D (z.p) * z.adjust + (-4/3) * z.K * z.r * z.p * z.D (z.p) * z.adjust) +
-    ((-1/6) * z.K * z.r * z.p + (-2/3) * z.K * z.r * z.D (z.D (z.p)) * z.adjust + (61/3) * z.r ^ 2 * z.X * z.adjust ^ 4 + (-16) * z.r ^ 2 * z.p * z.adjust ^ 4)) +
-    (((166/3) * z.r ^ 2 * z.adjust ^ 3 * z.D (z.adjust) + (4/3) * z.r * z.X ^ 2 * z.p * z.adjust ^ 3 + (4/3) * z.r * z.X ^ 2 * z.adjust ^ 2 * z.D (z.adjust)) +
-    (6 * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ 2 + (8/3) * z.r * z.X * z.p * z.adjust ^ 2 * z.D (z.adjust) + (8/3) * z.r * z.X * z.D (z.p) * z.adjust ^ 3 + (16/3) * z.r * z.X * z.adjust ^ 2 * z.D (z.D (z.adjust)))))) +
-    (((((-28/3) * z.r * z.X * z.adjust ^ 2 + 8 * z.r * z.X * z.adjust * z.D (z.adjust) ^ 2 + (-28/3) * z.r * algebraMap ℝ F (z.c.e) * z.adjust * z.D (z.adjust)) +
-    ((32/3) * z.r * z.p * z.adjust ^ 2 * z.D (z.D (z.adjust)) + (37/6) * z.r * z.p * z.adjust ^ 2 + (64/3) * z.r * z.p * z.adjust * z.D (z.adjust) ^ 2 + (32/3) * z.r * z.D (z.p) * z.adjust ^ 2 * z.D (z.adjust))) +
-    (((-16/3) * z.r * z.adjust ^ 2 * z.D (z.D (z.D (z.adjust))) + (-64/3) * z.r * z.adjust * z.D (z.adjust) * z.D (z.D (z.adjust)) + (103/6) * z.r * z.adjust * z.D (z.adjust)) +
-    ((-16/3) * z.r * z.D (z.adjust) ^ 3 + (-1/3) * z.X ^ 3 * algebraMap ℝ F (z.c.e) * z.adjust + (2/3) * z.X ^ 3 * z.adjust + (4/3) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p * z.adjust))) +
-    ((((2/3) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-26/3) * z.X ^ 2 * z.p * z.adjust + (-4/3) * z.X ^ 2 * z.D (z.adjust)) +
-    ((-1) * z.X * algebraMap ℝ F (z.c.e) ^ 2 + (3/2) * z.X * algebraMap ℝ F (z.c.e) + 2 * z.X * algebraMap ℝ F (z.c.higher 2 2) + 8 * z.X * z.p ^ 2 * z.adjust)) +
-    ((4 * z.X * z.p * z.D (z.adjust) + (22/3) * z.X * z.D (z.p) * z.adjust + (-1/3) * z.X + (-1) * algebraMap ℝ F (z.c.e) * z.p) +
-    ((-8/3) * z.p * z.D (z.p) * z.adjust + (1/3) * z.p + (-4/3) * z.D (z.p) * z.D (z.adjust) + (-4/3) * z.D (z.D (z.p)) * z.adjust))))))*d.data.flow.unit
+  linear_combination (((((((-3 : F) * z.K * z.r ^ (3 : ℕ) * z.X * z.adjust ^ (4 : ℕ) + (2 : F) * z.K * z.r ^ (3 : ℕ) * z.p * z.adjust ^ (4 : ℕ) + (-1/3 : F) * z.K * z.r ^ (3 : ℕ) * z.adjust ^ (3 : ℕ) * z.D (z.adjust)) +
+    ((4/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) + (2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.D (z.p) * z.adjust ^ (3 : ℕ) + (-8/3 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust * z.D (z.adjust) + (8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust))) +
+    (((-8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust ^ (3 : ℕ) + (2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.D (z.p) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1/3 : F) * z.K * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust + (2/3 : F) * z.K * z.r * z.X ^ (3 : ℕ) * z.adjust + (2/3 : F) * z.K * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-16/3 : F) * z.K * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust))) +
+    ((((4 : F) * z.K * z.r * z.X * z.p ^ (2 : ℕ) * z.adjust + (4 : F) * z.K * z.r * z.X * z.D (z.p) * z.adjust + (-4/3 : F) * z.K * z.r * z.p * z.D (z.p) * z.adjust) +
+    ((-1/6 : F) * z.K * z.r * z.p + (-2/3 : F) * z.K * z.r * z.D (z.D (z.p)) * z.adjust + (61/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust ^ (4 : ℕ) + (-16 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust ^ (4 : ℕ))) +
+    (((166/3 : F) * z.r ^ (2 : ℕ) * z.adjust ^ (3 : ℕ) * z.D (z.adjust) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.adjust ^ (3 : ℕ) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((6 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.adjust ^ (2 : ℕ) + (8/3 : F) * z.r * z.X * z.p * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (8/3 : F) * z.r * z.X * z.D (z.p) * z.adjust ^ (3 : ℕ) + (16/3 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust)))))) +
+    (((((-28/3 : F) * z.r * z.X * z.adjust ^ (2 : ℕ) + (8 : F) * z.r * z.X * z.adjust * z.D (z.adjust) ^ (2 : ℕ) + (-28/3 : F) * z.r * algebraMap ℝ F (z.c.e) * z.adjust * z.D (z.adjust)) +
+    ((32/3 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) * z.D (z.D (z.adjust)) + (37/6 : F) * z.r * z.p * z.adjust ^ (2 : ℕ) + (64/3 : F) * z.r * z.p * z.adjust * z.D (z.adjust) ^ (2 : ℕ) + (32/3 : F) * z.r * z.D (z.p) * z.adjust ^ (2 : ℕ) * z.D (z.adjust))) +
+    (((-16/3 : F) * z.r * z.adjust ^ (2 : ℕ) * z.D (z.D (z.D (z.adjust))) + (-64/3 : F) * z.r * z.adjust * z.D (z.adjust) * z.D (z.D (z.adjust)) + (103/6 : F) * z.r * z.adjust * z.D (z.adjust)) +
+    ((-16/3 : F) * z.r * z.D (z.adjust) ^ (3 : ℕ) + (-1/3 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) * z.adjust + (2/3 : F) * z.X ^ (3 : ℕ) * z.adjust + (4/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p * z.adjust))) +
+    ((((2/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (-26/3 : F) * z.X ^ (2 : ℕ) * z.p * z.adjust + (-4/3 : F) * z.X ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1 : F) * z.X * algebraMap ℝ F (z.c.e) ^ (2 : ℕ) + (3/2 : F) * z.X * algebraMap ℝ F (z.c.e) + (2 : F) * z.X * algebraMap ℝ F (z.c.higher 2 2) + (8 : F) * z.X * z.p ^ (2 : ℕ) * z.adjust)) +
+    (((4 : F) * z.X * z.p * z.D (z.adjust) + (22/3 : F) * z.X * z.D (z.p) * z.adjust + (-1/3 : F) * z.X + (-1 : F) * algebraMap ℝ F (z.c.e) * z.p) +
+    ((-8/3 : F) * z.p * z.D (z.p) * z.adjust + (1/3 : F) * z.p + (-4/3 : F) * z.D (z.p) * z.D (z.adjust) + (-4/3 : F) * z.D (z.D (z.p)) * z.adjust))))))*d.data.flow.unit
 
 set_option maxHeartbeats 3000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m1 :
@@ -2737,8 +2737,8 @@ set_option maxHeartbeats 6000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_m2 :
     termsf3_m2 z = piecef3_m2 z := by
   simp only [pieceL02_1,pieceL11_0,pieceL12_0,pieceL21_m1,pieceN02_2,pieceN02_4,pieceN02_8,pieceN21_0,pieceN21_2,pieceN21_6,piecef2_m1,piecef2_m2,piecef2_m8,termsf3_m2,piecef3_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-1/3) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3 + (-16/3) * z.r ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 3 + (-5/6) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-28/3) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust * z.D (z.adjust)) +
-    ((-3/2) * z.X ^ 2 * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) + z.X ^ 2 * algebraMap ℝ F (z.c.j) + 3 * z.X ^ 2 * algebraMap ℝ F (z.c.higher 1 3) + (-1) * z.X * algebraMap ℝ F (z.c.j) * z.p)))*d.data.flow.unit
+  linear_combination ((((-1/3 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (3 : ℕ) + (-16/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (3 : ℕ) + (-5/6 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-28/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.j) * z.adjust * z.D (z.adjust)) +
+    ((-3/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * algebraMap ℝ F (z.c.j) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) + (3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.higher 1 3) + (-1 : F) * z.X * algebraMap ℝ F (z.c.j) * z.p)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m2 :
@@ -2775,22 +2775,22 @@ set_option maxHeartbeats 17000000 in -- collect this weight after the unit and d
 theorem eq_termsf3_m3 :
     termsf3_m3 z = piecef3_m3 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL11_0,pieceL11_m2,pieceL12_1,pieceL12_m1,pieceL21_m2,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN03_7,pieceN11_1,pieceN11_m1,pieceN12_6,pieceN20_0,pieceN20_m2,pieceN21_1,pieceN21_5,pieceN21_m1,pieceW02_3,pieceW12_1,pieceW20_m5,piecef2_m1,piecef2_m2,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsf3_m3,piecef3_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((((-28/3) * z.K * z.r ^ 3 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3 + (16/3) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 3 + (-7/3) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust)) +
-    (2 * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 4 * z.adjust + (-4/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust ^ 2 + (2/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ 2)) +
-    (((8/3) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p ^ 2 * z.adjust * z.D (z.adjust) + (-8) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust ^ 2 + z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust) +
-    ((8/3) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-1/6) * z.K * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p + (104/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ 3))) +
-    ((((-2) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ 3 + (-80/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 3 + (170/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust ^ 2 * z.D (z.adjust)) +
-    ((-1/2) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ 2 + (4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust))) +
-    (((-2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.p * z.adjust ^ 2 + (10/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust) + (10/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust) +
-    ((8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust) + (4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ 2 + (4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-10/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust)))) +
-    (((((4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ 2 + (2/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * z.adjust + (-8/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.p * z.adjust * z.D (z.adjust)) +
-    ((4/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.D (z.adjust)) + (-11/6) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust + (4/3) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.D (z.adjust) ^ 2)) +
-    (((-4/3) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (16/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.D (z.adjust)) + (17/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust) +
-    ((16/3) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.adjust) ^ 2 + (16/3) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-8/3) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.D (z.adjust)))))) +
-    ((((-8) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (9/2) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) + (-1/6) * z.X ^ 3 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) +
-    ((-7/6) * z.X ^ 3 * algebraMap ℝ F (z.c.P) + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.j) ^ 2 + 4 * z.X ^ 3 * algebraMap ℝ F (z.c.higher 0 4))) +
-    (((2/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-10/3) * z.X ^ 2 * algebraMap ℝ F (z.c.I) * z.p + 4 * z.X * algebraMap ℝ F (z.c.I) * z.p ^ 2) +
-    ((10/3) * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) + (1/3) * z.X * algebraMap ℝ F (z.c.P) * z.D (z.p) + (-4/3) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) + (-2/3) * algebraMap ℝ F (z.c.I) * z.D (z.D (z.p))))))))*d.data.flow.unit
+  linear_combination (((((((-28/3 : F) * z.K * z.r ^ (3 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ) + (16/3 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (3 : ℕ) + (-7/3 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((2 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (4 : ℕ) * z.adjust + (-4/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ (2 : ℕ))) +
+    (((8/3 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-8 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ) + z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust) +
+    ((8/3 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-1/6 : F) * z.K * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p + (104/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * z.adjust ^ (3 : ℕ)))) +
+    ((((-2 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.P) * z.adjust ^ (3 : ℕ) + (-80/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (3 : ℕ) + (170/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    ((-1/2 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.adjust))) +
+    (((-2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p * z.adjust ^ (2 : ℕ) + (10/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.adjust) + (10/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.adjust) +
+    ((8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.adjust) + (4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust ^ (2 : ℕ) + (4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.adjust)) + (-10/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.adjust)))) +
+    (((((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.D (z.adjust) ^ (2 : ℕ) + (2/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * z.adjust + (-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.p * z.adjust * z.D (z.adjust)) +
+    ((4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust * z.D (z.D (z.adjust)) + (-11/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.adjust + (4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.P) * z.D (z.adjust) ^ (2 : ℕ))) +
+    (((-4/3 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust * z.D (z.D (z.adjust)) + (17/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.adjust) +
+    ((16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p * z.D (z.adjust) ^ (2 : ℕ) + (16/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-8/3 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust * z.D (z.D (z.D (z.adjust)))))) +
+    ((((-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) * z.D (z.D (z.adjust)) + (9/2 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.adjust) + (-1/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e)) +
+    ((-7/6 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.j) ^ (2 : ℕ) + (4 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.higher 0 4))) +
+    (((2/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.p + (-10/3 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p + (4 : F) * z.X * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ)) +
+    ((10/3 : F) * z.X * algebraMap ℝ F (z.c.I) * z.D (z.p) + (1/3 : F) * z.X * algebraMap ℝ F (z.c.P) * z.D (z.p) + (-4/3 : F) * algebraMap ℝ F (z.c.I) * z.p * z.D (z.p) + (-2/3 : F) * algebraMap ℝ F (z.c.I) * z.D (z.D (z.p))))))))*d.data.flow.unit
 
 set_option maxHeartbeats 4000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m3 :
@@ -2827,8 +2827,8 @@ set_option maxHeartbeats 6000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_m4 :
     termsf3_m4 z = piecef3_m4 z := by
   simp only [pieceL02_m1,pieceL11_m2,pieceL12_0,pieceL21_m3,pieceN02_0,pieceN02_2,pieceN02_6,pieceN02_8,pieceN21_0,pieceN21_4,pieceN21_m2,piecef2_m2,piecef2_m3,piecef2_m8,termsf3_m4,piecef3_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((-1) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-8/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ 2 + (-1/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust) +
-    ((2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * z.adjust + (-4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.D (z.adjust) + (1/3) * z.X ^ 4 * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))))*d.data.flow.unit
+  linear_combination ((((-1 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-8/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust ^ (2 : ℕ) + (-1/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.adjust) +
+    ((2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j) * z.adjust + (-4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.j) * z.D (z.adjust) + (1/3 : F) * z.X ^ (4 : ℕ) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.j))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m4 :
@@ -2865,12 +2865,12 @@ set_option maxHeartbeats 12000000 in -- collect this weight after the unit and d
 theorem eq_termsf3_m5 :
     termsf3_m5 z = piecef3_m5 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL11_0,pieceL11_m2,pieceL11_m4,pieceL12_m1,pieceL12_m3,pieceL21_m4,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN03_5,pieceN11_1,pieceN11_m1,pieceN12_4,pieceN20_0,pieceN20_m2,pieceN20_m4,pieceN21_3,pieceN21_m1,pieceN21_m3,pieceW02_3,pieceW12_m1,pieceW20_m5,piecef2_m1,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsf3_m5,piecef3_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((-10) * z.K * z.r ^ 3 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2 + 4 * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust ^ 2 + (-11/3) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust) + (2/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 5) +
-    (((-8/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p ^ 2 * z.adjust + (-2/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p) * z.adjust) +
-    ((-8) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.p) * z.adjust + (1/3) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p + 14 * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust ^ 2))) +
-    (((-4/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ 2 + (-32/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust ^ 2 + (26/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.adjust * z.D (z.adjust) + (-1) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust) +
-    (((-4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.adjust + (-8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p * z.D (z.adjust)) +
-    ((-8/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.D (z.p) * z.adjust + (5/6) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (5/6) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.p)))))*d.data.flow.unit
+  linear_combination (((((-10 : F) * z.K * z.r ^ (3 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (4 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (-11/3 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (5 : ℕ)) +
+    (((-8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust + (-2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p) * z.adjust) +
+    ((-8 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust + (1/3 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p + (14 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust ^ (2 : ℕ)))) +
+    (((-4/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust ^ (2 : ℕ) + (-32/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ) + (26/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-1 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.adjust) +
+    (((-4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.adjust + (-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p * z.D (z.adjust)) +
+    ((-8/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.D (z.p) * z.adjust + (5/6 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (5/6 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p)))))*d.data.flow.unit
 
 set_option maxHeartbeats 5000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m5 :
@@ -2903,7 +2903,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsf3_m6 :
     termsf3_m6 z = piecef3_m6 z := by
   simp only [pieceL11_m4,pieceN02_0,pieceN02_4,pieceN02_6,pieceN21_2,pieceN21_m2,pieceN21_m4,piecef2_m2,piecef2_m5,piecef2_m8,termsf3_m6,piecef3_m6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j) * z.adjust + (1/2) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
+  linear_combination (((-1 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) * z.adjust + (1/2 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m6 :
@@ -2952,35 +2952,35 @@ set_option maxHeartbeats 24000000 in -- collect this weight after the unit and d
 theorem eq_termsf3_m7 :
     termsf3_m7 z = piecef3_m7 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL02_m5,pieceL11_0,pieceL11_m2,pieceL11_m4,pieceL11_m6,pieceL12_1,pieceL12_m3,pieceL12_m5,pieceL21_m6,pieceN02_0,pieceN02_2,pieceN02_4,pieceN02_6,pieceN02_8,pieceN02_m4,pieceN03_3,pieceN11_1,pieceN11_m1,pieceN11_m5,pieceN12_2,pieceN20_0,pieceN20_m2,pieceN20_m4,pieceN20_m6,pieceN21_1,pieceN21_m3,pieceN21_m5,pieceW02_3,pieceW11_2,pieceW11_m4,pieceW12_m3,pieceW20_m5,piecef2_m1,piecef2_m13,piecef2_m3,piecef2_m5,piecef2_m7,piecef2_m9,termsf3_m7,piecef3_m7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((((((-1/6) * z.K * z.r ^ 4 * z.X * z.adjust ^ 3 + z.K * z.r ^ 4 * z.p * z.adjust ^ 3 + (5/6) * z.K * z.r ^ 4 * z.adjust ^ 2 * z.D (z.adjust) + (-4) * z.K * z.r ^ 3 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.adjust) +
-    (((10/3) * z.K * z.r ^ 3 * z.X * z.p ^ 2 * z.adjust ^ 2 + 3 * z.K * z.r ^ 3 * z.X * z.D (z.p) * z.adjust ^ 2) +
-    ((-5/3) * z.K * z.r ^ 3 * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.adjust) + (-2) * z.K * z.r ^ 3 * z.p ^ 3 * z.adjust ^ 2 + (1/3) * z.K * z.r ^ 3 * z.p ^ 2 * z.adjust * z.D (z.adjust)))) +
-    ((((-2/3) * z.K * z.r ^ 3 * z.p * z.D (z.p) * z.adjust ^ 2 + (-1/6) * z.K * z.r ^ 3 * z.p * z.adjust) +
-    ((1/3) * z.K * z.r ^ 3 * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.p ^ 2 + (-2/3) * z.K * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.p))) +
-    (((2/3) * z.K * z.r ^ 2 * z.X * z.p ^ 4 * z.adjust + (2/3) * z.K * z.r ^ 2 * z.X * z.p ^ 2 * z.D (z.p) * z.adjust) +
-    ((-8/3) * z.K * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.p * z.D (z.p) + (8/3) * z.K * z.r ^ 2 * z.p ^ 3 * z.D (z.p) * z.adjust + (-1/3) * z.K * z.r ^ 2 * z.p ^ 3)))) +
-    ((((8/3) * z.K * z.r ^ 2 * z.p * z.D (z.p) ^ 2 * z.adjust + (-398/3) * z.r ^ 3 * z.X * z.adjust ^ 3 + (365/3) * z.r ^ 3 * z.p * z.adjust ^ 3 + (-565/6) * z.r ^ 3 * z.adjust ^ 2 * z.D (z.adjust)) +
-    (((-48) * z.r ^ 2 * z.X ^ 3 * z.adjust ^ 2 + (305/3) * z.r ^ 2 * z.X ^ 2 * z.p * z.adjust ^ 2) +
-    ((-167/3) * z.r ^ 2 * z.X ^ 2 * z.adjust * z.D (z.adjust) + (2/3) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * z.adjust + (-29/9) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.e) * z.adjust))) +
-    ((((-82) * z.r ^ 2 * z.X * z.p ^ 2 * z.adjust ^ 2 + (338/3) * z.r ^ 2 * z.X * z.p * z.adjust * z.D (z.adjust)) +
-    (19 * z.r ^ 2 * z.X * z.D (z.p) * z.adjust ^ 2 + (-65/3) * z.r ^ 2 * z.X * z.adjust * z.D (z.D (z.adjust)) + (7/9) * z.r ^ 2 * z.X * z.adjust)) +
-    (((-44/3) * z.r ^ 2 * z.X * z.D (z.adjust) ^ 2 + (-2/3) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.adjust)) +
-    (z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-11/6) * z.r ^ 2 * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + 32 * z.r ^ 2 * z.p ^ 3 * z.adjust ^ 2))))) +
-    (((((-202/3) * z.r ^ 2 * z.p ^ 2 * z.adjust * z.D (z.adjust) + (-58/3) * z.r ^ 2 * z.p * z.D (z.p) * z.adjust ^ 2 + 34 * z.r ^ 2 * z.p * z.adjust * z.D (z.D (z.adjust)) + (23/6) * z.r ^ 2 * z.p * z.adjust) +
-    (((70/3) * z.r ^ 2 * z.p * z.D (z.adjust) ^ 2 + (32/3) * z.r ^ 2 * z.D (z.p) * z.adjust * z.D (z.adjust)) +
-    ((-23/3) * z.r ^ 2 * z.D (z.D (z.p)) * z.adjust ^ 2 + (-14/3) * z.r ^ 2 * z.adjust * z.D (z.D (z.D (z.adjust))) + (-5) * z.r ^ 2 * z.D (z.adjust) * z.D (z.D (z.adjust))))) +
-    ((((-13/12) * z.r ^ 2 * z.D (z.adjust) + (-1/2) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P)) +
-    ((7/18) * z.r * z.X ^ 3 * algebraMap ℝ F (z.c.e) + (-7/9) * z.r * z.X ^ 3 + (-4/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 3 * z.p)) +
-    (((2/3) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P) * z.p + (-1/9) * z.r * z.X ^ 2 * algebraMap ℝ F (z.c.e) * z.p) +
-    ((4/3) * z.r * z.X ^ 2 * z.p ^ 3 * z.adjust + (4/3) * z.r * z.X ^ 2 * z.p * z.D (z.p) * z.adjust + (5/9) * z.r * z.X ^ 2 * z.p)))) +
-    (((((-4/3) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 3 * z.D (z.p) + (-1) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p)) +
-    ((8/3) * z.r * z.X * z.p ^ 3 * z.D (z.adjust) + (8/3) * z.r * z.X * z.p ^ 2 * z.D (z.p) * z.adjust + (2/3) * z.r * z.X * z.p ^ 2)) +
-    (((8/3) * z.r * z.X * z.p * z.D (z.p) * z.D (z.adjust) + (16/3) * z.r * z.X * z.p * z.D (z.D (z.p)) * z.adjust) +
-    ((16/3) * z.r * z.X * z.D (z.p) ^ 2 * z.adjust + (5/3) * z.r * z.X * z.D (z.p) + (-4) * z.r * algebraMap ℝ F (z.c.e) * z.p * z.D (z.p)))) +
-    ((((-1/2) * z.r * z.p ^ 3 + (32/3) * z.r * z.p ^ 2 * z.D (z.p) * z.D (z.adjust)) +
-    ((32/3) * z.r * z.p ^ 2 * z.D (z.D (z.p)) * z.adjust + (64/3) * z.r * z.p * z.D (z.p) ^ 2 * z.adjust + (-47/18) * z.r * z.p * z.D (z.p))) +
-    (((-16/3) * z.r * z.p * z.D (z.D (z.p)) * z.D (z.adjust) + (-16/3) * z.r * z.p * z.D (z.D (z.D (z.p))) * z.adjust) +
-    ((-16/3) * z.r * z.D (z.p) ^ 2 * z.D (z.adjust) + (-16) * z.r * z.D (z.p) * z.D (z.D (z.p)) * z.adjust + (-13/18) * z.r * z.D (z.D (z.p)))))))))*d.data.flow.unit
+  linear_combination (((((((-1/6 : F) * z.K * z.r ^ (4 : ℕ) * z.X * z.adjust ^ (3 : ℕ) + z.K * z.r ^ (4 : ℕ) * z.p * z.adjust ^ (3 : ℕ) + (5/6 : F) * z.K * z.r ^ (4 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust) + (-4 : F) * z.K * z.r ^ (3 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.adjust) +
+    (((10/3 : F) * z.K * z.r ^ (3 : ℕ) * z.X * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (3 : F) * z.K * z.r ^ (3 : ℕ) * z.X * z.D (z.p) * z.adjust ^ (2 : ℕ)) +
+    ((-5/3 : F) * z.K * z.r ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.adjust) + (-2 : F) * z.K * z.r ^ (3 : ℕ) * z.p ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) + (1/3 : F) * z.K * z.r ^ (3 : ℕ) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust)))) +
+    ((((-2/3 : F) * z.K * z.r ^ (3 : ℕ) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ) + (-1/6 : F) * z.K * z.r ^ (3 : ℕ) * z.p * z.adjust) +
+    ((1/3 : F) * z.K * z.r ^ (3 : ℕ) * z.D (z.p) * z.adjust * z.D (z.adjust) + (-4/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p ^ (2 : ℕ) + (-2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.p))) +
+    (((2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.p ^ (4 : ℕ) * z.adjust + (2/3 : F) * z.K * z.r ^ (2 : ℕ) * z.X * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust) +
+    ((-8/3 : F) * z.K * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p * z.D (z.p) + (8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p ^ (3 : ℕ) * z.D (z.p) * z.adjust + (-1/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p ^ (3 : ℕ))))) +
+    ((((8/3 : F) * z.K * z.r ^ (2 : ℕ) * z.p * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-398/3 : F) * z.r ^ (3 : ℕ) * z.X * z.adjust ^ (3 : ℕ) + (365/3 : F) * z.r ^ (3 : ℕ) * z.p * z.adjust ^ (3 : ℕ) + (-565/6 : F) * z.r ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) * z.D (z.adjust)) +
+    (((-48 : F) * z.r ^ (2 : ℕ) * z.X ^ (3 : ℕ) * z.adjust ^ (2 : ℕ) + (305/3 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.p * z.adjust ^ (2 : ℕ)) +
+    ((-167/3 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (2/3 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.adjust + (-29/9 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.e) * z.adjust))) +
+    ((((-82 : F) * z.r ^ (2 : ℕ) * z.X * z.p ^ (2 : ℕ) * z.adjust ^ (2 : ℕ) + (338/3 : F) * z.r ^ (2 : ℕ) * z.X * z.p * z.adjust * z.D (z.adjust)) +
+    ((19 : F) * z.r ^ (2 : ℕ) * z.X * z.D (z.p) * z.adjust ^ (2 : ℕ) + (-65/3 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust * z.D (z.D (z.adjust)) + (7/9 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust)) +
+    (((-44/3 : F) * z.r ^ (2 : ℕ) * z.X * z.D (z.adjust) ^ (2 : ℕ) + (-2/3 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.adjust)) +
+    (z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p * z.adjust + (-11/6 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.D (z.adjust) + (32 : F) * z.r ^ (2 : ℕ) * z.p ^ (3 : ℕ) * z.adjust ^ (2 : ℕ)))))) +
+    (((((-202/3 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) * z.adjust * z.D (z.adjust) + (-58/3 : F) * z.r ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust ^ (2 : ℕ) + (34 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust * z.D (z.D (z.adjust)) + (23/6 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust) +
+    (((70/3 : F) * z.r ^ (2 : ℕ) * z.p * z.D (z.adjust) ^ (2 : ℕ) + (32/3 : F) * z.r ^ (2 : ℕ) * z.D (z.p) * z.adjust * z.D (z.adjust)) +
+    ((-23/3 : F) * z.r ^ (2 : ℕ) * z.D (z.D (z.p)) * z.adjust ^ (2 : ℕ) + (-14/3 : F) * z.r ^ (2 : ℕ) * z.adjust * z.D (z.D (z.D (z.adjust))) + (-5 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) * z.D (z.D (z.adjust))))) +
+    ((((-13/12 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) + (-1/2 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P)) +
+    ((7/18 : F) * z.r * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) + (-7/9 : F) * z.r * z.X ^ (3 : ℕ) + (-4/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.p)) +
+    (((2/3 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * z.p + (-1/9 : F) * z.r * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * z.p) +
+    ((4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p ^ (3 : ℕ) * z.adjust + (4/3 : F) * z.r * z.X ^ (2 : ℕ) * z.p * z.D (z.p) * z.adjust + (5/9 : F) * z.r * z.X ^ (2 : ℕ) * z.p)))) +
+    (((((-4/3 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * z.D (z.p) + (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.e) * z.D (z.p)) +
+    ((8/3 : F) * z.r * z.X * z.p ^ (3 : ℕ) * z.D (z.adjust) + (8/3 : F) * z.r * z.X * z.p ^ (2 : ℕ) * z.D (z.p) * z.adjust + (2/3 : F) * z.r * z.X * z.p ^ (2 : ℕ))) +
+    (((8/3 : F) * z.r * z.X * z.p * z.D (z.p) * z.D (z.adjust) + (16/3 : F) * z.r * z.X * z.p * z.D (z.D (z.p)) * z.adjust) +
+    ((16/3 : F) * z.r * z.X * z.D (z.p) ^ (2 : ℕ) * z.adjust + (5/3 : F) * z.r * z.X * z.D (z.p) + (-4 : F) * z.r * algebraMap ℝ F (z.c.e) * z.p * z.D (z.p)))) +
+    ((((-1/2 : F) * z.r * z.p ^ (3 : ℕ) + (32/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.p) * z.D (z.adjust)) +
+    ((32/3 : F) * z.r * z.p ^ (2 : ℕ) * z.D (z.D (z.p)) * z.adjust + (64/3 : F) * z.r * z.p * z.D (z.p) ^ (2 : ℕ) * z.adjust + (-47/18 : F) * z.r * z.p * z.D (z.p))) +
+    (((-16/3 : F) * z.r * z.p * z.D (z.D (z.p)) * z.D (z.adjust) + (-16/3 : F) * z.r * z.p * z.D (z.D (z.D (z.p))) * z.adjust) +
+    ((-16/3 : F) * z.r * z.D (z.p) ^ (2 : ℕ) * z.D (z.adjust) + (-16 : F) * z.r * z.D (z.p) * z.D (z.D (z.p)) * z.adjust + (-13/18 : F) * z.r * z.D (z.D (z.p)))))))))*d.data.flow.unit
 
 set_option maxHeartbeats 6000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef3_m7 :

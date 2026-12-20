@@ -1396,7 +1396,8 @@ theorem hasDerivAt_shearBoundary {P m e v e₁ θ : ℝ} (he : 0 < e) (he1 : e <
   field_simp
   ring
 
-set_option maxHeartbeats 4000000 in
+-- Lemma T: its `field_simp` steps on the rational identity time out at the default 200000.
+set_option maxHeartbeats 400000 in
 /-- **Lemma T for the shear, pointwise** (the algebraic core of D4(ii) in the angle variable):
 on (V), the linearized (V) and the unit rows (B′), the shear integrand after the half-angle
 substitution is `P/2 · (∂_e R e₁ + ∂_v R v₁)` plus the derivative of the explicit boundary

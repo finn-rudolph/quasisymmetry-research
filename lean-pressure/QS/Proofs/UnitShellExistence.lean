@@ -16,6 +16,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+import QS.Proofs.UnitShellMeridianLocal
 
 /-! Lane M314 (formerly M315's part). Existence of a valid `UnitShell`: M186's closed meridian
 and profiles (fact [0eb11dc3], M186 `review/shell.md` lines 22–30 and §"Closure and shear"), the
@@ -112,7 +113,22 @@ theorem meridianArc : ∃ (L : ℝ) (γ : ℝ → ℝ × ℝ) (P a : ℝ → ℝ
     ∃ (s₀ : ℝ) (φ : ℝ × ℝ → ℝ), AnalyticAt ℝ φ (γ s₀) ∧
       (∀ᶠ y in 𝓝 (γ s₀), d₁ (d₁ φ) y + d₂ (d₂ φ) y = shellRHS P a (y, φ y, (d₁ φ y, d₂ φ y))) ∧
       (∀ᶠ r in 𝓝 s₀, φ (γ r) = 0) ∧
-      ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := sorry
+      ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := by
+  -- Lane M327: M186's family at `e = 1/2`, `m = 1` (`UnitShellMeridianCurve.lean`,
+  -- `UnitShellMeridianLocal.lean`).
+  obtain ⟨v, hv, hc⟩ := Meridian.exists_closing
+  obtain ⟨L, γ, T, hL, hper, han, hemb, hspeed, hTc, hγT, hTs⟩ := Meridian.arclength hv hc
+  obtain ⟨P, a, φ, hP, ha, ha0, hφ, hGS, hzero, hunit⟩ := Meridian.localSolution hv
+  obtain ⟨s₀, hs₀⟩ := hTs (Real.pi / 2)
+  have hγ₀ : γ s₀ = Meridian.curve v (Real.pi / 2) := by rw [hγT, hs₀]
+  refine ⟨L, γ, P, a, hL, hper, han, hemb, hspeed, hP, ha, by rw [ha0]; exact Meridian.a0_pos hv,
+    fun s => ?_, fun s => ?_, s₀, φ, by rw [hγ₀]; exact hφ, by rw [hγ₀]; exact hGS, ?_,
+    by rw [hγ₀]; exact hunit⟩
+  · rw [hγT]; exact Meridian.rad_pos _
+  · rw [hγT, ha0]; exact Meridian.a0_lt hv _
+  · have ht : Tendsto T (𝓝 s₀) (𝓝 (Real.pi / 2)) := hs₀ ▸ hTc.tendsto s₀
+    filter_upwards [ht hzero] with r hr
+    rw [hγT]; exact hr
 
 /-- **M186's meridian as a Cauchy problem**: the unit normal of the arclength meridian, oriented
 along the gradient of the arc solution, and the normal derivative `√(ρ² - a(0))` that unit

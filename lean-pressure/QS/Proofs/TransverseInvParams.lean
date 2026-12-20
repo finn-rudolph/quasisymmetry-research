@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.TransverseInvLow
+public import QS.Proofs.TransverseInvFlow
 public import QS.Proofs.TransverseInvPlace
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination

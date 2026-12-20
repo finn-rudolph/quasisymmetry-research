@@ -32,7 +32,7 @@ open QS.MomentField
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
 
 def Jet.vW20 (z : Jet F) : F :=
-    (-1/2) * z.r * z.p
+    (-1/2 : F) * z.r * z.p
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -45,10 +45,10 @@ theorem Flow.val_W20 (h : Flow z) : z.W20 = z.vW20 := by
   try ring
 
 def Jet.vW11 (z : Jet F) : F :=
-    (-1) * z.T
+    (-1 : F) * z.T
 
 def Jet.coW11 (z : Jet F) : F :=
-    (1/2) * z.r + (-1) * z.T
+    (1/2 : F) * z.r + (-1 : F) * z.T
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -61,7 +61,7 @@ theorem Flow.val_W11 (h : Flow z) : z.W11 = z.vW11 := by
   linear_combination (norm := (simp only [Jet.coW11]; ring1)) z.coW11 * h.unit
 
 def Jet.vW02 (z : Jet F) : F :=
-    (1/2) * z.K * z.p
+    (1/2 : F) * z.K * z.p
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -74,11 +74,11 @@ theorem Flow.val_W02 (h : Flow z) : z.W02 = z.vW02 := by
   try ring
 
 def Jet.vN20 (z : Jet F) : F :=
-    (z.r ^ 2 * z.T + (1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-1) * z.r * algebraMap ℝ F (z.c.I) * z.T + (-1/2) * z.r * z.p ^ 2
-      + (1/2) * z.r * z.D (z.p) + (-3/2) * z.r * z.T ^ 2 + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P) + (-1))
+    (z.r ^ (2 : ℕ) * z.T + (1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1 : F) * z.r * algebraMap ℝ F (z.c.I) * z.T + (-1/2 : F) * z.r * z.p ^ (2 : ℕ)
+      + (1/2 : F) * z.r * z.D (z.p) + (-3/2 : F) * z.r * z.T ^ (2 : ℕ) + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-1 : F))
 
 def Jet.coN20 (z : Jet F) : F :=
-    (1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-1) * z.r * algebraMap ℝ F (z.c.I) * z.T + (1/2) * z.r * z.T ^ 2
+    (1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-1 : F) * z.r * algebraMap ℝ F (z.c.I) * z.T + (1/2 : F) * z.r * z.T ^ (2 : ℕ)
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -91,11 +91,11 @@ theorem Flow.val_N20 (h : Flow z) : z.N20 = z.vN20 := by
   linear_combination (norm := (simp only [Jet.coN20]; ring1)) z.coN20 * h.unit
 
 def Jet.vN11 (z : Jet F) : F :=
-    ((-2) * z.r * z.p + z.X * algebraMap ℝ F (z.c.P)
-      + 2 * algebraMap ℝ F (z.c.I) * z.p + 2 * z.p * z.T + z.D (z.T))
+    ((-2 : F) * z.r * z.p + z.X * algebraMap ℝ F (z.c.P)
+      + (2 : F) * algebraMap ℝ F (z.c.I) * z.p + (2 : F) * z.p * z.T + z.D (z.T))
 
 def Jet.coN11 (z : Jet F) : F :=
-    (-2) * z.r * z.p + 2 * algebraMap ℝ F (z.c.I) * z.p + 2 * z.p * z.T
+    (-2 : F) * z.r * z.p + (2 : F) * algebraMap ℝ F (z.c.I) * z.p + (2 : F) * z.p * z.T
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -108,12 +108,12 @@ theorem Flow.val_N11 (h : Flow z) : z.N11 = z.vN11 := by
   linear_combination (norm := (simp only [Jet.coN11]; ring1)) z.coN11 * h.unit
 
 def Jet.vN02 (z : Jet F) : F :=
-    ((1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 + z.K * algebraMap ℝ F (z.c.I) * z.T + (-1/2) * z.K * z.p ^ 2
-      + (-1/2) * z.K * z.D (z.p) + (1/2) * z.K * z.T ^ 2 + (1/2) * algebraMap ℝ F (z.c.P) + (-1) * z.T)
+    ((1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.K * algebraMap ℝ F (z.c.I) * z.T + (-1/2 : F) * z.K * z.p ^ (2 : ℕ)
+      + (-1/2 : F) * z.K * z.D (z.p) + (1/2 : F) * z.K * z.T ^ (2 : ℕ) + (1/2 : F) * algebraMap ℝ F (z.c.P) + (-1 : F) * z.T)
 
 def Jet.coN02 (z : Jet F) : F :=
-    ((1/2) * z.K * z.r ^ 2 + (-1) * z.K * z.r * algebraMap ℝ F (z.c.I) + (-1) * z.K * z.r * z.T
-      + (1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2 + z.K * algebraMap ℝ F (z.c.I) * z.T + (1/2) * z.K * z.T ^ 2 + (-1/2) * z.r)
+    ((1/2 : F) * z.K * z.r ^ (2 : ℕ) + (-1 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) + (-1 : F) * z.K * z.r * z.T
+      + (1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.K * algebraMap ℝ F (z.c.I) * z.T + (1/2 : F) * z.K * z.T ^ (2 : ℕ) + (-1/2 : F) * z.r)
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -126,8 +126,8 @@ theorem Flow.val_N02 (h : Flow z) : z.N02 = z.vN02 := by
   linear_combination (norm := (simp only [Jet.coN02]; ring1)) z.coN02 * h.unit
 
 def Jet.vL11 (z : Jet F) : F :=
-    (2 * z.r ^ 2 * z.T + z.r * algebraMap ℝ F (z.c.I) ^ 2 + (-2) * z.r * algebraMap ℝ F (z.c.I) * z.T + (-1) * z.r * z.p ^ 2
-      + z.r * z.D (z.p) + (-3) * z.r * z.T ^ 2 + z.X ^ 2 * algebraMap ℝ F (z.c.P) + (-1))
+    ((2 : F) * z.r ^ (2 : ℕ) * z.T + z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-2 : F) * z.r * algebraMap ℝ F (z.c.I) * z.T + (-1 : F) * z.r * z.p ^ (2 : ℕ)
+      + z.r * z.D (z.p) + (-3 : F) * z.r * z.T ^ (2 : ℕ) + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) + (-1 : F))
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -140,8 +140,8 @@ theorem Flow.val_L11 (h : Flow z) : z.L11 = z.vL11 := by
   try ring
 
 def Jet.vL02 (z : Jet F) : F :=
-    ((-1) * z.r * z.p + (1/2) * z.X * algebraMap ℝ F (z.c.P)
-      + algebraMap ℝ F (z.c.I) * z.p + z.p * z.T + (1/2) * z.D (z.T))
+    ((-1 : F) * z.r * z.p + (1/2 : F) * z.X * algebraMap ℝ F (z.c.P)
+      + algebraMap ℝ F (z.c.I) * z.p + z.p * z.T + (1/2 : F) * z.D (z.T))
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -154,16 +154,16 @@ theorem Flow.val_L02 (h : Flow z) : z.L02 = z.vL02 := by
   try ring
 
 def Jet.vf2 (z : Jet F) : F :=
-    (((-1) * z.r ^ 3 * z.p + z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p + (1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.j)
-      + z.r ^ 2 * z.p * z.T + (1/2) * z.r ^ 2 * z.D (z.T) + (-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 + z.r * z.X * z.p ^ 2)
-      + (z.r * z.X * z.T ^ 2 + 4 * z.r * z.p * z.D (z.p) + 4 * z.r * z.T * z.D (z.T) + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P)
-      + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) + z.X * algebraMap ℝ F (z.c.e) + (-1/2) * z.X + z.p))
+    (((-1 : F) * z.r ^ (3 : ℕ) * z.p + z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p + (1/2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
+      + z.r ^ (2 : ℕ) * z.p * z.T + (1/2 : F) * z.r ^ (2 : ℕ) * z.D (z.T) + (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.r * z.X * z.p ^ (2 : ℕ))
+      + (z.r * z.X * z.T ^ (2 : ℕ) + (4 : F) * z.r * z.p * z.D (z.p) + (4 : F) * z.r * z.T * z.D (z.T) + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P)
+      + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) + z.X * algebraMap ℝ F (z.c.e) + (-1/2 : F) * z.X + z.p))
 
 def Jet.cof2 (z : Jet F) : F :=
-    (((1/2) * z.K * z.r * z.p + 2 * z.r ^ 3 * z.p + (-3) * z.r ^ 2 * z.X * z.T + (-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p
-      + (-2) * z.r ^ 2 * z.p * z.T + (-2) * z.r ^ 2 * z.D (z.T) + (-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2 + z.r * z.X * z.p ^ 2)
-      + (z.r * z.X * z.T ^ 2 + 4 * z.r * z.p * z.D (z.p) + 4 * z.r * z.T * z.D (z.T) + (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P)
-      + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j) + z.X * algebraMap ℝ F (z.c.e) + (-1/2) * z.X + z.p))
+    (((1/2 : F) * z.K * z.r * z.p + (2 : F) * z.r ^ (3 : ℕ) * z.p + (-3 : F) * z.r ^ (2 : ℕ) * z.X * z.T + (-2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p
+      + (-2 : F) * z.r ^ (2 : ℕ) * z.p * z.T + (-2 : F) * z.r ^ (2 : ℕ) * z.D (z.T) + (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + z.r * z.X * z.p ^ (2 : ℕ))
+      + (z.r * z.X * z.T ^ (2 : ℕ) + (4 : F) * z.r * z.p * z.D (z.p) + (4 : F) * z.r * z.T * z.D (z.T) + (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P)
+      + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j) + z.X * algebraMap ℝ F (z.c.e) + (-1/2 : F) * z.X + z.p))
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation
@@ -177,30 +177,30 @@ theorem Flow.val_f2 (h : Flow z) : z.f2 = z.vf2 := by
   linear_combination (norm := (simp only [Jet.cof2]; ring1)) z.cof2 * h.unit
 
 def Jet.vR20 (z : Jet F) : F :=
-    ((((-1) * z.K * z.X ^ 2 * algebraMap ℝ F (z.c.e) + 2 * z.K * z.X ^ 2 + (-6) * z.K * z.X * z.p + 2 * z.K * z.D (z.p)
-      + 8 * z.r ^ 2 * z.p ^ 2 + 8 * z.r ^ 2 * z.T ^ 2 + 4 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.T + (-8) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ 2)
-      + ((-8) * z.r * algebraMap ℝ F (z.c.I) * z.T ^ 2 + (-1) * z.r * algebraMap ℝ F (z.c.e) + (-4) * z.r * algebraMap ℝ F (z.c.j) * z.p + (-12) * z.r * z.p ^ 2 * z.T
-      + (-4) * z.r * z.p * z.D (z.T) + 4 * z.r * z.D (z.p) * z.T + (-12) * z.r * z.T ^ 3 + 2 * z.r))
-      + ((4 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p + 4 * z.X * algebraMap ℝ F (z.c.j) * z.T + (-4) * z.X * z.p ^ 3 + (-4) * z.X * z.p * z.D (z.p)
-      + (-4) * z.X * z.p * z.T ^ 2 + (-4) * z.X * z.T * z.D (z.T) + 4 * algebraMap ℝ F (z.c.I) + (-2) * algebraMap ℝ F (z.c.P))
-      + (4 * algebraMap ℝ F (z.c.e) * z.T + (-16) * z.p ^ 2 * z.D (z.p) + 8 * z.p * z.D (z.D (z.p)) + (-16) * z.p * z.T * z.D (z.T)
-      + 8 * z.D (z.p) ^ 2 + 8 * z.T * z.D (z.D (z.T)) + (-12) * z.T + 8 * z.D (z.T) ^ 2)))
+    ((((-1 : F) * z.K * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) + (2 : F) * z.K * z.X ^ (2 : ℕ) + (-6 : F) * z.K * z.X * z.p + (2 : F) * z.K * z.D (z.p)
+      + (8 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (8 : F) * z.r ^ (2 : ℕ) * z.T ^ (2 : ℕ) + (4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.T + (-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ))
+      + ((-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.T ^ (2 : ℕ) + (-1 : F) * z.r * algebraMap ℝ F (z.c.e) + (-4 : F) * z.r * algebraMap ℝ F (z.c.j) * z.p + (-12 : F) * z.r * z.p ^ (2 : ℕ) * z.T
+      + (-4 : F) * z.r * z.p * z.D (z.T) + (4 : F) * z.r * z.D (z.p) * z.T + (-12 : F) * z.r * z.T ^ (3 : ℕ) + (2 : F) * z.r))
+      + (((4 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p + (4 : F) * z.X * algebraMap ℝ F (z.c.j) * z.T + (-4 : F) * z.X * z.p ^ (3 : ℕ) + (-4 : F) * z.X * z.p * z.D (z.p)
+      + (-4 : F) * z.X * z.p * z.T ^ (2 : ℕ) + (-4 : F) * z.X * z.T * z.D (z.T) + (4 : F) * algebraMap ℝ F (z.c.I) + (-2 : F) * algebraMap ℝ F (z.c.P))
+      + ((4 : F) * algebraMap ℝ F (z.c.e) * z.T + (-16 : F) * z.p ^ (2 : ℕ) * z.D (z.p) + (8 : F) * z.p * z.D (z.D (z.p)) + (-16 : F) * z.p * z.T * z.D (z.T)
+      + (8 : F) * z.D (z.p) ^ (2 : ℕ) + (8 : F) * z.T * z.D (z.D (z.T)) + (-12 : F) * z.T + (8 : F) * z.D (z.T) ^ (2 : ℕ))))
 
 def Jet.coR20 (z : Jet F) : F :=
-    ((((-6) * z.r ^ 3 * z.T + (-6) * z.r ^ 2 * z.X * z.p + (-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 + 4 * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.T
-      + (14 * z.r ^ 2 * z.p ^ 2 + (-4) * z.r ^ 2 * z.D (z.p)
-      + 18 * z.r ^ 2 * z.T ^ 2 + 2 * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p + (-1) * z.r * z.X * algebraMap ℝ F (z.c.j)))
-      + ((2 * z.r * z.X * z.p * z.T + z.r * z.X * z.D (z.T)
-      + 4 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.T + (-8) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ 2 + 2 * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p))
-      + ((-8) * z.r * algebraMap ℝ F (z.c.I) * z.T ^ 2 + (-2) * z.r * algebraMap ℝ F (z.c.e)
-      + (-4) * z.r * algebraMap ℝ F (z.c.j) * z.p + (-12) * z.r * z.p ^ 2 * z.T + (-2) * z.r * z.p * z.D (z.T))))
-      + ((6 * z.r * z.D (z.p) * z.T + (-12) * z.r * z.T ^ 3 + z.r * z.D (z.D (z.T)) + 6 * z.r
-      + (4 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.p + 4 * z.X * algebraMap ℝ F (z.c.j) * z.T
-      + (-4) * z.X * z.p ^ 3 + (-4) * z.X * z.p * z.D (z.p) + (-4) * z.X * z.p * z.T ^ 2))
-      + (((-4) * z.X * z.T * z.D (z.T) + (-2) * algebraMap ℝ F (z.c.I)
-      + 4 * algebraMap ℝ F (z.c.e) * z.T + (-16) * z.p ^ 2 * z.D (z.p) + 8 * z.p * z.D (z.D (z.p)))
-      + ((-16) * z.p * z.T * z.D (z.T) + 8 * z.D (z.p) ^ 2
-      + 8 * z.T * z.D (z.D (z.T)) + (-11) * z.T + 8 * z.D (z.T) ^ 2))))
+    ((((-6 : F) * z.r ^ (3 : ℕ) * z.T + (-6 : F) * z.r ^ (2 : ℕ) * z.X * z.p + (-2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (4 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.T
+      + ((14 : F) * z.r ^ (2 : ℕ) * z.p ^ (2 : ℕ) + (-4 : F) * z.r ^ (2 : ℕ) * z.D (z.p)
+      + (18 : F) * z.r ^ (2 : ℕ) * z.T ^ (2 : ℕ) + (2 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) * z.p + (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.j)))
+      + (((2 : F) * z.r * z.X * z.p * z.T + z.r * z.X * z.D (z.T)
+      + (4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.T + (-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.p ^ (2 : ℕ) + (2 : F) * z.r * algebraMap ℝ F (z.c.I) * z.D (z.p))
+      + ((-8 : F) * z.r * algebraMap ℝ F (z.c.I) * z.T ^ (2 : ℕ) + (-2 : F) * z.r * algebraMap ℝ F (z.c.e)
+      + (-4 : F) * z.r * algebraMap ℝ F (z.c.j) * z.p + (-12 : F) * z.r * z.p ^ (2 : ℕ) * z.T + (-2 : F) * z.r * z.p * z.D (z.T))))
+      + (((6 : F) * z.r * z.D (z.p) * z.T + (-12 : F) * z.r * z.T ^ (3 : ℕ) + z.r * z.D (z.D (z.T)) + (6 : F) * z.r
+      + ((4 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.p + (4 : F) * z.X * algebraMap ℝ F (z.c.j) * z.T
+      + (-4 : F) * z.X * z.p ^ (3 : ℕ) + (-4 : F) * z.X * z.p * z.D (z.p) + (-4 : F) * z.X * z.p * z.T ^ (2 : ℕ)))
+      + (((-4 : F) * z.X * z.T * z.D (z.T) + (-2 : F) * algebraMap ℝ F (z.c.I)
+      + (4 : F) * algebraMap ℝ F (z.c.e) * z.T + (-16 : F) * z.p ^ (2 : ℕ) * z.D (z.p) + (8 : F) * z.p * z.D (z.D (z.p)))
+      + ((-16 : F) * z.p * z.T * z.D (z.T) + (8 : F) * z.D (z.p) ^ (2 : ℕ)
+      + (8 : F) * z.T * z.D (z.D (z.T)) + (-11 : F) * z.T + (8 : F) * z.D (z.T) ^ (2 : ℕ)))))
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2000000 in -- differentiate the previous solves and collect over the unit relation

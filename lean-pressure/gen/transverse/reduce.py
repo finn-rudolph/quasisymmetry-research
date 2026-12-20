@@ -1,7 +1,7 @@
 """X204. Expand the triangular solves in a field, imposing the two rates and
 K r = 1. Each step records the cofactor of that unit identity. The generated
 Lean proof takes the frozen equations through the checked jet comparison."""
-from gen import steps, emit, simp, balanced, con, env, degree, Disk
+from gen import steps, emit, simp, balanced, con, env, degree, Disk, power, poly as polynomial
 from flint import fmpq
 
 def evaluate():
@@ -27,12 +27,8 @@ def jet(s):
     if s.startswith('D'):return 'z.D ('+jet(s[1:])+')'
     return 'algebraMap ℝ F (z.c.'+con(s)+')'
 
-def poly(r,f,nm=jet):
-    def term(m,c):
-        a=[nm(n) + (' ^ '+str(e) if e>1 else '') for n,e in zip(r.names,m) if e]
-        if c!=1 or not a:a.insert(0,str(c) if c>0 and c.q==1 else '('+str(c)+')')
-        return ' * '.join(a)
-    return balanced([term(m,c) for m,c in f.terms()])
+def poly(r,f,nm=jet,ring=None):
+    return polynomial(r,f,nm,ring)
 
 vs="""open QS.MomentField
 
@@ -56,7 +52,7 @@ def defin(k,r,f,fn=jet):
     opt=''
     if k in ('vN31','coN31','coN22','vL22','vR43','coR43'):
         opt='set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete fourth-order expansion\n'
-    return opt+f'def Jet.{k} (z : Jet F) : F :=\n    '+poly(r,f,fn)+'\n\n'
+    return opt+f'def Jet.{k} (z : Jet F) : F :=\n    '+poly(r,f,fn,'F')+'\n\n'
 
 def proof(k,r,rows,value,cof):
     deps=sorted({n.removeprefix('D') for n,e in zip(r.names,rows[k].degrees())

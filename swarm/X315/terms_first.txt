@@ -1,0 +1,36 @@
+Split retained 177 declaration blocks (header and consecutive indented lines).
+TransverseEndForceC 161 0 227 0
+TransverseEndForceDerivatives 312 0 514 0
+TransverseEndForceElimination 3583 0 2872 0
+TransverseEndForceJets 157 0 159 0
+TransverseEndForceM 659 0 646 0
+TransverseEndForceN 1482 0 1546 0
+TransverseEndForceQ 61 0 99 0
+TransverseEndSliceFour 7914 0 5706 0
+TransverseEndSliceThree 1128 0 1195 0
+TransverseEndSliceTwo 49 0 80 0
+TransverseEndSlowCubic 1460 0 1331 0
+TransverseEndSlowQuartic 3938 0 2842 0
+TransverseEndSlowRules 1425 0 1117 0
+TransverseInvCorrections 2368 0 2204 0
+TransverseInvDegreeFour 1707 2441 0 0
+TransverseInvDegreeThree 276 485 0 0
+TransverseInvDegreeTwo 41 61 0 0
+TransverseInvEquations 1745 0 1764 0
+TransverseInvIsotropic 5207 0 0 2733
+TransverseInvLow 76 0 130 0
+TransverseInvMid 4058 0 3873 0
+TransverseInvN 973 0 941 0
+TransverseInvOrigin 2909 0 0 1033
+TransverseInvPolar 126 0 175 0
+TransverseInvPole 5726 0 0 2649
+TransverseInvPoleLimits 1338 0 0 509
+TransverseInvRawArea 5973 0 4929 0
+TransverseInvRawNormal 12922 0 9868 0
+TransverseInvRawR43 4134 0 3563 0
+TransverseInvRawTangent 5203 0 4525 0
+TransverseInvScaledJets 3025 0 1168 179
+TransverseInvScaledRows 5169 0 1732 559
+TransverseInvSignedForms 9141 0 0 3417
+TransverseInvWeights 2487 0 0 1486
+34 files equal after erasing annotations. Added counts {'F': 53206, 'ℕ': 96933, 'ℝ': 2987, 'R': 12565}

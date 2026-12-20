@@ -167,15 +167,15 @@ theorem gradient_eq_smul_of_const {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} 
 
 /-- A smooth function constant on the leaf at `t₀`, whose label derivative along the family is
 independent of the angles, has gradient `λ ∇s` on the leaf with one constant `λ`. -/
-theorem exists_gradient_const {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {I : Set ℝ}
+theorem gradient_eq_deriv_smul {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {I : Set ℝ}
     {X : ℝ → ℝ × ℝ → E3} {t₀ : ℝ} (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
     (hreg : ∀ x ∈ V, gradient s x ≠ 0) (hI : IsOpen I) (ht₀ : t₀ ∈ I)
     (hfam : IsJointFamily V B s I X) {f : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f V)
     (hconst : ∀ u u' : ℝ × ℝ, f (X t₀ u) = f (X t₀ u'))
     (hder : ∀ u u' : ℝ × ℝ,
       deriv (fun t => f (X t u)) t₀ = deriv (fun t => f (X t u')) t₀) :
-    ∃ l : ℝ, ∀ y ∈ leaf V s t₀, gradient f y = l • gradient s y := by
-  refine ⟨deriv (fun t => f (X t 0)) t₀, fun y hy => ?_⟩
+    ∀ y ∈ leaf V s t₀, gradient f y = deriv (fun t => f (X t 0)) t₀ • gradient s y := by
+  intro y hy
   have hX := hfam.chart t₀ ht₀
   obtain ⟨u, rfl⟩ := chart_surj hX hy
   -- the curve t ↦ X t u
@@ -209,6 +209,17 @@ theorem exists_gradient_const {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {I :
   have hc : deriv (fun t => f (X t u)) t₀ = c := by
     rw [hf'.deriv, fderiv_eq_inner_gradient, hgrad, inner_smul_left, hone]; simp
   rw [hgrad, ← hc, hder u 0]
+
+/-- The normal derivative of a function constant on the join, with a constant factor. -/
+theorem exists_gradient_const {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {t₀ : ℝ} (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
+    (hreg : ∀ x ∈ V, gradient s x ≠ 0) (hI : IsOpen I) (ht₀ : t₀ ∈ I)
+    (hfam : IsJointFamily V B s I X) {f : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f V)
+    (hconst : ∀ u u' : ℝ × ℝ, f (X t₀ u) = f (X t₀ u'))
+    (hder : ∀ u u' : ℝ × ℝ,
+      deriv (fun t => f (X t u)) t₀ = deriv (fun t => f (X t u')) t₀) :
+    ∃ l : ℝ, ∀ y ∈ leaf V s t₀, gradient f y = l • gradient s y :=
+  ⟨_, gradient_eq_deriv_smul hV hs hreg hI ht₀ hfam hf hconst hder⟩
 
 /-! ### Force balance -/
 

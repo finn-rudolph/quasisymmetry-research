@@ -1,0 +1,145 @@
+X315 Lean sources 2df7ddd7e6916ed4586db056f5026955ad5a0a98
+33812014 X315-bench COMPLETED elapsed 01:27:59 cores 16 requested 80G batch_MaxRSS 23631796K (22.537 GiB)
+33815018 X315-families COMPLETED elapsed 00:44:53 cores 16 requested 96G batch_MaxRSS 32011520K (30.529 GiB)
+33815017 X315-build COMPLETED elapsed 01:33:34 cores 12 requested 192G batch_MaxRSS 74687472K (71.228 GiB)
+SHA256, bytes and name of returned inputs (large files excluded from git)
+e7346f58df5f9de7418eb4bac0ad28ee73cfe421281354e79732bb3731242765 2846 bench_33812014.txt
+6e13ebb7bbed9082d7f7d289ba103e5c7f3a97925a8db54e99a45eec16300c51 24194736 build/after.tsv
+6b8039c59a8674038fe89ae1f2980fe66a242c9cd1ce238a9c719e63e4f40f04 24195266 build/before.tsv
+be8736494849ae7dbe2d9f6ec1798b2c37b923096d6d97ce7bd09cf79e9e04fd 901150 build/logs/axioms-early.log
+772ca864d04866760449c0ef6f0ae9948627bdaa44d4667d44d4e450818221ef 2220457 build/logs/axioms-final.log
+592d783278db1e0c56f7abd02d2fe5096e7ea7b512a1cbd951588b4142612e34 2218693 build/logs/consumers.log
+cebb66215d97957c5cd10000481e1b33c56022b5ec8a81876f0b021be90708f3 904568 build/logs/early.log
+69c0bac11651072dd5a22a2c6fed6c4d076fdcbce0c27cc5b7033490540770a6 1771631 build/logs/local.log
+dd8d227f4d35459638b2bdb7ae3c1e43440617a5fc98af8c5182156310feda68 684490 build/logs/poles.log
+a99139d875477e3513f694d32b1bcb13fd2e52d5ef4046bd282e59a3da7215a0 681108 build/logs/raw.log
+41d75a48e14651a5777ef2849d9fda3f6027e824acfeafe96a6544fd49bb5ef7 680538 build/logs/rows.log
+22ee38e0839cc9786104f294896613cc1dc9be861e2b6ca5f9f0e191606ce4c9 293 build/logs/walk-after.log
+528b94a5a4fe8f26c5e489514d1028e514afeba31ac9cf1b0d524cb95bb03162 293 build/logs/walk-before.log
+5418b2a7c094115f48016c0405cff0f0f4bef1d7d497e32875cab0072425c9eb 6344 build_33815017.txt
+95c030b7e58dd355567070329a53642f69cc28cc15db1135402a50c5799d1779 3418 families_33815018.txt
+before visited 79643 names, imported 6450 modules, 1224 in QS
+loaded ['QS.Data.TransverseInvCorrections', 'QS.Data.TransverseInvLow', 'QS.Data.TransverseInvMid', 'QS.Data.TransverseInvN', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvRawTangent', 'QS.Proofs.TransverseInvCorrect']
+original extra raw constants []
+before 79759 D/S/V records with owner names 73e61250f2b5217e61aba35790b8606a068921505b5e6f8124199a770be7b0f3
+Reached 765 QS modules. Reached from the 9 late + 2 early modules: 0.
+Axiom records Classical.choice Quot.sound propext
+after visited 79643 names, imported 6443 modules, 1217 in QS
+loaded ['QS.Data.TransverseInvEquations', 'QS.Proofs.TransverseInvConditions']
+after 79759 D/S/V records with owner names 73e61250f2b5217e61aba35790b8606a068921505b5e6f8124199a770be7b0f3
+Reached 765 QS modules. Reached from the 9 late + 2 early modules: 0.
+Axiom records Classical.choice Quot.sound propext
+Normalized D/S/V dependency streams match by SHA256.
+Axiom reports (20 alone, then final)
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+1 axiom reports checked
+QS.TransverseKernelRigidity.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+QS.RankOneCircle.proof Classical.choice Quot.sound propext
+QS.ParticularConics.proof Classical.choice Quot.sound propext
+QS.QuarticRigidity.proof Classical.choice Quot.sound propext
+QS.CubicFirstExclusion.proof Classical.choice Quot.sound propext
+QS.PressureP6Rigidity.proof Classical.choice Quot.sound propext
+QS.DefiniteCircle.proof Classical.choice Quot.sound propext
+QS.AngularRigidity.proof Classical.choice Quot.sound propext
+QS.ForceFreeProfile.proof Classical.choice Quot.sound propext
+QS.PressureRigidity.proof Classical.choice Quot.sound propext
+QS.TransverseKernelRigidity_witness.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity_witness.proof Classical.choice Quot.sound propext
+QS.RankTransverse.V.Flow.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Germ.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Path.fastCoefficient Classical.choice Quot.sound propext
+QS.RankTransverse.V.Correct.constant Classical.choice Quot.sound propext
+17 axiom reports checked
+affected companion 13 TransverseKernelRigidity
+affected companion 16 RankOneCircle
+affected companion 20 ParticularAlgebraicity
+affected companion 22 ParticularConics
+affected companion 23 QuarticRigidity
+affected companion 26 CubicFirstExclusion
+affected companion 29 PressureP6Rigidity
+affected companion 30 DefiniteCircle
+affected companion 41 AngularRigidity
+affected companion 43 ForceFreeProfile
+affected companion 44 PressureRigidity
+Stage times from GNU time (each includes imports, dependencies and replays)
+walk-before wall 77.96 s, user 10.17 s, system 5.05 s, largest process RSS 4733528 KiB
+early wall 552.32 s, user 876.31 s, system 131.49 s, largest process RSS 5000196 KiB
+walk-after wall 28.17 s, user 9.11 s, system 2.91 s, largest process RSS 4668512 KiB
+axioms-early wall 20.07 s, user 2.81 s, system 4.27 s, largest process RSS 1477828 KiB
+rows wall 160.45 s, user 267.08 s, system 9.34 s, largest process RSS 7368480 KiB
+raw wall 1249.71 s, user 1571.20 s, system 46.87 s, largest process RSS 26955068 KiB
+poles wall 184.56 s, user 393.98 s, system 16.59 s, largest process RSS 8234356 KiB
+local wall 2571.41 s, user 7273.62 s, system 266.26 s, largest process RSS 13022656 KiB
+consumers wall 38.00 s, user 9.13 s, system 10.82 s, largest process RSS 1739156 KiB
+axioms-final wall 23.66 s, user 6.61 s, system 8.53 s, largest process RSS 1692896 KiB
+early Built 110 covered affected 121 cumulative
+rows Built 3 covered affected 124 cumulative
+raw Built 6 covered affected 130 cumulative
+poles Built 10 covered affected 140 cumulative
+local Built 290 covered affected 430 cumulative
+consumers Built 3 covered affected 443 cumulative
+Of 443 possibly affected modules, 422 have explicit Built lines, 21 others covered by Lake.
+Lake per-module seconds, rounded by Lake. All edited modules and other builds >=60 s.
+local 1715.0 edited QS.Data.TransverseEndForceN
+raw 553.0 edited QS.Data.TransverseInvRawNormal
+raw 461.0 edited QS.Data.TransverseInvRawR43
+local 245.0 other QS.Proofs.TransverseIsolatedPressure
+local 224.0 edited QS.Data.TransverseEndForceM
+local 216.0 other QS.Data.TransverseAlgTaylorRows
+local 183.0 edited QS.Data.TransverseEndForceElimination
+local 175.0 other QS.Data.TransverseAlgTaylor
+local 145.0 edited QS.Data.TransverseEndSliceFour
+local 131.0 edited QS.Data.TransverseEndSlowQuartic
+raw 126.0 edited QS.Data.TransverseInvRawArea
+local 119.0 other QS.Data.TransverseAlgMatrix
+poles 107.0 edited QS.Data.TransverseInvScaledRows
+local 98.0 edited QS.Proofs.TransverseLargeTiltRowsInputs
+local 90.0 other QS.Data.TransverseEndMixHigher
+raw 88.0 edited QS.Data.TransverseInvN
+local 84.0 other QS.Data.TransverseEndInterior
+early 83.0 other QS.Proofs.TransverseCenterMiddleHigh
+local 80.0 other QS.Data.TransverseEndCornerAlg
+rows 78.0 edited QS.Data.TransverseInvRawTangent
+local 78.0 other QS.Proofs.TransverseVerticalLineRows
+local 65.0 other QS.Data.TransverseAlgCoefficients
+rows 64.0 edited QS.Data.TransverseInvMid
+local 63.0 other QS.Data.TransverseEndPartsN
+local 63.0 other QS.Proofs.TransverseSmallConicRows
+local 61.0 other QS.Data.TransverseEndFastDefect
+local 58.0 edited QS.Data.TransverseInvSignedForms
+local 47.0 edited QS.Data.TransverseInvWeights
+local 45.0 edited QS.Data.TransverseEndSlowCubic
+local 38.0 edited QS.Data.TransverseEndForceC
+early 35.0 edited QS.Data.TransverseInvDegreeFour
+local 33.0 edited QS.Data.TransverseEndSlowRules
+poles 33.0 edited QS.Data.TransverseInvScaledJets
+raw 32.0 edited QS.Data.TransverseInvCorrections
+local 28.0 edited QS.Data.TransverseEndSliceThree
+poles 28.0 edited QS.Data.TransverseInvIsotropic
+local 28.0 edited QS.Proofs.TransverseAlgEmbedding
+local 26.0 edited QS.Proofs.TransverseAlgHead
+local 24.0 edited QS.Proofs.TransverseInvCompact
+poles 22.0 edited QS.Data.TransverseInvPole
+local 22.0 edited QS.Proofs.TransverseInvFlat
+local 21.0 edited QS.Data.TransverseEndForceDerivatives
+local 19.0 edited QS.Data.TransverseEndSliceTwo
+local 17.0 edited QS.Proofs.TransverseAlgComponents
+early 16.0 edited QS.Data.TransverseInvDegreeThree
+early 13.0 edited QS.Data.TransverseInvEquations
+poles 13.0 edited QS.Data.TransverseInvOrigin
+poles 11.0 edited QS.Data.TransverseInvPoleLimits
+local 10.0 edited QS.Data.TransverseEndForceQ
+local 8.8 edited QS.Proofs.TransverseEndRows
+local 8.8 edited QS.Proofs.TransverseInvPath
+early 8.7 edited QS.Data.TransverseInvPolar
+early 7.9 edited QS.Data.TransverseInvDegreeTwo
+early 7.9 edited QS.Proofs.TransverseAlgForced
+early 7.5 edited QS.Proofs.TransverseInvParams
+raw 6.8 edited QS.Proofs.TransverseInvCorrect
+poles 6.6 edited QS.Proofs.TransverseInvConstant
+local 6.5 edited QS.Data.TransverseEndForceJets
+rows 6.4 edited QS.Data.TransverseInvLow
+poles 5.7 edited QS.Proofs.TransverseInvScale
+early 5.6 edited QS.Proofs.TransverseInvPathBase
+early 5.5 edited QS.Proofs.TransverseInvConditions
