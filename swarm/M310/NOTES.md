@@ -1,4 +1,4 @@
-STATUS 12:35 | now: proving B4.5.0 (FlatFrontierReduce) | since last: skeleton compiles; Σ (FlatFrontierSum) and label reversal (FlatFrontierReverse) proved | next: B4.5.0, then axioms check
+STATUS 12:45 | now: reducing the open collar lemma (restriction, primitive, profile) | since last: B4.5.0 and sign normalization proved; M288 rows moved in as QS/Proofs/FlatFrontierRows.lean (clean) | next: collar pieces, result.md
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 
