@@ -28,6 +28,10 @@ are frozen from the opening of R25.
    brief is ready (no further go needed). Both writers are pointed to the user's remark that there
    are counterexamples in R^{2,1} (positive definiteness, not flatness, matters; no source in the
    repository); each decides whether its brief uses it.
+5. **X314** (outside the R25 aim, the user wants it, 20 Dec): analytic fields, QS on two flux surfaces ⇒
+   axisymmetry, or a counterexample (OPEN_QUESTIONS 2.b, analytic case; tried before without success).
+   Repository, Astra persistent, cores 4-7, 2 GB, 6 h. Brief writer started 12-20 03:58; launch when the
+   brief is ready. With X313, M276 and M273 that makes 4 lanes, the maximum.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
