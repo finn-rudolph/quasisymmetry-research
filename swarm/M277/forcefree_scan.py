@@ -143,6 +143,8 @@ for rho0 in (0.0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5):
                 a, b = np.where(ok, na, a), np.where(ok, nb, b)
     print(f"seeds at rho = {rho0} done; branches so far {len(branches)}", flush=True)
 
+json.dump([dict(p=key[0], q=key[1], id=key[2], points=[[i * DR, float(br[i][0]), float(br[i][1])] for i in sorted(br)])
+           for key, br in sorted(branches.items())], open("swarm/M277/closed_conic_branches.json", "w"))
 allcand = []
 for key in sorted(branches):
     br = branches[key]

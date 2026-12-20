@@ -108,10 +108,36 @@ pass ([pairs_analyze.txt](pairs_analyze.txt)). Controls inside the same computat
    the degrees tested; they separate at fourth order (M278's surface $\Sigma$).
 4. Every entry of `components.json` now states its convention.
 
-## 4. Open
+**Remark (constant data).** On Killing data (constant $k,\sigma,\tau$) no pair is active in any convention: all
+pair-free terms are constant, the first pair enters $Q_2$ as $\tfrac23\operatorname{Re}[(p-in)z_1e^{inl}]$ and then the
+second enters $C_{32}$ as $-\tfrac12\operatorname{Im}[z_2e^{2inl}]$, so $z_1=z_2=0$. (Exact, from the pair parts.)
+
+## 4. Closed members (numerical, float64)
+
+[closed_pairs.py](closed_pairs.py) → [closed_pairs.txt](closed_pairs.txt) evaluates each family's condition along
+the closed conic geometries of [forcefree_scan.py](forcefree_scan.py) (14 rational angles $\pi p/q$, $q\le7$,
+$\rho=J/\omega\in[-2,2]$; 22 curves, 1781 points), polishes sign changes by Newton and integrates the whole curve.
+
+- *Control.* M23 force-free ($n=\omega$, $\mathrm{pp}=0$): for $q=3$ the member is at $I_2/n=0.365553$,
+  $A=1.965108$, $\omega=0.810896$, between M23's values at $I_2/n=0.2$ ($\mathrm{pp}<0$) and $0.4$
+  ($\mathrm{pp}>0$), as M23 §8 states.
+- **S+**: every closed M23 conic, for every $j_2$ (no computation needed).
+- **S−** ($\omega=-n$, $H=0$): 13 isolated closed geometries found, six polished, e.g. $p/q=1/4$:
+  $A=1.160675859$, $\omega=0.435369773$, $J=0.520339648$, $I_2=-0.49030672$, $\mathrm{pp}=-0.224536$,
+  $j_2=-0.077171$, $2w=-4$; closure of the whole curve $4\cdot10^{-12}$. In all six $\mathrm{pp}\ne0$ (one has
+  $\mathrm{pp}=-0.0008$), so they are admissible in the radial convention, each with a free two-parameter second pair.
+- **F+ on a plateau** ($\omega=n/2$, $j_2=0$): 38 sign changes of $\Phi$, six polished (eight Newton runs did not
+  converge: no result for those), e.g. $p/q=1/3$: $A=2.081924010$, $\omega=0.933741968$, $J=-0.322949969$,
+  $n=1.86748394$, $I_2=1.62102985$, $\mathrm{pp}=-8.943926$, $V_1=6.895809$, $w=3$; closure $2\cdot10^{-12}$.
+  **Closed third-order solutions on a plateau with an active first pair at $\omega=n/2$**: not in any list before.
+- **F− on a plateau** (`t_first`): two closed geometries in the scanned range, at $p/q=4/5$ and $5/6$ ($w=-5,-6$),
+  consistent with X165's closed members at large $m$.
+- The crude embedding test (least distance between non-neighbouring points on $300q$ points against 2 % of the
+  diameter) passes for most of them and fails for some; it proves nothing either way.
+
+## 5. Open
 
 - Pairs on orbits that are not conics (all conventions).
-- Closed members of S−, F− and F+ beyond what the conic closure condition gives in general: not computed (S− and
-  the plateau slice of F+ have two-dimensional sets of conics, so closure gives isolated geometries per rational
-  angle; F− literal and F+ literal give curves).
+- Closed members: §4 is a numerical scan for $q\le7$, $|\rho|\le2$; no certificate, no embedding proof, and the
+  literal families F−, F+ (curves of closed members per rational angle) were not followed.
 - The degree count for $|d|>5$ rests on X152 §4.

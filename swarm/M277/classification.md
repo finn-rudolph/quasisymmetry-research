@@ -71,9 +71,9 @@ Details, constants and check commands: [components.md](components.md).
 | 6a | `t_second` | plateau, second pair | conic, $\omega=n$ ($G\equiv0$) | 3 | all | every large $m$ at $\mathrm{pp}=0$ (X165) |
 | 6b | `t_first` | plateau, first pair | conic, $\omega=-n/2$ | 2 | all | every large $m$, $\mathrm{pp}\ne0$ (X165) |
 | 7a | `m23_pair_shear` (S+) | second pair **with shear**; literal, and radial if $\mathrm{pp}\ne0$ | conic, $\omega=n$; contains 2 and 6a | 4 | all | every closed M23 conic, for all $j_2$ |
-| 7b | `x31_m1_pair` (S−) | second pair, both phases free, shear of `x31`; literal, radial if $\mathrm{pp}\ne0$; plateau slice real | conic, $\omega=-n$, $H=0$ | 4 | all | not computed |
+| 7b | `x31_m1_pair` (S−) | second pair, both phases free, shear of `x31`; literal, radial if $\mathrm{pp}\ne0$; plateau slice real | conic, $\omega=-n$, $H=0$ | 4 | all | isolated geometries; 13 found for $q\le7$ (numerical) |
 | 7c | `first_pair_m2_shear` (F−) | first pair **with shear**; literal only | every conic with $\omega=-n/2$; contains 6b | 3 | all | curves per rational angle (not computed) |
-| 7d | `first_pair_p2` (F+) | first pair; literal (3), plateau = radial slice (2, new) | conic, $\omega=n/2$ | 3 | all | not computed |
+| 7d | `first_pair_p2` (F+) | first pair; literal (3), plateau = radial slice (2, new) | conic, $\omega=n/2$ | 3 | all | plateau slice: isolated geometries, six polished (numerical) |
 
 Rows 7a–7d were added at 08:22 in answer to M278's pitfall (pairs with shear at the literal order); they are
 Theorem F of [pairs.md](pairs.md), which also defines the three conventions (literal, plateau, radial). Rows 1–5 have
@@ -223,6 +223,39 @@ of `x31`.* (*) is not proved. What supports it: all known periodic solutions; lo
 families; the numerical search of §6. What could break it: a sporadic component over a field of high degree, as the
 arc and the vacuum conic were until they were found.
 
-## 6. Numerical search off the conics
+## 6. Numerical search off the conics: no result
 
-See [NOTES.md](NOTES.md) and the transcripts in `runs/`; summarized in [result.md](result.md).
+[psearch.py](psearch.py) is a Fourier-collocation search for periodic P4 solutions (unknown Fourier coefficients of
+$K$ and $K\sigma$, $n$, $I_2$, period; constants eliminated by the two linear systems; jets by exact Taylor arithmetic
+at each grid point). It is validated: at exact conics the residual is $10^{-11}$–$10^{-15}$ and the solved constants
+are X31's; from starts 3–5 % away from a conic Levenberg–Marquardt returns to a conic in 3 of 4 cases. From random
+starts it **did not converge**: the run `sym 150 11` was stopped by its time limit after 48 starts, each ending at a
+degenerate limit ($n\to0$ or period $\to\infty$, residual $10^{-5}$–$10^{-10}$) or stalled
+([runs/psearch_sym_11.txt](runs/psearch_sym_11.txt)). So the search gives **no evidence for or against** (*).
+
+## 7. Closed force-free members of `x31` (numerical)
+
+On a closed conic geometry $(A,\omega,J)$ the transforms are the real roots $n$ of $H(n)/n$ (degree 5), and
+$\mathrm{pp}$ is a rational function of $(A,\omega,J,n)$. [forcefree_scan.py](forcefree_scan.py) follows the closed
+geometries for 14 rational angles $\pi p/q$ ($q\le7$) in $\rho=J/\omega\in[-2,2]$ and finds the sign changes of
+$\mathrm{pp}$; [forcefree_polish.py](forcefree_polish.py) solves the four equations (lines meet, angle, $H=0$,
+$\mathrm{pp}=0$) by Newton and integrates the whole curve. Result ([forcefree_closed.txt](forcefree_closed.txt),
+[forcefree_closed.json](forcefree_closed.json)): **36 closed force-free third-order solutions** on the particular
+branch, residual $\le7\cdot10^{-12}$, closure of the whole curve $\le2\cdot10^{-10}$; 33 of them have least
+distance between non-neighbouring points above 2 % of the diameter on a grid of $400q$ points (a crude embedding
+test, not a proof). Five further sign changes were zeros of the factor $n$ of $\mathrm{pp}$ and are not solutions.
+The simplest:
+
+| $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $I_2$ | $I_4$ | $j_2$ | $w=ng$ | length | least distance / diameter |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1/2 | 1.5037705 | 1.0988948 | 1.0196589 | 0.4279404 | 0.01070 | −4.9660 | −4.7669 | 0.3894 | 5.718 | 0.359 / 2.04 |
+| 1/3 | 2.0598933 | 0.9179841 | −0.2921737 | 1.3527553 | 0.60341 | 0.0590 | −0.0091 | 2.2104 | 10.267 | 0.423 / 2.76 |
+| 1/3 | 1.4638217 | 0.7942325 | 0.6386593 | 0.1252129 | −0.34067 | −2.4260 | −7.4762 | 0.2365 | 11.867 | 0.491 / 2.30 |
+
+The first two were repeated in 34-digit arithmetic with X31's Taylor integrator
+([forcefree_mp.txt](forcefree_mp.txt)): residuals $\le4\cdot10^{-29}$, closure of the whole curve $8\cdot10^{-30}$;
+$p/q=\tfrac12$: $A=1.503770453449683677363932$, $\omega=1.098894751715271191881793$,
+$J=1.019658898453644092107153$, $n=0.427940374307982003028636$.
+
+Here $w$ is not rational in general, so these lie on the particular branch by necessity. Evidence: numerical
+(float64; the family itself is X31's exact theorem). None has $I_2=I_4=0$ (that is Theorem C).

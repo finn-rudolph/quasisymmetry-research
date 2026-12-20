@@ -47,3 +47,4 @@ mode sym, NH 5, NG 40, jets to order 5, unknowns 13, residuals 120
  45 no convergence: residual 1.41e-08 (nfev 1525) outside the box (degenerate limit)
  46 no convergence: residual 2.34e-10 (nfev 4000) outside the box (degenerate limit)
  47 no convergence: residual 3.20e-10 (nfev 106) outside the box (degenerate limit)
+[sw] stopped after 3000s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

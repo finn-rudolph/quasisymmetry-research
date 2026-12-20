@@ -229,6 +229,7 @@ E.append(dict(
 ))
 # ---- 08:22: conventions for pairs with shear (INBOX 07:55, M278's pitfall); four pair families on conics
 T3 = "2026-12-20 08:22 EST"
+T4 = "2026-12-20 08:37 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -254,6 +255,12 @@ CONV = {
 for e in E:
     e["convention"] = CONV[e["label"]]
     e["history"].append(T3 + ": field 'convention' added (answer to INBOX 07:55); no other field changed")
+    if e["label"] == "x31":
+        e["closed_force_free"] = ("numerical (float64): 36 closed members with pp = 0 for 14 rational angles, q <= 7 "
+                                  "(swarm/M277/forcefree_closed.txt, .json); simplest: p/q = 1/2, A = 1.5037704534, "
+                                  "om = 1.0988947517, J = 1.0196588985, n = 0.4279403743, I2 = 0.01069753, "
+                                  "I4 = -4.965951, j2 = -4.766938")
+        e["history"].append(T4 + ": field 'closed_force_free' added; no other field changed")
 PCHECK = "swarm/sw run M277 swarm/M277/pairs_shear.py {} ; swarm/sw run M277 swarm/M277/pairs_analyze.py"
 E.append(dict(
     label="m23_pair_shear", time=T3, history=[T3 + ": first version (S+ of pairs.md)"],
@@ -287,7 +294,9 @@ E.append(dict(
     fourth_order="see M278 (surface Sigma: F_q = 0)",
 ))
 E.append(dict(
-    label="x31_m1_pair", time=T3, history=[T3 + ": first version (S- of pairs.md)"],
+    label="x31_m1_pair", time=T3, history=[T3 + ": first version (S- of pairs.md)",
+                                               T4 + ": 'closed' changed from 'not computed' to the numerical closed "
+                                               "members of closed_pairs.txt"],
     convention="literal; also radial where pp != 0. Plateau slice: the curve of conics H = F = 0 below, pair still free",
     branch="transported: second pair (index 2), both phases free, with the shear of x31; needs 2 w in Z on a closed axis",
     stratum="G = 4 n^2 (A^2 - 1) constant, moving curvature: the members om = -n of x31",
@@ -305,8 +314,11 @@ E.append(dict(
     dimension=4,
     real_points="real points of H = 0 exist for every sampled (A, I2) (pairs_analyze.txt); U, V arbitrary",
     periodic="every member, period pi/|om|",
-    closed="not computed. closure_of_a_conic with om = -n on the two-dimensional set H = 0: isolated geometries per "
-           "rational angle, if any",
+    closed="yes (numerical, float64): closure_of_a_conic with om = -n on the two-dimensional set H = 0 gives isolated "
+           "geometries per rational angle; 13 found for q <= 7, six polished (swarm/M277/closed_pairs.txt), e.g. "
+           "p/q = 1/4: A = 1.160675859, om = 0.435369773, J = 0.520339648, n = -om, I2 = -0.49030672, pp = -0.224536, "
+           "j2 = -0.077171, I4 = -2.057891, 2 w = -4; whole curve closes to 4e-12; least distance of non-neighbours "
+           "0.11 of diameter 3.43 (crude embedding test). Each carries the free pair (U, V)",
     evidence="exact over Q (X87 engine) and checked on X162's rows in 40-digit arithmetic at three real points and one "
              "plateau point; internally checked. X152 axis.md 4.1 knows the case R = -1 and removes it at level 4",
     sources=["swarm/M277/pairs.md", "swarm/M277/pairs/pairs_-1_2_shear.json", "swarm/M277/pairs_analyze.txt",
@@ -340,7 +352,9 @@ E.append(dict(
     check=PCHECK.format("-2 1"),
 ))
 E.append(dict(
-    label="first_pair_p2", time=T3, history=[T3 + ": first version (F+ of pairs.md)"],
+    label="first_pair_p2", time=T3, history=[T3 + ": first version (F+ of pairs.md)",
+                                                 T4 + ": 'closed' changed from 'not computed' to the numerical closed "
+                                                 "members of closed_pairs.txt"],
     convention="literal: three parameters, shear free. Plateau = radial: the slice j2 = 0, two parameters, NEW as a "
                "third-order family (X152 axis.md 4.1 knows the case R = 1/2 and removes it at level 4)",
     branch="transported: first pair (index 1); needs w in Z on a closed axis",
@@ -362,8 +376,12 @@ E.append(dict(
     real_points="literal: sample points with two real roots pp in pairs_analyze.txt. Plateau: 2252 real grid points "
                 "with 1 < A < 5, |I2| <= 2, all with V1 != 0 (numerical)",
     periodic="every member, period pi/|om|",
-    closed="not computed. Plateau slice: two-dimensional set of conics, so isolated closed geometries per rational "
-           "angle, if any",
+    closed="yes on the plateau slice (numerical, float64): isolated geometries per rational angle; 38 sign changes of "
+           "Phi on the closed conic geometries with q <= 7, six polished, eight Newton runs did not converge "
+           "(swarm/M277/closed_pairs.txt), e.g. p/q = 1/3: A = 2.081924010, om = 0.933741968, J = -0.322949969, "
+           "n = 2 om = 1.86748394, I2 = 1.62102985, pp = -8.943926, V1 = 6.895809, j2 = 0, w = 3; whole curve closes "
+           "to 2e-12; least distance of non-neighbours 0.41 of diameter 2.74 (crude embedding test). Literal family: "
+           "curves of closed members per rational angle, not computed",
     evidence="exact over Q up to the quadratic (X87 engine); checked on X162's rows in 40-digit arithmetic at four "
              "literal points and one plateau point (j2 = 0 to 4e-39); real points numerical; internally checked",
     sources=["swarm/M277/pairs.md", "swarm/M277/pairs/pairs_2_1_shear.json", "swarm/M277/pairs/pairs_2_1_plateau.json",
@@ -371,7 +389,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T3, **COMMON, components=E)
+out = dict(lane="M277", updated=T4, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

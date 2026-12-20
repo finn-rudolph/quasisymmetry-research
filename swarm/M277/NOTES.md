@@ -1,4 +1,4 @@
-STATUS 08:24 | ANSWER to INBOX 07:55 (pairs with shear): pairs.md, Theorem F. On conics, literal P4 admits a pair in exactly four cases: second pair at om=n (line in j2 through m23 and t_second) and om=-n (pair free on x31), first pair at om=-n/2 (EVERY such conic, amplitude = X31's H) and om=n/2. My earlier list was incomplete even on a plateau (second pair at om=-n, first pair at om=n/2 are real plateau families; X152 4.1 kills them only at level 4). Every components entry now states its convention; four entries added 08:22 | still standing: new real VACUUM conic, non-closure certified | now: closed force-free members of x31 (41 candidates from scan, polishing), final write-up | since last: pairs_shear.py (44 exact runs), pairs_analyze (13 two-engine points pass), vacuum_certify | next: polish force-free candidates, result.md
+STATUS 08:39 | ANSWER to INBOX 07:55 (pairs with shear): pairs.md, Theorem F. On conics, literal P4 admits a pair in exactly four cases: second pair at om=n (line in j2 through m23 and t_second) and om=-n (pair free on x31), first pair at om=-n/2 (EVERY such conic, amplitude = X31's H) and om=n/2. My earlier list was incomplete even on a plateau (second pair at om=-n, first pair at om=n/2 are real plateau families; X152 4.1 kills them only at level 4). Every components entry states its convention; 12 entries | still standing: new real VACUUM conic, non-closure certified | now: final checks of result.md | since last: closed members (numerical): 36 force-free in x31 (two at 1e-29), S- 13 geometries, F+ plateau six polished; components updated 08:37 | next: final sync
 
 # M277 notes
 
@@ -51,6 +51,34 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   (8/3)(p p'' + Y Y''), C32 has (K/3n)(p p'''' + Y Y''''), Q3 has -(2 K x/3 n^2)(p p^(5) + Y Y^(5)). This is why X151's
   polar chart closes on (k, x, p, Y, alpha, beta, D beta) with one residual.
 
+- **Pairs with shear (08:05-08:22; answer to INBOX 07:55).** pairs_shear.py: X87 engine on the conic ring with the
+  kernels ker_1, ker_2 added to beta_1, beta_2 and j2 free (or 0), levels 2 and 3 only; 44 exact runs
+  (lambda = n/om in +-1..+-5 for the second pair, +-2, +-4, +-6, +-8 for the first, both pairs at +-2, +-4; shear free
+  and zero), outputs pairs/run_*.txt and pairs/pairs_*.json. Result (pairs.md, Theorem F): a pair survives only for
+  |d| = 1: second pair at lambda = 1 (S+: j2 free, V = n(1 - 2 A I2^2)/4 - j2, I4 shifted by A dj2) and lambda = -1
+  (S-: pair entirely free on x31's conics, moves only c21, c30, c12); first pair at lambda = -2 (F-: EVERY conic,
+  V1 = 2 H/(W D), j2 prescribed; j2 = 0 is t_first, V1 = 0 is x31) and lambda = 2 (F+: pp from a quadratic; plateau
+  slice a real surface). pair_parts.txt: the rows contain no monomial with both j2 and a pair variable; the pair
+  parts are Q2: (2/3)(p a + n b), C32: -d/2 + first-pair terms, Q3: 2 p c + 3 n d + a^2/(2K) + first-pair terms.
+  pairs_analyze.py: all solved constants and amplitudes substituted into X162's rows (with kernels and free shear) at
+  13 real points, 40 digits: all <= 2e-39. Evidence: exact (X87 engine) + second engine at sample points; internally
+  checked. Conventions literal / plateau / radial defined in pairs.md section 1.
+  Correction of my own earlier text: "transported, conic: only t_first and t_second (X152 section 4)" was wrong as a
+  P4 statement; X152 4.1 removes R = -1 (second pair) and R = 1/2 (first pair) only at level 4.
+- **components v3 (08:22):** 12 entries; field `convention` on each; new: m23_pair_shear, x31_m1_pair,
+  first_pair_m2_shear, first_pair_p2.
+- **Closed force-free members of x31 (08:04-08:35).** forcefree_scan.py (vectorized RK4 + Newton, float64): closed
+  conic geometries for 14 rational angles followed in rho = J/om in [-2, 2]; transforms n = real roots of H/n (degree
+  5); 41 sign changes of pp; forcefree_polish.py: Newton in (a, b, rho, n) and integration of the whole curve.
+  See forcefree_closed.txt. Evidence: numerical (float64).
+
+- **Closed members of the pair families (08:35-08:37).** closed_pairs.py on closed_conic_branches.json (22 curves,
+  1781 points): control M23 force-free q = 3 recovered at I2/n = 0.3656 (M23 section 8: between 0.2 and 0.4); S-: 13
+  sign changes of H at n = -om, six polished, all pp != 0; F+ plateau: 38 sign changes of Phi, six polished, eight
+  Newton runs did not converge (no result for those); t_first: two (w = -5, -6). Numerical (float64), closure of the
+  whole curve <= 6e-10.
+- **forcefree_mp.py (08:37):** p/q = 1/2 and 1/3 force-free members of x31 at 34 digits: residual <= 4e-29.
+
 ## Observations (structure)
 
 - Every known moving periodic solution (m23, x31, t_second, t_first) is a *conic*:
@@ -78,11 +106,10 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   sigmoid box).
 - **forcefree_scan.py v1 (07:49-08:04):** scipy solve_ivp + fsolve per start was far too slow (one line of output in
   15 min, stopped by the limit; unfinished, no result). Replaced by a vectorized RK4 + Newton version.
+- psearch `sym 150 11` was stopped by its time limit after 48 starts, none converged: unfinished, not a result.
 - A background sw run cannot be killed from a later command (each sandboxed command has its own PID namespace); the
   only stop is SW_TIMEOUT. Set it tight.
 
 ## Next
 
-1. Search for periodic P4 solutions off the conics (Fourier collocation, float), as evidence for or against
-   "closed => conic".
-2. Theorem on the stratum G = constant.
+See result.md, "Ideas not pursued, and next steps".
