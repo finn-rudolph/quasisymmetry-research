@@ -11,6 +11,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Algebra.Field.Periodic
+import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
@@ -407,10 +411,10 @@ theorem planar_close {xf qf zf : ℝ → ℝ}
       nlinarith
   exact ⟨hΔ, fun t => ⟨(hper t).1, by rw [(hper t).2, hΔ]; ring⟩⟩
 
-/-- J1.6.2–4, the graphs (open). An arc `[t₁, t₂]` from `x = a` to `x = b` with `x' = 2q > 0`
+/-- J1.6.2–4, the graphs. An arc `[t₁, t₂]` from `x = a` to `x = b` with `x' = 2q > 0`
 inside, equal heights `z_c` at both ends, `(x, z)` periodic with period `2(t₂ - t₁)` and reflected
-at `t₂`: the range of `(x, z)` is two graphs `z_c ± h` over `[a, b]`. Open: `x` is strictly
-monotone on the arc, with continuous inverse `φ` (`StrictMonoOn.orderIso`, `OrderIso.continuous`);
+at `t₂`: the range of `(x, z)` is two graphs `z_c ± h` over `[a, b]`. `x` is strictly
+monotone on the arc, with continuous inverse `φ` (a continuous bijection of compact intervals);
 `z - z_c` has no zero inside (Rolle twice gives two times with `x = 2K/P`), so `h = |z∘φ - z_c|`;
 the range is the arc on `[t₁, t₂]` and its mirror on `[t₂, t₂ + T]` (`Periodic.exists_mem_Ico`). -/
 theorem planar_graph {K P a b : ℝ} (hP : P ≠ 0) (hab : a < b) {xf qf zf : ℝ → ℝ}
@@ -422,7 +426,136 @@ theorem planar_graph {K P a b : ℝ} (hP : P ≠ 0) (hab : a < b) {xf qf zf : �
     ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
       (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
       Set.range (fun t => (xf t, zf t)) =
-        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+  have hxc : Continuous xf := continuous_iff_continuousAt.2 fun t => (hx t).continuousAt
+  have hzcont : Continuous zf := continuous_iff_continuousAt.2 fun t => (hz t).continuousAt
+  -- strict monotonicity on the arc
+  have hmono : StrictMonoOn xf (Set.Icc t₁ t₂) := by
+    intro s hs t ht hst
+    obtain ⟨ξ, hξ, hsl⟩ := exists_hasDerivAt_eq_slope xf (fun t => 2 * qf t) hst
+      hxc.continuousOn (fun u _ => hx u)
+    have hq := hqpos ξ (by linarith [hs.1, hξ.1]) (by linarith [ht.2, hξ.2])
+    have h1 : 0 < (xf t - xf s) / (t - s) := by rw [← hsl]; linarith
+    have hts : 0 < t - s := by linarith
+    have h2 := mul_pos h1 hts
+    rw [div_mul_cancel₀ _ hts.ne'] at h2
+    linarith
+  have hmaps : ∀ t ∈ Set.Icc t₁ t₂, xf t ∈ Set.Icc a b := by
+    intro t ht
+    have h1 := hmono.monotoneOn ⟨le_rfl, h12.le⟩ ht ht.1
+    have h2 := hmono.monotoneOn ht ⟨h12.le, le_rfl⟩ ht.2
+    rw [hxa] at h1; rw [hxb] at h2
+    exact ⟨h1, h2⟩
+  have hsurj : ∀ r ∈ Set.Icc a b, ∃ t ∈ Set.Icc t₁ t₂, xf t = r := by
+    intro r hr
+    exact intermediate_value_Icc h12.le hxc.continuousOn
+      (show r ∈ Set.Icc (xf t₁) (xf t₂) by rw [hxa, hxb]; exact hr)
+  -- the inverse of x on the arc
+  let fx : Set.Icc t₁ t₂ → Set.Icc a b := fun t => ⟨xf t, hmaps t t.2⟩
+  have hfxc : Continuous fx := (hxc.comp continuous_subtype_val).subtype_mk _
+  have hbij : Function.Bijective fx := by
+    constructor
+    · intro s t hst
+      have : xf s = xf t := congrArg Subtype.val hst
+      exact Subtype.ext (hmono.injOn s.2 t.2 this)
+    · intro r
+      obtain ⟨t, ht, hxt⟩ := hsurj r r.2
+      exact ⟨⟨t, ht⟩, Subtype.ext hxt⟩
+  let H := (show Continuous (Equiv.ofBijective fx hbij) from hfxc).homeoOfEquivCompactToT2
+  let φ : ℝ → ℝ := fun r =>
+    if hr : r ∈ Set.Icc a b then ((H.symm ⟨r, hr⟩ : Set.Icc t₁ t₂) : ℝ) else t₁
+  have hφmem : ∀ r ∈ Set.Icc a b, φ r ∈ Set.Icc t₁ t₂ := by
+    intro r hr
+    simp only [φ, dif_pos hr]
+    exact (H.symm ⟨r, hr⟩).2
+  have hxφ : ∀ r ∈ Set.Icc a b, xf (φ r) = r := by
+    intro r hr
+    simp only [φ, dif_pos hr]
+    exact congrArg Subtype.val (H.apply_symm_apply ⟨r, hr⟩)
+  have hφx : ∀ t ∈ Set.Icc t₁ t₂, φ (xf t) = t := fun t ht =>
+    hmono.injOn (hφmem _ (hmaps t ht)) ht (hxφ _ (hmaps t ht))
+  have hφc : ContinuousOn φ (Set.Icc a b) := by
+    rw [continuousOn_iff_continuous_restrict]
+    refine (continuous_subtype_val.comp H.symm.continuous).congr fun r => ?_
+    show ((H.symm r : Set.Icc t₁ t₂) : ℝ) = φ r
+    simp only [φ, dif_pos r.2]
+  -- `z - z_c` has no zero inside the arc
+  have hU : ∀ s, t₁ < s → s < t₂ → zf s ≠ zf t₁ := by
+    intro s h1 h2 hs
+    obtain ⟨ξ₁, hξ₁, hd₁⟩ := exists_hasDerivAt_eq_zero (f' := fun t => -(K - P * xf t / 2)) h1
+      hzcont.continuousOn hs.symm (fun u _ => hz u)
+    obtain ⟨ξ₂, hξ₂, hd₂⟩ := exists_hasDerivAt_eq_zero (f' := fun t => -(K - P * xf t / 2)) h2
+      hzcont.continuousOn (by rw [hs, hz12]) (fun u _ => hz u)
+    beta_reduce at hd₁ hd₂
+    have e1 : xf ξ₁ = xf ξ₂ := by
+      have : P * xf ξ₁ = P * xf ξ₂ := by linarith
+      exact mul_left_cancel₀ hP this
+    have := hmono ⟨hξ₁.1.le, (hξ₁.2.trans h2).le⟩ ⟨(h1.trans hξ₂.1).le, hξ₂.2.le⟩
+      (hξ₁.2.trans hξ₂.1)
+    linarith
+  refine ⟨zf t₁, fun r => |zf (φ r) - zf t₁|, ?_, ?_, ?_, ?_, ?_⟩
+  · exact continuous_abs.comp_continuousOn ((hzcont.comp_continuousOn hφc).sub continuousOn_const)
+  · have h1 := hφx t₁ ⟨le_rfl, h12.le⟩
+    rw [hxa] at h1
+    show |zf (φ a) - zf t₁| = 0
+    rw [h1, sub_self, abs_zero]
+  · have h1 := hφx t₂ ⟨h12.le, le_rfl⟩
+    rw [hxb] at h1
+    show |zf (φ b) - zf t₁| = 0
+    rw [h1, hz12, sub_self, abs_zero]
+  · intro r hr
+    have hm := hφmem r ⟨hr.1.le, hr.2.le⟩
+    have hx' := hxφ r ⟨hr.1.le, hr.2.le⟩
+    have h1 : t₁ < φ r := lt_of_le_of_ne hm.1 (fun h => by
+      rw [← h, hxa] at hx'; linarith [hr.1])
+    have h2 : φ r < t₂ := lt_of_le_of_ne hm.2 (fun h => by
+      rw [h, hxb] at hx'; linarith [hr.2])
+    exact abs_pos.2 (sub_ne_zero.2 (hU _ h1 h2))
+  · have hG : Function.Periodic (fun t => (xf t, zf t)) (2 * (t₂ - t₁)) := fun t => by
+      simp only [Prod.mk.injEq]; exact hper t
+    ext ⟨r, ζ⟩
+    simp only [Set.mem_range, Set.mem_setOf_eq, Prod.mk.injEq]
+    constructor
+    · rintro ⟨t, hxt, hzt⟩
+      obtain ⟨t', ht', hGt⟩ := hG.exists_mem_Ico (by linarith : 0 < 2 * (t₂ - t₁)) t t₁
+      simp only [Prod.mk.injEq] at hGt
+      rw [hGt.1] at hxt
+      rw [hGt.2] at hzt
+      by_cases hle : t' ≤ t₂
+      · have hA : t' ∈ Set.Icc t₁ t₂ := ⟨ht'.1, hle⟩
+        have hr := hmaps t' hA
+        rw [hxt] at hr
+        refine ⟨hr, ?_⟩
+        rw [← hxt, hφx t' hA, ← hzt]
+        rcases le_or_gt 0 (zf t' - zf t₁) with h | h
+        · left; rw [abs_of_nonneg h]; ring
+        · right; rw [abs_of_neg h]; ring
+      · push_neg at hle
+        obtain ⟨e1, e2⟩ := hrefl₂ (t' - t₂)
+        rw [show t₂ + (t' - t₂) = t' by ring] at e1 e2
+        have hA : t₂ - (t' - t₂) ∈ Set.Icc t₁ t₂ := ⟨by linarith [ht'.2], by linarith⟩
+        have hr := hmaps _ hA
+        rw [← e1, hxt] at hr
+        refine ⟨hr, ?_⟩
+        rw [← hxt, e1, hφx _ hA]
+        have hz' : ζ = 2 * zf t₁ - zf (t₂ - (t' - t₂)) := by rw [← hzt]; linarith
+        rw [hz']
+        rcases le_or_gt 0 (zf (t₂ - (t' - t₂)) - zf t₁) with h | h
+        · right; rw [abs_of_nonneg h]; ring
+        · left; rw [abs_of_neg h]; ring
+    · rintro ⟨hr, hζ⟩
+      have hx' := hxφ r hr
+      obtain ⟨e1, e2⟩ := hrefl₂ (t₂ - φ r)
+      rw [show t₂ - (t₂ - φ r) = φ r by ring] at e1 e2
+      rcases le_or_gt 0 (zf (φ r) - zf t₁) with h | h
+      · rw [abs_of_nonneg h] at hζ
+        rcases hζ with hζ | hζ
+        · exact ⟨φ r, hx', by rw [hζ]; ring⟩
+        · exact ⟨t₂ + (t₂ - φ r), by rw [e1, hx'], by rw [hζ]; linarith⟩
+      · rw [abs_of_neg h] at hζ
+        rcases hζ with hζ | hζ
+        · exact ⟨t₂ + (t₂ - φ r), by rw [e1, hx'], by rw [hζ]; linarith⟩
+        · exact ⟨φ r, hx', by rw [hζ]; ring⟩
 
 /-- J1.6.2–4, the assembly: an increasing arc between consecutive turns (`planar_arc`), closing
 (`planar_close`), and the graphs (`planar_graph`). -/
