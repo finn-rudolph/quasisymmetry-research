@@ -50,7 +50,9 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
 5. **Different axes.**
    - Fields about the same circle or helix share their symmetry, so in a linear class their sums are QS (proof, §5.8).
    - For summands about different axes, the first-order obstruction is $\mathbf K_1(\Phi)\ne0$ (Lemma B7, proof).
-   - Exact certificates: parallel same-pitch axes, tilted axes and the vacuum analogue all give $T\ne0$.
+   - Exact certificates give $T\ne0$ for: helical summands about parallel same-pitch axes and about tilted axes, the
+     vacuum analogue, and circle-axis (axisymmetric) summands about parallel and intersecting axes. Same-axis controls
+     give $T=0$.
 6. **(C) and Question 4 (§6).** The answer is negative.
    - Superposition with a shared non-Killing $\mathbf u$ only moves within $\mathrm{span}(\mathbf B,\mathbf u)$.
    - Different symmetries do not combine. The only exceptions are sums that are, as a whole, a Euclidean image of one
@@ -457,6 +459,14 @@ symmetric field, i.e. E1, E2 or E3.
   - D2: the second summand on an axis tilted by 0.4;
   - D3: two Lundquist fields about skew axes;
   - D4: vacuum $\hat z+\nabla(I_3\sin(z+3\theta))$ about two parallel axes.
+- *Circles* ([code/b_circles.py](code/b_circles.py), [out/b_circles.txt](out/b_circles.txt)). $S_k=\mathrm{Re}\,$CK$(0,k)$ is
+  axisymmetric and $z$-periodic, and its magnetic axes are circles.
+  - Controls, same axis: $L+0.2S_{1/2}+0.2S_{1/3}$ (coaxial circles) and $L+0.2\,$CK$(1,\tfrac13)+0.2\,$CK$(2,\tfrac23)$
+    (coaxial helices of equal pitch). $T$ lies in a ball containing 0, $\le10^{-60}$, at three points, as 5.8 predicts.
+  - Different axes, all with certified $T\ne0$ at three points:
+    - C1: $S_{1/2}$ about the $z$-axis plus $S_{1/2}$ about the parallel axis through $(0.25,0,0)$;
+    - C2: the second summand about an intersecting axis tilted by 0.4;
+    - C3: $L+0.2S_{1/2}$ about both parallel axes.
 
 ## 6. (C): the map of operations
 
@@ -563,11 +573,12 @@ directions differ?").
   [code/test_jets.py](code/test_jets.py), [code/a2_check_jets.py](code/a2_check_jets.py), [code/b_modes.py](code/b_modes.py),
   [code/b_table.py](code/b_table.py), [code/b_null.py](code/b_null.py), [code/b_subedge.py](code/b_subedge.py),
   [code/b_axes.py](code/b_axes.py), [code/g_leading.py](code/g_leading.py), [code/vac_order3.py](code/vac_order3.py),
-  [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2), [code/b_census.py](code/b_census.py) (random census);
+  [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2), [code/b_census.py](code/b_census.py) (random census),
+  [code/b_circles.py](code/b_circles.py) (circle axes);
   [code/b_bz2.py](code/b_bz2.py) (not run).
 - Outputs: [out/](out/), one `.txt` per script (`out/test_jets.txt`, `out/a2_check_jets.txt`, `out/b_modes.txt`,
   `out/b_table.txt`, `out/b_null.txt`, `out/b_subedge.txt`, `out/b_axes.txt`, `out/g_leading.txt`,
-  `out/vac_order3.txt`, `out/b_bz.txt`, `out/b_census.txt`).
+  `out/vac_order3.txt`, `out/b_bz.txt`, `out/b_census.txt`, `out/b_circles.txt`).
   Run any script from the repository root with
   `swarm/sw run M290 swarm/M290/code/<script>.py > swarm/M290/out/<script>.txt`. Each ran within the default 15 min
   limit of `sw run` (most in seconds). `b_bz2.py` imports `b_bz.py`, which reruns its own tests first.

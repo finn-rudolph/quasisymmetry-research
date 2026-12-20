@@ -1,4 +1,4 @@
-STATUS 11:47 | now: final sync | since last: census of 354 random mode pairs (out/b_census.txt): no exception besides E1, E2; all CK pairs >= 5/8 edge coefficients;  E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
+STATUS 11:49 | now: final sync | since last: circle axes (out/b_circles.txt: coaxial controls T ~ 0, different axes C1-C3 T != 0); census of 354 random mode pairs (out/b_census.txt): no exception besides E1, E2; all CK pairs >= 5/8 edge coefficients;  E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
 
 # M290 notes
 
@@ -72,3 +72,6 @@ Start 10:12 EST, time limit 4 h (deadline 14:12). Cores 6-7, 3 GB.
   (j, n <= 5); 354 non-parallel pairs. Every pair with a CK mode: >= 5 of 8 certified on both edges. 16 pairs with no
   certified edge coefficient, all of type (N_0,N_j), (N_0,M_n), (N_j,M_0); at amplitude (1, 0.7+0.4i), two points,
   B0 = 0 and L: only E1 (N_0,N_1) and E2 (N_0,M_0) with B0 = 0 give T ~ 0; the other 60 evaluations NZ.
+- 11:47 code/b_circles.py -> out/b_circles.txt (1 s): controls L + 0.2 S_{1/2} + 0.2 S_{1/3} (coaxial circles) and
+  L + 0.2 CK(1,1/3) + 0.2 CK(2,2/3) (coaxial equal-pitch helices): T ~ 0 (<= 1e-60); C1 (S_{1/2} about parallel
+  axes), C2 (intersecting tilted axes), C3 (L + 0.2 S about parallel axes): T != 0 certified at 3 points.
