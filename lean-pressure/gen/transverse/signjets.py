@@ -25,7 +25,7 @@ def pdef(n,f,mp=True):
     if n in ('signedBaseN','signedCoN','weightN1'):
         t+=f'set_option maxHeartbeats 350000000 in -- resolve numerals and powers in the complete {n} polynomial\n'
     t+=f'def {n} {args} : R :=\n    '
-    t+=(balanced([p+' d f' for p in pieces]) if pieces else poly(s,f,symbol))+'\n\n'
+    t+=(balanced([p+' d f' for p in pieces]) if pieces else poly(s,f,symbol,'R'))+'\n\n'
 
     if mp:
         t+=f'''set_option maxHeartbeats 100000000 in -- maps of the integer polynomials

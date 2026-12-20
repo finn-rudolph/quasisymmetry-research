@@ -86,7 +86,7 @@ def pdef(n,f,variables='E A B',mapping=True):
     op=n+' d '+variables
     args1=' '.join('(φ '+v+')' for v in variables.split())
     t+=f'def {n} {args} : R :=\n    '
-    t+=poly(s,f,nm)+'\n\n'
+    t+=poly(s,f,nm,'R')+'\n\n'
 
     if mapping:
         t+=f'''set_option maxHeartbeats {budget or 3500000} in -- map every monomial of the cleared polynomial
@@ -113,15 +113,15 @@ def scaled_key(n):
     w=weight(n)
     if n=='X':return 'A'
     if w==0:return jet(n)
-    return '('+('E' if w==1 else 'E ^ '+str(w))+' * '+jet(n)+')'
+    return '('+('E' if w==1 else 'E'+power(w))+' * '+jet(n)+')'
 def homogeneous(k):
     # Replace each arclength jet by its weighted counterpart.
     terms=[]
     w=wt(k[0])
     for m,c in rows[k].terms():
         extra=w-sum(weight(n)*d for n,d in zip(r.names,m))
-        term=poly(r,r.ctx.from_dict({m:c}),scaled_key)
-        if extra:term='E'+(' ^ '+str(extra) if extra>1 else '')+' * ('+term+')'
+        term=poly(r,r.ctx.from_dict({m:c}),scaled_key,'F')
+        if extra:term='E'+power(extra)+' * ('+term+')'
         terms.append(term)
     return f'''set_option maxRecDepth 8192 in
 set_option maxHeartbeats 150000000 in -- homogenize each jet by its differential weight
@@ -156,11 +156,11 @@ def solve_q():
     q=rows['Q']
     c,name=pc1('Qfix',-3*form(q,env,4)/8)
     return homogeneous('Q')+c+f'''theorem AtPole.t2 (h : AtPole z E A B) :
-    E ^ 3 * {jet("t2")} = {poly(s,env['t2'],fx)} := by
+    E ^ 3 * {jet("t2")} = {poly(s,env['t2'],fx,'F')} := by
   have hx := h.hom_Q
   rw [h.Q, mul_zero] at hx
 '''+subst_at('Q').replace('h.t2, ','').replace(', h.t2]',']')+lc(name,'(3 / 8) * hx')+f'''theorem AtPole.dB (h : AtPole z E A B) :
-    z.del E B = {poly(s,s.der["B"],fx)} := by
+    z.del E B = {poly(s,s.der["B"],fx,'F')} := by
   have hx := h.next 1 h.b
   rw [Nat.cast_one] at hx
   linear_combination h.t2 - hx
@@ -173,7 +173,7 @@ def diff_stage(m):
     co,cf=pc1(m,s.D(env[n])+(i+1)*B*env[n]-env[m])
     v=co+('set_option maxRecDepth 8192 in\n' if i>=3 else '')+f'''set_option maxHeartbeats 150000000 in -- differentiate one jet of the scaled flow
 theorem AtPole.{m} (h : AtPole z E A B) :
-    E ^ {i+2} * {jet(m)} = {poly(s,env[m],fx)} := by
+    E ^ {i+2} * {jet(m)} = {poly(s,env[m],fx,'F')} := by
   rw [h.next {i} h.{n}]
 '''
     v+=simp(dto+(['h.dB'] if m!='p2' else []))

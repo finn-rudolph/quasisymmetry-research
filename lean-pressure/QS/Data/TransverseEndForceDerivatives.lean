@@ -40,24 +40,24 @@ variable (f : FastSpin z s J X Y T A B 0 Z)
 include f
 
 def stripQone (z : Jet F) : F :=
-    (((((-16) * z.rate ^ 3 * (z.D^[0] z.force) + 4 * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2) +
-    ((-4) * z.rate ^ 2 * z.X * (z.D^[0] z.T) ^ 2 + (-1) * z.rate ^ 2 * z.X * z.defB + (-16) * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T))) +
-    ((16 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 + 4 * z.rate * z.r * algebraMap ℝ F (z.c.I) * z.defB + 2 * z.rate * z.r * algebraMap ℝ F (z.c.e)) +
-    (16 * z.rate * z.r * (z.D^[0] z.T) ^ 3 + 36 * z.rate * z.r * (z.D^[0] z.T) * z.defB + 12 * z.rate * z.r * (z.D^[2] z.T)))) +
-    (((20 * z.rate * z.r + (-16) * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) + (-16) * z.rate * (z.D^[1] z.T) ^ 2) +
-    (4 * z.rate * z.defB * (z.D^[0] z.force) + 8 * z.rate * (z.D^[2] z.force) + 4 * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T))) +
-    (((-1) * algebraMap ℝ F (z.c.j) + 4 * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + 8 * (z.D^[0] z.T) * (z.D^[3] z.T)) +
-    (24 * (z.D^[1] z.T) * (z.D^[2] z.T) + 5 * (z.D^[1] z.T) + (-4) * z.defB * (z.D^[1] z.force)))))
+    (((((-16 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.force) + (4 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)) +
+    ((-4 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) + (-1 : F) * z.rate ^ (2 : ℕ) * z.X * z.defB + (-16 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T))) +
+    (((16 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) + (4 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * z.defB + (2 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e)) +
+    ((16 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (3 : ℕ) + (36 : F) * z.rate * z.r * (z.D^[0] z.T) * z.defB + (12 : F) * z.rate * z.r * (z.D^[2] z.T)))) +
+    ((((20 : F) * z.rate * z.r + (-16 : F) * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) + (-16 : F) * z.rate * (z.D^[1] z.T) ^ (2 : ℕ)) +
+    ((4 : F) * z.rate * z.defB * (z.D^[0] z.force) + (8 : F) * z.rate * (z.D^[2] z.force) + (4 : F) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T))) +
+    (((-1 : F) * algebraMap ℝ F (z.c.j) + (4 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (8 : F) * (z.D^[0] z.T) * (z.D^[3] z.T)) +
+    ((24 : F) * (z.D^[1] z.T) * (z.D^[2] z.T) + (5 : F) * (z.D^[1] z.T) + (-4 : F) * z.defB * (z.D^[1] z.force)))))
 
 def tailQone (z : Jet F) : F :=
-    ((((8 * z.rate ^ 2 * z.X * (z.D^[0] z.force) + 4 * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 + (-4) * z.rate * z.r ^ 2 * (z.D^[0] z.T) ^ 2) +
-    ((-1) * z.rate * z.r ^ 2 * z.defB + 16 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + 152 * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force))) +
-    (((-4) * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 + 4 * z.rate * z.X ^ 2 * (z.D^[0] z.T) ^ 2 + z.rate * z.X ^ 2 * z.defB) +
-    (8 * z.rate * z.X * (z.D^[0] z.T) * (z.D^[1] z.T) + 32 * z.rate * (z.D^[0] z.force) ^ 2 + (-4) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T) + 16 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T)))) +
-    ((((-2) * z.r * algebraMap ℝ F (z.c.j) * z.defB + 4 * z.r * algebraMap ℝ F (z.c.j) * (z.D^[0] z.force) + 36 * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T)) +
-    (25 * z.r * (z.D^[1] z.T) * z.defB + (-12) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.defB)) +
-    (((-4) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force) + (-1) * z.X * (z.D^[0] z.T) ^ 2 * z.defB + 4 * z.X * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force)) +
-    ((-1/4) * z.X * z.defB ^ 2 + z.X * z.defB * (z.D^[0] z.force) + 16 * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-8) * (z.D^[0] z.force) * (z.D^[1] z.force)))))
+    (((((8 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.force) + (4 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-4 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((-1 : F) * z.rate * z.r ^ (2 : ℕ) * z.defB + (16 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + (152 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force))) +
+    (((-4 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (4 : F) * z.rate * z.X ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + z.rate * z.X ^ (2 : ℕ) * z.defB) +
+    ((8 : F) * z.rate * z.X * (z.D^[0] z.T) * (z.D^[1] z.T) + (32 : F) * z.rate * (z.D^[0] z.force) ^ (2 : ℕ) + (-4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.T) + (16 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T)))) +
+    ((((-2 : F) * z.r * algebraMap ℝ F (z.c.j) * z.defB + (4 : F) * z.r * algebraMap ℝ F (z.c.j) * (z.D^[0] z.force) + (36 : F) * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T)) +
+    ((25 : F) * z.r * (z.D^[1] z.T) * z.defB + (-12 : F) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB)) +
+    (((-4 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force) + (-1 : F) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (4 : F) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((-1/4 : F) * z.X * z.defB ^ (2 : ℕ) + z.X * z.defB * (z.D^[0] z.force) + (16 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-8 : F) * (z.D^[0] z.force) * (z.D^[1] z.force)))))
 
 set_option maxHeartbeats 3000000 in -- bound the discarded monomials after distributing real scalars
 theorem wtailQone (v : Weight z s J (-4) z.force) :
@@ -81,7 +81,7 @@ theorem wstripQone (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.higher 2 
   have a := ((((f.wC ((1))).mul ((f.wstripQ h h4 h2 v).raiseD f.data)).lift (-4) (by decide)).add (f.wtailQone v))
   apply a.eq
   simp only [stripQone,stripQ,tailQone,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.toFlow.der.mul,h.toFlow.der.add,h.toFlow.der.neg,h.toFlow.der.sub,h.toFlow.der.const,h.toFlow.der.zero,h.toFlow.der.one,h.toFlow.der.div_ofNat,h.toFlow.der.ofNat,h.toFlow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.toFlow.dX,h.toFlow.dK,h.toFlow.forceR,h.toFlow.forceRule,h.toFlow.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
-  linear_combination ((4 * algebraMap ℝ F (z.c.j) + (-12) * (z.D z.T)))*h.toFlow.forceUnit
+  linear_combination (((4 : F) * algebraMap ℝ F (z.c.j) + (-12 : F) * (z.D z.T)))*h.toFlow.forceUnit
 
 end FastSpin
 
@@ -114,32 +114,32 @@ variable (f : FastSpin z s J X Y T A B 0 Z)
 include f
 
 def stripQtwo (z : Jet F) : F :=
-    (((((-48) * z.rate ^ 4 * (z.D^[0] z.force) + 8 * z.rate ^ 3 * z.X * algebraMap ℝ F (z.c.I) ^ 2 + (-8) * z.rate ^ 3 * z.X * (z.D^[0] z.T) ^ 2) +
-    ((-2) * z.rate ^ 3 * z.X * z.defB + (-32) * z.rate ^ 3 * (z.D^[0] z.T) * (z.D^[1] z.T) + (-16) * z.rate ^ 3 * (z.D^[1] z.force) + (-32) * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[2] z.T))) +
-    (((-32) * z.rate ^ 2 * (z.D^[1] z.T) ^ 2 + 16 * z.rate ^ 2 * z.defB * (z.D^[0] z.force) + 8 * z.rate ^ 2 * (z.D^[2] z.force) + 12 * z.rate * z.r * (z.D^[3] z.T)) +
-    (8 * z.rate * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (-16) * z.rate * (z.D^[0] z.T) * (z.D^[3] z.T) + (-48) * z.rate * (z.D^[1] z.T) * (z.D^[2] z.T) + 4 * z.rate * z.defB * (z.D^[1] z.force)))) +
-    (((8 * z.rate * (z.D^[3] z.force) + (-2) * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) + 4 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2) +
-    (algebraMap ℝ F (z.c.I) * z.defB + 4 * algebraMap ℝ F (z.c.e) * (z.D^[2] z.T) + (1/2) * algebraMap ℝ F (z.c.e) + 6 * (z.D^[0] z.T) ^ 3)) +
-    ((8 * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB + 8 * (z.D^[0] z.T) * (z.D^[4] z.T) + (19/2) * (z.D^[0] z.T) * z.defB + 32 * (z.D^[1] z.T) * (z.D^[3] z.T)) +
-    (24 * (z.D^[2] z.T) ^ 2 + 8 * (z.D^[2] z.T) + (-6) * z.defB * (z.D^[2] z.force) + 5))))
+    (((((-48 : F) * z.rate ^ (4 : ℕ) * (z.D^[0] z.force) + (8 : F) * z.rate ^ (3 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-8 : F) * z.rate ^ (3 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((-2 : F) * z.rate ^ (3 : ℕ) * z.X * z.defB + (-32 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-16 : F) * z.rate ^ (3 : ℕ) * (z.D^[1] z.force) + (-32 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[2] z.T))) +
+    (((-32 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.T) ^ (2 : ℕ) + (16 : F) * z.rate ^ (2 : ℕ) * z.defB * (z.D^[0] z.force) + (8 : F) * z.rate ^ (2 : ℕ) * (z.D^[2] z.force) + (12 : F) * z.rate * z.r * (z.D^[3] z.T)) +
+    ((8 : F) * z.rate * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (-16 : F) * z.rate * (z.D^[0] z.T) * (z.D^[3] z.T) + (-48 : F) * z.rate * (z.D^[1] z.T) * (z.D^[2] z.T) + (4 : F) * z.rate * z.defB * (z.D^[1] z.force)))) +
+    ((((8 : F) * z.rate * (z.D^[3] z.force) + (-2 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) + (4 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    (algebraMap ℝ F (z.c.I) * z.defB + (4 : F) * algebraMap ℝ F (z.c.e) * (z.D^[2] z.T) + (1/2 : F) * algebraMap ℝ F (z.c.e) + (6 : F) * (z.D^[0] z.T) ^ (3 : ℕ))) +
+    (((8 : F) * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB + (8 : F) * (z.D^[0] z.T) * (z.D^[4] z.T) + (19/2 : F) * (z.D^[0] z.T) * z.defB + (32 : F) * (z.D^[1] z.T) * (z.D^[3] z.T)) +
+    ((24 : F) * (z.D^[2] z.T) ^ (2 : ℕ) + (8 : F) * (z.D^[2] z.T) + (-6 : F) * z.defB * (z.D^[2] z.force) + (5 : F)))))
 
 def tailQtwo (z : Jet F) : F :=
-    (((((8 * z.rate ^ 3 * z.X * (z.D^[0] z.force) + (-4) * z.rate ^ 2 * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2) +
-    (4 * z.rate ^ 2 * z.X ^ 2 * (z.D^[0] z.T) ^ 2 + z.rate ^ 2 * z.X ^ 2 * z.defB + 8 * z.rate ^ 2 * z.X * (z.D^[0] z.T) * (z.D^[1] z.T))) +
-    ((16 * z.rate ^ 2 * (z.D^[0] z.force) ^ 2 + (-32) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-48) * z.rate * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T)) +
-    ((-36) * z.rate * z.r * (z.D^[1] z.T) * z.defB + 2 * z.rate * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.defB + (-8) * z.rate * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force)))) +
-    ((((-2) * z.rate * z.X * (z.D^[0] z.T) ^ 2 * z.defB + 8 * z.rate * z.X * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force)) +
-    ((-1/2) * z.rate * z.X * z.defB ^ 2 + 2 * z.rate * z.X * z.defB * (z.D^[0] z.force) + 32 * z.rate * (z.D^[0] z.force) * (z.D^[1] z.force))) +
-    ((z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.defB + (-1) * z.r ^ 2 * (z.D^[0] z.T) ^ 2 * z.defB + (-1/4) * z.r ^ 2 * z.defB ^ 2) +
-    ((-2) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * z.defB + (-1) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + 8 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * z.defB)))) +
-    (((((-16) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force) + 2 * z.r * algebraMap ℝ F (z.c.I) * z.defB ^ 2) +
-    ((-12) * z.r * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[0] z.force) + z.r * algebraMap ℝ F (z.c.e) * z.defB + (-2) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force))) +
-    ((10 * z.r * (z.D^[0] z.T) ^ 3 * z.defB + (-16) * z.r * (z.D^[0] z.T) ^ 3 * (z.D^[0] z.force) + z.r * (z.D^[0] z.T) ^ 2) +
-    ((37/2) * z.r * (z.D^[0] z.T) * z.defB ^ 2 + (-108) * z.r * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force) + 6 * z.r * (z.D^[2] z.T) * z.defB))) +
-    ((((-12) * z.r * (z.D^[2] z.T) * (z.D^[0] z.force) + (41/4) * z.r * z.defB) +
-    ((-20) * z.r * (z.D^[0] z.force) + 8 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + 16 * (z.D^[0] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force))) +
-    ((72 * (z.D^[0] z.T) * (z.D^[0] z.force) + (-8) * (z.D^[1] z.T) ^ 2 * z.defB + 16 * (z.D^[1] z.T) ^ 2 * (z.D^[0] z.force)) +
-    (z.defB ^ 2 * (z.D^[0] z.force) + (-4) * z.defB * (z.D^[0] z.force) ^ 2 + (-8) * (z.D^[0] z.force) * (z.D^[2] z.force))))))
+    ((((((8 : F) * z.rate ^ (3 : ℕ) * z.X * (z.D^[0] z.force) + (-4 : F) * z.rate ^ (2 : ℕ) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)) +
+    ((4 : F) * z.rate ^ (2 : ℕ) * z.X ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + z.rate ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.defB + (8 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.T) * (z.D^[1] z.T))) +
+    (((16 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.force) ^ (2 : ℕ) + (-32 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-48 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T)) +
+    ((-36 : F) * z.rate * z.r * (z.D^[1] z.T) * z.defB + (2 : F) * z.rate * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB + (-8 : F) * z.rate * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force)))) +
+    ((((-2 : F) * z.rate * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (8 : F) * z.rate * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((-1/2 : F) * z.rate * z.X * z.defB ^ (2 : ℕ) + (2 : F) * z.rate * z.X * z.defB * (z.D^[0] z.force) + (32 : F) * z.rate * (z.D^[0] z.force) * (z.D^[1] z.force))) +
+    ((z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB + (-1 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (-1/4 : F) * z.r ^ (2 : ℕ) * z.defB ^ (2 : ℕ)) +
+    ((-2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * z.defB + (-1 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (8 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB)))) +
+    (((((-16 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force) + (2 : F) * z.r * algebraMap ℝ F (z.c.I) * z.defB ^ (2 : ℕ)) +
+    ((-12 : F) * z.r * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[0] z.force) + z.r * algebraMap ℝ F (z.c.e) * z.defB + (-2 : F) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force))) +
+    (((10 : F) * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * z.defB + (-16 : F) * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[0] z.force) + z.r * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((37/2 : F) * z.r * (z.D^[0] z.T) * z.defB ^ (2 : ℕ) + (-108 : F) * z.r * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force) + (6 : F) * z.r * (z.D^[2] z.T) * z.defB))) +
+    ((((-12 : F) * z.r * (z.D^[2] z.T) * (z.D^[0] z.force) + (41/4 : F) * z.r * z.defB) +
+    ((-20 : F) * z.r * (z.D^[0] z.force) + (8 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + (16 : F) * (z.D^[0] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force))) +
+    (((72 : F) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-8 : F) * (z.D^[1] z.T) ^ (2 : ℕ) * z.defB + (16 : F) * (z.D^[1] z.T) ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    (z.defB ^ (2 : ℕ) * (z.D^[0] z.force) + (-4 : F) * z.defB * (z.D^[0] z.force) ^ (2 : ℕ) + (-8 : F) * (z.D^[0] z.force) * (z.D^[2] z.force))))))
 
 set_option maxHeartbeats 6000000 in -- bound the discarded monomials after distributing real scalars
 theorem wtailQtwo (v : Weight z s J (-4) z.force) :
@@ -171,10 +171,10 @@ theorem wstripQtwo (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.higher 2 
   have a := ((((f.wC ((1))).mul ((f.wstripQone h h4 h2 v).raiseD f.data)).lift (-2) (by decide)).add (f.wtailQtwo v))
   apply a.eq
   simp only [stripQtwo,stripQone,tailQtwo,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.toFlow.der.mul,h.toFlow.der.add,h.toFlow.der.neg,h.toFlow.der.sub,h.toFlow.der.const,h.toFlow.der.zero,h.toFlow.der.one,h.toFlow.der.div_ofNat,h.toFlow.der.ofNat,h.toFlow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.toFlow.dX,h.toFlow.dK,h.toFlow.forceR,h.toFlow.forceRule,h.toFlow.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
-  linear_combination (((((-4) * z.r * algebraMap ℝ F (z.c.I) ^ 2 + 4 * z.r * z.T ^ 2 + z.r * z.defB) +
-    (8 * algebraMap ℝ F (z.c.I) ^ 2 * z.T + (-16) * algebraMap ℝ F (z.c.I) * z.T ^ 2 + (-4) * algebraMap ℝ F (z.c.I) * z.defB)) +
-    ((32 * algebraMap ℝ F (z.c.I) * z.force + (-2) * algebraMap ℝ F (z.c.e) + (-24) * z.T ^ 3) +
-    ((-38) * z.T * z.defB + 288 * z.T * z.force + (-12) * (z.D (z.D z.T)) + (-20)))))*h.toFlow.forceUnit
+  linear_combination (((((-4 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (4 : F) * z.r * z.T ^ (2 : ℕ) + z.r * z.defB) +
+    ((8 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.T + (-16 : F) * algebraMap ℝ F (z.c.I) * z.T ^ (2 : ℕ) + (-4 : F) * algebraMap ℝ F (z.c.I) * z.defB)) +
+    (((32 : F) * algebraMap ℝ F (z.c.I) * z.force + (-2 : F) * algebraMap ℝ F (z.c.e) + (-24 : F) * z.T ^ (3 : ℕ)) +
+    ((-38 : F) * z.T * z.defB + (288 : F) * z.T * z.force + (-12 : F) * (z.D (z.D z.T)) + (-20 : F)))))*h.toFlow.forceUnit
 
 end FastSpin
 
@@ -207,32 +207,32 @@ variable (f : FastSpin z s J X Y T A B 0 Z)
 include f
 
 def stripQthree (z : Jet F) : F :=
-    (((((-192) * z.rate ^ 5 * (z.D^[0] z.force) + 24 * z.rate ^ 4 * z.X * algebraMap ℝ F (z.c.I) ^ 2 + (-24) * z.rate ^ 4 * z.X * (z.D^[0] z.T) ^ 2) +
-    ((-6) * z.rate ^ 4 * z.X * z.defB + (-96) * z.rate ^ 4 * (z.D^[0] z.T) * (z.D^[1] z.T) + (-96) * z.rate ^ 4 * (z.D^[1] z.force) + (-96) * z.rate ^ 3 * (z.D^[0] z.T) * (z.D^[2] z.T))) +
-    (((-96) * z.rate ^ 3 * (z.D^[1] z.T) ^ 2 + 80 * z.rate ^ 3 * z.defB * (z.D^[0] z.force) + 32 * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (-48) * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[3] z.T)) +
-    ((-144) * z.rate ^ 2 * (z.D^[1] z.T) * (z.D^[2] z.T) + 32 * z.rate ^ 2 * z.defB * (z.D^[1] z.force) + 16 * z.rate ^ 2 * (z.D^[3] z.force) + 12 * z.rate * z.r * (z.D^[4] z.T)))) +
-    ((((-4) * z.rate * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) + 4 * z.rate * (z.D^[0] z.T) ^ 3 + 24 * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB) +
-    ((-16) * z.rate * (z.D^[0] z.T) * (z.D^[4] z.T) + z.rate * (z.D^[0] z.T) * z.defB + (-64) * z.rate * (z.D^[1] z.T) * (z.D^[3] z.T) + (-48) * z.rate * (z.D^[2] z.T) ^ 2)) +
-    ((8 * z.rate * (z.D^[4] z.force) + 4 * algebraMap ℝ F (z.c.e) * (z.D^[3] z.T) + 12 * (z.D^[0] z.T) * (z.D^[3] z.T) * z.defB + 8 * (z.D^[0] z.T) * (z.D^[5] z.T)) +
-    (40 * (z.D^[1] z.T) * (z.D^[4] z.T) + 80 * (z.D^[2] z.T) * (z.D^[3] z.T) + 11 * (z.D^[3] z.T) + (-8) * z.defB * (z.D^[3] z.force)))))
+    (((((-192 : F) * z.rate ^ (5 : ℕ) * (z.D^[0] z.force) + (24 : F) * z.rate ^ (4 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-24 : F) * z.rate ^ (4 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((-6 : F) * z.rate ^ (4 : ℕ) * z.X * z.defB + (-96 : F) * z.rate ^ (4 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-96 : F) * z.rate ^ (4 : ℕ) * (z.D^[1] z.force) + (-96 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.T) * (z.D^[2] z.T))) +
+    (((-96 : F) * z.rate ^ (3 : ℕ) * (z.D^[1] z.T) ^ (2 : ℕ) + (80 : F) * z.rate ^ (3 : ℕ) * z.defB * (z.D^[0] z.force) + (32 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (-48 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[3] z.T)) +
+    ((-144 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[2] z.T) + (32 : F) * z.rate ^ (2 : ℕ) * z.defB * (z.D^[1] z.force) + (16 : F) * z.rate ^ (2 : ℕ) * (z.D^[3] z.force) + (12 : F) * z.rate * z.r * (z.D^[4] z.T)))) +
+    ((((-4 : F) * z.rate * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) + (4 : F) * z.rate * (z.D^[0] z.T) ^ (3 : ℕ) + (24 : F) * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB) +
+    ((-16 : F) * z.rate * (z.D^[0] z.T) * (z.D^[4] z.T) + z.rate * (z.D^[0] z.T) * z.defB + (-64 : F) * z.rate * (z.D^[1] z.T) * (z.D^[3] z.T) + (-48 : F) * z.rate * (z.D^[2] z.T) ^ (2 : ℕ))) +
+    (((8 : F) * z.rate * (z.D^[4] z.force) + (4 : F) * algebraMap ℝ F (z.c.e) * (z.D^[3] z.T) + (12 : F) * (z.D^[0] z.T) * (z.D^[3] z.T) * z.defB + (8 : F) * (z.D^[0] z.T) * (z.D^[5] z.T)) +
+    ((40 : F) * (z.D^[1] z.T) * (z.D^[4] z.T) + (80 : F) * (z.D^[2] z.T) * (z.D^[3] z.T) + (11 : F) * (z.D^[3] z.T) + (-8 : F) * z.defB * (z.D^[3] z.force)))))
 
 def tailQthree (z : Jet F) : F :=
-    (((((16 * z.rate ^ 4 * z.X * (z.D^[0] z.force) + (-8) * z.rate ^ 3 * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2) +
-    (8 * z.rate ^ 3 * z.X ^ 2 * (z.D^[0] z.T) ^ 2 + 2 * z.rate ^ 3 * z.X ^ 2 * z.defB + 16 * z.rate ^ 3 * z.X * (z.D^[0] z.T) * (z.D^[1] z.T))) +
-    ((64 * z.rate ^ 3 * (z.D^[0] z.force) ^ 2 + 6 * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.defB + (-24) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force)) +
-    ((-6) * z.rate ^ 2 * z.X * (z.D^[0] z.T) ^ 2 * z.defB + 24 * z.rate ^ 2 * z.X * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force) + (-3/2) * z.rate ^ 2 * z.X * z.defB ^ 2))) +
-    (((6 * z.rate ^ 2 * z.X * z.defB * (z.D^[0] z.force) + 32 * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force)) +
-    (16 * z.rate ^ 2 * (z.D^[0] z.force) * (z.D^[1] z.force) + 2 * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 * z.defB + (-2) * z.rate * z.r ^ 2 * (z.D^[0] z.T) ^ 2 * z.defB)) +
-    (((-1/2) * z.rate * z.r ^ 2 * z.defB ^ 2 + (-4) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * z.defB + (-2) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2) +
-    (4 * z.rate * z.r * (z.D^[0] z.T) ^ 3 * z.defB + 2 * z.rate * z.r * (z.D^[0] z.T) ^ 2 + z.rate * z.r * (z.D^[0] z.T) * z.defB ^ 2)))) +
-    (((((1/2) * z.rate * z.r * z.defB + (-8) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force)) +
-    ((-76) * z.rate * (z.D^[0] z.T) * (z.D^[0] z.force) + (-24) * z.rate * (z.D^[1] z.T) ^ 2 * z.defB + 64 * z.rate * (z.D^[1] z.T) ^ 2 * (z.D^[0] z.force))) +
-    ((8 * z.rate * z.defB ^ 2 * (z.D^[0] z.force) + (-32) * z.rate * z.defB * (z.D^[0] z.force) ^ 2 + 32 * z.rate * (z.D^[0] z.force) * (z.D^[2] z.force)) +
-    (6 * z.r * (z.D^[3] z.T) * z.defB + (-12) * z.r * (z.D^[3] z.T) * (z.D^[0] z.force) + 2 * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T)))) +
-    ((((-8) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-18) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T)) +
-    (2 * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB ^ 2 + (-8) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + 16 * (z.D^[0] z.T) * (z.D^[3] z.T) * (z.D^[0] z.force))) +
-    (((-20) * (z.D^[1] z.T) * (z.D^[2] z.T) * z.defB + 48 * (z.D^[1] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-19/2) * (z.D^[1] z.T) * z.defB) +
-    (z.defB ^ 2 * (z.D^[1] z.force) + (-4) * z.defB * (z.D^[0] z.force) * (z.D^[1] z.force) + (-8) * (z.D^[0] z.force) * (z.D^[3] z.force))))))
+    ((((((16 : F) * z.rate ^ (4 : ℕ) * z.X * (z.D^[0] z.force) + (-8 : F) * z.rate ^ (3 : ℕ) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)) +
+    ((8 : F) * z.rate ^ (3 : ℕ) * z.X ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (2 : F) * z.rate ^ (3 : ℕ) * z.X ^ (2 : ℕ) * z.defB + (16 : F) * z.rate ^ (3 : ℕ) * z.X * (z.D^[0] z.T) * (z.D^[1] z.T))) +
+    (((64 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.force) ^ (2 : ℕ) + (6 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB + (-24 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((-6 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (24 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force) + (-3/2 : F) * z.rate ^ (2 : ℕ) * z.X * z.defB ^ (2 : ℕ)))) +
+    ((((6 : F) * z.rate ^ (2 : ℕ) * z.X * z.defB * (z.D^[0] z.force) + (32 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force)) +
+    ((16 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.force) * (z.D^[1] z.force) + (2 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB + (-2 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB)) +
+    (((-1/2 : F) * z.rate * z.r ^ (2 : ℕ) * z.defB ^ (2 : ℕ) + (-4 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * z.defB + (-2 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)) +
+    ((4 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * z.defB + (2 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (2 : ℕ) + z.rate * z.r * (z.D^[0] z.T) * z.defB ^ (2 : ℕ))))) +
+    (((((1/2 : F) * z.rate * z.r * z.defB + (-8 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force)) +
+    ((-76 : F) * z.rate * (z.D^[0] z.T) * (z.D^[0] z.force) + (-24 : F) * z.rate * (z.D^[1] z.T) ^ (2 : ℕ) * z.defB + (64 : F) * z.rate * (z.D^[1] z.T) ^ (2 : ℕ) * (z.D^[0] z.force))) +
+    (((8 : F) * z.rate * z.defB ^ (2 : ℕ) * (z.D^[0] z.force) + (-32 : F) * z.rate * z.defB * (z.D^[0] z.force) ^ (2 : ℕ) + (32 : F) * z.rate * (z.D^[0] z.force) * (z.D^[2] z.force)) +
+    ((6 : F) * z.r * (z.D^[3] z.T) * z.defB + (-12 : F) * z.r * (z.D^[3] z.T) * (z.D^[0] z.force) + (2 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.T)))) +
+    ((((-8 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-18 : F) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T)) +
+    ((2 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB ^ (2 : ℕ) + (-8 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + (16 : F) * (z.D^[0] z.T) * (z.D^[3] z.T) * (z.D^[0] z.force))) +
+    (((-20 : F) * (z.D^[1] z.T) * (z.D^[2] z.T) * z.defB + (48 : F) * (z.D^[1] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-19/2 : F) * (z.D^[1] z.T) * z.defB) +
+    (z.defB ^ (2 : ℕ) * (z.D^[1] z.force) + (-4 : F) * z.defB * (z.D^[0] z.force) * (z.D^[1] z.force) + (-8 : F) * (z.D^[0] z.force) * (z.D^[3] z.force))))))
 
 set_option maxHeartbeats 6000000 in -- bound the discarded monomials after distributing real scalars
 theorem wtailQthree (v : Weight z s J (-4) z.force) :
@@ -264,8 +264,8 @@ theorem wstripQthree (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.higher 
   have a := ((((f.wC ((1))).mul ((f.wstripQtwo h h4 h2 v).raiseD f.data)).lift (0) (by decide)).add (f.wtailQthree v))
   apply a.eq
   simp only [stripQthree,stripQtwo,tailQthree,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.toFlow.der.mul,h.toFlow.der.add,h.toFlow.der.neg,h.toFlow.der.sub,h.toFlow.der.const,h.toFlow.der.zero,h.toFlow.der.one,h.toFlow.der.div_ofNat,h.toFlow.der.ofNat,h.toFlow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.toFlow.dX,h.toFlow.dK,h.toFlow.forceR,h.toFlow.forceRule,h.toFlow.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
-  linear_combination ((((-8) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 + 8 * z.rate * z.r * z.T ^ 2 + 2 * z.rate * z.r * z.defB) +
-    (16 * z.rate * algebraMap ℝ F (z.c.I) ^ 2 * z.T + (-16) * z.rate * z.T ^ 3 + (-4) * z.rate * z.T * z.defB + (-12) * (z.D (z.D (z.D z.T))))))*h.toFlow.forceUnit
+  linear_combination ((((-8 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (8 : F) * z.rate * z.r * z.T ^ (2 : ℕ) + (2 : F) * z.rate * z.r * z.defB) +
+    ((16 : F) * z.rate * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.T + (-16 : F) * z.rate * z.T ^ (3 : ℕ) + (-4 : F) * z.rate * z.T * z.defB + (-12 : F) * (z.D (z.D (z.D z.T))))))*h.toFlow.forceUnit
 
 end FastSpin
 
@@ -298,31 +298,31 @@ variable (f : FastSpin z s J X Y T A B 0 Z)
 include f
 
 def stripCone (z : Jet F) : F :=
-    (((((-144) * z.rate ^ 4 * (z.D^[1] z.T) + (-96) * z.rate ^ 3 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + (-48) * z.rate ^ 3 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force)) +
-    ((-96) * z.rate ^ 3 * (z.D^[0] z.T) * (z.D^[0] z.force) + (-144) * z.rate ^ 3 * (z.D^[2] z.T) + (-96) * z.rate ^ 2 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T))) +
-    (((-48) * z.rate ^ 2 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-192) * z.rate ^ 2 * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) + 96 * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.force)) +
-    (48 * z.rate ^ 2 * (z.D^[1] z.T) * z.defB + (-72) * z.rate ^ 2 * (z.D^[3] z.T) + (-96) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[2] z.T)))) +
-    (((48 * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[2] z.force) + (-48) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.T) + 24 * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[2] z.force)) +
-    ((-192) * z.rate * (z.D^[0] z.T) ^ 2 * (z.D^[2] z.T) + 144 * z.rate * (z.D^[0] z.T) * (z.D^[2] z.force) + 36 * z.rate * (z.D^[2] z.T) * z.defB)) +
-    (((-24) * z.rate * (z.D^[4] z.T) + 48 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[3] z.T) + 24 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[3] z.T)) +
-    (96 * (z.D^[0] z.T) ^ 2 * (z.D^[3] z.T) + 24 * (z.D^[0] z.T) * (z.D^[3] z.force) + 6 * (z.D^[3] z.T) * z.defB))))
+    (((((-144 : F) * z.rate ^ (4 : ℕ) * (z.D^[1] z.T) + (-96 : F) * z.rate ^ (3 : ℕ) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + (-48 : F) * z.rate ^ (3 : ℕ) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force)) +
+    ((-96 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-144 : F) * z.rate ^ (3 : ℕ) * (z.D^[2] z.T) + (-96 : F) * z.rate ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T))) +
+    (((-48 : F) * z.rate ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-192 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) + (96 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.force)) +
+    ((48 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.T) * z.defB + (-72 : F) * z.rate ^ (2 : ℕ) * (z.D^[3] z.T) + (-96 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[2] z.T)))) +
+    ((((48 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[2] z.force) + (-48 : F) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.T) + (24 : F) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[2] z.force)) +
+    ((-192 : F) * z.rate * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[2] z.T) + (144 : F) * z.rate * (z.D^[0] z.T) * (z.D^[2] z.force) + (36 : F) * z.rate * (z.D^[2] z.T) * z.defB)) +
+    (((-24 : F) * z.rate * (z.D^[4] z.T) + (48 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[3] z.T) + (24 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[3] z.T)) +
+    ((96 : F) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[3] z.T) + (24 : F) * (z.D^[0] z.T) * (z.D^[3] z.force) + (6 : F) * (z.D^[3] z.T) * z.defB))))
 
 def tailCone (z : Jet F) : F :=
-    ((((96 * z.rate ^ 2 * (z.D^[1] z.T) * (z.D^[0] z.force) + 96 * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) ^ 2 + (-24) * z.rate * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[0] z.force) + 96 * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) ^ 2) +
-    ((48 * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) ^ 2 + (-12) * z.rate * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[0] z.force)) +
-    (48 * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) ^ 2 + (-12) * z.rate * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force) + 384 * z.rate * (z.D^[0] z.T) * (z.D^[1] z.T) ^ 2))) +
-    ((((-24) * z.rate * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force) + 96 * z.rate * (z.D^[0] z.T) * (z.D^[0] z.force) ^ 2) +
-    ((-144) * z.rate * (z.D^[1] z.T) * (z.D^[1] z.force) + 96 * z.rate * (z.D^[2] z.T) * (z.D^[0] z.force) + 138 * z.rate * (z.D^[0] z.force))) +
-    (((-24) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) + (-24) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB) +
-    (96 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-48) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-36) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T))))) +
-    ((((12 * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[1] z.force) + (-48) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) * (z.D^[1] z.force)) +
-    ((-12) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) + (-12) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + 48 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force))) +
-    (((-24) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-6) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T)) +
-    (6 * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[1] z.force) + (-24) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-108) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T)))) +
-    ((((-48) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * z.defB + 192 * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * (z.D^[0] z.force)) +
-    ((-192) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + 90 * (z.D^[0] z.T) * (z.D^[1] z.T) + 36 * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force))) +
-    (((-144) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force) + 3 * (z.D^[1] z.T) * z.defB ^ 2) +
-    ((-12) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + (-24) * (z.D^[1] z.T) * (z.D^[2] z.force) + 24 * (z.D^[3] z.T) * (z.D^[0] z.force))))))
+    (((((96 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[0] z.force) + (96 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) ^ (2 : ℕ) + (-24 : F) * z.rate * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[0] z.force) + (96 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) ^ (2 : ℕ)) +
+    (((48 : F) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) ^ (2 : ℕ) + (-12 : F) * z.rate * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[0] z.force)) +
+    ((48 : F) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) ^ (2 : ℕ) + (-12 : F) * z.rate * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force) + (384 : F) * z.rate * (z.D^[0] z.T) * (z.D^[1] z.T) ^ (2 : ℕ)))) +
+    ((((-24 : F) * z.rate * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force) + (96 : F) * z.rate * (z.D^[0] z.T) * (z.D^[0] z.force) ^ (2 : ℕ)) +
+    ((-144 : F) * z.rate * (z.D^[1] z.T) * (z.D^[1] z.force) + (96 : F) * z.rate * (z.D^[2] z.T) * (z.D^[0] z.force) + (138 : F) * z.rate * (z.D^[0] z.force))) +
+    (((-24 : F) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) + (-24 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB) +
+    ((96 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-48 : F) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-36 : F) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T))))) +
+    (((((12 : F) * algebraMap ℝ F (z.c.I) * z.defB * (z.D^[1] z.force) + (-48 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) * (z.D^[1] z.force)) +
+    ((-12 : F) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) + (-12 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (48 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force))) +
+    (((-24 : F) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-6 : F) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T)) +
+    ((6 : F) * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[1] z.force) + (-24 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-108 : F) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T)))) +
+    ((((-48 : F) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * z.defB + (192 : F) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[0] z.force)) +
+    ((-192 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + (90 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) + (36 : F) * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force))) +
+    (((-144 : F) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force) + (3 : F) * (z.D^[1] z.T) * z.defB ^ (2 : ℕ)) +
+    ((-12 : F) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + (-24 : F) * (z.D^[1] z.T) * (z.D^[2] z.force) + (24 : F) * (z.D^[3] z.T) * (z.D^[0] z.force))))))
 
 set_option maxHeartbeats 5000000 in -- bound the discarded monomials after distributing real scalars
 theorem wtailCone (v : Weight z s J (-4) z.force) :
@@ -387,73 +387,73 @@ include f
 
 set_option maxHeartbeats 25000000 in -- elaborate the polynomial with mapped real coefficients
 def stripMone (z : Jet F) : F :=
-    (((((((-66) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) ^ 2 + 12 * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-48) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T)) +
-    ((-6) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.P) ^ 2 + (-24) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + (-6) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.P₁))) +
-    (((-6) * z.rate ^ 2 * z.X * algebraMap ℝ F (z.c.A₁) + 18 * z.rate ^ 2 * z.X * (z.D^[0] z.T) ^ 2 + (57/2) * z.rate ^ 2 * z.X * z.defB) +
-    ((-96) * z.rate ^ 2 * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) + 48 * z.rate ^ 2 * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) + 48 * z.rate ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) + 24 * z.rate ^ 2 * (z.D^[1] z.force)))) +
-    (((24 * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 3 * algebraMap ℝ F (z.c.e) + (-336) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 3 + (-48) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.P)) +
-    ((-24) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) + (-192) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) ^ 2 * z.defB + (-1152) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * (z.D^[2] z.T))) +
-    (((-2016) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) + (-48) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.defB ^ 2 + 144 * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[2] z.force)) +
-    (12 * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ 2 + (-48) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) + (-192) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.T) + (-192) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T))))) +
-    ((((48 * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[2] z.force) + (-12) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P₁) + (-12) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.A₁)) +
-    ((-936) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ 2 + (-18) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.defB + (-384) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 3 * z.defB)) +
-    (((-6528) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[2] z.T) + (-4608) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 + (-96) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB ^ 2) +
-    (1632 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[2] z.force) + 96 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T) * z.defB + (-408) * z.rate * z.r * algebraMap ℝ F (z.c.I) * z.defB + 36 * z.rate * z.r * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] z.T)))) +
-    ((((-192) * z.rate * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ 2 + (-768) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2 * (z.D^[2] z.T) + (-144) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2) +
-    (192 * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.force) + (-60) * z.rate * z.r * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.T) + (-60) * z.rate * z.r * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.T))) +
-    (((-18) * z.rate * z.r * algebraMap ℝ F (z.c.e) ^ 2 + (-1176) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ 3 + (-222) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * z.defB) +
-    ((-252) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[2] z.T) + 66 * z.rate * z.r * algebraMap ℝ F (z.c.e) + (-192) * z.rate * z.r * (z.D^[0] z.T) ^ 4 * z.defB + (-6528) * z.rate * z.r * (z.D^[0] z.T) ^ 3 * (z.D^[2] z.T)))))) +
-    ((((((-4800) * z.rate * z.r * (z.D^[0] z.T) ^ 3 + 2256 * z.rate * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[2] z.force) + 192 * z.rate * z.r * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB) +
-    ((-12) * z.rate * z.r * (z.D^[0] z.T) * z.defB + (-48) * z.rate * z.r * (z.D^[1] z.T) * (z.D^[3] z.T) + (-48) * z.rate * z.r * (z.D^[2] z.T) ^ 2)) +
-    ((1650 * z.rate * z.r * (z.D^[2] z.T) + 12 * z.rate * z.r * z.defB ^ 3 + 60 * z.rate * z.r * z.defB * (z.D^[2] z.force)) +
-    ((-396) * z.rate * z.r + (-144) * z.rate * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force) + (-288) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-96) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T)))) +
-    (((48 * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[2] z.T) + 48 * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) + 48 * z.rate * (z.D^[1] z.T) ^ 2) +
-    (72 * z.rate * z.defB * (z.D^[0] z.force) + 24 * z.rate * (z.D^[2] z.force) + 144 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * (z.D^[3] z.T))) +
-    ((48 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[3] z.T) + 1344 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[3] z.T) + (-72) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[3] z.T) * z.defB) +
-    (192 * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2 * (z.D^[3] z.T) + 24 * z.r * algebraMap ℝ F (z.c.e) * (z.D^[3] z.T) + 1488 * z.r * (z.D^[0] z.T) ^ 3 * (z.D^[3] z.T) + (-132) * z.r * (z.D^[0] z.T) * (z.D^[3] z.T) * z.defB)))) +
-    ((((48 * z.r * (z.D^[1] z.T) * (z.D^[4] z.T) + 144 * z.r * (z.D^[2] z.T) * (z.D^[3] z.T) + (-420) * z.r * (z.D^[3] z.T)) +
-    ((-360) * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) + 216 * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.force) + (-24) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T))) +
-    ((24 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.force) + (-1392) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) + 960 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.force)) +
-    ((-24) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB + 120 * algebraMap ℝ F (z.c.I) * (z.D^[3] z.T) + (-96) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) + 96 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.force)))) +
-    ((((-12) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * z.defB + (-24) * algebraMap ℝ F (z.c.P) * (z.D^[3] z.T) + (-105) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T)) +
-    (33 * algebraMap ℝ F (z.c.j) + (-18) * algebraMap ℝ F (z.c.higher 1 3) + (-1176) * (z.D^[0] z.T) ^ 3 * (z.D^[1] z.T))) +
-    ((840 * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.force) + (-30) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + 192 * (z.D^[0] z.T) * (z.D^[3] z.T)) +
-    (300 * (z.D^[1] z.T) * (z.D^[2] z.T) + (615/2) * (z.D^[1] z.T) + (-36) * z.defB * (z.D^[1] z.force) + (-12) * (z.D^[3] z.force)))))))
+    (((((((-66 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (12 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) + (-48 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T)) +
+    ((-6 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) + (-24 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + (-6 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.P₁))) +
+    (((-6 : F) * z.rate ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.A₁) + (18 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) + (57/2 : F) * z.rate ^ (2 : ℕ) * z.X * z.defB) +
+    ((-96 : F) * z.rate ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) + (48 : F) * z.rate ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) + (48 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (24 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.force)))) +
+    ((((24 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) * algebraMap ℝ F (z.c.e) + (-336 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (3 : ℕ) + (-48 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.P)) +
+    ((-24 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) + (-192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (-1152 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[2] z.T))) +
+    (((-2016 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) + (-48 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB ^ (2 : ℕ) + (144 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[2] z.force)) +
+    ((12 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) + (-48 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) + (-192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.T) + (-192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T))))) +
+    (((((48 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[2] z.force) + (-12 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P₁) + (-12 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.A₁)) +
+    ((-936 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ (2 : ℕ) + (-18 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * z.defB + (-384 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (3 : ℕ) * z.defB)) +
+    (((-6528 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[2] z.T) + (-4608 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) + (-96 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB ^ (2 : ℕ)) +
+    ((1632 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[2] z.force) + (96 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T) * z.defB + (-408 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * z.defB + (36 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) * (z.D^[0] z.T)))) +
+    ((((-192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ (2 : ℕ) + (-768 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[2] z.T) + (-144 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[2] z.force) + (-60 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.T) + (-60 : F) * z.rate * z.r * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.T))) +
+    (((-18 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) ^ (2 : ℕ) + (-1176 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ (3 : ℕ) + (-222 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * z.defB) +
+    ((-252 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[2] z.T) + (66 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) + (-192 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (4 : ℕ) * z.defB + (-6528 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[2] z.T)))))) +
+    ((((((-4800 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (3 : ℕ) + (2256 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[2] z.force) + (192 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[2] z.T) * z.defB) +
+    ((-12 : F) * z.rate * z.r * (z.D^[0] z.T) * z.defB + (-48 : F) * z.rate * z.r * (z.D^[1] z.T) * (z.D^[3] z.T) + (-48 : F) * z.rate * z.r * (z.D^[2] z.T) ^ (2 : ℕ))) +
+    (((1650 : F) * z.rate * z.r * (z.D^[2] z.T) + (12 : F) * z.rate * z.r * z.defB ^ (3 : ℕ) + (60 : F) * z.rate * z.r * z.defB * (z.D^[2] z.force)) +
+    ((-396 : F) * z.rate * z.r + (-144 : F) * z.rate * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force) + (-288 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-96 : F) * z.rate * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T)))) +
+    ((((48 : F) * z.rate * algebraMap ℝ F (z.c.P) * (z.D^[2] z.T) + (48 : F) * z.rate * (z.D^[0] z.T) * (z.D^[2] z.T) + (48 : F) * z.rate * (z.D^[1] z.T) ^ (2 : ℕ)) +
+    ((72 : F) * z.rate * z.defB * (z.D^[0] z.force) + (24 : F) * z.rate * (z.D^[2] z.force) + (144 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[3] z.T))) +
+    (((48 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[3] z.T) + (1344 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[3] z.T) + (-72 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[3] z.T) * z.defB) +
+    ((192 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[3] z.T) + (24 : F) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[3] z.T) + (1488 : F) * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[3] z.T) + (-132 : F) * z.r * (z.D^[0] z.T) * (z.D^[3] z.T) * z.defB)))) +
+    (((((48 : F) * z.r * (z.D^[1] z.T) * (z.D^[4] z.T) + (144 : F) * z.r * (z.D^[2] z.T) * (z.D^[3] z.T) + (-420 : F) * z.r * (z.D^[3] z.T)) +
+    ((-360 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (216 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.force) + (-24 : F) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T))) +
+    (((24 : F) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.force) + (-1392 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) + (960 : F) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.force)) +
+    ((-24 : F) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB + (120 : F) * algebraMap ℝ F (z.c.I) * (z.D^[3] z.T) + (-96 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) + (96 : F) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.force)))) +
+    ((((-12 : F) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * z.defB + (-24 : F) * algebraMap ℝ F (z.c.P) * (z.D^[3] z.T) + (-105 : F) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T)) +
+    ((33 : F) * algebraMap ℝ F (z.c.j) + (-18 : F) * algebraMap ℝ F (z.c.higher 1 3) + (-1176 : F) * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[1] z.T))) +
+    (((840 : F) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.force) + (-30 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (192 : F) * (z.D^[0] z.T) * (z.D^[3] z.T)) +
+    ((300 : F) * (z.D^[1] z.T) * (z.D^[2] z.T) + (615/2 : F) * (z.D^[1] z.T) + (-36 : F) * z.defB * (z.D^[1] z.force) + (-12 : F) * (z.D^[3] z.force)))))))
 
 set_option maxHeartbeats 25000000 in -- elaborate the polynomial with mapped real coefficients
 def tailMone (z : Jet F) : F :=
-    (((((((-228) * z.rate ^ 2 * z.X * (z.D^[0] z.force) + (-66) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 + 12 * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
-    ((-48) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + (-6) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.P) ^ 2 + (-24) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + (-6) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.P₁))) +
-    (((-6) * z.rate * z.r ^ 2 * algebraMap ℝ F (z.c.A₁) + 18 * z.rate * z.r ^ 2 * (z.D^[0] z.T) ^ 2 + (57/2) * z.rate * z.r ^ 2 * z.defB + (-768) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force)) +
-    (864 * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T) ^ 2 + (-384) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.defB * (z.D^[0] z.force) + 96 * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) ^ 2 + (-72) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force)))) +
-    ((((-1536) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 3 * (z.D^[0] z.force) + 7680 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) ^ 2 + (-768) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force)) +
-    ((-1632) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[1] z.force) + 576 * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-1632) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + 768 * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) ^ 2)) +
-    (((-192) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[1] z.force) + (-888) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-768) * z.rate * z.r * (z.D^[0] z.T) ^ 4 * (z.D^[0] z.force) + 10656 * z.rate * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) ^ 2) +
-    ((-4512) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[1] z.force) + 1056 * z.rate * z.r * (z.D^[0] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-276) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) + 72 * z.rate * z.r * (z.D^[1] z.T) ^ 2 * z.defB)))) +
-    ((((144 * z.rate * z.r * z.defB ^ 2 * (z.D^[0] z.force) + 66 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.I) ^ 2 + (-12) * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
-    (48 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + 6 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.P) ^ 2 + 24 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + 6 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.P₁))) +
-    ((6 * z.rate * z.X ^ 2 * algebraMap ℝ F (z.c.A₁) + (-18) * z.rate * z.X ^ 2 * (z.D^[0] z.T) ^ 2 + (-57/2) * z.rate * z.X ^ 2 * z.defB + 48 * z.rate * z.X * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T)) +
-    (24 * z.rate * z.X * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) + (-36) * z.rate * z.X * (z.D^[0] z.T) * (z.D^[1] z.T) + 360 * z.rate * (z.D^[0] z.force) ^ 2 + (-12) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T)))) +
-    ((((-624) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + 864 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-144) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T) * (z.D^[2] z.T)) +
-    ((-942) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[1] z.T) + 72 * z.r * algebraMap ℝ F (z.c.I) ^ 2 * z.defB * (z.D^[1] z.force) + (-144) * z.r * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force) * (z.D^[1] z.force) + (-24) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T))) +
-    (((-48) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + 96 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-48) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-108) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T)) +
-    (24 * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[1] z.force) + (-48) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-936) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-2496) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * z.defB))))) +
-    (((((3840 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * (z.D^[0] z.force) + (-2688) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-4512) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T)) +
-    (816 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force) + (-1632) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-72) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB ^ 2 + 144 * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force))) +
-    ((24 * z.r * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[1] z.T) + (-192) * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-192) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * z.defB + 384 * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * (z.D^[0] z.force)) +
-    ((-384) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-96) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) + 96 * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force) + (-192) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force)))) +
-    ((((-24) * z.r * algebraMap ℝ F (z.c.P₁) * (z.D^[1] z.T) + (-24) * z.r * algebraMap ℝ F (z.c.A₁) * (z.D^[1] z.T) + (-1764) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T)) +
-    ((-213) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) * z.defB + 204 * z.r * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) * (z.D^[0] z.force) + 66 * z.r * algebraMap ℝ F (z.c.j) * z.defB + (-132) * z.r * algebraMap ℝ F (z.c.j) * (z.D^[0] z.force))) +
-    (((-36) * z.r * algebraMap ℝ F (z.c.higher 1 3) * z.defB + 72 * z.r * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] z.force) + (-2160) * z.r * (z.D^[0] z.T) ^ 3 * (z.D^[1] z.T) * z.defB + 3552 * z.r * (z.D^[0] z.T) ^ 3 * (z.D^[1] z.T) * (z.D^[0] z.force)) +
-    ((-4464) * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) * (z.D^[2] z.T) + (-7254) * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[1] z.T) + 1128 * z.r * (z.D^[0] z.T) ^ 2 * z.defB * (z.D^[1] z.force) + (-2256) * z.r * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force) * (z.D^[1] z.force))))) +
-    (((((-36) * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB ^ 2 + 216 * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + 156 * z.r * (z.D^[1] z.T) * (z.D^[2] z.T) * z.defB) +
-    ((-48) * z.r * (z.D^[1] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (741/2) * z.r * (z.D^[1] z.T) * z.defB + (-810) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + 30 * z.r * z.defB ^ 2 * (z.D^[1] z.force))) +
-    (((-180) * z.r * z.defB * (z.D^[0] z.force) * (z.D^[1] z.force) + (-33/2) * z.X * algebraMap ℝ F (z.c.I) ^ 2 * z.defB + 66 * z.X * algebraMap ℝ F (z.c.I) ^ 2 * (z.D^[0] z.force) + 3 * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.defB) +
-    ((-12) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) + (-12) * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB + 48 * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-3/2) * z.X * algebraMap ℝ F (z.c.P) ^ 2 * z.defB))) +
-    (((6 * z.X * algebraMap ℝ F (z.c.P) ^ 2 * (z.D^[0] z.force) + (-6) * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * z.defB + 24 * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[0] z.force)) +
-    ((-3/2) * z.X * algebraMap ℝ F (z.c.P₁) * z.defB + 6 * z.X * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.force) + (-3/2) * z.X * algebraMap ℝ F (z.c.A₁) * z.defB + 6 * z.X * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.force))) +
-    (((9/2) * z.X * (z.D^[0] z.T) ^ 2 * z.defB + (-18) * z.X * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force) + (57/8) * z.X * z.defB ^ 2 + (-57/2) * z.X * z.defB * (z.D^[0] z.force)) +
-    ((-552) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-96) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-744) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + 96 * (z.D^[0] z.force) * (z.D^[1] z.force)))))))
+    (((((((-228 : F) * z.rate ^ (2 : ℕ) * z.X * (z.D^[0] z.force) + (-66 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (12 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
+    ((-48 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + (-6 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) + (-24 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + (-6 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.P₁))) +
+    (((-6 : F) * z.rate * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.A₁) + (18 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (57/2 : F) * z.rate * z.r ^ (2 : ℕ) * z.defB + (-768 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((864 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.T) ^ (2 : ℕ) + (-384 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB * (z.D^[0] z.force) + (96 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) ^ (2 : ℕ) + (-72 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.force)))) +
+    ((((-1536 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[0] z.force) + (7680 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) ^ (2 : ℕ) + (-768 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force)) +
+    ((-1632 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[1] z.force) + (576 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-1632 : F) * z.rate * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.force) + (768 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) ^ (2 : ℕ))) +
+    (((-192 : F) * z.rate * z.r * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[1] z.force) + (-888 : F) * z.rate * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-768 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (4 : ℕ) * (z.D^[0] z.force) + (10656 : F) * z.rate * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) ^ (2 : ℕ)) +
+    ((-4512 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[1] z.force) + (1056 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (-276 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) + (72 : F) * z.rate * z.r * (z.D^[1] z.T) ^ (2 : ℕ) * z.defB)))) +
+    (((((144 : F) * z.rate * z.r * z.defB ^ (2 : ℕ) * (z.D^[0] z.force) + (66 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) + (-12 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P)) +
+    ((48 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) + (6 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) + (24 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) + (6 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P₁))) +
+    (((6 : F) * z.rate * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.A₁) + (-18 : F) * z.rate * z.X ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (-57/2 : F) * z.rate * z.X ^ (2 : ℕ) * z.defB + (48 : F) * z.rate * z.X * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T)) +
+    ((24 : F) * z.rate * z.X * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) + (-36 : F) * z.rate * z.X * (z.D^[0] z.T) * (z.D^[1] z.T) + (360 : F) * z.rate * (z.D^[0] z.force) ^ (2 : ℕ) + (-12 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T)))) +
+    ((((-624 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (864 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-144 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[2] z.T)) +
+    ((-942 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[1] z.T) + (72 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB * (z.D^[1] z.force) + (-144 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-24 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T))) +
+    (((-48 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB + (96 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-48 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-108 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T)) +
+    ((24 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.defB * (z.D^[1] z.force) + (-48 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-936 : F) * z.r * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-2496 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * z.defB))))) +
+    ((((((3840 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-2688 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-4512 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[1] z.T)) +
+    ((816 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force) + (-1632 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force) + (-72 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB ^ (2 : ℕ) + (144 : F) * z.r * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force))) +
+    (((24 : F) * z.r * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) * (z.D^[1] z.T) + (-192 : F) * z.r * algebraMap ℝ F (z.c.P) * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-192 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * z.defB + (384 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[0] z.force)) +
+    ((-384 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-96 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[1] z.T) + (96 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * z.defB * (z.D^[1] z.force) + (-192 : F) * z.r * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[0] z.force) * (z.D^[1] z.force)))) +
+    ((((-24 : F) * z.r * algebraMap ℝ F (z.c.P₁) * (z.D^[1] z.T) + (-24 : F) * z.r * algebraMap ℝ F (z.c.A₁) * (z.D^[1] z.T) + (-1764 : F) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T)) +
+    ((-213 : F) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) * z.defB + (204 : F) * z.r * algebraMap ℝ F (z.c.e) * (z.D^[1] z.T) * (z.D^[0] z.force) + (66 : F) * z.r * algebraMap ℝ F (z.c.j) * z.defB + (-132 : F) * z.r * algebraMap ℝ F (z.c.j) * (z.D^[0] z.force))) +
+    (((-36 : F) * z.r * algebraMap ℝ F (z.c.higher 1 3) * z.defB + (72 : F) * z.r * algebraMap ℝ F (z.c.higher 1 3) * (z.D^[0] z.force) + (-2160 : F) * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[1] z.T) * z.defB + (3552 : F) * z.r * (z.D^[0] z.T) ^ (3 : ℕ) * (z.D^[1] z.T) * (z.D^[0] z.force)) +
+    ((-4464 : F) * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) * (z.D^[2] z.T) + (-7254 : F) * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[1] z.T) + (1128 : F) * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB * (z.D^[1] z.force) + (-2256 : F) * z.r * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force) * (z.D^[1] z.force))))) +
+    (((((-36 : F) * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB ^ (2 : ℕ) + (216 : F) * z.r * (z.D^[0] z.T) * (z.D^[1] z.T) * z.defB * (z.D^[0] z.force) + (156 : F) * z.r * (z.D^[1] z.T) * (z.D^[2] z.T) * z.defB) +
+    ((-48 : F) * z.r * (z.D^[1] z.T) * (z.D^[2] z.T) * (z.D^[0] z.force) + (741/2 : F) * z.r * (z.D^[1] z.T) * z.defB + (-810 : F) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + (30 : F) * z.r * z.defB ^ (2 : ℕ) * (z.D^[1] z.force))) +
+    (((-180 : F) * z.r * z.defB * (z.D^[0] z.force) * (z.D^[1] z.force) + (-33/2 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.defB + (66 : F) * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D^[0] z.force) + (3 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.defB) +
+    ((-12 : F) * z.X * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D^[0] z.force) + (-12 : F) * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * z.defB + (48 : F) * z.X * algebraMap ℝ F (z.c.I) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-3/2 : F) * z.X * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) * z.defB))) +
+    ((((6 : F) * z.X * algebraMap ℝ F (z.c.P) ^ (2 : ℕ) * (z.D^[0] z.force) + (-6 : F) * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * z.defB + (24 : F) * z.X * algebraMap ℝ F (z.c.P) * (z.D^[0] z.T) * (z.D^[0] z.force)) +
+    ((-3/2 : F) * z.X * algebraMap ℝ F (z.c.P₁) * z.defB + (6 : F) * z.X * algebraMap ℝ F (z.c.P₁) * (z.D^[0] z.force) + (-3/2 : F) * z.X * algebraMap ℝ F (z.c.A₁) * z.defB + (6 : F) * z.X * algebraMap ℝ F (z.c.A₁) * (z.D^[0] z.force))) +
+    (((9/2 : F) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (-18 : F) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force) + (57/8 : F) * z.X * z.defB ^ (2 : ℕ) + (-57/2 : F) * z.X * z.defB * (z.D^[0] z.force)) +
+    ((-552 : F) * algebraMap ℝ F (z.c.I) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-96 : F) * algebraMap ℝ F (z.c.P) * (z.D^[1] z.T) * (z.D^[0] z.force) + (-744 : F) * (z.D^[0] z.T) * (z.D^[1] z.T) * (z.D^[0] z.force) + (96 : F) * (z.D^[0] z.force) * (z.D^[1] z.force)))))))
 
 set_option maxHeartbeats 17000000 in -- bound the discarded monomials after distributing real scalars
 theorem wtailMone (v : Weight z s J (-4) z.force) :
@@ -501,14 +501,14 @@ theorem wstripMone (h : Correct z) (h4 : z.c.higher 4 0 = 0) (h2 : z.c.higher 2 
   have a := ((((f.wC ((1))).mul ((f.wstripM h h4 h2 v).raiseD f.data)).lift (-4) (by decide)).add (f.wtailMone v))
   apply a.eq
   simp only [stripMone,stripM,tailMone,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,h.toFlow.der.mul,h.toFlow.der.add,h.toFlow.der.neg,h.toFlow.der.sub,h.toFlow.der.const,h.toFlow.der.zero,h.toFlow.der.one,h.toFlow.der.div_ofNat,h.toFlow.der.ofNat,h.toFlow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.toFlow.dX,h.toFlow.dK,h.toFlow.forceR,h.toFlow.forceRule,h.toFlow.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
-  linear_combination (((((864 * algebraMap ℝ F (z.c.I) ^ 2 * z.T * (z.D z.T) + (-144) * algebraMap ℝ F (z.c.I) ^ 2 * (z.D z.force)) +
-    (96 * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.T * (z.D z.T) + (-48) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D z.force) + 3840 * algebraMap ℝ F (z.c.I) * z.T ^ 2 * (z.D z.T))) +
-    (((-1632) * algebraMap ℝ F (z.c.I) * z.T * (z.D z.force) + 48 * algebraMap ℝ F (z.c.I) * (z.D z.T) * z.defB) +
-    ((-384) * algebraMap ℝ F (z.c.I) * (z.D z.T) * z.force + 384 * algebraMap ℝ F (z.c.P) * z.T ^ 2 * (z.D z.T) + (-192) * algebraMap ℝ F (z.c.P) * z.T * (z.D z.force)))) +
-    (((204 * algebraMap ℝ F (z.c.e) * (z.D z.T) + (-132) * algebraMap ℝ F (z.c.j)) +
-    (72 * algebraMap ℝ F (z.c.higher 1 3) + 3552 * z.T ^ 3 * (z.D z.T) + (-2256) * z.T ^ 2 * (z.D z.force))) +
-    ((72 * z.T * (z.D z.T) * z.defB + (-576) * z.T * (z.D z.T) * z.force + (-48) * (z.D z.T) * (z.D (z.D z.T))) +
-    ((-810) * (z.D z.T) + (-60) * z.defB * (z.D z.force) + 480 * z.force * (z.D z.force))))))*h.toFlow.forceUnit
+  linear_combination ((((((864 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * z.T * (z.D z.T) + (-144 : F) * algebraMap ℝ F (z.c.I) ^ (2 : ℕ) * (z.D z.force)) +
+    ((96 : F) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * z.T * (z.D z.T) + (-48 : F) * algebraMap ℝ F (z.c.I) * algebraMap ℝ F (z.c.P) * (z.D z.force) + (3840 : F) * algebraMap ℝ F (z.c.I) * z.T ^ (2 : ℕ) * (z.D z.T))) +
+    (((-1632 : F) * algebraMap ℝ F (z.c.I) * z.T * (z.D z.force) + (48 : F) * algebraMap ℝ F (z.c.I) * (z.D z.T) * z.defB) +
+    ((-384 : F) * algebraMap ℝ F (z.c.I) * (z.D z.T) * z.force + (384 : F) * algebraMap ℝ F (z.c.P) * z.T ^ (2 : ℕ) * (z.D z.T) + (-192 : F) * algebraMap ℝ F (z.c.P) * z.T * (z.D z.force)))) +
+    ((((204 : F) * algebraMap ℝ F (z.c.e) * (z.D z.T) + (-132 : F) * algebraMap ℝ F (z.c.j)) +
+    ((72 : F) * algebraMap ℝ F (z.c.higher 1 3) + (3552 : F) * z.T ^ (3 : ℕ) * (z.D z.T) + (-2256 : F) * z.T ^ (2 : ℕ) * (z.D z.force))) +
+    (((72 : F) * z.T * (z.D z.T) * z.defB + (-576 : F) * z.T * (z.D z.T) * z.force + (-48 : F) * (z.D z.T) * (z.D (z.D z.T))) +
+    ((-810 : F) * (z.D z.T) + (-60 : F) * z.defB * (z.D z.force) + (480 : F) * z.force * (z.D z.force))))))*h.toFlow.forceUnit
 
 end FastSpin
 

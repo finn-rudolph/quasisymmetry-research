@@ -36,7 +36,7 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW20_m5 (z : Jet F) : F := (-1/2) * z.r * z.p
+def pieceW20_m5 (z : Jet F) : F := (-1/2 : F) * z.r * z.p
 
 def termsW20_m5 (z : Jet F) : F := algebraMap ℝ F ((-1/2)) * z.r * z.p
 
@@ -118,9 +118,9 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW11_2 (z : Jet F) : F := (-1) * z.adjust
+def pieceW11_2 (z : Jet F) : F := (-1 : F) * z.adjust
 
-def pieceW11_m4 (z : Jet F) : F := (-1/2) * z.r
+def pieceW11_m4 (z : Jet F) : F := (-1/2 : F) * z.r
 
 def termsW11_2 (z : Jet F) : F := algebraMap ℝ F ((-1)) * z.K * z.r * z.adjust
 
@@ -129,7 +129,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsW11_2 :
     termsW11_2 z = pieceW11_2 z := by
   simp only [termsW11_2,pieceW11_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.adjust)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceW11_2 :
@@ -228,7 +228,7 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceW02_3 (z : Jet F) : F := (1/2) * z.K * z.p
+def pieceW02_3 (z : Jet F) : F := (1/2 : F) * z.K * z.p
 
 def termsW02_3 (z : Jet F) : F := algebraMap ℝ F ((1/2)) * z.K * z.p
 
@@ -316,17 +316,17 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN20_0 (z : Jet F) : F := ((-3/2) * z.r * z.adjust ^ 2 + (-1))
+def pieceN20_0 (z : Jet F) : F := ((-3/2 : F) * z.r * z.adjust ^ (2 : ℕ) + (-1 : F))
 
-def pieceN20_m2 (z : Jet F) : F := ((-1) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.P))
+def pieceN20_m2 (z : Jet F) : F := ((-1 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P))
 
-def pieceN20_m4 (z : Jet F) : F := (1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2
+def pieceN20_m4 (z : Jet F) : F := (1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)
 
-def pieceN20_m6 (z : Jet F) : F := ((-1/2) * z.r ^ 2 * z.adjust + (-1/2) * z.r * z.p ^ 2 + (1/2) * z.r * z.D (z.p))
+def pieceN20_m6 (z : Jet F) : F := ((-1/2 : F) * z.r ^ (2 : ℕ) * z.adjust + (-1/2 : F) * z.r * z.p ^ (2 : ℕ) + (1/2 : F) * z.r * z.D (z.p))
 
-def pieceN20_m8 (z : Jet F) : F := (-1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I)
+def pieceN20_m8 (z : Jet F) : F := (-1/2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I)
 
-def pieceN20_m12 (z : Jet F) : F := (1/8) * z.r ^ 3
+def pieceN20_m12 (z : Jet F) : F := (1/8 : F) * z.r ^ (3 : ℕ)
 
 def termsN20_0 (z : Jet F) : F := (algebraMap ℝ F ((1/2)) * z.K * z.r * z.r * z.adjust * z.adjust + algebraMap ℝ F ((2)) * z.r * z.adjust * pieceW11_2 z + algebraMap ℝ F ((-1)))
 
@@ -335,7 +335,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_0 :
     termsN20_0 z = pieceN20_0 z := by
   simp only [pieceW11_2,termsN20_0,pieceN20_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.r * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.r * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_0 :
@@ -350,7 +350,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_m2 :
     termsN20_m2 z = pieceN20_m2 z := by
   simp only [termsN20_m2,pieceN20_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.r * algebraMap ℝ F (z.c.I) * z.adjust)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_m2 :
@@ -365,7 +365,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_m4 :
     termsN20_m4 z = pieceN20_m4 z := by
   simp only [termsN20_m4,pieceN20_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.r * algebraMap ℝ F (z.c.I) ^ 2)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_m4 :
@@ -381,7 +381,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_m6 :
     termsN20_m6 z = pieceN20_m6 z := by
   simp only [pieceW11_m4,pieceW20_m5,termsN20_m6,pieceN20_m6,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.r ^ 2 * z.adjust)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.r ^ (2 : ℕ) * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_m6 :
@@ -397,7 +397,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_m8 :
     termsN20_m8 z = pieceN20_m8 z := by
   simp only [termsN20_m8,pieceN20_m8,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.I))*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_m8 :
@@ -412,7 +412,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN20_m12 :
     termsN20_m12 z = pieceN20_m12 z := by
   simp only [termsN20_m12,pieceN20_m12,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/8) * z.r ^ 3)*d.data.flow.unit
+  linear_combination ((1/8 : F) * z.r ^ (3 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN20_m12 :
@@ -510,11 +510,11 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN11_1 (z : Jet F) : F := (2 * z.p * z.adjust + z.D (z.adjust))
+def pieceN11_1 (z : Jet F) : F := ((2 : F) * z.p * z.adjust + z.D (z.adjust))
 
-def pieceN11_m1 (z : Jet F) : F := (z.X * algebraMap ℝ F (z.c.P) + 2 * algebraMap ℝ F (z.c.I) * z.p)
+def pieceN11_m1 (z : Jet F) : F := (z.X * algebraMap ℝ F (z.c.P) + (2 : F) * algebraMap ℝ F (z.c.I) * z.p)
 
-def pieceN11_m5 (z : Jet F) : F := (z.r * z.X + (-2) * z.r * z.p)
+def pieceN11_m5 (z : Jet F) : F := (z.r * z.X + (-2 : F) * z.r * z.p)
 
 def termsN11_1 (z : Jet F) : F := (algebraMap ℝ F ((4)) * z.r * z.adjust * pieceW02_3 z + algebraMap ℝ F ((-1)) * z.D (pieceW11_2 z))
 
@@ -523,7 +523,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN11_1 :
     termsN11_1 z = pieceN11_1 z := by
   simp only [pieceW02_3,pieceW11_2,termsN11_1,pieceN11_1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (2 * z.p * z.adjust)*d.data.flow.unit
+  linear_combination ((2 : F) * z.p * z.adjust)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN11_1 :
@@ -538,7 +538,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN11_m1 :
     termsN11_m1 z = pieceN11_m1 z := by
   simp only [termsN11_m1,pieceN11_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (2 * algebraMap ℝ F (z.c.I) * z.p)*d.data.flow.unit
+  linear_combination ((2 : F) * algebraMap ℝ F (z.c.I) * z.p)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN11_m1 :
@@ -553,7 +553,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN11_m5 :
     termsN11_m5 z = pieceN11_m5 z := by
   simp only [pieceW11_m4,pieceW20_m5,termsN11_m5,pieceN11_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.r * z.p)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.r * z.p)*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN11_m5 :
@@ -631,17 +631,17 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceN02_8 (z : Jet F) : F := (1/2) * z.K * z.adjust ^ 2
+def pieceN02_8 (z : Jet F) : F := (1/2 : F) * z.K * z.adjust ^ (2 : ℕ)
 
 def pieceN02_6 (z : Jet F) : F := z.K * algebraMap ℝ F (z.c.I) * z.adjust
 
-def pieceN02_4 (z : Jet F) : F := (1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2
+def pieceN02_4 (z : Jet F) : F := (1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)
 
-def pieceN02_2 (z : Jet F) : F := ((-1/2) * z.K * z.p ^ 2 + (-1/2) * z.K * z.D (z.p) + (-1/2) * z.adjust)
+def pieceN02_2 (z : Jet F) : F := ((-1/2 : F) * z.K * z.p ^ (2 : ℕ) + (-1/2 : F) * z.K * z.D (z.p) + (-1/2 : F) * z.adjust)
 
-def pieceN02_0 (z : Jet F) : F := ((1/2) * algebraMap ℝ F (z.c.I) + (1/2) * algebraMap ℝ F (z.c.P))
+def pieceN02_0 (z : Jet F) : F := ((1/2 : F) * algebraMap ℝ F (z.c.I) + (1/2 : F) * algebraMap ℝ F (z.c.P))
 
-def pieceN02_m4 (z : Jet F) : F := (-3/8) * z.r
+def pieceN02_m4 (z : Jet F) : F := (-3/8 : F) * z.r
 
 def termsN02_8 (z : Jet F) : F := algebraMap ℝ F ((1/2)) * z.K * z.K * z.r * z.adjust * z.adjust
 
@@ -650,7 +650,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN02_8 :
     termsN02_8 z = pieceN02_8 z := by
   simp only [termsN02_8,pieceN02_8,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.K * z.adjust ^ 2)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.K * z.adjust ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN02_8 :
@@ -680,7 +680,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN02_4 :
     termsN02_4 z = pieceN02_4 z := by
   simp only [termsN02_4,pieceN02_4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.K * algebraMap ℝ F (z.c.I) ^ 2)*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.K * algebraMap ℝ F (z.c.I) ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN02_4 :
@@ -696,7 +696,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsN02_2 :
     termsN02_2 z = pieceN02_2 z := by
   simp only [pieceW02_3,pieceW11_2,termsN02_2,pieceN02_2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1/2) * z.K * z.r * z.adjust + (1/2) * z.adjust))*d.data.flow.unit
+  linear_combination (((-1/2 : F) * z.K * z.r * z.adjust + (1/2 : F) * z.adjust))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN02_2 :
@@ -712,7 +712,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN02_0 :
     termsN02_0 z = pieceN02_0 z := by
   simp only [termsN02_0,pieceN02_0,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-1/2) * z.K * z.r * algebraMap ℝ F (z.c.I) + (1/2) * algebraMap ℝ F (z.c.I)))*d.data.flow.unit
+  linear_combination (((-1/2 : F) * z.K * z.r * algebraMap ℝ F (z.c.I) + (1/2 : F) * algebraMap ℝ F (z.c.I)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN02_0 :
@@ -727,7 +727,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsN02_m4 :
     termsN02_m4 z = pieceN02_m4 z := by
   simp only [pieceW11_m4,termsN02_m4,pieceN02_m4,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((1/8) * z.K * z.r ^ 2 + (-3/8) * z.r))*d.data.flow.unit
+  linear_combination (((1/8 : F) * z.K * z.r ^ (2 : ℕ) + (-3/8 : F) * z.r))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpieceN02_m4 :
@@ -846,17 +846,17 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceL11_0 (z : Jet F) : F := ((-3) * z.r * z.adjust ^ 2 + (-1))
+def pieceL11_0 (z : Jet F) : F := ((-3 : F) * z.r * z.adjust ^ (2 : ℕ) + (-1 : F))
 
-def pieceL11_m2 (z : Jet F) : F := ((-2) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + z.X ^ 2 * algebraMap ℝ F (z.c.P))
+def pieceL11_m2 (z : Jet F) : F := ((-2 : F) * z.r * algebraMap ℝ F (z.c.I) * z.adjust + z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.P))
 
-def pieceL11_m4 (z : Jet F) : F := z.r * algebraMap ℝ F (z.c.I) ^ 2
+def pieceL11_m4 (z : Jet F) : F := z.r * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)
 
-def pieceL11_m6 (z : Jet F) : F := ((-1) * z.r ^ 2 * z.adjust + (-1) * z.r * z.p ^ 2 + z.r * z.D (z.p))
+def pieceL11_m6 (z : Jet F) : F := ((-1 : F) * z.r ^ (2 : ℕ) * z.adjust + (-1 : F) * z.r * z.p ^ (2 : ℕ) + z.r * z.D (z.p))
 
-def pieceL11_m8 (z : Jet F) : F := (-1) * z.r ^ 2 * algebraMap ℝ F (z.c.I)
+def pieceL11_m8 (z : Jet F) : F := (-1 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I)
 
-def pieceL11_m12 (z : Jet F) : F := (1/4) * z.r ^ 3
+def pieceL11_m12 (z : Jet F) : F := (1/4 : F) * z.r ^ (3 : ℕ)
 
 def termsL11_0 (z : Jet F) : F := (algebraMap ℝ F ((2)) * pieceN20_0 z + algebraMap ℝ F ((1)))
 
@@ -1039,11 +1039,11 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def pieceL02_1 (z : Jet F) : F := (z.p * z.adjust + (1/2) * z.D (z.adjust))
+def pieceL02_1 (z : Jet F) : F := (z.p * z.adjust + (1/2 : F) * z.D (z.adjust))
 
-def pieceL02_m1 (z : Jet F) : F := ((1/2) * z.X * algebraMap ℝ F (z.c.P) + algebraMap ℝ F (z.c.I) * z.p)
+def pieceL02_m1 (z : Jet F) : F := ((1/2 : F) * z.X * algebraMap ℝ F (z.c.P) + algebraMap ℝ F (z.c.I) * z.p)
 
-def pieceL02_m5 (z : Jet F) : F := ((1/2) * z.r * z.X + (-1) * z.r * z.p)
+def pieceL02_m5 (z : Jet F) : F := ((1/2 : F) * z.r * z.X + (-1 : F) * z.r * z.p)
 
 def termsL02_1 (z : Jet F) : F := algebraMap ℝ F ((1/2)) * pieceN11_1 z
 
@@ -1167,23 +1167,23 @@ namespace Survey
 variable (d : Survey z s J Y)
 include d
 
-def piecef2_m1 (z : Jet F) : F := ((z.r * z.X * z.adjust ^ 2 + 4 * z.r * z.adjust * z.D (z.adjust)) +
-    (z.X * algebraMap ℝ F (z.c.e) + (-1/2) * z.X + z.p))
+def piecef2_m1 (z : Jet F) : F := ((z.r * z.X * z.adjust ^ (2 : ℕ) + (4 : F) * z.r * z.adjust * z.D (z.adjust)) +
+    (z.X * algebraMap ℝ F (z.c.e) + (-1/2 : F) * z.X + z.p))
 
-def piecef2_m2 (z : Jet F) : F := (1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j)
+def piecef2_m2 (z : Jet F) : F := (1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
 
-def piecef2_m3 (z : Jet F) : F := (-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P)
+def piecef2_m3 (z : Jet F) : F := (-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P)
 
-def piecef2_m5 (z : Jet F) : F := (-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2
+def piecef2_m5 (z : Jet F) : F := (-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ)
 
-def piecef2_m7 (z : Jet F) : F := ((5 * z.r ^ 2 * z.X * z.adjust + (-3) * z.r ^ 2 * z.p * z.adjust) +
-    ((5/2) * z.r ^ 2 * z.D (z.adjust) + z.r * z.X * z.p ^ 2 + 4 * z.r * z.p * z.D (z.p)))
+def piecef2_m7 (z : Jet F) : F := (((5 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust + (-3 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust) +
+    ((5/2 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) + z.r * z.X * z.p ^ (2 : ℕ) + (4 : F) * z.r * z.p * z.D (z.p)))
 
-def piecef2_m8 (z : Jet F) : F := (1/2) * z.r ^ 2 * algebraMap ℝ F (z.c.j)
+def piecef2_m8 (z : Jet F) : F := (1/2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.j)
 
-def piecef2_m9 (z : Jet F) : F := z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p
+def piecef2_m9 (z : Jet F) : F := z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p
 
-def piecef2_m13 (z : Jet F) : F := ((11/4) * z.r ^ 3 * z.X + (-3) * z.r ^ 3 * z.p)
+def piecef2_m13 (z : Jet F) : F := ((11/4 : F) * z.r ^ (3 : ℕ) * z.X + (-3 : F) * z.r ^ (3 : ℕ) * z.p)
 
 def termsf2_m1 (z : Jet F) : F := ((algebraMap ℝ F ((1)) * z.K * z.r * z.r * z.adjust * pieceN11_1 z + algebraMap ℝ F ((2)) * z.K * z.r * z.r * z.adjust * pieceL02_1 z + algebraMap ℝ F ((1)) * z.K * z.r * z.r * pieceW02_3 z + algebraMap ℝ F (z.c.e) * z.K * z.r * z.X) +
     ((algebraMap ℝ F ((1/2)) * z.K * z.r * z.X * pieceL11_0 z + algebraMap ℝ F ((-1/2)) * z.K * z.r * z.D (pieceL11_0 z)) +
@@ -1194,8 +1194,8 @@ set_option maxHeartbeats 5000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m1 :
     termsf2_m1 z = piecef2_m1 z := by
   simp only [pieceL02_1,pieceL11_0,pieceN02_8,pieceN11_1,pieceW02_3,termsf2_m1,piecef2_m1,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((1/2) * z.K * z.r * z.p + z.r * z.X * z.adjust ^ 2 + 4 * z.r * z.adjust * z.D (z.adjust)) +
-    (z.X * algebraMap ℝ F (z.c.e) + (-1/2) * z.X + z.p)))*d.data.flow.unit
+  linear_combination ((((1/2 : F) * z.K * z.r * z.p + z.r * z.X * z.adjust ^ (2 : ℕ) + (4 : F) * z.r * z.adjust * z.D (z.adjust)) +
+    (z.X * algebraMap ℝ F (z.c.e) + (-1/2 : F) * z.X + z.p)))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m1 :
@@ -1212,7 +1212,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m2 :
     termsf2_m2 z = piecef2_m2 z := by
   simp only [termsf2_m2,piecef2_m2,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((1/2) * z.X ^ 2 * algebraMap ℝ F (z.c.j))*d.data.flow.unit
+  linear_combination ((1/2 : F) * z.X ^ (2 : ℕ) * algebraMap ℝ F (z.c.j))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m2 :
@@ -1228,7 +1228,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m3 :
     termsf2_m3 z = piecef2_m3 z := by
   simp only [pieceL02_1,pieceL02_m1,pieceL11_m2,pieceN02_6,pieceN11_1,pieceN11_m1,termsf2_m3,piecef2_m3,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1/2) * z.X ^ 3 * algebraMap ℝ F (z.c.P))*d.data.flow.unit
+  linear_combination ((-1/2 : F) * z.X ^ (3 : ℕ) * algebraMap ℝ F (z.c.P))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m3 :
@@ -1245,7 +1245,7 @@ set_option maxHeartbeats 3000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m5 :
     termsf2_m5 z = piecef2_m5 z := by
   simp only [pieceL02_m1,pieceL11_m4,pieceN02_4,pieceN11_m1,termsf2_m5,piecef2_m5,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((-1) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ 2)*d.data.flow.unit
+  linear_combination ((-1 : F) * z.r * z.X * algebraMap ℝ F (z.c.I) ^ (2 : ℕ))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m5 :
@@ -1263,8 +1263,8 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m7 :
     termsf2_m7 z = piecef2_m7 z := by
   simp only [pieceL02_1,pieceL02_m5,pieceL11_m6,pieceN02_2,pieceN11_1,pieceN11_m5,termsf2_m7,piecef2_m7,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination ((((7/2) * z.r ^ 2 * z.X * z.adjust + (-6) * z.r ^ 2 * z.p * z.adjust) +
-    ((1/2) * z.r ^ 2 * z.D (z.adjust) + z.r * z.X * z.p ^ 2 + 4 * z.r * z.p * z.D (z.p))))*d.data.flow.unit
+  linear_combination ((((7/2 : F) * z.r ^ (2 : ℕ) * z.X * z.adjust + (-6 : F) * z.r ^ (2 : ℕ) * z.p * z.adjust) +
+    ((1/2 : F) * z.r ^ (2 : ℕ) * z.D (z.adjust) + z.r * z.X * z.p ^ (2 : ℕ) + (4 : F) * z.r * z.p * z.D (z.p))))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m7 :
@@ -1298,7 +1298,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m9 :
     termsf2_m9 z = piecef2_m9 z := by
   simp only [pieceL02_m1,pieceL02_m5,pieceL11_m8,pieceN02_0,pieceN11_m1,pieceN11_m5,termsf2_m9,piecef2_m9,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((3/2) * z.r ^ 2 * z.X * algebraMap ℝ F (z.c.I) + (-2) * z.r ^ 2 * algebraMap ℝ F (z.c.I) * z.p))*d.data.flow.unit
+  linear_combination (((3/2 : F) * z.r ^ (2 : ℕ) * z.X * algebraMap ℝ F (z.c.I) + (-2 : F) * z.r ^ (2 : ℕ) * algebraMap ℝ F (z.c.I) * z.p))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m9 :
@@ -1316,7 +1316,7 @@ set_option maxHeartbeats 4000000 in -- collect this weight after the unit and de
 theorem eq_termsf2_m13 :
     termsf2_m13 z = piecef2_m13 z := by
   simp only [pieceL02_m5,pieceL11_m12,pieceN02_m4,pieceN11_m5,termsf2_m13,piecef2_m13,map_add,map_sub,map_mul,map_div₀,map_neg,map_pow,map_ofNat,map_one,map_zero,d.data.flow.der.mul,d.data.flow.der.add,d.data.flow.der.neg,d.data.flow.der.sub,d.data.flow.der.const,d.data.flow.der.zero,d.data.flow.der.one,d.data.flow.der.div_ofNat,d.data.flow.der.ofNat,d.data.flow.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,d.adjusted,d.data.flow.dK,d.data.flow.dr]
-  linear_combination (((-5/8) * z.r ^ 3 * z.X + (3/4) * z.r ^ 3 * z.p))*d.data.flow.unit
+  linear_combination (((-5/8 : F) * z.r ^ (3 : ℕ) * z.X + (3/4 : F) * z.r ^ (3 : ℕ) * z.p))*d.data.flow.unit
 
 set_option maxHeartbeats 2000000 in -- propagate bounds for the retained homogeneous products
 theorem boundpiecef2_m13 :

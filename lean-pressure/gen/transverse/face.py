@@ -6,7 +6,7 @@ Keep integer coefficients, so everything works over the valuation ring.
 """
 from fixed import *
 
-def pr(f):return poly(s,f,nm)
+def pr(f):return poly(s,f,nm,'R')
 def pole0(f):return s.sub(f,E=0)
 def scale_ab(f,d,sign):
     # s^d P(E,x/s,y/s) or s^(-d) P(s^2 Z,s x,s y)

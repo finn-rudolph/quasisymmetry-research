@@ -1,7 +1,7 @@
 """Small Lean elaboration test on an initial segment of the vW40 coefficients."""
 from pathlib import Path
-import re,sys
-src = Path('lean-pressure/QS/Data/TransverseInvRawTangent.lean').read_text()
+import re,sys,subprocess
+src = subprocess.check_output(['git','show','9efd254:lean-pressure/QS/Data/TransverseInvRawTangent.lean'],text=True)
 seg = src.split('def Jet.vW40 (z : Jet F) : F :=')[1].split('def Jet.coW40')[0].strip()
 for _ in range(int(sys.argv[1])):
     assert seg.startswith('(')
@@ -43,4 +43,8 @@ for variant in sys.argv[2:]:
         body=re.sub(r'\((-?\d+(?:/\d+)?)\)', r'(\1 : F)',body)
         body=re.sub(r'(?<![\w/^-])(\d+) \*',r'(\1 : F) *',body)
     header += f'\ndef Jet.test{variant} (z : Jet F) : F :=\n  {body}\n'
-Path('lean-pressure/scratch/X315/Pilot.lean').write_text(header+'\nend\n')
+if set(sys.argv[2:]) == {'base','expcoeff'}:
+    header += '\nexample (z : Jet F) : z.testbase = z.testexpcoeff := rfl\n'
+dst=Path('lean-pressure/scratch/X315/Pilot.lean')
+dst.parent.mkdir(exist_ok=True,parents=True)
+dst.write_text(header+'\nend\n')

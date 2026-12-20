@@ -57,7 +57,7 @@ def name(n):
     if n.startswith('f') and n[1:].isdigit():return '(z.D^['+n[1:]+'] z.force)'
     return src(n)
 def expr(p,fn=name):
-    return poly(q,p,fn) if p else '0'
+    return poly(q,p,fn,'F') if p else '0'
 dsimp=','.join([n if n!='h.dr' else 'h.forceR' for n in dd]+['h.forceRule','h.forceB',"Function.iterate_succ_apply'",'Function.iterate_zero_apply'])
 def newjets():
     out=''

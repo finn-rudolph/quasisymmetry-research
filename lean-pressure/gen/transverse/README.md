@@ -20,6 +20,12 @@ keeps the short applications and the hypotheses of conditional checks in Proofs.
 The checks in Data use those same hypotheses. The kernel checks the resulting
 equalities and bounds against the jet definitions.
 
+The long jet polynomials give each exponent type `ℕ` and each scalar
+coefficient the type of the ring where it is evaluated. In the initial
+recurrence this is `ℝ` before applying the algebra map. In the solved
+rows and the pole tests it is the target field or ring. This lets Lean
+resolve the overloaded arithmetic within each monomial.
+
 ## Corrected equations and poles
 
 * [disk.py](disk.py) implements the centered transverse disk in gauge V.
