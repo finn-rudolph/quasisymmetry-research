@@ -1,0 +1,3 @@
+Q2 X87 terms 42 lane terms 42 X87 - lane == 0: True
+C32 X87 terms 365 lane terms 365 X87 - lane == 0: True
+Q3 X87 terms 1154 lane terms 1154 X87 - lane == 0: True

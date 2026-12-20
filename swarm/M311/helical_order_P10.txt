@@ -1,4 +1,4 @@
-P = 10  N = 17  lam1 = -48/125  mode b = O(x^3)  trusted orders x^0..x^6
+P = 10  N = 17  lam1 = -48/125  mode b = O(x^3)  trusted orders x^0..x^6  gauge: free symbols = 0
 eps^1: mode amplitude symbol zm_13 ; b1_r leading (x^KM, x^KM+1) [0, 225444161250000000000000000*I/2990330528610941324653813]
 eps^2: l=2: forcing from x^3; system consistent: True
 eps^2: l=0 radial constraint (must vanish): [0, 0, 0, 0, 0, 0, 0]
@@ -63,15 +63,16 @@ eps^10: lowest nonzero residual order 13; profile residual from x^8; min order o
 compare helical_formal.txt: n0 at eps^2 = [0, 0, 0, -121980167620118403750000000000000000000000000000000000000/8942076670342591772231361393176283736164295438969, -363907500066686571187500000000000000000000000000000000000/8942076670342591772231361393176283736164295438969]
 compare helical_formal.txt: x1 leading = [0, 0, 5636104031250000000000000000/2990330528610941324653813, 5823974165625000000000000000/2990330528610941324653813]
 FINAL: all forced systems consistent and all checks pass to eps^10: True
----- growth (floats, amplitude normalised by the eps^1 mode as above) ----
-p = 1: A_p = 2.412514e+02   A_p/A_(p-1) = None   |[x^3]dL_p| = None
-p = 2: A_p = 1.015912e+07   A_p/A_(p-1) = 42110.1106   |[x^3]dL_p| = 8.184687e+06
-p = 3: A_p = 1.421616e+14   A_p/A_(p-1) = 13993495.9069   |[x^3]dL_p| = None
-p = 4: A_p = 1.413440e+19   A_p/A_(p-1) = 99424.8647   |[x^3]dL_p| = 9.660457e+18
-p = 5: A_p = 2.114780e+26   A_p/A_(p-1) = 14961938.6862   |[x^3]dL_p| = None
-p = 6: A_p = 2.624411e+31   A_p/A_(p-1) = 124098.4948   |[x^3]dL_p| = 1.723160e+31
-p = 7: A_p = 2.917964e+38   A_p/A_(p-1) = 11118550.7925   |[x^3]dL_p| = None
-p = 8: A_p = 4.463478e+43   A_p/A_(p-1) = 152965.4898   |[x^3]dL_p| = 2.835756e+43
-p = 9: A_p = 3.722533e+50   A_p/A_(p-1) = 8339982.0164   |[x^3]dL_p| = None
-p = 10: A_p = 7.034763e+55   A_p/A_(p-1) = 188977.8602   |[x^3]dL_p| = 4.344603e+55
+---- growth (floats of exact values; x-orders <= 12) ----
+m_p = lowest x-order of b_p (all harmonics, components); c_p(i) = max |[x^{m_p+i}] b_p|
+p = 1: m_p = 3  c_p(0,1,2) = ['2.4125e+02', '1.9602e+02', '9.6112e+01']  c_p(0)/c_(p-1)(0) = None  max|b_p| on x^0..x^6 = 2.4125e+02  dL_p: lowest order None, |coef| None
+p = 2: m_p = 3  c_p(0,1,2) = ['1.0159e+07', '8.6806e+06', '6.0930e+06']  c_p(0)/c_(p-1)(0) = 42110.1106  max|b_p| on x^0..x^6 = 1.0159e+07  dL_p: lowest order 3, |coef| 8.1847e+06
+p = 3: m_p = 3  c_p(0,1,2) = ['1.4216e+14', '1.1554e+14', '5.6573e+13']  c_p(0)/c_(p-1)(0) = 13993495.9069  max|b_p| on x^0..x^6 = 1.4216e+14  dL_p: lowest order None, |coef| None
+p = 4: m_p = 3  c_p(0,1,2) = ['1.4134e+19', '1.1987e+19', '7.1989e+18']  c_p(0)/c_(p-1)(0) = 99424.8647  max|b_p| on x^0..x^6 = 1.4134e+19  dL_p: lowest order 3, |coef| 9.6605e+18
+p = 5: m_p = 3  c_p(0,1,2) = ['2.1148e+26', '1.7190e+26', '8.4129e+25']  c_p(0)/c_(p-1)(0) = 14961938.6862  max|b_p| on x^0..x^6 = 2.1148e+26  dL_p: lowest order None, |coef| None
+p = 6: m_p = 3  c_p(0,1,2) = ['2.6244e+31', '2.2219e+31', '1.2846e+31']  c_p(0)/c_(p-1)(0) = 124098.4948  max|b_p| on x^0..x^6 = 2.6244e+31  dL_p: lowest order 3, |coef| 1.7232e+31
+p = 7: m_p = 3  c_p(0,1,2) = ['2.9180e+38', '2.3724e+38', '1.1599e+38']  c_p(0)/c_(p-1)(0) = 11118550.7925  max|b_p| on x^0..x^6 = 2.9180e+38  dL_p: lowest order None, |coef| None
+p = 8: m_p = 3  c_p(0,1,2) = ['4.4635e+43', '3.7739e+43', '2.1156e+43']  c_p(0)/c_(p-1)(0) = 152965.4898  max|b_p| on x^0..x^6 = 4.4635e+43  dL_p: lowest order 3, |coef| 2.8358e+43
+p = 9: m_p = 3  c_p(0,1,2) = ['3.7225e+50', '3.0276e+50', '1.4779e+50']  c_p(0)/c_(p-1)(0) = 8339982.0164  max|b_p| on x^0..x^6 = 3.7225e+50  dL_p: lowest order None, |coef| None
+p = 10: m_p = 3  c_p(0,1,2) = ['7.0348e+55', '5.9412e+55', '3.2443e+55']  c_p(0)/c_(p-1)(0) = 188977.8602  max|b_p| on x^0..x^6 = 7.0348e+55  dL_p: lowest order 3, |coef| 4.3446e+55
 exit 0

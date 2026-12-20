@@ -1,0 +1,8 @@
+conic, M277 units: k = 2.7130031651, T (half cell) = 1.4129744496
+1 cell(s): |K(end)| - k = 2.7e-12, phi = arg K(end)/K(0) = -2.2188932336 rad, |R^T R - 1| = 2.0e-14, det R = 1.000000000000
+   rotation angle psi = 2.588436152270 rad = 0.8239248170 pi, cos(psi/2) = 0.273065546334
+   translation along the axis (pitch) = -0.099015990047, |c| = 1.969382594742, distance of the axis from r(0) = 2.220231
+2 cell(s): |K(end)| - k = 3.5e-09, phi = arg K(end)/K(0) = 1.8453988376 rad, |R^T R - 1| = 2.5e-14, det R = 1.000000000000
+   rotation angle psi = 1.106313004412 rad = 0.3521503665 pi, cos(psi/2) = 0.850870414345
+   translation along the axis (pitch) = 0.198031980746, |c| = 1.092282505365, distance of the axis from r(0) = 1.148941
+M277: pitch 0.099015990047 (sign = handedness), cos(psi/2) = 0.273065546333 for one cell

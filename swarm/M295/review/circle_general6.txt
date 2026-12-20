@@ -1,0 +1,16 @@
+PASS  K = 6: harmonics 1..7 of X_n . X_tau vanish under the (a) relations
+PASS  K = 6: b_K . b_K = 0 under z_K = 0
+PASS  K = 6: X_s solves (1) and (2) of K3
+PASS  level 6: volume harmonic 6 = 2 * gamma_s * x_6
+PASS  level 6: tangential order-n harmonic 6 = 4*I * gamma_s * z_5
+PASS  level 5: volume harmonic 5 = 2 * gamma_s * x_5
+PASS  level 5: tangential order-n harmonic 5 = 3*I * gamma_s * z_4
+PASS  level 4: volume harmonic 4 = 2 * gamma_s * x_4
+PASS  level 4: tangential order-n harmonic 4 = 2*I * gamma_s * z_3
+PASS  level 3: volume harmonic 3 = 2 * gamma_s * x_3
+PASS  level 3: tangential order-n harmonic 3 = I * gamma_s * z_2
+PASS  level 2: volume harmonic 2 = 2 * gamma_s * x_2 (x_2 = conj(B0)/2)
+PASS  final: tangential order-n harmonic 1 = i (l z_1 - gamma_s b3)  [got I*(-b3*gamma_s + l*z1)]
+PASS  final: l * (volume harmonic 1) + a R (l z_1 - gamma_s b3) = gamma_s * (volume mean)  [H1 = -R*a*z1 + gamma_s*x1 + gamma_s*x1b, mean = -R*a*b3 + l*x1 + l*x1b]
+K = 6: on U1 = {gamma_s != 0} the equations force gamma_s * mu = 0
+ALL OK
