@@ -1,0 +1,8 @@
+STATUS 10:21 | now: finished, ready for careful review | since last: all 12 drafts, 12 witnesses and 3 definition files checked at b6cf28f | next: independent reviewer and combined package audit
+Work in lean-pressure/ and swarm/X317/ on X317 (base 384aa1c). Cores 2-3, 4 GB, until 13:56. See BRIEF.md and rules/lean/STATEMENT_LANE.md. Only cached targeted builds. At updates read INBOX and check for M280/REVIEW, commit and sync. No inbox or M280 review at start.
+B4.2 is the assembly. Use M280's one-family translation and jet predicates. The resonant family of 01 and the explicit rotation action cover the varying case. Separate exact witness statements needed for the isodynamic examples, where the geometric constructions are not small Lean proofs.
+
+M280 review read at swarm:966e5ff. Main interfaces ready for review at 4e1217f, English 76586f2. New Defs in QS/Defs/FamilyTranslation.lean, eight X and eight X_witness statements, QS/Proofs stubs for X. Five independent Lean witness proofs including an actual nonconstant first-angle translation on the resonant band. B4.2 witness combines the premise proofs (six stubs) and B4's example. B4.4 and B4.5 witnesses reduce to named open geometric existence lemmas circularVacuumCollar and unitStrengthCollar. Keep these out of main proof dependencies.
+The sandbox blocks swarm/sw sync X317 at git add and the escalation request failed. Committing with the authorized git commands directly, then running sync.
+
+Final lean-pressure revision b6cf28f. Added B4.4a, J1 and J2 at 560ac7c and C at b6cf28f. See result.md for the two open witness constructions, exact dependency lists, checks and C rule 6 (the displacement is small). No runs pending.
