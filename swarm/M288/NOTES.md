@@ -1,4 +1,4 @@
-STATUS 11:04 | now: waiting for the `--deep=4` run to hit its 45 min limit (row 4 too large: row 3 took 13 min, 24,142 terms), then final transcript with `--deep=3` | since last: Lemma G confirmed by brute force also on row 3; deliverables written and synced (522e188); no mismatch, no GAP | next: final transcript, final sync, return
+STATUS 11:48 | now: finished; final sync | since last: final transcript rows_check.txt (205 exact checks pass, 19 min with --deep=3: Lemma G by brute force on rows 1-3; E1b Step 4 determinant added); row 4 not reached in 45 min | next: none (see result.md, next steps)
 
 # M288 notes
 
@@ -19,11 +19,14 @@ refereed. Nothing compiled in Lean.
 | (4) from the strain equations, chart and frame | [§6](rows_identities.md#6-layer-f-4-from-the-strain-equations) |
 | (5), transverse D-degrees, E2b Step 3, j_1 = 7 | [§7](rows_identities.md#7-the-remaining-algebraic-inputs) |
 | Dictionary to E1b and to 34's Lean | [§8](rows_identities.md#8-dictionary) |
-| Program, 199 checks | [rows_check.py](rows_check.py), [rows_check.txt](rows_check.txt) |
+| Program, 205 checks | [rows_check.py](rows_check.py), [rows_check.txt](rows_check.txt) |
 | Lean draft, generated, uncompiled | [lean/FlatRows.lean](lean/FlatRows.lean) |
 
-Run: `swarm/sw run M288 swarm/M288/rows_check.py --deep --lean swarm/M288/lean/FlatRows.lean`
-(45–80 s; without `--deep` 10–20 s). `--deep=N` forms rows 2..N in full (Lemma G by brute force).
+Run: `SW_TIMEOUT=2400 swarm/sw run M288 swarm/M288/rows_check.py --deep=3 --lean swarm/M288/lean/FlatRows.lean`
+(19 min; `--deep` alone = rows 1–2, about 1 min; without `--deep` 10–20 s). `--deep=N` forms rows
+2..N in full (Lemma G by brute force). Row 3 has 24,142 terms and takes 13–17 min; `--deep=4` did
+not reach row 4 in 45 min (stopped by the limit, log deleted). Do not repeat without a faster
+engine.
 
 ## How the program is built (for whoever continues)
 
