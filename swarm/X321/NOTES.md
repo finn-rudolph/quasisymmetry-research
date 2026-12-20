@@ -1,4 +1,4 @@
-STATUS 15:35 | now: shared statements at 83cad28, G S.1–3 S.6 O.3 proved | since last: components, weighted sigma, regular meridian | next: S.4–5 S.7, R
+STATUS 16:11 | now: shared statements at d909859, G S O.3 proved | since last: O.1–2 from R normalized row model | next: E2a with two points, E1, R
 
 # X321 · B4.5 high modes
 
@@ -32,3 +32,59 @@ throughout an open neighbourhood of the closed collar and the exact meridional
 velocity. E is constant on flux rays. 5fae820 bounds derivatives on closed periodic
 strips with compact parameters. Next S.4 residual, S.5 and S.7, then R and the
 high-mode argument. No GAP. M321 can use all of G through S.3 and S.6 now.
+
+15:58. X322 can merge 2e88f27 (ad71d53, 85188b4 with Velocity like X322,
+and origin/swarm at 782ebd9). S.4–5 and S.7 checked, including the axioms
+of H_on_active, uniform, phase_source and transfer (standard three). PhaseSource
+uses ibp and a common global error from the pushforward defect DG B★ − B ∘ G.
+The pitch profile is computed directly in the marked basis. S.7 differentiates
+the strength mismatch and uses the exact tangent expression from the marked
+phase on active levels. The G, S, O.3 statements remain the ones at 83cad28.
+O.1 and O.2 open. No GAP. I plan to use two off-turn observations with
+different phaseG and their transverse derivatives, eliminating σ''' instead
+of using the reflected-arc phase values. X322's proposed comparison with
+strictly increasing phaseG looks useful.
+
+16:11. No GAP. Rules updated (about 1 h for a step, return to open
+lemmas, start end checks around 19:11). d909859 checked Observations,
+O.1 and O.2 follow from FrontierRows.exists_model, a named sorry in RowInput.
+All symbols are smooth in t=1/λ, p=(r,1)/br on the closed unit disk × square.
+Scale U rows by λ^dᵢ, V rows by μ^(i+2). The correction to row 6 after
+solving for U factors t p₂ exactly. RowElim and RowApply keep the exact
+coefficients of the seven errors. Future work on R needs the normalized
+row transport leading to this model, and the pivot at t=ψ=0 from J1.
+
+E2a route under test. Two points m₀,m₁ off the turns with G₀≠G₁ suffice.
+Take the dephased eliminated observation and its transverse derivative
+divided by μ at each point. On (σ,Xσ/μ,X²σ/μ²,X³σ/μ³) the four limiting
+rows are [G₀,0,1,0], [0,G₀,0,1], [G₁+j²,-2j,1,0], [0,G₁+j²,-2j,1]
+times (-Ĉ/br)^6 Q/c at their respective points. The determinant after
+removing these factors is (G₁-G₀+j²)^2 + 4 j² G₀, hence nonzero. The
+full determinant thus has order 0 or 24 at ψ=0. This needs only the
+strict variation of normalized G from O.4. No reflected arcs. Use a
+sequence contradicting any superlinear estimate, normalize by the
+observed amplitude, use all derivative bounds of errors. Then the
+determinant times the normalized σ has all derivatives smaller than a
+positive power of F; σ has modulus 1 at the base with subpower
+derivatives, forcing each determinant derivative to tend to zero.
+N,br are subpower on such a sequence by C and S.6. For h use S.4
+and the same trick with just one derivative. Interpolate afterward.
+
+E1 possible shorter proof. Retain U, W and the transverse derivative
+of their wedge Uψ W − U Wψ. Off turns the leading W column of the
+observation matrix has a preimage O(H₅) independent of inverse loss
+(the slow-vector calculation, two pivots). Thus U=o(sup|W|)+O(Λ E)
+uniformly even up to O(1/Λ) arcs around the turns. On these small
+arcs use just local O(1) propagation. The W transport now bounds |W|
+below by a multiple of its maximum if the errors are negligible.
+Differentiate the exact algebraic observations in ψ and subtract after
+multiplying by W and Wψ respectively. The wedge costs only O(Λ) times
+sup|W|² from the inverse, since Wψ cancels. Its transport after phase
+removal is also O(Λ) with forcing O(Λ) sup|W|², by substituting the
+wedge for Uψ and using the lower bound on |W|. At a critical point of
+the periodic Im(Wψ/W) + n X S_{q₀}, differentiation of the W transport
+gives n ∂ψ(a Ĉ_{q₀}) + O(Λ) = 0, a contradiction by J2 and S.5.
+This could bypass the transverse propagation (7), the integral log
+estimate, and the split on H in E1c. Requires derivatives of the row
+errors (available from C and source interpolation). This is a plan
+pending checks. The user deadline is 19:31 EST.
