@@ -1,4 +1,4 @@
-STATUS 08:47 | now: final check of files and links | since last: pointers for B4.4c (first factor explicit, node lemma, second factor) | next: final sync and return
+STATUS 08:28 | now: final check and sync | since last: J1 written in full (B4.5_J1.md) with force balance and j_u; symbolic check now 25 identities, PASS | next: return
 
 # M280 notes
 
@@ -40,6 +40,10 @@ Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`
 - `shear_algebra.py`, `.txt`: 24 exact identities of the shear proof and of (22) (sympy), PASS.
 - `shear_scan.py`, `.txt`: the chain of Step D on 25 shapes, PASS.
 - `proofs/B4.5_O4.md`: (22) in general strength, facts 1-2.
+- `proofs/B4.5_J1.md`: join geometry J1.1-J1.7 as step lists, (N), (F1)-(F3), j_u.
+
+Clock: the status lines synced between 08:18 and 08:28 (commits 05bf919, b83de7b, 3ab3bd0) carried
+times I estimated without calling `date`; they ran up to 20 minutes ahead of the clock. Use `date`.
 - `result.md`.
 
 - J2: the accepted proof needs an analytic model shell (Cauchy–Kovalevskaya). Lemma T of

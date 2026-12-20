@@ -190,7 +190,7 @@ Where each proof is written:
 |---|---|---|
 | B4.4a | [B4.4 §3](proofs/B4.4.md#3-proof-of-b44a) | complete step list |
 | B4.4b, B4.4c | [B4.4 §5](proofs/B4.4.md#5-outline-of-b44b-and-b44c-with-the-reuse-of-34) | statements, outline against M181, reuse map of 34; not expanded |
-| J1 | [B4.5 §2](proofs/B4.5.md#2-the-sub-companions) | statement with proof sketch per item |
+| J1 | [B4.5_J1.md](proofs/B4.5_J1.md) | complete step lists, with the jet facts quoted by other files |
 | J2 | [B4.5_shear.md](proofs/B4.5_shear.md) | complete; a new route, needs a referee |
 | C | [B4.5 §3](proofs/B4.5.md#3-the-error-calculus-c) | complete |
 | G, R, E1a, E1c, S, O.2–O.3, E2a, Σ | [B4.5_expansions.md](proofs/B4.5_expansions.md) | step lists; R's identities are those of rows.py |

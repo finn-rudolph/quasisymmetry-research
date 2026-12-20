@@ -35,7 +35,8 @@
 | B4.4a: common line at finite order by Taylor expansion, no Fourier coefficient; B4.4 from B4.4a–c | internally checked | [proofs/B4.4.md §§3–4](proofs/B4.4.md#3-proof-of-b44a) |
 | Verdict on part 3, with the table of joining inputs against the transverse order | reading of accepted proofs, internally checked; the failure of shear at order 2 is a CLAIM (explicit formula below, existence of the order-two equilibrium by Cauchy–Kovalevskaya, not checked) | [proofs/B4.4.md §1](proofs/B4.4.md#1-verdict-on-part-3) |
 | Shear formula at the join in unit strength, $\Theta'(0)=A'(0)I_1+A_0(a_0P_0-2K_0)I_2$, with the profile equations derived pointwise on $S_0$ | derivation internally checked; numerical (to 3e-13) at five members of the cubic family, 30 digits | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_check.py](shear_check.py), [shear_check.txt](shear_check.txt) |
-| J2 (shear) in full: Steps A–C′, Lemma T (transport of integrals over the cubic), D0–D5, transfer from the rows | CLAIM: complete natural-language proof, internally checked, not refereed; its 24 polynomial and rational identities exact (sympy); its two integral identities numerical (to 3e-13, five shapes); the chain of Step D numerical (to 1.5e-10 relative, 25 shapes) | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_algebra.py](shear_algebra.py), [shear_algebra.txt](shear_algebra.txt), [shear_scan.py](shear_scan.py), [shear_scan.txt](shear_scan.txt) |
+| J2 (shear) in full: Steps A–C′, Lemma T (transport of integrals over the cubic), D0–D5, transfer from the rows | CLAIM: complete natural-language proof, internally checked, not refereed; its polynomial and rational identities exact (sympy, 25 with those of (22) and $j_u$); its two integral identities numerical (to 3e-13, five shapes); the chain of Step D numerical (to 1.5e-10 relative, 25 shapes) | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_algebra.py](shear_algebra.py), [shear_algebra.txt](shear_algebra.txt), [shear_scan.py](shear_scan.py), [shear_scan.txt](shear_scan.txt) |
+| J1: the seven items of the join geometry as step lists; the normal force balance; the first-order facts and $j_u$ (X155 (22)), also to infinite order | ACCEPTED mathematics; step lists internally checked; the $j_u$ identity exact (sympy) | [proofs/B4.5_J1.md](proofs/B4.5_J1.md) |
 | O.4: the formulas (22) in general strength, the circuit integral by the exact phase, facts 1–2 | ACCEPTED mathematics; step list internally checked; the three formulas exact (sympy, same script) | [proofs/B4.5_O4.md](proofs/B4.5_O4.md) |
 | E1b: the six rows, an explicit inverse of the leading matrix (no compactness), (9), (10), (11), propagation, $j_1=7$ | ACCEPTED mathematics; step list internally checked against rows.py's assertions | [proofs/B4.5_E1b.md](proofs/B4.5_E1b.md) |
 | E2b body (25)–(29) in three cases with the exact phase, and the recursion (19) (O.1) | ACCEPTED mathematics; step list internally checked | [proofs/B4.5_E2b.md](proofs/B4.5_E2b.md) |
@@ -111,11 +112,9 @@ A follow-up mathematics lane (about one lane each, no cluster) should expand, in
    E2a and E2b.
 2. **Proposition A of M181 at nonzero pairing**, written against the Lean route of `ZeroJoinHigh`
    (failure sequences), which does not build the degree-21 polynomial.
-3. The two quoted jet identities ($j_u$ of X155 (22); the normal force balance of M181 Lemma 1)
-   as step lists.
-4. The rows R.1–R.6 as Lean identities (they are assertions of rows.py; no step list exists).
-5. J1 (join geometry) as step lists; B4.5 §2 has each item with a proof sketch and its source.
-6. A program check that an equilibrium of order exactly two with zero shear exists (a
+3. The rows R.1–R.6 as Lean identities (they are assertions of rows.py; no step list exists).
+4. S.5, the uniform bounds in the slope $r$ of the normalized phase quantities, as estimates.
+5. A program check that an equilibrium of order exactly two with zero shear exists (a
    Cauchy–Kovalevskaya series for Grad–Shafranov near a cubic-family curve with $A'(0)$ set to the
    zero-shear value of `shear_check.txt`; minutes of sympy). It does not affect the route.
 

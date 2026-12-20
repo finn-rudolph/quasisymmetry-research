@@ -152,4 +152,14 @@ rhsg = ((zhp - (Pq + F1/2)*zh/F0)*G2g**2
 zero(lhsg - rhsg, "(22) in general strength: rho G^5/x * J_c")
 gcg = (1/xx + numg**2/(xx*G2g))/G2g
 zero(gcg - (zh**2/G2g + (F0 + Aq*zh)**2/G2g**2)/F0, "(22) in general strength: g_c")
+
+# --- j_u = X L + ell k L = (A' F + A p')/b^3, with p' = P - XF/2 (X155 (22)) ----
+Fq, XF, u0, Pg = sp.symbols("F XF u0 Pgen", real=True)   # u0 = psi_rho/rho, Pgen = p' + XF/2
+G2j = xx*Fq - Aq**2
+Xxj = 2*xx*u0/G2j
+XG2j = Fq*Xxj + xx*XF - 2*Aq*Ap
+ellkj = Pg*xx/G2j + Aq**2*u0/G2j**2
+Xlogb = XG2j/(2*G2j) - Xxj/(2*xx)
+ju_over_L = Ap/Aq - Xlogb + ellkj                 # (X L + ell k L)/L, L = A/b
+zero(ju_over_L - (xx/G2j)*(Ap*Fq/Aq + Pg - XF/2), "j_u/L = (x/G^2)(A' F/A + p'), b^2 = G^2/x")
 print("ALL OK")

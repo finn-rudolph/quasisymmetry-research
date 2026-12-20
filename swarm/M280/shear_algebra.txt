@@ -22,4 +22,5 @@ ok: (22): g_c
 ok: X log(rho G0) + ell k
 ok: (22) in general strength: rho G^5/x * J_c
 ok: (22) in general strength: g_c
+ok: j_u/L = (x/G^2)(A' F/A + p'), b^2 = G^2/x
 ALL OK
