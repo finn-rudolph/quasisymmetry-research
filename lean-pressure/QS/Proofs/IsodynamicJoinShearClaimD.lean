@@ -275,13 +275,148 @@ noncomputable def angleRe (e v θ : ℝ) : ℝ :=
 noncomputable def angleRv (e v θ : ℝ) : ℝ :=
   angleU e θ / (2 * Real.sqrt v * ((v + angleU e θ) * Real.sqrt (v + angleU e θ)))
 
+/-- The `e`-derivative of the integrand of `Ĉ`. -/
+noncomputable def closureShapeDe (e v t : ℝ) : ℝ :=
+  2 * Real.cos t / Real.sqrt (1 + v + e * Real.cos t) -
+    (v + 2 * e * Real.cos t) * Real.cos t /
+      (2 * (1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t))
+
+theorem continuous_closureShapeDe {e x : ℝ} (hq : ∀ t, 0 < 1 + x + e * Real.cos t) :
+    Continuous fun t => closureShapeDe e x t := by
+  unfold closureShapeDe
+  refine Continuous.sub (Continuous.div (by fun_prop) (by fun_prop)
+    fun t => (Real.sqrt_pos.mpr (hq t)).ne') (Continuous.div (by fun_prop) (by fun_prop)
+    fun t => (mul_pos (mul_pos two_pos (hq t)) (Real.sqrt_pos.mpr (hq t))).ne')
+
+/-- Differentiation of `Ĉ` in `e` under the integral sign. -/
+theorem hasDerivAt_closureShape_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun e' => closureShape e' v) (∫ t in (0 : ℝ)..Real.pi, closureShapeDe e v t) e := by
+  have hs : Set.Ioo (e / 2) ((1 + e) / 2) ∈ 𝓝 e := Ioo_mem_nhds (by linarith) (by linarith)
+  have hmem : ∀ x ∈ Set.Ioo (e / 2) ((1 + e) / 2), 0 < x ∧ x < 1 := fun x hx =>
+    ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hq : ∀ x ∈ Set.Ioo (e / 2) ((1 + e) / 2), ∀ t, v < 1 + v + x * Real.cos t :=
+    fun x hx t => shape_q_pos (hmem x hx).1 (hmem x hx).2 t
+  have hq0 : ∀ x ∈ Set.Ioo (e / 2) ((1 + e) / 2), ∀ t, 0 < 1 + v + x * Real.cos t :=
+    fun x hx t => hv.trans (hq x hx t)
+  have hes : e ∈ Set.Ioo (e / 2) ((1 + e) / 2) := ⟨by linarith, by linarith⟩
+  have hsv : 0 < Real.sqrt v := Real.sqrt_pos.mpr hv
+  have hcont : ∀ x ∈ Set.Ioo (e / 2) ((1 + e) / 2),
+      Continuous fun t => (v + 2 * x * Real.cos t) / Real.sqrt (1 + v + x * Real.cos t) :=
+    fun x hx => Continuous.div (by fun_prop) (by fun_prop)
+      fun t => (Real.sqrt_pos.mpr (hq0 x hx t)).ne'
+  refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun x t => (v + 2 * x * Real.cos t) / Real.sqrt (1 + v + x * Real.cos t))
+    (F' := fun x t => closureShapeDe x v t)
+    (bound := fun _ => 2 / Real.sqrt v + (v + 2) / (2 * v * Real.sqrt v))
+    hs ?_ ?_ ?_ ?_ ?_ ?_).2
+  · filter_upwards [hs] with x hx
+    exact (hcont x hx).aestronglyMeasurable
+  · exact (hcont e hes).intervalIntegrable _ _
+  · exact (continuous_closureShapeDe (hq0 e hes)).aestronglyMeasurable
+  · refine MeasureTheory.ae_of_all _ fun t _ x hx => ?_
+    obtain ⟨hx0, hx1⟩ := hmem x hx
+    have hqx := hq x hx t
+    have hsq : Real.sqrt v ≤ Real.sqrt (1 + v + x * Real.cos t) := Real.sqrt_le_sqrt hqx.le
+    have hsq0 : 0 < Real.sqrt (1 + v + x * Real.cos t) := hsv.trans_le hsq
+    have hc1 := Real.neg_one_le_cos t
+    have hc2 := Real.cos_le_one t
+    have hcos : |Real.cos t| ≤ 1 := abs_le.mpr ⟨hc1, hc2⟩
+    have h1 : |2 * Real.cos t / Real.sqrt (1 + v + x * Real.cos t)| ≤ 2 / Real.sqrt v := by
+      rw [abs_div, abs_mul, abs_two, abs_of_pos hsq0]
+      exact div_le_div₀ (by norm_num) (by linarith) hsv hsq
+    have hnum : |(v + 2 * x * Real.cos t) * Real.cos t| ≤ v + 2 := by
+      rw [abs_mul]
+      have : |v + 2 * x * Real.cos t| ≤ v + 2 := by
+        rw [abs_le]; constructor <;> nlinarith
+      calc |v + 2 * x * Real.cos t| * |Real.cos t| ≤ (v + 2) * 1 :=
+            mul_le_mul this hcos (abs_nonneg _) (by linarith)
+        _ = v + 2 := mul_one _
+    have hden : 2 * v * Real.sqrt v ≤
+        2 * (1 + v + x * Real.cos t) * Real.sqrt (1 + v + x * Real.cos t) :=
+      mul_le_mul (by linarith) hsq hsv.le (by linarith)
+    have h2 : |(v + 2 * x * Real.cos t) * Real.cos t /
+        (2 * (1 + v + x * Real.cos t) * Real.sqrt (1 + v + x * Real.cos t))| ≤
+          (v + 2) / (2 * v * Real.sqrt v) := by
+      rw [abs_div, abs_of_pos (a := 2 * (1 + v + x * Real.cos t) *
+        Real.sqrt (1 + v + x * Real.cos t)) (mul_pos (mul_pos two_pos (by linarith)) hsq0)]
+      exact div_le_div₀ (by linarith) hnum (by positivity) hden
+    rw [Real.norm_eq_abs]
+    unfold closureShapeDe
+    exact (abs_sub _ _).trans (add_le_add h1 h2)
+  · exact intervalIntegrable_const
+  · refine MeasureTheory.ae_of_all _ fun t _ x hx => ?_
+    have hqx := hq0 x hx t
+    have hS0 : 0 < Real.sqrt (1 + v + x * Real.cos t) := Real.sqrt_pos.mpr hqx
+    have hn : HasDerivAt (fun x => v + 2 * x * Real.cos t) (2 * Real.cos t) x :=
+      ((((hasDerivAt_id x).const_mul 2).mul_const (Real.cos t)).const_add v).congr_deriv
+        (by simp)
+    have hd0 : HasDerivAt (fun x => 1 + v + x * Real.cos t) (Real.cos t) x :=
+      (((hasDerivAt_id x).mul_const (Real.cos t)).const_add (1 + v)).congr_deriv (by simp)
+    have h := hn.div (hd0.sqrt hqx.ne') hS0.ne'
+    refine h.congr_deriv ?_
+    have hS2 : Real.sqrt (1 + v + x * Real.cos t) ^ 2 = 1 + v + x * Real.cos t :=
+      Real.sq_sqrt hqx.le
+    unfold closureShapeDe
+    set S := Real.sqrt (1 + v + x * Real.cos t)
+    rw [← hS2]
+    field_simp
+
 /-- **D3.1** (M280: `v̇ > v/e` along the locus): on the closure locus the derivative of `Ĉ` along
-the ray `(λe, λv)` is negative, `e ∂_e Ĉ + v ∂_v Ĉ < 0`. It is
-`½ ∫ (v + 2e cos t)(1 + v + e cos t)^{-3/2} dt`, negative by the strict form of D0. -/
+the ray `(λe, λv)` is negative, `e ∂_e Ĉ + v ∂_v Ĉ < 0`. Pointwise,
+`e ∂_e + v ∂_v` of the integrand is `½(1 + 1/q*) (v + 2e cos t)/√q - (e cos t + v/2)²/(q* q √q)`
+with `q = 1 + v + e cos t` and `q* = 1 + v/2`; the first term integrates to `Ĉ = 0`, and the
+second is positive on `(0, π/2)`. -/
 theorem closureShape_scaling_neg {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
     (hcl : closureShape e v = 0) :
-    e * deriv (fun e' => closureShape e' v) e + v * deriv (fun v' => closureShape e v') v < 0 :=
-  sorry
+    e * deriv (fun e' => closureShape e' v) e + v * deriv (fun v' => closureShape e v') v < 0 := by
+  rw [(hasDerivAt_closureShape_e he he1 hv).deriv, (hasDerivAt_closureShape_v he he1 hv).deriv]
+  have hq : ∀ t, 0 < 1 + v + e * Real.cos t := fun t => hv.trans (shape_q_pos he he1 t)
+  have hqs : 0 < 1 + v / 2 := by linarith
+  set Fn : ℝ → ℝ := fun t => (e * Real.cos t + v / 2) ^ 2 /
+    ((1 + v / 2) * ((1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t))) with hFn
+  set Gn : ℝ → ℝ := fun t => (v + 2 * e * Real.cos t) / Real.sqrt (1 + v + e * Real.cos t)
+    with hGn
+  have hFc : Continuous Fn := Continuous.div (by fun_prop) (by fun_prop) fun t =>
+    (mul_pos hqs (mul_pos (hq t) (Real.sqrt_pos.mpr (hq t)))).ne'
+  have hGc : Continuous Gn := Continuous.div (by fun_prop) (by fun_prop) fun t =>
+    (Real.sqrt_pos.mpr (hq t)).ne'
+  have hpt : ∀ t, e * closureShapeDe e v t + v * closureShapeDv e v t =
+      1 / 2 * (1 + 1 / (1 + v / 2)) * Gn t - Fn t := fun t => by
+    have := hq t
+    have := Real.sqrt_pos.mpr (hq t)
+    simp only [hFn, hGn, closureShapeDe, closureShapeDv]
+    field_simp
+    ring
+  have hDe := continuous_closureShapeDe (hq)
+  have hDv := continuous_closureShapeDv (hq)
+  have hc1 : Continuous fun t => e * closureShapeDe e v t := continuous_const.mul hDe
+  have hc2 : Continuous fun t => v * closureShapeDv e v t := continuous_const.mul hDv
+  have hc3 : Continuous fun t => 1 / 2 * (1 + 1 / (1 + v / 2)) * Gn t := continuous_const.mul hGc
+  rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_add (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _),
+    intervalIntegral.integral_congr (fun t _ => hpt t),
+    intervalIntegral.integral_sub (hc3.intervalIntegrable _ _) (hFc.intervalIntegrable _ _),
+    intervalIntegral.integral_const_mul]
+  have hG0 : ∫ t in (0 : ℝ)..Real.pi, Gn t = 0 := hcl
+  rw [hG0, mul_zero, zero_sub, neg_neg_iff_pos]
+  -- `∫ Fn > 0`: positive on `(0, π/2)`, nonnegative on `[π/2, π]`
+  have hFn0 : ∀ t, 0 ≤ Fn t := fun t => by
+    simp only [hFn]
+    have := hq t
+    positivity
+  rw [← intervalIntegral.integral_add_adjacent_intervals (b := Real.pi / 2)
+    (hFc.intervalIntegrable _ _) (hFc.intervalIntegrable _ _)]
+  have hpos : 0 < ∫ t in (0 : ℝ)..Real.pi / 2, Fn t :=
+    intervalIntegral.intervalIntegral_pos_of_pos_on (hFc.intervalIntegrable _ _)
+      (fun t ht => by
+        have hcos : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo ⟨by linarith [ht.1, Real.pi_pos], ht.2⟩
+        simp only [hFn]
+        have := hq t
+        have : 0 < e * Real.cos t + v / 2 := by positivity
+        positivity) (by linarith [Real.pi_pos])
+  have hnn : 0 ≤ ∫ t in Real.pi / 2..Real.pi, Fn t :=
+    intervalIntegral.integral_nonneg (by linarith [Real.pi_pos]) fun t _ => hFn0 t
+  linarith
 
 /-- **D3.3**: `∂_e log U ≤ 1/(1+e)`, with equality only at `cos ϑ = 1`. -/
 theorem angleUe_le {e : ℝ} (he : 0 < e) (he1 : e < 1) (θ : ℝ) :
