@@ -2,6 +2,7 @@ module
 
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
+import QS.Proofs.IsodynamicJoinShearTransfer
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinShearClosure
 import QS.Proofs.IsodynamicJoinShearProfile
@@ -175,7 +176,10 @@ theorem shear_formula (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
     let c₁ := c (1, 0)
     let c₂ := c (0, 1)
     ∃ κ : ℝ, κ ≠ 0 ∧ c₁ t₀ * deriv c₂ t₀ - c₂ t₀ * deriv c₁ t₀ =
-      κ * shearIntegral F₀ (strengthJet B X t₀ w) K P A (pairingJet B Z X t₀ w) x₀ a b := sorry
+      κ * shearIntegral F₀ (strengthJet B X t₀ w) K P A (pairingJet B Z X t₀ w) x₀ a b :=
+  -- M323: the transfer and its two geometric lemmas, `IsodynamicJoinShearTransfer.lean`
+  shear_formula_of V B p s I X M N Φ Z o e t₀ hset hknown (fun j hj u u' => hjet j (by omega) u u')
+    w P A F₀ K x₀ a b hw hP hA hF₀ hS hx₀ ha hab hroots himg
 
 /-- **The transfer** (M286 `J2_leanready.md` §§1–4, 7). Under the J2 hypotheses, with the J1
 numbers, there are first jets `Φ₁ K₁ P₁ A₁` (of `|B|²`, of the first integral, of the force
