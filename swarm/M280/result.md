@@ -113,8 +113,7 @@ A follow-up mathematics lane (about one lane each, no cluster) should expand, in
 2. **Proposition A of M181 at nonzero pairing**, written against the Lean route of `ZeroJoinHigh`
    (failure sequences), which does not build the degree-21 polynomial.
 3. The rows R.1–R.6 as Lean identities (they are assertions of rows.py; no step list exists).
-4. S.5, the uniform bounds in the slope $r$ of the normalized phase quantities, as estimates.
-5. A program check that an equilibrium of order exactly two with zero shear exists (a
+4. A program check that an equilibrium of order exactly two with zero shear exists (a
    Cauchy–Kovalevskaya series for Grad–Shafranov near a cubic-family curve with $A'(0)$ set to the
    zero-shear value of `shear_check.txt`; minutes of sympy). It does not affect the route.
 

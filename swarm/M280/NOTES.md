@@ -1,4 +1,4 @@
-STATUS 08:28 | now: final check and sync | since last: J1 written in full (B4.5_J1.md) with force balance and j_u; symbolic check now 25 identities, PASS | next: return
+STATUS 08:28 | now: done; returning | since last: S.5 written as formulas in the direction angle; lists of remaining work updated | next: (follow-up) referee for B4.5_shear.md; B4.4c Proposition A against the Lean route; rows as Lean identities
 
 # M280 notes
 
@@ -58,5 +58,10 @@ times I estimated without calling `date`; they ran up to 20 minutes ahead of the
 
 ## Next steps for a fresh agent
 
-Expand the five items of `proofs/B4.5_expansions.md` §9 (J2 first). The sources are named there.
-Pitfall: `cd` into another directory makes the Write tool fail; stay in the repository root.
+1. Have `proofs/B4.5_shear.md` refereed (Lemma T, D4, Step C′ are new).
+2. Expand M181 Proposition A at nonzero pairing for B4.4c; the three pointers are at the end of
+   `proofs/B4.4.md` §5. Read `swarm/X155/determinant.md` first (not re-read in this lane).
+3. The rows R.1–R.6 (`proofs/B4.5_E1b.md` §0) are assertions of `swarm/X186/review/rows.py`; a Lean
+   lane needs them as identities.
+Pitfalls: `cd` into another directory makes the Write tool fail, stay in the repository root; take
+the time from `date`, not from an estimate.
