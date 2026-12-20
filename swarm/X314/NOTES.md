@@ -1,4 +1,4 @@
-STATUS 06:32 | now: unrestricted pair mechanisms | since last: Theorem H, any local affine or conformal motion of directions, CLAIM | next: seek a symmetry-free closed-line obstruction
+STATUS 07:13 | now: rational angular tori with rotational total pressure | since last: critical folds, some complete orbit commutes, signed doubled determinant | next: analyze degeneracy and force-free case
 
 # X314 working record
 
@@ -53,3 +53,11 @@ New variable-time arguments. [metric](metric.md) derives two force equations for
 **Exact** internal checks [motion_check.py](motion_check.py) and [log](motion_check.txt). Command SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X314 swarm/X314/motion_check.py. Completed with all coefficients passing. No active runs, cluster requests or inbox messages.
 
 Next prioritize the unrestricted problem. Local symmetries of directions are now excluded in full affine and conformal generality, but this alone cannot settle it. Most promising is a direct condition on the complete speed histories of closed lines. The previous branch algebra remains an alternative. Reaudit earlier proofs before finalizing. Local deadline 10:23 EST.
+
+## 07:13
+
+**CLAIM**, [double.md](double.md). Signed determinant identity for X142 in disk and annulus. Weights $R^a$ for $a=0,1+2n$. Strictly negative total weighted normal flux meets a positive oblique trace for the forced problem. This does not control the remaining derivative and value. It applies to a single real mode only.
+
+**CLAIM**, [rational-rotation.md](rational-rotation.md), [point-fold.md](point-fold.md). If $RQ=0$ on an open set and one line is nonclosed, on every angular torus of finite transform, including rational and resonant, $D=[R,B]$ vanishes along some complete orbit. The meridional fold proof now allows stops in meridional projection. To exclude a point circle in the absence of a dense line on the torus, volume gives an extra time equation (2) in point-fold. Its third and fourth Taylor coefficients are incompatible for a varying profile. **Exact** internal checks [fold_check.py](fold_check.py), [log](fold_check.txt). Run SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X314 swarm/X314/fold_check.py completed. No unfinished runs, cluster requests or inbox messages.
+
+Next handle rational traces where $D$ vanishes on some orbits only. For a transverse case with $L'$ or $p'$ nonzero, at such an orbit $Y=\beta R$ and $u$ never vanishes. At a suitable regular time parametrize nearby projected data by the position $\alpha(y)$ along a level of $Q$. Then $Y=\beta R+\alpha' W$ with $W$ a smooth variation independent of $y$ except through $\alpha$. If $p$ is constant, $c$ constant in point-fold (1) and $c+hL'\beta=0$. Hence $\alpha'$ is an autonomous smooth function of $\alpha$ where $\alpha'\ne0$, precluding a finite endpoint. If $p'$ and $L'$ both vanish, or in resonance, need alternative ideas. In the case $D=0$ on the whole torus but $R$ transverse somewhere, an axisymmetric meridional extension of the projected field is vacuum on that patch and shares the selected speed data. For active pressure a nonconstant $c(y)$ may complicate the identity. Both unrestricted problems remain open. Local cutoff 10:23 EST.
