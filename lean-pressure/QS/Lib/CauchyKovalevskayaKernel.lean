@@ -83,12 +83,126 @@ theorem iter_agree_le (pA : FormalMultilinearSeries ℝ ((ℝ × ℝ) × E) (E �
     intro m hm
     rw [ih m hm, iter_agree pA pB n' m (by omega)]
 
+theorem wnorm_add_le {F : Type*} [NormedAddCommGroup F] (w : ℕ × ℕ → ℝ≥0∞) (f g : ℕ × ℕ → F) :
+    wnorm w (f + g) ≤ wnorm w f + wnorm w g := by
+  unfold wnorm
+  rw [← tsum_add]
+  refine tsum_le_tsum fun m => ?_
+  rw [← mul_add]
+  exact mul_le_mul_right (eNorm_add_le _ _) _
+
+theorem enorm_pair_le {X Y : Type*} [NormedAddCommGroup X] [NormedAddCommGroup Y] (u : X) (v : Y) :
+    ‖(u, v)‖ₑ ≤ ‖u‖ₑ + ‖v‖ₑ := by
+  rw [← ofReal_norm, ← ofReal_norm, ← ofReal_norm,
+    ← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [Prod.norm_def]
+  exact max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
+
+theorem wnorm_lift_le (a b : ℝ≥0) (V : ℕ × ℕ → E) :
+    wnorm (binomWeight a b) (lift V) ≤ (a : ℝ≥0∞) + b + wnorm (binomWeight a b) V := by
+  unfold wnorm
+  have h1 : ∑' m : ℕ × ℕ, binomWeight a b m * ‖(if m = (1, 0) then (1 : ℝ) else 0)‖ₑ = a := by
+    rw [tsum_eq_single (1, 0) (fun m hm => by simp [hm])]
+    simp [binomWeight]
+  have h2 : ∑' m : ℕ × ℕ, binomWeight a b m * ‖(if m = (0, 1) then (1 : ℝ) else 0)‖ₑ = b := by
+    rw [tsum_eq_single (0, 1) (fun m hm => by simp [hm])]
+    simp [binomWeight]
+  rw [← h1, ← h2, ← tsum_add, ← tsum_add]
+  refine tsum_le_tsum fun m => ?_
+  rw [← mul_add, ← mul_add]
+  refine mul_le_mul_right ?_ _
+  unfold lift
+  refine (enorm_pair_le _ _).trans ?_
+  gcongr
+  exact enorm_pair_le _ _
+
+theorem tsum_norm_mul_pow_le {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] {p : FormalMultilinearSeries ℝ F G} {R : ℝ≥0}
+    {C : ℝ} (hC : ∀ n, ‖p n‖ * (R : ℝ) ^ n ≤ C) {x : ℝ≥0∞} (hx : x ≤ ((R / 2 : ℝ≥0) : ℝ≥0∞)) :
+    ∑' n, ‖p n‖ₑ * x ^ n ≤ 2 * ENNReal.ofReal C := by
+  calc ∑' n, ‖p n‖ₑ * x ^ n ≤ ∑' n, ENNReal.ofReal C * 2⁻¹ ^ n := by
+        refine tsum_le_tsum fun n => ?_
+        calc ‖p n‖ₑ * x ^ n ≤ ‖p n‖ₑ * ((R / 2 : ℝ≥0) : ℝ≥0∞) ^ n := by gcongr
+          _ = ENNReal.ofReal (‖p n‖ * (R : ℝ) ^ n) * 2⁻¹ ^ n := by
+              rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm, ← NNReal.coe_pow,
+                ENNReal.ofReal_coe_nnreal, ENNReal.coe_div two_ne_zero, ENNReal.div_eq_inv_mul,
+                mul_pow, ENNReal.coe_pow, ENNReal.coe_ofNat]
+              ring
+          _ ≤ ENNReal.ofReal C * 2⁻¹ ^ n := by gcongr; exact hC n
+    _ = 2 * ENNReal.ofReal C := by
+        rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv,
+          mul_comm]
+
 /-- The a priori bound: for a ≤ b small, `phi` maps a ball of the binomially weighted norm into
 itself. -/
 theorem phi_bound {pA : FormalMultilinearSeries ℝ ((ℝ × ℝ) × E) (E →L[ℝ] E)}
     {pB : FormalMultilinearSeries ℝ ((ℝ × ℝ) × E) E} (hA : 0 < pA.radius) (hB : 0 < pB.radius) :
     ∃ a b ρ : ℝ≥0, 0 < a ∧ a ≤ b ∧ 0 < ρ ∧ ∀ V : ℕ × ℕ → E,
-      wnorm (binomWeight a b) V ≤ ρ → wnorm (binomWeight a b) (phi pA pB V) ≤ ρ := sorry
+      wnorm (binomWeight a b) V ≤ ρ → wnorm (binomWeight a b) (phi pA pB V) ≤ ρ := by
+  obtain ⟨RA, hRA0, hRA⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 hA
+  obtain ⟨RB, hRB0, hRB⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 hB
+  set R : ℝ≥0 := min RA RB with hRdef
+  have hR0 : 0 < R := lt_min (by exact_mod_cast hRA0) (by exact_mod_cast hRB0)
+  have hRA' : (R : ℝ≥0∞) < pA.radius :=
+    lt_of_le_of_lt (by exact_mod_cast min_le_left RA RB) hRA
+  have hRB' : (R : ℝ≥0∞) < pB.radius :=
+    lt_of_le_of_lt (by exact_mod_cast min_le_right RA RB) hRB
+  obtain ⟨CA, -, hCA⟩ := pA.norm_mul_pow_le_of_lt_radius hRA'
+  obtain ⟨CB, -, hCB⟩ := pB.norm_mul_pow_le_of_lt_radius hRB'
+  set K : ℝ≥0 := CA.toNNReal + CB.toNNReal with hK
+  set ρ : ℝ≥0 := R / 8 with hρdef
+  set a : ℝ≥0 := ρ / (2 * K + 1) with hadef
+  have hρ : 0 < ρ := by positivity
+  have hK1 : 0 < 2 * K + 1 := by positivity
+  have ha : 0 < a := div_pos hρ hK1
+  have hab : a ≤ ρ := div_le_self (le_of_lt hρ) (by simp)
+  refine ⟨a, ρ, ρ, ha, hab, hρ, fun V hV => ?_⟩
+  have hsum : wnorm (binomWeight a ρ) (lift V) ≤ ((R / 2 : ℝ≥0) : ℝ≥0∞) := by
+    refine (wnorm_lift_le a ρ V).trans ?_
+    calc (a : ℝ≥0∞) + ρ + wnorm (binomWeight a ρ) V ≤ (ρ : ℝ≥0∞) + ρ + ρ := by
+          gcongr
+      _ = ((3 * ρ : ℝ≥0) : ℝ≥0∞) := by push_cast; ring
+      _ ≤ ((R / 2 : ℝ≥0) : ℝ≥0∞) := by
+          refine ENNReal.coe_le_coe.2 ?_
+          rw [hρdef]
+          rw [← NNReal.coe_le_coe]
+          push_cast
+          linarith [R.coe_nonneg]
+  have hA' : wnorm (binomWeight a ρ) (subst pA (lift V)) ≤ 2 * ((CA.toNNReal : ℝ≥0) : ℝ≥0∞) :=
+    (wnorm_subst_le (binomWeight_mul a ρ) (binomWeight_zero a ρ).le pA (lift V)).trans
+      (tsum_norm_mul_pow_le hCA hsum)
+  have hB' : wnorm (binomWeight a ρ) (subst pB (lift V)) ≤ 2 * ((CB.toNNReal : ℝ≥0) : ℝ≥0∞) :=
+    (wnorm_subst_le (binomWeight_mul a ρ) (binomWeight_zero a ρ).le pB (lift V)).trans
+      (tsum_norm_mul_pow_le hCB hsum)
+  have hid : ‖ContinuousLinearMap.id ℝ (E →L[ℝ] E)‖ₑ ≤ 1 := by
+    rw [← ofReal_norm]
+    exact ENNReal.ofReal_le_one.2 ContinuousLinearMap.norm_id_le
+  have key : a / ρ * 1 * (2 * CA.toNNReal) * ρ + a * (2 * CB.toNNReal) ≤ ρ := by
+    have e : a / ρ * 1 * (2 * CA.toNNReal) * ρ + a * (2 * CB.toNNReal) = 2 * K * a := by
+      rw [hK]
+      field_simp
+    rw [e, hadef, mul_div_assoc', div_le_iff₀ hK1]
+    calc 2 * K * ρ ≤ 2 * K * ρ + ρ := le_self_add
+      _ = ρ * (2 * K + 1) := by ring
+  unfold phi rhs
+  rw [it_add]
+  calc wnorm (binomWeight a ρ) (it (conv (ContinuousLinearMap.id ℝ (E →L[ℝ] E))
+        (subst pA (lift V)) (ds V)) + it (subst pB (lift V)))
+      ≤ wnorm (binomWeight a ρ) (it (conv (ContinuousLinearMap.id ℝ (E →L[ℝ] E))
+          (subst pA (lift V)) (ds V))) + wnorm (binomWeight a ρ) (it (subst pB (lift V))) :=
+        wnorm_add_le _ _ _
+    _ ≤ ((a / ρ : ℝ≥0) : ℝ≥0∞) * ‖ContinuousLinearMap.id ℝ (E →L[ℝ] E)‖ₑ *
+          wnorm (binomWeight a ρ) (subst pA (lift V)) * wnorm (binomWeight a ρ) V +
+          (a : ℝ≥0∞) * wnorm (binomWeight a ρ) (subst pB (lift V)) :=
+        add_le_add (wnorm_it_conv_ds_le a ρ hρ _ _ _) (wnorm_it_le a ρ _)
+    _ ≤ ((a / ρ : ℝ≥0) : ℝ≥0∞) * 1 * (2 * ((CA.toNNReal : ℝ≥0) : ℝ≥0∞)) * ρ +
+          (a : ℝ≥0∞) * (2 * ((CB.toNNReal : ℝ≥0) : ℝ≥0∞)) := by
+        gcongr
+    _ = ((a / ρ * 1 * (2 * CA.toNNReal) * ρ + a * (2 * CB.toNNReal) : ℝ≥0) : ℝ≥0∞) := by
+        push_cast
+        ring
+    _ ≤ ρ := ENNReal.coe_le_coe.2 key
 
 /-- The formal solution of the coefficient recursion, with a positive radius of convergence. -/
 theorem formalSolution {pA : FormalMultilinearSeries ℝ ((ℝ × ℝ) × E) (E →L[ℝ] E)}
