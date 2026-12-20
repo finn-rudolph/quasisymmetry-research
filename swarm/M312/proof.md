@@ -10,16 +10,17 @@ initial jet J(s) = ((0,s), g, (h, g'), (h', g'')). The theorem gives an analytic
 |t| < δ. That solution is L-periodic in s, unique as a germ at each initial point (0,s) among analytic
 solutions defined only near that point, and unique on common strips.
 
-Lean status: proved except for one named lemma, `CK.firstOrderLocal`. That lemma is the textbook
-first-order Cauchy–Kovalevskaya theorem for three unknowns, local about one point (§4).
+Lean status: proved except for one named lemma, `CK.quasilinearLocal`. That lemma is the textbook
+quasilinear first-order Cauchy–Kovalevskaya theorem, local about one point, for unknowns in a
+finite-dimensional space (§4).
 
 | Lean declaration | File | Status |
 |---|---|---|
 | `QS.CauchyKovalevskaya` | `CauchyKovalevskaya.lean` | proved from the lemmas below |
 | `CK.periodicCauchyKovalevskaya` | `CauchyKovalevskayaGlue.lean` | proved (§2) |
 | `CK.germUniqueness` | `CauchyKovalevskayaUnique.lean` | **proved**, no `sorry` (§1) |
-| `CK.localExistence` | `CauchyKovalevskayaLocal.lean` | proved from `firstOrderLocal` (§3) |
-| `CK.firstOrderLocal` | `CauchyKovalevskayaLocal.lean` | **open**, named `sorry` (§4) |
+| `CK.localExistence` | `CauchyKovalevskayaLocal.lean` | proved from `quasilinearLocal` (§3) |
+| `CK.quasilinearLocal` | `CauchyKovalevskayaLocal.lean` | **open**, named `sorry` (§4) |
 
 The `CK` definitions were moved verbatim into `CauchyKovalevskayaDefs.lean`.
 `CauchyKovalevskaya.lean` imports that file publicly. Without the move, the proof modules would have
@@ -92,76 +93,96 @@ there, given analytic u and v.
 This is the docstring's argument. The one change: u is defined pointwise by local solutions of
 uniform size, not by finitely many rectangles and their translates.
 
-## 3. Second order to first order (`CK.localExistence` from `CK.firstOrderLocal`, proved)
+## 3. Second order to quasilinear first order (`CK.localExistence` from `CK.quasilinearLocal`, proved)
 
-1. **The system.** Put V = (u, p, w) and V₀ = (g, g', h), and solve
+1. **The system.** Take six unknowns V = (u, p, q, a, b, c), meant as (u, uₛ, uₜ, uₛₛ, uₜₛ, uₜₜ), and
+   put Φ = ((t,s), u, (q, p), (b, a)) ∈ Args. Solve
 
-     Vₜ = G(t, s, V, Vₛ) := (w, wₛ, F(t, s, u, (w, p), (wₛ, pₛ))).
+     uₜ = q,  pₜ = b,  qₜ = c,  aₜ = bₛ,  bₜ = cₛ,  cₜ = DF(Φ)((1,0), q, (c, b), (cₛ, bₛ)),
 
-   G is analytic at ((0,s₀), V₀(s₀), V₀'(s₀)): it is projections and F composed with a linear map that
-   sends this point to J(s₀).
-2. **Components.** The system reads uₜ = w, pₜ = wₛ and wₜ = F(t, s, u, w, p, wₛ, pₛ).
-3. **Consistency** (`cons`). Put δ = p − uₛ.
-   - Then δₜ = wₛ − (uₜ)ₛ = wₛ − wₛ = 0, by symmetry of mixed partials and uₜ = w on the open box.
-   - At t = 0, δ = g' − g' = 0.
-   - So δ ≡ 0: a zero derivative on an interval gives a constant (`IsOpen.is_const_of_deriv_eq_zero`).
-4. **Conclusion.** Now uₛ = p and uₜ = w on the box, so jet u = (q, u, (w, p), (wₛ, pₛ)) and
-   uₜₜ = wₜ = F(jet u). The data are u(0,·) = g and uₜ(0,·) = w(0,·) = h.
+   with V(0,·) = (g, g', h, g'', h', F(J(·))).
+   - The last equation is ∂ₜ of uₜₜ = F(Φ), with uₜ, uₜₜ, uₛₜ, uₜₜₛ and uₜₛₛ replaced by q, c, b, cₛ
+     and bₛ.
+   - The system is affine in Vₛ, because DF(Φ) is linear.
+   - G is analytic at the initial point: projections, plus x ↦ DF(Φ(x)) applied to an affine
+     expression. Φ sends the initial point to J(s₀), where F is analytic, and evaluation is a bounded
+     bilinear map.
+2. **Shrinking.**
+   - DF is meaningful along the solution only where F is differentiable at Φ. Otherwise `fderiv`
+     returns the junk value 0.
+   - So pass to a box B′ ⊂ B about (0,s₀) on which F is analytic at Ψ(q) = Φ(q, V(q)).
+   - This box exists because Ψ is continuous and Ψ(0,s₀) = J(s₀).
+3. **Four defects, each with zero time derivative** (helper `eq_initial`: a function whose d₁ vanishes
+   on the box equals its value at t = 0). The order matters:
+   - **b − qₛ:** (b − qₛ)ₜ = cₛ − (qₜ)ₛ = cₛ − cₛ = 0. Initially it is h' − h' = 0.
+   - **p − uₛ:** (p − uₛ)ₜ = b − (uₜ)ₛ = b − qₛ = 0. Initially it is g' − g' = 0.
+   - **a − pₛ:** (a − pₛ)ₜ = bₛ − (pₜ)ₛ = bₛ − bₛ = 0. Initially it is g'' − g'' = 0.
+   - **c − F(Ψ):** by the chain rule,
+     (F∘Ψ)ₜ = DF(Ψ)((1,0), uₜ, (qₜ, pₜ), (bₜ, aₜ)) = DF(Ψ)((1,0), q, (c, b), (cₛ, bₛ)) = cₜ.
+     Initially c(0,r) = F(J(r)) = F(Ψ(0,r)).
+   Mixed partials commute by `d₂_d₁`.
+4. **Conclusion.** On B′, jet u = (q, u, (q, p), (qₛ, pₛ)) = (q, u, (q, p), (b, a)) = Ψ, and
+   uₜₜ = qₜ = c = F(Ψ) = F(jet u). The data are u(0,·) = g and uₜ(0,·) = q(0,·) = h.
 
-No uniqueness theorem is needed for the consistency, only constancy along t. This is the docstring's
-"Theorem 7.3 applied to (u,uₛ,uₜ) with data (g,g',h)".
+No uniqueness theorem is used, only constancy along t. An earlier commit (`0d965f8`) reduced instead
+to fully nonlinear first-order CK for (u, uₛ, uₜ), the form in X320's docstring. The quasilinear
+kernel is strictly weaker, and it is the form that the majorant proof treats directly.
 
-## 4. First-order Cauchy–Kovalevskaya (`CK.firstOrderLocal`, open)
+## 4. Quasilinear first-order Cauchy–Kovalevskaya (`CK.quasilinearLocal`, open)
 
-**Statement.** Let V₀ : ℝ → ℝ³ be analytic at s₀, and G : (ℝ×ℝ) × ℝ³ × ℝ³ → ℝ³ analytic at
-((0,s₀), V₀(s₀), V₀'(s₀)). Then some ε, η > 0 and an analytic V on (−ε,ε) × (s₀−η, s₀+η) satisfy
-Vₜ = G(t, s, V, Vₛ) there, with V(0,·) = V₀ on (s₀−η, s₀+η).
+**Statement.**
+- E is a finite-dimensional real normed space, V₀ : ℝ → E is analytic at s₀, and
+  G : (ℝ×ℝ) × E × E → E is analytic at ((0,s₀), V₀(s₀), V₀'(s₀)).
+- G is affine in its last argument: G(x,v,w + c·w') = G(x,v,w) + c·(G(x,v,w') − G(x,v,0)).
+- Then some ε, η > 0 and an analytic V on (−ε,ε) × (s₀−η, s₀+η) satisfy Vₜ = G(t, s, V, Vₛ) there,
+  with V(0,·) = V₀.
 
-This is the classical theorem in its standard form for fully nonlinear first-order systems in normal
-form. Sources:
-- Dubrovin–Bertola, *Istituzioni di Fisica Matematica*, Modulo A (2019), §7, Theorem 7.3 (X320's
-  reference);
-- Evans, *PDE*, §4.6.3, Theorem 2, for the quasilinear form;
-- Folland, *Introduction to PDE*, Theorem 1.25.
+The statement is true.
+- By affinity, G(x,v,w) = A(x,v)w + B(x,v) with A(x,v) linear.
+- A and B are analytic near the initial point: A(x,v)(δeᵢ) = G(x,v,w₀+δeᵢ) − G(x,v,w₀) for small δ.
+- This is the standard quasilinear CK. Sources:
+  - Evans, *PDE*, §4.6.3, Theorem 2;
+  - Folland, *Introduction to PDE*, Theorem 1.25;
+  - Dubrovin–Bertola, *Istituzioni di Fisica Matematica*, Modulo A (2019), §7, Theorem 7.3.
 
-**Proof (majorants).**
-1. **Normalization.**
-   - Take s₀ = 0 and W = V − V₀(s). Then Wₜ = G₁(t, s, W, Wₛ) with W(0,·) = 0 and G₁ analytic at 0.
-   - **Quasilinearization:** put P = Wₛ. Then Wₜ = G₁(t,s,W,P) and
-     Pₜ = ∂ₛG₁ + ∂_W G₁·P + ∂_P G₁·Pₛ, with W(0) = P(0) = 0.
-   - The defect D = P − Wₛ solves the linear ODE Dₜ = ∂_W G₁·D in t with D(0) = 0, so D ≡ 0.
+**Proof (majorants, as in Evans).**
+1. **Normalization.** Take coordinates E ≅ ℝⁿ and s₀ = 0.
+   - Put W = V − V₀(s). Then Wₜ = A(t,s,W+V₀)(Wₛ+V₀') + B(·), which is again quasilinear, with
+     W(0,·) = 0.
    - Adding τ with τₜ = 1, τ(0) = 0 removes the t-dependence.
-   - The result is U = (W, P, τ) ∈ ℝ⁷ with Uₜ = A(s,U)Uₛ + b(s,U) and U(0,·) = 0, where A and b are
+   - The result is U ∈ ℝ^{n+1} with Uₜ = Ã(s,U)Uₛ + b̃(s,U) and U(0,·) = 0, where Ã and b̃ are
      analytic at 0.
 2. **Formal solution.** Write U = Σ u_{jk} tʲ sᵏ. Comparing coefficients gives
-   (j+1)u_{j+1,k} = [tʲsᵏ](A(s,U)Uₛ + b(s,U)). The right side is a polynomial with nonnegative rational
-   coefficients in the Taylor coefficients of A and b and in the u_{il} with i ≤ j. So the series is
+   (j+1)u_{j+1,k} = [tʲsᵏ](Ã Uₛ + b̃). The right side is a polynomial with nonnegative rational
+   coefficients in the Taylor coefficients of Ã and b̃ and in the u_{il} with i ≤ j. So the series is
    unique.
 3. **Majorant problem.**
-   - Take M, r with |∂^α A|/α! ≤ M r^{−|α|} and |∂^α b|/α! ≤ M r^{−|α|}.
-   - Then A* = b* = Mr/(r − s − ΣUᵢ) (all entries) majorize A and b.
-   - The majorant problem Uₜ = A*Uₛ + b*, U(0) = 0, has the explicit analytic solution
-     Uᵢ* = (1/(7·2))(r − s − √((r−s)² − 2·7·2·M r t)). This is Evans' formula with m = 7 and one
-     space variable.
-   - Its Taylor coefficients are nonnegative and dominate |u_{jk}|, by induction on j, using the
-     positivity in step 2.
-4. **Conclusion.** So Σ u_{jk} tʲ sᵏ converges on a bidisc. Its sum is analytic and solves the
-   equation, because both sides have the same Taylor coefficients.
+   - Take M, r bounding |∂^αÃ|/α! and |∂^αb̃|/α! by M r^{−|α|}.
+   - Then Ã* = b̃* = Mr/(r − s − ΣUᵢ) (all entries) majorize Ã and b̃.
+   - The majorant problem has the explicit analytic solution Uᵢ* = (1/(2m))(r − s − √((r−s)² − 4mMrt)),
+     with m = n+1. This is Evans' formula with one space variable.
+   - Its coefficients are nonnegative and dominate |u_{jk}|, by induction on j.
+4. **Conclusion.** The formal series converges near 0. Its sum is analytic and solves the system,
+   because both sides have the same Taylor coefficients.
 
-**For a Lean formalization.** Mathlib (pinned) has no multivariable power-series construction of this
-kind. Two routes seem viable:
-- **(a) Majorants:** double sequences ℕ×ℕ → ℝ⁷ with the recursion as a definition, the explicit
-  majorant series, and an analyticity lemma for summable double power series in ℝ×ℝ.
+**For a Lean formalization.** The pinned Mathlib has no multivariable power-series construction of
+this kind.
+- **(a) Majorants:** double sequences ℕ×ℕ → ℝⁿ⁺¹ with the recursion as a definition, the explicit
+  majorant series, and an analyticity lemma for summable double power series in ℝ×ℝ. For the last:
+  build the FormalMultilinearSeries pₙ = Σ_{j+k=n} a_{jk} · (fst^{⊗j} ⊗ snd^{⊗k}) from
+  `ContinuousMultilinearMap.mkPiAlgebra` composed with the projections. Its radius is at least r when
+  Σ|a_{jk}| rʲ⁺ᵏ < ∞, which gives analyticity on the square (−r,r)².
 - **(b) Nirenberg–Nishida:** an abstract CK in a scale of Banach spaces of bounded holomorphic
-  functions on discs (Cauchy estimates are in Mathlib). It needs a complexification of the real-analytic
-  G, which Mathlib does not provide directly.
+  functions on discs. Cauchy estimates are in Mathlib. It needs a complexification of the
+  real-analytic coefficients, which Mathlib does not provide.
 
-Route (a) seems shorter. The pieces built here can be reused:
-- the consistency argument of §3;
-- the "constant along t" step;
-- the line restrictions and analytic-order tools of §1.
+Route (a) seems shorter. The tools built here can be reused:
+- line restrictions and analytic order (`iteratedDeriv_row`, `isBigO_pow_of_iteratedDeriv`, …);
+- symmetry of mixed partials (`d₂_d₁`);
+- "constant along t" (`eq_initial`);
+- the defect pattern of §3.
 
-Either route is a separate lane of several days, not a step of this one.
+Either route is a lane of several days.
 
 ## 5. Checks
 
@@ -170,4 +191,4 @@ All targets build with the cached Mathlib and the 4 GB cap (§ result.md):
   build, and `swarm/X320/fit.lean` typechecks.
 - [`axioms.lean`](axioms.lean): `CK.germUniqueness` uses only `propext`, `Classical.choice` and
   `Quot.sound`. `QS.CauchyKovalevskaya`, `CK.periodicCauchyKovalevskaya` and `CK.localExistence` add
-  `sorryAx`, through `CK.firstOrderLocal` only.
+  `sorryAx`, through `CK.quasilinearLocal` only.

@@ -11,5 +11,5 @@ import QS.Lib.CauchyKovalevskayaWitness
 #print axioms QS.CK.periodicCauchyKovalevskaya
 #print axioms QS.CK.germUniqueness
 #print axioms QS.CK.localExistence
-#print axioms QS.CK.firstOrderLocal
+#print axioms QS.CK.quasilinearLocal
 #print axioms QS.CK.wave_witness

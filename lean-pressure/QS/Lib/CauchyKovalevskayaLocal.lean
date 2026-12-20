@@ -1,6 +1,7 @@
 module
 
 public import QS.Lib.CauchyKovalevskayaDefs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import QS.Lib.CauchyKovalevskayaUnique
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
@@ -11,141 +12,307 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Convex.PathConnected
 
 /-! The local existence theorem behind `QS.CauchyKovalevskaya`: an analytic solution on a box
-about one initial point. It is reduced here to first-order Cauchy–Kovalevskaya for the three
-unknowns (u, uₛ, uₜ) (`CK.firstOrderLocal`, open). Germ uniqueness is proved in
-`QS/Lib/CauchyKovalevskayaUnique.lean`; the periodic theorem is assembled in
+about one initial point. It is reduced here to quasilinear first-order Cauchy–Kovalevskaya
+(`CK.quasilinearLocal`, open) for the six unknowns (u, uₛ, uₜ, uₛₛ, uₜₛ, uₜₜ). Germ uniqueness is
+proved in `QS/Lib/CauchyKovalevskayaUnique.lean`; the periodic theorem is assembled in
 `QS/Lib/CauchyKovalevskayaGlue.lean`. -/
 
 public section
 
 namespace QS
 
-open Filter Topology Set
+open Filter Topology Set Metric
 
 namespace CK
 
-/-- First-order Cauchy–Kovalevskaya in normal form for three real unknowns about one initial
-point: Vₜ = G(t, s, V, Vₛ), V(0, s) = V₀(s), with V₀ analytic at s₀ and G analytic at the initial
-point ((0,s₀), V₀(s₀), V₀'(s₀)). Source: Dubrovin–Bertola, Istituzioni di Fisica Matematica,
-Modulo A (2019), §7, Theorem 7.3; the majorant proof is in `swarm/M312/proof.md` §4. -/
-theorem firstOrderLocal {G : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) → ℝ × ℝ × ℝ}
-    {V₀ : ℝ → ℝ × ℝ × ℝ} {s₀ : ℝ} (hV : AnalyticAt ℝ V₀ s₀)
-    (hG : AnalyticAt ℝ G (((0 : ℝ), s₀), V₀ s₀, deriv V₀ s₀)) :
-    ∃ ε > 0, ∃ η > 0, ∃ V : ℝ × ℝ → ℝ × ℝ × ℝ,
+/-- Quasilinear first-order Cauchy–Kovalevskaya in normal form about one initial point:
+Vₜ = G(t, s, V, Vₛ), V(0, s) = V₀(s), for V with values in a finite-dimensional space, where G is
+affine in its last argument, V₀ is analytic at s₀ and G is analytic at ((0,s₀), V₀(s₀), V₀'(s₀)).
+Source: Evans, PDE, §4.6.3, Theorem 2 (after making the data zero and adding t as an unknown);
+Dubrovin–Bertola, Istituzioni di Fisica Matematica, Modulo A (2019), §7, Theorem 7.3. The majorant
+proof is in `swarm/M312/proof.md` §4. -/
+theorem quasilinearLocal {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {G : (ℝ × ℝ) × E × E → E} {V₀ : ℝ → E} {s₀ : ℝ}
+    (hV : AnalyticAt ℝ V₀ s₀) (hG : AnalyticAt ℝ G (((0 : ℝ), s₀), V₀ s₀, deriv V₀ s₀))
+    (affine : ∀ x v w w' (c : ℝ),
+      G (x, v, w + c • w') = G (x, v, w) + c • (G (x, v, w') - G (x, v, 0))) :
+    ∃ ε > 0, ∃ η > 0, ∃ V : ℝ × ℝ → E,
       AnalyticOnNhd ℝ V (Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η)) ∧
       (∀ q ∈ Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η),
         fderiv ℝ V q (1, 0) = G (q, V q, fderiv ℝ V q (0, 1))) ∧
       ∀ r ∈ Ioo (s₀ - η) (s₀ + η), V (0, r) = V₀ r := sorry
 
+private theorem an_fst {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {f : X → Y × Z} {x : X} (hf : AnalyticAt ℝ f x) : AnalyticAt ℝ (fun y => (f y).1) x :=
+  AnalyticAt.comp (g := fun p : Y × Z => p.1) analyticAt_fst hf
+
+private theorem an_snd {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {f : X → Y × Z} {x : X} (hf : AnalyticAt ℝ f x) : AnalyticAt ℝ (fun y => (f y).2) x :=
+  AnalyticAt.comp (g := fun p : Y × Z => p.2) analyticAt_snd hf
+
+private theorem clm_d₁ {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (π : Y →L[ℝ] ℝ)
+    {V : ℝ × ℝ → Y} {q : ℝ × ℝ} (hV : DifferentiableAt ℝ V q) :
+    d₁ (fun q => π (V q)) q = π (fderiv ℝ V q (1, 0)) := by
+  have e : fderiv ℝ (fun q => π (V q)) q = π.comp (fderiv ℝ V q) :=
+    (π.hasFDerivAt.comp q hV.hasFDerivAt).fderiv
+  simp only [d₁, e]
+  rfl
+
+private theorem clm_d₂ {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (π : Y →L[ℝ] ℝ)
+    {V : ℝ × ℝ → Y} {q : ℝ × ℝ} (hV : DifferentiableAt ℝ V q) :
+    d₂ (fun q => π (V q)) q = π (fderiv ℝ V q (0, 1)) := by
+  have e : fderiv ℝ (fun q => π (V q)) q = π.comp (fderiv ℝ V q) :=
+    (π.hasFDerivAt.comp q hV.hasFDerivAt).fderiv
+  simp only [d₂, e]
+  rfl
+
+private theorem d₁_sub {f k : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : DifferentiableAt ℝ f q)
+    (hk : DifferentiableAt ℝ k q) : d₁ (fun q => f q - k q) q = d₁ f q - d₁ k q := by
+  simp only [d₁, fderiv_fun_sub hf hk, sub_apply]
+
+/-- A function with zero time derivative on a box equals its initial value. -/
+private theorem eq_initial {f : ℝ × ℝ → ℝ} {ρ s₀ : ℝ} (hρ : 0 < ρ)
+    (hf : ∀ q ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ), DifferentiableAt ℝ f q)
+    (h0 : ∀ q ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ), d₁ f q = 0) :
+    ∀ q ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ), f q = f (0, q.2) := by
+  rintro ⟨t, r⟩ ⟨ht, hr⟩
+  have hd : ∀ τ ∈ Ioo (-ρ) ρ, HasDerivAt (fun τ => f (τ, r)) 0 τ := fun τ hτ => by
+    have := hasDerivAt_row (hf (τ, r) ⟨hτ, hr⟩)
+    rwa [h0 (τ, r) ⟨hτ, hr⟩] at this
+  exact isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
+    (fun τ hτ => (hd τ hτ).differentiableAt.differentiableWithinAt) (fun τ hτ => (hd τ hτ).deriv)
+    ht ⟨by linarith, hρ⟩
+
 /-- Local Cauchy–Kovalevskaya for uₜₜ = F(t,s,u,uₜ,uₛ,uₜₛ,uₛₛ) about one initial point.
 Only analyticity at the point is assumed: of g and h at s₀, and of F at the initial jet.
-Proof: `firstOrderLocal` for V = (u, p, w) with Vₜ = (w, wₛ, F(t,s,u,w,p,wₛ,pₛ)) and data
-(g, g', h); then p = uₛ, since (p − uₛ)ₜ = wₛ − (uₜ)ₛ = 0 and p − uₛ = 0 at t = 0. -/
+Proof: `quasilinearLocal` for V = (u, p, q, a, b, c) with
+uₜ = q, pₜ = b, qₜ = c, aₜ = bₛ, bₜ = cₛ, cₜ = DF(Φ)((1,0), q, (c,b), (cₛ,bₛ)), Φ = (t,s,u,q,p,b,a),
+and data (g, g', h, g'', h', F(J)). The four defects p − uₛ, a − pₛ, b − qₛ and c − F(Φ) have zero
+time derivative and vanish initially. -/
 theorem localExistence {F : Args → ℝ} {g h : ℝ → ℝ} {s₀ : ℝ}
     (hg : AnalyticAt ℝ g s₀) (hh : AnalyticAt ℝ h s₀) (hF : AnalyticAt ℝ F (initialJet g h s₀)) :
     ∃ ε > 0, ∃ η > 0, ∃ v : ℝ × ℝ → ℝ,
       AnalyticOnNhd ℝ v (Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η)) ∧
       (∀ q ∈ Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η), d₁ (d₁ v) q = F (jet v q)) ∧
       ∀ r ∈ Ioo (s₀ - η) (s₀ + η), v (0, r) = g r ∧ d₁ v (0, r) = h r := by
-  -- the first-order system
-  set V₀ : ℝ → ℝ × ℝ × ℝ := fun r => (g r, deriv g r, h r) with hV₀
-  set L : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) → Args := fun x =>
-    (x.1, x.2.1.1, (x.2.1.2.2, x.2.1.2.1), (x.2.2.2.2, x.2.2.2.1)) with hL
-  set G : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) → ℝ × ℝ × ℝ := fun x =>
-    (x.2.1.2.2, x.2.2.2.2, F (L x)) with hG
-  have hdV : HasDerivAt V₀ (deriv g s₀, deriv (deriv g) s₀, deriv h s₀) s₀ :=
-    hg.differentiableAt.hasDerivAt.prodMk
-      (hg.deriv.differentiableAt.hasDerivAt.prodMk hh.differentiableAt.hasDerivAt)
-  have hVa : AnalyticAt ℝ V₀ s₀ := hg.prod (hg.deriv.prod hh)
+  -- the quasilinear system for (u, p, q, a, b, c) = (u, uₛ, uₜ, uₛₛ, uₜₛ, uₜₜ)
+  set V₀ : ℝ → ℝ × ℝ × ℝ × ℝ × ℝ × ℝ := fun r =>
+    (g r, deriv g r, h r, deriv (deriv g) r, deriv h r, F (initialJet g h r)) with hV₀
+  set Φ : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) → Args := fun x =>
+    (x.1, x.2.1, (x.2.2.2.1, x.2.2.1), (x.2.2.2.2.2.1, x.2.2.2.2.1)) with hΦ
+  set G : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) →
+      ℝ × ℝ × ℝ × ℝ × ℝ × ℝ := fun x =>
+    (x.2.1.2.2.1, x.2.1.2.2.2.2.1, x.2.1.2.2.2.2.2, x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2,
+      fderiv ℝ F (Φ (x.1, x.2.1)) (((1 : ℝ), (0 : ℝ)), x.2.1.2.2.1,
+        (x.2.1.2.2.2.2.2, x.2.1.2.2.2.2.1), (x.2.2.2.2.2.2.2, x.2.2.2.2.2.2.1))) with hG
+  have hJ : AnalyticAt ℝ (initialJet g h) s₀ :=
+    (analyticAt_const.prod analyticAt_id).prod
+      (hg.prod ((hh.prod hg.deriv).prod (hh.deriv.prod hg.deriv.deriv)))
+  have hVa : AnalyticAt ℝ V₀ s₀ :=
+    hg.prod (hg.deriv.prod (hh.prod (hg.deriv.deriv.prod (hh.deriv.prod (hF.comp hJ)))))
   have hGa : AnalyticAt ℝ G (((0 : ℝ), s₀), V₀ s₀, deriv V₀ s₀) := by
-    rw [hdV.deriv]
-    set x₀ : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) :=
-      (((0 : ℝ), s₀), V₀ s₀, (deriv g s₀, deriv (deriv g) s₀, deriv h s₀))
-    have pS : AnalyticAt ℝ (fun x : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) => x.2) x₀ := analyticAt_snd
-    have p1 : AnalyticAt ℝ (fun x : (ℝ × ℝ) × (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) => x.1) x₀ := analyticAt_fst
-    have p21 := AnalyticAt.comp (g := fun y : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) => y.1) analyticAt_fst pS
-    have p22 := AnalyticAt.comp (g := fun y : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) => y.2) analyticAt_snd pS
-    have p211 := AnalyticAt.comp (g := fun y : ℝ × ℝ × ℝ => y.1) analyticAt_fst p21
-    have p212 := AnalyticAt.comp (g := fun y : ℝ × ℝ × ℝ => y.2) analyticAt_snd p21
-    have p2121 := AnalyticAt.comp (g := fun y : ℝ × ℝ => y.1) analyticAt_fst p212
-    have p2122 := AnalyticAt.comp (g := fun y : ℝ × ℝ => y.2) analyticAt_snd p212
-    have p222 := AnalyticAt.comp (g := fun y : ℝ × ℝ × ℝ => y.2) analyticAt_snd p22
-    have p2221 := AnalyticAt.comp (g := fun y : ℝ × ℝ => y.1) analyticAt_fst p222
-    have p2222 := AnalyticAt.comp (g := fun y : ℝ × ℝ => y.2) analyticAt_snd p222
-    have hLa : AnalyticAt ℝ L x₀ :=
-      p1.prod (p211.prod ((p2122.prod p2121).prod (p2222.prod p2221)))
-    have hFL : AnalyticAt ℝ F (L x₀) := hF
-    exact p2122.prod (p2222.prod (hFL.comp hLa))
-  obtain ⟨ε, hε, η, hη, V, hVan, hVe, hVd⟩ := firstOrderLocal hVa hGa
+    set x₀ : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) :=
+      (((0 : ℝ), s₀), V₀ s₀, deriv V₀ s₀)
+    have I : AnalyticAt ℝ (fun x : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) =>
+      x) x₀ := analyticAt_id
+    have vY := an_fst I
+    have vV := an_fst (an_snd I)
+    have vW := an_snd (an_snd I)
+    have cu := an_fst vV
+    have cp := an_fst (an_snd vV)
+    have cq := an_fst (an_snd (an_snd vV))
+    have ca := an_fst (an_snd (an_snd (an_snd vV)))
+    have cb := an_fst (an_snd (an_snd (an_snd (an_snd vV))))
+    have cc := an_snd (an_snd (an_snd (an_snd (an_snd vV))))
+    have wb := an_fst (an_snd (an_snd (an_snd (an_snd vW))))
+    have wc := an_snd (an_snd (an_snd (an_snd (an_snd vW))))
+    have hΦx : AnalyticAt ℝ (fun x : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) ×
+        (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) => Φ (x.1, x.2.1)) x₀ :=
+      vY.prod (cu.prod ((cq.prod cp).prod (cb.prod ca)))
+    have hDF : AnalyticAt ℝ (fun x : (ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) ×
+        (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) => fderiv ℝ F (Φ (x.1, x.2.1))) x₀ :=
+      AnalyticAt.comp (g := fderiv ℝ F) hF.fderiv hΦx
+    have hℓ := (analyticAt_const (v := (((1 : ℝ), (0 : ℝ)) : ℝ × ℝ))).prod
+      (cq.prod ((cc.prod cb).prod (wc.prod wb)))
+    have hev := AnalyticAt.comp (g := fun z : (Args →L[ℝ] ℝ) × Args => z.1 z.2)
+      ((ContinuousLinearMap.id ℝ (Args →L[ℝ] ℝ)).analyticAt_bilinear _) (hDF.prod hℓ)
+    exact cq.prod (cb.prod (cc.prod (wb.prod (wc.prod hev))))
+  have affine : ∀ x v w w' (c : ℝ),
+      G (x, v, w + c • w') = G (x, v, w) + c • (G (x, v, w') - G (x, v, 0)) := by
+    intro x v w w' c
+    simp only [hG]
+    set T := fderiv ℝ F (Φ (x, v))
+    have hl : ((((1 : ℝ), (0 : ℝ)), v.2.2.1, (v.2.2.2.2.2, v.2.2.2.2.1),
+        ((w + c • w').2.2.2.2.2, (w + c • w').2.2.2.2.1)) : Args) =
+        (((1, 0), v.2.2.1, (v.2.2.2.2.2, v.2.2.2.2.1), (w.2.2.2.2.2, w.2.2.2.2.1)) : Args) +
+        c • ((((1, 0), v.2.2.1, (v.2.2.2.2.2, v.2.2.2.2.1), (w'.2.2.2.2.2, w'.2.2.2.2.1)) : Args) -
+          (((1, 0), v.2.2.1, (v.2.2.2.2.2, v.2.2.2.2.1),
+            ((0 : ℝ × ℝ × ℝ × ℝ × ℝ × ℝ).2.2.2.2.2, (0 : ℝ × ℝ × ℝ × ℝ × ℝ × ℝ).2.2.2.2.1)) : Args)) := by
+      simp
+    rw [hl, map_add, map_smul, map_sub]
+    simp
+  obtain ⟨ε, hε, η, hη, V, hVan, hVe, hVd⟩ := quasilinearLocal hVa hGa affine
   set B := Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η) with hB
   have hBo : IsOpen B := isOpen_Ioo.prod isOpen_Ioo
-  set u : ℝ × ℝ → ℝ := fun q => (V q).1 with hu
-  set p : ℝ × ℝ → ℝ := fun q => (V q).2.1 with hp
-  set w : ℝ × ℝ → ℝ := fun q => (V q).2.2 with hw
-  have au : AnalyticOnNhd ℝ u B := fun q hq => analyticAt_fst.comp (hVan q hq)
-  have ap : AnalyticOnNhd ℝ p B := fun q hq =>
-    analyticAt_fst.comp (analyticAt_snd.comp (hVan q hq))
-  have aw : AnalyticOnNhd ℝ w B := fun q hq =>
-    analyticAt_snd.comp (analyticAt_snd.comp (hVan q hq))
-  -- componentwise derivatives
-  have du : ∀ q ∈ B, ∀ e : ℝ × ℝ, fderiv ℝ u q e = (fderiv ℝ V q e).1 := fun q hq e => by
-    rw [(hVan q hq).differentiableAt.hasFDerivAt.fst.fderiv]; rfl
-  have dp : ∀ q ∈ B, ∀ e : ℝ × ℝ, fderiv ℝ p q e = (fderiv ℝ V q e).2.1 := fun q hq e => by
-    rw [(hVan q hq).differentiableAt.hasFDerivAt.snd.fst.fderiv]; rfl
-  have dw : ∀ q ∈ B, ∀ e : ℝ × ℝ, fderiv ℝ w q e = (fderiv ℝ V q e).2.2 := fun q hq e => by
-    rw [(hVan q hq).differentiableAt.hasFDerivAt.snd.snd.fderiv]; rfl
-  have eu : ∀ q ∈ B, d₁ u q = w q := fun q hq => by
-    simp only [d₁]; rw [du q hq, hVe q hq]
-  have ep : ∀ q ∈ B, d₁ p q = d₂ w q := fun q hq => by
-    simp only [d₁, d₂]; rw [dp q hq, dw q hq, hVe q hq]
-  have ew : ∀ q ∈ B, d₁ w q = F (q, u q, (w q, p q), (d₂ w q, d₂ p q)) := fun q hq => by
-    simp only [d₁, d₂]; rw [dw q hq, dp q hq, dw q hq, hVe q hq]
-  have evu : ∀ q ∈ B, d₁ u =ᶠ[𝓝 q] w := fun q hq => by
-    filter_upwards [hBo.mem_nhds hq] with y hy using eu y hy
-  have memB : ∀ {t r : ℝ}, t ∈ Ioo (-ε) ε → r ∈ Ioo (s₀ - η) (s₀ + η) → (t, r) ∈ B :=
-    fun ht hr => ⟨ht, hr⟩
-  have m0 : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩
-  -- the initial tangential derivative
-  have du0 : ∀ r ∈ Ioo (s₀ - η) (s₀ + η), d₂ u (0, r) = deriv g r := fun r hr => by
-    rw [← (hasDerivAt_col (au _ (memB m0 hr)).differentiableAt).deriv]
+  -- the six components
+  let s1 := ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ × ℝ × ℝ × ℝ)
+  let s2 := (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ × ℝ × ℝ)).comp s1
+  let s3 := (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ × ℝ)).comp s2
+  let s4 := (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)).comp s3
+  let πu := ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ × ℝ × ℝ × ℝ)
+  let πp := (ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ × ℝ × ℝ)).comp s1
+  let πq := (ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ × ℝ)).comp s2
+  let πa := (ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)).comp s3
+  let πb := (ContinuousLinearMap.fst ℝ ℝ ℝ).comp s4
+  let πc := (ContinuousLinearMap.snd ℝ ℝ ℝ).comp s4
+  set u : ℝ × ℝ → ℝ := fun q => πu (V q) with hu
+  set p : ℝ × ℝ → ℝ := fun q => πp (V q) with hp
+  set qq : ℝ × ℝ → ℝ := fun q => πq (V q) with hqq
+  set a : ℝ × ℝ → ℝ := fun q => πa (V q) with ha
+  set b : ℝ × ℝ → ℝ := fun q => πb (V q) with hb
+  set c : ℝ × ℝ → ℝ := fun q => πc (V q) with hc
+  have an : ∀ π : (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) →L[ℝ] ℝ, AnalyticOnNhd ℝ (fun q => π (V q)) B :=
+    fun π q hq => (π.analyticAt _).comp (hVan q hq)
+  have dV : ∀ q ∈ B, DifferentiableAt ℝ V q := fun q hq => (hVan q hq).differentiableAt
+  -- the six equations
+  have e_u : ∀ q ∈ B, d₁ u q = qq q := fun q hq => by rw [clm_d₁ _ (dV q hq), hVe q hq]; rfl
+  have e_p : ∀ q ∈ B, d₁ p q = b q := fun q hq => by rw [clm_d₁ _ (dV q hq), hVe q hq]; rfl
+  have e_q : ∀ q ∈ B, d₁ qq q = c q := fun q hq => by rw [clm_d₁ _ (dV q hq), hVe q hq]; rfl
+  have e_a : ∀ q ∈ B, d₁ a q = d₂ b q := fun q hq => by
+    rw [clm_d₁ _ (dV q hq), clm_d₂ _ (dV q hq), hVe q hq]; rfl
+  have e_b : ∀ q ∈ B, d₁ b q = d₂ c q := fun q hq => by
+    rw [clm_d₁ _ (dV q hq), clm_d₂ _ (dV q hq), hVe q hq]; rfl
+  set Ψ : ℝ × ℝ → Args := fun q => (q, u q, (qq q, p q), (b q, a q)) with hΨ
+  have e_c : ∀ q ∈ B, d₁ c q =
+      fderiv ℝ F (Ψ q) (((1 : ℝ), (0 : ℝ)), qq q, (c q, b q), (d₂ c q, d₂ b q)) := fun q hq => by
+    rw [clm_d₁ _ (dV q hq), clm_d₂ _ (dV q hq), clm_d₂ _ (dV q hq), hVe q hq]; rfl
+  -- initial values
+  have i_all : ∀ r ∈ Ioo (s₀ - η) (s₀ + η), u (0, r) = g r ∧ p (0, r) = deriv g r ∧
+      qq (0, r) = h r ∧ a (0, r) = deriv (deriv g) r ∧ b (0, r) = deriv h r ∧
+      c (0, r) = F (initialJet g h r) := fun r hr => by
+    have := hVd r hr
+    simp only [hu, hp, hqq, ha, hb, hc]
+    rw [this]
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  have hΨ0 : ∀ r ∈ Ioo (s₀ - η) (s₀ + η), Ψ (0, r) = initialJet g h r := fun r hr => by
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := i_all r hr
+    simp only [hΨ, initialJet, h1, h2, h3, h4, h5]
+  -- shrink to a box on which F is analytic along Ψ
+  have hs₀ : ((0 : ℝ), s₀) ∈ B := ⟨⟨by linarith, hε⟩, ⟨by linarith, by linarith⟩⟩
+  have hΨc : ContinuousAt Ψ ((0 : ℝ), s₀) := by
+    have k := fun π : (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) →L[ℝ] ℝ => (an π _ hs₀).continuousAt
+    exact continuousAt_id.prodMk ((k πu).prodMk (((k πq).prodMk (k πp)).prodMk
+      ((k πb).prodMk (k πa))))
+  have evF : ∀ᶠ q in 𝓝 ((0 : ℝ), s₀), AnalyticAt ℝ F (Ψ q) := by
+    have := hF.eventually_analyticAt
+    rw [← hΨ0 s₀ ⟨by linarith, by linarith⟩] at this
+    exact hΨc.eventually this
+  obtain ⟨ρ, hρ, hball⟩ := Metric.eventually_nhds_iff_ball.1
+    (evF.and (hBo.mem_nhds hs₀))
+  set B' := Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ) with hB'
+  have hball' : ball ((0 : ℝ), s₀) ρ = B' := by
+    rw [← ball_prod_same, Real.ball_eq_Ioo, Real.ball_eq_Ioo, zero_sub, zero_add]
+  have inB : ∀ q ∈ B', q ∈ B := fun q hq => (hball q (hball' ▸ hq)).2
+  have FΨ : ∀ q ∈ B', AnalyticAt ℝ F (Ψ q) := fun q hq => (hball q (hball' ▸ hq)).1
+  have hB'o : IsOpen B' := isOpen_Ioo.prod isOpen_Ioo
+  have inI : ∀ r ∈ Ioo (s₀ - ρ) (s₀ + ρ), r ∈ Ioo (s₀ - η) (s₀ + η) := fun r hr =>
+    (inB (0, r) ⟨⟨by linarith, hρ⟩, hr⟩).2
+  have m0 : ∀ r ∈ Ioo (s₀ - ρ) (s₀ + ρ), ((0 : ℝ), r) ∈ B' := fun r hr => ⟨⟨by linarith, hρ⟩, hr⟩
+  have aB : ∀ π : (ℝ × ℝ × ℝ × ℝ × ℝ × ℝ) →L[ℝ] ℝ, ∀ q ∈ B',
+      AnalyticAt ℝ (fun q => π (V q)) q := fun π q hq => an π q (inB q hq)
+  have ev : ∀ {f k : ℝ × ℝ → ℝ}, (∀ q ∈ B', f q = k q) → ∀ q ∈ B', f =ᶠ[𝓝 q] k :=
+    fun hfk q hq => Filter.mem_of_superset (hB'o.mem_nhds hq) hfk
+  -- initial tangential derivatives
+  have i_d₂ : ∀ (f : ℝ × ℝ → ℝ) (φ : ℝ → ℝ), (∀ q ∈ B', AnalyticAt ℝ f q) →
+      (∀ r ∈ Ioo (s₀ - ρ) (s₀ + ρ), f (0, r) = φ r) →
+      ∀ r ∈ Ioo (s₀ - ρ) (s₀ + ρ), d₂ f (0, r) = deriv φ r := fun f φ hf hfφ r hr => by
+    rw [← (hasDerivAt_col (hf _ (m0 r hr)).differentiableAt).deriv]
     apply Filter.EventuallyEq.deriv_eq
-    filter_upwards [isOpen_Ioo.mem_nhds hr] with r' hr'
-    show (V (0, r')).1 = g r'
-    rw [hVd r' hr']
-  -- consistency: p = uₛ on the box
-  have cons : ∀ q ∈ B, p q = d₂ u q := by
-    rintro ⟨t, r⟩ ⟨ht, hr⟩
-    have hd : ∀ τ ∈ Ioo (-ε) ε, HasDerivAt (fun τ => p (τ, r) - d₂ u (τ, r)) 0 τ := by
-      intro τ hτ
-      have hq := memB hτ hr
-      have h1 := hasDerivAt_row (ap _ hq).differentiableAt
-      have h2 := hasDerivAt_row (analyticAt_d₂ (au _ hq)).differentiableAt
-      have e2 : d₁ (d₂ u) (τ, r) = d₂ w (τ, r) := by
-        rw [← d₂_d₁ (au _ hq), (d₂_eventuallyEq (evu _ hq)).eq_of_nhds]
-      have := h1.sub h2
-      rwa [ep _ hq, e2, sub_self] at this
-    have hconst := isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-      (fun τ hτ => (hd τ hτ).differentiableAt.differentiableWithinAt)
-      (fun τ hτ => (hd τ hτ).deriv) ht m0
-    have h0 : p (0, r) - d₂ u (0, r) = 0 := by
-      rw [du0 r hr]
-      show (V (0, r)).2.1 - deriv g r = 0
-      rw [hVd r hr, sub_self]
-    have := hconst.trans h0
-    exact sub_eq_zero.1 this
-  have evp : ∀ q ∈ B, d₂ u =ᶠ[𝓝 q] p := fun q hq => by
-    filter_upwards [hBo.mem_nhds hq] with y hy using (cons y hy).symm
-  refine ⟨ε, hε, η, hη, u, au, fun q hq => ?_, fun r hr => ⟨?_, ?_⟩⟩
-  · have hj : jet u q = (q, u q, (w q, p q), (d₂ w q, d₂ p q)) := by
-      simp only [jet]
-      rw [(evu q hq).eq_of_nhds, (evp q hq).eq_of_nhds, (d₂_eventuallyEq (evu q hq)).eq_of_nhds,
-        (d₂_eventuallyEq (evp q hq)).eq_of_nhds]
-    rw [(d₁_eventuallyEq (evu q hq)).eq_of_nhds, ew q hq, hj]
-  · show (V (0, r)).1 = g r
-    rw [hVd r hr]
-  · rw [eu _ (memB m0 hr)]
-    show (V (0, r)).2.2 = h r
-    rw [hVd r hr]
+    filter_upwards [isOpen_Ioo.mem_nhds hr] with r' hr' using hfφ r' hr'
+  -- defect b − qₛ
+  have D2 : ∀ q ∈ B', b q = d₂ qq q := by
+    have hd : ∀ q ∈ B', d₁ (fun q => b q - d₂ qq q) q = 0 := fun q hq => by
+      rw [d₁_sub (aB πb q hq).differentiableAt (analyticAt_d₂ (aB πq q hq)).differentiableAt,
+        ← d₂_d₁ (aB πq q hq), (d₂_eventuallyEq (ev (fun q hq => e_q q (inB q hq)) q hq)).eq_of_nhds,
+        e_b q (inB q hq), sub_self]
+    have := eq_initial hρ (fun q hq => ((aB πb q hq).sub
+      (analyticAt_d₂ (aB πq q hq))).differentiableAt) hd
+    intro q hq
+    have h0 : b (0, q.2) - d₂ qq (0, q.2) = 0 := by
+      rw [i_d₂ qq h (aB πq) (fun r hr => (i_all r (inI r hr)).2.2.1) q.2 hq.2,
+        (i_all q.2 (inI q.2 hq.2)).2.2.2.2.1, sub_self]
+    exact sub_eq_zero.1 ((this q hq).trans h0)
+  -- defect p − uₛ
+  have D1 : ∀ q ∈ B', p q = d₂ u q := by
+    have hd : ∀ q ∈ B', d₁ (fun q => p q - d₂ u q) q = 0 := fun q hq => by
+      rw [d₁_sub (aB πp q hq).differentiableAt (analyticAt_d₂ (aB πu q hq)).differentiableAt,
+        ← d₂_d₁ (aB πu q hq), (d₂_eventuallyEq (ev (fun q hq => e_u q (inB q hq)) q hq)).eq_of_nhds,
+        e_p q (inB q hq), D2 q hq, sub_self]
+    have := eq_initial hρ (fun q hq => ((aB πp q hq).sub
+      (analyticAt_d₂ (aB πu q hq))).differentiableAt) hd
+    intro q hq
+    have h0 : p (0, q.2) - d₂ u (0, q.2) = 0 := by
+      rw [i_d₂ u g (aB πu) (fun r hr => (i_all r (inI r hr)).1) q.2 hq.2,
+        (i_all q.2 (inI q.2 hq.2)).2.1, sub_self]
+    exact sub_eq_zero.1 ((this q hq).trans h0)
+  -- defect a − pₛ
+  have D3 : ∀ q ∈ B', a q = d₂ p q := by
+    have hd : ∀ q ∈ B', d₁ (fun q => a q - d₂ p q) q = 0 := fun q hq => by
+      rw [d₁_sub (aB πa q hq).differentiableAt (analyticAt_d₂ (aB πp q hq)).differentiableAt,
+        ← d₂_d₁ (aB πp q hq), (d₂_eventuallyEq (ev (fun q hq => e_p q (inB q hq)) q hq)).eq_of_nhds,
+        e_a q (inB q hq), sub_self]
+    have := eq_initial hρ (fun q hq => ((aB πa q hq).sub
+      (analyticAt_d₂ (aB πp q hq))).differentiableAt) hd
+    intro q hq
+    have h0 : a (0, q.2) - d₂ p (0, q.2) = 0 := by
+      rw [i_d₂ p (deriv g) (aB πp) (fun r hr => (i_all r (inI r hr)).2.1) q.2 hq.2,
+        (i_all q.2 (inI q.2 hq.2)).2.2.2.1, sub_self]
+    exact sub_eq_zero.1 ((this q hq).trans h0)
+  -- defect c − F(Ψ)
+  have hΨd : ∀ q ∈ B', HasFDerivAt Ψ ((ContinuousLinearMap.id ℝ (ℝ × ℝ)).prod
+      ((fderiv ℝ u q).prod (((fderiv ℝ qq q).prod (fderiv ℝ p q)).prod
+        ((fderiv ℝ b q).prod (fderiv ℝ a q))))) q := fun q hq =>
+    (hasFDerivAt_id q).prodMk ((aB πu q hq).differentiableAt.hasFDerivAt.prodMk
+      (((aB πq q hq).differentiableAt.hasFDerivAt.prodMk
+        (aB πp q hq).differentiableAt.hasFDerivAt).prodMk
+        ((aB πb q hq).differentiableAt.hasFDerivAt.prodMk
+          (aB πa q hq).differentiableAt.hasFDerivAt)))
+  have dFΨ : ∀ q ∈ B', d₁ (fun q => F (Ψ q)) q =
+      fderiv ℝ F (Ψ q) (((1 : ℝ), (0 : ℝ)), d₁ u q, (d₁ qq q, d₁ p q), (d₁ b q, d₁ a q)) :=
+    fun q hq => by
+      have e : fderiv ℝ (fun q => F (Ψ q)) q = (fderiv ℝ F (Ψ q)).comp
+          ((ContinuousLinearMap.id ℝ (ℝ × ℝ)).prod ((fderiv ℝ u q).prod
+            (((fderiv ℝ qq q).prod (fderiv ℝ p q)).prod ((fderiv ℝ b q).prod (fderiv ℝ a q))))) :=
+        ((FΨ q hq).differentiableAt.hasFDerivAt.comp q (hΨd q hq)).fderiv
+      simp only [d₁, e]
+      rfl
+  have D4 : ∀ q ∈ B', c q = F (Ψ q) := by
+    have hd : ∀ q ∈ B', d₁ (fun q => c q - F (Ψ q)) q = 0 := fun q hq => by
+      have dk : DifferentiableAt ℝ (fun q => F (Ψ q)) q :=
+        (FΨ q hq).differentiableAt.comp q (hΨd q hq).differentiableAt
+      rw [d₁_sub (aB πc q hq).differentiableAt dk, dFΨ q hq,
+        e_c q (inB q hq), e_u q (inB q hq), e_q q (inB q hq), e_p q (inB q hq),
+        e_b q (inB q hq), e_a q (inB q hq), sub_self]
+    have := eq_initial hρ (fun q hq => (aB πc q hq).differentiableAt.sub
+      ((FΨ q hq).differentiableAt.comp q (hΨd q hq).differentiableAt)) hd
+    intro q hq
+    have h0 : c (0, q.2) - F (Ψ (0, q.2)) = 0 := by
+      rw [hΨ0 q.2 (inI q.2 hq.2), (i_all q.2 (inI q.2 hq.2)).2.2.2.2.2, sub_self]
+    exact sub_eq_zero.1 ((this q hq).trans h0)
+  -- the scalar solution
+  refine ⟨ρ, hρ, ρ, hρ, u, aB πu, fun q hq => ?_, fun r hr => ⟨?_, ?_⟩⟩
+  · have eu := ev (fun q hq => e_u q (inB q hq)) q hq
+    have eus := ev (fun q hq => (D1 q hq).symm) q hq
+    have hj : jet u q = Ψ q := by
+      simp only [jet, hΨ]
+      rw [eu.eq_of_nhds, eus.eq_of_nhds, (d₂_eventuallyEq eu).eq_of_nhds,
+        (d₂_eventuallyEq eus).eq_of_nhds, ← D2 q hq, ← D3 q hq]
+    rw [(d₁_eventuallyEq eu).eq_of_nhds, e_q q (inB q hq), hj, D4 q hq]
+  · exact (i_all r (inI r hr)).1
+  · rw [e_u _ (inB _ (m0 r hr))]
+    exact (i_all r (inI r hr)).2.2.1
 
 end CK
 
