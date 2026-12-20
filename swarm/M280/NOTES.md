@@ -1,4 +1,4 @@
-STATUS 08:18 | now: O.4 (formulas (22), facts 1-2), then B4.4c outline | since last: E1b and E2b body expanded; J2 proved in full by a transport lemma (no Cauchy-Kovalevskaya), symbolic check passes | next: final result.md and sync
+STATUS 08:32 | now: consistency pass over split.md and result.md | since last: O.4 written; shear proof scanned on 25 shapes (PASS); symbolic check extended to (22) (24 identities, PASS) | next: final sync and return
 
 # M280 notes
 
@@ -37,7 +37,9 @@ Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`
 - `shear_check.py`, `shear_check.txt`: the formula against a finite difference, five samples, PASS.
 - `proofs/B4.5_E1b.md`: rotation §3 as 12 steps; the leading inverse has an explicit determinant, so no compactness; j_1 = 7.
 - `proofs/B4.5_E2b.md`: (25)-(29) in three cases with the exact phase; O.1 recursion.
-- `shear_algebra.py`, `.txt`: 20 exact identities of the shear proof (sympy), PASS.
+- `shear_algebra.py`, `.txt`: 24 exact identities of the shear proof and of (22) (sympy), PASS.
+- `shear_scan.py`, `.txt`: the chain of Step D on 25 shapes, PASS.
+- `proofs/B4.5_O4.md`: (22) in general strength, facts 1-2.
 - `result.md`.
 
 - J2: the accepted proof needs an analytic model shell (Cauchy–Kovalevskaya). Lemma T of

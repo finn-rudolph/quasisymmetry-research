@@ -118,4 +118,38 @@ Xc = sp.Symbol("Xc")
 cub = (Xc - a0 - Xc*(K0 - P0*Xc/2)**2).subs(shape)
 zero(cub + (P0**2/4).subs(shape)*(Xc + m*v)*(Xc - m*(1 - e))*(Xc - m*(1 + e)),
      "cubic has roots -mv, m(1-e), m(1+e)")
+
+# --- (22) of sources.md: the phase geometry on the join, unit strength --------
+xx, Aq, Ap, zeta, zetap, Kq, Pq = sp.symbols("x A Aprime zeta zetaprime K0q P0q", real=True)
+G2q = xx - Aq**2
+U0q = Kq - xx*Pq/2
+# omega + C = (A + zeta x) * s, s = (x G0^2)^(-1/2); work with rational quantities only
+num = Aq + zeta*xx
+Xx = 2*xx*U0q/G2q                              # X x
+XG2 = Xx - 2*Aq*Ap                             # X (G0^2)
+ellk = Pq*xx/G2q + Aq**2*U0q/G2q**2            # ell k
+Xlogs = -(Xx/xx + XG2/G2q)/2
+Jc_over_s = Ap + zetap*xx + zeta*Xx + num*(Xlogs - ellk)   # J_c / s, J_c = (X - ell k)(omega + C)
+lhs = G2q**2/xx*Jc_over_s                      # rho G0^5/x * s = G0^4/x
+rhs = (zetap - Pq*zeta)*G2q**2 + (1 + Aq*zeta)*(Ap*G2q + Aq*(Aq**2*Pq - 2*Kq))
+zero(lhs - rhs, "(22): rho G0^5/x * J_c")
+gc = (1/xx + num**2/(xx*G2q))/G2q               # c^2 (rho^-2 + (omega+C)^2), c^2 = 1/G0^2
+zero(gc - zeta**2/G2q - (1 + Aq*zeta)**2/G2q**2, "(22): g_c")
+# X log(rho G0) + ell k, check section 6
+zero(-Xlogs + ellk - 2*xx*U0q/G2q**2 - (xx*Pq - Aq*Ap)/G2q, "X log(rho G0) + ell k")
+
+# --- (22) in general strength: G^2 = x Phi0 - A^2, X(G^2) = Phi0 Xx + x Phi1 - 2 A A' ----
+F0, F1, zh, zhp = sp.symbols("Phi0g Phi1g zetahat zetahatprime", real=True)
+G2g = xx*F0 - Aq**2
+Xxg = 2*xx*U0q/G2g
+XG2g = F0*Xxg + xx*F1 - 2*Aq*Ap
+ellkg = Pq*xx/G2g + Aq**2*U0q/G2g**2
+numg = Aq + zh*xx                                # omega + C = (A + zetahat x)/(rho G)
+Jg = Ap + zhp*xx + zh*Xxg + numg*(-(Xxg/xx + XG2g/G2g)/2 - ellkg)
+lhsg = G2g**2/xx*Jg
+rhsg = ((zhp - (Pq + F1/2)*zh/F0)*G2g**2
+        + (F0 + Aq*zh)*((Ap - F1*Aq/(2*F0))*G2g + Aq*(Aq**2*Pq - 2*Kq*F0)/F0))
+zero(lhsg - rhsg, "(22) in general strength: rho G^5/x * J_c")
+gcg = (1/xx + numg**2/(xx*G2g))/G2g
+zero(gcg - (zh**2/G2g + (F0 + Aq*zh)**2/G2g**2)/F0, "(22) in general strength: g_c")
 print("ALL OK")

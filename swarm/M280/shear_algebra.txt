@@ -17,4 +17,9 @@ ok: general-Phi form of (C) = unit (C) in scaled variables
 ok: (star star): coefficient of J1
 ok: (star star): coefficient of J2
 ok: cubic has roots -mv, m(1-e), m(1+e)
+ok: (22): rho G0^5/x * J_c
+ok: (22): g_c
+ok: X log(rho G0) + ell k
+ok: (22) in general strength: rho G^5/x * J_c
+ok: (22) in general strength: g_c
 ALL OK
