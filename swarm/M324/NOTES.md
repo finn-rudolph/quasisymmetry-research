@@ -1,12 +1,18 @@
-STATUS 16:40 | now: analyticAt_eval (power series of a double series) | since last: all evaluation lemmas proved except analyticAt_eval; quasilinearLocal depends only on DS.analyticAt_eval | next: build the FormalMultilinearSeries, final checks
+STATUS 16:47 | now: end checks and result.md | since last: analyticAt_eval proved (FormalMultilinearSeries by total degree); eval_subst re-proved (commit 2934d1b had dropped its named sorry while adding eval_mpow, so the stale olean hid it); merged origin/swarm; targeted lake build passes; QS.CauchyKovalevskaya and QS.exists_circularVacuumSolution use only the standard axioms | next: result.md, commit, sync
 
 ## Layout (M324)
 - `lean-pressure/QS/Lib/CauchyKovalevskayaLocal.lean`: `CK.quasilinearLocal` proved from `CK.quasilinearZero`
   (shift W = V − V₀, A = ∂_w G, B = G at w = V₀'; affinity via `affine_step`).
 - `lean-pressure/QS/Lib/CauchyKovalevskayaKernel.lean`: `CK.quasilinearZero` (zero data, Vₜ = A(t,s,V)Vₛ + B(t,s,V))
-  proved from `CK.formalSolution` (proved from `CK.phi_bound`) and `CK.sumSolves` (open).
+  proved from `CK.formalSolution` (proved from `CK.phi_bound`) and `CK.sumSolves` (proved).
 - `lean-pressure/QS/Lib/DoubleSeries.lean`: double series ℕ×ℕ → F, conv/mpow/subst/ds/dt/it/eval, weighted ℓ¹
   norms in ℝ≥0∞, submultiplicativity, binomial weight aʲbᵏ/C(j+k,j).
+- `lean-pressure/QS/Lib/DoubleSeriesEval.lean`: sums of double series: products, powers, substitution,
+  termwise derivatives, analyticity (`evalSeries`: power series grouped by total degree).
+
+## Lesson
+Check importers against a freshly built olean of the imported file. Kernel compiled against a stale
+DoubleSeriesEval olean that still contained the deleted `eval_subst`; only `lake build` exposed it.
 
 ## Mathematics of phi_bound (the CK estimate)
 w(j,k) = aʲ bᵏ / C(j+k,j). Vandermonde gives w(m₁+m₂) ≤ w(m₁)w(m₂). Key: for h = conv β g (ds f),
