@@ -143,14 +143,39 @@ theorem basic (hε : 0 < ε) (hL : 0 < L) (P : Budget) : Linear ε L (Basic ε L
    fun h k => ⟨h.1.sub k.1,h.2.sub k.2⟩, fun h k => ⟨h.mul k.1,k.2.mul h hε hL⟩,
    fun h k e => ⟨k,h.2.replace e⟩⟩
 
-/-- The finite list of derivatives of a row remainder used in E2b. -/
-structure Error (P : Budget) (f : Field) : Prop where
-  val : Est P f
-  m : Est P (dm f)
-  mm : Est P (dm (dm f))
-  X : Est P (chartX f)
+/-- A word of meridional and transverse derivatives, in order of application. -/
+noncomputable def jet : List Bool → Field → Field
+  | [], f => f
+  | true :: w, f => jet w (dm f)
+  | false :: w, f => jet w (chartX f)
+
+def Error (P : Budget) (f : Field) : Prop := ∀ w, Est P (jet w f)
+
+theorem Error.val {P : Budget} (h : Error P f) : Est P f := h []
+
+theorem Error.partialM {P : Budget} (h : Error P f) : Error P (dm f) :=
+  fun w => h (true :: w)
+
+theorem Error.partialX {P : Budget} (h : Error P f) : Error P (chartX f) :=
+  fun w => h (false :: w)
+
+theorem Error.m {P : Budget} (h : Error P f) : Est P (dm f) := h.partialM.val
+
+theorem Error.mm {P : Budget} (h : Error P f) : Est P (dm (dm f)) := h.partialM.m
+
+theorem Error.X {P : Budget} (h : Error P f) : Est P (chartX f) := h.partialX.val
 
 structure Accepts (ε L : ℝ) (P : Budget) (U : Field → Prop) : Prop extends Linear ε L U where
   error : ∀ {f}, SmoothPeriod ε L f → Error P f → U f
+
+theorem Accepts.M {P : Budget} {U : Field → Prop} (hu : Accepts ε L P U) (hε : 0 < ε) :
+    Accepts ε L P (extend U dm) :=
+  ⟨hu.toLinear.extend md hε,fun hf he =>
+    ⟨hu.error hf he,hu.error (md.regular hε hf) he.partialM⟩⟩
+
+theorem Accepts.X {P : Budget} {U : Field → Prop} (hu : Accepts ε L P U) (hε : 0 < ε) :
+    Accepts ε L P (extend U chartX) :=
+  ⟨hu.toLinear.extend xd hε,fun hf he =>
+    ⟨hu.error hf he,hu.error (xd.regular hε hf) he.partialX⟩⟩
 
 end QS.FlatFixed
