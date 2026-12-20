@@ -66,7 +66,9 @@ was already running and continues.
 asking (reopening a frozen row still needs the user's go); (b) when Lean proof writing is ready, start **Opus xhigh**
 proof writers (M numbers, `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh`) without asking. Plan for
 QS.Rigidity: after X316's freeze, P0 (assembly) and proof lanes for B1, B2, B3, B5; B4's lanes after M280 (split)
-and its statements. Mind the 12 GB slice: Lean lanes need 3-4 GB each.
+and its statements. **Memory (the user, 07:25):** don't ration it; proof writers share the mmapped Mathlib
+oleans, so per-lane allocations may sum past 15 GB (the 12 GiB slice cap still protects the machine). The binding
+limits are cores (no overlap, 0-15) and check_lane_slot's six active lanes.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
