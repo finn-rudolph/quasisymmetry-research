@@ -1,4 +1,4 @@
-STATUS 15:05 | now: shear_formula proved up to 3 named lemmas: advance_eq_rotation (7.3), advance_hasDerivAt_density (FV, C.1-C.3), meridian_integral (C.4) | since last: split FV/C.4, glue proved, A^2 < aF0 proved | next: attack meridian_integral or FV pieces
+STATUS 15:46 | now: shear_formula proved up to 3 named lemmas (advance_eq_rotation, advance_hasDerivAt_density, meridian_first_return) | since last: meridian_loop proved (constant mu), loop_integral, cubic factorization | next: attempt meridian_first_return, #print axioms, result.md
 
 # M323 notes
 
