@@ -54,10 +54,29 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ 
 
 /-! ### Open steps -/
 
-/-- J1.6.2–4 (B4.5_J1 §1): the meridian is two graphs over `[a, b]` reflected in `z = z_c`. -/
+/-- J1.6.2–4 (B4.5_J1 §1): the meridian is two graphs over `[a, b]` reflected in `z = z_c`.
+Open: it needs the global structure of the meridian curve (finitely many turns, arcs between
+turns are graphs over `x` with `dz/dx = ∓U/(2√c)`, consecutive arcs mirror images, closing
+forces `∫ₐᵇ U/√c = 0` and exactly two turns). The hypotheses are the facts established on the
+join by `main` (with `U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`). -/
 theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
-    (a b : ℝ) (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA0 : A ≠ 0) (hF₀ : 0 < F₀)
+    (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (hH : ∀ y ∈ leaf V s t₀,
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
+    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
+    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
+    (hBe : ∀ y ∈ leaf V s t₀, inner ℝ (B y) e = -(K - P * ‖rotationField o e y‖ ^ 2 / 2))
+    (hGz : ∀ y ∈ leaf V s t₀, inner ℝ (cross (B y) (Z y)) e ^ 2 =
+      ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (x₀ a b : ℝ) (hx₀ : x₀ < 0) (ha : 0 < a) (hab' : a < b)
+    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
+      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
+    (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
     ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
       (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
       (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ =
@@ -861,7 +880,8 @@ theorem main : IsodynamicJoinGeometry := by
   intro c
   refine ⟨fun y hy => ⟨hρ y hy, hG y hy, hH y hy, hA y hy, hFS y hy, hGρ y hy, hGz y hy⟩,
     x₀, a, b, hx₀, ha, haK, hKb, haF, hroots, hsimple, himage, fun y hy => ⟨?_, fun h0 => ?_⟩,
-    meridian_two_graphs h hm hj a b himage⟩
+    meridian_two_graphs h hm hj (w t₀) P (A t₀) F₀ K hw hP hA0 hF₀ hG hH hA hFS
+      (fun y hy => by rw [hBe y hy]; ring) hGz x₀ a b hx₀ ha hab hroots hpos hsimple himage⟩
   · constructor
     · exact hturn_root y hy
     · intro hxy
