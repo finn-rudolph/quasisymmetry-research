@@ -152,7 +152,17 @@ Robustness:
   proportional to $\epsilon$ would have a libration period of about 2500 turns, beyond the run. Control:
   [scan_eps002.txt](scan_eps002.txt), with $\rho_0\in[0.0116,0.0124]$ and no low-order rational, is monotone,
   with half-run differences at most $3.5\cdot10^{-7}$.
-- Locking ($\epsilon=0.005$, 17 lines, 2000 turns, [lock_eps005.txt](lock_eps005.txt)): LOCKKAM
+- Locking ($\epsilon=0.005$, 17 lines with $\rho_0\in[0.01155,0.01235]$, 2000 turns,
+  [lock_eps005.txt](lock_eps005.txt)).
+  - The 12 lines with $\rho_0\in[0.0116,0.01215]$ have averaged transform $2/3$ within $3\cdot10^{-5}$, ten of
+    them within $3\cdot10^{-6}$, against up to $\pm3.3\cdot10^{-4}$ at 400 turns.
+  - The lines at $0.01155$ and from $0.0122$ on are quasi-periodic: half-run differences about $10^{-6}$,
+    transforms $0.66569$ and $0.66752,\dots$, about $10^{-3}$ from $2/3$.
+  - Inside, the half-run differences stay between $8\cdot10^{-6}$ and $8\cdot10^{-4}$, as expected when each
+    half covers about one libration period.
+  - So the layer is an island chain at $2/3$, $5.5$–$6.5\cdot10^{-4}$ wide in $\rho_0$ along
+    $\vartheta=\varphi=0$. Three lines near its edges deviate by about $2\cdot10^{-5}$ with large half-run
+    differences. They may lie in a thin chaotic layer at the separatrix. Not resolved.
 
 The comparison of the three files was read off the printed tables. A short script for it was not run (see
 NOTES.md, 12:45).

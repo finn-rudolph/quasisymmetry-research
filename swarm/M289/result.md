@@ -33,8 +33,9 @@ graph entries accepted by earlier referees.
 
    For $\lambda=0$ I computed the field off $S$ to tenth normal order and traced lines (N2). Their transform
    varies with the flux label at the predicted rate, $T(0)=13.81$ at amplitude 0.005. At $\iota=2/3$, a normal
-   distance $0.012$ from $S$, they show a resonant layer that survives changes of the numerical parameters
-   ISLANDSHORT. This is the expected picture: a Cantor family of tori with gaps at rationals, not a collar.
+   distance $0.012$ from $S$, they show a resonant layer that survives changes of the numerical parameters.
+   Over 2000 turns the lines in it lock to $2/3$, so it is an island chain, about $6\cdot10^{-4}$ wide. This is
+   the expected picture: a Cantor family of tori with gaps at rationals, not a collar.
 
    So nothing on $S$, and nothing on the invariant tori near it, forces $\iota'=0$. The open step is
    integrability at the rationals that accumulate at $\iota(s_0)$. The extension of this trace does not have it.
@@ -181,7 +182,15 @@ order 10, from Laplace's equation in normal coordinates of $S$, and field lines 
     monotone at 400 turns. An island of width proportional to $\epsilon$ would have a libration period of
     about 2500 turns there, beyond the run. A control scan away from low-order rationals is clean
     ([scan_eps002.txt](scan_eps002.txt): monotone, half-run differences at most $3.5\cdot10^{-7}$).
-  - Locking. LOCK
+  - Locking, decisive. 17 lines with $\rho_0\in[0.01155,0.01235]$ were traced for 2000 turns, about two
+    libration periods, at $\epsilon=0.005$ ([lock_eps005.txt](lock_eps005.txt)).
+    - The 12 lines with $\rho_0\in[0.0116,0.01215]$ have averaged transform equal to $2/3$ within
+      $3\cdot10^{-5}$, ten of them within $3\cdot10^{-6}$. At 400 turns the deviations were up to
+      $\pm3.3\cdot10^{-4}$.
+    - The lines at $0.01155$ and from $0.0122$ on are quasi-periodic, with half-run differences of about
+      $10^{-6}$. Their transforms, $0.66569$ and then $0.66752$ rising, are about $10^{-3}$ from $2/3$.
+    - So the lines inside are locked to $2/3$: an island chain. Along the line $\vartheta=\varphi=0$ its width
+      in $\rho_0$ is between $5.5\cdot10^{-4}$ and $6.5\cdot10^{-4}$, about $0.2\%$ of the minor radius.
 - **Size.** The $(3,2)$ harmonic needs toroidal number 2, so it is of order $\epsilon^2$, and the island width
   is of order $\epsilon$. The line from $\rho_0=-0.012$ lies next to $4/7$, which needs toroidal number 4. Its
   half-run difference is $9\cdot10^{-6}$. The first-order perturbation has toroidal number 1, and no
@@ -303,7 +312,8 @@ All local, cores 10–11, through `swarm/sw run M289 swarm/M289/<script>`:
 | trace_base.py | twist evaluation on tori of revolution | trace_base.txt | PASS |
 | trace_verify.py (two saved traces) | second evaluation of (T) | trace_verify.txt | PASS |
 | extend.py (three saved traces) | N2, twist | extend_eps0.txt, extend_eps002.txt, extend_eps005.txt | PASS (twist within $1.4\cdot10^{-7}$ of the formula) |
-| extend.py ... scan (four runs) | N2, the $2/3$ resonance | scan_eps005.txt, scan_eps005_K12.txt, scan_eps005_b32.txt, scan_eps002.txt | SCANOUTCOME |
+| extend.py ... scan, 400 turns (five runs) | N2, the $2/3$ resonance | scan_eps005.txt, scan_eps005_K12.txt, scan_eps005_b32.txt, scan_eps002.txt, scan_eps002_b.txt | plateau at $2/3$ for $\epsilon=0.005$, stable under order and band limit; at $\epsilon=0.002$ resonance seen, island not resolved; control clean |
+| extend.py ... 2000 scan=0.01155,0.01235,17 | N2, locking test | lock_eps005.txt | 12 lines locked to $2/3$ within $3\cdot10^{-5}$: island chain |
 | trace_probe.py 0.005 10 | which modes carry the residual | (screen, in NOTES) | diagnostic |
 
 Saved traces are in `out/*.npz`. NOTES.md describes the earlier calls of trace.py with isotropic truncation
@@ -313,7 +323,11 @@ overwritten by a later run of the same case. No run is unfinished. No cluster re
 ## Ideas not pursued
 
 - Prove existence of analytic QS traces with Diophantine transform near a QA torus of revolution, by a KAM
-  scheme for (T). The linearisation is a Jordan block along $v$, solvable mode by mode in the toroidal number.
+  scheme for (T). Heuristically, from trace_probe.py, the linearisation is degenerate along $v$ (a Jordan
+  block) and decouples by toroidal number. Not analysed.
+- Test the amplitude scaling of the $2/3$ island with runs of about 5000 turns at $\epsilon=0.002$, and draw
+  Poincaré sections. About 25 minutes per scan on two cores with the present code; vectorising the field
+  evaluation would cut that.
 - Close the resonant gaps numerically, a numerical approach to the integrability question for constant
   $\lambda$.
   - Add to the surface a $(3,2)$ deformation whose amplitude is tuned to cancel the $2/3$ island of N2.
