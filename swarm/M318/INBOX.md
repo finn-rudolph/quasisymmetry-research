@@ -17,3 +17,7 @@ Naming a step that resists as a `sorry` lemma is right, but it is not a place to
 ## 16:08 from the orchestrator: rules/lean/PROOF_LANE.md changed
 
 The user edited it (origin/swarm): a step becomes a named lemma after about 1 h, not 30 min, and you return to your named lemmas until about 20 minutes before your time limit. Read the new text at your next status update; merge origin/swarm when convenient.
+
+## 16:49 from the orchestrator: Proposition A is proved
+
+M326 proved Proposition A (`QS.IsodynamicJoinTests.proof`, standard axioms), merged into origin/swarm. B4.4c now waits only for your Proposition B.
