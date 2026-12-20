@@ -1,4 +1,4 @@
-STATUS 14:53 | now: circularVacuumCollar and X318 m=0 witness proved (inherited sorry: QS.CauchyKovalevskaya only) | since last: exists_collar, CircularVacuumIsoJoin, IsoJoin.circularVacuum split | next: result.md; assess m=1
+STATUS 14:58 | now: done, result.md written | since last: X318 m=0 proved, all importers built, axioms checked | next: none (m=1 IsoJoin.circularVacuum_one open, see result.md)
 
 # M313 notes (`circularVacuumCollar`, whole proof)
 
