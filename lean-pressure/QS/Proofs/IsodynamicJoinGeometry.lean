@@ -106,7 +106,7 @@ theorem strength_const (hj : HasFluxStrengthJet B X t₀ 1) (u u' : ℝ × ℝ) 
   simpa [iteratedDeriv_zero] using this
 
 /-- `[Z, B] = 0` on the join: B4.1d with `σ = Z log F = 0` there. -/
-theorem bracket_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem bracket_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hj : HasFluxStrengthJet B X t₀ 1) :
     ∀ y ∈ leaf V s t₀, fderiv ℝ B y (Z y) = fderiv ℝ Z y (B y) := by
   intro y hy
@@ -449,7 +449,7 @@ theorem turn_second_derivative (h : FrontierSetting V B p s I X M N Φ Z o e t�
 /-! ### J1.3, the pairing -/
 
 /-- On the join: `⟨B, e⟩ = -U` and `⟨DG(B), e⟩ = P x U + F₀ - U²`, `U = K - P x / 2`. -/
-theorem inner_fderiv_G_B (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem inner_fderiv_G_B (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
     (P F₀ K : ℝ)
     (hH : ∀ y ∈ leaf V s t₀,
@@ -624,7 +624,7 @@ theorem pairing_ne_zero_of (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
 /-! ### J1.6.2–4, reduction to one variable -/
 
 /-- A tangent vector in the frame `(B, R)`, from the two Boozer rows. -/
-theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn : n ≠ 0) (hF₀ : 0 < F₀)
+public theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn : n ≠ 0) (hF₀ : 0 < F₀)
     (hN : cross Bv R = w • n) (hBn : ‖Bv‖ ^ 2 = F₀) (hBR : inner ℝ Bv R = A)
     (hv : inner ℝ n v = 0) (hb : inner ℝ Bv v = b)
     (hc : inner ℝ n (cross Bv v) / ‖n‖ ^ 2 = c) :

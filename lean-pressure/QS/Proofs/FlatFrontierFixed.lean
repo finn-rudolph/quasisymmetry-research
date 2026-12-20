@@ -6,11 +6,12 @@ public import QS.Statements.FlatFrontierEstimates
 public import QS.Proofs.FlatFrontierSum
 public import QS.Proofs.ZeroJoinMeridianModes
 public import QS.Proofs.FlatFrontierFixedRegular
+import QS.Proofs.FlatFrontierFixedAzimuth
 import QS.Proofs.FlatFrontierFixedIntegrate
 import QS.Proofs.FlatFrontierFixedFlat
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-! Lane M321, B4.5 **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b): each fixed nonzero mode of the
+/-! Lanes M321 and X322, B4.5 **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b): each fixed nonzero mode of the
 departure is `O(τ^M F_τ^{3/2})` on the slab `D_τ`, for every `M`.
 
 **Objects.** The frame and coefficients of the reference field are those of `Meridian`
@@ -26,8 +27,8 @@ differ, with their `X`-derivatives, by `O(F_ξ^{2-γ})` on the slab `D_ξ`, whic
 The claim (25) holds for one exactly when it holds for the other, with another constant.
 
 **Route** (M280 B4.5_expansions §7, "E2b, the final integration"):
-1. (25) at every level (`body`, open: cases (i)–(iii) of B4.5_E2b §§1–4, from R, S, O.4, C, J1,
-   J2);
+1. (25) at every level (`body`, by periodic transport at fixed frequency and O.4
+   for large slope, using the fixed rows, S, C, J1 and J2).
 2. the amplitudes are flat at the join and differentiable in `ψ` (`FlatFixedFlat.amp_flat`,
    `amp_diff`, proved: the six fields are in the class 𝔏 of C, FlatFrontierFixedFlat);
 3. the final integration (`FlatFixed.flat_integration`, proved) gives `Y₀(ξ) ≤ D ξ^{M₁}` with
@@ -36,7 +37,26 @@ The claim (25) holds for one exactly when it holds for the other, with another c
    (`Meridian.Regular.mode_bound`, ZeroJoinMeridianModes, on the regular collar of
    `FlatFrontierFixedRegular`).
 
-`fixedMode_of` is steps 3 and 4, proved; `fixedModes` is E2b from `body`. -/
+`fixedMode_of` is steps 3 and 4. `fixedModes` is E2b from `body`.
+
+**Proof of (25)** (X322). The following short module names have prefix
+`FlatFrontierFixed`. Write M for the meridian parameter derivative.
+* `Derive` builds `System` and `Sharp` from the projected rows (4) and the pressure
+  equation. `Circuit` and `Advance` give a periodic inverse losing at most one
+  power of ψ, even for resonant frequencies. `System.xs` then estimates Xσ by
+  differentiating the tangential y equation on active levels. These bounds
+  work for every fixed n ≠ 0 regardless of the component slope.
+* It remains to estimate Mσ and M²σ for `System.finish`. With K the original
+  budget divided by ψ and b the slope norm, this is immediate on b²ψ ≤ 1.
+  On b²ψ ≥ 1 use the allowance b²(K + b|σ|) of `Size`. `Constraint` commutes
+  M with X² on y. `Differentiate` bounds two more angular derivatives, and
+  `Principal` gives the same allowance for t (X²σ + c² M²σ), where M²σ = t σ
+  and c = −ℓ/scaleT. This fixed row is independent of the full O.1 row model.
+* `Profile` divides by μ⁴. `Matrix` transfers to one point by O.3 and identifies
+  the two limiting matrices as diagonal multiples of the O.4 samples of
+  `Rank`. The inverse stays bounded near the ends by `Stable`. Thus b⁴ |σ|
+  is bounded by the allowance times a constant. `Large` absorbs the b³ |σ|
+  term and `Level` combines all slopes with the inactive case. -/
 
 @[expose] public section
 
@@ -57,15 +77,29 @@ def BodyEstimate (d : FlatCollar) (n : ℤ) : Prop :=
       ∀ k : Fin 5, ‖deriv (fun r => chartMode d (ampField d k) n (r, m, φ)) ξ‖ ≤
         C * ξ⁻¹ * (A + d.F ξ ^ (2 - γ))
 
-/-- **(25)**, the body of E2b (M280 proofs/B4.5_E2b §§1–4: case (i) no source in the mode,
-case (ii) large slopes with the three-point inverse of O.4 and the absorption, case (iii) the
-finitely many bounded slopes with the two amplitudes and the two-point relation (29), using
-J2's `q_B' ≠ 0` at alignment). Open: it needs the rows R in the reference frame, the components
-and exact phase S, O.3, O.4 and the jet identities of §4 Step 3. -/
-theorem body (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShear)
-    (_hC : FlatFrontierEstimates) (d : FlatCollar) (_hv : d.Valid)
-    (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) (_hn : n ≠ 0) :
-    BodyEstimate d n := sorry
+/-- **(25)**, the body of E2b (M280 proofs/B4.5_E2b §§1–4).
+J2 controls the periodic inverses for Pu and Ph at every level. At
+large slope use the three-point inverse of O.4 on the twice
+differentiated fixed constraint (FixedPrincipal and FixedLarge). -/
+theorem body (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
+    (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
+    (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) (hn : n ≠ 0) :
+    BodyEstimate d n := by
+  intro δ hδ
+  obtain ⟨C,hC,H⟩ := common_bound (datum_estimates hJ1 hJ2 hC hv hjet hn hδ)
+  obtain ⟨b,hb,h⟩ := mem_nhdsGT_iff_exists_Ioc_subset.mp H
+  refine ⟨C,hC,min b (d.ε/2),⟨lt_min hb (half_pos hv.width),
+    (min_le_right _ _).trans (half_le_self hv.width.le)⟩,?_⟩
+  intro ψ hψ A ha m φ
+  have he : ψ < d.ε :=
+    (hψ.2.trans (min_le_right _ _)).trans_lt (half_lt_self hv.width)
+  have hi : ψ ∈ Ioo (-d.ε) d.ε := ⟨(neg_neg_of_pos hv.width).trans hψ.1,he⟩
+  have hd := budget_of_chart (δ := δ) hv ⟨hψ.1,he.le⟩ ha
+  have ht := h (show ψ ∈ Ioc 0 b from ⟨hψ.1,hψ.2.trans (min_le_left _ _)⟩) _ hd m
+  rw [chart_norm hv _ _ (Ioo_subset_Icc_self hi)]
+  refine ⟨ht none,fun i => ?_⟩
+  rw [chart_X_norm hv _ _ hi]
+  exact ht (some i)
 
 section Assembly
 
