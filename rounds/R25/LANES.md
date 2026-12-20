@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M277 (Claude), X316 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M279 (Claude), X317 (Codex); M277 and M278 are being briefed. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -57,3 +57,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M276 | on a definite closed-line plateau, exclude the first and second transported pairs by a new argument, without 24–28 ([brief](../../swarm/M276/BRIEF.md)) | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-20 03:52, 4 h | ENDED 06:33: neither pair proved; a scoped negative (identities tried, with controls), exact row facts, the null conic, circle waves without second-order lift (an obstruction to the wave, not the pair). 161 min, 56.27 USD. [Referee](../../swarm/M276/REVIEW.md) (Astra): keep both early exclusions; useful partial results; 11,221,395 tokens. |
 | X314 | outside the aim (the user): in a real-analytic filling, do two QS tori of one helicity force a rotation commuting with B, or is there an example ([brief](../../swarm/X314/BRIEF.md)) | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-20 04:23, 6 h | RUNNING. |
 | X315 | build speed: where 13's typeclass time sits (`RawTangent`), then the definition/proof split so 20 stops waiting on 13's chain ([brief](../../swarm/X315/BRIEF.md)) | worktree, Astra xhigh, 0-3, 3 GB | 2026-12-20 04:31, 5 h | PAUSED 05:18 (47 min used) for X315/bench 33812014, X315/build 33815017, X315/families 33815018. |
+| X316 | the bridge statements from the frozen companions to `QS.Rigidity` (careful; Opus careful reviewer) ([brief](../../swarm/X316/BRIEF.md)) | worktree, Astra xhigh, 12-15, 4 GB | 2026-12-20 07:00, 4 h | RUNNING. |
