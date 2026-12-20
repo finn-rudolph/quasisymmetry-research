@@ -1,4 +1,4 @@
-STATUS 15:54 | now: Step A narrowed; considering A.1 (vertical force balance) | since last: A.3+A.6 proved (first_integral_jet_of_flat from kappa_normal_const); open: kappa_normal_const (A.1–A.5, Xκ constant on join) | next: final checks, result.md
+STATUS 16:09 | now: kappa_rotation_jet (D(Zκ)=0 on join) attempt | since last: A.4–A.5 proved (IsodynamicJoinShearKappa: kappa_normal_const_of_jets); open: kappa_force_jet (A.1–A.2), kappa_rotation_jet | next: rotation jet or final checks + result.md by 17:45
 
 # M322 notes
 
@@ -15,3 +15,11 @@ STATUS 15:54 | now: Step A narrowed; considering A.1 (vertical force balance) | 
 * OPEN `kappa_normal_const`: ∃ Q, Q t₀ = P ∧ DifferentiableAt Q t₀ ∧ ∃ K₁, on S₀ ⟨∇κ, G⟩ = K₁ |G|² (A.5: Xκ = K₁).
 * PROVED `first_integral_jet_of_flat` from it: A.3 (κ = K on S₀ from J1's ⟨G,∇ρ⟩ = ρU), ∇κ = K₁ w ∇s via
   `gradient_eq_smul_of_const`, A.6 by differentiating x κ = f + Q(s) x²/2 near y. K₁ as is, P₁ = Q'(t₀)/w.
+
+## 16:10 A.4–A.5 proved (new module IsodynamicJoinShearKappa)
+* `kappa_normal_const_of_jets`: m = ∇s/|∇s|², ψ = Dκ m. Dψ(W) = D(Wκ)(m) + c[Ds(Dm W) − Ds(DW m)] (sym D²κ,
+  Dκ = c Ds on S₀ by A.3), Ds(Dm W) = Ds(DW m) (Ds m ≡ 1, Ds W ≡ 0, sym D²s), W = B, Z.
+  ξ ⊥ ∇s ⇒ ξ ∈ span(B, Z) (cross identity) ⇒ Dψ = 0 on T S₀ ⇒ ψ const through the chart.
+* OPEN `kappa_force_jet` (A.1–A.2): ∃ Q C² at t₀, Q t₀ = P, D(Bκ) = 0 on S₀.
+* OPEN `kappa_rotation_jet`: ∀ Q C² at t₀, D(Zκ) = 0 on S₀ (Z = R and s R-invariant on the known side, Cl).
+* `kappa_normal_const` (Profile) now proved from these.
