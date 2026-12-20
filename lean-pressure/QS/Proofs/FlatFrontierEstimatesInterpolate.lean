@@ -357,4 +357,42 @@ public theorem departure_bound_of_valid (d : FlatCollar) (hd : d.Valid) :
       positivity
     exact (hsub hτu y hy k hk).trans (mul_le_mul_of_nonneg_right (by linarith) hFτ)
 
+/-- Interpolation for one signal (the argument of C.2): smooth with bounded derivatives on the
+half strip, and of size `F^{1-γ}` on short strips for every `γ`, gives `𝔏`. -/
+public theorem bound_one_of_order (d : FlatCollar) (hd : d.Valid) {g : Signal}
+    (hgs : ∀ y ∈ strip (d.ε / 2), ContDiffAt ℝ ∞ g y)
+    (hgb : ∀ j : ℕ, ∃ C : ℝ, ∀ y ∈ strip (d.ε / 2), ‖iteratedFDeriv ℝ j g y‖ ≤ C)
+    (h0 : ∀ γ ∈ Ioo (0 : ℝ) 1, ∃ C : ℝ, ∃ η > 0, ∀ τ ∈ Ioc 0 η, ∀ y ∈ strip τ,
+      ‖g y‖ ≤ C * d.F τ ^ (1 - γ)) :
+    d.Bound 1 {g} := by
+  have hε := hd.width
+  have hε2 : 0 < d.ε / 2 := by linarith
+  have hgood : Good (d.ε / 2) g := ⟨hgs, hgb⟩
+  have hr := srapid_of_valid d hd
+  have hord : SOrder d.F 1 g := by
+    intro b hb hb1
+    obtain ⟨C, η, hη, h⟩ := h0 (1 - b) ⟨by linarith, by linarith⟩
+    refine ⟨max C 0, le_max_right _ _, ?_⟩
+    filter_upwards [Ioo_mem_nhdsGT hη, Ioo_mem_nhdsGT hε] with τ hτ hτε y hy
+    have hF : 0 ≤ d.F τ ^ b := Real.rpow_nonneg (F_nonneg_of_valid d hd τ ⟨hτε.1, hτε.2.le⟩) b
+    have := h τ ⟨hτ.1, hτ.2.le⟩ y hy
+    rw [show (1 : ℝ) - (1 - b) = b by ring] at this
+    exact this.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hF)
+  have hjets : ∀ j, SOrder d.F 1 (iteratedFDeriv ℝ j g) :=
+    fun j => s_jets hε2 hr j hgood hord
+  refine ⟨⟨d.ε / 2, ⟨hε2, by linarith⟩, ?_⟩, ?_⟩
+  · rintro _ rfl y hy
+    exact hgs y hy
+  · intro j γ h0' h1 _
+    obtain ⟨L, hL, hev⟩ := s_jets_upto hr (fun i => hjets i (1 - γ) (by linarith) (by linarith)) j
+    obtain ⟨u, hu, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hev
+    refine ⟨L + 1, by linarith, min (u / 2) d.ε, ⟨lt_min (by linarith [hu.out]) hε,
+      min_le_right _ _⟩, ?_⟩
+    rintro τ hτ _ rfl y hy k hk
+    have hτu : τ ∈ Ioo 0 u := ⟨hτ.1, by linarith [hτ.2.trans (min_le_left _ _), hu.out]⟩
+    have hFτ : 0 ≤ d.F τ ^ (1 - γ) := by
+      have := F_nonneg_of_valid d hd τ ⟨hτ.1, hτ.2.trans (min_le_right _ _)⟩
+      positivity
+    exact (hsub hτu y hy k hk).trans (mul_le_mul_of_nonneg_right (by linarith) hFτ)
+
 end QS.FlatCollar

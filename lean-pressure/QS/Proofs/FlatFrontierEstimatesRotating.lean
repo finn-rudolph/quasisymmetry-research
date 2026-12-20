@@ -283,7 +283,7 @@ theorem phys_deriv_bound (d : FlatCollar) (hd : d.Valid) {γ : ℝ} (hγ0 : 0 < 
 
 /-! ### The slabs lie in a compact core -/
 
-theorem slab_subset_core (d : FlatCollar) (hd : d.Valid) {τ : ℝ} (hτ : τ ≤ d.ε / 2) :
+public theorem slab_subset_core (d : FlatCollar) (hd : d.Valid) {τ : ℝ} (hτ : τ ≤ d.ε / 2) :
     d.slab τ ⊆ d.χ '' (Icc 0 (d.ε / 2) ×ˢ (Icc 0 d.L ×ˢ Icc 0 (2 * π))) := by
   rintro _ ⟨⟨r, m, θ⟩, ⟨hr, -⟩, rfl⟩
   have hr : r ∈ Icc 0 τ := hr

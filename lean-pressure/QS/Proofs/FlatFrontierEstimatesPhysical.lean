@@ -79,7 +79,7 @@ public theorem bound_add₁ (d : FlatCollar) {k : ℝ} {a b : Signal} (ha : d.Bo
 
 /-! ### The inverse of the chart differential -/
 
-theorem chart_equiv (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} (hy : y ∈ d.box) :
+public theorem chart_equiv (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} (hy : y ∈ d.box) :
     ∃ e : (ℝ × ℝ × ℝ) ≃L[ℝ] E3, (e : (ℝ × ℝ × ℝ) →L[ℝ] E3) = fderiv ℝ d.χ y :=
   ⟨ContinuousLinearEquiv.ofBijective (fderiv ℝ d.χ y)
     (LinearMap.ker_eq_bot.mpr (hd.chart y hy).2.1.1)
