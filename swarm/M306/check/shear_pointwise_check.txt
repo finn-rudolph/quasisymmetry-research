@@ -1,0 +1,5 @@
+m e v 1.3 0.5 0.25 max |relation| 1.8367e-40
+m e v 0.9 0.8 0.5 max |relation| 3.6734e-40
+m e v 2.0 0.3 0.1 max |relation| 5.5962e-41
+worst residual 1.8e-38
+ALL OK

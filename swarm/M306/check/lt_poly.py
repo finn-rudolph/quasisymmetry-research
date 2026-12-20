@@ -40,3 +40,12 @@ for name,R in [('R1',R1),('R0',R0)]:
     lhs=sp.expand(sum(ci*Ei for ci,Ei in zip(c,Es))-M.det()*R)
     q,r=sp.div(lhs,S2,P)
     print('LEAN',name,'linear_combination (%s) * hD2 + (%s) * r2 + (%s) * r3 - (%s) * hS2'%(lean(c[0]),lean(c[1]),lean(c[2]),lean(q)))
+
+# third relation R2: P m^2 (v^2 - 4 e^2) e1 = 8 e (v + 2)  (inhomogeneous)
+R2=P*m**2*(v**2-4*e**2)*e1-8*e*(v+2)
+rho=sp.Matrix([[sp.diff(R2,x) for x in xs]])
+c=[sp.expand(ci) for ci in (rho*adj)]
+lhs=sp.expand(sum(ci*Ei for ci,Ei in zip(c,Es))-M.det()*R2)
+q,r=sp.div(lhs,S2,P)
+print('R2 rem zero', sp.expand(r)==0)
+print('LEAN R2 linear_combination (%s) * hD2 + (%s) * r2 + (%s) * r3 - (%s) * hS2'%(lean(c[0]),lean(c[1]),lean(c[2]),lean(q)))

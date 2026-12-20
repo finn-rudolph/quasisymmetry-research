@@ -104,15 +104,6 @@ at the shape of the roots (`det D𝒱 ≠ 0`), so the line `θ₀ + s θ₁` lif
 theorem exists_shapePath (h : UnitJoin K P A x₀ a b) (K₁ P₁ A₁ : ℝ) :
     ∃ m e v : ℝ → ℝ, IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v := sorry
 
-/-- **Lemma T (6.4) with D4(ii) and D2.** On the unit rows (B′) the shear integral is the
-derivative of the family return angle along the shape path:
-`(C) = DΘ_fam(θ₀) θ₁ = DΘ̃(e₀, v₀)(e₁, v₁)`, and `shearIntegral = P/2 · (C)`. -/
-theorem lemmaT_shear (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
-    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
-    shearIntegral 1 0 K P A A₁ x₀ a b =
-      P / 2 * (deriv (fun e' => returnShape e' (v 0)) (e 0) * deriv e 0 +
-        deriv (fun v' => returnShape (e 0) v') (v 0) * deriv v 0) := sorry
-
 theorem shape_q_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (t : ℝ) :
     v < 1 + v + e * Real.cos t := by
   have := Real.neg_one_le_cos t
@@ -1167,6 +1158,351 @@ theorem deriv_e_ne_zero (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K
   have : -(2 / 3) * K ^ 2 - 2 = 0 := by
     linear_combination h0 - 2 * K * hy - (8 / 3) * K * hK
   nlinarith [sq_nonneg K]
+
+/-! ### Lemma T for the shear (D4(ii)) -/
+
+/-- The third relation of 6.1 with (B′): `e₁` itself, `P m² (v² - 4e²) e₁ = 8 e (v + 2)`. -/
+theorem shape_lin_e {P m e v K A2 K₁ P₁ a₁ m₁ e₁ v₁ : ℝ}
+    (hS1 : 4 * K = P * m * (2 - v)) (hS2 : P ^ 2 * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) = 16)
+    (hS3 : 4 * A2 = P ^ 2 * m ^ 3 * v * (1 - e ^ 2))
+    (hD1 : 4 * K₁ = (P₁ * m + P * m₁) * (2 - v) - P * m * v₁)
+    (hD2 : 2 * P * P₁ * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      2 * P ^ 2 * m * m₁ * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      P ^ 2 * m ^ 2 * (2 * v * v₁ + 4 * v₁ + 8 * e * e₁) = 0)
+    (hD3 : 4 * a₁ = 2 * P * P₁ * m ^ 3 * v * (1 - e ^ 2) + 3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) +
+      P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) - 2 * P ^ 2 * m ^ 3 * v * e * e₁)
+    (r1 : P₁ = 3 / 2 * P ^ 2) (r2 : -4 * K * P + 2 * K₁ + P₁ * A2 - a₁ / 2 * P = 0)
+    (r3 : 2 * K ^ 2 - 2 * A2 * K₁ - 2 + K * a₁ = 0)
+    (hP : P ≠ 0) (hm : m ≠ 0) (he : e ≠ 0) (h1 : 1 + v - e ≠ 0) (h2 : 1 + v + e ≠ 0)
+    (h3 : P ^ 2 * e ^ 2 * m ^ 2 * v - P ^ 2 * m ^ 2 * v - 2 * v + 4 ≠ 0) :
+    P * m ^ 2 * (v ^ 2 - 4 * e ^ 2) * e₁ = 8 * e * (v + 2) := by
+  subst r1
+  obtain rfl : K = P * m * (2 - v) / 4 := by linarith
+  obtain rfl : A2 = P ^ 2 * m ^ 3 * v * (1 - e ^ 2) / 4 := by linarith
+  obtain rfl : K₁ = ((3 / 2 * P ^ 2 * m + P * m₁) * (2 - v) - P * m * v₁) / 4 := by linarith
+  obtain rfl : a₁ = (2 * P * (3 / 2 * P ^ 2) * m ^ 3 * v * (1 - e ^ 2) +
+      3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) + P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) -
+      2 * P ^ 2 * m ^ 3 * v * e * e₁) / 4 := by linarith
+  have hdet : -P^6*e*m^6*(-e + v + 1)*(e + v + 1)*(P^2*e^2*m^2*v - P^2*m^2*v - 2*v + 4)/4 ≠ 0 := by
+    have h1' : -e + v + 1 ≠ 0 := by intro h; exact h1 (by linarith)
+    have h2' : e + v + 1 ≠ 0 := by intro h; exact h2 (by linarith)
+    have := pow_ne_zero 6 hP
+    have := pow_ne_zero 6 hm
+    simp only [ne_eq, div_eq_zero_iff, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero,
+      or_false, not_or]
+    tauto
+  rw [← sub_eq_zero]
+  refine (mul_eq_zero.mp ?_).resolve_left hdet
+  linear_combination (P^5*m^6*(-2*e + v)*(e - 1)*(e + 1)*(2*e + v)*(v + 1)*(P^2*e^2*m^2*v - P^2*m^2*v - 2*v + 4)/32) * hD2 + (-P^6*m^7*(-2*e + v)*(e - 1)*(e + 1)*(2*e + v)*(v + 2)*(2*e^2 + v^2 + v)/4) * r2 + (P^4*m^4*(-2*e + v)*(2*e + v)*(-2*P^2*e^4*m^2 + P^2*e^2*m^2*v^2 + P^2*e^2*m^2*v + 2*P^2*e^2*m^2 - P^2*m^2*v^2 - P^2*m^2*v + 8*e^2 + 8*v + 8)/2) * r3 - (P^4*m^4*(-12*P^4*e^6*m^4*v^2 - 12*P^4*e^6*m^4*v + 3*P^4*e^4*m^4*v^4 + 3*P^4*e^4*m^4*v^3 + 24*P^4*e^4*m^4*v^2 + 24*P^4*e^4*m^4*v - 6*P^4*e^2*m^4*v^4 - 6*P^4*e^2*m^4*v^3 - 12*P^4*e^2*m^4*v^2 - 12*P^4*e^2*m^4*v + 3*P^4*m^4*v^4 + 3*P^4*m^4*v^3 - 56*P^2*e^4*m^2*v - 48*P^2*e^4*m^2 - 6*P^2*e^2*m^2*v^4 - 2*P^2*e^2*m^2*v^3 + 4*P^2*e^2*m^2*v^2 + 56*P^2*e^2*m^2*v + 48*P^2*e^2*m^2 + 6*P^2*m^2*v^4 + 2*P^2*m^2*v^3 - 4*P^2*m^2*v^2 - 64*e^4 + 16*e^2*v^2 - 64*e^2*v - 64*e^2 + 16*v^3 + 16*v^2)/32) * hS2
+
+/-- The unit-join facts at the start of the shape path that Lemma T for the shear uses. -/
+theorem shapePath_data (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    P₁ = 3 / 2 * P ^ 2 ∧ P * m 0 ^ 2 * (v 0 ^ 2 - 4 * e 0 ^ 2) * deriv e 0 = 8 * e 0 * (v 0 + 2) ∧
+      v 0 < 2 * e 0 ∧ A ^ 2 < m 0 * (1 - e 0) ∧ x₀ = -(m 0 * v 0) := by
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  obtain ⟨hS1, hS2, hS3, hD1, hD2, hD3⟩ := shapePath_lin h hpath
+  obtain ⟨r1, r2, r3⟩ := hrows
+  have hP := h.P_pos
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have ha := h.a_pos
+  have hgap : A ^ 2 * P < 2 * K := by
+    have h1 := h.gap
+    have h2 := h.a_lt
+    have : a * P < 2 * K := by rwa [lt_div_iff₀ hP] at h2
+    nlinarith
+  have hF : P * m 0 * (P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4) =
+      4 * (2 * K - A ^ 2 * P) := by linear_combination -2 * hS1 + P * hS3
+  have hFpos : 0 < P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4 := by
+    have : 0 < P * m 0 * (P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4) := by
+      rw [hF]; linarith
+    exact pos_of_mul_pos_right this (by positivity)
+  have h3 : P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4 ≠ 0 := hFpos.ne'
+  have hP1 : P₁ = 3 / 2 * P ^ 2 := by linarith
+  have hab0 : a + b ≠ 0 := by linarith
+  have hba0 : b + a ≠ 0 := by linarith
+  have hma : m 0 * (1 - e 0) = a := by
+    rw [hpath.m_zero, hpath.e_zero]
+    field_simp
+    ring
+  have hx : x₀ = -(m 0 * v 0) := by
+    rw [hpath.m_zero, hpath.v_zero]
+    field_simp
+  refine ⟨hP1, shape_lin_e (A2 := A ^ 2) (a₁ := 2 * A * A₁) hS1 hS2 hS3 hD1 hD2 hD3 hP1
+    (by linear_combination r2) (by linear_combination r3) hP.ne' hm0.ne' he0.ne' (by linarith)
+    (by linarith) h3, ?_, by rw [hma]; exact h.gap, hx⟩
+  have hX : (P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4) *
+      (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) = (4 * e 0 ^ 2 - v 0 ^ 2) * (4 + 2 * v 0) := by
+    linear_combination (-(v 0) * (1 - e 0 ^ 2)) * hS2
+  have : 0 < (4 * e 0 ^ 2 - v 0 ^ 2) * (4 + 2 * v 0) := by rw [← hX]; positivity
+  have : 0 < 4 * e 0 ^ 2 - v 0 ^ 2 := pos_of_mul_pos_left this (by linarith)
+  nlinarith
+
+/-- The half-angle substitution of D3.2 for a general integrand in `cos t`. -/
+theorem integral_halfAngle {e : ℝ} (he : 0 < e) (he1 : e < 1) {G : ℝ → ℝ}
+    (hG : ContinuousOn G (Set.Icc (-1) 1)) :
+    ∫ t in (0 : ℝ)..Real.pi, G (Real.cos t) =
+      ∫ θ in (0 : ℝ)..Real.pi, G ((Real.cos θ - e) / (1 - e * Real.cos θ)) *
+        (Real.sqrt (1 - e ^ 2) / (1 - e * Real.cos θ)) := by
+  have hd : ∀ θ, 0 < 1 - e * Real.cos θ := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
+  have hy1 : ∀ θ, -1 ≤ (Real.cos θ - e) / (1 - e * Real.cos θ) ∧
+      (Real.cos θ - e) / (1 - e * Real.cos θ) ≤ 1 := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ
+    constructor
+    · rw [le_div_iff₀ (hd θ)]; nlinarith
+    · rw [div_le_iff₀ (hd θ)]; nlinarith
+  have hyc : Continuous fun θ => (Real.cos θ - e) / (1 - e * Real.cos θ) :=
+    Continuous.div (by fun_prop) (by fun_prop) fun θ => (hd θ).ne'
+  have hfc : Continuous fun θ => Real.arccos ((Real.cos θ - e) / (1 - e * Real.cos θ)) :=
+    Real.continuous_arccos.comp hyc
+  have hf'c : Continuous fun θ => Real.sqrt (1 - e ^ 2) / (1 - e * Real.cos θ) :=
+    Continuous.div continuous_const (by fun_prop) fun θ => (hd θ).ne'
+  have hgc : Continuous fun t => G (Real.cos t) :=
+    hG.comp_continuous Real.continuous_cos fun t => ⟨Real.neg_one_le_cos t, Real.cos_le_one t⟩
+  have hsub := intervalIntegral.integral_comp_mul_deriv'' (a := 0) (b := Real.pi)
+    hfc.continuousOn (fun θ hθ => by
+      rw [min_eq_left Real.pi_pos.le, max_eq_right Real.pi_pos.le] at hθ
+      exact (hasDerivAt_halfAngle he he1 hθ).hasDerivWithinAt) hf'c.continuousOn hgc.continuousOn
+  have hf0 : Real.arccos ((Real.cos 0 - e) / (1 - e * Real.cos 0)) = 0 := by
+    rw [Real.cos_zero, mul_one, div_self (by linarith), Real.arccos_one]
+  have hfπ : Real.arccos ((Real.cos Real.pi - e) / (1 - e * Real.cos Real.pi)) = Real.pi := by
+    rw [Real.cos_pi, show (1 : ℝ) - e * -1 = 1 + e by ring, show (-1 : ℝ) - e = -(1 + e) by ring,
+      neg_div, div_self (by linarith), Real.arccos_neg_one]
+  simp only [Function.comp, hf0, hfπ] at hsub
+  rw [← hsub]
+  refine intervalIntegral.integral_congr fun θ _ => ?_
+  simp only [Real.cos_arccos (hy1 θ).1 (hy1 θ).2]
+
+/-- The shear integrand of (C) at unit strength as a function of `y = cos t`. -/
+noncomputable def shearCos (K P A A₁ x₀ m e y : ℝ) : ℝ :=
+  shearNumerator 1 0 K P A A₁ (m * (1 + e * y)) /
+    ((m * (1 + e * y) * 1 - A ^ 2) ^ 2 * Real.sqrt (m * (1 + e * y) - x₀))
+
+/-- The shear integrand after the half-angle substitution. -/
+noncomputable def shearAngle (K P A A₁ x₀ m e θ : ℝ) : ℝ :=
+  shearCos K P A A₁ x₀ m e ((Real.cos θ - e) / (1 - e * Real.cos θ)) *
+    (Real.sqrt (1 - e ^ 2) / (1 - e * Real.cos θ))
+
+/-- The shear integral in the angle variable. -/
+theorem shearIntegral_eq_angle (h : UnitJoin K P A x₀ a b)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    shearIntegral 1 0 K P A A₁ x₀ a b =
+      ∫ θ in (0 : ℝ)..Real.pi, shearAngle K P A A₁ x₀ (m 0) (e 0) θ := by
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have ha := h.a_pos
+  have hx₀ := h.x₀_neg
+  have hab0 : a + b ≠ 0 := by linarith
+  have hba0 : b + a ≠ 0 := by linarith
+  have hxm : ∀ t, meridianX a b t = m 0 * (1 + e 0 * Real.cos t) := fun t => by
+    unfold meridianX
+    rw [hpath.m_zero, hpath.e_zero]
+    field_simp
+    ring
+  have hma : m 0 * (1 - e 0) = a := by
+    rw [hpath.m_zero, hpath.e_zero]
+    field_simp
+    ring
+  have hlow : ∀ y ∈ Set.Icc (-1 : ℝ) 1, a ≤ m 0 * (1 + e 0 * y) := fun y hy => by
+    have : 0 ≤ m 0 * e 0 * (y + 1) := mul_nonneg (by positivity) (by linarith [hy.1])
+    nlinarith
+  have hG : ContinuousOn (shearCos K P A A₁ x₀ (m 0) (e 0)) (Set.Icc (-1) 1) := by
+    have hnum : Continuous fun y => shearNumerator 1 0 K P A A₁ (m 0 * (1 + e 0 * y)) := by
+      unfold shearNumerator; fun_prop
+    have hden : Continuous fun y => (m 0 * (1 + e 0 * y) * 1 - A ^ 2) ^ 2 *
+        Real.sqrt (m 0 * (1 + e 0 * y) - x₀) := by fun_prop
+    refine hnum.continuousOn.div hden.continuousOn fun y hy => ?_
+    have h1 := hlow y hy
+    have h2 : 0 < m 0 * (1 + e 0 * y) * 1 - A ^ 2 := by linarith [h.gap]
+    have h3 : 0 < Real.sqrt (m 0 * (1 + e 0 * y) - x₀) := Real.sqrt_pos.mpr (by linarith)
+    positivity
+  unfold shearAngle
+  rw [← integral_halfAngle he0 he0' hG]
+  unfold shearIntegral shearCos
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  simp only [hxm]
+
+/-- `∂_θ U(e, θ)`. -/
+noncomputable def angleUd (e θ : ℝ) : ℝ :=
+  -((1 - e ^ 2) * (e * Real.sin θ)) / (1 - e * Real.cos θ) ^ 2
+
+theorem hasDerivAt_angleU_angle {e θ : ℝ} (he : 0 < e) (he1 : e < 1) :
+    HasDerivAt (fun θ => angleU e θ) (angleUd e θ) θ := by
+  have hd : 0 < 1 - e * Real.cos θ := by
+    have := Real.cos_le_one θ; have := Real.neg_one_le_cos θ; nlinarith
+  have h2 : HasDerivAt (fun θ => 1 - e * Real.cos θ) (e * Real.sin θ) θ :=
+    (((Real.hasDerivAt_cos θ).const_mul e).const_sub 1).congr_deriv (by ring)
+  unfold angleU angleUd
+  exact ((hasDerivAt_const θ (1 - e ^ 2)).div h2 hd.ne').congr_deriv (by ring)
+
+theorem angleU_ge {e : ℝ} (he : 0 < e) (he1 : e < 1) (θ : ℝ) : 1 - e ≤ angleU e θ := by
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hd : 0 < 1 - e * Real.cos θ := by nlinarith
+  have : 0 ≤ (1 - e) * (e * (Real.cos θ + 1)) := mul_nonneg (by linarith) (mul_nonneg he.le (by linarith))
+  unfold angleU
+  rw [le_div_iff₀ hd]
+  linarith
+
+/-- The boundary term of Lemma T for the shear in the angle variable, with `α = A²/m`. -/
+noncomputable def shearBoundary (P m e v e₁ θ : ℝ) : ℝ :=
+  e₁ * (-(P ^ 3 * m ^ 2 * v ^ 2 / 8) * Real.sin θ /
+      (Real.sqrt v * (angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) *
+        Real.sqrt (v + angleU e θ)) +
+    P / (2 * (e ^ 2 - 1)) * Real.sqrt v * Real.sin θ / Real.sqrt (v + angleU e θ))
+
+/-- The `θ`-derivative of `shearBoundary`. -/
+noncomputable def shearBoundaryD (P m e v e₁ θ : ℝ) : ℝ :=
+  e₁ * (-(P ^ 3 * m ^ 2 * v ^ 2 / 8) / Real.sqrt v *
+      (Real.cos θ / ((angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) *
+          Real.sqrt (v + angleU e θ)) -
+        Real.sin θ * angleUd e θ / ((angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) ^ 2 *
+          Real.sqrt (v + angleU e θ)) -
+        Real.sin θ * angleUd e θ / (2 * (angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) *
+          Real.sqrt (v + angleU e θ) ^ 3)) +
+    P / (2 * (e ^ 2 - 1)) * Real.sqrt v *
+      (Real.cos θ / Real.sqrt (v + angleU e θ) -
+        Real.sin θ * angleUd e θ / (2 * Real.sqrt (v + angleU e θ) ^ 3)))
+
+theorem hasDerivAt_shearBoundary {P m e v e₁ θ : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
+    (hα : P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 < 1 - e) :
+    HasDerivAt (shearBoundary P m e v e₁) (shearBoundaryD P m e v e₁ θ) θ := by
+  have hU := hasDerivAt_angleU_angle (θ := θ) he he1
+  have hUge := angleU_ge he he1 θ
+  have hq : 0 < v + angleU e θ := by linarith
+  have hW := (hU.const_add v).sqrt hq.ne'
+  have hW0 := Real.sqrt_pos.mpr hq
+  have hsv := Real.sqrt_pos.mpr hv
+  have hUα : 0 < angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 := by linarith
+  have he2 : e ^ 2 - 1 ≠ 0 := by nlinarith
+  have h1 := ((Real.hasDerivAt_sin θ).const_mul (-(P ^ 3 * m ^ 2 * v ^ 2 / 8))).div
+    (((hU.sub_const (P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4)).const_mul (Real.sqrt v)).fun_mul hW)
+    (by positivity)
+  have h2 := ((Real.hasDerivAt_sin θ).const_mul (P / (2 * (e ^ 2 - 1)) * Real.sqrt v)).div hW
+    hW0.ne'
+  refine ((h1.fun_add h2).const_mul e₁).congr_deriv ?_
+  unfold shearBoundaryD
+  set U := angleU e θ
+  set α := P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4
+  set W := Real.sqrt (v + U)
+  set s := Real.sqrt v
+  have hUα' := hUα.ne'
+  field_simp
+  ring
+
+/-- **Lemma T for the shear, pointwise** (the algebraic core of D4(ii) in the angle variable):
+on (V), the linearized (V) and the unit rows (B′), the shear integrand after the half-angle
+substitution is `P/2 · (∂_e R e₁ + ∂_v R v₁)` plus the derivative of the explicit boundary
+term `shearBoundary`. A rational identity in `cos θ`, `sin² θ`, `√v`, `√(v + U)`, `√m`,
+`√(1-e²)`; checked numerically in `swarm/M306/check/shear_pointwise_check.py`. -/
+theorem shear_pointwise {K P A A₁ x₀ m e v P₁ m₁ e₁ v₁ : ℝ} (hP : 0 < P) (hm : 0 < m)
+    (he : 0 < e) (he1 : e < 1) (hv : 0 < v) (hA : 0 < A) (hv2e : v < 2 * e)
+    (hgap : A ^ 2 < m * (1 - e)) (hx₀ : x₀ = -(m * v))
+    (hS1 : 4 * K = P * m * (2 - v)) (hS2 : P ^ 2 * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) = 16)
+    (hS3 : 4 * A ^ 2 = P ^ 2 * m ^ 3 * v * (1 - e ^ 2))
+    (hD3 : 4 * (2 * A * A₁) = 2 * P * P₁ * m ^ 3 * v * (1 - e ^ 2) +
+      3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) + P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) -
+      2 * P ^ 2 * m ^ 3 * v * e * e₁)
+    (hP₁ : P₁ = 3 / 2 * P ^ 2)
+    (R1 : m * v * e₁ + e * (2 + v) * m₁ = 0)
+    (R0 : m * v₁ * (2 + v) + m₁ * v * (1 + v) - 2 * m * e * e₁ - 2 * e ^ 2 * m₁ = 0)
+    (R2 : P * m ^ 2 * (v ^ 2 - 4 * e ^ 2) * e₁ = 8 * e * (v + 2)) (θ : ℝ) :
+    shearAngle K P A A₁ x₀ m e θ =
+      P / 2 * (angleRe e v θ * e₁ + angleRv e v θ * v₁) + shearBoundaryD P m e v e₁ θ := sorry
+
+theorem continuous_shearBoundaryD {P m e v e₁ : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
+    (hα : P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 < 1 - e) :
+    Continuous (shearBoundaryD P m e v e₁) := by
+  have hU := continuous_angleU he he1
+  have hd : ∀ θ, 0 < 1 - e * Real.cos θ := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
+  have hUd : Continuous (angleUd e) := by
+    unfold angleUd
+    exact Continuous.div (by fun_prop) (by fun_prop) fun θ => (pow_pos (hd θ) 2).ne'
+  have hW : Continuous fun θ => Real.sqrt (v + angleU e θ) := by fun_prop
+  have hpos : ∀ θ, 0 < angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 ∧
+      0 < Real.sqrt (v + angleU e θ) := fun θ => by
+    have := angleU_ge he he1 θ
+    exact ⟨by linarith, Real.sqrt_pos.mpr (by linarith)⟩
+  have hD : Continuous fun θ => angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 :=
+    hU.sub continuous_const
+  have q1 : Continuous fun θ => Real.cos θ /
+      ((angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) * Real.sqrt (v + angleU e θ)) :=
+    Real.continuous_cos.div (hD.mul hW) fun θ => (mul_pos (hpos θ).1 (hpos θ).2).ne'
+  have q2 : Continuous fun θ => Real.sin θ * angleUd e θ /
+      ((angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) ^ 2 * Real.sqrt (v + angleU e θ)) :=
+    (Real.continuous_sin.mul hUd).div ((hD.pow 2).mul hW)
+      fun θ => (mul_pos (pow_pos (hpos θ).1 2) (hpos θ).2).ne'
+  have q3 : Continuous fun θ => Real.sin θ * angleUd e θ /
+      (2 * (angleU e θ - P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4) * Real.sqrt (v + angleU e θ) ^ 3) :=
+    (Real.continuous_sin.mul hUd).div ((continuous_const.mul hD).mul (hW.pow 3))
+      fun θ => (mul_pos (mul_pos two_pos (hpos θ).1) (pow_pos (hpos θ).2 3)).ne'
+  have q4 : Continuous fun θ => Real.cos θ / Real.sqrt (v + angleU e θ) :=
+    Real.continuous_cos.div hW fun θ => (hpos θ).2.ne'
+  have q5 : Continuous fun θ => Real.sin θ * angleUd e θ / (2 * Real.sqrt (v + angleU e θ) ^ 3) :=
+    (Real.continuous_sin.mul hUd).div (continuous_const.mul (hW.pow 3))
+      fun θ => (mul_pos two_pos (pow_pos (hpos θ).2 3)).ne'
+  unfold shearBoundaryD
+  exact continuous_const.mul ((continuous_const.mul ((q1.sub q2).sub q3)).add
+    (continuous_const.mul (q4.sub q5)))
+
+theorem deriv_returnShape_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    deriv (fun e' => returnShape e' v) e = ∫ θ in (0 : ℝ)..Real.pi, angleRe e v θ := by
+  rw [← (hasDerivAt_angle_e he he1 hv).deriv]
+  refine Filter.EventuallyEq.deriv_eq ?_
+  filter_upwards [Ioo_mem_nhds he he1] with e' he'
+  exact returnShape_eq_angle he'.1 he'.2 hv
+
+theorem deriv_returnShape_v {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    deriv (fun v' => returnShape e v') v = ∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ := by
+  rw [← (hasDerivAt_angle_v he he1 hv).deriv]
+  refine Filter.EventuallyEq.deriv_eq ?_
+  filter_upwards [Ioi_mem_nhds hv] with v' hv'
+  exact returnShape_eq_angle he he1 hv'
+
+/-- **Lemma T (6.4) with D4(ii) and D2.** On the unit rows (B′) the shear integral is the
+derivative of the family return angle along the shape path:
+`(C) = DΘ_fam(θ₀) θ₁ = DΘ̃(e₀, v₀)(e₁, v₁)`, and `shearIntegral = P/2 · (C)`.
+Proof: the half-angle substitution (`shearIntegral_eq_angle`), the pointwise identity
+`shear_pointwise` with the explicit boundary term `shearBoundary` (zero at `0` and `π`), and
+`Θ̃ = ∫ angleR` (`returnShape_eq_angle`) for the derivatives. -/
+theorem lemmaT_shear (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    shearIntegral 1 0 K P A A₁ x₀ a b =
+      P / 2 * (deriv (fun e' => returnShape e' (v 0)) (e 0) * deriv e 0 +
+        deriv (fun v' => returnShape (e 0) v') (v 0) * deriv v 0) := by
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  obtain ⟨hS1, hS2, hS3, -, -, hD3⟩ := shapePath_lin h hpath
+  obtain ⟨hR1, hR0⟩ := shapePath_relations h hrows hpath
+  obtain ⟨hP₁, hR2, hv2e, hgap, hx₀⟩ := shapePath_data h hrows hpath
+  have hP := h.P_pos
+  have hα : P ^ 2 * m 0 ^ 2 * v 0 * (1 - e 0 ^ 2) / 4 < 1 - e 0 := by
+    have h' : m 0 * (P ^ 2 * m 0 ^ 2 * v 0 * (1 - e 0 ^ 2) / 4) < m 0 * (1 - e 0) := by
+      nlinarith
+    exact lt_of_mul_lt_mul_left h' hm0.le
+  have hint : ∀ {f : ℝ → ℝ}, Continuous f → IntervalIntegrable f volume 0 Real.pi :=
+    fun hf => hf.intervalIntegrable _ _
+  have i3 : IntervalIntegrable (fun θ => angleRe (e 0) (v 0) θ * deriv e 0) volume 0 Real.pi :=
+    hint ((continuous_angleRe he0 he0' hv0).mul continuous_const)
+  have i4 : IntervalIntegrable (fun θ => angleRv (e 0) (v 0) θ * deriv v 0) volume 0 Real.pi :=
+    hint ((continuous_angleRv he0 he0' hv0).mul continuous_const)
+  have i1 : IntervalIntegrable (fun θ => P / 2 * (angleRe (e 0) (v 0) θ * deriv e 0 +
+      angleRv (e 0) (v 0) θ * deriv v 0)) volume 0 Real.pi :=
+    hint (continuous_const.mul (((continuous_angleRe he0 he0' hv0).mul continuous_const).add
+      ((continuous_angleRv he0 he0' hv0).mul continuous_const)))
+  have i2 : IntervalIntegrable (shearBoundaryD P (m 0) (e 0) (v 0) (deriv e 0)) volume 0
+      Real.pi := hint (continuous_shearBoundaryD he0 he0' hv0 hα)
+  rw [shearIntegral_eq_angle h hpath,
+    intervalIntegral.integral_congr (fun θ _ => shear_pointwise hP hm0 he0 he0' hv0 h.A_pos hv2e
+      hgap hx₀ hS1 hS2 hS3 hD3 hP₁ hR1 hR0 hR2 θ),
+    intervalIntegral.integral_add i1 i2,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun θ _ => hasDerivAt_shearBoundary he0 he0' hv0 hα) i2,
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_add i3 i4,
+    intervalIntegral.integral_mul_const, intervalIntegral.integral_mul_const,
+    deriv_returnShape_e he0 he0' hv0, deriv_returnShape_v he0 he0' hv0]
+  simp [shearBoundary]
 
 /-- **Claim D** of M286 §6 at unit strength with `P > 0`, `A > 0` (M280 B4.5_shear Step D):
 on the closure locus, and for first jets on the unit rows (B′), the shear integral is nonzero.
