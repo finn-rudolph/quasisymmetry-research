@@ -230,6 +230,7 @@ E.append(dict(
 # ---- 08:22: conventions for pairs with shear (INBOX 07:55, M278's pitfall); four pair families on conics
 T3 = "2026-12-20 08:22 EST"
 T4 = "2026-12-20 08:37 EST"
+T5 = "2026-12-20 08:50 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -261,6 +262,14 @@ for e in E:
                                   "om = 1.0988947517, J = 1.0196588985, n = 0.4279403743, I2 = 0.01069753, "
                                   "I4 = -4.965951, j2 = -4.766938")
         e["history"].append(T4 + ": field 'closed_force_free' added; no other field changed")
+        e["closed_force_free"] += (". CERTIFIED (interval arithmetic, swarm/M277/forcefree_certify.txt and "
+                                  "forcefree_embed.txt): one closed EMBEDDED member with pp = 0, p/q = 1/3 (three "
+                                  "cells): A = 2.0598933352217466145 +- 9e-20, om = 0.9179841047460399478 +- 5e-20, "
+                                  "J = -0.29217368518453411593 +- 7e-21, n = 1.3527553477419913 +- 5e-17, "
+                                  "I2 = 0.60340870061, I4 = 0.0589868, j2 = -0.009053916; L = 10.2668204297249155, "
+                                  "w = n g = 2.21042282881. Check: swarm/sw run M277 swarm/M277/forcefree_certify.py ; "
+                                  "swarm/sw run M277 swarm/M277/forcefree_embed.py")
+        e["history"].append(T5 + ": 'closed_force_free' extended by the certified member; nothing removed")
 PCHECK = "swarm/sw run M277 swarm/M277/pairs_shear.py {} ; swarm/sw run M277 swarm/M277/pairs_analyze.py"
 E.append(dict(
     label="m23_pair_shear", time=T3, history=[T3 + ": first version (S+ of pairs.md)"],
@@ -389,7 +398,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T4, **COMMON, components=E)
+out = dict(lane="M277", updated=T5, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

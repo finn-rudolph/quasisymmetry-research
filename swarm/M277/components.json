@@ -1,6 +1,6 @@
 {
  "lane": "M277",
- "updated": "2026-12-20 08:37 EST",
+ "updated": "2026-12-20 08:50 EST",
  "conventions": {
   "setting": "b29712d1 / X162 disk.md sections 1-3: psi = r^2/2, theta = theta_B - N phi_B, B0 = eta = 1, I0 = 0, arclength l, D = d/dl, n = (iota0 - N)/g != 0, K = k^2, x = -n sigma, p = D log k + x, Y = tau - I2 + n/K, G = p^2 + Y^2",
   "P4": "Riccati Dx = x^2 + n^2 (1 - K^-2) + 2 n Y / K and Q2 = C32 = Q3 = 0 identically, one set of real constants",
@@ -139,7 +139,8 @@
    "history": [
     "2026-12-20 07:10 EST: first version",
     "2026-12-20 08:22 EST: field 'convention' added (answer to INBOX 07:55); no other field changed",
-    "2026-12-20 08:37 EST: field 'closed_force_free' added; no other field changed"
+    "2026-12-20 08:37 EST: field 'closed_force_free' added; no other field changed",
+    "2026-12-20 08:50 EST: 'closed_force_free' extended by the certified member; nothing removed"
    ],
    "branch": "particular",
    "stratum": "G = (om - n)^2 (A^2 - 1) != 0, constant on the orbit; moving curvature",
@@ -182,7 +183,7 @@
    ],
    "check": "swarm/sw run M277 swarm/M277/families.py x31 --seed 1 --prime 1000003",
    "convention": "no pair: the same in all three conventions. Its members with om = -n carry x31_m1_pair; its members with om = -n/2 are the members V1 = 0 of first_pair_m2_shear",
-   "closed_force_free": "numerical (float64): 36 closed members with pp = 0 for 14 rational angles, q <= 7 (swarm/M277/forcefree_closed.txt, .json); simplest: p/q = 1/2, A = 1.5037704534, om = 1.0988947517, J = 1.0196588985, n = 0.4279403743, I2 = 0.01069753, I4 = -4.965951, j2 = -4.766938"
+   "closed_force_free": "numerical (float64): 36 closed members with pp = 0 for 14 rational angles, q <= 7 (swarm/M277/forcefree_closed.txt, .json); simplest: p/q = 1/2, A = 1.5037704534, om = 1.0988947517, J = 1.0196588985, n = 0.4279403743, I2 = 0.01069753, I4 = -4.965951, j2 = -4.766938. CERTIFIED (interval arithmetic, swarm/M277/forcefree_certify.txt and forcefree_embed.txt): one closed EMBEDDED member with pp = 0, p/q = 1/3 (three cells): A = 2.0598933352217466145 +- 9e-20, om = 0.9179841047460399478 +- 5e-20, J = -0.29217368518453411593 +- 7e-21, n = 1.3527553477419913 +- 5e-17, I2 = 0.60340870061, I4 = 0.0589868, j2 = -0.009053916; L = 10.2668204297249155, w = n g = 2.21042282881. Check: swarm/sw run M277 swarm/M277/forcefree_certify.py ; swarm/sw run M277 swarm/M277/forcefree_embed.py"
   },
   {
    "label": "helical",

@@ -46,6 +46,22 @@ $$
 and **no monomial contains both $j_2$ and a pair variable**. So at literal P4 the shear and the pairs do not interact;
 the plateau convention is the slice $j_2=0$ of the literal one.
 
+**Proposition G (pairs are read off from the defects of the particular rows; exact, on every orbit).** Write
+$Q_2^\circ,C_{32}^\circ,Q_3^\circ$ for the rows without pair terms, at the same orbit and constants.
+- *Second pair alone.* Literal P4 holds iff
+  $$
+   Q_2^\circ=0,\qquad (D^2+4n^2)\,C_{32}^\circ=0,\qquad Q_3^\circ+\frac{2p}{n}\,DC_{32}^\circ+6n\,C_{32}^\circ=0,
+  $$
+  and then $d=2C_{32}^\circ$, $c=DC_{32}^\circ/n$. So a second-pair solution is a solution of the *particular*
+  second-order row whose $C_{32}$ defect is a sinusoid of frequency $2n$; the particular branch is $C_{32}^\circ=0$.
+- *First pair.* $p\,a+n\,b=-\tfrac32Q_2^\circ$ and, differentiating with $a'=-nb$, $b'=na$,
+  $(p'+n^2)\,a-np\,b=-\tfrac32DQ_2^\circ$; the determinant is $-n(p^2+p'+n^2)$, so where it is nonzero the pair is
+  an explicit function of the $Q_2$ defect and its derivative, and its transport and the rows $C_{32},Q_3$ (which
+  then contain it, $Q_3$ quadratically) are the conditions.
+
+(Immediate from the displayed pair parts and $c'=-2nd$, $d'=2nc$.) This reduces the transported branch on any orbit
+to conditions on the particular rows; it was not exploited further here.
+
 ## 2. Theorem F: conics with pairs, literal P4
 
 Conic: $K=A+e\cos2\omega l$, $\sigma=D\log k/\omega$, $\tau=J-\omega/K$, $I_2=J+(n-\omega)A$; $\lambda=n/\omega$,

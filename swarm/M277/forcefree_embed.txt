@@ -1,0 +1,5 @@
+M = 256 cells, h = [0.0368155389093 +/- 4.47e-14]: pairs checked 32384, failed 0
+   min |c_i - c_j|^2 / h^2 over non-neighbouring cells = [3.991730217232733 +/- 2.05e-16] (> 1 needed)
+   6 h = [0.220893233456 +/- 4.68e-13] (< 1 needed); tangent monotonicity lower bound 1 - (6h)^2/2 = [0.975603089707 +/- 2.21e-13]
+   diagnostic: min distance of cell centres more than M/8 cells apart, in t = [0.924573052027 +/- 2.13e-13] ; radius of the last centre: [3.4192e-15 +/- 2.03e-20]
+    CERTIFIED EMBEDDED (2 s)
