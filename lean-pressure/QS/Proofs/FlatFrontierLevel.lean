@@ -2,6 +2,12 @@ module
 
 public import QS.Statements.FlatFrontierEstimates
 public import QS.Proofs.ZeroJoinMeridian
+import QS.Proofs.FlatFrontierNear
+import QS.Proofs.FlatFrontierDiffeo
+import QS.Proofs.FlatFrontierDisplace
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! Lanes M320 and X321, B4.5 sub-companion **G** (the level map), M280 proofs/B4.5 §2 "G" and
 B4.5_expansions §1. Shared with M321 (E2b).
@@ -12,7 +18,7 @@ B4.5_expansions §1. Shared with M321 (E2b).
 * `FlatCollar.sigma`, `FlatCollar.sourceG`: `σ = σ_a ∘ G` and `h = h_a ∘ G` in chart coordinates,
   and their azimuthal modes `sigmaMode`, `sourceMode` (the `σ_n, h_n` of the source, functions of
   `(ψ, m)`).
-* `FlatFrontierLevel.exists_levelMap`: G, open (named lemma).
+* `FlatFrontierLevel.exists_levelMap`: G, proved.
 * `FlatCollar.IsLevelMap.mono`: a level map restricts to every shorter slab (proved).
 
 The level map is an object that exists by a theorem; following `lean/README.md` the sub-companions
@@ -98,13 +104,49 @@ theorem IsLevelMap.mono {d : FlatCollar} (hv : d.Valid) {ε₀ ε₁ : ℝ} {G :
     refine ⟨⟨u, ⟨⟨hu.1, ?_⟩, Set.mem_univ _⟩, rfl⟩, hxc⟩
     rw [← hm, hxc]; exact hc.2
 
+theorem Valid.sigma_smooth {d : FlatCollar} (h : d.Valid) :
+    ContDiffOn ℝ ∞ d.sigmaA d.V := by
+  have he := h.frontier.band.equilibrium
+  have hs : ContDiffOn ℝ ∞ (strengthSq d.B) d.V :=
+    (contDiff_norm_sq ℝ).comp_contDiffOn he.field_smooth
+  have hl : ContDiffOn ℝ ∞ (fun x => Real.log (strengthSq d.B x)) d.V :=
+    hs.log fun x hx => pow_ne_zero 2 (norm_ne_zero_iff.mpr (he.nonzero x hx))
+  exact (hl.fderiv_of_isOpen he.isOpen (by simp : ∞ + 1 ≤ ∞)).clm_apply
+    h.frontier.translation.action.generator_smooth
+
+theorem Valid.source_smooth {d : FlatCollar} (h : d.Valid) :
+    ContDiffOn ℝ ∞ d.source d.V := by
+  have him : MapsTo d.s d.V d.I := fun x hx =>
+    h.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
+  exact h.smooth_l.neg.div (h.speed.comp h.frontier.band.label.smooth him)
+    fun x hx => (h.positive _ (him hx)).ne'
+
 end FlatCollar
 
-/-- **G** (M280 proofs/B4.5 §2, B4.5_expansions §1): a level map exists. Construction: the radial
-correction `ς` by the implicit function theorem (`Ψ(Fl^X_ς y) = ψ̄(y)`), then `G(χ(ψ,m,φ)) =
-Φ_φ(Fl^X_ς χ(ψ,m,0))`; G.3 by Gronwall with forcing `v`, G.2 from `|DG - I| → 0`, G.4 by rule 6. -/
-theorem FlatFrontierLevel.exists_levelMap (_hC : FlatFrontierEstimates) (d : FlatCollar)
-    (_hv : d.Valid) (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) :
-    ∃ ε₀ : ℝ, ∃ G : E3 → E3, d.IsLevelMap ε₀ G := sorry
+namespace FlatFrontierLevel
+
+/-- **G** (M280 proofs/B4.5 §2, B4.5_expansions §1). Use the marking to project at
+fixed angles to the actual flux level and then propagate by the true action. On a
+compact strip one Gronwall comparison in norm suffices, by interpolation. The first
+jet at the join and compactness give a diffeomorphism on a shorter slab. -/
+theorem exists_levelMap (hC : FlatFrontierEstimates) (d : FlatCollar)
+    (hv : d.Valid) (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) :
+    ∃ ε₀ : ℝ, ∃ G : E3 → E3, d.IsLevelMap ε₀ G := by
+  obtain ⟨-, -, hψ, -, hσ, hh, hc, -⟩ := hC d hv hjet
+  obtain ⟨a, P, G, hp⟩ := exists_param hv
+  have hn := hp.near hv hψ
+  obtain ⟨b, hb, hba, hi, hd, ho, hj⟩ := hp.diffeo hv hn
+  refine ⟨b, G, hb, hba.le.trans hp.le, ⟨_, chi_open hv hp.le,
+    Set.image_mono (strip_region hba), hp.smooth⟩, ?_, ?_, ?_, hi, hd, ho, hj, hn,
+    displaced hv hc hn hv.sigma_smooth hσ, displaced hv hc hn hv.source_smooth hh⟩
+  · rintro _ ⟨u, hu, rfl⟩
+    exact (hp.maps_level hv (strip_region hba hu)).1
+  · rintro _ ⟨u, hu, rfl⟩
+    have hr := strip_region hba hu
+    exact (hp.maps_level hv hr).2.trans (hv.chart _ (region_box hp.le hr)).2.2.2.1.symm
+  · rintro _ ⟨u, hu, rfl⟩
+    exact hp.equivariant hv (strip_region hba hu)
+
+end FlatFrontierLevel
 
 end QS

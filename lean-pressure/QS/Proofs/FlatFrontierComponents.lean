@@ -174,23 +174,6 @@ theorem IsAngleLift.phase_smooth {d : FlatCollar} {ε₀ : ℝ} {G : E3 → E3} 
     (hy : y.1 ∈ Icc 0 ε₀) : ContDiffAt ℝ ∞ (phase θ γ r) y :=
   (contDiffAt_const.mul (h.smooth_θ _ hy)).sub (h.smooth_γ _ hy)
 
-theorem Valid.sigma_smooth {d : FlatCollar} (h : d.Valid) :
-    ContDiffOn ℝ ∞ d.sigmaA d.V := by
-  have he := h.frontier.band.equilibrium
-  have hs : ContDiffOn ℝ ∞ (strengthSq d.B) d.V :=
-    (contDiff_norm_sq ℝ).comp_contDiffOn he.field_smooth
-  have hl : ContDiffOn ℝ ∞ (fun x => Real.log (strengthSq d.B x)) d.V :=
-    hs.log fun x hx => pow_ne_zero 2 (norm_ne_zero_iff.mpr (he.nonzero x hx))
-  exact (hl.fderiv_of_isOpen he.isOpen (by simp : ∞ + 1 ≤ ∞)).clm_apply
-    h.frontier.translation.action.generator_smooth
-
-theorem Valid.source_smooth {d : FlatCollar} (h : d.Valid) :
-    ContDiffOn ℝ ∞ d.source d.V := by
-  have him : MapsTo d.s d.V d.I := fun x hx =>
-    h.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
-  exact h.smooth_l.neg.div (h.speed.comp h.frontier.band.label.smooth him)
-    fun x hx => (h.positive _ (him hx)).ne'
-
 theorem IsLevelMap.mode_smooth {d : FlatCollar} {ε₀ : ℝ} {G : E3 → E3} (h : d.IsLevelMap ε₀ G)
     (hv : d.Valid) {f : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f d.V)
     (n : ℤ) {y : ℝ × ℝ} (hy : y.1 ∈ Icc 0 ε₀) :
