@@ -458,6 +458,7 @@ with the appropriate ID. The fresh Astra xhigh referee works on the
 completed revision without a commit. Check the verdict, evidence and
 `swarm/.state/codex_referee_<ID>.log` before integrating.
 
-**Lane slots** (`check_lane_slot.sh`, 20 Dec). At most 10 active lanes (`LANE_LIMIT`). Two Lean proof lanes (brief
-heading `# Lean proof lane`) may share a core block; never three, and never a proof lane with another kind of lane.
-Memory may be oversubscribed: Lean lanes share the mmapped Mathlib files, and the slice cap protects the machine.
+**Lane slots** (`check_lane_slot.sh`, the user, 20 Dec). Cores do not restrict which lanes start: lanes may share
+cores, since most of them leave the CPU idle. The check keeps the range 0-15 (ORCH keeps 16-19) and at most 16 active
+lanes (`LANE_LIMIT`). Memory may be oversubscribed: the slice cap protects the machine. Spread lanes over the cores
+anyway, and give a lane that times local builds a block of its own.

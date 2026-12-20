@@ -68,8 +68,8 @@ proof writers (M numbers, `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh`)
 QS.Rigidity: after X316's freeze, P0 (assembly) and proof lanes for B1, B2, B3, B5; B4's lanes after M280 (split)
 and its statements. **Memory (the user, 07:25):** don't ration it; proof writers share the mmapped Mathlib
 oleans, so per-lane allocations may sum past 15 GB (the 12 GiB slice cap still protects the machine). The binding
-limits are cores and the lane count. check_lane_slot (the user's go, 07:30): at most 10 active lanes (LANE_LIMIT);
-two Lean proof lanes may share a core block, never three, never with another kind of lane.
+limit is the lane count: **cores do not restrict which lanes start (the user, 10:00)**; check_lane_slot allows any
+overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as soon as their briefs are ready.
 12. **M281** (the user, 07:45: "Are there smooth equilibria that are QS on a shell and practically useful?";
    repository, Opus xhigh, cores 14-15 once X316's review frees them, 3 GB, 4 h): brief writer started 07:46; it
    makes "practically useful" precise; check its reading with the user. Opus referee when it ends.
