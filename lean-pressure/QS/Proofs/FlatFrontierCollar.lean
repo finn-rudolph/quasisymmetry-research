@@ -30,7 +30,7 @@ Proved: `Z = R` on the join by continuity from below, so the join is invariant u
 rotation (`join_invariant`, by ZeroJoinTorus; this is the use of B4.1c in M280, which is not
 needed); the collar `W`, a thickening of the join (`exists_collar`); the rotation mean `ψ̄` is
 smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there (`FlatFrontierMean`), and
-`dψ̄ ≠ 0` on a smaller collar (`exists_subcollar`); the slabs are compact (one
+`dψ̄ ≠ 0` on a smaller collar (`exists_subcollar`), and `∇ψ̄` is equivariant there; the slabs are compact (one
 period of both angles covers them, by the fibers), so the slab maxima `F_τ = max_{D_τ} |Z - R|`
 exist (`IsProductChart.isGreatest_slab`). -/
 
@@ -68,7 +68,7 @@ For a frontier setting with the known side below, positive speed, the radial pri
 on the join, the pairing profile in flux and the form `l`, with `Z = R` on the rotation-invariant
 join, a rotation-invariant collar `W ⊆ V` of the join off the axis, and the rotation mean
 `ψ̄ = d.mean` smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there and `dψ̄ ≠ 0`
-on `W`, there are a
+on `W`, and `∇ψ̄` rotation equivariant on `W`, there are a
 meridian length `L`, a width `ε` and the product chart `χ` into `W`. The slab maxima `F` play
 no part. -/
 theorem exists_productChart (d : FlatCollar)
@@ -93,7 +93,9 @@ theorem exists_productChart (d : FlatCollar)
     (_hmean_inv : ∀ y : E3, ∀ φ : ℝ, d.mean (rotatePoint d.o d.e φ y) = d.mean y)
     (_hmean_zero : ∀ x ∈ leaf d.V d.s d.t₀, d.mean x = 0)
     (_hdmean : ∀ x ∈ leaf d.V d.s d.t₀, fderiv ℝ d.mean x = fderiv ℝ d.Ψ x)
-    (_hmean_reg : ∀ y ∈ d.W, fderiv ℝ d.mean y ≠ 0) :
+    (_hmean_reg : ∀ y ∈ d.W, fderiv ℝ d.mean y ≠ 0)
+    (_hmean_eqv : ∀ y ∈ d.W, ∀ φ : ℝ, gradient d.mean (rotatePoint d.o d.e φ y) =
+      rotateVector d.e φ (gradient d.mean y)) :
     ∃ (χ : ℝ × ℝ × ℝ → E3) (L ε : ℝ), ∀ F : ℝ → ℝ,
       IsProductChart ({ d with χ := χ, L := L, ε := ε, F := F } : FlatCollar) := sorry
 
@@ -401,6 +403,7 @@ theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41d : TranslationDefe
     (hw.mono hJ.1) hwJ hprim hrad hcent hprof hpair (hl.mono fun _ hx => hx.1)
     (fun x hx => hform x hx.1) hZR hjinv hW₁ (hW₁W.trans hWV) hW₁st
     (fun y hy => hWax y (hW₁W hy)) hW₁j (hm.mono hW₁W) hminv hm0 hdm hW₁r
+    (FlatFrontierMean.gradient_mean_equivariant h.unit hW₁ hW₁st (hm.mono hW₁W))
   -- the slab maxima
   let F : ℝ → ℝ := fun τ =>
     sSup ((fun y => ‖(Z - rotationField o e) y‖) '' (χ '' FlatCollar.strip τ))
