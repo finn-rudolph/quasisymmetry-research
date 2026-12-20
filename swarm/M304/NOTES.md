@@ -1,4 +1,4 @@
-STATUS 12:10 | now: review of my own proofs, result.md | since last: B4.2 proved (std axioms); B4.3 implication varyingFrontier_of proved (std axioms), .proof inherits sorry only from B4.1c; B4 := B4.2 applied, builds | next: tidy, check.sh forbidden-construct scan, result.md
+STATUS 12:25 | now: done, result.md written | since last: forbidden scan clean, no AngularRigidity in import closures, final cached build at 745e4b3 passes | next: none (B4 waits only on B4.1a-c, B4.4, B4.5 proofs)
 
 # M304 notes (B4.2 assembly, B4.3 varying frontier)
 
@@ -13,3 +13,9 @@ STATUS 12:10 | now: review of my own proofs, result.md | since last: B4.2 proved
 - B4.2: real induction (`propagate_interval`) on the leafwise symmetry in place of the supremum
   argument; the union step becomes trivial with `LeafSym`.
 - B4 := B4.2.proof applied to the seven companions' `.proof`.
+
+## State for a fresh agent
+
+Done; see `result.md`. All Lean work is committed (B4.2 de6ccd4, B4.3 c118064, B4 4ac8225). Nothing is open
+in this lane: `VaryingFrontier.proof` waits only on `SymmetryOfMatch.proof` (M303), and
+`IsodynamicContinuation.proof` waits on B4.1a–c (M303), B4.4 (M308) and B4.5.
