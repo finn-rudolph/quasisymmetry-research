@@ -1,4 +1,4 @@
-STATUS 11:01 | now: (B) mode analysis with certified jets | since last: (A1) proved; (A2) classification + force identity proved, checked (code/a2_check_jets.py); jet lib reproduces brief | next: (B) small-amplitude theorem T_11, vacuum order 3/4, edge (top Fourier) argument, exceptions
+STATUS 11:14 | now: (B) different axes (Cartesian jets), then (C) and write-up | since last: (B) small-amplitude theorem (Beltrami) proved; vacuum order 3 formula matches 378/378; edge certificates for 385 Beltrami + 378 vacuum pairs; EXCEPTION found: shifted null mode (B0=0, null j=0 + j=1) and Lundquist translate + null_0 | next: Cartesian jets for non-coaxial summands; (C); result.md
 
 # M290 notes
 
@@ -28,3 +28,17 @@ Start 10:12 EST, time limit 4 h (deadline 14:12). Cores 6-7, 3 GB.
   H_i = nu_i d_chi_i G_i, nu_i = B0.grad chi_i.  Zero iff F0'=0 or G_i=0 or nu_1=nu_2=0 (periodicity argument).
 - Vacuum B0 = z-hat: F0' = 0; order 3 term k1 k2 (k1^2 - k2^2) (single modes).
 - Edge argument: for finite mode sums, top Fourier coefficients of T are T[B^+] (complexified, independent of B0).
+
+## (B) results so far (files: code/jets.py, code/b_modes.py, out/b_table.txt, out/b_null.txt, out/b_subedge.txt)
+- out/b_table.txt: 385 Beltrami pairs (lam=1, Lundquist): all have 8/8 certified edge coefficients (both edges);
+  c11 certified except the 50 pairs containing the (+-1,0) mode = infinitesimal translation of Lundquist.
+  378 vacuum pairs (B0 = z-hat): edges 8/8; order-3 certified <=> k1 k2 (k1^2-k2^2) != 0 (378/378); else order 4.
+- Null Beltrami modes N_j = w^j (1,i,0) e^{i lam z} (gamma = 0): null, mutually orthogonal, edge+ = 0 identically.
+  EXCEPTION E1: B0 = 0, N_0 + N_1: Re[(c0 + c1 w)(1,i,0)e^{iz}] = N_1 about the shifted axis w = -c0/c1:
+  screw invariant, T = 0 (out/b_subedge.txt). With Lundquist B0 != 0: sub-edge certificates, T != 0 (all null pairs).
+  Null (0,j>=2) with B0 = 0: T != 0 at (1,1) and horizontal dilation covariance gives all amplitudes.
+- EXCEPTION E3 (by symmetry, no computation needed): B0 = L (Lundquist), B1 = L(.-a) - L (z-invariant, K1 = d_z),
+  B2 = Re[c N_0] (K2 = d_z - lam d_th; N_0 is invariant under all horizontal translations): the sum
+  L(.-a) + Re[c N_0] is invariant under the screw about the axis through a. Not single-mode (B1 has all (j,0)).
+  Its first-order shadow is exactly the (+-1,0) exception of c11.
+- Dead end: sympy check of A2 (code/a2_check.py) timed out at 15 min (expression swell); replaced by jets.
