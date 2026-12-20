@@ -1,0 +1,46 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Statements/FillingBand.lean
+  QS/Statements/FillingBand_witness.lean
+  QS/Statements/InnerFilling.lean
+  QS/Statements/InnerFilling_witness.lean
+  QS/Statements/InnerVariation.lean
+  QS/Statements/InnerVariation_witness.lean
+  QS/Statements/IsodynamicContinuation.lean
+  QS/Statements/IsodynamicContinuation_witness.lean
+  QS/Statements/QuasisymmetricMarking.lean
+  QS/Statements/QuasisymmetricMarking_witness.lean
+Project files (all):
+  QS/Defs/Curves.lean
+  QS/Defs/Equilibrium.lean
+  QS/Defs/Filling.lean
+  QS/Defs/FillingExamples.lean
+  QS/Defs/LeafAngles.lean
+  QS/Defs/Marking.lean
+  QS/Defs/QuasisymmetricFilling.lean
+  QS/Defs/RegularBand.lean
+  QS/Defs/Rotation.lean
+  QS/Defs/Space.lean
+  QS/Statements/FillingBand.lean
+  QS/Statements/FillingBand_witness.lean
+  QS/Statements/InnerFilling.lean
+  QS/Statements/InnerFilling_witness.lean
+  QS/Statements/InnerVariation.lean
+  QS/Statements/InnerVariation_witness.lean
+  QS/Statements/IsodynamicContinuation.lean
+  QS/Statements/IsodynamicContinuation_witness.lean
+  QS/Statements/QuasisymmetricMarking.lean
+  QS/Statements/QuasisymmetricMarking_witness.lean
+Mathlib modules imported:
+  Mathlib.Algebra.Ring.Periodic
+  Mathlib.Analysis.Calculus.ContDiff.Defs
+  Mathlib.Analysis.Calculus.Deriv.Basic
+  Mathlib.Analysis.Calculus.FDeriv.Basic
+  Mathlib.Analysis.Calculus.Gradient.Basic
+  Mathlib.Analysis.InnerProductSpace.PiL2
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+  Mathlib.LinearAlgebra.CrossProduct
+  Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+  Mathlib.Order.Interval.Set.Defs
+  Mathlib.Topology.Connected.Basic
