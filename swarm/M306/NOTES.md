@@ -1,4 +1,4 @@
-STATUS 13:13 | now: Lemma T for the shear (theta form, explicit boundary term, polynomial certificate) | since last: lemmaT_closure proved (linearized (V) + rows -> two relations; boundary term r sin t/sqrt q); numerical check committed | next: lemmaT_shear, result.md
+STATUS 14:05 | now: result.md written; trying exists_shapePath (IFT) | since last: lemmaT_closure, lemmaT_shear, shear_pointwise proved (Claim D open only at exists_shapePath) | next: IFT if time, final sync
 
 # M306 notes
 
@@ -15,3 +15,7 @@ Pointwise: De e1 + Dv v1 + (m1/2m) f = d/dt[r sin t/sqrt(1+v+e cos t)], r = 2e1 
 lemmaT_shear: in the half-angle variable the boundary term is
 e1 [-(P^3 m^2 v^2/8) S/(sqrt v (U - alpha) W) + P/(2(e^2-1)) sqrt v S/W], alpha = A^2/m,
 W = sqrt(v+U) (check/lt_shear.py); needs also R2: P m^2 (v^2-4e^2) e1 = 8e(v+2).
+
+14:05 lemmaT_shear proved: half-angle substitution (integral_halfAngle), shear_pointwise (parametrize
+m = sm^2, v = sv^2, U = W^2 - v, cos via U; polynomial modulo hS2, cofactor check/shear_pointwise_cert.py),
+explicit boundary term. Axioms: lemmaT_* sorry-free; claimD only via exists_shapePath.
