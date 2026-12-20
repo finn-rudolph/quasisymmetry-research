@@ -1,4 +1,4 @@
-STATUS 11:35 | now: last scans (whole-shell jet-2, delta=0.3 line), finalizing result.md | since last: 1-jet injective but nearly singular (3e-8, true residual; outboard quasi-mode), 2-jet gap on all cases; Lemma 1 sign fixed | next: fill final numbers, sync, return
+STATUS 12:22 | now: done; result.md final | since last: whole-shell n=2 jet-2 scan (gap 3e-3 near axis to 0.28, no dip), delta=0.3 parameter lines (no dip), force-free background rigid | next: none (lane ends; see result.md Next steps)
 
 # M281 notes
 

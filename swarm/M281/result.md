@@ -1,8 +1,8 @@
 # M281 result · Useful QS shells near axisymmetry
 
-**Headline.** Near a tokamak there is no useful QS shell, to first order in the departure from axisymmetry: on concrete
-Solov'ev shells with pressure, every first-order QA deformation that keeps QA on a shell is a rigid motion
-(numerical, CLAIM). The obstruction is local, **torus by torus, at second normal order**. The reduction behind it is
+**Headline.** Near a tokamak there is no useful QS shell, to first order in the departure from axisymmetry. On
+concrete Solov'ev shells with pressure, and on one force-free background, every first-order QA deformation that keeps
+QA on a shell is a rigid motion (numerical, CLAIM). The obstruction is local, **torus by torus, at second normal order**. The reduction behind it is
 exact and proved. For the brief this means a useful shell (U1)–(U3), if it exists, is far from axisymmetric. The
 existence question at finite amplitude is untouched.
 
@@ -72,9 +72,12 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
   deformation in the two QS conditions ($B$-isometry and volume) is at least $c\,\varepsilon\|W_{n\ne0}\|$, with $c$
   the gap above; a weakly non-axisymmetric equilibrium therefore carries a first-order QA defect on such shells. This
   is consistent with Plunk (2020), who gets first-order QA on one surface only.
-- Where a useful shell could still live: at finite amplitude (nothing here applies); on shells with constant rational
-  transform where the tangential operator degenerates on every torus (not tested; one resonant torus was tested and
-  was rigid); near non-axisymmetric QS backgrounds (none known).
+- Where a useful shell could still live:
+  - at finite amplitude (nothing here applies);
+  - on shells with constant rational transform, where the tangential operator degenerates on every torus. This is
+    not tested here. One resonant torus of a sheared shell was tested and was rigid. For this class X314 gives
+    per-torus necessary conditions (Next steps 4).
+  - near non-axisymmetric QS backgrounds (none known).
 
 ## What failed, with scope
 
@@ -93,7 +96,13 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
 
 ## Unfinished runs, cluster
 
-- None running at the end (see NOTES.md for the last runs). No cluster requests.
+- Nothing is running at the end. Three scans were stopped by their time caps; every printed line is a complete
+  computation:
+  - `jet2_psi.py`: $n=2$ complete over 31 tori; $n=3,4$ reached only $\psi_0=0.005$ ($n=3$).
+  - `jet2_param.py` with $\delta=0.3$: 25 of 36 points.
+  - `jet_scan.py`: 44 of 45 lines.
+- The $n=16$, $M=80$ 2-jet run was killed for memory.
+- No cluster requests.
 
 ## Next steps (with cost)
 
@@ -106,7 +115,11 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
 3. **Nonlinear local rigidity near tokamaks** (weeks). The per-torus gap gives an a priori estimate. With tame
    estimates it should give: every QA equilibrium on a shell close to a tokamak shell in $C^k$ is axisymmetric.
 4. **Constant rational transform bands** (hours). Rerun `jetk.py` on a background with constant rational $\iota$ (not
-   Solov'ev; needs a GS solve). This is the remaining near-symmetric class.
+   Solov'ev; needs a GS solve). This is the remaining near-symmetric class. For this closed-line class at finite
+   amplitude, X314's referee report recommends a per-torus test ([X314 REVIEW](../X314/REVIEW.md#bearing-on-m281-and-m289),
+   l. 563–575, 611–612). On a pressure band every QS torus is transverse and satisfies the radial return formula
+   $T'-\Theta p'=-2\mathcal K$, so $\mathcal K$ must be affine in $\Theta$ over the orbits. On a force-free band,
+   Q's smooth flatness applies. Not implemented here (orchestrator message of 12:17, read at the end of the lane).
 5. Referee checks: Lemma 1, Proposition 2 (circle-action averaging), screw-pinch condition $(\ast)$.
 
 ## Graph proposal (for the merge)
