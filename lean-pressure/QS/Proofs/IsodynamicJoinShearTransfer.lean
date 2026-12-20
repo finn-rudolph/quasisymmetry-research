@@ -656,14 +656,111 @@ theorem leaf_Xomega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ
   field_simp
   ring
 
+/-- **The `E`-term of Lemma FV on the join** (M286 §7, route departure: `Γ` is not in a
+half-plane): `R ω = 0` on `S₀`. `R` is tangent to the leaf (`⟨G, Z⟩ = 0`, `Z = R`), so
+`R⟨B, Z⟩ = 0` and `RF = 0` (`∇F, ∇⟨B, Z⟩ ∥ ∇s`); `Rρ = 0` and `R|G|² = 0` (Lagrange, `DZ = DR`,
+`⟨R, e × R⟩ = 0`). -/
+theorem leaf_Romega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1) {w A : ℝ} (hw : w ≠ 0)
+    (hGl : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (hAl : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A) {y : E3} (hy : y ∈ leaf V s t₀)
+    (hρ : 0 < ‖rotationField o e y‖) :
+    fderiv ℝ (advanceDensity B Z o e) y (rotationField o e y) = 0 := by
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := hset.band.label.regular
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hB : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  have hfam := hset.translation.family
+  have ht₀ := hset.mem
+  obtain ⟨hZR, hDZR⟩ := QS.IsodynamicJoin.rot_eq_on_join hset hknown y hy
+  have hBd : DifferentiableAt ℝ B y := QS.IsodynamicJoin.diffAt_of_smooth hV hB hy.1
+  have hZd : DifferentiableAt ℝ Z y := QS.IsodynamicJoin.diffAt_of_smooth hV hZs hy.1
+  have hGd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) y :=
+    QS.ZeroMoment.differentiableAt_cross hBd hZd
+  have hRd : DifferentiableAt ℝ (rotationField o e) y :=
+    (QS.IsodynamicJoin.hasFDerivAt_rot o e y).differentiableAt
+  have hFsm : ContDiffOn ℝ ∞ (strengthSq B) V := by
+    have : strengthSq B = fun y => ‖B y‖ ^ 2 := rfl
+    rw [this]; exact hB.norm_sq ℝ
+  have hgF := QS.IsodynamicJoin.gradient_eq_deriv_smul hV hs hreg hI ht₀ hfam hFsm
+    (fun u u' => by simpa [iteratedDeriv_zero] using hjet 0 (Nat.zero_le 1) u u')
+    (fun u u' => by simpa [iteratedDeriv_one] using hjet 1 le_rfl u u') y hy
+  have hgA := leaf_gradient_pairing hset hAl hy
+  have hAsm : ContDiffOn ℝ ∞ (angularPairing B Z) V := by
+    have : angularPairing B Z = fun y => inner ℝ (B y) (Z y) := rfl
+    rw [this]; exact hB.inner ℝ hZs
+  have hFd := (QS.IsodynamicJoin.diffAt_of_smooth hV hFsm hy.1).hasFDerivAt
+  have hAd := (QS.IsodynamicJoin.diffAt_of_smooth hV hAsm hy.1).hasFDerivAt
+  have hRne : rotationField o e y ≠ 0 := norm_pos_iff.1 hρ
+  have hGne : cross (B y) (Z y) ≠ 0 := by
+    rw [hGl y hy]; exact smul_ne_zero hw (hreg y hy.1)
+  have hg : 0 < ‖cross (B y) (Z y)‖ := norm_pos_iff.2 hGne
+  have hρd := (hRd.norm ℝ hRne).hasFDerivAt
+  have hgd := (hGd.norm ℝ hGne).hasFDerivAt
+  have hden : ‖rotationField o e y‖ * ‖cross (B y) (Z y)‖ ≠ 0 := (mul_pos hρ hg).ne'
+  -- `R` is tangent to the leaf and `⟨R, DR R⟩ = 0`
+  have hsR : inner ℝ (gradient s y) (rotationField o e y) = 0 := by
+    have h0 : inner ℝ (cross (B y) (Z y)) (Z y) = 0 := by
+      simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+    rw [hGl y hy, real_inner_smul_left, hZR] at h0
+    exact (mul_eq_zero.1 h0).resolve_left hw
+  have hRR : inner ℝ (rotationField o e y) (crossLeftCLM e (rotationField o e y)) = 0 := by
+    rw [crossLeftCLM_apply]
+    simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+  have hDA : fderiv ℝ (angularPairing B Z) y (rotationField o e y) = 0 := by
+    rw [fderiv_eq_inner_gradient, hgA, real_inner_smul_left, hsR, mul_zero]
+  have hDF : fderiv ℝ (strengthSq B) y (rotationField o e y) = 0 := by
+    rw [fderiv_eq_inner_gradient, hgF, real_inner_smul_left, hsR, mul_zero]
+  have hDρ : fderiv ℝ (fun y => ‖rotationField o e y‖) y (rotationField o e y) = 0 := by
+    have h := fderiv_norm_sq_eq_mul hRd hRne (v := rotationField o e y)
+    rw [(QS.IsodynamicJoin.hasFDerivAt_rot o e y).norm_sq.fderiv] at h
+    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+      innerSL_apply_apply, hRR, smul_zero] at h
+    exact ((mul_eq_zero.1 h.symm).resolve_left (mul_pos two_pos hρ).ne')
+  have hDg : fderiv ℝ (fun y => ‖cross (B y) (Z y)‖) y (rotationField o e y) = 0 := by
+    have h := fderiv_norm_sq_eq_mul hGd hGne (v := rotationField o e y)
+    have hlag : (fun y => ‖cross (B y) (Z y)‖ ^ 2) =
+        fun y => strengthSq B y * ‖Z y‖ ^ 2 - angularPairing B Z y ^ 2 := by
+      funext y'; rw [norm_cross_sq_eq]; rfl
+    have hall : HasFDerivAt (fun y => strengthSq B y * ‖Z y‖ ^ 2 - angularPairing B Z y ^ 2) _ y :=
+      (hFd.mul hZd.hasFDerivAt.norm_sq).sub (hAd.pow 2)
+    rw [hlag, hall.fderiv] at h
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+      smul_eq_mul, hDA, hDF] at h
+    rw [hZR, hDZR, (QS.IsodynamicJoin.hasFDerivAt_rot o e y).fderiv, hRR] at h
+    simp only [smul_zero, mul_zero, add_zero, sub_zero] at h
+    exact ((mul_eq_zero.1 h.symm).resolve_left (by rw [← hZR]; exact (mul_pos two_pos hg).ne'))
+  have hinv : HasFDerivAt (fun y => (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹)
+      ((ContinuousLinearMap.toSpanSingleton ℝ
+        (-((‖rotationField o e y‖ * ‖cross (B y) (Z y)‖) ^ 2)⁻¹)).comp
+        (‖rotationField o e y‖ • fderiv ℝ (fun y => ‖cross (B y) (Z y)‖) y +
+          ‖cross (B y) (Z y)‖ • fderiv ℝ (fun y => ‖rotationField o e y‖) y)) y :=
+    (hasFDerivAt_inv hden).comp y (hρd.mul hgd)
+  have hω : advanceDensity B Z o e = fun y => angularPairing B Z y *
+      (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹ := by
+    funext y'; rw [advanceDensity, div_eq_mul_inv]
+  have hall : HasFDerivAt (fun y => angularPairing B Z y *
+      (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹) _ y := hAd.mul hinv
+  rw [hω, hall.fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul,
+    hDA, hDρ, hDg]
+  ring
+
 /-- **Lemma FV on the join with C.2 (F3)** (M286 7.4–7.5, Lemma FV, C.1, C.2 (F3)): the
 `t`-derivative of the integrand of `Θ` at `t₀`, integrated over the loop, is
 `w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
 join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
 `N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
 `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a `ϑ`-derivative of a periodic function
-(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join by Cl) gives the
-integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
+(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join (`leaf_Romega`)) gives
+the integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
 C.2 facts and C.3 are proved (`leaf_Xomega`). -/
 theorem advance_first_variation_frame (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
