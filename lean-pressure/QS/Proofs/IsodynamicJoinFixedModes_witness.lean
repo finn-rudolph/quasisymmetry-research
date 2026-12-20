@@ -42,7 +42,7 @@ public theorem adapted : d.Adapted (fun _ => m) d.V := by
     rw [IsoJoin.R, ← h.rotation]
     exact act.action.nonzero x hx
   · intro x hx
-    have eq : d.mean =ᶠ[𝓝 x] d.Ψ := h.mean_eq.eventuallyEq (lab.isOpen.mem_nhds hx)
+    have eq : d.mean =ᶠ[𝓝 x] d.Ψ := h.mean_eq.eventuallyEq_of_mem (lab.isOpen.mem_nhds hx)
     rw [eq.gradient_eq]
     exact grad x hx
 

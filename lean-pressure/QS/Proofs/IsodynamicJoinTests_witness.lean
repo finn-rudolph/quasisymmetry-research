@@ -33,19 +33,19 @@ private theorem reference_eq {d : IsoJoin} (h : d.Vacuum 1) :
   have hK : d.R = d.K := h.rotation.symm
   have act := h.valid.action
   have eq (x : E3) (hx : x ∈ d.V) : d.mean =ᶠ[𝓝 x] d.Ψ :=
-    h.mean_eq.eventuallyEq (ha.isOpen.mem_nhds hx)
+    h.mean_eq.eventuallyEq_of_mem (ha.isOpen.mem_nhds hx)
   have grad (x : E3) (hx : x ∈ d.V) : gradient d.mean x = cross (d.B x) (d.R x) := by
     rw [(eq x hx).gradient_eq, act.primitive.gradient_eq x hx, hK]
   have pair (x : E3) (hx : x ∈ d.V) : inner ℝ (d.B x) (d.R x) = 1 := by
     rw [hK, ← angularPairing, act.pairing x hx, h.pairing]
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    have rec := reg.star_reconstruction hx
+    have heq := reg.star_reconstruction hx
     change d.ρ x ^ 2 • d.star (fun _ => 1) x =
-      cross (d.R x) (gradient d.mean x) + (1 : ℝ) • d.R x at rec
+      cross (d.R x) (gradient d.mean x) + (1 : ℝ) • d.R x at heq
     rw [grad x hx, cross_cross_eq, real_inner_self_eq_norm_sq,
-      real_inner_comm (d.R x) (d.B x), pair x hx, sub_add_cancel] at rec
-    exact (smul_right_injective E3 (pow_ne_zero 2 (reg.rho_pos hx).ne')) rec
+      real_inner_comm (d.B x) (d.R x), pair x hx, sub_add_cancel] at heq
+    exact (smul_right_injective E3 (pow_ne_zero 2 (reg.rho_pos hx).ne')) heq
   · intro x hx
     refine strength_identity ‖gradient d.mean x‖ (d.ρ x) (strengthSq d.B x) 1
       (norm_ne_zero_iff.mpr (ha.submersion x hx)) (reg.rho_pos hx).ne' ?_
@@ -63,8 +63,8 @@ public theorem IsodynamicJoinTests_witness.proof : IsodynamicJoinTests_witness :
     tr.orbit d.t₀ h.valid.mem, ?_, one_pos, ?_, ?_⟩
   · intro z hz i
     have mem := nh.mem_nhds hz.1
-    exact ⟨((h.mean_eq.eventuallyEq mem).iteratedFDeriv ℝ i).eq_of_nhds.symm,
-      ((star.eventuallyEq mem).iteratedFDeriv ℝ i).eq_of_nhds.symm⟩
+    exact ⟨((h.mean_eq.eventuallyEq_of_mem mem).iteratedFDeriv ℝ i).eq_of_nhds.symm,
+      ((star.eventuallyEq_of_mem mem).iteratedFDeriv ℝ i).eq_of_nhds.symm⟩
   · intro i hi
     rw [Nat.lt_one_iff.mp hi]
     exact ⟨1, fun z hz => (strength hz.1).trans (h.strength z hz)⟩
@@ -72,7 +72,7 @@ public theorem IsodynamicJoinTests_witness.proof : IsodynamicJoinTests_witness :
     have value (z : E3) (hz : z ∈ d.S) : r z = a := by
       have hh := ha z hz
       change fderiv ℝ (d.Λ (fun _ => 1)) z (d.X z) = a at hh
-      rwa [(strength.eventuallyEq (nh.mem_nhds hz.1)).fderiv_eq, df z hz,
+      rwa [(strength.eventuallyEq_of_mem (nh.mem_nhds hz.1)).fderiv_eq, df z hz,
         smul_apply, normal z hz.1, smul_eq_mul, mul_one] at hh
     exact ne ((value x hx).trans (value y hy).symm)
 

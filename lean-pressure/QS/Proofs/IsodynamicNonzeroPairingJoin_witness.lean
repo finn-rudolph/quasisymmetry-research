@@ -27,8 +27,9 @@ public theorem IsodynamicNonzeroPairingJoin_witness.proof :
     have nh := lab.isOpen.mem_nhds hu.1
     have du : DifferentiableAt ℝ (fun t : ℝ => (t, u)) d.t₀ :=
       differentiableAt_id.prodMk (differentiableAt_const u)
-    have dX : DifferentiableAt ℝ (fun t => X t u) d.t₀ :=
-      ((family_contDiffAt lab.interval_open tr.family h.valid.mem u).differentiableAt
+    have dX : DifferentiableAt ℝ (fun t => X t u) d.t₀ := by
+      change DifferentiableAt ℝ (Function.uncurry X ∘ fun t => (t, u)) d.t₀
+      exact ((family_contDiffAt lab.interval_open tr.family h.valid.mem u).differentiableAt
         (by simp)).comp d.t₀ du
     have ds := (lab.smooth.contDiffAt nh).differentiableAt (by simp)
     have dF : DifferentiableAt ℝ (strengthSq d.B) (X d.t₀ u) :=
