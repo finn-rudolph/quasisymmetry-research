@@ -42,9 +42,33 @@ example (ok : d.Valid) {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
 noncomputable abbrev ref (d : IsoJoin) (α : ℝ → ℝ) :=
   Meridian.reference d.o d.e d.Ψ α
 
+open Meridian.High
+
+-- Check the row recursion before instantiating the large coefficients.
+theorem slow (T : (E3 → ℝ) → E3 → ℝ) (J H : E3 → ℝ) (q : Block (E3 → ℝ)) :
+    IsoJoin.observation T J H q.d q.a q.b q.i q.t q.m = Row.obstruction T q J H := rfl
+
+theorem coefficients (d : IsoJoin) (α : ℝ → ℝ) :
+    let g := terms (ref d α)
+    let T := Meridian.along (ref d α).T
+    let q := g.block T
+    d.tests α = ⟨g.J, g.Δ, g.quad T,
+      IsoJoin.observation T g.J g.H q.d q.a q.b q.i q.t q.m⟩ := rfl
+
+theorem observation (d : IsoJoin) (α : ℝ → ℝ) :
+    (d.tests α).obs = (terms (ref d α)).obs (Meridian.along (ref d α).T) := by
+  rw [coefficients]
+  exact slow _ _ _ _
+
+theorem quadratic (d : IsoJoin) (α : ℝ → ℝ) :
+    (d.tests α).quad = (terms (ref d α)).quad (Meridian.along (ref d α).T) := rfl
+
 -- All coefficients, including the orientation and the third slow row,
 -- reduce to the actual functions in 34. No polynomial identity is assumed.
 theorem tests (x : E3) : d.Tests α x ↔ Meridian.High.Tests (ref d α) x := by
+  unfold IsoJoin.Tests
+  dsimp only
+  rw [observation, quadratic]
   constructor
   · rintro ⟨j, delta, quad, obs⟩
     exact ⟨j, delta, quad, obs⟩
@@ -162,6 +186,10 @@ example (propB : IsodynamicJoinFixedModes) (ok : d.Valid) (pair : d.A d.t₀ ≠
             d.modeSize α x n ≤ if F = 0 then 0 else C * F ^ ((3 : ℝ) / 2 - τ) :=
   propB d ok pair c hc α U ha
 
+#print axioms slow
+#print axioms coefficients
+#print axioms quadratic
+#print axioms observation
 #print axioms tests
 #print axioms adapted
 #print axioms of_adapted
