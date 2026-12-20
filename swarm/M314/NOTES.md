@@ -1,8 +1,8 @@
-STATUS 15:14 | now: witness proved except named Existence.meridian (M186 closure), Existence.normalFlow (normal flow; no smooth ODE flow in Mathlib), inherited QS.CauchyKovalevskaya (normalCoordinates now proved by M315) | since last: proved Valid.divergence_B, Valid.balance_B (UnitShellEquilibrium), Valid.family, Valid.boozer (UnitShellBoozer: reparametrization by the inverse function theorem), so Valid.collar is on standard axioms; Existence lemmas made public; merged origin/swarm | next: try normalFlow by the CK transport route (conjugate coordinate), then result.md
+STATUS 15:58 | now: witness proved except named Existence.meridian (M186 closure) and inherited QS.CauchyKovalevskaya | since last: proved Existence.normalFlow as QS.UnitShell.Flow.normalFlow (UnitShellFlow: flow lines in normal coordinates by CK transport v_tt = c_t + c_s v_t, one inversion of the flux along them); Valid.boozer proved earlier | next: look at meridian, then result.md
 
 New plan 13:58 (orchestrator): M314 proves unitStrengthCollar completely, existence included, through X320's `unitStrength` (copied from swarm/X320/fit.lean into QS/Proofs/UnitShellExistence.lean).
 
-Files: UnitShell (interface), UnitShellExistence (2-D existence), UnitShellField (3-D field), UnitShellChart (leaves, label, chart), UnitShellEquilibrium (div B = 0, force balance), UnitShellBoozer (2-D Boozer reparametrization), UnitShellFamily (Boozer family), UnitShellCollar (assembly of FlatCollar.Valid).
+Files: UnitShell (interface), UnitShellExistence (2-D existence), UnitShellField (3-D field), UnitShellChart (leaves, label, chart), UnitShellEquilibrium (div B = 0, force balance), UnitShellBoozer (2-D Boozer reparametrization), UnitShellFlow (normal-flow flux coordinates from CK), UnitShellFamily (Boozer family), UnitShellCollar (assembly of FlatCollar.Valid).
 
 ## Interface (for M315)
 
