@@ -1,4 +1,4 @@
-STATUS 16:35 | now: proving the evaluation lemmas of QS/Lib/DoubleSeriesEval.lean | since last: sumSolves proved from 8 named evaluation lemmas (Cauchy products, substitution, termwise derivatives, analyticity) | next: prove them
+STATUS 16:40 | now: analyticAt_eval (power series of a double series) | since last: all evaluation lemmas proved except analyticAt_eval; quasilinearLocal depends only on DS.analyticAt_eval | next: build the FormalMultilinearSeries, final checks
 
 ## Layout (M324)
 - `lean-pressure/QS/Lib/CauchyKovalevskayaLocal.lean`: `CK.quasilinearLocal` proved from `CK.quasilinearZero`
