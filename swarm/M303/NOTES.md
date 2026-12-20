@@ -1,4 +1,4 @@
-STATUS 11:31 | now: reading sources, planning | since last: start | next: shared helper file for IsFamilyTranslation, then B4.1a
+STATUS 12:09 | now: B4.1b RotationIsTranslation | since last: B4.1a, B4.1c, B4.1d proved (axioms: propext, choice, Quot.sound) | next: B4.1b via chart change T_v∘X_t
 
 # M303 notes (B4.1a–d)
 
