@@ -25,6 +25,7 @@ import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Module
 
 /-! J1, `QS.IsodynamicJoinGeometry` (M280 `proofs/B4.5_J1.md`), lane M305.
 
@@ -42,7 +43,11 @@ Route (departures from B4.5_J1 in brackets):
   on the leaf, impossible at its maximum; `pairing_ne_zero_of`].
 * J1.5, J1.7: `IsodynamicJoinGeometryCubic`.
 * J1.6.1 [pointwise at each turn, no continuity argument; `turn_second_derivative`].
-* Open, as a named lemma: J1.6.2–4 (`meridian_two_graphs`). -/
+* J1.6.2–4 [reduced to one variable: the Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ` with
+  constant `β̂, γ`, so the meridian is the range of `t ↦ (x, z)(X(tβ̂))`, along which `x' = 2q`,
+  `q' = c'(x)`, `z' = -U`; `meridian_two_graphs`].
+* Open, as a named lemma: the one-variable step `planar_two_graphs` (energy-zero orbit of
+  `x'' = 2c'(x)` with bounded height is two reflected graphs). -/
 
 namespace QS.IsodynamicJoin
 
@@ -54,32 +59,29 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ 
 
 /-! ### Open steps -/
 
-/-- J1.6.2–4 (B4.5_J1 §1): the meridian is two graphs over `[a, b]` reflected in `z = z_c`.
-Open: it needs the global structure of the meridian curve (finitely many turns, arcs between
-turns are graphs over `x` with `dz/dx = ∓U/(2√c)`, consecutive arcs mirror images, closing
-forces `∫ₐᵇ U/√c = 0` and exactly two turns). The hypotheses are the facts established on the
-join by `main` (with `U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`). -/
-theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
-    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA0 : A ≠ 0) (hF₀ : 0 < F₀)
-    (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
-    (hH : ∀ y ∈ leaf V s t₀,
-      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
-    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
-    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
-    (hBe : ∀ y ∈ leaf V s t₀, inner ℝ (B y) e = -(K - P * ‖rotationField o e y‖ ^ 2 / 2))
-    (hGz : ∀ y ∈ leaf V s t₀, inner ℝ (cross (B y) (Z y)) e ^ 2 =
-      ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
-        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
-    (x₀ a b : ℝ) (hx₀ : x₀ < 0) (ha : 0 < a) (hab' : a < b)
+/-- J1.6.2–4, one variable (B4.5_J1 §1): an energy-zero orbit of `x'' = 2c'(x)` with bounded
+height `z' = -U(x)` traces two graphs over `[a, b]` reflected in `z = z_c`. Open: turns are isolated
+(`q' = c'(x) ≠ 0` there), `(x, q)(t₁ + s) = (x, -q)(t₁ - s)` at a turn (uniqueness for the
+Lipschitz system), so `z(t₁ + s) + z(t₁ - s) = 2z(t₁)`; the drift over a period is constant and
+bounded, hence `0`; on a half period `x` is monotone and `z - z_c` unimodal.
+`U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`. -/
+theorem planar_two_graphs {F₀ A K P x₀ a b : ℝ} (hP : P ≠ 0) (hF₀ : 0 < F₀) (hx₀ : x₀ < 0)
+    (ha : 0 < a) (hab : a < b)
     (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
     (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
     (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
       deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
-    (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
+    {xf qf zf : ℝ → ℝ}
+    (hx : ∀ t, HasDerivAt xf (2 * qf t) t)
+    (hq : ∀ t, HasDerivAt qf
+      (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) (xf t)) t)
+    (hz : ∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t)
+    (hE : ∀ t, qf t ^ 2 = xf t * F₀ - A ^ 2 - xf t * (K - P * xf t / 2) ^ 2)
+    (hxp : ∀ t, 0 < xf t) (hzb : BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) :
     ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
       (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
-      (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ =
+      Set.range (fun t => (xf t, zf t)) =
         {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
 
 /-! ### Inputs from the setting -/
@@ -642,6 +644,273 @@ theorem pairing_ne_zero_of (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
   rw [hdq, hdx, real_inner_comm, hBe] at h0
   exact j13_algebra hP (hxpos y hy) hF₀ rfl hq2 rfl hν hμ (by linear_combination h0)
 
+/-! ### J1.6.2–4, reduction to one variable -/
+
+/-- A tangent vector in the frame `(B, R)`, from the two Boozer rows. -/
+theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn : n ≠ 0) (hF₀ : 0 < F₀)
+    (hN : cross Bv R = w • n) (hBn : ‖Bv‖ ^ 2 = F₀) (hBR : inner ℝ Bv R = A)
+    (hv : inner ℝ n v = 0) (hb : inner ℝ Bv v = b)
+    (hc : inner ℝ n (cross Bv v) / ‖n‖ ^ 2 = c) :
+    v = ((b - c / w * A) / F₀) • Bv + (c / w) • R := by
+  have hsp := span_identity Bv R v
+  rw [hN] at hsp
+  have hn2 : 0 < ‖n‖ ^ 2 := by have := norm_pos_iff.2 hn; positivity
+  have h1 : inner ℝ v (w • n) = 0 := by rw [inner_smul_right, real_inner_comm, hv, mul_zero]
+  have h2 : inner ℝ (cross Bv v) (w • n) = w * c * ‖n‖ ^ 2 := by
+    rw [inner_smul_right, real_inner_comm, ← hc]; field_simp
+  rw [h1, zero_smul, add_zero, h2, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] at hsp
+  set k := inner ℝ (cross v R) (w • n)
+  have hwn : w ^ 2 * ‖n‖ ^ 2 ≠ 0 := by positivity
+  have hv' : v = (k / (w ^ 2 * ‖n‖ ^ 2)) • Bv + (c / w) • R := by
+    have h3 := congrArg (fun u => (w ^ 2 * ‖n‖ ^ 2)⁻¹ • u) hsp
+    simp only [smul_smul, smul_add] at h3
+    rw [inv_mul_cancel₀ hwn, one_smul] at h3
+    rw [h3]
+    congr 2
+    · field_simp
+    · field_simp
+  have hα : k / (w ^ 2 * ‖n‖ ^ 2) = (b - c / w * A) / F₀ := by
+    have h4 := congrArg (fun u => inner ℝ Bv u) hv'
+    simp only [inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, hBn, hBR, hb] at h4
+    rw [eq_div_iff hF₀.ne']
+    linarith
+  conv_lhs => rw [hv']
+  rw [hα]
+
+/-- J1.6.2–4, reduced to `planar_two_graphs`. The Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ`
+with constant `β̂, γ`. Along `t ↦ X(tβ̂)`: `x' = 2q`, `q' = c'(x)`, `z' = -U` (`q = ⟨G, e⟩`), and
+`(x, z)` is constant along `γ`, so the meridian is the range of this one curve. -/
+theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA0 : A ≠ 0) (hF₀ : 0 < F₀)
+    (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (hH : ∀ y ∈ leaf V s t₀,
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
+    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
+    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
+    (hK : ∀ y ∈ leaf V s t₀,
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2))
+    (hGz : ∀ y ∈ leaf V s t₀, inner ℝ (cross (B y) (Z y)) e ^ 2 =
+      ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (x₀ a b : ℝ) (hx₀ : x₀ < 0) (ha : 0 < a) (hab' : a < b)
+    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
+    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
+      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
+    (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
+    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
+      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+      (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ =
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+  have hV : IsOpen V := h.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := h.band.label.smooth
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := h.band.label.regular
+  have hX : IsJointChart (leaf V s t₀) B s (X t₀) := h.translation.family.chart t₀ h.mem
+  have hcpt : IsCompact (leaf V s t₀) := h.band.label.compact t₀ h.mem
+  have he : ‖e‖ = 1 := h.unit
+  have hB : ContDiffOn ℝ ∞ B V := h.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := h.translation.action.generator_smooth
+  have hZR := rot_eq_on_join h hm
+  have hRne : ∀ y ∈ leaf V s t₀, rotationField o e y ≠ 0 := fun y hy =>
+    (hZR y hy).1 ▸ h.translation.action.nonzero y hy.1
+  have hBR : ∀ y ∈ leaf V s t₀, inner ℝ (B y) (rotationField o e y) = A := fun y hy => by
+    rw [← (hZR y hy).1]; exact hA y hy
+  have hN : ∀ y ∈ leaf V s t₀, cross (B y) (rotationField o e y) = w • gradient s y :=
+    fun y hy => by rw [← (hZR y hy).1]; exact hG y hy
+  have hXd : ∀ u, DifferentiableAt ℝ (X t₀) u := fun u => hX.contDiff.differentiable (by simp) u
+  have htan : ∀ u v, inner ℝ (gradient s (X t₀ u)) (fderiv ℝ (X t₀) u v) = 0 := by
+    intro u v
+    rw [← fderiv_eq_inner_gradient]
+    exact fderiv_chart_eq_zero (hXd u) (diffAt_of_smooth hV hs (chart_mem hX u).1)
+      (fun u' => by rw [(chart_mem hX u').2, (chart_mem hX u).2]) v
+  -- the chart directions in the frame (B, R)
+  obtain ⟨bθ, bφ, cθ, cφ, hθ, hφ⟩ := hX.coefficients
+  have hdir : ∀ (d : ℝ × ℝ) (bd cd : ℝ), HasBoozerCoefficients B s (X t₀) d bd cd → ∀ u,
+      fderiv ℝ (X t₀) u d = ((bd - cd / w * A) / F₀) • B (X t₀ u) +
+        (cd / w) • rotationField o e (X t₀ u) := fun d bd cd hd u =>
+    tangent_decomp hw (hreg _ (chart_mem hX u).1) hF₀ (hN _ (chart_mem hX u))
+      (hF _ (chart_mem hX u)) (hBR _ (chart_mem hX u)) (htan u d) (hd u).1 (hd u).2
+  obtain ⟨αθ, hαθ⟩ : ∃ r : ℝ, r = (bθ - cθ / w * A) / F₀ := ⟨_, rfl⟩
+  obtain ⟨βθ, hβθ⟩ : ∃ r : ℝ, r = cθ / w := ⟨_, rfl⟩
+  obtain ⟨αφ, hαφ⟩ : ∃ r : ℝ, r = (bφ - cφ / w * A) / F₀ := ⟨_, rfl⟩
+  obtain ⟨βφ, hβφ⟩ : ∃ r : ℝ, r = cφ / w := ⟨_, rfl⟩
+  have hdθ : ∀ u, fderiv ℝ (X t₀) u (1, 0) =
+      αθ • B (X t₀ u) + βθ • rotationField o e (X t₀ u) := by
+    intro u; rw [hαθ, hβθ]; exact hdir _ _ _ hθ u
+  have hdφ : ∀ u, fderiv ℝ (X t₀) u (0, 1) =
+      αφ • B (X t₀ u) + βφ • rotationField o e (X t₀ u) := by
+    intro u; rw [hαφ, hβφ]; exact hdir _ _ _ hφ u
+  have hDX : ∀ u (v : ℝ × ℝ), fderiv ℝ (X t₀) u v =
+      (v.1 * αθ + v.2 * αφ) • B (X t₀ u) + (v.1 * βθ + v.2 * βφ) • rotationField o e (X t₀ u) := by
+    intro u v
+    have hv : v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • ((0 : ℝ), (1 : ℝ)) := by ext <;> simp
+    conv_lhs => rw [hv]
+    rw [map_add, map_smul, map_smul, hdθ u, hdφ u]
+    module
+  obtain ⟨D, hD⟩ : ∃ r : ℝ, r = αθ * βφ - αφ * βθ := ⟨_, rfl⟩
+  have hdet : D ≠ 0 := by
+    intro h0
+    rw [hD] at h0
+    have hinj := hX.immersion 0
+    have hz : ∀ v : ℝ × ℝ, v.1 * αθ + v.2 * αφ = 0 → v.1 * βθ + v.2 * βφ = 0 → v = 0 := by
+      intro v h1 h2
+      apply hinj
+      rw [map_zero, hDX, h1, h2, zero_smul, zero_smul, add_zero]
+    by_cases hβ : βθ = 0 ∧ βφ = 0
+    · by_cases hα : αθ = 0 ∧ αφ = 0
+      · have := hz (1, 0) (by simp [hα.1]) (by simp [hβ.1])
+        simp at this
+      · have := hz (-αφ, αθ) (by show -αφ * αθ + αθ * αφ = 0; ring)
+          (by show -αφ * βθ + αθ * βφ = 0; linear_combination h0)
+        simp only [Prod.mk_eq_zero, neg_eq_zero] at this
+        exact hα ⟨this.2, this.1⟩
+    · have := hz (βφ, -βθ) (by show βφ * αθ + -βθ * αφ = 0; linear_combination h0)
+        (by show βφ * βθ + -βθ * βφ = 0; ring)
+      simp only [Prod.mk_eq_zero, neg_eq_zero] at this
+      exact hβ ⟨this.2, this.1⟩
+  obtain ⟨bh, hbh⟩ : ∃ v : ℝ × ℝ, v = (βφ / D, -βθ / D) := ⟨_, rfl⟩
+  obtain ⟨gm, hgm⟩ : ∃ v : ℝ × ℝ, v = (-αφ / D, αθ / D) := ⟨_, rfl⟩
+  have hDB : ∀ u, fderiv ℝ (X t₀) u bh = B (X t₀ u) := by
+    intro u
+    rw [hDX]
+    have h1 : bh.1 * αθ + bh.2 * αφ = 1 := by
+      have : bh.1 * αθ + bh.2 * αφ = (αθ * βφ - αφ * βθ) / D := by rw [hbh]; ring
+      rw [this, ← hD, div_self hdet]
+    have h2 : bh.1 * βθ + bh.2 * βφ = 0 := by rw [hbh]; ring
+    rw [h1, h2, one_smul, zero_smul, add_zero]
+  have hDR : ∀ u, fderiv ℝ (X t₀) u gm = rotationField o e (X t₀ u) := by
+    intro u
+    rw [hDX]
+    have h1 : gm.1 * αθ + gm.2 * αφ = 0 := by rw [hgm]; ring
+    have h2 : gm.1 * βθ + gm.2 * βφ = 1 := by
+      have : gm.1 * βθ + gm.2 * βφ = (αθ * βφ - αφ * βθ) / D := by rw [hgm]; ring
+      rw [this, ← hD, div_self hdet]
+    rw [h1, h2, one_smul, zero_smul, zero_add]
+  have hline : ∀ (u₀ d : ℝ × ℝ) (τ : ℝ),
+      HasDerivAt (fun τ : ℝ => X t₀ (u₀ + τ • d)) (fderiv ℝ (X t₀) (u₀ + τ • d) d) τ := by
+    intro u₀ d τ
+    have h1 : HasDerivAt (fun τ : ℝ => u₀ + τ • d) d τ := by
+      simpa using ((hasDerivAt_id τ).smul_const d).const_add u₀
+    exact (hXd (u₀ + τ • d)).hasFDerivAt.comp_hasDerivAt τ h1
+  -- the height and x along curves
+  have hzder : ∀ {Y : ℝ → E3} {Y' : E3} {t : ℝ}, HasDerivAt Y Y' t →
+      HasDerivAt (fun t => inner ℝ (Y t - o) e) (inner ℝ Y' e) t := by
+    intro Y Y' t hY
+    have := (hY.sub_const o).inner ℝ (hasDerivAt_const t e)
+    simpa using this
+  have hxder : ∀ {Y : ℝ → E3} {Y' : E3} {t : ℝ}, HasDerivAt Y Y' t →
+      HasDerivAt (fun t => ‖rotationField o e (Y t)‖ ^ 2) (2 * inner ℝ (rperp o e (Y t)) Y') t := by
+    intro Y Y' t hY
+    have := (hasFDerivAt_x o e (Y t)).comp_hasDerivAt t hY
+    rw [← fderiv_x_apply he, (hasFDerivAt_x o e (Y t)).fderiv]
+    exact this
+  -- the curve
+  let Y : ℝ → E3 := fun t => X t₀ (t • bh)
+  have hY : ∀ t, HasDerivAt Y (B (Y t)) t := by
+    intro t
+    have := hline 0 bh t
+    simp only [zero_add] at this
+    rw [hDB] at this
+    exact this
+  have hYS : ∀ t, Y t ∈ leaf V s t₀ := fun t => chart_mem hX _
+  have hqr : ∀ y ∈ leaf V s t₀,
+      inner ℝ (cross (B y) (Z y)) e = inner ℝ (rperp o e y) (B y) := by
+    intro y hy
+    have hRe : cross (rotationField o e y) e = rperp o e y := by
+      rw [rotationField, cross_cross_eq_left, real_inner_self_eq_norm_sq, he, one_pow, one_smul]
+      rfl
+    rw [(hZR y hy).1, inner_cross_eq, hRe, real_inner_comm]
+  have hxf : ∀ t, HasDerivAt (fun t => ‖rotationField o e (Y t)‖ ^ 2)
+      (2 * inner ℝ (cross (B (Y t)) (Z (Y t))) e) t := by
+    intro t
+    rw [hqr _ (hYS t)]
+    exact hxder (hY t)
+  have hqf : ∀ t, HasDerivAt (fun t => inner ℝ (cross (B (Y t)) (Z (Y t))) e)
+      (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+        (‖rotationField o e (Y t)‖ ^ 2)) t := by
+    intro t
+    have hBd : DifferentiableAt ℝ B (Y t) := diffAt_of_smooth hV hB (hYS t).1
+    have hZd : DifferentiableAt ℝ Z (Y t) := diffAt_of_smooth hV hZs (hYS t).1
+    have hGd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) (Y t) :=
+      ZeroMoment.differentiableAt_cross hBd hZd
+    have hqd : DifferentiableAt ℝ (fun y => inner ℝ (cross (B y) (Z y)) e) (Y t) :=
+      hGd.inner ℝ (differentiableAt_const e)
+    have h1 := hqd.hasFDerivAt.comp_hasDerivAt t (hY t)
+    have h2 : fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) e) (Y t) (B (Y t)) =
+        deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+          (‖rotationField o e (Y t)‖ ^ 2) := by
+      rw [fderiv_inner_apply ℝ hGd (differentiableAt_const e)]
+      simp only [fderiv_const_apply, ContinuousLinearMap.zero_apply, inner_zero_right, zero_add]
+      rw [(inner_fderiv_G_B h hm hj P F₀ K hH hF hK (hYS t)).2, deriv_cubic]
+      ring
+    rw [h2] at h1
+    exact h1
+  have hzf : ∀ t, HasDerivAt (fun t => inner ℝ (Y t - o) e)
+      (-(K - P * ‖rotationField o e (Y t)‖ ^ 2 / 2)) t := by
+    intro t
+    rw [← (inner_fderiv_G_B h hm hj P F₀ K hH hF hK (hYS t)).1]
+    exact hzder (hY t)
+  have hzb : BddAbove (Set.range fun t => inner ℝ (Y t - o) e) ∧
+      BddBelow (Set.range fun t => inner ℝ (Y t - o) e) := by
+    have hzc : Continuous fun y : E3 => inner ℝ (y - o) e := by fun_prop
+    have hK' := hcpt.image hzc
+    have hsub : (Set.range fun t => inner ℝ (Y t - o) e) ⊆
+        (fun y : E3 => inner ℝ (y - o) e) '' leaf V s t₀ := by
+      rintro _ ⟨t, rfl⟩; exact ⟨Y t, hYS t, rfl⟩
+    exact ⟨hK'.bddAbove.mono hsub, hK'.bddBelow.mono hsub⟩
+  obtain ⟨zc, hf, hcont, ha0, hb0, hpos', himg⟩ := planar_two_graphs
+    (xf := fun t => ‖rotationField o e (Y t)‖ ^ 2)
+    (qf := fun t => inner ℝ (cross (B (Y t)) (Z (Y t))) e)
+    (zf := fun t => inner ℝ (Y t - o) e) hP hF₀ hx₀ ha hab' hroots
+    hsign hpos hsimple hxf hqf hzf (fun t => hGz _ (hYS t))
+    (fun t => by have := norm_pos_iff.2 (hRne _ (hYS t)); positivity) hzb
+  refine ⟨zc, hf, hcont, ha0, hb0, hpos', ?_⟩
+  rw [← himg]
+  apply Set.Subset.antisymm
+  · rintro _ ⟨y, hy, rfl⟩
+    obtain ⟨u, rfl⟩ := chart_surj hX hy
+    obtain ⟨t, ht⟩ : ∃ r : ℝ, r = u.1 * αθ + u.2 * αφ := ⟨_, rfl⟩
+    obtain ⟨τ, hτ⟩ : ∃ r : ℝ, r = u.1 * βθ + u.2 * βφ := ⟨_, rfl⟩
+    have hu : u = t • bh + τ • gm := by
+      have hD' : (αθ * βφ - αφ * βθ) / D = 1 := by rw [← hD, div_self hdet]
+      ext
+      · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul]
+        rw [hbh, hgm, ht, hτ]
+        dsimp only
+        linear_combination (-u.1) * hD'
+      · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+        rw [hbh, hgm, ht, hτ]
+        dsimp only
+        linear_combination (-u.2) * hD'
+    refine ⟨t, ?_⟩
+    have hR0 : ∀ τ', HasDerivAt (fun τ' : ℝ => X t₀ (t • bh + τ' • gm))
+        (rotationField o e (X t₀ (t • bh + τ' • gm))) τ' := by
+      intro τ'
+      have := hline (t • bh) gm τ'
+      rw [hDR] at this
+      exact this
+    have hc1 : ∀ τ', HasDerivAt (fun τ' : ℝ => ‖rotationField o e (X t₀ (t • bh + τ' • gm))‖ ^ 2)
+        0 τ' := by
+      intro τ'
+      have := hxder (hR0 τ')
+      rwa [inner_rperp_rot, mul_zero] at this
+    have hc2 : ∀ τ', HasDerivAt (fun τ' : ℝ => inner ℝ (X t₀ (t • bh + τ' • gm) - o) e) 0 τ' := by
+      intro τ'
+      have := hzder (hR0 τ')
+      rwa [rotationField, inner_cross_self_left] at this
+    have e1 := is_const_of_deriv_eq_zero (fun τ' => (hc1 τ').differentiableAt)
+      (fun τ' => (hc1 τ').deriv) τ 0
+    have e2 := is_const_of_deriv_eq_zero (fun τ' => (hc2 τ').differentiableAt)
+      (fun τ' => (hc2 τ').deriv) τ 0
+    simp only [zero_smul, add_zero] at e1 e2
+    conv_rhs => rw [hu]
+    exact Prod.ext e1.symm e2.symm
+  · rintro _ ⟨t, rfl⟩
+    exact ⟨Y t, hYS t, rfl⟩
+
 /-! ### Assembly -/
 
 theorem main : IsodynamicJoinGeometry := by
@@ -881,7 +1150,8 @@ theorem main : IsodynamicJoinGeometry := by
   refine ⟨fun y hy => ⟨hρ y hy, hG y hy, hH y hy, hA y hy, hFS y hy, hGρ y hy, hGz y hy⟩,
     x₀, a, b, hx₀, ha, haK, hKb, haF, hroots, hsimple, himage, fun y hy => ⟨?_, fun h0 => ?_⟩,
     meridian_two_graphs h hm hj (w t₀) P (A t₀) F₀ K hw hP hA0 hF₀ hG hH hA hFS
-      (fun y hy => by rw [hBe y hy]; ring) hGz x₀ a b hx₀ ha hab hroots hpos hsimple himage⟩
+      hGρ hGz x₀ a b hx₀ ha hab hroots (fun r hr => hsign r hr)
+      (fun r h1 h2 => hpos r h1 h2) hsimple himage⟩
   · constructor
     · exact hturn_root y hy
     · intro hxy
