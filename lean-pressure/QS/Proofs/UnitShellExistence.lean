@@ -161,7 +161,8 @@ theorem profiles {P a : ℝ → ℝ} {δ₀ : ℝ}
       ContDiffOn ℝ ∞ (fun r => Real.sqrt (a r)) (Set.Ioo (-δ₀) δ₀) ∧
       ∀ r ∈ Set.Ioo (-δ₀) δ₀, deriv (fun r => ∫ t in (0 : ℝ)..r, P t) r = P r ∧
         Real.sqrt (a r) * deriv (fun r => Real.sqrt (a r)) r = deriv a r / 2 := by
-  have hPc : ContinuousOn P (Set.Ioo (-δ₀) δ₀) := fun r hr => (h r hr).1.continuousAt.continuousWithinAt
+  have hPc : ContinuousOn P (Set.Ioo (-δ₀) δ₀) := fun r hr =>
+    (h r hr).1.continuousAt.continuousWithinAt
   have hd : ∀ r ∈ Set.Ioo (-δ₀) δ₀, HasDerivAt (fun r => ∫ t in (0 : ℝ)..r, P t) (P r) r := by
     intro r hr
     have h0 : (0 : ℝ) ∈ Set.Ioo (-δ₀) δ₀ := ⟨by linarith [hr.1, hr.2], by linarith [hr.1, hr.2]⟩
@@ -254,7 +255,8 @@ public theorem UnitShell.exists_valid : ∃ S : UnitShell, S.Valid := by
     simp only [d₁, d₂, hy.fderiv_eq, hy.eq_of_nhds]
     exact hu
   obtain ⟨U', hsub, hU'o, hγU', hunit'⟩ :=
-    unit_extend sol.isOpen sol.contains (continuous_iff_continuousAt.mpr fun s => (C.analytic s).continuousAt) sol.analytic
+    unit_extend sol.isOpen sol.contains
+      (continuous_iff_continuousAt.mpr fun s => (C.analytic s).continuousAt) sol.analytic
       (fun y hy => (hU y hy).2.2) s₀ near
   obtain ⟨δ₀, hδ₀, prof⟩ := profile_interval hP ha ha0
   -- the regular part of the band
@@ -265,9 +267,9 @@ public theorem UnitShell.exists_valid : ∃ S : UnitShell, S.Valid := by
     exact ((hd.clm_apply continuousOn_const).pow 2).add ((hd.clm_apply continuousOn_const).pow 2)
   have hW1 : IsOpen (U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀) :=
     (hψc.mono hsub).isOpen_inter_preimage hU'o isOpen_Ioo
+  have hsubU : U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀ ⊆ U := fun y hy => hsub hy.1
   have hWo : IsOpen W :=
-    (hG.mono (show U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀ ⊆ U from fun y hy => hsub hy.1)).isOpen_inter_preimage
-      hW1 isOpen_compl_singleton
+    (hG.mono hsubU).isOpen_inter_preimage hW1 isOpen_compl_singleton
   have hγW : Set.range γ ⊆ W := by
     rintro _ ⟨s, rfl⟩
     have hv := sol.value s

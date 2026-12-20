@@ -165,7 +165,8 @@ theorem Valid.balance_B (hS : S.Valid) {x : E3} (hx : x ∈ S.V) :
     (hasFDerivAt_q x) hq0
   have h2 := d3_neg (hS.hasFDerivAt_c hx)
   have hGS := hS.shafranov_at hx
-  rw [curl_congr' (hS.B_eventually hx), curl_vec3 h0 h1 h2, gradient_of_lin3 (hS.hasFDerivAt_pres hx),
+  rw [curl_congr' (hS.B_eventually hx), curl_vec3 h0 h1 h2,
+    gradient_of_lin3 (hS.hasFDerivAt_pres hx),
     hS.B_eq hx]
   set c := dρ S.ψ (merid x) / Real.sqrt (q x)
   set cz := dz (dρ S.ψ) (merid x) / Real.sqrt (q x)

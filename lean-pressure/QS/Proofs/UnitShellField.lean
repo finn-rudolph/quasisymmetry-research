@@ -231,7 +231,8 @@ theorem Valid.primitive (hS : S.Valid) :
     have hqx : q x = x 0 ^ 2 + x 1 ^ 2 := rfl
     rw [hS.gradient_Ψ hx, rotationField_north, hS.B_eq hx, cross_north_apply]
     apply ext3 <;>
-      simp only [cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
+      simp only [cross_apply0, cross_apply1, cross_apply2, vec3_apply0, vec3_apply1, vec3_apply2,
+        fin3_apply0, fin3_apply1, fin3_apply2]
     · field_simp
       ring
     · field_simp
@@ -245,7 +246,8 @@ theorem Valid.B_rot (hS : S.Valid) {x : E3} (hx : x ∈ S.V) (v : ℝ) :
   have hq := hS.q_pos hx
   rw [hS.B_eq (rot_mem_V hx v), hS.B_eq hx, rotateVector_north, merid_rot, Ψ_rot, q_rot]
   apply ext3 <;>
-    simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, rotatePoint_apply0, rotatePoint_apply1,
+    simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2,
+      rotatePoint_apply0, rotatePoint_apply1,
       rotatePoint_apply2]
   · field_simp
     ring
