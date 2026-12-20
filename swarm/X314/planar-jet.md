@@ -37,12 +37,12 @@ $$
 $$
 In particular $\Psi$ is regular wherever $r'\ne0$, and $L$ is regular everywhere.
 
-Here is a derivation including the transverse gauge terms. The frame commutations give
+Here is a derivation including the transverse gauge terms. The frame commutations give at the trace
 $$
  \gamma_y=w_s,\qquad u_y=\gamma\delta-w\beta,\qquad
  \beta_y=\delta_s+kJ\delta .
 $$
-Also $k_y$ depends only on $\beta,\delta$, by commuting derivatives on $e$. Thus $\Delta u_{yy}=w_t\delta+g\Delta\delta_y-\Delta w_y\,\beta-w\delta_t$ at the trace. Write
+The equation for $u_y$ holds also off the trace. Also $k_y=\det(\beta,\delta)$ by commuting derivatives on $e$. Thus $\Delta u_{yy}=w_t\delta+g\Delta\delta_y-\Delta w_y\,\beta-w\delta_t$ at the trace. Write
 $$
  G_2=\Delta w_y+\Delta\delta_y\cdot q,\qquad
  \Psi=\Delta r_{yy}/r',\qquad L=\Delta D_{yy}/D_0 .
@@ -70,7 +70,7 @@ The left side is $D_0^2 L'/r^2$. Comparing $H_y'$ with $(H')_y$ gives $U_y=U'\Ph
 
 ## 3. Exclusion of rank one
 
-Suppose the real span of $(\lambda,b,d)$ over the entire selected torus has dimension one. Then the trace has a rotation symmetry and so does the field, preserving the selected torus. More locally the argument below excludes a nonproportional family of rank one that retraces its branch as in §2.
+Suppose the real span of $(\lambda,b,d)$ over the entire selected torus has dimension one. Then the trace has a rotation symmetry and so does the field, preserving the selected torus.
 
 Suppose otherwise. We can use [X169 tilt](../X169/tilt.md), [pivot](../X169/pivot.md), [algebraic](../X169/algebraic.md), [ellipse](../X169/ellipse.md) to assume the affine functions $h$ vary projectively, that $g$ is nonzero somewhere, and that no plane polynomial of degree at most two vanishes on the profile unless identically zero. Indeed an irreducible real conic with a regular closed oval must be an ellipse. Thus $b$ is nonzero somewhere by independence of the linear parts of $h,G$.
 
