@@ -35,7 +35,7 @@ $1/\omega$. The lines meet iff $z=0$.
 | 6 | **Sheets.** Every orbit has infinitely many meetings $x_1<x_2<\dots$, simple, with $x_m\le j_{0,m}$ (Bessel zeros). The meeting surface is $\bigsqcup_mS_m$, each sheet a graph over the orbit space $(r_0,c_0)\in(-1,1)\times\mathbb R$, on which the closure web is the family of lines $r_0=2p/q-1$. | proof (Sturm); the bound holds at all 216 resolved recorded meetings, margin $\ge0.10$ | [structure §4](structure.md#4-the-pitch-is-a-jacobi-field-meetings-are-conjugate-points), [edge.txt](edge.txt) |
 | 7 | **All closed curves of the family** $\leftrightarrow$ triples $(p/q,c_0,m)$, up to similarity and reflection. | proof (contraction argument, [structure §3](structure.md#3-the-angle-is-the-exponent-of-the-orbit-at-the-origin), Proposition 3′); 63 curves checked to $10^{-11}$ | [closed.py](closed.py) → [closed.txt](closed.txt) |
 | 8 | **Contact structure.** At a meeting $d\Theta=\tfrac\pi4J_s\,\eta$ with the algebraic contact form $\eta=dU+2r\,ds$. The web is the set of rationally labelled leaves of the characteristic foliation of the meeting surface; web curves are the 1-jets of the envelopes of the solution graphs with fixed exponent. | proof; numerical to $10^{-6}$–$10^{-9}$ relative at 6 meetings | [structure §5](structure.md#5-contact-structure-envelopes-and-the-differential-of-the-angle-at-a-meeting), [local.py](local.py) → [local.txt](local.txt) |
-| 9 | **Connection formula.** $\sin\Theta=\cosh(c_0'/2)\,e^{-\pi c^2/16}$, $c^2=\lim x(U^2+U_x^2)$ the amplitude at $A\to\infty$ on the orbit, $c_0'=c_0-6r_0\log2+2\log[\Gamma(\tfrac{1-r_0}2)/\Gamma(\tfrac{1+r_0}2)]$. | numerical CLAIM; the formula was guessed and fits to $O(1/X)$ at 6 orbits | [structure §6](structure.md#6-the-connection-formula-at-large-a-numerical-claim-the-formula-was-guessed), [connection2.txt](connection2.txt) |
+| 9 | **Connection formula = Novokshenov's theorem.** $\sin\Theta=\cosh(c_0'/2)\,e^{-\pi c^2/16}$, $c^2=\lim x(U^2+U_x^2)$ the amplitude at $A\to\infty$ on the orbit, $c_0'=c_0-6r_0\log2+2\log[\Gamma(\tfrac{1-r_0}2)/\Gamma(\tfrac{1+r_0}2)]$. Under $u=iU$ this is the connection formula of the radial sine-Gordon Painlevé III, and **$(\Theta,c_0')$ are its monodromy coordinates: $\sigma=\Theta/2\pi$, $\eta=\tfrac14+ic_0'/4\pi$.** The phase at $A\to\infty$ is explicit too. | cited theorem (Novokshenov 1985, as quoted in arXiv:1506.07485; original not read) + translation by hand; I had guessed the formula from numerics first. Numerical: complex amplitude on 8 orbits, error $O(1/x)$, $8\cdot10^{-5}$ relative at $x=12000$ | [structure §6](structure.md#6-the-connection-formula-at-large-a-a-known-theorem-of-novokshenov-translated), [novok.py](novok.py) → [novok.txt](novok.txt), [connection2.txt](connection2.txt) |
 | 10 | **The QS surfaces are not invariant.** None of $F=0$, $D_0=0$, $D_1=0$ ($\Gamma_0,\Gamma_1$) and $F_s=0$ ($\Gamma_3$) is invariant under $V$. | exact over $\mathbb Q$ (pseudo-remainders nonzero) | [qs_vs_p3.py](qs_vs_p3.py) → [qs_vs_p3.txt](qs_vs_p3.txt) |
 | 11 | **Recorded meetings in the new coordinates** $(x,r_0,c_0,c_0',m)$: 216 of the 231 recorded ones are placed on a sheet ($\Gamma_0$ 4, $\Gamma_1$ 25, $\Gamma_3\alpha$ 12, $\Gamma_3\beta$ 175). Sheet indices: $m=2,\dots,23$ on the large-$A$ arc of $\Gamma_1$ and $m=1,2,3$ toward its near-parallel end; $1,\dots,12$ on $\Gamma_3\alpha$; $\Gamma_3\beta$ is two arcs, $m=3,\dots,166$ (164 meetings) and $m=3,\dots,13$ (11 meetings), both without a gap; $\Gamma_0$: $1,1,2,2$. $\Gamma_j$ crosses the meeting surface transversally with $d\Theta/dt\ne0$, and is not Legendrian (7 meetings of $\Gamma_0,\Gamma_1$). | numerical, float64, on other lanes' float data | [edge.py](edge.py) → [edge.txt](edge.txt), [qs_vs_p3.txt](qs_vs_p3.txt); older table [meetings.txt](meetings.txt), see §3 |
 | 12 | **The same statements in the brief's terms.** By the Frenet equations with $k,\tau$ as in the brief: $\theta$ and the separation $d$ of the two normal lines agree with $\Theta$ (up to $\theta\mapsto\pi-\theta$) and $|z|/\omega=2|d|$; $\theta$ is constant along the flow written in $(\rho,\omega,r)$. | numerical to $10^{-12}$ (6 points) and $10^{-14}$ (2 orbits); independent of the one-harmonic frame | [frenet_check.py](frenet_check.py) → [frenet_check.txt](frenet_check.txt) |
@@ -83,7 +83,8 @@ of the resonant fixed point $(0,0,2p/q-1)$, with $\alpha/\omega$ equal to minus 
 $b_*J_1(j_{0,m})\cdot(1+\dots)$ is rational, with $b_*$ algebraic and $j_{0,m}$ a zero of $J_0$. Siegel–Shidlovskii
 gives transcendence of Bessel values at algebraic arguments only; at a Bessel zero the argument is transcendental. The
 true statement replaces Bessel functions by Painlevé III connection data (result 9: $\Gamma$-values at
-$(1\pm r_0)/2$, $\log2$, $\pi$), at points that are themselves transcendental. Heuristic assessment: (U) is true,
+$(1\pm r_0)/2$, $\log2$, $\pi$), at points that are themselves transcendental. In the language of result 9, (U) says that
+the monodromy exponent $\sigma$ of the connection attached to a point of $\Gamma_j\cap S$ is never in $\tfrac12\mathbb Q$. Heuristic assessment: (U) is true,
 because it asks a curve to meet a countable family of curves in 3-space, and unprovable with present methods.
 
 **For the round's aim:** nothing changes. Closure cannot replace level six, as the brief notes said.
@@ -99,7 +100,9 @@ because it asks a curve to meet a countable family of curves in 3-space, and unp
 - **An algebraic link.** Tested and absent in the forms tried: invariance of the QS surfaces under $V$ (exact, fails),
   $\Gamma_j$ Legendrian (numerical, fails), stationarity of $\Theta$ along $\Gamma_j$ at meetings (numerical, fails).
   Not tested: Bäcklund/Schlesinger images of $\Gamma_j$.
-- **Result 9** is a fitted guess, and the row $r_0=0.95$ of [connection2.txt](connection2.txt) is not converged.
+- **Result 9** rests on a formula read from a secondary source (the ar5iv rendering of arXiv:1506.07485), not from
+  Novokshenov's paper; that it reproduces a formula I had fitted independently, constants included, is the check.
+  The row $r_0=0.95$ of [connection2.txt](connection2.txt) is not converged.
 - **Charts.** In the brief's variables $(A,\omega,\alpha)$ an orbit of $V$ reaches $A=\infty$ at finite $s$: it crosses
   $U=0$ (a planar curve with $k_{\min}=0$) into the mirror family. $(p,q,r)$ are the global coordinates
   ([frenet_check.txt](frenet_check.txt) shows one such exit).
@@ -133,8 +136,10 @@ $B'=B\,\widehat{(b\sin\varphi,a\cos\varphi,r)}$ alone.
 ## 6. Not pursued; what I would do next
 
 - **Referee pass on Theorems 1–7** (2 h, one core): they are short and self-contained.
-- **Prove result 9** from the Riemann–Hilbert problem, or match it with Its–Novokshenov and with Its, Miyahara,
-  Yattselev (arXiv:2410.22440, real sinh-Gordon Painlevé III $D_6$; conventions not compared). 2–4 h.
+- **Read Novokshenov 1985 / Fokas–Its–Kapaev–Novokshenov** for the exact hypotheses of result 9 (complex $\alpha,\beta$). 1 h.
+- **Use the explicit phase** ($\arg B$, result 9) to write the meetings and the closed curves at large sheet index in
+  closed form: $J=\partial U/\partial c_0$ at fixed $r_0$, so the zeros $x_m$ follow from $B(\sigma,\eta)$. 2 h. This gives the
+  image of $\Gamma_j$ in the $(\sigma,\eta)$ plane at the large-$A$ end with all constants.
 - **Existence of closed literal jets** (M278 Proposition 2 is numerical for closure): on the surface $\Sigma$ the
   angle varies along $\Sigma\cap S_m$, so an interval certificate of two meeting points with different $\Theta$ on one
   arc proves closure by the intermediate value theorem. 2 h with X158's closure tool.
@@ -150,6 +155,6 @@ $B'=B\,\widehat{(b\sin\varphi,a\cos\varphi,r)}$ alone.
 From the repository root, each through `swarm/sw run M292 swarm/M292/<script>`:
 `sym.py` (3 min), `exponent_mp.py` (several min), `isomono.py`, `exponent.py`, `jfield.py`, `closed.py`, `local.py`,
 `qs_vs_p3.py`, `frenet_check.py`, `helix.py` (seconds each), `meetings.py 400` (3 min), then `datacheck.py`; `connection.py`,
-`connection2.py`, `edge_diag.py` (1 min each); `edge.py` with `SW_TIMEOUT=1500` (15 min). Each transcript is the `.txt` of the same name. Shared code:
+`connection2.py`, `edge_diag.py`, `novok.py` (1–2 min each); `edge.py` with `SW_TIMEOUT=1500` (15 min). Each transcript is the `.txt` of the same name. Shared code:
 [lib.py](lib.py) (frame), [p3.py](p3.py) (orbits and Jacobi field, first-order tail), [edge.py](edge.py) (the same with the
 exact tail; use this one near $|r_0|=1$).
