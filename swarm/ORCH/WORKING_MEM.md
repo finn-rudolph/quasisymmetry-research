@@ -32,8 +32,12 @@ are frozen from the opening of R25.
    axisymmetry, or a counterexample (OPEN_QUESTIONS 2.b, analytic case; tried before without success).
    Repository, Astra persistent, cores 4-7, 2 GB, 6 h. Brief writer started 12-20 03:58; launch when the
    LAUNCHED 04:23 with `LAUNCH_LONG_OK=X314` (the user's go for 6 h); referee queued.
+6. **X315** (build speed; Lean proof lane, worktree ~/Code/mhd_wt/X315, Astra xhigh, cores 0-3, 3 GB, 5 h;
+   the user's go 20 Dec): RawTangent typeclass experiment, then 13's definition/proof split for 20. Brief written
+   by ORCH (Lean lanes have no brief writer). LAUNCHED 04:31 with `pressure_lane.sh X315`. Heavy builds on the
+   cluster from run-33707756-0. No proof referee needed if the check passes with no new sorry and no GAP.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
-a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
+and a proof lane for `QS.Rigidity` once the structure is clear.
 
 **Cluster cleanup** (redundant now; `cluster_rm.sh`, a NOTE row each): the projects of run-33701935-0 and stage-2
 run-33677465-0 removed 20 Dec, and the local worktree `join261` removed (branch kept). Left: the donor builds of the joint
