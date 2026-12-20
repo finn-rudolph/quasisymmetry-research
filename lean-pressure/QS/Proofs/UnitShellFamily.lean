@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.UnitShellChart
 public import QS.Proofs.UnitShellEquilibrium
+public import QS.Proofs.UnitShellBoozer
 import QS.Proofs.FillingExampleBoozer
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -11,7 +12,8 @@ On the level `ψ = t` take a Boozer poloidal parametrization `θ ↦ W (t, θ)` 
 and a toroidal shift `ν (t, θ)`; the chart is `X t (θ, ζ) = lift (W (t, θ)) (ζ + ν (t, θ))`.
 With `κ(w) = (ψ_z w₁ - ψ_ρ w₂)/ρ = ⟨B, w⟩` for meridian vectors `w`, the Boozer rows are
 `⟨B, ∂_θX⟩ = κ(W_θ) + ν_θ A`, `⟨∇Ψ, B × ∂_θX⟩/|∇Ψ|² = (-A κ(W_θ) + ν_θ |∇ψ|²)/|∇ψ|²`,
-`⟨B, ∂_ζX⟩ = A` and `1`. The 2-D reparametrization is `UnitShell.Valid.boozer`. -/
+`⟨B, ∂_ζX⟩ = A` and `1`. The 2-D reparametrization is `UnitShell.Valid.boozer`
+(`UnitShellBoozer.lean`). -/
 
 @[expose] public section
 
@@ -20,31 +22,7 @@ namespace QS.UnitShell
 open FillingExample RotationExample
 open scoped ContDiff
 
-noncomputable section
-
-/-- `⟨B, lift w φ⟩` at the point `lift y φ`, for a meridian vector `w`. -/
-def kappa (S : UnitShell) (y w : ℝ × ℝ) : ℝ := (dz S.ψ y * w.1 - dρ S.ψ y * w.2) / y.1
-
-end
-
 variable {S : UnitShell}
-
-/-- **Boozer poloidal angle and toroidal shift on every level**, smooth in the flux. On the level
-`t`, `θ ↦ W (t, θ)` runs once around the meridian curve `m ↦ Y (t, m)` per `2π`, `ν (t, ·)` is
-`2π`-periodic, and the two Boozer rows `κ(W_θ) + ν_θ A = b`, `(-A κ(W_θ) + ν_θ |∇ψ|²)/|∇ψ|² = c`
-are constant. (Solve for `θ_m = κρ²/(k|∇ψ|²)`, `k = (2π)⁻¹ ∮ κρ²/|∇ψ|² dm`, invert, and integrate
-`ν_θ = c + A κ/|∇ψ|² · m_θ` with `c = -(A/2π) ∮ κ/|∇ψ|² dm`; `κ ≠ 0` since `Y_m ⊥ ∇ψ`.) -/
-theorem Valid.boozer (hS : S.Valid) : ∃ (W : ℝ × ℝ → ℝ × ℝ) (ν : ℝ × ℝ → ℝ),
-    ContDiffOn ℝ ∞ W S.strip ∧ ContDiffOn ℝ ∞ ν S.strip ∧
-    ∀ t ∈ S.J, Set.range (fun θ => W (t, θ)) = Set.range (fun m => S.Y (t, m)) ∧
-      (∀ θ θ', W (t, θ) = W (t, θ') ↔ SameAngle θ θ') ∧
-      (∀ θ, ν (t, θ + 2 * Real.pi) = ν (t, θ)) ∧
-      (∀ θ, fderiv ℝ W (t, θ) (0, 1) ≠ 0) ∧
-      ∃ b c : ℝ, ∀ θ,
-        S.kappa (W (t, θ)) (fderiv ℝ W (t, θ) (0, 1)) + fderiv ℝ ν (t, θ) (0, 1) * S.A t = b ∧
-        (-(S.A t * S.kappa (W (t, θ)) (fderiv ℝ W (t, θ) (0, 1))) +
-          fderiv ℝ ν (t, θ) (0, 1) * S.gradSq (W (t, θ))) / S.gradSq (W (t, θ)) = c :=
-  sorry
 
 /-- The azimuthal vector at `lift y φ`. -/
 theorem cross_north_lift (y : ℝ × ℝ) (φ : ℝ) :
