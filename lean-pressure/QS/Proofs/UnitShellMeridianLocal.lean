@@ -52,12 +52,46 @@ def KRHS (v ψ K a : ℝ) : ℝ :=
 theorem Pf_zero (v : ℝ) : Pf v 0 = P0 v := by simp [Pf]
 
 theorem Pf_hasDerivAt (v ψ : ℝ) (h : 1 - 3 * P0 v * ψ / 2 ≠ 0) :
-    HasDerivAt (Pf v) (3 * Pf v ψ ^ 2 / 2) ψ := sorry
+    HasDerivAt (Pf v) (3 * Pf v ψ ^ 2 / 2) ψ := by
+  have hd : HasDerivAt (fun ψ => 1 - 3 * P0 v * ψ / 2) (-(3 * P0 v / 2)) ψ := by
+    have := (((hasDerivAt_id ψ).const_mul (3 * P0 v)).div_const 2).const_sub 1
+    convert this using 1
+    · rfl
+    · ring
+  have := (hasDerivAt_const ψ (P0 v)).div hd h
+  have e : (0 * (1 - 3 * P0 v * ψ / 2) - P0 v * -(3 * P0 v / 2)) / (1 - 3 * P0 v * ψ / 2) ^ 2 =
+      3 * Pf v ψ ^ 2 / 2 := by
+    rw [Pf]
+    field_simp
+    ring
+  rw [e] at this
+  exact this
 
-theorem Pf_analyticAt (v ψ : ℝ) (h : 1 - 3 * P0 v * ψ / 2 ≠ 0) : AnalyticAt ℝ (Pf v) ψ := sorry
+theorem Pf_analyticAt (v ψ : ℝ) (h : 1 - 3 * P0 v * ψ / 2 ≠ 0) : AnalyticAt ℝ (Pf v) ψ := by
+  show AnalyticAt ℝ (fun ψ => P0 v / (1 - 3 * P0 v * ψ / 2)) ψ
+  exact analyticAt_const.fun_div
+    (analyticAt_const.fun_sub ((analyticAt_const.fun_mul analyticAt_id).div_const)) h
 
-/-- `2K₀ - a₀P₀ = 2L(1 + v/2)(e² - v²/4)/(e² + v + v²/4) > 0`. -/
-theorem denom_pos {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) : 0 < 2 * K0 v - a0 v * P0 v := sorry
+/-- `2K₀ - a₀P₀ = L(1 - v)(2 + 3v + v²)/(4(e² + v + v²/4)) > 0`. -/
+theorem denom_pos {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) : 0 < 2 * K0 v - a0 v * P0 v := by
+  have hs := scale_sq hv.1.le
+  have hL := scale_pos v hv.1.le
+  have hQ : 0 < 1 / 4 + v + v ^ 2 / 4 := by nlinarith [hv.1]
+  have h1 : (2 - v - 3 * scale v ^ 2 * v / 2) * (1 / 4 + v + v ^ 2 / 4) =
+      (1 - v) * (2 + 3 * v + v ^ 2) / 4 := by
+    linear_combination (-(3 * v / 2)) * hs
+  have h2 : 0 < (1 - v) * (2 + 3 * v + v ^ 2) / 4 := by
+    have := hv.1
+    have : 0 < 1 - v := by linarith [hv.2]
+    positivity
+  have key : 0 < 2 - v - 3 * scale v ^ 2 * v / 2 := by
+    rw [← h1] at h2
+    exact pos_of_mul_pos_left h2 hQ.le
+  have e : 2 * K0 v - a0 v * P0 v = scale v * (2 - v - 3 * scale v ^ 2 * v / 2) := by
+    simp only [K0, a0, P0]
+    ring
+  rw [e]
+  exact mul_pos hL key
 
 /-- **The normalized profiles** (M186: "a nonsingular analytic first-order system"). -/
 theorem profiles {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) :
@@ -92,15 +126,39 @@ theorem integrable_solution {K a P K' a' P' : ℝ → ℝ} {ε : ℝ} (hε : 0 <
 
 /-! ### The application to the meridian -/
 
+/-- At flux `0`, `c(x) = L²(x + v)(1/4 - (x - 1)²) = (L sin t / 2)²(1 + v + cos t / 2)`. -/
+theorem c_eq (v t : ℝ) (hv : 0 ≤ v) :
+    rad t ^ 2 - a0 v - (rad t * (K0 v - P0 v * rad t ^ 2 / 2)) ^ 2 =
+      (scale v * Real.sin t / 2) ^ 2 * (1 + v + Real.cos t / 2) := by
+  have hs := scale_sq hv
+  have hsc := Real.sin_sq_add_cos_sq t
+  rw [mul_pow, rad_sq]
+  simp only [K0, a0, P0]
+  linear_combination (-(1 + Real.cos t / 2)) * hs +
+    (-(scale v ^ 2 * (1 + v + Real.cos t / 2) / 4)) * hsc
+
 /-- On the moving arc `0 < t < π`: `c(x) = L²(x + v)(1/4 - (x - 1)²)` at flux `0` and
 `z' = -ρ' f/√c`. -/
 theorem curve_equation {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) {t : ℝ} (ht : 0 < Real.sin t) :
     -(1 / 4) * w v t = -rad' t * (rad t * (K0 v - P0 v * rad t ^ 2 / 2)) /
-      Real.sqrt (rad t ^ 2 - a0 v - (rad t * (K0 v - P0 v * rad t ^ 2 / 2)) ^ 2) := sorry
+      Real.sqrt (rad t ^ 2 - a0 v - (rad t * (K0 v - P0 v * rad t ^ 2 / 2)) ^ 2) := by
+  have hL := scale_pos v hv.1.le
+  have hD := w_den_pos hv.1.le t
+  have hR := rad_pos t
+  have hsD := Real.sqrt_pos.mpr hD
+  rw [c_eq v t hv.1.le, Real.sqrt_mul (sq_nonneg _),
+    Real.sqrt_sq (div_nonneg (mul_nonneg hL.le ht.le) two_pos.le), rad_sq]
+  simp only [w, rad', K0, P0]
+  field_simp
+  ring
 
 /-- `c > 0` at the middle point `t = π/2` of the moving arc. -/
 theorem c_pos {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) :
-    0 < rad (π / 2) ^ 2 - a0 v - (rad (π / 2) * (K0 v - P0 v * rad (π / 2) ^ 2 / 2)) ^ 2 := sorry
+    0 < rad (π / 2) ^ 2 - a0 v - (rad (π / 2) * (K0 v - P0 v * rad (π / 2) ^ 2 / 2)) ^ 2 := by
+  have hL := scale_pos v hv.1.le
+  have hD := w_den_pos hv.1.le (π / 2)
+  rw [c_eq v _ hv.1.le, Real.sin_pi_div_two]
+  positivity
 
 /-- **M186's integrable arc solution** at the point `t = π/2` of the meridian. -/
 theorem localSolution {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) : ∃ (P a : ℝ → ℝ) (φ : ℝ × ℝ → ℝ),
