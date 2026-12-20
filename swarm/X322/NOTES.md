@@ -1,4 +1,4 @@
-STATUS 15:47 | now: fixed-mode transport and rows | since last: verified (25), merged X321 through f5caeeb | next: periodic transport using shear, two-point estimate at large slope
+STATUS 16:20 | now: fixed row assembly, O.4 | since last: Lean checked periodic shear, Pu Ph Py Xy Xd and abstract solve | next: limiting observations and body
 
 # X322 · fixed nonzero modes
 
@@ -26,3 +26,44 @@ slopes, the first derivative of the source is already controlled. Compare
 two points with a strict increase of normalized phaseG. Take the smaller
 as base, since the transfer adds a nonnegative square. This can avoid
 the reflected-arc part of O.4 and the three coefficient jet identities.
+
+**16:20.** INBOX read. Merged the new rule at b5ac638. One hour for a
+resistant step, return to any named obligations, reserve the final 20 min
+for end checks. Merged X321 through 85188b4 including G, S.1–7 and O.3.
+The Meridian/Velocity name issue is resolved. No GAP. Checked through
+9d0bb91 (cached builds of FlatFrontierFixedNormal, ...Tangent and their
+ancestors). Active/Strength through Derive are being tested. The queue
+currently takes 1–2 min per command.
+
+The periodic inverse works. See FixedCircuit, FixedPitch, FixedAdvance.
+Use the coefficient at the J2 aligned pitch to show the derivative of
+the advance ∫ a ω is nonzero, a = d.scaleT. When the integrating factor
+lands at 1 it crosses simply, giving an O(ξ⁻¹) inverse for Pu and Ph at
+**every** level for fixed nonzero n. In particular neither the pointwise
+Pu pivot nor a jet argument distinguishing alignment of bounded slopes
+is necessary. With K = Y₀ + E, u,h = O(K/ξ). The X derivative of Py
+together with dm(Xy) gives Xσ = O(K/ξ), using S.7 to bound X(H u)
+on the active levels and the zero source jet elsewhere. Apply the same
+periodic inverse to the differentiated Pu to get Xu = O(K/ξ²). This
+bounds all of the scaled six-vector by O(K/ξ²). The abstract proof is
+FixedSystem, estimates of all amplitudes from the two meridional
+derivatives of σ by System.finish. The physical projections are
+FixedStrain/StrainRows, FixedProjection, FixedTerms, FixedNormal,
+FixedTangent. FixedPressure gives Ph. FixedInactive covers isolated
+inactive levels too. C's global quadratic estimate suffices for all
+remainders here.
+
+Large slope plan. The earlier simple two-point idea misses the cross
+term with Xσ on dephasing. Use three points from O.4 at the two vertical
+limiting directions. On b² ≤ 1/ξ, b²|σ| ≤ K/ξ anyway. On b² > 1/ξ,
+O.1 row 6 divided by μ⁸ gives the three source jets at the base bounded
+by O(b⁻⁸ K/ξ²). Thus b²|σ| = O(K/ξ), without row zero or elimination.
+The angular derivatives follow from S.4. X321 has a continuous model
+for the coefficients at 6c62f19. Use it after merging. O.4: take arclength
+at the join, derive (22c) by differentiating a TS, obtain ℓ k from
+differentiating Nρ=U/b along T off the turns, then extend. The fact
+(Tρ)² = c(x)/(xΦ−A²) and J1's simple turns give an autonomous second
+order equation, hence reflection. Alternatively the determinant alone
+follows by ruling out G+j²=Cj+D at the minimum of G (x maximal). A
+maximum of (j−C/2)² forces j′=0 there and then j″=0 since j′ is a smooth
+function of x, impossible since G″≠0. Prove j nonconstant via (22c).
