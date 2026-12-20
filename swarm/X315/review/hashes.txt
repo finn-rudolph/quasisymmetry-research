@@ -1,0 +1,36 @@
+== bench_33812014.txt
+  vW40-orig: excerpt of RawTangent (not a committed file) 799c7802b465
+  vW40-typed: excerpt of RawTangent (not a committed file) 0b909272a902
+  vW40-exp: excerpt of RawTangent (not a committed file) b4cd1d5fb67e
+  mid-orig rc=0 QS/Data/TransverseInvMid.lean @9efd254: MATCH
+  mid-typed rc=0 QS/Data/TransverseInvMid.lean @2df7ddd: DIFFERENT 9ebe8e739934
+  defs-orig: excerpt of RawTangent (not a committed file) bf109bf034e4
+  defs-typed: excerpt of RawTangent (not a committed file) 4877c68e6795
+  whole-orig rc=0 QS/Data/TransverseInvRawTangent.lean @9efd254: MATCH
+  whole-typed rc=0 QS/Data/TransverseInvRawTangent.lean @2df7ddd: MATCH
+== families_33815018.txt
+  InvScaledJets-typed rc=0 QS/Data/TransverseInvScaledJets.lean @2df7ddd: MATCH
+  EndForceElimination-typed rc=0 QS/Data/TransverseEndForceElimination.lean @2df7ddd: MATCH
+  InvDegreeFour-orig rc=0 QS/Data/TransverseInvDegreeFour.lean @9efd254: MATCH
+  InvDegreeFour-typed rc=0 QS/Data/TransverseInvDegreeFour.lean @2df7ddd: MATCH
+  EndSlowRules-typed rc=0 QS/Data/TransverseEndSlowRules.lean @2df7ddd: MATCH
+  EndSliceFour-orig rc=0 QS/Data/TransverseEndSliceFour.lean @9efd254: MATCH
+  EndForceElimination-orig rc=0 QS/Data/TransverseEndForceElimination.lean @9efd254: MATCH
+  EndSlowRules-orig rc=0 QS/Data/TransverseEndSlowRules.lean @9efd254: MATCH
+  EndSliceFour-typed rc=0 QS/Data/TransverseEndSliceFour.lean @2df7ddd: MATCH
+  InvScaledJets-orig rc=0 QS/Data/TransverseInvScaledJets.lean @9efd254: MATCH
+  InvPoleLimits-orig rc=0 QS/Data/TransverseInvPoleLimits.lean @9efd254: MATCH
+  InvPoleLimits-typed rc=0 QS/Data/TransverseInvPoleLimits.lean @2df7ddd: MATCH
+== weights_33835183.txt
+  EndForceElimination-typed rc=0 QS/Data/TransverseEndForceElimination.lean @8ba1846: MATCH
+  EndForceC-orig rc=0 QS/Data/TransverseEndForceC.lean @2df7ddd: MATCH
+  EndForceC-typed rc=0 QS/Data/TransverseEndForceC.lean @8ba1846: MATCH
+  EndForceN-typed rc=0 QS/Data/TransverseEndForceN.lean @8ba1846: MATCH
+  EndForceDerivatives-typed rc=0 QS/Data/TransverseEndForceDerivatives.lean @8ba1846: MATCH
+  EndForceDerivatives-orig rc=0 QS/Data/TransverseEndForceDerivatives.lean @2df7ddd: MATCH
+  EndForceElimination-orig rc=0 QS/Data/TransverseEndForceElimination.lean @2df7ddd: MATCH
+  EndForceM-orig rc=0 QS/Data/TransverseEndForceM.lean @2df7ddd: MATCH
+  EndForceM-typed rc=0 QS/Data/TransverseEndForceM.lean @8ba1846: MATCH
+  EndForceQ-typed rc=0 QS/Data/TransverseEndForceQ.lean @8ba1846: MATCH
+  EndForceQ-orig rc=0 QS/Data/TransverseEndForceQ.lean @2df7ddd: MATCH
+  EndForceN-orig rc=0 QS/Data/TransverseEndForceN.lean @2df7ddd: MATCH

@@ -34,8 +34,16 @@ theorem Near.x (he : Near f g) : Near (chartX f) (chartX g) := by
     continuousAt_id.prodMk_nhds continuousAt_const
   exact ((he m).comp_tendsto ht).deriv_eq
 
+theorem Near.jet_eq (he : Near f g) (w : List Bool) : Near (jet w f) (jet w g) := by
+  induction w generalizing f g with
+  | nil => exact he
+  | cons b w ih =>
+    cases b
+    · exact ih he.x
+    · exact ih he.m
+
 theorem Error.replace (hf : Error P f) (he : Near g f) : Error P g :=
-  ⟨hf.val.replace he, hf.m.replace he.m, hf.mm.replace he.m.m, hf.X.replace he.x⟩
+  fun w => (hf w).replace (he.jet_eq w)
 
 namespace Pays
 
@@ -53,9 +61,9 @@ theorem est (hS : d.ModeBound 2 S) (ha : a ∈ S) : Est P (a n) := by
   exact he.trans (mul_le_mul_of_nonneg_left (hf K hK) hC.le)
 
 omit hp in
-theorem diff (hS : d.ModeBound 2 S) (ha : a ∈ S) {D : Field → Field}
+theorem diff {q : ℝ} (hS : d.ModeBound q S) (ha : a ∈ S) {D : Field → Field}
     {v : Plane} (hd : Direction D v) :
-    ∃ T : Set Modes, d.ModeBound 2 T ∧ ∃ b ∈ T, Near (D (a n)) (b n) := by
+    ∃ T : Set Modes, d.ModeBound q T ∧ ∃ b ∈ T, Near (D (a n)) (b n) := by
   obtain ⟨η,hη,hs⟩ := hS.1
   refine ⟨_, d.modeBound_diff _ _ hS v,_, ⟨a,ha,rfl⟩,?_⟩
   filter_upwards [Ioc_mem_nhdsGT hη.1] with ψ hψ
@@ -63,11 +71,15 @@ theorem diff (hS : d.ModeBound 2 S) (ha : a ∈ S) {D : Field → Field}
   exact hd.value ((hs a ha n hn (ψ,m) ⟨hψ.1.le,hψ.2⟩).differentiableAt (by simp))
 
 theorem error (hS : d.ModeBound 2 S) (ha : a ∈ S) : Error P (a n) := by
-  obtain ⟨T,hT,b,hb,hm⟩ := diff hn hS ha md
-  obtain ⟨V,hV,c,hc,hx⟩ := diff hn hS ha xd
-  obtain ⟨W,hW,e,he,hmm⟩ := diff hn hT hb md
-  exact ⟨hp.est hn hS ha,(hp.est hn hT hb).replace hm,
-    (hp.est hn hW he).replace (hm.m.trans hmm),(hp.est hn hV hc).replace hx⟩
+  intro w
+  induction w generalizing a S with
+  | nil => exact hp.est hn hS ha
+  | cons b w ih =>
+    cases b
+    · obtain ⟨_,hT,_,hb,he⟩ := diff hn hS ha xd
+      exact (ih hT hb).replace (he.jet_eq w)
+    · obtain ⟨_,hT,_,hb,he⟩ := diff hn hS ha md
+      exact (ih hT hb).replace (he.jet_eq w)
 
 theorem physical (hv : d.Valid) {u : E3 → ℝ} (hu : d.ScalarBound 2 u) :
     Error P (d.fieldMode u n) :=

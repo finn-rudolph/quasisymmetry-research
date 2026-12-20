@@ -1,7 +1,10 @@
 module
 
 public import QS.Proofs.FlatFrontierFixedInactive
+public import QS.Proofs.FlatFrontierSmallField
+import QS.Proofs.FlatFrontierFixedWord
 import QS.Proofs.FlatFrontierPhaseSource
+import QS.Proofs.FlatFrontierModeLocal
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -79,18 +82,11 @@ theorem phase_dm {J : Set ℝ} {r ψ : ℝ} (hJ : d.IsSlopeComponent ε k J r)
     hd.congr_of_eventuallyEq (Eventually.of_forall he)
   simpa only [dm,f,S,Pi.neg_apply,sub_self,mul_zero,neg_zero,Complex.exp_zero,one_mul] using hd'.deriv
 
-theorem pressure_active (hj : IsodynamicJoinShear)
-    (hjet : ∀ i, HasFluxStrengthJet d.B d.X d.t₀ i)
-    (hn : n ≠ 0) (hp : Pays d δ P) (hs : d.ScalarBound 1 d.source)
-    (hσ : Est P (d.sigmaMode G n)) :
-    Est (cut P d.active) (dm (d.sourceMode G n) - ph d n * d.sourceMode G n) := by
-  have he := (hp.physical hn hv (hG.source_error hv hs)).val
-  have h := ((hσ.mul (reg_force hv hG) hG.width hv.length).sub he).mul
-    (reg_scale hv hG.width hG.le_width) hG.width hv.length
-  refine (h.cut d.active).congr ?_
-  filter_upwards [active_cover hv hj hjet hk hG.width] with ψ hψ
-  intro K hK m
-  obtain ⟨J,r,hJ,hm⟩ := hψ hK.2
+theorem pressure_resolved (hn : n ≠ 0) {J : Set ℝ} {r ψ : ℝ}
+    (hJ : d.IsSlopeComponent ε k J r) (hm : ψ ∈ J) (m : ℝ) :
+    (dm (d.sourceMode G n) - ph d n * d.sourceMode G n -
+      scale d * force d G * d.sigmaMode G n) (ψ,m) =
+    (-scale d * d.fieldMode (d.sourceError G) n) (ψ,m) := by
   have ha := phase_dm hv hG hk hθ hJ hm hv.source_smooth hJ.source n m
   change dm (d.sourceMode G n) (ψ,m) = _ * d.sourceMode G n (ψ,m) at ha
   have hb := error_mode hv hG hθ hJ hn hm m
@@ -103,6 +99,25 @@ theorem pressure_active (hj : IsodynamicJoinShear)
   push_cast
   field_simp
   ring
+
+theorem pressure_error (hj : IsodynamicJoinShear)
+    (hjet : ∀ i, HasFluxStrengthJet d.B d.X d.t₀ i)
+    (hn : n ≠ 0) (hp : Pays d δ P) (hs : d.ScalarBound 1 d.source) :
+    Error (cut P d.active) (dm (d.sourceMode G n) - ph d n * d.sourceMode G n -
+      scale d * force d G * d.sigmaMode G n) := by
+  have he := (hG.source_error hv hs).modes hv
+  obtain ⟨η,hη,hr⟩ := he.1
+  have er := period_of_mode hv hη.2 (d.sourceError G) n (hr _ rfl n hn)
+  have hc := Error.scale hη.1 hv.length (reg_scale hv hη.1 hη.2).neg er (hp.error hn he rfl)
+  have hc' : Error (cut P d.active) (-scale d * d.fieldMode (d.sourceError G) n) :=
+    fun w => (hc w).cut d.active
+  refine hc'.local_replace ?_
+  filter_upwards [active_cover hv hj hjet hk hG.width] with ψ hψ
+  intro K hK m
+  obtain ⟨J,r,hJ,hm⟩ := hψ hK.2
+  filter_upwards [(continuousAt_fst (p := (ψ,m))).preimage_mem_nhds (hJ.open'.mem_nhds hm)]
+      with z hz
+  exact pressure_resolved hv hG hk hθ hn hJ hz z.2
 
 omit hθ in
 theorem pressure_inactive (hj : IsodynamicJoinShear)

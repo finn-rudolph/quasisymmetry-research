@@ -23,15 +23,14 @@ variable (hJ₁ : IsodynamicJoinGeometry) (hJ₂ : IsodynamicJoinShear)
     (hjet : ∀ i, HasFluxStrengthJet d.B d.X d.t₀ i)
     {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G)
     {k : ℤ × ℤ} (hk : d.IsComplement k) {θ γ : Plane → ℝ} (hθ : d.IsAngleLift ε₀ G k θ γ)
-    {n : ℤ} (hn : n ≠ 0) {P : Budget} {δ : ℝ} (hp : Pays d δ P)
-    (H : System ε₀ d.L P d.active (fields d G n))
+    {n : ℤ} (hn : n ≠ 0) {P : Budget} {H : System ε₀ d.L P d.active (fields d G n)}
+    (S : Sharp H (normalC d) (normalF d) (FlatFixed.scale d * force d G))
 
-include hJ₁ hJ₂ hC hv hjet hG hk hθ hn hp H
+include hJ₁ hJ₂ hC hv hjet hG hk hθ hn S
 
 theorem estimate_derivatives :
     Est (loss P) (dm (d.sigmaMode G n)) ∧ Est (loss P) (dm (dm (d.sigmaMode G n))) := by
-  obtain ⟨ε,W,hw,hl,-⟩ := FrontierRows.exists_model hC hJ₂ hv hjet hG hk hθ
-  obtain ⟨C,hC,h⟩ := weighted_sigma hv hG hk hθ hw hl hn hp H hJ₁ hC hjet
+  obtain ⟨C,hC,h⟩ := weighted_sigma hv hG hk hθ hn S hJ₁ hC hjet
   obtain ⟨ht,hg⟩ := angle_period hv hG hk hθ
   obtain ⟨B,hB,hb⟩ := phase_cost hG.width hv.length ht hg n
   have he : ∀ᶠ ψ in 𝓝[>] (0:ℝ), ∀ K, loss P ψ K → ∀ m,
@@ -63,7 +62,7 @@ theorem level_estimates :
     let w := fields d G n
     Est (loss P) w.u ∧ Est (loss P) (chartX w.y) ∧ Est (loss P) (chartX w.d) ∧
       Est (loss P) (chartX w.e) ∧ Est (loss P) (chartX w.p) ∧ Est (loss P) (chartX w.s) := by
-  obtain ⟨h₁,h₂⟩ := estimate_derivatives hJ₁ hJ₂ hC hv hjet hG hk hθ hn hp H
+  obtain ⟨h₁,h₂⟩ := estimate_derivatives hJ₁ hJ₂ hC hv hjet hG hk hθ hn S
   obtain ⟨he,hp⟩ := H.finish h₁ h₂
   exact ⟨H.v.2,H.xy.1.2,H.xd'.2,he,hp,H.xs.2⟩
 

@@ -1,0 +1,2 @@
+# swarm/sw run X315 lean-pressure/gen/transverse.py --check (SW_CORES=14-15), worktree at 9161d15: rc 0, 103.2 s, 192568 KiB
+outputs reproduced: 117

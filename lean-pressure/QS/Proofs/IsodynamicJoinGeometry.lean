@@ -73,7 +73,7 @@ theorem fderiv_chart_eq_zero {X₀ : ℝ × ℝ → E3} {f : E3 → ℝ} {u : �
   simpa using this.symm
 
 /-- `Z = R` and `DZ = DR` on the join, from the match on the leaves below. -/
-theorem rot_eq_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem rot_eq_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) :
     ∀ y ∈ leaf V s t₀, Z y = rotationField o e y ∧
       fderiv ℝ Z y = fderiv ℝ (rotationField o e) y := by
@@ -106,7 +106,7 @@ theorem strength_const (hj : HasFluxStrengthJet B X t₀ 1) (u u' : ℝ × ℝ) 
   simpa [iteratedDeriv_zero] using this
 
 /-- `[Z, B] = 0` on the join: B4.1d with `σ = Z log F = 0` there. -/
-theorem bracket_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem bracket_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hj : HasFluxStrengthJet B X t₀ 1) :
     ∀ y ∈ leaf V s t₀, fderiv ℝ B y (Z y) = fderiv ℝ Z y (B y) := by
   intro y hy
@@ -449,7 +449,7 @@ theorem turn_second_derivative (h : FrontierSetting V B p s I X M N Φ Z o e t�
 /-! ### J1.3, the pairing -/
 
 /-- On the join: `⟨B, e⟩ = -U` and `⟨DG(B), e⟩ = P x U + F₀ - U²`, `U = K - P x / 2`. -/
-theorem inner_fderiv_G_B (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem inner_fderiv_G_B (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
     (P F₀ K : ℝ)
     (hH : ∀ y ∈ leaf V s t₀,
@@ -624,7 +624,7 @@ theorem pairing_ne_zero_of (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
 /-! ### J1.6.2–4, reduction to one variable -/
 
 /-- A tangent vector in the frame `(B, R)`, from the two Boozer rows. -/
-theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn : n ≠ 0) (hF₀ : 0 < F₀)
+public theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn : n ≠ 0) (hF₀ : 0 < F₀)
     (hN : cross Bv R = w • n) (hBn : ‖Bv‖ ^ 2 = F₀) (hBR : inner ℝ Bv R = A)
     (hv : inner ℝ n v = 0) (hb : inner ℝ Bv v = b)
     (hc : inner ℝ n (cross Bv v) / ‖n‖ ^ 2 = c) :
@@ -654,12 +654,13 @@ theorem tangent_decomp {Bv R n v : E3} {w F₀ A b c : ℝ} (hw : w ≠ 0) (hn :
   conv_lhs => rw [hv']
   rw [hα]
 
-/-- J1.6.2–4, reduced to `planar_two_graphs`. The Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ`
-with constant `β̂, γ`. Along `t ↦ X(tβ̂)`: `x' = 2q`, `q' = c'(x)`, `z' = -U` (`q = ⟨G, e⟩`), and
-`(x, z)` is constant along `γ`, so the meridian is the range of this one curve. -/
-theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+/-- J1.6.2–4, the reduction to one curve. The Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ`
+with constant `β̂, γ`. Along `t ↦ X(tβ̂)`: `x' = 2q`, `q' = c'(x)`, `z' = -U` (`q = ⟨G, e⟩`),
+`z` is bounded, and `(x, z)` is constant along `γ`, so the meridian is the range of this one
+curve. Public: J2's meridian closure (`QS.JoinShear.meridian_closure`) uses it. -/
+public theorem meridian_curve (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
-    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA0 : A ≠ 0) (hF₀ : 0 < F₀)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hF₀ : 0 < F₀)
     (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
     (hH : ∀ y ∈ leaf V s t₀,
       gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
@@ -670,20 +671,15 @@ theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
         ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2))
     (hGz : ∀ y ∈ leaf V s t₀, inner ℝ (cross (B y) (Z y)) e ^ 2 =
       ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
-        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
-    (x₀ a b : ℝ) (hx₀ : x₀ < 0) (ha : 0 < a) (hab' : a < b)
-    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
-    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
-    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
-      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
-    (hda : 0 < deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) a)
-    (hdb : deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) b < 0)
-    (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
-    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
-      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2) :
+    ∃ xf qf zf : ℝ → ℝ, (∀ t, HasDerivAt xf (2 * qf t) t) ∧
+      (∀ t, HasDerivAt qf
+        (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) (xf t)) t) ∧
+      (∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t) ∧
+      (∀ t, qf t ^ 2 = xf t * F₀ - A ^ 2 - xf t * (K - P * xf t / 2) ^ 2) ∧
+      (∀ t, 0 < xf t) ∧ (BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) ∧
       (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ =
-        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+        Set.range (fun t => (xf t, zf t)) := by
   have hV : IsOpen V := h.band.label.isOpen
   have hs : ContDiffOn ℝ ∞ s V := h.band.label.smooth
   have hreg : ∀ x ∈ V, gradient s x ≠ 0 := h.band.label.regular
@@ -840,14 +836,10 @@ theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
         (fun y : E3 => inner ℝ (y - o) e) '' leaf V s t₀ := by
       rintro _ ⟨t, rfl⟩; exact ⟨Y t, hYS t, rfl⟩
     exact ⟨hK'.bddAbove.mono hsub, hK'.bddBelow.mono hsub⟩
-  obtain ⟨zc, hf, hcont, ha0, hb0, hpos', himg⟩ := planar_two_graphs
-    (xf := fun t => ‖rotationField o e (Y t)‖ ^ 2)
-    (qf := fun t => inner ℝ (cross (B (Y t)) (Z (Y t))) e)
-    (zf := fun t => inner ℝ (Y t - o) e) hP hF₀ hx₀ ha hab' hroots
-    hsign hpos hsimple hda hdb hxf hqf hzf (fun t => hGz _ (hYS t))
-    (fun t => by have := norm_pos_iff.2 (hRne _ (hYS t)); positivity) hzb
-  refine ⟨zc, hf, hcont, ha0, hb0, hpos', ?_⟩
-  rw [← himg]
+  refine ⟨fun t => ‖rotationField o e (Y t)‖ ^ 2,
+    fun t => inner ℝ (cross (B (Y t)) (Z (Y t))) e, fun t => inner ℝ (Y t - o) e,
+    hxf, hqf, hzf, fun t => hGz _ (hYS t),
+    fun t => by have := norm_pos_iff.2 (hRne _ (hYS t)); positivity, hzb, ?_⟩
   apply Set.Subset.antisymm
   · rintro _ ⟨y, hy, rfl⟩
     obtain ⟨u, rfl⟩ := chart_surj hX hy
@@ -889,6 +881,40 @@ theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     exact Prod.ext e1.symm e2.symm
   · rintro _ ⟨t, rfl⟩
     exact ⟨Y t, hYS t, rfl⟩
+
+/-- J1.6.2–4: the meridian curve (`meridian_curve`) traces two graphs (`planar_two_graphs`). -/
+theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA0 : A ≠ 0) (hF₀ : 0 < F₀)
+    (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (hH : ∀ y ∈ leaf V s t₀,
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
+    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
+    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
+    (hK : ∀ y ∈ leaf V s t₀,
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2))
+    (hGz : ∀ y ∈ leaf V s t₀, inner ℝ (cross (B y) (Z y)) e ^ 2 =
+      ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (x₀ a b : ℝ) (hx₀ : x₀ < 0) (ha : 0 < a) (hab' : a < b)
+    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
+    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
+      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
+    (hda : 0 < deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) a)
+    (hdb : deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) b < 0)
+    (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
+    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
+      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+      (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ =
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+  obtain ⟨xf, qf, zf, hxf, hqf, hzf, hE, hxp, hzb, hrange⟩ :=
+    meridian_curve h hm hj w P A F₀ K hw hF₀ hG hH hA hF hK hGz
+  obtain ⟨zc, hf, hcont, ha0, hb0, hpos', himg⟩ := planar_two_graphs hP hF₀ hx₀ ha hab' hroots
+    hsign hpos hsimple hda hdb hxf hqf hzf hE hxp hzb
+  exact ⟨zc, hf, hcont, ha0, hb0, hpos', hrange.trans himg⟩
 
 /-! ### Assembly -/
 

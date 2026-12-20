@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvConditions
 public import QS.Proofs.TransverseInvOrbit
 public import QS.Proofs.TransverseInvOrder
 

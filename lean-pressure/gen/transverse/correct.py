@@ -36,9 +36,8 @@ def cofactor(k,r,p):
     return txt,'  linear_combination (norm := (simp only ['+', '.join(unfold(name))+']; ring1)) z.'+name+' * h.unit\n\n'
 
 def identity(r,rows,k,terms):
-    t=defin(k,r,rows[k])
     co,proof=cofactor(k,r,sum(x*rows[tag] for tag,x in terms.items())-rows[k])
-    t+=co
+    t=co
     equation=' +\n      '.join('('+poly(r,x)+') * z.'+tag for tag,x in terms.items())
     t+=f"""set_option maxRecDepth 8192 in
 set_option maxHeartbeats 180000000 in -- collect the differential combination over K r = 1
@@ -68,7 +67,10 @@ if __name__=='__main__':
         for tag in list(terms):
             if not terms[tag]:del terms[tag]
         print(k,len(rows[k]),{s:str(v) if len(v)<10 else len(v) for s,v in terms.items()})
-    for k,deps,derivs in [('Q','Low',['Qd','Qdd','Qddd']),('C','Q Mid',['Cd']),
+    # Users of the four rows need no triangular solves or cofactors.
+    emit('Equations','Flow','The four corrected jet polynomials.',
+         vs+''.join(defin(k,r,rows[k]) for k in 'QCMN'))
+    for k,deps,derivs in [('Q','Equations Low',['Qd','Qdd','Qddd']),('C','Q Mid',['Cd']),
                           ('M','C',['Md']),('N','M RawR43',[])]:
         emit(k,deps,'Corrected '+k+' by differential subtraction.',
              vs+identity(r,rows,k,rel[k])+''.join(diff(r,rows,t) for t in derivs))

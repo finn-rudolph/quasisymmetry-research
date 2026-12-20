@@ -1,4 +1,4 @@
-STATUS 16:40 | now: row 6 near vertical slopes | since last: O.4 and fixed rows proved, slopeG_lt and slopeG_gap at f20df35 for X321 | next: solve and assemble body
+STATUS 17:19 | now: DONE | since last: 1e9e566 fixed theorem and E2b checked with only standard axioms, affected roots build | next: independent review
 
 # X322 · fixed nonzero modes
 
@@ -88,3 +88,55 @@ Turns rules out vanishing on a whole arc by interpolation of that quadratic.
 Rank proves the exact determinant and both end_rank and aligned_rank.
 Matrix now uses the shift in X321 FlatFrontierDephase.lean, simplifying
 the extension of the phase differences to the closed semicircle.
+
+**16:53.** INBOX read. No GAP. FlatFrontierFixed builds at 5fa1827.
+#print axioms confirmed just the three standard axioms for derive_system,
+Shell.samples_rank, recovery, weighted_sigma, common_bound, chart_X_norm,
+and sorryAx as expected for FrontierRows.exists_model (X321), body, fixedModes.
+No new obligation. This is a working checkpoint. Next try to remove the
+dependency on the unproved R model entirely for fixed frequencies. X321 is
+working on E1 before R and plans to supply R by 19:31.
+
+Independent fixed route. Write M=∂m, X=∂ψ, c=−ℓ/a (a=scaleT), Q=pivot
+and f=−c Q. The projections of (4) give Xy−c M d from y,d,u,h, and
+Xd−f σ from y,d,u. On active large slopes set a larger budget
+W=b_r²(K/ψ+b_r |σ|), where K is the original budget and ψ b_r² ≥ 1.
+Thus it covers K/ψ² (Xu and Xh by differentiated periodic transport),
+M^j σ through j=3 and M^j Xσ through j=2 by the exact phase. Extend
+Error to all derivatives, bound H u and pressure remainders with all
+jets on active levels. The target is Z=X²σ+c² M²σ with Z,MZ,M²Z=O(W):
+M X²y=X² M y. From Py, X² M y=Q X²σ modulo M^≤2 bounded. From Xy and
+Xd, X²y=c f Mσ modulo M^≤3 bounded. To obtain M^≤3 Xy, use X Py with
+M^≤2. Recover M^≤4 d from M^≤3 Xy. M^≤3 Xu and Xh follow from X Pu,
+X Ph. Use classes closed under all smooth coefficients (Linear and
+Accepts, extended under each derivative). M²σ=t σ with t from the
+exact phase, order b_r². Thus M² Z=t Z modulo O(W), using M²X²σ=X²M²σ.
+The three O.4 samples applied to t Z have limiting row equal to the old
+one times a nonzero factor. After dividing by μ⁴ and using O.3 this
+gives b_r²|σ| ≤ C (K/ψ+b_r|σ|), so absorb when b_r is large. This
+would replace the use of R without duplicating any high-frequency proof.
+
+**17:15.** INBOX read. No GAP. Finished the direct proof above. The
+fixed row and O.4 no longer depend on FrontierRows.exists_model, even
+transitively. At 3066df4 both body and fixedModes and all 19 selected
+helpers passed #print axioms with propext, Classical.choice, Quot.sound
+only. Merged X321 through 741c754 to include the new Shell.pressure_ne
+and extracted principal symbol. The new FlatFrontierFixedSlope imports
+the principal symbol directly. X321's shared O.3, the triangular transfer,
+remains in use, including the phase unit and constant modulus. The old
+FixedSix has been removed. No X321 target uses it. No change to
+BodyEstimate or any frozen file. In FlatFrontier.lean only the status
+of E2b in the overview has changed. Check this line on the X321 merge.
+
+The proof map is at the head of FlatFrontierFixed.lean. Relevant
+commits dbfcc7d (constraint), 4cc8b32 (active remainder jets), 5aad0c4
+(differentiated constraint) and 3066df4 (normalization and absorption).
+The allowance is b³(K/b+|σ|) where this time K already includes ψ⁻¹.
+End checks on a6fbe35 are in progress. The old time limit is 20:43,
+but no named obligation remains in this lane.
+
+**17:19.** INBOX read. End checks complete after a final simplification
+of the derivative closure in FixedSystem. Lean at 1e9e566. All four
+affected roots built. The fixed theorem, fixedModes and flat_fixedModes
+have just the standard axioms. See result.md for the method, axiom
+audit and inherited obligations. No GAP or new named obligation.

@@ -11,7 +11,7 @@ import QS.Proofs.FlatFrontierFixedIntegrate
 import QS.Proofs.FlatFrontierFixedFlat
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-! Lane M321, B4.5 **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b): each fixed nonzero mode of the
+/-! Lanes M321 and X322, B4.5 **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b): each fixed nonzero mode of the
 departure is `O(τ^M F_τ^{3/2})` on the slab `D_τ`, for every `M`.
 
 **Objects.** The frame and coefficients of the reference field are those of `Meridian`
@@ -28,7 +28,7 @@ The claim (25) holds for one exactly when it holds for the other, with another c
 
 **Route** (M280 B4.5_expansions §7, "E2b, the final integration"):
 1. (25) at every level (`body`, by periodic transport at fixed frequency and O.4
-   for large slope, from R, S, C, J1 and J2).
+   for large slope, using the fixed rows, S, C, J1 and J2).
 2. the amplitudes are flat at the join and differentiable in `ψ` (`FlatFixedFlat.amp_flat`,
    `amp_diff`, proved: the six fields are in the class 𝔏 of C, FlatFrontierFixedFlat);
 3. the final integration (`FlatFixed.flat_integration`, proved) gives `Y₀(ξ) ≤ D ξ^{M₁}` with
@@ -37,7 +37,26 @@ The claim (25) holds for one exactly when it holds for the other, with another c
    (`Meridian.Regular.mode_bound`, ZeroJoinMeridianModes, on the regular collar of
    `FlatFrontierFixedRegular`).
 
-`fixedMode_of` is steps 3 and 4, proved; `fixedModes` is E2b from `body`. -/
+`fixedMode_of` is steps 3 and 4. `fixedModes` is E2b from `body`.
+
+**Proof of (25)** (X322). The following short module names have prefix
+`FlatFrontierFixed`. Write M for the meridian parameter derivative.
+* `Derive` builds `System` and `Sharp` from the projected rows (4) and the pressure
+  equation. `Circuit` and `Advance` give a periodic inverse losing at most one
+  power of ψ, even for resonant frequencies. `System.xs` then estimates Xσ by
+  differentiating the tangential y equation on active levels. These bounds
+  work for every fixed n ≠ 0 regardless of the component slope.
+* It remains to estimate Mσ and M²σ for `System.finish`. With K the original
+  budget divided by ψ and b the slope norm, this is immediate on b²ψ ≤ 1.
+  On b²ψ ≥ 1 use the allowance b²(K + b|σ|) of `Size`. `Constraint` commutes
+  M with X² on y. `Differentiate` bounds two more angular derivatives, and
+  `Principal` gives the same allowance for t (X²σ + c² M²σ), where M²σ = t σ
+  and c = −ℓ/scaleT. This fixed row is independent of the full O.1 row model.
+* `Profile` divides by μ⁴. `Matrix` transfers to one point by O.3 and identifies
+  the two limiting matrices as diagonal multiples of the O.4 samples of
+  `Rank`. The inverse stays bounded near the ends by `Stable`. Thus b⁴ |σ|
+  is bounded by the allowance times a constant. `Large` absorbs the b³ |σ|
+  term and `Level` combines all slopes with the inactive case. -/
 
 @[expose] public section
 
@@ -60,7 +79,8 @@ def BodyEstimate (d : FlatCollar) (n : ℤ) : Prop :=
 
 /-- **(25)**, the body of E2b (M280 proofs/B4.5_E2b §§1–4).
 J2 controls the periodic inverses for Pu and Ph at every level. At
-large slope use the three-point inverse of O.4 on the sixth row. -/
+large slope use the three-point inverse of O.4 on the twice
+differentiated fixed constraint (FixedPrincipal and FixedLarge). -/
 theorem body (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
     (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
     (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) (hn : n ≠ 0) :

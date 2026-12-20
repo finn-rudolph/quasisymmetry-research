@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseEndChart
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvConditions
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
