@@ -23,9 +23,12 @@ interval `J ∋ t₀` with positive speed `w`, the primitive `Ψ = ψ ∘ s` wit
 `∇Ψ = w(s) ∇s = B × Z`, vanishing on the join, the pairing profile `A = A_s ∘ ψ⁻¹` in flux
 (smooth by the inverse function theorem), and the form `l` of B4.1d.
 
-Open: `exists_productChart`, the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with
+`exists_productChart` (lane M319): the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with
 `X = ∇ψ̄/|∇ψ̄|²`, `ψ̄` the rotation mean of `Ψ`, `γ₀` the meridian of the join by arclength, on
-`[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`).
+`[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`). The meridian comes from the torus
+chart `X t₀` of the join, on which the rotations are the translations by `v (N, M)`
+(`FlatFrontierChart.exists_meridian`); the chart from the meridian and a uniform flow near the
+join (`FlatFrontierChart.isChart_of_meridian`).
 
 Proved:
 * `Z = R` on the join by continuity from below, so the join is invariant under every rotation
@@ -72,7 +75,12 @@ vanishing on the join, the pairing profile in flux and the form `l`; `Z = R` on 
 rotation-invariant join; a rotation-invariant collar `W ⊆ V` of the join off the axis; and the
 rotation mean `ψ̄ = d.mean`, smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there,
 `dψ̄ ≠ 0` on `W` and `∇ψ̄` equivariant on `W`: there are a meridian length `L`, a width `ε` and
-the product chart `χ` into `W`. The slab maxima `F` play no part. -/
+the product chart `χ` into `W`. The slab maxima `F` play no part.
+
+Proof (lane M319): on the join the action is the rotation (`flow_eq_rotatePoint_of_mem`), so the
+rotations translate the angles of the torus chart `X t₀` by `v (N, M)`; this gives the meridian
+(`exists_meridian`), and `isChart_of_meridian` the chart. Only the torus chart, the action and
+the facts on `W` and `ψ̄` are used. -/
 theorem exists_productChart (d : FlatCollar)
     (_hfront : FrontierSetting d.V d.B d.p d.s d.I d.X d.M d.N d.Φ d.Z d.o d.e d.t₀)
     (_hbelow : MatchesRotationOn d.V d.s (d.I ∩ Iio d.t₀) d.Z d.o d.e)

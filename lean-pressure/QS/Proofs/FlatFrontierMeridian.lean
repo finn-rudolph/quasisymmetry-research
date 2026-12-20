@@ -23,7 +23,19 @@ import Mathlib.Order.Hom.Set
 
 /-! Lane M319, B4.5 §1 "Product chart": the meridian `γ₀` of the join by arclength in a fixed
 half-plane (`exists_meridian`), from a torus chart `Y` of the join on which the rotations are
-the translations by `v (N, M)`, `(M, N)` coprime. -/
+the translations by `v (N, M)`, `(M, N)` coprime. M280 takes `γ₀ : ℝ/Lℤ → S₀ ∩ Π₀` for granted.
+
+* `exists_unimodular`, `sameAngle_unimodular`: `j` with `j₁ M - j₂ N = 1`; in the angles
+  `Λ(σ, v) = σ j + v (N, M)` the chart `Y ∘ Λ` has fibers `2πℤ × 2πℤ` and the rotation `T_w`
+  is `v ↦ v + w`.
+* `exists_azimuth`: for `c₀(σ) = Y(σ j)`, a smooth angle `θ` (`θ' = -⟨R, c₀'⟩/|R|²`) with
+  `T_θ c₀` in the open half-plane through `a` (`halfPlane_of_angle`: zero angular speed, and
+  `ray_of_wronskian` for the plane curve of its coordinates).
+* `c = T_θ c₀ = Y ∘ Λ(σ, θ(σ))` is regular (`Y` an immersion, `j`, `(N, M)` independent) and
+  `2π`-periodic: `c(σ + 2π)` lies on the orbit of `c(σ)` and in the same open half-plane
+  (`rotatePoint_eq_of_halfPlane`).
+* `exists_arclength`: the inverse `g` of `s = ∫|c'|` is smooth (`Homeomorph.contDiff_symm_deriv`),
+  `γ₀ = c ∘ g` has unit speed, and `g m ≡ g m' (2π)` iff `m ≡ m' (L)`. -/
 
 public section
 
