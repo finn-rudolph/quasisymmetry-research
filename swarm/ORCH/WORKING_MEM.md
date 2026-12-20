@@ -90,6 +90,11 @@ two Lean proof lanes may share a core block, never three, never with another kin
    (10-11) and M280 (2-3) running since 09:42. M279 PAUSED: X313's ending kernel-checked in ~115 s; its benches
    bench (8 c, 380 GB, 24 h) and bench-e (4 c, 380 GB, 8 h) need the user's go (size). Next lane: B4 statement lane
    (Astra xhigh, X317) from M280's split.md after its referee; M280 §9 follow-ups.
+15. **09:55, the user's go:** M279 benches submitted (33831723, 33831724; cluster worktree ../mhd-M279). Lanes queued for
+   cores: X317 (B4 statements, Astra xhigh, 2-3 after M280's referee; brief committed), M286 (check of B4.5_shear,
+   Opus, 4-5), M287 (M181 Prop A for B4.4, Fable, 6-7), M288 (rows R.1-R.6, Fable, 8-9 after M277), M289 (the
+   user 09:56: shear iota' at a single QS surface, smooth vs analytic; Fable, 10-11 after M278's referee).
+   Brief writers for M286-M289 running.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
