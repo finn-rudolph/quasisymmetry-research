@@ -1,4 +1,4 @@
-STATUS 07:54 | now: multiple winding and applications | since last: M183 two-circle conjecture false at winding zero, all rational and monotone degree one rigid, CLAIM | next: actual equilibrium mechanisms
+STATUS 07:57 | now: finite-amplitude directions | since last: corrected credit, harmonic disk outcomes already X169, no new pair answer | next: symmetry and mechanical rank
 
 # X314 working record
 
@@ -84,3 +84,7 @@ Thus if two branches project to the same data, subtract and divide by $\alpha'_1
 **CLAIM**, [zero-current.md](zero-current.md). A short recurrence argument, also a case of X170 Jacobi, gives rotation for **all** vacuum fields with rotational strength, even without QS. With all lines closed the same holds for any constant-pressure case where the current vanishes anywhere, including only on the axis. The defect must rotate by a full turn in the transported plane of covectors, impossible near a current zero.
 
 Other attempts. Noncongruent planar trajectories again resisted the entropy approach. The main obstacle is loss of an endpoint condition at a minimum of the inverse speed. In the closed force-free case with rotational strength and current everywhere nonzero, the projection of $R$ to the orbit disk rotates monotonically around the center determined by $dL+\lambda i_R\omega=0$. On a resonant torus this forces $D=0$ on every extremal line, but the momentum may vary along the transverse curve. No conclusion yet. No active runs, cluster requests or inbox messages. Both unrestricted versions of 2.b remain open. Local deadline 10:23 EST.
+
+## 07:57
+
+**Correction to 07:54.** The auxiliary two-circle outcomes listed there were **already proved by X169** in [disk.md](../X169/disk.md), [94fc7088](../../knowledge/graph/94fc7088.md). I missed the scope of this supporting result of 175b00be when following the earlier M183 conjecture. The independent-lane work in two-circles.md is only alternate derivations (particularly the one-mode-shift implicit function argument), and a slight stronger sign-change form of their crossing. Do not assign new credit for these outcomes. In the actual application X169 [double.md](../X169/double.md) excludes other windings by the next order anyway. Moving back to structural questions. No pending runs or inbox messages.

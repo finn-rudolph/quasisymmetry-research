@@ -1,6 +1,6 @@
 # The harmonic two-circle test
 
-**CLAIM, auxiliary to the brief.** This settles the entire rational problem of [M183 §5](../M183/result.md), by a strict squared-norm inequality after the rational reflection argument there. The winding conclusion below works for general analytic data, as do an extra sign test and the exclusion at small inner modulus. It concerns a first-order necessary condition at the rapid-spin seed, not a finite-amplitude exclusion.
+**Alternate proofs only.** The winding, modulus, rational, degree-one, small-modulus and counterexample conclusions here are already due to [X169 disk](../X169/disk.md), [94fc7088](../../knowledge/graph/94fc7088.md). See there for the remaining frequency tests. This note records a different convexity argument, a sign-change version of their crossing and a short one-mode-shift implicit function argument. These are auxiliary first-order facts and do not change the pair problem.
 
 Let $F=P+\overline N$ be complex harmonic on a neighborhood of the closed unit disk, $P,N$ holomorphic there, $N(0)=0$. Suppose it is nonconstant and has modulus one on the unit circle, $k$ on $|z|=r$, $0<r<1$. Then $0<k<1$ by harmonic uniqueness and the strict maximum principle. Write
 $$
@@ -123,4 +123,4 @@ $$
                  K'-\kappa b_s=(w-\kappa\langle b_s\rangle)\alpha',
                   \qquad \alpha'>0 ,
 $$
-since $m^2\epsilon_{\rm tube}^2=\kappa$ and the winding is $w$. Thus under $C^1$ convergence of the lifted phases as $\kappa\to0$ and bounded $b_s$, the limiting phase is weakly monotone in the direction of $w$ when $w\ne0$. At $w=0$ it is constant, since one side bounds $K'$ by a quantity tending to zero, with the sign fixed on each circle, and $K'$ has zero mean. This contradicts the nonconstant outer trace of Proposition 7. That proposition addresses a genuine mathematical gap in the modulus test, not the physical question. Multiple windings with nonmonomial data and the full nonlinear pair remain to be tested.
+since $m^2\epsilon_{\rm tube}^2=\kappa$ and the winding is $w$. Thus under $C^1$ convergence of the lifted phases as $\kappa\to0$ and bounded $b_s$, the limiting phase is weakly monotone in the direction of $w$ when $w\ne0$. At $w=0$ it is constant, since one side bounds $K'$ by a quantity tending to zero, with the sign fixed on each circle, and $K'$ has zero mean. This contradicts the nonconstant outer trace of Proposition 7. That proposition addresses a genuine mathematical gap in the modulus test, not the physical question. X169 [double.md](../X169/double.md) excludes nonmonomial leading data even at multiple winding by the second fast harmonic under its hypotheses.
