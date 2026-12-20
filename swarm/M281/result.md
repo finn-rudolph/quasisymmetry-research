@@ -40,15 +40,18 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
    $\mathcal J^2$ is injective on a dense set of tori, the mode is rigid.
    - The count is $3(j+1)$ unknowns against $4j+2$ equations, all functions of $\theta$. Order 0 is underdetermined
      (Plunk's single-surface problem); order 1 is square; order 2 is overdetermined.
-   - Numerically $\mathcal J^2$ is injective, with smallest value $\ge 8.7\cdot10^{-3}$, in every case run:
+   - Numerically $\mathcal J^2$ is injective in every case run. The smallest value is $\ge 3\cdot10^{-3}$, lowest
+     near the magnetic axis, and growing with $M$ where checked. Cases:
      - three Solov'ev families, three tori each, $n=2,3,4,6$;
      - $n=10,16$;
      - a resonant torus;
      - up-down asymmetric shapes;
-     - two parameter lines with $\iota$ from 3 to 0.44, with no dip;
-     - the whole-shell scan `jet2_psi.txt`, see Unfinished.
+     - two parameter lines, $\iota$ from 3 to 0.28, with no dip;
+     - a whole-shell scan in $\psi_0$ (`jet2_psi.txt`);
+     - a **force-free** Bessel background, where $\mathcal J^1$ and $\mathcal J^2$ are both injective with gap 0.06
+       (`jet_ff.txt`).
 
-     The rigid motions ($n=1$) sit at $10^{-14}$.
+     The rigid motions ($n=1$) sit at $10^{-13}$–$10^{-14}$.
    - $\mathcal J^1$ is injective too, but nearly singular for small $\iota/n$: $3\cdot10^{-8}$, stable in $M$, at
      $n=2$, $\iota=0.76$. One approximate solution survives the first normal order; the second removes it with an
      $O(10^{-1})$ gap. That approximate solution is a quasi-mode localized on the **outboard** side, with poloidal
@@ -78,7 +81,10 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
 - No construction; no analytic-shell theorem (not attempted).
 - The rigidity is numerical: float64, finite Fourier truncation, sampled tori and modes. Not shown: all $n$ (large $n$
   needs asymptotics), all profiles, a rigorous bound on the high-harmonic tail.
-- `cylinder.py` (sympy simplification) hit the 10-minute limit; replaced by the hand derivation and the 40-digit check.
+- A sympy script for the screw-pinch algebra hit the 10-minute limit and was deleted. It is replaced by the hand
+  derivation (linear.md §3) and the 40-digit check.
+- The near-singular $\mathcal J^1$ value was first misread as an exact kernel. Corrected: it plateaus six orders
+  above the rigid-motion floor (`jet1_plateau.txt`).
 - The full 2D test for $n\ge4$ is not converged at $K=M=24$; $K=28$ ran out of memory in `linqa2.py` (dense SVD).
   `linqa3.py` (chunked Gram) fits $K=M=32$ but was not run there. The jet test supersedes it.
 - `scan.py` (thin-shell 2D scan along $F_0$): no dips; its values scale with the thickness, so it is uninformative;
@@ -102,3 +108,16 @@ Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmet
 4. **Constant rational transform bands** (hours). Rerun `jetk.py` on a background with constant rational $\iota$ (not
    Solov'ev; needs a GS solve). This is the remaining near-symmetric class.
 5. Referee checks: Lemma 1, Proposition 2 (circle-action averaging), screw-pinch condition $(\ast)$.
+
+## Graph proposal (for the merge)
+
+- *Transport principle and linearization about a symmetric QS shell* (proved; linear.md §§1–2): Lemma 1,
+  Proposition 2, the equivalent forms of $(R_n)$.
+- *Screw-pinch linear QS deformations* (proved, 40-digit check): condition $(\ast)$; exceptional profiles give
+  non-rigid solutions.
+- *Per-torus jet criterion* (proved) with *normal order 2 obstruction about Solov'ev and force-free tokamak tori*
+  (numerical, CLAIM). Consequence: weakly non-axisymmetric useful QS shells are excluded at first order on the shells
+  tested (CLAIM).
+- Remark for OPEN_QUESTIONS 2.a–2.b (as in the brief notes): the known smooth QS shell is a tokamak shell. Near
+  axisymmetry a non-rotational shell is excluded at first order on the shells tested (CLAIM). The open part is finite
+  amplitude.

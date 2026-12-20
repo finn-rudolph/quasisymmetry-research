@@ -149,6 +149,14 @@ the floor of an exact kernel in this normalization.
   ($\iota=3$) to $3\cdot10^{-9}$ ($\iota=0.74$) and then rises with an avoided crossing near $\iota\approx0.49$. Where
   it is $O(10^{-2})$ (e.g. $(1.0,1.0)$, $\iota\approx1.5$–$1.9$) the obstruction is already at first normal order.
 
+- **Across the shell** (`jet2_psi.py`, `jet2_psi.txt`; $(1.3,1.8)$, $n=2$, $M=40$, checked at $M=56$): the
+  $\mathcal J^2$ gap rises from $3.1\cdot10^{-3}$ at $\psi_0=0.005$ (minor radius about 0.07) to $0.18$ at
+  $\psi_0=0.0325$, and grows with $M$. It shrinks toward the axis. That is the expected behaviour if the small-torus
+  limit approaches the near-axis expansion, where QS can be met to a finite order in $r$ (Garren–Boozer); heuristic.
+- **Force-free background** (`jet_ff.py`, `jet_ff.txt`): $\psi=RJ_1(\alpha R)\cos\beta Z$, $F=\lambda\psi$,
+  $\lambda^2=\alpha^2+\beta^2$, $\beta=1$, torus $s=\psi_{\max}-\psi=0.02$, $\iota=0.93$. For $n=1$, exactly the two
+  rigid motions. For $n=2$, $\mathcal J^1$: $0.049\to0.060$ ($M=32\to48$), and $\mathcal J^2$: $0.063\to0.077$, both
+  injective. The obstruction does not need pressure.
 - The near-solution of $\mathcal J^1$ (`jet1_vector.py`, `jet1_vector.txt`) is localized on the **outboard** side:
   $|W_0|$ falls from 1 at $\theta=0$ to $0.01$ at $\theta=\pi/2$ and stays there on the inboard side, with dominant
   poloidal harmonics $|m|=4$–$10$, at $(1.3,1.8)$ and $(1.0,2.4)$, $n=2$. A WKB quasi-mode in $\theta$ with an
