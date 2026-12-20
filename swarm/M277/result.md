@@ -22,8 +22,8 @@ Three findings are new; the first two change what other lanes rely on.
 3. **Certified closed members beyond M23's class** (Propositions H, H′, I, I′): 22 closed third-order solutions on
    conics are proved to exist in interval arithmetic, 21 of them with embedding: ten force-free members of X31's
    component, six plateau solutions with an active first pair ($\omega=n/2$), six solutions with a second pair and
-   shear at $\omega=-n$ (five embedded, one of them unknotted numerically). **Five are certified unknotted**: the force-free members with two, three and four cells and two first-pair
-   members (three and four cells). A closed embedded axis need not be a stellarator axis in the usual sense: several
+   shear at $\omega=-n$ (five embedded, one of them unknotted numerically). **Five are certified unknotted**: the
+   force-free members with two, three and four cells and two first-pair members (three and four cells). A closed embedded axis need not be a stellarator axis in the usual sense: several
    members are torus knots (numerical).
 
 The notion classified is **P4 of `b29712d1`** (X28 level 3). Its equivalence with "$|B|$ quasisymmetric through $r^3$
@@ -73,12 +73,16 @@ plateau, radial), defined in [pairs.md §1](pairs.md); every entry of the list s
   converged start. **No evidence for or against (*)** ([classification.md §6](classification.md)).
 - **Pairs off the conics**: not treated in any convention.
 - **Constant curvature with a closed axis**: not decided. `helical` does not close; a periodic non-Killing
-  constant-curvature orbit is not excluded by a proof (X85's exclusion uses $Q_4$ at one place type).
+  constant-curvature orbit is not excluded by a proof (X85's exclusion uses $Q_4$ at one place type). What X85's
+  proof gives with the three third-order rows alone (quoted from [X85 constant_curvature.md](../X85/constant_curvature.md),
+  not re-derived): $Y$ is algebraic over $\mathbb C(x)$, has no pole over finite $x$, and $x^2+Y^2$ constant is
+  excluded; so a non-Killing orbit has a place with $x\to\infty$ and $Y\to(13KI_2-37n)/(14K)$, and `helical` is
+  $Y\equiv$ this value. The expansion at that place is the open part.
 - **$n=0$**: not treated (the elimination, the particular $\beta$ and the resonance structure degenerate).
 - **Embedding** of the closed members found here: certified for 21 of the 22 certified closed ones; the remaining
   S− member passes within 0.001 of its symmetry axis and is undecided; for the uncertified members only the crude
-  distance test. Unknottedness is certified for five members; the other knot types are numerical, and for two S− members they
-  were not determined.
+  distance test. Unknottedness is certified for five members; the other knot types are numerical, and for two
+  S− members they were not determined.
 - **The generalised tail bound** used for 13 of the 22 certificates is this lane's own (derivation in the header of
   `closed_certify2.py`); it reproduces X31's enclosure on one member and agrees with X31's mpmath integrator to
   $4\cdot10^{-61}$ outside X31's range (`tail_check.txt`), but has not been reviewed. The same holds for the
@@ -90,7 +94,7 @@ plateau, radial), defined in [pairs.md §1](pairs.md); every entry of the list s
 
 ## Unfinished runs; cluster
 
-No cluster request was made. No run is going. The certificate runs of 08:49–09:43 all finished with exit 0
+No cluster request was made. No run is going. The certificate runs of 08:49–09:54 all finished with exit 0
 (the first attempt of `forcefree_certify.py` failed an assertion and was rerun with smaller boxes; the first attempt
 of `closed_check_rows.py` stopped on a missing import and was rerun). Stopped by a limit, hence no result: `psearch.py sym 150 11`
 (48 of 150 starts) and the first version of `forcefree_scan.py` (replaced by the vectorized one, which finished).
@@ -104,8 +108,8 @@ of `closed_check_rows.py` stopped on a missing import and was rerun). Stopped by
    equation has no periodic solution unless $j_2=0$. One lane, workstation.
 3. **Referee the generalised tail bound** of `closed_certify2.py` and the perturbation bound of `embed_thin.py`
    (half an hour of reading), then certify the remaining closed members with them (two minutes each): 26 force-free
-   members of `x31`, seven more geometries of S−, `t_first`. Knot types of the members whose polar angle is not monotone need another method. One lane,
-   workstation.
+   members of `x31`, seven more geometries of S−, `t_first`. Knot types of the members whose polar angle is not monotone need
+   another method. One lane, workstation.
 4. **The rigid-ellipse stratum.** $K=A+e\cos\phi(l)$, $K\sigma=-e\sin\phi(l)$ with $\phi$ arbitrary has
    $p=(n-\phi'/2)e\sin\phi/K$, $Y=(\phi'/2-n)(A-1/K)$, $G=(\phi'/2-n)^2(A^2-1)$: one unknown function, three rows.
    A classification there is a finite computation and would decide whether an ellipse of constant shape that turns
@@ -114,4 +118,5 @@ of `closed_check_rows.py` stopped on a missing import and was rerun). Stopped by
    turning values of $K$ on a period ([X151 periodic.md](../X151/periodic.md)) may replace $C_{43}$. Several lanes.
 6. **A search that converges**: continuation in the period from the Killing limit, or from the conic families in a
    harmonic that the conic does not have, instead of random starts. One lane, workstation.
-7. **Constant curvature at P4**: X85's curve $\{R=DR=0\}$ and place list give a finite problem.
+7. **Constant curvature at P4**: X85's curve $\{R=DR=0\}$ and place list give a finite problem; what is left is
+   the Puiseux expansion of $Y-(13KI_2-37n)/(14K)$ at a pole of $x$ (see "What failed").
