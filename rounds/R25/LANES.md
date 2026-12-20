@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M297 (Claude), X318 (Codex). Being briefed: M296 (X312's priority 2: force the disk-metric invariants F, G constant directly, Fable xhigh, 8-9). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M299 (Claude), X318 (Codex). Being briefed: M296 (X312's priority 2: force the disk-metric invariants F, G constant directly, Fable xhigh, 8-9), M297 (X312's priority 4: one comparison for divergent spin in 21, 25, 28, Opus xhigh, 2-3), M298 (X312's priority 5: regular continuation at zero pairing, 34 and X186, Opus xhigh, 6-7). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
