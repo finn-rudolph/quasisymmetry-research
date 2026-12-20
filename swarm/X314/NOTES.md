@@ -1,4 +1,4 @@
-STATUS 07:57 | now: finite-amplitude directions | since last: corrected credit, harmonic disk outcomes already X169, no new pair answer | next: symmetry and mechanical rank
+STATUS 08:12 | now: transverse force-free motion | since last: all resonances under rotational total pressure at finite transform, including all-closed variable momentum case | next: remove further dynamical conditions
 
 # X314 working record
 
@@ -88,3 +88,11 @@ Other attempts. Noncongruent planar trajectories again resisted the entropy appr
 ## 07:57
 
 **Correction to 07:54.** The auxiliary two-circle outcomes listed there were **already proved by X169** in [disk.md](../X169/disk.md), [94fc7088](../../knowledge/graph/94fc7088.md). I missed the scope of this supporting result of 175b00be when following the earlier M183 conjecture. The independent-lane work in two-circles.md is only alternate derivations (particularly the one-mode-shift implicit function argument), and a slight stronger sign-change form of their crossing. Do not assign new credit for these outcomes. In the actual application X169 [double.md](../X169/double.md) excludes other windings by the next order anyway. Moving back to structural questions. No pending runs or inbox messages.
+
+## 08:12
+
+**CLAIM**, [closed-resonance.md](closed-resonance.md) Theorem K, [normal-frame.md](normal-frame.md) Lemma 9. With rotational total pressure, one resonant angular selection forces rotation when all lines close. No transform condition in this case. Together with J this handles every resonance of finite transform under that scalar hypothesis, at all pressures, even if $L=R\cdot B$ varies on the selected torus. Proof uses the full turn of the transported defect to force $D=[R,B]=0$ on each extremal orbit. On any such orbit a nonzero leading Taylor derivative of $D$ gives a traceless parallel matrix with invariant normal form and the periodic flow prevents higher order. The second derivative of the angular trace gives (3), a pointwise identity on this orbit. Its jet at a forced crossing yields incompatible equations. **Exact** internal computation [normal_check.py](normal_check.py), [log](normal_check.txt). Run SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X314 swarm/X314/normal_check.py. The exceptional parameter $t=-1$ was checked separately.
+
+**CLAIM**, [infinity.md](infinity.md) Proposition 8 excludes every polynomial force-free filling even without a selection, extending to a regular expansion at infinity. It uses transport of the first curl coefficient on the sphere and boundedness on a positive trapping region.
+
+Remaining pressure-constant problem under rotational total pressure and all lines closed is a transverse selection, current factor everywhere nonzero. Even on varying-speed orbits with $D=0$, a leading derivative in Lemma 9 should give a parallel matrix after dividing by speed, since the anticommutator now contributes the trace of the normal derivative. Need an orbit or a reason for rotation. No active runs, cluster requests or inbox messages. Both unrestricted versions of 2.b remain open. Local cutoff 10:23 EST.
