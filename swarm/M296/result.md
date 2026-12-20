@@ -2,7 +2,8 @@
 
 **Answer to the brief's question: no, not by an identity of the kind asked for.** A period-integral (sign) identity, a
 monotone quantity, a maximum principle or a periodic transport identity that forces $DF=DG=0$ from the rows cannot
-exist at the order at which such identities are normally positive. The reason is structural and short (§1). It
+exist at the order at which such identities are normally positive. Nor can the rows give a linear equation for
+$F$ or $G$ of maximum-principle or transport type. The reason is structural and short (§1). It
 holds in V and, with the same mechanism, in the definite case (§4). Two rows alone are not even rigid on a
 period (§3, a new control). One positive by-product: in V the two-invariant target reduces to one scalar
 inequality that needs no rows in one direction (§2).
@@ -69,7 +70,23 @@ At second order take the period mean. The left side and $\alpha^0D\Phi^2$ have m
 the terms $\mu^0_{i,a}D^aR_i^2$ with $a\ge1$ have mean zero and those with $a=0$ vanish. What remains is
 $\tfrac12\oint N''(j\delta,j\delta)=0$. ∎
 
+**(d) Linear equations for a quantity.** Let $\Psi$ vanish at the constant solution and suppose
+$\sum_{k=0}^m a_kD^k\Psi=\sum\mu_{i,a}D^aR_i+E$, where $E$ and $dE$ vanish at the constant jet (no sign is asked of
+$E$). Let $\chi(\lambda)=\sum_ka_k^0\lambda^k$ with $a_k^0$ the values at the constant solution. If $\delta$ has
+frequency $\omega$ and $\chi(i\omega)\ne0$, then $d\Psi(j\delta)\equiv0$.
+
+*Proof of (d).* At first order the right side vanishes, as in (b), and $\Psi^0=0$. So
+$\sum_ka_k^0D^k\Psi^1=0$ for the single harmonic $\Psi^1=d\Psi(j\delta)$, that is $\chi(i\omega)\Psi^1=0$. ∎
+
+(b) is the case $\chi=\lambda-c$. The first half of (c) is $\chi=\lambda^2-\alpha\lambda$. A classical maximum
+principle $D^2\Psi=\alpha D\Psi+\beta\Psi+\dots$ with $\beta\ge0$ has $\chi(i\omega)=-\omega^2-i\alpha\omega-\beta\ne0$.
+
 The same proofs apply to any sub-collection of rows with its own first-order solutions.
+
+Scope of (a) and (c): $N\ge0$ is used on all jets near the constant jet, including constant states that are not
+solutions. An $N$ that is nonnegative only on jets of solutions is not covered. It cannot be reduced to the
+covered case by adding multiples of the rows, because six rows in two unknowns are not independent at a circle jet
+(their linearizations have syzygies).
 
 ### 1.3 The first-order solutions exist — exact reduction, then 40 digits
 
@@ -97,6 +114,14 @@ I re-derived this with separate linearization code (same row generator): [sixrow
   for any $\Phi$ that varies at first order along $\delta$, in particular for $F$, $G$, $K$.
 - **No transport identity** for $DF$, $DG$ or $D^2(KX)$: each vanishes on constant states and has a nonzero
   first-harmonic variation along $\delta$, contradicting (b). So "affine $KX$" cannot be recovered by transport.
+- **Any linear equation for $F$, $G$ or $K$ obtained from the rows must be resonant.** By (d), at the circle of
+  §1.3 with harmonic $n$ its characteristic polynomial vanishes at $\lambda=i\omega_n$, $\omega_n^2=2n^2$ (for
+  $K_0=2$), or else its remainder does not vanish to second order. An equation that is resonant there admits
+  that oscillation and gives no rigidity at first order.
+  - The brief's form of $R_{20}$ shows this concretely ([gop.py](gop.py) → [gop.txt](gop.txt), exact). At the
+    even circle $K=2$, $I=1/4$ the operator on $G$ is $\tfrac43(D^2-\tfrac18)$, of maximum-principle type and never
+    resonant. The remaining terms $\tfrac d3F+\tfrac23Kp'+\dots$ have a nonzero first harmonic. By (d) no
+    combination of the six rows removes them to second order.
 - What is left for an identity: $N$ must vanish to second order along $\delta$ at every circle of §1.3, so its
   positivity there starts at order four. The rows are obstructed there at second order, at the harmonic $2n$. So
   $N$ behaves like the square of that obstruction. Its positivity would restate the nonvanishing of X312's

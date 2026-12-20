@@ -1,4 +1,4 @@
-STATUS 11:52 | now: result v3 written (chart form of R20, truncation check of the two-row family, second definite sample); deciding the last item | since last: tworow_hb at M=24 agrees with M=16 to 12 digits at nine amplitudes; scalar test evaluated on the family; R20 in the chart omega (constants enter through four compact terms); second definite base K0=9/4: four first-order solutions, all obstructed at order two; step check of second.py | next: one more structural look, final wrap-up by 14:30
+STATUS 11:55 | now: result v4 (case (d): linear equations for F,G must be resonant; scope remark); last read-through | since last: (d) proved; brief's G-form of R20 linearised at the even circle: operator 4/3(D^2-1/8), never resonant (gop.py, exact) | next: final read-through and return
 
 (Clock note: my first status line said 12:46 by a wrong estimate; the true time then was about 11:05. Use `date`.)
 
@@ -43,6 +43,11 @@ Start 10:52 EST, deadline 14:51 EST (2026-12-20). Results and evidence: [result.
     N=1.3868, 1.6214, 2.7471, 10.918, all rank 3. `second.py` now prints a scale-invariant defect; step check
     `SECOND_HEXP=9` → `second_step.txt` (same defects to 8 digits). The largest root is weakly obstructed in both
     samples (defect 2e-3), unexplained. scratch/d_first_s1.pkl is the first sample's pickle (K0=4).
+
+13. **Case (d) of the proposition — CLAIM, proof in result §1.2.** A linear equation sum a_k D^k Psi = rows + E
+    (E vanishing to second order) forces dPsi(j delta)=0 unless its characteristic polynomial vanishes at i*omega.
+    `gop.py` → `gop.txt` (exact): in the brief's form of R20 the operator on G at the even circle is
+    4/3 (D^2 - 1/8); its sources have a nonzero first harmonic.
 
 ## Dead ends
 
