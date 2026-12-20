@@ -1,0 +1,10 @@
+P5 rows with free shear and the cubic kernel computed in 0.9 s
+Q2: terms 46, with j2 0, with a cubic oscillator 0, with both 0
+C32: terms 384, with j2 3, with a cubic oscillator 0, with both 0
+Q3: terms 1232, with j2 4, with a cubic oscillator 0, with both 0
+C42: terms 7120, with j2 70, with a cubic oscillator 2, with both 0
+C43: terms 3398, with j2 39, with a cubic oscillator 2, with both 0
+Q4: terms 15795, with j2 117, with a cubic oscillator 4, with both 0
+cubic part of C42: 1/5*b3 - 9/5*d3
+cubic part of C43: -1/5*a3 + 3/5*c3
+cubic part of Q4: 4/5*nu*b3 + 36/5*nu*d3 + 2/5*P0*a3 + 18/5*P0*c3

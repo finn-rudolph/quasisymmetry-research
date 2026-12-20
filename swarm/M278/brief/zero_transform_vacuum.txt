@@ -1,0 +1,9 @@
+h = 1: unknowns 21, equations 25, rank 19, kernel dimension 2
+   rank(kernel) = 2, rank(kernel + Euclidean jets) = 2
+    Z*x**4 - Z*x**3 + Z*x**2 - Z*x + Z
+    x**5 - x**4 + x**3 - x**2 + x - 1
+h = 2: unknowns 21, equations 25, rank 21, kernel dimension 0
+h = 3: unknowns 21, equations 25, rank 21, kernel dimension 0
+h = 4: unknowns 21, equations 25, rank 21, kernel dimension 0
+h = 5: unknowns 21, equations 25, rank 21, kernel dimension 0
+h = 6: unknowns 21, equations 25, rank 21, kernel dimension 0

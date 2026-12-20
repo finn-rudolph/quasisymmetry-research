@@ -1,0 +1,5 @@
+order d = 1: kernel dimension for h = 1..5: [2, 2, 2, 2, 2]
+order d = 2: kernel dimension for h = 1..5: [2, 1, 1, 1, 1]
+order d = 3: kernel dimension for h = 1..5: [2, 0, 0, 0, 0]
+order d = 4: kernel dimension for h = 1..5: [2, 0, 0, 0, 0]
+order d = 5: kernel dimension for h = 1..5: [2, 0, 0, 0, 0]
