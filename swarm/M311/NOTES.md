@@ -1,4 +1,4 @@
-STATUS 13:05 | now: writing proof.md (cases 1-3) | since last: slab mode moves S (exact); cylinder confirms case-3 indicial formula rho=(j0+1)(j0+2) at 3 predicted lam1, harmonics 1,2 | next: proof.md, then helical formal test at (E_k)
+STATUS 13:15 | now: helical formal test of persistence at (E_3) in the cylinder | since last: proof.md written (Thms 1-3, case-3 classification, tests) | next: helical_formal.py, then result.md
 
 # M311 notes
 
