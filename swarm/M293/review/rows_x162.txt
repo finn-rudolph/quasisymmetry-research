@@ -1,0 +1,10 @@
+X162 (plateau=False) reduced: {'Q': 46, 'C': 260, 'M': 813, 'N': 2241, 'A': 5308, 'B': 15307} 2 s
+variables in X162 rows: ['I2', 'I4', 'P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'b02', 'b11', 'b20', 'c03', 'c12', 'c21', 'c30', 'e04', 'e13', 'e22', 'e31', 'e40', 'j2', 'k', 'ki', 'ni', 'nu', 'pp', 'pp2', 'x']
+Q X162 46 X151 46 residual terms 0 | X151-only variables: []
+C X162 260 X151 260 residual terms 0 | X151-only variables: []
+M X162 813 X151 813 residual terms 0 | X151-only variables: []
+N X162 2241 X151 2241 residual terms 0 | X151-only variables: []
+A X162 5308 X151 5308 residual terms 0 | X151-only variables: []
+B X162 15307 X151 15307 residual terms 0 | X151-only variables: []
+done 3 s
+EXIT 0

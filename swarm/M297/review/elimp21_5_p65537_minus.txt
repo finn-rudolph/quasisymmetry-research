@@ -1,0 +1,87 @@
+expanded 3.7s
+  R1: X1 pivot deg_T 0
+  R1c: X1c pivot deg_T 0
+  Q0: b02 pivot deg_T 0
+  Q0c: b11 pivot deg_T 0
+  M0: c30 pivot deg_T 0
+  M0c: c21 pivot deg_T 0
+  R2: V1 pivot deg_T 0
+  R2c: V1c pivot deg_T 0
+  Q1: U1 pivot deg_T 2
+  Q1c: U1c pivot deg_T 2
+  C1: pp pivot deg_T 2
+  M1: b20 pivot deg_T 2
+  R3: X3 pivot deg_T 4
+  R3c: X3c pivot deg_T 4
+  Q2: X2 pivot deg_T 6
+  Q2c: X2c pivot deg_T 6
+  C2: V2 pivot deg_T 9
+  C2c: V2c pivot deg_T 9
+  M2: c12 pivot deg_T 10
+  M2c: U2 pivot deg_T 0
+  N2: I4 pivot deg_T 10
+  N2c: e31 pivot deg_T 0
+  R4: X4 pivot deg_T 22
+  R4c: X4c pivot deg_T 22
+  Q3: U2c pivot deg_T 12
+  C3: V3 pivot deg_T 24
+  C3c: V3c pivot deg_T 24
+  M3: U3 pivot deg_T 29
+  M3c: U3c pivot deg_T 29
+  N3: e13 pivot deg_T 30
+  N3c: residual 332 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  R5: X5 pivot deg_T 35
+  R5c: X5c pivot deg_T 35
+  Q4: V4 pivot deg_T 35
+  Q4c: V4c pivot deg_T 35
+  C4: U4 pivot deg_T 38
+  C4c: U4c pivot deg_T 38
+  M4: residual 353 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  M4c: residual 353 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  N4: residual 1179 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  N4c: residual 1179 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  Q5: V5 pivot deg_T 48
+  Q5c: V5c pivot deg_T 48
+  C5: U5 pivot deg_T 51
+  C5c: U5c pivot deg_T 51
+  M5: residual 1822 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  M5c: residual 1822 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  N5: residual 1822 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+  N5c: residual 1822 terms vars=['T', 'n', 'e22', 'e04', 'I2', 'pp2']
+elimination 30.1s
+guards (T-degree): [1, 1, 1, 1, 1, 2, 4, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 4, 2, 2, 2, 4, 1, 1, 1, 1, 2, 2]
+    T
+    T + 2056
+    T + 63481
+    T + 2040
+    T + 63497
+    T^2 + 21845
+    T^4 + 6553*T^2 + 19661
+    T + 25823
+    T + 39714
+    T^2 + 64812
+    T + 256
+    T + 30209
+    T + 35328
+    T + 65281
+    T^2 + 24150
+    T + 1176
+    T + 14310
+    T + 32739
+    T + 32798
+    T + 51227
+    T + 64361
+    T + 661
+    T + 64876
+    T^4 + 14862*T^2 + 10721
+    T^2 + 18725
+    T^2 + 27234*T + 54782
+    T^2 + 38303*T + 54782
+    T^4 + 30218*T^2 + 12320
+    T + 5585
+    T + 15865
+    T + 49672
+    T + 59952
+    T^2 + 4251*T + 29634
+    T^2 + 61286*T + 29634
+residual: [('N3c', 332, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M4', 353, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M4c', 353, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N4', 1179, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N4c', 1179, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M5', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M5c', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N5', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N5c', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2'])]

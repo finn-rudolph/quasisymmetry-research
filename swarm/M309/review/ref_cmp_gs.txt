@@ -1,0 +1,43 @@
+strict P5 relations at GS:
+   b02 = 3 b20 - 2: True ; b11 = f2 = 0: True ; pp4 = P2 = -(16 b20 - 17)/8: True ; I4 = j2: True
+referee's strict fibres vs GS:
+   b3_0: strict = GS: True; scaling-homogeneous: True
+   b3_1: strict = GS: True; scaling-homogeneous: True
+   b3_2: strict = GS: True; scaling-homogeneous: True
+   b3_3: strict = GS: True; scaling-homogeneous: True
+   b4_0: strict = GS: True; scaling-homogeneous: True
+   b4_1: strict = GS: True; scaling-homogeneous: True
+   b4_2: strict = GS: True; scaling-homogeneous: True
+   b4_3: strict = GS: True; scaling-homogeneous: True
+   b4_4: strict = GS: True; scaling-homogeneous: True
+   f4: strict = GS: True; scaling-homogeneous: True
+   b5_0: strict = GS: True; scaling-homogeneous: True
+   b5_1: strict = GS: True; scaling-homogeneous: True
+   b5_2: strict = GS: True; scaling-homogeneous: True
+   b5_3: strict = GS: True; scaling-homogeneous: True
+   b5_4: strict = GS: True; scaling-homogeneous: True
+   b5_5: strict = GS: True; scaling-homogeneous: True
+   f3 (gauge 0): strict = GS: True; scaling-homogeneous: True
+   f5 (gauge 0): strict = GS: True; scaling-homogeneous: True
+   I6: strict = GS: True; scaling-homogeneous: True
+   I8: strict = GS: True; scaling-homogeneous: True
+lane's strict fibres vs GS:
+   lane c03: strict = GS: True; scaling-homogeneous: True
+   lane c12: strict = GS: True; scaling-homogeneous: True
+   lane c21: strict = GS: True; scaling-homogeneous: True
+   lane c30: strict = GS: True; scaling-homogeneous: True
+   lane F4_0: strict = GS: True; scaling-homogeneous: True
+   lane e04: strict = GS: True; scaling-homogeneous: True
+   lane e13: strict = GS: True; scaling-homogeneous: True
+   lane e22: strict = GS: True; scaling-homogeneous: True
+   lane e31: strict = GS: True; scaling-homogeneous: True
+   lane e40: strict = GS: True; scaling-homogeneous: True
+   lane g05: strict = GS: True; scaling-homogeneous: True
+   lane g14: strict = GS: True; scaling-homogeneous: True
+   lane g23: strict = GS: True; scaling-homogeneous: True
+   lane g32: strict = GS: True; scaling-homogeneous: True
+   lane g41: strict = GS: True; scaling-homogeneous: True
+   lane g50: strict = GS: True; scaling-homogeneous: True
+   lane I6: strict = GS: True; scaling-homogeneous: True
+   lane I8: strict = GS: True; scaling-homogeneous: True
+PASS: strict P6/P7/P8 (gauge f3 = f5 = 0) = GS on the Boozer disk through b_5, exact in all profiles

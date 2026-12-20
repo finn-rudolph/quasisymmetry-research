@@ -11,10 +11,11 @@
    (E$_j$), is a codimension-one condition that needs $\bar q$ nonconstant.
 3. **The resonant exceptions are real, at least formally.** In a force-free cylinder at $\rho=12$ and $\rho=20$, the
    (E$_3$) and (E$_4$) linear modes extend order by order to a helically symmetric $\tilde{\mathbf B}\ne\mathbf B$
-   that satisfies every hypothesis. This is exact through $\varepsilon^{12}$ for $k=3$ and $\varepsilon^4$ for $k=4$;
-   all orders are heuristic.
-   - In a canonical gauge the family is a double series in $\varepsilon x$ and $x$, and its coefficients are
-     independent of the truncation.
+   that satisfies every hypothesis. This is exact through $\varepsilon^{12}$ for $k=3$ and $\varepsilon^7$ for $k=4$.
+   Solvability at all orders has a proof sketch (CLAIM).
+   - In a canonical gauge the family is a series in $\varepsilon x^{k-2}$, and its coefficients are independent of
+     the truncation. That is why $k=2$ fails (no gain in $x$, so the forcing hits the resonance) and $k\ge3$ does
+     not.
    - They grow geometrically (about 90 per order) and not factorially, which suggests convergence (numerical).
    - A proof of convergence is open.
 
@@ -37,10 +38,11 @@ All proofs are in [proof.md](proof.md); the lane log is [NOTES.md](NOTES.md).
 | L | Cylinder, linearised with the same $\lambda$ profile: modes with $\xi_r\sim x^{j_0}$ exactly at $\rho=(j_0+1)(j_0+2)$ = 6, 12, 20 (the T2 prediction); none at generic $\lambda_1$; harmonics 1, 2 | exact (series to $x^{10}$) | [cyl_kernel.py](cyl_kernel.py), [cyl_kernel.txt](cyl_kernel.txt), [cyl_kernel_ell2.txt](cyl_kernel_ell2.txt) |
 | L' | At $\rho=12$ the only indicial exponent in $1\le n\le6$ is $n=3$, for each harmonic $\ell=1..6$ | exact | [indicial_ell.py](indicial_ell.py), [indicial_ell.txt](indicial_ell.txt) |
 | L'' | Sheared cylinder (case 2, $\lambda_0=7/10$), linearised: no mode at all with $b=O(x^n)$, $n=1..4$, for $\lambda_1\in\{-1/3,-48/125,1/7,2\}$, harmonics 1, 2 (T1 predicts no admissible one) | exact (series to $x^{10}$) | [cyl_shear.py](cyl_shear.py), [cyl_shear.txt](cyl_shear.txt) |
-| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^{12}$ ($k=3$, harmonics to $\pm12$), $\varepsilon^4$ ($k=4$); residual zero through $x^{N-5}$ ($x^{18}$ at $N=23$); heuristic for all orders | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12.txt](helical_order_P12.txt), [helical_order_P10.txt](helical_order_P10.txt), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
-| P5s | Canonical gauge ($[x^k]b_\theta=1$ at $\varepsilon^1$, $0$ after): $\mathbf b_p=O(x^{p+2})$, $x_p=O(x^{p+1})$, $\delta\Lambda_{2q}=O(x^{2q+1})$, a double series in $\varepsilon x$ and $x$; coefficients independent of $N$ ($N=19$ vs $21$ to $\varepsilon^8$; $N=21$ vs $23$ to $\varepsilon^{12}$) | exact | [helical_order_P8c_N19.txt](helical_order_P8c_N19.txt), [helical_order_P8c_N21.txt](helical_order_P8c_N21.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt) |
+| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^{12}$ ($k=3$, harmonics to $\pm12$), $\varepsilon^7$ ($k=4$, canonical; $\varepsilon^4$ in the default gauge); residual zero through $x^{N-5}$ ($x^{18}$ at $N=23$); all orders: row F | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12.txt](helical_order_P12.txt), [helical_order_P10.txt](helical_order_P10.txt), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
+| P5s | Canonical gauge ($[x^k]b_\theta=1$ at $\varepsilon^1$, $0$ after), $k=3$: $\mathbf b_p=O(x^{p+2})$, $x_p=O(x^{p+1})$, $\delta\Lambda_{2q}=O(x^{2q+1})$, a double series in $\varepsilon x$ and $x$; coefficients independent of $N$ ($N=19$ vs $21$ to $\varepsilon^8$; $N=21$ vs $23$ to $\varepsilon^{12}$). $k=4$: $\mathbf b_p=O(x^{2p+2})$, a series in $\varepsilon x^2$ (nontrivial to $\varepsilon^7$). In general a series in $\varepsilon x^{k-2}$, which explains why $k=2$ is obstructed and $k\ge3$ is not | exact (structure); the general $\varepsilon x^{k-2}$ statement is heuristic | [helical_order_P8c_N19.txt](helical_order_P8c_N19.txt), [helical_order_P8c_N21.txt](helical_order_P8c_N21.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt), [helical_order_rho20_P8c_N21.txt](helical_order_rho20_P8c_N21.txt) |
 | P5g | Growth to $\varepsilon^{12}$ in that gauge is geometric: two-step increments of $\log_{10}$ of the leading coefficients level off at about 3.8–3.95 (rate about 90 per order); factorial growth would add about $+0.64$ over $p=4..10$, observed $+0.05$ | numerical (floats of exact values); heuristic as evidence of convergence | same files; proof.md §7.1 |
 | I | Cylinder indicial equation $n(n+1)=\lambda_1B_{z0}(1+\kappa^2)/f_2$, independent of the harmonic; equals 12, 20, 6 at the three $\lambda_1$ | CLAIM (leading-order derivation), matches L, L' exactly | proof.md §7.1 |
+| F | Formal solvability at every order for $\ell\ne0$. The recursion is triangular by level with diagonal block $M(n)$ (minor $\propto n(n+1)f_2-\lambda_1B_{z0}(1+\kappa^2)$). The single row dependency equals the divergence row, so compatibility is automatic ($\tilde{\mathbf B}\cdot\nabla\tilde\lambda=0$). Forcing enters only at levels $\ge2k-2>k$ | CLAIM (proof sketch); level structure exact for $\ell\le4$, $n\le10$; the inductive order bounds at $\ell=0$ checked to $\varepsilon^{12}$ only | proof.md §7.1; [level_check.py](level_check.py), [level_check.txt](level_check.txt) |
 | P5c | Negative control: at $\rho=6$ the same code finds the $\varepsilon^2$, $\ell=2$ system inconsistent | exact | [helical_order_rho6.txt](helical_order_rho6.txt) |
 | O6 | At $\rho=6$ the nonlinear leading-order equation is $-(1-W)^2(W+2)=0$, so $W\equiv1$: the linear mode is obstructed | CLAIM (derivation) | proof.md §6 (iii), §7 |
 
@@ -91,9 +93,9 @@ derivatives are truncated at $x^{N-1}$, and the first nonzero residual sits at t
   which closed the force-free case, is an identity at that order in MHS. So the decision is at the next order, as in
   5b9fce30. I did not do it.
 - **P5 is formal.** Not shown:
-  - all orders: the indicial equation is derived for every $\ell$ (row I) and the even-order profile equation is
-    triangular (proof.md §7.1). What is missing is a proof that the forced recursion at a harmonic $\ell\ne0$ is
-    solvable at every non-resonant order, not only at its leading term;
+  - all orders: there is a proof sketch (row F: level-triangular recursion, automatic compatibility, no forcing at
+    the resonant level) plus the triangular profile equation. Missing: a written proof of the level structure for
+    every $\ell$, $n$, and of the inductive order bounds at $\ell=0$;
   - convergence in $x$ at each order: regular-singular, expected;
   - convergence in $\varepsilon$: open, a Fuchsian Cauchy problem. The growth is geometric to $\varepsilon^{12}$
     (row P5g), and the recursion is of Briot–Bouquet type: indicial factor $(n-3)(n+4)$ at the $x$-orders
