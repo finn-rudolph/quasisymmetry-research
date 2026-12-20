@@ -1,4 +1,4 @@
-STATUS 12:20 | now: exploring further kinds of places for general data (Painlevé test of third order) | since last: Theorem 1 proved and checked in 3 engines (proof.md); NEW Proposition G for two free functions: at a simple pole of the curvature third order forces K = -4/(l-l0)^2, Y regular (exact identity, checked on X162 rows and in M126's vacuum hierarchy); G' at a pole of x: residue y of Y in {0, ±i}; result.md written | next: mixed places, the y = 0 tower; final sync by 14:40
+STATUS 12:45 | now: resumed on Opus after the usage stop (12:24-12:40; no runs were open); y = 0 tower at order 5, then the mixed place | since last: G' cross-checked on X162 raw rows and in M126 (V5, check_alpha_modp.txt: [l^-5]w11 = -72 y(1+y^2)); on the y = 0 branch of G the order-4 conditions follow from orders 2, 3 (genpole_y0b.txt) | next: order 5 on y = 0; mixed place K ~ l^-2, x ~ xi/l with X151's arc as control; final result.md by 15:00
 
 # M299 notes
 
@@ -24,6 +24,12 @@ Start 11:00 EST, deadline 15:00 EST (20 Dec 2026). Result: [result.md](result.md
    `genpole_x1.py` (Y has at most a simple pole), `check_genpole_modp.py` (V4, X162 raw rows + M126 vacuum),
    `genpole_alpha.py` (pole of x, K regular: -9 y (1+y^2)), `genpole_y0.py` (the branch y = 0 through order 5),
    `genpole2.py` (first order-by-order look; superseded by genpole3.py), `genpole_ser.py` (series class).
+8. `check_alpha_modp.py` (V5): G' on X162's raw rows (own Laurent engine mod 1000033) and in M126's vacuum hierarchy
+   ([l^-5]w11 = -72 y (1+y^2) after C3 is solved for x1), 4 trials. PASS.
+9. `genpole_y0b.py`: on y = 0, E2 = [l^-2]Q2 is linear in pp; E3 = [l^-1]Q2 and [l^-5]C32, [l^-6]Q3, [l^-4]C32,
+   [l^-5]Q3 are linear in (kap3, x4); the order-4 conditions C4 - (kap1+2x0)E3, M4 - (3kap1 x0-20n^2-28x0^2)E3
+   vanish modulo E2. Order 4 is dependent. (Correction: the earlier sentence "six c-free equations on six pole
+   data" in result_1.md / proof.md §6 was a count, not a computation, and is wrong at order 4.)
 
 ## General pole: leading balance by hand (matches genpole.py)
 Raw Q2 (M277 q2_print.txt). Simple pole of k, x regular: p = -1/lambda, Y = y/lambda, K = kappa/lambda^2.
@@ -41,4 +47,4 @@ Y ~ Y2/lambda^2 is impossible: [lambda^-6]Q2 = 16 Y2^2.
 - Mixed places for general data (K and x both singular), zeros of K: same scripts with another ansatz in `build()`.
 - The tower on y = 0 of Proposition G: solve the six c-free equations of orders 2..5 (`genpole_y0.py`) for the pole
   data; then orders 6.. give conditions on the constants. Control: X151's arc.
-- Cross-check G' (pole of x) in a second engine (adapt `check_genpole_modp.py`: K regular, x = -1/l + ...).
+- (done, V5) Cross-check G' (pole of x) in a second engine.

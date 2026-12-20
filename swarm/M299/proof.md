@@ -195,6 +195,7 @@ $Q_3$ (msolve 0.11.0, `-l 44`). This was the first sign; (4.1) is the reason.
 | T1 | (1.1); resonance polynomial | `q2form.py` (sympy exact) | PASS |
 | V3 | vacuum, M126's hierarchy (equations independent of X162): the stratum's Laurent series with $I_2=0$ | `m126_pole.py`, [m126_pole.txt](m126_pole.txt), mod 1000033, 3 random points | after C3 is solved, $[l^{-5}]w_{11}=96iA(A^2-1)$; level-4 constants enter $w_{11}$ from $l^{-2}$ |
 | V4 | Proposition G (§6) on raw rows and in M126's hierarchy | `check_genpole_modp.py` | (6.1) holds; $[l^{-5}]w_{11}=-96y(1+y^2)$ |
+| V5 | Proposition G′ (§6) on raw rows and in M126's hierarchy | `check_alpha_modp.py`, [check_alpha_modp.txt](check_alpha_modp.txt), mod 1000033, 4 random points | both identities hold; after C3 is solved for $x_1$, $[l^{-5}]w_{11}=-72y(1+y^2)$ |
 
 What is by hand: the case distinction of §3 (orders of the terms of (1.1), three leading coefficients) and Lemma 2.2.
 What a referee should re-derive: (1.1) from the rows; the three leading balances; (4.1) in an engine of their own.
@@ -232,8 +233,8 @@ exist there. `genpole.py` works on the raw rows with a general ansatz and shares
 (A) (6.1) and its $Q_3$ analogue on X162's raw rows with an independent Laurent engine ($k=\sqrt K$ as a series);
 (B) in M126's vacuum hierarchy, after C3 is solved at its two lowest orders, $[\lambda^{-5}]w_{11}=-96\,y\,(1+y^2)$.
 
-**Proposition G′ (the other simple pole; exact in one engine, `genpole_alpha.py`,
-[genpole_alpha.txt](genpole_alpha.txt); not cross-checked).** Let $K=K_0+K_1\lambda+\cdots$ with $K_0\ne0$ and let $x$
+**Proposition G′ (the other simple pole; exact, `genpole_alpha.py`, [genpole_alpha.txt](genpole_alpha.txt);
+checked as V5 on X162's raw rows and in M126's vacuum hierarchy).** Let $K=K_0+K_1\lambda+\cdots$ with $K_0\ne0$ and let $x$
 have a pole. Riccati forces $x=-1/\lambda+x_0+x_1\lambda+\cdots$; then $p=-1/\lambda+\cdots$ and $Y=y/\lambda+\cdots$,
 $y=K_0x_0/n$. The leading coefficients $[\lambda^{-4}]Q_2$, $[\lambda^{-6}]C_{32}$, $[\lambda^{-8}]Q_3$ vanish
 identically, and
@@ -250,10 +251,10 @@ On the stratum they would be $(-1-A,\,-1+A)$ with $A>1$, which is not in the lis
 *What G and G′ do not cover:* other kinds of places (both $K$ and $x$ singular; a zero of $K$; non-integer
 exponents; the essential ends of the conics), and what happens on the surviving branches at higher orders. On $y=0$ the
 coefficients through relative order 5 are printed by `genpole_y0.py` ([genpole_y0.txt](genpole_y0.txt)): $Q_2$ brings
-one equation and two new Laurent coefficients per order, and from relative order 4 on $C_{32}$ and $Q_3$ are two
-equations per order on coefficients two orders back. By relative order 5 there are six $c$-free equations on the six
-pole data $(x_0,\kappa_1,\kappa_2,x_3,\kappa_3,x_4)$ for given $(n,I_2,b_{20},b_{11},b_{02},\mathrm{pp})$. Not
-solved here.
+one equation and two new Laurent coefficients per order, and $C_{32}$, $Q_3$ lag two orders behind in the Laurent
+coefficients. `genpole_y0b.py` ([genpole_y0b.txt](genpole_y0b.txt)) shows that the orders 2, 3 and 4 of $C_{32}$
+and $Q_3$ are consequences of $E_2=[\lambda^{-2}]Q_2$ and $E_3=[\lambda^{-1}]Q_2$ (exact): the first possible
+condition is at relative order 5. The higher orders are treated in §6.1 below.
 
 ## 7. Why it works, and what it says beyond the stratum
 
