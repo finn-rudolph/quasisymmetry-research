@@ -9,11 +9,12 @@ on cores 12-13. Float64 numbers are evidence only. Evidence levels: proved / exa
 1. **Units slip in BRIEF_NOTES' design reading (numerical, checked).** M13's floor "~3e-5 rho^4" [358b7994] has rho in
    units of Delta, the OUTBOARD axis-to-boundary distance at phi = 0 (Delta = 0.085-0.088 = 0.087 R for precise QA).
    It is not in units of R. In the brief's statistic the floor is E = 0.5-0.7 eps_B^4 in mirror units
-   (eps_B = b_(1,N)/B00 on the surface), which is about 0.7-1.0e-4 at the precise-QA edge, not ~1e-8. Precise QA
-   (E_edge = 3.6-5.7e-4) and precise QH (2.3e-3) sit only **2-8x above** the extrapolated basin floors at their
-   edges. X166's own design reading did not use M13's coefficient numerically and is unaffected.
+   (eps_B = b_(1,N)/B00 on the surface), which is about 0.6-1.1e-4 at the precise-QA edge, not ~1e-8. At their
+   edges, precise QA (E_edge = 3.6-5.7e-4) sits only **3.4-9x above** the extrapolated QA basin floor, and precise QH
+   (2.3e-3) sits **2.5x above** the QH basin law (0.2 eps_B^3). X166's own design reading did not use M13's coefficient numerically and is unaffected.
 2. **First-order transform identity (proved at first order, exact sympy check, numerical check <= 0.5% on four
-   precise vacuum designs).** For a vacuum field with an elliptic closed axis, in Boozer angles,
+   precise vacuum designs).** It is the period integral of the known omnigenous near-axis sigma equation, rewritten
+   with the cross-section elongation. For a vacuum field with an elliptic closed axis, in Boozer angles,
    `(iota0 - N) oint W dphi_B = -2 oint tau w dl - oint chi' W dphi_B`, with `W = w (e + 1/e)`.
    Two consequences:
    - A torsion budget, `|iota0 - N| <= T*_w + ||chi'||_inf`.
@@ -154,12 +155,12 @@ Consequences (proved, elementary):
   oint kappa^-2 (e+1/e) dphi_B`, hence |w0| <= T*. Equality holds iff the sections are round and tau has one sign.
   A planar axis (tau = 0) that is QS through degree 1 has iota0 = N.
 - **(T2) Explicit first-order barrier on low-torsion axes.** Let beta = B1/B0^2 be the complex amplitude of the
-  first harmonic. Then |chi'| <= |beta'|/|beta|. The degree-1 part of U is the m = +-1 mode -Re[beta' e^(iu)]/||1/B0||,
-  which is orthogonal to the m = 0 and m = 2 parts. If `T*_w <= (1 - theta)|w0|` with 0 < theta <= 1, then (T) and
-  Cauchy-Schwarz give `<|beta'|^2>^(1/2) >= theta |w0| min|beta| (min W / max W)`, so on ONE torus of Boozer
+  first harmonic. Then |chi'| <= |beta'|/|beta|. The degree-1 part of U is the m = +-1 mode -Re[beta' e^(i(theta - N phi_B))]/||1/B0||,
+  which is orthogonal to the m = 0 and m = 2 parts. If `T*_w <= (1 - q)|w0|` with 0 < q <= 1, then (T) and
+  Cauchy-Schwarz give `<|beta'|^2>^(1/2) >= q |w0| min|beta| (min W / max W)`, so on ONE torus of Boozer
   radius r
-  `E(r) >= (theta |w0| / sqrt 2) (min|beta| / <B0^-2>^(1/2)) (min W / max W) r - M3 r^3`.
-  The prefactor is about (theta|w0|/sqrt2)(W ratio) etabar for nearly constant B0. That is a first-order (!)
+  `E(r) >= (q |w0| / sqrt 2) (min|beta| / <B0^-2>^(1/2)) (min W / max W) r - M3 r^3`.
+  The prefactor is about (q|w0|/sqrt2)(W ratio) etabar for nearly constant B0. That is a first-order (!)
   explicit barrier. Every constant is a first-order datum of the field, apart from M3, which is a C^3 bound.
 - **(T3) Closure lemma (explicit).** Take a closed C^3 curve of length L with |kappa - kappa_m| <= eps and
   |tau - tau_m| <= eps. Then `|tau_m| <= eps omega L / sqrt 2`, where omega = sqrt(kappa_m^2 + tau_m^2).
@@ -177,13 +178,22 @@ The quantitative version of this chain needs four steps:
 |---|---|---|
 | Q1 | degree 0..4 residual <= eps_res => \|kappa - kappa_m\|, \|tau - tau_m\| <= C_P5 eps_res | OPEN: the stability of the P5 classification |
 | Q2 | closure gives a small mean torsion | explicit: T3 |
-| Q3 | T*_w <= (L/2pi)(max w/<w>)(\|tau_m\| + eps) | explicit |
+| Q3 | T*_w <= max(G0/B0) (\|tau_m\| + eps), where G0/B0 = L/2pi when B0 is constant | explicit |
 | Q4 | (T2) gives a first-order contradiction once T*_w < \|w0\| | explicit |
 
 Everything outside Q1 is explicit. So **an explicit C1 is equivalent to an explicit stability constant for the vacuum
 P5 classification**. Axes with a torsion deficit already have an explicit, and much stronger, first-order bound
-(T2). Novelty of (T)/(T1)/(T2) against the literature was not checked. The QS form follows from the standard sigma
-equation.
+(T2).
+
+Literature (one standard web search plus one abstract fetch):
+- The non-QS first-order equation is the sigma equation of the omnigenous / QI near-axis construction. Plunk,
+  Landreman & Helander (JPP 2019) and Camacho Mata, Plunk & Jorge (JPP 2022, arXiv:2206.08417) write it as
+  `sigma' + (iota - alpha')(sigma^2 + 1 + B0^2 dbar^4/4) - G0 dbar^2 (tau + I2/2) = 0`, with alpha' corresponding
+  to N - chi' and a different normalisation of dbar.
+- So (T) is the period integral of a known equation. Mercier's on-axis formula (torsion, rotating elongation,
+  current) is the classical related result.
+- The search found no explicit statement of the budget (T1), the elongation form W = w(e + 1/e), or (T2). Their
+  novelty is not established either way.
 
 ### 2c. Numerical check of (T) on public axes (`identity.py` -> `identity.txt`)
 Inputs:
@@ -306,7 +316,7 @@ through `m13_E.txt`, not through the bare coefficient.
 
 ## 5. Design consequences (numerical / heuristic, as marked)
 - **Numerical: the barrier is not negligible for present designs.** At the edge, precise QA and precise QH are
-  within 2-8x of the extrapolated basin floors. A precise QA at A = 4 with the same etabar R would sit at about
+  within 2.5-9x of the extrapolated basin floors. A precise QA at A = 4 with the same etabar R would sit at about
   0.6 (0.17)^4 = 5e-4, which equals today's precise-QA edge error. This is CLAIM level, because the eps^4 law is
   extrapolated beyond its fitted range.
 - **Numerical: precise QA's error is not a fourth-order profile.**
@@ -351,7 +361,8 @@ None. Every script listed below finished, and its output file is complete.
 4. **M13-type outward continuation to rho_max = 0.5-0.6.** It would test the eps_B^4 law where designs live.
 5. **Converged QH stalls**, to settle third versus fourth order for QH. The jet theorem does not explain a third-order
    QH floor at w0 = 2.76.
-6. **Novelty check of (T)/(T1)/(T2)** against Mercier's formula and the Garren-Boozer / Landreman-Sengupta literature.
+6. **Full novelty check of (T1)/(T2)** against Mercier's formula and the Garren-Boozer / Landreman-Sengupta /
+   Plunk-Landreman-Helander literature. Only a quick search was done (2b).
 
 ## Files (all in swarm/M291/)
 - `geom.py`/`geom.txt`: units.
