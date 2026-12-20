@@ -1,4 +1,4 @@
-STATUS 16:42 | now: result.md | since last: kappa_force_jet PROVED; meridian_closure and profile_row_middle fully proved, axioms [propext, Classical.choice, Quot.sound] | next: result.md, commit, sync
+STATUS 16:53 | now: done | since last: both targets PROVED (no sorry, no named lemma); downstream build OK; result.md written | next: none (no open lemma left)
 
 # M322 notes
 
