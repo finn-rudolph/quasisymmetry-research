@@ -42,6 +42,10 @@ REFEREE=astra). X314's queued Astra referee stopped; give it an Opus referee whe
 was already running and continues.
 7. **M277** (third-order QS classification) and **M278** (fourth-order), repository, Fable 5.2 xhigh, cores 8-9
    and 10-11, 2 GB, 4 h: brief writers started 06:45; launch when ready (the user's go).
+   M278 LAUNCHED 06:56 (fourth order = P5 in the graph's numbering; most strata already in the graph; open:
+   cubic-first with shear j2 at p'(0) != 0, and the full jet over a circle at w0 = 0). Opus referee when it ends.
+   Graph scope note for the round's close: ad58b373 and dca0c785 hold at zero transform derivatives (justified for
+   fields by 75fd8d98, open for jets at fourth order).
 8. **P1** (planner, not a lane; Opus xhigh via Agent tool, cores 18-19, started 06:55; the user, 20 Dec): plan for
    formalizing `QS.Rigidity` and how X313 feeds in, in rounds/R25/rigidity_formalization/plan.md (statements to
    write, proof-writer lanes). No brief writer, no referee. The user runs no programs today: slice reserve 3 GB
