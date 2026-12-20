@@ -21,6 +21,23 @@ The radial convention is the one that follows from "$|B|$ is quasisymmetric thro
 with a closed axis" by X166 §2 (CLAIM there). Under it a second pair with shear is **allowed** when
 $\mathrm{pp}\ne0$: the degree-4 radial equation then has the free non-symmetric part of $b_4$ on its right side.
 
+*Why the radial convention reads as stated (by hand from the transport equation of
+[X162 cartesian.py](../X162/cartesian.py), `data`; not machine-checked).* The equation is
+$(D+nR)\beta_m+j_2\,q\,R\beta_{m-2}=\mathrm{rhs}_m$, with $\mathrm{rhs}_3=\mathrm{pp}\,S_3+\mathrm{pp}_2\,qS_1$ and
+$\mathrm{rhs}_4=\mathrm{pp}\,(S_4-\overline{S_4})+\dots$, $S=(G+\omega I)/b^2$.
+- *Degree 3.* With $b$ independent of $l$ through degree 3, $\mathrm{rhs}_3$ is independent of $l$. The first pair
+  contributes $-j_2\,q\,R\ker_1=-j_2\,q\,(bu-av)$, which is in the kernel of $D+nR$ on $q\cdot$(index 1): the solution
+  is $\beta_3\ni q\operatorname{Re}[\,i\,j_2\,z_1\,l\,e^{inl}(u-iv)]$, secular in $l$. Periodicity gives $j_2z_1=0$.
+- *Degree 4.* The same resonance, $-j_2\,q\,R\ker_2$, but now $\mathrm{rhs}_4$ contains $-2\,\mathrm{pp}\,b_4$ and
+  $b_4$ is not constrained at third order. The resonant term is cancelled exactly by the fourth-degree strength term
+  $$
+   \delta b_4=-\frac{j_2}{2\,\mathrm{pp}}\,q\,R\ker_2=-\frac{j_2}{\mathrm{pp}}\,q\,\big[d\,(u^2-v^2)-2c\,uv\big],
+  $$
+  which has zero angular mean and oscillates along the axis with the pair. So for $\mathrm{pp}\ne0$ **a second pair
+  with shear is a third-order solution whose fourth-degree strength must contain this symmetry-breaking term**; for
+  $\mathrm{pp}=0$ nothing can cancel it and $j_2z_2=0$. (This is consistent with M278: at fourth order the same
+  family needs $j_2=0$ or leaves the strict notion.)
+
 **Fact (exact, [pair_parts.txt](pair_parts.txt)).** In X162's rows with free shear and both kernels,
 $$
  Q_2\ni\tfrac23\,(p\,a+n\,b),\qquad C_{32}\ni-\tfrac12 d+(\text{21 terms linear in }a,b),\qquad

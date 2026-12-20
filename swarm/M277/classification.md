@@ -14,6 +14,10 @@ coefficients. Whether it is the same as "$|B|$ quasisymmetric through $r^3$ in s
 
 "Closed axis": $k,\tau,\sigma$ (and pairs) periodic in $l$, and the curve closes in $\mathbb R^3$.
 
+**Pairs.** With a transported pair the notion depends on whether the radial force equation two degrees above the
+pair is counted. Three conventions (literal, plateau, radial) are defined in [pairs.md §1](pairs.md); rows without a
+pair do not depend on them.
+
 ## 1. Structure: the first-order ellipse, and what a conic is
 
 Write $M=\begin{pmatrix}1/k&0\\k\sigma&k\end{pmatrix}$ (the first-order map $X_{[1]}=M(u_d,v_d)^{\!\top}$ in the
@@ -64,7 +68,7 @@ Details, constants and check commands: [components.md](components.md).
 |---|---|---|---|---|---|---|
 | 1 | `killing` | particular | $k,\sigma,\tau$ constant | 10 | all | $\tau=0$: circles; $2I_2/n=K(1+\sigma^2)+1/K$ |
 | 2 | `m23` | particular, $G\equiv0$ | conic, $\omega=n$, $J=I_2$ | 3 | all | curves in $(n,A,I_2)$ for each rational angle; certified at $I_2/n=0,\tfrac15,\tfrac25$ |
-| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches |
+| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches; 36 force-free members (numerical, §7) |
 | 3v | `x31_vacuum` | particular, vacuum | conic, one orbit (degree 20) | 0 | yes | **none** (new, §4) |
 | 4 | `helical` | particular | $k,Y$ constant, $Dx=x^2+C$ | 3 | none | none |
 | 5 | `arc` | particular | algebraic, $Y$ constant, $Dp>0$ | 0 | none | none |
@@ -93,7 +97,8 @@ conic. On a plateau the same conic carries `t_second`.
 
 **Theorem C (vacuum on the conic stratum; new, CLAIM).** §4.
 
-**Theorem F (conic stratum with transported pairs, with or without shear; new, exact, two engines).**
+**Theorem F (conic stratum with transported pairs, with or without shear; new; exact on the X87 engine, checked on
+X162's rows at 13 real points; internally checked).**
 [pairs.md](pairs.md). On a conic a nonzero pair passes the three rows only in four cases: the second pair at
 $\omega=n$ (S+) and $\omega=-n$ (S−), the first pair at $\omega=-n/2$ (F−) and $\omega=n/2$ (F+); never both pairs.
 The rows contain no monomial with both $j_2$ and a pair variable, so the plateau convention is the slice $j_2=0$.
@@ -123,7 +128,8 @@ amplitude $V=\tfrac n4(1-2AI_2^2)$ (checked: `families.py t_second`). On a close
 On a closed `x31` conic $w=mn/(2\omega)$ is in general irrational, and the particular branch is forced.
 
 **Local completeness (exact mod $p$, brief and this lane).** `x31` and `arc` are full local components of the P4
-variety (brief); the vacuum conic is rigid among vacuum solutions (tangent dimension 2 = orbit + gauge,
+variety on the particular branch (brief; with pairs admitted, the members of `x31` with $\omega=-n$ and
+$\omega=-n/2$ lie in the larger families S− and F− of Theorem F); the vacuum conic is rigid among vacuum solutions (tangent dimension 2 = orbit + gauge,
 [vacuum_tower.txt](vacuum_tower.txt)); `m23` is isolated at one point (M23 Lemma 9).
 
 ## 4. Theorem C: the vacuum slice of the conic stratum

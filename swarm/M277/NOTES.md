@@ -76,7 +76,7 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   1781 points): control M23 force-free q = 3 recovered at I2/n = 0.3656 (M23 section 8: between 0.2 and 0.4); S-: 13
   sign changes of H at n = -om, six polished, all pp != 0; F+ plateau: 38 sign changes of Phi, six polished, eight
   Newton runs did not converge (no result for those); t_first: two (w = -5, -6). Numerical (float64), closure of the
-  whole curve <= 6e-10.
+  whole curve <= 7e-10.
 - **forcefree_mp.py (08:37):** p/q = 1/2 and 1/3 force-free members of x31 at 34 digits: residual <= 4e-29.
 
 ## Observations (structure)
