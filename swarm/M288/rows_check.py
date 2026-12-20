@@ -1,0 +1,769 @@
+"""M288: the rows R.1-R.6 of B4.5 as exact identities, checked step by step.
+
+Run from the repository root:   swarm/sw run M288 swarm/M288/rows_check.py
+Transcript: swarm/M288/rows_check.txt.   Mathematics: swarm/M288/rows_identities.md.
+
+Layers.
+  A  abstract coefficients (the names of `QS.Meridian.High.Data` in lean-pressure): the four rows
+     (4) with forcing terms ph1..ph4, phh; every later row is derived by hand in rows_identities.md
+     and checked here as a polynomial identity in free atoms (what `ring`/`linear_combination` see).
+  K  concrete coefficients in (rho, b, A, t, z, k, q) with free derivatives: the values of the
+     abstract coefficients, the four identities they must satisfy, the value of hat S.
+  F  (4) itself, twice: from the chart metric diag(a^2, rho^2, ell^2), and from the orthonormal
+     frame (T, N, R/rho) with connection coefficients k, q, t, z (no coordinates).
+  C  cross-check: the specialized rows of layer A against the objects computed by the referee's
+     script swarm/X186/review/rows.py (run unchanged).
+All checks are exact (sympy expansion of Laurent polynomials to 0); the main identities are also
+evaluated at random rational points without any polynomial algebra.
+"""
+import contextlib
+import io
+import random
+import runpy
+import sys
+import time
+
+import sympy as sp
+
+T0 = time.time()
+NCHECK = [0]
+OPS = "TXP"
+
+
+def zero(ex, what):
+    v = sp.expand(ex)
+    if v != 0:
+        v = sp.cancel(v)
+    if v != 0:
+        print("FAILED:", what, "::", str(v)[:600])
+        sys.exit(3)
+    NCHECK[0] += 1
+
+
+def section(title):
+    print()
+    print("=" * 100)
+    print(title)
+    print("=" * 100)
+
+
+class Alg:
+    """Free differential setting. Atoms are symbols. T and X are derivations; P acts on mode
+    atoms by its rule and on every other atom as T, so P(c x) = (T c) x + c (P x). An atom
+    without a rule gets a new free atom named op+name."""
+
+    def __init__(self, trules, xrules, modes):
+        self.r = {"T": dict(trules), "X": dict(xrules), "P": {}}
+        self.modes = set(modes)
+
+    def img(self, op, sym):
+        if op == "P" and sym not in self.modes:
+            op = "T"
+        tab = self.r[op]
+        if sym in tab:
+            return tab[sym]
+        new = sp.Symbol(op + sym.name)
+        if sym in self.modes:
+            self.modes.add(new)
+        return new
+
+    def app(self, op, ex):
+        ex = sp.expand(ex)
+        if op == "P":  # P needs an expression that is linear in the mode atoms
+            ms = [s for s in ex.free_symbols if s in self.modes]
+            lin = sum(ex.coeff(s) * s for s in ms)
+            assert sp.expand(ex - lin) == 0, "P applied to a non-linear expression"
+            assert all(sp.expand(ex.coeff(s)).free_symbols.isdisjoint(self.modes) for s in ms)
+        return sp.expand(sum(sp.diff(ex, s) * self.img(op, s) for s in ex.free_symbols))
+
+    def T(self, ex):
+        return self.app("T", ex)
+
+    def X(self, ex):
+        return self.app("X", ex)
+
+    def P(self, ex):
+        return self.app("P", ex)
+
+
+def lean(ex, inv=None):
+    """Lean-pasteable string. Atom 'TXfoo' prints as T (X foo); x**-n as xi^n."""
+    inv = inv or {}
+
+    def atom(sym):
+        name = sym.name
+        i = 0
+        while i < len(name) and name[i] in OPS and name[i:] not in BASE_NAMES:
+            i += 1
+        word, base = name[:i], name[i:]
+        out = base
+        for op in reversed(word):
+            out = "%s %s" % (op, out if " " not in out else "(" + out + ")")
+        return out if not word else "(" + out + ")"
+
+    def go(x, top=False):
+        if x.is_Symbol:
+            return atom(x)
+        if x.is_Integer:
+            return str(x) if x >= 0 or top else "(%s)" % x
+        if x.is_Rational:
+            return "(%s/%s)" % (x.p, x.q)
+        if x.is_Pow:
+            b_, e_ = x.args
+            if e_.is_Integer and e_ < 0:
+                bs = go(b_) + "i" if b_.is_Symbol else "(" + go(b_, True) + ")⁻¹"
+                return bs if e_ == -1 else "%s^%s" % (bs, -e_)
+            return "%s^%s" % (go(b_), e_)
+        if x.is_Mul:
+            cf, rest = x.as_coeff_Mul()
+            fs = sorted(sp.Mul.make_args(rest), key=lambda v: (not v.is_Pow and not v.is_Symbol, str(v)))
+            body = "*".join(go(v) for v in fs)
+            if cf == 1:
+                return body
+            if cf == -1:
+                return "-" + body
+            return "%s*%s" % (go(cf, True) if cf > 0 else "-" + go(-cf, True), body)
+        if x.is_Add:
+            parts = [go(v, True) for v in sp.Add.make_args(x)]
+            out = parts[0]
+            for p_ in parts[1:]:
+                out += " - " + p_[1:] if p_.startswith("-") else " + " + p_
+            return out if top else "(" + out + ")"
+        raise ValueError(x)
+
+    return go(sp.expand(ex) if not ex.is_Mul else ex, True)
+
+
+BASE_NAMES = set()
+
+
+def show(name, ex, factor=True):
+    ex = sp.expand(ex)
+    if factor and ex != 0:
+        try:
+            fx = sp.factor(ex)
+            if len(str(fx)) < len(str(ex)):
+                print("  %-12s = %s" % (name, lean_factored(fx)))
+                return
+        except Exception:
+            pass
+    print("  %-12s = %s" % (name, lean(ex)))
+
+
+def lean_factored(fx):
+    """a product of factors; monomial denominators print as inverses (rhoi = rho^-1)"""
+    fx = sp.sympify(fx)
+    if fx == 0:
+        return "0"
+    num, den = sp.fraction(sp.together(fx))
+    cf, facs = sp.factor_list(sp.expand(num))
+    parts = []
+    for base, exp in facs:
+        s_ = lean(base)
+        if base.is_Add:
+            s_ = "(" + s_ + ")"
+        parts.append(s_ if exp == 1 else "%s^%s" % (s_, exp))
+    cd, dfacs = sp.factor_list(sp.expand(den))
+    cf = sp.Rational(cf) / sp.Rational(cd)
+    for base, exp in dfacs:
+        s_ = base.name + "i" if base.is_Symbol else "(" + lean(base) + ")⁻¹"
+        parts.append(s_ if exp == 1 else "%s^%s" % (s_, exp))
+    body = "*".join(parts) if parts else "1"
+    if cf == 1:
+        return body
+    if cf == -1:
+        return "-" + body
+    return "%s*%s" % (lean(cf), body)
+
+
+def dpoly(ex, var):
+    """coefficients of a polynomial in var, lowest first"""
+    ex = sp.expand(ex)
+    p = sp.Poly(ex, var, domain="EX") if ex != 0 else None
+    if p is None:
+        return [sp.Integer(0)]
+    return [sp.expand(p.coeff_monomial(var**i)) for i in range(p.degree() + 1)]
+
+
+def rand_eval(pairs, trials=3):
+    """exact evaluation of lhs-rhs at random rational points; no polynomial algebra."""
+    rng = random.Random(288)
+    for lhs, rhs, what in pairs:
+        syms = sorted((lhs - rhs).free_symbols | lhs.free_symbols | rhs.free_symbols, key=str)
+        for _ in range(trials):
+            pt = {s_: sp.Rational(rng.randint(2, 97), rng.randint(2, 89)) * rng.choice((1, -1)) for s_ in syms}
+            lv, rv = lhs.xreplace(pt), rhs.xreplace(pt)
+            assert lv.is_Rational and rv.is_Rational, what
+            if lv != rv:
+                print("FAILED (random point):", what)
+                sys.exit(3)
+        NCHECK[0] += 1
+
+
+# =====================================================================================
+# Layer A: abstract coefficients
+# =====================================================================================
+section("LAYER A. Abstract rows with forcing (names of QS.Meridian.High.Data)")
+c, de, B, A, H, kap, m, al, be, f = sp.symbols("c de B A H kap m al be f")
+py, pd, pu, bar, jy, jd, ju, ly, ld, lu, D = sp.symbols("py pd pu bar jy jd ju ly ld lu D")
+y, d, u, e, s, h, w, r = sp.symbols("y d u e s h w r")
+ph1, ph2, ph3, ph4, phh = sp.symbols("ph1 ph2 ph3 ph4 phh")
+COEF = [c, de, B, A, H, kap, m, al, be, f, py, pd, pu, bar, jy, jd, ju, ly, ld, lu]
+STATE = [y, d, u, e, s, h, w, r]
+FORC = [ph1, ph2, ph3, ph4, phh]
+BASE_NAMES |= {v.name for v in COEF + STATE + FORC + [D]}
+
+# Identities imposed as rules: jd (T c = -jd), defect (T de = al de - c H), ta (T A = 0);
+# inv is c*ci = 1 (ci is written c**-1); bar (pu = A bar) is used once, in Pw.
+AA = Alg({c: -jd, de: al * de - c * H, A: 0, D: 0}, {D: 0}, STATE + FORC)
+T, X, P = AA.T, AA.X, AA.P
+ga = A * H * c
+J = be * f / c
+M = -(m + ju * B) / c
+I = de * B
+U1 = f * pd + m
+U2 = T(f) + f * pu
+V1 = B * ju + pd * f - m
+Cd = B * jd - T(c * B) + pu * c * B
+CY = -T(f * B) - U2 * B
+CE = M * c - U1 - m
+Delta = be * J - ga**2 * B
+
+Py = al * y + be * d + ga * u + ph1
+Pu = B * D * y + py * y + pd * d + pu * u + ph2
+Xy = c * e + de * h + jy * y + jd * d + ju * u + ph3
+Xd = f * D * u + ly * y + ld * d + lu * u + ph4
+Xu = s + c * B * D * d
+AA.r["P"].update({y: Py, d: e, u: Pu, h: phh})
+AA.r["X"].update({y: Xy, d: Xd, u: Xu})
+Xh, Xs = sp.Symbol("Xh"), sp.Symbol("Xs")
+print("hypotheses: (4a) P y = al y + be d + ga u + ph1      (4b) P u = B D y + py y + pd d + pu u + ph2")
+print("            (4c) X y = c e + de h + jy y + jd d + ju u + ph3   (4d) X d = f D u + ly y + ld d + lu u + ph4")
+print("            e := P d,  s := X u - c B D d,  P h = phh,  w := X h + A X s,  r := A X h")
+print("            bracket X P x = P X x + kap P x + m D x;  T c = -jd;  T de = al de - c H;  T A = 0;  ga = A H c")
+
+
+def FORCING(ex):
+    """atoms of ex that are forcing atoms (ph* with any word)"""
+    return [v for v in ex.free_symbols if "ph" in v.name]
+
+
+def hom(ex):
+    return sp.sympify(sp.expand(ex).xreplace({v: sp.Integer(0) for v in FORCING(sp.expand(ex))}))
+
+
+def bracket(x, Px, Xx):
+    return sp.expand(X(Px) - P(Xx) - kap * Px - m * D * x)
+
+
+# ---- A1. P e ------------------------------------------------------------------------
+PeAtom = sp.Symbol("Pe")
+br = bracket(y, Py, Xy)  # contains -c*Pe
+assert sp.expand(br.coeff(PeAtom) + c) == 0
+cPe_calc = sp.expand(br + c * PeAtom)
+eps_y = X(al) + be * ly - T(jy) - ju * py - kap * al
+eps_d = X(be) + al * jd + be * ld - jy * be - T(jd) - ju * pd - kap * be
+eps_u = X(ga) + al * ju + be * lu - jy * ga - T(ju) - ju * pu - kap * ga
+S_e = X(ph1) - (jy + kap) * ph1 - ju * ph2 + al * ph3 - P(ph3) + be * ph4 - de * phh
+cPe = (be * f * D * u + ga * (s + c * B * D * d) - (m + ju * B) * D * y + al * c * e + c * H * h
+       + eps_y * y + eps_d * d + eps_u * u + S_e)
+zero(cPe_calc - cPe, "A1 c*Pe")
+a_ = {y: M * D + eps_y / c, d: ga * B * D + eps_d / c, u: J * D + eps_u / c, e: al, s: A * H, h: H}
+Pe = sp.expand(sum(a_[v] * v for v in a_) + S_e / c)
+zero(Pe - cPe / c, "A1 Pe")
+AA.r["P"][e] = Pe
+print("A1  c*P e = be f D u + ga (s + c B D d) - (m + ju B) D y + al c e + c H h + eps_y y + eps_d d + eps_u u + S_e")
+show("eps_y", eps_y, False)
+show("eps_d", eps_d, False)
+show("eps_u", eps_u, False)
+show("S_e", S_e, False)
+
+# ---- A2. X e ------------------------------------------------------------------------
+Xe_calc = sp.expand(P(Xd) + kap * e + m * D * d)
+nu_y = T(ly) + ly * al + lu * py
+nu_d = T(ld) + ly * be + lu * pd
+nu_u = T(lu) + ly * ga + lu * pu
+S_x = f * D * ph2 + ly * ph1 + lu * ph2 + P(ph4)
+b_ = {y: f * B * D**2 + (f * py + lu * B) * D + nu_y, d: U1 * D + nu_d, u: U2 * D + nu_u, e: ld + kap}
+Xe = sp.expand(sum(b_[v] * v for v in b_) + S_x)
+zero(Xe_calc - Xe, "A2 Xe")
+AA.r["X"][e] = Xe
+print("A2  X e = f B D^2 y + D ((f py + lu B) y + U1 d + U2 u) + nu_y y + nu_d d + nu_u u + (ld + kap) e + S_x")
+show("nu_y", nu_y, False)
+show("nu_d", nu_d, False)
+show("nu_u", nu_u, False)
+show("S_x", S_x, False)
+
+# ---- A3. P s ------------------------------------------------------------------------
+Ps_calc = sp.expand(X(Pu) - P(c * B * D * d) - kap * Pu - m * D * u)
+Ys = B * jy + X(B) - kap * B
+sg_y = X(py) + py * jy + pd * ly - kap * py
+sg_d = X(pd) + py * jd + pd * ld - kap * pd
+sg_u = X(pu) + py * ju + pd * lu - kap * pu
+S_s = (B * D + py) * ph3 + pd * ph4 + X(ph2) - kap * ph2
+as_ = {y: Ys * D + sg_y, d: Cd * D + sg_d, u: V1 * D + sg_u, e: py * c, s: pu, h: I * D + py * de}
+Ps = sp.expand(sum(as_[v] * v for v in as_) + S_s)
+zero(Ps_calc - Ps, "A3 Ps")
+AA.r["P"][s] = Ps
+print("A3  P s = D (Ys y + Cd d + V1 u + I h) + sg_y y + sg_d d + sg_u u + py c e + pu s + py de h + S_s")
+show("Ys", Ys, False)
+show("sg_y", sg_y, False)
+show("sg_d", sg_d, False)
+show("sg_u", sg_u, False)
+show("S_s", S_s, False)
+print("    (the D e terms cancel: B D c e from X(P u) against c B D e from P(c B D d))")
+
+# ---- A4. the constraint (6) -----------------------------------------------------------
+R0_calc = bracket(e, Pe, Xe)  # X(Pe) - P(Xe) - kap Pe - m D e, must vanish; P(Xe) uses rule P e
+zero(R0_calc.coeff(Xh) - H, "A4 coefficient of Xh")
+zero(R0_calc.coeff(Xs) - A * H, "A4 coefficient of Xs")
+be_k = ld + kap
+kk = {
+    y: X(a_[y]) - T(b_[y]) + a_[y] * jy + a_[d] * ly - b_[u] * (B * D + py) - (be_k + kap) * a_[y],
+    d: (X(a_[d]) - T(b_[d]) + a_[y] * jd + a_[d] * ld + a_[u] * c * B * D + a_[e] * b_[d]
+        - b_[y] * be - b_[u] * pd - (be_k + kap) * a_[d]),
+    u: (X(a_[u]) - T(b_[u]) + a_[y] * ju + a_[d] * (f * D + lu) + a_[e] * b_[u]
+        - b_[y] * ga - b_[u] * pu - (be_k + kap) * a_[u]),
+    e: X(al) - T(be_k) + a_[y] * c - b_[d] - kap * al - m * D,
+    s: X(a_[s]) + a_[u] - (be_k + kap) * a_[s],
+    h: X(a_[h]) + a_[y] * de - (be_k + kap) * a_[h],
+}
+S_0 = X(S_e / c) - P(S_x) + a_[y] * ph3 + a_[d] * ph4 + a_[e] * S_x - b_[y] * ph1 - b_[u] * ph2 - (be_k + kap) * S_e / c
+R0 = sp.expand(H * w + sum(kk[v] * v for v in kk) + S_0)
+zero(R0_calc - R0.xreplace({w: Xh + A * Xs}), "A4 constraint")
+assert R0.free_symbols.isdisjoint({r, Xh, Xs})
+print("A4  constraint (6):  0 = X(P e) - P(X e) - kap P e - m D e = H w + sum_x k_x x + S_0   (no r, no A^-1)")
+print("    with a_x, b_x the coefficients of P e, X e (A1, A2), a_e = al, b_e = ld + kap:")
+print("    k_y = X a_y - T b_y + a_y jy + a_d ly - b_u (B D + py) - (b_e + kap) a_y")
+print("    k_d = X a_d - T b_d + a_y jd + a_d ld + a_u c B D + al b_d - b_y be - b_u pd - (b_e + kap) a_d")
+print("    k_u = X a_u - T b_u + a_y ju + a_d (f D + lu) + al b_u - b_y ga - b_u pu - (b_e + kap) a_u")
+print("    k_e = X al - T b_e + a_y c - b_d - kap al - m D")
+print("    k_s = X a_s + a_u - (b_e + kap) a_s          k_h = X a_h + a_y de - (b_e + kap) a_h")
+print("    S_0 = X(S_e/c) - P S_x + a_y ph3 + a_d ph4 + al S_x - b_y ph1 - b_u ph2 - (b_e + kap) S_e/c")
+print("    coefficients of the powers of D (D-free; lowest power first):")
+for v in (y, d, u, e, s, h):
+    for i, cf in enumerate(dpoly(kk[v], D)):
+        print("      k_%s[D^%d] = %s" % (v, i, lean(cf)))
+
+# ---- A5. P r, P w ----------------------------------------------------------------------
+Pr = sp.expand(-A * m * D * h + A * (X(phh) - kap * phh))
+Pr_calc = sp.expand(A * (X(phh) - kap * phh - m * D * h))  # P(A Xh) = A P(X h) = A (X P h - kap P h - m D h)
+zero(Pr - Pr_calc, "A5 Pr")
+Pw_calc = sp.expand((X(phh) - kap * phh - m * D * h) + A * (X(Ps) - kap * Ps - m * D * s))
+ww = {
+    y: X(as_[y]) + as_[y] * jy + as_[d] * ly + as_[e] * b_[y] - kap * as_[y],
+    d: X(as_[d]) + as_[y] * jd + as_[d] * ld + as_[u] * c * B * D + as_[e] * b_[d] - kap * as_[d],
+    u: X(as_[u]) + as_[y] * ju + as_[d] * (f * D + lu) + as_[e] * b_[u] - kap * as_[u],
+    e: X(as_[e]) + as_[y] * c + as_[e] * b_[e] - kap * as_[e],
+    s: X(as_[s]) + as_[u] - kap * as_[s] - m * D,
+    h: X(as_[h]) + as_[y] * de - kap * as_[h],
+}
+S_w = X(phh) - kap * phh + A * (X(S_s) - kap * S_s + as_[y] * ph3 + as_[d] * ph4 + as_[e] * S_x)
+Pw = sp.expand(pu * w + (as_[h] - bar) * r - m * D * h + A * sum(ww[v] * v for v in ww) + S_w)
+zero((Pw_calc - Pw.xreplace({w: Xh + A * Xs, r: A * Xh})).xreplace({pu: A * bar}), "A5 Pw (uses pu = A bar)")
+zero(Pw.coeff(w) - pu, "A5 coefficient of w in Pw")
+AA.r["P"].update({w: Pw, r: Pr})
+print("A5  P r = -A m D h + A (X phh - kap phh)")
+print("    P w = pu w + (I D + py de - bar) r - m D h + A sum_x w_x x + S_w   (uses pu = A bar; no A^-1)")
+print("    with as_x the coefficients of P s (A3):")
+print("    w_y = X as_y + as_y jy + as_d ly + as_e b_y - kap as_y")
+print("    w_d = X as_d + as_y jd + as_d ld + as_u c B D + as_e b_d - kap as_d")
+print("    w_u = X as_u + as_y ju + as_d (f D + lu) + as_e b_u - kap as_u")
+print("    w_e = X as_e + as_y c + as_e b_e - kap as_e")
+print("    w_s = X pu + as_u - kap pu - m D            w_h = X as_h + as_y de - kap as_h")
+print("    S_w = X phh - kap phh + A (X S_s - kap S_s + as_y ph3 + as_d ph4 + as_e S_x)")
+for v in (y, d, u, e, s, h):
+    for i, cf in enumerate(dpoly(ww[v], D)):
+        print("      w_%s[D^%d] = %s" % (v, i, lean(cf)))
+
+# ---- A6. weights: R.1 - R.5 ---------------------------------------------------------------
+section("LAYER A. Weights (D = lam^2; y,d,u,e,s,h,w,r of weights 0,1,1,2,3,1,5,3): R.1-R.5")
+lam = sp.Symbol("lam")
+WT = dict(zip(STATE, [0, 1, 1, 2, 3, 1, 5, 3]))
+SCALE = {v: lam**WT[v] * v for v in STATE}
+SCALE[D] = lam**2
+
+
+def scaled(ex, wt):
+    """ex is an unscaled row; return {power of lam: row in scaled variables}, divided by lam^wt"""
+    ex = hom(ex)
+    zero(ex - sum(ex.coeff(v) * v for v in STATE), "linear in the state")
+    q_ = sp.expand(ex.xreplace(SCALE) / lam**wt)
+    out = {}
+    for term in sp.Add.make_args(q_):
+        k_ = 0
+        if lam in term.free_symbols:
+            cf, ex_ = term.as_coeff_exponent(lam)
+            assert lam not in cf.free_symbols
+            k_, term = int(ex_), cf
+        out[k_] = out.get(k_, 0) + term
+    return {k_: sp.expand(v) for k_, v in out.items() if sp.expand(v) != 0}
+
+
+TRANSPORT = {y: Py, d: e, u: Pu, e: Pe, s: Ps, h: phh, w: Pw, r: Pr}
+SC = {v: scaled(TRANSPORT[v], WT[v]) for v in STATE}
+for v in (y, d, u, e, s, h):
+    assert max(SC[v], default=0) <= 1, v
+    assert all(row.free_symbols.isdisjoint({w, r}) for row in SC[v].values()), v
+    assert all(D not in row.free_symbols for row in SC[v].values())
+assert max(SC[w]) == 0 and max(SC[r], default=0) <= 0, "P W has no positive power of lam"
+M1 = {v: SC[v].get(1, sp.Integer(0)) for v in STATE}
+M0 = {v: SC[v].get(0, sp.Integer(0)) for v in STATE}
+zero(M1[y] - (be * d + ga * u), "R.2 y")
+zero(M1[d] - e, "R.2 d")
+zero(M1[u] - B * y, "R.2 u")
+zero(M1[e] - (J * u + ga * B * d + A * H * s), "R.2 e")
+for v in (s, h, w, r):
+    zero(M1[v], "R.2 zero rows")
+zero(M0[y] - al * y, "M0 y")
+zero(M0[d], "M0 d")
+zero(M0[u] - (pd * d + pu * u), "M0 u")
+zero(M0[e] - (M * y + al * e), "M0 e")
+sMain = I * h + Cd * d + V1 * u + pu * s
+zero(M0[s] - sMain, "M0 s")
+zero(M0[h], "M0 h")
+wMain = I * r + A * (Cd * f * u + V1 * c * B * d + (V1 - m) * s) + pu * w
+zero(M0[w] - wMain, "R.3 leading part of P W")
+zero(M0[r] + A * m * h, "M0 r")
+print("R.1  P U = (lam M1 + M0 + lam^-1 M_-1 + lam^-2 M_-2 + lam^-3 M_-3) U + sources; every matrix D-free;")
+print("     no w, r in the six rows.  Rows of the matrices (as linear forms in the scaled variables):")
+for v in (y, d, u, e, s, h):
+    for k_ in sorted(SC[v], reverse=True):
+        print("       (P U)_%s [lam^%+d] = %s" % (v, k_, lean(SC[v][k_])))
+    if not SC[v]:
+        print("       (P U)_%s = 0 (homogeneous part)" % v)
+print("R.2  M1 U = (be d + ga u, e, B y, J u + ga B d + A H s, 0, 0)   [ga = A H c = A chi]")
+print("R.3  P W = pu W + m_W(U, r) + ..., powers lam^0..lam^-5, no lam^1:")
+for k_ in sorted(SC[w], reverse=True):
+    print("       (P W) [lam^%+d] = %s" % (k_, lean(SC[w][k_])))
+for k_ in sorted(SC[r], reverse=True):
+    print("       (P r/lam^3) [lam^%+d] = %s" % (k_, lean(SC[r][k_])))
+
+CS = scaled(R0, 5)
+assert max(CS) == 0 and min(CS) >= -5
+C5, C4 = CS[0], CS[-1]
+zero(C5 - (J * s + H * w), "R.4 C5")
+zero(C4 - (CY * y + CE * e), "R.4 C4")
+zero(C5.xreplace(M1), "R.5")
+print("R.4  constraint = lam^5 (C5 + lam^-1 C4 + ... + lam^-5 C0)(U, W), all D-free, no r:")
+for k_ in sorted(CS, reverse=True):
+    print("       C%d = %s" % (5 + k_, lean(CS[k_])))
+print("     C5 = J s + H w;  C4 = CY y + CE e")
+print("R.5  C5(M1 U) = 0 (M1 has zero s and w rows)")
+# the pivots: coefficient of u in P e and of s in the constraint are J D + (D-free)
+cu = dpoly(a_[u], D)
+cs0 = dpoly(kk[s], D)
+assert len(cu) == 2 and len(cs0) == 2
+zero(cu[1] - J, "pivot u")
+zero(cs0[1] - J, "pivot s")
+zero(cu[0] - eps_u / c, "pivot u remainder")
+zero(cs0[0] - (eps_u / c + X(A * H) - (ld + 2 * kap) * A * H), "pivot s remainder")
+print("Pivots: coeff of u in P e = J D + eps_u/c;  coeff of s in (6) = J D + eps_u/c + X(A H) - (ld + 2 kap) A H")
+
+# ---- A7. R.6 ---------------------------------------------------------------------------
+section("LAYER A. R.6: the weight-five part of P(constraint)")
+PR0 = P(hom(R0))
+PS = scaled(PR0, 5)
+assert max(PS) == 0, "the lam^6 term of P(6) vanishes"
+Lrow = PS[0]
+L_struct = sp.expand(T(J) * s + T(H) * w + C5.xreplace({s: M0[s], w: M0[w]}) + C4.xreplace(M1))
+zero(Lrow - L_struct, "L = T C5 + C5 M0 + C4 M1")
+Lx, Lv, Ls, Lh, Lw, Lr = [sp.expand(Lrow.coeff(v)) for v in (d, u, s, h, w, r)]
+zero(Lrow.coeff(y), "L has no y")
+zero(Lrow.coeff(e), "L has no e")
+zero(Lh - J * I, "h pivot")
+zero(Lw - (T(H) + pu * H), "c_w")
+zero(Lr - H * I, "r coefficient")
+zero(V1 + CE + 4 * m, "F2: V1 + CE = -4 m")
+S1 = f * Cd / c + CY
+zero(S1 - (2 * f * B * jd / c - 2 * T(f * B)), "F1: f Cd/c + CY = 2 f B jd/c - 2 T(f B)")
+zero(Lx - (S1 * be + (V1 + CE) * ga * B), "L_d")
+zero(Lv - (S1 * ga + (V1 + CE) * J), "L_u")
+zero(Ls - (T(J) + pu * J - 5 * m * A * H), "c_s")
+print("L = T C5 + C5 M0 + C4 M1 = L_f(d,u) + c_s s + J I h + c_w W + H I r, with")
+print("  L_f = S1 (be d + ga u) - 4 m (ga B d + J u),   S1 := f Cd/c + CY = -2 (T(f B) - f B jd/c) = -2 T(c f B)/c")
+print("  c_s = T J + pu J - 5 m A H,   c_w = T H + pu H,   h pivot J I,   r coefficient H I")
+print("  (V1 + CE = -4 m and the form of S1 are identities of the abstract layer)")
+# slow factor
+null = {y: 0, e: 0, d: A * ga * H, u: -A * be * H, s: Delta, h: 0, r: 0, w: 0}
+for v in STATE:
+    zero(M1[v].xreplace(null), "null vector in ker M1")
+slow = sp.expand(J * Delta * Lw - H * Lrow.xreplace(null))
+zero(slow - Delta * (J * T(H) - H * T(J) + A * m * H**2), "slow factor")
+zero(Lx * ga - Lv * be - 4 * m * Delta, "L_f on the null direction")
+print("Slow factor: with (d,u,s) = (A ga H, -A be H, Delta) [ker M1],")
+print("  J Delta c_w - H L(null) = Delta (J T H - H T J + A m H^2), from  L_d ga - L_u be = 4 m Delta")
+# E1b Step 3
+rd, ru = sp.symbols("rd ru")
+Mf = sp.Matrix([[0, be, ga, 0], [0, 0, 0, 1], [B, 0, 0, 0], [0, ga * B, J, 0]])
+r0 = sp.Matrix([[0, rd, ru, 0]])
+r1, r2 = r0 * Mf, r0 * Mf * Mf
+zero(r1[0] - B * ru, "Step 3")
+zero(r1[3] - rd, "Step 3")
+zero(r1[1], "Step 3")
+zero(r1[2], "Step 3")
+N2 = sp.Matrix([[ga * B, J], [B * be, ga * B]])
+rp = sp.Matrix([[rd, ru]]) * N2
+zero(r2[0], "Step 3")
+zero(r2[3], "Step 3")
+zero(r2[1] - rp[0], "Step 3")
+zero(r2[2] - rp[1], "Step 3")
+zero(N2.det() + B * Delta, "det N2 = -B Delta")
+zero(rd * rp[1] - ru * rp[0] - (J * rd**2 - B * be * ru**2), "q(r)")
+zero(sp.Matrix([[be, ga], [ga * B, J]]).det() - Delta, "det(phi1, phi2) = Delta")
+print("E1b Steps 2-3: det(phi1,phi2) = Delta; r Mf = (B ru,0,0,rd); r Mf^2 = (0, r N2, 0); det N2 = -B Delta;")
+print("  det(r, r N2) = J rd^2 - B be ru^2")
+# transverse degrees (E1a step 4): X y, X d, X e, X(P e) with P e kept as a datum
+pe_dat = sp.Symbol("pe_dat")
+AA.modes.add(pe_dat)
+save = AA.r["P"][e]
+AA.r["P"][e] = pe_dat
+XPe = sp.expand(P(hom(Xe)) + kap * pe_dat + m * D * e)
+AA.r["P"][e] = save
+degs = []
+for ex in (hom(Xy), hom(Xd), hom(Xe), XPe):
+    row = []
+    for v in (y, d, u, e, pe_dat):
+        cf = sp.expand(ex.coeff(v))
+        row.append(-1 if cf == 0 else len(dpoly(cf, D)) - 1)
+    degs.append(tuple(row))
+print("Transverse D-degrees on (y,d,u,e,Pe) [-1 = absent]:", degs)
+assert all(a1 <= b1 for ra, rb in zip(degs, [(0, 0, 0, 0, -1), (0, 0, 1, -1, -1), (2, 1, 1, 0, -1), (2, 2, 2, 1, 0)])
+           for a1, b1 in zip(ra, rb))
+NCHECK[0] += 1
+# source derivative orders
+def order(ex):
+    best = {}
+    for v in FORCING(sp.expand(ex)):
+        i = 0
+        while v.name[i] in OPS:
+            i += 1
+        best[v.name[i:]] = max(best.get(v.name[i:], 0), i)
+    return dict(sorted(best.items()))
+
+
+print("Orders of derivatives of the forcings (number of T/X/P applied):")
+for name, ex in (("P e", Pe), ("X e", Xe), ("P s", Ps), ("(6)", R0), ("P w", Pw), ("P r", Pr)):
+    print("   %-4s %s" % (name, order(ex)))
+
+# =====================================================================================
+# Layer K: concrete coefficients
+# =====================================================================================
+section("LAYER K. Concrete coefficients (rows.py's free setting: T rho = t rho, T b = g b, T A = T dp = 0, X rho = z rho ell, X a = -ell k a)")
+a, rho, b, t, z, k, q, C, dp, sigma = sp.symbols("a rho b t z k q C dp sigma")
+BASE_NAMES |= {v.name for v in (a, rho, b, t, z, k, q, C, dp, sigma)}
+ell, L = 1 / (b * rho), A / b
+omega, eta = L / rho**2, L**2 / rho**2
+g = -q - t
+KA = Alg({rho: t * rho, b: g * b, A: 0, dp: 0, D: 0}, {rho: z * rho * ell, a: -ell * k * a, D: 0}, STATE + [sigma])
+KA.r["P"][sigma] = -C * D * sigma
+c_k = -ell
+VAL = {
+    c: c_k, de: -1 / b, B: -1 / rho**2, A: A, H: rho * (g - eta * t), kap: ell * k,
+    m: KA.X(omega) - ell * k * omega, al: -eta * t, be: k - eta * z, f: c_k * (1 + eta),
+    py: -2 * omega * t, pd: -2 * omega * z, pu: 2 * eta * t, bar: 2 * A * t / (b**2 * rho**2),
+    jy: -ell * k, jd: ell * q, ju: KA.X(L) + ell * k * L,
+    ly: -ell * (q + (1 + eta) * t), ld: -ell * (1 + eta) * z, lu: ell * (q + (1 + eta) * t) * L,
+    ph1: -(1 + eta) / 2 * sigma, ph2: -omega * sigma, ph3: sp.Integer(0), ph4: c_k * (1 + eta) * sigma / 2,
+    phh: dp * sigma / b,
+}
+VALN = {v.name: ex for v, ex in VAL.items()}
+
+
+def spec(ex):
+    """specialize an abstract expression: every atom word(base) goes to word applied to the value"""
+    ex = sp.expand(ex)
+    sub = {}
+    for v in ex.free_symbols:
+        name = v.name
+        i = 0
+        while i < len(name) and name[i] in OPS and name[i:] not in BASE_NAMES:
+            i += 1
+        word, base = name[:i], name[i:]
+        if base not in VALN:
+            assert not word or base in ("h", "s"), name
+            continue
+        img = VALN[base]
+        for op in reversed(word):
+            img = KA.app(op, img)
+        sub[v] = img
+    return sp.expand(ex.xreplace(sub))
+
+
+for name, ex in (("ell", ell), ("L", L), ("omega", omega), ("eta", eta), ("g", g)):
+    print("  %-6s = %s" % (name, lean_factored(sp.factor(ex))))
+print("values of the abstract coefficients:")
+for v in COEF:
+    print("  %-6s = %s" % (v.name, lean_factored(sp.factor(VAL[v])) if VAL[v].free_symbols else VAL[v]))
+print("forcings: ph1 = Q sigma (Q = -(1+eta)/2), ph2 = -omega sigma, ph3 = 0, ph4 = f sigma/2, phh = dp sigma/b;  P sigma = -C D sigma")
+# the identities
+zero(KA.T(VAL[c]) + VAL[jd], "K jd: T c + jd = 0")
+zero(VAL[al] * VAL[de] - KA.T(VAL[de]) - VAL[c] * VAL[H], "K defect: al de - T de = c H")
+zero(VAL[pu] - A * VAL[bar], "K bar: pu = A bar")
+zero(KA.T(A), "K ta")
+zero(VAL[jy] + VAL[kap], "K jy + kap = 0")
+zero(VAL[de] - VAL[c] * rho, "K de = c rho")
+zero(spec(ga) - A * (c_k * VAL[H]), "K ga = A chi")
+zero(spec(J) - (1 + eta) * VAL[be], "K J = (1+eta) be")
+zero(spec(I) - 1 / (b * rho**2), "K I' = 1/(b rho^2)")
+zero(spec(Delta) - ((1 + eta) * VAL[be]**2 + A**2 * (c_k * VAL[H])**2 / rho**2), "K Delta")
+zero(VAL[f] * VAL[B] - (1 + eta) / (b * rho**3), "K f B0")
+Shat_times = (q - t) * (1 + eta) + eta * q  # (1+eta) * hat S
+zero(spec(S1) * (1 + eta) + 4 * VAL[f] * VAL[B] * Shat_times, "K S1 = -4 f B0 hat S")
+zero(2 * Shat_times * VAL[c] * VAL[f] * VAL[B] - (1 + eta) * KA.T(VAL[c] * VAL[f] * VAL[B]), "K hat S = T log(c f B0)/2")
+zero(VAL[c] * VAL[f] * VAL[B] + (1 + eta) / (b**2 * rho**4), "K c f B0")
+print("identities: T c + jd = 0;  al de - T de = c H;  pu = A bar;  T A = 0;  jy + kap = 0;  de = c rho;")
+print("  ga = A chi;  J = (1+eta) be;  I = 1/(b rho^2);  Delta = (1+eta) be^2 + A^2 chi^2/rho^2;")
+print("  S1 = -4 f B0 hat S with hat S = q - t + eta q/(1+eta) = (1/2) T log(c f B0),  c f B0 = -(1+eta)/(b^2 rho^4)")
+print("concrete values of the derived coefficients:")
+for name, ex in (("J", J), ("M", M), ("I", I), ("U1", U1), ("U2", U2), ("V1", V1), ("Cd", Cd), ("CY", CY),
+                 ("CE", CE), ("Ys", Ys), ("eps_y", eps_y), ("eps_d", eps_d), ("eps_u", eps_u),
+                 ("nu_y", nu_y), ("nu_d", nu_d), ("nu_u", nu_u), ("sg_y", sg_y), ("sg_d", sg_d), ("sg_u", sg_u),
+                 ("c_s", Ls), ("c_w", Lw)):
+    v = spec(ex)
+    fx = sp.factor(v)
+    print("  %-6s = %s" % (name, lean_factored(fx)))
+# concrete sources (15), (16)
+xs_, xxs_ = sp.Symbol("Xsigma"), sp.Symbol("XXsigma")
+Qk = -(1 + eta) / 2
+Se_k = spec(S_e / c)
+zero(Se_k - (Se_k.coeff(xs_) * xs_ + Se_k.coeff(sigma) * sigma), "(15) Pe form")
+zero(Se_k.coeff(xs_) - Qk / c_k, "(15) Pe leading")
+assert Se_k.coeff(sigma).free_symbols.isdisjoint({D, C})
+Sx_k = spec(S_x)
+zero(Sx_k - Sx_k.coeff(sigma) * sigma, "(15) Xe form")
+lead_x = -VAL[f] * (omega + C / 2) * D
+tail_x = sp.expand(Sx_k.coeff(sigma) - lead_x)
+assert tail_x.free_symbols.isdisjoint({D, C})
+Ss_k = spec(S_s)
+zero(Ss_k.coeff(xs_) + omega, "(15) Ps leading")
+tail_s = sp.expand(Ss_k - Ss_k.coeff(xs_) * xs_)
+zero(tail_s - tail_s.coeff(sigma) * sigma, "(15) Ps form")
+assert tail_s.coeff(sigma).free_symbols.isdisjoint({D, C})
+S0_k = spec(S_0)
+gc = c_k**2 * (1 / rho**2 + (omega + C)**2)
+rest = sp.expand(S0_k - Qk / c_k * (xxs_ + gc * D**2 * sigma))
+zero(rest - rest.coeff(xs_) * xs_ - rest.coeff(sigma) * sigma, "(16) form")
+assert rest.coeff(xs_).free_symbols.isdisjoint({D, C, sp.Symbol("TC"), sp.Symbol("XC")})
+csig = sp.expand(rest.coeff(sigma))
+assert len(dpoly(csig, D)) <= 2
+assert sp.Poly(csig, C, sp.Symbol("TC"), sp.Symbol("XC")).total_degree() <= 1
+Sw_k = spec(S_w)
+print("sources (15): in P e:  (Q/c) X sigma + o_e sigma;   in X e:  -f (omega + C/2) D sigma + o_x sigma;")
+print("              in P s:  -omega X sigma + o_s sigma     (o_e, o_x, o_s free of D and of C)")
+print("  o_e = %s" % lean_factored(sp.factor(Se_k.coeff(sigma))))
+print("  o_x = %s" % lean_factored(sp.factor(tail_x)))
+print("  o_s = %s" % lean_factored(sp.factor(tail_s.coeff(sigma))))
+print("source (16) in (6): (Q/c)(X^2 sigma + g_c D^2 sigma) + o_1 X sigma + (o_01 D + o_00) sigma,")
+print("  o_1 free of D, C, TC, XC; o_01, o_00 of total degree <= 1 in (C, TC, XC)")
+print("  o_1  = %s" % lean_factored(sp.factor(rest.coeff(xs_))))
+print("  o_01 = %s" % lean_factored(sp.factor(dpoly(csig, D)[1])))
+print("  o_00 has %d terms over the denominator rho^7 b^8 (printed by --long)" % len(sp.Add.make_args(sp.expand(dpoly(csig, D)[0]))))
+print("source in P w: orders", {v.name for v in Sw_k.free_symbols if "sigma" in v.name})
+
+# =====================================================================================
+# Layer F: (4) from the strain equations
+# =====================================================================================
+section("LAYER F. (4) from the strain equations, two routes")
+Ty, Tu, Xy_, Xd_ = sp.symbols("Ty Tu Xy Xd")
+target = {
+    Ty: spec(Py) - omega * D * y, Tu: spec(Pu) - omega * D * u, Xy_: spec(Xy), Xd_: spec(Xd),
+}
+# route 1: chart (m, phi, psi), metric diag(a^2, rho^2, ell^2); d/dm = a T, d/dphi = D, d/dpsi = X
+CH = Alg(KA.r["T"], KA.r["X"], [])
+CH.r["T"].update({y: Ty, d: e - omega * D * d, u: Tu})
+CH.r["X"].update({y: Xy_, d: Xd_, u: s + c_k * (-1 / rho**2) * D * d})
+coord = [lambda ex: a * CH.T(ex), lambda ex: D * ex, lambda ex: CH.X(ex)]
+vv = [(y - L * u) / a, u, d / ell]
+G0 = sp.diag(a**2, rho**2, ell**2)
+jac = sp.Matrix(3, 3, lambda i, j: coord[j](vv[i]))
+E = G0 * jac + jac.T * G0 + sp.Matrix(3, 3, lambda i, j: sum(vv[k_] * coord[k_](G0[i, j]) for k_ in (0, 2)))  # d/dphi of the metric is 0
+Pvec = sp.Matrix([1 / a, omega, 0])
+eqs = list((E + sigma * G0) * Pvec + sp.Matrix([0, 0, h / b])) + [(G0.inv() * E).trace() / 2 + sigma]
+eqs = [sp.expand(q_) for q_ in eqs]
+unk = [Ty, Tu, Xy_, Xd_]
+M4 = sp.Matrix(4, 4, lambda i, j: sp.expand(eqs[i].coeff(unk[j])))
+n4 = sp.Matrix([sp.expand(eqs[i] - sum(M4[i, j] * unk[j] for j in range(4))) for i in range(4)])
+assert all(q_.free_symbols.isdisjoint(unk) for q_ in n4)
+M4i = M4.inv().applyfunc(sp.factor)
+for i, v in enumerate(unk):
+    # (unknown - target) = sum_j M4i[i,j] eq_j
+    zero(sum(M4i[i, j] * eqs[j] for j in range(4)) - (v - target[v]), "F chart row %s" % v)
+print("route 1 (chart): with E1,E2,E3 the m, phi, psi components of (E + sigma G0) P + (h/b) dpsi and E4 = tr(G0^-1 E)/2 + sigma:")
+for i, name in enumerate(("T y - [..]", "T u - [..]", "X y - [..]", "X d - [..]")):
+    print("   %-11s = %s" % (name, " + ".join("(%s)*E%d" % (lean_factored(M4i[i, j]), j + 1) for j in range(4) if M4i[i, j] != 0)))
+# route 2: orthonormal frame E1 = T, E2 = N, E3 = R/rho; v = aT E1 + d E2 + rho u E3
+FR = Alg({rho: t * rho, b: g * b, A: 0, D: 0}, {D: 0}, [])
+Nrho = z * rho  # N rho = z rho; N = X/ell
+FR.r["X"][rho] = z * rho * ell
+FR.r["T"].update({y: Ty, d: e - omega * D * d, u: Tu})
+FR.r["X"].update({y: Xy_, d: Xd_, u: s + c_k * (-1 / rho**2) * D * d})
+aT = y - L * u
+N_ = lambda ex: FR.X(ex) / ell
+nab = [
+    [FR.T(aT) - k * d, FR.T(d) + k * aT, FR.T(rho * u)],
+    [N_(aT) - q * d, N_(d) + q * aT, N_(rho * u)],
+    [D * aT / rho - rho * u * t, D * d / rho - rho * u * z, D * u + t * aT + z * d],
+]
+Sym = lambda i, j: nab[i][j] + nab[j][i]
+Pfr = [1, 0, omega * rho]
+rhs = [-sigma, -h * rho - 0, -sigma * omega * rho]
+feqs = [sp.expand(sum(Sym(i, j) * Pfr[i] for i in range(3)) - rhs[j]) for j in range(3)]
+feqs.append(sp.expand(nab[0][0] + nab[1][1] + nab[2][2] + sigma))
+solf = sp.solve(feqs, unk, dict=True)[0]
+for v in unk:
+    zero(solf[v] - target[v], "F frame row %s" % v)
+print("route 2 (frame, connection coefficients k, q, t, z, no coordinates): the same four rows. ")
+print("   Inputs of route 2: nabla_T T = k N, nabla_N T = q N, T rho = t rho, N rho = z rho, T b = -(q+t) b, T A = 0.")
+print("   Inputs of route 1: X a = -ell k a, T ell = q ell (as T b = -(q+t) b), T rho = t rho, X rho = z rho ell, T A = 0.")
+print("(4) concretely:")
+print("   P y = al y + be d + A chi u + Q sigma,   P u = B0 D y + py y + pd d + pu u - omega sigma,")
+print("   X y = c e + de h + jy y + jd d + ju u,   X d = f D u + ly y + ld d + lu u + f sigma/2")
+
+# =====================================================================================
+# Layer C: cross-check against rows.py
+# =====================================================================================
+section("LAYER C. Cross-check against swarm/X186/review/rows.py (run unchanged)")
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    G = runpy.run_path("swarm/X186/review/rows.py")
+print("rows.py prints:")
+for line in buf.getvalue().strip().splitlines():
+    print("   |", line)
+rh, xs_r, xxs_r = G["rh"], G["xs"], G["xxs"]
+TO_ROWS = {Xh: rh / A, Xs: (w - rh / A) / A, r: rh, xs_: xs_r, xxs_: xxs_r}
+SRC0 = {sigma: 0, xs_r: 0, xxs_r: 0}
+
+
+def conc(ex):
+    return sp.expand(spec(ex).xreplace(TO_ROWS))
+
+
+pairs = [
+    ("Py", conc(Py), G["Py"]), ("Pu", conc(Pu), G["Pu"]), ("Xy", conc(Xy), G["Xy"]), ("Xd", conc(Xd), G["Xd"]),
+    ("Pe", conc(Pe), G["Pe"]), ("Xe", conc(Xe), G["Xe"]), ("Ps", conc(Ps), G["Ps"]),
+    ("constraint row", conc(R0), G["row"]),
+    ("Pw (homogeneous)", conc(Pw).xreplace(SRC0), G["Pw"].xreplace(SRC0)),
+    ("Pw source kept by rows.py", conc(A * (as_[e] * S_x + as_[d] * ph4 + as_[y] * ph3)),
+     G["Pw"] - G["Pw"].xreplace(SRC0)),
+    ("row1 = L", conc(Lrow), G["row1"]),
+    ("fast = L_f", conc(Lx * d + Lv * u), G["fast"]),
+    ("lead = C5", conc(C5), G["lead"]),
+]
+for name, mine, theirs in pairs:
+    zero(mine - theirs, "C " + name)
+    print("   %-20s agrees (%d terms)" % (name, len(sp.Add.make_args(sp.expand(theirs)))))
+for v, vr in zip(STATE, G["base"]):
+    zero(conc(M1[v]) - G["M1"][vr], "C M1 %s" % v)
+    zero(conc(M0[v]) - G["M0"][vr], "C M0 %s" % v)
+print("   M1, M0 (8 rows each) agree")
+zero(conc(slow) - G["slow_times_JDelta"], "C slow")
+print("   slow_times_JDelta    agrees")
+# exact random evaluation of the big identities, no polynomial algebra
+rand_eval([(conc(R0), G["row"], "constraint"), (conc(Pw).xreplace(SRC0), G["Pw"].xreplace(SRC0), "Pw"),
+           (conc(Lrow), G["row1"], "row1"), (conc(Pe), G["Pe"], "Pe"), (conc(Ps), G["Ps"], "Ps"),
+           (conc(Xe), G["Xe"], "Xe")])
+print("   random rational points (3 each, exact): constraint, Pw, row1, Pe, Ps, Xe agree")
+
+print()
+print("ALL CHECKS PASSED: %d exact checks, %.1f s" % (NCHECK[0], time.time() - T0))
