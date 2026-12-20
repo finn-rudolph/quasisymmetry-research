@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Start a committed pressure lane. The brief identifies statements or proofs.
 # Usage: pressure_lane.sh X187. Claude lanes (Opus, Fable 5.2) require PRESSURE_ALLOW_CLAUDE=1.
+# Effort: xhigh, or persistent for Astra (row `worktree, Astra persistent, ...`).
 set -euo pipefail
 umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -17,12 +18,14 @@ for f in "$reg" "$brief"; do
   git cat-file -e "HEAD:$f" && git diff --quiet HEAD -- "$f" || fail "check committed $f"
 done
 row=$(grep "^| $id |" "$reg")
-pattern="worktree, (Astra|Opus|Fable 5[.]2) xhigh, ([0-9]+-[0-9]+), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
+pattern="worktree, (Astra|Opus|Fable 5[.]2) (xhigh|persistent), ([0-9]+-[0-9]+), ([1-9]) GB [|] [^|]+, ([1-5]) h [|] RUNNING[.]"
 [[ $row =~ $pattern ]] || fail 'check launch row'
 model=${BASH_REMATCH[1]}
-cores=${BASH_REMATCH[2]}
-mem=${BASH_REMATCH[3]}
-hours=${BASH_REMATCH[4]}
+effort=${BASH_REMATCH[2]}
+cores=${BASH_REMATCH[3]}
+mem=${BASH_REMATCH[4]}
+hours=${BASH_REMATCH[5]}
+[[ $effort == xhigh || $model == Astra ]] || fail 'persistent is an Astra effort'
 [[ $id == X* && $model == Astra || $id == M* && $model != Astra ]] || fail 'check model'
 case "$(head -n 1 "$brief")" in
   "# Lean proof lane $id"[:\ ]*) rules=rules/lean/PROOF_LANE.md ;;
@@ -72,7 +75,7 @@ date +%s > "$s/$id.last"
 export SW_MEM_GB=$mem SW_CORES=$cores
 unset CLAUDE_THREAD CLAUDE_RESUME_MSG CODEX_THREAD CODEX_RESUME_MSG
 if [[ $model == Astra ]]; then
-  export CODEX_MEM_GB=$mem CODEX_HOURS=$hours CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=xhigh
+  export CODEX_MEM_GB=$mem CODEX_HOURS=$hours CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=$effort
   export CODEX_RULES="$rules" CODEX_WORKTREE="$wt"
   setsid nohup bash -c '
     set -eu

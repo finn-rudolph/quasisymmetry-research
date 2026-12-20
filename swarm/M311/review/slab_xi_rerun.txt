@@ -1,0 +1,5 @@
+F series: -2*x**3/21 + x**2/6
+shearless b=O(x): free 1 ['z7']
+leading coefficients (in terms of the free parameter): {'x1': 0, 'x2': -102102525*I*z7/1460513, 'x3': 58344300*I*z7/1460513, 'y1': 163364040*z7/1460513, 'z1': -122523030*z7/1460513}
+xi_x(0) = [x^2]b_x / (i [x^2]F) = -612615150*z7/1460513
+tangential [x^1] b_y, b_z = 163364040*z7/1460513 -122523030*z7/1460513
