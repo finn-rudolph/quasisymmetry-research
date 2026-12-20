@@ -1,0 +1,39 @@
+pins {}
+order 0: {'Ric': '0', 'Q': '0', 'C': '-nu*(8*H - 2*W - 2*Z + 24*c12 - 24*c30 + d + 1)/16', 'M': '-3*nu**2*(16*c12 - 16*c30 + 1)/4', 'C42': '0', 'C43': 'I*nu**3*(576*c12 - 576*c30 + 37)/120', 'Q4': '0'}
+index 1 residuals: {}
+index 2 residuals: {}
+index 3 residuals: {'M': 22, 'N': 44, 'A': 7, 'B': 7}
+     M -(384*H*W + 6912*H*Z + 960*I4*nu - 336*W**2 + 96*W*Z - 480*W*b20 + 1152*W*c12 - 1152*W*c30 + 768*W*d + 152*W - 528*Z**2 + 960*Z*b20 + 20736*Z*c12 - 20736*Z*c30 + 864*Z*d + 16*Z + 480*b20*d + 392*b20 + 240*d**2 - 164*d + 105*nu**4 - 294)/192
+     A nu**3*(-64*H + 16*W + 16*Z + 1104*c12 - 1104*c30 - 8*d + 73)/40
+     B 3*nu**4*(-32*H + 8*W + 8*Z + 1072*c12 - 1072*c30 - 4*d + 69)/40
+index 4 (h^4/3) : coefficient X is free -> A
+index 4 residuals: {'M': 5, 'N': 8}
+index 5 residuals: {}
+index 6 (h^2) : coefficient V is free -> R
+index 6 residuals: {'Q': 34, 'M': 137, 'N': 198, 'A': 61, 'B': 65}
+index 7 residuals: {'M': 66, 'N': 108, 'A': 8, 'B': 14}
+index 8 residuals: {'M': 9, 'N': 14}
+index 9 residuals: {'M': 836, 'N': 1276, 'A': 230, 'B': 261}
+free coefficients: [('A', 'X', 4), ('R', 'V', 6)]
+eliminate c12 from M0 2
+eliminate I4 from M3 17
+eliminate c21 from N3 24
+eliminate e40 from A6 42
+eliminate e31 from B6 45
+eliminate L from N4 3
+eliminate Y from N8 5
+eliminate Z from C0 4
+eliminate R from N6 96
+   M4 3 ['nu', 'd', 'H', 'A']
+   Q6 38 ['nu', 'ni', 'd', 'W', 'H', 'b20', 'c30']
+   M6 151 ['nu', 'ni', 'd', 'W', 'H', 'b20', 'c30', 'e22', 'e04', 'pp2']
+   M7 34 ['nu', 'd', 'W', 'H', 'A', 'b20', 'c30']
+   N7 42 ['S', 'nu', 'd', 'W', 'H', 'A', 'b20', 'c30', 'e22', 'e04', 'pp2']
+   A7 3 ['nu', 'd', 'H', 'A']
+   B7 3 ['nu', 'd', 'H', 'A']
+   M8 5 ['nu', 'd', 'H', 'A']
+   M9 585 ['nu', 'ni', 'd', 'W', 'H', 'b20', 'c30', 'e22', 'e04', 'pp2']
+   N9 512 ['S', 'nu', 'ni', 'd', 'W', 'H', 'b20', 'c30', 'e22', 'e13', 'e04', 'pp2']
+   A9 151 ['nu', 'ni', 'd', 'W', 'H', 'b20', 'c30', 'e22', 'e04', 'pp2']
+   B9 175 ['nu', 'd', 'W', 'H', 'b20', 'c30', 'e22', 'e04', 'pp2']
+Singular NOT OK: FAILED (timeout after 300 s (killed)); script sha256 0754f4fa0a3e9637; Singular 4.4.1 /usr/bin/Singular; 300.0 s; peak 0.15 GB

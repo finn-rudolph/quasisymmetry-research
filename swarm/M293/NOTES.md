@@ -1,4 +1,4 @@
-STATUS 11:32 | now: the open place (ratio -1, divergent spin, third harmonic, shear) is locally impossible at order 6 on 9 rational slices of g (exact, UNIT ideal from M3 M4 M5 B5 M6 B6); symbolic-g run at order 6 in elimination | since last: slice engine, 9 slices, symbolic engine | next: symbolic result, resonant g, branch 3/2 at g=-1/4, complex g, then L Sec. 5 with H
+STATUS 13:00 | now: X158 Sec.5 with H for the third harmonic: bounded r=-3/4 poles vs ordinary partners (partner34.py order 4 running); quadratic-field slices running | since last: symbolic-g eqs to cluster (3 requests, jobs 33844568/70/72/73/849), slices -1/7 -1 -29/16 -1/13 UNIT, g=-1/4 den=2 UNIT, bounded r=-3/4: X_{4/3}=0 if H!=0 | next: partner result, result.md
 
 # M293 notes
 
@@ -53,6 +53,30 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 4. No ordinary pole of k beside bounded log poles, with H: OPEN in this lane so far (X158 L Sec. 5 with the
    table shifted by -H/5, H/3).
 
+## Done since 11:32
+
+- Symbolic g (gelim.py 6 real, 20 min): out/sym_real_6.json. Structure: B5 + (2/5) M3 = factor * L1 with
+  L1 linear in W (structure.py). Resultant elimination (biv*.py): W by L1, R by M3, y by M4, A by Phi (a 257-term
+  factor of the y-resultant of M4, B6) leaves T, U5, U6 in (P, g) with cores of 1909, 1863, 2968 terms
+  (out/biv3.txt, biv4 json). The final univariate gcd (biv5.py) did not finish (killed at the 12:19 pause).
+- Workstation Groebner with g a variable: no answer (Singular mod 32003 in 600 s; char 0 in 1200 s; msolve 0.11.0
+  480 s). -> cluster: gb_real_p (jobs 33844568, 33844570), unit_msolve (33844572, 33844573), gb_real_q (33844849).
+  Small-size tests: gb_job.py --fix g=1/3 UNIT mod 65521 (1 s) and over Q at g=1/3,-3,5/7,-2/9 (10-15 s each)
+  (out/gb_test). msolve 0.11.0 SIGSEGV on the fixed-g input (master build not reachable here).
+- Exceptional slices (out/batch_exc.txt, out/batch_exc2.txt): g=-1/13, -1/7, -1, -29/16 UNIT; g=-1/6 no answer
+  (Singular 400 s); complex-mode slices (b11, c03 free) at g=1/3: no answer in 400 s.
+- Fractional branch: g=-1/4 with series in z^(1/2) through z^6 (out/loc2_quarter_den2.txt): UNIT. This covers the
+  brief's profile point (P=-5/14, W=-59/56, H=25/112) and the integer branch at g=-1/4.
+- Indicial: H enters the rows one order below the leading face, so the first-noninteger test is X151's (H-free); its
+  gcd R(R-4)^2(R-2)(R-1)(2R-3)^2(5R-3)(4R^2-8R+7) has the positive rational roots 1,3/2,2,3,4,3/5 only, so at
+  any order the only first nonintegers are 3/2 (g=-1/4) and 3/5 (g=-1; X151's 6/5 obstruction uses Q,C,M at order
+  6/5, where H cannot enter).
+- Bounded r=-3/4 pole (bounded.py, bounded_small.py; third harmonic in N at order 0): M4 = -2 A n^2 (3H+d-1),
+  M8 = -(2/3) A^2 n^2 (d-1)(12H+4d-1), A = X_{4/3}. With H != 0 they force A = 0 (exact). Also Z = (16H-4W+2d-1)/4,
+  c30 - c12 = 1/16.
+- partner34.py (bounded order 2): fast partner pins H=-65/48; linear Y^2=-1/9 pins H=-245/432; Y^2=5/583 pins
+  H=-72608895/5438224. Groebner: dim 2 / 1 / 1, not yet a contradiction (out/partner34_2.txt).
+- X85 (constant curvature, cubic pair, shear): X85's engine keeps j2 free (cc_jets.py PROFILES), statement "for all
+  profile constants"; cubic increments contain no j2 (M278 brief/cubic_shear.txt). Transfers (by reading).
+
 ## Running / next
-- gelim.py 6 real (symbolic g) -> out/gelim_6_real.txt, out/sym_real_6.json.
-- batch.py at resonant g: -1/6 timed out in Singular with all equations (400 s); needs a hand-chosen subset.

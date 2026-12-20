@@ -332,7 +332,7 @@ class Loc2:
         for k, f in self.eqs:
             print('  ', k, len(f), self.used(f), flush=True)
 
-    def groebner(self, labels=None, timeout=600, order='dp', guard=True, show=True, extra=()):
+    def groebner(self, labels=None, timeout=600, order='dp', guard=True, show=True, extra=(), char=0):
         from qslib import singular
         import time
         a = self.a
@@ -355,7 +355,9 @@ class Loc2:
         polys = [singular.poly(tod(f), vs[:-1]) for f in [f for _, f in eqs] + rel + list(extra)]
         if guard:
             polys += ['(' + singular.poly(tod(self.Hval), vs[:-1]) + ')*zh-1']
-        script = singular.ring(0, vs, order) + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
+        if char:
+            polys = [singular.poly(tod(f), vs[:-1], char) for f in [f for _, f in eqs] + rel + list(extra)] + polys[len(eqs) + len(rel) + len(extra):]
+        script = singular.ring(char, vs, order) + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
         script += singular.emit('dim', 'dim(G)') + singular.emit('size', 'size(G)') + singular.emit('G', 'G')
         t0 = time.time()
         run = singular.run(script, timeout=timeout, max_rss_gb=2.5)
