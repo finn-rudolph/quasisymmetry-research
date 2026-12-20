@@ -11,6 +11,8 @@ cover with time first. The functions need only satisfy the equation on an open s
 
 namespace QS
 
+open Filter Topology
+
 namespace CK
 
 noncomputable section
@@ -53,6 +55,12 @@ structure Solution (F : Args → ℝ) (g h : ℝ → ℝ) (δ : ℝ) (u : ℝ ×
   value : ∀ s, u (0, s) = g s
   velocity : ∀ s, d₁ u (0, s) = h s
 
+/-- A rival solution may be given just near one point of the initial line. -/
+def SolutionAt (F : Args → ℝ) (g h : ℝ → ℝ) (s : ℝ) (v : ℝ × ℝ → ℝ) : Prop :=
+  AnalyticAt ℝ v (0, s) ∧
+  (∀ᶠ q in 𝓝 ((0, s) : ℝ × ℝ), d₁ (d₁ v) q = F (jet v q)) ∧
+  ∀ᶠ r in 𝓝 s, v (0, r) = g r ∧ d₁ v (0, r) = h r
+
 /-- Periodicity on the solution domain. -/
 def PeriodicOnStrip (L δ : ℝ) (u : ℝ × ℝ → ℝ) : Prop :=
   ∀ t ∈ Set.Ioo (-δ) δ, Function.Periodic (fun s => u (t, s)) L
@@ -63,7 +71,8 @@ end CK
 
 /-- Periodic scalar Cauchy–Kovalevskaya in two real variables. The equation is
 uₜₜ = F(t,s,u,uₜ,uₛ,uₜₛ,uₛₛ), with analytic data for u and uₜ. The analytic solution
-exists on one full strip and is unique on common strips, even among nonperiodic solutions.
+exists on one full strip. Uniqueness holds as germs at each initial point and throughout
+common strips, even among nonperiodic solutions.
 
 Source for the local form: B. Dubrovin with M. Bertola, Istituzioni di Fisica Matematica,
 Modulo A (2019), §7, Example 7.2, (7.1.5–6) and Theorem 7.3 applied to (u,uₛ,uₜ)
@@ -74,6 +83,7 @@ and the identity theorem give agreement. Take the least time half-width. -/
 theorem CauchyKovalevskaya {L : ℝ} {F : CK.Args → ℝ} {g h : ℝ → ℝ}
     (data : CK.Data L F g h) :
     ∃ (δ : ℝ) (u : ℝ × ℝ → ℝ), CK.Solution F g h δ u ∧ CK.PeriodicOnStrip L δ u ∧
+      (∀ s v, CK.SolutionAt F g h s v → u =ᶠ[𝓝 (0, s)] v) ∧
       ∀ (ε : ℝ) (v : ℝ × ℝ → ℝ), CK.Solution F g h ε v →
         Set.EqOn u v (CK.strip δ ∩ CK.strip ε) := sorry
 

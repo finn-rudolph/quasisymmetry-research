@@ -9,6 +9,8 @@ normal form. All Euclidean dot products and squared lengths are written in coord
 
 namespace QS.CK
 
+open Filter Topology
+
 noncomputable section
 
 /-- Position, value and Cartesian gradient. -/
@@ -67,12 +69,19 @@ structure CurveSolution (γ ν : ℝ → ℝ × ℝ) (H : PlaneArgs → ℝ) (g 
   value : ∀ s, ψ (γ s) = g s
   normal : ∀ s, fderiv ℝ ψ (γ s) (ν s) = h s
 
+/-- For comparison with a solution constructed only along an open arc. -/
+def CurveSolutionAt (γ ν : ℝ → ℝ × ℝ) (H : PlaneArgs → ℝ) (g h : ℝ → ℝ)
+    (s : ℝ) (φ : ℝ × ℝ → ℝ) : Prop :=
+  AnalyticAt ℝ φ (γ s) ∧
+  (∀ᶠ y in 𝓝 (γ s), d₁ (d₁ φ) y + d₂ (d₂ φ) y = H (y, φ y, (d₁ φ y, d₂ φ y))) ∧
+  ∀ᶠ r in 𝓝 s, φ (γ r) = g r ∧ fderiv ℝ φ (γ r) (ν r) = h r
+
 end
 
 /-- Normal coordinates for the second-order Cauchy problem, as used in M186
 review/shell.md (lines 22–30) and X317 REVIEW §4. The normal coefficient is one.
-The transformed data satisfy CK. A periodic solution descends on a thinner tube,
-and every Cartesian solution pulls back on some strip, for use with uniqueness. -/
+The transformed data satisfy CK. A periodic solution descends on a thinner tube.
+The last two clauses transfer germ uniqueness to Cartesian coordinates on an arc. -/
 theorem normalCoordinates {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {H : PlaneArgs → ℝ} {g h : ℝ → ℝ}
     (data : CurveData L γ ν H g h) :
     Data L (normalRHS γ ν H) g h ∧
@@ -80,8 +89,8 @@ theorem normalCoordinates {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {H : PlaneArgs 
       ∃ ε ∈ Set.Ioc 0 δ, (∀ q ∈ strip ε, 0 < weight γ ν q) ∧
         ∃ ψ, CurveSolution γ ν H g h (tube γ ν '' strip ε) ψ ∧
           Set.EqOn (ψ ∘ tube γ ν) u (strip ε)) ∧
-    (∀ U ψ, CurveSolution γ ν H g h U ψ →
-      ∃ ε, Set.MapsTo (tube γ ν) (strip ε) U ∧ (∀ q ∈ strip ε, 0 < weight γ ν q) ∧
-        Solution (normalRHS γ ν H) g h ε (ψ ∘ tube γ ν)) := sorry
+    (∀ s φ, CurveSolutionAt γ ν H g h s φ →
+      SolutionAt (normalRHS γ ν H) g h s (φ ∘ tube γ ν)) ∧
+    ∀ s, Filter.map (tube γ ν) (𝓝 (0, s)) = 𝓝 (γ s) := sorry
 
 end QS.CK
