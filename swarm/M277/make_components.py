@@ -231,6 +231,7 @@ E.append(dict(
 T3 = "2026-12-20 08:22 EST"
 T4 = "2026-12-20 08:37 EST"
 T5 = "2026-12-20 08:50 EST"
+T6 = "2026-12-20 09:07 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -270,6 +271,25 @@ for e in E:
                                   "w = n g = 2.21042282881. Check: swarm/sw run M277 swarm/M277/forcefree_certify.py ; "
                                   "swarm/sw run M277 swarm/M277/forcefree_embed.py")
         e["history"].append(T5 + ": 'closed_force_free' extended by the certified member; nothing removed")
+        e["closed_force_free"] += (". CERTIFIED the same way (swarm/M277/closed_certify.txt, closed_certified.json): six "
+                                  "more closed embedded members with pp = 0, p/q = 1/4 (A = 1.42124587926864952, "
+                                  "om = 0.75500322663885961, J = -0.19564213954030075, n = 1.43152359853053098), 1/4 "
+                                  "(A = 1.41009750583923445, om = 0.66531141009013020, J = 0.19061556658647520, "
+                                  "n = 0.138757946478971697), 2/5 (A = 3.3003554338409157, om = 1.1175408631587833, "
+                                  "J = -0.27657658128086321, n = 1.3870969591290581), 2/7 (A = 1.63446443740300722, "
+                                  "om = 0.82493284738377730, J = -0.26000187797485087, n = 1.39441946919670746), 2/7 "
+                                  "(A = 1.59252734386108797, om = 0.71623215375453711, J = 0.26732071077459701, "
+                                  "n = 0.22979712870734999), 3/7 (A = 4.531004850166483, om = 1.2864251369919983, "
+                                  "J = -0.25439860423229960, n = 1.487403599580658). All seven certified members pass "
+                                  "X162's rows at 40 digits (closed_check_rows.txt). Knot type (numerical, "
+                                  "knot_type.txt): p = 1: unknotted (the first 1/3 and the first 1/4 member wind once "
+                                  "about the symmetry axis with monotone angle; the second 1/4 member has a "
+                                  "two-crossing projection); 2/5 and 2/7: torus knots (2,5), (2,7) (closed 2-braids, "
+                                  "determinants 5, 7; the second 2/7 member has determinant 7); 3/7: closed 3-braid, "
+                                  "determinant 1, consistent with the (3,7) torus knot. The members with a, b or rho "
+                                  "outside X31's integrator range (|a| < 3, |b| < 1, |rho| < 1/2) are not certified")
+        e["history"].append(T6 + ": 'closed_force_free' extended by six more certified members and knot types; "
+                                 "nothing removed")
 PCHECK = "swarm/sw run M277 swarm/M277/pairs_shear.py {} ; swarm/sw run M277 swarm/M277/pairs_analyze.py"
 E.append(dict(
     label="m23_pair_shear", time=T3, history=[T3 + ": first version (S+ of pairs.md)"],
@@ -363,7 +383,9 @@ E.append(dict(
 E.append(dict(
     label="first_pair_p2", time=T3, history=[T3 + ": first version (F+ of pairs.md)",
                                                  T4 + ": 'closed' changed from 'not computed' to the numerical closed "
-                                                 "members of closed_pairs.txt"],
+                                                 "members of closed_pairs.txt",
+                                                 T6 + ": 'closed' extended by two certified closed embedded members; "
+                                                 "the numerical text kept"],
     convention="literal: three parameters, shear free. Plateau = radial: the slice j2 = 0, two parameters, NEW as a "
                "third-order family (X152 axis.md 4.1 knows the case R = 1/2 and removes it at level 4)",
     branch="transported: first pair (index 1); needs w in Z on a closed axis",
@@ -385,7 +407,13 @@ E.append(dict(
     real_points="literal: sample points with two real roots pp in pairs_analyze.txt. Plateau: 2252 real grid points "
                 "with 1 < A < 5, |I2| <= 2, all with V1 != 0 (numerical)",
     periodic="every member, period pi/|om|",
-    closed="yes on the plateau slice (numerical, float64): isolated geometries per rational angle; 38 sign changes of "
+    closed="CERTIFIED (interval arithmetic, swarm/M277/closed_certify.txt; added " + T6 + "): two closed EMBEDDED "
+           "members of the plateau slice with V1 != 0: p/q = 1/3, A = 2.0819240099025267084, om = 0.9337419683668488604, "
+           "J = -0.32294996921166004942, I2 = 1.621029853784928178, pp = -8.94392561324, V1 = 6.89580885706, w = 3; "
+           "p/q = 1/4, A = 1.4974260665268326026, om = 0.8687119879355737510, J = -0.40976042239124087216, "
+           "I2 = 0.8910715526478305887, pp = -6.50459552074, V1 = 3.74371910384, w = 4; both pass X162's rows at 40 "
+           "digits (closed_check_rows.txt) and are unknotted (numerical, knot_type.txt: winding 1, monotone angle). "
+           "Before: yes on the plateau slice (numerical, float64): isolated geometries per rational angle; 38 sign changes of "
            "Phi on the closed conic geometries with q <= 7, six polished, eight Newton runs did not converge "
            "(swarm/M277/closed_pairs.txt), e.g. p/q = 1/3: A = 2.081924010, om = 0.933741968, J = -0.322949969, "
            "n = 2 om = 1.86748394, I2 = 1.62102985, pp = -8.943926, V1 = 6.895809, j2 = 0, w = 3; whole curve closes "
@@ -398,7 +426,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T5, **COMMON, components=E)
+out = dict(lane="M277", updated=T6, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

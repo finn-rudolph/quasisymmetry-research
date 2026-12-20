@@ -1,4 +1,4 @@
-STATUS 08:39 | ANSWER to INBOX 07:55 (pairs with shear): pairs.md, Theorem F. On conics, literal P4 admits a pair in exactly four cases: second pair at om=n (line in j2 through m23 and t_second) and om=-n (pair free on x31), first pair at om=-n/2 (EVERY such conic, amplitude = X31's H) and om=n/2. My earlier list was incomplete even on a plateau (second pair at om=-n, first pair at om=n/2 are real plateau families; X152 4.1 kills them only at level 4). Every components entry states its convention; 12 entries | still standing: new real VACUUM conic, non-closure certified | now: final checks of result.md | since last: closed members (numerical): 36 force-free in x31 (two at 1e-29), S- 13 geometries, F+ plateau six polished; components updated 08:37 | next: final sync
+STATUS 09:08 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final checks and sync | since last: INTERVAL CERTIFICATES for closed, embedded members: seven force-free members of x31 (Proposition H, classification.md section 7) and two plateau members with an active first pair at om = n/2 (Proposition I, pairs.md section 4); second engine <= 8e-28; knot types numerical (angles 2pi/5, 2pi/7 give torus knots; pi/3, pi/4 unknotted); Proposition G (pairs as defects of the particular rows); components updated 09:07 | next: final sync
 
 # M277 notes
 
@@ -78,6 +78,29 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   Newton runs did not converge (no result for those); t_first: two (w = -5, -6). Numerical (float64), closure of the
   whole curve <= 7e-10.
 - **forcefree_mp.py (08:37):** p/q = 1/2 and 1/3 force-free members of x31 at 34 digits: residual <= 4e-29.
+
+- **Proposition G (08:40), pairs.md section 1:** second pair alone iff Q2o = 0, (D^2 + 4 n^2) C32o = 0,
+  Q3o + (2p/n) D C32o + 6 n C32o = 0 (o = rows without pair terms), then d = 2 C32o, c = D C32o / n; first pair:
+  p a + n b = -(3/2) Q2o and its derivative, determinant -n (p^2 + p' + n^2). Exact (from pair_parts.txt), by hand.
+  q2_print.txt: the full row Q2 in (p, Y, G) form.
+- **Proposition H (08:49-09:02): closed embedded force-free members of x31, certified.** forcefree_certify.py
+  (p/q = 1/3) and closed_certify.py (six more: 1/4, 1/4, 2/5, 2/7, 2/7, 3/7): Krawczyk test on X31's validated closing
+  map with rho an interval of half width 1e-24 (box radius 1e-20), interval Newton for n, pp of opposite signs at the
+  two ends, intermediate value theorem; no derivative in rho needed. Embedding: X31's test on the whole box
+  (forcefree_embed.txt, closed_certify.txt). All exit 0. First attempt of forcefree_certify.py failed at step 2 with
+  box radius 1e-16 and N radius 1e-13 (N(N) too wide); radii 1e-20, 1e-12 pass.
+  Evidence: interval arithmetic, internally checked; relies on X31's integrator (range |a| < 3, |b| < 1, |rho| < 1/2;
+  the other 29 members and all S- members are outside it), X31's formulas and theorem.
+- **Proposition I (09:02):** the same for F+ on a plateau (n = 2 om, Phi = 0, V1 != 0): p/q = 1/3 and 1/4 certified
+  closed and embedded; pp = -8.94, -6.50.
+- **closed_check_rows.txt (09:04):** X162's rows (kernels, free shear) at the nine refined midpoints, 40 digits:
+  <= 8e-28; pp (ff) and j2 (fp) vanish to 5e-27. First run failed on a missing import (no result); second run exit 0.
+- **total_curvature.txt, knot_type.txt (09:06):** all nine have total curvature > 4 pi. Float64: winding about the
+  symmetry axis 1 with monotone angle (ff 1/3, first ff 1/4, both fp): unknotted; second ff 1/4: winding 1, two-crossing
+  projection, determinant 1; ff 2/5: closed 2-braid, 5 crossings of one sign, determinant 5 = torus knot (2,5);
+  first ff 2/7: same with 7 = (2,7); second ff 2/7: determinant 7; ff 3/7: closed 3-braid, determinant 1.
+  Numerical, not certified.
+- **components (09:07):** x31.closed_force_free and first_pair_p2.closed extended, with history.
 
 ## Observations (structure)
 

@@ -68,7 +68,7 @@ Details, constants and check commands: [components.md](components.md).
 |---|---|---|---|---|---|---|
 | 1 | `killing` | particular | $k,\sigma,\tau$ constant | 10 | all | $\tau=0$: circles; $2I_2/n=K(1+\sigma^2)+1/K$ |
 | 2 | `m23` | particular, $G\equiv0$ | conic, $\omega=n$, $J=I_2$ | 3 | all | curves in $(n,A,I_2)$ for each rational angle; certified at $I_2/n=0,\tfrac15,\tfrac25$ |
-| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches; 36 force-free members (numerical; one certified closed and embedded, §7) |
+| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches; 36 force-free members (numerical; seven certified closed and embedded, §7) |
 | 3v | `x31_vacuum` | particular, vacuum | conic, one orbit (degree 20) | 0 | yes | **none** (new, §4) |
 | 4 | `helical` | particular | $k,Y$ constant, $Dx=x^2+C$ | 3 | none | none |
 | 5 | `arc` | particular | algebraic, $Y$ constant, $Dp>0$ | 0 | none | none |
@@ -214,7 +214,7 @@ census at small primes.
 | transported, conic | **complete** (Theorem F, [pairs.md](pairs.md)): S+, S−, F−, F+ in the literal convention; their slices $j_2=0$ on a plateau (`t_second`, a real curve×plane in S−, `t_first`, a real surface in F+); in the radial convention the second-pair families wherever $\mathrm{pp}\ne0$ and the plateau slices of the first-pair families. (An earlier version of this row listed only `t_first` and `t_second` and cited X152 §4 without re-deriving it; that was incomplete even on a plateau.) |
 | transported, not a conic | **open** ([`fec04cd5`](../../knowledge/graph/fec04cd5.md)); dimension bound [`c85d154f`](../../knowledge/graph/c85d154f.md). |
 | vacuum ($\mathrm{pp}=I_2=I_4=0$) | particular branch only. Killing helices, P* (`helical` ∩ vacuum), and the vacuum conic (Theorem C). **No closed member known; none on the conic stratum** (Theorem C, non-closure certified in interval arithmetic). Off the conics open (Q8). |
-| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$; closed members: §7 (36 numerical; one certified closed and embedded, Proposition H). `t_second`: closed members for every large $m$ (X165). With a second pair the radial convention needs $j_2V=0$ at $\mathrm{pp}=0$. |
+| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$; closed members: §7 (36 numerical; seven certified closed and embedded, Proposition H). F+ on a plateau: two certified closed embedded members with $\mathrm{pp}\ne0$ ([pairs.md §4](pairs.md)). `t_second`: closed members for every large $m$ (X165). With a second pair the radial convention needs $j_2V=0$ at $\mathrm{pp}=0$. |
 | current-free with pressure ($I_2=I_4=0$, $\mathrm{pp}\ne0$) | `m23`: **none** (at $I_2=0$, $I_4=An/8\ne0$; Theorem 6). `x31`: the curve $H=I_2=I_4=0$; closure is two more conditions, so no closed member is expected; not computed. |
 | $\eta=0$ | **empty** with a closed axis (Theorem D) |
 | $n=0$ | **excluded, open**. The elimination divides by $n$ at every level (pivot $m(m-1)nk$ of the free function), the particular $\beta$ has $\omega$ in the denominator, and every index resonates ($mw=0$), so pairs of all indices are stationary. First order alone: $\sigma'=-2(\tau-I_2)/K$, solvable iff $\oint(\tau-I_2)/K\,dl=0$, with $\sigma$ free up to a constant. No rows have been derived. |
@@ -239,7 +239,7 @@ starts it **did not converge**: the run `sym 150 11` was stopped by its time lim
 degenerate limit ($n\to0$ or period $\to\infty$, residual $10^{-5}$–$10^{-10}$) or stalled
 ([runs/psearch_sym_11.txt](runs/psearch_sym_11.txt)). So the search gives **no evidence for or against** (*).
 
-## 7. Closed force-free members of `x31` (numerical; one certified, with embedding)
+## 7. Closed force-free members of `x31` (36 numerical; seven certified, with embedding)
 
 On a closed conic geometry $(A,\omega,J)$ the transforms are the real roots $n$ of $H(n)/n$ (degree 5), and
 $\mathrm{pp}$ is a rational function of $(A,\omega,J,n)$. [forcefree_scan.py](forcefree_scan.py) follows the closed
@@ -263,31 +263,50 @@ The first two were repeated in 34-digit arithmetic with X31's Taylor integrator
 $p/q=\tfrac12$: $A=1.503770453449683677363932$, $\omega=1.098894751715271191881793$,
 $J=1.019658898453644092107153$, $n=0.427940374307982003028636$.
 
-**Proposition H (interval arithmetic, internally checked).** *There is a closed, embedded, force-free third-order
-solution with moving curvature and $G\ne0$ on the particular branch:* the member $p/q=\tfrac13$ of the table, closed
-after three cells, with
-$$
-A=2.0598933352217466145\pm9\cdot10^{-20},\quad \omega=0.9179841047460399478\pm5\cdot10^{-20},\quad
-J=-0.29217368518453411593\pm7\cdot10^{-21},\quad n=1.3527553477419913\pm5\cdot10^{-17},
-$$
-$I_2=0.60340870061$, $I_4=0.0589868$, $j_2=-0.009053916$, $b_{20}=0.755118510$, $b_{02}=0.576515313$,
-$c_{30}=0.3349894918$, $c_{12}=0.279291455$, $b_{11}=0$, length $L=10.2668204297249155$, $w=ng=2.21042282881$.
+**Proposition H (interval arithmetic, internally checked).** *There are closed, embedded, force-free third-order
+solutions with moving curvature and $G\ne0$ on the particular branch.* Seven are certified, each inside the stated
+box:
 
-*Proof* ([forcefree_certify.py](forcefree_certify.py), [forcefree_certify.txt](forcefree_certify.txt)). With X31's
-validated closing map $(f_1,f_2)(a,b,\rho)$ (Arb, explicit Taylor tail): (1) a Krawczyk test with $\rho$ an interval
-shows that for every $\rho\in R=[\rho_0-10^{-24},\rho_0+10^{-24}]$ there is exactly one closed geometry in a box $X$ of
-radius $10^{-20}$, with invertible Jacobian, so it depends continuously on $\rho$; (2) interval Newton shows that
-$H/n$ has exactly one root $n$ in an interval $N$, simple, uniformly on $X\times R$; (3) at the two ends of $R$ the
-closed geometry is enclosed to $10^{-45}$ and $\mathrm{pp}=\mp9.29\cdot10^{-24}$ with error $10^{-39}$; (4) the
-intermediate value theorem gives a zero of $\mathrm{pp}$ on the branch. Third order holds by X31's theorem ($H=0$,
-$n\ne0$, $A>1$), closure by X31's criterion. No derivative in $\rho$ is used.
-*Embedding* ([forcefree_embed.py](forcefree_embed.py), [forcefree_embed.txt](forcefree_embed.txt)): X31's test on the
-whole box: 256 cells, all 32384 pairs of non-neighbouring cell centres further apart than the cell width (least ratio
-squared 3.99), tangent turning below $6h=0.22$ on neighbouring cells. $\square$
+| $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $w=ng$ | length | winding, knot type (numerical) |
+|---|---|---|---|---|---|---|---|
+| 1/3 | 2.0598933352217466145 | 0.9179841047460399478 | −0.29217368518453411593 | 1.3527553477419913 | 2.2104228288 | 10.26682042972491552 | 1, **unknotted** |
+| 1/4 | 1.4212458792686495177 | 0.75500322663885960529 | −0.19564213954030075000 | 1.43152359853053098 | 3.79209928652469 | 16.644128357308385436 | 1, **unknotted** |
+| 1/4 | 1.4100975058392344476 | 0.66531141009013020348 | 0.19061556658647519720 | 0.138757946478971697 | 0.417121800030978 | 18.887952955228586732 | 1, unknotted (angle not monotone; a projection with two crossings) |
+| 2/5 | 3.300355433840915724 | 1.1175408631587832960 | −0.27657658128086321034 | 1.3870969591290581 | 3.10301172166618 | 14.055828995415566595 | 2, torus knot (2,5) |
+| 2/7 | 1.6344644374030072166 | 0.82493284738377730163 | −0.26000187797485086830 | 1.39441946919670746 | 5.91620052185651 | 26.658107559751195219 | 2, torus knot (2,7) |
+| 2/7 | 1.5925273438610879749 | 0.71623215375453711138 | 0.26732071077459700502 | 0.22979712870734999 | 1.12294588599462 | 30.703939302151506455 | 2, knotted (determinant 7) |
+| 3/7 | 4.531004850166482871 | 1.2864251369919982639 | −0.25439860423229959965 | 1.487403599580658 | 4.04680571673615 | 17.094775236240848230 | 3, closed 3-braid, determinant 1 (as the (3,7) torus knot) |
 
-The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{pp}$, and closure criterion. The
-member $p/q=\tfrac12$ has $\rho=0.93$, outside the range $|\rho|<\tfrac12$ of that integrator's tail bound, and was
-not certified.
+The radii are below $5\cdot10^{-19}$ for $A,\omega,J$ and below $6\cdot10^{-16}$ for $n$; the boxes and the constants
+$b_{20},b_{02},c_{30},c_{12},I_4,j_2$ ($b_{11}=0$) are in [forcefree_certify.txt](forcefree_certify.txt) (first row)
+and [closed_certify.txt](closed_certify.txt), [closed_certified.json](closed_certified.json) (the others). For the
+first row: $I_2=0.60340870061$, $I_4=0.0589868$, $j_2=-0.009053916$.
 
-Here $w$ is not rational in general, so these lie on the particular branch by necessity. Evidence for the other 35:
+*Proof* ([forcefree_certify.py](forcefree_certify.py), [closed_certify.py](closed_certify.py)). With X31's validated
+closing map $(f_1,f_2)(a,b,\rho)$ (Arb, explicit Taylor tail; angle $\pi p/q$): (1) a Krawczyk test with $\rho$ an
+interval shows that for every $\rho\in R=[\rho_0-10^{-24},\rho_0+10^{-24}]$ there is exactly one closed geometry in a
+box $X$ of radius $10^{-20}$, with invertible Jacobian, so it depends continuously on $\rho$; (2) interval Newton
+shows that $H/n$ has exactly one root $n$ in an interval $N$, simple, uniformly on $X\times R$; (3) at the two ends
+of $R$ the closed geometry is enclosed to $10^{-45}$ and $\mathrm{pp}$ has opposite signs (first row:
+$\mp9.29\cdot10^{-24}$ with error $10^{-39}$); (4) the intermediate value theorem gives a zero of $\mathrm{pp}$ on the
+branch. Third order holds by X31's theorem ($H=0$, $n\ne0$, $A>1$), closure by the criterion of §3 (the cell map is a
+rotation of order $q$). No derivative in $\rho$ is used.
+*Embedding*: X31's test on the whole box ([forcefree_embed.txt](forcefree_embed.txt), closed_certify.txt): $128q$ cells,
+all pairs of non-neighbouring cell centres further apart than the cell width, tangent turning below $6h<1$ on
+neighbouring cells. $\square$
+
+*Checks and shape.* At the refined midpoints X162's rows vanish to $8\cdot10^{-28}$ relative to their largest term
+(second engine, [closed_check_rows.txt](closed_check_rows.txt)). All seven have total curvature above $4\pi$
+([total_curvature.txt](total_curvature.txt)), so Fáry–Milnor decides nothing; the last column is from
+[knot_type.txt](knot_type.txt) (float64: winding number about the symmetry axis, monotonicity of the polar angle,
+crossings and knot determinant of three projections). A curve that winds once with monotone angle is unknotted; a
+closed 2-braid with 5 or 7 crossings of one sign is the torus knot $(2,5)$ or $(2,7)$. **So the angles with $p\ge2$
+give knotted axes here, and the unknotted certified members are the first two rows** (three and four field periods).
+The knot types are numerical, not certified.
+
+The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{pp}$, and closure criterion. Members
+with $|\rho|\ge\tfrac12$, $a\ge3$ or $b\ge1$ (among them $p/q=\tfrac12$, $\rho=0.93$) are outside the range of that
+integrator's tail bound and were not certified.
+
+Here $w$ is not rational in general, so these lie on the particular branch by necessity. Evidence for the other 29:
 numerical (float64; the family itself is X31's exact theorem). None has $I_2=I_4=0$ (that is Theorem C).

@@ -145,7 +145,7 @@ pass ([pairs_analyze.txt](pairs_analyze.txt)). Controls inside the same computat
 pair-free terms are constant, the first pair enters $Q_2$ as $\tfrac23\operatorname{Re}[(p-in)z_1e^{inl}]$ and then the
 second enters $C_{32}$ as $-\tfrac12\operatorname{Im}[z_2e^{2inl}]$, so $z_1=z_2=0$. (Exact, from the pair parts.)
 
-## 4. Closed members (numerical, float64)
+## 4. Closed members (numerical, float64; two certified)
 
 [closed_pairs.py](closed_pairs.py) → [closed_pairs.txt](closed_pairs.txt) evaluates each family's condition along
 the closed conic geometries of [forcefree_scan.py](forcefree_scan.py) (14 rational angles $\pi p/q$, $q\le7$,
@@ -167,6 +167,29 @@ $\rho=J/\omega\in[-2,2]$; 22 curves, 1781 points), polishes sign changes by Newt
   consistent with X165's closed members at large $m$.
 - The crude embedding test (least distance between non-neighbouring points on $300q$ points against 2 % of the
   diameter) passes for most of them and fails for some; it proves nothing either way.
+
+**Proposition I (interval arithmetic, internally checked).** *There are closed, embedded third-order solutions on a
+plateau ($j_2=0$) with an active first pair:* two members of F+ ($n=2\omega$, $I_2=J+\omega A$, $\Phi=0$), each
+inside the stated box:
+
+| $p/q$ | $A$ | $\omega$ | $J$ | $I_2$ | $\mathrm{pp}$ | $V_1$ | $w$ | length |
+|---|---|---|---|---|---|---|---|---|
+| 1/3 | 2.0819240099025267084 | 0.9337419683668488604 | −0.32294996921166004942 | 1.621029853784928178 | −8.94392561324 | 6.89580885706 | 3 | 10.093557192522559682 |
+| 1/4 | 1.4974260665268326026 | 0.8687119879355737510 | −0.40976042239124087216 | 0.8910715526478305887 | −6.50459552074 | 3.74371910384 | 4 | 14.465519975408848791 |
+
+*Proof* ([closed_certify.py](closed_certify.py), [closed_certify.txt](closed_certify.txt)): as Proposition H of
+[classification.md §7](classification.md): a Krawczyk test with $\rho$ an interval gives a continuous branch of
+closed geometries; $\Phi$ has opposite signs at the two ends ($\mp1.2\cdot10^{-16}$, $\mp3.3\cdot10^{-18}$, errors
+below $10^{-23}$); on the whole box the leading coefficient of $C_{32}[0,0]$ in $\mathrm{pp}$, the denominator of
+$\mathrm{pp}(A,W,I_2)$ and $V_1$ are certified nonzero. That $\Phi=0$ with these constants is third order on a
+plateau is Theorem F (the two equations left by the exact run `pairs/pairs_2_1_plateau.json`). Embedding: X31's test
+on the whole box. $\square$
+
+At the refined midpoints X162's rows with the kernels vanish to $5\cdot10^{-32}$ and $j_2$ comes out as $10^{-30}$
+([closed_check_rows.txt](closed_check_rows.txt)). Both curves wind once about their symmetry axis with monotone
+polar angle, so they are unknotted (numerical, [knot_type.txt](knot_type.txt)). They are admissible in all three
+conventions; at fourth order X152 §4.1 removes them. The closed members of S− found above lie outside the range of
+X31's validated integrator ($b\ge1$ or $|\rho|\ge\tfrac12$) and are not certified.
 
 ## 5. Open
 

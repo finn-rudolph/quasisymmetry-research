@@ -1,0 +1,24 @@
+X162 row Q2 with kernels and free shear: 48 terms; degrees in a, b, c, d, j2: [1, 1, 0, 0, 0]
+X162 row C32 with kernels and free shear: 406 terms; degrees in a, b, c, d, j2: [1, 1, 0, 1, 1]
+X162 row Q3 with kernels and free shear: 1326 terms; degrees in a, b, c, d, j2: [2, 1, 1, 1, 1]
+
+ff p/q = 1/3: A = 2.05989333522, om = 0.917984104746, n = 1.35275534774; pp = -4.78E-27 (must vanish)
+   [ff 1/3] X162 rows at 3 values of l: largest |row|/|largest term| = 8.11E-28 PASS; pair amplitudes {}, j2 = -0.0090539164, pp = -4.7759827E-27
+ff p/q = 1/4: A = 1.42124587927, om = 0.755003226639, n = 1.43152359853; pp = 9.42E-30 (must vanish)
+   [ff 1/4] X162 rows at 3 values of l: largest |row|/|largest term| = 7.63E-31 PASS; pair amplitudes {}, j2 = 0.48039325, pp = 9.4153420E-30
+ff p/q = 1/4: A = 1.41009750584, om = 0.665311410090, n = 0.138757946479; pp = -5.47E-32 (must vanish)
+   [ff 1/4] X162 rows at 3 values of l: largest |row|/|largest term| = 2.42E-33 PASS; pair amplitudes {}, j2 = -3.9299779, pp = -5.4685847E-32
+ff p/q = 2/5: A = 3.30035543384, om = 1.11754086316, n = 1.38709695913; pp = 2.16E-29 (must vanish)
+   [ff 2/5] X162 rows at 3 values of l: largest |row|/|largest term| = 3.09E-30 PASS; pair amplitudes {}, j2 = -0.075917425, pp = 2.1614353E-29
+ff p/q = 2/7: A = 1.63446443740, om = 0.824932847384, n = 1.39441946920; pp = 5.12E-29 (must vanish)
+   [ff 2/7] X162 rows at 3 values of l: largest |row|/|largest term| = 8.04E-30 PASS; pair amplitudes {}, j2 = 0.17331873, pp = 5.1193794E-29
+ff p/q = 2/7: A = 1.59252734386, om = 0.716232153755, n = 0.229797128707; pp = -1.64E-31 (must vanish)
+   [ff 2/7] X162 rows at 3 values of l: largest |row|/|largest term| = 1.30E-32 PASS; pair amplitudes {}, j2 = -2.4098611, pp = -1.6419842E-31
+ff p/q = 3/7: A = 4.53100485017, om = 1.28642513699, n = 1.48740359958; pp = 1.57E-28 (must vanish)
+   [ff 3/7] X162 rows at 3 values of l: largest |row|/|largest term| = 1.36E-29 PASS; pair amplitudes {}, j2 = -0.085663969, pp = 1.5742104E-28
+fp p/q = 1/3: A = 2.08192400990, om = 0.933741968367, I2 = 1.62102985378; j2 = -1.43E-30 (must vanish), Q3[2,0] = 8.05E-29, C32[0,0] = -8.05E-29
+   [fp 1/3] X162 rows at 3 values of l: largest |row|/|largest term| = 2.98E-33 PASS; pair amplitudes {1: (0, 6.8958089)}, j2 = -1.4254069E-30, pp = -8.9439256
+fp p/q = 1/4: A = 1.49742606653, om = 0.868711987936, I2 = 0.891071552648; j2 = -8.31E-30 (must vanish), Q3[2,0] = 1.95E-28, C32[0,0] = -1.95E-28
+   [fp 1/4] X162 rows at 3 values of l: largest |row|/|largest term| = 4.93E-32 PASS; pair amplitudes {1: (0, 3.7437191)}, j2 = -8.3082707E-30, pp = -6.5045955
+
+ALL CHECKS PASS
