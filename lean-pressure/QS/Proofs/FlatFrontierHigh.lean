@@ -28,7 +28,7 @@ theorem high (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
   obtain ⟨c⟩ := FlatFixed.shell_exists hv hJ1 hC hj hG
   obtain ⟨η,U,hu,hp,hj'⟩ := exists_model hC hJ2 hv hj hG hk hθ
   obtain ⟨hσ,hh⟩ := sources_gain hJ1 hJ2 hC hv hj hG hk hθ hu hp (hj' hJ1)
-  obtain ⟨W,s,M,hw,hb,hf⟩ := exists_full hC hv hj hG hσ hh
+  obtain ⟨W,s,M,hw,hb,hf⟩ := exists_full hC hJ2 hv hj hG hk hθ hσ hh
   have ha := prepare (S := alignment d k θ γ) hv c hC hj ⟨hG.width,hG.le_width⟩
     (fun n _ => U_period hv hG n) (W_period hv hG) hb (driven hv hG hw hC hj hh hf)
   exact high_sum hC hv hj (rotation hv ha (aligned hv hG hk hθ) hG.width
