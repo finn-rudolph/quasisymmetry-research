@@ -1,0 +1,9 @@
+harmonic ell = 1  (m, kz) = (1, -1/2)
+check F(0), F'(0) at lam1=0: 0 0
+A = 5/4  G = 2/5
+rho=6  (j0=1): lam1 = -12/25;  r*F series = x**3/30 - x**2/10
+   b=O(x^1): free low-order parameters 1 ['z9'];  [x^1]b_r = 0, [x^2]b_r = 0
+   b=O(x^2): free low-order parameters 1 ['z9'];  [x^2]b_r = 0, [x^3]b_r = 7640325000000000*I*z9/1122730551011329
+   b=O(x^3): free low-order parameters 0 [];  [x^3]b_r = 0, [x^4]b_r = 0
+   b=O(x^4): free low-order parameters 0 [];  [x^4]b_r = 0, [x^5]b_r = 0
+rho=12 (j0=2): lam1 = -48/125;  r*F series = 8*x**3/375 - x**2/25
