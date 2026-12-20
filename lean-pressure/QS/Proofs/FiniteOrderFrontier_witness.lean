@@ -12,8 +12,9 @@ namespace QS
 open Filter Topology JointBoozer
 
 /-- The circular Cauchy construction in statements/FiniteOrderFrontier.md gives dF = r ds
-with nonconstant r on the join: the analytic solution (M312, `exists_circularVacuumSolution`)
-and the geometric construction from it (M313, `circularVacuumCollar_of_solution`). -/
+with nonconstant r on the join: the analytic hodograph solution from Cauchy–Kovalevskaya
+(`exists_circularVacuumSolution`) and the vacuum collar built from it
+(`circularVacuumCollar_of_solution`). -/
 private theorem circularVacuumCollar :
     ∃ (V : Set E3) (B : E3 → E3) (s : E3 → ℝ) (I : Set ℝ)
       (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3),

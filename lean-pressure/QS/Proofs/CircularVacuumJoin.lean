@@ -8,6 +8,10 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Algebra.Order.ToIntervalMod
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! Lane M313. The join `t = 0` of the circular vacuum collar and the thin collar.
 
@@ -48,8 +52,180 @@ theorem P_initial (h : IsCircularVacuumSolution δ Y) (u : ℝ × ℝ) :
     ((hasDerivAt_cos u.1).const_add 2).prodMk (hasDerivAt_sin u.1)
   exact h1.unique h2
 
+/-- `DY = (∂ₜY, ∂_θY)` on the circle, with `∂ₜY = ρ⁻¹ (cos θ, sin θ)`. -/
+theorem fderivY_initial (h : IsCircularVacuumSolution δ Y) (a : ℝ) (w : ℝ × ℝ) :
+    fderiv ℝ Y (0, a) w = (w.1 * cos a / (2 + cos a) - w.2 * sin a,
+      w.1 * sin a / (2 + cos a) + w.2 * cos a) := by
+  have h0 : (0 : ℝ) ∈ Set.Ioo (-δ) δ := ⟨neg_lt_zero.2 h.pos, h.pos⟩
+  have hP : fderiv ℝ Y (0, a) (0, 1) = (-sin a, cos a) := P_initial h (a, 0)
+  have hT := h.equation 0 h0 a
+  rw [hP, h.initial a] at hT
+  have hw : w = w.1 • ((1 : ℝ), (0 : ℝ)) + w.2 • ((0 : ℝ), (1 : ℝ)) := by ext <;> simp
+  conv_lhs => rw [hw]
+  rw [map_add, map_smul, map_smul, hT, hP]
+  ext <;> simp <;> ring
+
+theorem fderivY_initial_injective (h : IsCircularVacuumSolution δ Y) (a : ℝ) :
+    Function.Injective (fderiv ℝ Y (0, a)) := by
+  refine (injective_iff_map_eq_zero _).2 fun w hw => ?_
+  rw [fderivY_initial h a] at hw
+  have hρ : 0 < 2 + cos a := by linarith [neg_one_le_cos a]
+  have h1 := congrArg Prod.fst hw
+  have h2 := congrArg Prod.snd hw
+  simp only [Prod.fst_zero, Prod.snd_zero] at h1 h2
+  have e1 : w.1 / (2 + cos a) = 0 := by
+    linear_combination cos a * h1 + sin a * h2 - (w.1 / (2 + cos a)) * sin_sq_add_cos_sq a
+  have e2 : w.2 = 0 := by
+    linear_combination -sin a * h1 + cos a * h2 - w.2 * sin_sq_add_cos_sq a
+  have e1' : w.1 = 0 := by
+    rcases div_eq_zero_iff.1 e1 with e | e
+    · exact e
+    · exact absurd e hρ.ne'
+  exact Prod.ext e1' e2
+
+/-- `Y` is injective near each point of the circle. -/
+theorem locally_injective (h : IsCircularVacuumSolution δ Y) (a : ℝ) :
+    ∃ u ∈ 𝓝 ((0 : ℝ), a), Set.InjOn Y u := by
+  have hYc : ContDiffAt ℝ ∞ Y ((0 : ℝ), a) :=
+    h.smooth.contDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds
+      ⟨⟨neg_lt_zero.2 h.pos, h.pos⟩, trivial⟩)
+  have hinj := fderivY_initial_injective h a
+  let L : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ) :=
+    (LinearEquiv.ofBijective (fderiv ℝ Y ((0 : ℝ), a) : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ))
+      ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp)).1
+        hinj⟩).toContinuousLinearEquiv
+  have hd : HasFDerivAt Y (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) ((0 : ℝ), a) := by
+    have e : (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) = fderiv ℝ Y ((0 : ℝ), a) := by
+      ext <;> rfl
+    rw [e]
+    exact (hYc.differentiableAt (by simp)).hasFDerivAt
+  let Φ := hYc.toOpenPartialHomeomorph Y hd (by simp)
+  exact ⟨Φ.source, Φ.open_source.mem_nhds (hYc.mem_toOpenPartialHomeomorph_source _ _),
+    Φ.injOn⟩
+
+/-- Near two points of the circle, equal images force the same time and the same angle. -/
+theorem eventually_rel (h : IsCircularVacuumSolution δ Y) (a b : ℝ) :
+    ∀ᶠ z in 𝓝 ((((0 : ℝ), a), ((0 : ℝ), b)) : (ℝ × ℝ) × (ℝ × ℝ)),
+      Y z.1 = Y z.2 → z.1.1 = z.2.1 ∧ SameAngle z.1.2 z.2.2 := by
+  have h0 : (0 : ℝ) ∈ Set.Ioo (-δ) δ := ⟨neg_lt_zero.2 h.pos, h.pos⟩
+  have hstrip : IsOpen (Set.Ioo (-δ) δ ×ˢ (Set.univ : Set ℝ)) := isOpen_Ioo.prod isOpen_univ
+  by_cases hab : SameAngle a b
+  · obtain ⟨k, hk⟩ := hab
+    obtain ⟨u, hu, hinj⟩ := locally_injective h a
+    set sh : ℝ × ℝ → ℝ × ℝ := fun p => (p.1, p.2 + (k : ℝ) * (2 * π)) with hsh_def
+    have hsc : ContinuousAt sh ((0 : ℝ), b) :=
+      (continuous_fst.prodMk (continuous_snd.add continuous_const)).continuousAt
+    have e : sh ((0 : ℝ), b) = ((0 : ℝ), a) := by
+      simp only [hsh_def, Prod.mk.injEq, true_and]; linarith
+    have hu' : sh ⁻¹' u ∈ 𝓝 ((0 : ℝ), b) := hsc.preimage_mem_nhds (by rw [e]; exact hu)
+    have hS : Set.Ioo (-δ) δ ×ˢ (Set.univ : Set ℝ) ∈ 𝓝 ((0 : ℝ), b) :=
+      hstrip.mem_nhds ⟨h0, trivial⟩
+    filter_upwards [prod_mem_nhds hu (Filter.inter_mem hu' hS)] with z hz ez
+    have e2 : Y (sh z.2) = Y z.2 :=
+      Y_sameAngle h hz.2.2.1 ⟨k, by ring⟩
+    have hzz := hinj hz.1 hz.2.1 (ez.trans e2.symm)
+    have p1 := congrArg Prod.fst hzz
+    have p2 := congrArg Prod.snd hzz
+    simp only [hsh_def] at p1 p2
+    exact ⟨p1, k, by linarith⟩
+  · have hne : Y ((0 : ℝ), a) ≠ Y ((0 : ℝ), b) := by
+      rw [h.initial, h.initial]
+      intro e
+      apply hab
+      have e1 := congrArg Prod.fst e
+      have e2 := congrArg Prod.snd e
+      simp only at e1 e2
+      exact sameAngle_iff.2 ⟨by linarith, e2⟩
+    have hYa : ContinuousAt Y ((0 : ℝ), a) :=
+      (h.smooth.continuousOn.continuousAt (hstrip.mem_nhds ⟨h0, trivial⟩))
+    have hYb : ContinuousAt Y ((0 : ℝ), b) :=
+      (h.smooth.continuousOn.continuousAt (hstrip.mem_nhds ⟨h0, trivial⟩))
+    have hc : ContinuousAt (fun z : (ℝ × ℝ) × (ℝ × ℝ) => (Y z.1, Y z.2))
+        (((0 : ℝ), a), ((0 : ℝ), b)) :=
+      (ContinuousAt.comp (f := fun z : (ℝ × ℝ) × (ℝ × ℝ) => z.1) hYa continuousAt_fst).prodMk
+        (ContinuousAt.comp (f := fun z : (ℝ × ℝ) × (ℝ × ℝ) => z.2) hYb continuousAt_snd)
+    filter_upwards [hc.preimage_mem_nhds (isClosed_diagonal.isOpen_compl.mem_nhds hne)]
+      with z hz ez
+    exact absurd ez hz
+
+/-- Injectivity modulo `2π` on a neighbourhood of the circle. -/
+theorem exists_rel_nhds (h : IsCircularVacuumSolution δ Y) :
+    ∃ O ∈ 𝓝ˢ (({0} : Set ℝ) ×ˢ Set.Icc 0 (2 * π)), ∀ p ∈ O, ∀ p' ∈ O,
+      Y p = Y p' → p.1 = p'.1 ∧ SameAngle p.2 p'.2 := by
+  have hs : IsCompact (({0} : Set ℝ) ×ˢ Set.Icc 0 (2 * π)) :=
+    isCompact_singleton.prod isCompact_Icc
+  have key : ∀ x ∈ (({0} : Set ℝ) ×ˢ Set.Icc 0 (2 * π)) ×ˢ (({0} : Set ℝ) ×ˢ Set.Icc 0 (2 * π)),
+      ∀ᶠ z in 𝓝 x, Y z.1 = Y z.2 → z.1.1 = z.2.1 ∧ SameAngle z.1.2 z.2.2 := by
+    rintro ⟨⟨t, a⟩, ⟨t', b⟩⟩ ⟨⟨ht, -⟩, ⟨ht', -⟩⟩
+    simp only [Set.mem_singleton_iff] at ht ht'
+    subst ht ht'
+    exact eventually_rel h a b
+  rw [← eventually_nhdsSet_iff_forall, hs.nhdsSet_prod_eq hs] at key
+  exact eventually_prod_self_iff.1 key
+
 /-- A thin collar. -/
-theorem exists_collar (h : IsCircularVacuumSolution δ Y) : ∃ ε, IsCollar δ ε Y := sorry
+theorem exists_collar (h : IsCircularVacuumSolution δ Y) : ∃ ε, IsCollar δ ε Y := by
+  obtain ⟨O, hO, hOinj⟩ := exists_rel_nhds h
+  obtain ⟨U, hUo, hsU, hUO⟩ := mem_nhdsSet_iff_exists.1 hO
+  set nf : ℝ × ℝ → ℝ :=
+    fun p => (fderiv ℝ Y p (0, 1)).1 ^ 2 + (fderiv ℝ Y p (0, 1)).2 ^ 2 with hnf
+  have hstrip : IsOpen (Set.Ioo (-δ) δ ×ˢ (Set.univ : Set ℝ)) := isOpen_Ioo.prod isOpen_univ
+  have hc : ContinuousOn nf (Set.Ioo (-δ) δ ×ˢ Set.univ) := by
+    have hD := h.smooth.continuousOn_fderiv_of_isOpen hstrip (by simp)
+    have h1 : ContinuousOn (fun p => fderiv ℝ Y p (0, 1)) (Set.Ioo (-δ) δ ×ˢ Set.univ) :=
+      hD.clm_apply continuousOn_const
+    exact ((continuous_fst.comp_continuousOn h1).pow 2).add
+      ((continuous_snd.comp_continuousOn h1).pow 2)
+  have hW := hc.isOpen_inter_preimage hstrip (isOpen_Ioi (a := (0 : ℝ)))
+  have hsub : ({0} : Set ℝ) ×ˢ Set.Icc 0 (2 * π) ⊆
+      (Set.Ioo (-δ) δ ×ˢ Set.univ ∩ nf ⁻¹' Set.Ioi 0) ∩ U := by
+    intro p hp
+    refine ⟨⟨⟨?_, trivial⟩, ?_⟩, hsU hp⟩
+    · rw [show p.1 = 0 from hp.1]; exact ⟨neg_lt_zero.2 h.pos, h.pos⟩
+    · obtain ⟨t, a⟩ := p
+      obtain ⟨ht, -⟩ := hp
+      simp only [Set.mem_singleton_iff] at ht
+      subst ht
+      have hP : fderiv ℝ Y (0, a) (0, 1) = (-sin a, cos a) := P_initial h (a, 0)
+      show 0 < nf (0, a)
+      simp only [hnf, hP]
+      nlinarith [sin_sq_add_cos_sq a]
+  obtain ⟨U1, W, hU1, -, h0U, hIW, hUW⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_Icc (hW.inter hUo) hsub
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU1 0 (h0U rfl)
+  have hmem : ∀ t ∈ Set.Ioo (-ε) ε, t ∈ U1 := fun t ht =>
+    hball (by rw [Real.ball_eq_Ioo, zero_sub, zero_add]; exact ht)
+  have key : ∀ t ∈ Set.Ioo (-ε) ε, ∀ θ : ℝ, ((t, toIcoMod two_pi_pos 0 θ) : ℝ × ℝ) ∈
+      (Set.Ioo (-δ) δ ×ˢ Set.univ ∩ nf ⁻¹' Set.Ioi 0) ∩ U := fun t ht θ =>
+    hUW ⟨hmem t ht, hIW ⟨(toIcoMod_mem_Ico two_pi_pos 0 θ).1,
+      by linarith [(toIcoMod_mem_Ico two_pi_pos 0 θ).2]⟩⟩
+  have hεδ : ε ≤ δ := by
+    by_contra hlt
+    push Not at hlt
+    have := (key δ ⟨by linarith [h.pos], hlt⟩ 0).1.1.1.2
+    exact lt_irrefl _ this
+  have hsδ : ∀ t ∈ Set.Ioo (-ε) ε, t ∈ Set.Ioo (-δ) δ := fun t ht =>
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  refine ⟨ε, ⟨hε, hεδ, ?_, ?_⟩⟩
+  · intro m hm
+    have ht := mem_slab.1 hm
+    have e : n2 Y m = nf (m.1, toIcoMod two_pi_pos 0 m.2.1) := by
+      simp only [n2, P, hnf]
+      rw [fderivY_sameAngle h (hsδ _ ht) (sameAngle_symm (sameAngle_toIcoMod m.2.1))]
+    rw [e]
+    exact (key m.1 ht m.2.1).1.2
+  · intro t ht t' ht' θ θ' e
+    have ea : Y (t, θ) = Y (t, toIcoMod two_pi_pos 0 θ) :=
+      Y_sameAngle h (hsδ t ht) (sameAngle_symm (sameAngle_toIcoMod θ))
+    have eb : Y (t', θ') = Y (t', toIcoMod two_pi_pos 0 θ') :=
+      Y_sameAngle h (hsδ t' ht') (sameAngle_symm (sameAngle_toIcoMod θ'))
+    have hr := hOinj _ (hUO (key t ht θ).2) _ (hUO (key t' ht' θ').2)
+      (ea.symm.trans (e.trans eb))
+    refine ⟨hr.1, ?_⟩
+    obtain ⟨k1, h1⟩ := sameAngle_toIcoMod θ
+    obtain ⟨k2, h2⟩ := hr.2
+    obtain ⟨k3, h3⟩ := sameAngle_toIcoMod θ'
+    exact ⟨k2 - k1 + k3, by simp only at h2; push_cast; linarith⟩
 
 theorem hasFDerivAt_fderivY_apply (h : IsCircularVacuumSolution δ Y) {q : ℝ × ℝ}
     (hq : q ∈ Set.Ioo (-δ) δ ×ˢ (Set.univ : Set ℝ)) (w : ℝ × ℝ) :
