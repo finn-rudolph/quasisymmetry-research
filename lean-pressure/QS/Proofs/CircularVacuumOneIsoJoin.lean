@@ -4,6 +4,7 @@ public import QS.Defs.CircularVacuumOne
 public import QS.Defs.IsodynamicJoin
 public import QS.Proofs.CircularVacuumOneJoin
 import QS.Proofs.CircularVacuumOneExistence
+import QS.Proofs.CircularVacuumOneBoozer
 import QS.Proofs.CircularVacuumIsoJoin
 import QS.Proofs.CircularVacuumCollar
 import QS.Proofs.RotationExampleOrbit
@@ -22,7 +23,7 @@ The field `B = -H + A` (poloidal part `-a⁻¹ ∂_θY/|∂_θY|²`, toroidal pa
 rotation `K = e_z × x` about the vertical axis, pairing `B · K = 1`, `∇lab = B × K` (speed
 `a = 1`, primitive `Ψ = lab`), and hence `|B|² K = B + ∇lab × B`. The regular action is the
 rotation, as in `RotationExample`, with the `orbit` clause vacuous on the join. The joint
-charts are the Boozer charts of `exists_boozerFamily` (open, see its docstring): the flux
+charts are the Boozer charts of `exists_boozerFamily` (`CircularVacuumOneBoozer`): the flux
 chart `G (t, ·, ·)` itself is not a joint chart when the pairing is one. -/
 
 @[expose] public section
@@ -127,25 +128,6 @@ theorem exists_nonconstant (h : IsPairingOneSolution δ Y) :
     rw [Real.dist_eq, sub_zero, abs_lt]; exact ⟨ht.1, ht.2⟩
   have := hball hdist t0
   exact sub_ne_zero.1 this
-
-/-! ### The Boozer charts -/
-
-/-- **Open: the Boozer chart family of the pairing-one collar.**
-
-In the flux chart `(θ, φ) ↦ G (t, θ, φ)` the two forms of `IsJointChart` are
-`b = -a(θ)⁻¹ dθ + dφ` and `c = κ dθ + dφ` with `κ = a |∂_θY|² / ρ²`, and `κ` is not constant
-on a leaf (on the join `κ = a/ρ²`). The joint chart is
-`X t (ϑ, ζ) = G (t, Σ t ϑ, ζ + pot (Σ t ϑ) - c₀ ϑ)`, where `Σ t` is the inverse of
-`θ ↦ 2π W(t, θ) / W(t, 2π)`, `W(t, θ) = ∫₀^θ (a⁻¹ + κ)`, and `c₀ = pot (2π) / (2π)`
-(normalize the closed form `b - c` on each leaf, statements/IsodynamicZeroPairingJoin.md,
-Witness). Then `b = -c₀ dϑ + dζ` and `c = (λ(t) - c₀) dϑ + dζ` with `λ = W(t, 2π)/(2π)`, the
-rotation translates `ζ` at unit speed, and the family is smooth in `t` (parametric integral,
-`ContDiffOn.parametric_intervalIntegral`, and the inverse function theorem for
-`(t, θ) ↦ (t, 2π W/W(t, 2π))`). -/
-theorem exists_boozerFamily (h : IsPairingOneSolution δ Y) (C : IsCollar δ ε Y) :
-    ∃ X : ℝ → ℝ × ℝ → E3, IsJointFamily (V Y ε) (field Y ε) (lab Y ε) (Set.Ioo (-ε) ε) X ∧
-      ∀ t ∈ Set.Ioo (-ε) ε, HasAngularOrbit (rotatePoint 0 north) (cross north) (X t) 1 0 1 :=
-  sorry
 
 /-! ### Leaves -/
 
