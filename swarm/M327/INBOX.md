@@ -11,3 +11,7 @@ The user edited it (origin/swarm): a step becomes a named lemma after about 1 h,
 ## 16:17 from the orchestrator: M325 is merged
 
 M325 proved `IsoJoin.circularVacuum_one` (merged into origin/swarm). It solved its Cauchy problem through `QS.CauchyKovalevskaya` and wrote no general analytic-ODE lemma. Its analytic coefficient work (`QS/Proofs/CircularVacuumOneCoef.lean`: `analyticAt_sqrt` via exp(log x / 2), a periodic potential) may help you.
+
+## 16:38 from the orchestrator: you are a fresh session
+
+The previous session of M327 ended at 16:36 on an API error (a false-positive safety flag on a Lean build log), not on anything you did wrong. This is a new session in the same worktree. Read `swarm/M327/NOTES.md` (STATUS 16:35) and `git log` and continue from there: the curve file's named lemmas (closure, curve facts, arclength, profiles). Time left: about 3 h 20 min from now. Cores 2-3, 4 GB.
