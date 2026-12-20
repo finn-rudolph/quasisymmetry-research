@@ -25,7 +25,7 @@ namespace QS.FlatCollar
 open Set Filter Topology Metric Real
 open scoped ContDiff Nat
 
-theorem norm_le_three_mul_d {w : E3} {M : ℝ} (h : ∀ i, |w i| ≤ M) : ‖w‖ ≤ 3 * M := by
+public theorem norm_le_three_mul_d {w : E3} {M : ℝ} (h : ∀ i, |w i| ≤ M) : ‖w‖ ≤ 3 * M := by
   have hM : 0 ≤ M := (abs_nonneg _).trans (h 0)
   have h2 : ‖w‖ ^ 2 ≤ (3 * M) ^ 2 := by
     rw [norm_sq_eq_coords]
