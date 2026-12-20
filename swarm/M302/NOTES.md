@@ -1,4 +1,4 @@
-STATUS 12:15 | now: writing the general congruent-line exclusion; script congruent.py for its identities | since last: circles.py ALL PASS (exact): congruent Möbius circles on a QS band in K are a rotation (I!=0) or vacuum (I=0) | next: congruent.py, then result.md
+STATUS 12:19 | now: writing result.md | since last: congruent.py ALL PASS (exact identities); general congruent-line exclusion written (NOTES section 2): a rotation in every branch except one non-analytic sub-case; all circle lines reduce to congruent ones | next: result.md, then the open sub-case
 
 # M302 notes
 
