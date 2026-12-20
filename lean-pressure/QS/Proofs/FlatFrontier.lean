@@ -30,8 +30,8 @@ The route of M280 proofs/B4.5 §2, "Σ":
    and the slab maxima, proved; the product chart of §1, `FlatFrontierCollar.exists_productChart`,
    open). B4.1c is not used: the join is rotation invariant by ZeroJoinTorus.
 3. C (`QS.FlatFrontierEstimates`, frozen): C.1 and the mean C.5.
-4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, from (25) (`FlatFixed.body`,
-   open) and the final integration (FlatFrontierFixed, M321). They carry R, S, O, G.
+4. E1 with E2a uses `flat_highModes`, open. E2b follows from (25) (`FlatFixed.body`,
+   X322) and the final integration (FlatFrontierFixed, M321).
 5. Σ: `FlatCollar.exists_departure_eq_zero` (FlatFrontierSum), proved.
 6. B4.5.0: `FlatCollar.continues_of_F_eq_zero` (FlatFrontierReduce).
 -/

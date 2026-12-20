@@ -20,7 +20,7 @@ open Set Filter Topology
 open scoped ContDiff Nat
 
 /-- Faà di Bruno at one point, for an outer map smooth at the image point only. -/
-theorem norm_iteratedFDeriv_comp_le_at' {E F G : Type*} [NormedAddCommGroup E]
+public theorem norm_iteratedFDeriv_comp_le_at' {E F G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : F → G} {f : E → F} {x : E}
     (hg : ContDiffAt ℝ ∞ g (f x)) (hf : ContDiffAt ℝ ∞ f x) (n : ℕ) {C D : ℝ}

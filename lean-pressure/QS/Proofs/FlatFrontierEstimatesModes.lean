@@ -224,7 +224,7 @@ theorem modes_iter {g : Signal} {η : ℝ} (hg : ∀ y ∈ strip η, ContDiffAt 
 
 /-! ### Smoothness of the coefficients up to the edge -/
 
-theorem modes_smooth {g : Signal} {η : ℝ} (hg : ∀ y ∈ strip η, ContDiffAt ℝ ∞ g y) (n : ℤ)
+public theorem modes_smooth {g : Signal} {η : ℝ} (hg : ∀ y ∈ strip η, ContDiffAt ℝ ∞ g y) (n : ℤ)
     (y : ℝ × ℝ) (hy : y.1 ∈ Icc 0 η) : ContDiffAt ℝ ∞ (modesOf g n) y := by
   have he : modesOf g n = fun q => ∫ τ in (0 : ℝ)..1, wt n τ * g (q.1, q.2, 2 * π * τ) :=
     funext fun q => modesOf_eq g n q

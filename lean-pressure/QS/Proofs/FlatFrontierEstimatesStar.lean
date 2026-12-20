@@ -58,7 +58,7 @@ theorem mean_eq (d : FlatCollar) (x : E3) :
   rw [div_eq_inv_mul]
 
 /-- The reference flux is smooth on the collar. -/
-theorem mean_smooth (d : FlatCollar) (hd : d.Valid) : ContDiffOn ℝ ∞ d.mean d.W := by
+public theorem mean_smooth (d : FlatCollar) (hd : d.Valid) : ContDiffOn ℝ ∞ d.mean d.W := by
   have hf : ContDiffOn ℝ ∞ (Function.uncurry fun x u => d.Ψ (rotatePoint d.o d.e u x))
       (d.W ×ˢ uIcc 0 (2 * π)) :=
     (hd.primitive.smooth.mono hd.sub).comp (contDiff_rotatePoint_uncurry_s d.o d.e).contDiffOn
@@ -68,7 +68,7 @@ theorem mean_smooth (d : FlatCollar) (hd : d.Valid) : ContDiffOn ℝ ∞ d.mean 
     rw [mean_eq, smul_eq_mul]
 
 /-- The reference flux is a value of the flux on the orbit (intermediate values). -/
-theorem mean_mem_orbit (d : FlatCollar) (hd : d.Valid) {x : E3} (hx : x ∈ d.W) :
+public theorem mean_mem_orbit (d : FlatCollar) (hd : d.Valid) {x : E3} (hx : x ∈ d.W) :
     ∃ u ∈ Icc 0 (2 * π), d.Ψ (rotatePoint d.o d.e u x) = d.mean x := by
   have hT : Continuous fun u => rotatePoint d.o d.e u x :=
     continuous_iff_continuousAt.2 fun t => (hasDerivAt_rotatePoint hd.frontier.unit x t).continuousAt
@@ -107,7 +107,7 @@ theorem profile_mean_smooth (d : FlatCollar) (hd : d.Valid) :
     exact ⟨_, hd.sub (hd.stable y hy u), hu⟩
 
 /-- The reference field is smooth on the collar. -/
-theorem star_smooth (d : FlatCollar) (hd : d.Valid) : ContDiffOn ℝ ∞ d.star d.W := by
+public theorem star_smooth (d : FlatCollar) (hd : d.Valid) : ContDiffOn ℝ ∞ d.star d.W := by
   have hR : ContDiff ℝ ∞ (rotationField d.o d.e) := contDiff_rotationField d.o d.e
   have hg : ContDiffOn ℝ ∞ (gradient d.mean) d.W := contDiffOn_gradient (mean_smooth d hd) hd.op
   have hA := profile_mean_smooth d hd
