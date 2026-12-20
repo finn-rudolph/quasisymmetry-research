@@ -18,13 +18,15 @@ import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinShear
 import QS.Proofs.FlatFrontierEstimates
 import QS.Lib.FrenetCross
+import QS.Proofs.RegularActionReverse
 
 /-! Lane M310, B4.5 (`statements/FlatFrontier.md`, M280 proofs/B4.5). Assembly.
 
 The route of M280 proofs/B4.5 §2, "Σ":
 1. Label reversal (normalization (i)): `FlatReverse`, proved.
-2. The collar of §1 (normalizations (ii), (iii), the objects and the product chart; choice 1 of
-   §4): `exists_flatCollar`, open.
+2. The sign of the speed (normalization (ii)), from J1: `exists_flatCollar`, proved from
+   `FlatReverse.frontierSetting_flip` and the open collar `exists_flatCollar_pos` (normalization
+   (iii), the objects and the product chart of §1; choice 1 of §4).
 3. C (`QS.FlatFrontierEstimates`, frozen): C.1 and the mean C.5.
 4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, open. They carry R, S, O, G.
 5. Σ: `FlatCollar.exists_departure_eq_zero` (FlatFrontierSum), proved.
@@ -37,21 +39,65 @@ namespace QS.FlatFrontierProof
 
 open Set
 
-/-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1). With the known side below, there is a
-normalized rotational collar on a band interval around `t₀`: after the sign change (ii)
-`(M, N, Φ_v, Z, e) ↦ (-M, -N, Φ_{-v}, -Z, -e)` the speed is positive, the primitive vanishes on
-the join, and the product chart `χ` with `ψ ∘ χ = ψ`, `X = ∂_ψ`, `R = ∂_φ` exists on
-`[-ε, ε] × ℝ²`. Uses B4.1a, B4.1c, B4.1d and J1 (`w(t₀) ≠ 0`). -/
-theorem exists_flatCollar (_h41a : FamilyTranslation) (_h41c : SymmetryOfMatch)
-    (_h41d : TranslationDefect) (_hJ1 : IsodynamicJoinGeometry)
+/-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1). With the known side below and the
+speed `B × Z = w ∇s` positive on the join, there is a normalized rotational collar on a band
+interval around `t₀`: positive speed, primitive vanishing on the join, and the product chart `χ`
+with `ψ ∘ χ = ψ`, `X = ∂_ψ`, `R = ∂_φ` on `[-ε, ε] × ℝ²`. Uses B4.1a (the primitive and the
+speed), B4.1c (the join is rotation invariant) and B4.1d (the form `l`). -/
+theorem exists_flatCollar_pos (_h41a : FamilyTranslation) (_h41c : SymmetryOfMatch)
+    (_h41d : TranslationDefect)
     {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
     {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
     (_h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (_hbelow : MatchesRotationOn V s (I ∩ Iio t₀) Z o e)
-    (_hjet : ∀ n, HasFluxStrengthJet B X t₀ n) :
+    (_hjet : ∀ n, HasFluxStrengthJet B X t₀ n)
+    (_hpos : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) (Z x)) (gradient s x)) :
+    ∃ d : FlatCollar, d.Valid ∧ IsBandInterval I d.I ∧ d.V = {x ∈ V | s x ∈ d.I} ∧
+      d.B = B ∧ d.s = s ∧ d.X = X ∧ d.o = o ∧ d.t₀ = t₀ ∧ d.Z = Z ∧ d.e = e := sorry
+
+/-- The collar after the sign normalization (ii): J1 gives `w(t₀) ≠ 0`, and if `w(t₀) < 0` the
+data `(-M, -N, Φ_{-v}, -Z, -e)` have positive speed. -/
+theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
+    (h41d : TranslationDefect) (hJ1 : IsodynamicJoinGeometry)
+    {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
+    {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hbelow : MatchesRotationOn V s (I ∩ Iio t₀) Z o e)
+    (hjet : ∀ n, HasFluxStrengthJet B X t₀ n) :
     ∃ d : FlatCollar, d.Valid ∧ IsBandInterval I d.I ∧ d.V = {x ∈ V | s x ∈ d.I} ∧
       d.B = B ∧ d.s = s ∧ d.X = X ∧ d.o = o ∧ d.t₀ = t₀ ∧
-      ((d.Z = Z ∧ d.e = e) ∨ (d.Z = -Z ∧ d.e = -e)) := sorry
+      ((d.Z = Z ∧ d.e = e) ∨ (d.Z = -Z ∧ d.e = -e)) := by
+  have hJ := hJ1 V B p s I X M N Φ Z o e t₀ h hbelow (hjet 1)
+  simp only [] at hJ
+  obtain ⟨w, _P, _A, _F₀, _K, hw, -, -, -, -, hrest⟩ := hJ
+  obtain ⟨x₀, hx₀V, hx₀s⟩ : ∃ x ∈ V, s x = t₀ := by
+    have hm := h.mem
+    rw [← h.band.label.image_eq] at hm
+    exact hm
+  have hx₀ : x₀ ∈ leaf V s t₀ := ⟨hx₀V, hx₀s⟩
+  have hG : cross (B x₀) (Z x₀) = w • gradient s x₀ := (hrest.1 x₀ hx₀).2.1
+  have hg : 0 < ‖gradient s x₀‖ ^ 2 := by
+    have := h.band.label.regular x₀ hx₀V
+    positivity
+  rcases lt_or_gt_of_ne hw with hneg | hpos
+  · have hp : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) ((-Z) x)) (gradient s x) := by
+      refine ⟨x₀, hx₀, ?_⟩
+      rw [Pi.neg_apply, RegularAction.cross_neg_right, hG, inner_neg_left, inner_smul_left,
+        real_inner_self_eq_norm_sq]
+      simp only [conj_trivial]
+      nlinarith
+    obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
+      exists_flatCollar_pos h41a h41c h41d (FlatReverse.frontierSetting_flip h)
+        (FlatReverse.matches_flip_iff.2 hbelow) hjet hp
+    exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inr ⟨hZ, he⟩⟩
+  · have hp : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) (Z x)) (gradient s x) := by
+      refine ⟨x₀, hx₀, ?_⟩
+      rw [hG, inner_smul_left, real_inner_self_eq_norm_sq]
+      simp only [conj_trivial]
+      positivity
+    obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
+      exists_flatCollar_pos h41a h41c h41d h hbelow hjet hp
+    exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inl ⟨hZ, he⟩⟩
 
 /-- **E1 with E2a** (M280 proofs/B4.5 §2; B4.5_E1b, B4.5_O4, B4.5_expansions; the rows R of
 M288). The high azimuthal modes of the departure are of order `F_τ^{1+η}` with arbitrary decay
@@ -65,13 +111,6 @@ theorem flat_highModes (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShe
 theorem flat_fixedModes (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShear)
     (_hC : FlatFrontierEstimates) (d : FlatCollar) (_hv : d.Valid)
     (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.FixedModes := sorry
-
-theorem matches_neg {V : Set E3} {s : E3 → ℝ} {D : Set ℝ} {Z : E3 → E3} {o e : E3}
-    (h : MatchesRotationOn V s D (-Z) o (-e)) : MatchesRotationOn V s D Z o e := by
-  intro t ht x hx
-  have := h t ht hx
-  simp only [Pi.neg_apply, rotationField, cross_neg_left'] at this
-  simpa [rotationField] using this
 
 /-- B4.5 with the known side below. -/
 theorem continues_of_below (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
@@ -101,7 +140,7 @@ theorem continues_of_below (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
     rwa [ho] at this
   rcases hZe with ⟨hZ, he⟩ | ⟨hZ, he⟩
   · rw [hZ, he] at hm'; exact hm'
-  · rw [hZ, he] at hm'; exact matches_neg hm'
+  · rw [hZ, he] at hm'; exact FlatReverse.matches_flip_iff.1 hm'
 
 /-- B4.5 from its companions. -/
 theorem flatFrontier_of (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)

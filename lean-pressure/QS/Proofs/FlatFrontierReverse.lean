@@ -3,12 +3,17 @@ module
 public import QS.Defs.FamilyTranslation
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import QS.Proofs.RegularActionReverse
+import QS.Lib.FrenetCross
 
-/-! Lane M310, B4.5 normalization (i) of M280 proofs/B4.5 §1: label reversal.
+/-! Lane M310, B4.5 normalizations (i) and (ii) of M280 proofs/B4.5 §1.
 
-Replacing `s, I, X, t₀` by `-s`, `-I`, `t ↦ X (-t)` and `-t₀` keeps the frontier setting, the
-flux jets of every order and the conclusion, and exchanges the two sides. So the known side may
-be taken below `t₀`. -/
+(i) Label reversal. Replacing `s, I, X, t₀` by `-s`, `-I`, `t ↦ X (-t)` and `-t₀` keeps the
+frontier setting, the flux jets of every order and the conclusion, and exchanges the two sides.
+So the known side may be taken below `t₀`.
+
+(ii) Sign of the generator. Replacing `(M, N, Φ_v, Z, e)` by `(-M, -N, Φ_{-v}, -Z, -e)` keeps
+the setting, the known side and the conclusion, and changes the sign of `B × Z`. -/
 
 public section
 
@@ -149,6 +154,49 @@ theorem continues_of_neg {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
     ordConnected_neg hEc, nonempty_neg hEn⟩, by simpa using hE, ?_⟩
   intro t ht x hx
   exact hm (-t) ht (by rw [leaf_neg, neg_neg]; exact hx)
+
+theorem matches_flip_iff {D : Set ℝ} {Z : E3 → E3} {o e : E3} :
+    MatchesRotationOn V s D (-Z) o (-e) ↔ MatchesRotationOn V s D Z o e := by
+  have hR : ∀ x, rotationField o (-e) x = -rotationField o e x := fun x => by
+    simp only [rotationField, cross_neg_left']
+  constructor
+  · intro h t ht x hx
+    have := h t ht hx
+    simp only [Pi.neg_apply, hR, neg_inj] at this
+    exact this
+  · intro h t ht x hx
+    have := h t ht hx
+    simp only [Pi.neg_apply, hR, neg_inj]
+    exact this
+
+theorem orbit_neg_pair {Φ : ℝ → E3 → E3} {K : E3 → E3} {X : ℝ × ℝ → E3} {M N : ℤ}
+    (h : HasAngularOrbit Φ K X M N (-1)) : HasAngularOrbit Φ K X (-M) (-N) 1 := by
+  unfold HasAngularOrbit at h ⊢
+  have hk : (1 : ℝ) • (((-N : ℤ) : ℝ), ((-M : ℤ) : ℝ)) = (-1 : ℝ) • ((N : ℝ), (M : ℝ)) := by
+    simp [Prod.smul_mk]
+  simp only [] at h ⊢
+  rw [hk]
+  exact h
+
+/-- The setting with the opposite generator. -/
+theorem frontierSetting_flip {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3}
+    {o e : E3} {t₀ : ℝ} (h : FrontierSetting V B p s I X M N Φ Z o e t₀) :
+    FrontierSetting V B p s I X (-M) (-N) (fun v => Φ (-v)) (-Z) o (-e) t₀ where
+  band := h.band
+  quasisymmetric := h.quasisymmetric
+  translation :=
+    ⟨h.translation.family, by simpa only [Int.natAbs_neg] using h.translation.coprime,
+      RegularAction.IsFreeCircleAction.reverse h.translation.action,
+      fun t ht => orbit_neg_pair (RegularAction.hasAngularOrbit_reverse (h.translation.orbit t ht))⟩
+  unit := by rw [norm_neg]; exact h.unit
+  mem := h.mem
+  known := by rw [matches_flip_iff, matches_flip_iff]; exact h.known
+
+theorem continues_flip_iff {Z : E3 → E3} {o e : E3} {t₀ : ℝ} :
+    FrontierSetting.Continues V s I (-Z) o (-e) t₀ ↔ FrontierSetting.Continues V s I Z o e t₀ := by
+  constructor
+  · rintro ⟨E, hE, ht, hm⟩; exact ⟨E, hE, ht, matches_flip_iff.1 hm⟩
+  · rintro ⟨E, hE, ht, hm⟩; exact ⟨E, hE, ht, matches_flip_iff.2 hm⟩
 
 end QS.FlatReverse
 
