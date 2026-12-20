@@ -6,34 +6,44 @@ $\mathbb Q$ (Singular, FLINT).
 
 ## Most important first
 
-1. **M278's open configuration is locally impossible for real $g$.** That configuration is a logarithmic place with
-   ratio $r=-1$, divergent spin ($T\sim tk$, $g=t^2$), the third harmonic active and $H=j_2/n\ne0$.
-   - I imposed the three pair identities of X158 (2) as exact constraints on the formal series at the place:
-     $N\in\mathrm{span}(u^{\pm1},u^{\pm3})$, $DN=nA$, and the $B$ relation. The series carries $H$ symbolically.
-   - The series then has no solution. Six equations at order six suffice: $M_3,M_4,M_5,B_5,M_6,B_6$, in the
-     unknowns $(W,P,X_2,\rho_3,n^4)$.
-   - No global argument is needed: neither (J1)–(J4), nor the fractional-exponent step, nor "every infinity has the
-     same type".
-   - Evidence, exact unit ideals over $\mathbb Q$:
-     - 13 rational slices of $g$;
-     - the brief's profile point, i.e. the fractional branch $z^{3/2}$ at $g=-1/4$;
-     - the exceptional values $g=-1,-1/7,-1/13,-1/4$.
-   - With $g$ symbolic the reduced system is written out exactly ([out/sym_real_6.json](out/sym_real_6.json)). Its
-     Gröbner basis is running on the cluster (three requests, five jobs).
-   - **Gap: non-real $g$ is not covered.** Then $b_{11}=3\,\mathrm{Im}\,g\ne0$ and $P$ is not forced real. See §2.4.
-2. **X158 §5 with shear, first harmonic only: transfers.** X151's Theorem P "Excluding mixtures" already carries
-   $H$. Its bounded-pole side uses $Q,C,M$, plus $N$ at order zero, where the first harmonic does not enter.
-3. **X158 §5 with shear, third harmonic: reduced to one partner comparison.**
-   - All logarithmic places are bounded with $r=-3/4$.
-   - At such a pole the equation $M$ forces $X_{4/3}=0$ when $H\ne0$ (exact).
-   - Each ordinary-pole type pins $H$ to a number: fast $-65/48$; linear tilt $-245/432$ and $-72608895/5438224$.
-   - The full comparison: see §3.3 (RESULT PENDING).
-4. **Transfers by argument** (§4):
-   - ratios $-2/3$, $-7/16$, and $-3/4$ with divergent spin;
-   - $r=-1$ with the first harmonic (it forces $H=0$);
-   - bounded $r=-1$ with the third harmonic (an $h^{1/2}$ exponent that cannot occur);
-   - X85 (constant curvature).
-   - Theorem A: read, not rerun.
+**(K) is not proved, but it is reduced to a short explicit list. All of it is local and computable.** The split is
+by the extreme active harmonic $m$.
+
+1. **$m=1$ (first harmonic only): (K) holds with shear,** by transfer arguments (§3.2, §4). There is no new gap.
+   - $H\ne0$ kills every divergent place:
+     - at $r=-1$: $N_1=-\tfrac{2i}5g^2H/n\ne0$, but the first harmonic starts at order 3;
+     - at $-3/4$: this needs $e=4$;
+     - at $-2/3$, $-7/16$: exponent count.
+   - X151 Theorem P's "Excluding mixtures" already carries $H$, and its inputs do not see the pair.
+   - So the data lie on the $\lambda=2$ conic ($\Gamma_3$).
+   - What this rests on, as before: X158 L §§1–3, Theorem A (read, not rerun with shear), X85, X151 Theorem P.
+2. **$m=3$ (third harmonic active).**
+   - **(a) The configuration M278 left open is locally impossible for real $g$.** That configuration is a
+     logarithmic place with $r=-1$, divergent spin and shear.
+     - The three pair identities of X158 (2), imposed as exact constraints on the formal series, leave no solution.
+     - Six equations at order 6 suffice: $M_3,M_4,M_5,B_5,M_6,B_6$.
+     - Exact unit ideals over $\mathbb Q$ (§2):
+       - 13 rational $g$;
+       - the brief's fractional branch $z^{3/2}$ at $g=-1/4$;
+       - the exceptional $g=-1,-1/7,-1/13,-1/4$ and $2g^2+21g+2=0$.
+     - No global (J1)–(J4) step is needed.
+     - With $g$ symbolic: the exact system is in git, and its Gröbner basis is on the cluster (5 jobs).
+   - **(b) Bounded places.**
+     - The only bounded logarithmic places are $r=-3/4$: bounded $r=-1$ would need an $h^{1/2}$ exponent, and
+       $r=-1/2$ has $e=6>4$.
+     - At $r=-3/4$, $M$ forces $X_{4/3}=0$ when $H\ne0$ (exact).
+   - **(c) Ordinary poles beside them (X158 §5 with $H$).**
+     - Both linear-tilt types are **excluded**: unit ideals over $\mathbb Q$, with the bounded side through $h^4$
+       (§3.3).
+     - The fast type pins $H=-65/48$ and leaves a zero-dimensional system through $h^4$. RESULT PENDING at $h^5$.
+3. **What remains for (K)** (all for $m=3$):
+   - non-real $g$ at the $r=-1$ divergent place (§2.4; not computed);
+   - the fast partner (§3.3);
+   - $g=-1/6$ and the fields $6g^2+115g+10$, $2g^2+61g+5$ over $\mathbb Q$ (unit mod primes: §2.3);
+   - the cluster run with $g$ symbolic.
+
+   If these close, the $m=3$ data lie on the $\lambda=4/3$ conic with an index-three pair: M278's two isolated points,
+   which do not close.
 
 ## 1. Setting and the constraints
 
@@ -133,7 +143,7 @@ the brief's local solution $(P,W,H)=(-5/14,-59/56,25/112)$ of order $5/2$, and t
 | $-1$ | unit (integer branch; $3/5$ excluded as above) | [out/batch_exc2.txt](out/batch_exc2.txt) |
 | $-1/7$, $-1/13$ | unit | [out/batch_exc2.txt](out/batch_exc2.txt), [out/batch_exc.txt](out/batch_exc.txt) |
 | $-1/6$ | **no answer** (Singular, 400 s, 10 equations) | [out/batch_exc2.txt](out/batch_exc2.txt) |
-| $2g^2+21g+2=0$ | unit mod 32003; over $\mathbb Q$: PENDING | [out/batch_quad.txt](out/batch_quad.txt) |
+| $2g^2+21g+2=0$ | unit mod 32003 (2 s) and over $\mathbb Q$ (876 s) | [out/batch_quad.txt](out/batch_quad.txt) |
 | $6g^2+115g+10=0$, $2g^2+61g+5=0$ | PENDING | [out/batch_quad.txt](out/batch_quad.txt) |
 | $0$ | not a divergent-spin place | |
 

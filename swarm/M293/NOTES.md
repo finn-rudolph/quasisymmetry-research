@@ -1,4 +1,4 @@
-STATUS 13:02 | now: fast partner beside bounded r=-3/4 poles (bounded side through h^5, partner34.py 5 f); quadratic-field slices over Q | since last: both linear-tilt partners EXCLUDED (unit ideal, bounded through h^4); fast partner dim 0 at h^4; result.md drafted | next: fast partner, finish result.md
+STATUS 13:32 | now: fast partner at bounded h^5 (partner34b.py 5 f elim), modular slices (batch3.py), quadratic field 2g^2+61g+5 over Q; result.md written with PENDING marks | since last: 2g^2+21g+2 UNIT over Q; 6g^2+115g+10 UNIT mod 32003 (Q: timeout); partner34b (FLINT->Singular) reproduces linear partner UNIT | next: fill PENDING, sync, end
 
 # M293 notes
 
@@ -84,4 +84,20 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 - Quadratic field 2g^2+21g+2 (order 6): UNIT mod 32003 (2 s); over Q running.
 - result.md drafted (PENDING marks to fill).
 
-## Running / next
+## Running / next (13:32)
+
+- out/partner34b_5_f.txt: fast partner, bounded side through h^5 (M15), eliminant to N if dim 0.
+- out/batch_modp.txt: quadratic fields mod 65521, 49157; g=-1/6 mod primes at orders 6 and 7.
+- out/batch_quad.txt: 2g^2+61g+5 over Q.
+- Cluster: gb_real_p (33844568, 33844570), unit_msolve (33844572, 33844573), gb_real_q (33844849). Read the
+  RESULT lines; [1] confirms Sec. 2.1 of result.md for all real g off Lambda.
+
+## For a successor (what to do next, in order)
+
+1. Non-real g at the r=-1 divergent third-harmonic place (result.md Sec. 2.4): `gelim.py 6 complex` (place.py
+   real=False keeps b11, c03 free), then substitute b11 = -3S(g-gb)/2, the reality values of c03-c21, P, W
+   (linear in P, Pb, W given g, gb), Groebner in (g, gb, X2, rho3, y). Expect [1].
+2. Fast partner beside bounded r=-3/4 poles (partner34b.py): if h^5 does not give [1], add the fast pole's C at order
+   5 and its M, N (X151 fast_hard.py), or bounded h^6.
+3. g=-1/6: batch3.py at order 7, then over Q.
+4. Rerun X158 Theorem A checks with j2 asserted symbolic.

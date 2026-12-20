@@ -1,0 +1,3 @@
+alg=6*g**2+115*g+10 | L 6 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 5)] | equations: ['M3', 'M4', 'C5', 'B5', 'M6', 'N6', 'B6'] | series 44 s
+   char 65521 : UNIT | 2 s
+   char 49157 : UNIT | 1 s
