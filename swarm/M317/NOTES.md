@@ -1,4 +1,4 @@
-STATUS 14:45 | now: Prop A test lemmas | since last: A3 (IsoJoin.exactOrder_of_family) proved, standard axioms (label-jet induction + flatness calculus); merged origin/swarm (A4 proved by M316) | next: Prop A — see whether J/Δ can be done on JoinCore without re-basing 34's High files
+STATUS 15:02 | now: done, result.md written | since last: final builds and axiom audit at 6688daa (merged origin/swarm 742def1); Order's coeff renamed frameCoeff (clash with Layer) | next: — (Prop A's four test lemmas open; see result.md)
 
 # M317 notes
 
