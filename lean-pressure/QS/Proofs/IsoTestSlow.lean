@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.IsoTestView
 public import QS.Proofs.IsoTestLemma2
+public import QS.Proofs.IsoTestTower
 public import QS.Proofs.IsodynamicJoinLayer
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Analysis.Calculus.Deriv.MeanValue

@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 
 /-! Lane M326. The function-level inputs of the slow test (M287 §2.3): Lemma 1 (G2) as an
 identity on the join (the constancy of the pressure's normal derivative is in
-`IsoTestPressure`), the tower G5 for `X^n Λ`, and
+`IsoTestPressure`, the tower G5 for `X^n Λ` in `IsoTestTower`), and
 Lemma 2 (G6) for functions: a tangential law `T (X^j Λ) = 2 r b² J / ρ` on the join forces
 `X^j Λ` to be constant there.
 
@@ -95,14 +95,6 @@ theorem pressure_X (hx : x ∈ b.S) :
     linarith
   rw [along_X, along_X, along, balance hx.1, hDB, field hx, N_dstar hxU, h2]
   ring
-
-/-- **Open (G5 of M287, the tower).** Every transverse derivative of the squared strength is
-a trace: rotation invariant (true on `U`) and analytic along the paths of the join.
-Route (M287 §2.3 G5): `b, ρ, k, z, ℓ ∈ 𝒯ₙ` by induction, with `X ρ = ℓ z ρ`, Lemma 1 for
-`X b`, `ℓ = 1/(b ρ)`, `X (z ρ) = -ℓ q t ρ`, `X k = ℓ (T q + k² + q²)`, `T4` (`X^m A` constant on
-the join) and `T4′` (`X^m p` constant on the join). -/
-theorem tower (b : Join) (hα : b.α b.c ≠ 0) (n : ℕ) :
-    b.Trace ((along b.f.X)^[n] (Lam b)) := sorry
 
 /-- G6 (Lemma 2 of M181) for functions on the join. -/
 theorem lemma2 {j : ℕ} (hj : 0 < j)
