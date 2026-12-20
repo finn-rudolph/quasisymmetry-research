@@ -1,4 +1,4 @@
-STATUS 13:32 | now: fast partner at bounded h^5 (partner34b.py 5 f elim), modular slices (batch3.py), quadratic field 2g^2+61g+5 over Q; result.md written with PENDING marks | since last: 2g^2+21g+2 UNIT over Q; 6g^2+115g+10 UNIT mod 32003 (Q: timeout); partner34b (FLINT->Singular) reproduces linear partner UNIT | next: fill PENDING, sync, end
+STATUS 13:49 | now: g=-1/6 order 7 over Q (batch2.py, out/batch_m16_q7.txt, timeout 1500 s); result.md final apart from that | since last: fast partner at bounded h^5 UNIT over Q in two engines (all three ordinary partners excluded beside bounded r=-3/4); non-real g: 17 slices UNIT over Q at order 6 (H=1/4 forced by reality), family not symbolic; quadratic fields, g=-1/6 UNIT mod primes | next: end
 
 # M293 notes
 
@@ -84,6 +84,19 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 - Quadratic field 2g^2+21g+2 (order 6): UNIT mod 32003 (2 s); over Q running.
 - result.md drafted (PENDING marks to fill).
 
+- 13:35-13:47 (Opus):
+  - Fast partner, bounded side through h^5 (C0 M0 M3 Q6 M6 M9 M12 M15) + pc30 pC3 pC4: UNIT over Q, partner34.py
+    (232 s, out/partner34_5f.txt) and partner34b.py (1332 s, out/partner34b_5_f.txt); UNIT mod 32003, 65521.
+  - 6g^2+115g+10, 2g^2+61g+5: UNIT mod 32003, 65521, 49157; over Q no answer in 900 s (out/batch_quad.txt,
+    out/batch_modp.txt). g=-1/6: UNIT mod 65521, 49157 (order 6), mod 32003, 65521 (order 7).
+  - Non-real g: cplx.py (loc2 complex mode; slice (g-a)^2+b^2=0; conj S->-S, g->2a-g, P<->Pb; reality at orders 0,1:
+    b11=-3S(g-a), c03 from c30 real, P,Pb,W from d,H,b20 real). Every slice: H=1/4 (P=(18g+13)/68 at 1/3+i/2,
+    P=(g+10)/13 at -2+i; d=-9a-1/2 at both; out/cplx_diag.txt). Order 6 (M4 M5 B5 M6 N6 B6): UNIT mod 32003, 65521 at
+    7 slices (out/cplx_6.txt), over Q at 1/3+i/2 and the others (out/cplx_6_q.txt). Order 5 (M4 M5 B5) suffices at
+    1/3+i/2. Ten more slices with Re g at special values (-1/2, 1/2, -1/4, -1/6, -1, 0, -1/7) and 5+7i: UNIT over Q
+    and mod 32003 (out/cplx_6_special.txt). Scope: generic (a,b) only; special curves not excluded.
+  - 13:48: g=-1/6 at order 7 over Q started (out/batch_m16_q7.txt; mod 32003 UNIT again).
+
 ## Running / next (13:32)
 
 - out/partner34b_5_f.txt: fast partner, bounded side through h^5 (M15), eliminant to N if dim 0.
@@ -94,10 +107,9 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 
 ## For a successor (what to do next, in order)
 
-1. Non-real g at the r=-1 divergent third-harmonic place (result.md Sec. 2.4): `gelim.py 6 complex` (place.py
-   real=False keeps b11, c03 free), then substitute b11 = -3S(g-gb)/2, the reality values of c03-c21, P, W
-   (linear in P, Pb, W given g, gb), Groebner in (g, gb, X2, rho3, y). Expect [1].
-2. Fast partner beside bounded r=-3/4 poles (partner34b.py): if h^5 does not give [1], add the fast pole's C at order
-   5 and its M, N (X151 fast_hard.py), or bounded h^6.
-3. g=-1/6: batch3.py at order 7, then over Q.
+1. Non-real g with (a,b) symbolic (result.md Sec. 2.4): the slices are fast (GB < 1 s), so the family should be
+   feasible: place.py real=False with g and gb = conj(g) both symbolic, b11 = -3S(g-gb)/2, reality values of c03,
+   P, Pb, W (linear), Groebner in (g, gb, X2, rho3, y) with the pivot guards. Expect [1] off a finite list of curves.
+2. Cluster results gb_real_p / gb_real_q / unit_msolve (real g symbolic).
+3. Over Q: g=-1/6 (order 7), 6g^2+115g+10, 2g^2+61g+5 (all UNIT mod primes).
 4. Rerun X158 Theorem A checks with j2 asserted symbolic.

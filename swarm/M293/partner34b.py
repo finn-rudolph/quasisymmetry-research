@@ -184,7 +184,8 @@ for j in types:
         polys.append('vS^2+1')
     sv = sorted(used) + ['zh', 'zn']
     allq = list(peq) + list(beqs)
-    script = singular.ring(0, sv, 'dp') + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
+    CH = int([x for x in sys.argv if x.startswith('char=')][0][5:]) if any(x.startswith('char=') for x in sys.argv) else 0
+    script = singular.ring(CH, sv, 'dp') + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
     script += singular.emit('dim', 'dim(G)') + singular.emit('G', 'G')
     if 'elim' in sys.argv:
         others = '*'.join(v for v in sv if v not in ('vN', 'vnu'))
@@ -198,5 +199,5 @@ for j in types:
     G = run.values['G']
     if 'factors' in run.values:
         print('partner', j, ': eliminant in N, factors:', run.values['factors'][:3000], '| multiplicities', run.values['mult'], flush=True)
-    print('partner', j, ': variables', sv, '| equations', allq, '| dim', run.values['dim'], '|',
+    print('partner', j, ': char', CH, ': variables', sv, '| equations', allq, '| dim', run.values['dim'], '|',
           'UNIT' if G.strip() == '1' else 'BASIS ' + G[:2500], '| %.0f s' % (time.time() - t1), flush=True)

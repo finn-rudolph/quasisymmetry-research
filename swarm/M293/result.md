@@ -26,24 +26,38 @@ by the extreme active harmonic $m$.
        - 13 rational $g$;
        - the brief's fractional branch $z^{3/2}$ at $g=-1/4$;
        - the exceptional $g=-1,-1/7,-1/13,-1/4$ and $2g^2+21g+2=0$.
+     - The other exceptional values give unit ideals mod two or three primes (CLAIM); over $\mathbb Q$ there was no
+       answer in 400–900 s (§2.3). These are $g=-1/6$, $6g^2+115g+10=0$ and $2g^2+61g+5=0$.
      - No global (J1)–(J4) step is needed.
-     - With $g$ symbolic: the exact system is in git, and its Gröbner basis is on the cluster (5 jobs).
+     - With $g$ symbolic: the exact system is in git, and its Gröbner basis is on the cluster (5 jobs). Slices cannot
+       rule out isolated special $g$; this run can.
+   - **(a′) Non-real $g$ at the same place: every slice tested is excluded, but the family is not** (§2.4,
+     [cplx.py](cplx.py)).
+     - Reality of the profiles at orders 0 and 1 fixes $P$ and $W$ and forces $H=1/4$.
+     - Order 6 then gives the unit ideal over $\mathbb Q$ at 17 slices $g=a+ib$. Nine of them have real part at a
+       special real value: $\pm1/2$, $-1/4$, $-1/6$, $-1$, $0$ or $-1/7$. Mod 32003 and 65521 agree. Order 5 is
+       enough at $g=1/3+i/2$.
+     - Scope: a slice sees only generic $(a,b)$. Special curves in the $(a,b)$-plane are not excluded.
    - **(b) Bounded places.**
      - The only bounded logarithmic places are $r=-3/4$: bounded $r=-1$ would need an $h^{1/2}$ exponent, and
        $r=-1/2$ has $e=6>4$.
      - At $r=-3/4$, $M$ forces $X_{4/3}=0$ when $H\ne0$ (exact).
-   - **(c) Ordinary poles beside them (X158 §5 with $H$).**
-     - Both linear-tilt types are **excluded**: unit ideals over $\mathbb Q$, with the bounded side through $h^4$
-       (§3.3).
-     - The fast type pins $H=-65/48$ and leaves a zero-dimensional system through $h^4$. RESULT PENDING at $h^5$.
-3. **What remains for (K)** (all for $m=3$):
-   - non-real $g$ at the $r=-1$ divergent place (§2.4; not computed);
-   - the fast partner (§3.3);
-   - $g=-1/6$ and the fields $6g^2+115g+10$, $2g^2+61g+5$ over $\mathbb Q$ (unit mod primes: §2.3);
-   - the cluster run with $g$ symbolic.
+   - **(c) No ordinary pole lies beside a bounded $r=-3/4$ place: all three types are excluded, exactly over
+     $\mathbb Q$** (X158 §5 with $H$; §3.3).
+     - Linear tilt, $Y^2=-1/9$ and $Y^2=5/583$: unit ideals with the bounded side through $h^4$ (21 s and 53 s).
+     - Fast: $H=-65/48$, and the system is zero-dimensional through $h^4$. Through $h^5$ it is a unit ideal over
+       $\mathbb Q$ in two independent conversions: [partner34.py](partner34.py) in 232 s and
+       [partner34b.py](partner34b.py) in 1332 s. Mod 32003 and mod 65521 agree.
+     - Linear tilt with divergent spin is excluded by X151 Theorem K (read, not rerun).
+3. **What remains for (K)** (all for $m=3$, all local):
+   - real $g$: the cluster run with $g$ symbolic (isolated special $g$);
+   - non-real $g$: $(a,b)$ symbolic (special curves in the $(a,b)$-plane);
+   - over-$\mathbb Q$ confirmation for $g=-1/6$ and the fields $6g^2+115g+10$, $2g^2+61g+5$;
+   - Theorem A with shear (read, not rerun).
 
-   If these close, the $m=3$ data lie on the $\lambda=4/3$ conic with an index-three pair: M278's two isolated points,
-   which do not close.
+   If these close, then for $m=3$ the only logarithmic places are bounded $r=-3/4$ places with no ordinary pole
+   beside them. X158's period argument then puts the data on the $\lambda=4/3$ conic with an index-three pair. These
+   are M278's two isolated points, which do not close. That step was read, not rechecked with shear.
 
 ## 1. Setting and the constraints
 
@@ -142,29 +156,55 @@ the brief's local solution $(P,W,H)=(-5/14,-59/56,25/112)$ of order $5/2$, and t
 | $-1/4$ | unit (both branches) | [out/loc2_quarter_den2.txt](out/loc2_quarter_den2.txt) |
 | $-1$ | unit (integer branch; $3/5$ excluded as above) | [out/batch_exc2.txt](out/batch_exc2.txt) |
 | $-1/7$, $-1/13$ | unit | [out/batch_exc2.txt](out/batch_exc2.txt), [out/batch_exc.txt](out/batch_exc.txt) |
-| $-1/6$ | **no answer** (Singular, 400 s, 10 equations) | [out/batch_exc2.txt](out/batch_exc2.txt) |
-| $2g^2+21g+2=0$ | unit mod 32003 (2 s) and over $\mathbb Q$ (876 s) | [out/batch_quad.txt](out/batch_quad.txt) |
-| $6g^2+115g+10=0$, $2g^2+61g+5=0$ | PENDING | [out/batch_quad.txt](out/batch_quad.txt) |
+| $-1/6$ | unit mod 65521 and 49157 (order 6), mod 32003 and 65521 (order 7): CLAIM. Over $\mathbb Q$: no answer (400 s) | [out/batch_modp.txt](out/batch_modp.txt), [out/batch_exc2.txt](out/batch_exc2.txt) |
+| $2g^2+21g+2=0$ | unit over $\mathbb Q$ (876 s); mod 32003, 65521, 49157 | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
+| $6g^2+115g+10=0$ | unit mod 32003, 65521, 49157: CLAIM. Over $\mathbb Q$: no answer (900 s) | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
+| $2g^2+61g+5=0$ | unit mod 32003, 65521, 49157: CLAIM. Over $\mathbb Q$: no answer (900 s) | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
 | $0$ | not a divergent-spin place | |
 
-### 2.4 Non-real $g$ (open)
+### 2.4 Non-real $g$ (slices)
 
 The places in question are never real: $x\to Jn$ is imaginary. So $g$ need not be real. X151 obtained
 $g\in\mathbb R$ from $P=(g-1)/(2g-1)$, which was forced by $N_1=0$. That equation is gone here: $N_1$ is the
 amplitude of the third harmonic.
 
-With real profiles the order-zero and order-one values give, for $J=i$, $g=a+ib$:
-- $b_{11}=3b$;
-- $c_{03}-c_{21}$ fixed by the reality of $c_{30}$;
-- $\mathrm{Im}\,d=\mathrm{Im}\,H=\mathrm{Im}\,b_{20}=0$. These are three real linear equations in $(\mathrm{Re}P,\mathrm{Im}P,W)$.
+**Engine** ([cplx.py](cplx.py)): loc2 in complex mode, so $b_{11}$ and $c_{03}$ are free.
+- The slice is $(g-a)^2+b^2=0$. Together with $S^2+1=0$ this covers $J=\pm i$ and $g=a\pm ib$.
+- Conjugation is $S\to-S$, $g\to2a-g$, $P\leftrightarrow\bar P$. The profile constants, $n$ and $W$ are real.
+- Reality is imposed at orders 0 and 1 only:
+  - $\Delta$ real gives $b_{11}=-3S(g-a)$, that is $b_{11}=3b$;
+  - $c_{30}$ real solves $c_{03}$;
+  - $d,H,b_{20}$ real give three linear equations, solved for $P,\bar P,W$.
+- Later profile jets are left without their reality. That is a relaxation, so a unit ideal excludes the slice.
 
-So for $b\ne0$, $P$ and $W$ are functions of $(g,\bar g)$, and only $(X_2,\rho_3,n^4)$ remain free. Counting:
-- the six equations above, with $b_{11}\ne0$ in the rows, have three unknowns over the two-parameter family
-  $(g,\bar g)$;
-- this is overdetermined by one, the same margin as the real case.
+**Reality fixes the order-one data** ([out/cplx_diag.txt](out/cplx_diag.txt)):
 
-**Not computed.** It needs the series with $b_{11},c_{03}$ free ([place.py](place.py) has `real=False`), the
-reality substitution with $\bar g$ an independent variable, and a Gröbner basis in $(g,\bar g,X_2,\rho_3,n^4)$.
+| $g$ | $P$ | $W$ | $d$ | $b_{20}$ |
+|---|---|---|---|---|
+| $1/3+i/2$ | $(18g+13)/68$ | $-3289/3672$ | $-7/2$ | $44593/22032$ |
+| $-2+i$ | $(g+10)/13$ | $467/936$ | $35/2$ | $-635/468$ |
+
+- In both rows $\bar P$ equals the conjugate of $P$, and $d,H,b_{20}$ minus their conjugates vanish.
+- **$H=1/4$ at all 17 slices.** Both rows fit $d=-9a-\tfrac12$ (heuristic).
+- So for $b\ne0$ the only unknowns left are the resonant coefficients (in $U_2$, $U_3$), $n$, and the pair amplitudes.
+
+**Results** (equations $M_4,M_5,B_5,M_6,N_6,B_6$; free coefficients in $U_2$, $U_3$; guards $H\ne0$, $n\ne0$):
+
+| $g$ | order | mod 32003, 65521 | over $\mathbb Q$ |
+|---|---|---|---|
+| $1/3+i/2$ | 6 | unit | unit |
+| $-2+i$, $1+2i$, $-1/4+i/3$, $3+i/5$, $-5/7+3i/2$, $2/3+7i/4$ | 6 | unit | unit |
+| $1/3+i/2$ | 5 ($M_4,M_5,B_5$) | unit (mod 32003) | unit |
+| real part at special real values ($\Lambda$, $\pm1/2$): $-1/2+i$, $-1/2+i/10$, $1/2+i$, $-1/4+i$, $-1/6+i/2$, $-1+i$, $i$, $i/3$, $-1/7+2i$; also $5+7i$ | 6 | unit (mod 32003) | unit |
+
+Files: [out/cplx_6.txt](out/cplx_6.txt), [out/cplx_6_q.txt](out/cplx_6_q.txt) and
+[out/cplx_6_special.txt](out/cplx_6_special.txt). In all, 17 slices give unit ideals over $\mathbb Q$, and
+$H=1/4$ at every one. Each Gröbner basis takes under 1 s.
+
+**Scope.** These are exact statements at 17 points of the $(a,b)$-plane. A rational slice sees only the generic
+fibre. It does not exclude curves where a reality pivot or a `linear_units` pivot vanishes, nor curves along which
+the order-6 system has a solution. So for non-real $g$ the exclusion is **heuristic for the family.** The fast
+slices suggest that a computation with $(a,b)$ symbolic is feasible (§7).
 
 ## 3. X158 §5 with shear
 
@@ -216,9 +256,29 @@ $c_{30}-c_{12}=1/16$. The bounded side uses $Q,C,M$ only. Each type pins $H$:
 - linear $Y^2=-1/9$ ($d=-8/9$): $H=-245/432$;
 - linear $Y^2=5/583$: $H=-72608895/5438224$.
 
-The Gröbner bases of bounded side plus partner:
-- through $h^2$: dimensions 2, 1, 1. No contradiction yet ([out/partner34_2.txt](out/partner34_2.txt)).
-- through $h^4$: PENDING ([out/partner34_4.txt](out/partner34_4.txt)).
+The Gröbner bases of bounded side plus partner, with guards $H\ne0$, $n\ne0$ (Singular):
+
+| bounded side through | fast ($d=4$) | linear $Y^2=-1/9$ | linear $Y^2=5/583$ |
+|---|---|---|---|
+| $h^2$ | dim 2 | dim 1 | dim 1 |
+| $h^4$ | dim 0 over $\mathbb Q$; mod 32003 agrees | **unit** over $\mathbb Q$ (21 s) | **unit** over $\mathbb Q$ (53 s) |
+| $h^5$ | **unit** over $\mathbb Q$ (232 s); unit mod 32003 (4 s) and 65521 (5 s) | | |
+
+Files:
+- $h^2$: [out/partner34_2.txt](out/partner34_2.txt);
+- $h^4$: [out/partner34_4.txt](out/partner34_4.txt); the second engine [partner34b.py](partner34b.py) repeats the
+  $Y^2=-1/9$ unit in 81 s ([out/partner34b_4_0.txt](out/partner34b_4_0.txt)) and the fast mod-32003 basis
+  ([out/partner34b_4_f_p32003.txt](out/partner34b_4_f_p32003.txt));
+- $h^5$: [out/partner34_5f.txt](out/partner34_5f.txt) (rows $C_0,M_0,M_1,Q_2,M_2,M_3,M_4,M_5$ of the bounded side, with
+  $p_{c30},C_3,C_4$ of the partner); [out/partner34b_5_f_p32003.txt](out/partner34b_5_f_p32003.txt),
+  [out/partner34b_5_f_p65521.txt](out/partner34b_5_f_p65521.txt).
+
+In the fast case through $h^4$ the solution set is finite. The next row, $M_5$, is incompatible with it.
+The bounded side is a relaxation, since it drops the pair rows, so each unit ideal is valid as it stands.
+
+**So, when $m=3$, no ordinary pole of $k$ lies beside a bounded $r=-3/4$ place** (exact, internally checked). The
+fourth type, linear tilt with divergent spin, is excluded by X151 Theorem K. That theorem was read, not rerun with
+shear.
 
 ## 4. Transfers by argument
 
@@ -246,19 +306,33 @@ The Gröbner bases of bounded side plus partner:
 
 ## 6. What failed or is unfinished
 
-- Symbolic-$g$ Gröbner basis: on the cluster, not finished.
-- $g=-1/6$: no answer (Singular, 400 s).
-- Two quadratic exceptional fields: PENDING.
-- Non-real $g$ (§2.4): not computed. Until then the local exclusion of §2 holds only for real $g$.
-- §3.3: PENDING.
-- Theorem A: not rerun.
-- Killed by the pause, not results: biv5.py (gcd of the $(P,g)$ resultants) and two exceptional batches.
+- Symbolic-$g$ Gröbner basis (real $g$): on the cluster, not finished.
+  - `gb_real_p`: jobs 33844568, 33844570;
+  - `gb_real_q`: job 33844849;
+  - `unit_msolve`: jobs 33844572, 33844573.
+
+  The workstation runs gave no answer: Singular mod 32003 in 600 s, over $\mathbb Q$ in 1200 s, msolve in 480 s.
+- Over $\mathbb Q$, no answer: $g=-1/6$ (400 s); $6g^2+115g+10=0$ and $2g^2+61g+5=0$ (900 s each). Mod primes all
+  three are units (CLAIM).
+- Non-real $g$: slices only (§2.4). $(a,b)$ symbolic was not attempted.
+- Theorem A with shear: read, not rerun. X151 Theorem K (linear tilt with divergent spin): read, not rerun.
+- Killed by the 12:19 pause, so not results: biv5.py (gcd of the $(P,g)$ resultants) and two exceptional batches.
+- msolve 0.11.0 crashes (SIGSEGV) on the fixed-$g$ input, and the master build is not reachable here.
+- No run of this lane is still going.
 
 ## 7. Next steps
 
-1. Non-real $g$: generate `gelim.py 6 complex`, substitute the reality values, and run the Gröbner basis in
-   $(g,\bar g,X_2,\rho_3,n^4)$ on the cluster. About 2 h of work.
-2. $g=-1/6$: order 7 mod $p$ first (batch2.py), then over $\mathbb Q$.
-3. §3.3: more partner equations ($M,N$ at order 3 of the linear partner; fast $C$ at order 5), as in X151's
-   `slow_res.py`.
-4. Rerun X158's Theorem A checks with an assertion that $j_2$ stays symbolic.
+1. **Non-real $g$, $(a,b)$ symbolic.** The slices take under 1 s, so the family should be feasible:
+   - [place.py](place.py) with `real=False`, and $g$, $\bar g$ both symbolic;
+   - $b_{11}=-3S(g-\bar g)/2$;
+   - the reality values of $c_{03},P,\bar P,W$ (linear);
+   - a Gröbner basis in $(g,\bar g,\dots)$ with the pivot guards.
+
+   Expect $[1]$ off a finite list of curves, which are then sliced.
+2. Read the cluster results (real $g$ symbolic). $[1]$ closes §2.1 for all real $g$ off $\Lambda$.
+3. Run over $\mathbb Q$, longer or on the cluster:
+   - $g=-1/6$ at order 7 ([batch3.py](batch3.py) has the slice);
+   - the fields $6g^2+115g+10$ and $2g^2+61g+5$.
+4. Rerun X158's Theorem A checks with an assertion that $j_2$ stays symbolic. Do the same for X151 Theorem K.
+5. Not pursued: the period argument for $m=3$ beside bounded $r=-3/4$ places, rechecked with shear. Here it was
+   read only.

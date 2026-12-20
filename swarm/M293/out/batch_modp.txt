@@ -1,3 +1,15 @@
 alg=6*g**2+115*g+10 | L 6 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 5)] | equations: ['M3', 'M4', 'C5', 'B5', 'M6', 'N6', 'B6'] | series 44 s
    char 65521 : UNIT | 2 s
    char 49157 : UNIT | 1 s
+alg=2*g**2+61*g+5 | L 6 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 6)] | equations: ['M3', 'M4', 'M5', 'B5', 'C6', 'N6', 'B6'] | series 48 s
+   char 65521 : UNIT | 2 s
+   char 49157 : UNIT | 1 s
+alg=2*g**2+21*g+2 | L 6 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 4)] | equations: ['M3', 'C4', 'M4', 'M5', 'B5', 'M6', 'N6', 'B6'] | series 36 s
+   char 65521 : UNIT | 1 s
+   char 49157 : UNIT | 1 s
+-1/6 | L 6 | free: [('A', 'U', 2), ('R', 'U', 3)] | equations: ['M3', 'M4', 'N4', 'M5', 'A5', 'B5', 'M6', 'N6', 'A6', 'B6'] | series 30 s
+   char 65521 : UNIT | 2 s
+   char 49157 : UNIT | 2 s
+-1/6 | L 7 | free: [('A', 'U', 2), ('R', 'U', 3)] | equations: ['M3', 'M4', 'N4', 'M5', 'A5', 'B5', 'M6', 'N6', 'A6', 'B6', 'M7', 'A7', 'B7'] | series 47 s
+   char 32003 : UNIT | 3 s
+   char 65521 : UNIT | 2 s
