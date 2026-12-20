@@ -1,0 +1,18 @@
+cluster_out.py copy of job 33844573 (request M293/unit_msolve), 12-20 15:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33844573|M293-ums49157|mit_preemptable|COMPLETED|0:0|00:01:10|12:00:00|2026-12-20T15:29:52|2026-12-20T15:31:02|0|node2424|16|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M293/unit_msolve/49157/slurm-%j.out
+33844573.batch|batch||COMPLETED|0:0|00:01:10||2026-12-20T15:29:52|2026-12-20T15:31:02||node2424|16||6102072K||
+33844573.extern|extern||COMPLETED|0:0|00:01:10||2026-12-20T15:29:52|2026-12-20T15:31:02||node2424|16||||
+
+== Slurm log slurm-33844573.out (879 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M293/unit_msolve/49157/slurm-33844573.out
+host node2424 job 33844573 restart 0 start 2026-12-20T15:30:03-05:00 checkout c84e41fd7: PYTHONPATH=$PWD python -u swarm/M293/cluster/unit_job.py ../out/M293/unit_msolve/49157 --prime 49157 --threads 16 --seconds 42000
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2424: 8 of 16 CPUs are on NUMA nodes without memory (0): remote memory for workers there; consider excluding node2424
+input ../out/M293/unit_msolve/49157/unit_p49157_w4.ms variables ('zg0', 'zg1', 'zg2', 'R', 'W', 'A', 'y', 'P', 'g') polys 9 sha256 ee5fcd99881ff2f0480e465924f35368d4f1d5d6d297b3feb982099b5b8a18f5
+lint OK
+BASIS (g2, 862 elements) [probabilistic linear algebra: not sound]; input sha256 ee5fcd99881ff2f0; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 57.6 s; peak 5.63 GB
+RESULT p49157_w4 : NOT UNIT | 58 s
+rc=0 end 2026-12-20T15:31:02-05:00
+

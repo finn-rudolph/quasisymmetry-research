@@ -1,0 +1,80 @@
+rows: {'Q': 46, 'C': 260, 'M': 813}
+order s^0: nonzero {'Q': 4, 'C': 25, 'M': 18} | 1 s
+   solve c30 from M0 (17 terms)
+   solve b02 from Q0 (3 terms)
+   c30 = -S*c21 + S*c03 + c12 + 1/16
+   b02 = S*b11 + b20 - 1/4
+   left at order 0: C0 1/8*nu^2*I2 + 1/8*nu*b20 + 1/16*nu*pp + 1/8*nu*Z - 1/16*nu - 1/2*j2
+   pool: [('C0', 6)]
+order s^1: nonzero {'Q': 4, 'C': 20, 'M': 10, 'Ric': 1} | 1 s
+   solve X1 from Ric1 (0 terms)
+   solve V1 from Q1 (0 terms)
+   solve U1 from C1 (0 terms)
+   solve pp from C0 (5 terms)
+   pool: []
+order s^2: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 1 s
+   solve X2 from Ric2 (0 terms)
+   solve V2 from Q2 (0 terms)
+   solve U2 from C2 (0 terms)
+   pool: []
+order s^3: nonzero {'Q': 15, 'C': 39, 'M': 38, 'Ric': 2} | 1 s
+   solve X3 from Ric3 (1 terms)
+   solve V3 from Q3 (9 terms)
+   solve U3 from C3 (28 terms)
+   solve I4 from M3 (15 terms)
+   pool: []
+order s^4: nonzero {'Q': 5, 'C': 15, 'M': 14} | 1 s
+   solve V4 from Q4 (4 terms)
+   solve U4 from C4 (11 terms)
+   impose X4 = 0 (indb.py)
+   pool: []
+order s^5: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 2 s
+   solve X5 from Ric5 (0 terms)
+   solve V5 from Q5 (0 terms)
+   solve U5 from C5 (0 terms)
+   pool: []
+order s^6: nonzero {'Q': 63, 'C': 131, 'M': 116, 'Ric': 28} | 2 s
+   solve X6 from Ric6 (27 terms)
+   solve U6 from C6 (134 terms)
+   pool: [('Q6', 33), ('M6', 122)]
+order s^7: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 2 s
+   solve X7 from Ric7 (0 terms)
+   solve V7 from Q7 (0 terms)
+   solve U7 from C7 (0 terms)
+   pool: [('Q6', 33), ('M6', 122)]
+order s^8: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 2 s
+   solve X8 from Ric8 (0 terms)
+   solve V8 from Q8 (0 terms)
+   solve U8 from C8 (0 terms)
+   pool: [('Q6', 33), ('M6', 122)]
+order s^9: nonzero {'Q': 258, 'C': 468, 'M': 430, 'Ric': 136} | 3 s
+   solve X9 from Ric9 (135 terms)
+   solve V9 from Q9 (253 terms)
+   solve U9 from C9 (468 terms)
+   pool: [('Q6', 33), ('M6', 122), ('M9', 416)]
+order s^10: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 3 s
+   solve X10 from Ric10 (0 terms)
+   solve V10 from Q10 (0 terms)
+   solve U10 from C10 (0 terms)
+   pool: [('Q6', 33), ('M6', 122), ('M9', 416)]
+order s^11: nonzero {'Q': 5, 'C': 16, 'M': 14, 'Ric': 1} | 4 s
+   solve X11 from Ric11 (0 terms)
+   solve V11 from Q11 (0 terms)
+   solve U11 from C11 (0 terms)
+   pool: [('Q6', 33), ('M6', 122), ('M9', 416)]
+order s^12: nonzero {'Q': 789, 'C': 1305, 'M': 1235, 'Ric': 469} | 4 s
+   solve X12 from Ric12 (468 terms)
+   solve V12 from Q12 (784 terms)
+   solve U12 from C12 (1303 terms)
+   pool: [('Q6', 33), ('M6', 122), ('M9', 416), ('M12', 1178)]
+solved: ['c30', 'b02', 'X1', 'V1', 'U1', 'pp', 'X2', 'V2', 'U2', 'X3', 'V3', 'U3', 'I4', 'V4', 'U4', 'X4', 'X5', 'V5', 'U5', 'X6', 'U6', 'X7', 'V7', 'U7', 'X8', 'V8', 'U8', 'X9', 'V9', 'U9', 'X10', 'V10', 'U10', 'X11', 'V11', 'U11', 'X12', 'V12', 'U12']
+free series coefficients: ['V6']
+   Q6 33 ['nu', 'ni', 'b20', 'c12', 'I2', 'j2', 'Z'] 10/9*nu^3*I2 - 1/9*nu^2*b20 + 3/2*nu^2*Z - 103/144*nu^2 + 16/9*nu*I2^3 - 47/9*nu*j2 - 512/9*ni^4*j2^2*Z + 3328/27*ni^4*j2^2 + 512/9*ni^3*b20*j2*Z - 1088/27*ni^3*b20*j2 - 1424/9*ni^3*j2*Z^2 + 752/9*ni^3*j2*Z + 1232/135*ni^3*j2 + 64/27*ni^2*b20^2 - 112/9*ni^2*b20*Z^2 - 56/3*ni^2*b20*Z + 52/135*ni^2*b2
+   M6 122 ['nu', 'ni', 'V6', 'b20', 'c12', 'I2', 'j2', 'Z'] 
+   M9 416 ['nu', 'ni', 'V6', 'b20', 'c12', 'I2', 'j2', 'Z'] 
+   M12 1178 ['nu', 'ni', 'V6', 'b20', 'c12', 'I2', 'j2', 'Z'] 
+partner 0 d = -8/9 {'pc30': (2, ['nu', 'j2']), 'pU1': (6, ['nu', 'b20', 'c12', 'I2', 'j2', 'Lm']), 'pM2': (22, ['nu', 'b20', 'c12', 'I2', 'j2', 'Z']), 'pC432': (22, ['nu', 'b20', 'c12', 'I2', 'j2', 'Z'])}
+RESULT linear partner 0 (d = -8/9) + bounded r=-3/4 through s^12, char 0: UNIT | dim -1 | 18 s
+partner 1 d = 5064/583 {'pc30': (2, ['nu', 'j2']), 'pU1': (6, ['nu', 'b20', 'c12', 'I2', 'j2', 'Lm']), 'pM2': (22, ['nu', 'b20', 'c12', 'I2', 'j2', 'Z']), 'pC432': (22, ['nu', 'b20', 'c12', 'I2', 'j2', 'Z'])}
+RESULT linear partner 1 (d = 5064/583) + bounded r=-3/4 through s^12, char 0: UNIT | dim -1 | 66 s
+EXIT 0

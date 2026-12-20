@@ -1,0 +1,42 @@
+[two_s N=2 rows=QCMNAB T=2/7 sign=one pairs=0 n=1 p=65537] msolve 1.2s BASIS (g2, 11 elements); input sha256 f9c61e9c816f8a96; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.08 GB
+NOT UNIT (consistent)
+Singular dim: 10
+[two_s N=3 rows=QCMNAB T=2/7 sign=one pairs=0 n=1 p=65537] msolve 1.6s BASIS (g2, 27 elements); input sha256 90065c45e599874f; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.09 GB
+NOT UNIT (consistent)
+Singular dim: 8
+[two_s N=5 rows=QCMN T=2/7 sign=one pairs=0 n=1 p=65537] msolve 1.6s BASIS (g2, 248 elements); input sha256 18234f68fbe1da41; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.05 GB
+NOT UNIT (consistent)
+Singular dim: 4
+[two_s N=5 rows=QCMNA T=2/7 sign=one pairs=0 n=1 p=65537] msolve 1.3s BASIS (g2, 119 elements); input sha256 816d1558a42cbf1e; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.05 GB
+NOT UNIT (consistent)
+Singular dim: 2
+[two_s N=5 rows=QCMNB T=2/7 sign=one pairs=0 n=1 p=65537] msolve 3.6s BASIS (g2, 250 elements); input sha256 a6e2f61bde17b134; msolve 0.11.0 /usr/bin/msolve; 1.2 s; peak 0.08 GB
+NOT UNIT (consistent)
+Singular dim: 2
+[two_s N=5 rows=QCMNAB T=2/7 sign=one pairs=0 n=1 p=65537] msolve 3.6s UNIT (g2, 1 elements); input sha256 5ca6ee577d71b52b; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.09 GB
+NO ANSWER
+Singular dim: -1
+[two_s N=3 rows=QCMNAB T=2/7 sign=+ pairs=0 n=1 p=65537] msolve 3.4s BASIS (g2, 35 elements); input sha256 22a4362f74b761b1; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.09 GB
+NOT UNIT (consistent)
+Singular dim: 4
+[two_s N=4 rows=QCMN T=2/7 sign=+ pairs=0 n=1 p=65537] msolve 0.9s UNIT (g2, 1 elements); input sha256 c8d1f13a48e3af59; msolve 0.11.0 /usr/bin/msolve; 0.1 s; peak 0.05 GB
+NO ANSWER
+Singular dim: -1
+[two_s N=4 rows=QCM T=2/7 sign=+ pairs=0 n=1 p=65537] msolve 0.3s BASIS (g2, 53 elements); input sha256 cfcf3a8d6813a564; msolve 0.11.0 /usr/bin/msolve; 0.1 s; peak 0.04 GB
+NOT UNIT (consistent)
+Singular dim: 7
+[two_s N=4 rows=QCN T=2/7 sign=+ pairs=0 n=1 p=65537] msolve 2.2s BASIS (g2, 78 elements); input sha256 178e226d8435409b; msolve 0.11.0 /usr/bin/msolve; 0.1 s; peak 0.04 GB
+NOT UNIT (consistent)
+Singular dim: 5
+[two_s N=4 rows=QCMN T=j2/7 sign=- pairs=0 n=1 p=65537] msolve 2.3s UNIT (g2, 1 elements); input sha256 3db2ca904725d1be; msolve 0.11.0 /usr/bin/msolve; 0.1 s; peak 0.05 GB
+NO ANSWER
+Singular dim: -1
+[two_s N=4 rows=QCMN T=g-1/2 sign=- pairs=0 n=1 p=65537] msolve 1.5s BASIS (g2, 105 elements); input sha256 80b70697be716937; msolve 0.11.0 /usr/bin/msolve; 0.7 s; peak 0.08 GB
+NOT UNIT (consistent)
+Singular dim: 3
+[two_s N=5 rows=QCMN T=g-1/2 sign=- pairs=0 n=1 p=65537] msolve 10.1s UNIT (g2, 1 elements); input sha256 d10b1fe654bd8ca6; msolve 0.11.0 /usr/bin/msolve; 4.9 s; peak 0.09 GB
+NO ANSWER
+Singular dim: -1
+[two_s N=4 rows=QCMNAB T=g-1/2 sign=- pairs=0 n=1 p=65537] msolve 4.8s BASIS (g2, 107 elements); input sha256 711dad80dd707d0e; msolve 0.11.0 /usr/bin/msolve; 0.4 s; peak 0.12 GB
+NOT UNIT (consistent)
+Singular dim: 1
