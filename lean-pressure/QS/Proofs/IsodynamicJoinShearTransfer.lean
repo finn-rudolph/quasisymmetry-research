@@ -331,6 +331,96 @@ with `G = √(x F₀ - A²)`. -/
 noncomputable def shearDensity (F₀ Φ₁ K P A A₁ x : ℝ) : ℝ :=
   Real.sqrt x * shearNumerator F₀ Φ₁ K P A A₁ x / Real.sqrt (x * F₀ - A ^ 2) ^ 5
 
+/-- **M286 C.3 (algebra).** With `G² = x F₀ - A²`, `U = K - P x/2` and the three facts (C.2)
+`X x = 2xU/G²` (F1), `X(G²) = F₀ X x + x Φ₁ - 2 A A₁` (F2), `ℓk = P x/G² + A² U/G⁴` (F3):
+`X log ω - ℓk = A₁/A - X x/(2x) - X(G²)/(2G²) - ℓk = x/(A G⁴) · shearNumerator`. -/
+theorem shear_algebra {F₀ Φ₁ K P A A₁ x Xx XG2 lk : ℝ} (hx : x ≠ 0) (hA : A ≠ 0)
+    (hG : x * F₀ - A ^ 2 ≠ 0)
+    (hF1 : Xx = 2 * x * (K - P * x / 2) / (x * F₀ - A ^ 2))
+    (hF2 : XG2 = F₀ * Xx + x * Φ₁ - 2 * A * A₁)
+    (hF3 : lk = P * x / (x * F₀ - A ^ 2) + A ^ 2 * (K - P * x / 2) / (x * F₀ - A ^ 2) ^ 2) :
+    A₁ / A - Xx / (2 * x) - XG2 / (2 * (x * F₀ - A ^ 2)) - lk =
+      x / (A * (x * F₀ - A ^ 2) ^ 2) * shearNumerator F₀ Φ₁ K P A A₁ x := by
+  subst hF2
+  subst hF1 hF3
+  unfold shearNumerator
+  field_simp
+  ring
+
+/-- C.3's prefactor: `shearDensity = ω · x/(A G⁴) · shearNumerator` with `ω = A/(√x G)` and
+`G = √(x F₀ - A²)` (M286 C.3–C.4: the integrand `ω (X log ω - ℓk)` is a function of `x`). -/
+theorem shearDensity_eq {F₀ Φ₁ K P A A₁ x : ℝ} (hx : 0 < x) (hA : A ≠ 0)
+    (hG : 0 < x * F₀ - A ^ 2) :
+    shearDensity F₀ Φ₁ K P A A₁ x =
+      A / (Real.sqrt x * Real.sqrt (x * F₀ - A ^ 2)) *
+        (x / (A * (x * F₀ - A ^ 2) ^ 2) * shearNumerator F₀ Φ₁ K P A A₁ x) := by
+  unfold shearDensity
+  generalize shearNumerator F₀ Φ₁ K P A A₁ x = n
+  have hs := Real.sqrt_pos.2 hx
+  have hg := Real.sqrt_pos.2 hG
+  have hs2 := Real.sq_sqrt hx.le
+  have hg2 := Real.sq_sqrt hG.le
+  generalize Real.sqrt (x * F₀ - A ^ 2) = g at hg hg2 ⊢
+  generalize Real.sqrt x = r at hs hs2 ⊢
+  rw [← hg2, ← hs2]
+  field_simp
+
+/-- On a point with `Z = R`, `⟨B, Z⟩ = A` and `|B|² = F₀`: `ω = A/(ρ G)` with `ρ = √x`,
+`G = |B × Z| = √(x F₀ - A²)`, `x = ρ²` (M286 0.3, Lagrange). -/
+theorem advanceDensity_eq {B Z : E3 → E3} {o e y : E3} {A F₀ : ℝ}
+    (hZ : Z y = rotationField o e y) (hAy : angularPairing B Z y = A)
+    (hFy : strengthSq B y = F₀) :
+    advanceDensity B Z o e y = A / (Real.sqrt (‖rotationField o e y‖ ^ 2) *
+      Real.sqrt (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2)) := by
+  have hG : ‖cross (B y) (Z y)‖ = Real.sqrt (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2) := by
+    rw [← Real.sqrt_sq (norm_nonneg (cross (B y) (Z y))), norm_cross_sq_eq, ← hZ, ← hAy, ← hFy]
+    simp only [strengthSq, angularPairing]
+    ring_nf
+  unfold advanceDensity
+  rw [hAy, Real.sqrt_sq (norm_nonneg _), hG]
+
+/-- **M286 C.2 (F1)**, numerator form: `⟨v, ∇x⟩ = 2ρ ⟨v, ∇ρ⟩ = 2 x U` with `x = ρ²`,
+`U = K - P x/2`; for `v = B × Z` this is `X x = 2 x U/G²` with `X = (B × Z)/G²`. -/
+theorem inner_gradient_xsq {o e y v : E3} {K P : ℝ} (hρ : 0 < ‖rotationField o e y‖)
+    (hK : inner ℝ v (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) :
+    inner ℝ v (gradient (fun y => ‖rotationField o e y‖ ^ 2) y) =
+      2 * ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+  have hd : DifferentiableAt ℝ (fun y => ‖rotationField o e y‖) y :=
+    (QS.IsodynamicJoin.hasFDerivAt_rot o e y).differentiableAt.norm ℝ (norm_pos_iff.1 hρ)
+  rw [real_inner_comm, ← fderiv_eq_inner_gradient] at hK ⊢
+  rw [(hd.hasFDerivAt.pow 2).fderiv]
+  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, hK]
+  norm_num
+  ring
+
+/-- **M286 C.3 on a point of the leaf**: with (F1)–(F3) the integrand
+`ω (X log ω - ℓk)` of Lemma FV is `shearDensity` of `x = ρ²` (`shear_algebra`,
+`shearDensity_eq`, `advanceDensity_eq`). -/
+theorem leaf_shear_integrand {B Z : E3 → E3} {o e y : E3} {F₀ Φ₁ K P A A₁ Xx XG2 lk : ℝ}
+    (hZ : Z y = rotationField o e y) (hAy : angularPairing B Z y = A)
+    (hFy : strengthSq B y = F₀) (hA : A ≠ 0) (hx : 0 < ‖rotationField o e y‖ ^ 2)
+    (hG : 0 < ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2)
+    (hF1 : Xx = 2 * ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) /
+      (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2))
+    (hF2 : XG2 = F₀ * Xx + ‖rotationField o e y‖ ^ 2 * Φ₁ - 2 * A * A₁)
+    (hF3 : lk = P * ‖rotationField o e y‖ ^ 2 / (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2) +
+      A ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) /
+        (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2) ^ 2) :
+    advanceDensity B Z o e y * (A₁ / A - Xx / (2 * ‖rotationField o e y‖ ^ 2) -
+        XG2 / (2 * (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2)) - lk) =
+      shearDensity F₀ Φ₁ K P A A₁ (‖rotationField o e y‖ ^ 2) := by
+  rw [advanceDensity_eq hZ hAy hFy, shear_algebra hx.ne' hA hG.ne' hF1 hF2 hF3,
+    shearDensity_eq hx hA hG]
+
+/-- The `β`-term of Lemma FV (M286 §7): the derivative of a `2π`-periodic function has zero
+integral over a period. -/
+theorem integral_deriv_periodic {f f' : ℝ → ℝ} (hf : ∀ ϑ, HasDerivAt f (f' ϑ) ϑ)
+    (hc : Continuous f') (hper : f (2 * Real.pi) = f 0) :
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), f' ϑ = 0 := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun ϑ _ => hf ϑ)
+    (hc.intervalIntegrable _ _), hper, sub_self]
+
 /-- **Lemma FV on the join** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
 integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
 `G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
