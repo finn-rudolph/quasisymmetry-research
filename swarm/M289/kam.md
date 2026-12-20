@@ -109,7 +109,22 @@ average. The flux label of a line is estimated to first order by the average of 
 $|\nabla\psi|$ taken from the trace. The twist estimate from a pair $\pm\rho_0$ has error $O(\rho_0^2)$ and is
 extrapolated from the two smallest pairs.
 
-N2RESULTS
+| trace ($\epsilon$; orders) | band limit (pol., tor.) | residual of (T) after band-limiting | $T(0)$ from the trace | pairs $\pm0.003$, $\pm0.006$, $\pm0.012$ | extrapolated | ratio $-1$ | output |
+|---|---|---|---|---|---|---|---|
+| 0; 24, 1 | 20, 1 | 1e-13 | 13.738612 | 13.740104, 13.744582, 13.762517 | 13.738611 | −3.8e-8 | extend_eps0.txt |
+| 0.002; 48, 6 | 24, 3 | 1.1e-5 | 13.750276 | 13.751640, 13.755731, 13.772055 | 13.750276 | 2.7e-8 | extend_eps002.txt |
+| 0.005; 64, 8 | 24, 4 | 1.1e-4 | 13.814478 | 13.815661, 13.819205, 13.822571 | 13.814480 | 1.4e-7 | extend_eps005.txt |
+
+Along the lines the first-order label $\rho|\nabla\psi|$ varies by $2\cdot10^{-4}$ to $9\cdot10^{-4}$ (relative) at
+$\epsilon=0$, by 0.2% to 1.6% at 0.002 and by 0.7% to 6% at 0.005, growing with $\rho_0$ as a second-order
+term should. The averages of the transform over the two halves of the run agree to $10^{-10}$ at $\epsilon=0$
+and to $10^{-7}$ or better for the non-axisymmetric traces, with two exceptions at $\epsilon=0.005$: the line
+from $\rho_0=+0.012$ has transform $0.66661$, next to $2/3$, and its two half-run averages differ by
+$7\cdot10^{-4}$; the line from $-0.012$ (transform $0.57205$, next to $4/7$) by $9\cdot10^{-6}$. For that pair
+the twist estimate also leaves the $\rho_0^2$ law. These two lines are not quasi-periodic at the accuracy of
+the others.
+
+N2SCAN
 
 So K1 and K2 are confirmed on these traces at $\lambda=0$: the field exists near $S$ to the order computed, its
 lines near $S$ have a transform that varies linearly with the flux label built from the trace, and the slope

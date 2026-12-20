@@ -1,8 +1,8 @@
-STATUS 12:05 | now: extension and twist check (extend.py) running on three traces; then final result.md | since last: QA trace on a non-axisymmetric torus converged at amplitudes 0.002 (residual 1.9e-10) and 0.005 (2.1e-9), second evaluation passes; extension check passes on the base (twist matches the formula to 4e-8) and on the amplitude 0.005 trace (1.4e-7) | next: fill result.md and kam.md with the final numbers, final sync before 13:50
+STATUS 12:42 | now: robustness scans of a 2/3 island in the harmonic extension (normal order, band limit, amplitude); final result.md from result_1.md | since last: extension and twist check passes on all three traces (twist = formula to 4e-8, 3e-8, 1.4e-7); scan across the 2/3 resonance at eps 0.005 shows a plateau of the transform of width 5e-4 in rho0; stopped 12:19-12:24 by the Fable usage limit, continuing on Opus; read X314's review (inbox 12:17) | next: scan outcomes into kam.md and result.md, final sync by 14:05 (deadline now 14:14:50)
 
 # M289 notes
 
-Start 10:01 EST 20 Dec, deadline 14:01. Clock times in this file are from `date`; the first two status lines of
+Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:3x. Clock times in this file are from `date`; the first two status lines of
 the morning carried estimated times that were wrong (real times 10:06 and 10:27).
 
 ## Orientation (10:10)
@@ -107,6 +107,30 @@ a boundary case. No later message (checked 10:55).
 - K4 of kam.md simplified: no twist needed, only dense lines on S and zero flux of the Killing field.
 - Two-field uniqueness (dead end 3) looked at again: the quadratic term w.grad(u) enters with the large
   parameter and cannot be absorbed with a d-dependent tau without a doubling property of the flat defect. Left.
+
+## 12:05–12:42
+- extend.py on the three saved traces, 300 turns, six lines (extend_eps0.txt, extend_eps002.txt,
+  extend_eps005.txt). Extrapolated twist / formula - 1: -3.8e-8 (eps 0), 2.7e-8 (0.002), 1.4e-7 (0.005). Half-run
+  averages of iota agree to 1e-10 at eps 0 and to 1e-7 or better at eps > 0 except two lines at eps 0.005: +0.012
+  (iota 0.66661, next to 2/3, half-half 7e-4) and -0.012 (iota 0.57205, next to 4/7, 9e-6).
+- scan_eps005.txt: 33 lines rho0 in [0.0116, 0.0124], 400 turns. For rho0 in [0.011625, 0.0121] iota stays within
+  +-3.3e-4 of 2/3 and is not monotone in rho0 (half-half 1e-3); outside, iota rises monotonically. Reading: an
+  island chain (or a thin chaotic layer) at 2/3 of width about 5e-4 in rho0, with a libration period much longer
+  than 400 turns (estimated about 2000 turns from the width). The d iota/d psi^ column of the scan is useless
+  inside the island (lines move along the local twist relation). If physical, the harmonic extension of this
+  trace is not integrable: the expected generic picture, gaps at rationals. Size check: a resonant normal
+  component of relative size about 2e-7 suffices for this width, comparable to the normal truncation error at
+  K = 10 (estimated 1e-7 to 1e-6 at rho = 0.012 from the growth of f_k); hence the robustness scans.
+  Prediction if physical: the (3,2) harmonic needs toroidal number 2, so it is O(eps^2) and the width is O(eps):
+  at eps 0.002 about 2e-4.
+- Fable usage limit stopped the lane 12:19-12:24; continuing on Opus at 12:35. result.md was renamed result_1.md
+  by the orchestrator; the final result.md is written from it.
+- Inbox 12:17 (X314 review): (i) circulation lemma: on an irrational torus |B| and iota fix the trace, so with
+  Lemma 1 QS of an irrational torus is a condition on (S, |B| on S, iota); consistent with the count in trace.py
+  (one free function of theta = the profile). (ii) Under RQ = 0 on an open set (Q total pressure) no sheared
+  angular torus without rotation in analytic fillings (Theorems A, I, J ACCEPTED, M in outline): a constraint for
+  the (A) column. (iii) Q + flat.md: closed lines on a side give iota' = 0 one-sidedly and a sign-changing local
+  shear, so Theorem F does not apply there; one line in result.md. (iv) X314 open question 1 is my dead end 3.
 
 ## Not done
 - No numerical search. No cluster request. No run pending.
