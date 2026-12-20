@@ -92,7 +92,8 @@ along each torus while their |B| profile stays the same up to a phase shift. Cir
 
 ## Unfinished runs, cluster requests
 
-None. Every run finished: circles.py exit 0, congruent.py exit 0. No cluster requests.
+None. Every run finished: circles.py exit 0, congruent.py exit 0, shapeflow.py (numerical probe) completed. No
+cluster requests.
 
 ## Ideas not pursued, next steps
 
@@ -101,8 +102,14 @@ None. Every run finished: circles.py exit 0, congruent.py exit 0. No cluster req
    velocities, and the shape must flow by th_sig = I [th_tau + (1/h) d_tau(h_tau/th_tau)]. The volume identity
    becomes Om h th_tau = -h_s l1(Y) + h_tau m(Y) with l1, m affine. Open question: does a sigma-periodic,
    non-rigid shape flow keep h th_tau in the 6-dimensional space h_s Aff(Y) + h_tau Aff(Y), and satisfy the
-   Maurer-Cartan equations? The linearized flow is of mixed type, which suggests such flows are rare. At the speed
-   critical points the argument of R3 no longer closes, because the curve point moves with sigma.
+   Maurer-Cartan equations? At the speed critical points the argument of R3 no longer closes, because the curve
+   point moves with sigma.
+   **Numerical probe** (`code/shapeflow.py`, output `code/shapeflow.txt`; float64, rigidity residual ~1e-5; a probe,
+   not a result): I linearized the shape flow about rigid ellipse profiles. Its low spectrum is purely imaginary
+   (the flow is reversible), so the shape flow alone allows sigma-periodic non-rigid shape changes. The first
+   frequency is (a^2 + b^2)/(2ab) (2 pi/T0) to 8 digits, which looks exact but is unexplained. Whether the volume
+   condition and Maurer-Cartan leave anything is the real test. It needs a base congruent band with its
+   s-dependence, which I did not construct; that is the first task for this item.
 2. **Sliding lines** (same shape, speed profile sliding along it; outside the brief's ansatz). For planar shapes,
    the beta_sig identity alone reduces this to circles, in case B for turning number +-1 and always in case A (CLAIM,
    sketch, `NOTES.md` §4). Next: the turning-number-0 planar case and non-planar shapes, where
