@@ -3,6 +3,7 @@ module
 public import QS.Proofs.FlatFrontierDirections
 import QS.Proofs.FlatFrontierShearSource
 import QS.Proofs.FlatFrontierWeight
+import QS.Proofs.FlatFrontierPitch
 import QS.Proofs.JointBoozerActionVector
 
 /-! S.1–2 and the uniform estimates in S.4–7. -/
@@ -86,10 +87,10 @@ theorem phase_source (_hC : FlatFrontierEstimates) (_hJ2 : IsodynamicJoinShear) 
 in every `C^j` on the collar uniformly in `r ∈ ℝ`; they are affine (quadratic for `ĝ`) in the
 direction `(1, r)/b_r` with fixed smooth coefficients, hence continuous in it up to `r = ±∞`; on
 the join and in its `ψ`-jets, `Ĉ_r = (|B_*|²/b) τ₀ (r - q_B)` (sources (13)). -/
-theorem uniform (_hJ2 : IsodynamicJoinShear) (d : FlatCollar) (_hv : d.Valid)
-    (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (k' : ℤ × ℤ) (_hk' : d.IsComplement k')
-    {ε₀ : ℝ} {G : E3 → E3} (_hG : d.IsLevelMap ε₀ G) {θ γ : ℝ × ℝ → ℝ}
-    (_hθ : d.IsAngleLift ε₀ G k' θ γ) :
+theorem uniform (_hJ2 : IsodynamicJoinShear) (d : FlatCollar) (hv : d.Valid)
+    (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (k' : ℤ × ℤ) (hk' : d.IsComplement k')
+    {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G) {θ γ : ℝ × ℝ → ℝ}
+    (hθ : d.IsAngleLift ε₀ G k' θ γ) :
     (∀ j : ℕ, ∃ C : ℝ, ∀ r : ℝ, ∀ y : ℝ × ℝ, y.1 ∈ Icc 0 ε₀ → ∀ i ≤ j,
       ‖iteratedFDeriv ℝ i (fun y => d.phaseCoeff θ γ r y / slopeNorm r) y‖ ≤ C ∧
       ‖iteratedFDeriv ℝ i (fun y => d.phaseJ θ γ r y / slopeNorm r) y‖ ≤ C ∧
@@ -100,7 +101,22 @@ theorem uniform (_hJ2 : IsodynamicJoinShear) (d : FlatCollar) (_hv : d.Valid)
     ∃ τ₀ q : ℝ → ℝ, d.IsShearProfile k' τ₀ q ∧ ∀ r m : ℝ, ∀ i : ℕ,
       iteratedDeriv i (fun z => d.phaseCoeff θ γ r (z, m)) 0 =
         iteratedDeriv i (fun z => ‖d.frame.star (d.base (z, m))‖ ^ 2 / d.bRef (z, m) *
-          τ₀ (d.s (G (d.base (z, m)))) * (r - q (d.s (G (d.base (z, m)))))) 0 := sorry
+          τ₀ (d.s (G (d.base (z, m)))) * (r - q (d.s (G (d.base (z, m)))))) 0 := by
+  obtain ⟨ht,hg⟩ := FrontierStrip.angle_period hv hG hk' hθ
+  refine ⟨?_,?_,FrontierMarked.pitchA d,FrontierMarked.pitchQ d k',
+    FrontierMarked.profile hv hk',FrontierMarked.pitch_jet hv hG hk' hθ⟩
+  · intro j
+    obtain ⟨A,ha⟩ := FrontierStrip.phase_uniform_C hv hG.width hG.le_width ht hg j
+    obtain ⟨B,hb⟩ := FrontierStrip.phase_uniform_J hv hG.width hG.le_width ht hg j
+    obtain ⟨D,hd⟩ := FrontierStrip.phase_uniform_G hv hG.width hG.le_width ht hg j
+    exact ⟨max A (max B D),fun r y hy i hi =>
+      ⟨(ha r y hy i hi).trans (le_max_left _ _),
+       (hb r y hy i hi).trans ((le_max_left _ _).trans (le_max_right _ _)),
+       (hd r y hy i hi).trans ((le_max_right _ _).trans (le_max_right _ _))⟩⟩
+  · intro r y hy
+    rw [phaseCoeff,FrontierStrip.T_linear d r ((hθ.smooth_θ y hy).differentiableAt (by simp))
+      ((hθ.smooth_γ y hy).differentiableAt (by simp))]
+    ring
 
 /-- **S.6** (sources with slope weights). For every `j`, `b_r^j σ` on the components of slope `r`
 is in `𝔏`, with constants independent of `r` and of the component. -/
