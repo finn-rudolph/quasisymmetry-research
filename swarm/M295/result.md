@@ -123,7 +123,7 @@ one wire, that the complexified lines of $S$ meet. One wire is not enough (Theor
 
 ---
 
-## 3. Finite line-time harmonics in class $\mathcal K$ with current (Theorem K1, Lemma KK)
+## 3. Finite line-time harmonics in class $\mathcal K$ with current (Theorems K1, K2, K3, KC, Lemma KK)
 
 Here nothing is assumed about the ambient field: only (1.1) with $\lambda$ any smooth function on $D$. So the
 statements hold for analytic and for smooth fields.
@@ -223,8 +223,8 @@ $|B|$ constant on each line. Then $S_C$ is a surface of revolution and its lines
    $X_{s\tau}\cdot X_\tau$ constant in $\tau$, because $\beta_s$ and $|X_\tau|^2$ depend only on $s$ on $C$; and
    $X_s\wedge X_\tau\ne0$ because the chart has rank 3. For F2 and F3b at every $p\ne0$, and for F3c and F3d at
    every $p\in(0,2)$, the solutions of (i), (ii) are the multiples of $X_\tau$ (20 × 20 minors $-2^{24}p$ and
-   $2^{19}p(p^2+2)$; for F3c, F3d two 20 × 20 minors without a common zero on the parameter curve
-   $m^2p^2=16-p^4$). So such lines cannot lie on $C$. For F1 and F3a at every $p>0$ the solutions form
+   $2^{19}p(p^2+2)$; for F3c, F3d each of two 20 × 20 minors has no zero on the parameter curve
+   $m^2p^2=16-p^4$, $0<p<2$, for either sign of $m$; $p=2$ is F3b). So such lines cannot lie on $C$. For F1 and F3a at every $p>0$ the solutions form
    $\operatorname{span}(X_\tau,W_2)$ (19 × 19 minors $-64i\,p^9(p^2+4)^2$ and $-p^9(p^2+4)^6/512$).
 3. *Shape monotonicity.* $I=|d_3|^2/|d_1|^2$ is invariant under similarities and shifts of $\tau$, smooth along
    $C$, and zero exactly on circles. Where a line of $C$ is F1 or F3a, $X_s=\alpha W_2+cX_\tau$ with $\alpha\ne0$, so
@@ -276,8 +276,9 @@ $i(\ell z_1-\gamma_sb_3^{\,0})=0$, and $\ell\cdot(\text{volume harmonic 1})+aR\,
 identity $\gamma_s\cdot\mu R=0$. So $U_1=\emptyset$, and step 6 of K3 concludes. ∎
 
 The script prints each step: for $K=6$, volume harmonics $2\gamma_sx_k$ ($k=6,\dots,2$) and tangential harmonics
-$4i\gamma_sz_5$, $3i\gamma_sz_4$, $2i\gamma_sz_3$, $i\gamma_sz_2$. The general step is the same computation with
-$K$ symbolic: only $b_{k-2},\dots,b_{k+2}$ enter harmonic $k$, and the coefficients are those printed.
+$4i\gamma_sz_5$, $3i\gamma_sz_4$, $2i\gamma_sz_3$, $i\gamma_sz_2$. By hand the general step is the same
+computation: only $b_{k-2},\dots,b_{k+2}$ enter harmonic $k$, and the coefficients are $2$ and $(k-2)i$ for every
+$k$.
 
 So for every $K$ the only way to a nonrevolution type-(R) torus with finitely many line-time harmonics is through
 non-circular lines of constant speed whose shape varies along $C$ in a way the conditions (i), (ii) of K3 allow. For
@@ -285,7 +286,8 @@ $K=3$ such variations exist (F1, F3a) but change a shape invariant monotonically
 
 **Which fields have finite-harmonic charts.**
 - *Planar fields:* $x+iy=g(re^{i\tau})$, $g$ a polynomial of degree $K$ (`k2_check.py` part 4 for
-  $g=t+\epsilon t^2$). They have no (R) line (planar rigidity, §4).
+  $g=t+\epsilon t^2$). Here $|X_\tau|^2=r^2|g'(re^{i\tau})|^2$, which is constant on a line only if $g'$ is a
+  monomial (compare the extreme harmonics), i.e. for the wire field: no (R) line otherwise.
 - *Harmonic morphisms (vacuum).* Let $t(x)$ solve $\zeta-t^2\bar\zeta+2tz=t\,h(t)$, $\zeta=x+iy$, and
   $\Phi=\arg t$. With $t=re^{i\tau}$ the lines are $\zeta=t(u+i\eta)$, $z=\tfrac12(\operatorname{Re}h-(1-r^2)u)$,
   $\eta=\operatorname{Im}h/(1+r^2)$, $u_\tau=[4r^2\operatorname{Im}h/(1+r^2)+(1-r^2)(\operatorname{Re}h)_\tau]/(1+r^2)^2$,
@@ -379,8 +381,9 @@ $$B=\nabla\psi\times x,\qquad \psi=\frac{\operatorname{Re}\big(e^{-i\Theta(\rho)
 $G$ holomorphic, $\Theta$ arbitrary: $\operatorname{div}B=0$, $\operatorname{curl}B=\lambda B$ with
 $\lambda=\pm\Theta'(\rho)$. This is an explicit nonsymmetric force-free family with nonconstant $\lambda$ and a free
 (possibly flat) profile. It gives no example (CLAIM): lines are the level curves of $\operatorname{Re}(e^{-i\Theta(\rho)}G)$ on the spheres;
-an invariant torus consists of closed regular level curves for an interval of $\rho$; such a curve encloses
-logarithmic singular rays of $G$ with total residue $\kappa\ne0$ and needs
+an invariant torus consists of closed regular level curves for an interval of $\rho$; such a curve has
+nonzero flux of $\nabla\operatorname{Re}(\cdot)$ through it (the normal derivative has one sign), so it encloses
+logarithmic singular rays of $G$ with total residue $\kappa\ne0$, and single-valuedness along it needs
 $\operatorname{Im}(e^{-i\Theta(\rho)}\kappa)=0$. So $\Theta$ is constant on that interval, and there the field is the
 homogeneous vacuum field of H.
 
@@ -401,7 +404,7 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
    "an infinite line-time spectrum of $F$" to: an infinite spectrum of the *positions*, even on (R) lines where
    $F$ has one harmonic.
 2. **With current, three harmonics are never enough, and more harmonics need a circular top harmonic.** K1, K2,
-   K3 and KK hold for every smooth $\lambda$ on $D$, so the free function of two variables that the addendum points
+   K3, KC and KK hold for every smooth $\lambda$ on $D$, so the free function of two variables that the addendum points
    to does not help for $K\le3$. The mechanism is the same each time: constant speed on an (R) line leaves only a
    few rigid line shapes; along the candidate curve the shape cannot move (K3 step 3), so the lines are circles; and
    the tangential and volume equations at the curve, to first order in the normal direction, stop the planes of the
@@ -426,8 +429,8 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
 - **Analytic class.** All of §§2, 4, 5 are statements about analytic fields. §3 applies as well.
 - **Smooth class.** I found no smooth closed-form example. Which obstruction would a free profile remove? None of
   those found:
-  - K1, K2, K3 and KK hold for arbitrary smooth $\lambda$ on $D$ (they never use $d\beta=\lambda\omega$ except to
-    read off $\lambda$), and the proofs of K2 and K3 use no analyticity.
+  - K1, K2, K3, KC and KK hold for arbitrary smooth $\lambda$ on $D$ (they never use $d\beta=\lambda\omega$ except
+    to read off $\lambda$), and the proofs of K2, K3 and KC use no analyticity.
   - The obstructions of §§2 and 4 are local at $S$ in a vacuum region. A flat $\lambda$ or $p$ that is active only
     away from $S$ leaves the field analytic and vacuum near $S$, and the shape problem of §1a near $S$ is unchanged;
     only the continuation to the axis becomes free. That would help if a closed-form *local* nonsymmetric (R) or (T)
@@ -453,8 +456,8 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
 - The transverse windows of X170 ($J=1$ form (2) of rational.md; $J>1$ static top harmonic) and transcendental
   generators: not attempted. In the reflection class (T) is already closed by Lemma C2 and X149.
 - Dead ends, each with its reason: $B=B_{\rm sym}+$ a correction vanishing on $S$ (unique continuation in vacuum and
-  constant-$\lambda$ classes); congruences of circles (the torus is a normal-circle surface, no handle on the
-  filling); Kelvin transforms and complex shifts of the wire (harmonic morphism class or loss of reality);
+  constant-$\lambda$ classes); congruences of circles (the torus is a normal-circle surface; with finitely many
+  harmonics KC makes it a torus of revolution, in general I have no handle on the filling); Kelvin transforms and complex shifts of the wire (harmonic morphism class or loss of reality);
   coplanar straight wires that are parallel (planar) or concurrent (class H); $B'=g(y)B_0$ in $\mathcal K$ (forces
   $g$ constant); conformal circle fields (§5).
 
