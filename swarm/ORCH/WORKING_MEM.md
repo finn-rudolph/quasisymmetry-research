@@ -97,6 +97,8 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    Brief writers for M286-M289 running.
 16. **10:00:** X317 RUNNING (09:56), M288 RUNNING (09:56), M286 RUNNING (09:58). M277 ENDED 09:57, Opus referee on 8-9.
    M290 (the user: OPEN_QUESTIONS Question 4, **Opus max**, with brief writer) brief writer started 10:00.
+17. M289 RUNNING 10:01 (10-11). For the round's close: OPEN_QUESTIONS 2.a/2.b/2.c's smooth "yes"/"no" rest on X167, which is
+   axisymmetric on its QS interval: say so (M281's and M289's brief writers).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
