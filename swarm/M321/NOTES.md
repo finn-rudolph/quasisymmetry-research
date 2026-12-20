@@ -1,4 +1,4 @@
-STATUS 14:58 | now: E2b proved except (25) (`FlatFixed.body`) | since last: amp_flat, amp_diff proved (FlatFrontierFixedFlat: six fields in 𝔏 via M307's rules on a thinner collar) | next: axioms check, split body further / abstract case lemmas, result.md
+STATUS 15:29 | now: E2b proved except (25) (`FlatFixed.body`); checks green at e4e45d3+cases | since last: FlatFrontierFixedCases (Jordan chord bound, two-point, integrating factor, flat Taylor, absorption) proved; forbidden check clean; cached build of FlatFrontier + importers OK; axioms standard except via body/inherited | next: result.md; then attempt case (i) pieces of body if time
 
 # M321 notes (B4.5 E2b, `QS.FlatFrontierProof.flat_fixedModes`)
 
@@ -10,3 +10,9 @@ Plan:
    frame modes to Cartesian modes; `flat_fixedModes` from these.
 4. Proved where cheap: abstract pieces of cases (ii) and (iii) (absorption, two-point bound,
    |1 - e^{ix}| ≥ (2/π)|x|).
+
+## 15:29 checks
+- Cached build `QS.Proofs.FlatFrontier QS.Proofs.IsodynamicContinuation QS.Proofs.IsodynamicContinuation_of_witness QS.Proofs.FlatFrontierFixedCases`: OK (7329 jobs). `sorry` warnings: FlatFrontierCollar:75 (M319, inherited), IsodynamicJoinShear:5 and FiniteOrderFrontier:5 (inherited stubs on this branch), FlatFrontierFixed:65 (`body`, new), FlatFrontier:92 (`flat_highModes`, X321's, inherited).
+- `check.forbidden` on the six touched files: clean.
+- `#print axioms` (scratch/M321.lean): standard three for flat_integration, regular, mode_link, amp_bound, amp_flat, amp_diff, fixedMode_of and the five case lemmas; sorryAx only through `body` (new) and inherited obligations.
+- INBOX read 15:29: nothing new since 14:31.
