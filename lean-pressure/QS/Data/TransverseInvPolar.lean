@@ -1,6 +1,6 @@
 module
 
-public import QS.Data.TransverseInvCorrections
+public import QS.Data.TransverseInvEquations
 public import QS.Proofs.TransverseInvSystem
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.LinearCombination

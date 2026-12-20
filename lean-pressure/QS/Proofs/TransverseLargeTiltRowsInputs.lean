@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransversePolarJets
+public import QS.Data.TransverseInvCorrections
 public import QS.Lib.LargeTiltRowsCode
 import Mathlib.Tactic.Ring
 

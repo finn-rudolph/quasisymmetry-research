@@ -175,6 +175,6 @@ theorem Initial.value_{k} (h : Initial f (-θ) g θ) (u : f.U = -(θ:L)) (x : f.
     prev='ApplyN Reduction' if k=='Q' else 'Initial'+'QCMN'[m-3]
     emit('Initial'+k,prev,'Evaluate '+k+' on the resonant signed profile.',t)
 if __name__=='__main__':
-    for k,prev in [('Q','Frame Q'),('C','SignedQ C'),('M','SignedC M'),('N','SignedM N')]:
+    for k,prev in [('Q','Frame Equations'),('C','SignedQ'),('M','SignedC'),('N','SignedM')]:
         generate(k,prev)
     for m,k in enumerate('QCMN',2):isolate(k,m)

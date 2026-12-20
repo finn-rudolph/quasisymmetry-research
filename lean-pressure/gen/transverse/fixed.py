@@ -218,7 +218,7 @@ def build_poles():
         prev=tag
 
 def build_fixed():
-    emit('Params','Low Place','Profile parameters of the scaled equations.',pdata())
+    emit('Params','Flow Place','Profile parameters of the scaled equations.',pdata())
     build_poles()
     t=scope+diff_stage('p2')+solve_q()
     emit('ScaleQ','Scale PoleN','Solve Q for the scaled torsion acceleration.',t)
