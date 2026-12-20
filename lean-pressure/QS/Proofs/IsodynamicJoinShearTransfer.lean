@@ -1180,8 +1180,43 @@ theorem exists_complement {M N : ℤ} (h : Nat.Coprime M.natAbs N.natAbs) :
   rw [h1] at h2
   linear_combination -h2
 
+/-- On a known leaf with `c(t)(k) ≠ 0`: `Z = R` and `B × R ≠ 0` (the second row of `k`). -/
+theorem known_leaf_cross_ne (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) {t : ℝ} (ht : t ∈ I)
+    (htt : t < t₀) (hc : boozerRow B s X ((N : ℝ), (M : ℝ)) t ≠ 0) (u : ℝ × ℝ) :
+    cross (B (X t u)) (rotationField o e (X t u)) ≠ 0 ∧ Z (X t u) = rotationField o e (X t u) := by
+  set k : ℝ × ℝ := ((N : ℝ), (M : ℝ)) with hk
+  have hch := hset.translation.family.chart t ht
+  have hmem : ∀ u, X t u ∈ leaf V s t := JointBoozer.chart_mem hch
+  have hZR : ∀ u, Z (X t u) = rotationField o e (X t u) := fun u =>
+    hknown t ⟨ht, htt⟩ (hmem u)
+  have hZk : ∀ u, fderiv ℝ (X t) u k = rotationField o e (X t u) := by
+    intro u
+    have h : Z (X t u) = fderiv ℝ (X t) u k := by
+      simpa using ((hset.translation.orbit t ht) u).1
+    rw [← h, hZR u]
+  obtain ⟨bθ, bφ, cθ, cφ, h1, h2⟩ := hch.coefficients
+  have hdv : ∀ u (v : ℝ × ℝ), fderiv ℝ (X t) u v =
+      v.1 • fderiv ℝ (X t) u (1, 0) + v.2 • fderiv ℝ (X t) u (0, 1) := by
+    intro u v
+    rw [← map_smul, ← map_smul, ← map_add]
+    congr 1
+    ext <;> simp
+  have hcf : ∀ u (v : ℝ × ℝ),
+      inner ℝ (gradient s (X t u)) (cross (B (X t u)) (fderiv ℝ (X t) u v)) /
+        ‖gradient s (X t u)‖ ^ 2 = v.1 * cθ + v.2 * cφ := by
+    intro u v
+    rw [hdv, cross_add_right', cross_smul_right, cross_smul_right, inner_add_right,
+      real_inner_smul_right, real_inner_smul_right, add_div, mul_div_assoc, mul_div_assoc,
+      (h1 u).2, (h2 u).2]
+  refine ⟨fun h0 => hc ?_, hZR u⟩
+  have hck : boozerRow B s X k t = k.1 * cθ + k.2 * cφ := hcf 0 k
+  rw [hck, ← hcf u k, hZk u, h0, inner_zero_right, zero_div]
+
 /-- **Continuity of the advance in `t`** (M286 7.3, "continuity in `t`"). On known leaves with
-`c(t)(k) ≠ 0`, `ρ` and `|B × Z|` do not vanish (`advance_known_leaf`), so the integrand of `Θ` is
+`c(t)(k) ≠ 0`, `ρ` and `|B × Z|` do not vanish (`known_leaf_cross_ne`), so the integrand of `Θ` is
 jointly continuous in `(t, ϑ)` (`X` is jointly smooth), and so is its integral over `[0, 2π]`. -/
 theorem advance_continuousOn (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
@@ -1189,7 +1224,70 @@ theorem advance_continuousOn (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I 
     (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
     (u₀ k' : ℝ × ℝ) {D : Set ℝ} (hD : IsOpen D) (hDI : D ⊆ I ∩ Set.Iio t₀)
     (hc : ∀ t ∈ D, boozerRow B s X ((N : ℝ), (M : ℝ)) t ≠ 0) :
-    ContinuousOn (advance B Z X o e u₀ k') D := sorry
+    ContinuousOn (advance B Z X o e u₀ k') D := by
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hF := JointBoozer.frameHyp_of_band hset.band
+  have hfam := hset.translation.family
+  have hsm := hfam.smooth
+  set g : ℝ × ℝ → ℝ × (ℝ × ℝ) := fun q => (q.1, u₀ + q.2 • k') with hg
+  have hgc : Continuous g := by fun_prop
+  have hsub : D ×ˢ (Set.univ : Set ℝ) ⊆ I ×ˢ Set.univ := fun q hq => ⟨(hDI hq.1).1, trivial⟩
+  have hgm : Set.MapsTo g (I ×ˢ Set.univ) (I ×ˢ Set.univ) := fun q hq => ⟨hq.1, trivial⟩
+  have hΓc : ContinuousOn (fun q : ℝ × ℝ => X q.1 (u₀ + q.2 • k')) (D ×ˢ Set.univ) :=
+    (hsm.continuousOn.comp hgc.continuousOn hgm).mono hsub
+  have hdf : ContinuousOn (fderiv ℝ (Function.uncurry X)) (I ×ˢ Set.univ) :=
+    hsm.continuousOn_fderiv_of_isOpen (hI.prod isOpen_univ) (by simp)
+  have hVc : ContinuousOn (fun q : ℝ × ℝ => fderiv ℝ (X q.1) (u₀ + q.2 • k') k')
+      (D ×ˢ Set.univ) := by
+    have h2 : ContinuousOn (fun q : ℝ × ℝ => fderiv ℝ (Function.uncurry X) (g q) (0, k'))
+        (I ×ˢ Set.univ) :=
+      (hdf.comp hgc.continuousOn hgm).clm_apply continuousOn_const
+    refine (h2.mono hsub).congr fun q hq => ?_
+    exact JointBoozer.fderiv_slice
+      ((JointBoozer.family_contDiffAt hI hfam (hDI hq.1).1 _).differentiableAt (by simp)) k'
+  have hmV : Set.MapsTo (fun q : ℝ × ℝ => X q.1 (u₀ + q.2 • k')) (D ×ˢ Set.univ) V :=
+    fun q hq => (JointBoozer.chart_mem (hfam.chart q.1 (hDI hq.1).1) _).1
+  have hBc : ContinuousOn (fun q : ℝ × ℝ => B (X q.1 (u₀ + q.2 • k'))) (D ×ˢ Set.univ) :=
+    hF.field.continuousOn.comp hΓc hmV
+  have hZc : ContinuousOn (fun q : ℝ × ℝ => Z (X q.1 (u₀ + q.2 • k'))) (D ×ˢ Set.univ) :=
+    hset.translation.action.generator_smooth.continuousOn.comp hΓc hmV
+  have hRc : ContinuousOn (fun q : ℝ × ℝ => rotationField o e (X q.1 (u₀ + q.2 • k')))
+      (D ×ˢ Set.univ) :=
+    (continuous_iff_continuousAt.2 fun y =>
+      (QS.IsodynamicJoin.hasFDerivAt_rot o e y).continuousAt).comp_continuousOn hΓc
+  have hne : ∀ q ∈ D ×ˢ (Set.univ : Set ℝ),
+      cross (B (X q.1 (u₀ + q.2 • k'))) (rotationField o e (X q.1 (u₀ + q.2 • k'))) ≠ 0 ∧
+        Z (X q.1 (u₀ + q.2 • k')) = rotationField o e (X q.1 (u₀ + q.2 • k')) := fun q hq =>
+    known_leaf_cross_ne V B p s I X M N Φ Z o e t₀ hset hknown (hDI hq.1).1 (hDI hq.1).2
+      (hc _ hq.1) _
+  have hR0 : ∀ q ∈ D ×ˢ (Set.univ : Set ℝ),
+      ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ≠ 0 := fun q hq h0 =>
+    (hne q hq).1 (by rw [norm_eq_zero.1 h0, cross_zero_right])
+  have hF' : ContinuousOn (fun q : ℝ × ℝ =>
+      advanceDensity B Z o e (X q.1 (u₀ + q.2 • k')) *
+        meridianSpeed o e (X q.1 (u₀ + q.2 • k')) (fderiv ℝ (X q.1) (u₀ + q.2 • k') k'))
+      (D ×ˢ Set.univ) := by
+    unfold advanceDensity angularPairing meridianSpeed
+    have hcr : ContinuousOn (fun q : ℝ × ℝ =>
+        cross (B (X q.1 (u₀ + q.2 • k'))) (Z (X q.1 (u₀ + q.2 • k')))) (D ×ˢ Set.univ) :=
+      QS.JointBoozer.continuous_cross.comp_continuousOn (hBc.prodMk hZc)
+    refine ((hBc.inner hZc).div (hRc.norm.mul hcr.norm) fun q hq => ?_).mul
+      (Real.continuous_sqrt.comp_continuousOn ((hVc.norm.pow 2).sub
+        (((hRc.inner hVc).pow 2).div (hRc.norm.pow 2) fun q hq => pow_ne_zero 2 (hR0 q hq))))
+    refine mul_ne_zero (hR0 q hq) ?_
+    show ‖cross (B (X q.1 (u₀ + q.2 • k'))) (Z (X q.1 (u₀ + q.2 • k')))‖ ≠ 0
+    rw [(hne q hq).2]
+    exact norm_ne_zero_iff.2 (hne q hq).1
+  have hcont : Continuous (fun q : D × ℝ =>
+      advanceDensity B Z o e (X q.1.1 (u₀ + q.2 • k')) *
+        meridianSpeed o e (X q.1.1 (u₀ + q.2 • k')) (fderiv ℝ (X q.1.1) (u₀ + q.2 • k') k')) :=
+    hF'.comp_continuous ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      fun q => ⟨q.1.2, trivial⟩
+  rw [continuousOn_iff_continuous_restrict]
+  exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    (f := fun (t : D) (ϑ : ℝ) => advanceDensity B Z o e (X t.1 (u₀ + ϑ • k')) *
+        meridianSpeed o e (X t.1 (u₀ + ϑ • k')) (fderiv ℝ (X t.1) (u₀ + ϑ • k') k'))
+    hcont 0 (2 * Real.pi)
 
 /-- **The advance on the known side** (M286 7.3). For `t < t₀` near `t₀`, `Z = R` on `S_t`, and
 `advance_known_leaf` gives `ς(t) Θ(t) = 2π (q_B(t) + n(t))` with `ς(t) = sign b(t)(k' + q_B k)`
