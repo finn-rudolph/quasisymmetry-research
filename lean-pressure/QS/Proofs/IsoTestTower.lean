@@ -6,6 +6,9 @@ import QS.Proofs.ZeroJoinMeridianCalculus
 import QS.Proofs.ZeroJoinMeridianPitch
 import QS.Proofs.ZeroJoinHighCurvature
 import QS.Proofs.ZeroJoinHighRadial
+import QS.Proofs.ZeroJoinTorus
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 import QS.Lib.Vector3
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.VectorField
@@ -227,16 +230,242 @@ end Tower
 
 /-! ### The inputs -/
 
-/-- **Open (T4 of M287).** The transverse derivatives of the pairing are constant on the join. -/
-theorem T4 (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.f.A y = r := sorry
+theorem smooth_Xn (hu : ContDiffOn ℝ ∞ u b.U) (m : ℕ) :
+    ContDiffOn ℝ ∞ ((along b.f.X)^[m] u) b.U := by
+  induction m with
+  | zero => exact hu
+  | succ m ih => rw [Function.iterate_succ_apply']; exact b.reg.smooth_along b.reg.smooth_X ih
 
-/-- **Open (T4′ of M287).** The transverse derivatives of the pressure are constant on the
-join. -/
-theorem T4' (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.d.p y = r := sorry
+theorem flat_X' (hu : ContDiffOn ℝ ∞ u b.U) (hf : Flat u y) (hy : y ∈ b.S) :
+    Flat (along b.f.X u) y :=
+  have hU := b.reg.isOpen.mem_nhds (b.inside hy)
+  hf.along (hu.contDiffAt hU) (b.reg.smooth_X.contDiffAt hU)
 
-/-- **Open (G2 to all orders).** The normal derivative of the pressure is the reference Lorentz
-form on `X` up to a function flat at every point of the join. -/
-theorem G2_flat (hy : y ∈ b.S) : Flat (along b.f.X b.d.p - forceAlong b.f.star b.f.X) y := sorry
+theorem flat_Xn (hu : ContDiffOn ℝ ∞ u b.U) (hf : Flat u y) (hy : y ∈ b.S) (m : ℕ) :
+    Flat ((along b.f.X)^[m] u) y := by
+  induction m with
+  | zero => exact hf
+  | succ m ih => rw [Function.iterate_succ_apply']; exact flat_X' (smooth_Xn hu m) ih hy
+
+/-- The transverse derivatives of the pairing: `X^m A = α⁽ᵐ⁾ ∘ ψ` on `U`, since `X ψ = 1`. -/
+theorem contDiffAt_iterate_deriv {g : ℝ → ℝ} {t : ℝ} (hg : ContDiffAt ℝ ∞ g t) :
+    ∀ m : ℕ, ContDiffAt ℝ ∞ (deriv^[m] g) t
+  | 0 => hg
+  | m + 1 => by
+    rw [Function.iterate_succ_apply']
+    exact ((contDiffAt_iterate_deriv hg m).fderiv_right (m := ∞) (by simp)).clm_apply
+      contDiffAt_const
+
+theorem X_pair (m : ℕ) (hx : x ∈ b.U) :
+    (along b.f.X)^[m] b.f.A x = deriv^[m] b.f.pair (b.f.ψ x) := by
+  induction m generalizing x with
+  | zero => rfl
+  | succ m ih =>
+    rw [Function.iterate_succ_apply', along_eqOn (v := fun y => deriv^[m] b.f.pair (b.f.ψ y))
+      (fun y hy => ih hy) hx]
+    have hd := ((contDiffAt_iterate_deriv (b.reg.profile _ hx) m).differentiableAt
+      (by simp)).hasDerivAt
+    have hc := hd.comp_hasFDerivAt x (b.reg.diff b.reg.smooth hx).hasFDerivAt
+    change fderiv ℝ (deriv^[m] b.f.pair ∘ b.f.ψ) x (b.f.X x) = _
+    rw [hc.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul, b.reg.X_flux hx, mul_one,
+      Function.iterate_succ_apply']
+
+/-- T4 of M287: the transverse derivatives of the pairing are constant on the join. -/
+theorem T4 (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.f.A y = r :=
+  ⟨deriv^[m] b.f.pair b.c, fun y hy => by rw [X_pair m (b.inside hy), flux hy]⟩
+
+/-- A flat function has vanishing derivatives of every order (M317 keeps `Flat` opaque). -/
+theorem flat_iter : ∀ (n : ℕ) {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : E3 → F}, Flat f y → iteratedFDeriv ℝ n f y = 0
+  | 0, _, _, _, _, h => by
+    rw [← norm_eq_zero, norm_iteratedFDeriv_zero, h.value, norm_zero]
+  | n + 1, _, _, _, _, h => by
+    rw [← norm_eq_zero, ← norm_iteratedFDeriv_fderiv, flat_iter n h.fderiv_flat, norm_zero]
+
+theorem flat_of_iter {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E3 → F}
+    (hc : ContDiffAt ℝ ∞ f y) (h : ∀ n : ℕ, iteratedFDeriv ℝ n f y = 0) : Flat f y :=
+  (QS.FlatJet.flat_sub hc (contDiffAt_const (c := (0 : F))) fun n => by
+    rw [h n, iteratedFDeriv_fun_zero]; rfl).congr
+    (Eventually.of_forall fun z => sub_zero (f z))
+
+theorem flat_sub' {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {f g : E3 → F}
+    (hf : Flat f y) (hg : Flat g y) (hfc : ContDiffAt ℝ ∞ f y) (hgc : ContDiffAt ℝ ∞ g y) :
+    Flat (f - g) y :=
+  QS.FlatJet.flat_sub hfc hgc fun n => (flat_iter n hf).trans (flat_iter n hg).symm
+
+theorem flat_add' {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {f g : E3 → F}
+    (hf : Flat f y) (hg : Flat g y) (hfc : ContDiffAt ℝ ∞ f y) (hgc : ContDiffAt ℝ ∞ g y) :
+    Flat (f + g) y :=
+  flat_of_iter (hfc.add hgc) fun n => by
+    rw [iteratedFDeriv_add_apply (hfc.of_le (by simp)) (hgc.of_le (by simp)), flat_iter n hf,
+      flat_iter n hg, add_zero]
+
+/-- The Lorentz forms of two fields that agree to all orders at a point agree to all orders
+there. -/
+theorem flat_force {F G W : E3 → E3} (hF : ContDiffAt ℝ ∞ F y)
+    (hG : ContDiffAt ℝ ∞ G y) (hW : ContDiffAt ℝ ∞ W y) (hD : Flat (F - G) y) :
+    Flat (forceAlong F W - forceAlong G W) y := by
+  have hDc : ContDiffAt ℝ ∞ (F - G) y := hF.sub hG
+  have hdF : ContDiffAt ℝ ∞ (fderiv ℝ F) y := hF.fderiv_right (m := ∞) (by simp)
+  have hdD : ContDiffAt ℝ ∞ (fderiv ℝ (F - G)) y := hDc.fderiv_right (m := ∞) (by simp)
+  have a1 : Flat (fun z => fderiv ℝ F z ((F - G) z)) y :=
+    hD.bilinear (ContinuousLinearMap.apply ℝ E3) hDc hdF
+  have b1 : Flat (fun z => inner ℝ (fderiv ℝ F z ((F - G) z)) (W z)) y :=
+    a1.bilinear (innerSL ℝ) (hdF.clm_apply hDc) hW
+  have a2 : Flat (fun z => fderiv ℝ (F - G) z (G z)) y := hD.along hDc hG
+  have b2 : Flat (fun z => inner ℝ (fderiv ℝ (F - G) z (G z)) (W z)) y :=
+    a2.bilinear (innerSL ℝ) (hdD.clm_apply hG) hW
+  have b3 : Flat (fun z => inner ℝ ((F - G) z) (fderiv ℝ F z (W z))) y :=
+    hD.bilinear (innerSL ℝ) hDc (hdF.clm_apply hW)
+  have a4 : Flat (fun z => fderiv ℝ (F - G) z (W z)) y := hD.along hDc hW
+  have b4 : Flat (fun z => inner ℝ (fderiv ℝ (F - G) z (W z)) (G z)) y :=
+    a4.bilinear (innerSL ℝ) (hdD.clm_apply hW) hG
+  have c1 := (hdF.clm_apply hDc).inner ℝ hW
+  have c2 := (hdD.clm_apply hG).inner ℝ hW
+  have c3 := hDc.inner ℝ (hdF.clm_apply hW)
+  have c4 := (hdD.clm_apply hW).inner ℝ hG
+  have hall := flat_sub' (flat_sub' b1 b3 c1 c3) (flat_sub' b4 b2 c4 c2) (c1.sub c3) (c4.sub c2)
+  refine hall.congr ?_
+  filter_upwards [(hF.of_le (by simp) : ContDiffAt ℝ 1 F y).eventually (by simp),
+    (hG.of_le (by simp) : ContDiffAt ℝ 1 G y).eventually (by simp)] with z hFz hGz
+  have e : fderiv ℝ (F - G) z = fderiv ℝ F z - fderiv ℝ G z :=
+    fderiv_sub (hFz.differentiableAt (by simp)) (hGz.differentiableAt (by simp))
+  simp only [forceAlong, Pi.sub_apply, e, ContinuousLinearMap.sub_apply, map_sub,
+    inner_sub_left]
+  rw [real_inner_comm (fderiv ℝ F z (W z)) (F z), real_inner_comm (fderiv ℝ F z (W z)) (G z)]
+  ring
+
+theorem flat_B (hy : y ∈ b.S) : Flat (b.B - b.f.star) y := by
+  have hV := b.core.band.equilibrium.isOpen.mem_nhds hy.1
+  exact QS.FlatJet.flat_sub (b.core.band.equilibrium.field_smooth.contDiffAt hV)
+    (b.reg.smooth_star.contDiffAt (b.reg.isOpen.mem_nhds (b.inside hy)))
+    fun n => (b.jets y hy n).2
+
+/-- The balance to all orders on the join: `W p` is the reference Lorentz form on `W` up to a
+flat error. -/
+theorem flat_along_p {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W b.U) (hy : y ∈ b.S) :
+    Flat (along W b.d.p - forceAlong b.f.star W) y := by
+  have he := b.core.band.equilibrium
+  have hV := he.isOpen.mem_nhds hy.1
+  have hU := b.reg.isOpen.mem_nhds (b.inside hy)
+  refine (flat_force (he.field_smooth.contDiffAt hV) (b.reg.smooth_star.contDiffAt hU)
+    (hW.contDiffAt hU) (flat_B hy)).congr ?_
+  filter_upwards [hV] with z hz
+  simp only [Pi.sub_apply]
+  rw [along, balance hz]
+  rfl
+
+/-- G2 to all orders: the normal derivative of the pressure is the reference Lorentz form on
+`X` up to a function flat at every point of the join. -/
+theorem G2_flat (hy : y ∈ b.S) : Flat (along b.f.X b.d.p - forceAlong b.f.star b.f.X) y :=
+  flat_along_p b.reg.smooth_X hy
+
+theorem flat_Pp (hy : y ∈ b.S) : Flat (along b.f.P b.d.p) y :=
+  (flat_along_p b.reg.smooth_P hy).congr (eventually_of_mem
+    (b.reg.isOpen.mem_nhds (b.inside hy)) fun z _ => by
+      simp only [Pi.sub_apply, force_P z, sub_zero])
+
+theorem flat_Rp (hy : y ∈ b.S) : Flat (along b.f.R b.d.p) y :=
+  (flat_along_p b.f.smooth_R.contDiffOn hy).congr (eventually_of_mem
+    (b.reg.isOpen.mem_nhds (b.inside hy)) fun z hz => by
+      simp only [Pi.sub_apply, force_R hz, sub_zero])
+
+theorem commute_RX_fun (hu : ContDiffOn ℝ ∞ u b.U) (hx : x ∈ b.U) :
+    along b.f.R (along b.f.X u) x = along b.f.X (along b.f.R u) x := by
+  have h := fderiv_apply_lieBracket (hu.contDiffAt (b.reg.isOpen.mem_nhds hx)) (by simp)
+    (b.reg.diff b.f.smooth_R.contDiffOn hx) (b.reg.diff b.reg.smooth_X hx)
+  rw [b.reg.commute_RX hx, map_zero] at h
+  unfold along
+  linarith
+
+theorem P_bracket (hu : ContDiffOn ℝ ∞ u b.U) (hx : x ∈ b.U) :
+    along b.f.P (along b.f.X u) x = along b.f.X (along b.f.P u) x -
+      (b.f.ℓ x * b.f.k x * along b.f.P u x + b.f.m x * along b.f.R u x) := by
+  have h := fderiv_apply_lieBracket (hu.contDiffAt (b.reg.isOpen.mem_nhds hx)) (by simp)
+    (b.reg.diff b.reg.smooth_X hx) (b.reg.diff b.reg.smooth_P hx)
+  rw [b.reg.bracket_XP hx, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h
+  unfold along
+  linarith
+
+theorem flat_R_Xn (m : ℕ) (hy : y ∈ b.S) :
+    Flat (along b.f.R ((along b.f.X)^[m] b.d.p)) y := by
+  have hRp : ContDiffOn ℝ ∞ (along b.f.R b.d.p) b.U :=
+    b.reg.smooth_along b.f.smooth_R.contDiffOn p_smooth
+  have hE : ∀ m : ℕ, EqOn (along b.f.R ((along b.f.X)^[m] b.d.p))
+      ((along b.f.X)^[m] (along b.f.R b.d.p)) b.U := by
+    intro m
+    induction m with
+    | zero => intro x _; rfl
+    | succ m ih =>
+      intro x hx
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+        commute_RX_fun (smooth_Xn (p_smooth (b := b)) m) hx]
+      exact along_eqOn ih hx
+  exact (flat_Xn hRp (flat_Rp hy) hy m).congr (eventually_of_mem
+    (b.reg.isOpen.mem_nhds (b.inside hy)) fun x hx => (hE m hx).symm)
+
+theorem flat_P_Xn (hy : y ∈ b.S) : ∀ m : ℕ, Flat (along b.f.P ((along b.f.X)^[m] b.d.p)) y
+  | 0 => flat_Pp hy
+  | m + 1 => by
+    have hU := b.reg.isOpen.mem_nhds (b.inside hy)
+    have hs := smooth_Xn (p_smooth (b := b)) m
+    have ha := b.reg.smooth_along b.reg.smooth_P hs
+    have hc := b.reg.smooth_along b.f.smooth_R.contDiffOn hs
+    have hlk := b.reg.smooth_ell.mul b.reg.smooth_k
+    have f1 := flat_X' ha (flat_P_Xn hy m) hy
+    have f2 : Flat (fun z => along b.f.P ((along b.f.X)^[m] b.d.p) z * (b.f.ℓ z * b.f.k z)) y :=
+      (flat_P_Xn hy m).bilinear (ContinuousLinearMap.mul ℝ ℝ) (ha.contDiffAt hU)
+        (hlk.contDiffAt hU)
+    have f3 : Flat (fun z => along b.f.R ((along b.f.X)^[m] b.d.p) z * b.f.m z) y :=
+      (flat_R_Xn m hy).bilinear (ContinuousLinearMap.mul ℝ ℝ) (hc.contDiffAt hU)
+        (b.reg.smooth_m.contDiffAt hU)
+    have hall := flat_sub' f1 (flat_add' f2 f3 ((ha.mul hlk).contDiffAt hU)
+      ((hc.mul b.reg.smooth_m).contDiffAt hU))
+      ((b.reg.smooth_along b.reg.smooth_X ha).contDiffAt hU)
+      (((ha.mul hlk).add (hc.mul b.reg.smooth_m)).contDiffAt hU)
+    refine hall.congr (eventually_of_mem hU fun x hx => ?_)
+    rw [Function.iterate_succ_apply', P_bracket hs hx]
+    simp only [Pi.sub_apply, Pi.add_apply]
+    ring
+
+/-- A smooth function without `P` and `R` derivatives on the join is constant there. -/
+theorem const_of_PR (hu : ContDiffOn ℝ ∞ u b.U) (hP : ∀ y ∈ b.S, along b.f.P u y = 0)
+    (hR : ∀ y ∈ b.S, along b.f.R u y = 0) : ∃ r : ℝ, ∀ y ∈ b.S, u y = r := by
+  rcases b.S.eq_empty_or_nonempty with he | ⟨x, hx⟩
+  · exact ⟨0, fun y hy => by simp [he] at hy⟩
+  refine ⟨u x, fun y hy => ?_⟩
+  have hd : ∀ φ, HasDerivAt (fun w => u (rotatePoint b.d.o b.d.e w y)) 0 φ := by
+    intro φ
+    have hφ := b.rotates y hy φ
+    have h := rotation_deriv hu (b.inside hφ)
+    rw [hR _ hφ] at h
+    have h2 : HasDerivAt (fun ψ => u
+        (rotatePoint b.d.o b.d.e ψ (rotatePoint b.d.o b.d.e φ y))) 0 (φ - φ) := by
+      rw [sub_self]; exact h
+    refine (h2.comp_sub_const φ φ).congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
+    simp only
+    rw [← rotatePoint_add b.core.unit, sub_add_cancel]
+  have hrot : ∀ w, u (rotatePoint b.d.o b.d.e w y) = u y := by
+    intro w
+    have := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
+      (fun s => (hd s).deriv) w 0
+    simpa only [rotatePoint_zero] using this
+  obtain ⟨p, t, w, -, h₀, h₁⟩ := path hx hy
+  have hp : ∀ s, HasDerivAt (u ∘ p.γ) 0 s := by
+    intro s
+    have h := p.scalar_any hu s
+    rw [← along_P, hP _ (p.stays s), mul_zero] at h
+    exact h
+  have he := is_const_of_deriv_eq_zero (fun s => (hp s).differentiableAt)
+    (fun s => (hp s).deriv) t 0
+  simp only [Function.comp_apply, h₀, h₁] at he
+  rw [← hrot w]
+  exact he
+
+/-- T4′ of M287: the transverse derivatives of the pressure are constant on the join. -/
+theorem T4' (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.d.p y = r :=
+  const_of_PR (smooth_Xn (p_smooth (b := b)) m) (fun _ hy => (flat_P_Xn hy m).value)
+    (fun _ hy => (flat_R_Xn m hy).value)
 
 /-- G2 for the reference field, on `U`: `X Λ = 2 ℓ b² β - 2 ⟨curl star × star, X⟩`. -/
 theorem lam_X (hx : x ∈ b.U) :
