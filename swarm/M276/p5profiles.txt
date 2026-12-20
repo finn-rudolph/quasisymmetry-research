@@ -22,4 +22,3 @@ row Q4 terms with e04 (0): 0
 row Q4 terms with pp2 (5): -9/5*k^2*nu^2*pp2 - 3/5*k^2*x^2*pp2 - 3/5*ki^2*nu^2*pp2 + 12/5*nu*T0*pp2 - 6/5*pp2
 row Q4 terms with I4 (5): -18/5*k^2*nu^3*I4 - 6/5*k^2*nu*x^2*I4 - 6/5*ki^2*nu^3*I4 + 24/5*nu^2*T0*I4 + 6*nu*I4
 
-derivation available in cartesian.py: ['D']

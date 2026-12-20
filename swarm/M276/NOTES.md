@@ -1,4 +1,4 @@
-STATUS 05:17 | now: first full draft of result.md is in; probing the pair-free form of P5 (cubic pairs eliminated, new constants enter through K, Kx, Kx^2/n+n/K, 1) | since last: null-conic checks (nullcheck.py PASS), G-form of Q2 and cubic-pair elimination (q2form.py PASS), null branch (Q2 first order), result.md draft | next: one more probe until about 06:30, then final pass on result.md and return
+STATUS 05:22 | now: final pass on result.md | since last: scope lemma for the null conic (one-sided pairs are forced), P5 constants enter through the entries of M (p5profiles.py), result.md extended | next: final sync and return; no runs are going
 
 # M276 notes
 
@@ -66,3 +66,12 @@ Start 03:52 EST 20 Dec; deadline 07:52.
 One compound Bash command (script write + `mkdir scratch` + `sed -i` + run) was denied by the permission mode. I did
 not repeat it: scripts are written with the Write tool into `swarm/M276/` only, runs go through plain
 `swarm/sw run M276 <script>`, nothing is written to `scratch/`.
+
+## Next steps (if the lane were continued)
+
+1. Second-order expansion around a circle with a general first-harmonic deformation and a first pair; look for
+   the combinations 3j C43 + C42 and Q4 + 2n C42 of the null conic in the second harmonic (1-2 days, workstation).
+2. Differential elimination on the whole branch G = 0 (polynomial vector field on (k, x, p, a, b) by `nullbranch.py`);
+   cluster, size unknown.
+3. Off-shell monodromy of the Newton flow along the closed lines (idea only).
+4. A sign or maximum principle for the G-form of Q2 (P4 alone cannot suffice, X165).

@@ -9,7 +9,9 @@ What this file contains instead:
 
 1. a negative with its scope: the natural global identities I tried, each with the reason it gives nothing and the
    control that satisfies it (§3);
-2. exact facts about how the pairs sit in the rows (§2.1–2.2), machine-checked;
+2. exact facts about how the pairs and the new constants sit in the rows (§2.1–2.2), machine-checked. The cubic
+   pairs can be eliminated from the three P5 rows in closed form, and the six constants that are new at P5 enter
+   $C_{43}$ and $C_{42}$ only through the entries of the first disk metric;
 3. one new exact computation, the complex null conic (§2.3). It was meant as a possible complex control for the
    P5 first-pair exclusion. It is not one: the first pair dies there by exactly X165's three residues. Two linear
    combinations of the top coefficients of two P5 rows each equal the pair amplitude times a unit;
@@ -69,8 +71,12 @@ Scripts [pairparts.py](pairparts.py), [rawcurl.py](rawcurl.py), [q2form.py](q2fo
        \Bigl(\tfrac{Kx^2}{n}+\tfrac nK\Bigr)-\tfrac{2}{5n}\mathrm{pp2}+2I_4 .
   \end{aligned}
   $$
-  $Q_4$ needs in addition $nY$, $np/K$ and $xY$. Note $Kx^2/n+n/K=n(K\sigma^2+K^{-1})$, which is
-  $n(\operatorname{tr}M-K)$ and equals $n(2A-K)$ on the conics.
+  $Q_4$ needs in addition $nY$, $np/K$ and $xY$. The three functions $K$, $Kx=-nK\sigma$ and
+  $Kx^2/n+n/K=n(K\sigma^2+K^{-1})$ are, up to powers of $n$, the entries of the first disk metric $M$
+  ($\det M=1$, $\operatorname{tr}M=K+K\sigma^2+K^{-1}$, as in [lorentz_frame.txt](../X313/brief/lorentz_frame.txt)).
+  So the new constants enter $C_{43}$ and $C_{42}$ as $\operatorname{tr}(\mathcal A M)+\text{const}$ with a
+  constant symmetric matrix $\mathcal A$ that is linear in them. On the conics $\operatorname{tr}M=2A$ and the
+  third function is $n(2A-K)$.
 - Origin of the rows (rawcurl.py, all checks PASS). At step $m$ the rows $C_{mi}$, $i\ge2$, are the raw curl
   coefficients and do not contain the free binormal term. The $Q$ rows are the compatibility conditions
   $Q_m=(m-1)\,n\,c_0+(D-2p)\,c_1$ for $m=2,3,4$, where $c_0,c_1$ are the two lowest raw coefficients. At $m=2$:
@@ -183,9 +189,17 @@ its coefficients are 43 polynomial equations in 20 constants. Write $v=\mathrm{a
   (nullconic_raw.txt, lines `EQ C43 4`, `EQ C42 4`, `EQ Q4 4` and the three `... 6` lines). The three residues are
   conditions on P4 data alone.
 
-**Scope.** One family: one exponential, one-sided pairs, $p=\tfrac32x$, $Y=jp$. It is not the whole branch $G=0$
-and not a statement about all complex P5 germs. The null conic is exponential in $l$, not periodic, so it would
-not have been a control for periodic integral arguments in any case.
+**Scope.** One family of axis data: one exponential, $x=jn(1-K^{-1})$, $p=\tfrac32x$, $Y=jp$. It is not the whole
+branch $G=0$ and not a statement about all complex P5 germs. The null conic is exponential in $l$, not periodic,
+so it would not have been a control for periodic integral arguments in any case.
+
+The one-sided form of the pairs is not a restriction once the axis data are fixed (hand). The rows without pairs
+are Laurent polynomials in $k$, and the pairs enter as in §2.1. A general rotating first pair is
+$\mathrm{al}\,\xi(1,-j)+\mathrm{al}'\xi^{-1}(1,j)$; its second part contributes
+$jn\,\mathrm{al}'(5K-3)/(2K\xi)$ to $pa+nb$, which has a pole at $K=1$, so $Q_2$ forces $\mathrm{al}'=0$. Then
+$d=2C_{32}^0$ and $U=-C_{43}^0$ are Laurent polynomials, and no combination of $\xi^{-2}$, or of
+$\xi^{-1},\xi^{-3}$, is one. So: **these axis data carry no P5 solution with a nonzero first pair, for any pairs
+and constants.**
 
 **Relation to the argument to be replaced.** The null conic is the model of the isotropic alternative at a clock
 pole in the present proof ($Y/p_d\to j$, $X_*=s_0-jn/K$ in
@@ -260,6 +274,18 @@ first pair and $G=0$; X165's real families already cover P4.
   P5 rows, after P4. They involve no P5 unknown, and two fixed combinations of rows return the amplitude itself
   (§2.3). A replacement proof has to produce the analogue of $3j\,C_{43}+C_{42}$ or $Q_4+2n\,C_{42}$ without the
   grading by powers of $k$. That grading is the pole order at $K=\infty$, which is what the place analysis uses.
+- **What P5 is, without the cubic pairs** (exact, §2.1). The three P5 rows are equivalent to three equations in
+  which the cubic pairs do not occur, and the six new constants occur only through the entries of $M$, a few
+  further explicit functions and constants. The first-pair exclusion at P5 is the statement that, on a P4
+  solution with a first pair, three explicit differential polynomials of the P4 data do not lie in that
+  finite-dimensional space. On the null conic the part outside the space is the coefficient of $k^4$: the
+  functions that carry the new constants only reach $k^2$, and the one sinusoid that reaches further, $\xi^3$, is
+  removed by the coefficient of $k^6$.
+- **The pairs are first integrals** (a reading of §2.1). Each row says that the residual of the particular
+  equation is itself transported: $Q_2^0$, $C_{32}^0$, $C_{43}^0$ are sinusoids of the allowed speeds with constant
+  amplitudes. So the pairs are first integrals of the pair-free equations for the axis data, and item 1 says that
+  one of them vanishes on closed axes. Averaging over the period does not help directly: the pair sits exactly at
+  the resonant frequency, so the Fredholm condition is the definition of its amplitude.
 - **Why global identities fail.** Everything global that I could write down either does not contain
   $\tilde\lambda=D_0+h$ at all (class A) or is an integrated form of the rows with no sign (class B). The pair is
   free at P4 as a residual of $Q_2$ and of $C_{32}$ (§2.1). It is killed only by the overdetermination of the three
