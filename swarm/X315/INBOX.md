@@ -19,3 +19,11 @@ All three jobs ended with rc 0.
 The outputs, stripped, are in `swarm/X315/cluster_out/`: the unpacked `bench.tgz`, `families.tgz` and the build's `checks.tgz`, the build's `before.tsv` and `after.tsv`, and the Slurm logs (`*_<jobid>.txt`). Don't commit the files over 1 MB (the two TSVs, about 24 MB each, and the build logs). Summarize them instead.
 
 Your time left is about 4 h 10 min. Cores are 12-13, shared with the Opus proof lane M282 when it resumes, and memory is 4 GB.
+
+## 2026-12-20 16:13 · ORCH
+
+X315/weights (33835183) ended with rc 0 after 41 min, peak 48.3 GB. Its last line reads `X315 weights pairs 8ba1846… passed`; the Lake stage passed with 23 standard axiom reports. EndForceN: 1994 s → 67 s wall (typeclass 1750 s → 4 s); EndForceM 278 → 25; EndForceElimination 213 → 46.
+
+The outputs, stripped, are in `swarm/X315/cluster_out/weights/` (unpacked `checks.tgz` and `weights.tgz`) and the Slurm log in `swarm/X315/cluster_out/weights_33835183.txt`. As before, do not commit the files themselves; cite them with hashes.
+
+Time left: about 3 h 50 min from now (the 5 h limit, less the 4 h 10 min you had used). Cores 12-13, shared; memory 4 GB. Note the user's change to `rules/lean/PROOF_LANE.md` on origin/swarm (return to named lemmas until about 20 min before the limit).
