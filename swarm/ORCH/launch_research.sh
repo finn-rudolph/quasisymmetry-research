@@ -61,11 +61,17 @@ for i in {1..20}; do
   sleep 1
 done
 [[ -s $s/${agent}_$id.log ]] || fail "check $s/$id.launcher.log"
+tail -1 "$s/${agent}_$id.log"
+# Referees run on Opus by default (the user, 20 Dec): the orchestrator starts a fresh Opus referee when the lane
+# ends. REFEREE=astra queues the older automatic Astra xhigh referee.
+if [[ ${REFEREE:-opus} != astra ]]; then
+  echo "referee: fresh Opus referee from the orchestrator when $id ends"
+  exit 0
+fi
 base=$s/codex_referee_$id
 setsid nohup swarm/ORCH/codex_referee.sh "$id" 8>&- </dev/null >>"$base.launch" 2>&1 &
 refpid=$!
 sleep 2
 kill -0 "$refpid" 2>/dev/null || fail "check $base.log and $base.launch"
 if flock -n "$base.lock" true; then fail "referee lock missing for $id"; fi
-tail -1 "$s/${agent}_$id.log"
 tail -1 "$base.log"

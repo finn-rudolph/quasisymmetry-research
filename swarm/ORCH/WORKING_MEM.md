@@ -36,6 +36,12 @@ are frozen from the opening of R25.
    the user's go 20 Dec): RawTangent typeclass experiment, then 13's definition/proof split for 20. Brief written
    by ORCH (Lean lanes have no brief writer). LAUNCHED 04:31 with `pressure_lane.sh X315`. Heavy builds on the
    cluster from run-33707756-0. No proof referee needed if the check passes with no new sorry and no GAP.
+**The user, 20 Dec 06:40:** weekly Claude limit resets 13:00 (23 % used, ultra plan): hurry. No 4-lane limit
+today. Referees run on Opus by default (Agent tool, opus; launch_research.sh skips the Astra referee unless
+REFEREE=astra). X314's queued Astra referee stopped; give it an Opus referee when it ends. M276's Astra referee
+was already running and continues.
+7. **M277** (third-order QS classification) and **M278** (fourth-order), repository, Fable 5.2 xhigh, cores 8-9
+   and 10-11, 2 GB, 4 h: brief writers started 06:45; launch when ready (the user's go).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 

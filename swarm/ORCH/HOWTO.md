@@ -85,7 +85,9 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   pattern, e.g. `A1`) and write `swarm/.state/<ID>.cores`; IDs like `T1R` are refused by `swarm/sw run`. A Codex
   agent outside codex_lane.sh: `codex exec -C <repo> -c sandbox_mode=\"workspace-write\" -c model_reasoning_effort=...
   -c model=\"gpt-6.3-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
-- **Referee:** fresh Astra xhigh (user, 12 Dec). Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
+- **Referee:** fresh **Opus** by default (the user, 20 Dec; Astra xhigh from 12 Dec before that): Agent tool,
+  general-purpose, model opus, in the background, with the prompt below; `launch_research.sh` no longer queues one
+  (`REFEREE=astra` restores the automatic Astra referee). Earlier: fresh Astra xhigh (user, 12 Dec). Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
   For a main-checkout research lane launched by `codex_lane.sh` or `claude_lane.sh` with its PID saved in `swarm/.state/<ID>.pid`,
   if no review is already queued, queue a single fresh review on the same core block (default 3 GB,

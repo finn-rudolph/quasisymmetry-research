@@ -128,7 +128,7 @@ TEST_MODE=worktree CLAUDE_RULES=rules/test.md CLAUDE_WORKTREE="$tmp/other tree" 
 [[ -s "$tmp/other tree/swarm/M4/result.md" && ! -e swarm/M4/result.md && -s $s/M4.thread ]]
 echo 'ok   alternate rules, legacy brief and linked worktree'
 echo 12-15 > "$s/M6.cores"
-TEST_MODE=paired swarm/ORCH/launch_research.sh M6
+REFEREE=astra TEST_MODE=paired swarm/ORCH/launch_research.sh M6
 for i in {1..16}; do
   grep -q 'launcher exits after referee turn' "$s/codex_referee_M6.log" && break
   sleep 1
@@ -143,7 +143,7 @@ echo 12-15 > "$s/M8.cores"
 echo '| M8 | test | repository, Fable 5.2 max, 12-15, 2 GB, cluster | today, 4 h | RUNNING. |' > rounds/R1/LANES.md
 git add -- rounds/R1/LANES.md swarm/M8
 git commit -qm max -- rounds/R1/LANES.md swarm/M8
-TEST_MODE=max swarm/ORCH/launch_research.sh M8
+REFEREE=astra TEST_MODE=max swarm/ORCH/launch_research.sh M8
 for i in {1..16}; do
   grep -q 'launcher exits after referee turn' "$s/codex_referee_M8.log" && break
   sleep 1
@@ -158,7 +158,7 @@ echo 12-15 > "$s/X7.cores"
 echo '| X7 | test | repository, Astra persistent, 12-15, 2 GB, cluster | today, 5 h | RUNNING. |' > rounds/R1/LANES.md
 git add -- rounds/R1/LANES.md swarm/X7
 git commit -qm persistent -- rounds/R1/LANES.md swarm/X7
-swarm/ORCH/launch_research.sh X7
+REFEREE=astra swarm/ORCH/launch_research.sh X7
 for i in {1..16}; do
   grep -q 'launcher exits after referee turn' "$s/codex_referee_X7.log" && break
   sleep 1
