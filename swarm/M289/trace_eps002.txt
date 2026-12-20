@@ -1,0 +1,6 @@
+QA trace on the torus r = r0(1 + eps cos(2 t - 1 p)), R0 = 1, r0 = 0.3, eps = 0.002, iota = 0.618033988749895
+Fourier modes |m| <= M (poloidal), |n| <= 6 (toroidal)
+  M=48 it  0  max|res| = 4.279e-01
+  unknowns 2425, residuals 9216, rank 2425
+  M=48 it  1  max|res| = 1.537e-02
+  M=48 it  2  max|res| = 1.106e-05

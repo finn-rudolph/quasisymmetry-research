@@ -1,0 +1,11 @@
+Solov'ev equilibrium, F0 = 2, 256 points per surface
+       s            lhs            rhs        lhs-rhs   GI-check      force
+  0.0020     0.46945684     0.46945684      -2.28e-14   -4.4e-16    3.5e-17
+         iota = -0.49623205, current term -61.81333795, torsion term (-2 tau_g) 62.28279479
+  0.0050     0.47053121     0.47053121      -1.82e-13    4.4e-16    5.6e-17
+         iota = -0.49051147, current term -24.31460275, torsion term (-2 tau_g) 24.78513395
+  0.0100     0.47236056     0.47236056      -1.94e-13    0.0e+00    8.3e-17
+         iota = -0.48078663, current term -11.81673340, torsion term (-2 tau_g) 12.28909396
+  0.0200     0.47617266     0.47617266      -5.39e-14   -4.4e-16    1.4e-16
+         iota = -0.46056619, current term -5.57109235, torsion term (-2 tau_g) 6.04726501
+PASS
