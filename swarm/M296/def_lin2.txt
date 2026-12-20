@@ -32,4 +32,4 @@ positive real roots N of the remaining factors of Zdef: [0.738639995921, 1.09677
    constants: {'b20': 0.3333333333, 'b02': -0.5000000000, 'I2': 0.4000000000, 'pp': 2.786566288, 'I4': -29.06663948, 'c12': 7.041501775, 'c30': 3.526579951, 'j2': -11.30296955, 'e40': 331.5580951, 'e22': 815.5423644, 'e04': 377.8860047, 'pp2': -1239.060198}
    max|base rows| 3.76E-37; max|first-harmonic coefficients of the six rows| 6.89E-33 (kernel scale 626)
    first-order variations: dK/K0 = 626.11495,  dF = 2347.9311,  dG = -981.88709
-done (80s)
+done (97s)

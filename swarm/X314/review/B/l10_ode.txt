@@ -1,0 +1,11 @@
+point 0 : [Y1-d, bH-dv, X2-(5), z1''-(5), Y3-(5), b*h4-(5)] = [0, 0, 0, 0, 0, 0]
+point 1 : [Y1-d, bH-dv, X2-(5), z1''-(5), Y3-(5), b*h4-(5)] = [0, 0, 0, 0, 0, 0]
+point 2 : [Y1-d, bH-dv, X2-(5), z1''-(5), Y3-(5), b*h4-(5)] = [0, 0, 0, 0, 0, 0]
+point 3 : [Y1-d, bH-dv, X2-(5), z1''-(5), Y3-(5), b*h4-(5)] = [0, 0, 0, 0, 0, 0]
+Part 1, (5) at 4 random rational points: passed
+ c,L,v,k = 29/11 -8 2 -23/6 ; H = c v at all 9 points; interpolated degree in a: 5 ; a^5 - 6c^2(k/L - c/L^2) = 0 ; a^4 = -187340/3993 ; 15c^2v/L^2 = 12615/3872
+ c,L,v,k = 29/11 -8 2 -29/88 ; H = c v at all 9 points; interpolated degree in a: 4 ; a^5 - 6c^2(k/L - c/L^2) = 0 ; a^4 = 12615/3872 ; 15c^2v/L^2 = 12615/3872
+ c,L,v,k = 3 29/7 2/11 -18/5 ; H = c v at all 9 points; interpolated degree in a: 5 ; a^5 - 6c^2(k/L - c/L^2) = 0 ; a^4 = 1566936/9251 ; 15c^2v/L^2 = 13230/9251
+ c,L,v,k = 3 29/7 2/11 21/29 ; H = c v at all 9 points; interpolated degree in a: 4 ; a^5 - 6c^2(k/L - c/L^2) = 0 ; a^4 = 13230/9251 ; 15c^2v/L^2 = 13230/9251
+done
+exit 0

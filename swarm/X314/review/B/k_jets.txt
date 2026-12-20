@@ -1,0 +1,14 @@
+a0 = N*d*dl/g
+a1 solved; coefficient of a1 in E1_1: 2*N**3*d*dl*g**2
+a2 solved; coefficient of a2 in E1_2: 2*N**3*d*dl*g**3
+a3 solved; coefficient of a3 in E1_3: 6*N**4*d**2*dl**2*g**4
+a4 solved; coefficient of a4 in E1_4: 24*N**6*d**3*dl**3*g**5
+a5 solved; coefficient of a5 in E1_5: 120*N**8*d**4*dl**4*g**6
+constraint 0: total degree 8 terms 8
+constraint 1: total degree 9 terms 13
+constraint 2: total degree 15 terms 46
+constraint 3: total degree 22 terms 128
+constraint 4: total degree 29 terms 312
+constraint 5: total degree 36 terms 647
+wrote 6 polynomials
+exit 0

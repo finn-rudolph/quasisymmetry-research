@@ -299,24 +299,32 @@ class Loc2:
         a = self.a
         return [a.names[j] for j, dg in enumerate(f.degrees()) if dg > 0]
 
+    PREFER = ['c12', 'I4', 'c21', 'c03', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'Z', 'e13', 'b11']
+
     def linear_units(self, keep=()):
+        """eliminate unknowns that occur linearly with a unit coefficient: the profile unknowns and pair amplitudes
+        first (in the order PREFER), each from the smallest equation that allows it; then any other."""
         a = self.a
         prog = True
         while prog:
             prog = False
-            for k, f in sorted(self.eqs, key=lambda kv: len(kv[1])):
-                for v in self.used(f):
-                    if v in a.base or v in keep:
-                        continue
-                    val = a.gpivot(f, v)
-                    if val is None:
-                        continue
-                    if self.verbose:
-                        print('eliminate', v, 'from', k, len(val), flush=True)
-                    self._subst({v: val})
-                    self.sol.append((v, k, val))
-                    prog = True
-                    break
+            cands = [v for v in self.PREFER] + [None]
+            for want in cands:
+                for k, f in sorted(self.eqs, key=lambda kv: len(kv[1])):
+                    for v in self.used(f):
+                        if v in a.base or v in keep or (want is not None and v != want):
+                            continue
+                        val = a.gpivot(f, v)
+                        if val is None:
+                            continue
+                        if self.verbose:
+                            print('eliminate', v, 'from', k, len(val), flush=True)
+                        self._subst({v: val})
+                        self.sol.append((v, k, val))
+                        prog = True
+                        break
+                    if prog:
+                        break
                 if prog:
                     break
 

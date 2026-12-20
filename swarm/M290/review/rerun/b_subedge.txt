@@ -1,0 +1,55 @@
+curl residuals of real null modes j=0..3 at pt0: ['1.3e-63', '4.7e-63', '7.9e-63', '1.1e-62']  div: ['1.6e-63', '5.6e-63', '9.8e-63', '1.1e-62']
+== null + null (different j: different screws)
+(j1,j2)=(0,1) pt r=0.80 | E+ max|c_n| <= 4.6e-180 | #NZ E- 0 | c11 NZ -0.738 | T(B0=0, amps 1) ? 0e-58
+(j1,j2)=(0,1) pt r=0.55 | E+ max|c_n| <= 5.4e-180 | #NZ E- 0 | c11 NZ -0.292 | T(B0=0, amps 1) ? 0e-59
+(j1,j2)=(0,2) pt r=0.80 | E+ max|c_n| <= 1.3e-179 | #NZ E- 0 | c11 NZ -2.42 | T(B0=0, amps 1) NZ 1.33e+2
+(j1,j2)=(0,2) pt r=0.55 | E+ max|c_n| <= 1.3e-179 | #NZ E- 0 | c11 NZ 0.457 | T(B0=0, amps 1) NZ 5.05
+(j1,j2)=(0,3) pt r=0.80 | E+ max|c_n| <= 4.5e-179 | #NZ E- 0 | c11 NZ -2.32 | T(B0=0, amps 1) NZ -50.8
+(j1,j2)=(0,3) pt r=0.55 | E+ max|c_n| <= 4.3e-180 | #NZ E- 0 | c11 NZ 0.0437 | T(B0=0, amps 1) NZ -47.2
+(j1,j2)=(1,2) pt r=0.80 | E+ max|c_n| <= 3.9e-179 | #NZ E- 2 | c11 NZ -1.01 | T(B0=0, amps 1) NZ -2.56e+2
+(j1,j2)=(1,2) pt r=0.55 | E+ max|c_n| <= 5.3e-180 | #NZ E- 2 | c11 NZ -0.141 | T(B0=0, amps 1) NZ 0.114
+(j1,j2)=(1,3) pt r=0.80 | E+ max|c_n| <= 1.0e-178 | #NZ E- 2 | c11 NZ -2.40 | T(B0=0, amps 1) NZ 74.4
+(j1,j2)=(1,3) pt r=0.55 | E+ max|c_n| <= 1.8e-180 | #NZ E- 2 | c11 NZ 0.165 | T(B0=0, amps 1) NZ 0.246
+(j1,j2)=(2,3) pt r=0.80 | E+ max|c_n| <= 1.1e-178 | #NZ E- 2 | c11 NZ -0.913 | T(B0=0, amps 1) NZ 44.0
+(j1,j2)=(2,3) pt r=0.55 | E+ max|c_n| <= 3.7e-181 | #NZ E- 2 | c11 NZ -0.0715 | T(B0=0, amps 1) NZ 0.00274
+== null + CK
+null j=0 + CK(1,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.0414
+null j=0 + CK(2,1/3) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.101
+null j=0 + CK(0,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.0645
+null j=0 + CK(1,0) | #NZ E+ 6 | #NZ E- 6 | c11 ? 0e-58
+null j=0 + CK(-1,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ 0.0147
+null j=1 + CK(2,1/3) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.112
+null j=1 + CK(0,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ 0.244
+null j=1 + CK(1,0) | #NZ E+ 6 | #NZ E- 6 | c11 ? 0e-57
+null j=1 + CK(-1,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.0418
+null j=1 + CK(2,2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ 16.4
+null j=2 + CK(1,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.0425
+null j=2 + CK(2,1/3) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.0542
+null j=2 + CK(0,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ 0.863
+null j=2 + CK(1,0) | #NZ E+ 6 | #NZ E- 6 | c11 ? 0e-57
+null j=2 + CK(-1,1/2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ -0.119
+null j=2 + CK(2,2) | #NZ E+ 6 | #NZ E- 6 | c11 NZ 29.2
+== sub-edge d_n (n=0..8) for null + null on a Lundquist background: #certified nonzero among n=1..7
+(j1,j2)=(0,1) edge+ | #NZ 0  n=[] | max|d| 6.49e-58
+(j1,j2)=(0,1) edge- | #NZ 4  n=[3, 4, 5, 6] | max|d| 3.47e+01
+(j1,j2)=(0,2) edge+ | #NZ 0  n=[] | max|d| 1.37e-57
+(j1,j2)=(0,2) edge- | #NZ 4  n=[3, 4, 5, 6] | max|d| 1.64e+03
+(j1,j2)=(0,3) edge+ | #NZ 0  n=[] | max|d| 2.68e-57
+(j1,j2)=(0,3) edge- | #NZ 4  n=[3, 4, 5, 6] | max|d| 6.70e+03
+(j1,j2)=(1,2) edge+ | #NZ 0  n=[] | max|d| 2.45e-57
+(j1,j2)=(1,2) edge- | #NZ 5  n=[2, 3, 4, 5, 6] | max|d| 1.85e+03
+(j1,j2)=(1,3) edge+ | #NZ 0  n=[] | max|d| 4.09e-57
+(j1,j2)=(1,3) edge- | #NZ 5  n=[2, 3, 4, 5, 6] | max|d| 2.72e+03
+(j1,j2)=(2,3) edge+ | #NZ 0  n=[] | max|d| 4.91e-57
+(j1,j2)=(2,3) edge- | #NZ 5  n=[2, 3, 4, 5, 6] | max|d| 1.30e+03
+
+== exception: Re[(c0 + c1 w)(1,i,0) e^{iz}] = shifted null mode; T at points and ratios (B0 = 0)
+pt r=0.80 amps (1, 1): T(B0=0) contains 0: True |T|<=6.3e-59 ; with Lundquist B0: T=7.39 certified nonzero True
+pt r=0.80 amps ([0.300000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65], 2.50000000000000000000000000000000000000000000000000000000000000): T(B0=0) contains 0: True |T|<=1.4e-56 ; with Lundquist B0: T=2.49e+2 certified nonzero True
+pt r=0.80 amps ([0.700000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65] + [0.400000000000000000000000000000000000000000000000000000000000000 +/- 3.05e-65]j, 1): T(B0=0) contains 0: True |T|<=7.9e-59 ; with Lundquist B0: T=2.00 certified nonzero True
+pt r=0.55 amps (1, 1): T(B0=0) contains 0: True |T|<=1.6e-60 ; with Lundquist B0: T=-0.0820 certified nonzero True
+pt r=0.55 amps ([0.300000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65], 2.50000000000000000000000000000000000000000000000000000000000000): T(B0=0) contains 0: True |T|<=1.5e-58 ; with Lundquist B0: T=-15.3 certified nonzero True
+pt r=0.55 amps ([0.700000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65] + [0.400000000000000000000000000000000000000000000000000000000000000 +/- 3.05e-65]j, 1): T(B0=0) contains 0: True |T|<=8.0e-60 ; with Lundquist B0: T=0.185 certified nonzero True
+pt r=0.31 amps (1, 1): T(B0=0) contains 0: True |T|<=1.0e-59 ; with Lundquist B0: T=0.0121 certified nonzero True
+pt r=0.31 amps ([0.300000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65], 2.50000000000000000000000000000000000000000000000000000000000000): T(B0=0) contains 0: True |T|<=2.6e-59 ; with Lundquist B0: T=-0.282 certified nonzero True
+pt r=0.31 amps ([0.700000000000000000000000000000000000000000000000000000000000000 +/- 6.09e-65] + [0.400000000000000000000000000000000000000000000000000000000000000 +/- 3.05e-65]j, 1): T(B0=0) contains 0: True |T|<=2.1e-60 ; with Lundquist B0: T=0.257 certified nonzero True

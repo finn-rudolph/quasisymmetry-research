@@ -1,0 +1,13 @@
+Q2: valuation -4, known up to l^5  (0.0 s)
+C32: valuation -8, known up to l^1  (0.5 s)
+Q3: valuation -9, known up to l^0  (2.3 s)
+Q2 only                      NO ANSWER (timeout after 300 s (killed)); 300.2 s
+c-free, C32 only             UNIT [1]   (12 eqs; 72.4 s; sha 8fbc9394462d)
+c-free, Q3 only              UNIT [1]   (13 eqs; 62.3 s; sha dc4c94db7d42)
+c-free, both                 UNIT [1]   (17 eqs; 56.7 s; sha fea99e8fe04c)
+Q2 + all C32                 UNIT [1]   (16 eqs; 88.7 s; sha 7ed24f5724bf)
+Q2 + all Q3                  UNIT [1]   (16 eqs; 73.7 s; sha ad59e48437ce)
+all                          UNIT [1]   (24 eqs; 83.8 s; sha a9c8dc836684)
+vacuum: c-free both          UNIT [1]   (20 eqs; 46.1 s; sha 78c46d05ca08)
+vacuum: Q2 + all C32         UNIT [1]   (19 eqs; 42.9 s; sha b7a6e3516bde)
+vacuum: Q2 + all Q3          UNIT [1]   (19 eqs; 41.0 s; sha 147c2d2b7766)

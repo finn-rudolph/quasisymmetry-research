@@ -5,7 +5,7 @@ Base: k0 (K0=k0^2 != 1), sigma=0, n=nu; even constants (b11=c21=c03=e31=e13=0).
 K=K0(1+eps(B T+cc)), x=eps(i w c T+cc), DT=i w T, N=w^2.
 Order of solves: Q2 base -> pp; Q2 harmonic -> kernel (B,c); C32,Q3 base+harmonic -> c30,c12,j2,I4;
 C42,Q4 base and C42,C43,Q4 harmonic: five equations, linear in e40,e22,e04,pp2 -> augmented determinant Zdef.
-Then a real root of Zdef in N for sample (b20,b02,I2).  Usage: def_lin2.py k0 nu b20 b02 I2"""
+Then a real root of Zdef in N for sample (b20,b02,I2).  Usage: def_lin2.py k0 nu b20 b02 I2   (D_FIRST in the environment: where to pickle the solutions)"""
 import sys, time
 import sympy as sp
 from flint import fmpq_mpoly_ctx, fmpq
@@ -102,6 +102,7 @@ for f_,m_ in fl[1]:
         mid=(rt[0]+rt[1])/2
         if mid>0: roots.append(sp.N(mid,45))
 print('positive real roots N of the remaining factors of Zdef:',[sp.N(x_,12) for x_ in roots])
+dump=[]
 for N0 in roots:
     full=dict(sv); full[N]=N0
     Mn=M5.subs(full).evalf(40); rn=r5.subs(full).evalf(40)
@@ -123,6 +124,8 @@ for N0 in roots:
     print(f' N={sp.N(N0,15)} (frequency w={sp.N(sp.sqrt(N0),10)}):')
     print('   constants:',{str(k_):sp.N(v,10) for k_,v in allc.items() if k_!=N})
     print(f'   max|base rows| {sp.N(chk0,3)}; max|first-harmonic coefficients of the six rows| {sp.N(chk1,3)} (kernel scale {sp.N(scale,3)})')
+    dump.append(dict(k0=str(k0v),nu=str(nuv),N=str(N0),consts={str(k_):str(sp.N(v,40)) for k_,v in allc.items() if k_!=N},B=str(kk[B]),c=str(kk[c])))
     dF=nuv*(K0-1/K0)*kk[B]; dG=2*Y0*sp.N(sp.expand(Ys.coeff(eps,1).coeff(T,1)).subs(Cx,sp.I*sp.sqrt(N0)*kk[c]).subs(B,kk[B]).subs(w,sp.sqrt(N0)),30)
     print(f'   first-order variations: dK/K0 = {sp.N(kk[B],8)},  dF = {sp.N(dF,8)},  dG = {sp.N(dG,8)}')
+import pickle, os; pickle.dump(dump,open(os.environ.get('D_FIRST','swarm/M296/scratch/d_first.pkl'),'wb'))
 print('done (%.0fs)'%(time.time()-t0))

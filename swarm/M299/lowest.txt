@@ -1,0 +1,22 @@
+Q2: valuation -4, known up to l^1  (0.0 s)
+C32: valuation -8, known up to l^-3  (0.1 s)
+Q3: valuation -9, known up to l^-4  (0.4 s)
+[l^-4] Q2 = 0   [l^-3] Q2 = 0
+[l^-2] Q2 = -2*(A - 1)*(A + 1)*(16*a0**2 - 4*a0*n + 12*b02*n**2 + 12*I*b11*n**2 - 12*b20*n**2 - 9*n**2)/3
+[l^-1] Q2 = 64*I*A**2/9 - 64*I/9 * a2 + (terms without a2)
+[l^-8] C32 = 0
+[l^-7] C32 = 0
+[l^-9] Q3 = 0
+[l^-8] Q3 = 0
+[l^-6] C32 = (3*(A**2 - 1)/n) * [l^-2] Q2
+[l^-7] Q3 = (24*I*(1 - A**2)/n) * [l^-2] Q2
+
+[l^-5] C32 = ((A**2 - 1)/n) [l^-1] Q2 + mu [l^-2] Q2 + 12*I*A*(A**2 - 1)
+   mu = I*(A - 1)*(A + 1)*(6*a0 + 7*n)/n
+   identity holds exactly: True | mu is a polynomial up to powers of n: True
+
+[l^-6] Q3 = (6*I*(1 - A**2)/n) [l^-1] Q2 + mu [l^-2] Q2 + 72*A*(A**2 - 1)
+   mu = 12*(A - 1)*(A + 1)*(4*a0 + 3*n)/n
+   identity holds exactly: True | mu is a polynomial up to powers of n: True
+
+T2: PASS

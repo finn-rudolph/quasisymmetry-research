@@ -1,0 +1,30 @@
+/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
+  return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
+/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
+  return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
+/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+reading swarm/M292/meetings.txt
+(0) rows printed with (r0, c0, m): 216; of these J(x) is not zero in 2 rows (excluded below, not resolved):
+      A=1.032594  J=-5.6e-01  |(1+r0)/2 - theta/pi| = 2.0e-05
+      A=1.051002  J=+5.5e-01  |(1+r0)/2 - theta/pi| = 2.8e-04
+    rows kept: 214; of these with 1e-5 <= |J| < 1e-2: 6
+      A=1.125592  J=+7.4e-05  |(1+r0)/2 - theta/pi| = 5.5e-06
+      A=1.175782  J=+1.1e-03  |(1+r0)/2 - theta/pi| = 1.4e-05
+      A=1.236905  J=+2.1e-04  |(1+r0)/2 - theta/pi| = 1.4e-05
+      A=1.307028  J=+4.9e-04  |(1+r0)/2 - theta/pi| = 8.6e-06
+      A=1.384747  J=+3.5e-05  |(1+r0)/2 - theta/pi| = 3.8e-06
+      A=1.468855  J=+4.4e-05  |(1+r0)/2 - theta/pi| = 1.2e-06
+    largest |(1+r0)/2 - theta/pi(source)| over the kept rows: 3.4e-05
+(a) 214 resolved meetings, sheets 1..166: max (x - j_0m) = -0.1017 (bound holds iff negative); smallest margin j_0m - x = 0.1017
+    rows with x below the previous zero j_0,m-1 (not excluded by the bound): 22
+(b) family, A, Theta/pi (frame), c^2 measured, c0', sin Theta, cosh(c0'/2) exp(-pi c^2/16), rel.diff
+    Gamma_3 beta  A=3.142363   0.06438565  c2=8.230747  c0'=+0.29739  0.2008970  0.2008717  1.3e-04
+    Gamma_3 beta  A=7.820345   0.83103438  c2=3.933205  c0'=-0.86874  0.5062417  0.5062271  2.9e-05
+    Gamma_3 beta  A=13.977411  0.77374347  c2=2.816249  c0'=-1.02489  0.6524447  0.6524351  1.5e-05
+    Gamma_3 beta  A=4.354651   0.35008813  c2=1.106157  c0'=+0.91843  0.8911322  0.8911302  2.3e-06
+    Gamma_3 alpha A=2.353812   0.71856243  c2=1.524481  c0'=+0.58616  0.7733841  0.7733808  4.3e-06
+    Gamma_1       A=9.276411   0.40613024  c2=0.362582  c0'=+0.46741  0.9568311  0.9568308  2.5e-07
+    Gamma_0       A=1.569499   0.28581973  c2=1.470413  c0'=+0.58974  0.7820380  0.7820348  4.0e-06

@@ -1,0 +1,27 @@
+conic, chart k = 1: u = (gam, bet, rho, hF, hFF, omF, lFF, lGG, T) =
+  [-0.0513092676 -0.0579937094  0.0139590713 -0.1426240724 -0.7342467405
+  4.1069419862 -4.1333181704  0.1783906224  3.8334041539]
+   48 steps: max |Xi_4(t_i) - Xi_4(0)| = 1.70e-10, arrival residuals [-3.12e-16 -6.72e-17  8.54e-17  2.48e-15], |KC| = 0.1520
+   96 steps: max |Xi_4(t_i) - Xi_4(0)| = 1.96e-11, arrival residuals [-2.19e-16  6.29e-18 -7.67e-18 -1.48e-16], |KC| = 0.1520
+  192 steps: max |Xi_4(t_i) - Xi_4(0)| = 2.03e-11, arrival residuals [-2.91e-16  9.00e-18 -7.16e-18 -1.63e-16], |KC| = 0.1520
+  200 orbits with Jacobians, 48 steps: 14.1 s
+  dual-number column 5 against central differences: max relative difference 1.0e-09
+  96 steps, Jacobian 20 x 9 (dual numbers), rows scaled to norm 1, columns relative (d log u):
+     all rows:              [9.125e-01 3.792e-01 7.559e-02 3.363e-02 3.054e-03 9.665e-04 2.846e-04
+ 1.435e-06 3.056e-07]
+     the 16 Xi rows:         [8.316e-01 8.872e-02 1.514e-02 2.031e-03 8.671e-04 6.834e-06 2.625e-07
+ 5.623e-09 1.771e-17]
+     the 4 arrival rows:    [4.388e-01 2.998e-01 3.315e-02 3.564e-04]
+     T fixed (8 columns):   [9.124e-01 3.432e-01 4.289e-02 1.925e-02 3.015e-03 9.414e-04 2.673e-04
+ 1.207e-06]
+  192 steps, Jacobian 20 x 9 (dual numbers), rows scaled to norm 1, columns relative (d log u):
+     all rows:              [9.125e-01 3.792e-01 7.559e-02 3.363e-02 3.054e-03 9.665e-04 2.846e-04
+ 1.435e-06 3.056e-07]
+     the 16 Xi rows:         [8.316e-01 8.872e-02 1.514e-02 2.031e-03 8.671e-04 6.834e-06 2.625e-07
+ 5.623e-09 2.743e-17]
+     the 4 arrival rows:    [4.388e-01 2.998e-01 3.315e-02 3.564e-04]
+     T fixed (8 columns):   [9.124e-01 3.432e-01 4.289e-02 1.925e-02 3.015e-03 9.414e-04 2.673e-04
+ 1.207e-06]
+  softest direction (d log of gam bet rho hF hFF omF lFF lGG T): [-0.508 -0.235  0.491 -0.385 -0.394  0.011 -0.015 -0.304 -0.221]
+  second softest: [ 0.059 -0.055  0.123  0.351  0.341  0.009 -0.022 -0.847  0.147]
+time 74 s

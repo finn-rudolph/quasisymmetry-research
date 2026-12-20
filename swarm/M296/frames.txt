@@ -8,3 +8,10 @@ zeta = u (A+iB)          : True
 G = A^2+B^2              : True
 Lambda:=(Dz)^2-DK DF = 4G - 4F A + F^2 : True
 constant state p=X, Y=-a/2: A = F/2, B = 0 : True True
+4G - F^2 = Lambda + 2F^2 D(z/F)       : True
+Lambda/F^2 = (D xi)^2 + (D eta)^2     : True
+4G/F^2 = (1 + D xi)^2 + (D eta)^2     : True
+general: -det(L^T M + M L) = F^2 - 4bh: True
+general: -det(DM+A) = -det(DM) + (F^2-4bh) - P : True
+definite h=b=n: P = n (u Dv - v Du), u=M11-M22, v=2 M12 : True
+definite: u^2+v^2 = (F^2-4n^2)/n^2    : True

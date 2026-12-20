@@ -1,11 +1,11 @@
 # Part A: M13 floors in E (rho in units of Delta)
-spec_B2b.jsonl       nfp=2 N=0 Delta=0.0854 rho_max=0.3     lines_in=5 max_in E=1.019e-06  E/rho_max^4=1.258e-04  E/rho_max^3=3.773e-05  E/rms(edge)=5.54  slope b1/rho=-0.1266  iota=0.4190
-spec_B2b.jsonl       nfp=2 N=0 Delta=0.0854 rho_max=0.3     lines_in=9 max_in E=5.619e-07  E/rho_max^4=6.937e-05  E/rho_max^3=2.081e-05  E/rms(edge)=4.47  slope b1/rho=-0.1289  iota=0.4196
-spec_W15b.jsonl      nfp=2 N=0 Delta=0.0854 rho_max=0.15    lines_in=7 max_in E=7.653e-08  E/rho_max^4=1.512e-04  E/rho_max^3=2.268e-05  E/rms(edge)=5.70  slope b1/rho=-0.1294  iota=0.4196
-spec_W075end.jsonl   nfp=2 N=0 Delta=0.0854 rho_max=0.075   lines_in=7 max_in E=5.770e-09  E/rho_max^4=1.824e-04  E/rho_max^3=1.368e-05  E/rms(edge)=5.54  slope b1/rho=-0.1309  iota=0.4198
-spec_W0375end.jsonl  nfp=2 N=0 Delta=0.0854 rho_max=0.0375  lines_in=7 max_in E=4.032e-10  E/rho_max^4=2.039e-04  E/rho_max^3=7.646e-06  E/rms(edge)=5.52  slope b1/rho=-0.1316  iota=0.4198
-spec_QH_H1.jsonl     nfp=4 N=4 Delta=0.0598 rho_max=0.5     lines_in=6 max_in E=1.657e-04  E/rho_max^4=2.652e-03  E/rho_max^3=1.326e-03  E/rms(edge)=8.98  slope b1/rho=-0.1953  iota=1.2577
-spec_QW125.jsonl     nfp=4 N=4 Delta=0.0598 rho_max=0.125   lines_in=7 max_in E=3.496e-06  E/rho_max^4=1.432e-02  E/rho_max^3=1.790e-03  E/rms(edge)=8.29  slope b1/rho=-0.2011  iota=1.2584
+spec_B2b.jsonl       nfp=2 N=0 Delta=0.0854 rho_max=0.3     lines_in=5 max_in E=9.236e-07  E/rho_max^4=1.140e-04  E/rho_max^3=3.421e-05  E/rms(edge)=5.54  slope b1/rho=-0.1147  iota=0.4190  edge_rho=0.3000 E_edge=9.236e-07 eps_edge=0.0344
+spec_B2b.jsonl       nfp=2 N=0 Delta=0.0854 rho_max=0.3     lines_in=9 max_in E=5.098e-07  E/rho_max^4=6.294e-05  E/rho_max^3=1.888e-05  E/rms(edge)=4.47  slope b1/rho=-0.1169  iota=0.4196  edge_rho=0.1750 E_edge=3.703e-07 eps_edge=0.0205
+spec_W15b.jsonl      nfp=2 N=0 Delta=0.0854 rho_max=0.15    lines_in=7 max_in E=6.942e-08  E/rho_max^4=1.371e-04  E/rho_max^3=2.057e-05  E/rms(edge)=5.70  slope b1/rho=-0.1174  iota=0.4196  edge_rho=0.1500 E_edge=6.942e-08 eps_edge=0.0176
+spec_W075end.jsonl   nfp=2 N=0 Delta=0.0854 rho_max=0.075   lines_in=7 max_in E=5.234e-09  E/rho_max^4=1.654e-04  E/rho_max^3=1.241e-05  E/rms(edge)=5.54  slope b1/rho=-0.1187  iota=0.4198  edge_rho=0.0750 E_edge=5.234e-09 eps_edge=0.0089
+spec_W0375end.jsonl  nfp=2 N=0 Delta=0.0854 rho_max=0.0375  lines_in=7 max_in E=3.657e-10  E/rho_max^4=1.849e-04  E/rho_max^3=6.936e-06  E/rms(edge)=5.52  slope b1/rho=-0.1194  iota=0.4198  edge_rho=0.0375 E_edge=3.657e-10 eps_edge=0.0045
+spec_QH_H1.jsonl     nfp=4 N=4 Delta=0.0598 rho_max=0.5     lines_in=6 max_in E=1.324e-04  E/rho_max^4=2.118e-03  E/rho_max^3=1.059e-03  E/rms(edge)=8.98  slope b1/rho=-0.1560  iota=1.2577  edge_rho=0.4500 E_edge=1.324e-04 eps_edge=0.0702
+spec_QW125.jsonl     nfp=4 N=4 Delta=0.0598 rho_max=0.125   lines_in=7 max_in E=2.786e-06  E/rho_max^4=1.141e-02  E/rho_max^3=1.426e-03  E/rms(edge)=8.29  slope b1/rho=-0.1603  iota=1.2584  edge_rho=0.1250 E_edge=2.786e-06 eps_edge=0.0200
 
 # Part B: public configurations
 ## LPQA: nfp=2 N=+0 R=1.0521 a=0.1754 A=6.00 iota(s0)=-0.4199 iota(edge)=-0.4197 w0=iota0-N=-0.4199 surfaces=127

@@ -117,9 +117,12 @@ L = T C5 + C5 M0 + C4 M1 = L_f(d,u) + c_s s + J I h + c_w W + H I r, with
   L_f = S1 (be d + ga u) - 4 m (ga B d + J u),   S1 := f Cd/c + CY = -2 (T(f B) - f B jd/c) = -2 T(c f B)/c
   c_s = T J + pu J - 5 m A H,   c_w = T H + pu H,   h pivot J I,   r coefficient H I
   (V1 + CE = -4 m and the form of S1 are identities of the abstract layer)
-Lemma G on rows 1, 2 (--deep): row 1 has 1353 terms, row 2 has 5447; weight(row 2) <= 6 and its part of weight 6 is L o M1  [35 s]
+Lemma G, row 2 (--deep): 5447 terms; weight <= 6 and the part of weight 6 is m_1 o M1, m_1 = L  [64 s]
+Lemma G, row 3 (--deep): 24142 terms; weight <= 7 and the part of weight 7 is m_2 o M1, m_1 = L  [1106 s]
+Lemma G on rows 1..3: term counts [1353, 5447, 24142]
 Slow factor: with (d,u,s) = (A ga H, -A be H, Delta) [ker M1],
   J Delta c_w - H L(null) = Delta (J T H - H T J + A m H^2), from  L_d ga - L_u be = 4 m Delta
+E1b Step 4: det of the rows r Mf^i (i=1..4) on (y,d,u,e) = B q(r) q(r N2), q(r) = det(r, r N2)
 E1b Steps 2-3: det(phi1,phi2) = Delta; r Mf = (B ru,0,0,rd); r Mf^2 = (0, r N2, 0); det N2 = -B Delta;
   det(r, r N2) = J rd^2 - B be ru^2
 Transverse D-degrees on (y,d,u,e,Pe) [-1 = absent]: [(0, 0, 0, 0, -1), (0, 0, 1, -1, -1), (2, 1, 1, 0, -1), (2, 2, 2, 1, 0)]
@@ -286,4 +289,4 @@ polynomial identity:  goal.lhs - goal.rhs = sum (multiplier)*(hyp.lhs - hyp.rhs)
 Lean draft written: swarm/M288/lean/FlatRows.lean (342 lines; uncompiled)
 Lean printer: the printed statements of constraint, Pe, Pw, Ps evaluate to the checked expressions
 
-ALL CHECKS PASSED: 199 exact checks, 45.2 s
+ALL CHECKS PASSED: 205 exact checks, 1130.6 s
