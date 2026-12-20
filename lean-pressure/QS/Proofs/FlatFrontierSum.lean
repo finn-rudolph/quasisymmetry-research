@@ -189,7 +189,8 @@ theorem exists_departure_eq_zero (hv : d.Valid)
     have e4 : ∀ᶠ τ in 𝓝[>] (0 : ℝ), C₁ * τ < 1 :=
       ((hl.tendsto 0).mono_left nhdsWithin_le_nhds).eventually_lt_const (by simp)
     have e5 : ∀ᶠ τ in 𝓝[>] (0 : ℝ), K * (C₁ * τ) ^ η' < 1 :=
-      ((hg.tendsto 0).mono_left nhdsWithin_le_nhds).eventually_lt_const (by simp [Real.zero_rpow hη'0.ne'])
+      ((hg.tendsto 0).mono_left nhdsWithin_le_nhds).eventually_lt_const
+        (by simp [Real.zero_rpow hη'0.ne'])
     filter_upwards [e1, e2, e3, e4, e5] with τ h1 h2 h3 h4 h5
     exact ⟨h1, h2.2, h3, h4, h5⟩
   obtain ⟨τ₂, hτ₂0, hτ₂m, hτ₂f, hτ₂1, hτ₂K⟩ := hev.exists

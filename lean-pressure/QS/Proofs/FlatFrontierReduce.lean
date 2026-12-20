@@ -33,7 +33,8 @@ open scoped ContDiff
 
 variable {d : FlatCollar}
 
-private theorem mem_box {r m φ : ℝ} (h1 : -d.ε ≤ r) (h2 : r ≤ d.ε) : ((r, m, φ) : ℝ × ℝ × ℝ) ∈ d.box :=
+private theorem mem_box {r m φ : ℝ} (h1 : -d.ε ≤ r) (h2 : r ≤ d.ε) :
+    ((r, m, φ) : ℝ × ℝ × ℝ) ∈ d.box :=
   ⟨⟨h1, h2⟩, mem_univ _⟩
 
 private theorem strip_box (hv : d.Valid) {τ : ℝ} (hτ : τ ≤ d.ε) {u : ℝ × ℝ × ℝ}
