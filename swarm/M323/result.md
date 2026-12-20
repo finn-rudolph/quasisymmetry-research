@@ -15,16 +15,23 @@ Target (brief): `QS.JoinShear.shear_formula` in `lean-pressure/QS/Proofs/Isodyna
     w ∫₀^{2π} (Xω - ω(P x/G² + A² U/G⁴))(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`, where `X = G/|G|²`,
     `G = B × Z`, `U = K - P x/2`, `G² = x F₀ - A²` and `x = ρ²`. Two things are missing:
     1. The pointwise first variation along `γ_t = X t (u₀ + ϑk')`. This needs the frame
-       `N = G/|G|`, `T = E × N`, `E` and the split `∂_t γ = αN + βT + εE` with `α = w/G`.
-       The term `-αk|σ|` comes from `dN_T`. The `β`-term is a `ϑ`-derivative of a periodic
-       function; its integral vanishes by `integral_deriv_periodic`, which is proved. The
-       `E`-term is `0` because `Rω = 0` on the join by Cl.
+       `N = G/|G|`, `T = E × N`, `E` and the split `∂_t γ = αN + βT + εE`. The term `-αk|σ|`
+       comes from `dN_T`. Three ingredients are already proved:
+       * `α = w/|G|` (`leaf_alpha`: `⟨G, ∂_t X⟩ = w`);
+       * the integral of the `β`-term, a `ϑ`-derivative of a periodic function, vanishes
+         (`integral_deriv_periodic`);
+       * the `E`-term is `0` because `Rω = 0` on the join (`leaf_Romega`).
+
+       What is missing is the variation of the projected speed `∂_t|π_⊥ γ'|` (second
+       derivatives of `X`, the frame and `dN_T`) and putting the pieces together.
     2. (F3) `ℓk = P x/G² + A²U/G⁴`. It comes from (N), `∇_B B = P G N_⊥` on `S₀` (the C.2
        remark), and needs the curvature `k = ⟨D_T T, N⟩` of the meridian level line.
 
     Each is a differential-geometric computation of its own, roughly 100+ lines (M286 estimates
-    about 100 lines for FV with `dN_T`). Together they need more than the time left after the
-    pieces below.
+    about 100 lines for FV with `dN_T`). At 17:22 about 40 minutes remained before the end checks,
+    which is clearly too little for either, so the lane stopped there. I did not split the lemma
+    into FV and (F3): that would need my own definitions of `T` and `k`, and an orientation slip
+    there would make a named lemma false.
   * The rest of FV/C.2/C.3 is proved:
     * `advance_hasDerivAt_integral`: `Θ` is differentiable under the integral sign at `t₀`
       (tube lemma, joint C¹ of the integrand, dominated derivative).
@@ -37,6 +44,7 @@ Target (brief): `QS.JoinShear.shear_formula` in `lean-pressure/QS/Proofs/Isodyna
     * `leaf_XG2`: C.2 (F2), `X(G²) = F₀ Xx + xΦ₁ - 2AA₁`, from Lagrange, `DZ = DR` on the
       join, `∇F = λ_F ∇s` and `∇⟨B,Z⟩ = λ_A ∇s`.
     * `inner_gradient_xsq`: C.2 (F1).
+    * `leaf_Romega` (`Rω = 0` on `S₀`) and `leaf_alpha` (`⟨G, ∂_t X⟩ = w`): ingredients of FV.
     * `leaf_gradient_pairing`.
     * `shear_algebra`: C.3, `field_simp; ring`.
     * `shearDensity_eq`, `advanceDensity_eq` and `leaf_shear_integrand`.
@@ -57,7 +65,7 @@ Inherited obligations: none remain. M322 is merged (its STATUS 17:01 says done):
 ## Checks (branch M323, after merging origin/swarm and M322)
 
 * Cached build: `lake build QS.Proofs.IsodynamicJoinShear` succeeded (5901 jobs). The only `sorry`
-  warning is `IsodynamicJoinShearTransfer.lean:668` (`advance_first_variation_frame`).
+  warning is `IsodynamicJoinShearTransfer.lean:801` (`advance_first_variation_frame`).
 * `#print axioms`:
   * `[propext, sorryAx, Classical.choice, Quot.sound]`: `QS.IsodynamicJoinShear.proof`,
     `shear_formula`, `shear_formula_of`, `advance_first_variation`,
@@ -65,7 +73,8 @@ Inherited obligations: none remain. M322 is merged (its STATUS 17:01 says done):
   * `[propext, Classical.choice, Quot.sound]`: `meridian_closure`, `profile_row_middle`,
     `advance_hasDerivAt_integral`, `advance_eq_rotation`, `advance_known_leaf`,
     `advance_continuousOn`, `winding_integral`, `meridian_loop`, `meridian_integral`,
-    `meridian_same_orbit`, `loop_return_height`, `leaf_Xomega`, `leaf_XG2`,
+    `meridian_same_orbit`, `loop_return_height`, `leaf_Xomega`, `leaf_XG2`, `leaf_Romega`,
+    `leaf_alpha`,
     `leaf_shear_integrand`, `shear_algebra`, `inner_gradient_xsq`, `integral_deriv_periodic` and
     `QS.IsodynamicJoinGeometry.proof`.
 

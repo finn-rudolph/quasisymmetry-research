@@ -1,4 +1,4 @@
-STATUS 17:18 | now: end checks done (root build OK, axioms), result.md final; shear_formula proved up to 1 named lemma advance_first_variation_frame (FV + C.2 F3) | since last: C.2 F1/F2 and C.3 with X log omega proved (leaf_XG2, leaf_Xomega), advance_first_variation proved from the frame lemma; M322 merged | next: E-term (R omega = 0 on the join) as a helper if time, final sync by 18:05
+STATUS 17:23 | now: done; shear_formula proved up to 1 named lemma advance_first_variation_frame (FV speed variation + C.2 F3), result.md final | since last: leaf_Romega, leaf_alpha proved; origin/swarm merged; final root build and axioms OK | next: none
 
 # M323 notes
 
@@ -9,6 +9,7 @@ State (HEAD of branch M323): proved except for ONE named lemma in
   t-derivative of the integrand of Theta equals w int (X omega - omega (Px/G^2 + A^2U/G^4)) * speed.
   `advance_first_variation` (the same in x, shearDensity) is proved from it with leaf_Xomega
   (17:14; C.3 via the quotient rule, F1 inner_gradient_xsq, F2 leaf_XG2).
+  FV ingredients proved 17:20: leaf_Romega (R omega = 0 on S0), leaf_alpha (<G, d_t X> = w).
 Proved since 16:00: advance_eq_rotation (7.3), advance_hasDerivAt_integral (differentiation under the
 integral), advance_hasDerivAt_density (from FV), and the FV/C.2/C.3 pieces shear_algebra (C.3),
 shearDensity_eq, advanceDensity_eq, leaf_shear_integrand, inner_gradient_xsq (C.2 F1),
