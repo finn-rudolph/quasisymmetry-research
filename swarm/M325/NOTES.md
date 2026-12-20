@@ -1,4 +1,4 @@
-STATUS 16:16 | now: end checks and result.md | since last: Boozer charts and reparametrization lemma proved (commits 59146b7, 3bf8512), origin/swarm merged (f0ed024); circularVacuum_one rests only on the inherited QS.CK.quasilinearLocal (M324) | next: result.md, commit, sync
+STATUS 16:26 | now: done (result.md written) | since last: Boozer charts and reparametrization proved, origin/swarm merged, end checks run | next: none; circularVacuum_one rests only on QS.CK.quasilinearLocal (M324)
 
 # M325 notes (`IsoJoin.circularVacuum_one`, pairing one)
 

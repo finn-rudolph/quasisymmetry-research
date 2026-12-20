@@ -83,9 +83,9 @@ None.
 
 ## Noticed
 
-* `Reparam.exists_inverse` (`QS/Proofs/CircularVacuumOneReparam.lean`) is general and could be reused by
-  any leafwise Boozer normalization, for example M314's unit shell. It depends only on Mathlib. It could
-  move to `QS/Lib/`.
+* `Reparam.exists_inverse` (`QS/Proofs/CircularVacuumOneReparam.lean`) is general and depends only on
+  Mathlib. M314's `QS/Proofs/UnitShellBoozer.lean` (`prim_eq`, `contDiffOn_prim`, `reparam`) builds the
+  same parametric primitive and inverse independently. The two could share one `QS/Lib/` lemma.
 * `IsHodographSolution a δ Y` takes a general coefficient. M313's `IsCircularVacuumSolution` is the case
   `a = 1` with the circle `(2 + cos θ, sin θ)`. M313's Map/Field/Join files and mine are near copies, and a
   refactor to `IsHodographSolution` could merge them.
