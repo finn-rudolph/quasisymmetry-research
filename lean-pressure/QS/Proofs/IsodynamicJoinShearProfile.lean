@@ -3,6 +3,7 @@ module
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
 public import QS.Proofs.IsodynamicJoinGeometryLocal
+public import QS.Proofs.IsodynamicJoinShearFlux
 import QS.Proofs.FamilyTranslation
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.ZeroMomentBracketCross
@@ -26,8 +27,9 @@ Notation at a point `y` of the join `S₀`: `G = B × Z` (`= w ∇s`, and `∇Ψ
 `x = |R|²`, `U = K - P x / 2`, `f = ⟨G, r⊥⟩` (`= ρ Ψ_ρ`). The jets are `Φ₁ = λ_F / w` and
 `A₁ = λ_A / w`, with `∇F = λ_F ∇s` and `∇⟨B, Z⟩ = λ_A ∇s` on `S₀`.
 
-* `first_integral_jet` (**open**, M286 L0 and Step A, A.1–A.6): the first integral to first
-  order, `f = x (K + K₁ Ψ - (P + P₁ Ψ) x / 2)` up to a zero 1-jet on `S₀` (`DΨ = G` there).
+* `first_integral_jet` (M286 L0 and Step A, A.1–A.6): the first integral to first order,
+  `f = x (K + K₁ Ψ - (P + P₁ Ψ) x / 2)` up to a zero 1-jet on `S₀` (`DΨ = G` there). L0 is proved
+  (`IsodynamicJoinShearFlux`); Step A is the **open** named lemma `first_integral_jet_of_flat`.
 * `profile_pointwise` (B.1–B.2, proved): Lagrange's identity `|Z|² F = ⟨B, Z⟩² + |G|²`,
   differentiated along `r⊥`; `⟨G, DG r⊥⟩ = ⟨DG G, r⊥⟩` (`G = w(s) ∇s`, a symmetric Hessian);
   `first_integral_jet` along `G`. Divided by `x`, this is `𝓑(x) = 0`.
@@ -103,12 +105,41 @@ noncomputable def profilePoly (F₀ Φ₁ K P A K₁ P₁ A₁ r : ℝ) : ℝ :=
   2 * (K - P * r / 2) * (K - 3 / 2 * P * r) + 2 * (K₁ - P₁ * r / 2) * (r * F₀ - A ^ 2) -
     2 * F₀ - (r * Φ₁ - 2 * A * A₁) * (K - P * r / 2)
 
+/-- **Step A** (M286 §2, A.1–A.6), given L0: the first integral to first order on the join.
+With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
+`Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
+`P₁ = p''(0) + Φ₂/2`. L0 is the hypothesis `hflat` (proved: `fderiv_fluxRemainder`,
+`fderiv_fderiv_fluxRemainder`). Open: the vertical force balance (A.1), `Bκ` and `D(Bκ)` zero on
+the join (A.2), and `Xκ` constant on the join via the commutator `[X, B]` and the rotation
+(A.4–A.5), for `κ = f/x + Q(s) x/2` with the force profile `Q`. -/
+theorem first_integral_jet_of_flat (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 2)
+    (hflat : ∀ y ∈ leaf V s t₀, fderiv ℝ (fluxRemainder B s X t₀) y = 0 ∧
+      fderiv ℝ (fderiv ℝ (fluxRemainder B s X t₀)) y = 0)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2) :
+    ∃ K₁ P₁ : ℝ, ∀ y ∈ leaf V s t₀, ∀ ξ : E3,
+      fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y ξ =
+        fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2 *
+          (K - P * ‖rotationField o e y‖ ^ 2 / 2)) y ξ +
+        ‖rotationField o e y‖ ^ 2 * (K₁ - P₁ * ‖rotationField o e y‖ ^ 2 / 2) *
+          inner ℝ (cross (B y) (Z y)) ξ := sorry
+
 /-- **L0 and Step A** (M286 §§1–2, A.1–A.6): the first integral to first order on the join.
 With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
 `Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
-`P₁ = p''(0) + Φ₂/2`. Open: it needs the second-order flux polynomial with a flat remainder
-(L0, from `HasFluxStrengthJet B X t₀ 2`), the vertical force balance on the known side (A.1), the
-closure transfer (A.2), and the commutator `[X, B]` (A.4–A.5). -/
+`P₁ = p''(0) + Φ₂/2`. L0 is proved (`IsodynamicJoinShearFlux`); Step A is `first_integral_jet_of_flat`. -/
 theorem first_integral_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -129,7 +160,10 @@ theorem first_integral_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : 
         fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2 *
           (K - P * ‖rotationField o e y‖ ^ 2 / 2)) y ξ +
         ‖rotationField o e y‖ ^ 2 * (K₁ - P₁ * ‖rotationField o e y‖ ^ 2 / 2) *
-          inner ℝ (cross (B y) (Z y)) ξ := sorry
+          inner ℝ (cross (B y) (Z y)) ξ :=
+  first_integral_jet_of_flat V B p s I X M N Φ Z o e t₀ hset hknown hjet
+    (fun _ hy => ⟨fderiv_fluxRemainder hset hjet hy, fderiv_fderiv_fluxRemainder hset hjet hy⟩)
+    w P A F₀ K hw hP hA hF₀ hS
 
 /-- **B.1–B.2 at one point of the join**: `𝓑(x(y)) = 0`. -/
 theorem profile_pointwise {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}

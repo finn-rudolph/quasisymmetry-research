@@ -1,4 +1,4 @@
-STATUS 15:31 | now: first_integral_jet (L0 + Step A) | since last: profile_row_middle proved up to named lemma first_integral_jet (B.1–B.3 proved) | next: attack first_integral_jet or split it
+STATUS 15:43 | now: Step A (first_integral_jet_of_flat) scoping, then result | since last: L0 PROVED (IsodynamicJoinShearFlux); first_integral_jet = first_integral_jet_of_flat + L0 | next: roadmap for Step A, final checks, result.md
 
 # M322 notes
 
