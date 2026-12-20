@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.FlatFrontierRowInput
+public import QS.Proofs.FlatFrontierPrincipal
 import QS.Proofs.FlatFrontierDisplace
 import QS.Proofs.FlatFrontierFrame
 import QS.Proofs.ZeroJoinMeridianEquiv

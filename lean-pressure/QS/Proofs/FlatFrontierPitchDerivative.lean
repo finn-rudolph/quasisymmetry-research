@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.FlatFrontierPitch
-public import QS.Proofs.FlatFrontierRowInput
+public import QS.Proofs.FlatFrontierPrincipal
 import QS.Proofs.JointBoozerLocal
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
