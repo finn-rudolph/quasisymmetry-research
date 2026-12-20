@@ -1,4 +1,4 @@
-STATUS 15:58 | now: witness proved except named Existence.meridian (M186 closure) and inherited QS.CauchyKovalevskaya | since last: proved Existence.normalFlow as QS.UnitShell.Flow.normalFlow (UnitShellFlow: flow lines in normal coordinates by CK transport v_tt = c_t + c_s v_t, one inversion of the flux along them); Valid.boozer proved earlier | next: look at meridian, then result.md
+STATUS 15:57 | now: done; result.md written. unitStrengthCollar proved except named Existence.meridian (M186 closure) and inherited QS.CK.quasilinearLocal (M312) | since last: normalFlow proved (UnitShellFlow, by CK transport); merged origin/swarm (CK restructured by M312), rebuilt and re-audited at 852fdcf | next: nothing; a follow-up lane could take meridian
 
 New plan 13:58 (orchestrator): M314 proves unitStrengthCollar completely, existence included, through X320's `unitStrength` (copied from swarm/X320/fit.lean into QS/Proofs/UnitShellExistence.lean).
 
