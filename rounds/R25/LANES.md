@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M310 (Claude), X319 (Codex). Being briefed: M309 (strict hierarchy at n = 0 one order up vs Grad–Shafranov, M294 review, Opus xhigh, 14-15, 2 h). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M311 (Claude), X319 (Codex). Being briefed: M309 (strict hierarchy at n = 0 one order up vs Grad–Shafranov, M294 review, Opus xhigh, 14-15, 2 h). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -90,5 +90,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M306 | proof of J2 `QS.IsodynamicJoinShear` from M286's J2_leanready.md ([brief](../../swarm/M306/BRIEF.md)) | worktree, Opus xhigh, 6-7, 4 GB | 2026-12-20 11:24, 4 h | RUNNING. |
 | M307 | proof of C `QS.FlatFrontierEstimates` ([brief](../../swarm/M307/BRIEF.md)) | worktree, Opus xhigh, 8-9, 4 GB | 2026-12-20 11:24, 4 h | RUNNING. |
 | M308 | proof of B4.4a `QS.FiniteOrderCommonLine` and the seven open B4 witnesses ([brief](../../swarm/M308/BRIEF.md)) | worktree, Opus xhigh, 10-11, 4 GB | 2026-12-20 11:24, 4 h | RUNNING. |
+| M310 | proof of B4.5 `QS.FlatFrontier` from J1, J2, C and M288's rows ([brief](../../swarm/M310/BRIEF.md)) | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-20 12:15, 4 h | RUNNING. |
 | X318 | Lean statements for B4.4b (zero pairing) and B4.4c (nonzero pairing) with Prop A, Prop B and A4 as companions (careful; Opus careful reviewer) ([brief](../../swarm/X318/BRIEF.md)) | worktree, Astra xhigh, 10-11, 4 GB | 2026-12-20 11:30, 4 h | RUNNING. |
 | M278 | classify all fourth-order quasisymmetric jets with a closed axis: the strata no fact covers, then the whole classification as one theorem ([brief](../../swarm/M278/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 2 GB, cluster | 2026-12-20 06:56, 4 h | ENDED 08:38 (102 min, 29.20 USD). Opus referee 09:42–10:16 ([REVIEW](../../swarm/M278/REVIEW.md)): literal fourth-order jets are NOT rigid on closed axes (surface Σ with closed embedded non-circular members; exact, two engines; closure numerical to 1e-30); with the strict definition (R4, ACCEPTED: degree-4 radial equation solvable iff j₂V = 0) rigidity returns conditional on (K); Γ₃ ACCEPTED; circle w₀≠0 ACCEPTED. The user chooses the definition. |
