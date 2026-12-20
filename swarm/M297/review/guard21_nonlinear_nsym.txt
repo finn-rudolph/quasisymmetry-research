@@ -1,0 +1,8 @@
+g=2/3 p=65521 T=10137 sign + -> VERDICT UNIT (inconsistent) pairs - nz [] 
+g=2/3 p=65521 T=10137 sign - -> VERDICT UNIT (inconsistent) pairs - nz [] 
+g=-1/7 p=65521 T=13929 sign + -> VERDICT UNIT (inconsistent) pairs - nz [] 
+g=-1/7 p=65521 T=13929 sign - -> VERDICT UNIT (inconsistent) pairs - nz [] 
+10g^2-7g-1_root p=65173 T=13453 sign + -> VERDICT UNIT (inconsistent) pairs - nz [] 
+10g^2-7g-1_root p=65173 T=13453 sign - -> VERDICT UNIT (inconsistent) pairs - nz [] 
+10g^2-7g-1_root p=65173 T=27720 sign + -> VERDICT UNIT (inconsistent) pairs - nz [] 
+10g^2-7g-1_root p=65173 T=27720 sign - -> VERDICT UNIT (inconsistent) pairs - nz [] 

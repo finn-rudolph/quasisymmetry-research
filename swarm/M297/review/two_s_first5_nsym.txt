@@ -1,0 +1,6 @@
+rows parsed 0.1s
+end '' expanded 0.5s
+end 'c' expanded 1.0s
+variables 51 equations 59
+[two_s N=5 rows=QCMN T=2/7 sign=+ pairs=1 n=sym p=65537] msolve 328.2s NO ANSWER (killed by signal 15 (SIGTERM)); input sha256 07007a4acd31507f; msolve 0.11.0 /usr/bin/msolve; 326.4 s; peak 2.32 GB
+VERDICT NO ANSWER pairs 1 nz []

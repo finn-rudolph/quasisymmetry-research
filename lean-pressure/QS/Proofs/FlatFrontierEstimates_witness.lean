@@ -2,18 +2,23 @@ module
 
 public import QS.Statements.FlatFrontierEstimates_witness
 import QS.Proofs.JointBoozerChange
+import QS.Proofs.UnitShellCollar
+import QS.Proofs.UnitShellExistence
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 namespace QS
 
 open Filter Topology JointBoozer
 
-/-- Geometric input still required. Use the unit-strength shell of M186 [0eb11dc3]
-in regular flux, with the rotation in joint angles and its reference product chart. -/
+/-- The unit-strength shell of M186 [0eb11dc3] in regular flux, with the rotation in joint
+angles and its reference product chart: analytic existence (`UnitShell.exists_valid`, lane M315)
+and the geometric construction (`UnitShell.Valid.collar`, lane M314). -/
 private theorem unitStrengthCollar :
     ∃ d : FlatCollar, d.Valid ∧ d.t₀ = 0 ∧ Set.EqOn d.s d.Ψ d.V ∧
       Set.EqOn d.Z (rotationField d.o d.e) d.V ∧
-      ∀ x ∈ d.V, strengthSq d.B x = 1 ∧ angularPairing d.B d.Z x ≠ 0 := sorry
+      ∀ x ∈ d.V, strengthSq d.B x = 1 ∧ angularPairing d.B d.Z x ≠ 0 := by
+  obtain ⟨S, hS⟩ := UnitShell.exists_valid
+  exact hS.collar
 
 public theorem FlatFrontierEstimates_witness.proof : FlatFrontierEstimates_witness := by
   obtain ⟨d, hd, zero, label, rot, unit⟩ := unitStrengthCollar

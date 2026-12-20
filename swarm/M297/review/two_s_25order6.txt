@@ -1,0 +1,58 @@
+linear elimination: solved 57, residual 19 equations, 10.6s
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 23.4s UNIT (g2, 1 elements); input sha256 99af75725587f1a9; msolve 0.11.0 /usr/bin/msolve; 0.3 s; peak 0.13 GB
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=5 rows=QCMNAB T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 14.4s BASIS (g2, 65 elements); 
+VERDICT NOT UNIT (consistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=3/5 sign=+ pairs=1 n=1 p=65537] msolve 23.7s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=1/2 sign=+ pairs=1 n=1 p=65537] msolve 20.6s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=1/1 sign=+ pairs=1 n=1 p=65537] msolve 22.1s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=j1/3 sign=- pairs=1 n=1 p=65537] msolve 20.9s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=j2/1 sign=- pairs=1 n=1 p=65537] msolve 23.6s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=j1/1 sign=- pairs=1 n=1 p=65537] msolve 27.2s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=2 p=65537] msolve 21.2s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=3 p=65537] msolve 22.6s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=7853 p=65537] msolve 22.2s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=21279 p=65537] msolve 22.6s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=1 p=65521] msolve 21.2s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+linear elimination: solved 47, residual 34 equations, 8.9s
+[two_s N=6 rows=QCMNAB T=2/7 sign=free pairs=1 n=1 p=65537] msolve 254.4s NO ANSWER (memory cap: resident 2.50 GB above max_rss_gb 2.50 (killed)); 
+VERDICT NO ANSWER pairs 1234 nz []
+linear elimination: solved 56, residual 19 equations, 23.7s
+[two_s N=6 rows=QCMNAB T=g1/2 sign=+ pairs=1 n=1 p=65537] msolve 35.5s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+linear elimination: solved 29, residual 26 equations, 2.4s
+[two_s N=5 rows=QCMN T=2/7 sign=free pairs=0 n=1 p=65537] msolve 3.3s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs - nz []
+linear elimination: solved 29, residual 26 equations, 2.4s
+[two_s N=5 rows=QCMN T=12345/1 sign=free pairs=0 n=1 p=65537] msolve 3.5s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs - nz []
+linear elimination: solved 29, residual 26 equations, 1.7s
+[two_s N=5 rows=QCMN T=3/5 sign=free pairs=0 n=2 p=65537] msolve 2.7s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs - nz []
+linear elimination: solved 58, residual 18 equations, 10.4s
+FileNotFoundError: [Errno 2] No such file or directory: 'scratch/M297R_two_s_N6_QCMNAB_2_7_T=3/5_11234_n1_65537.ms.tmp3665566'
+linear elimination: solved 58, residual 18 equations, 8.7s
+FileNotFoundError: [Errno 2] No such file or directory: 'scratch/M297R_two_s_N6_QCMNAB_1_2_T=5/3_11234_n1_65537.ms.tmp3666506'
+linear elimination: solved 58, residual 18 equations, 10.0s
+FileNotFoundError: [Errno 2] No such file or directory: 'scratch/M297R_two_s_N6_QCMNAB_4_9_T=-7/2_11234_n1_65537.ms.tmp3667639'
+linear elimination: solved 58, residual 18 equations, 11.6s
+FileNotFoundError: [Errno 2] No such file or directory: 'scratch/M297R_two_s_N6_QCMNAB_12345_1_T=777/1_11234_n1_65537.ms.tmp3668908'
+[two_s N=6 rows=QCMNAB T=2/7 sign=T=3/5 pairs=1 n=1 p=65537] msolve 22.8s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=1/2 sign=T=5/3 pairs=1 n=1 p=65537] msolve 21.4s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=4/9 sign=T=-7/2 pairs=1 n=1 p=65537] msolve 22.6s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+[two_s N=6 rows=QCMNAB T=12345/1 sign=T=777/1 pairs=1 n=1 p=65537] msolve 19.7s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
