@@ -36,7 +36,7 @@ open Set Filter Topology QS.IsodynamicJoin
 open scoped ContDiff
 
 /-- The flux remainder `r = F - (φ₀ + φ₁ (s - t₀) + φ₂ (s - t₀)² / 2)` of L0. -/
-noncomputable def fluxRemainder (B : E3 → E3) (s : E3 → ℝ) (X : ℝ → ℝ × ℝ → E3) (t₀ : ℝ)
+@[expose] noncomputable def fluxRemainder (B : E3 → E3) (s : E3 → ℝ) (X : ℝ → ℝ × ℝ → E3) (t₀ : ℝ)
     (y : E3) : ℝ :=
   strengthSq B y - (strengthSq B (X t₀ 0) + deriv (fun t => strengthSq B (X t 0)) t₀ * (s y - t₀) +
     iteratedDeriv 2 (fun t => strengthSq B (X t 0)) t₀ / 2 * (s y - t₀) ^ 2)

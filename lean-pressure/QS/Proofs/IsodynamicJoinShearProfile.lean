@@ -31,9 +31,9 @@ Notation at a point `y` of the join `S₀`: `G = B × Z` (`= w ∇s`, and `∇Ψ
 
 * `first_integral_jet` (M286 L0 and Step A, A.1–A.6): the first integral to first order,
   `f = x (K + K₁ Ψ - (P + P₁ Ψ) x / 2)` up to a zero 1-jet on `S₀` (`DΨ = G` there). L0 is proved
-  (`IsodynamicJoinShearFlux`). Step A: A.3–A.6 are proved (`first_integral_jet_of_flat`,
-  `kappa_normal_const`, `IsodynamicJoinShearKappa`, with `kappa_rotation_jet`); the **open** named
-  lemma is `kappa_force_jet` (A.1–A.2, `D(Bκ) = 0` on the join).
+  (`IsodynamicJoinShearFlux`). Step A, A.1–A.6, is proved (`first_integral_jet_of_flat`,
+  `kappa_normal_const`; `IsodynamicJoinShearKappa`: `kappa_force_jet` (A.1–A.2),
+  `kappa_rotation_jet`, `kappa_normal_const_of_jets` (A.4–A.5)). No open lemma.
 * `profile_pointwise` (B.1–B.2, proved): Lagrange's identity `|Z|² F = ⟨B, Z⟩² + |G|²`,
   differentiated along `r⊥`; `⟨G, DG r⊥⟩ = ⟨DG G, r⊥⟩` (`G = w(s) ∇s`, a symmetric Hessian);
   `first_integral_jet` along `G`. Divided by `x`, this is `𝓑(x) = 0`.
@@ -60,7 +60,7 @@ noncomputable def profilePoly (F₀ Φ₁ K P A K₁ P₁ A₁ r : ℝ) : ℝ :=
 
 /-- **Step A, A.1–A.5** (M286 §2), given L0 (`hflat`). There is a force profile `Q` (M286's
 `P(Ψ) = p'(Ψ) + Φ'(Ψ)/2` in the label, so `Q(t₀) = P`) such that `Xκ = ⟨∇κ, ∇Ψ⟩ / |∇Ψ|²` is one
-constant `K₁` on the join (A.5), with `∇Ψ = B × Z`. Proved from `kappa_force_jet` (A.1–A.2, open),
+constant `K₁` on the join (A.5), with `∇Ψ = B × Z`. Proved from `kappa_force_jet` (A.1–A.2),
 `kappa_rotation_jet` and `kappa_normal_const_of_jets` (A.4–A.5). -/
 theorem kappa_normal_const (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
@@ -206,7 +206,7 @@ theorem first_integral_jet_of_flat (V : Set E3) (B : E3 → E3) (p s : E3 → �
 With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
 `Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
 `P₁ = p''(0) + Φ₂/2`. L0 is proved (`IsodynamicJoinShearFlux`); Step A is
-`first_integral_jet_of_flat` (open part: `kappa_force_jet`). -/
+`first_integral_jet_of_flat`. -/
 theorem first_integral_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)

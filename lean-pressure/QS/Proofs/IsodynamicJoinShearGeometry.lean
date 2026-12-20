@@ -15,8 +15,8 @@ integral `K`, and the roots `x₀ < 0 < a < b` of the cubic `c`, with `x(S₀) =
 * `meridian_closure`: closure of the meridian, M280 B4.5_J1 J1.6.4, in the variable `t`. Proved
   (lane M322): J1's meridian curve (`QS.IsodynamicJoin.meridian_curve`) and the one-variable
   `closureIntegral_of_curve` (`IsodynamicJoinShearClosure`).
-* `profile_row_middle`: proved from `profile_rows_geom` (lane M322, `IsodynamicJoinShearProfile`),
-  up to its named lemma `first_integral_jet` (L0 and Step A).
+* `profile_row_middle`: proved from `profile_rows_geom` (lane M322, `IsodynamicJoinShearProfile`;
+  L0 in `IsodynamicJoinShearFlux`, Step A in `IsodynamicJoinShearKappa`).
 * `shear_transfer`: M286 `J2_leanready.md` §§1–4 and 7 (L0, Lemma Cl, Steps A–C, Lemma FV,
   7.1–7.5, C.4 in the variable `t`). The shear `c₁c₂' - c₂c₁'` at `t₀` is a nonzero multiple of the
   integral (C_Φ), and the first jets `Φ₁ K₁ P₁ A₁` satisfy the rows (B).
