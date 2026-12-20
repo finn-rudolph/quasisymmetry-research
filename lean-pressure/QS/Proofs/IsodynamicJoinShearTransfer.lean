@@ -146,7 +146,10 @@ theorem advance_hasDerivAt_integral (V : Set E3) (B : E3 → E3) (p s : E3 → �
         inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k'))) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ^ 2) :
     HasDerivAt (advance B Z X o e u₀ k')
       (∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t => advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
-        meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')) t₀) t₀ := by
+        meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')) t₀) t₀ ∧
+    IntervalIntegrable (fun ϑ => deriv (fun t => advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
+        meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')) t₀)
+      MeasureTheory.volume 0 (2 * Real.pi) := by
   have hI : IsOpen I := hset.band.label.interval_open
   have ht₀ : t₀ ∈ I := hset.mem
   have hF := JointBoozer.frameHyp_of_band hset.band
@@ -323,8 +326,10 @@ theorem advance_hasDerivAt_integral (V : Set E3) (B : E3 → E3) (p s : E3 → �
     intro ϑ hϑ
     rw [Set.uIcc_of_le (by positivity)] at hϑ
     exact ((hFd (t₀, ϑ) (hK ⟨Metric.mem_closedBall_self hε0.le, hϑ⟩)).deriv).symm
-  rw [← hval]
-  exact hmain.2
+  refine ⟨by rw [← hval]; exact hmain.2, ?_⟩
+  refine hmain.1.congr fun ϑ hϑ => ?_
+  rw [Set.uIoc_of_le (show (0 : ℝ) ≤ 2 * Real.pi by positivity)] at hϑ
+  exact ((hFd (t₀, ϑ) (hK ⟨Metric.mem_closedBall_self hε0.le, Set.Ioc_subset_Icc_self hϑ⟩)).deriv).symm
 
 /-- The integrand `Xω - ℓkω` of Lemma FV on the join as a function of `x = ρ²` (M286 C.3):
 `ω (X log ω - ℓk) = (A/(ρG)) · x · shearNumerator/(A G⁴) = √x · shearNumerator / G⁵`
@@ -1878,7 +1883,7 @@ theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → �
         field_simp
       rw [this]
       exact mul_pos h2 hR2
-  have h := advance_hasDerivAt_integral V B p s I X M N Φ Z o e t₀ hset u₀ k' hgood
+  have h := (advance_hasDerivAt_integral V B p s I X M N Φ Z o e t₀ hset u₀ k' hgood).1
   rw [advance_first_variation V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP
     hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij] at h
   exact h
