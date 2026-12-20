@@ -1,4 +1,4 @@
-STATUS 12:20 | now: writing reduction.md (B) and rank_one.md (A) | since last: B reduced to the weak condition (W) via a canonical analytic label G; A: rank one iff curvature zero, normal form; algebra checks pass | next: write proofs, result.md
+STATUS 12:15 | now: result.md written; optional third-order look at (I)-(III) | since last: Theorem B, Prop 4, waveform-chart form, order-2 freedom (exact bookkeeping), rank-one normal form and axis tests | next: decide on order-3 attempt, finalize
 
 # M301 notes
 
