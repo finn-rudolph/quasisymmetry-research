@@ -1,4 +1,4 @@
-STATUS 12:52 | now: 25 with all pairs, two ends, order 6 (Singular) | since last: two-end local obstruction holds in 21 (generic g + special g), 25 first-pair-only (order 5), 25 no-first-pair K/L setting (order 6) | next: exceptional-g census request, result.md
+STATUS 13:54 | now: writing up | since last: 21 complete mod p for all g (two ends, QCMN, order 5); 25 all pairs inconsistent at order 6 at g=4/49,9/25,-1/9,1/4,1,-4,-1 | next: sync, return
 
 # M297 notes
 
@@ -71,3 +71,22 @@ is not certified.
 
 "first only" forces B_2=0 and no cubic pairs, a genuine subcase only. Per end the amplitudes are free (the truth has
 lam' = conj lam, O' = conj O: weaker system, so inconsistency is the stronger statement).
+
+### 13:20-13:54
+
+- 21 for all g, mod 65537: `elimp.py 21 5 QCMN +/-` (guarded elimination over F_p[T,n,h], T symbolic) -> 34 pivot
+  factors of T-degree <= 4 and a residual in T,e22,e04,I2,pp2; `resms.py ... n1` (msolve -e) eliminates it to T:
+  degree 294 at order 4, degree 30 at order 5, and all factors of the latter are pivot factors; `guardtest.py`
+  tests every pivot factor with the full two-end system at order 5 (T' independent): all inconsistent.
+  Log: [runs.txt](runs.txt).
+- 25 all pairs, order 6, all six rows: `two25.py 6 QCMNAB sign T all` then `resms2.py` (msolve, exact):
+  UNIT at g = 4/49, 9/25, -1/9, 1/4, 1, -4, -1. Order 5 at g=4/49: consistent.
+- n scaling spot check: same answers for n = 1, 2, 7 (gbp.py with NVAL).
+- Dead ends: Singular eliminate with T symbolic (> 590 s even at order 2); msolve 0.11 `-e` on the full system
+  ("Too large elimination block"); guarded elimination over Q with T symbolic (6,000-digit coefficients);
+  `elimp.py 25a 6` with T symbolic (> 580 s, probably the content/factor step on big B rows).
+- Background Singular runs on the all-pairs residuals (`resid.py`) left empty outputs (killed at their sw timeouts);
+  superseded by the msolve checks.
+- A command to test g = 1/2 in 25 (irrational t_0, via a fixed T in F_p) was denied; not retried.
+
+Result: [result.md](result.md).

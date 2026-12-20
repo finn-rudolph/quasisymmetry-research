@@ -1,0 +1,82 @@
+# M297 run log (key outputs). Commands from the repository root; F_p = 65537, j = 256 unless stated.
+
+## 21, two ends, rows QCMN, order 5, T symbolic (elimp.py 21 5 QCMN +, and -)
+expanded 4.1s
+elimination 20.1s
+guards (T-degree): [1, 1, 1, 1, 1, 2, 4, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 4, 2, 2, 2, 4, 1, 1, 1, 1, 2, 2]
+residual: [('N3c', 332, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M4', 353, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M4c', 353, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N4', 1179, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N4c', 1179, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M5', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('M5c', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N5', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2']), ('N5c', 1822, ['T', 'n', 'e22', 'e04', 'I2', 'pp2'])]
+guard factors (+): ['T', 'T + 2056', 'T + 63481', 'T + 2040', 'T + 63497', 'T^2 + 21845', 'T^4 + 6553*T^2 + 19661', 'T + 25823', 'T + 39714', 'T^2 + 64812', 'T + 256', 'T + 30209', 'T + 35328', 'T + 65281', 'T^2 + 24150', 'T + 1176', 'T + 14310', 'T + 32739', 'T + 32798', 'T + 51227', 'T + 64361', 'T + 661', 'T + 64876', 'T^4 + 14862*T^2 + 10721', 'T^2 + 18725', 'T^2 + 27234*T + 54782', 'T^2 + 38303*T + 54782', 'T^4 + 30218*T^2 + 12320', 'T + 5585', 'T + 15865', 'T + 49672', 'T + 59952', 'T^2 + 4251*T + 29634', 'T^2 + 61286*T + 29634']
+
+## residual eliminated to T with n=1 (resms.py ... n1) and factored (fac.py)
+degree 30 factors [(1, 2), (1, 2), (1, 3), (1, 3), (2, 1), (2, 1), (4, 1), (4, 3)]
+256,1
+65281,1
+661,1
+64876,1
+54782,27234,1
+54782,38303,1
+12320,0,30218,0,1
+10721,0,14862,0,1
+degree 30 factors [(1, 2), (1, 2), (1, 3), (1, 3), (2, 1), (2, 1), (4, 1), (4, 3)]
+256,1
+65281,1
+661,1
+64876,1
+54782,27234,1
+54782,38303,1
+12320,0,30218,0,1
+10721,0,14862,0,1
+
+## every guard factor (+ run, order 5) tested with the full two-end system, T' independent: gbt.py 5 QCMN 0 <f>  (reduce(1,G)=0: inconsistent)
+T ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 2056 ->  ok=True 2.8s reduce(1,G) = 0  dim = -1
+T + 63481 ->  ok=True 2.7s reduce(1,G) = 0  dim = -1
+T + 2040 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 63497 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T^2 + 21845 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T^4 + 6553*T^2 + 19661 ->  ok=True 4.0s reduce(1,G) = 0  dim = -1
+T + 25823 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 39714 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T^2 + 64812 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 256 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 30209 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 35328 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 65281 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T^2 + 24150 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 1176 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 14310 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 32739 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T + 32798 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 51227 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 64361 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 661 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 64876 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T^4 + 14862*T^2 + 10721 ->  ok=True 5.0s reduce(1,G) = 0  dim = -1
+T^2 + 18725 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T^2 + 27234*T + 54782 ->  ok=True 1.4s reduce(1,G) = 0  dim = -1
+T^2 + 38303*T + 54782 ->  ok=True 1.3s reduce(1,G) = 0  dim = -1
+T^4 + 30218*T^2 + 12320 ->  ok=True 4.7s reduce(1,G) = 0  dim = -1
+T + 5585 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 15865 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 49672 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T + 59952 ->  ok=True 0.2s reduce(1,G) = 0  dim = -1
+T^2 + 4251*T + 29634 ->  ok=True 1.4s reduce(1,G) = 0  dim = -1
+T^2 + 61286*T + 29634 ->  ok=True 1.3s reduce(1,G) = 0  dim = -1
+
+Conclusion for 21 (mod 65537): off the guards the residual is consistent only on the degree-30 locus above, whose
+factors are all guard factors; every guard factor fails at order 5 with T' independent. So the two-end system
+(QCMN, order 5) has no solution for any T != 0. Inputs: n = 1 in the residual elimination (scaling), T' = +-T in
+the generic branch (g real, X151 J order one), one prime.
+
+## 25, two ends, guarded elimination over Q at fixed T (two25.py N rows sign T mode), then the residual
+## over F_p: resid.py (Singular) or resms2.py (msolve, exact linear algebra, n = h = 1)
+
+first pair only:   N=4 QCMN +  2/7  consistent dim 5      | N=5 QCMN + 2/7 consistent dim 3
+                   N=5 QCMNAB + 2/7 UNIT | N=5 QCMNAB - j UNIT (g=-1) | N=5 QCMNAB - j1/2 UNIT (g=-1/4)
+no first pair (2,2),(3,1),(3,3) growing+opposite:  N=5 QCMNAB + 2/7 consistent dim 1 (n) | N=6 UNIT
+all pairs:         N=5 QCMNAB + 2/7  msolve BASIS (consistent)
+                   N=6 QCMNAB + 2/7  msolve UNIT   (sha256 of input e299c379ae83716a...)
+                   N=6 QCMNAB - j    msolve UNIT   (g=-1; nonzero lam, lam')
+                   N=6 QCMNAB + 3/5  msolve UNIT   (g=9/25)
+                   N=6 QCMNAB - j1/3 msolve UNIT   (g=-1/9)
+Not run: g=1/2 with all pairs (needs T irrational; my command for it was denied, not retried).
