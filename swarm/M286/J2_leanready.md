@@ -6,12 +6,16 @@ argument I say so and give the lemma form. Where I change it (§0.4, L0, A.3–A
 t-form of Lemma T with an explicit boundary term, D-shape by the inverse function theorem, the
 transfer), the change is written out in full.
 
-**Evidence level.** Hand derivation, internally checked. My check script
-[j2_check.py](j2_check.py) is written and desk-checked but **was not run**:
-`swarm/sw run` was denied by the permission mode (see [NOTES.md](NOTES.md)). The identities used
-below were checked exactly by the brief's [first_test.txt](brief/first_test.txt) and M280's
-[shear_algebra.txt](../M280/shear_algebra.txt). M280's referee rechecked them in
-[REVIEW.md](../M280/REVIEW.md) (J2 ACCEPTED).
+**Evidence level.** Hand derivation, internally checked. The orchestrator ran my check script
+[j2_check.py](j2_check.py) once ([j2_check.txt](j2_check.txt)). Run 1 confirmed three things:
+* the exact identities of Part A, including Step B's coefficients, C′, Lemma T, D4 and D5;
+* the GS 2-jet statement B1;
+* Step C against a direct return angle, in general strength (rel ≤ 9.2e-23).
+
+Run 1's failures were all script bugs. They are explained in [result.md](result.md) and fixed. B2 and D4(ii) at full
+precision await run 2 (`j2_check_2.txt`). The identities used below were also checked exactly by the brief's
+[first_test.txt](brief/first_test.txt) and M280's [shear_algebra.txt](../M280/shear_algebra.txt). M280's referee
+rechecked them in [REVIEW.md](../M280/REVIEW.md) (J2 ACCEPTED).
 
 ---
 
@@ -100,7 +104,7 @@ $B\cdot\nabla(\Psi_\rho/\rho)=-\partial_z(p+F/2)=-P\Psi_z-\tfrac12\partial_zr$. 
 $B\cdot\nabla x=2\rho B_\rho=2\Psi_z$ and $B\cdot\nabla\Psi=0$, so $B\cdot\nabla(Px/2)=P\Psi_z$. The
 identity $B\cdot\nabla\kappa+\tfrac12\partial_zr+\langle\nabla_BB-\nabla(p+F/2),e\rangle=0$ holds for every
 axisymmetric field of the form (F). Checked symbolically in [j2_check.py](j2_check.py) Part A
-(not run); it is three lines by hand. $\square$
+(OK in run 1); it is three lines by hand. $\square$
 
 **A.2.** $\mathcal E:=B\cdot\nabla\kappa+\tfrac12\partial_zr$ is smooth on $V$ and $0$ on $U_-$. By Cl,
 $\mathcal E=0$ and $D\mathcal E=0$ on $S_0$. By L0, $\partial_zr=\langle\nabla r,e\rangle$ has

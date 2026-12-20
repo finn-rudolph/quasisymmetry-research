@@ -249,15 +249,28 @@ def shape(e, m, v, F0):
     return dict(Ku=Ku, Pu=Pu, au=au, K0=Ku*mp.sqrt(F0), P0=Pu*mp.sqrt(F0), a0=au*F0)
 
 
+# (B) is linear in (K1, P1, a1): M (K1,P1,a1)^T = rhs, entries polynomial in (K0,P0,a0,Phi0,Phi1).
+# Run 1 solved it with sp.solve on sympy Floats; sp.solve recasts Floats as rationals by default, which
+# kept only ~16 digits (all a1* failures of j2_check.txt).  Solve in mpmath at the working precision.
+_Bmat, _Brhs = sp.linear_eq_to_matrix(coef, [K1, P1, a1])
+_Bargs = (K0, P0, a0, Phi0, Phi1)
+assert set().union(*[c.free_symbols for c in coef]) <= set(_Bargs) | {K1, P1, a1}, "unexpected symbol in (B)"
+_fBmat = [[sp.lambdify(_Bargs, _Bmat[i, j], modules='mpmath') for j in range(3)] for i in range(3)]
+_fBrhs = [sp.lambdify(_Bargs, _Brhs[i], modules='mpmath') for i in range(3)]
+_fBres = [sp.lambdify(_Bargs + (K1, P1, a1), c, modules='mpmath') for c in coef]
+
+
 def a1star_general(d, F0, F1):
-    # solve general (B) for (K1, P1, a1)
-    K0n, P0n, a0n = d['K0'], d['P0'], d['a0']
-    S = lambda q: sp.Float(mp.nstr(q, 45), 45)
-    subsd = {K0: S(K0n), P0: S(P0n), a0: S(a0n), Phi0: S(F0), Phi1: S(F1)}
-    eqs = [sp.expand(c.subs(subsd)) for c in coef]
-    s = sp.solve(eqs, [K1, P1, a1], dict=True)
-    assert len(s) == 1
-    return {k: mp.mpf(str(sp.N(vv, 45))) for k, vv in s[0].items()}
+    # solve general (B) for (K1, P1, a1) in mpmath
+    args = (d['K0'], d['P0'], d['a0'], F0, F1)
+    M = mp.matrix([[_fBmat[i][j](*args) for j in range(3)] for i in range(3)])
+    b = mp.matrix([_fBrhs[i](*args) for i in range(3)])
+    sol = mp.lu_solve(M, b)
+    out = {K1: sol[0], P1: sol[1], a1: sol[2]}
+    res = max(abs(f(*args, sol[0], sol[1], sol[2])) for f in _fBres)
+    print(f"   (B) solved in mpmath: max |q_i| = {mp.nstr(res, 3)}")
+    ok("(B) residual at (K1,P1,a1*) below 1e-35", res < 1e-35, mp.nstr(res, 3))
+    return out
 
 
 def CPhi_value(d, F0, F1, a1n, e, m, v):
@@ -312,9 +325,11 @@ for (e, m, F0, F1) in cases:
     print(f"-- e={e} m={m} Phi0={F0} Phi1={F1}: v={mp.nstr(v, 12)} K0={mp.nstr(d['K0'], 10)} "
           f"P0={mp.nstr(d['P0'], 10)} a0={mp.nstr(d['a0'], 10)}  a1*={mp.nstr(a1s, 12)}")
     tsamp = [mp.mpf(k)*2*mp.pi/37 + mp.mpf('0.013') for k in range(37)]
-    for a1n, p2n, a2n, tag in [(a1s, mp.mpf('0.7'), mp.mpf('-0.4'), 'a1*'), (a1s, mp.mpf('-2.1'), mp.mpf('1.9'), 'a1* (other p'',a'')'),
-                               (a1s + mp.mpf('0.25'), mp.mpf('0.7'), mp.mpf('-0.4'), 'a1*+0.25'),
-                               (mp.mpf(0), mp.mpf('0.3'), mp.mpf('0.2'), 'a1=0')]:
+    # on_B: a1 satisfies (B') (expect order 3); otherwise a control off (B') (expect order 3 to fail)
+    for a1n, p2n, a2n, tag, on_B in [(a1s, mp.mpf('0.7'), mp.mpf('-0.4'), 'a1*', True),
+                                     (a1s, mp.mpf('-2.1'), mp.mpf('1.9'), 'a1* (other p,a)', True),
+                                     (a1s + mp.mpf('0.25'), mp.mpf('0.7'), mp.mpf('-0.4'), 'a1*+0.25', False),
+                                     (mp.mpf(0), mp.mpf('0.3'), mp.mpf('0.2'), 'a1=0', False)]:
         P = (e, m, v, F0, F1, a1n, p2n, a2n)
         res0 = max(abs(f_gs0(tt, *P)) for tt in tsamp)
         nrc = max(abs(f_Nrchk(tt, *P)) for tt in tsamp)
@@ -327,7 +342,7 @@ for (e, m, F0, F1) in cases:
                 f"F-Phi0 {mp.nstr(Fsp, 3)}, max|XF-Phi1| {mp.nstr(XFsp, 3)}, spread of (F2-Phi1 psi2)/psi1^2 {mp.nstr(Qsp, 3)}")
         print(line)
         ok(f"B1 e={e} [{tag}] GS 2-jet: F=Phi0 and XF=Phi1 on S0", res0 < 1e-30 and nrc < 1e-30 and Fsp < 1e-30 and XFsp < 1e-28)
-        if tag.startswith('a1*'):
+        if on_B:     # run 1 tested tag.startswith('a1*'), which also caught the control a1*+0.25
             Phi2 = 2*Q[0]
             P1_pred = P1s
             P1_from = p2n + Phi2/2
