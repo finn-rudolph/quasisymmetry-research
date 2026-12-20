@@ -100,7 +100,7 @@ public theorem QS.InnerFilling.proof : QS.InnerFilling := by
     exact isOpen_interior.union hV₁o
   have hU₁U : Γ ∪ V₁ ⊆ U := union_subset hF.axis.1 fun x hx => hx.1.1
   refine
-    { solid := QS.InnerSolid.isOpenSolidTorus_inner hF hc hJ ht₁J
+    { solid := QS.InnerSolid.isOpenSolidTorus_inner hF hc hJ hVo ht₁J
       equilibrium := ?_
       axis := ⟨subset_union_left, hF.axis.2⟩
       label := ?_
