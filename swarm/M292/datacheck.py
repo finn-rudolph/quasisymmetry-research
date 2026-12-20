@@ -1,5 +1,6 @@
 """M292 check 9 (numerical, float64): two consequences tested on the recorded meetings of other lanes.
 
+(0) Quality of the table: rows where the Jacobi field J(x) is not zero are not resolved and are excluded.
 (a) Sturm bound (structure.md, Corollary 5): the m-th meeting on an orbit has x_m <= j_{0,m} (m-th zero of J_0).
     Read (x, m) for every resolved row of meetings.txt and report the largest x - j_{0,m}.
 (b) Connection formula (structure.md section 6) at actual meetings of Gamma_3 beta and Gamma_1: measure the
@@ -18,13 +19,31 @@ from p3 import monodromy, forward
 
 
 def main():
-    rows = []
+    rows, bad, rough = [], [], []
     src = sys.argv[1] if len(sys.argv) > 1 else 'swarm/M292/meetings.txt'
     print('reading', src)
+    nprinted = 0
     for line in open(src):
         t = line.split()
         if len(t) == 10 and re.match(r'^[\d.]+$', t[0]):
-            rows.append((float(t[0]), float(t[3]), int(t[8])))
+            nprinted += 1
+            A, x, th, half, m, J = float(t[0]), float(t[3]), float(t[5]), float(t[6]), int(t[8]), float(t[9])
+            dth = min(abs(th - half), abs(1 - th - half))     # source angle against (1+r0)/2, up to the mirror
+            if abs(J) >= 1e-2:
+                bad.append((A, J, dth))                       # J is not zero: (r0, c0, m) are wrong for this row
+                continue
+            if abs(J) >= 1e-5:
+                rough.append((A, J, dth))
+            rows.append((A, x, m, dth))
+    print(f'(0) rows printed with (r0, c0, m): {nprinted}; of these J(x) is not zero in {len(bad)} rows '
+          f'(excluded below, not resolved):')
+    for A, J, dth in bad:
+        print(f'      A={A:.6f}  J={J:+.1e}  |(1+r0)/2 - theta/pi| = {dth:.1e}')
+    print(f'    rows kept: {len(rows)}; of these with 1e-5 <= |J| < 1e-2: {len(rough)}')
+    for A, J, dth in rough:
+        print(f'      A={A:.6f}  J={J:+.1e}  |(1+r0)/2 - theta/pi| = {dth:.1e}')
+    print(f'    largest |(1+r0)/2 - theta/pi(source)| over the kept rows: {max(d for *_, d in rows):.1e}')
+    rows = [(A, x, m) for A, x, m, _ in rows]
     mmax = max(m for _, _, m in rows)
     jz = jn_zeros(0, mmax)
     worst = max(x - jz[m-1] for _, x, m in rows)

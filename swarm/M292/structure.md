@@ -131,11 +131,78 @@ Conversely, for given $(r_0,c_0)$ the right side maps the ball
 $\{\varrho:\ \sup_{s\le s_*}|\varrho|e^{-2(1-|r_0|)s}\le R\}$, $R=e^{|c_0|+1}/(4(1-|r_0|))$, into itself and is a
 contraction there for $s_*$ negative enough: $|e^{2s}\sinh(c_0-2r_0s+\delta)|\le e^{|c_0|+|\delta|}e^{2(1-|r_0|)s}$ for
 $s<0$, the inner integral is at most $Re^{2(1-|r_0|)s_*}/(2(1-|r_0|))$, and the Lipschitz constant carries the same
-small factor. So there is exactly one solution near $-\infty$ with these data, and
-it continues to all $s$ because $E_s\le2E$. ∎
+small factor. An orbit with data $(r_0,c_0)$ lies in this ball for $s_*$ negative enough, by the same bound applied to
+its integral equation. So there is exactly one orbit with these data, and it continues to all $s$ because
+$E_s\le2E$. ∎
 
 The reflection $(U,r,r_0,c_0)\mapsto-(U,r,r_0,c_0)$ is the mirror image of the curve ($\Theta\mapsto\pi-\Theta$); the
 physical family is $U>0$.
+
+**Lemma 3″ (the helix face, and the edge $|r_0|\to1$ of the orbit space).** Put $u=1-r$, $v=1+r$,
+$\kappa_p=\sqrt{u^2+p^2}$, $\kappa_q=\sqrt{v^2+q^2}$. Along $V$
+$$\frac{d}{ds}\kappa_p^2=2u\,q^2,\qquad\frac{d}{ds}\kappa_q^2=2v\,p^2 .\tag{3.1}$$
+
+1. *The face $q=0$ ($A=1$) is invariant and explicit.* It consists of the helices of curvature 1 and torsion
+   $\tau=\alpha-\omega$, read at spacing $\pi/\omega$, and $\kappa_p=\sqrt{1+\tau^2}/\omega$ (Darboux frequency over
+   $\omega$) is a first integral there. The orbits are the kinks
+   $$p=\kappa\,\operatorname{sech}\kappa(s-s_c),\qquad u=-\kappa\tanh\kappa(s-s_c),$$
+   and on the face $\cos\Theta=-\cos(\pi\kappa/2)$, $|z|=\pi|u|/\kappa$, $J=u/\kappa$. The two normal lines are parallel
+   iff $\kappa$ is an even integer.
+2. *Exact exponent.* On every orbit with $pq\ne0$: $\ 1-r_0=\lim_{s\to-\infty}\kappa_p$ and
+   $1+r_0=\lim_{s\to-\infty}\kappa_q$, so by (3.1)
+   $$1-r_0=\kappa_p(s)-\int_{-\infty}^{s}\frac{u\,q^2}{\kappa_p}\,ds',\qquad\Big|\,1-r_0-\kappa_p(s)\Big|\le\int_{-\infty}^sq^2\,ds'.$$
+   Once $q$ is negligible the orbit is a kink of the face with $\kappa=1-r_0$, and
+   $c_0=2\log(4\kappa)-2\kappa s_c$. Hence the regularised constant of §6 is
+   $c_0'=-2\kappa s_c+6\kappa\log2+2\log[\Gamma(1+\tfrac\kappa2)/\Gamma(1-\tfrac\kappa2)]$: finite as $r_0\to1$, where
+   $c_0$ itself diverges like $2\log(1-r_0)$. The same holds at $r_0\to-1$ with $p,q$ and the signs exchanged.
+3. *Limit at the face.* As $q\to0$ at fixed $(p,r)$ with $\kappa=\kappa_p$ not an even integer,
+   $$r_0\to(-1)^n\,(1+2n-\kappa),\qquad n=\lfloor\kappa/2\rfloor .$$
+   So $r_0$ is a sawtooth in $\kappa$, and the edge $|r_0|\to1$ is reached at the face exactly at the resonances
+   $\kappa\in2\mathbb Z$.
+
+*Proof.* (3.1): $u_s=q^2-p^2$, $p_s=up$, so $\tfrac d{ds}(u^2+p^2)=2u(q^2-p^2)+2up^2$; the other by the reflection
+(exact check: [helix.py](helix.py) (b)). 1: $V$ is tangent to $q=0$, and there $a=b=p$, $K\equiv1$,
+$\tau=\alpha-\omega$, $u=-\tau/\omega$, $p=1/\omega$. The kink solves $P_s=u$, $u_s=-e^{2P}$ ($P=\log p$). For the
+frame, $c\cdot\sigma=e^{i\varphi\sigma_3/2}(p\sigma_2+r\sigma_3)e^{-i\varphi\sigma_3/2}$, so
+$\Psi=\exp(-\tfrac{i\varphi}2(p\sigma_2-u\sigma_3))\,e^{-i\varphi\sigma_3/2}$ and
+$M=\Psi(\pi)(-i\sigma_3)=-\exp(-\tfrac{i\pi}2(p\sigma_2-u\sigma_3))$, whose half trace is $-\cos(\pi\kappa/2)$.
+Theorem 1 gives $z=2\partial_r\Theta=\pm\pi u/\kappa$, and $J=u/\kappa=-\tanh\kappa(s-s_c)$ solves
+$J_{ss}=-2p^2J$ with $J\to1$. 2: by Theorem 3, $p,q\to0$ and $u\to1-r_0>0$, $v\to1+r_0>0$ at $-\infty$; integrate
+(3.1) and use $|u|\le\kappa_p$. On the kink $P\to\log2\kappa+\kappa(s-s_c)$ and
+$Q_s=2-u$ gives $Q$ explicitly; with $P+Q=2s-2\log2$ one finds $\lim(P-Q+2r_0s)=2\log4\kappa-2\kappa s_c$, and
+$\tfrac\kappa2\Gamma(\tfrac\kappa2)=\Gamma(1+\tfrac\kappa2)$. 3: $\Theta$ is continuous on the closed domain, equals
+$\tfrac\pi2(1+r_0)$ for $q>0$ and $\arccos(-\cos\tfrac{\pi\kappa}2)$ on the face. ∎
+
+**Corollary 3‴.** The closure of the meeting surface $\{z=0,\ q>0\}$ meets the helix face only in
+$\{r=1\}\cup\{\kappa_p\in2\mathbb Z\}$: circles, and helices whose two normal lines are parallel.
+
+*Proof.* The cell matrix $M$ and the displacement $Y$ are analytic in $(a,b,r)$ including $a=b$. Where
+$\sin\Theta\ne0$ the axis $e$ and the pitch $z=Y\cdot e$ are continuous, and on the face $|z|=\pi|u|/\kappa$. ∎
+
+*What happens near the face (heuristic, consistent with [edge.txt](edge.txt)).* For $\kappa>2$ the kink of the face
+ends, backward in $s$, at the fixed point $(0,0,1-\kappa)$ outside the segment $|r_0|<1$. That point is a saddle:
+$q$ grows backward at rate $\kappa-2$. A nearby orbit with $q>0$ leaves it along a kink of the mirror face $p=0$ with
+invariant $\kappa-2$, and so on. It shadows a chain of kinks with invariants $\kappa,\kappa-2,\kappa-4,\dots$,
+alternately in $p$ and in $q$, until the invariant falls into $(0,2)$; each kink reflects $r\mapsto2-r$ or
+$r\mapsto-2-r$. This is the singular helix end of [X312 meeting.md §3](../X312/meeting.md#3-the-singular-helix-end)
+in the present coordinates: the near-parallel meetings of $\Gamma_1$ sit at $\kappa_p\approx2k$, $k=2,\dots,17$
+([helix.txt](helix.txt) (c)), which with X312's $-r=2k-\tfrac43+\dots$ means $p^2\approx\tfrac43k$.
+
+*Evidence:* 1 numerical to $3\cdot10^{-13}$ on ten helices ([helix.txt](helix.txt) (a)); (3.1) exact
+([helix.txt](helix.txt) (b)). 2 is the tail used by [edge.py](edge.py): on the 195 recorded meetings with
+$|r_0|<0.9$ it gives the same $r_0$ as the first-order tail of [p3.py](p3.py) to $2\cdot10^{-12}$, and
+$\sin\Theta=\sin\tfrac\pi2(1+r_0)$ holds against the frame at 219 of the 231 recorded meetings, down to
+$1-|r_0|=8\cdot10^{-10}$ ([edge.txt](edge.txt)). In the five recorded near-parallel meetings with a resolved exponent, $c_0'$ is between
+$-0.005$ and $0.02$ while $|c_0|$ runs from 8 to 39. All recorded meetings with $A<1.06$ have $\kappa_p$ within $0.013$ below an
+even integer, and $(\kappa_p-2k)\kappa_p\to-0.027$ along $\Gamma_1$ ([helix.txt](helix.txt) (c)).
+
+*Limits.* Near the edge $J$ is of size $1-|r_0|$ on the whole visible part of the orbit (the last kink has width
+$1/\kappa$), so a small value of $J$ at a point does not place it on a sheet; presumably the sheets come together
+there. For three recorded meetings
+($1-|r_0|=10^{-7},\,2\cdot10^{-7},\,8\cdot10^{-10}$) the exponent is resolved but the sheet index is not, and for the
+twelve meetings of $\Gamma_1$ with $A<1.0149$ float64 resolves neither: there the frame itself gives
+$\sin\Theta\approx10^{-12}$, rounding level. Where $J$ is resolved it agrees with the finite difference
+$\partial r_0/\partial r$ ([edge_diag.txt](edge_diag.txt)).
 
 ## 4. The pitch is a Jacobi field; meetings are conjugate points
 
@@ -158,11 +225,32 @@ Evidence: [jfield.py](jfield.py) → [jfield.txt](jfield.txt): 16 points, signed
 simple, and $x_m\le j_{0,m}$, the $m$-th zero of the Bessel function $J_0$ (Sturm comparison with $y''+y'/x+y=0$,
 $y=J_0$; at the singular end by the Picone identity, both solutions tending to 1). So:
 - every orbit carries infinitely many meetings, the first at $2\sqrt{A^2-1}/\omega^2=x_1^2\le j_{0,1}^2=5.783\ldots$
-  (the bound $x_m\le j_{0,m}$ holds at all 216 resolved recorded meetings, [datacheck.txt](datacheck.txt) (a));
+  (the bound $x_m\le j_{0,m}$ holds at all 216 resolved recorded meetings, [edge.txt](edge.txt));
 - **the meeting surface is $S=\bigsqcup_{m\ge1}S_m$, $S_m=\{x=x_m(r_0,c_0)\}$, each sheet a graph over the orbit space
   $(-1,1)\times\mathbb R$**; $S$ has infinitely many components, so it is not algebraic;
 - on $S_m$ the angle is the coordinate $r_0$: $(r_0,c_0)$ are coordinates on each sheet in which the closure web is
   the family of lines $r_0=2p/q-1$.
+
+**Corollary 5′ (staircase; a completeness test for scans).** Let $\gamma(t)$ be a continuous curve in the domain
+$q>0$ and $N(t)$ the number of zeros of $J$ on the orbit through $\gamma(t)$ that lie before $\gamma(t)$. Then $N$ is
+constant between meetings, and at a meeting where the pitch changes sign along $\gamma$ it jumps by exactly $\pm1$;
+the sheet index there is the larger of the two values. Hence **the sheet indices of two consecutive meetings on an
+arc differ by $-1$, $0$ or $1$**, and between meetings the sign of the pitch is $(-1)^N$. A recorded list of
+meetings on an arc whose indices jump by two or more has missed a meeting.
+
+*Proof.* The zeros of $J$ on an orbit are simple, and $J\to1$ at $x\to0$ locally uniformly in $(r_0,c_0)$ (the
+contraction of Proposition 3′). So on a compact part of the domain the zeros are continuous functions of the orbit
+and none enters at $x=0$. $N$ can change only when a zero passes through $\gamma(t)$, that is at a meeting, and at a
+sign change exactly one does. Beyond its $m$-th zero $J$ has the sign $(-1)^m$. ∎
+
+The uniformity fails at the edge $|r_0|\to1$: there a zero of $J$ can come in from $x=0$ (the centre $s_c$ of the
+last kink in Lemma 3″), which is why the sheet index is not resolved for the near-parallel meetings.
+
+Evidence ([edge.txt](edge.txt), float64, arcs read off from the order of the scans and the continuity of
+$\omega$, not traced): the step is exactly one at every one of the 207 consecutive pairs on the five arcs with resolved
+indices ($\Gamma_1$: $1,2,3$ toward $A\to1$ and $2,\dots,23$ at large $A$; $\Gamma_3\alpha$: $1,\dots,12$;
+$\Gamma_3\beta$: $3,\dots,166$ and $3,\dots,13$). $\Gamma_0$ has $1,1,2,2$ in order of $A$. So these scans show no
+gap.
 
 **Corollary 6 (all closed curves of the family).** Up to similarity and reflection the closed curves of the conic
 family are in bijection with triples $(p/q,\,c_0,\,m)$: $0<p/q<1$ in lowest terms, $c_0\in\mathbb R$, $m\ge1$. The curve
@@ -206,10 +294,10 @@ that is
 $$\sin\Theta=\cosh(c_0'/2)\;e^{-\pi c^2/16}.$$
 Evidence: [connection.py](connection.py) → [connection.txt](connection.txt) and [connection2.py](connection2.py) →
 [connection2.txt](connection2.txt): the window mean of the energy at $X=3000$ and $12000$ differs from the formula by
-amounts in the ratio $4.00$ (six orbits, $|r_0|\le0.85$), so the difference is $O(1/X)$, of relative size $4\cdot10^{-5}$
+amounts in the ratio $4.00$ (six orbits, $|r_0|\le0.85$), so the difference is $O(1/X)$, of relative size at most $6\cdot10^{-5}$
 at $X=12000$. The row $r_0=0.95$ is not converged at the start of the orbit and is no evidence either way. At seven
 recorded meetings of $\Gamma_0,\Gamma_1,\Gamma_3$ the two sides agree to $10^{-4}$–$10^{-7}$
 ([datacheck.txt](datacheck.txt) (b), amplitude measured at $X=6000$). The formula
 is of the type known for Painlevé III connection problems; I did not locate it in the literature. Its linearisation is
-exact: for small $U$, $U=c_1J_0(x)+c_2Y_0(x)$ with
+the Bessel solution: for small $U$, $U=c_1J_0(x)+c_2Y_0(x)$ with
 $$r_0=-\frac{c_2}\pi=r\,J_0(x)-\tfrac12xU\,J_1(x),\qquad J(x)=J_0(x)+O(U^2).$$

@@ -1,13 +1,14 @@
-STATUS 11:35 | now: result.md and structure.md written; checking them, then optional extras | since last: full-data checks (216 meetings: Sturm bound, sheet index), independent Frenet check, connection formula at actual meetings | next: read-through of both documents, literature match for the connection formula if time
+STATUS 12:14 | now: all runs finished; final check of documents, then return | since last: read-through found two wrong rows near |r0|=1 in meetings.txt; new edge.py (exact tail, all 231 meetings: 216 on a sheet, 3 exponent only, 12 below float64), helix.py (helix face, Lemma 3''), edge_diag.py; staircase corollary 5' | next: final message; open items in result.md section 6
 
 # M292 notes
 
-Start 10:41 EST, limit 14:41 EST (20 Dec 2026). INBOX: none so far (checked 11:35).
+Start 10:41 EST, limit 14:41 EST (20 Dec 2026). INBOX: none so far (checked 12:14).
 
 ## Where things are
 - [structure.md](structure.md): the statements and proofs (Theorems 1-7, Proposition 3', section 6 numerical).
 - [result.md](result.md): summary, evidence table, what failed, proposed graph additions, next steps.
-- Scripts and transcripts: listed in result.md section 7. lib.py = frame; p3.py = Painleve III orbits, Jacobi field.
+- Scripts and transcripts: listed in result.md section 7. lib.py = frame; p3.py = Painleve III orbits, Jacobi field
+  (first-order tail; wrong for |r0| > 0.99); edge.py = the same in log variables with the exact tail (use this).
 
 ## Reading done
 - X312 already has: the one-harmonic frame (harmonic.md), no algebraic first integral, the three-term recurrence
@@ -30,6 +31,10 @@ x = sqrt(a^2-b^2), s = log x, U = log(p/q).
 6. At a meeting dTheta = (pi/4) J_s (dU + 2 r ds): contact structure; web curves Legendrian = 1-jets of envelopes.
 7. Connection formula sin Theta = cosh(c0'/2) exp(-pi c^2/16) (guessed, numerical).
 8. QS surfaces F, D0, D1, F_s are not V-invariant (exact). Gamma_j transversal to everything tested.
+10. Helix face q = 0 (A = 1): kappa = sqrt((1-r)^2 + p^2) is a first integral, cos Theta = -cos(pi kappa/2);
+    1 - r0 = lim kappa on every orbit (d kappa^2/ds = 2(1-r) q^2). Near-parallel meetings of Gamma_1 sit just below
+    kappa = 2k (helix resonance), k = 2..17; the orbit shadows a chain of kinks (heuristic). c0' stays finite at the edge.
+11. Staircase: sheet indices of consecutive meetings on an arc differ by at most one (proof); all scans have step +1.
 9. Closure on Gamma_j <=> failure of (U): a real point of Gamma_j with J = 0 and r0 rational. Unstable under
    perturbation, so only exact arithmetic could decide it. Not decided.
 
@@ -38,6 +43,10 @@ x = sqrt(a^2-b^2), s = log x, U = log(p/q).
 - Invariance / Legendrian / stationarity of Gamma_j: all fail (exact or numerical).
 - p3.py with a start at x0 = 1e-6 gave wrong r0, c0, J for |r0| > 0.9; fixed by x0 = 1e-40 (S0 in p3.py).
 - The chart (rho, omega, r) is left at finite s where U crosses 0; use (p, q, r).
+- meetings.txt: rows A = 1.0326, 1.0510 of Gamma_1 are wrong there (J = -+0.55). edge.txt replaces it.
+- Near |r0| = 1, J is of size 1 - |r0| along the whole visible orbit: J(x) small in absolute terms does not place
+  the point on a sheet. Judge J(x) against max |J| nearby (edge.py does).
+- 12 meetings of Gamma_1 (A < 1.0149) are below float64: the frame gives sin Theta ~ 1e-12.
 
 ## Next steps if continued
 See result.md section 6.
