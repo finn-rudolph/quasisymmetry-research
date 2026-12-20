@@ -88,16 +88,16 @@ theorem reparam_ne {V : Set E3} {B : E3 → E3} {G : E3 → ℝ} {c : ℝ → E3
       interior := fun y _ => hcV (θ y)
       velocity := fun y _ => (hγd y).hasDerivWithinAt }
 
-theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
+/-- The return path from one translating joint chart of the leaf (M287 P1). -/
+theorem lines_return_of_orbit {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (band : IsRegularBand V B p s I)
     {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
     (act : IsRegularAngularAction V B s I Φ K Ψ A a) {t : ℝ} (ht : t ∈ I) (ha : a t ≠ 0)
+    {X : ℝ × ℝ → E3} {M N : ℤ} {ε : ℝ} (hX : IsJointChart (leaf V s t) B s X)
+    (horb : HasAngularOrbit Φ K X M N ε)
     {y z : E3} (hy : y ∈ leaf V s t) (hz : z ∈ leaf V s t) :
     ∃ (γ : ℝ → E3) (τ₁ w : ℝ), τ₁ ≠ 0 ∧ IsMagneticTrajectory (leaf V s t) B univ γ ∧
       γ 0 = y ∧ γ τ₁ = Φ w z := by
-  obtain ⟨X, M, N, b, hrep⟩ := angles t ht
-  have hX := hrep.1
-  obtain ⟨ε, -, horb⟩ := act.orbit t ht X M N b hrep
   set k : ℝ × ℝ := ε • ((N : ℝ), (M : ℝ)) with hk
   have hK : ∀ u, K (X u) = fderiv ℝ X u k := fun u => (horb u).1
   have hΦ : ∀ u, ∀ v : ℝ, Φ v (X u) = X (u + v • k) := fun u => (horb u).2
@@ -169,6 +169,17 @@ theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set �
   · rw [hγ1, hΦ]
     simp only [c, hmeet]
 
+theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
+    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
+    (act : IsRegularAngularAction V B s I Φ K Ψ A a) {t : ℝ} (ht : t ∈ I) (ha : a t ≠ 0)
+    {y z : E3} (hy : y ∈ leaf V s t) (hz : z ∈ leaf V s t) :
+    ∃ (γ : ℝ → E3) (τ₁ w : ℝ), τ₁ ≠ 0 ∧ IsMagneticTrajectory (leaf V s t) B univ γ ∧
+      γ 0 = y ∧ γ τ₁ = Φ w z := by
+  obtain ⟨X, M, N, b, hrep⟩ := angles t ht
+  obtain ⟨ε, -, horb⟩ := act.orbit t ht X M N b hrep
+  exact lines_return_of_orbit band act ht ha hrep.1 horb hy hz
+
 namespace Join
 
 structure Path (b : Join) where
@@ -181,8 +192,9 @@ variable {b : Join} {x y : E3}
 theorem path (hx : x ∈ b.S) (hy : y ∈ b.S) :
     ∃ (p : b.Path) (t w : ℝ), t ≠ 0 ∧ p.γ 0 = x ∧ p.γ t = rotatePoint b.o b.e w y := by
   have h := b.setting
+  obtain ⟨X,M,N,ε,hX,horb⟩ := b.orbit
   obtain ⟨γ,t,w,hn,hγ,h₀,h₁⟩ :=
-    lines_return h.band h.leaves h.action h.mem h.speed_ne_zero hx hy
+    lines_return_of_orbit h.band h.action h.mem h.speed hX horb hx hy
   let p : b.Path := ⟨γ,fun t => hγ.interior (mem_univ t),
     fun t => (hγ.velocity t trivial).hasDerivAt univ_mem⟩
   exact ⟨p,t,w,hn,h₀,h₁.trans (flow_eq_rotatePoint_on_leaf h.action.action h.unit
