@@ -31,7 +31,8 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
    - Under the sum hypothesis: $\mathbf B'=a\mathbf B+\beta\,\mathbf u/|\mathbf u|^2$, with $a$ and $\beta$ first integrals and
      $\beta\,\mathbf u(|\mathbf u|^2)=0$.
    - Without the sum hypothesis the same holds on the stratum $\mathbf u(|\mathbf u|^2)=0$, $h_{\mathbf u}(\mathbf u,\nabla\psi)\ne0$. The
-     known solutions $\mathbf u=p'(\psi)\mathbf K$ lie on this stratum, so they have no other partners.
+     brief's control pairs $\mathbf u=p'(\psi)\mathbf K$ with $p''\ne0$ lie on this stratum, so all their partners are
+     $\mathbf K$-symmetric with the same flux surfaces.
    - $\mathbf u(|\mathbf u|^2)=0$ iff $\mathbf u$ is an isometry of every flux surface.
    - Force identity for $a\mathbf B+\beta\mathbf w$ (exact check).
    - Grad–Shafranov form, generic case: the toroidal-field shift $I^2\mapsto a^2I^2+c$ exists for rotations and
@@ -43,10 +44,11 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
    - **Vacuum, order 3 (proof of the closed form, exact check).** $c_{21}\propto k_1^3k_2(k_1^2-k_2^2)(m_1k_2-m_2k_1)$.
      So equal $|k|$ or a $z$-independent mode needs order 4, which is certified for every such pair in the table.
    - **Edge principle (proof).** For finite mode sums the top Fourier coefficients of $T$ do not involve $B_0$ or the
-     amplitudes. Certified nonzero for 385 Beltrami and 378 vacuum single-mode pairs, so for each of them $T\not\equiv0$
-     for every amplitude pair and every $(\partial_z,\partial_\theta)$-invariant background.
+     amplitudes. Certified nonzero for 385 Beltrami pairs, 378 vacuum pairs and 86 of 91 pairs with a $\gamma=0$
+     mode $M_n$, so for each of them $T\not\equiv0$ for every amplitude pair and every
+     $(\partial_z,\partial_\theta)$-invariant background.
 5. **Different axes.**
-   - Fields about the same circle or helix share their symmetry, so in a linear class their sums are QS (check, §5.8).
+   - Fields about the same circle or helix share their symmetry, so in a linear class their sums are QS (proof, §5.8).
    - For summands about different axes, the first-order obstruction is $\mathbf K_1(\Phi)\ne0$ (Lemma B7, proof).
    - Exact certificates: parallel same-pitch axes, tilted axes and the vacuum analogue all give $T\ne0$.
 6. **(C) and Question 4 (§6).** The answer is negative.
@@ -129,13 +131,15 @@ $\mathbf B'=a\mathbf B+\beta\,\mathbf u/|\mathbf u|^2$ with $a,\beta$ first inte
 continuity everywhere. Hence $\mathbf B'\in T\Sigma=\mathrm{span}(\mathbf B,\mathbf u)$, and the proof of A2 applies. Since
 $\mathbf u(|\mathbf u|^2)=0$, the condition $b\,\mathbf u(|\mathbf u|^2)=0$ is void. $\square$
 
-**Control.** For $\mathbf u=p'(\psi)\mathbf K$ with $p''\ne0$, $e\ne0$: the known solutions lie on $\mathcal S_0$. So every
-QS pair sharing their $\mathbf u$ is $\mathbf K$-symmetric with the same surfaces. With $\mathbf K$ instead of $p'\mathbf K$
+**Control.** For the brief's control $\mathbf u=p'(\psi)\mathbf K$ with $p''\ne0$, $e=p''|\mathbf K|^2\ne0$ (§1,
+normalisation), so the pair lies on $\mathcal S_0$. So every QS pair sharing this $\mathbf u$ is $\mathbf K$-symmetric with the
+same surfaces. With $\mathbf K$ instead of $p'\mathbf K$
 (Killing) one has $e=0$, and different surfaces are allowed, e.g. any two $z$-independent fields with $B_z=C(\psi)$.
 
 **Other strata (open).** These are pointwise analyses only.
-- (S1) $\mathbf u(|\mathbf u|^2)\ne0$: $h(\mathbf B',\mathbf u)=h(\mathbf B',\mathbf B')=0$ allows, besides $\mathbf B'\parallel\mathbf B$, one
-  transverse line.
+- (S1) $\mathbf u(|\mathbf u|^2)\ne0$: $h(\mathbf B',\mathbf u)=0$ confines $\mathbf B'$ to a plane through $\mathbf B$ that is
+  transverse to $T\Sigma$. In that plane $h(\mathbf B',\mathbf B')=0$ allows, besides $\mathbf B'\parallel\mathbf B$, generically
+  one transverse line.
 - (S2) $\mathbf u(|\mathbf u|^2)=0$, $e=0$, $\zeta\ne0$: transverse $\mathbf B'\in\mathrm{span}(\mathbf u,\nabla\psi)$ is allowed pointwise.
   Normalised vacuum pairs ($C=1$) never lie on S2: $h_{\mathbf u}\mathbf B=\nabla C=0$ gives $\zeta(\mathbf B)=0$, so $e=0$
   forces $h_{\mathbf u}=0$.
@@ -185,7 +189,7 @@ are linearly independent ($k\tau\equiv0$ for $\tau=0$). Then $a$ is constant and
   - Vacuum: $I$ is constant, and all sums are vacuum.
   - Force-free with $I'\ne0$: the sum is force-free only for $\mathbf B'=a\mathbf B$.
   - Linear force-free with the same eigenvalue: $I_2$ is affine and $I_2^2=a^2I^2+c$ force $I_2=aI$.
-- **Non-generic branch.** If $|\nabla\psi|^2=\alpha+\beta k+\gamma k\tau$ on the surfaces, non-constant $a$ is possible
+- **Non-generic branch.** If $|\nabla\psi|^2=c_0+c_1k+c_2k\tau$ on the surfaces, with flux functions $c_i$, non-constant $a$ is possible
   with $\dot p_2$ and $I_2\dot I_2$ adjusted. Not classified. Circular tori $\psi=(R-R_0)^2+Z^2$ satisfy the condition,
   but do not solve Grad–Shafranov.
 
@@ -260,7 +264,7 @@ connected domain. So $T\not\equiv0$ excludes weak QS on every open subset.
    - The bracket has discriminant $4(1-m)<0$ for $m\ge2$. It equals $2k(k-1)$ for $m=0$ and $2k^2$ for $m=1$.
    - So among CK modes ($\gamma\ne0$, $(m,k)\ne(0,0)$) the leading coefficient vanishes only for $(1,0)$. There
      $g\equiv0$ exactly, by $J_1'=J_0-J_1/r$.
-   - $\gamma=0$: $G[N_j]=-2J_1r^j[(j+2)J_1/r+J_0]e^{i\chi}\approx-\tfrac{j+4}{2}r^{j+1}e^{i\chi}$, and
+   - $\gamma=0$ ($b=\lambda=1$): $G[N_j]=-2J_1r^j[(j+2)J_1/r+J_0]e^{i\chi}\approx-\tfrac{j+4}{2}r^{j+1}e^{i\chi}$, and
      $G[M_0]=i\,[rJ_0J_1+2J_0^2+J_1^2]\,e^{iz}$, which tends to $2i\,e^{iz}$ at $r=0$.
    - $M_n$ is the normalised limit of CK$(n,k)$ as $k\to-1$, up to reflection, so the leading coefficient of $G[M_n]$ is
      proportional to the bracket at $k=-1$, which is $(n^2-5n+8)/2>0$.
@@ -270,7 +274,8 @@ connected domain. So $T\not\equiv0$ excludes weak QS on every open subset.
 *Checks:*
 - [out/g_leading.txt](out/g_leading.txt) ([code/g_leading.py](code/g_leading.py)): the leading coefficient, symbolically for
   $m=0,\dots,5$.
-- [b_modes.py](code/b_modes.py): measured $c_{11}$ equals the formula to $5\cdot10^{-61}$, and $c_{a0}=c_{0b}=0$.
+- [code/b_modes.py](code/b_modes.py), [out/b_modes.txt](out/b_modes.txt): measured $c_{11}$ equals the formula to
+  $5\cdot10^{-61}$, and $c_{a0}$, $c_{0b}$ are $\le4\cdot10^{-61}$.
 - [out/b_table.txt](out/b_table.txt): $c_{11}$ is certified nonzero in all 385 Beltrami pairs except the 50 that contain
   $(\pm1,0)$.
 - [out/b_bz.txt](out/b_bz.txt): $c_{11}$ is certified for $M_0$ and $M_1$ paired with 5 CK modes each, and is 0 for the
@@ -281,12 +286,15 @@ For single modes $\varphi_i=\rho_i(r)\cos\chi_i$, with $\rho_i=I_{m_i}(|k_i|r)$ 
 
 $$T_{\rm cyl}=8b^6(m_1k_2-m_2k_1)k_1k_2(k_1^2-k_2^2)\,\rho_1\rho_2\,[\epsilon_1^2\epsilon_2\,k_1^2\rho_1'\cos\chi_2+\epsilon_1\epsilon_2^2\,k_2^2\rho_2'\cos\chi_1]+O(\epsilon^4).$$
 
-This follows from $T_3=8b^6\,d\varphi_z\wedge d\varphi_{zz}\wedge d\varphi_{zzz}$.
+Here $\mathbf B=b\hat z+\nabla\varphi$ with $\varphi=\epsilon_1\varphi_1+\epsilon_2\varphi_2$. The linear parts of $F,G,H$ are $2b\varphi_z$,
+$2b^2\varphi_{zz}$ and $2b^3\varphi_{zzz}$, so the cubic part of $T$ is $8b^6\,d\varphi_z\wedge d\varphi_{zz}\wedge d\varphi_{zzz}$. Expanding
+it with $d\rho\wedge$ terms gives the formula: the $\epsilon_1^2\epsilon_2$ part is $(k_1^5k_2-k_1^3k_2^3)\rho_1\rho_1'\rho_2\cos\chi_2\,dr\wedge d\chi_1\wedge d\chi_2$.
 - *Checks:* [out/vac_order3.txt](out/vac_order3.txt), residual $\le3\cdot10^{-55}$. In [out/b_table.txt](out/b_table.txt),
   order 3 is certified iff $k_1k_2(k_1^2-k_2^2)\ne0$, in 378 of 378 pairs.
 - *When order 3 vanishes* ($k_i=0$ or $|k_1|=|k_2|$, as in the example of Question 4): order 4 ($c_{31},c_{22},c_{13}$) is
   certified for every such pair in the table. A closed form at order 4 was not derived.
-- *Exact amplitudes:* the vacuum mean field of Question 4 has certified $T\ne0$ ([code/test_jets.py](code/test_jets.py)).
+- *Exact amplitudes:* the vacuum mean field of Question 4 has certified $T\ne0$ ([code/test_jets.py](code/test_jets.py),
+  [out/test_jets.txt](out/test_jets.txt)).
 
 **5.4 Edge principle (proof) and certificates (exact).**
 
@@ -310,7 +318,8 @@ Derivatives preserve modes. $\square$
 - **$M_n$ + CK, $N_j$, $M_{n'}$** ($n\le2$, the 29 CK modes above, $j\le2$; [code/b_bz.py](code/b_bz.py),
   [out/b_bz.txt](out/b_bz.txt)), 91 pairs:
   - CK partners: 7 of 8 on both edges.
-  - $(M_n,M_{n'})$: 6 of 8 on the $-$ edge.
+  - $(M_n,M_{n'})$: 6 of 8 on the $-$ edge. The $+$ edge is $\equiv0$, since all $M$-components are functions of
+    $(\bar w,z)$ and $\mathbf B(\bar w)=Q$.
   - $(M_n,N_{j\ge1})$ with $n\ge1$: 2 or 4 of 8 on the $+$ edge.
   - The 5 pairs $(M_n,N_0)$ and $(M_0,N_j)$ have both edges $\equiv0$. As for $(N_0,N_j)$, $F,G,H$ then depend only
     on $(\bar w,z)$.
@@ -337,8 +346,8 @@ all times $e^{i\lambda z}$. Curl and div residuals are $\le3\cdot10^{-62}$ ([out
 - **$B_0=0$, pair $(N_0,N_1)$:** $T=0$ (ball contains 0) at three points and three ratios. This is exception E1.
 - **$B_0=0$, pair $(M_0,N_0)$:** $T$ is $\le3\cdot10^{-60}$ (ball contains 0) at three points and three complex amplitude
   pairs. This is exception E2.
-- $B_0=0$, near misses $M_0+N_1$, $M_1+N_0$ and $M_0+M_1$, and $L+M_0+N_0$: certified $T\ne0$ at three points, at
-  one amplitude pair each ([out/b_bz.txt](out/b_bz.txt)).
+- Near misses $M_0+N_1$, $M_1+N_0$ and $M_0+M_1$ (with $B_0=0$), and $L+M_0+N_0$: certified $T\ne0$ at three points,
+  at one amplitude pair each ([out/b_bz.txt](out/b_bz.txt)).
 
 **5.6 The exceptions (proof).**
 - **E1.** $\mathrm{Re}[(c_0+c_1w)(1,i,0)e^{i\lambda z}]=\mathrm{Re}[c_1N_1(\cdot-w_0)]$ with $w_0=-c_0/c_1$. This is invariant
@@ -364,9 +373,10 @@ all times $e^{i\lambda z}$. Curl and div residuals are $\le3\cdot10^{-62}$ ([out
   axis). In vacuum there are none.
   - *Proof:*
     1. About $a$ the field has the modes $(jm,jk)$, $j\in\mathbb Z$. About $0$, by Graf's addition theorem, a mode with
-       $jk\ne0$ and $\gamma\ne0$ spreads into $(n,jk)$, $n\in\mathbb Z$, with coefficients $J_{n-jm}(\gamma|a|)$ up to a
-       phase. These are nonzero for all large $|n|$. These modes lie on the line $k=jk$, which meets each class (a
-       line through the origin) at most once, so there are infinitely many classes.
+       $jk\ne0$ and $\gamma\ne0$ spreads into $(n,jk)$, $n\in\mathbb Z$. The coefficients are $J_{n-jm}(\gamma|a|)$, or
+       $I_{n-jm}$ if $\gamma^2<0$, up to a phase. They are nonzero for all large $|n|$, since $J_l$ has no zero in
+       $(0,l]$. These modes lie on the horizontal line $\{(n,jk)\}$, which meets each class (a line through the origin)
+       at most once, so there are infinitely many classes.
     2. If $k=0$ the field is $z$-invariant and has one class. So $k\ne0$, and every harmonic is $(0,0)$, giving $bL_a$,
        or has $\gamma=0$. Two $\gamma=0$ harmonics would need $|jk|=|j'k|=\lambda$, which is the same real mode. So
        $\mathbf B=bL_a+\mathrm{Re}[c\beta(\cdot-a)]$ with $\beta\in\{N_{j'},M_{n'}\}$.
@@ -384,8 +394,8 @@ all times $e^{i\lambda z}$. Curl and div residuals are $\le3\cdot10^{-62}$ ([out
     sketch.)*
 - **Reading.** The exceptions are "amplitudes on special loci": E3 needs the Graf coefficients of $\mathbf B_1$ to be
   locked to $b$. They are Killing-QS about another axis, not new symmetry. As $a\to0$, $\mathbf B_1\approx-ba\,\partial_xL$
-  is the $(\pm1,0)$ exception of B1. E1 and E2 exist only for $B_0=0$, because $N_0$, the translation-invariant mode,
-  absorbs the shift.
+  is the $(\pm1,0)$ exception of B1. E1 and E2 need $B_0=0$, since $bL$ is symmetric about $0$ and not about $a$. In
+  all three, $N_0$, the translation-invariant mode, absorbs the shift.
 
 **5.7 Refined statement (CLAIM, conjecture).** A sum $B_0+\mathbf B_1+\mathbf B_2$ in a linear class, with
 $\mathbf K_1\nparallel\mathbf K_2$ about a straight axis, is weakly QS on an open set only if it is a Euclidean image of a
@@ -411,9 +421,15 @@ symmetric field, i.e. E1, E2 or E3.
   - Caveats: $\psi_1+\psi_2$ must keep $\Gamma$ elliptic (fails on a closed cone of amplitude ratios), $b_1+b_2\ne0$ on
     $\Gamma$, and $|\mathbf B|$ must not be constant on the surfaces.
   - For circles the sum is axisymmetric, hence Boozer-QS.
-- *Shared symmetry with different axes.* Two summands share a symmetry iff their axes are orbits of one
-  one-parameter group: coaxial circles, coaxial helices of equal pitch, or parallel lines (the common translation:
-  $L_0+L_a$ is $z$-invariant and QS).
+- *Shared symmetry with different axes.* Two Killing-QS summands share their symmetry only if one Killing field
+  $\mathbf K$ preserves both axes. For a circle or a helix, $\mathbf K$ is then the generator of its stabilizer. So the
+  configurations are:
+  - coaxial circles (rotation);
+  - coaxial helices of equal pitch (screw);
+  - a circle or helix together with its own axis line;
+  - parallel lines (translation). For example, $L_0+L_a$ is $z$-invariant and QS.
+
+  Straight axes need the fields' own symmetries to coincide, not just the axes to be invariant.
 - *Lemma B7 (first order about a Killing-QS field; proof).* Let $\mathbf B_1$ be $\mathbf K_1$-invariant with
   $dF_1\wedge dG_1\ne0$, so that $H_1=h(F_1,G_1)$ (L4 Lemma 1). For any $\mathbf X$,
   $$\frac{d}{d\epsilon}T[\mathbf B_1+\epsilon\mathbf X]\Big|_0\mathrm{vol}=dF_1\wedge dG_1\wedge d\Phi,\qquad
@@ -445,7 +461,7 @@ symmetric field, i.e. E1, E2 or E3.
 | toroidal-field shift $I^2\mapsto I^2+c$ | yes | yes for rotations and translations ($\tau=0$); **no for screws** | A4 |
 | sum of equilibria sharing $\mathbf u=f\mathbf K$ | yes | only $\mathbf B'=a\mathbf B$ or $+c\nabla\phi$ with $I'=0$ (generic) | A4 |
 | superposition, linear GS profiles | yes (Killing $\mathbf u$) | yes (affine in $\psi$) | §3; this is the Killing case $p''=0$ of A1 |
-| data-preserving maps | yes | yes | M275 §11 (referee accepted) |
+| data-preserving maps | yes | yes | M275 §11 (not re-checked here) |
 | sums with different screws (linear class) | **no** (except E1, E2, E3) | automatic | B1, B3, B5; CLAIM 5.7 |
 | sums about different axes | **no** generically | automatic | Lemma B7; exact examples |
 
@@ -459,7 +475,8 @@ symmetric field, i.e. E1, E2 or E3.
   brackets vanish.
 - Different surface families need two independent first integrals of $\mathbf B$, i.e. integrable fields. Then the
   bracket is again a symmetry field when $\mathbf u_1\psi_2$ is a valid flux function. Example: $\mathbf B=\hat z$ with
-  $\partial_x,\partial_\theta$ and $[\partial_x,\partial_\theta]=\partial_y$.
+  $\partial_x,\partial_\theta$ and $[\partial_x,\partial_\theta]=\partial_y$. This example is isodynamic; no
+  non-isodynamic example with two surface families was looked for.
 
 **Answer to the closing question of Question 4** ("What compatibility conditions suffice when the symmetry
 directions differ?").
@@ -499,7 +516,8 @@ directions differ?").
   excluded.
 - **$\gamma=0$ pairs with vanishing edges, at all amplitudes: not certified.** The pairs are $(M_1,N_0)$, $(M_2,N_0)$,
   $(M_0,N_1)$ and $(M_0,N_2)$ with $B_0=0$, and all five $(M_n,N_0)$, $(M_0,N_j)$ on a Lundquist background. $T\ne0$
-  is certified only at one amplitude pair (for $M_0+N_1$, $M_1+N_0$, $L+M_0+N_0$; [out/b_bz.txt](out/b_bz.txt)).
+  is certified at one amplitude pair only for $M_0+N_1$, $M_1+N_0$ ($B_0=0$) and $L+M_0+N_0$
+  ([out/b_bz.txt](out/b_bz.txt)). $M_2+N_0$ and $M_0+N_2$ were not evaluated at finite amplitude.
   The script for the amplitude-free certificates, [code/b_bz2.py](code/b_bz2.py), was written but **not run**: the tool
   call was denied and, by the lane rules, not retried. It computes the sub-edge on Lundquist and the resultant of
   $T(\mathrm{Re}\,M_n+t\,\mathrm{Re}\,N_j)/t$ at two points, where the phases are removed by a rotation and a $z$-shift.
@@ -508,7 +526,7 @@ directions differ?").
 - **Vacuum order 4 in closed form: not derived.** It is certified per pair only.
 - **(A) strata S1, S2 without the sum hypothesis: open** (pointwise only).
 - **Non-generic Grad–Shafranov branch** ($|\nabla\psi|^2$ affine in $k,k\tau$ on surfaces): not classified.
-- **Dead end.** A symbolic sympy check of A3 ([code/a2_check.py](code/a2_check.py)) did not finish in 15 min because of
+- **Dead end.** A symbolic sympy check of the force identity A3 ([code/a2_check.py](code/a2_check.py)) did not finish in 15 min because of
   expression swell. It was replaced by the jet check, which runs in seconds.
 
 ## 9. Unfinished runs, cluster requests, next steps
@@ -520,8 +538,8 @@ directions differ?").
   $(m_1,m_2)$. Use the exact formula $\beta\cdot\beta=\gamma^4e^{2i\chi}(J_m^2-J_{m-1}J_{m+1})$ to see past the null
   cancellation.
 - **Next 2 (about 1 h).** Vacuum order 4 in closed form for $|k_1|=|k_2|$, by the same bookkeeping as 5.3.
-- **Next 3 (about 1 h).** Random certification over $m\le8$ and random rational $k$, to test the claim for isolated
-  failures. Each pair takes 0.3 s.
+- **Next 3 (about 1 h).** Random certification over $m\le8$ and random rational $k$, together with all $N_j$, $M_n$
+  ($j,n\le5$), to test the claim for isolated failures. Each edge pair takes about 0.2 s.
 - **Next 4 (open-ended).** Decide S1 and S2 of (A). A transverse partner there would be a non-Killing $\mathbf u$ with two
   flux-surface families.
 - **Idea not pursued.** Sums in the nonlinear class with pressure and different $\mathbf u$. Lemma B7 extends: the
@@ -534,7 +552,9 @@ directions differ?").
   [code/b_table.py](code/b_table.py), [code/b_null.py](code/b_null.py), [code/b_subedge.py](code/b_subedge.py),
   [code/b_axes.py](code/b_axes.py), [code/g_leading.py](code/g_leading.py), [code/vac_order3.py](code/vac_order3.py),
   [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2); [code/b_bz2.py](code/b_bz2.py) (not run).
-- Outputs: [out/](out/), one `.txt` per script (`out/test_jets.txt`, `out/a2_check_jets.txt`, `out/b_table.txt`,
-  `out/b_null.txt`, `out/b_subedge.txt`, `out/b_axes.txt`, `out/g_leading.txt`, `out/vac_order3.txt`, `out/b_bz.txt`).
+- Outputs: [out/](out/), one `.txt` per script (`out/test_jets.txt`, `out/a2_check_jets.txt`, `out/b_modes.txt`,
+  `out/b_table.txt`, `out/b_null.txt`, `out/b_subedge.txt`, `out/b_axes.txt`, `out/g_leading.txt`,
+  `out/vac_order3.txt`, `out/b_bz.txt`).
   Run any script from the repository root with
-  `swarm/sw run M290 swarm/M290/code/<script>.py > swarm/M290/out/<script>.txt`. Each takes under 5 min.
+  `swarm/sw run M290 swarm/M290/code/<script>.py > swarm/M290/out/<script>.txt`. Each ran within the default 15 min
+  limit of `sw run` (most in seconds). `b_bz2.py` imports `b_bz.py`, which reruns its own tests first.

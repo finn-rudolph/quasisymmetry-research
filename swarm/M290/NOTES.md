@@ -1,4 +1,4 @@
-STATUS 11:39 | now: result.md written; proofreading and strengthening (B) | since last: different axes D1-D4 T!=0 (exact); g_leading formula; vacuum order-3 closed form exact; THIRD EXCEPTION E2 (B0=0, Re M_0 + Re N_0 = axisymmetric M_0 about a shifted axis; M_n = gamma=0 modes with B_z != 0, missed before), B1 proof and B5 extended to M_n; 91 M_n edge pairs; b_bz2.py (amplitude-free certificates) NOT run: tool call denied, not retried | next: proofread result.md; sync; return
+STATUS 11:43 | now: result.md proofread, final sync | since last: E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
 
 # M290 notes
 
@@ -62,3 +62,9 @@ Start 10:12 EST, time limit 4 h (deadline 14:12). Cores 6-7, 3 GB.
 - code/b_bz2.py (sub-edge on Lundquist + resultant certificate for all amplitude ratios at B0 = 0, for the 5 pairs with
   vanishing edges) written; the tool call to run it was DENIED; not retried (rules). No results from it.
 - Re-ran code/a2_check_jets.py and code/test_jets.py to save out/a2_check_jets.txt, out/test_jets.txt (evidence files).
+- 11:41 ran code/b_modes.py -> out/b_modes.txt (c11 = formula to 5.1e-61; evidence for the B1 check).
+- Proofreading fixes in result.md: (I4) the area condition is equivalent to u(|u|^2) = 0 for QS pairs
+  (tr h|TSigma = |B|^2 u(|u|^2)/(|B|^2|u|^2 - C^2)); A4 needs B an equilibrium, generic condition with k tau = 0 for
+  tau = 0; minus edge of (N_0, N_j) vanishes because F, G, H depend on (wbar, z) only (not H = 0); dilation:
+  T_{Phi_* B} = |mu|^4 T o Phi^{-1} (push-forward, B_z = 0); "shared symmetry iff" weakened to the list of
+  configurations; "certified T = 0" replaced by "ball contains 0"; removed an unchecked claim on the E3 magnetic axis.
