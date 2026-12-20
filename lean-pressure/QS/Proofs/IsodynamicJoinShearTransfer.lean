@@ -130,25 +130,6 @@ noncomputable def advance (B Z : E3 → E3) (X : ℝ → ℝ × ℝ → E3) (o e
   ∫ ϑ in (0 : ℝ)..(2 * Real.pi), advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
     meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')
 
-/-- **The advance on the known side** (M286 7.3). For `t < t₀` near `t₀`, `Z = R` on `S_t`.
-The field direction in the angles is `y = τ₀ k' + β k` (M286 7.2). The line
-`ϑ ↦ X t (u₀ + ϑ (k' + q_B k))` is an integral curve of `B/(τ₀ |B|²)`, and it is the rotation by
-`ϑ q_B` of `γ_t(ϑ) = X t (u₀ + ϑ k')`, since `Φ_v = T_v` on `S_t` (`HasAngularOrbit`).
-Its azimuth (`QS.exists_azimuth_lift`) grows at the rate `ς ω(γ_t)|π_⊥ γ_t'|` with
-`ς = sign τ₀`. Here `|π_⊥ B| = |B × R|/ρ`, and `A/(|B|²ρ²)` is `R`-invariant: `div Z = -σ` (B4.1d)
-vanishes where `Z = R`. The loop `γ_t` closes (`k'` integral) with an integer winding number.
-So `ς Θ(t) ∈ 2π q_B(t) + 2π ℤ`. Continuity in `t` makes `ς` and the integer constant.
-`w ≠ 0` keeps `c(t)(k)` away from `0` near `t₀`. -/
-theorem advance_eq_rotation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
-    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
-    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
-    (w : ℝ) (hw : w ≠ 0) (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
-    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
-    ∃ δ > 0, ∃ ς C : ℝ, (ς = 1 ∨ ς = -1) ∧ ∀ t ∈ Set.Ioo (t₀ - δ) t₀,
-      advance B Z X o e u₀ ((i : ℝ), (j : ℝ)) t =
-        2 * Real.pi * ς * rotationNumber B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t + C := sorry
-
 /-- The integrand `Xω - ℓkω` of Lemma FV on the join as a function of `x = ρ²` (M286 C.3):
 `ω (X log ω - ℓk) = (A/(ρG)) · x · shearNumerator/(A G⁴) = √x · shearNumerator / G⁵`
 with `G = √(x F₀ - A²)`. -/
@@ -1198,6 +1179,138 @@ theorem exists_complement {M N : ℤ} (h : Nat.Coprime M.natAbs N.natAbs) :
   have h2 := Int.gcd_eq_gcd_ab M N
   rw [h1] at h2
   linear_combination -h2
+
+/-- **Continuity of the advance in `t`** (M286 7.3, "continuity in `t`"). On known leaves with
+`c(t)(k) ≠ 0`, `ρ` and `|B × Z|` do not vanish (`advance_known_leaf`), so the integrand of `Θ` is
+jointly continuous in `(t, ϑ)` (`X` is jointly smooth), and so is its integral over `[0, 2π]`. -/
+theorem advance_continuousOn (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (u₀ k' : ℝ × ℝ) {D : Set ℝ} (hD : IsOpen D) (hDI : D ⊆ I ∩ Set.Iio t₀)
+    (hc : ∀ t ∈ D, boozerRow B s X ((N : ℝ), (M : ℝ)) t ≠ 0) :
+    ContinuousOn (advance B Z X o e u₀ k') D := sorry
+
+/-- **The advance on the known side** (M286 7.3). For `t < t₀` near `t₀`, `Z = R` on `S_t`, and
+`advance_known_leaf` gives `ς(t) Θ(t) = 2π (q_B(t) + n(t))` with `ς(t) = sign b(t)(k' + q_B k)`
+and an integer `n(t)`. The rows are continuous in `t` and `c(t₀)(k) = w ≠ 0`, so on a left
+interval `c(t)(k) ≠ 0`, `ς` is continuous and `±1`, hence constant, and with the continuity of
+`Θ` (`advance_continuousOn`) so is `n`. -/
+theorem advance_eq_rotation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (w : ℝ) (hw : w ≠ 0) (hG : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    ∃ δ > 0, ∃ ς C : ℝ, (ς = 1 ∨ ς = -1) ∧ ∀ t ∈ Set.Ioo (t₀ - δ) t₀,
+      advance B Z X o e u₀ ((i : ℝ), (j : ℝ)) t =
+        2 * Real.pi * ς * rotationNumber B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t + C := by
+  have hI : IsOpen I := hset.band.label.interval_open
+  have ht₀ : t₀ ∈ I := hset.mem
+  have hF := JointBoozer.frameHyp_of_band hset.band
+  have hfam := hset.translation.family
+  set k : ℝ × ℝ := ((N : ℝ), (M : ℝ)) with hk
+  set k' : ℝ × ℝ := ((i : ℝ), (j : ℝ)) with hk'
+  have hcI : ∀ v, ContinuousOn (fun t => boozerRow B s X v t) I := fun v =>
+    JointBoozer.continuousOn_rowC hF hI hfam v
+  have hw0 : boozerRow B s X k t₀ = w := boozerRow_rotation V B p s I X M N Φ Z o e t₀ hset w hG
+  -- a left interval of known leaves with `c(t)(k) ≠ 0`
+  have hev : ∀ᶠ t in 𝓝 t₀, t ∈ I ∧ boozerRow B s X k t ≠ 0 := by
+    have h1 := (hcI k).continuousAt (hI.mem_nhds ht₀)
+    have h2 : ∀ᶠ t in 𝓝 t₀, boozerRow B s X k t ≠ 0 :=
+      h1.eventually_ne (by rw [hw0]; exact hw)
+    filter_upwards [hI.mem_nhds ht₀, h2] with t h h' using ⟨h, h'⟩
+  obtain ⟨δ, hδ, hδP⟩ := Metric.eventually_nhds_iff.1 hev
+  have hDmem : ∀ t ∈ Set.Ioo (t₀ - δ) t₀, t ∈ I ∧ t < t₀ ∧ boozerRow B s X k t ≠ 0 := by
+    intro t ht
+    have hd : dist t t₀ < δ := by
+      rw [Real.dist_eq, abs_lt]; constructor <;> linarith [ht.1, ht.2]
+    exact ⟨(hδP hd).1, ht.2, (hδP hd).2⟩
+  have hDI : Set.Ioo (t₀ - δ) t₀ ⊆ I := fun t ht => (hDmem t ht).1
+  have hDo : IsOpen (Set.Ioo (t₀ - δ) t₀) := isOpen_Ioo
+  have hDc : IsPreconnected (Set.Ioo (t₀ - δ) t₀) := isPreconnected_Ioo
+  have ht₁ : t₀ - δ / 2 ∈ Set.Ioo (t₀ - δ) t₀ := ⟨by linarith, by linarith⟩
+  have hleaf := fun t (ht : t ∈ Set.Ioo (t₀ - δ) t₀) =>
+    advance_known_leaf V B p s I X M N Φ Z o e t₀ hset hknown u₀ i j hij (hDmem t ht).1
+      (hDmem t ht).2.1 (hDmem t ht).2.2
+  -- continuity of `q_B` and of `b(t)(k' + q_B k)`
+  have hqc : ContinuousOn (fun t => rotationNumber B s X k k' t) (Set.Ioo (t₀ - δ) t₀) :=
+    ((hcI k').mono hDI).neg.div ((hcI k).mono hDI) fun t ht => (hDmem t ht).2.2
+  have hbc : ContinuousOn (fun t => lineRow B s X k k' t) (Set.Ioo (t₀ - δ) t₀) :=
+    ((JointBoozer.continuousOn_rowB hF hI hfam k').mono hDI).add
+      (hqc.mul ((JointBoozer.continuousOn_rowB hF hI hfam k).mono hDI))
+  -- the sign is constant
+  have hσ : ∀ t ∈ Set.Ioo (t₀ - δ) t₀, lineRow B s X k k' t / |lineRow B s X k k' t| = 1 ∨
+      lineRow B s X k k' t / |lineRow B s X k k' t| = -1 := by
+    intro t ht
+    have h0 := (hleaf t ht).1
+    rcases lt_or_gt_of_ne h0 with h | h
+    · right; rw [abs_of_neg h, div_neg, div_self h0]
+    · left; rw [abs_of_pos h, div_self h0]
+  have hσc : ContinuousOn (fun t => lineRow B s X k k' t / |lineRow B s X k k' t|)
+      (Set.Ioo (t₀ - δ) t₀) :=
+    hbc.div hbc.abs fun t ht => abs_ne_zero.2 (hleaf t ht).1
+  have hσconst : ∀ t ∈ Set.Ioo (t₀ - δ) t₀,
+      lineRow B s X k k' t / |lineRow B s X k k' t| =
+        lineRow B s X k k' (t₀ - δ / 2) / |lineRow B s X k k' (t₀ - δ / 2)| := by
+    intro t ht
+    refine JointBoozer.eq_of_int_valued hDo hDc hσc (fun t ht => ?_) ht₁ ht
+    rcases hσ t ht with h | h
+    · exact ⟨1, by rw [h]; norm_num⟩
+    · exact ⟨-1, by rw [h]; norm_num⟩
+  -- the per-leaf identity as `Θ = ς (2π (q_B + n))`
+  have hform : ∀ t ∈ Set.Ioo (t₀ - δ) t₀, ∃ n : ℤ, advance B Z X o e u₀ k' t =
+      lineRow B s X k k' t / |lineRow B s X k k' t| *
+        (2 * Real.pi * (rotationNumber B s X k k' t + n)) := by
+    intro t ht
+    obtain ⟨h0, n, hn⟩ := hleaf t ht
+    refine ⟨n, ?_⟩
+    have ha : |lineRow B s X k k' t| ≠ 0 := abs_ne_zero.2 h0
+    calc advance B Z X o e u₀ k' t =
+        (|lineRow B s X k k' t| * advance B Z X o e u₀ k' t) / |lineRow B s X k k' t| :=
+          (mul_div_cancel_left₀ _ ha).symm
+      _ = (lineRow B s X k k' t * (2 * Real.pi * (rotationNumber B s X k k' t + n))) /
+          |lineRow B s X k k' t| := by rw [hn]
+      _ = _ := by ring
+  -- the integer is constant
+  have h2π : (2 * Real.pi) ≠ 0 := Real.two_pi_pos.ne'
+  have hΘc := advance_continuousOn V B p s I X M N Φ Z o e t₀ hset hknown u₀ k' hDo
+    (fun t ht => ⟨(hDmem t ht).1, (hDmem t ht).2.1⟩) fun t ht => (hDmem t ht).2.2
+  have hmc : ContinuousOn (fun t => lineRow B s X k k' t / |lineRow B s X k k' t| *
+      advance B Z X o e u₀ k' t / (2 * Real.pi) - rotationNumber B s X k k' t)
+      (Set.Ioo (t₀ - δ) t₀) :=
+    ((hσc.mul hΘc).div_const _).sub hqc
+  have hmn : ∀ t ∈ Set.Ioo (t₀ - δ) t₀, ∀ n : ℤ, advance B Z X o e u₀ k' t =
+      lineRow B s X k k' t / |lineRow B s X k k' t| *
+        (2 * Real.pi * (rotationNumber B s X k k' t + n)) →
+      lineRow B s X k k' t / |lineRow B s X k k' t| * advance B Z X o e u₀ k' t /
+        (2 * Real.pi) - rotationNumber B s X k k' t = n := by
+    intro t ht n hn
+    have hs : (lineRow B s X k k' t / |lineRow B s X k k' t|) *
+        (lineRow B s X k k' t / |lineRow B s X k k' t|) = 1 := by
+      rcases hσ t ht with h | h <;> rw [h] <;> norm_num
+    rw [hn, ← mul_assoc, hs, one_mul, mul_div_cancel_left₀ _ h2π]
+    ring
+  have hmconst : ∀ t ∈ Set.Ioo (t₀ - δ) t₀,
+      lineRow B s X k k' t / |lineRow B s X k k' t| * advance B Z X o e u₀ k' t /
+          (2 * Real.pi) - rotationNumber B s X k k' t =
+        lineRow B s X k k' (t₀ - δ / 2) / |lineRow B s X k k' (t₀ - δ / 2)| *
+            advance B Z X o e u₀ k' (t₀ - δ / 2) / (2 * Real.pi) -
+          rotationNumber B s X k k' (t₀ - δ / 2) := by
+    intro t ht
+    refine JointBoozer.eq_of_int_valued hDo hDc hmc (fun t ht => ?_) ht₁ ht
+    obtain ⟨n, hn⟩ := hform t ht
+    exact ⟨n, hmn t ht n hn⟩
+  refine ⟨δ, hδ, lineRow B s X k k' (t₀ - δ / 2) / |lineRow B s X k k' (t₀ - δ / 2)|,
+    2 * Real.pi * (lineRow B s X k k' (t₀ - δ / 2) / |lineRow B s X k k' (t₀ - δ / 2)|) *
+      (lineRow B s X k k' (t₀ - δ / 2) / |lineRow B s X k k' (t₀ - δ / 2)| *
+          advance B Z X o e u₀ k' (t₀ - δ / 2) / (2 * Real.pi) -
+        rotationNumber B s X k k' (t₀ - δ / 2)), hσ _ ht₁, fun t ht => ?_⟩
+  obtain ⟨n, hn⟩ := hform t ht
+  have h1 := hmn t ht n hn
+  rw [hmconst t ht] at h1
+  rw [hn, hσconst t ht, ← h1]
+  ring
 
 /-- **The shear formula** from the two geometric lemmas: `κ = ς w³/(π |P|)`. -/
 theorem shear_formula_of (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
