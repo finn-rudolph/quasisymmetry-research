@@ -1,0 +1,11 @@
+terminal(1) = (2 tau + k^2 D sigma - 2 I2)/2 : 1/2*k^2*SGP + T0 - I2  CHECKED
+m=2 c_0: 25 terms; reads: ['P0', 'P1', 'P2', 'T0', 'T1', 'T2', 'F2', 'F2p', 'b20', 'I2', 'B01']
+m=2 c_1: 5 terms; reads: ['P0', 'P1', 'T0', 'T1', 'I2', 'B10']
+m=3 c_0: 224 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'T0', 'T1', 'T2', 'T3', 'T4', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F3', 'F3p', 'c30', 'c30p', 'c21p', 'b20', 'I2', 'I4', 'j2', 'B01', 'B2d']
+m=3 c_1: 149 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'T0', 'T1', 'T2', 'T3', 'T4', 'F2', 'F2p', 'F2pp', 'F2ppp', 'c30p', 'c21p', 'c12p', 'b20', 'b11', 'I2', 'j2', 'B10', 'B2c']
+m=3 c_2: 101 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'T0', 'T1', 'T2', 'T3', 'T4', 'F2', 'F2p', 'F2pp', 'F2ppp', 'c21p', 'c12p', 'c03p', 'b20', 'b11', 'b02', 'I2', 'I4', 'j2', 'B2d']
+m=4 c_0: 1483 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F2pppp', 'F2ppppp', 'F3', 'F3p', 'F3pp', 'F3ppp', 'F4', 'F4p', 'c30', 'c30p', 'c30pp', 'c30ppp', 'c21p', 'c21pp', 'c21ppp', 'b20', 'b11', 'b02', 'e40', 'I2', 'I4', 'pp2', 'j2', 'B10', 'B01', 'B2d', 'B21']
+m=4 c_1: 1343 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F2pppp', 'F2ppppp', 'F3', 'F3p', 'F3pp', 'F3ppp', 'c30', 'c30p', 'c30pp', 'c30ppp', 'c21', 'c21p', 'c21pp', 'c21ppp', 'c12p', 'c12pp', 'c12ppp', 'b20', 'b11', 'b02', 'I2', 'j2', 'B10', 'B01', 'B2c', 'B30', 'B12']
+m=4 c_2: 1184 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F2pppp', 'F2ppppp', 'F3', 'F3p', 'F3pp', 'F3ppp', 'c30', 'c30p', 'c30pp', 'c30ppp', 'c21', 'c21p', 'c21pp', 'c12', 'c12p', 'c12pp', 'c12ppp', 'c03p', 'c03pp', 'c03ppp', 'b20', 'b11', 'b02', 'I2', 'I4', 'j2', 'B10', 'B01', 'B2d', 'B21', 'B03']
+m=4 c_3: 591 terms; reads: ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F2pppp', 'c30p', 'c30pp', 'c30ppp', 'c21p', 'c21pp', 'c21ppp', 'c12', 'c12p', 'c12pp', 'c12ppp', 'c03', 'c03p', 'c03pp', 'c03ppp', 'b20', 'b11', 'b02', 'I2', 'j2', 'B10', 'B12']
+PASS free-axis n = 0 rows written _b3fun

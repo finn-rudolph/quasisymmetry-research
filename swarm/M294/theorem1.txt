@@ -1,0 +1,5 @@
+(a) c21 = (4/3) E' - B10/3                       CHECKED
+(b) f_2', f_3' solved with pivots 2k/3, 3k/4; reduced c31, c32 contain no f_2, f_3   CHECKED
+(c) on {r != 0}: c32 = -M1, c31 = -2 M2 (X156 chart, polynomial identity)   CHECKED
+(c) on int{r = 0}: the same identities                                    CHECKED
+PASS theorem1: rows c20, c21, c30, c31, c32 = energy equation and X156's two moments (68049543)
