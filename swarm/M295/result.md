@@ -481,6 +481,10 @@ No run is in progress. One run ended without its answer: the degree-2 case of `h
    minimisations of the second-smallest singular value over the variety reached a curve with a second variation
    ($|d_1|,\dots,|d_4|\approx0.514,\,0.094,\,0.0027,\,1.414$, singular value $9\cdot10^{-11}$). So, as at $K=3$,
    the lines that can sit on an (R) curve form a thin special set, and finding it exactly is the next step.
+   Coordinates for the shape variety at any $K$ (idea, not carried out): the unit tangent $X_\tau/R$ of a
+   constant-speed trigonometric-polynomial curve is a trigonometric polynomial on $S^2$ with mean zero, and its
+   spinor (Hopf) lift is a Laurent-polynomial vector of unit length on $|t|=1$, which factors into elementary
+   degree-one unitary factors. X170 `rational.md` uses the same lift ($v_*$) for generator orbits.
 2. A theorem for all polynomial $h$ from Lemma B: count the places at infinity of $A_c$ against the linear growth
    of $h$.
 3. All-parameter elimination for the general cubic and the three-wire family (the slice computations take
