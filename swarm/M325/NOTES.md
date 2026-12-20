@@ -1,4 +1,4 @@
-STATUS 15:25 | now: writing the m = 1 Cauchy problem (Defs + CK existence) | since last: read brief, M313 result, IsoJoin defs | next: build existence, then the geometric reduction
+STATUS 15:47 | now: the Boozer family `exists_boozerFamily` (only new sorry) | since last: CK existence, Map/Field/Join/IsoJoin for m = 1 all proved, circularVacuum_one wired | next: prove exists_boozerFamily (parametric integral + inverse)
 
 # M325 notes (`IsoJoin.circularVacuum_one`, pairing one)
 
@@ -17,3 +17,13 @@ STATUS 15:25 | now: writing the m = 1 Cauchy problem (Defs + CK existence) | sin
   `|∂_σY|²/(f'ρ²)` varies on each leaf). The Boozer chart needs the leafwise reparametrization
   `ϑ ∝ ∫ (f' + |∂_σY|²/(f'ρ²)) dσ` (normalize b − c, as in statements/IsodynamicZeroPairingJoin.md)
   and the twist `ζ = φ - (f(σ) - c ϑ)`, smooth in t. This is the main formalization cost.
+
+## State at 15:47
+
+- `QS.exists_pairingOneSolution` (QS/Proofs/CircularVacuumOneExistence.lean): proved from
+  `QS.CauchyKovalevskaya` (inherited sorry `QS.CK.quasilinearLocal` only).
+- QS/Proofs/CircularVacuumOne{Coef,Map,Field,Join,IsoJoin}.lean: adapted from M313's files. Field
+  `H1 = -H + A`, label, equilibrium, regular label, collar, unit strength on the join, `rJ`,
+  `rJ 0 ≠ rJ π`, rotation action, assembly. All proved.
+- `QS.IsoJoin.circularVacuum_one` now lives in QS/Proofs/CircularVacuumOneIsoJoin.lean, proved
+  from `QS.CircularVacuumOne.exists_boozerFamily` (named sorry, the Boozer charts).
