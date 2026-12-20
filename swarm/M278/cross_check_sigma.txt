@@ -1,0 +1,55 @@
+family 1 level 2 raw terms [('Q2', 11)]
+family 1 level 3 raw terms [('C32', 63), ('Q3', 90)]
+pivot ('Q2', 1, 1) b11 -2*om terms 0
+pivot ('C32', 1, 1) c21 -3/2 terms 2
+pivot ('Q3', 1, 1) a2C -4 terms 0
+pivot ('Q2', 2, 0) b02 -2*om^2 terms 2
+pivot ('Q3', -2, 0) b20 -4*om^2 terms 3
+pivot ('Q2', 0, 0) pp -2/3 terms 4
+pivot ('C32', 2, 0) b2C -1/2 terms 5
+pivot ('Q3', 2, 0) c12 -12*om^2 terms 2
+pivot ('C32', 0, 0) I4 -1 terms 16
+pivot ('Q3', 0, 0) c30 -8*A*om^2 terms 13
+unsolved []
+family 1 level 4 raw terms [('C42', 452), ('C43', 231), ('Q4', 690)]
+pivot ('C43', 0, 0) e13 2*A*om terms 1
+pivot ('C42', 1, 1) e31 -18/5 terms 1
+pivot ('C43', 1, 1) e04 8/5 terms 29
+pivot ('C42', 2, 0) e22 -6/5*om terms 28
+pivot ('Q4', 2, 0) e40 -12*om^2 terms 23
+pivot ('Q4', 0, 0) pp2 -6/5 terms 30
+unsolved []
+point of Sigma: A=1.920607394135139 v=0.47201723129681905 W=0.8135776925337158823549437 j2=0.803605650096868 V=b2C=-0.715429511182736 a2C=0 pp=0.251689046694221 pp2=0.305125321357
+   b20 = 0.48253620012077
+   b11 = 0
+   b02 = -0.0174637998792302
+   c30 = 0.368986474777122
+   c21 = 0
+   c12 = 0.202319808110455
+   e40 = 0.10486307829561
+   e31 = 0
+   e22 = 1.41176697906565
+   e13 = 0
+   e04 = 1.34857056743671
+   I4 = 1.60324492887645
+      s=0.3 Q2: residual -1.6705e-51  (largest term 0.74329)
+      s=0.3 Q3: residual 4.0091e-51  (largest term 6.8146)
+      s=0.3 C32: residual 5.3455e-51  (largest term 2.8011)
+      s=0.3 Q4: residual 8.486e-50  (largest term 22.473)
+      s=0.3 C42: residual -3.7419e-50  (largest term 65.371)
+      s=0.3 C43: residual -1.4199e-51  (largest term 6.2084)
+      s=1.7 Q2: residual -3.0069e-51  (largest term 1.1169)
+      s=1.7 Q3: residual 2.6728e-51  (largest term 19.133)
+      s=1.7 C32: residual -1.3364e-50  (largest term 1.6032)
+      s=1.7 Q4: residual 1.5368e-50  (largest term 1027.1)
+      s=1.7 C42: residual 2.5659e-49  (largest term 74.361)
+      s=1.7 C43: residual 2.5892e-51  (largest term 1.9336)
+      s=2.9 Q2: residual -1.3364e-51  (largest term 0.61439)
+      s=2.9 Q3: residual 1.3364e-51  (largest term 6.967)
+      s=2.9 C32: residual 8.0183e-51  (largest term 1.6032)
+      s=2.9 Q4: residual -9.6888e-50  (largest term 90.281)
+      s=2.9 C42: residual -5.3455e-51  (largest term 21.479)
+      s=2.9 C43: residual -3.9423e-50  (largest term 7.5878)
+worst relative residual: 8.3355e-51
+PASS: X162's six raw P5 rows vanish at this point of Sigma (50 digits)
+degree-4 radial equation: resonant source j2 * q * R(pair) has amplitude 2*j2*|V|*sqrt(A^2-1) = 1.88544404172 (nonzero: no periodic beta_4 exists)

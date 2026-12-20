@@ -1,0 +1,74 @@
+engine 2 rows: {'Q2': 46, 'Q3': 1232, 'C32': 384, 'Q4': 15795, 'C42': 7120, 'C43': 3398}
+family 2 level 2 raw terms [('Q2', 22)]
+family 2 level 3 raw terms [('C32', 103), ('Q3', 179)]
+pivot ('Q2', 1, 1) b11 -8*om terms 0
+pivot ('C32', 1, 1) c21 -3 terms 1
+pivot ('Q2', 2, 0) b02 -8*om^2 terms 1
+pivot ('C32', 2, 0) b20 -1/2*om terms 5
+pivot ('Q3', 2, 0) c12 -48*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 7
+pivot ('C32', 0, 0) I4 -1 terms 20
+pivot ('Q3', 0, 0) c30 -48*A*om^2 terms 18
+family 2 level 4 raw terms [('C42', 662), ('C43', 358), ('Q4', 955)]
+pivot ('Q2', -2, 0) j2 -16/3*om terms 6
+j2 = W*(A*W**2*v**2 + 5*A*W**2 + 6*W**2*v - 1)/2
+pivot ('C43', 0, 0) aC 1/5*A terms 1
+pivot ('C42', 1, 1) e13 44/5 terms 1
+pivot ('C43', 2, 0) e31 24/11*om terms 0
+pivot ('C43', 1, 1) e04 16/5 terms 61
+pivot ('C42', 2, 0) bC 1/2 terms 61
+pivot ('Q4', 2, 0) e22 -24/5*om^2 terms 60
+pivot ('C42', 0, 0) e40 192/5*A*om terms 83
+pivot ('Q4', 0, 0) pp2 -8/5 terms 64
+aC = 0
+EQ ('Q3', -2, 0) 25 ['Ai', 'A', 'om', 'I2'] :: W**2*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(3*A)
+EQ ('C42', -4, 0) 25 ['Ai', 'A', 'om', 'I2'] :: -26*W**3*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(15*A)
+EQ ('C42', -2, 0) 54 ['Ai', 'A', 'om', 'I2'] :: -W*(A*W**2*v**2 - 10*A*W**2 - 2*W**2*v - 2)*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(15*A)
+EQ ('C43', -1, 1) 25 ['Ai', 'A', 'om', 'I2'] :: 28*W**2*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(45*A)
+EQ ('Q4', -8, 0) 25 ['Ai', 'A', 'om', 'I2'] :: -16*W**4*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(5*A)
+EQ ('Q4', -6, 0) 33 ['Ai', 'A', 'om', 'I2'] :: -4*W**4*(-17*A + 2*v)*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(15*A)
+EQ ('Q4', -4, 0) 45 ['Ai', 'A', 'om', 'I2'] :: 4*W**4*(-2*A**2 + 4*A*v + 4*v**2 + 13)*(36*A**3*W**4*v**4 + 168*A**3*W**4*v**2 + 132*A**3*W**4 - 24*A**2*W**4*v**3 - 24*A**2*W**4*v + 20*A**2*W**2*v**2 - 88*A**2*W**2 - 36*A*W**4*v**4 - 168*A*W**4*v**2 - 132*A*W**4 - 3*A + 24*W**4*v**3 + 24*W**4*v - 20*W**2*v**2 + 88*W**2 + 8*v)/(15*A)
+EQ ('Q4', -2, 0) 64 ['Ai', 'A', 'om', 'I2'] :: -W**2*(72*A**5*W**6*v**6 + 1728*A**5*W**6*v**4 + 8808*A**5*W**6*v**2 + 7152*A**5*W**6 + 288*A**4*W**6*v**5 + 336*A**4*W**6*v**3 + 48*A**4*W**6*v + 620*A**4*W**4*v**4 + 7416*A**4*W**4*v**2 + 244*A**4*W**4 - 360*A**3*W**6*v**6 - 5400*A**3*W**6*v**4 - 21720*A**3*W**6*v**2 - 16680*A**3*W**6 - 152*A**3*W**4*v**3 - 2024*A**3*W**4*v + 246*A**3*W**2*v**2 - 3084*A**3*W**2 + 1920*A**2*W**6*v**3 + 1920*A**2*W**6*v - 860*A**2*W**4*v**4 - 8000*A**2*W**4*v**2 + 6972*A**2*W**4 + 176*A**2*W**2*v**3 + 1420*A**2*W**2*v - 51*A**2 + 288*A*W**6*v**6 + 3672*A*W**6*v**4 + 12912*A*W**6*v**2 + 9528*A*W**6 + 152*A*W**4*v**3 + 2024*A*W**4*v - 308*A*W**2*v**2 + 2802*A*W**2 + 144*A*v - 288*W**6*v**5 - 2256*W**6*v**3 - 1968*W**6*v + 240*W**4*v**4 + 584*W**4*v**2 - 7216*W**4 - 96*W**2*v**3 - 656*W**2*v)/(15*A**2)
+Gamma_3 point A=1.35481338923 v=-0.3657713801464193979 W=0.68464041781776901704 j2=0.421565145695 pp=-0.290830254701 bC=10.751644052
+      s=0.3 Q2: residual -1.0023e-51  (largest term 5.2454)
+      s=0.3 Q3: residual -2.2852e-49  (largest term 75.287)
+      s=0.3 C32: residual 1.0691e-50  (largest term 15.75)
+      s=0.3 Q4: residual 6.2863e-48  (largest term 735.17)
+      s=0.3 C42: residual -9.1943e-49  (largest term 417.45)
+      s=0.3 C43: residual -5.0783e-50  (largest term 28.97)
+      s=1.7 Q2: residual -1.0023e-50  (largest term 3.7572)
+      s=1.7 Q3: residual 5.6623e-48  (largest term 2315.8)
+      s=1.7 C32: residual 1.911e-49  (largest term 41.83)
+      s=1.7 Q4: residual 1.6584e-45  (largest term 4.6798e+5)
+      s=1.7 C42: residual 2.7197e-46  (largest term 19505.0)
+      s=1.7 C43: residual -4.843e-48  (largest term 3440.1)
+   worst relative residual: 1.3944e-50
+Gamma_3 point A=2.25892541179 v=-0.66684008266760654229 W=0.43291630012055396332 j2=0.120176809874 pp=0.31889529645 bC=2.79422562229
+      s=0.3 Q2: residual -9.3547e-51  (largest term 3.0313)
+      s=0.3 Q3: residual -9.8892e-50  (largest term 27.515)
+      s=0.3 C32: residual 1.6037e-50  (largest term 10.151)
+      s=0.3 Q4: residual 2.9668e-49  (largest term 307.74)
+      s=0.3 C42: residual 8.8736e-49  (largest term 185.5)
+      s=0.3 C43: residual -8.9538e-50  (largest term 8.6626)
+      s=1.7 Q2: residual -1.3364e-51  (largest term 2.7771)
+      s=1.7 Q3: residual -1.3097e-49  (largest term 39.921)
+      s=1.7 C32: residual 0.0  (largest term 5.0236)
+      s=1.7 Q4: residual -5.6101e-47  (largest term 5311.3)
+      s=1.7 C42: residual -1.2108e-48  (largest term 547.02)
+      s=1.7 C43: residual 5.3455e-49  (largest term 78.378)
+   worst relative residual: 1.0563e-50
+Gamma_3 point A=3.23872113857 v=1.2798291498915365551 W=0.032035413534747022264 j2=-0.0155380739835 pp=-0.00118288197534 bC=-0.0329243102062
+      s=0.3 Q2: residual -4.4372e-53  (largest term 0.034408)
+      s=0.3 Q3: residual -4.0718e-52  (largest term 0.51348)
+      s=0.3 C32: residual -4.2597e-51  (largest term 0.50091)
+      s=0.3 Q4: residual 6.494e-51  (largest term 3.6782)
+      s=0.3 C42: residual -6.1975e-50  (largest term 7.0166)
+      s=0.3 C43: residual -1.5008e-53  (largest term 0.009962)
+      s=1.7 Q2: residual 1.1746e-53  (largest term 0.034312)
+      s=1.7 Q3: residual 2.4013e-52  (largest term 0.51205)
+      s=1.7 C32: residual -3.4245e-51  (largest term 0.49951)
+      s=1.7 Q4: residual 7.7677e-51  (largest term 3.6679)
+      s=1.7 C42: residual -4.2597e-50  (largest term 6.9969)
+      s=1.7 C43: residual -7.8304e-53  (largest term 0.056343)
+   worst relative residual: 8.8326e-51
+PASS: X162's Cartesian rows vanish on Gamma_3 points (50 digits)

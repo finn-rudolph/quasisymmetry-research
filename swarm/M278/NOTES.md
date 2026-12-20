@@ -1,4 +1,4 @@
-STATUS 07:25 | now: second-engine check of the new curve Gamma_3, then closure roots and the theorem | since last: (clock note: the 07:52 stamp of the previous line was wrong, it was 07:04) conic with free shear solved for all ratios: lambda=2 index 1 gives a CURVE Gamma_3 (F_s=G_s=0 in (A,v,W^2), j2 solved), lambda=4/3 index 3 gives TWO isolated points with j2!=0 that do not close, lambda=4 and 2/3 impossible; circle fibre at n=0 has triangular structure (axisymmetric, and pp=pp2=I2=beta_1=0); X158 L's divergent-spin exclusion at ratio -1 does NOT survive shear (N_1 = -2i H n^3/5) | next: cartesian cross-check, meeting points on Gamma_3, sinusoid ansatz if time, result.md
+STATUS 07:46 | URGENT: 'j2=0 is forced' for a first pair of degree j uses the radial force equation at degree j+2; the P5 rows read beta only through 3, so for the LITERAL fourth-order jet quadratic-first transport WITH shear is not excluded: on the matched conic it is a 2-parameter surface Sigma (contains Gamma_0 at V=0 and Gamma_1 at j2=0) and it has closed embedded non-circular members (example checked with X162's engine at 50 digits; closes after 3 periods). Same pitfall one order down for M277: first pair + shear at literal third order. | now: closure roots on Gamma_3 at moderate A, then result.md | since last: Sigma found, closed example, second-engine checks of Gamma_3 and Sigma | next: theorem in both conventions
 
 # M278 notes
 
@@ -36,3 +36,24 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
   independent of l, j2 B10 = 0, j2 B01 = -2 pp2. Terminal rows: c_0^(m) = (m k/(m+1)) D f_m + rest without f_m,
   c_i^(m) (i>=1) without f_m. Hence all l-independent by induction. Constants: I2 = 0, B10 = 0, B01 = -6 I2 = 0,
   so pp2 = 0; 2 I4 = j2 (k^-2 + k^2 (1+sg^2)); beta_2, beta_3 solved; f_2, f_3, f_4 free constants.
+- 07:25 `cross_check.py` -> `cross_check.txt`: X162's Cartesian engine (free shear + cubic kernel, as brief/cubic_shear.py),
+  six raw rows evaluated with mpmath at 50 digits on three points of Gamma_3 (one per branch seen): all residuals
+  < 1e-45. Second engine, numerical at sample points.
+- 07:36 `closure_scan.py` (continuation along Gamma_3): component alpha runs from A->1 (v~0.371, W~1.13) to A->infinity
+  (v -> -0.9516, W ~ A^-1/2); pp changes sign on it at A~1.618. The sign changes of z reported for A > 100 are NOT
+  reliable (RK4 under-resolved, the bisection does not converge there). Run stopped by its time limit: unfinished.
+  Reliable (4000-step RK4, c+d < 10): z(A=1.1996)=-0.298, z(A=1.3548)=+0.233 on alpha; z(1.708)=-0.030,
+  z(2.259)=+0.124 on beta. So each component has meeting points.
+- 07:38 `quad_shear.py` -> `quad_shear.txt` (exact): quadratic-first with FREE shear on the lambda=1 conic, P5 rows only.
+  a2C = 0, V = b2C = n(1 - 2 A I2^2)/4 - j2 (X166 Sec. 4's trade of shear against the pair Q, now at P5);
+  C42[0,0] solves j2 (pivot 48 A^2 (3 A W^2 v^2 - 1)); everything else is a multiple of
+  F_q = (A^2-1)[4 y^2 v^2 (3 A v^2 + A - 2 v) + 2 y (4 v^2 - 1)] - 3A + 8v, y = n^2, v = I2/n.
+  So Sigma = {F_q = 0} is a SURFACE. Gamma_1 = Sigma & {j2 = 0}, Gamma_0 = Sigma & {V = 0}.
+- 07:42 `sigma_scan.py` -> `sigma_scan.txt`, `sigma_meets.json` (numerical): on Sigma the meeting locus z = 0 is a curve,
+  the meeting angle sweeps (0, pi). It passes V = 0 between A = 1.54 and 1.60 (M185's Gamma_0 meeting, 1.569 < A < 1.570).
+- 07:44 `sigma_closed.py 1.92 0.472 2 3` -> `sigma_closed_2_3.txt/.json`: A = 1.920607394135139, v = 0.472017231296819,
+  W = n = 0.813577692533716, angle = 2 pi/3 to 1e-15, z = 3e-14. j2 = 0.8036056501, V = -0.7154295112, pp = 0.2516890467.
+  Closes after 3 periods (|gamma(L)-gamma(0)| ~ 1e-11, Frenet frame returns; `frenet_check.py`, plain Frenet RK4).
+  w_0 = 3/2. Min distance between non-neighbouring points 0.153 (diameter 2.43, min curvature radius 0.530): embedded.
+  `cross_check_sigma.py` -> `cross_check_sigma.txt`: X162's six raw rows vanish there to 50 digits; b11 = c21 = e31 = e13 = 0.
+  The degree-4 radial equation has resonant source amplitude 2 j2 |V| sqrt(A^2-1) = 1.885 != 0: no beta_4.

@@ -1,0 +1,10 @@
+   Newton 0: A=1.92060774877028 v=0.47201718012756 |r|=5.444e-04
+   Newton 1: A=1.92060739413502 v=0.47201723129684 |r|=7.409e-08
+   Newton 2: A=1.92060739413514 v=0.47201723129682 |r|=4.252e-14
+   Newton 3: A=1.92060739413514 v=0.47201723129682 |r|=1.076e-15
+solution: A=1.920607394135139 v=0.472017231296819 W=0.813577692533716  (z, angle/pi - target) = (2.78e-14, -2.66e-15) at 80000 steps
+j2=0.803605650097  pair V=-0.715429511183  p_psi(0)=pp=0.251689046694  n=W=0.813577692534  I2=W v=0.384022689875
+closure after m=3 periods: |gamma(L)-gamma(0)| = 9.888e-12, frame defect = 2.828e+00, length L = 11.584361331
+w_0 = n L/(2 pi) = 1.500000; curvature range k in [0.52997, 1.88689]
+min distance between points with arclength separation > L/40 = 0.2896: 0.153421  (at s = 9.7000, 5.7420); min radius of curvature 0.52997
+diameter of the curve: 2.43026
