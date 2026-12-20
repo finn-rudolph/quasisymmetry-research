@@ -10,28 +10,36 @@ ten lane files returns `[]`.
 
 | named lemma | where | new / inherited | why open |
 |---|---|---|---|
-| `QS.UnitShell.Existence.meridian` | `QS/Proofs/UnitShellExistence.lean:108` | new | M186's closure analysis (fact [0eb11dc3], `swarm/M186/review/shell.md` §§"What must hold at the join", "Closure and shear"). It needs: analytic solutions of the normalized profile system (`3P²/4 − P'/2 = 0`, …; Mathlib has no analytic ODE existence theorem); the closing parameter `v(e)` (a parameter integral, IVT, monotonicity); the closed meridian built from the two arc graphs and analytic across the turning points (signed square root); arclength reparametrization with an analytic unit normal; and the integrable arc solution `∇ψ = (f, ±√c)` (commuting lifts). This is a real-analysis project of its own. I checked the statement against M186's normalization (`Φ = 1`, `P = p'`, `x_- > a`, sign of `Δ*ψ = −xP − a'/2`, normal derivative `√(x − a(0))`). It is true. |
+| `QS.UnitShell.Existence.meridianArc` | `QS/Proofs/UnitShellExistence.lean:108` | new | M186's closure analysis (fact [0eb11dc3], `swarm/M186/review/shell.md` §§"What must hold at the join", "Closure and shear"). It needs: analytic solutions of the normalized profile system (`3P²/4 − P'/2 = 0`, …; Mathlib has no analytic ODE existence theorem, though `QS.CK.quasilinearLocal` would give one); the closing parameter `v(e)` (a parameter integral, IVT, monotonicity); the closed meridian built from the two arc graphs and analytic across the turning points (signed square root), parametrized by arclength; and the integrable arc solution `∇φ = (f, ±√c)` (commuting lifts) near one point. This is a real-analysis project of its own. The statement mentions no Cauchy–Kovalevskaya structure: it asks only for the curve, the profile germs and a local solution that vanishes on the curve and satisfies Grad–Shafranov and unit strength. I checked it against M186's normalization (`Φ = 1`, `P = p'`, `x_- > a`, `Δ*φ = −xP − a'/2`). It is true. |
 | `QS.CK.quasilinearLocal` | `QS/Lib/CauchyKovalevskayaLocal.lean:34` | inherited (M312) | Local quasilinear Cauchy–Kovalevskaya. After the last merge of origin/swarm, M312 proves `QS.CauchyKovalevskaya` from it, and M315 proved `QS.CK.normalCoordinates`. |
 
 All other steps are proved on `[propext, Classical.choice, Quot.sound]`. In particular, `QS.UnitShell.Valid.collar`
 (a valid shell gives exactly the conclusion of `unitStrengthCollar`) has no `sorry` at all.
 
-Since the 13:58 plan, three of the earlier named lemmas are proved: `Valid.boozer`, `Existence.normalFlow` (now
-`QS.UnitShell.Flow.normalFlow`) and the Grad–Shafranov calculus (`Valid.divergence_B`, `Valid.balance_B`).
+Since the 13:58 plan, these earlier named lemmas have been proved:
+- `Valid.boozer`;
+- `Existence.normalFlow`, now `QS.UnitShell.Flow.normalFlow`;
+- the Grad–Shafranov calculus (`Valid.divergence_B`, `Valid.balance_B`);
+- `Existence.meridian`. It now follows from `meridianArc`: I proved the unit normal `ν = ±J γ'`, its orientation
+  along the arc gradient, and the normal derivative `√(ρ² − a(0))`, which unit strength forces through
+  `|∂_νφ|² = |∇φ|² = ρ² − a(0)` on the curve.
 
 ## Checks (README "Proof checks")
 
-- Revision `852fdcf` (branch M314, after merging origin/swarm at 15:52).
+- Revision `899577b` (branch M314; origin/swarm merged at 15:52 as `852fdcf`).
 - Cached build: `swarm/sw lean-pressure M314 lake build QS.Proofs.FlatFrontierEstimates_witness` reported
   `Build completed successfully (5877 jobs)`. The only `sorry` warnings are `QS/Lib/CauchyKovalevskayaLocal.lean:34`
-  and `QS/Proofs/UnitShellExistence.lean:108`.
+  and `QS/Proofs/UnitShellExistence.lean:108` (`meridianArc`).
+- `check.py`: register and frozen hashes match (no problems, no missing rows), and the forbidden-construct filter
+  finds no hits.
 - Axiom audit: `lake lean scratch/M314.lean`, not committed. It runs `#print axioms` and walks the QS constants to
   their `sorryAx` leaves.
   - `QS.FlatFrontierEstimates_witness.proof`: `[propext, sorryAx, Classical.choice, Quot.sound]`. Its leaves are
-    `QS.CK.quasilinearLocal` and `QS.UnitShell.Existence.meridian`.
+    `QS.CK.quasilinearLocal` and `QS.UnitShell.Existence.meridianArc`.
   - `QS.UnitShell.exists_valid`: the same two leaves.
   - `QS.UnitShell.Flow.normalFlow`, `Existence.unitStrength`, `Existence.assemble`: leaf `QS.CK.quasilinearLocal`
     only.
+  - `Existence.meridian`: leaf `Existence.meridianArc` only.
   - `QS.UnitShell.Valid.collar`, `Valid.boozer`, `Valid.equilibrium`, `Valid.label`, `Valid.bijective_χ`,
     `Existence.unit_extend`, `Flow.exists_setup`: `[propext, Classical.choice, Quot.sound]`.
 - No module of the lane imports `QS.Proofs.AngularRigidity`. Lane X315's files were not touched. No lines are over
@@ -53,8 +61,8 @@ Since the 13:58 plan, three of the earlier named lemmas are proved: `Valid.booze
 - `UnitShellCollar.lean`: `Valid.collar` assembles `FlatCollar.Valid`.
 - `UnitShellFlow.lean`: `Flow.normalFlow`, the normal-flow flux coordinates, from Cauchy–Kovalevskaya with no ODE
   flow theory.
-- `UnitShellExistence.lean`: `unitStrength` (X320's application), `unit_extend` (identity theorem), `profiles`,
-  `assemble` and `UnitShell.exists_valid`.
+- `UnitShellExistence.lean`: `meridianArc` (named), `meridian` (the normal and its orientation), `unitStrength`
+  (X320's application), `unit_extend` (identity theorem), `profiles`, `assemble` and `UnitShell.exists_valid`.
 - `FlatFrontierEstimates_witness.lean`: `unitStrengthCollar := (UnitShell.exists_valid).collar`.
 
 ## Departures from the source route
