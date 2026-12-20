@@ -21,3 +21,4 @@ report).
 | 12-20 03:45 | X261/stage2 | NOTE | 33677465 | Removed the project of stage-2 run-33677465-0 with cluster_rm.sh (9.8 GB): run-33707756-0 is an independent full build. The logs stay. |
 | 12-20 03:50 | M273/giants | NOTE | - | Dropped by the user (20 Dec), on M273's recommendation (cost_map §9): the measured run already shows the mechanism of every heavy family; the open question (where 13's typeclass time sits) needs a Lean experiment, not this measurement. Never submitted. |
 | 12-20 04:35 | X315/bench | REQ | - | 16 physical cores 80G 3h; matched RawTangent whole vs defs and typed syntax, second row Mid. Read-only 33707756, 4x4 cores. (swarm/X315/cluster/README.md) |
+| 12-20 04:47 | X315/build | REQ | - | 12 cores 192G 8h. Private cached Lake on 2df7ddd (stage ORCH tar), all affected roots, axiom checks and X235 traversal of 20. Can run beside bench. (swarm/X315/cluster/README.md) |
