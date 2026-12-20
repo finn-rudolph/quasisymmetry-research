@@ -98,7 +98,53 @@ theorem profiles {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) :
     ∃ ε > 0, ∃ K a : ℝ → ℝ, AnalyticOnNhd ℝ K (Ioo (-ε) ε) ∧ AnalyticOnNhd ℝ a (Ioo (-ε) ε) ∧
       K 0 = K0 v ∧ a 0 = a0 v ∧ ∀ ψ ∈ Ioo (-ε) ε,
         HasDerivAt K (KRHS v ψ (K ψ) (a ψ)) ψ ∧ HasDerivAt a (aRHS v ψ (K ψ) (a ψ)) ψ ∧
-        1 - 3 * P0 v * ψ / 2 ≠ 0 ∧ 2 * K ψ - a ψ * Pf v ψ ≠ 0 := sorry
+        1 - 3 * P0 v * ψ / 2 ≠ 0 ∧ 2 * K ψ - a ψ * Pf v ψ ≠ 0 := by
+  have hden : 2 * K0 v - a0 v * Pf v 0 ≠ 0 := by rw [Pf_zero]; exact (denom_pos hv).ne'
+  have hF : AnalyticAt ℝ (fun p : ℝ × ℝ × ℝ => (KRHS v p.1 p.2.1 p.2.2, aRHS v p.1 p.2.1 p.2.2))
+      (0, (K0 v, a0 v)) := by
+    have hP : AnalyticAt ℝ (fun p : ℝ × ℝ × ℝ => Pf v p.1) (0, (K0 v, a0 v)) :=
+      AnalyticAt.comp_of_eq (g := Pf v) (f := fun p : ℝ × ℝ × ℝ => p.1)
+        (x := ((0 : ℝ), (K0 v, a0 v))) (Pf_analyticAt v 0 (by simp)) analyticAt_fst rfl
+    have hK : AnalyticAt ℝ (fun p : ℝ × ℝ × ℝ => p.2.1) (0, (K0 v, a0 v)) :=
+      analyticAt_fst.comp analyticAt_snd
+    have ha : AnalyticAt ℝ (fun p : ℝ × ℝ × ℝ => p.2.2) (0, (K0 v, a0 v)) :=
+      analyticAt_snd.comp analyticAt_snd
+    have hA : AnalyticAt ℝ (fun p : ℝ × ℝ × ℝ => aRHS v p.1 p.2.1 p.2.2) (0, (K0 v, a0 v)) := by
+      simp only [aRHS]
+      refine AnalyticAt.fun_div ?_ ?_ hden
+      · exact analyticAt_const.fun_mul (((analyticAt_const.fun_sub (hK.fun_pow 2)).fun_add
+          (((analyticAt_const.fun_mul ha).fun_mul hK).fun_mul hP)).fun_sub
+          (((analyticAt_const.fun_mul (ha.fun_pow 2)).fun_mul (hP.fun_pow 2)).div_const))
+      · exact (analyticAt_const.fun_mul hK).fun_sub (ha.fun_mul hP)
+    refine AnalyticAt.prod ?_ hA
+    simp only [KRHS]
+    exact (((analyticAt_const.fun_mul hK).fun_mul hP).fun_sub
+      (((analyticAt_const.fun_mul ha).fun_mul (hP.fun_pow 2)).div_const)).fun_add
+      ((hP.fun_mul hA).div_const)
+  obtain ⟨ε, hε, y, hy, hy0, hyd⟩ := AnalyticODE.exists_solution hF
+  have hyc : ContinuousAt y 0 := (hy 0 ⟨neg_lt_zero.mpr hε, hε⟩).continuousAt
+  have hg : ContinuousAt (fun ψ => 2 * (y ψ).1 - (y ψ).2 * Pf v ψ) 0 :=
+    (continuousAt_const.mul (continuous_fst.continuousAt.comp hyc)).sub
+      ((continuous_snd.continuousAt.comp hyc).mul (Pf_analyticAt v 0 (by simp)).continuousAt)
+  have hg0 : 0 < 2 * (y 0).1 - (y 0).2 * Pf v 0 := by rw [hy0, Pf_zero]; exact denom_pos hv
+  have hl : ContinuousAt (fun ψ : ℝ => 1 - 3 * P0 v * ψ / 2) 0 :=
+    continuousAt_const.sub ((continuousAt_const.mul continuousAt_id).div_const 2)
+  have e1 : ∀ᶠ ψ in 𝓝 (0 : ℝ), 0 < 2 * (y ψ).1 - (y ψ).2 * Pf v ψ := hg.eventually (lt_mem_nhds hg0)
+  have e2 : ∀ᶠ ψ in 𝓝 (0 : ℝ), 0 < 1 - 3 * P0 v * ψ / 2 :=
+    hl.eventually (lt_mem_nhds (show (0 : ℝ) < 1 - 3 * P0 v * 0 / 2 by norm_num))
+  obtain ⟨δ, hδ, hδb⟩ := Metric.eventually_nhds_iff_ball.mp (e1.and e2)
+  have hsub : ∀ ψ ∈ Ioo (-min ε δ) (min ε δ), ψ ∈ Ioo (-ε) ε ∧ ψ ∈ Metric.ball (0 : ℝ) δ := by
+    intro ψ hψ
+    have h1 := min_le_left ε δ
+    have h2 := min_le_right ε δ
+    refine ⟨⟨by linarith [hψ.1], by linarith [hψ.2]⟩, ?_⟩
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
+    exact ⟨by linarith [hψ.1], by linarith [hψ.2]⟩
+  refine ⟨min ε δ, lt_min hε hδ, fun ψ => (y ψ).1, fun ψ => (y ψ).2,
+    fun ψ hψ => analyticAt_fst.comp (hy ψ (hsub ψ hψ).1),
+    fun ψ hψ => analyticAt_snd.comp (hy ψ (hsub ψ hψ).1), by simp only [hy0], by simp only [hy0],
+    fun ψ hψ => ⟨(hyd ψ (hsub ψ hψ).1).fst, (hyd ψ (hsub ψ hψ).1).snd,
+      (hδb ψ (hsub ψ hψ).2).2.ne', (hδb ψ (hsub ψ hψ).2).1.ne'⟩⟩
 
 /-! ### The integrable solution -/
 
