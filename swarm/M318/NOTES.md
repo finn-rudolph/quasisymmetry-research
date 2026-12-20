@@ -1,13 +1,12 @@
-STATUS 14:52 | now: compiling the isodynamic slow test (M287 §5 Z1–Z6, `Join.obs_visible_iso`, new file IsodynamicZeroJoinSlow.lean) | since last: 34's `Meridian.High.Join` re-based on M316's JoinSetting + orbit field (leaves only for 34's slow test), so J, Δ, quad hold verbatim on the isodynamic join; build of all 43 modules downstream of the re-base running | next: fix Slow until it builds, check axioms, then Prop B `core` or the write-up
+STATUS 15:42 | now: write-up; downstream roots (AngularRigidity, PressureRigidity, …) rebuilding with 1 thread | since last: B4.4b PROVED (QS.IsodynamicZeroPairingJoin.proof on the standard axioms, commit 9004fec) via the isodynamic slow test Join.obs_visible_iso; Prop B open only in IsoFixedModes.core | next: result.md
 
 # M318 notes
 
 ## State (all builds from cache, `swarm/sw lean-pressure M318 lake build QS.Proofs.IsodynamicZeroPairingJoin QS.Proofs.IsodynamicJoinFixedModes`)
 
-* `QS.IsodynamicZeroPairingJoin.proof` (B4.4b): proved except `QS.IsoZeroJoin.obs_visible_iso`
-  (34's slow test on a join of constant strength) — being replaced by the proof
-  `QS.Meridian.High.Join.obs_visible_iso` in `IsodynamicZeroJoinSlow.lean` (not yet compiled).
-  A4 is proved (M316, merged at c0576e8).
+* `QS.IsodynamicZeroPairingJoin.proof` (B4.4b): **proved**, standard axioms (commit 9004fec). The slow
+  test is `QS.Meridian.High.Join.obs_visible_iso` (`IsodynamicZeroJoinSlow.lean`). A4 is proved (M316,
+  merged at c0576e8).
 * `QS.IsodynamicJoinFixedModes.proof` (Prop B): proved except `QS.IsoFixedModes.core`
   (`QS/Proofs/IsodynamicFixedModesCore.lean`), which is M181 §4 for A4's reference.
 * Sorry-free helpers: `IsoZeroJoin.mean_mode`, `fixed_mode`, `high_modes`, `collar_of_open`,
@@ -41,4 +40,8 @@ STATUS 14:52 | now: compiling the isodynamic slow test (M287 §5 Z1–Z6, `Join.
 * Z1–Z5 done in 34's tangential field rather than with M287's `XΛ` and pressure constants:
   `g = 0` gives `T k - t k = d b k` from `F₁ 0 = d`; max/min of `k/ρ` give `d = 0`; `num_of_T`
   gives `k = c₀ ρ`. Z6 as M287 (monotone `w = Tρ + c₀ρ̄ζ`), ending with `Trace.propagate`.
-* The background build of the 43 downstream modules was started before the Slow file existed.
+* The first downstream build (all roots, 2 threads) stopped at its 3500 s limit: two uncached Data
+  modules (`QS.Data.TransverseInvDegreeFour`, `TransverseInvMid`) were killed for memory (137) in the
+  4 GB share; no Lean error. Unbuilt since the re-base: AngularRigidity, ForceFreeProfile,
+  PressureRigidity, PropagateRotation, Tests.PropagateInterfaces. None of them (nor any module outside
+  ZeroJoinHigh* and mine) mentions the changed `Meridian.High.Join` API.
