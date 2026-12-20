@@ -22,13 +22,16 @@ neighbourhood of `t₀` (induction on `n` with Rolle). Its contrapositive
 `iteratedDeriv_eq_of_close` replaces "divide by `(t - t₀)^n₀` and let `t → t₀`".
 
 * Part 1 (varying leaves): `ne_near` at the two angles where the first nonconstant jet differs.
-* Below `t₀`: B4.1c (`SymmetryOfMatch.proof`) and `norm_sq_rotateVector` (Step 3's input).
+* The known side: B4.1c (`SymmetryOfMatch.proof`) and `norm_sq_rotateVector` (Step 3's input).
 * At `t₀`: the order-zero jet.
-* Above `t₀`: a common primitive pair on `(t₀, t₀ + δ)` (`common_pair`, the argument of 01's
+* The other side: a common primitive pair there (`common_pair`, the argument of 01's
   `fixedPhaseLine` with the angular leaves supplied pointwise, so no band is restricted).
   Steps 3–5 give `M' N = N' M`; the invariance along `(N, M)` then follows directly, without
-  identifying the two pairs up to sign.
-* Part 3: `matchesRotationToAllOrders_of_below` of companion 35 (`PropagateFlat`). -/
+  identifying the two pairs up to sign (`invariant_of_side`).
+* Part 3: `matchesRotationToAllOrders_of_below` of companion 35 (`PropagateFlat`).
+
+`common_line` takes the known side below or above, so `CommonLine.above` is the mirror image of
+B4.4a for the second alternative of `FrontierSetting.known`. -/
 
 namespace QS
 
@@ -242,88 +245,76 @@ theorem common_pair {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {D : Set ℝ} 
   rw [h0] at this
   simpa [f] using this
 
-/-- Below the frontier the translation preserves the strength (B4.1c). -/
-theorem below_invariant {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+/-- On a known side where the generators match, the translation preserves the strength
+(B4.1c). -/
+theorem side_invariant {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
     {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
-    (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (below : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) :
-    ∀ x ∈ V, s x < t₀ → ∀ v : ℝ, strengthSq B (Φ v x) = strengthSq B x := by
-  have hI := h.band.label.interval_open
-  have hE : IsBandInterval I (I ∩ Set.Iio t₀) := by
-    refine ⟨Set.inter_subset_left, hI.inter isOpen_Iio,
-      h.band.label.interval_connected.inter Set.ordConnected_Iio, ?_⟩
-    obtain ⟨t, -, -, ht⟩ := close_below hI h.mem (P := fun t => t ∈ I ∧ t < t₀)
-      (fun t ht hlt => ⟨ht, hlt⟩) 1 one_pos
-    exact ⟨t, ht.1, ht.2⟩
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀) {K : Set ℝ} (hK : IsBandInterval I K)
+    (hm : MatchesRotationOn V s K Z o e) :
+    ∀ x ∈ V, s x ∈ K → ∀ v : ℝ, strengthSq B (Φ v x) = strengthSq B x := by
   obtain ⟨hsym, hΦ⟩ :=
-    SymmetryOfMatch.proof V B p s I h.band X M N Φ Z h.translation o e h.unit _ hE below
-  intro x hx hlt v
-  have hsI : s x ∈ I := by
-    rw [← h.band.label.image_eq]; exact Set.mem_image_of_mem s hx
-  have hxE : x ∈ {x ∈ V | s x ∈ I ∩ Set.Iio t₀} := ⟨hx, hsI, hlt⟩
+    SymmetryOfMatch.proof V B p s I h.band X M N Φ Z h.translation o e h.unit _ hK hm
+  intro x hx hxK v
+  have hxE : x ∈ {x ∈ V | s x ∈ K} := ⟨hx, hxK⟩
   rw [hΦ v hxE]
   unfold strengthSq
   rw [(hsym v).2.1 x hxE, ProfileForceFree.norm_sq_rotateVector h.unit]
 
-end CommonLine
-
-end
-
-open CommonLine JointBoozer in
-public theorem FiniteOrderCommonLine.proof : FiniteOrderCommonLine := by
-  intro V B p s I X M N Φ Z o e t₀ h below hjet
-  obtain ⟨jet0, hn⟩ := hjet
+/-- Step 2: the first order where the jet is not constant, two angles where it differs, and a
+punctured neighbourhood of varying leaves. -/
+theorem radius {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀) (jet0 : HasFluxStrengthJet B X t₀ 0)
+    (hn : ∃ n, ¬ HasFluxStrengthJet B X t₀ n) :
+    ∃ (m : ℕ) (u₁ u₂ : ℝ × ℝ),
+      (∀ u w, ∀ j < m + 1, iteratedDeriv j (fun t => strengthSq B (X t u)) t₀ =
+        iteratedDeriv j (fun t => strengthSq B (X t w)) t₀) ∧
+      iteratedDeriv (m + 1) (fun t => strengthSq B (X t u₁)) t₀ ≠
+        iteratedDeriv (m + 1) (fun t => strengthSq B (X t u₂)) t₀ ∧
+      ∃ δ > 0, Set.Ioo (t₀ - δ) (t₀ + δ) ⊆ I ∧
+        ∀ t, 0 < |t - t₀| → |t - t₀| < δ → strengthSq B (X t u₁) ≠ strengthSq B (X t u₂) := by
   have hI := h.band.label.interval_open
-  have hX := h.translation.family
-  have hF := frameHyp_of_band h.band
-  have hg := contDiffOn_strength h.band.equilibrium.field_smooth hX
+  have hg := contDiffOn_strength h.band.equilibrium.field_smooth h.translation.family
   obtain ⟨m, hm, hm1⟩ := exists_first_order jet0 hn
   obtain ⟨u₁, u₂, hne⟩ := jet_step hm hm1
   have hjm : ∀ u w, ∀ j < m + 1, iteratedDeriv j (fun t => strengthSq B (X t u)) t₀ =
       iteratedDeriv j (fun t => strengthSq B (X t w)) t₀ :=
     fun u w j hj => hm j (by omega) u w
-  -- the translation in the family
-  have horb : ∀ t ∈ I, ∀ u (v : ℝ), strengthSq B (Φ v (X t u)) =
-      strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) :=
-    fun t ht u v => by rw [orbit_eq (h.translation.orbit t ht) u v]
-  have hbelow := below_invariant h below
-  have hinv_below : ∀ t ∈ I, t < t₀ → ∀ u (v : ℝ),
-      strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) = strengthSq B (X t u) := by
-    intro t ht hlt u v
-    have hmem := chart_mem (hX.chart t ht) u
-    rw [← horb t ht u v]
-    exact hbelow _ hmem.1 (by rw [hmem.2]; exact hlt) v
-  -- Step 3: the first nonconstant jet is invariant along (N, M)
-  have ha_k : ∀ u (v : ℝ),
-      iteratedDeriv (m + 1) (fun t => strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ))))) t₀ =
-        iteratedDeriv (m + 1) (fun t => strengthSq B (X t u)) t₀ :=
-    fun u v => iteratedDeriv_eq_of_close hI h.mem (hg _) (hg _) (hjm _ _)
-      (close_below hI h.mem (fun t ht hlt => hinv_below t ht hlt u v))
-  -- Step 2: the radius
   obtain ⟨ε, hε, hvar⟩ := ne_near hI h.mem (m + 1) (hg u₁) (hg u₂) (hjm u₁ u₂) hne
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hI t₀ h.mem
-  have hδ0 : 0 < min ε r := lt_min hε hr
-  have hsub : Set.Ioo (t₀ - min ε r) (t₀ + min ε r) ⊆ I := fun t ht => hball (by
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [ht.1, ht.2, min_le_right ε r])
-  have hvary : ∀ t, 0 < |t - t₀| → |t - t₀| < min ε r →
-      strengthSq B (X t u₁) ≠ strengthSq B (X t u₂) :=
-    fun t h1 h2 => hvar t h1 (h2.trans_le (min_le_left _ _))
-  -- Step 4: a common primitive pair above
-  have hDI : Set.Ioo t₀ (t₀ + min ε r) ⊆ I := fun t ht => hsub ⟨by linarith [ht.1], ht.2⟩
-  have hDvar : ∀ t ∈ Set.Ioo t₀ (t₀ + min ε r),
-      strengthSq B (X t u₁) ≠ strengthSq B (X t u₂) := fun t ht => hvary t
-    (by rw [abs_of_pos (sub_pos.2 ht.1)]; linarith [ht.1])
-    (by rw [abs_of_pos (sub_pos.2 ht.1)]; linarith [ht.2])
-  have hex : ∀ t ∈ Set.Ioo t₀ (t₀ + min ε r),
-      ∃ (M' N' : ℤ) (b : ℝ → ℝ), HasPrimitivePhase B (X t) M' N' b := fun t ht =>
-    leaf_phase hF (h.band.label.compact t (hDI ht)) (hX.chart t (hDI ht))
+  refine ⟨m, u₁, u₂, hjm, hne, min ε r, lt_min hε hr, fun t ht => hball ?_,
+    fun t h1 h2 => hvar t h1 (h2.trans_le (min_le_left _ _))⟩
+  rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+  constructor <;> linarith [ht.1, ht.2, min_le_right ε r]
+
+/-- Steps 4–5 on a side of varying leaves: a common primitive pair there, parallel to the
+translation by the first nonconstant jet, so the strength is invariant along `(N, M)`. -/
+theorem invariant_of_side {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀) {m : ℕ} {u₁ u₂ : ℝ × ℝ}
+    (hjm : ∀ u w, ∀ j < m + 1, iteratedDeriv j (fun t => strengthSq B (X t u)) t₀ =
+      iteratedDeriv j (fun t => strengthSq B (X t w)) t₀)
+    (hne : iteratedDeriv (m + 1) (fun t => strengthSq B (X t u₁)) t₀ ≠
+      iteratedDeriv (m + 1) (fun t => strengthSq B (X t u₂)) t₀)
+    (ha_k : ∀ u (v : ℝ),
+      iteratedDeriv (m + 1) (fun t => strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ))))) t₀ =
+        iteratedDeriv (m + 1) (fun t => strengthSq B (X t u)) t₀)
+    {D : Set ℝ} (hDo : IsOpen D) (hDc : IsPreconnected D) (hDI : D ⊆ I) {t₁ : ℝ} (ht₁ : t₁ ∈ D)
+    (hDclose : ∀ ε > 0, ∃ t, 0 < |t - t₀| ∧ |t - t₀| < ε ∧ t ∈ D)
+    (hDvar : ∀ t ∈ D, strengthSq B (X t u₁) ≠ strengthSq B (X t u₂)) :
+    ∀ t ∈ D, ∀ u (v : ℝ),
+      strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) = strengthSq B (X t u) := by
+  have hI := h.band.label.interval_open
+  have hX := h.translation.family
+  have hF := frameHyp_of_band h.band
+  have hg := contDiffOn_strength h.band.equilibrium.field_smooth hX
+  have hex : ∀ t ∈ D, ∃ (M' N' : ℤ) (b : ℝ → ℝ), HasPrimitivePhase B (X t) M' N' b :=
+    fun t ht => leaf_phase hF (h.band.label.compact t (hDI ht)) (hX.chart t (hDI ht))
       (h.quasisymmetric t (hDI ht)) (hDvar t ht)
-  have hXD : IsJointFamily V B s (Set.Ioo t₀ (t₀ + min ε r)) X :=
+  have hXD : IsJointFamily V B s D X :=
     ⟨hX.smooth.mono (Set.prod_mono hDI subset_rfl), fun t ht => hX.chart t (hDI ht)⟩
-  obtain ⟨M', N', hph⟩ := common_pair hF isOpen_Ioo isPreconnected_Ioo
-    (t₁ := t₀ + min ε r / 2) ⟨by linarith, by linarith⟩ hXD hex
-  have hinv' : ∀ t ∈ Set.Ioo t₀ (t₀ + min ε r), ∀ u (v : ℝ),
+  obtain ⟨M', N', hph⟩ := common_pair hF hDo hDc ht₁ hXD hex
+  have hinv' : ∀ t ∈ D, ∀ u (v : ℝ),
       strengthSq B (X t (u + v • ((N' : ℝ), (M' : ℝ)))) = strengthSq B (X t u) := by
     intro t ht u v
     obtain ⟨b, hb⟩ := hph t ht
@@ -335,24 +326,120 @@ public theorem FiniteOrderCommonLine.proof : FiniteOrderCommonLine := by
   have ha_k' : ∀ u (v : ℝ),
       iteratedDeriv (m + 1) (fun t => strengthSq B (X t (u + v • ((N' : ℝ), (M' : ℝ))))) t₀ =
         iteratedDeriv (m + 1) (fun t => strengthSq B (X t u)) t₀ :=
-    fun u v => iteratedDeriv_eq_of_close hI h.mem (hg _) (hg _) (hjm _ _)
-      (close_above hδ0 (fun t h1 h2 => hinv' t ⟨h1, h2⟩ u v))
-  -- Step 5: the two lines are parallel
+    fun u v => iteratedDeriv_eq_of_close hI h.mem (hg _) (hg _) (hjm _ _) (fun ε hε => by
+      obtain ⟨t, h1, h2, ht⟩ := hDclose ε hε
+      exact ⟨t, h1, h2, hinv' t ht u v⟩)
   have hpar : (M' : ℝ) * N - N' * M = 0 := by
     by_contra hdet
     exact hne (const_of_two_lines
       (a := fun u => iteratedDeriv (m + 1) (fun t => strengthSq B (X t u)) t₀) hdet ha_k ha_k'
       u₁ u₂)
-  have hinv_above : ∀ t ∈ Set.Ioo t₀ (t₀ + min ε r), ∀ u (v : ℝ),
+  intro t ht u v
+  obtain ⟨b, hb⟩ := hph t ht
+  unfold strengthSq
+  rw [hb.2.2.2, hb.2.2.2]
+  congr 2
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  linear_combination v * hpar
+
+/-- Parts 1 and 2 of B4.4a for a known side below or above `t₀`. -/
+theorem common_line {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀) (jet0 : HasFluxStrengthJet B X t₀ 0)
+    (hn : ∃ n, ¬ HasFluxStrengthJet B X t₀ n) {K : Set ℝ}
+    (hside : K = I ∩ Set.Iio t₀ ∨ K = I ∩ Set.Ioi t₀) (hm : MatchesRotationOn V s K Z o e) :
+    ∃ δ : ℝ, 0 < δ ∧ Set.Ioo (t₀ - δ) (t₀ + δ) ⊆ I ∧
+      (∀ t : ℝ, 0 < |t - t₀| → |t - t₀| < δ → ¬ HasConstantStrength (leaf V s t) B) ∧
+      (∀ x ∈ V, |s x - t₀| < δ → ∀ v : ℝ, strengthSq B (Φ v x) = strengthSq B x) := by
+  have hI := h.band.label.interval_open
+  have hX := h.translation.family
+  have hg := contDiffOn_strength h.band.equilibrium.field_smooth hX
+  obtain ⟨m, u₁, u₂, hjm, hne, δ, hδ0, hsub, hvary⟩ := radius h jet0 hn
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hI t₀ h.mem
+  have horb : ∀ t ∈ I, ∀ u (v : ℝ), strengthSq B (Φ v (X t u)) =
+      strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) :=
+    fun t ht u v => by rw [orbit_eq (h.translation.orbit t ht) u v]
+  -- the known side: a band interval with points close to t₀
+  have hK : IsBandInterval I K ∧ ∀ ε > 0, ∃ t, 0 < |t - t₀| ∧ |t - t₀| < ε ∧ t ∈ K := by
+    have hcl : ∀ ε > 0, ∃ t, 0 < |t - t₀| ∧ |t - t₀| < ε ∧ t ∈ K := by
+      rcases hside with rfl | rfl
+      · exact close_below hI h.mem (fun t ht hlt => ⟨ht, hlt⟩)
+      · intro ε hε
+        obtain ⟨t, h1, h2, ht⟩ := close_above hr (P := fun t => t ∈ I ∩ Set.Ioi t₀)
+          (fun t h1 h2 => ⟨hball (by
+            rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith), h1⟩) ε hε
+        exact ⟨t, h1, h2, ht⟩
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, hcl⟩
+    · rcases hside with rfl | rfl <;> exact Set.inter_subset_left
+    · rcases hside with rfl | rfl
+      · exact hI.inter isOpen_Iio
+      · exact hI.inter isOpen_Ioi
+    · rcases hside with rfl | rfl
+      · exact h.band.label.interval_connected.inter Set.ordConnected_Iio
+      · exact h.band.label.interval_connected.inter Set.ordConnected_Ioi
+    · obtain ⟨t, -, -, ht⟩ := hcl 1 one_pos
+      exact ⟨t, ht⟩
+  have hknown := side_invariant h hK.1 hm
+  have hinvK : ∀ t ∈ K, ∀ u (v : ℝ),
       strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) = strengthSq B (X t u) := by
     intro t ht u v
-    obtain ⟨b, hb⟩ := hph t ht
-    unfold strengthSq
-    rw [hb.2.2.2, hb.2.2.2]
-    congr 2
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-    linear_combination v * hpar
-  refine ⟨min ε r, hδ0, hsub, ?_, ?_, ?_⟩
+    have hmem := chart_mem (hX.chart t (hK.1.1 ht)) u
+    rw [← horb t (hK.1.1 ht) u v]
+    exact hknown _ hmem.1 (by rw [hmem.2]; exact ht) v
+  -- Step 3
+  have ha_k : ∀ u (v : ℝ),
+      iteratedDeriv (m + 1) (fun t => strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ))))) t₀ =
+        iteratedDeriv (m + 1) (fun t => strengthSq B (X t u)) t₀ :=
+    fun u v => iteratedDeriv_eq_of_close hI h.mem (hg _) (hg _) (hjm _ _) (fun ε hε => by
+      obtain ⟨t, h1, h2, ht⟩ := hK.2 ε hε
+      exact ⟨t, h1, h2, hinvK t ht u v⟩)
+  -- Steps 4–5 on the other side
+  have hother : ∀ t, 0 < |t - t₀| → |t - t₀| < δ → t ∉ K → ∀ u (v : ℝ),
+      strengthSq B (X t (u + v • ((N : ℝ), (M : ℝ)))) = strengthSq B (X t u) := by
+    have hside' : ∃ D : Set ℝ, IsOpen D ∧ IsPreconnected D ∧ D ⊆ I ∧
+        (t₀ + δ / 2 ∈ D ∨ t₀ - δ / 2 ∈ D) ∧
+        (∀ ε > 0, ∃ t, 0 < |t - t₀| ∧ |t - t₀| < ε ∧ t ∈ D) ∧
+        (∀ t ∈ D, 0 < |t - t₀| ∧ |t - t₀| < δ) ∧
+        ∀ t, 0 < |t - t₀| → |t - t₀| < δ → t ∉ K → t ∈ D := by
+      rcases hside with rfl | rfl
+      · refine ⟨Set.Ioo t₀ (t₀ + δ), isOpen_Ioo, isPreconnected_Ioo,
+          fun t ht => hsub ⟨by linarith [ht.1], ht.2⟩, Or.inl ⟨by linarith, by linarith⟩,
+          close_above hδ0 (fun t h1 h2 => ⟨h1, h2⟩), fun t ht => ?_, fun t h1 h2 hK => ?_⟩
+        · rw [abs_of_pos (sub_pos.2 ht.1)]
+          exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+        · have hm2 := abs_lt.1 h2
+          have htI : t ∈ I := hsub ⟨by linarith [hm2.1], by linarith [hm2.2]⟩
+          have hlt : ¬ t < t₀ := fun hlt => hK ⟨htI, hlt⟩
+          have hne' : t ≠ t₀ := fun he => by rw [he, sub_self, abs_zero] at h1; exact lt_irrefl _ h1
+          exact ⟨lt_of_le_of_ne (not_lt.1 hlt) hne'.symm, by linarith [hm2.2]⟩
+      · refine ⟨Set.Ioo (t₀ - δ) t₀, isOpen_Ioo, isPreconnected_Ioo,
+          fun t ht => hsub ⟨ht.1, by linarith [ht.2]⟩, Or.inr ⟨by linarith, by linarith⟩,
+          ?_, fun t ht => ?_, fun t h1 h2 hK => ?_⟩
+        · intro ε hε
+          have hm : 0 < min ε δ := lt_min hε hδ0
+          have hd : |t₀ - min ε δ / 2 - t₀| = min ε δ / 2 := by
+            rw [show t₀ - min ε δ / 2 - t₀ = -(min ε δ / 2) by ring, abs_neg,
+              abs_of_pos (by positivity)]
+          refine ⟨t₀ - min ε δ / 2, ?_, ?_, ⟨by linarith [min_le_right ε δ], by linarith⟩⟩
+          · rw [hd]; positivity
+          · rw [hd]; linarith [min_le_left ε δ]
+        · rw [abs_of_neg (sub_neg.2 ht.2)]
+          exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+        · have hm2 := abs_lt.1 h2
+          have htI : t ∈ I := hsub ⟨by linarith [hm2.1], by linarith [hm2.2]⟩
+          have hgt : ¬ t₀ < t := fun hgt => hK ⟨htI, hgt⟩
+          have hne' : t ≠ t₀ := fun he => by rw [he, sub_self, abs_zero] at h1; exact lt_irrefl _ h1
+          exact ⟨by linarith [hm2.1], lt_of_le_of_ne (not_lt.1 hgt) hne'⟩
+    obtain ⟨D, hDo, hDc, hDI, hD1, hDclose, hDin, hDcov⟩ := hside'
+    have hDvar : ∀ t ∈ D, strengthSq B (X t u₁) ≠ strengthSq B (X t u₂) := fun t ht =>
+      hvary t (hDin t ht).1 (hDin t ht).2
+    have hD := fun {t₁ : ℝ} (ht₁ : t₁ ∈ D) =>
+      invariant_of_side h hjm hne ha_k hDo hDc hDI ht₁ hDclose hDvar
+    intro t h1 h2 htK
+    rcases hD1 with ht₁ | ht₁
+    · exact hD ht₁ t (hDcov t h1 h2 htK)
+    · exact hD ht₁ t (hDcov t h1 h2 htK)
+  refine ⟨δ, hδ0, hsub, ?_, ?_⟩
   · -- part 1
     intro t h1 h2 hconst
     have hm2 := abs_lt.1 h2
@@ -369,18 +456,42 @@ public theorem FiniteOrderCommonLine.proof : FiniteOrderCommonLine := by
     rw [← (hX.chart t htI).range_eq] at hxl
     obtain ⟨u, rfl⟩ := hxl
     rw [horb t htI u v]
-    rcases lt_trichotomy t t₀ with hlt | heq | hgt
-    · exact hinv_below t htI hlt u v
+    by_cases ht0 : t = t₀
     · have := jet0 0 le_rfl (u + v • ((N : ℝ), (M : ℝ))) u
       simp only [iteratedDeriv_zero] at this
-      rw [heq]
+      rw [ht0]
       exact this
-    · exact hinv_above t ⟨hgt, by linarith [hm2.2]⟩ u v
-  · -- part 3
-    refine matchesRotationToAllOrders_of_below h.band.label.isOpen h.band.label.smooth
-      h.band.label.regular h.translation.action.generator_smooth (c := t₀ - r)
-      (by linarith) (fun t ht => below t ⟨hball ?_, ht.2⟩)
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [ht.1, ht.2]
+    by_cases htK : t ∈ K
+    · exact hinvK t htK u v
+    · exact hother t (abs_pos.2 (sub_ne_zero.2 ht0)) hxδ htK u v
+
+/-- B4.4a with the known side above `t₀`, the mirror of `QS.FiniteOrderCommonLine`. -/
+theorem above {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hm : MatchesRotationOn V s (I ∩ Set.Ioi t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 0 ∧ ∃ n, ¬ HasFluxStrengthJet B X t₀ n) :
+    ∃ δ : ℝ, 0 < δ ∧ Set.Ioo (t₀ - δ) (t₀ + δ) ⊆ I ∧
+      (∀ t : ℝ, 0 < |t - t₀| → |t - t₀| < δ → ¬ HasConstantStrength (leaf V s t) B) ∧
+      (∀ x ∈ V, |s x - t₀| < δ → ∀ v : ℝ, strengthSq B (Φ v x) = strengthSq B x) ∧
+      MatchesRotationToAllOrders (leaf V s t₀) Z o e := by
+  obtain ⟨δ, hδ0, hsub, h1, h2⟩ := common_line h hjet.1 hjet.2 (Or.inr rfl) hm
+  refine ⟨δ, hδ0, hsub, h1, h2, ?_⟩
+  refine matchesRotationToAllOrders_of_above h.band.label.isOpen h.band.label.smooth
+    h.band.label.regular h.translation.action.generator_smooth (d := t₀ + δ)
+    (by linarith) (fun t ht => hm t ⟨hsub ⟨by linarith [ht.1], ht.2⟩, ht.1⟩)
+
+end CommonLine
+
+end
+
+open CommonLine JointBoozer in
+public theorem FiniteOrderCommonLine.proof : FiniteOrderCommonLine := by
+  intro V B p s I X M N Φ Z o e t₀ h below hjet
+  obtain ⟨δ, hδ0, hsub, h1, h2⟩ := common_line h hjet.1 hjet.2 (Or.inl rfl) below
+  refine ⟨δ, hδ0, hsub, h1, h2, ?_⟩
+  refine matchesRotationToAllOrders_of_below h.band.label.isOpen h.band.label.smooth
+    h.band.label.regular h.translation.action.generator_smooth (c := t₀ - δ)
+    (by linarith) (fun t ht => below t ⟨hsub ⟨ht.1, by linarith [ht.2]⟩, ht.2⟩)
 
 end QS
