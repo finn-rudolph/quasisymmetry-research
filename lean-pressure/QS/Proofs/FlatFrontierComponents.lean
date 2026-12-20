@@ -5,6 +5,10 @@ import QS.Proofs.FlatFrontierShearSource
 import QS.Proofs.FlatFrontierWeight
 import QS.Proofs.FlatFrontierPitch
 import QS.Proofs.FlatFrontierPhaseSource
+import QS.Proofs.FlatFrontierActiveH
+import QS.Proofs.FlatFrontierLocalBound
+import QS.Proofs.FlatFrontierEstimatesRules
+import Mathlib.Analysis.Convex.Basic
 import QS.Proofs.JointBoozerActionVector
 
 /-! S.1–2 and the uniform estimates in S.4–7. -/
@@ -134,9 +138,39 @@ theorem weighted_sigma (hC : FlatFrontierEstimates) (_hJ2 : IsodynamicJoinShear)
   exact FrontierMarked.weighted_sigma hv hG hc k' hσ j
 
 /-- **S.7** (`H` on components). `H = ρ T|B_*|²/(2b²)` restricted to `𝒪` is in `𝔏`. -/
-theorem H_on_active (_hC : FlatFrontierEstimates) (_hJ2 : IsodynamicJoinShear) (d : FlatCollar)
-    (_hv : d.Valid) (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) {ε₀ : ℝ} :
-    d.BoundOn 1 {(d.active ∩ Ioo 0 ε₀, fun y => (d.Hcoef (d.χ y) : ℂ))} := sorry
+theorem H_on_active (hC : FlatFrontierEstimates) (hJ2 : IsodynamicJoinShear) (d : FlatCollar)
+    (hv : d.Valid) (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) {ε₀ : ℝ} :
+    d.BoundOn 1 {(d.active ∩ Ioo 0 ε₀, fun y => (d.Hcoef (d.χ y) : ℂ))} := by
+  obtain ⟨ε,G,hG⟩ := exists_levelMap hC d hv hjet
+  obtain ⟨k,hk⟩ := exists_complement hv
+  obtain ⟨θ,γ,hθ⟩ := exists_angleLift hv hG hk
+  obtain ⟨a,ha,ho,hline,-⟩ := components hJ2 d hv hjet k hk
+  obtain ⟨ht,hg⟩ := FrontierStrip.angle_period hv hG hk hθ
+  have ht' := ht.T hv hG.width hG.le_width
+  have hg' := hg.T hv hG.width hG.le_width
+  let e := min a ε / 2
+  have he : 0 < e := half_pos (lt_min ha.1 hG.width)
+  have hea : e < a := (half_lt_self (lt_min ha.1 hG.width)).trans_le (min_le_left _ _)
+  have heε : e < ε := (half_lt_self (lt_min ha.1 hG.width)).trans_le (min_le_right _ _)
+  refine FrontierStrip.local_bound hv (weighted_sigma hC hJ2 d hv hjet k hk hG 1)
+    (FrontierMarked.hError_bound hv hG) ⟨he,heε.le.trans hG.le_width⟩
+    (c := FrontierMarked.hCoeff d G θ γ)
+    (fun p y hy => FrontierMarked.hCoeff_smooth hv hG ht' hg' p y (strip_mono heε.le hy))
+    (fun p y hy => FrontierMarked.hCoeff_step hv hG ht' hg' p y (strip_mono heε.le hy))
+    (fun p y hy => FrontierMarked.hCoeff_period hv hG p y (strip_mono heε.le hy)) ?_
+  intro y hy hy'
+  have hx : y.1 ∈ (d.active ∩ Ioo 0 a) ∩ Ioo 0 ε :=
+    ⟨⟨hy'.1,hy'.2.1,hy.1.2.trans_lt hea⟩,hy'.2.1,hy.1.2.trans_lt heε⟩
+  obtain ⟨δ,hδ,hd⟩ := Metric.mem_nhds_iff.mp ((ho.inter isOpen_Ioo).mem_nhds hx)
+  let J := Metric.ball y.1 δ
+  have hJ : IsPreconnected J := (convex_ball _ _).isPreconnected
+  obtain ⟨r,hF,hσ,hs⟩ := hline J (hd.trans inter_subset_left) hJ
+  have hr : d.IsSlopeComponent ε k J r :=
+    ⟨fun _ hz => ⟨(hd hz).1.1,(hd hz).2⟩,Metric.isOpen_ball,hJ,hσ,hs⟩
+  have hyJ : y.1 ∈ J := Metric.mem_ball_self hδ
+  refine ⟨FrontierStrip.direction r,FrontierStrip.direction_mem _,_,⟨J,(r : ℝ),hr,rfl⟩,hyJ,?_⟩
+  filter_upwards [continuousAt_fst.preimage_mem_nhds (hr.open'.mem_nhds hyJ)] with z hz
+  exact FrontierMarked.h_formula hv hG hθ hr hF (ψ := z.1) hz z.2.1 z.2.2
 
 end FlatFrontierComponents
 
