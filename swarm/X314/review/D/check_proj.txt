@@ -1,0 +1,27 @@
+ok   projective: K = a + (M - dI)x - (c.x)x
+ok   projective §4: div K = -4 dP/dt|0
+ok   projective §1: det dphi = det g / P^4
+ok   projective §1: dphi = N / P^2
+ok   projective §1: det N = det g * P^2
+ok   projective §4: d^2 phi(X,Y) = -(XP/P) dphi Y - (YP/P) dphi X
+ok   projective §2: alpha = (Z.Z)(BP) dP mod P
+ok   projective §2: V = |NB|^2 = (Z.Z)(BP)^2 mod P
+ok   projective (1)
+     wedge form eigenvalues: {-1: 3, 1: 3}
+ok   projective §5: wedge form signature (3,3)
+ok   projective §5: Lambda^2 g preserves the wedge form up to det g
+ok   projective §5: dim(p^R4 + p'^R4) = 5
+ok   projective-vacuum §1: alpha expansion
+ok   projective-vacuum (1): d alpha = (q d(BP) + 3/2 (BP) dq) ^ dP at P = 0
+ok   projective-vacuum §3: D^{7/2} Lap(D^{-3/2}U) = 15/4 U grad D.grad D + D*(regular)
+     remainder/D has D powers: []
+ok   projective-vacuum §4: row annihilates cone tangents and the group tangent
+ok   projective-vacuum §4: remainder divisible by u3
+ok   projective-vacuum §5: |X|^5 Lap(v/|X|^3)
+     vertical curl * |X|^5 = 3*W0*x*y - W1*x**2 + 2*W1*y**2 - W1*z**2 - 2*W2*x**2 + W2*y**2 + W2*z**2 - 3*W3*x*y
+     solutions of curl = 0: [{W0: W3, W2: 0}]
+ok   projective-vacuum §5: curl (with W12=W21) forces W12 = 0, W11 = W22
+ok   projective-vacuum §5: z^2 coefficient is W12 - W21 (up to sign)
+ok   example: radial vacuum, [K,B] = -div(K) B (kappa = 0)
+ok   example: azimuthal, [K,B] parallel to B
+FAILURES: []

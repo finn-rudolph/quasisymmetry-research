@@ -1,0 +1,19 @@
+~/Code/mhd/swarm/M300/code/shoot.py:265: RuntimeWarning: overflow encountered in square
+  cost = np.sum((r * D_)**2, axis=1)
+box B seed 21 batch 1: starts 48, dead 34, candidates 1, histogram of floor(-log10 res): [6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (62 s)
+box B seed 21 batch 2: starts 96, dead 62, candidates 2, histogram of floor(-log10 res): [15, 16, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (223 s)
+box B seed 21 batch 3: starts 144, dead 86, candidates 2, histogram of floor(-log10 res): [30, 24, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (265 s)
+box B seed 21 batch 4: starts 192, dead 113, candidates 2, histogram of floor(-log10 res): [45, 27, 5, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (326 s)
+box B seed 21 batch 5: starts 240, dead 139, candidates 2, histogram of floor(-log10 res): [59, 35, 5, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (369 s)
+box B seed 21 batch 6: starts 288, dead 164, candidates 2, histogram of floor(-log10 res): [70, 45, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]  (409 s)
+box B seed 21 batch 7: starts 336, dead 187, candidates 3, histogram of floor(-log10 res): [84, 55, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]  (467 s)
+box B seed 21 batch 8: starts 384, dead 214, candidates 3, histogram of floor(-log10 res): [96, 64, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]  (526 s)
+box B seed 21 batch 9: starts 432, dead 243, candidates 3, histogram of floor(-log10 res): [104, 72, 10, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]  (579 s)
+box B seed 21 batch 10: starts 480, dead 272, candidates 3, histogram of floor(-log10 res): [117, 78, 10, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]  (630 s)
+time cap reached after 10 batches; the counts above are what ran
+done: box B seed 21 starts 480 dead 272 candidates 3  630 s
+~/Code/mhd/swarm/M300/code/shoot.py:265: RuntimeWarning: overflow encountered in square
+  cost = np.sum((r * D_)**2, axis=1)
+box B seed 22 batch 1: starts 48, dead 22, candidates 1, histogram of floor(-log10 res): [14, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]  (97 s)
+box B seed 22 batch 2: starts 96, dead 48, candidates 1, histogram of floor(-log10 res): [30, 16, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]  (142 s)
+box B seed 22 batch 3: starts 144, dead 77, candidates 1, histogram of floor(-log10 res): [40, 24, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]  (225 s)

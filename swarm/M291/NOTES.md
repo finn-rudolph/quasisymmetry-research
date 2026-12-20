@@ -1,4 +1,4 @@
-STATUS 11:27 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6) has a units slip: M13's rho is in units of Delta = 0.087 R, the floor is ~1e-4 in E at the edge, within 2-8x of precise QA/QH there | now: writing result.md | since last: design table (design.txt, table.txt), near-circle first-order kernel (circle.txt, exact), explicit sampling constants (vander.txt), transform-torsion identity checked symbolically (sigma_sym.txt) and on six design axes (torsion.txt) | next: result.md, sync, return
+STATUS 12:39 | URGENT: version 1's design numbers were wrong (M13 amplitudes divided by B00 twice; QH H1 radius mismatch; QAreac = QAlp boundary at lower ns). Corrected: M13 QA stalls E = (0.66-0.91) eps_B^4, edge floor <= 0.7-1.4e-4; these are UPPER bounds on the floor, so precise QA is >= 2.6-8x and precise QH >= 1.3-1.5x above them (lower bounds on the gap) | now: resume 1 done: m13_E/design/table rerun, result.md v2 written, 358b7994 text drafted (result.md §9) | since last: referee report (REVIEW.md) addressed, Errors 1-7; enb192.txt (referee's Boozer-free E at 192x192 = 128x128) | next: sync and return
 
 # M291 notes (started 10:36 EST 20 Dec, deadline 14:36)
 
@@ -40,5 +40,44 @@ STATUS 11:27 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6)
   E = o(r^3) forces a circle AND N = 0. So the constant must vanish as w0 -> 0 only on the N = 0 (QA) branch;
   for N != 0 a degree-3 gap survives at w0 = 0. cb049dac's trace hypothesis (compact in (-2,2) minus {-1}) mixes
   w0 -> 0 (genuine, QA only) with iota0 in Z \ {0}, 1/2, +-1/3 (artefacts for the true constant).
+- 11:27-11:40 identity.py/identity.txt: torsion.py and elong.py had integrated in the CYLINDRICAL angle (errors
+  2-10%). In the Boozer measure, dphi_B = (B0/G0) dl, (T) with the measured normal-plane elongation reproduces
+  -iota0_VMEC - N' to 0.1% (QA), 0.0-0.5% (QH reactor), 0.0% (LS54), 3% (HSX, chi' dropped), 15% (NCSX, finite
+  beta). |w0|/T* = 0.51 (QA), 0.65 (QH), 0.66 (HSX), 0.62 (LS54); for single-signed torsion it equals
+  2/<e+1/e>_w as (T) requires.
+- 11:40 result.md written and synced (f460e10).
+- 11:46-12:02 omega.py -> omega4.py: near-circle O(delta^2) on-axis transform for chi = Re[c e^{in phi}].
+  omega/omega2 lacked the O(delta^2) n = 0 field (alpha ln R + beta Z) that closes the axis against the mean drift;
+  their trace of G was nonzero (a giveaway). omega3 adds it: trace 0 for n = 1..6, omega = 0 on rigid motions,
+  rotating ellipse gives |iota0| = 4 delta^2/n (classical). omega = Hermitian form of degree <= 2 jets, couples
+  even (c00, c10, c20) with odd (c01, c11) data. omega = 0 on the wobble (only QS-through-degree-2 low content)
+  and on breathing alone; the quadrature cross term is nonzero. Crude Gamma_<=3/sqrt|w0| = 0.81 (n=1), 0.79 (2),
+  1.66 (3), 2.45 (4), 2.99 (5), 3.39 (6) (omega4.txt).
+- 12:06 omega_check.py/omega_check.txt: direct field-line integration (Newton closed orbit, central-difference
+  monodromy, Richardson in delta = 2e-3, 1e-3) reproduces G_tot of omega3 for n = 2: breathing + i wobble
+  [[-0.004,-276.49],[-12.51,-0.003]] vs [[0,-276.46],[-12.57,0]]; wobble alone and breathing alone G = 0 (1e-5);
+  rotating ellipse iota0 = 7.996e-6 vs 8.0e-6. breathing + i wobble alone is hyperbolic (|S| > |omega|): the
+  S-cancelling O(delta^2) n = 0 Hessian is needed.
+- 12:09 omega5.py/omega5.txt: elliptical near-axis surfaces (free O(delta^2) n = 0 Hessian, iota0 / cosh eta):
+  crude prefactor n = 2: 0.79 (e=1), 0.66 (1.65), 0.53 (2.7), 0.39 (4.5), 0.30 (7.4), 0.18 (20), ~ e^-1/2;
+  n = 1 minimum 0.72 at e = 2.7. Gamma_min = c(e_max) sqrt|w0|.
+- Literature (quick): the non-QS sigma equation is the omnigenous/QI near-axis one (Plunk-Landreman-Helander 2019,
+  Camacho Mata-Plunk-Jorge 2022); no explicit (T1)/(T2) found.
 - Not feasible here: an M13-type outward continuation (rho_max .45-.6) to test the rho^4 extrapolation to the edge
   (M13 used 4 cores, 6 GB and 2-4 h per stall); recorded as next step.
+
+## Resume 1 (12:33-13:17 EST, orchestrator after REVIEW.md)
+- 12:34 Error 1: removed the second division by B00 in m13_E.py (b, b10) and design.py Part A (b, slope); spec3.py
+  l.87 already stores v/b00. Error 2: design.py Part A now prints edge_rho, E_edge, eps_edge on the outermost line
+  inside rho_max; table.py uses E and eps_B on that same line (eps from the 4-digit slope x rho; the 4-decimal
+  eps_edge gave 0.892 instead of 0.910 for W0375 by rounding). Reruns: m13_E.txt, design.txt (12:34-12:38, Part B
+  unchanged), table.txt. They reproduce review/m13_E_ref.txt (E exactly, E/eps^k to 0.2%): QA 0.66, 0.72, 0.83,
+  0.91 eps_B^4; QH H1 0.383, QW125 0.346 eps_B^3.
+- 12:35 enb192.txt: referee's review/e_noboozer.py run by me on the three wout files at 192x192: identical to the
+  referee's 128x128 values in all printed digits. QAlp (ns 75) edge 3.7e-4 against QAreac (ns 50, same boundary) 1.15e-3.
+- 12:36 P2 reconciliation (swarm/P2/near_axis2.md §4, near_axis.md): the family has p'(0) = 0.143 frozen, I2 free,
+  seed axisymmetric with current; eps -> 0 limit is axisymmetric with iota0 = 0.216 (exactly QS). Leaves the vacuum
+  class; limit is where C1 may degenerate anyway; statistic is a near-axis-equation residual. No conflict (CLAIM).
+- 12:37 result.md v2 written from result_1.md: corrected Summary 1, §1, §4, §5; QAreac as resolution spread; bound
+  direction (upper bound on the floor, conditional cap); disk-only scope; kappa_m > eps in (T3); "reduces to, given
+  class bounds"; §3(f) P2; §9 proposed text for 358b7994 (graph not edited). Unchecked items marked CLAIM.

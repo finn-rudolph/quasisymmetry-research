@@ -1,0 +1,35 @@
+Q2 base value zero: False ; harmonic part is real  (0s)
+C32 base value zero: False ; harmonic part is real  (0s)
+Q3 base value zero: False ; harmonic part is real  (0s)
+C42 base value zero: False ; harmonic part is real  (1s)
+C43 base value zero: True ; harmonic part is imaginary  (2s)
+Q4 base value zero: False ; harmonic part is real  (3s)
+base: K0=4, nu=1, Y0=-15/8, G0=225/64, F0=nu(K0+1/K0)=17/4
+Q2 base -> pp = -31*I2**2/110 - 97*I2/440 - 2*b02/55 - 92*b20/55 + 24353/7040
+Q2 harmonic kernel: (B,c) = ( -N*(448*I2**2 - 23296*I2 - 52800*N + 28672*b02 - 32768*b20 + 127129)/5280 , (90176*I2**2 - 174752*I2 - 983840*N + 26624*b02 - 126976*b20 + 1196563)/84480 )
+P4 block linear in (c30,c12,j2,I4): True
+P4 block determinant: N**2*(448*I2**2 - 23296*I2 - 52800*N + 28672*b02 - 32768*b20 + 127129)*(48448*I2**2 - 262096*I2 - 887920*N + 228352*b02 - 309248*b20 + 1551749)/2323200
+P5 block linear in (e40,e22,e04,pp2): True
+sample b20=1/3, b02=-1/2, I2=2/5: Zdef has degree 18 in N
+factor degrees of Zdef in N: [(1, 2), (1, 4), (1, 4), (8, 1)]
+   factor of degree 1 divides the P4 determinant or is N: skipped
+   factor of degree 1 divides the P4 determinant or is N: skipped
+   factor of degree 1 divides the P4 determinant or is N: skipped
+positive real roots N of the remaining factors of Zdef: [0.738639995921, 1.09677839621, 1.55715084604, 8.83832538164]
+ N=0.738639995920945 (frequency w=0.8594416769):
+   constants: {'b20': 0.3333333333, 'b02': -0.5000000000, 'I2': 0.4000000000, 'pp': 2.786566288, 'I4': 9.925812116, 'c12': 8.375643847, 'c30': 6.014577316, 'j2': 10.92794922, 'e40': 46.30414914, 'e22': 109.3055880, 'e04': 56.25301227, 'pp2': -118.6822270}
+   max|base rows| 9.40E-38; max|first-harmonic coefficients of the six rows| 4.72E-36 (kernel scale 7.50)
+   first-order variations: dK/K0 = -7.5015916,  dF = -28.130969,  dG = -36.253211
+ N=1.09677839621306 (frequency w=1.047271883):
+   constants: {'b20': 0.3333333333, 'b02': -0.5000000000, 'I2': 0.4000000000, 'pp': 2.786566288, 'I4': 47.08358940, 'c12': 5.414583366, 'c30': 7.700141581, 'j2': 29.33850573, 'e40': 484.3906323, 'e22': 1101.053113, 'e04': 1436.219224, 'pp2': -1645.007353}
+   max|base rows| 9.40E-38; max|first-harmonic coefficients of the six rows| 4.07E-36 (kernel scale 7.21)
+   first-order variations: dK/K0 = -7.2108431,  dF = -27.040662,  dG = -56.838376
+ N=1.55715084603520 (frequency w=1.247858504):
+   constants: {'b20': 0.3333333333, 'b02': -0.5000000000, 'I2': 0.4000000000, 'pp': 2.786566288, 'I4': -554.6159193, 'c12': -924.4033038, 'c30': -177.9265670, 'j2': -909.7103865, 'e40': 21805.65826, 'e22': 53323.10372, 'e04': 35632.84151, 'pp2': -82666.07039}
+   max|base rows| 4.81E-35; max|first-harmonic coefficients of the six rows| 5.25E-35 (kernel scale 5.29)
+   first-order variations: dK/K0 = -3.0688991,  dF = -11.508372,  dG = -86.184800
+ N=8.83832538164342 (frequency w=2.972932119):
+   constants: {'b20': 0.3333333333, 'b02': -0.5000000000, 'I2': 0.4000000000, 'pp': 2.786566288, 'I4': -29.06663948, 'c12': 7.041501775, 'c30': 3.526579951, 'j2': -11.30296955, 'e40': 331.5580951, 'e22': 815.5423644, 'e04': 377.8860047, 'pp2': -1239.060198}
+   max|base rows| 3.76E-37; max|first-harmonic coefficients of the six rows| 6.89E-33 (kernel scale 626)
+   first-order variations: dK/K0 = 626.11495,  dF = 2347.9311,  dG = -981.88709
+done (97s)

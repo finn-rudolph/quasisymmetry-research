@@ -1,0 +1,3 @@
+solutions: 1
+sigma' - lane form: 0
+tr M = Derivative(c(phi), phi)/c(phi)   (should be c'/c, i.e. -B0'/B0 for c = Bbar/B0)

@@ -1,0 +1,8 @@
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
+  return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
+  return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale

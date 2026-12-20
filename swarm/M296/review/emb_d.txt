@@ -1,0 +1,68 @@
+metric definite rows: {'Q2': 46, 'C32': 241, 'Q3': 899, 'C42': 5014, 'C43': 2239, 'Q4': 14881} (0s)
+k0=2 nu=1 N=0.738639995921  B=-7.5015916 c=4.2465608
+   metric row Q2: base 3.0e-40  first harmonic 3.29e-39
+   metric row C32: base 4.82e-40  first harmonic 4.81e-38
+   metric row Q3: base 1.8e-38  first harmonic 1.27e-37
+   metric row C42: base 2.99e-37  first harmonic 3.63e-36
+   metric row C43: base 0.0  first harmonic 9.82e-37
+   metric row Q4: base 6.22e-37  first harmonic 3.72e-36
+   control (c scaled by 1.01): max first harmonic 46.3  (5s)
+k0=2 nu=1 N=1.09677839621  B=-7.2108431 c=0.075740641
+   metric row Q2: base 3.0e-40  first harmonic 1.55e-39
+   metric row C32: base 9.61e-39  first harmonic 3.94e-38
+   metric row Q3: base 2.32e-38  first harmonic 5.1e-38
+   metric row C42: base 7.82e-37  first harmonic 5.44e-36
+   metric row C43: base 0.0  first harmonic 1.16e-37
+   metric row Q4: base 6.37e-36  first harmonic 3.92e-35
+   control (c scaled by 1.01): max first harmonic 4.78  (5s)
+k0=2 nu=1 N=1.55715084604  B=-3.0688991 c=-5.2856802
+   metric row Q2: base 3.0e-40  first harmonic 4.82e-41
+   metric row C32: base 3.06e-37  first harmonic 1.07e-36
+   metric row Q3: base 5.1e-37  first harmonic 1.3e-35
+   metric row C42: base 4.31e-35  first harmonic 1.91e-35
+   metric row C43: base 0.0  first harmonic 1.95e-35
+   metric row Q4: base 2.91e-35  first harmonic 8.41e-34
+   control (c scaled by 1.01): max first harmonic 3.47e+3  (6s)
+k0=2 nu=1 N=8.83832538164  B=626.11495 c=-90.081025
+   metric row Q2: base 3.0e-40  first harmonic 3.14e-36
+   metric row C32: base 3.61e-39  first harmonic 5.82e-36
+   metric row Q3: base 2.52e-38  first harmonic 1.85e-35
+   metric row C42: base 1.58e-36  first harmonic 8.14e-34
+   metric row C43: base 0.0  first harmonic 1.76e-35
+   metric row Q4: base 4.88e-36  first harmonic 1.33e-33
+   control (c scaled by 1.01): max first harmonic 8.13e+4  (5s)
+constant-state Jacobian of the METRIC rows in 16 constants (c03 excluded), singular values: ['1441.92', '117.369', '25.5904', '15.8204', '5.71759', '2.00423']
+k0=3/2 nu=1 N=1.38677456910  B=-6.9720756 c=1.6855644
+   metric row Q2: base 4.24e-40  first harmonic 4.17e-39
+   metric row C32: base 1.54e-39  first harmonic 3.41e-38
+   metric row Q3: base 8.05e-39  first harmonic 1.47e-38
+   metric row C42: base 1.4e-38  first harmonic 4.59e-37
+   metric row C43: base 0.0  first harmonic 3.19e-37
+   metric row Q4: base 1.72e-38  first harmonic 4.07e-37
+   control (c scaled by 1.01): max first harmonic 20.7  (5s)
+k0=3/2 nu=1 N=1.62136759262  B=-7.1213574 c=0.81151229
+   metric row Q2: base 4.24e-40  first harmonic 1.35e-39
+   metric row C32: base 1.99e-39  first harmonic 1.23e-38
+   metric row Q3: base 2.25e-39  first harmonic 5.34e-39
+   metric row C42: base 1.31e-37  first harmonic 9.44e-37
+   metric row C43: base 0.0  first harmonic 4.04e-38
+   metric row Q4: base 1.55e-37  first harmonic 1.44e-36
+   control (c scaled by 1.01): max first harmonic 12.9  (6s)
+k0=3/2 nu=1 N=2.74711761639  B=-3.6901632 c=-3.3828331
+   metric row Q2: base 4.24e-40  first harmonic 1.37e-39
+   metric row C32: base 9.32e-39  first harmonic 1.66e-37
+   metric row Q3: base 9.63e-38  first harmonic 1.11e-36
+   metric row C42: base 1.44e-35  first harmonic 4.82e-35
+   metric row C43: base 0.0  first harmonic 7.54e-35
+   metric row Q4: base 3.83e-35  first harmonic 4.22e-34
+   control (c scaled by 1.01): max first harmonic 1.34e+3  (6s)
+k0=3/2 nu=1 N=10.9181932919  B=226.95333 c=-33.826815
+   metric row Q2: base 4.24e-40  first harmonic 4.92e-37
+   metric row C32: base 3.17e-39  first harmonic 2.76e-37
+   metric row Q3: base 3.85e-40  first harmonic 5.09e-36
+   metric row C42: base 1.16e-37  first harmonic 6.77e-35
+   metric row C43: base 0.0  first harmonic 4.91e-35
+   metric row Q4: base 5.14e-37  first harmonic 2.21e-34
+   control (c scaled by 1.01): max first harmonic 1.38e+4  (6s)
+constant-state Jacobian of the METRIC rows in 16 constants (c03 excluded), singular values: ['713.439', '50.6304', '21.4076', '14.001', '3.65972', '1.85896']
+done (99s)

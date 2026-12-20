@@ -1,0 +1,15 @@
+F   = 12*A**3*r**4*y**2 + 4*A**3*r**2*y**2 - 8*A**2*r**3*y**2 + 8*A**2*r**2*y - 2*A**2*y - 12*A*r**4*y**2 - 4*A*r**2*y**2 - 3*A + 8*r**3*y**2 - 8*r**2*y + 8*r + 2*y
+F_s = 36*A**3*r**4*y**2 + 168*A**3*r**2*y**2 + 132*A**3*y**2 - 24*A**2*r**3*y**2 + 20*A**2*r**2*y - 24*A**2*r*y**2 - 88*A**2*y - 36*A*r**4*y**2 - 168*A*r**2*y**2 - 132*A*y**2 - 3*A + 24*r**3*y**2 - 20*r**2*y + 24*r*y**2 + 8*r + 88*y
+V(F) mod F (pseudo-remainder in y): nonzero, 66 terms: the surface F=0 is not invariant
+V(F_s) mod F_s (pseudo-remainder in y): nonzero, 84 terms: the surface F_s=0 is not invariant
+V(D0) mod D0 (pseudo-remainder in y): nonzero, 146 terms: the surface D0=0 is not invariant
+V(D1) mod D1 (pseudo-remainder in y): nonzero, 147 terms: the surface D1=0 is not invariant
+== Gamma_0: meeting, unit tangent t (A, r, y), eta(t)/|eta|, dTheta/dt, z
+   A=1.569499 r=+0.501194 y=0.518498: Theta/pi=0.285819729 z=+1.3e-12 eta(t)/|eta|=-0.4711  dTheta/dt=-0.46569  dz/dt=-3.1993  cos(dTheta, eta)=+1.00000000
+   A=2.883002 r=+0.621473 y=0.194467: Theta/pi=0.655725213 z=+4.4e-12 eta(t)/|eta|=-0.1096  dTheta/dt=+0.56325  dz/dt=+1.7965  cos(dTheta, eta)=-1.00000000
+   A=4.776298 r=+0.458678 y=0.319340: Theta/pi=0.595019842 z=+9.0e-13 eta(t)/|eta|=+0.6233  dTheta/dt=-1.37388  dz/dt=-5.1200  cos(dTheta, eta)=-1.00000000
+== Gamma_1: meeting, unit tangent t (A, r, y), eta(t)/|eta|, dTheta/dt, z
+   A=4.847686 r=+0.453726 y=0.324001: Theta/pi=0.593674031 z=+5.2e-13 eta(t)/|eta|=+0.7589  dTheta/dt=-1.62936  dz/dt=-6.4696  cos(dTheta, eta)=-1.00000000
+   A=9.276411 r=+0.808190 y=0.041621: Theta/pi=0.406130243 z=+2.3e-12 eta(t)/|eta|=+0.0120  dTheta/dt=+0.72367  dz/dt=+1.5342  cos(dTheta, eta)=+1.00000000
+   A=24.759069 r=+1.043455 y=0.009713: Theta/pi=0.434209586 z=+3.2e-10 eta(t)/|eta|=+0.0009  dTheta/dt=+0.52723  dz/dt=+0.9074  cos(dTheta, eta)=+1.00000000
+   A=1.055345 r=-0.880264 y=2.219080: Theta/pi=0.054164253 z=-2.1e-12 eta(t)/|eta|=+0.0327  dTheta/dt=+0.05016  dz/dt=-7.1474  cos(dTheta, eta)=+1.00000000

@@ -1,0 +1,10 @@
+m=0: leading coeff of r^0 = 2*k*(k - 1)*(k + 1) ; claim - lead = 0 ; lower orders zero: True
+m=1: leading coeff of r^1 = k**2*sqrt(-(k - 1)*(k + 1))*(k + 1) ; claim - lead = 0 ; lower orders zero: True
+m=2: leading coeff of r^2 = -(k - 1)*(k + 1)**2*(2*k**2 + 2*k + 1)/8 ; claim - lead = 0 ; lower orders zero: True
+m=3: leading coeff of r^3 = -sqrt(-(k - 1)*(k + 1))*(k - 1)*(k + 1)**2*(2*k**2 + 4*k + 3)/48 ; claim - lead = 0 ; lower orders zero: True
+m=4: leading coeff of r^4 = (k - 1)**2*(k + 1)**3*(k**2 + 3*k + 3)/192 ; claim - lead = 0 ; lower orders zero: True
+m=5: leading coeff of r^5 = sqrt(-(k - 1)*(k + 1))*(k - 1)**2*(k + 1)**3*(k**2 + 4*k + 5)/1920 ; claim - lead = 0 ; lower orders zero: True
+(m,k)=(1,0): g simplifies to 0
+   g(0.3) = 0.e-166
+   g(1.7) = 0.e-166
+   g(4.2) = 0.e-169

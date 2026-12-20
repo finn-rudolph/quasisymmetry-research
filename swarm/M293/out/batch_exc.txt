@@ -1,0 +1,4 @@
+Singular NOT OK: FAILED (timeout after 400 s (killed)); script sha256 2e3051d30a0b66d6; Singular 4.4.1 /usr/bin/Singular; 400.2 s; peak 0.80 GB
+Singular NOT OK: FAILED (timeout after 400 s (killed)); script sha256 b81987c55384e92c; Singular 4.4.1 /usr/bin/Singular; 400.0 s; peak 0.12 GB
+-1/6 | H = -(8*P - 7)/36 | free: [('A', 'U', '2'), ('R', 'U', '3')] | eliminated: ['A', 'I4', 'c12', 'W', 'e40', 'L', 'Y'] | equations: ['M3', 'M4', 'N4', 'M5', 'A5', 'B5', 'M6', 'N6', 'A6', 'B6'] | NO ANSWER | 811 s
+-1/13 | H = -11*(15*P - 14)/676 | free: [('A', 'X', '2'), ('R', 'V', '3')] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'M4', 'M5', 'B5', 'M6', 'B6'] | UNIT | 24 s

@@ -1,0 +1,10 @@
+det M = 1: True
+-det S = p^2+Y^2 (tilt used): True
+F = b/K+K(b s^2+h): True
+4G = Lambda + (F^2-4bh) - P: True
+V: 4G/F^2 = (1+D xi)^2+(D eta)^2: True
+V: xi+i eta = 1/conj(w): True
+V: Dw = w^2 - 2i Im(w) zeta: True
+definite: P = (F^2-4n^2) Dphi/n: True
+definite: F^2-4n^2 = n^2 |(M11-M22,2M12)|^2 : True
+DF/2 = a p + 2XY: True

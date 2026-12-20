@@ -1,0 +1,3 @@
+a*(chain-rule derivative - d_y*Ydot) - r_tt  = 0
+lane expression minus correct condition (r_tt) = -rho(t)*cos(m*Y(t) + theta(t))*Derivative(theta(t), t)**2 - 2*sin(m*Y(t) + theta(t))*Derivative(rho(t), t)*Derivative(theta(t), t) + Derivative(rho(t), t)*Derivative(theta(t), t)/sin(m*Y(t) + theta(t)) + cos(m*Y(t) + theta(t))*Derivative(rho(t), t)**2/rho(t)
+so the correct condition at a root is r_tt = 0; lane formula has the extra term r_t r_ty / r_y

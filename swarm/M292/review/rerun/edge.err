@@ -1,0 +1,12 @@
+~/Code/mhd/swarm/M292/edge.py:40: RuntimeWarning: overflow encountered in exp
+  return [1 - r, 1 + r, np.exp(2*P) - np.exp(2*Q)]
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+~/Code/mhd/swarm/M292/edge.py:45: RuntimeWarning: overflow encountered in exp
+  e1, e2 = np.exp(2*P), np.exp(2*Q)
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+~/Code/mhd/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:66: RuntimeWarning: invalid value encountered in dot
+  y_new = y + h * np.dot(K[:-1].T, B)

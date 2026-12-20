@@ -1,0 +1,4 @@
+p = 41, P* with lGG + 1: nonzero rows 66 of 105, first [('e03', 0), ('e03', 1), ('e03', 2), ('e03', 3)]
+p = 41, random point: nonzero rows 67 of 105
+p = 53, P* with lGG + 1: nonzero rows 68 of 105, first [('e03', 0), ('e03', 1), ('e03', 2), ('e03', 3)]
+p = 53, random point: nonzero rows 65 of 105

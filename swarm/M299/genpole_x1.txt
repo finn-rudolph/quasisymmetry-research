@@ -1,0 +1,3 @@
+valuation of Q2: -6 | [lambda^-6] Q2 - 16 Y2^2 = 0
+Y2 = -1/2*ni*kap0*x0^2 + 1/2*ni*kap0*x1 - 1/2*n*kap0
+genpole_x1: PASS (Q2 forces Y2 = 0, i.e. x1 = x0^2 + n^2)

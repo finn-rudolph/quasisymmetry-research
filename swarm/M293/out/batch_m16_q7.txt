@@ -1,0 +1,4 @@
+-1/6 | L 7 | H = -(8*P - 7)/36 | free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['I4', 'c12', 'e40', 'L', 'Y', 'Z', 'A', 'e31'] | equations: ['M3', 'M4', 'N4', 'M5', 'A5', 'B5', 'M6', 'N6', 'A6', 'B6', 'M7', 'A7', 'B7'] | series 11 s
+   char 32003 : UNIT | 1 s
+Singular NOT OK: FAILED (timeout after 1500 s (killed)); script sha256 c3983bf35892db15; Singular 4.4.1 /usr/bin/Singular; 1500.1 s; peak 0.21 GB
+   char 0 : NO ANSWER | 1500 s

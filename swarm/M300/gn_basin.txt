@@ -1,0 +1,21 @@
+conic in the chart k = 1: w = [-0.05130927 -0.05799371  0.01395907 -0.14262407 -0.73424674  4.10694199
+ -4.13331817  0.17839062]
+deflation of the Killing family: True
+solver: gn
+eps = 0.03 (relative, floor 0.05): 16 starts, scaled residual < 1e-06: 1;  10 s
+   res 3.47e-08  |KC| 1.54e-01  distance to the point (relative, max) 2.99e-01
+   res 1.09e-06  |KC| 1.53e-01  distance to the point (relative, max) 6.07e-01
+   res 1.53e-06  |KC| 7.66e-02  distance to the point (relative, max) 1.18e+00
+   res 1.70e-06  |KC| 2.47e-01  distance to the point (relative, max) 1.21e+00
+   res 1.94e-06  |KC| 7.63e-02  distance to the point (relative, max) 5.23e-01
+   res 2.26e-06  |KC| 1.13e-01  distance to the point (relative, max) 5.57e-01
+   res 3.90e-06  |KC| 1.11e-01  distance to the point (relative, max) 6.46e-01
+   res 4.00e-06  |KC| 8.65e-02  distance to the point (relative, max) 8.68e-01
+   res 4.13e-06  |KC| 1.13e-01  distance to the point (relative, max) 6.69e-01
+   res 4.49e-06  |KC| 1.16e-01  distance to the point (relative, max) 5.83e-01
+   res 6.60e-06  |KC| 1.29e-01  distance to the point (relative, max) 7.18e-01
+   res 8.03e-05  |KC| 9.98e-02  distance to the point (relative, max) 9.01e-01
+   res 2.37e-04  |KC| 2.33e-01  distance to the point (relative, max) 1.27e+00
+   res 2.56e-04  |KC| 1.40e-01  distance to the point (relative, max) 1.01e+00
+   res 3.72e-04  |KC| 1.05e-01  distance to the point (relative, max) 9.66e-01
+   res 9.29e-04  |KC| 8.60e-02  distance to the point (relative, max) 9.16e-01

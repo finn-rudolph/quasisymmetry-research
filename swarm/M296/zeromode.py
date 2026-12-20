@@ -78,7 +78,18 @@ for key,R in rows.items():
     res[key]=dict(const=tosym(R0),mean2=sp.expand(lin+quad),first=sp.expand(first),
                   dK=tosym(at_base(grad['K'])) if 'K' in grad else 0)
     print(key,'terms',len(R),'time %.1f'%(time.time()-t0),flush=True)
-    print('  const state value:',sp.factor(res[key]['const']),flush=True)
+    print('  const state value: polynomial with',len(sp.Poly(sp.numer(sp.together(res[key]['const']))).terms()),'terms over',sp.denom(sp.together(res[key]['const'])),flush=True)
+# Jacobian of the constant-state values in the constants (P,A1,H40,H23,H32,H50), rows ordered 20,32,30,43,42,40
+order=[(2,0),(3,2),(3,0),(4,3),(4,2),(4,0)]
+cs=[loc[c] for c in ('P','A1','H40','H23','H32','H50')]
+J=sp.Matrix([[sp.factor(sp.diff(res[k]['const'],c)) for c in cs] for k in order])
+print('Jacobian of constant-state rows (20,32,30,43,42,40) in (P,A1,H40,H23,H32,H50):')
+for i,k in enumerate(order): print('  ',k,list(J[i,:]))
+upper=[J[i,j] for i in range(6) for j in range(6) if j>i]
+print('strictly upper triangular entries all zero:',all(sp.simplify(u)==0 for u in upper))
+print('diagonal:',[J[i,i] for i in range(6)],' determinant:',sp.factor(J.det()))
+print('R43 on even constant states (X0=j=H13=H23=H05=0):',sp.simplify(res[4,3]['const'].subs({X0:0,loc['j']:0,loc['H13']:0,loc['H23']:0,loc['H05']:0})))
+print('dF, dG at first order on K=K0(1+eps B T), X=X0+eps C T: dF coefficient of T =',sp.simplify((sp.diff(1/K0s+K0s*X0s**2,K0s)*K0s*B+sp.diff(1/K0s+K0s*X0s**2,X0s)*C).subs({K0s:K0,X0s:X0})) if False else '-B/K0 + K0 X0^2 B + 2 K0 X0 C')
 import pickle
 pickle.dump({k:{a:sp.srepr(b) for a,b in v.items()} for k,v in res.items()},open('swarm/M296/scratch/zeromode.pkl','wb'))
 print('done')

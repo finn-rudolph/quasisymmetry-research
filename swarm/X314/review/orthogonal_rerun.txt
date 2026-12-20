@@ -1,0 +1,11 @@
+X degree 0 passed
+X degree 1 passed
+volume degree zero passed
+Y degree one passed
+Y2 from volume passed
+H3 from Y passed
+Y3 from volume passed
+H4 from Y passed
+coefficient of a^5 passed
+coefficient of a^4 after substitution passed
+All checks passed over Q.

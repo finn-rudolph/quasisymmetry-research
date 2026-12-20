@@ -47,3 +47,12 @@ report).
 | 12-20 10:30 | X315/weights | SUB | 33835183 | resubmission after the cleanup; same command and resources (16 cores, 96 GiB, 04:00:00); archive in/ORCH-X315-8ba1846….tar unchanged. |
 | 12-20 10:30 | M279/bench | SUB | 33835186 | resubmission after the cleanup; same (8 cores, 380 GiB, 24:00:00; worktree ../mhd-M279; the user's go). |
 | 12-20 10:30 | M279/bench-e | SUB | 33835195 | resubmission after the cleanup; same (4 cores, 380 GiB, 08:00:00; the user's go). |
+| 12-20 12:18 | M293/gb_real_p | REQ | - | Singular mod two primes: unit ideal of the symbolic-g local system (ratio -1 divergent-spin place with third harmonic and shear), g a variable (swarm/M293/cluster/README.md) |
+| 12-20 12:18 | M293/gb_real_q | REQ | - | the same ideal in characteristic 0 (Singular) (swarm/M293/cluster/README.md) |
+| 12-20 12:18 | M293/unit_msolve | REQ | - | the same ideal with msolve at two primes, guards weight 4 (untested to an answer on the workstation) (swarm/M293/cluster/README.md) |
+| 12-20 12:19 | M293/gb_real_p | SUB | 33844568 | char 65521: 2 cores, 64 GiB, 24:00:00, mit_preemptable, at 451d7c9; out ../out/M293/gb_real_p/65521. |
+| 12-20 12:19 | M293/gb_real_p | SUB | 33844570 | char 49157: same resources; out ../out/M293/gb_real_p/49157. |
+| 12-20 12:19 | M293/unit_msolve | SUB | 33844572 | prime 65521: 16 cores, 96 GiB, 12:00:00; out ../out/M293/unit_msolve/65521. |
+| 12-20 12:19 | M293/unit_msolve | SUB | 33844573 | prime 49157: same resources; out ../out/M293/unit_msolve/49157. |
+| 12-20 12:19 | M293/gb_real_q | NOTE | - | not submitted: 48 h exceeds about a day, waiting for the user's permission. |
+| 12-20 12:24 | M293/gb_real_q | SUB | 33844849 | char 0: 2 cores, 96 GiB, 48:00:00, mit_preemptable (the user's go, 12:24); out ../out/M293/gb_real_q. |

@@ -1,0 +1,17 @@
+trial 0: lowest term valuations Q2 -8, C32 -12, Q3 -13 (precision to l^9, l^5, l^4)
+   Q2 coefficients l^-8..l^-1 all zero: True
+   C32[l^-5] = 42160, 12 i A (A^2-1) = 42160; lower orders zero and equal: True
+   Q3[l^-6]  = 566060, 72 A (A^2-1)   = 566060; lower orders zero and equal: True
+trial 1: lowest term valuations Q2 -8, C32 -12, Q3 -13 (precision to l^9, l^5, l^4)
+   Q2 coefficients l^-8..l^-1 all zero: True
+   C32[l^-5] = 150537, 12 i A (A^2-1) = 150537; lower orders zero and equal: True
+   Q3[l^-6]  = 477012, 72 A (A^2-1)   = 477012; lower orders zero and equal: True
+trial 2: lowest term valuations Q2 -8, C32 -12, Q3 -13 (precision to l^9, l^5, l^4)
+   Q2 coefficients l^-8..l^-1 all zero: True
+   C32[l^-5] = 347405, 12 i A (A^2-1) = 347405; lower orders zero and equal: True
+   Q3[l^-6]  = 943712, 72 A (A^2-1)   = 943712; lower orders zero and equal: True
+trial 3: lowest term valuations Q2 -8, C32 -12, Q3 -13 (precision to l^9, l^5, l^4)
+   Q2 coefficients l^-8..l^-1 all zero: True
+   C32[l^-5] = 172570, 12 i A (A^2-1) = 172570; lower orders zero and equal: True
+   Q3[l^-6]  = 875782, 72 A (A^2-1)   = 875782; lower orders zero and equal: True
+V2 (p = 1000033): PASS

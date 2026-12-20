@@ -1,0 +1,15 @@
+engine: binormal Y_2 on the strict fibre (f2 = 0) = -u*v*(2*b20 - 1)
+orbit tangent: {'c21': t1, 'c03': t1, 'c30': 0, 'c12': 0, 'f3': -t1, 'e31': -4*t1*(b20 - 1), 'e13': -4*t1*(b20 - 1), 'e40': 0, 'e22': 0, 'e04': 0, 'f4': t1*(2*b20 - 1)}
+   c21 + f3 = 0: 0
+   c03 + f3 = 0: 0
+   e31 - 4 f3 (b20 - 1) = 0: 0
+   e13 - 4 f3 (b20 - 1) = 0: 0
+   f4 + f3 (2 b20 - 1) = 0: 0
+   even data unchanged = 0: 0
+t2 orbit tangent: {'g41': t2, 'g23': 2*t2, 'g05': t2, 'g50': 0, 'g32': 0, 'g14': 0, 'f5': -t2}
+   g41 + f5 = 0: 0
+   g23 + 2 f5 = 0: 0
+   g05 + f5 = 0: 0
+   even b_5 unchanged = 0: 0
+   (strict P8, solve8.txt: g41 = g05 = -f5, g23 = -2 f5)
+PASS gauge: the odd lines of the strict P6/P7 (t1) and P8 (t2) fibres are gauge orbits of the up-down symmetric point

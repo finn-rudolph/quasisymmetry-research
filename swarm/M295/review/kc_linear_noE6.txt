@@ -1,0 +1,110 @@
+##### K = 2 (without E6: no use of Lemma KK)
+K = 2: |X_tau|^2 = 1
+E1 (T_s at the point) gives [{beta_s: ai, c0p_1: 0, c0p_2: 0}]
+linear system: 30 real equations, 34 real unknowns
+E2 forces b_K . c_1 = 0 (so b_K . b_K = (b_K . e3)^2): True
+  [random 0] b_k forced to vanish, in rounds: [[2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 1] b_k forced to vanish, in rounds: [[2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 2] b_k forced to vanish, in rounds: [[2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0, l = 0, gamma = 1] b_k forced to vanish, in rounds: [[2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [a = 0, l = 0, gamma = i] b_k forced to vanish, in rounds: [[2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [l = 0] b_k forced to vanish, in rounds: [[2, 0]]; kernel dimension 6; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0] b_k forced to vanish, in rounds: [[2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [gamma = 0 control] mu NOT forced to 0: True
+ALL OK
+[exit 0]
+##### K = 3 (without E6: no use of Lemma KK)
+K = 3: |X_tau|^2 = 1
+E1 (T_s at the point) gives [{beta_s: ai, c0p_1: 0, c0p_2: 0}]
+linear system: 38 real equations, 46 real unknowns
+E2 forces b_K . c_1 = 0 (so b_K . b_K = (b_K . e3)^2): True
+  [random 0] b_k forced to vanish, in rounds: [[3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 1] b_k forced to vanish, in rounds: [[3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 2] b_k forced to vanish, in rounds: [[3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0, l = 0, gamma = 1] b_k forced to vanish, in rounds: [[3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [a = 0, l = 0, gamma = i] b_k forced to vanish, in rounds: [[3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [l = 0] b_k forced to vanish, in rounds: [[3, 2, 0]]; kernel dimension 6; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0] b_k forced to vanish, in rounds: [[3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [gamma = 0 control] mu NOT forced to 0: True
+ALL OK
+[exit 0]
+##### K = 4 (without E6: no use of Lemma KK)
+K = 4: |X_tau|^2 = 1
+E1 (T_s at the point) gives [{beta_s: ai, c0p_1: 0, c0p_2: 0}]
+linear system: 46 real equations, 58 real unknowns
+E2 forces b_K . c_1 = 0 (so b_K . b_K = (b_K . e3)^2): True
+  [random 0] b_k forced to vanish, in rounds: [[4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 1] b_k forced to vanish, in rounds: [[4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 2] b_k forced to vanish, in rounds: [[4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0, l = 0, gamma = 1] b_k forced to vanish, in rounds: [[4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [a = 0, l = 0, gamma = i] b_k forced to vanish, in rounds: [[4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [l = 0] b_k forced to vanish, in rounds: [[4, 3, 2, 0]]; kernel dimension 6; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0] b_k forced to vanish, in rounds: [[4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [gamma = 0 control] mu NOT forced to 0: True
+ALL OK
+[exit 0]
+##### K = 5 (without E6: no use of Lemma KK)
+K = 5: |X_tau|^2 = 1
+E1 (T_s at the point) gives [{beta_s: ai, c0p_1: 0, c0p_2: 0}]
+linear system: 54 real equations, 70 real unknowns
+E2 forces b_K . c_1 = 0 (so b_K . b_K = (b_K . e3)^2): True
+  [random 0] b_k forced to vanish, in rounds: [[5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 1] b_k forced to vanish, in rounds: [[5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 2] b_k forced to vanish, in rounds: [[5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0, l = 0, gamma = 1] b_k forced to vanish, in rounds: [[5, 4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [a = 0, l = 0, gamma = i] b_k forced to vanish, in rounds: [[5, 4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [l = 0] b_k forced to vanish, in rounds: [[5, 4, 3, 2, 0]]; kernel dimension 6; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0] b_k forced to vanish, in rounds: [[5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [gamma = 0 control] mu NOT forced to 0: True
+ALL OK
+[exit 0]
+##### K = 6 (without E6: no use of Lemma KK)
+K = 6: |X_tau|^2 = 1
+E1 (T_s at the point) gives [{beta_s: ai, c0p_1: 0, c0p_2: 0}]
+linear system: 62 real equations, 82 real unknowns
+E2 forces b_K . c_1 = 0 (so b_K . b_K = (b_K . e3)^2): True
+  [random 0] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 1] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [random 2] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0, l = 0, gamma = 1] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [a = 0, l = 0, gamma = i] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2, 0]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [l = 0] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2, 0]]; kernel dimension 6; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [alpha = 0] b_k forced to vanish, in rounds: [[6, 5, 4, 3, 2]]; kernel dimension 7; mu forced to 0: True
+      pointwise system alone (no U1 iteration): mu forced to 0: True
+  [gamma = 0 control] mu NOT forced to 0: True
+ALL OK
+[exit 0]

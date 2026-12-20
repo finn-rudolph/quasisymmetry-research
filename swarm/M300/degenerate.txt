@@ -1,0 +1,12 @@
+gam = hF = hFF = 0, (bet, rho, omF, lFF, lGG) = ['0.073741', '0.14507', '3.5423', '5.3094', '3.8384']: max |xi_2m| (m = 1..10) = 0.152
+     with gam = 1e-3 instead: max |xi_2m| = 3.58e+4, xi_2 = 0.381
+     with hF = 1e-3 instead: max |xi_2m| = 1.86e+3, xi_2 = 0.128
+     with hFF = 1e-3 instead: max |xi_2m| = 477.0, xi_2 = 0.158
+gam = hF = hFF = 0, (bet, rho, omF, lFF, lGG) = ['0.25339', '-0.2826', '-0.41253', '5.3203', '2.3836']: max |xi_2m| (m = 1..10) = 2.02e+4
+     with gam = 1e-3 instead: max |xi_2m| = 2.01e+4, xi_2 = 13.2
+     with hF = 1e-3 instead: max |xi_2m| = 2.13e+4, xi_2 = 13.4
+     with hFF = 1e-3 instead: max |xi_2m| = 2.0e+4, xi_2 = 12.6
+gam = hF = hFF = 0, (bet, rho, omF, lFF, lGG) = ['0.24054', '-0.23208', '-0.37117', '-3.0411', '0.70017']: max |xi_2m| (m = 1..10) = 5.04e+3
+     with gam = 1e-3 instead: max |xi_2m| = 4.94e+3, xi_2 = 11.8
+     with hF = 1e-3 instead: max |xi_2m| = 5.25e+3, xi_2 = 12.0
+     with hFF = 1e-3 instead: max |xi_2m| = 5.0e+3, xi_2 = 11.4

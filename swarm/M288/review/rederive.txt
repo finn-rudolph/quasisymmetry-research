@@ -1,0 +1,22 @@
+==========================================================================================
+LAYER A (abstract names), derived by direct computation
+A1-A4 as in rows_identities.md section 2: equal to the direct computation (constraint: 280 terms)
+A5 P w (162 terms), P r as in the md; the coefficient of w is pu; A^-1 not used
+R.1: the table of section 3 (M1, M0, M-1, M-2, M-3) equals the scaled transports; no w, r
+R.3, R.4, R.5 as in section 3
+R.6: L, F1, F2, c_s = TJ + pu J - 5 m A H, c_w = TH + pu H, h pivot J I, r coefficient H I; slow factor [0.0 s]
+forcing derivative orders: Pe 1, Xe 1, Ps 1, (6) 2, Pw 2, Pr 1
+forcing order of row 1 (with forcing): 3
+transverse D-degrees on (y,d,u,e,Pe) of Xy, Xd, Xe, X(Pe): [(0, 0, 0, 0, -1), (0, 0, 1, -1, -1), (2, 1, 1, 0, -1), (2, 2, 2, 1, 0)]
+Lemma G row 2: 5447 terms, weight <= 6, top = (top of row 1) o M1, w coefficient (T+pu)^i H  [0 s]
+Lemma G row 3: 24142 terms, weight <= 7, top = (top of row 2) o M1, w coefficient (T+pu)^i H  [0 s]
+Lemma G row 4: 100717 terms, weight <= 8, top = (top of row 3) o M1, w coefficient (T+pu)^i H  [3 s]
+Lemma G row 5: 394997 terms, weight <= 9, top = (top of row 4) o M1, w coefficient (T+pu)^i H  [13 s]
+Lemma G row 6: 1463650 terms, weight <= 10, top = (top of row 5) o M1, w coefficient (T+pu)^i H  [65 s]
+reduced rows (Hw dropped) 0..6: orders (5,5,6,...,10), no w, r; tops m_(i+1) = m_i M1  [125 s]
+==========================================================================================
+LAYER K: concrete coefficients typed from X186 rotation.md section 1, derived from scratch
+concrete R.2, R.4, R.5, R.6 exactly as in E1b section 0 (with hat S = q - t + eta q/(1+eta)), c_s, c_w, slow factor
+sources (15), (16) as stated in rows_identities.md section 5 (o_s free of D: O_0); o_e, o_x; M, C_d, Y_s, C_Y
+
+ALL CHECKS PASSED: 163 exact checks  [126 s]

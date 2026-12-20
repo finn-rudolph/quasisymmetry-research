@@ -1,0 +1,18 @@
+(a) n=1 J=2: ubar(b)/b_t = -4*rho*y  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=1 J=3: ubar(b)/b_t = -6*rho*y**2  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=1 J=4: ubar(b)/b_t = -8*rho*y**3  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=1 J=5: ubar(b)/b_t = -10*rho*y**4  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=2 J=2: ubar(b)/b_t = -2*rho*y  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=2 J=3: ubar(b)/b_t = -3*rho*y**2  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=2 J=4: ubar(b)/b_t = -4*rho*y**3  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=2 J=5: ubar(b)/b_t = -5*rho*y**4  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=3 J=2: ubar(b)/b_t = -4*rho*y/3  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=3 J=3: ubar(b)/b_t = -2*rho*y**2  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=3 J=4: ubar(b)/b_t = -8*rho*y**3/3  t-free=True  matches=True  equals ubar(phi)=True
+(a) n=3 J=5: ubar(b)/b_t = -10*rho*y**4/3  t-free=True  matches=True  equals ubar(phi)=True
+(b) Hess22 = X(L)**2 - Y(L)**2 + Derivative(X(L), L)   Hess12 = -2*X(L)*Y(L) - Derivative(Y(L), L)   Hess21 = -2*X(L)*Y(L) - Derivative(Y(L), L)
+(b) force-free axis tests equal the vacuum (56), lam0-free: True
+(b) div = 0 and curl = lam0 t on the axis: True
+(c) v1' = a v1: True   v2' = (lam0-2tau)v1 - a v2: True   (v2/nu)' = (lam0-2tau)v1/nu: True
+ALL OK
+check_model 1.45 s

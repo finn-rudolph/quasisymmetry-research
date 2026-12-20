@@ -1,0 +1,67 @@
+QA trace on the torus r = r0(1 + eps cos(2 t - 1 p)), R0 = 1, r0 = 0.3, eps = 0.005, iota = 0.618033988749895
+Fourier modes |m| <= M (poloidal), |n| <= 8 (toroidal)
+  M=32 it  0  max|res| = 4.302e-01
+  unknowns 2145, residuals 8192, rank 2145
+  M=32 it  1  max|res| = 3.744e-02
+  M=32 it  2  max|res| = 1.031e-04
+  M=32 it  3  max|res| = 1.036e-05
+  M=32 it  4  max|res| = 1.036e-05
+M = 32: residual on the solve grid 1.04e-05, on the grid 256x64 1.04e-05
+   kappa = I/G = 0.064673205512, G + iota I = 1.039970239168
+   |B| in [0.777077, 1.481160], max phi-variation of |B| at fixed theta 1.94e-07
+   max|A| = 4.9513e-02, max|C| = 4.2128e-02, min Jacobian of the angle map 0.7774
+   |grad psi| in [0.17496, 0.44613], consistency |Y| - sqrt(g)|B||grad psi| 1.0e-12
+   a1 = <1/|grad psi|^2> = 11.9530975498, a2 = <tau_g/|grad psi|^2> = -6.6417658778, lambda_* = 2 a2/a1 = -1.1113045552
+   vacuum-type value (lambda = 0): iota'(psi) = 13.8144776968
+   largest non-axisymmetric coefficient of C: 1.3666e-03
+  M=48 it  0  max|res| = 1.036e-05
+  unknowns 3201, residuals 12288, rank 3201
+  M=48 it  1  max|res| = 1.215e-07
+  M=48 it  2  max|res| = 1.214e-07
+  M=48 it  3  max|res| = 1.214e-07
+M = 48: residual on the solve grid 1.21e-07, on the grid 288x64 1.21e-07
+   kappa = I/G = 0.064673205656, G + iota I = 1.039970239257
+   |B| in [0.777077, 1.481160], max phi-variation of |B| at fixed theta 2.15e-09
+   max|A| = 4.9509e-02, max|C| = 4.2128e-02, min Jacobian of the angle map 0.7774
+   |grad psi| in [0.17495, 0.44613], consistency |Y| - sqrt(g)|B||grad psi| 2.2e-16
+   a1 = <1/|grad psi|^2> = 11.9530981131, a2 = <tau_g/|grad psi|^2> = -6.6417659776, lambda_* = 2 a2/a1 = -1.1113045195
+   vacuum-type value (lambda = 0): iota'(psi) = 13.8144779057
+   largest non-axisymmetric coefficient of C: 1.3666e-03
+   change from previous M: kappa 1.44e-10, a1 5.63e-07, a2 -9.99e-08
+largest coefficient of A and of C by toroidal number n (all m), and by poloidal number m (all n):
+   |n| = 0  A 0.000e+00  C 4.019e-02
+   |n| = 1  A 8.847e-03  C 1.367e-03
+   |n| = 2  A 3.147e-04  C 2.237e-05
+   |n| = 3  A 1.460e-05  C 1.318e-06
+   |n| = 4  A 6.739e-07  C 7.545e-08
+   |n| = 5  A 4.047e-08  C 3.980e-09
+   |n| = 6  A 3.050e-09  C 2.025e-10
+   |n| = 7  A 2.573e-10  C 9.749e-12
+   |n| = 8  A 2.450e-11  C 5.262e-13
+   m =  0  A 3.725e-04  C 1.367e-03
+   m =  2  A 4.182e-03  C 4.924e-03
+   m =  4  A 8.022e-03  C 4.272e-04
+   m =  6  A 5.361e-03  C 3.074e-04
+   m =  8  A 2.626e-03  C 1.525e-04
+   m = 10  A 9.626e-04  C 5.516e-05
+   m = 12  A 2.732e-04  C 1.522e-05
+   m = 14  A 6.280e-05  C 3.365e-06
+   m = 16  A 2.514e-05  C 6.350e-07
+   m = 18  A 1.914e-05  C 1.701e-07
+   m = 20  A 9.655e-06  C 1.708e-07
+   m = 22  A 3.863e-06  C 8.263e-08
+   m = 24  A 1.321e-06  C 3.051e-08
+   m = 26  A 6.429e-07  C 9.668e-09
+   m = 28  A 4.584e-07  C 4.168e-09
+   m = 30  A 2.483e-07  C 3.148e-09
+   m = 32  A 1.132e-07  C 1.652e-09
+   m = 34  A 4.567e-08  C 7.164e-10
+   m = 36  A 2.367e-08  C 2.748e-10
+   m = 38  A 1.637e-08  C 1.458e-10
+   m = 40  A 9.151e-09  C 9.720e-11
+   m = 42  A 4.372e-09  C 4.843e-11
+   m = 44  A 1.792e-09  C 1.671e-11
+   m = 46  A 9.691e-10  C 1.066e-11
+   m = 48  A 6.777e-11  C 6.129e-11
+FAIL (no converged trace at this resolution)
+exit 3

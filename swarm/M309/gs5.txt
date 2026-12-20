@@ -1,0 +1,1 @@
+[sw] stopped after 3000s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
