@@ -432,6 +432,162 @@ end Frame
 
 end
 
+noncomputable section
+
+/-! ### Layer K: the concrete coefficients (M288 `rows_identities.md` §5)
+
+The chart supplies two derivations `T = a⁻¹ ∂_m`, `X = ∂_ψ` with the bracket (H4)
+`X T x = T X x + ℓ k T x`, the mode constant `D = i n`, the units `ρ, b`, and the rules (H5)
+`Tρ = tρ`, `Tb = -(q + t) b`, `TA = 0`. With `ℓ = 1/(bρ)`, `L = A/b`, `ω = A/(bρ²)`,
+`η = A²/(b²ρ²)`, the values of §5 make a `Frame` (relations K1–K4), so A1–A5 and R.6 hold for the
+concrete coefficients. K5–K7 are the dictionary to E1b §0. -/
+
+/-- The concrete setting of layer K. -/
+structure Concrete (R : Type) [CommRing R] where
+  T : R →+ R
+  X : R →+ R
+  Tmul : ∀ a b, T (a*b) = T a*b + a*T b
+  Xmul : ∀ a b, X (a*b) = X a*b + a*X b
+  D : R
+  TD : T D = 0
+  XD : X D = 0
+  ρ : R
+  b : R
+  ρi : R
+  bi : R
+  A : R
+  t : R
+  z : R
+  k : R
+  q : R
+  ρinv : ρ * ρi = 1
+  binv : b * bi = 1
+  Tρ : T ρ = t * ρ
+  Tb : T b = -(q + t) * b
+  TA : T A = 0
+  XT : ∀ x, X (T x) = T (X x) + bi * ρi * k * T x
+
+namespace Concrete
+
+variable (K : Concrete R)
+
+/-- `ℓ = 1/(bρ)`. -/
+def ell : R := K.bi * K.ρi
+/-- `L = A/b`. -/
+def L : R := K.A * K.bi
+/-- `ω = A/(bρ²)`. -/
+def ω : R := K.A * K.bi * K.ρi ^ 2
+/-- `η = A²/(b²ρ²)`. -/
+def η : R := K.A ^ 2 * K.bi ^ 2 * K.ρi ^ 2
+
+/-- The coefficients of §5. -/
+def data : Data R where
+  c := -K.ell
+  ci := -(K.b * K.ρ)
+  δ := -K.bi
+  B := -K.ρi ^ 2
+  A := K.A
+  H := -K.ρ * (K.q + (1 + K.η) * K.t)
+  κ := K.ell * K.k
+  m := K.X K.ω - K.ell * K.k * K.ω
+  α := -K.η * K.t
+  β := K.k - K.η * K.z
+  f := -K.ell * (1 + K.η)
+  py := -2 * K.ω * K.t
+  pd := -2 * K.ω * K.z
+  pu := 2 * K.η * K.t
+  bar := 2 * K.A * K.t * K.bi ^ 2 * K.ρi ^ 2
+  jy := -K.ell * K.k
+  jd := K.ell * K.q
+  ju := K.X K.L + K.ell * K.k * K.L
+  ly := -K.ell * (K.q + (1 + K.η) * K.t)
+  ld := -K.ell * (1 + K.η) * K.z
+  lu := K.ell * (K.q + (1 + K.η) * K.t) * K.L
+  D := K.D
+
+theorem T_one : K.T 1 = 0 := by
+  have h := K.Tmul 1 1
+  simp only [mul_one, one_mul] at h
+  linear_combination -h
+
+theorem Tρi : K.T K.ρi = -K.t * K.ρi := by
+  have h := congrArg K.T K.ρinv
+  rw [K.Tmul, K.T_one, K.Tρ] at h
+  linear_combination K.ρi * h - (K.T K.ρi + K.t * K.ρi) * K.ρinv
+
+theorem Tbi : K.T K.bi = (K.q + K.t) * K.bi := by
+  have h := congrArg K.T K.binv
+  rw [K.Tmul, K.T_one, K.Tb] at h
+  linear_combination K.bi * h - (K.T K.bi - (K.q + K.t) * K.bi) * K.binv
+
+/-- (K1) `T c = -j_d`, that is `T ℓ = q ℓ`. -/
+theorem K1 : K.T K.data.c = -K.data.jd := by
+  simp only [data, ell, map_neg, K.Tmul, K.Tρi, K.Tbi]
+  ring
+
+/-- (K2) `α δ - T δ = c H`. -/
+theorem K2 : K.T K.data.δ = K.data.α * K.data.δ - K.data.c * K.data.H := by
+  simp only [data, ell, η, map_neg, K.Tbi]
+  linear_combination K.bi * (K.q + (1 + K.A ^ 2 * K.bi ^ 2 * K.ρi ^ 2) * K.t) * K.ρinv
+
+/-- (K3) `p_u = A p̄`. -/
+theorem K3 : K.data.pu = K.data.A * K.data.bar := by
+  simp only [data, η]
+  ring
+
+/-- The chart frame of the concrete coefficients: `P = T + ω D` on modes. -/
+def frame : Frame K.data where
+  T := K.T
+  X := K.X
+  P := K.T + AddMonoidHom.mulLeft (K.ω * K.D)
+  Tmul := K.Tmul
+  Xmul := K.Xmul
+  Pmul a b := by
+    simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_mulLeft, K.Tmul]
+    ring
+  TD := K.TD
+  XD := K.XD
+  comm x := by
+    simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_mulLeft, map_add, K.XT, K.Xmul, K.XD,
+      data, ell]
+    ring
+  inv := by
+    simp only [data, ell]
+    linear_combination (K.bi * K.b) * K.ρinv + K.binv
+  jd := K.K1
+  defect := K.K2
+  ta := K.TA
+  bar := K.K3
+
+/-- (K5) `J = (1 + η) β`. -/
+theorem K5_J : K.data.ci * K.data.β * K.data.f = (1 + K.η) * K.data.β := by
+  simp only [data, ell]
+  linear_combination (1 + K.η) * (K.k - K.η * K.z) * (K.bi * K.b * K.ρinv + K.binv)
+
+/-- (K5) `I = δ B = 1/(bρ²)`. -/
+theorem K5_I : K.data.δ * K.data.B = K.bi * K.ρi ^ 2 := by
+  simp only [data]
+  ring
+
+/-- (K5) `f B₀ = (1 + η)/(bρ³)`. -/
+theorem K5_fB : K.data.f * K.data.B = (1 + K.η) * K.bi * K.ρi ^ 3 := by
+  simp only [data, ell]
+  ring
+
+/-- (K6) `j_y + κ = 0`. -/
+theorem K6 : K.data.jy + K.data.κ = 0 := by
+  simp only [data]
+  ring
+
+/-- (K7) `c f B₀ = -(1 + η)/(b²ρ⁴)`. -/
+theorem K7 : K.data.c * K.data.f * K.data.B = -(1 + K.η) * K.bi ^ 2 * K.ρi ^ 4 := by
+  simp only [data, ell]
+  ring
+
+end Concrete
+
+end
+
 end QS.FlatRows
 
 end
