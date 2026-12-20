@@ -298,8 +298,9 @@ for p in range(2, P+1):
             Xp = X_order(p, xsp)
             prof = profile_order(p, bp, Xp)
             free = sorted(syms_of([b0l, n0]), key=str)
-            psol = sp.linsolve([sp.expand(t) for t in prof[:N-2-p]], free)
-            print(f'eps^{p}: profile solvable (orders c^0..c^{N-3-p}): {psol != sp.S.EmptySet}', flush=True)
+            npr = min(N-3, max(N-2-p, T+1))      # impose c^0..c^{npr-1}; at least the trusted orders and one more
+            psol = sp.linsolve([sp.expand(t) for t in prof[:npr]], free)
+            print(f'eps^{p}: profile solvable (orders c^0..c^{npr-1}): {psol != sp.S.EmptySet}', flush=True)
             if psol == sp.S.EmptySet:
                 consistent = False
                 del bp[0], xsp[0]
@@ -352,3 +353,18 @@ for p in range(1, P+1):
 print('compare helical_formal.txt: n0 at eps^2 =', nu[2][0][:5] if 2 in nu and 0 in nu[2] else None, flush=True)
 print('compare helical_formal.txt: x1 leading =', xs[1][1][:4], flush=True)
 print('FINAL: all forced systems consistent and all checks pass to eps^%d:' % P, allok, flush=True)
+
+# optional (argv[5] == 'growth'): size of the eps-coefficients, a weak indication on convergence in eps.
+# A_p = max over harmonics, components and x^0..x^6 of |coefficient|; d_p = |[x^3] dL_p| (even p).
+if len(sys.argv) > 5 and sys.argv[5] == 'growth':
+    print('---- growth (floats, amplitude normalised by the eps^1 mode as above) ----', flush=True)
+    prevA = None
+    for p in range(1, P+1):
+        if p not in b:
+            break
+        A = max(float(sp.Abs(t)) for l in b[p] for comp in b[p][l] for t in comp[:T])
+        d = float(sp.Abs(dL[p][3])) if p in dL else None
+        ratio = A/prevA if prevA else None
+        print(f'p = {p}: A_p = {A:.6e}   A_p/A_(p-1) = {ratio if ratio is None else f"{ratio:.4f}"}   '
+              f'|[x^3]dL_p| = {d if d is None else f"{d:.6e}"}', flush=True)
+        prevA = A

@@ -1,4 +1,4 @@
-STATUS 13:42 | now: self-review of proof.md | since last: helical family exact to eps^6 (k=3), eps^4 (k=4); control rho=6 obstructed; indicial l=1..6; sheared cylinder no modes; result.md drafted | next: review proof, finalize
+STATUS 13:55 | now: eps^12 growth run (N=19) | since last: (E_3) family exact to eps^10 (harmonics to 10), geometric growth; indicial eq derived; profile triangular; result.md, proof.md 7.1 updated | next: read eps^12, finalize, sync, return
 
 # M311 notes
 
@@ -66,3 +66,12 @@ The key steps, from my own derivation (to be written out in proof.md):
 - 13:38 `indicial_ell.py`: at rho = 12 the only exponent in 1..6 is 3, for every harmonic l = 1..6.
 - 13:40 `cyl_shear.py`: sheared resonant cylinder (lam0 = 7/10): no modes at all, 4 lam1 x 2 harmonics x b = O(x^1..4).
 - 13:41 result.md drafted; proof.md §7.1 (Proposition 5, formal persistence, heuristic for all orders).
+- 13:49 `helical_order.py 10 17 -48/125 3 growth` -> `helical_order_P10.txt`: all checks pass to eps^10 (harmonics to
+  +-10). A first run imposed only c^0..c^{N-3-p} of the profile (c^0..c^4 at p = 10) and so failed its own c^5, c^6
+  check: my truncation choice, not an obstruction. Now at least c^0..c^7 are imposed; earlier runs unchanged by this.
+  Growth: |[x^3]dL_p| for p = 2..10 (even) has two-step ratios 1.18, 1.78, 1.65, 1.53 e12: geometric, not
+  factorial. Weak evidence for a positive eps-radius.
+- Indicial equation in the cylinder by hand: n(n+1) = lam1 Bz0 (1+kap^2)/f2, independent of l (= 12, 20, 6 at the
+  three lam1). Even-order profile equation triangular in n0 (coefficient (Bz0 - kap Bt0) != 0). In proof.md 7.1.
+- Self-review of proof.md §§2-6, 9: re-derived Lemma A, (B3) averages, (4.1)/(C1) orders, k = 1 monotonicity,
+  §6 (ii)/(iii), Theorem 3 closedness (J~^x = O(x^{k+1})). No error found.

@@ -11,8 +11,9 @@
    (E$_j$), is a codimension-one condition that needs $\bar q$ nonconstant.
 3. **The resonant exceptions are real, at least formally.** In a force-free cylinder at $\rho=12$ and $\rho=20$, the
    (E$_3$) and (E$_4$) linear modes extend order by order to a helically symmetric $\tilde{\mathbf B}\ne\mathbf B$
-   that satisfies every hypothesis. This is exact through $\varepsilon^6$ for $k=3$ and $\varepsilon^4$ for $k=4$;
-   all orders are heuristic, and convergence is open. At $\rho=6$ ($k=j=2$) the linear mode exists but is obstructed
+   that satisfies every hypothesis. This is exact through $\varepsilon^{10}$ for $k=3$ and $\varepsilon^4$ for $k=4$;
+   all orders are heuristic. The coefficients grow geometrically, not factorially, which suggests convergence
+   (numerical, weak); a proof of convergence is open. At $\rho=6$ ($k=j=2$) the linear mode exists but is obstructed
    at $\varepsilon^2$, as predicted.
 4. **The brief's slab mode is not a counterexample.** It moves $S$: exactly, $\xi_x(0)\ne0$. In the language of
    Theorem 2 the slab has $\rho=2$, whose only "tilt exponent" is the excluded $j_0=0$.
@@ -32,7 +33,9 @@ All proofs are in [proof.md](proof.md); the lane log is [NOTES.md](NOTES.md).
 | L | Cylinder, linearised with the same $\lambda$ profile: modes with $\xi_r\sim x^{j_0}$ exactly at $\rho=(j_0+1)(j_0+2)$ = 6, 12, 20 (the T2 prediction); none at generic $\lambda_1$; harmonics 1, 2 | exact (series to $x^{10}$) | [cyl_kernel.py](cyl_kernel.py), [cyl_kernel.txt](cyl_kernel.txt), [cyl_kernel_ell2.txt](cyl_kernel_ell2.txt) |
 | L' | At $\rho=12$ the only indicial exponent in $1\le n\le6$ is $n=3$, for each harmonic $\ell=1..6$ | exact | [indicial_ell.py](indicial_ell.py), [indicial_ell.txt](indicial_ell.txt) |
 | L'' | Sheared cylinder (case 2, $\lambda_0=7/10$), linearised: no mode at all with $b=O(x^n)$, $n=1..4$, for $\lambda_1\in\{-1/3,-48/125,1/7,2\}$, harmonics 1, 2 (T1 predicts no admissible one) | exact (series to $x^{10}$) | [cyl_shear.py](cyl_shear.py), [cyl_shear.txt](cyl_shear.txt) |
-| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^6$ ($k=3$), $\varepsilon^4$ ($k=4$), Taylor orders $x^0..x^6$ trusted (residual zero through $x^{12}$ resp. $x^{10}$); heuristic for all orders | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
+| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^{10}$ ($k=3$, harmonics to $\pm10$), $\varepsilon^4$ ($k=4$), Taylor orders $x^0..x^6$ trusted (residual zero through $x^{12}$ resp. $x^{10}$); heuristic for all orders | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P10.txt](helical_order_P10.txt), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
+| P5g | Coefficient growth to $\varepsilon^{10}$ is geometric: two-step ratios of $\lvert[x^3]\delta\Lambda_p\rvert$ are $1.18,1.78,1.65,1.53\cdot10^{12}$, with no factorial trend | numerical (floats of exact values); heuristic as evidence of convergence | [helical_order_P10.txt](helical_order_P10.txt) |
+| I | Cylinder indicial equation $n(n+1)=\lambda_1B_{z0}(1+\kappa^2)/f_2$, independent of the harmonic; equals 12, 20, 6 at the three $\lambda_1$ | CLAIM (leading-order derivation), matches L, L' exactly | proof.md §7.1 |
 | P5c | Negative control: at $\rho=6$ the same code finds the $\varepsilon^2$, $\ell=2$ system inconsistent | exact | [helical_order_rho6.txt](helical_order_rho6.txt) |
 | O6 | At $\rho=6$ the nonlinear leading-order equation is $-(1-W)^2(W+2)=0$, so $W\equiv1$: the linear mode is obstructed | CLAIM (derivation) | proof.md §6 (iii), §7 |
 
@@ -78,10 +81,12 @@ truncation edge ($x^{N-4}$).
   is a nonconstant line function, so the first jet is no longer fixed by one scalar (proof.md §9 end). This is where
   5b9fce30's exception lives.
 - **P5 is formal.** Not shown:
-  - all orders: needs the weighted indicial structure (exact for $\ell\le6$, derived for all $\ell$ from the
-    linearised §6) and solvability of the even-order profile equations;
+  - all orders: the indicial equation is derived for every $\ell$ (row I) and the even-order profile equation is
+    triangular (proof.md §7.1). What is missing is a proof that the forced recursion at a harmonic $\ell\ne0$ is
+    solvable at every non-resonant order, not only at its leading term;
   - convergence in $x$ at each order: regular-singular, expected;
-  - convergence in $\varepsilon$: open, a Fuchsian Cauchy problem.
+  - convergence in $\varepsilon$: open, a Fuchsian Cauchy problem. The growth is geometric to $\varepsilon^{10}$
+    (row P5g).
 
   It lives in a periodic cylinder (a flat quotient of $\mathbb R^3$), not in an embedded torus in $\mathbb R^3$. The
   cylinder has $\bar q$ constant by symmetry. For a $\mathbf B$ with no symmetry, (E$_k$) needs $\bar q$ constant on

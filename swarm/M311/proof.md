@@ -363,7 +363,7 @@ $j_0\ge1$ never resonate in the slab: its "case 3 mode" is the excluded $j_0=0$.
 Each $\mathbf b_p$ is helically symmetric (harmonics $e^{i\ell u}$, $u=\theta+\kappa z$, $\ell\equiv p\bmod 2$,
 $|\ell|\le p$) and $\mathbf b_1\ne0$ is the (E$_k$) mode at $\ell=\pm1$. Through the order computed, it satisfies
 (H1)–(H6) as formal identities in $\varepsilon$, with Taylor coefficients in $x$ exact through $x^6$ (in fact through
-$x^{10}$). The orders are $\varepsilon^6$ for $k=3$ and $\varepsilon^4$ for $k=4$. In detail:
+$x^{10}$). The orders are $\varepsilon^{10}$ for $k=3$ and $\varepsilon^4$ for $k=4$. In detail:
 - $\operatorname{curl}\tilde{\mathbf B}=\tilde\lambda\tilde{\mathbf B}$ and $\operatorname{div}\tilde{\mathbf B}=0$;
 - $\tilde\lambda=\tilde\Lambda(\tilde x)$ with $\tilde x=\chi_h^{-1}(\tilde\chi_h)$, $\tilde\chi_h$ the helical flux of
   $\tilde{\mathbf B}$ and $\tilde\Lambda=\Lambda+\varepsilon^2\delta\Lambda_2+\varepsilon^4\delta\Lambda_4+\dots$;
@@ -383,7 +383,8 @@ helical one.
   inversion of $\chi_h$, expands $\tilde\Lambda(\tilde x)$, and evaluates the full flux functional
   $\tilde\psi(c)=\langle\int_0^{\tilde X(c,u)}(1+x)\tilde B_z\,dx\rangle_u$. Outputs:
   [helical_order_P4.txt](helical_order_P4.txt) ($k=3$, $\varepsilon^4$), [helical_order_P6.txt](helical_order_P6.txt)
-  ($k=3$, $\varepsilon^6$, $N=17$) and [helical_order_rho20.txt](helical_order_rho20.txt) ($k=4$, $\varepsilon^4$).
+  ($k=3$, $\varepsilon^6$, $N=17$), [helical_order_P10.txt](helical_order_P10.txt) ($k=3$, $\varepsilon^{10}$,
+  $N=17$, harmonics up to $\pm10$) and [helical_order_rho20.txt](helical_order_rho20.txt) ($k=4$, $\varepsilon^4$).
 - The two implementations agree where they overlap ($\delta\Lambda_2$, $\nu_2$, $x_1$).
 - *Negative control* ([helical_order_rho6.txt](helical_order_rho6.txt)): at $\rho=6$ ($k=j=2$) the same code finds
   the $\varepsilon^2$ system at $\ell=2$ inconsistent. This is the obstruction predicted in §7 from
@@ -394,7 +395,20 @@ $b_r$ is given weight one more than $b_\theta,b_z$. In the admissible range it h
 $k$, the (E$_k$) resonance. This is the linearisation of §6: a linear perturbation of order $n$ at a harmonic
 $\ell\ne0$ needs $\rho=n(n+1)$ ($n\ge2$), and $n=1$ never occurs. The argument is local in $\alpha$, so it does not
 depend on $\ell$. [indicial_ell.py](indicial_ell.py) → [indicial_ell.txt](indicial_ell.txt) confirms exactly, at
-$\rho=12$, that the only exponent in $1\le n\le6$ is $n=3$, for each $\ell=1,\dots,6$. Suppose inductively that
+$\rho=12$, that the only exponent in $1\le n\le6$ is $n=3$, for each $\ell=1,\dots,6$.
+
+In the cylinder the indicial equation can be read off directly. Take the equation as multiplied by $r^2F_1$ in
+helical_order.py, with $F_1=f_2x^2+\dots$, and put $b_r=\beta_rx^{n+1}$, $b_\theta=\beta_\theta x^n$,
+$b_z=\beta_zx^n$. The leading terms are:
+- $r$: $\beta_z=\kappa\beta_\theta$;
+- $\theta$: $-nf_2\beta_z+\lambda_1B_{\theta0}\beta_r/(i\ell)=0$;
+- $z$: $nf_2\beta_\theta+\lambda_1B_{z0}\beta_r/(i\ell)=0$;
+- div: $(n+1)\beta_r+i\ell(1+\kappa^2)\beta_\theta=0$.
+
+The resonance $B_{\theta0}+\kappa B_{z0}=0$ makes $\theta$ and $z$ dependent given $r$. Hence
+$$n(n+1)=\lambda_1B_{z0}(1+\kappa^2)/f_2,$$
+which is independent of $\ell$. With $f_2=-1/25,-1/45,-1/10$ at $\lambda_1=-48/125,-16/45,-12/25$, the right side is
+$12,20,6$: the three $\rho$ values of cyl_kernel. Suppose inductively that
 $\mathbf b_q=O(x^k)$, $x_q=O(x^{k-1})$ and $\delta\Lambda_q=O(x^{2k-3})$ for $q<p$. Then the order-$p$ forcing is
 $O(x^{2k-3})$:
 - the inversion terms $\chi_h^{(n)}[\delta^n]_p/\chi_h'$ are $O(x^{1+n(k-2)})$ with $n\ge2$;
@@ -406,7 +420,12 @@ $x^{2k-3}$ (at $x^3$ for $k=3$, $x^5$ for $k=4$, $x^1$ for the control $k=2$). T
 - The $\ell=0$ radial constraint $\langle\nu\,b_r\rangle_u=0$ holds identically, because
   $\tilde\lambda\tilde B_r=-r^{-1}\partial_u\mathcal F(\tilde\chi_h)$ with $\mathcal F'=\tilde\Lambda\circ\chi_h^{-1}$.
 - The mean $\delta\Lambda_p$ (a free function at $\ell=0$) is then fixed by the profile at even $p$. At odd $p$ the
-  profile holds by parity.
+  profile holds by parity. At $\ell=0$ the $\theta,z$ equations are two first-order ODEs. For each mean
+  $\nu_{p,0}=n_0(x)$ they have one solution with $\mathbf b=O(x)$. A term $n_0=x^m$ gives
+  $b_\theta\approx B_{z0}x^{m+1}/(m+1)$, $b_z\approx-B_{\theta0}x^{m+1}/(m+1)$, and hence
+  $x_{p,0}\approx(B_{z0}-\kappa B_{\theta0})x^m/((m+1)(m+2)f_2)$. The profile then changes at $c^m$ by
+  $-B_{z0}x_{p,0}$, whose coefficient is nonzero ($B_{z0}-\kappa B_{\theta0}=5/4$). So the profile equation is
+  triangular with nonzero diagonal and fixes $n_0$ order by order.
 
 What is missing for a proof:
 - the weighted indicial polynomial for every $\ell$;
@@ -415,6 +434,14 @@ What is missing for a proof:
   helical Grad–Shafranov problem is Fuchsian at $S$, because $\tilde\lambda$ is not a smooth function of
   $\tilde\chi_h\sim x^3$, so Cauchy–Kovalevskaya does not apply and a Baouendi–Goulaouic-type theorem would be
   needed.
+
+*Growth of the coefficients (numerical, weak evidence on convergence in $\varepsilon$).*
+[helical_order_P10.txt](helical_order_P10.txt) lists the sizes. With the $\varepsilon^1$ normalisation used there,
+$d_p=|[x^3]\delta\Lambda_p|$ is $8.18\cdot10^6$, $9.66\cdot10^{18}$, $1.72\cdot10^{31}$, $2.84\cdot10^{43}$ and
+$4.34\cdot10^{55}$ for $p=2,4,6,8,10$. The successive ratios are $1.18,1.78,1.65,1.53$ (units of $10^{12}$): roughly
+constant, and not growing as Gevrey-type (factorial) growth would make them (by a factor of about 7 over this
+range). The maximal coefficient $A_p$ of $\mathbf b_p$ over $x^0..x^6$ behaves the same way. This suggests a positive
+radius in $\varepsilon$, of about $(1.5\cdot10^{12})^{-1/2}$ in this normalisation. Five data points prove nothing.
 
 If the series converges, the exceptions (E$_k$), $k\ge3$, of Theorem 2 are realised: two distinct analytic force-free
 fields (in a periodic cylinder) share $S$, $|\mathbf B|_S$, $\iota(S)$ and the profile.
