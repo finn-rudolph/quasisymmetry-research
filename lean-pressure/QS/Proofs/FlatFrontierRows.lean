@@ -584,6 +584,14 @@ theorem K7 : K.data.c * K.data.f * K.data.B = -(1 + K.η) * K.bi ^ 2 * K.ρi ^ 4
   simp only [data, ell]
   ring
 
+/-- (K5) for E1b Step 3: `J r_d² - B₀ β r_u² = β ((1 + η) r_d² + ρ⁻² r_u²)`. -/
+theorem K5_q (rd ru : R) : K.data.J * rd ^ 2 - K.data.B * K.data.β * ru ^ 2 =
+    K.data.β * ((1 + K.η) * rd ^ 2 + K.ρi ^ 2 * ru ^ 2) := by
+  have h := K.K5_J
+  simp only [Data.J] at h ⊢
+  rw [h]
+  simp only [data]
+  ring
 
 theorem TA_sq : K.T (K.A ^ 2) = 0 := by
   rw [sq, K.Tmul, K.TA]; ring
