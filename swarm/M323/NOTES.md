@@ -1,4 +1,4 @@
-STATUS 14:55 | now: decomposing QS.JoinShear.shear_formula into proved algebra + named geometric lemmas | since last: start, read M286/M306 | next: Lean skeleton, prove shear = w^2 q_B' and 1D closure lemma
+STATUS 14:50 | now: shear_formula proved up to advance_eq_rotation (7.3) and advance_hasDerivAt (FV, C.1-C.4) | since last: Transfer module, assembly, Binet-Cauchy, 1D Cl | next: split advance_hasDerivAt (FV vs C.2-C.4), prove pieces
 
 # M323 notes
 
