@@ -789,100 +789,6 @@ theorem leaf_Romega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ
     hDA, hDρ, hDg]
   ring
 
-/-- **Lemma FV on the join with C.2 (F3)** (M286 7.4–7.5, Lemma FV, C.1, C.2 (F3)): the
-`t`-derivative of the integrand of `Θ` at `t₀`, integrated over the loop, is
-`w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
-join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
-`N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
-`∂_t γ = αN + βT + εE`, `α = w/G` (`leaf_alpha`), the `β`-term a `ϑ`-derivative of a periodic function
-(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join (`leaf_Romega`)) gives
-the integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
-C.2 facts and C.3 are proved (`leaf_Xomega`). -/
-theorem advance_first_variation_frame (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
-    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
-    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
-    (hjet : HasFluxStrengthJet B X t₀ 1)
-    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
-    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
-      cross (B y) (Z y) = w • gradient s y ∧
-      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
-      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
-      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
-        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
-      inner ℝ (cross (B y) (Z y)) e ^ 2 =
-        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
-          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
-    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
-    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
-    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
-    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
-        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
-          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
-      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
-        (fderiv ℝ (advanceDensity B Z o e) (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
-              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) /
-            ‖cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
-              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))‖ ^ 2 -
-          advanceDensity B Z o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
-            (P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 /
-                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) +
-              A ^ 2 * (K - P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 / 2) /
-                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) ^ 2)) *
-          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := sorry
-
-/-- **Lemma FV on the join, in `x`** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
-integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
-`G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
-join `∇Ψ = B × Z`. Lemma FV (with `λ = τ`; `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a
-`ϑ`-derivative of a periodic function, the `E`-term `0` since `R ω = 0` on the join by Cl) gives
-`w ∫₀^{2π} (Xω - ℓkω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`. On the join (C.2, from the J1 data, Cl
-and the flux jet of order one): `X x = 2xU/G²`, `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`,
-`ℓk = P x/G² + A² U/G⁴` with `U = K - P x/2`, `G² = x F₀ - A²`, `X F = Φ₁`, `X ⟨B, Z⟩ = A₁`.
-C.3 (`field_simp; ring`) turns `Xω - ℓkω` into `shearDensity` of `x`. -/
-theorem advance_first_variation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
-    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
-    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
-    (hjet : HasFluxStrengthJet B X t₀ 1)
-    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
-    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
-      cross (B y) (Z y) = w • gradient s y ∧
-      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
-      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
-      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
-        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
-      inner ℝ (cross (B y) (Z y)) e ^ 2 =
-        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
-          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
-    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
-    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
-    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
-    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
-        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
-          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
-      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
-        shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
-            (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
-            (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
-          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := by
-  rw [advance_first_variation_frame V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b
-    hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij]
-  congr 1
-  apply intervalIntegral.integral_congr
-  intro ϑ _
-  have hy := QS.IsodynamicJoin.chart_mem (hset.translation.family.chart t₀ hset.mem)
-    (u₀ + ϑ • ((i : ℝ), (j : ℝ)))
-  simp only
-  rw [leaf_Xomega hset hknown hjet hw hA hS hy]
-
 /-- The frame `(d_⊥, e × d, e)` of a unit axis. -/
 theorem axis_frame (d e : E3) (he : ‖e‖ = 1) :
     inner ℝ (d - inner ℝ d e • e) e = 0 ∧ inner ℝ (cross e d) e = 0 ∧
@@ -1497,9 +1403,15 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
         (μ * (F₀ - (K - P * f ϑ / 2) ^ 2 + f ϑ * P * (K - P * f ϑ / 2))) ϑ) ∧
       (∀ ϑ, g ϑ ^ 2 = cubic F₀ A K P (f ϑ)) ∧ g (2 * Real.pi) = g 0 ∧
       (∀ ϑ ∈ Set.Ioo 0 (2 * Real.pi), ¬ (f ϑ = f 0 ∧ g ϑ = g 0)) ∧
-      ∀ ϑ, meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+      (∀ ϑ, meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
           (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) =
-        |μ| * Real.sqrt (f ϑ * F₀ - A ^ 2) / Real.sqrt (f ϑ) := by
+        |μ| * Real.sqrt (f ϑ * F₀ - A ^ 2) / Real.sqrt (f ϑ)) ∧
+      (∀ ϑ, g ϑ = inner ℝ (cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+        (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) e) ∧
+      (∀ ϑ, HasDerivAt (fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))) - o) e)
+        (-(K - P * f ϑ / 2) * μ) ϑ) ∧
+      ∃ ν : ℝ, ∀ u, fderiv ℝ (X t₀) u ((i : ℝ), (j : ℝ)) =
+        μ • B (X t₀ u) + ν • rotationField o e (X t₀ u) := by
   set k' : ℝ × ℝ := ((i : ℝ), (j : ℝ)) with hk'
   have ht₀ := hset.mem
   have hch := hset.translation.family.chart t₀ ht₀
@@ -1628,8 +1540,24 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
          e = inner ℝ (cross (B (X t₀ (u₀ + (0 : ℝ) • k'))) (Z (X t₀ (u₀ + (0 : ℝ) • k')))) e
      rw [hper]
   obtain ⟨hfd, hgd, hgc, hgper⟩ := key
+  have hzd : ∀ ϑ, HasDerivAt (fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • k') - o) e)
+      (-(K - P * f ϑ / 2) * μ) ϑ := by
+    intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    have hBe := (QS.IsodynamicJoin.inner_fderiv_G_B hset hknown hjet P F₀ K
+      (fun y hy => (hS y hy).2.2.1) (fun y hy => (hS y hy).2.2.2.2.1)
+      (fun y hy => (hS y hy).2.2.2.2.2.1) hy).1
+    have hRe := (axis_frame (X t₀ (u₀ + ϑ • k') - o) e hset.unit).2.1
+    have hi := ((hγd ϑ).sub_const o).inner ℝ (hasDerivAt_const ϑ e)
+    convert hi using 1
+    all_goals try rfl
+    rw [inner_zero_right, zero_add, hdec, inner_add_left, real_inner_smul_left,
+      real_inner_smul_left, hBe, hfdef,
+      show rotationField o e (X t₀ (u₀ + ϑ • k')) = cross e (X t₀ (u₀ + ϑ • k') - o) from rfl,
+      hRe]
+    ring
   refine ⟨μ, hμ0, fun ϑ => inner ℝ (cross (B (X t₀ (u₀ + ϑ • k'))) (Z (X t₀ (u₀ + ϑ • k')))) e,
-    hfd, hgd, hgc, hgper, ?_, ?_⟩
+    hfd, hgd, hgc, hgper, ?_, ?_, fun _ => rfl, hzd, ν, hdec⟩
   · -- the first return
     intro ϑ₁ hϑ₁ hc
     have hfab : ∀ ϑ, f ϑ ∈ Set.Icc a b := by
@@ -1637,22 +1565,6 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
       have h := Set.mem_image_of_mem (fun y => ‖rotationField o e y‖ ^ 2) (hmem (u₀ + ϑ • k'))
       rw [himg] at h
       rw [hfdef]; exact h
-    have hzd : ∀ ϑ, HasDerivAt (fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • k') - o) e)
-        (-(K - P * f ϑ / 2) * μ) ϑ := by
-      intro ϑ
-      have hy := hmem (u₀ + ϑ • k')
-      have hBe := (QS.IsodynamicJoin.inner_fderiv_G_B hset hknown hjet P F₀ K
-        (fun y hy => (hS y hy).2.2.1) (fun y hy => (hS y hy).2.2.2.2.1)
-        (fun y hy => (hS y hy).2.2.2.2.2.1) hy).1
-      have hRe := (axis_frame (X t₀ (u₀ + ϑ • k') - o) e hset.unit).2.1
-      have hi := ((hγd ϑ).sub_const o).inner ℝ (hasDerivAt_const ϑ e)
-      convert hi using 1
-      all_goals try rfl
-      rw [inner_zero_right, zero_add, hdec, inner_add_left, real_inner_smul_left,
-        real_inner_smul_left, hBe, hfdef,
-        show rotationField o e (X t₀ (u₀ + ϑ • k')) = cross e (X t₀ (u₀ + ϑ • k') - o) from rfl,
-        hRe]
-      ring
     have hfper : f (2 * Real.pi) = f 0 := by rw [hfdef, hfdef, hper]
     have hzper : inner ℝ (X t₀ (u₀ + (2 * Real.pi) • k') - o) e =
         inner ℝ (X t₀ (u₀ + (0 : ℝ) • k') - o) e := by rw [hper]
@@ -1720,7 +1632,7 @@ theorem meridian_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : S
           (Real.sqrt (meridianX a b t) * Real.sqrt (meridianX a b t - x₀)) := by
   set f : ℝ → ℝ := fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 with hfd
   have hx₀a : x₀ < a := by linarith
-  obtain ⟨μ, hμ, g, hfder, hgder, hgc, hgper, hret, hspeed⟩ :=
+  obtain ⟨μ, hμ, g, hfder, hgder, hgc, hgper, hret, hspeed, -⟩ :=
     meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP hA hF₀ hS
       hx₀ ha hab hroots himg u₀ i j hij f (fun ϑ => rfl)
   set l : ℝ → ℝ := fun _ => μ with hl_def
@@ -1804,6 +1716,100 @@ theorem sq_lt_left {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
   rw [hlag, hFy', hAy', hZ, hya] at hpos
   linarith
 
+/-- **Lemma FV on the join with C.2 (F3)** (M286 7.4–7.5, Lemma FV, C.1, C.2 (F3)): the
+`t`-derivative of the integrand of `Θ` at `t₀`, integrated over the loop, is
+`w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
+join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
+`N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
+`∂_t γ = αN + βT + εE`, `α = w/G` (`leaf_alpha`), the `β`-term a `ϑ`-derivative of a periodic function
+(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join (`leaf_Romega`)) gives
+the integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
+C.2 facts and C.3 are proved (`leaf_Xomega`). -/
+theorem advance_first_variation_frame (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
+        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
+      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        (fderiv ℝ (advanceDensity B Z o e) (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) /
+            ‖cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))‖ ^ 2 -
+          advanceDensity B Z o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+            (P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 /
+                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) +
+              A ^ 2 * (K - P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 / 2) /
+                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) ^ 2)) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := sorry
+
+/-- **Lemma FV on the join, in `x`** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
+integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
+`G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
+join `∇Ψ = B × Z`. Lemma FV (with `λ = τ`; `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a
+`ϑ`-derivative of a periodic function, the `E`-term `0` since `R ω = 0` on the join by Cl) gives
+`w ∫₀^{2π} (Xω - ℓkω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`. On the join (C.2, from the J1 data, Cl
+and the flux jet of order one): `X x = 2xU/G²`, `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`,
+`ℓk = P x/G² + A² U/G⁴` with `U = K - P x/2`, `G² = x F₀ - A²`, `X F = Φ₁`, `X ⟨B, Z⟩ = A₁`.
+C.3 (`field_simp; ring`) turns `Xω - ℓkω` into `shearDensity` of `x`. -/
+theorem advance_first_variation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
+        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
+      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
+            (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
+            (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := by
+  rw [advance_first_variation_frame V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b
+    hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro ϑ _
+  have hy := QS.IsodynamicJoin.chart_mem (hset.translation.family.chart t₀ hset.mem)
+    (u₀ + ϑ • ((i : ℝ), (j : ℝ)))
+  simp only
+  rw [leaf_Xomega hset hknown hjet hw hA hS hy]
+
 /-- **First variation of the advance at the join** (M286 7.4–7.5): `advance_hasDerivAt_integral`
 (differentiation under the integral; `ρ`, `|B × Z| = |w| |∇s|` and `|π_⊥ γ'| = |μ| √(x F₀ - A²)/√x`
 do not vanish along `γ_{t₀}`) and Lemma FV (`advance_first_variation`). -/
@@ -1837,7 +1843,7 @@ theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → �
   have ht₀ := hset.mem
   have hch := hset.translation.family.chart t₀ ht₀
   have hmem : ∀ u, X t₀ u ∈ leaf V s t₀ := JointBoozer.chart_mem hch
-  obtain ⟨μ, hμ0, g, -, -, -, -, -, hsp⟩ := meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown
+  obtain ⟨μ, hμ0, g, -, -, -, -, -, hsp, -⟩ := meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown
     hjet w P A F₀ K x₀ a b hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij
     (fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2) (fun _ => rfl)
   have hA2 : A ^ 2 < a * F₀ := sq_lt_left hset hknown hw
