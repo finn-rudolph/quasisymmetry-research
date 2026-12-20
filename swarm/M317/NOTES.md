@@ -1,4 +1,4 @@
-STATUS 14:08 | now: Proposition A (ring core, then the decomposition) | since last: B4.4c assembled and built: proved from A4, Prop A, Prop B (frozen X.proof) and one new named lemma A3 (`IsoJoin.exactOrder_of_family`); zero mode ported from 34 (proved); fixed-mode conversion and speed A2 proved | next: Layer₀/O0–O3 file, Prop A decomposition, then try A3
+STATUS 14:20 | now: A3 order transfer (IsoJoin.exactOrder_of_family) | since last: Prop A ring core (O0–O3, Layer₀) moved in as IsodynamicJoinLayer (proved); Prop A split into the four test lemmas (named sorry, need 34 Join re-based) | next: A3 sub-lemmas
 
 # M317 notes
 
