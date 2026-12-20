@@ -93,6 +93,16 @@ for Av in roots(q, A):
         Rs = E.run(point, consts)
         tower.report("vacuum conic", Rs, [6, 10, 14, 18, 24])
         ok = not any(int(v) for v in Rs[0])
+        # vacuum rigidity: add the three conditions d pp = d I2 = d I4 = 0 to the Jacobian of the jets
+        Jm = [list(map(int, row)) for row in Rs[1:, :25].T]
+        for cname in ("pp", "I2", "I4"):
+            row = [0] * tower.ND
+            row[tower.DIRS.index(cname)] = 1
+            Jm.append(row)
+        rk = tower.rank_mod(Jm)
+        print(f"rank of (jets, d pp, d I2, d I4) = {rk} of {tower.ND}: tangent dimension of the vacuum P4 variety at the "
+              f"point = {tower.ND - rk} (2 = orbit + gauge: the vacuum conic is an isolated, rigid vacuum solution)")
+        ok = ok and tower.ND - rk == 2
         print("PASS" if ok else "FAIL")
         done = True
         break

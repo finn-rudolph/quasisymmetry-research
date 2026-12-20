@@ -8,4 +8,5 @@ vacuum conic R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
   m=14: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
   m=18: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
   m=24: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+rank of (jets, d pp, d I2, d I4) = 17 of 19: tangent dimension of the vacuum P4 variety at the point = 2 (2 = orbit + gauge: the vacuum conic is an isolated, rigid vacuum solution)
 PASS

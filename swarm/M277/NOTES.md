@@ -1,4 +1,4 @@
-STATUS 07:22 | IMPORTANT: new real non-Killing VACUUM third-order solution with periodic data: the vacuum slice pp=I2=I4=0 of X31's component is one real conic orbit (A=3.7481.., om/n=1.0850.., n^2=1.0498.., degree 20 over Q); three engines agree (exact mod p); its axis does NOT close (cell = screw, translation 0.099, numerical). Answers 85a384b9 (R4^hel) negatively; Q8 stays open | now: recording it; then periodic search off the conics | since last: vacuum_x31.py, vacuum_point.py, vacuum_tower.py, conic_closure.py | next: components entry, float tester, constant-curvature closed case
+STATUS 07:31 | IMPORTANT: new real non-Killing VACUUM third-order solution with periodic data (conic, A=3.7481.., om/n=1.0850.., n^2=1.0498.., degree 20; pp=I2=I4=0); four checks agree (X31 formulas, X162 rows mod p, X87/polar chart mod p, 60-digit real); rigid among vacuum solutions; its axis does NOT close (screw, translation 0.099, numerical). Answers 85a384b9 negatively; Q8 stays open | now: periodic search off the conics (first runs: no convergence, tuning), classification write-up | since last: vacuum_real.py (1e-58), vacuum rigidity (tangent dim 2), psearch.py | next: classification.md, constant-curvature closed case
 
 # M277 notes
 
@@ -26,6 +26,9 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   j <= 24, tangent dimension 1 at fixed constants), vacuum_smallp.py (no F_p-point at M132's census primes 13..61:
   the census could not see it), conic_closure.py + vacuum_closure.txt (control: X31's certified closed geometry gives
   d = 1e-27, theta = 2 pi/3; the vacuum conic gives d = 0.0495, theta/pi = 0.5880: not closed; numerical, 25 digits).
+  Further (07:23-07:30): vacuum_tower.txt also shows rank(jets, d pp, d I2, d I4) = 17 of 19: tangent dimension 2 =
+  orbit + gauge, so the vacuum conic is an isolated (rigid) vacuum P4 solution. vacuum_real.py/.txt: X162's rows in
+  60-digit real arithmetic at four l: |row|/|largest term| <= 6e-59 with pp = I2 = I4 = 0.
   Evidence: exact (elimination over Q; X31's theorem ACCEPTED for the family) + exact mod p on two further engines;
   closure failure numerical. Grade CLAIM (internally checked).
   Meaning: (i) besides P* (helical, 42a45e8c) there is a second real non-Killing vacuum solution of levels <= 4, with
