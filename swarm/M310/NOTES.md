@@ -1,4 +1,4 @@
-STATUS 12:56 | now: deciding next reduction (product chart or E-side) | since last: collar reduced to the product chart (FlatFrontierCollar: band shrink, primitive, profile proved) | next: product-chart pieces or rows R.6, then result.md
+STATUS 13:32 | now: E1b algebra (Steps 2-4) or Lemma G in FlatFrontierRows | since last: R.6 (F1, F2, L_d, L_u, c_s, null), layer K (concrete Frame, K1-K8) proved; result.md drafted | next: more rows algebra, final build, result.md
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 

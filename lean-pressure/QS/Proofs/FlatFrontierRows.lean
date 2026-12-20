@@ -584,6 +584,31 @@ theorem K7 : K.data.c * K.data.f * K.data.B = -(1 + K.η) * K.bi ^ 2 * K.ρi ^ 4
   simp only [data, ell]
   ring
 
+
+theorem TA_sq : K.T (K.A ^ 2) = 0 := by
+  rw [sq, K.Tmul, K.TA]; ring
+
+/-- `T η = 2 η q`. -/
+theorem Tη : K.T K.η = 2 * K.η * K.q := by
+  simp only [η, K.Tmul, sq, K.TA, K.Tbi, K.Tρi]
+  ring
+
+/-- (K8) `S₁ = -4 f B₀ Ŝ / (1 + η) = -4 (bρ³)⁻¹ ((1 + η)(q - t) + η q)`, with
+`Ŝ = q - t + η q/(1 + η)`; no division is needed. With (F1), (F2), (L_d), (L_u):
+`L_f = -4 {f B₀ Ŝ (β d + γ u) + m_s (γ B₀ d + J u)}`, R.6. -/
+theorem K8 : K.frame.S1 = -4 * K.bi * K.ρi ^ 3 * ((1 + K.η) * (K.q - K.t) + K.η * K.q) := by
+  rw [Frame.F1]
+  have hfB : K.data.f * K.data.B = (1 + K.η) * K.bi * K.ρi ^ 3 := K.K5_fB
+  have hT : K.frame.T (K.data.f * K.data.B) =
+      K.bi * K.ρi ^ 3 * (2 * K.η * K.q + (1 + K.η) * (K.q - 2 * K.t)) := by
+    rw [hfB]
+    show K.T ((1 + K.η) * K.bi * K.ρi ^ 3) = _
+    simp only [pow_succ, pow_zero, one_mul, K.Tmul, map_add, K.T_one, K.Tη, K.Tbi, K.Tρi]
+    ring
+  rw [hT, mul_assoc 2 K.data.f, hfB]
+  simp only [data, ell]
+  linear_combination (-2 * (1 + K.η) * K.bi * K.ρi ^ 3 * K.q) * (K.bi * K.b * K.ρinv + K.binv)
+
 end Concrete
 
 end
