@@ -1,0 +1,8 @@
+conic, 30 digits, rows c_1..c_20, 16 unknowns (K Kb g gb Q Qb Q1 Qb1 J | hF hFF omF omG lFF lFG lGG)  (492 s)
+   max |c_k| = 4.14e-17   (the input point has about 19 digits for the conic, all digits for P*)
+   flow: max over rows of |J v| / |row| = 1.87e-18
+   rotation: max over rows of |J v| / |row| = 2.37e-30
+   scaling: max over rows of |J v| / |row| = 1.12e-18
+   singular values (rows scaled, columns relative): ['3.1', '2.96', '1.12', '0.603', '0.114', '0.0745', '0.00413', '0.00136', '0.000798', '0.000478', '5.06e-5', '3.82e-7', '3.21e-8', '6.61e-19', '5.49e-20', '3.59e-30']
+   rigid <=> exactly 3 singular values at the noise level (kernel: flow, rotation, scaling)
+time 492 s

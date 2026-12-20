@@ -1,4 +1,4 @@
-STATUS 13:15 | now: full-rigidity test at the conic (rigid_mp.py, mpmath, background); floored scans of boxes A, B (to ~13:30); result.md drafted | since last: NEW: P* is rigid among ALL level-<=4 solutions (16 unknowns: state + all 7 constants), Jacobian of X^k Xi_4 (k <= 16..24) of rank 13 = 16 - (flow, rotation, scaling), exact mod 41, 53, 73, 89 (rigid_modp.txt) | next: conic rank, finish result.md, final sync
+STATUS 13:50 | now: DONE, result.md final; nothing running; the 13:46 sync and the 13:48 killing_rank run were DENIED by the permission system (not retried, LANE.md): this directory needs one `swarm/sw sync M300` | since last: NEW: the conic is rigid among ALL level-<=4 solutions, EXACT mod 1000537 and 1000721 at all 16 sign choices each (conic_modp.txt; rank 13 from 16 rows, same profile as P*); mpmath agrees (rigid_conic.txt); floored scans done (no end point below 1e-10); certification section written | next: sync (by the orchestrator); killing_rank.py; see result.md "Next steps"
 
 # M300 notes
 
@@ -39,6 +39,16 @@ Cores 14-15. No INBOX.md so far.
    rank 8 from xi_18 on). Random F_p points: xi != 0. So det J(P*) != 0 in Q(sqrt D, gam): P* is an isolated zero of
    eight of the conditions, hence an isolated point of V_sigma (up to scaling). mpmath agrees: singular values of the
    row-scaled Jacobian 3.7 ... 2.8e-33 at 90 and 130 digits (`rank_pstar.txt`, `rank_pstar_130.txt`).
+2a. **The conic is rigid among all level-<=4 solutions, EXACT** (`conic_modp.py` -> `conic_modp.txt`, 13:40):
+   M277's exact point (q of degree 20, irreducible; h, g; Nsol = A(4s-5)/(2(A^2-1)(A^2+1)(s-1)^2(2s-3)) from X31's
+   pp = 0) at p = 1000537 (A = 755436, s = 332286) and p = 1000721 (A = 909291, s = 416276); symmetry point from the axis
+   series (M126 Thm 3(b) dictionary a = +sigma, om0 = -n, hF = -n^2); constants solved mod p from M126's C3 (rank 3)
+   and w11, e03, e12 (rank 4), omG = lFG = 0 come out. All 16 sign choices (i, n, e, k): c_k = 0 for k <= 24, kernel
+   exact, rank 11, 12, 12, then 13 for 16..24 rows (same profile as P*). Pitfall: Q2 and Qb2 at the symmetry point
+   give ONE equation (reversor), and X64's Q2 contains the state J, so the constants must come from M126's
+   polynomials, not from X64's Q2.
+2b. mpmath full test at the conic (`rigid_conic.txt`, 20 rows, 30 digits): 13 singular values >= 3.2e-8, then
+   6.6e-19, 5.5e-20, 3.6e-30 (noise 1e-18: input point has 19 digits).
 2. **The conic is isolated in V_sigma** (CLAIM, numerical, mpmath 34-40 digits; `family_conic.txt`,
    `rank_conic.txt`): singular values (rows scaled, relative columns) 3.3, 1.1, 7.7e-2, 5.8e-3, 6.6e-4, 6.4e-5,
    2.4e-7, 2.8e-8, far above the Jacobian's accuracy (1e-17). Along the softest direction the curve
@@ -68,6 +78,20 @@ Cores 14-15. No INBOX.md so far.
    - Square Newton in mpmath from the 8 best interior-or-boundary end points diverges at once
      (`decide_scanA_B.txt`) -- but it also diverges from the conic perturbed by 1e-4 (`decide_conic_control.txt`):
      plain Newton has no power here (soft directions). LM in mpmath: `lm_mp.py`.
+   - Floored scans (|gam|, |bet| >= 0.01, hF <= -0.01; `lm.py`, M300_FLOOR): box B seed 31, 384 starts, 20 below
+     1e-6 (time limit); box B seed 32, 864 starts, 50 (30-min cap); box A seed 41, 720 starts, 16 (30-min cap). No
+     end point below 1e-10 with the floors: the 1e-13..1e-16 end points of the unfloored runs were all W = 0 or
+     Q(0) -> 0. The 1e-9..1e-10 ones are interior near-solutions, undecided (`interior_scanA_Bf.txt`).
+
+## Denied, not retried (LANE.md)
+- 13:46 `swarm/sw sync M300 ...` (with a cd to the repo root: the session's working directory had moved to
+  swarm/M300). Everything after the 13:15 commit is uncommitted; the files are complete here.
+- 13:48 the run of `code/killing_rank.py 32 41 53 1000537` (written, not run).
+
+## Next (see result.md for the full list)
+- Sync this directory (`swarm/sw sync M300 "..."`).
+- `killing_rank.py`: does the Killing point's rank 7 rise to 8 with 32 rows?
+- Decide the interior near-solutions (needs a basin-free method); the second target (R4^per without symmetry).
 
 ## Dead ends
 - **Multistart on the Taylor conditions in float64** (`search.py`, `lm.py`, `sheet.py`). Newton (forward or
