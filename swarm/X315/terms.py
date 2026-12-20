@@ -23,16 +23,20 @@ print('Split retained',sum(old.values()),'declaration blocks (header and consecu
 # Match only annotated numeric literals. Restore previous parentheses
 # around fractions and negative integers. No other edits are allowed here.
 typed=re.compile(r'\((-?\d+(?:/\d+)?) : (ℕ|ℝ|F|R)\)')
+# The wC generator already parenthesized positive coefficients.
+real_arg=re.compile(r'(f\.wC \(\(-?\d+(?:/\d+)?) : ℝ\)')
 def erase(m):
     n=m[1]
     return n if n.isdigit() else '('+n+')'
+def bare(src):
+    return typed.sub(erase,real_arg.sub(r'\1)',src))
 counts=collections.Counter()
 changed=git('diff','--name-only',split,'--','lean-pressure/QS/').splitlines()
 for p in changed:
     assert p.startswith('lean-pressure/QS/Data/Transverse')
     s=source(split,p)
     t=Path(p).read_text()
-    assert typed.sub(erase,s)==typed.sub(erase,t),p
+    assert bare(s)==bare(t),p
     c=collections.Counter(k for n,k in typed.findall(t))
     c.subtract(k for n,k in typed.findall(s))
     counts.update(c)

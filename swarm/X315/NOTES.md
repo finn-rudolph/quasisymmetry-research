@@ -1,4 +1,4 @@
-STATUS 09:48 | now: checking compiled imports, build and residual costs | since last: all jobs rc 0, RawTangent 5088 to 114 s, 17 standard axiom reports | next: inspect EndForceN and record evidence
+STATUS 09:59 | now: X315/weights requested for last 1715 s module | since last: 2df7ddd passed 17 axiom checks, 20 loses all 9 late imports, 8ba1846 types wC | next: analyze weights and finish
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
 frozen files. Deadlines use workstation time, 13:55 on resumption, cores 12-13 (shared) and 4 GB.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
@@ -84,3 +84,27 @@ targets. EndSliceFour had a small peak increase. Only EndForceN in the
 cached Lake check still took over 15 minutes. Check the raw traversal
 files, validate the build results, examine that remaining cost and
 write result.md. Keep the raw exports and build logs out of git.
+
+## 09:59 weight follow-up
+
+* [Measurements](measurements.md) analyzes all three returned jobs. The
+  2df7ddd candidate passes. All 443 possible rebuilds covered, 422 actual
+  Built lines. Axioms standard throughout the tested roots. Both
+  compiled walks reach identical dependency records and no declarations
+  in either the nine late or the two early modules. Only EndForceN took
+  over 15 minutes (1715 s in Lake). Its long proof of a weight upper
+  bound still has untyped arithmetic on real coefficients. EndForceElimination
+  shows 671 s residual inference on several such bounds. The row split
+  is done. Leave RawNormal together with the new measured time of 553 s.
+* [Weight pilot](weight_pilot.txt). On 156 terms, 48 s inference drops
+  to 0.202 s. Full 1248-term typed proof expression took 1.47 s inference.
+  Simplified structures and imports. The untyped 312-term sample reached
+  the default recursion limit, so no ratio for that size.
+* 8ba1846 adds ascriptions on 3820 real coefficients and 3515 natural
+  exponents inside wC proof terms. Six already edited EndForce modules.
+  No dependency change, see [terms](terms.txt) vs [first](terms_first.txt).
+  The cluster request [weights](cluster/README.md#weights) verifies the
+  actual Lake build and 23 axiom reports and makes six matched comparisons
+  against 2df7ddd in one job. All scripts passed their small rehearsal,
+  including the real Nat.add_comm axiom report. The 2df7ddd project is
+  read only. Only keep the extension with a successful build and gains.

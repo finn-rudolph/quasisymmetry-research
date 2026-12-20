@@ -1,4 +1,4 @@
-"""Tabulate completed bench or families JSON files, checking inputs and matching."""
+"""Tabulate completed bench, families or weights JSON files, checking inputs and matching."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -6,11 +6,15 @@ import sys
 sys.path.insert(0,str(Path(__file__).parent/'cluster'))
 import bench
 from families import family_cases
+import weights
 
 
-def summarize(path, family, rehearsal=False):
+def summarize(path, family, rehearsal=False, weight_rev=None):
     base = Path('lean-pressure')
-    tasks = (family_cases(base,True)[0] if family else dict(bench.cases(base,True)))
+    if weight_rev:
+        tasks = weights.cases(weights.base,weight_rev,True)[0]
+    else:
+        tasks = (family_cases(base,True)[0] if family else dict(bench.cases(base,True)))
     items = {}
     if rehearsal:
         print('Parser rehearsal only')
@@ -41,7 +45,7 @@ def summarize(path, family, rehearsal=False):
         n=items[name+'-typed']
         print(name,m['host']==n['host'] and m['cpus']==n['cpus'],show(m['wall']/n['wall']),
               show(cpu(m)/cpu(n)),show(m['rss_KiB']/n['rss_KiB']),show(own(m)/own(n)) if own(n)>0 else '-')
-    if not family:
+    if not family and not weight_rev:
         for i in ['orig','typed']:
             w,d=[items[n+'-'+i] for n in ('whole','defs')]
             print('definitions / whole',i,'CPU',show(cpu(d)/cpu(w)),'typeclass',
@@ -51,4 +55,5 @@ def summarize(path, family, rehearsal=False):
 
 
 if __name__ == '__main__':
-    summarize(Path(sys.argv[1]), '--families' in sys.argv,'--rehearsal' in sys.argv)
+    rev=sys.argv[sys.argv.index('--weights')+1] if '--weights' in sys.argv else None
+    summarize(Path(sys.argv[1]), '--families' in sys.argv,'--rehearsal' in sys.argv,rev)

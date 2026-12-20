@@ -1,11 +1,11 @@
 Split retained 177 declaration blocks (header and consecutive indented lines).
-TransverseEndForceC 161 0 227 0
-TransverseEndForceDerivatives 312 0 514 0
-TransverseEndForceElimination 3583 0 2872 0
+TransverseEndForceC 301 182 227 0
+TransverseEndForceDerivatives 471 278 514 0
+TransverseEndForceElimination 5082 1588 2872 0
 TransverseEndForceJets 157 0 159 0
-TransverseEndForceM 659 0 646 0
-TransverseEndForceN 1482 0 1546 0
-TransverseEndForceQ 61 0 99 0
+TransverseEndForceM 1063 450 646 0
+TransverseEndForceN 2772 1248 1546 0
+TransverseEndForceQ 84 74 99 0
 TransverseEndSliceFour 7914 0 5706 0
 TransverseEndSliceThree 1128 0 1195 0
 TransverseEndSliceTwo 49 0 80 0
@@ -33,4 +33,4 @@ TransverseInvScaledJets 3025 0 1168 179
 TransverseInvScaledRows 5169 0 1732 559
 TransverseInvSignedForms 9141 0 0 3417
 TransverseInvWeights 2487 0 0 1486
-34 files equal after erasing annotations. Added counts {'F': 53206, 'ℕ': 96933, 'ℝ': 2987, 'R': 12565}
+34 files equal after erasing annotations. Added counts {'F': 53206, 'ℕ': 100448, 'ℝ': 6807, 'R': 12565}

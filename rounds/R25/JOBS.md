@@ -23,3 +23,4 @@ report).
 | 12-20 04:35 | X315/bench | REQ | - | 16 physical cores 80G 3h; matched RawTangent whole vs defs and typed syntax, second row Mid. Read-only 33707756, 4x4 cores. (swarm/X315/cluster/README.md) |
 | 12-20 04:47 | X315/build | REQ | - | 12 cores 192G 8h. Private cached Lake on 2df7ddd (stage ORCH tar), all affected roots, axiom checks and X235 traversal of 20. Can run beside bench. (swarm/X315/cluster/README.md) |
 | 12-20 04:48 | X315/families | REQ | - | Same tar as build. 16 physical cores, 96G, 3h. Matched per-family measurements for 6 selected modules, 4x4 cores, no M273 giants. (swarm/X315/cluster/README.md) |
+| 12-20 09:59 | X315/weights | REQ | - | 16 physical cores 96G 4h. EndForceN alone still 1715 s. Type wC in six modules, paired profiles and cached Lake plus axioms on 8ba1846 from X315/build 33815017. Stage archive as for build. (swarm/X315/cluster/README.md) |
