@@ -129,8 +129,7 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
 30. **16:50:** `QS.CauchyKovalevskaya` sorry-free (M312, M315, M324); the witnesses of B4.4, A4, B4.4b, B4.4c, Propositions A, B too.
    Open for witnesses: `unitStrengthCollar` (M327, meridianArc). Running: M318 (Prop B core), M322, M323 (J2), M327, X321, X322
    (B4.5 cores), M279 (resumed 16:39), M328 brief writer. M327 restarted 16:38 in a fresh session after a false-positive safety flag.
-31. **17:07, the user: the laptop is in power-save mode for the next hours.** Local timings from then on are slower and not
-   comparable with earlier ones (told M279, M328). Tell referees who compare local timings.
+31. **17:10, the user: power-save mode, withdrawn at 17:08** (the laptop stays in normal mode; M279 and M328 told both times).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
