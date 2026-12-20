@@ -21,6 +21,10 @@ where `B ∥ K` (zero-speed bands), hence everywhere by continuity (their bounda
 chart of each level gives constancy on the level; the inverse function theorem gives smoothness.
 Force balance, the pressure and the primitive phase are not used.
 
+`of_charts` is the same argument with only the fields it reads: an equilibrium on `U`, a regular
+label on `U \ Γ`, one joint chart per level and the rotation. It is B6 of `QS.Rigidity` (lane
+M282), whose fillings are not angular; `of_rotation` is its case of an angular filling.
+
 `ForceFreeProfile_of_angularRigidity : AngularRigidity → ForceFreeProfile` is the full
 implication; `QS.ForceFreeProfile.proof` applies it to `QS.AngularRigidity.proof`. -/
 
