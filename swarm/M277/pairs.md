@@ -186,8 +186,9 @@ plateau is Theorem F (the two equations left by the exact run `pairs/pairs_2_1_p
 on the whole box. $\square$
 
 At the refined midpoints X162's rows with the kernels vanish to $5\cdot10^{-32}$ and $j_2$ comes out as $10^{-30}$
-([closed_check_rows.txt](closed_check_rows.txt)). Both curves wind once about their symmetry axis with monotone
-polar angle, so they are unknotted (numerical, [knot_type.txt](knot_type.txt)). They are admissible in all three
+([closed_check_rows.txt](closed_check_rows.txt)). **Both are certified unknotted**: each winds exactly once about a
+line with angular momentum of one sign on the whole box ([unknot_certify.txt](unknot_certify.txt); see
+[classification.md §7](classification.md)). They are admissible in all three
 conventions; at fourth order X152 §4.1 removes them.
 
 **Proposition I′ (interval arithmetic with a tail bound of this lane, not reviewed).** With the generalised tail
@@ -198,9 +199,9 @@ bound of [closed_certify2.py](closed_certify2.py) (see [classification.md §7](c
 
 | $p/q$ | $A$ | $\omega$ | $J$ | $\mathrm{pp}$ | $V_1$ | $w$ | shape (numerical) |
 |---|---|---|---|---|---|---|---|
-| 1/3 | 1.3796738119261201924 | 0.7874713046281128701 | 0.66350223100904084159 | −4.75965714702 | 4.55203757042 | 3 | winding −2, trefoil |
+| 1/3 | 1.3796738119261201924 | 0.7874713046281128701 | 0.66350223100904084159 | −4.75965714702 | 4.55203757042 | 3 | closed 2-braid (certified); trefoil |
 | 2/3 | 3.2434332496859334753 | 0.49357040415396405420 | −0.35222608121230874474 | −1.08902330930 | 1.75995688894 | 3 | winding −1, unknotted |
-| 1/4 | 1.2183120270674104472 | 0.67528610829109798508 | 0.56322820476322427975 | −2.31576240466 | 2.48695602301 | 4 | winding −3: closed 3-braid, 8 crossings of one sign, determinant 3 (as the torus knot (3,4)) |
+| 1/4 | 1.2183120270674104472 | 0.67528610829109798508 | 0.56322820476322427975 | −2.31576240466 | 2.48695602301 | 4 | closed 3-braid (certified); 8 crossings of one sign, determinant 3 (as the torus knot (3,4)) |
 | 3/4 | 2.1819689860826459082 | 0.42082170393244679162 | −0.37983541035228551731 | −0.415662261815 | 0.389780625605 | 4 | winding −1, unknotted |
 
 *S−* ($n=-\omega$, $H=0$; second pair free, shear $j_2$ as on `x31`), six closed geometries, each with
@@ -209,9 +210,9 @@ $\mathrm{pp}$ certified nonzero, so admissible in the radial convention
 
 | $p/q$ | $A$ | $\omega$ | $J$ | $\mathrm{pp}$ | $j_2$ | $2w$ | embedding; shape (numerical) |
 |---|---|---|---|---|---|---|---|
-| 1/4 | 1.1606758585961574006 | 0.43536977294679077854 | 0.52033964809432054990 | −0.224535948584 | −0.0771706287293 | −4 | **certified embedded**; winding 5: closed 5-braid, 16 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
+| 1/4 | 1.1606758585961574006 | 0.43536977294679077854 | 0.52033964809432054990 | −0.224535948584 | −0.0771706287293 | −4 | **certified embedded**; closed 5-braid (certified); 16 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
 | 3/4 | 1.6296212633009390827 | 0.33979480296536830837 | 0.32424525913582318669 | 0.227495748904 | −0.00209498752814 | −4 | **certified embedded** (midpoint curve + perturbation bound); winding 3, shape not determined (the determinants of the projections disagree) |
-| 1/5 | 1.0252207697879635587 | 0.62534141842971708677 | 0.61088727818245407351 | −0.770996248015 | −3.35000551802 | −5 | **certified embedded**; winding −4: closed 4-braid, 15 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
+| 1/5 | 1.0252207697879635587 | 0.62534141842971708677 | 0.61088727818245407351 | −0.770996248015 | −3.35000551802 | −5 | **certified embedded**; closed 4-braid (certified); 15 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
 | 1/5 | 1.1335620215860339584 | 0.45110014511640973868 | 0.54420867697384542240 | −0.284452532582 | −0.184431763418 | −5 | undecided: passes within 0.001 of its symmetry axis |
 | 4/5 | 1.6184047075343060769 | 0.33622832297134575537 | −0.120979721299649195709 | 0.417151837083 | −0.420222405057 | −5 | **certified embedded** (midpoint curve + perturbation bound); winding −1, **unknotted** (numerical: a projection with four crossings and determinant 1) |
 | 4/5 | 1.5837692478730478752 | 0.28373233810051166094 | 0.46002743104412581695 | −0.000808838911061 | 0.605311390997 | −5 | **certified embedded** (midpoint curve + perturbation bound); winding −1, determinant 1, knot type not determined |

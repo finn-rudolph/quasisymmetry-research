@@ -269,13 +269,13 @@ box:
 
 | $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $w=ng$ | length | winding, knot type (numerical) |
 |---|---|---|---|---|---|---|---|
-| 1/3 | 2.0598933352217466145 | 0.9179841047460399478 | −0.29217368518453411593 | 1.3527553477419913 | 2.2104228288 | 10.26682042972491552 | 1, **unknotted** |
-| 1/4 | 1.4212458792686495177 | 0.75500322663885960529 | −0.19564213954030075000 | 1.43152359853053098 | 3.79209928652469 | 16.644128357308385436 | 1, **unknotted** |
+| 1/3 | 2.0598933352217466145 | 0.9179841047460399478 | −0.29217368518453411593 | 1.3527553477419913 | 2.2104228288 | 10.26682042972491552 | 1, **unknotted (certified)** |
+| 1/4 | 1.4212458792686495177 | 0.75500322663885960529 | −0.19564213954030075000 | 1.43152359853053098 | 3.79209928652469 | 16.644128357308385436 | 1, **unknotted (certified)** |
 | 1/4 | 1.4100975058392344476 | 0.66531141009013020348 | 0.19061556658647519720 | 0.138757946478971697 | 0.417121800030978 | 18.887952955228586732 | 1, unknotted (angle not monotone; a projection with two crossings) |
-| 2/5 | 3.300355433840915724 | 1.1175408631587832960 | −0.27657658128086321034 | 1.3870969591290581 | 3.10301172166618 | 14.055828995415566595 | 2, torus knot (2,5) |
-| 2/7 | 1.6344644374030072166 | 0.82493284738377730163 | −0.26000187797485086830 | 1.39441946919670746 | 5.91620052185651 | 26.658107559751195219 | 2, torus knot (2,7) |
+| 2/5 | 3.300355433840915724 | 1.1175408631587832960 | −0.27657658128086321034 | 1.3870969591290581 | 3.10301172166618 | 14.055828995415566595 | 2 (closed 2-braid, certified), torus knot (2,5) |
+| 2/7 | 1.6344644374030072166 | 0.82493284738377730163 | −0.26000187797485086830 | 1.39441946919670746 | 5.91620052185651 | 26.658107559751195219 | 2 (closed 2-braid, certified), torus knot (2,7) |
 | 2/7 | 1.5925273438610879749 | 0.71623215375453711138 | 0.26732071077459700502 | 0.22979712870734999 | 1.12294588599462 | 30.703939302151506455 | 2, knotted (determinant 7) |
-| 3/7 | 4.531004850166482871 | 1.2864251369919982639 | −0.25439860423229959965 | 1.487403599580658 | 4.04680571673615 | 17.094775236240848230 | 3, closed 3-braid, determinant 1 (as the (3,7) torus knot) |
+| 3/7 | 4.531004850166482871 | 1.2864251369919982639 | −0.25439860423229959965 | 1.487403599580658 | 4.04680571673615 | 17.094775236240848230 | 3 (closed 3-braid, certified), determinant 1 (as the (3,7) torus knot) |
 
 The radii are below $5\cdot10^{-19}$ for $A,\omega,J$ and below $6\cdot10^{-16}$ for $n$; the boxes and the constants
 $b_{20},b_{02},c_{30},c_{12},I_4,j_2$ ($b_{11}=0$) are in [forcefree_certify.txt](forcefree_certify.txt) (first row)
@@ -302,7 +302,14 @@ neighbouring cells. $\square$
 crossings and knot determinant of three projections). A curve that winds once with monotone angle is unknotted; a
 closed 2-braid with 5 or 7 crossings of one sign is the torus knot $(2,5)$ or $(2,7)$. **So the angles with $p\ge2$
 give knotted axes here, and the unknotted certified members are the first two rows** (three and four field periods).
-The knot types are numerical, not certified.
+
+*Certified shapes* ([unknot_certify.py](unknot_certify.py), [unknot_certify.txt](unknot_certify.txt)). For the first
+two rows unknottedness is proved in interval arithmetic: with a line $\ell$ taken from the float computation, the
+angular momentum $G=X\,Y'-Y\,X'$ of the projection along $\ell$ is positive on every cell of the whole certified box
+(least lower bound 0.42 and 0.59) and the projection winds exactly once about $\ell$; so every half-plane bounded by
+$\ell$ meets the curve once, and the curve is a closed braid on one strand. The same computation certifies that rows
+4, 5 and 7 are closed braids on 2, 2 and 3 strands about a line; which braid, hence which knot, is numerical. For
+rows 3 and 6 the angle is not monotone and nothing is certified about the knot type.
 
 The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{pp}$, and closure criterion.
 
@@ -316,8 +323,8 @@ closed, embedded, force-free members are certified ([closed_certify2_ff.txt](clo
 
 | $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $w=ng$ | length | shape |
 |---|---|---|---|---|---|---|---|
-| 1/2 | 1.5037704534496836774 | 1.0988947517152711919 | 1.0196588984536440921 | 0.42794037430798200 | 0.389427989932619 | 5.717731654803270365 | **unknotted, certified**: total curvature $2.14\pi<4\pi$ (Fáry–Milnor) |
-| 1/3 | 1.4638217120572703042 | 0.7942325132094233356 | 0.63865927347360655964 | 0.125212888078427388 | 0.236479027229293 | 11.866522465423488649 | winding −2, trefoil (numerical) |
+| 1/2 | 1.5037704534496836774 | 1.0988947517152711919 | 1.0196588984536440921 | 0.42794037430798200 | 0.389427989932619 | 5.717731654803270365 | **unknotted, certified** twice: total curvature $2.14\pi<4\pi$ (Fáry–Milnor), and it winds once monotonically about a line |
+| 1/3 | 1.4638217120572703042 | 0.7942325132094233356 | 0.63865927347360655964 | 0.125212888078427388 | 0.236479027229293 | 11.866522465423488649 | closed 2-braid (certified); trefoil (numerical) |
 | 2/3 | 3.1097349174775533169 | 0.47689589779805929997 | −0.29676976819032464726 | 0.74206242767833574 | 2.33403903589215 | 19.762757457729872927 | winding −1, unknotted (numerical: a projection with two crossings) |
 
 The first row is the simplest closed force-free third-order solution found: **two cells, embedded, unknotted**, with

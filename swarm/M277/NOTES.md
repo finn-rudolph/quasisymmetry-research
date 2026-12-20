@@ -1,4 +1,4 @@
-STATUS 09:49 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 21 with embedding: ten force-free members of x31 (the two-cell one certified unknotted), six plateau members with a first pair at om = n/2, six members with a second pair and shear at om = -n (five embedded); 13 of the 22 use this lane's generalisation of X31's tail bound and three a perturbation bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:49 | next: return
+STATUS 09:56 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 21 with embedding, five certified unknotted (force-free with two, three, four cells; first pair at om = n/2 with three, four cells): ten force-free members of x31, six plateau members with a first pair, six members with a second pair and shear at om = -n; 13 of the 22 use this lane's generalisation of X31's tail bound and three a perturbation bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:56 | next: return
 
 # M277 notes
 
@@ -123,6 +123,14 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   ratio 0.19): undecided, stopped there. Exit 0. So S-: five of six embedded; the first 4/5 member is unknotted
   numerically (knot_type2.txt: four-crossing projection with determinant 1).
 - **components (09:49):** x31_m1_pair.closed_certified extended.
+- **unknot_certify.txt (09:54):** for every certified closed member: line ell from a float computation (symmetry axis),
+  cells of the whole box with |x - x_c| <= h/2, |T - T_c| <= amax h/2, G = X Y' - Y X' in ball arithmetic, winding as
+  the sum of arg(z_{i+1}/z_i). CERTIFIED UNKNOTTED (G of one sign, winding 1): ff first 1/3 (least |G| 0.42), ff first
+  1/4 (0.59), fp first 1/3, fp first 1/4, ff 1/2. Certified closed braids on more strands: ff 2/5 (2), ff first 2/7 (2),
+  ff 3/7 (3), ff second 1/3 (2), fp second 1/3 (2), fp second 1/4 (3), sm 1/4 (5), sm first 1/5 (4). No certificate
+  (angle not monotone, or enclosure too wide): ff second 1/4, ff second 2/7, ff 2/3, fp 2/3, fp 3/4, sm 3/4, sm second
+  1/5, both sm 4/5. Exit 0. Evidence: interval arithmetic, internally checked (in X31's range with X31's stepper).
+- **components (09:56):** unknottedness added to x31.closed_force_free and first_pair_p2.closed.
 
 ## Observations (structure)
 

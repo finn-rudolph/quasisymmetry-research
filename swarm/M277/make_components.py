@@ -234,6 +234,7 @@ T5 = "2026-12-20 08:50 EST"
 T6 = "2026-12-20 09:07 EST"
 T7 = "2026-12-20 09:44 EST"
 T8 = "2026-12-20 09:49 EST"
+T9 = "2026-12-20 09:56 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -304,6 +305,11 @@ for e in E:
                                   "unknotted, numerical). In all ten certified closed embedded force-free members")
         e["history"].append(T7 + ": 'closed_force_free' extended by three members certified with the generalised tail "
                                  "bound; nothing removed")
+        e["closed_force_free"] += (". CERTIFIED UNKNOTTED (interval arithmetic, swarm/M277/unknot_certify.txt: winds once "
+                                  "about a line with angular momentum of one sign): the members p/q = 1/2, the first 1/3 "
+                                  "(A = 2.0598...) and the first 1/4 (A = 1.4212...); certified closed braids on 2, 2, 3, 2 "
+                                  "strands: 2/5, first 2/7, 3/7, second 1/3")
+        e["history"].append(T9 + ": 'closed_force_free' extended by the unknottedness certificates; nothing removed")
 PCHECK = "swarm/sw run M277 swarm/M277/pairs_shear.py {} ; swarm/sw run M277 swarm/M277/pairs_analyze.py"
 E.append(dict(
     label="m23_pair_shear", time=T3, history=[T3 + ": first version (S+ of pairs.md)"],
@@ -421,7 +427,9 @@ E.append(dict(
                                                  T6 + ": 'closed' extended by two certified closed embedded members; "
                                                  "the numerical text kept",
                                                  T7 + ": 'closed' extended by four members certified with the "
-                                                 "generalised tail bound; nothing removed"],
+                                                 "generalised tail bound; nothing removed",
+                                                 T9 + ": unknottedness of the first two members certified; nothing "
+                                                 "removed"],
     convention="literal: three parameters, shear free. Plateau = radial: the slice j2 = 0, two parameters, NEW as a "
                "third-order family (X152 axis.md 4.1 knows the case R = 1/2 and removes it at level 4)",
     branch="transported: first pair (index 1); needs w in Z on a closed axis",
@@ -448,7 +456,8 @@ E.append(dict(
            "J = -0.32294996921166004942, I2 = 1.621029853784928178, pp = -8.94392561324, V1 = 6.89580885706, w = 3; "
            "p/q = 1/4, A = 1.4974260665268326026, om = 0.8687119879355737510, J = -0.40976042239124087216, "
            "I2 = 0.8910715526478305887, pp = -6.50459552074, V1 = 3.74371910384, w = 4; both pass X162's rows at 40 "
-           "digits (closed_check_rows.txt) and are unknotted (numerical, knot_type.txt: winding 1, monotone angle). "
+           "digits (closed_check_rows.txt) and are unknotted (numerical, knot_type.txt: winding 1, monotone angle; "
+           "CERTIFIED in interval arithmetic " + T9 + ", unknot_certify.txt). "
            "Added " + T7 + ", certified with this lane's generalisation of X31's tail bound (not reviewed; "
            "closed_certify2_fp.txt): four more closed EMBEDDED plateau members with V1 != 0: p/q = 1/3 "
            "(A = 1.3796738119261201924, om = 0.7874713046281128701, J = 0.66350223100904084159, pp = -4.75965714702, "
@@ -471,7 +480,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T8, **COMMON, components=E)
+out = dict(lane="M277", updated=T9, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader
