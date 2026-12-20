@@ -1,0 +1,2 @@
+Q - [G-form + (d/3)F + (2/3)K(p'-3xp) + affine(p,Y)] = 0
+PASS
