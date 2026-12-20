@@ -1,0 +1,15 @@
+### control: X31's certified closed geometry (rho = 0, m = 3)
+A, om, J = 1.970733174548872494633012 0.8218172003859263997872757 0.0
+half cell length      = 1.911369494404897672611883
+angle of the normal lines theta/pi = 0.6666666666666666666666666
+distance of the lines d            = -9.327596666522071501835277e-28
+cell translation 2 d               = -1.865519333304414300367055e-27  (cell length 3.822738988809795345223765 )
+=> axis may close (d = 0 to the working precision)
+
+### the vacuum conic
+A, om, J = 3.748124305248884543159471 1.111694784915841711109319 0.3265095912609853531189224
+half cell length      = 1.412974449559741463708064
+angle of the normal lines theta/pi = 0.5880375914882177206032734
+distance of the lines d            = 0.04950799502330056392690172
+cell translation 2 d               = 0.09901599004660112785380343  (cell length 2.825948899119482927416128 )
+=> axis does NOT close: each cell is a screw motion with nonzero translation

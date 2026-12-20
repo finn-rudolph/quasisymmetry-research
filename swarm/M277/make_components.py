@@ -188,7 +188,41 @@ E.append(dict(
     sources=["swarm/X165/helix.md", "swarm/X165/examples.md", "knowledge/graph/bec5ac7b.md", "knowledge/graph/2d1e44ec.md"],
     check=CHECK.format("t_first"),
 ))
-out = dict(lane="M277", updated=T0, **COMMON, components=E)
+T1 = "2026-12-20 07:22 EST"
+E.append(dict(
+    label="x31_vacuum", time=T1, history=[T1 + ": first version (new in this lane)"],
+    branch="particular (in vacuum there are no pairs)", stratum="vacuum slice pp = I2 = I4 = 0 of x31; moving curvature, "
+           "G = (om - n)^2 (A^2 - 1) constant",
+    orbit=dict(K="A + sqrt(A^2 - 1) cos(2 om (l - l0))", sigma="D log k / om", tau="J - om / K", pairs="none",
+               conic=dict(om="om", J="(om - n) A")),
+    parameters=dict(free=[], constraints="q(A) = 124416 A^20 - 1373760 A^18 - 4114584 A^16 - 14081643 A^14 - 24281895 A^12 "
+                    "- 39837619 A^10 - 37821415 A^8 - 32466505 A^6 - 8025677 A^4 - 321881 A^2 + 5436403 = 0, A > 1 "
+                    "(one real root); s = om/n the common root of h(A, s), g(A, s) (swarm/M277/vacuum_point.txt); "
+                    "n^2 = A (4s - 5)/(2 (A^4 - 1)(s - 1)^2 (2s - 3))"),
+    values=dict(A="3.7481243052488845431594708108093524855216698768213",
+                om_over_n="1.0850227682025682316313461367627901927099744213521",
+                n_squared="1.0497682502201351982314051355478588395388693304764",
+                n="+-1.0245819880420186257605963158104287263829601030258",
+                om="1.1116947849158417111093190665476763222853125182157 (times sign n)",
+                J="0.32650959126098535311892237835394023434320129215038 (times sign n)"),
+    constants=dict(I2="0", pp="0", I4="0", b11="0", c21="0", c03="0 (gauge)",
+                   b20="0.5219192180408010665422362759294955095065", b02="-0.06310355016176716508910986083329468320343",
+                   c30="0.2007428918167711173263702744185751654901", c12="-0.02983449143110201799321878011689362770214",
+                   j2="-0.04000939142634832842178398504647365728103 (times sign n)",
+                   exact="X31's rational functions at the point"),
+    dimension=0,
+    real_points="one orbit, and its image under the reflection (n, om, J, j2 -> their negatives)",
+    periodic="yes, period pi/om = 2.8259...",
+    closed="no: the cell motion is a screw with translation 2 d = 0.0990 and angle 2 theta, theta/pi = 0.5880 "
+           "(numerical, 25 digits; swarm/M277/vacuum_closure.txt)",
+    evidence="CLAIM, internally checked: exact elimination over Q on X31's ACCEPTED family; exact mod p on X162's rows "
+             "(4 points, 3 primes) and on X151's polar chart over X87's exporter (R_j = 0, j <= 24); closure numerical",
+    sources=["swarm/M277/vacuum_x31.txt", "swarm/M277/vacuum_point.txt", "swarm/M277/vacuum_tower.txt",
+             "swarm/M277/vacuum_closure.txt"],
+    check="swarm/sw run M277 swarm/M277/vacuum_point.py",
+    fourth_order="fails P5: X151 Theorem P needs om/n = 1 or 1/2",
+))
+out = dict(lane="M277", updated=T1, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

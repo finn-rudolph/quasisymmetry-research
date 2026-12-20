@@ -1,0 +1,11 @@
+X31 closed forms at the point: pp = 0 I4 = 0 I2 = 0
+prime 1000651 point {'A': 533431, 's': 943885, 'n': 284924, 'om': 526980, 'J': 171700} alpha = 0
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+vacuum conic R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  m= 6: rank state 6 (tangent dim at fixed constants 1); rank all 7 (tangent dim with constants 12)
+  m=10: rank state 6 (tangent dim at fixed constants 1); rank all 11 (tangent dim with constants 8)
+  m=14: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=18: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=24: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+PASS
