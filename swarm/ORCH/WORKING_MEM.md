@@ -59,6 +59,8 @@ was already running and continues.
    cores 0-1, 3 GB, 4 h): LAUNCHED 07:00 with PRESSURE_ALLOW_CLAUDE=1. X315 (paused on 0-3) resumes on 2-3 or on
    the first free block. P1's plan done (rounds/R25/rigidity_formalization/plan.md): 41 + bridges B1-B6; B4
    (collar, cb833b77) is the bulk; next lane proposed: L1, the B4 split.
+11. **M280** (B4 split for QS.Rigidity; repository, Fable 5.2 xhigh, cores 2-3, 3 GB, 4 h; the user's go 20 Dec):
+   brief writer started 07:14; launch when ready. Opus referee when it ends.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
