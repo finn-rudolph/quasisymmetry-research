@@ -53,5 +53,12 @@ STATUS 12:06 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6)
   even (c00, c10, c20) with odd (c01, c11) data. omega = 0 on the wobble (only QS-through-degree-2 low content)
   and on breathing alone; the quadrature cross term is nonzero. Crude Gamma_<=3/sqrt|w0| = 0.81 (n=1), 0.79 (2),
   1.66 (3), 2.45 (4), 2.99 (5), 3.39 (6) (omega4.txt).
+- 12:06 omega_check.py/omega_check.txt: direct field-line integration (Newton closed orbit, central-difference
+  monodromy, Richardson in delta = 2e-3, 1e-3) reproduces G_tot of omega3 for n = 2: breathing + i wobble
+  [[-0.004,-276.49],[-12.51,-0.003]] vs [[0,-276.46],[-12.57,0]]; wobble alone and breathing alone G = 0 (1e-5);
+  rotating ellipse iota0 = 7.996e-6 vs 8.0e-6. breathing + i wobble alone is hyperbolic (|S| > |omega|): the
+  S-cancelling O(delta^2) n = 0 Hessian is needed.
+- Literature (quick): the non-QS sigma equation is the omnigenous/QI near-axis one (Plunk-Landreman-Helander 2019,
+  Camacho Mata-Plunk-Jorge 2022); no explicit (T1)/(T2) found.
 - Not feasible here: an M13-type outward continuation (rho_max .45-.6) to test the rho^4 extrapolation to the edge
   (M13 used 4 cores, 6 GB and 2-4 h per stall); recorded as next step.

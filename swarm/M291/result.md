@@ -258,6 +258,16 @@ w0 -> 0 unless the degree-1 residual grows.
     (c00, c10, c20) with the odd data (c01, c11): H is block off-diagonal.
   - Checks: the trace vanishes after closure; omega = 0 on the n = 1 rigid motions; the rotating ellipse (x +- iy)^2
     gives |iota0| = 4 delta^2/n, the classical value.
+  - Independent numerical check by direct field-line integration (`omega_check.py` -> `omega_check.txt`, n = 2).
+    It finds the closed orbit by Newton on the return map, the monodromy by central differences, and the limit by
+    Richardson extrapolation in delta = 2e-3, 1e-3. The results reproduce G_tot:
+    - breathing + i wobble: (M - I)/delta^2 = [[-0.004, -276.49], [-12.51, -0.003]] against the sympy
+      [[0, -276.46], [-12.57, 0]].
+    - wobble alone and breathing alone: G = 0 to 1e-5.
+    - rotating ellipse: iota0 = 7.996e-6 against the predicted 8.0e-6.
+
+    For breathing + i wobble the symmetric part is larger than omega (det G < 0, hyperbolic). The O(delta^2) n = 0
+    Hessian that cancels S is therefore needed to make the axis elliptic.
 - Exact: omega vanishes on the vertical wobble, which is the only low content that is QS through degree 2 at first
   order. It also vanishes on the breathing mode 1 - n^2 x + n^2(n^2+1)/2 x^2 on its own (`omega3.txt`, n = 2..6).
   Transform needs the two in quadrature (cross term nonzero). So **near the circle, no first-order perturbation that
@@ -372,6 +382,7 @@ None. Every script listed below finished, and its output file is complete.
 - `circle.py`/`circle.txt`: near-circle kernel.
 - `omega3.py`/`omega3.txt` and `omega4.py`/`omega4.txt`: near-circle O(delta^2) transform form and its cost. They
   supersede `omega.py`/`omega.txt` and `omega2.py`/`omega2.txt`.
+- `omega_check.py`/`omega_check.txt`: field-line integration check of G_tot.
 - `sigma_sym.py`/`sigma_sym.txt`: identity (T), exact.
 - `identity.py`/`identity.txt`: (T) on design axes. It supersedes `torsion.py`/`torsion.txt` and
   `elong.py`/`elong.txt`.
