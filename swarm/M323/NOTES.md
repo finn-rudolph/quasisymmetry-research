@@ -1,4 +1,4 @@
-STATUS 16:35 | now: proving advance_continuousOn (Theta continuous in t on known leaves) | since last: INBOX read (use whole time); 7.3 proved up to advance_continuousOn: winding_integral, advance_known_leaf, glue | next: advance_continuousOn, then end checks 18:05, result.md
+STATUS 16:56 | now: shear_formula proved up to 1 named lemma advance_first_variation (FV identity, C.1-C.3) | since last: 7.3 fully proved (advance_known_leaf, winding_integral, advance_continuousOn); Theta differentiable under the integral (advance_hasDerivAt_integral); origin/swarm merged | next: scope FV, end checks at 18:05, result.md
 
 # M323 notes
 
