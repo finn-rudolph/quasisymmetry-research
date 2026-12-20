@@ -1,4 +1,4 @@
-STATUS 13:20 | now: final read of result.md, then the final message | since last: Theorem KC (circle case for every K: an (R) torus of circle lines in a finite-harmonic class-K chart is of revolution; induction by hand, exact for K = 3..6 in circle_general.txt) | next: sync, INBOX, finish well before 14:49
+STATUS 13:35 | now: finishing (result.md final, sync, final message) | since last: K=4 numerical survey (k4_survey.txt: 20 random constant-speed curves with top harmonic 4 have only the trivial variation; 1 of 10 minimisations found a special curve with a second one); result.md reviewed end to end and corrected | next: return
 
 # M295 notes
 
@@ -47,6 +47,11 @@ is established, with level and file:
    Circle lines on C, any K: on U1 = {gamma_s != 0}, descending in k: volume harmonic k = 2 gamma_s x_k, tangential
    order-n harmonic k = (k-2) i gamma_s z_{k-1}; at the end l*H1 + aR*T1 = gamma_s mu R. So the planes cannot turn.
    For K >= 4 only non-circular lines remain open.
+3g. **K = 4 survey** (NUMERICAL, k4_survey.py -> k4_survey.txt). Generic constant-speed curves with top harmonic
+   4: kernel of (i), (ii) = span(X_tau) at 20 random points; a minimisation found one curve with a second
+   variation, |d_1..d_4| ~ (0.514, 0.094, 0.0027, 1.414). First run printed nothing (output buffered, killed at
+   500 s); rerun with flushed output and fewer trials finished in ~90 s. A 40-trial rerun was not done (that
+   Bash call was denied; not retried).
 3e. **Harmonic-morphism charts** (hm_chart.py). zeta - t^2 conj(zeta) + 2 t z = t h(t), Phi = arg t: polynomial h
    of degree d gives d+1 harmonics, beta = 0, null top coefficient. Degree 1 exact: mu = (1+r^2)/(2r), harmonic 2
    of |X_tau|^2 is -4 h1^2 r^6/(1+r^2)^6, so no (R) line unless h1 = 0. First version (sympy trig integrals) and

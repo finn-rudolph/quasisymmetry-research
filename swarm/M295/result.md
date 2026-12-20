@@ -37,8 +37,10 @@ nothing about exceptional parameter values. Nothing here is refereed.
 Scripts: `tower.py` → `tower.txt` (ALL OK), `exclude.py <family>` → `exclude.txt`, `k1_check.py` → `k1_check.txt`
 (31 lines, all PASS), `k2_check.py` → `k2_check.txt` (22 lines, all PASS), `k3_lines.py <family>` → `k3_lines.txt`
 (rank tables of all six families), `k3_shape.py` → `k3_shape.txt` (ALL OK), `k3_circle.py` → `k3_circle.txt`, `k3_circle2.py`
-→ `k3_circle2.txt` (ALL OK), `circle_general.py K` → `circle_general.txt` ($K=3,\dots,6$, ALL OK), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
-except `hm_chart.py` runs in under a minute with `swarm/sw run M295 swarm/M295/<script>`.
+→ `k3_circle2.txt` (ALL OK), `circle_general.py K` → `circle_general.txt` ($K=3,\dots,6$, ALL OK),
+`k4_survey.py` → `k4_survey.txt` (numerical only, §10), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
+except `hm_chart.py` and `k4_survey.py` (about 90 s) runs in under a minute with
+`swarm/sw run M295 swarm/M295/<script>`.
 
 **The addendum's primary target** (type (R) in $\mathcal K$, finitely many line-time harmonics, current allowed) is
 therefore closed for $K\le3$ with any current profile (K1, K2, K3), closed for every $K$ in vacuum fields of the
@@ -473,7 +475,12 @@ No run is in progress. One run ended without its answer: the degree-2 case of `h
    by the count 18 − 14 − 1), find the subvariety where (i), (ii) of K3 step 2 have solutions besides $X_\tau$, and
    look for a shape invariant that is monotone along those variations. If there is a closed loop of shapes along
    which the variations are allowed, it is a candidate for a nonrevolution (R) torus, and the next test is the
-   order-$n$ system of KC at non-circular lines.
+   order-$n$ system of KC at non-circular lines. A first numerical look (`k4_survey.py` → `k4_survey.txt`,
+   floating point, numerical evidence only): at 20 random points of the constant-speed variety with top harmonic 4
+   the solutions of (i), (ii) are the multiples of $X_\tau$ (second-smallest singular value 0.013 to 0.35); 1 of 10
+   minimisations of the second-smallest singular value over the variety reached a curve with a second variation
+   ($|d_1|,\dots,|d_4|\approx0.514,\,0.094,\,0.0027,\,1.414$, singular value $9\cdot10^{-11}$). So, as at $K=3$,
+   the lines that can sit on an (R) curve form a thin special set, and finding it exactly is the next step.
 2. A theorem for all polynomial $h$ from Lemma B: count the places at infinity of $A_c$ against the linear growth
    of $h$.
 3. All-parameter elimination for the general cubic and the three-wire family (the slice computations take
