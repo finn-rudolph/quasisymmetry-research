@@ -63,3 +63,29 @@ What the brief changed against the request:
   set". For analytic fields a local Killing field extends, so this is the natural form. It also excludes screw
   symmetries. Each existence lane proved this form.
 - It names the vacuum transverse case as harder, because it is open even for smooth fields (3c2a0e8c).
+
+## Addendum 10:55: sources
+
+- **Generator-degree exclusions** (the main finite-harmonic result): X170 REVIEW C9–C10, `swarm/X170/rational.md`
+  Theorems 1–2 and `orbits.md`; facts dbb32847 and d5878711, both ACCEPTED. They exclude transverse designs with
+  trigonometric generator orbits, unless the torus is one of revolution. Two windows remain: a static
+  $J$-divisible top harmonic, and form (2) at $J=1$. X169 restricts planar lines (f8a0624e, 9d82e1fc; 74af2f38
+  open).
+- **Resonant finite spectrum:** X170 C6 (a63fcd5b) and A1–A9 (63f3e5d1, c8f8fa67, 97d4a312, e7405adc). Every one
+  needs shear, plus nonconstant pressure for A1–A9. So type (R) at zero shear in $\mathcal K$ is not excluded. It
+  is now the primary target.
+- **Finite embedding spectra** preclude only shear: 71828523, 26c2e7eb, 2bc5eeb3.
+- **Vacuum data:**
+  - X145: c88d7cfc, and the rational case of fed719ab. A single torus, any filling.
+  - X149: 35a48f9c, fefb7665, 14ac0715. Quasi-poloidal ($M=0$) only, filled vacuum, a broad list of closed-form
+    potentials.
+  - X140: a03ad950, a normal-order condition for resonant vacuum tori.
+- **Two-torus results only:** M183 B″ and Theorem D (`swarm/M183/result.md` §§3.1, 5; 2229f7c4).
+- **Published families:** 2e5d241d, a8cbc327.
+- **X141, X144, X148:** a grep found no finite-harmonic exclusion in them.
+- **Smooth scope:** vacuum fields and fields with constant $\lambda$ are analytic (elliptic regularity), so
+  smoothness enters only through $\lambda$ on $D$ or through $p(\psi)$.
+  - Proposition A is ACCEPTED for smooth $\mathcal K$ (93bf8dad).
+  - X167's mechanism (5a842a33, `swarm/X167/REVIEW.md` L23) fails the strong non-symmetry requirement.
+  - The localized "symmetric field, nonsymmetric choice of $S$" construction is flagged for the user. They may
+    want to rule on it explicitly.

@@ -153,3 +153,118 @@ Leave shear and shells to those lanes.
 
 If you work in vacuum, also read [X145 vacuum.md](../X145/vacuum.md), to avoid the excluded harmonic-morphism
 cases.
+
+## Addendum 10:55 (the user)
+
+The user raised two points. Does the repository already exclude finite-harmonic constructions? And smooth,
+non-analytic closed-form fields now count. Both change the angle.
+
+### 1. What finite-harmonic exclusions exist
+
+"Finite" means different things in different facts. Each line below gives the finiteness hypothesis, the setting
+and what is excluded. All are single-torus statements unless marked.
+
+- **Position along the QS generator orbits.** Finite Cartesian Fourier degree $n$ of the embedding in generator
+  time, with arbitrary dependence on magnetic time; transverse QS; one torus; no shear or pressure hypothesis.
+  These results are stated in X170's analytic filling, and analyticity along $\mathbf B$ from one analytic orbit
+  suffices (X170 C9).
+  - Irrational transform: excluded ([dbb32847](../../knowledge/graph/dbb32847.md)).
+  - Rational transform $p_0/q_0$ with $J=|Mp_0-Nq_0|>1$: the generator is a physical rotation, so the torus is a
+    torus of revolution. Two exceptions remain: the top harmonic is static along $\mathbf B$, with $J\mid n$ and
+    $n\ge\max(2J,J+3)$ ([d5878711](../../knowledge/graph/d5878711.md);
+    [X170 rational.md](../X170/rational.md) Theorem 1).
+  - $J=1$: the only extra possibility is (2) of rational.md, congruent strictly star-shaped planar lines,
+    $X(t,u)=Z(u)+\mathrm{Rot}_a(ku)R_0r(t)$ with $Z'=v(u)\,\mathrm{Rot}_a(ku)R_0e_3$ and $v$ a nonconstant
+    trigonometric polynomial of mean zero. The planar-line results of X169 restrict it further
+    ([f8a0624e](../../knowledge/graph/f8a0624e.md), [9d82e1fc](../../knowledge/graph/9d82e1fc.md),
+    [74af2f38](../../knowledge/graph/74af2f38.md), open).
+
+  For this lane: X144's helicity $(1,2m)$ at $\iota=m$ has $J=m$. Take a transverse design in $\mathcal K$ whose
+  chart is trigonometric jointly in $(\sigma,\tau)$, with $k$ affine in a uniform $\sigma$. Its generator orbits
+  are trigonometric, so it is excluded outside these windows.
+- **Along field lines, resonant.** Finite spectrum in constant-speed time forces circles and more, but only **with
+  shear** ([a63fcd5b](../../knowledge/graph/a63fcd5b.md), X170 C6). On a torus of type (R), $|\mathbf B|$ is
+  constant along each line, so line time is constant-speed time. Class $\mathcal K$ has zero shear. **Not
+  covered.**
+- **$|\mathbf B|^{2/k}$ a Laurent polynomial in joint Boozer angles** with a common finite support bound on a collar:
+  resonant, with shear and nonconstant pressure
+  ([63f3e5d1](../../knowledge/graph/63f3e5d1.md), [c8f8fa67](../../knowledge/graph/c8f8fa67.md),
+  [97d4a312](../../knowledge/graph/97d4a312.md), [e7405adc](../../knowledge/graph/e7405adc.md); X170 A1–A9).
+  Not covered: zero shear, or a single torus without a collar condition.
+- **Finite double spectrum of the embedding** in uniform magnetic time or joint Boozer angles on a collar. This
+  precludes shear and needs no QS ([71828523](../../knowledge/graph/71828523.md),
+  [26c2e7eb](../../knowledge/graph/26c2e7eb.md), [2bc5eeb3](../../knowledge/graph/2bc5eeb3.md)). Zero shear is
+  unaffected.
+- **Finite azimuthal spectrum on a torus of revolution**
+  ([0b4ac231](../../knowledge/graph/0b4ac231.md), X170 C7). Irrelevant here, because the torus must not be one.
+- **Two tori.**
+  - M183 B″: a nonsymmetric harmonic-morphism vacuum field has no two QS tori on which $|\mathbf B|^{-2}$ is a
+    trigonometric polynomial of the symmetry angle.
+  - M183 Theorem D: monomial rigidity at first order at the rapid-spin seed.
+  - [2229f7c4](../../knowledge/graph/2229f7c4.md) (accepted part).
+
+  None of these is a single-torus statement.
+- **Field data with finitely many harmonics, or rational data, in vacuum.**
+  - López and harmonic-morphism fields with rational data have no QS torus, for any filling
+    ([c88d7cfc](../../knowledge/graph/c88d7cfc.md); the rational case of
+    [fed719ab](../../knowledge/graph/fed719ab.md)).
+  - No QS torus with $M=0$ (quasi-poloidal) exists in a filled vacuum when the potential is an azimuth plus
+    finitely many corrections: elementary, separated or implicit terms, cylindrical Bessel terms, toroidal
+    harmonics, or circular filaments ([35a48f9c](../../knowledge/graph/35a48f9c.md),
+    [fefb7665](../../knowledge/graph/fefb7665.md), [14ac0715](../../knowledge/graph/14ac0715.md); X149).
+  - A resonant vacuum torus with $G$ vanishing to normal order two forces $c\nabla\phi$
+    ([a03ad950](../../knowledge/graph/a03ad950.md)). So a vacuum design of type (R) must have $G$ of exact normal
+    order one.
+- **Published explicit families** are not even weakly QS ([2e5d241d](../../knowledge/graph/2e5d241d.md)).
+
+I found no finite-harmonic exclusion in X141, X144 or X148 themselves.
+
+**What remains open for this lane.**
+1. **Type (R) in $\mathcal K$ at zero shear and constant pressure**, with finitely many line-time harmonics. This
+   is now the primary target. Prefer force-free ($\lambda\ne0$). In vacuum, avoid the harmonic-morphism
+   rational class and respect a03ad950.
+2. **The exceptional windows of the generator results:**
+   - for $J>1$, a static $J$-divisible top harmonic of degree at least $\max(2J,J+3)$;
+   - for $J=1$, form (2) of rational.md, which is itself an explicit torus shape and a natural closed-form
+     transverse target.
+3. **Transverse designs that are finite only in line time**, with non-trigonometric generator orbits, for
+   example a transcendental $k$.
+
+The brief's earlier "or force-free (T)" applies only in cases 2 and 3.
+
+### 2. Smooth, non-analytic fields
+
+**Scope.** Properties 1–5 stand, with "real analytic" in property 1 replaced by $C^\infty$, including the axis.
+Keep the strong sense of property 3: no nonzero Euclidean Killing field commutes with $\mathbf B$ on any open set.
+Report analytic and smooth results separately.
+
+**Closed form for smooth fields.** The vocabulary of the brief, plus finitely many occurrences of the flat function
+$E(x)=e^{-1/x}$ for $x>0$ and $E(x)=0$ for $x\le0$, and of expressions built from it by the allowed operations
+(for example the step $E(x)/(E(x)+E(1-x))$). A piecewise definition is allowed only in this form, so that one
+formula holds on $U$. Prove smoothness at the transition sets from these expressions, and prove every property
+exactly on each region.
+
+**Where smoothness can enter, and what it opens.**
+- **Only through a profile.** Vacuum fields are harmonic, and Beltrami fields with constant $\lambda$ solve an
+  elliptic system with analytic coefficients. Both are analytic. So a smooth non-analytic field needs a
+  nonconstant current or pressure profile.
+  - In $\mathcal K$, $\lambda$ is any smooth function on line space $D$, since $d\beta=\lambda\omega$. It need not
+    be a function of $\psi$: this is a free function of two variables.
+  - With $dp\ne0$, the profile $p(\psi)$ can be flat.
+- **Flat switching of current.** Current can be supported only inside, or only outside, a band of line space, with
+  infinite-order contact. Gluing two exact solutions needs them to agree to infinite order across the joining
+  torus. That is X167's mechanism, and it needs an exact family with a free profile. Proposition A is ACCEPTED for
+  smooth $\mathcal K$, so the candidate test still applies.
+- **The analytic exclusions of section 1 weaken only near $S$.** X170 C6 and C9–C11 and X149 use analyticity of the
+  filling, or along $\mathbf B$ on one orbit. If the flat pieces are active only away from $S$, the field is
+  analytic near $S$ and those results still apply. Smoothness helps the single-torus problem only where
+  non-analyticity reaches $S$.
+- **X167's local-rotation trick fails property 3 in the strong sense.** That trick rotates on a subsolid and loses
+  the rotation outward. Its QS tori are also tori of revolution. A variant would keep a rotation near $S$ and take
+  $S$ to be a non-revolution union of closed lines. That is the "nonsymmetric choice of surfaces" that Question 2
+  excludes, localized. It does not count here. If you find such a construction, write it down separately, so the
+  user can decide.
+
+**Next.** The flux label is already free in $\mathcal K$, so smoothness adds nothing there. The new freedom is a
+flat $\lambda$ on $D$, or a flat $p$. Use it only if your analytic route reaches an obstruction that a free profile
+would remove, and state which obstruction.
