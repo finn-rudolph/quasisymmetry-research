@@ -8,9 +8,11 @@ import QS.Proofs.FlatFrontierEstimatesPhysical
 import QS.Proofs.FlatFrontierEstimatesMean
 import QS.Proofs.FlatFrontierEstimatesRotating
 import QS.Proofs.FlatFrontierEstimatesStar
+import QS.Proofs.FlatFrontierEstimatesSubstitution
 
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
-The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, the chart facts
+The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, rule 3 in
+`FlatFrontierEstimatesSubstitution` (by the interpolation of C.2 for families), the chart facts
 and C.1 in `FlatFrontierEstimatesChart`, C.2 in `FlatFrontierEstimatesInterpolate`,
 the σ and h items of C.3 in `FlatFrontierEstimatesPhysical`, its Ψ - ψ item in
 `FlatFrontierEstimatesMean`, its B - B_* item in `FlatFrontierEstimatesStar`, C.5 in
@@ -22,11 +24,6 @@ namespace QS.FlatCollar
 open Set
 
 /-! ### Open parts, each with its exact statement -/
-
-/-- Rule 3, smooth substitution. Generic: it needs only `0 ≤ F` and `F → 0` on short slabs. -/
-public theorem smoothSubstitution_of (d : FlatCollar) (hF0 : ∀ τ ∈ Ioc 0 d.ε, 0 ≤ d.F τ)
-    (hF : ∀ c > 0, ∃ η ∈ Ioc 0 d.ε, ∀ τ ∈ Ioc 0 η, d.F τ ≤ c) :
-    d.SmoothSubstitution := sorry
 
 /-- Rule 4, azimuthal Fourier coefficients. Generic: no condition on `F`. -/
 public theorem modes_of (d : FlatCollar) :
@@ -64,7 +61,7 @@ public theorem closureRules_of (d : FlatCollar) (hd : d.Valid) : d.ClosureRules 
   mode_diff k _ := modeBound_diff d k
   product := bound_product d (F_nonneg_of_valid d hd)
   weaken := bound_weaken d (F_nonneg_of_valid d hd) (F_small d hd 1 one_pos)
-  smooth := smoothSubstitution_of d (F_nonneg_of_valid d hd) (F_small d hd)
+  smooth := smoothSubstitution_of_valid d hd
   modes := modes_of d
   polynomial k _ := modeBound_polynomial d k
   displace := displacedEvaluation_of d hd

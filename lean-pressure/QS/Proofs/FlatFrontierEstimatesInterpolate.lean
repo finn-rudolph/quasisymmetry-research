@@ -395,4 +395,217 @@ public theorem bound_one_of_order (d : FlatCollar) (hd : d.Valid) {g : Signal}
       positivity
     exact (hsub hτu y hy k hk).trans (mul_le_mul_of_nonneg_right (by linarith) hFτ)
 
+/-! ### Interpolation for uniform families
+
+The same argument with the constants uniform over an index type: rules 3 and 6 apply it to
+families of signals. -/
+
+section Fam
+
+variable {ι : Type}
+
+/-- Uniform estimate for a family on short strips with exponent `a`. -/
+def FBound (F : ℝ → ℝ) (a : ℝ) {E : Type} [NormedAddCommGroup E]
+    (g : ι → ℝ × ℝ × ℝ → E) : Prop :=
+  ∃ L ≥ 0, ∀ᶠ τ in 𝓝[>] (0 : ℝ), ∀ q, ∀ y ∈ strip τ, ‖g q y‖ ≤ L * F τ ^ a
+
+/-- The family estimate up to any positive loss of exponent. -/
+def FOrder (F : ℝ → ℝ) (a : ℝ) {E : Type} [NormedAddCommGroup E]
+    (g : ι → ℝ × ℝ × ℝ → E) : Prop :=
+  ∀ b : ℝ, 0 < b → b < a → FBound F b g
+
+/-- A family, smooth on the strip of width `ε'`, with each derivative uniformly bounded on
+short strips. -/
+def FGood (ε' : ℝ) {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (g : ι → ℝ × ℝ × ℝ → E) : Prop :=
+  (∀ q, ∀ y ∈ strip ε', ContDiffAt ℝ ∞ (g q) y) ∧
+    ∀ j : ℕ, ∃ C : ℝ, ∀ᶠ τ in 𝓝[>] (0 : ℝ), ∀ q, ∀ y ∈ strip τ,
+      ‖iteratedFDeriv ℝ j (g q) y‖ ≤ C
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ι → ℝ × ℝ × ℝ → E}
+
+theorem FGood.fderiv {ε' : ℝ} (h : FGood ε' g) : FGood ε' (fun q => fderiv ℝ (g q)) := by
+  refine ⟨fun q y hy => (h.1 q y hy).fderiv_right (by simp), fun j => ?_⟩
+  obtain ⟨C, hC⟩ := h.2 (j + 1)
+  refine ⟨C, ?_⟩
+  filter_upwards [hC] with τ hτ q y hy
+  rw [norm_iteratedFDeriv_fderiv]
+  exact hτ q y hy
+
+theorem FGood.bound_zero {ε' : ℝ} (_hε' : 0 < ε') (F : ℝ → ℝ) (h : FGood ε' g) :
+    FBound F 0 g := by
+  obtain ⟨C, hC⟩ := h.2 0
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
+  filter_upwards [hC] with τ hτ q y hy
+  rw [Real.rpow_zero, mul_one]
+  have := hτ q y hy
+  rw [norm_iteratedFDeriv_zero] at this
+  exact this.trans (le_max_left _ _)
+
+omit [NormedSpace ℝ E] in
+theorem FBound.weaken {F : ℝ → ℝ} {a b : ℝ} (h : FBound F a g) (hf : SRapid F) (hb : 0 ≤ b)
+    (hab : b ≤ a) : FBound F b g := by
+  obtain ⟨L, hL, h⟩ := h
+  refine ⟨L, hL, ?_⟩
+  filter_upwards [h, hf.le_one, hf.nonneg] with τ he hτ h0
+  exact fun q x hx => (he q _ hx).trans (mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge' h0 hτ hb hab) hL)
+
+variable {a b c ε' : ℝ} {F : ℝ → ℝ}
+
+theorem f_interpolate (hε' : 0 < ε') (hf : SRapid F)
+    (hg : ∀ q, ∀ y ∈ strip ε', ContDiffAt ℝ ∞ (g q) y)
+    (hb : 0 < b) (hab : b < a) (hbc : 2 * b ≤ a + c)
+    (h₁ : FBound F a g) (h₂ : FBound F c (fun q => fderiv ℝ (fderiv ℝ (g q)))) :
+    FBound F b (fun q => fderiv ℝ (g q)) := by
+  obtain ⟨A, hA, ha⟩ := h₁
+  obtain ⟨B, hB, hB'⟩ := h₂
+  have hδ : (0 : ℝ) < 1 / 4 := by norm_num
+  refine ⟨(2 * A + B * (1 + 1 / 4) ^ 2) * 2 / (1 / 4), by positivity, ?_⟩
+  filter_upwards [self_mem_nhdsWithin, Ioo_mem_nhdsGT hε', ha, hB', hf.mesh (sub_pos.mpr hab),
+    hf.le_one, hf.nonneg]
+    with τ (hτ : 0 < τ) hτε ha' hb' hmesh hle hF
+  intro q x hx
+  show ‖fderiv ℝ (g q) x‖ ≤ _
+  obtain ⟨v, hv, hdir⟩ := strip_cone hx
+  have hsτ : ∀ y ∈ strip τ, ContDiffAt ℝ ∞ (g q) y := fun y hy =>
+    hg q y (strip_mono' hτε.2.le hy)
+  have haux : ∀ t ∈ Ioc 0 (τ / 4), ‖fderiv ℝ (g q) x‖ ≤
+      (2 * (A * F τ ^ a) / t + (B * F τ ^ c) * (1 + 1 / 4) ^ 2 * t) * 2 / (1 / 4) :=
+    fun t ht => s_derivative_bound hsτ (ha' q) (hb' q) (by positivity) (by positivity) ht.1 hδ hv
+      fun w hw => hdir w hw t ⟨ht.1.le, ht.2⟩
+  rcases hF.eq_or_lt with hz | hp
+  · rw [← hz, Real.zero_rpow hb.ne', mul_zero]
+    have ha0 := (hb.trans hab).ne'
+    have hlim : Tendsto (fun t : ℝ => ((B * F τ ^ c) * (1 + 1 / 4) ^ 2 * t) * 2 / (1 / 4))
+        (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+      have ht : ContinuousAt (fun t : ℝ => ((B * F τ ^ c) * (1 + 1 / 4) ^ 2 * t) * 2 / (1 / 4))
+          0 := by fun_prop
+      simpa [ContinuousWithinAt] using ht.continuousWithinAt (s := Ioi 0)
+    refine le_of_tendsto_of_tendsto tendsto_const_nhds hlim ?_
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
+      (gt_mem_nhds (show 0 < τ / 4 by positivity))] with t ht (ht' : t < τ / 4)
+    have he := haux t ⟨ht, ht'.le⟩
+    rw [show F τ ^ a = 0 by rw [← hz, Real.zero_rpow ha0], mul_zero, mul_zero, zero_div,
+      zero_add] at he
+    exact he
+  have hpow : F τ ^ a / F τ ^ (a - b) = F τ ^ b := by
+    rw [← Real.rpow_sub hp, sub_sub_cancel]
+  have hpow' : F τ ^ c * F τ ^ (a - b) ≤ F τ ^ b := by
+    rw [← Real.rpow_add hp]
+    exact Real.rpow_le_rpow_of_exponent_ge hp hle (by linarith)
+  refine (haux _ ⟨Real.rpow_pos_of_pos hp _, hmesh⟩).trans ?_
+  calc _ = (2 * A * (F τ ^ a / F τ ^ (a - b)) +
+        B * (1 + 1 / 4) ^ 2 * (F τ ^ c * F τ ^ (a - b))) * 2 / (1 / 4) := by ring
+    _ ≤ (2 * A * F τ ^ b + B * (1 + 1 / 4) ^ 2 * F τ ^ b) * 2 / (1 / 4) := by
+        rw [hpow]; gcongr
+    _ = _ := by ring
+
+theorem f_bootstrap (hε' : 0 < ε') (hf : SRapid F) (n : ℕ) :
+    ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ι → ℝ × ℝ × ℝ → E}
+      {a : ℝ}, 0 ≤ a → FGood ε' g → FBound F a g →
+        FBound F (a * n / (n + 2)) (fun q => fderiv ℝ (g q)) := by
+  induction n with
+  | zero =>
+    intro E _ _ g a _ hg _
+    simp only [Nat.cast_zero, mul_zero, zero_div]
+    exact hg.fderiv.bound_zero hε' F
+  | succ n ih =>
+    intro E _ _ g a ha hg hb
+    rcases ha.eq_or_lt with rfl | hp
+    · rw [zero_mul, zero_div]
+      exact hg.fderiv.bound_zero hε' F
+    have h1 := ih ha hg hb
+    have h2 := ih (by positivity) hg.fderiv h1
+    exact f_interpolate hε' hf hg.1 (by positivity)
+      (by rw [div_lt_iff₀ (by positivity)]; linarith) (s_exponent_step n hp) hb h2
+
+theorem f_fderiv_order (hε' : 0 < ε') (hf : SRapid F) (hg : FGood ε' g)
+    (hg' : FOrder F a g) : FOrder F a (fun q => fderiv ℝ (g q)) := by
+  intro b hb hba
+  obtain ⟨c, hbc, hca⟩ := exists_between hba
+  obtain ⟨n, hn⟩ := exists_nat_gt (2 * b / (c - b))
+  rw [div_lt_iff₀ (sub_pos.mpr hbc)] at hn
+  have hc := hb.trans hbc
+  exact (f_bootstrap hε' hf n hc.le hg (hg' c hc hca)).weaken hf hb.le (by
+    rw [le_div_iff₀ (by positivity)]; linarith)
+
+theorem f_jets (hε' : 0 < ε') (hf : SRapid F) (j : ℕ) :
+    ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ι → ℝ × ℝ × ℝ → E},
+      FGood ε' g → FOrder F a g → FOrder F a (fun q => iteratedFDeriv ℝ j (g q)) := by
+  induction j with
+  | zero =>
+    intro E _ _ g _ hg
+    simpa only [FOrder, FBound, norm_iteratedFDeriv_zero] using hg
+  | succ j ih =>
+    intro E _ _ g hg hg'
+    simpa only [FOrder, FBound, norm_iteratedFDeriv_fderiv] using
+      ih hg.fderiv (f_fderiv_order hε' hf hg hg')
+
+theorem f_jets_upto (hf : SRapid F) (hbd : ∀ l : ℕ, FBound F a (fun q => iteratedFDeriv ℝ l (g q)))
+    (j : ℕ) : ∃ L ≥ 0, ∀ᶠ τ in 𝓝[>] (0 : ℝ), ∀ q, ∀ y ∈ strip τ, ∀ l ≤ j,
+      ‖iteratedFDeriv ℝ l (g q) y‖ ≤ L * F τ ^ a := by
+  induction j with
+  | zero =>
+    obtain ⟨L, hL, h⟩ := hbd 0
+    refine ⟨L, hL, ?_⟩
+    filter_upwards [h] with τ hτ q y hy l hl
+    rw [Nat.le_zero.mp hl]
+    exact hτ q y hy
+  | succ j ih =>
+    obtain ⟨L₁, hL₁, h₁⟩ := ih
+    obtain ⟨L₂, hL₂, h₂⟩ := hbd (j + 1)
+    refine ⟨max L₁ L₂, le_max_of_le_left hL₁, ?_⟩
+    filter_upwards [h₁, h₂, hf.nonneg] with τ hτ₁ hτ₂ hF0 q y hy l hl
+    have hF : 0 ≤ F τ ^ a := Real.rpow_nonneg hF0 a
+    rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le hl) with hlt | heq
+    · exact (hτ₁ q y hy l (Nat.lt_succ_iff.mp hlt)).trans
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) hF)
+    · subst heq
+      exact (hτ₂ q y hy).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hF)
+
+end Fam
+
+/-- Interpolation for a uniform family of signals: uniformly smooth on a strip, each derivative
+uniformly bounded on short strips, and of size `F^b` on short strips for every `b < k`,
+gives the class of order `k`. -/
+public theorem bound_of_family (d : FlatCollar) (hd : d.Valid) {k : ℝ} (S : Set Signal)
+    {ε' : ℝ} (hε' : 0 < ε') (hε'ε : ε' ≤ d.ε)
+    (hs : ∀ f ∈ S, ∀ y ∈ strip ε', ContDiffAt ℝ ∞ f y)
+    (hb : ∀ j : ℕ, ∃ C : ℝ, ∃ η > 0, ∀ τ ∈ Ioc 0 η, ∀ f ∈ S, ∀ y ∈ strip τ,
+      ‖iteratedFDeriv ℝ j f y‖ ≤ C)
+    (h0 : ∀ b : ℝ, 0 < b → b < k → ∃ C : ℝ, ∃ η > 0, ∀ τ ∈ Ioc 0 η, ∀ f ∈ S, ∀ y ∈ strip τ,
+      ‖f y‖ ≤ C * d.F τ ^ b) :
+    d.Bound k S := by
+  set g : S → Signal := fun f => f.1 with hgdef
+  have hgood : FGood ε' g := ⟨fun q y hy => hs q.1 q.2 y hy, fun j => by
+    obtain ⟨C, η, hη, hC⟩ := hb j
+    refine ⟨C, ?_⟩
+    filter_upwards [Ioo_mem_nhdsGT hη] with τ hτ q y hy
+    exact hC τ ⟨hτ.1, hτ.2.le⟩ q.1 q.2 y hy⟩
+  have hr := srapid_of_valid d hd
+  have hε := hd.width
+  have hord : FOrder d.F k g := by
+    intro b hb0 hbk
+    obtain ⟨C, η, hη, h⟩ := h0 b hb0 hbk
+    refine ⟨max C 0, le_max_right _ _, ?_⟩
+    filter_upwards [Ioo_mem_nhdsGT hη, Ioo_mem_nhdsGT hε] with τ hτ hτε q y hy
+    have hF : 0 ≤ d.F τ ^ b := Real.rpow_nonneg (F_nonneg_of_valid d hd τ ⟨hτε.1, hτε.2.le⟩) b
+    exact (h τ ⟨hτ.1, hτ.2.le⟩ q.1 q.2 y hy).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) hF)
+  have hjets : ∀ l, FOrder d.F k (fun q => iteratedFDeriv ℝ l (g q)) :=
+    fun l => f_jets hε' hr l hgood hord
+  refine ⟨⟨ε', ⟨hε', hε'ε⟩, fun f hf y hy => hs f hf y hy⟩, ?_⟩
+  intro j γ h0' _ hγk
+  obtain ⟨L, hL, hev⟩ := f_jets_upto hr (fun l => hjets l (k - γ) (by linarith) (by linarith)) j
+  obtain ⟨u, hu, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hev
+  refine ⟨L + 1, by linarith, min (u / 2) d.ε, ⟨lt_min (by linarith [hu.out]) hε,
+    min_le_right _ _⟩, ?_⟩
+  intro τ hτ f hf y hy l hl
+  have hτu : τ ∈ Ioo 0 u := ⟨hτ.1, by linarith [hτ.2.trans (min_le_left _ _), hu.out]⟩
+  have hFτ : 0 ≤ d.F τ ^ (k - γ) := by
+    have := F_nonneg_of_valid d hd τ ⟨hτ.1, hτ.2.trans (min_le_right _ _)⟩
+    positivity
+  exact (hsub hτu ⟨f, hf⟩ y hy l hl).trans (mul_le_mul_of_nonneg_right (by linarith) hFτ)
+
 end QS.FlatCollar
