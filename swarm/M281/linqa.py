@@ -8,7 +8,7 @@ on the shell psi1 < psi < psi2.  Rigid motions: n = 0 (rotation about z, transla
 uniform points, and prints the smallest singular values of the weighted collocation matrix, normalized by the
 L2 norm of W on the same grid (generalized SVD via QR of the value matrix).
 
-Background: psi = R^2 Z^2 / E^2 + (R^2 - R0^2)^2 / 4, F = F0 (Grad-Shafranov with p' = -(2 + 2/E^2), FF' = 0).
+Background: psi = R^2 Z^2 / E^2 + (R^2 - R0^2)^2 / 4 [+ DELTA (R^2 - 1) Z, env M281_DELTA], F = F0 (Grad-Shafranov with p' = -(2 + 2/E^2), FF' = 0).
 usage: linqa.py n K M [psi1 psi2 E F0]
 """
 import sys
@@ -17,15 +17,18 @@ from numpy.polynomial import chebyshev as C
 import scipy.linalg as sla
 
 R0 = 1.0
+# optional up-down asymmetric homogeneous term DELTA * (R^2 - 1) Z (Delta* of it vanishes; axis stays at (1, 0))
+import os
+DELTA = float(os.environ.get("M281_DELTA", "0"))
 
 
 def psi_fun(R, Z, E):
-    return R**2 * Z**2 / E**2 + (R**2 - R0**2)**2 / 4
+    return R**2 * Z**2 / E**2 + (R**2 - R0**2)**2 / 4 + DELTA * (R**2 - R0**2) * Z
 
 
 def psi_grad(R, Z, E):
-    pR = 2 * R * Z**2 / E**2 + R * (R**2 - R0**2)
-    pZ = 2 * R**2 * Z / E**2
+    pR = 2 * R * Z**2 / E**2 + R * (R**2 - R0**2) + 2 * DELTA * R * Z
+    pZ = 2 * R**2 * Z / E**2 + DELTA * (R**2 - R0**2)
     return pR, pZ
 
 
