@@ -1,4 +1,4 @@
-STATUS 05:33 | now: writing the circle-wave results into result.md and checking it | since last: linear first-pair modes on a circle for every n (circlewave.py; reproduces X312 returnmode at n=2), no second-order lift for 8 polarizations and n<=12 (circlelift.py) | next: final read of result.md, sync, return; no runs are going
+STATUS 06:25 | now: last short runs (i2check over 41 modes, circlefind 0 steps, circleall reruns), then final read of result.md | since last: complete ten-minor test for 41 polarizations (no second-order lift at any real n != 0, one void point for s=-2); s=-1 done with the circle condition imposed; found and recorded that the obstruction is the same at v=0 | next: sync, return
 
 # M276 notes
 
@@ -44,8 +44,39 @@ Start 03:52 EST 20 Dec; deadline 07:52.
   P5 determinants have no common zero for n = 1..12 (s in {0, 1, 1/2, 2, -1/2, -2, 3, 1/3}); for s in {0, 1, -2}
   also gcd = const * n^k in Q[n, .]. With a real part of x1 three relations remain at first order (no generic
   linear mode).
+- **All n at once** (`circleall.py` for s in {0, 1, -2}; `circleall2.py` for the other s; exact resultants in
+  flint, each run a few seconds). Pairwise resultants of the three second-order determinants, gcd in Q[n]:
+  n^k times irreducible factors without rational roots. So no second-order lift at any integer n >= 1, for every
+  sampled s (sweep `circleall2_sweep.txt`, 37 values; plus s = 0, 1, -2). For s in {0, 1, -2} even each pair of
+  P5 rows obstructs at every integer n.
+- **Common zeros of the three minors at non-integer n: a degeneracy of the test, NOT lifts.** The gcd always has
+  an irreducible factor of degree 26 (22 at s = 1) with real zeros n0(s) (most in (0,1); branches going to
+  infinity as s -> 1 from both sides, crossing n = 1 between s = 11/10 and 6/5 and n = 2 between s = 4/5 and
+  9/10). At those n the three
+  minors det(q2, q3, r) have a common real zero (v0, pp0), to 1e-60. But DELTA (the (U,S) determinant of q2, q3)
+  vanishes there too (`circlefind.py` direct check): q2 and q3 are proportional, the three minors vanish for that
+  reason. I first read these points as second-order lifts; that was wrong. The complete condition is rank <= 2
+  of the 5 x 3 matrix (q2, q3, r43, r42, r4), i.e. all ten minors: `circlerank.py`.
+- **Complete test, all ten minors** (`circlerank.py`, exact, 15 s a run). One more minor det(q2, r43, r42) removes
+  the degree-26 factor. return: gcd n^220 (396n^4-36n^2+5)^25, no real zero but 0, so no lift at any real n != 0;
+  null: constant * n^528, no lift at any n != 0; s = -2: n^288 (6n^4+608n^2-65)^36, inconclusive only at
+  n = +-0.327 (first-order relation void at one v). Sweep over the 37 other polarizations
+  (`circlerank_sweep.txt`): constant * n^576 in every case, no lift at any n != 0.
+- **s = -1 done** (`circlem1.py`, `circlem1.txt`): with the circle condition imposed, branch b11 = 0 gives
+  constant * n^432 and branch b11 != 0 gives constant * n^20: no lift at any n != 0.
+- **The obstruction is to the wave, not to the pair**: nothing divides by v (no vi in the relations or minors), so
+  v = 0 is included. The K=1 circle has no first-harmonic deformation to second order among P5 plateau germs, with
+  or without first pair. This is local rigidity of the circle (the conclusion of 30), not item 1.
+- `circlefind.py` first run (secant search in s, 8 steps): UNFINISHED, stopped by the 900 s limit after five
+  evaluations (rational s with 20 digits is slow). `circlefind_1.txt` is a later finished run with 0 steps.
+- **s = -1 is special**: the unit-pivot elimination solves I2 itself (I2 = n v/2 + 3n/4 + pp/(2n)) and leaves
+  b11, b02 free with three constraints (`circlelift_x1=0,-1.txt`). Trap: `circlelift.py` then does not impose
+  the circle condition I2 = n (its substitution finds no I2). `circlem1.py` imposes it (pp = n^2/2 - n^2 v) and
+  treats both branches (b11 = 0, b11 != 0). `i2check.py MODE` checks that I2 is NOT solved by the elimination in
+  the other modes, so that there the circle condition is really imposed.
 - Denied calls near the end: two commands with a `sed` range filter containing `====`; the same runs with `tail`
-  were accepted. Outputs are read with tail/grep/Read.
+  were accepted. Later two more (one starting with `sleep 240;`, one `date; ... grep -e "^====" ... | tail -n +44`).
+  None was retried; outputs are read with the Grep and Read tools.
 
 ## Dead ends (with the reason)
 
@@ -79,9 +110,12 @@ not repeat it: scripts are written with the Write tool into `swarm/M276/` only, 
 
 ## Next steps (if the lane were continued)
 
-1. The circle-wave test with the polarization s as a symbol, and the isolated solutions with Re x1 != 0; then the
-   statement for all integer n (resultants in n). Look for the combinations 3j C43 + C42 and Q4 + 2n C42 of the
-   null conic in the three determinants.
+1. Local rigidity of the circle by waves: the complete test (`circlerank.py`) with the polarization s as a symbol
+   (watch for values like s = -1 where the elimination solves I2; run `i2check.py`), the isolated solutions with
+   Re x1 != 0, higher harmonics, circles with K != 1. This
+   aims at "the axis is a circle", not at item 1 (the obstruction does not depend on the pair). To see the pair:
+   second-order waves on X165's conics, where the exclusion is linear in v; look for 3j C43 + C42 and
+   Q4 + 2n C42 in the minors.
 2. Differential elimination on the whole branch G = 0 (polynomial vector field on (k, x, p, a, b) by `nullbranch.py`);
    cluster, size unknown.
 3. Off-shell monodromy of the Newton flow along the closed lines (idea only).

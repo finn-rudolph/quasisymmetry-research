@@ -1,0 +1,703 @@
+==== circlerank, mode x1=0,1/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 26121388032*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.1
+---- end of x1=0,1/2
+==== circlerank, mode x1=0,-1/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 186624*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 10 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 10 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 10.4
+---- end of x1=0,-1/2
+==== circlerank, mode x1=0,3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 115964116992*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.6
+---- end of x1=0,3
+==== circlerank, mode x1=0,1/3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 38654705664*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.0
+---- end of x1=0,1/3
+==== circlerank, mode x1=0,2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 208971104256*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.0
+---- end of x1=0,2
+==== circlerank, mode x1=0,-3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 28311552*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 10 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 11.6
+---- end of x1=0,-3
+==== circlerank, mode x1=0,-1/3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 9437184*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.2
+---- end of x1=0,-1/3
+==== circlerank, mode x1=0,4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 46656000000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.8
+---- end of x1=0,4
+==== circlerank, mode x1=0,-4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 417942208512*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.5
+---- end of x1=0,-4
+==== circlerank, mode x1=0,1/4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 23328000000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.8
+---- end of x1=0,1/4
+==== circlerank, mode x1=0,-1/4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 208971104256*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.7
+---- end of x1=0,-1/4
+==== circlerank, mode x1=0,3/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 108000000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.5
+---- end of x1=0,3/2
+==== circlerank, mode x1=0,-3/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 442368*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 10 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 11.7
+---- end of x1=0,-3/2
+==== circlerank, mode x1=0,2/3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 288000000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.7
+---- end of x1=0,2/3
+==== circlerank, mode x1=0,-2/3 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 1179648*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.1
+---- end of x1=0,-2/3
+==== circlerank, mode x1=0,5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 8358844170240*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.6
+---- end of x1=0,5
+==== circlerank, mode x1=0,-5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 15655155793920*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 12 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.5
+---- end of x1=0,-5
+==== circlerank, mode x1=0,3/4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 59479031808*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.9
+---- end of x1=0,3/4
+==== circlerank, mode x1=0,-3/4 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 3538944*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.0
+---- end of x1=0,-3/4
+==== circlerank, mode x1=0,5/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 1003708661760*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 12.7
+---- end of x1=0,5/2
+==== circlerank, mode x1=0,-5/2 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 130606940160*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.1
+---- end of x1=0,-5/2
+==== circlerank, mode x1=0,10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 166600834098397839360*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 15.2
+---- end of x1=0,10
+==== circlerank, mode x1=0,-10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 555279063084564480*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 13 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 15.3
+---- end of x1=0,-10
+==== circlerank, mode x1=0,1/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 325392254098433280000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 14 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 18 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 17.6
+---- end of x1=0,1/10
+==== circlerank, mode x1=0,-1/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 27113235502176000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 14 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 18 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 17.8
+---- end of x1=0,-1/10
+==== circlerank, mode x1=0,6 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 59479031808*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 13 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.2
+---- end of x1=0,6
+==== circlerank, mode x1=0,8 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 444223250467651584*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 13 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 15.1
+---- end of x1=0,8
+==== circlerank, mode x1=0,20 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 35121773492305920*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 13 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 17 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 16.7
+---- end of x1=0,20
+==== circlerank, mode x1=0,1/5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 130606940160000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 13 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 15.5
+---- end of x1=0,1/5
+==== circlerank, mode x1=0,6/5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 867712677595822080000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 14 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 18 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 18.0
+---- end of x1=0,6/5
+==== circlerank, mode x1=0,4/5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 17352470721392640000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 14 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 17 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 17.0
+---- end of x1=0,4/5
+==== circlerank, mode x1=0,-6/5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 276480000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 14.6
+---- end of x1=0,-6/5
+==== circlerank, mode x1=0,-4/5 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 1658880000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 14 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 13.8
+---- end of x1=0,-4/5
+==== circlerank, mode x1=0,9/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 5736912270219489312000000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 15 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 20 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 20.1
+---- end of x1=0,9/10
+==== circlerank, mode x1=0,11/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 377284676186880000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 15 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 19 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 18.7
+---- end of x1=0,11/10
+==== circlerank, mode x1=0,-9/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 103680000000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 13 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 16 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 16.2
+---- end of x1=0,-9/10
+==== circlerank, mode x1=0,-11/10 | engine 6 s
+L degrees (n, v, pp): (6, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0) | 6415200000*n^24
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of degrees [(26, 1)] | 12 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 15 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no common zero of L and the ten minors at any n != 0: no second-order lift for this wave, for any n != 0 (complex n, v, pp)
+seconds 14.7
+---- end of x1=0,-11/10

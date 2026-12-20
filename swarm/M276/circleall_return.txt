@@ -1,0 +1,131 @@
+row Q2 monomials used 40 of 48 | terms by order [7, 7, 21]
+row C32 monomials used 251 of 402 | terms by order [30, 33, 81]
+row Q3 monomials used 556 of 1319 | terms by order [34, 44, 122]
+row C43 monomials used 1167 of 3576 | terms by order [31, 100, 248]
+row C42 monomials used 2395 of 7693 | terms by order [106, 152, 384]
+row Q4 monomials used 3770 of 17527 | terms by order [104, 187, 496]
+orders 0, 1: 18 real equations
+solved b11 from Q2 xi^1 im | value terms 0 | nonzero equations left 16
+solved c21 from Q3 xi^1 im | value terms 0 | nonzero equations left 15
+solved r3 from C42 xi^1 im | value terms 0 | nonzero equations left 14
+solved e31 from C43 xi^0 re | value terms 1 | nonzero equations left 13
+solved e13 from C43 xi^1 re | value terms 0 | nonzero equations left 11
+solved b20 from Q2 xi^1 re | value terms 5 | nonzero equations left 10
+solved b02 from Q2 xi^0 re | value terms 6 | nonzero equations left 9
+solved c30 from C32 xi^0 re | value terms 19 | nonzero equations left 8
+solved I4 from Q3 xi^0 re | value terms 12 | nonzero equations left 7
+solved c12 from C32 xi^1 re | value terms 17 | nonzero equations left 6
+solved e40 from Q4 xi^0 re | value terms 44 | nonzero equations left 5
+solved s3 from C43 xi^1 im | value terms 46 | nonzero equations left 4
+solved e22 from C42 xi^0 re | value terms 48 | nonzero equations left 3
+solved e04 from C42 xi^1 re | value terms 59 | nonzero equations left 2
+solved pp2 from Q4 xi^1 re | value terms 54 | nonzero equations left 1
+
+VALUE b11 (from Q2 xi^1 im) = 0
+VALUE c21 (from Q3 xi^1 im) = 0
+VALUE r3 (from C42 xi^1 im) = 0
+VALUE e31 (from C43 xi^0 re) = 0
+VALUE e13 (from C43 xi^1 re) = 0
+VALUE b20 (from Q2 xi^1 re) = -1/6*ni^2*pp + 1/3*ni*I2 + 1/6*v - 1/2*I2^2 - 1/2*pp + 3/4
+VALUE b02 (from Q2 xi^0 re) = -5/6*ni^2*pp + 5/3*ni*I2 - 1/6*v - 1/2*I2^2 - 1/2*pp - 1/4
+VALUE c30 (from C32 xi^0 re) = 1/24*n^2*v + 11/16*n^2 - 1/8*n*v*I2 - 31/24*n*I2 - 29/144*ni^2*v*pp + 1/3*ni^2*I2^2*pp - 5/24*ni^2*pp + 29/72*ni*v*I2 - 2/3*ni*I2^3 - 2/3*ni*I2*pp + 11/12*ni*I2 + 5/144*v^2 + 1/48*v*I2^2 - 1/96*v + 9/16*I2^2 + 2/3*pp + 19/96
+VALUE I4 (from Q3 xi^0 re) = 1/6*n*v^2 + 1/4*n*v + 1/4*n + 1/6*ni^3*pp^2 - 7/6*ni^2*I2*pp + 1/6*ni*v*pp + 5/3*ni*I2^2 + 3/4*ni*pp - 1/3*v*I2 - 1/2*I2^3 - 1/4*I2*pp - I2
+VALUE c12 (from C32 xi^1 re) = -1/8*n^2*v - 25/16*n^2 + 3/8*n*v*I2 + 23/8*n*I2 - 5/9*ni^4*pp^2 + 20/9*ni^3*I2*pp - 65/144*ni^2*v*pp - 20/9*ni^2*I2^2 - 31/24*ni^2*pp + 65/72*ni*v*I2 + 37/12*ni*I2 + 1/144*v^2 - 1/16*v*I2^2 - 29/96*v - 19/16*I2^2 - 1/2*pp - 11/32
+VALUE e40 (from Q4 xi^0 re) = -571/12*n^6*v - 2167/24*n^6 + 707/12*n^5*v*I2 + 877/4*n^5*I2 - 595/144*n^4*v^2 - 1031/24*n^4*v*I2^2 - 605/144*n^4*v - 8585/48*n^4*I2^2 - 225/4*n^4*pp + 491/576*n^4 + 43/16*n^3*v^2*I2 + 65/4*n^3*v*I2^3 + 18103/1440*n^3*v*I2 + 2207/24*n^3*I2^3 + 57*n^3*I2*pp + 3667/480*n^3*I2 + 47/288*n^2*v^3 - 49/96*n^2*v^2*I2^2 + 2189/8640*n^2*v^2 - 15/4*n^2*v*I2^4 - 4891/720*n^2*v*I2^2 + 5/48*n^2*v*pp + 5951/1440*n^2*v - 655/24*n^2*I2^4 - 865/24*n^2*I2^2*pp - 7777/320*n^2*I2^2 - 713/480*n^2*pp + 2695/384*n^2 -  ...[86 terms]
+VALUE s3 (from C43 xi^1 im) = -104/3*n^5*v - 467/6*n^5 + 70/3*n^4*v*I2 + 171*n^4*I2 - 133/72*n^3*v^2 - 61/6*n^3*v*I2^2 - 55/48*n^3*v - 289/3*n^3*I2^2 - 53*n^3*pp + 43/4*n^3 + 1/24*n^2*v^2*I2 + n^2*v*I2^3 + 229/24*n^2*v*I2 + 77/3*n^2*I2^3 + 36*n^2*I2*pp - 47/3*n^2*I2 + 17/144*n*v^3 + 13/48*n*v^2*I2^2 + 17/288*n*v^2 - 53/48*n*v*I2^2 - 25/6*n*v*pp - 5/96*n*v + 1/6*n*I2^4 - 37/3*n*I2^2*pp - 121/36*n*I2^2 + 25/6*n*pp - 1/6*n + 5/9*ni^3*v*pp^2 - 5/18*ni^3*pp^2 - 20/9*ni^2*v*I2*pp + 10/9*ni^2*I2*pp + 47/144*ni*v^2*pp + 2/3*ni*v*I2^ ...[46 terms]
+VALUE e22 (from C42 xi^0 re) = -571/6*n^6*v - 2167/12*n^6 + 707/6*n^5*v*I2 + 877/2*n^5*I2 - 595/72*n^4*v^2 - 1031/12*n^4*v*I2^2 - 1535/24*n^4*v - 8585/24*n^4*I2^2 - 225/2*n^4*pp - 3949/32*n^4 + 43/8*n^3*v^2*I2 + 65/2*n^3*v*I2^3 + 7519/80*n^3*v*I2 + 2207/12*n^3*I2^3 + 114*n^3*I2*pp + 77219/240*n^3*I2 + 47/144*n^2*v^3 - 49/48*n^2*v^2*I2^2 - 4529/1440*n^2*v^2 - 15/2*n^2*v*I2^4 - 2563/40*n^2*v*I2^2 + 5/24*n^2*v*pp + 6379/240*n^2*v - 655/12*n^2*I2^4 - 865/12*n^2*I2^2*pp - 424561/1440*n^2*I2^2 - 19721/240*n^2*pp + 10123/192*n^2 - 6 ...[86 terms]
+VALUE e04 (from C42 xi^1 re) = -571/12*n^6*v - 2167/24*n^6 + 707/12*n^5*v*I2 + 877/4*n^5*I2 - 595/144*n^4*v^2 - 1031/24*n^4*v*I2^2 - 3247/48*n^4*v - 8585/48*n^4*I2^2 - 225/4*n^4*pp - 22951/192*n^4 + 43/16*n^3*v^2*I2 + 65/4*n^3*v*I2^3 + 43741/480*n^3*v*I2 + 2207/24*n^3*I2^3 + 57*n^3*I2*pp + 143987/480*n^3*I2 + 47/288*n^2*v^3 - 49/96*n^2*v^2*I2^2 - 12017/2880*n^2*v^2 - 15/4*n^2*v*I2^4 - 15377/240*n^2*v*I2^2 + 5/48*n^2*v*pp + 35531/1440*n^2*v - 655/24*n^2*I2^4 - 865/24*n^2*I2^2*pp - 756793/2880*n^2*I2^2 - 36713/480*n^2*pp + 6437 ...[86 terms]
+VALUE pp2 (from Q4 xi^1 re) = 571/3*n^6*v + 2167/6*n^6 - 707/3*n^5*v*I2 - 877*n^5*I2 + 595/36*n^4*v^2 + 1031/6*n^4*v*I2^2 - 607/12*n^4*v + 8585/12*n^4*I2^2 + 225*n^4*pp - 1943/16*n^4 - 43/4*n^3*v^2*I2 - 65*n^3*v*I2^3 + 265/8*n^3*v*I2 - 2207/6*n^3*I2^3 - 228*n^3*I2*pp + 6113/24*n^3*I2 - 47/72*n^2*v^3 + 49/24*n^2*v^2*I2^2 - 755/144*n^2*v^2 + 15*n^2*v*I2^4 - 67/2*n^2*v*I2^2 - 5/12*n^2*v*pp + 49/12*n^2*v + 655/6*n^2*I2^4 + 865/6*n^2*I2^2*pp - 19783/144*n^2*I2^2 - 1607/24*n^2*pp + 1415/96*n^2 + 293/36*n*v^2*I2 + 65/6*n*v*I2^3 + 3 ...[54 terms]
+
+REMAINING 1 real equations at orders 0, 1; unknowns present: ['I2', 'n', 'pp', 'v']
+not solved: ['I2', 'pp']
+LEFT Q3 xi^1 re terms 17 :: -23/2*n^4*v - 57/4*n^4 + 19/2*n^3*v*I2 + 53/2*n^3*I2 - 2/3*n^2*v^2 - 9/2*n^2*v*I2^2 + 5/4*n^2*v - 51/4*n^2*I2^2 - 17/2*n^2*pp + 29/8*n^2 + 2/3*n*v*I2 + 4*n*I2^3 + 5*n*I2*pp - 11/2*n*I2 - 1/3*v*pp - 2*I2^2*pp + 3/4*pp
+
+ORDER 2 (second harmonic): augmented matrix, columns U, S, ga, 1
+ROW2 Q2 linear: False
+   ENTRY Q2 U terms 2 :: -2/3*n^2*v - n^2
+   ENTRY Q2 S terms 4 :: 4/3*j*n*v + 2*j*n + 4/3*j*ni*pp - 8/3*j*I2
+   ENTRY Q2 ga terms 0 :: 0
+   ENTRY Q2 1 terms 6 :: -3/2*n^4 - 2*n^3*I2 + 5/3*n^2*I2^2 + 1/6*n^2 - 2/3*n*I2 + 1/3*pp
+ROW2 C32 linear: True
+   ENTRY C32 U terms 14 :: -13/12*n^3*v - 25/8*n^3 - 3/4*n^2*v*I2 + 15/4*n^2*I2 + 1/24*n*v^2 + 1/8*n*v*I2^2 + 3/16*n*v + 3/8*n*I2^2 - 9/4*n*pp + 3/16*n + 5/24*ni*v*pp + 5/8*ni*pp - 5/12*v*I2 - 5/4*I2
+   ENTRY C32 S terms 20 :: 1/6*j*n^2*v + 19/4*j*n^2 + j*n*v*I2 - 23/6*j*n*I2 - 5/6*j*ni^4*pp^2 + 10/3*j*ni^3*I2*pp - j*ni^2*v*pp - 1/2*j*ni^2*I2^2*pp - 10/3*j*ni^2*I2^2 - 3/2*j*ni^2*pp + 2*j*ni*v*I2 + j*ni*I2^3 + j*ni*I2*pp + 3*j*ni*I2 - 1/6*j*v^2 - 1/2*j*v*I2^2 - 1/2*j*v - 11/4*j*I2^2 + 5/3*j*pp - 3/8*j
+   ENTRY C32 ga terms 1 :: 1/2*j
+   ENTRY C32 1 terms 21 :: -93/8*n^5 + 8*n^4*I2 - 133/24*n^3*I2^2 + 71/24*n^3 + 3/8*n^2*v*I2 + 9/4*n^2*I2^3 + 1/6*n^2*I2 + 5/48*n*v^2 - 1/48*n*v*I2^2 + 13/96*n*v - 3/4*n*I2^4 - 51/16*n*I2^2 + 1/6*n*pp + 3/32*n + 7/48*ni*v*pp - 11/12*ni*I2^2*pp + 1/3*ni*pp - 7/24*v*I2 + 11/6*I2^3 + 5/4*I2*pp - 1/6*I2
+ROW2 Q3 linear: True
+   ENTRY Q3 U terms 17 :: -91/6*n^4*v - 115/4*n^4 + 19/2*n^3*v*I2 + 101/2*n^3*I2 - 1/12*n^2*v^2 - 17/4*n^2*v*I2^2 + 151/24*n^2*v - 75/4*n^2*I2^2 - 35/2*n^2*pp + 61/8*n^2 - 7/6*n*v*I2 + 4*n*I2^3 + 8*n*I2*pp - 21/2*n*I2 + 7/12*v*pp - 2*I2^2*pp + 13/4*pp
+   ENTRY Q3 S terms 20 :: 40/3*j*n^3*v + 32*j*n^3 - 9*j*n^2*v*I2 - 152/3*j*n^2*I2 - 13/6*j*n*v^2 + 7/2*j*n*v*I2^2 - 151/12*j*n*v + 18*j*n*I2^2 + 49/3*j*n*pp - 13*j*n - 5/3*j*ni^3*pp^2 + 20/3*j*ni^2*I2*pp - 37/6*j*ni*v*pp + 5*j*ni*I2^2*pp - 20/3*j*ni*I2^2 - 31/3*j*ni*pp + 37/3*j*v*I2 - 10*j*I2^3 - 6*j*I2*pp + 74/3*j*I2
+   ENTRY Q3 ga terms 1 :: -3*j*n
+   ENTRY Q3 1 terms 25 :: -69/4*n^6 - 2*n^5*I2 + 21*n^4*v + 209/12*n^4*I2^2 + 509/12*n^4 - 49/4*n^3*v*I2 - 33/2*n^3*I2^3 - 203/3*n^3*I2 + 7/24*n^2*v^2 + 73/24*n^2*v*I2^2 + 35/48*n^2*v + 15/2*n^2*I2^4 + 455/24*n^2*I2^2 + 155/6*n^2*pp - 143/48*n^2 - 7/4*n*v*I2 - 17/3*n*I2^3 - 17/2*n*I2*pp + 4*n*I2 + 1/3*ni^2*pp^2 - 4/3*ni*I2*pp + 7/8*v*pp + 17/6*I2^2*pp + 4/3*I2^2 - 3/2*pp
+ROW2 C43 linear: True
+   ENTRY C43 U terms 37 :: -1342/45*j*n^5*v - 973/15*j*n^5 + 634/45*j*n^4*v*I2 + 1796/15*j*n^4*I2 - 1/9*j*n^3*v^2 - 151/45*j*n^3*v*I2^2 + 3/2*j*n^3*v - 766/15*j*n^3*I2^2 - 198/5*j*n^3*pp + 47/10*j*n^3 + 2/15*j*n^2*v^2*I2 + 2/5*j*n^2*v*I2^3 - 8/45*j*n^2*v*I2 + 154/15*j*n^2*I2^3 + 104/5*j*n^2*I2*pp - 98/15*j*n^2*I2 - 1/18*j*n*v^2 - 43/30*j*n*v*I2^2 - 1/9*j*n*v*pp - 1/12*j*n*v + 1/15*j*n*I2^4 - 74/15*j*n*I2^2*pp - 121/90*j*n*I2^2 + 9/5*j*n*pp - 1/15*j*n - 1/9*j*ni^3*pp^2 + 4/9*j*ni^2*I2*pp - 1/10*j*ni*v*pp - 2/15*j*ni*I2^2*pp - 4/9*j*ni*I2^2 - 26/45*j*ni*pp^2 - 4/15*j*ni*pp + 2/3*j*v*I2*pp + 1/5*j*v*I2 + 4/15*j*I2^3 + 86/45*j*I2*pp + 4/15*j*I2
+   ENTRY C43 S terms 53 :: 199/45*n^4*v - 139/6*n^4 - 1273/45*n^3*v*I2 + 844/45*n^3*I2 + 43/15*n^2*v^2 + 511/18*n^2*v*I2^2 - 107/20*n^2*v + 3973/90*n^2*I2^2 - 593/45*n^2*pp - 513/40*n^2 - 11/6*n*v^2*I2 - 169/15*n*v*I2^3 - 43/36*n*v*I2 - 2261/45*n*I2^3 - 382/45*n*I2*pp + 437/20*n*I2 - 17/270*ni^4*v*pp^2 + 2/15*ni^4*I2^2*pp^2 + 34/135*ni^3*v*I2*pp - 8/15*ni^3*I2^3*pp - 4/15*ni^3*I2*pp^2 + 8/45*ni^3*I2*pp - 41/108*ni^2*v^2*pp - 2/45*ni^2*v*I2^2*pp - 34/135*ni^2*v*I2^2 + 17/180*ni^2*v*pp + 26/15*ni^2*I2^4*pp + 8/15*ni^2*I2^4 + 4/45*ni^2*I2^2*pp - 16/45*ni^2*I2^2 + ni^2*pp^2 + 89/360*ni^2*pp + 41/54*ni*v^2*I2 + 4/45*ni*v*I2^3 - 2/15*ni*v*I2*pp + 7/10*ni*v*I2 - 52/15*ni*I2^5 - 112/15*ni*I2^3*pp + 124/45*ni*I2^3 - 89/90*ni*I2*pp - 85/36*ni*I2 - 31/540*v^3 + 71/180*v^2*I2^2 - 259/360*v^2 + 5/2*v*I2^4 - 52/45*v*I2^2 + 38/15*v*pp + 103/360*v + 527/30*I2^4 + 844/45*I2^2*pp - 673/72*I2^2 - 137/60*pp + 137/80
+   ENTRY C43 ga terms 7 :: -8/5*n^2 + 4/5*n*I2 - 2/3*ni^2*pp + 4/3*ni*I2 - 2/15*v - 2/5*I2^2 - 1/5
+   ENTRY C43 1 terms 35 :: -541/5*j*n^7 + 1703/15*j*n^6*I2 + 188/15*j*n^5*v - 2303/45*j*n^5*I2^2 + 632/9*j*n^5 - 142/15*j*n^4*v*I2 + 109/9*j*n^4*I2^3 - 1661/18*j*n^4*I2 + 59/45*j*n^3*v^2 + 163/45*j*n^3*v*I2^2 + 143/90*j*n^3*v - 71/45*j*n^3*I2^4 + 1577/45*j*n^3*I2^2 + 1148/45*j*n^3*pp - 29/20*j*n^3 - 1/3*j*n^2*v^2*I2 - 3/5*j*n^2*v*I2^3 - 293/90*j*n^2*v*I2 + 2/5*j*n^2*I2^5 - 431/45*j*n^2*I2^3 - 133/9*j*n^2*I2*pp - 64/45*j*n^2*I2 + 6/5*j*n*v*I2^2 + 62/45*j*n*v*pp + 8/5*j*n*I2^4 + 238/45*j*n*I2^2*pp + 76/9*j*n*I2^2 + 31/9*j*n*pp - 2/3*j*ni^2*I2*pp^2 + 8/3*j*ni*I2^2*pp + 77/45*j*ni*pp^2 - 3/5*j*v*I2*pp - 4/5*j*I2^3*pp - 8/3*j*I2^3 - 76/9*j*I2*pp
+ROW2 C42 linear: True
+   ENTRY C42 U terms 48 :: -613/30*n^5*v - 6677/60*n^5 + 173/10*n^4*v*I2 + 353/2*n^4*I2 - 31/45*n^3*v^2 - 103/20*n^3*v*I2^2 + 151/40*n^3*v - 547/12*n^3*I2^2 - 115/2*n^3*pp + 213/16*n^3 + 43/60*n^2*v^2*I2 - n^2*v*I2^3 - 423/40*n^2*v*I2 + 8/3*n^2*I2^3 + 96/5*n^2*I2*pp - 3071/120*n^2*I2 - 41/360*n*v^3 - 37/120*n*v^2*I2^2 - 143/180*n*v^2 - 73/48*n*v*I2^2 + 67/12*n*v*pp - 49/32*n*v + 8/3*n*I2^4 - 53/15*n*I2^2*pp + 9313/720*n*I2^2 + 124/15*n*pp - 413/480*n - 5/9*ni^3*v*pp^2 - 10/9*ni^3*pp^2 + 20/9*ni^2*v*I2*pp - 2*ni^2*I2*pp^2 + 40/9*ni^2*I2*pp - 191/360*ni*v^2*pp - 7/15*ni*v*I2^2*pp - 20/9*ni*v*I2^2 - 2561/720*ni*v*pp + 23/3*ni*I2^2*pp - 40/9*ni*I2^2 + 94/45*ni*pp^2 - 77/24*ni*pp + 191/180*v^2*I2 + 14/15*v*I2^3 - 1/15*v*I2*pp + 2489/360*v*I2 - 6/5*I2^3*pp - 22/3*I2^3 - 511/45*I2*pp + 25/4*I2
+   ENTRY C42 S terms 58 :: -53/30*j*n^4*v + 2457/20*j*n^4 + 299/30*j*n^3*v*I2 - 1297/6*j*n^3*I2 + 251/60*j*n^2*v^2 - 929/60*j*n^2*v*I2^2 + 5/24*j*n^2*v + 3829/60*j*n^2*I2^2 + 2131/30*j*n^2*pp - 86/5*j*n^2 - 7/6*j*n*v^2*I2 + 42/5*j*n*v*I2^3 + 439/60*j*n*v*I2 + 268/15*j*n*I2^3 - 452/15*j*n*I2*pp + 3341/60*j*n*I2 + 4/9*j*ni^6*pp^3 - 8/3*j*ni^5*I2*pp^2 + 209/60*j*ni^4*v*pp^2 - 52/15*j*ni^4*I2^2*pp^2 + 16/3*j*ni^4*I2^2*pp + 581/90*j*ni^4*pp^2 - 209/15*j*ni^3*v*I2*pp + 208/15*j*ni^3*I2^3*pp - 32/9*j*ni^3*I2^3 + 52/15*j*ni^3*I2*pp^2 - 1264/45*j*ni^3*I2*pp + 32/15*j*ni^2*v^2*pp - 83/60*j*ni^2*v*I2^2*pp + 209/15*j*ni^2*v*I2^2 + 221/20*j*ni^2*v*pp - 12/5*j*ni^2*I2^4*pp - 208/15*j*ni^2*I2^4 - 977/60*j*ni^2*I2^2*pp + 1366/45*j*ni^2*I2^2 - 112/15*j*ni^2*pp^2 + 269/24*j*ni^2*pp - 64/15*j*ni*v^2*I2 + 83/30*j*ni*v*I2^3 + 3/2*j*ni*v*I2*pp - 667/30*j*ni*v*I2 + 24/5*j*ni*I2^5 + 44/5*j*ni*I2^3*pp + 171/10*j*ni*I2^3 + 1261/30*j*ni*I2*pp - 1357/60*j*ni*I2 + 61/180*j*v^3 + 7/20*j*v^2*I2^2 + 41/18*j*v^2 - 9/5*j*v*I2^4 + 13/120*j*v*I2^2 - 179/60*j*v*pp + 361/80*j*v - 103/5*j*I2^4 - 53/15*j*I2^2*pp - 1901/40*j*I2^2 - 1663/60*j*pp + 223/80*j
+   ENTRY C42 ga terms 7 :: 42/5*j*n^2 - 24/5*j*n*I2 + 4/3*j*ni^2*pp - 8/3*j*ni*I2 + 4/15*j*v + 4/5*j*I2^2 - 3/5*j
+   ENTRY C42 1 terms 65 :: -1551/5*n^7 + 1817/5*n^6*I2 + 1237/80*n^5*v - 3253/12*n^5*I2^2 + 19507/96*n^5 - 2763/80*n^4*v*I2 + 3781/30*n^4*I2^3 - 50303/240*n^4*I2 + 2021/480*n^3*v^2 + 12847/480*n^3*v*I2^2 - 20879/960*n^3*v - 919/15*n^3*I2^4 + 28991/480*n^3*I2^2 + 2237/60*n^3*pp - 35621/960*n^3 - 247/120*n^2*v^2*I2 - 187/20*n^2*v*I2^3 + 1735/48*n^2*v*I2 + 94/5*n^2*I2^5 + 40/3*n^2*I2^3 - 559/30*n^2*I2*pp + 2569/24*n^2*I2 - 7/72*n*v^3 + 551/720*n*v^2*I2^2 - 1949/1440*n*v^2 + 199/80*n*v*I2^4 - 643/36*n*v*I2^2 - 6449/480*n*v*pp + 1369/2880*n*v - 21/5*n*I2^6 - 2393/240*n*I2^4 - 169/30*n*I2^2*pp - 4097/40*n*I2^2 - 1253/40*n*pp + 2861/960*n - 1/9*ni^5*pp^3 + 2/3*ni^4*I2*pp^2 - 37/80*ni^3*v*pp^2 - 61/45*ni^3*I2^2*pp^2 - 4/3*ni^3*I2^2*pp + 149/120*ni^3*pp^2 + 37/20*ni^2*v*I2*pp + 244/45*ni^2*I2^3*pp + 8/9*ni^2*I2^3 + 22/5*ni^2*I2*pp^2 - 23/5*ni^2*I2*pp - 163/240*ni*v^2*pp - 611/360*ni*v*I2^2*pp - 37/20*ni*v*I2^2 - 5/18*ni*v*pp - 17/5*ni*I2^4*pp - 244/45*ni*I2^4 - 13141/720*ni*I2^2*pp + 127/30*ni*I2^2 - 95/6*ni*pp^2 + 3001/1440*ni*pp + 163/120*v^2*I2 + 611/180*v*I2^3 + 91/12*v*I2*pp + 17/9*v*I2 + 34/5*I2^5 + 24/5*I2^3*pp + 8857/360*I2^3 + 9137/120*I2*pp - 5701/720*I2
+ROW2 Q4 linear: True
+   ENTRY Q4 U terms 48 :: -95/6*n^6*v - 11291/60*n^6 + 291/10*n^5*v*I2 + 3667/10*n^5*I2 + 296/45*n^4*v^2 - 143/12*n^4*v*I2^2 + 6331/120*n^4*v - 12341/60*n^4*I2^2 - 977/10*n^4*pp + 1199/16*n^4 - 239/60*n^3*v^2*I2 - 3/5*n^3*v*I2^3 - 585/8*n^3*v*I2 + 266/3*n^3*I2^3 + 336/5*n^3*I2*pp - 3577/24*n^3*I2 - 27/40*n^2*v^3 + 19/40*n^2*v^2*I2^2 - 503/90*n^2*v^2 + 3413/240*n^2*v*I2^2 + 1337/60*n^2*v*pp - 8713/480*n^2*v - 254/15*n^2*I2^4 - 109/3*n^2*I2^2*pp + 7607/144*n^2*I2^2 + 161/3*n^2*pp - 5831/480*n^2 + 59/12*n*v^2*I2 - 6/5*n*v*I2^3 - 17/3*n*v*I2*pp + 1039/40*n*v*I2 + 42/5*n*I2^3*pp - 58/3*n*I2^3 - 1522/45*n*I2*pp + 1573/60*n*I2 - 19/15*ni^2*v*pp^2 - 16/9*ni^2*pp^2 + 76/15*ni*v*I2*pp - 2*ni*I2*pp^2 + 64/9*ni*I2*pp - 59/24*v^2*pp + 3/5*v*I2^2*pp - 76/15*v*I2^2 - 999/80*v*pp + 41/3*I2^2*pp - 64/9*I2^2 + 214/45*pp^2 - 247/24*pp
+   ENTRY Q4 S terms 54 :: 1789/6*j*n^5*v + 46657/60*j*n^5 - 3789/10*j*n^4*v*I2 - 54287/30*j*n^4*I2 - 1417/180*j*n^3*v^2 + 16013/60*j*n^3*v*I2^2 - 25901/120*j*n^3*v + 82247/60*j*n^3*I2^2 + 14137/30*j*n^3*pp - 6701/20*j*n^3 + 397/30*j*n^2*v^2*I2 - 474/5*j*n^2*v*I2^3 + 1213/4*j*n^2*v*I2 - 10088/15*j*n^2*I2^3 - 6644/15*j*n^2*I2*pp + 15927/20*j*n^2*I2 + 19/12*j*n*v^3 - 439/60*j*n*v^2*I2^2 + 619/36*j*n*v^2 + 78/5*j*n*v*I2^4 - 19961/120*j*n*v*I2^2 - 4549/60*j*n*v*pp + 15157/240*j*n*v + 560/3*j*n*I2^4 + 797/3*j*n*I2^2*pp - 185581/360*j*n*I2^2 - 15703/60*j*n*pp + 13649/240*j*n + 587/60*j*ni^3*v*pp^2 - 244/15*j*ni^3*I2^2*pp^2 + 1253/90*j*ni^3*pp^2 - 587/15*j*ni^2*v*I2*pp + 976/15*j*ni^2*I2^3*pp + 52/3*j*ni^2*I2*pp^2 - 3532/45*j*ni^2*I2*pp + 217/30*j*ni*v^2*pp - 2101/60*j*ni*v*I2^2*pp + 587/15*j*ni*v*I2^2 + 3457/60*j*ni*v*pp + 88/5*j*ni*I2^4*pp - 976/15*j*ni*I2^4 - 7351/60*j*ni*I2^2*pp + 4558/45*j*ni*I2^2 - 1676/45*j*ni*pp^2 + 1361/24*j*ni*pp - 217/15*j*v^2*I2 + 2101/30*j*v*I2^3 + 371/6*j*v*I2*pp - 3661/30*j*v*I2 - 176/5*j*I2^5 - 412/5*j*I2^3*pp + 1917/10*j*I2^3 + 25723/90*j*I2*pp - 9449/60*j*I2
+   ENTRY Q4 ga terms 7 :: 6*j*n^3 - 24/5*j*n^2*I2 + 32/15*j*n*v + 8/5*j*n*I2^2 + 53/5*j*n + 64/15*j*ni*pp - 128/15*j*I2
+   ENTRY Q4 1 terms 61 :: -1281/5*n^8 + 839/5*n^7*I2 + 77809/240*n^6*v + 7357/60*n^6*I2^2 + 145763/160*n^6 - 106271/240*n^5*v*I2 - 8681/30*n^5*I2^3 - 488009/240*n^5*I2 + 10097/1440*n^4*v^2 + 140417/480*n^4*v*I2^2 - 90001/960*n^4*v + 239*n^4*I2^4 + 756313/480*n^4*I2^2 + 15727/30*n^4*pp - 220603/960*n^4 - 1073/120*n^3*v^2*I2 - 2029/20*n^3*v*I2^3 + 6979/80*n^3*v*I2 - 474/5*n^3*I2^5 - 4347/5*n^3*I2^3 - 15517/30*n^3*I2*pp + 17937/40*n^3*I2 + 17/120*n^2*v^3 + 119/48*n^2*v^2*I2^2 - 4987/1440*n^2*v^2 + 277/16*n^2*v*I2^4 - 1889/60*n^2*v*I2^2 - 12263/480*n^2*v*pp - 4451/960*n^2*v + 21*n^2*I2^6 + 52337/240*n^2*I2^4 + 10723/30*n^2*I2^2*pp - 20467/180*n^2*I2^2 - 693/5*n^2*pp + 13207/960*n^2 + 89/24*n*v^2*I2 + 67/60*n*v*I2^3 + 833/60*n*v*I2*pp + 166/15*n*v*I2 - 136/5*n*I2^5 - 478/5*n*I2^3*pp + 2617/120*n*I2^3 + 3053/360*n*I2*pp - 2003/80*n*I2 - 83/80*ni^2*v*pp^2 + 13/15*ni^2*I2^2*pp^2 + 223/360*ni^2*pp^2 + 83/20*ni*v*I2*pp - 52/15*ni*I2^3*pp - 4/15*ni*I2*pp^2 - 206/45*ni*I2*pp - 89/48*v^2*pp - 67/120*v*I2^2*pp - 83/20*v*I2^2 - 59/15*v*pp + 68/5*I2^4*pp + 52/15*I2^4 - 1301/240*I2^2*pp + 601/90*I2^2 + 179/18*pp^2 + 3949/480*pp
+
+==== circlelift, mode return with I2 = n
+linear constraints: 1
+L = -13/2*n^4*v + 7/2*n^4 - 2/3*n^2*v^2 + 23/12*n^2*v - 11/2*n^2*pp - 15/8*n^2 - 1/3*v*pp + 3/4*pp
+DELTA terms 15
+NUM C43 terms 79 degrees {'n': 12, 'ni': 6, 'v': 6, 'pp': 5}
+NUM C42 terms 78 degrees {'j': 1, 'n': 12, 'ni': 6, 'v': 6, 'pp': 5}
+NUM Q4 terms 78 degrees {'j': 1, 'n': 13, 'ni': 5, 'v': 6, 'pp': 5}
+eliminate pp = -n**2*(156*n**2*v - 84*n**2 + 16*v**2 - 46*v + 45)/(2*(66*n**2 + 4*v - 9))
+L1 = 0 at v = -3*(22*n**2 - 3)/4 | L0 there = -9*n**2*(396*n**4 - 36*n**2 + 5)/2
+PART C43 re degree in (n, v) = (28, 11), terms 75
+PART C43 im zero
+PART C42 re zero
+PART C42 im degree in (n, v) = (28, 11), terms 75
+PART Q4 re zero
+PART Q4 im degree in (n, v) = (28, 11), terms 75
+DELTA after elimination: re terms 1 im terms 18
+gcd of the 3 nonzero parts in Q[n, v]: 576*n**10
+gcd of nonzero parts 0 and 1 : 576*n**10
+gcd of nonzero parts 0 and 2 : 576*n**10
+gcd of nonzero parts 1 and 2 : 576*n**10
+n = 1: degrees in v [11, 11, 11] | gcd: 576
+n = 2: degrees in v [11, 11, 11] | gcd: 589824
+   n = 2, C = 2 v: pp = -2*(4*C**2 + 289*C - 291)/(2*C + 255)
+   n = 2, C = 2 v: C43 re = -884736*(11016*C**11 + 1806624*C**10 - 229482818*C**9 - 90946099730*C**8 - 11325616555155*C**7 - 724238545408090*C**6 - 20826985191343590*C**5 + 72771492641608836*C**4 + 15911811034638218694*C**3 + 180332582877165221964*C**2 + 250686009423302094828*C + 227436432512939856)
+   n = 2, C = 2 v: C42 im = -294912*(16200*C**11 + 2970948*C**10 - 409791906*C**9 - 159040111609*C**8 - 17027501858406*C**7 - 787946440985987*C**6 - 10324452114182931*C**5 + 341203841284084551*C**4 + 8754248045763558324*C**3 - 6717924563080352220*C**2 + 553977011110158348084*C + 543915770704329417534)
+   n = 2, C = 2 v: Q4 im = -294912*(70632*C**11 + 8866356*C**10 - 2453173674*C**9 - 575383042653*C**8 - 37182952034254*C**7 - 214381119329549*C**6 + 42402323436142053*C**5 + 127221537617294913*C**4 - 1599871949857888668*C**3 + 1765877849518391587764*C**2 + 6036067700007749590680*C + 3505555484388248697198)
+n = 3: degrees in v [11, 11, 11] | gcd: 34012224
+n = 4: degrees in v [11, 11, 11] | gcd: 603979776
+n = 5: degrees in v [11, 11, 11] | gcd: 5625000000
+n = 6: degrees in v [11, 11, 11] | gcd: 34828517376
+n = 7: degrees in v [11, 11, 11] | gcd: 162705743424
+n = 8: degrees in v [11, 11, 11] | gcd: 618475290624
+n = 9: degrees in v [11, 11, 11] | gcd: 2008387814976
+n = 10: degrees in v [11, 11, 11] | gcd: 5760000000000
+n = 11: degrees in v [11, 11, 11] | gcd: 14939956570176
+n = 12: degrees in v [11, 11, 11] | gcd: 35664401793024
+
+==== circleall, mode return | y = v
+polynomials: 3 | degrees in (n, y): [(28, 11), (28, 11), (28, 11)]
+resultant in y of parts 0, 1: degree in n 454, divisible by n^220, 0.1 s
+resultant in y of parts 0, 2: degree in n 454, divisible by n^220, 0.2 s
+resultant in y of parts 1, 2: degree in n 454, divisible by n^220, 0.2 s
+gcd of the pairwise resultants: degree 346 | n-adic valuation 220
+the gcd has other factors (irreducible over Q):
+   degree 1, multiplicity 220, divides all leading coefficients in y: True | x
+   degree 26, multiplicity 1, divides all leading coefficients in y: False | 1651519738660715793408*x^26 + 34384502883133004619776*x^24 + (-73379796238322835562240)*x^22 + (-26672406306209105319808)*x^20 + 161781800254915764104704*x^18 + (-157149992352742448170624)*x^16 + 69972808120263045648976*x^14 + (-15373865516718803617048)*x^12 + 1339062954877976793388*x^10 + 98189119247230851188*x^8 + (-39433774875715171800)*x^6 + 1568622834644771626*x^4 + 482292042870033387*x^2 + 15008355470107125
+      real roots of this factor: 4
+   degree 4, multiplicity 25, divides all leading coefficients in y: False | 396*x^4 + (-36)*x^2 + 5
+      real roots of this factor: 0
+NUMERICAL: gcd zero n = 0.50854486884834405183 | best common zero of the parts: v = 1.6154669410630242793 (imaginary part 0.0), relative size of the others 1.25e-62 | next best 6.21e-5 | then pp = -0.49741571043425787131
+NUMERICAL: gcd zero n = 1.1900552966739547368 | best common zero of the parts: v = -11.922117914093539833 (imaginary part 0.0), relative size of the others 4.47e-62 | next best 0.000699 | then pp = -2.2074539240118996300
+RESULT: the gcd has no rational root other than 0: no common zero of the 3 parts at any rational n != 0, in particular at any integer n >= 1 (complex y)
+parts 0, 1: factor degrees [(1, 220), (4, 25), (26, 1), (108, 1)] | rational roots (as linear factors): [(x, 220)] | 0.0 s
+parts 0, 2: factor degrees [(1, 220), (4, 25), (26, 1), (108, 1)] | rational roots (as linear factors): [(x, 220)] | 0.0 s
+parts 1, 2: factor degrees [(1, 220), (4, 25), (26, 1), (108, 1)] | rational roots (as linear factors): [(x, 220)] | 0.0 s
+seconds 6.2

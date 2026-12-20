@@ -1,0 +1,619 @@
+==== circleall2, mode x1=0,1/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 26121388032*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.4 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.5623243283634687863 | best common zero of the R_i: v = -0.64092928047350448337, relative size of the others 1.79e-62 | next best 0.00199 | pp = 0.059553602268593260516, relative size of the parts h_i there 3.24e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 5.9
+---- end of x1=0,1/2
+==== circleall2, mode x1=0,-1/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 186624*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.4 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 0.7 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.52351054990597283819 | best common zero of the R_i: v = 0.77111205144888026798, relative size of the others 5.16e-63 | next best 0.0124 | pp = -0.13650307345857008927, relative size of the parts h_i there 2.32e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.4
+---- end of x1=0,-1/2
+==== circleall2, mode x1=0,3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 115964116992*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.3 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.84601215898497977204 | best common zero of the R_i: v = 0.65355438826301271206, relative size of the others 1.63e-62 | next best 0.0157 | pp = 0.29849561973074812701, relative size of the parts h_i there 4.28e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.1
+---- end of x1=0,3
+==== circleall2, mode x1=0,1/3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 38654705664*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.7 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.6 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.59130481948195656212 | best common zero of the R_i: v = -0.91787439556020697635, relative size of the others 1.56e-62 | next best 0.00108 | pp = 0.10233599411437247216, relative size of the parts h_i there 6.22e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.4
+---- end of x1=0,1/3
+==== circleall2, mode x1=0,2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 208971104256*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.3 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.84340073806315314442 | best common zero of the R_i: v = 0.39564153466426240265, relative size of the others 4.59e-62 | next best 0.0259 | pp = 0.29172875595345092934, relative size of the parts h_i there 5.07e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 5.9
+---- end of x1=0,2
+==== circleall2, mode x1=0,-3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 28311552*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.6 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.2 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.8 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.78899022006828772704 | best common zero of the R_i: v = 11.381390461222034286, relative size of the others 1.2e-62 | next best 0.0146 | pp = 7.9587773032544606651, relative size of the parts h_i there 3.79e-62
+NUMERICAL: gcd zero n = 0.91813575445163498037 | best common zero of the R_i: v = -0.57332319971489830951, relative size of the others 3.64e-62 | next best 0.0153 | pp = 0.31237598716136533561, relative size of the parts h_i there 3.49e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 7.3
+---- end of x1=0,-3
+==== circleall2, mode x1=0,-1/3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 9437184*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.4 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.5153020982723202781 | best common zero of the R_i: v = 0.87989379345605172215, relative size of the others 4.93e-62 | next best 0.0281 | pp = -0.18450567865613458034, relative size of the parts h_i there 2.37e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.0
+---- end of x1=0,-1/3
+==== circleall2, mode x1=0,4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 46656000000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.7 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.5 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.85164130622252130135 | best common zero of the R_i: v = 0.91212042246955952574, relative size of the others 6.26e-61 | next best 0.00633 | pp = 0.30623363408558920716, relative size of the parts h_i there 1.77e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.4
+---- end of x1=0,4
+==== circleall2, mode x1=0,-4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 417942208512*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.3 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.91039979130976440762 | best common zero of the R_i: v = -0.89718676750356563425, relative size of the others 2.04e-62 | next best 0.0104 | pp = 0.3372556291201406876, relative size of the parts h_i there 2.94e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.5
+---- end of x1=0,-4
+==== circleall2, mode x1=0,1/4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 23328000000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.60336164483509387014 | best common zero of the R_i: v = -1.2307978127931133844, relative size of the others 1.12e-62 | next best 0.00101 | pp = 0.11492472223015856396, relative size of the parts h_i there 1.62e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 7.1
+---- end of x1=0,1/4
+==== circleall2, mode x1=0,-1/4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 208971104256*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.51379420679455623794 | best common zero of the R_i: v = 0.96712062430409625685, relative size of the others 2.64e-62 | next best 0.0055 | pp = -0.21957148759935753042, relative size of the parts h_i there 1.58e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.6
+---- end of x1=0,-1/4
+==== circleall2, mode x1=0,3/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 108000000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.9 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.9 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.11362385476363634418 | best common zero of the R_i: v = 6.374700568410120997, relative size of the others 1.43e-61 | next best 0.00384 | pp = 0.0092277415051141139845, relative size of the parts h_i there 5.76e-62
+NUMERICAL: gcd zero n = 0.85991346979822324307 | best common zero of the R_i: v = 0.28146166095833549221, relative size of the others 2.68e-62 | next best 0.0182 | pp = 0.30331247787698507394, relative size of the parts h_i there 3.67e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.3
+---- end of x1=0,3/2
+==== circleall2, mode x1=0,-3/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 442368*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.6 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.2 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.8 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.10591782903947200024 | best common zero of the R_i: v = -1.628006150418974529, relative size of the others 3.71e-62 | next best 3.1e-7 | pp = 0.025030023708518620511, relative size of the parts h_i there 3.53e-62
+NUMERICAL: gcd zero n = 0.90568963224414038221 | best common zero of the R_i: v = 0.33671300224772715268, relative size of the others 1.28e-61 | next best 4.98e-5 | pp = 0.01824761854497012755, relative size of the parts h_i there 1.87e-61
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.0
+---- end of x1=0,-3/2
+==== circleall2, mode x1=0,2/3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 288000000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 6 | (long)
+NUMERICAL: gcd zero n = 0.50948113230868332439 | best common zero of the R_i: v = -0.51790327779548335799, relative size of the others 1.99e-61 | next best 0.00273 | pp = -0.0079282964872355894976, relative size of the parts h_i there 1.68e-61
+NUMERICAL: gcd zero n = 0.75737648169670690623 | best common zero of the R_i: v = -4.0349900416306631587, relative size of the others 3.03e-62 | next best 0.000538 | pp = 1.0835390299859294495, relative size of the parts h_i there 4.39e-62
+NUMERICAL: gcd zero n = 1.3118485092940756783 | best common zero of the R_i: v = -1.6947527883595867845, relative size of the others 1.45e-61 | next best 0.0127 | pp = 3.2573360372075631234, relative size of the parts h_i there 6.48e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.8
+---- end of x1=0,2/3
+==== circleall2, mode x1=0,-2/3
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 1179648*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.4 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.24421749029909577313 | best common zero of the R_i: v = 0.23222199032455905309, relative size of the others 2.89e-62 | next best 0.00454 | pp = 0.033653747447619238956, relative size of the parts h_i there 2.79e-62
+NUMERICAL: gcd zero n = 0.5452659467135867975 | best common zero of the R_i: v = 0.70025592835664645016, relative size of the others 1.05e-61 | next best 0.000557 | pp = -0.10007005476177045145, relative size of the parts h_i there 4.86e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.8
+---- end of x1=0,-2/3
+==== circleall2, mode x1=0,5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 8358844170240*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.9 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.85605746148459434547 | best common zero of the R_i: v = 1.1684086188914106618, relative size of the others 6.21e-61 | next best 0.00299 | pp = 0.31186533658013442596, relative size of the parts h_i there 3.05e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.8
+---- end of x1=0,5
+==== circleall2, mode x1=0,-5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 15655155793920*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.5 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.3 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.90480359314309725777 | best common zero of the R_i: v = -1.1809891877061309186, relative size of the others 4.1e-62 | next best 0.0106 | pp = 0.34410546925208000228, relative size of the parts h_i there 1.91e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 5.9
+---- end of x1=0,-5
+==== circleall2, mode x1=0,3/4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 59479031808*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 6 | (long)
+NUMERICAL: gcd zero n = 0.48368338894739062483 | best common zero of the R_i: v = -0.4611185708860691473, relative size of the others 3.52e-60 | next best 0.00263 | pp = -0.041840964766863207671, relative size of the parts h_i there 2.51e-60
+NUMERICAL: gcd zero n = 0.78064427350380181982 | best common zero of the R_i: v = -6.6563144283893759309, relative size of the others 2.45e-61 | next best 0.00493 | pp = 1.4383923525871290126, relative size of the parts h_i there 4.58e-62
+NUMERICAL: gcd zero n = 1.6522030123795838041 | best common zero of the R_i: v = -1.6087122674966612959, relative size of the others 2.43e-61 | next best 0.0211 | pp = 5.2918788881063999661, relative size of the parts h_i there 3.62e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 9.3
+---- end of x1=0,3/4
+==== circleall2, mode x1=0,-3/4
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 3538944*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.9 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.7 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.6 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.20094474794061616358 | best common zero of the R_i: v = 0.01831714021444917878, relative size of the others 3.64e-62 | next best 0.00116 | pp = 0.026691450503515359029, relative size of the parts h_i there 9.1e-62
+NUMERICAL: gcd zero n = 0.5635867678113636922 | best common zero of the R_i: v = 0.66825497967920577567, relative size of the others 7.99e-63 | next best 0.00128 | pp = -0.082944092712461874187, relative size of the parts h_i there 9.32e-63
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.5
+---- end of x1=0,-3/4
+==== circleall2, mode x1=0,5/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 1003708661760*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.4 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.84337772286743726767 | best common zero of the R_i: v = 0.52374933003468644153, relative size of the others 5.08e-62 | next best 0.0225 | pp = 0.2941920125839204606, relative size of the parts h_i there 1.97e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.9
+---- end of x1=0,5/2
+==== circleall2, mode x1=0,-5/2
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 130606940160*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.9 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.8 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.7 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.49226649347160585705 | best common zero of the R_i: v = 1.9796325238222021702, relative size of the others 2.48e-62 | next best 0.00044 | pp = 1.5770036344841552264, relative size of the parts h_i there 1.5e-62
+NUMERICAL: gcd zero n = 0.92250370882210187559 | best common zero of the R_i: v = -0.37044944714059204234, relative size of the others 7.77e-62 | next best 0.0117 | pp = 0.27717140224460806108, relative size of the parts h_i there 2.92e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 7.7
+---- end of x1=0,-5/2
+==== circleall2, mode x1=0,10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 166600834098397839360*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.3 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.9 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.86673973229906995365 | best common zero of the R_i: v = 2.4313497421994111692, relative size of the others 5.15e-61 | next best 0.000594 | pp = 0.32444965748945313151, relative size of the parts h_i there 2.34e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.7
+---- end of x1=0,10
+==== circleall2, mode x1=0,-10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 555279063084564480*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.3 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 4.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 6 | (long)
+NUMERICAL: gcd zero n = 0.5845236681152788772 | best common zero of the R_i: v = 2.3910847330980666724, relative size of the others 1.74e-62 | next best 0.0102 | pp = 1.9007252669645861463, relative size of the parts h_i there 2.98e-62
+NUMERICAL: gcd zero n = 0.89227334060803415391 | best common zero of the R_i: v = -2.4778672087343708625, relative size of the others 3.31e-61 | next best 0.00127 | pp = 0.34536737060506632589, relative size of the parts h_i there 5.63e-62
+NUMERICAL: gcd zero n = 1.0120955146029483728 | best common zero of the R_i: v = -426.43264681143056089, relative size of the others 2.41e-62 | next best 0.0722 | pp = 3.772973042873285254, relative size of the parts h_i there 1.64e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 9.7
+---- end of x1=0,-10
+==== circleall2, mode x1=0,1/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 325392254098433280000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.7 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.5 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 5.3 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.69123454706894413806 | best common zero of the R_i: v = -2.8574107754238066101, relative size of the others 1.11e-62 | next best 0.00188 | pp = 0.075753062983361539922, relative size of the parts h_i there 2.3e-61
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 9.3
+---- end of x1=0,1/10
+==== circleall2, mode x1=0,-1/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 27113235502176000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 5.4 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.51131317829220225564 | best common zero of the R_i: v = 1.2358370050710083205, relative size of the others 7.51e-63 | next best 0.000398 | pp = -0.32843663397536194322, relative size of the parts h_i there 2.81e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 10.2
+---- end of x1=0,-1/10
+==== circleall2, mode x1=0,6
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 59479031808*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 0.9 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 1.8 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.7 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.85936975440043173436 | best common zero of the R_i: v = 1.4229188072486041513, relative size of the others 2.77e-61 | next best 0.00122 | pp = 0.31592157821284884249, relative size of the parts h_i there 2.72e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 6.9
+---- end of x1=0,6
+==== circleall2, mode x1=0,8
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 444223250467651584*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.3 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.9 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.86387062037962650666 | best common zero of the R_i: v = 1.928504868196049376, relative size of the others 1.37e-61 | next best 0.000191 | pp = 0.32121481614855623493, relative size of the parts h_i there 1.49e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.0
+---- end of x1=0,8
+==== circleall2, mode x1=0,20
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 35121773492305920*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.5 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.1 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 4.7 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.12210315453397811426 | best common zero of the R_i: v = 223.4069445197501923, relative size of the others 3.65e-62 | next best 0.018 | pp = -0.015818709571431520066, relative size of the parts h_i there 3.12e-62
+NUMERICAL: gcd zero n = 0.872791301826735338 | best common zero of the R_i: v = 4.9305218776858420095, relative size of the others 2.78e-62 | next best 0.000613 | pp = 0.33085987269858118521, relative size of the parts h_i there 1.6e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 11.3
+---- end of x1=0,20
+==== circleall2, mode x1=0,1/5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 130606940160000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.3 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.7 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 4.1 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.61621247336814087232 | best common zero of the R_i: v = -1.5418111044589315738, relative size of the others 1.09e-62 | next best 0.00147 | pp = 0.11766932449976851468, relative size of the parts h_i there 5.96e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 7.9
+---- end of x1=0,1/5
+==== circleall2, mode x1=0,6/5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 867712677595822080000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.8 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.6 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 5.4 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 6 | (long)
+NUMERICAL: gcd zero n = 0.11186412925896360421 | best common zero of the R_i: v = 4.2196526058032566912, relative size of the others 2.55e-62 | next best 0.011 | pp = 0.011288912439278195172, relative size of the parts h_i there 1.6e-62
+NUMERICAL: gcd zero n = 0.41733720024700783292 | best common zero of the R_i: v = -0.32218305605118580655, relative size of the others 7.84e-62 | next best 0.00432 | pp = -0.22803184713773743012, relative size of the parts h_i there 1.14e-60
+NUMERICAL: gcd zero n = 0.92870518685701345859 | best common zero of the R_i: v = 0.26063131803255016073, relative size of the others 2.82e-62 | next best 0.00829 | pp = 0.36321569889535472371, relative size of the parts h_i there 4.79e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 11.5
+---- end of x1=0,6/5
+==== circleall2, mode x1=0,4/5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 17352470721392640000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.6 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.3 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 5.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 10 | (long)
+NUMERICAL: gcd zero n = 0.052749323842752323159 | best common zero of the R_i: v = 1.073681343341727737, relative size of the others 3.58e-62 | next best 0.000971 | pp = 0.011832551381106727143, relative size of the parts h_i there 1.02e-61
+NUMERICAL: gcd zero n = 0.47057559415006965697 | best common zero of the R_i: v = -0.42806907998864007198, relative size of the others 1.33e-60 | next best 0.00253 | pp = -0.060659627234124993312, relative size of the parts h_i there 9.67e-61
+NUMERICAL: gcd zero n = 0.86341819997999055138 | best common zero of the R_i: v = -11.224971246594530653, relative size of the others 1.88e-61 | next best 0.00847 | pp = 2.3628468140027650944, relative size of the parts h_i there 2.86e-62
+NUMERICAL: gcd zero n = 1.9247981303193419462 | best common zero of the R_i: v = -1.5762083010812551441, relative size of the others 4.03e-61 | next best 0.00214 | pp = 7.2474375642764936432, relative size of the parts h_i there 3.3e-62
+NUMERICAL: gcd zero n = 3.6866835948787683212 | best common zero of the R_i: v = -339.26323383008258495, relative size of the others 1.56e-61 | next best 0.107 | pp = 813.29532523244104259, relative size of the parts h_i there 5.66e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 13.8
+---- end of x1=0,4/5
+==== circleall2, mode x1=0,-6/5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 276480000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.2 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.4 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.5 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.61910644211258150828 | best common zero of the R_i: v = -13.914587133203169599, relative size of the others 3.83e-62 | next best 5.86e-5 | pp = 4.5780825568920906934, relative size of the parts h_i there 3.65e-62
+NUMERICAL: gcd zero n = 0.80031750800242540107 | best common zero of the R_i: v = 0.54451176135283521031, relative size of the others 8.62e-61 | next best 5.57e-5 | pp = -0.033077731756492363334, relative size of the parts h_i there 1.59e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.7
+---- end of x1=0,-6/5
+==== circleall2, mode x1=0,-4/5
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 1658880000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.0 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.0 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.14011099615999787992 | best common zero of the R_i: v = -0.081751592274890567772, relative size of the others 3.49e-62 | next best 0.000581 | pp = 0.013938979959623160432, relative size of the parts h_i there 3.1e-62
+NUMERICAL: gcd zero n = 0.57761064868983310348 | best common zero of the R_i: v = 0.64922404642200904247, relative size of the others 2.61e-62 | next best 0.000974 | pp = -0.072741105550900521399, relative size of the parts h_i there 3.02e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.2
+---- end of x1=0,-4/5
+==== circleall2, mode x1=0,9/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 5736912270219489312000000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 2.2 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 4.5 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 6.7 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 4 | (long)
+NUMERICAL: gcd zero n = 0.44971359791438831856 | best common zero of the R_i: v = -0.36986531001892600472, relative size of the others 1.82e-61 | next best 0.00101 | pp = -0.096209567580536086047, relative size of the parts h_i there 1.46e-61
+NUMERICAL: gcd zero n = 2.9131053792739938394 | best common zero of the R_i: v = -1.5336357284083637081, relative size of the others 4.54e-62 | next best 0.0627 | pp = 16.802142921629975173, relative size of the parts h_i there 6.04e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 13.3
+---- end of x1=0,9/10
+==== circleall2, mode x1=0,11/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 377284676186880000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 2.0 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.9 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 5.9 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 6 | (long)
+NUMERICAL: gcd zero n = 0.094694022417707124985 | best common zero of the R_i: v = 3.6332637166067561753, relative size of the others 4.42e-62 | next best 0.0101 | pp = 0.0085074065957869322154, relative size of the parts h_i there 3.73e-62
+NUMERICAL: gcd zero n = 0.42414085785934498077 | best common zero of the R_i: v = -0.3090669056624498981, relative size of the others 4.4e-61 | next best 0.00289 | pp = -0.17344568791321936028, relative size of the parts h_i there 9.42e-61
+NUMERICAL: gcd zero n = 1.0288065785425296685 | best common zero of the R_i: v = 0.30005578440113046482, relative size of the others 4.54e-62 | next best 0.00388 | pp = 0.45903696231373484946, relative size of the parts h_i there 1.41e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 12.5
+---- end of x1=0,11/10
+==== circleall2, mode x1=0,-9/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 103680000000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.4 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.9 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 4.3 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 2 | (long)
+NUMERICAL: gcd zero n = 0.6141217143076566617 | best common zero of the R_i: v = 0.61220689628186571075, relative size of the others 3.34e-63 | next best 0.000253 | pp = -0.052765943764547040917, relative size of the parts h_i there 2.59e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 8.6
+---- end of x1=0,-9/10
+==== circleall2, mode x1=0,-11/10
+L degrees (n, v, pp): (6, 2, 2) | parts: 3 degrees [(20, 6, 6), (20, 6, 6), (20, 6, 6)]
+R_0 = Res_pp(h_0, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_1 = Res_pp(h_1, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+R_2 = Res_pp(h_2, L): degrees (n, v) (44, 12), terms 88, 0.0 s
+gcd of the R_i in Z[n, v]: degrees (n, v) (24, 0) | 6415200000*n^24
+Res_v(R_0, R_1): degree in n 856, divisible by n^576 | running gcd: degree 856, n^576 | 1.2 s
+Res_v(R_0, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 2.3 s
+Res_v(R_1, R_2): degree in n 856, divisible by n^576 | running gcd: degree 602, n^576 | 3.5 s
+gcd of the pairwise resultants, irreducible factors over Q:
+   degree 1, multiplicity 576 | x
+   degree 26, multiplicity 1, real roots 8 | (long)
+NUMERICAL: gcd zero n = 0.46946357830889485588 | best common zero of the R_i: v = -7.1815838895314767236, relative size of the others 2.52e-62 | next best 9.48e-5 | pp = 1.5432912920584013114, relative size of the parts h_i there 3.79e-62
+NUMERICAL: gcd zero n = 0.73079481642887545585 | best common zero of the R_i: v = 0.56038517274970977072, relative size of the others 7.24e-62 | next best 0.000109 | pp = -0.027729949257619525486, relative size of the parts h_i there 2.22e-62
+NUMERICAL: gcd zero n = 1.1143717075901068528 | best common zero of the R_i: v = -1.4850565126888596381, relative size of the others 8.4e-62 | next best 2.67e-5 | pp = 2.4587330627570693959, relative size of the parts h_i there 2.78e-62
+NUMERICAL: gcd zero n = 1.2440670869013424631 | best common zero of the R_i: v = -1.4231923511358009639, relative size of the others 2.63e-61 | next best 3.63e-5 | pp = 2.9502042288290052734, relative size of the parts h_i there 3.87e-62
+RESULT: the gcd has no rational root other than 0: no second-order lift at any rational n != 0, in particular at any integer n >= 1 (complex v, pp)
+seconds 10.8
+---- end of x1=0,-11/10

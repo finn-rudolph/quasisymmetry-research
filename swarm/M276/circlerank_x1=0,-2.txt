@@ -1,0 +1,19 @@
+
+==== circlerank, mode x1=0,-2 | engine 8 s
+L degrees (n, v, pp): (4, 2, 1) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 11 s
+   part Q2/Q3/C43 re degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/C42 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/Q3/Q4 im degrees (n, v, pp) (20, 6, 6)
+   part Q2/C43/C42 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, pp) (24, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, pp) (24, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, pp) (28, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, pp) (28, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, pp) (32, 9, 9)
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (12, 0) | 128*n^12
+STAGE 1 (three old minors, 3 parts): gcd = n^288 times irreducible factors of degrees [(4, 36), (26, 1)] | 11 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = n^288 times irreducible factors of degrees [(4, 36)] | 12 s
+STAGE 2 (all ten minors; 42 further pairs used): gcd = n^288 times irreducible factors of degrees [(4, 36)]
+RESULT: the gcd keeps other factors; rational roots other than 0: [] | no lift at integer n >= 1
+seconds 80.3

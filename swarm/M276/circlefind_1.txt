@@ -1,0 +1,6 @@
+
+==== circlefind, target n = 1.0 | start s = 11/10 6/5
+s = 11/10 (1.1) | positive gcd zeros ['0.094694022', '0.42414086', '1.0288066'] | nearest to N: n = 1.0288065785425296684670776549, v = 0.3000557844011304648229, pp = 0.4590369623137348494576, relative size of the parts 4.54e-62 | direct: L 4.03e-62, determinants 3.35e-62, DELTA 4.4e-62 | 18 s
+s = 6/5 (1.2) | positive gcd zeros ['0.11186413', '0.4173372', '0.92870519'] | nearest to N: n = 0.92870518685701345859385164401, v = 0.2606313180325501607275, pp = 0.363215698895354723715, relative size of the parts 4.79e-62 | direct: L 6.3e-62, determinants 6.57e-62, DELTA 1.65e-62 | 36 s
+SIGN CHANGE of n0(s) - N between s = 6/5 (n0 - N = -0.071295) and s = 11/10 (n0 - N = 0.028807)
+seconds 35.5

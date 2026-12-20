@@ -1,0 +1,34 @@
+
+==== circlem1 (x1 = -j n) | engine 6 s
+elimination: I2 = 1/2*n*v + 3/4*n + 1/2*ni*pp
+circle condition I2 = n:  pp = -n^2*v + 1/2*n^2
+constraints: terms [15, 5, 15] | minors: terms [323, 329, 329, 540, 540, 540, 825, 825, 825, 1210] | 6 s
+
+---- branch A: b11 = 0
+La degrees (n, v, b02): (6, 2, 2)
+nonzero parts of the ten minors: 10
+   part Q2/Q3/C43 re degrees (n, v, b02) (16, 6, 5)
+   part Q2/Q3/C42 im degrees (n, v, b02) (16, 6, 5)
+   part Q2/Q3/Q4 im degrees (n, v, b02) (17, 6, 5)
+   part Q2/C43/C42 re degrees (n, v, b02) (17, 7, 7)
+   part Q2/C43/Q4 re degrees (n, v, b02) (18, 7, 7)
+   part Q2/C42/Q4 im degrees (n, v, b02) (18, 7, 7)
+   part Q3/C43/C42 re degrees (n, v, b02) (19, 8, 8)
+   part Q3/C43/Q4 re degrees (n, v, b02) (20, 8, 8)
+   part Q3/C42/Q4 im degrees (n, v, b02) (20, 8, 8)
+   part C43/C42/Q4 re degrees (n, v, b02) (21, 9, 9)
+gcd of the R_i = Res_b02(h_i, La): degrees (n, v) (18, 0) | 6 s
+   after (Q2/Q3/C43 re) x (Q2/Q3/C42 im): gcd = n^432 times irreducible factors of (degree, multiplicity) [(22, 1), (102, 1), (144, 1)]; real zeros other than 0: 38 | 22 s
+   after (Q2/Q3/C43 re) x (Q2/Q3/Q4 im): gcd = n^432 times irreducible factors of (degree, multiplicity) [(22, 1)]; real zeros other than 0: 8 | 38 s
+   after (Q2/Q3/C43 re) x (Q2/C43/C42 re): gcd = constant * n^432 | 39 s
+pairs used: 3
+RESULT branch A (b11 = 0): the gcd is a constant times a power of n: no second-order lift at any n != 0
+
+---- branch B: b11 != 0
+b02 = (terms 4), b11^2 = beta (terms 6) | E degrees (n, v): (6, 2) | 39 s
+E factors: degrees (n, v) and multiplicities [((4, 2), 1), ((1, 0), 2)]
+   after Q2/Q3/C43 re (degrees (n, v) (16, 6), b11-odd part absent): gcd = n^20 times irreducible factors of (degree, multiplicity) [(24, 1)]; real zeros other than 0: 8 | 39 s
+   after Q2/Q3/C43 im (degrees (n, v) (32, 12), b11-odd part present): gcd = constant * n^20 | 39 s
+conditions used: 2
+RESULT branch B (b11 != 0): the gcd is a constant times a power of n: no second-order lift at any n != 0
+seconds 39.2
