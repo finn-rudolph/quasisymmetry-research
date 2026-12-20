@@ -1,0 +1,8 @@
+commutator passed
+mean radial passed
+mean tangential passed
+momentum passed
+compatibility constant passed
+compatibility next passed
+contour derivative 2 passed
+All checks passed over Q.
