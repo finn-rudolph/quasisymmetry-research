@@ -9,9 +9,19 @@ import QS.Proofs.FlatFrontierFullTests
 import QS.Proofs.FlatFrontierSourceGain
 import QS.Proofs.FlatFrontierRowInput
 
-/-! B4.5, E1 with E2a. A reduced seven-row system controls the source
-modes. In the full six-row system the dominant slow mode would contradict
-the shear via a periodic critical point. -/
+/-! B4.5, E1 with E2a.
+
+* G and S give a common strip, a marking and lifts of both angles.
+* R (`FrontierRows.primitive_rows`) gives the initial transport and constraint
+  for both systems. Iteration with the slow column dropped gives seven rows.
+  At two meridian points off the turns, the eliminated equations and their
+  transverse derivatives control the sources (`FrontierSeq.sources_gain`).
+* Iteration with the slow column retained gives six rows. A dominant slow
+  mode would contradict the shear at a periodic critical point
+  (`FrontierOrbit.rotation`).
+* `FrontierSeq.high_sum` restores arbitrary decay in the mode number and
+  passes from the individual levels to slab maxima.
+-/
 
 public section
 

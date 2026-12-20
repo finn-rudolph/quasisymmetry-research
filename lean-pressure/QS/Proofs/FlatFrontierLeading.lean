@@ -69,7 +69,7 @@ theorem first :
   simp [Frame.Ld,Frame.Lu,cf,s.read _ hy,a,g]
   ring
 
-theorem leading (c : Shell d) : Leading s.system d ε s.firstD s.firstU := by
+theorem leading (c : ∀ m, d.Hcoef (center d m) = 0) : Leading s.system d ε s.firstD s.firstU := by
   refine ⟨s.firstD_period,s.axis c,fun _ h => s.first h,?_,?_,?_⟩
   · intro y hy v
     change op (s.fast _) v 4 = 0 ∧ op (s.fast _) v 5 = 0

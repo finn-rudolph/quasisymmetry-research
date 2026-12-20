@@ -76,11 +76,13 @@ theorem firstD_period : SmoothPeriod ε d.L s.firstD :=
   ⟨fun _ h => Complex.reCLM.contDiff.contDiffAt.comp _ ((s.reg _).smooth _ h),
     fun _ h => congrArg Complex.re ((s.reg _).step _ h)⟩
 
-theorem axis (c : Shell d) (m : ℝ) : s.firstD (0,m) = onAxis d m * radialT d m := by
-  have hh : d.Hcoef (center d m) = 0 := by
-    rw [H_formula s.valid (center_reg s.valid m),c.g_eq s.valid,sub_self,mul_zero]
+theorem axis (c : ∀ m, d.Hcoef (center d m) = 0) (m : ℝ) :
+    s.firstD (0,m) = onAxis d m * radialT d m := by
+  have hh := c m
   have hq : d.frame.q (center d m) = -(1+d.frame.η (center d m))*d.frame.t (center d m) := by
-    have hg := c.g_eq s.valid m
+    have h := c m
+    rw [H_formula s.valid (center_reg s.valid m)] at h
+    have hg := sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (radius_pos s.valid m).ne')
     rw [s.valid.regular.g_eq (center_reg s.valid m)] at hg
     linarith
   have he : d.frame.ℓ (center d m) = (d.frame.b (center d m))⁻¹ * (d.frame.ρ (center d m))⁻¹ := by

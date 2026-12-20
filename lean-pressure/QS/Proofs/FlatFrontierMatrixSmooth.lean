@@ -1,6 +1,8 @@
 module
 
 public import QS.Proofs.FlatFrontierMatrices
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Tactic.FinCases
 
 /-! R. Smoothness of the homogeneous matrices. -/
@@ -64,12 +66,29 @@ theorem symW : Symbol ε d.L disk s.slowRow := by
     (hb.mul (s.two _ _)) (ha.mul (s.two _ _))
     ((param_symbol.pow 2).mul (hsub (ha.mul (s.two _ _)) (s.sym _)))
 
-theorem central_H (c : Shell d) (m : ℝ) : s.rep s.g.H (0,m) = 0 := by
+include s in
+/-- The zeroth jet alone gives the vanishing needed in the leading row. -/
+theorem H_zero {G : E3 → E3} (hG : d.IsLevelMap ε G)
+    (hj : HasFluxStrengthJet d.B d.X d.t₀ 0) (m : ℝ) : d.Hcoef (center d m) = 0 := by
+  have he (t : ℝ) : ‖d.frame.star (center d t)‖ ^ 2 = strengthSq d.B (d.X d.t₀ 0) := by
+    rw [FlatFixed.center,join_strength s.valid hG]
+    have ht := join_mem s.valid t
+    rw [← (s.valid.frontier.translation.family.chart d.t₀ s.valid.frontier.mem).range_eq] at ht
+    obtain ⟨u,hu⟩ := ht
+    rw [← hu]
+    simpa only [iteratedDeriv_zero] using hj 0 le_rfl u 0
+  have hd := along0 s.valid (s.valid.regular.smooth_star.norm_sq ℝ) m
+  have hz := hd.unique ((hasDerivAt_const m _).congr_of_eventuallyEq (Eventually.of_forall he))
+  have ht := (mul_eq_zero.mp hz).resolve_left (s.valid.scaleT_ne (y := (0,m)) (center_box s.valid))
+  rw [Hcoef,show fderiv ℝ (fun z => ‖d.frame.star z‖ ^ 2) (center d m)
+    (d.frame.T (center d m)) = 0 from ht,mul_zero,zero_div]
+
+theorem central_H (c : ∀ m, d.Hcoef (center d m) = 0) (m : ℝ) : s.rep s.g.H (0,m) = 0 := by
   rw [s.read _ (show (0:ℝ) ∈ Icc 0 ε from ⟨le_rfl,s.width.le⟩),s.read_H]
   change (d.Hcoef (center d m):ℂ) = _
-  rw [H_formula s.valid (center_reg s.valid m),c.g_eq s.valid,sub_self,mul_zero,Complex.ofReal_zero]
+  rw [c,Complex.ofReal_zero]
 
-theorem regular (c : Shell d) : Regular s.system d ε := by
+theorem regular (c : ∀ m, d.Hcoef (center d m) = 0) : Regular s.system d ε := by
   have hj := s.sym s.g.J
   exact ⟨⟨s.width,s.le⟩,s.symA,s.symW,s.reg _,
     (hj.smul (Symbol.const basisS)).add (param_symbol.smul s.symRest),
