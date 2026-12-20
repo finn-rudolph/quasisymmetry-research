@@ -363,7 +363,8 @@ $j_0\ge1$ never resonate in the slab: its "case 3 mode" is the excluded $j_0=0$.
 Each $\mathbf b_p$ is helically symmetric (harmonics $e^{i\ell u}$, $u=\theta+\kappa z$, $\ell\equiv p\bmod 2$,
 $|\ell|\le p$) and $\mathbf b_1\ne0$ is the (E$_k$) mode at $\ell=\pm1$. Through the order computed, it satisfies
 (H1)–(H6) as formal identities in $\varepsilon$, with Taylor coefficients in $x$ exact through $x^6$ (in fact through
-$x^{10}$). The orders are $\varepsilon^{10}$ for $k=3$ and $\varepsilon^4$ for $k=4$. In detail:
+$x^{10}$). The orders are $\varepsilon^{12}$ for $k=3$ (harmonics up to $\pm12$) and $\varepsilon^4$ for $k=4$. In
+detail:
 - $\operatorname{curl}\tilde{\mathbf B}=\tilde\lambda\tilde{\mathbf B}$ and $\operatorname{div}\tilde{\mathbf B}=0$;
 - $\tilde\lambda=\tilde\Lambda(\tilde x)$ with $\tilde x=\chi_h^{-1}(\tilde\chi_h)$, $\tilde\chi_h$ the helical flux of
   $\tilde{\mathbf B}$ and $\tilde\Lambda=\Lambda+\varepsilon^2\delta\Lambda_2+\varepsilon^4\delta\Lambda_4+\dots$;
@@ -384,7 +385,10 @@ helical one.
   $\tilde\psi(c)=\langle\int_0^{\tilde X(c,u)}(1+x)\tilde B_z\,dx\rangle_u$. Outputs:
   [helical_order_P4.txt](helical_order_P4.txt) ($k=3$, $\varepsilon^4$), [helical_order_P6.txt](helical_order_P6.txt)
   ($k=3$, $\varepsilon^6$, $N=17$), [helical_order_P10.txt](helical_order_P10.txt) ($k=3$, $\varepsilon^{10}$,
-  $N=17$, harmonics up to $\pm10$) and [helical_order_rho20.txt](helical_order_rho20.txt) ($k=4$, $\varepsilon^4$).
+  $N=17$, harmonics up to $\pm10$), [helical_order_P12.txt](helical_order_P12.txt) ($k=3$, $\varepsilon^{12}$, $N=19$)
+  and [helical_order_rho20.txt](helical_order_rho20.txt) ($k=4$, $\varepsilon^4$). In the canonical gauge below:
+  [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt) and [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt)
+  ($\varepsilon^{12}$, residual zero through $x^{16}$ resp. $x^{18}$).
 - The two implementations agree where they overlap ($\delta\Lambda_2$, $\nu_2$, $x_1$).
 - *Negative control* ([helical_order_rho6.txt](helical_order_rho6.txt)): at $\rho=6$ ($k=j=2$) the same code finds
   the $\varepsilon^2$ system at $\ell=2$ inconsistent. This is the obstruction predicted in §7 from
@@ -435,13 +439,38 @@ What is missing for a proof:
   $\tilde\chi_h\sim x^3$, so Cauchy–Kovalevskaya does not apply and a Baouendi–Goulaouic-type theorem would be
   needed.
 
-*Growth of the coefficients (numerical, weak evidence on convergence in $\varepsilon$).*
-[helical_order_P10.txt](helical_order_P10.txt) lists the sizes. With the $\varepsilon^1$ normalisation used there,
-$d_p=|[x^3]\delta\Lambda_p|$ is $8.18\cdot10^6$, $9.66\cdot10^{18}$, $1.72\cdot10^{31}$, $2.84\cdot10^{43}$ and
-$4.34\cdot10^{55}$ for $p=2,4,6,8,10$. The successive ratios are $1.18,1.78,1.65,1.53$ (units of $10^{12}$): roughly
-constant, and not growing as Gevrey-type (factorial) growth would make them (by a factor of about 7 over this
-range). The maximal coefficient $A_p$ of $\mathbf b_p$ over $x^0..x^6$ behaves the same way. This suggests a positive
-radius in $\varepsilon$, of about $(1.5\cdot10^{12})^{-1/2}$ in this normalisation. Five data points prove nothing.
+*Gauge, structure and growth.*
+- *The gauge.* At every order the (E$_k$) mode of every harmonic can be added. The default runs add it with a
+  coefficient that depends on the truncation (linsolve's top-order symbol is set to $0$). Every such choice is a
+  formal solution, but the sizes of the coefficients then mean nothing. The growth lines printed in
+  helical_order_P10.txt are of that kind and are **not** evidence. Option `canon` fixes the gauge: $[x^k]b_\theta=1$
+  at $\varepsilon^1$, and $[x^k]b_\theta=0$ at every harmonic for $p\ge2$. It also imposes the profile through
+  $c^{N-4}$.
+- *Structure (exact to $\varepsilon^{12}$).* In this gauge $\mathbf b_p=O(x^{p+2})$, $x_p=O(x^{p+1})$ and
+  $\delta\Lambda_{2q}=O(x^{2q+1})$. So the family is a double series in $\varepsilon x$ and $x$:
+  $\tilde{\mathbf B}-\mathbf B=x^2\Phi(\varepsilon x,x,u)$ and $\tilde\Lambda(s)-\Lambda(s)=s\,\Psi(\varepsilon^2s^2,s)$.
+- *Independence of $N$.* Every reported coefficient agrees exactly for $N=19$ and $N=21$ through $\varepsilon^8$
+  ([helical_order_P8c_N19.txt](helical_order_P8c_N19.txt), [helical_order_P8c_N21.txt](helical_order_P8c_N21.txt)),
+  and for $N=21$ and $N=23$ through $\varepsilon^{12}$
+  ([helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt);
+  all checks pass in all four).
+- *Growth (numerical, floats of exact values).* Put $c_p(i)=\max|[x^{p+2+i}]\mathbf b_p|$ and
+  $d_{2q}=|[x^{2q+1}]\delta\Lambda_{2q}|$. For $p=1..12$:
+  - $c_p(0)$: $1$, $58.6$, $854$, $1.86\cdot10^5$, $4.82\cdot10^6$, $9.03\cdot10^8$, $3.23\cdot10^{10}$,
+    $5.35\cdot10^{12}$, $2.31\cdot10^{14}$, $3.55\cdot10^{16}$, $1.74\cdot10^{18}$, $2.52\cdot10^{20}$.
+  - Two-step increments of $\log_{10}$: for $c_p(0)$, $2.93,3.50,3.75,3.69,3.83,3.77,3.86,3.82,3.88,3.85$; for
+    $c_p(1)$, $3.56,3.86,3.98,3.88,3.97,3.91,3.96,3.93,3.96,3.94$; for $d_{2q}$ ($q=1..6$),
+    $3.709,3.767,3.791,3.804,3.813$.
+
+  They level off: geometric growth at roughly $85$–$95$ per order. Factorial (Gevrey-1) growth would add
+  $\log_{10}\frac{(p+1)(p+2)}{p(p-1)}$-type terms, about $+0.64$ to the increment between $p=4$ and $p=10$. The
+  observed change is $+0.05$ for $d_{2q}$. If this persists, the double series converges for
+  $|\varepsilon x|\lesssim1/90$ (in this normalisation) and $|x|$ below the $x$-radius. So for each $\varepsilon$,
+  $\tilde{\mathbf B}$ would be defined on a collar of width $\sim\min(R_x,1/(90\varepsilon))$.
+- *Structural reason (heuristic).* In this gauge $\mathbf b_p$ lives at $x$-orders $n\ge p+2$. There the indicial
+  factor $n(n+1)-\rho=(n-3)(n+4)$ is nonzero and grows like $n^2$. The nonlinear terms are products with at most one
+  derivative ($\partial_x$, or $\partial_u$ giving factors $|\ell|\le p$). So the recursion is of Briot–Bouquet
+  (Fuchsian) type, the setting in which majorant arguments (Gérard–Tahara) give convergence. I did not carry it out.
 
 If the series converges, the exceptions (E$_k$), $k\ge3$, of Theorem 2 are realised: two distinct analytic force-free
 fields (in a periodic cylinder) share $S$, $|\mathbf B|_S$, $\iota(S)$ and the profile.
@@ -485,3 +514,22 @@ The rational MHS cases are not treated here. There
 $p-\tilde p=-P'(0)\psi_1x^k(Y_k-\langle Y_k\rangle)+\dots$, so $\eta(\mathbf B)$ is a nonconstant line function, and
 $d\eta=P'(0)Y_k'\,\sigma$ (note $\mathbf J\cdot\nabla\alpha=P'(0)$ on $S$). The leading coefficient is no longer
 fixed by one scalar, and this is where 5b9fce30's exception lives.
+
+**What the leading order gives (case 2, $P'(0)\ne0$, $k\ge2$; a computation, not a theorem).**
+- *Data.* Write $\eta=\eta_\alpha d\alpha+\eta_\varphi d\varphi$ on $S$ and $\hat Y=Y_k-\langle Y_k\rangle$. Then
+  $\eta(\mathbf B)=P'\psi_1\hat Y$ gives $\eta_\varphi=P'J_0\hat Y$. The closedness defect comes from
+  $\nabla x\cdot\operatorname{curl}\mathbf D=-\tilde J^x=\tilde{\mathbf J}\cdot\nabla y=x^kJ^\alpha Y_k'+O(x^{k+1})$, with
+  $J^\alpha=P'(0)$ on $S$. It gives $\partial_\alpha\eta_\varphi-\partial_\varphi\eta_\alpha=J_0P'Y_k'$.
+  Hence $\partial_\varphi\eta_\alpha=P'\hat Y\,\partial_\alpha J_0$.
+- *Single-valuedness.* On each closed line this needs $\hat Y\,\partial_\alpha\langle J_0\rangle_{\rm line}=0$. That holds
+  automatically: $\langle J_0\rangle_{\rm line}\propto\oint dl/|\mathbf B|$ is constant on a rational surface of an
+  MHS equilibrium with $P'\ne0$ (the Newcomb/Hamada condition for a regular Pfirsch–Schlüter current). So
+  $\eta_\alpha=P'\hat Y\int^\varphi\partial_\alpha J_0+\Gamma(\alpha)$, with $\Gamma$ a free line function.
+- *Count.* The unknowns are the line functions $Y_k$ and $\Gamma$. The constraints are (B3)
+  ($\psi_1\iota_1Y_k'=-U'/(k+1)$, with $U$ linear in $Y_k$ and $\Gamma$) and the scalar (C1). The curl equation at
+  order $x^{k-1}$, which fixed everything in the force-free case, is an identity in MHS:
+  $(\nabla x\times\mathbf C)\times\mathbf B=-(\mathbf B\cdot\mathbf C)\nabla x$ matches $\nabla(p-\tilde p)$
+  exactly.
+
+So the leading order leaves one free line function, and rational MHS needs the next order (as in 5b9fce30). I did
+not do it.

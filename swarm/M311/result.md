@@ -11,10 +11,14 @@
    (E$_j$), is a codimension-one condition that needs $\bar q$ nonconstant.
 3. **The resonant exceptions are real, at least formally.** In a force-free cylinder at $\rho=12$ and $\rho=20$, the
    (E$_3$) and (E$_4$) linear modes extend order by order to a helically symmetric $\tilde{\mathbf B}\ne\mathbf B$
-   that satisfies every hypothesis. This is exact through $\varepsilon^{10}$ for $k=3$ and $\varepsilon^4$ for $k=4$;
-   all orders are heuristic. The coefficients grow geometrically, not factorially, which suggests convergence
-   (numerical, weak); a proof of convergence is open. At $\rho=6$ ($k=j=2$) the linear mode exists but is obstructed
-   at $\varepsilon^2$, as predicted.
+   that satisfies every hypothesis. This is exact through $\varepsilon^{12}$ for $k=3$ and $\varepsilon^4$ for $k=4$;
+   all orders are heuristic.
+   - In a canonical gauge the family is a double series in $\varepsilon x$ and $x$, and its coefficients are
+     independent of the truncation.
+   - They grow geometrically (about 90 per order) and not factorially, which suggests convergence (numerical).
+   - A proof of convergence is open.
+
+   At $\rho=6$ ($k=j=2$) the linear mode exists but is obstructed at $\varepsilon^2$, as predicted.
 4. **The brief's slab mode is not a counterexample.** It moves $S$: exactly, $\xi_x(0)\ne0$. In the language of
    Theorem 2 the slab has $\rho=2$, whose only "tilt exponent" is the excluded $j_0=0$.
 5. **MHS, irrational $S$, given $p(\psi)$: rigid** (Theorem 3, CLAIM). The rational MHS cases are not done.
@@ -33,8 +37,9 @@ All proofs are in [proof.md](proof.md); the lane log is [NOTES.md](NOTES.md).
 | L | Cylinder, linearised with the same $\lambda$ profile: modes with $\xi_r\sim x^{j_0}$ exactly at $\rho=(j_0+1)(j_0+2)$ = 6, 12, 20 (the T2 prediction); none at generic $\lambda_1$; harmonics 1, 2 | exact (series to $x^{10}$) | [cyl_kernel.py](cyl_kernel.py), [cyl_kernel.txt](cyl_kernel.txt), [cyl_kernel_ell2.txt](cyl_kernel_ell2.txt) |
 | L' | At $\rho=12$ the only indicial exponent in $1\le n\le6$ is $n=3$, for each harmonic $\ell=1..6$ | exact | [indicial_ell.py](indicial_ell.py), [indicial_ell.txt](indicial_ell.txt) |
 | L'' | Sheared cylinder (case 2, $\lambda_0=7/10$), linearised: no mode at all with $b=O(x^n)$, $n=1..4$, for $\lambda_1\in\{-1/3,-48/125,1/7,2\}$, harmonics 1, 2 (T1 predicts no admissible one) | exact (series to $x^{10}$) | [cyl_shear.py](cyl_shear.py), [cyl_shear.txt](cyl_shear.txt) |
-| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^{10}$ ($k=3$, harmonics to $\pm10$), $\varepsilon^4$ ($k=4$), Taylor orders $x^0..x^6$ trusted (residual zero through $x^{12}$ resp. $x^{10}$); heuristic for all orders | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P10.txt](helical_order_P10.txt), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
-| P5g | Coefficient growth to $\varepsilon^{10}$ is geometric: two-step ratios of $\lvert[x^3]\delta\Lambda_p\rvert$ are $1.18,1.78,1.65,1.53\cdot10^{12}$, with no factorial trend | numerical (floats of exact values); heuristic as evidence of convergence | [helical_order_P10.txt](helical_order_P10.txt) |
+| P5 | (E$_3$), (E$_4$) persist formally in a helical family; all checks below | exact to $\varepsilon^{12}$ ($k=3$, harmonics to $\pm12$), $\varepsilon^4$ ($k=4$); residual zero through $x^{N-5}$ ($x^{18}$ at $N=23$); heuristic for all orders | proof.md §7.1; [helical_order.py](helical_order.py), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12.txt](helical_order_P12.txt), [helical_order_P10.txt](helical_order_P10.txt), [helical_order_P6.txt](helical_order_P6.txt), [helical_order_P4.txt](helical_order_P4.txt), [helical_order_rho20.txt](helical_order_rho20.txt); first implementation [helical_formal.py](helical_formal.py), [helical_formal.txt](helical_formal.txt) |
+| P5s | Canonical gauge ($[x^k]b_\theta=1$ at $\varepsilon^1$, $0$ after): $\mathbf b_p=O(x^{p+2})$, $x_p=O(x^{p+1})$, $\delta\Lambda_{2q}=O(x^{2q+1})$, a double series in $\varepsilon x$ and $x$; coefficients independent of $N$ ($N=19$ vs $21$ to $\varepsilon^8$; $N=21$ vs $23$ to $\varepsilon^{12}$) | exact | [helical_order_P8c_N19.txt](helical_order_P8c_N19.txt), [helical_order_P8c_N21.txt](helical_order_P8c_N21.txt), [helical_order_P12c_N21.txt](helical_order_P12c_N21.txt), [helical_order_P12c_N23.txt](helical_order_P12c_N23.txt) |
+| P5g | Growth to $\varepsilon^{12}$ in that gauge is geometric: two-step increments of $\log_{10}$ of the leading coefficients level off at about 3.8–3.95 (rate about 90 per order); factorial growth would add about $+0.64$ over $p=4..10$, observed $+0.05$ | numerical (floats of exact values); heuristic as evidence of convergence | same files; proof.md §7.1 |
 | I | Cylinder indicial equation $n(n+1)=\lambda_1B_{z0}(1+\kappa^2)/f_2$, independent of the harmonic; equals 12, 20, 6 at the three $\lambda_1$ | CLAIM (leading-order derivation), matches L, L' exactly | proof.md §7.1 |
 | P5c | Negative control: at $\rho=6$ the same code finds the $\varepsilon^2$, $\ell=2$ system inconsistent | exact | [helical_order_rho6.txt](helical_order_rho6.txt) |
 | O6 | At $\rho=6$ the nonlinear leading-order equation is $-(1-W)^2(W+2)=0$, so $W\equiv1$: the linear mode is obstructed | CLAIM (derivation) | proof.md §6 (iii), §7 |
@@ -47,8 +52,10 @@ $x_p=O(x^{k-1})$, so $S$ is a regular level of $\tilde{\mathbf B}$'s collar with
 
 Two independent implementations agree where they overlap: helical_formal with hand-derived inversion and profile
 formulas, and helical_order with generic Taylor inversion and the full flux functional. Truncation: products and
-derivatives are truncated at $x^{N-1}$. Only $x^0..x^6$ are trusted, and the first nonzero residual sits at the
-truncation edge ($x^{N-4}$).
+derivatives are truncated at $x^{N-1}$, and the first nonzero residual sits at the truncation edge ($x^{N-4}$).
+- Default-gauge runs impose the profile only to low order and check $x^0..x^6$.
+- Canonical runs impose the profile through $c^{N-4}$. At $N=23$ the field-equation residual is zero through
+  $x^{18}$ and the profile residual through $c^{19}$, at every order to $\varepsilon^{12}$.
 
 ## Structure (graded)
 
@@ -64,7 +71,7 @@ truncation edge ($x^{N-4}$).
 - **Exceptions are indicial** (CLAIM + exact). With $\rho=(j-1)\Lambda_{j-1}\bar q/\iota_j$, the linear exception is
   $\rho=k(k+1)$, the indicial equation of a regular singular problem at $S$ ([5b9fce30](../../knowledge/graph/5b9fce30.md) has
   the same structure in MHS). The cylinder realises it exactly.
-- **Nonlinear fate of the linear modes** (exact to finite order + heuristic):
+- **Nonlinear fate of the linear modes** (cylinder, $j=2$; exact to finite order + heuristic):
   - at $k=j$ the quadratic term hits the resonance (forcing at $x^{k-1}$), so the mode is obstructed;
   - at $k\ge j+1$ the forcing starts at $x^{2k-3}>x^{k-1}$, so it never resonates. The profile fixes the mean of
     $\tilde\Lambda$ order by order, and the $\ell=0$ radial constraint is an identity.
@@ -77,16 +84,23 @@ truncation edge ($x^{N-4}$).
 - **Smooth uniqueness beyond flatness: not proved** (proof.md §8). It reduces to M289's Carleman problem plus two
   nonlocal terms: $y$ through the magnetic differential equation, and $\Lambda-\tilde\Lambda$ through torus averages.
   I did not try to close it. No counterexample either.
-- **Rational MHS (cases 2, 3 with $P'\ne0$): not treated.** Here $\eta(\mathbf B)=P'(0)\psi_1(Y_k-\langle Y_k\rangle)$
-  is a nonconstant line function, so the first jet is no longer fixed by one scalar (proof.md §9 end). This is where
-  5b9fce30's exception lives.
+- **Rational MHS (cases 2, 3 with $P'\ne0$): not decided.** Here $\eta(\mathbf B)=P'(0)\psi_1(Y_k-\langle Y_k\rangle)$
+  is a nonconstant line function, so the first jet is no longer fixed by one scalar. For case 2, $k\ge2$, I
+  computed the leading order (proof.md §9 end). The Newcomb condition $\oint dl/B=$ const makes the closedness
+  equation solvable, which leaves two free line functions against one ODE and one mean condition. The curl equation,
+  which closed the force-free case, is an identity at that order in MHS. So the decision is at the next order, as in
+  5b9fce30. I did not do it.
 - **P5 is formal.** Not shown:
   - all orders: the indicial equation is derived for every $\ell$ (row I) and the even-order profile equation is
     triangular (proof.md §7.1). What is missing is a proof that the forced recursion at a harmonic $\ell\ne0$ is
     solvable at every non-resonant order, not only at its leading term;
   - convergence in $x$ at each order: regular-singular, expected;
-  - convergence in $\varepsilon$: open, a Fuchsian Cauchy problem. The growth is geometric to $\varepsilon^{10}$
-    (row P5g).
+  - convergence in $\varepsilon$: open, a Fuchsian Cauchy problem. The growth is geometric to $\varepsilon^{12}$
+    (row P5g), and the recursion is of Briot–Bouquet type: indicial factor $(n-3)(n+4)$ at the $x$-orders
+    $n\ge p+2$ where $\mathbf b_p$ lives (proof.md §7.1).
+- **Growth numbers in the default gauge are void.** The first growth table, printed by helical_order_P10.txt, used
+  the default gauge. There the homogeneous parts depend on the truncation, and the profile is imposed only to low
+  order. Those numbers are not evidence and are not used. The canonical-gauge runs replace them.
 
   It lives in a periodic cylinder (a flat quotient of $\mathbb R^3$), not in an embedded torus in $\mathbb R^3$. The
   cylinder has $\bar q$ constant by symmetry. For a $\mathbf B$ with no symmetry, (E$_k$) needs $\bar q$ constant on
@@ -113,7 +127,8 @@ None. Every run has finished (exit 0); the outputs are the .txt files above. No 
   symmetry (for example a discrete helical symmetry), and test persistence there.
 - **(E$_j$) search.** For $j=2$, find force-free data with $\Lambda_1\bar q/\iota_2$ crossing 6 and
   $\langle1/w\rangle=1$, for example near a perturbed cylinder with nonconstant $\bar q$.
-- **Rational MHS.** Combine Lemma B with the MHS first jet: the closed form $\eta$ with
-  $\eta(\mathbf B)$ a line function, and $d\eta=P'(0)Y_k'\sigma$. Count the free line functions at leading order
-  against (B3) and (C1), then go to the next order as in 5b9fce30.
+- **Rational MHS, next order.** The leading-order count is in proof.md §9: one free line function is left after
+  (B3), (C1) and the Newcomb condition. The next step is the order-$x^{k+1}$ solvability conditions (curl and
+  tilt equations), as in 5b9fce30. The question is whether they fix $\Gamma$ and $Y_k$, or leave an indicial
+  exception.
 - **Beyond flatness.** M289 flat.md Step 4 plus the nonlocal terms of proof.md §8.
