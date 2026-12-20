@@ -18,17 +18,18 @@ by = {r['module']: r for r in rows}
 
 
 def cost(r):
-    for k in ('elapsed_s', 'rec_max_s'):
-        if r.get(k):
-            return float(r[k])
-    return 0.0
+    """Measured elapsed where the measurement completed; for timeout / OOM rows (lower bounds) and unmeasured
+    modules the larger of the measured lower bound and the largest record."""
+    if r.get('meas_status') == 'ok' and r.get('elapsed_s'):
+        return float(r['elapsed_s'])
+    return max(float(r.get('elapsed_s') or 0), float(r.get('rec_max_s') or 0))
 
 
 def peak(r):
-    for k in ('peak_rss_gb', 'rec_peak_gib'):
-        if r.get(k):
-            return float(r[k])
-    return 0.0
+    """Measured peak where complete; for timeout / OOM rows the larger of the peak at the kill and the record."""
+    if r.get('meas_status') == 'ok' and r.get('peak_rss_gb'):
+        return float(r['peak_rss_gb'])
+    return max(float(r.get('peak_rss_gb') or 0), float(r.get('rec_peak_gib') or 0))
 
 
 c = {m: cost(r) for m, r in by.items()}
@@ -74,8 +75,13 @@ for name, num in sorted(NUM.items(), key=lambda kv: kv[1]):
     sec = sum(cost(r) for r in hs)
     pk = max((peak(r) for r in hs), default=0.0)
     top = sorted(hs, key=lambda r: -cost(r))[:3]
+    own = sum(float(r['own_s']) if (r.get('meas_status') == 'ok' and r.get('own_s')) else cost(r) for r in hs)
+    kern = sum(float(r.get('kernel_s') or 0) for r in hs)
+    tc = sum(float(r.get('typeclass_s') or 0) for r in hs)
     out.append(dict(num=num, companion=name, closure=len(closure('QS.Proofs.' + name)), home_modules=len(hs),
-                    home_seconds=round(sec), home_peak_gib=pk, chain_into_proof_s=round(fin('QS.Proofs.' + name)),
+                    home_seconds=round(sec), home_own_seconds=round(own), home_kernel_s=round(kern),
+                    home_typeclass_s=round(tc),
+                    home_peak_gib=pk, chain_into_proof_s=round(fin('QS.Proofs.' + name)),
                     shared_home=sum(1 for r in hs if '+' in r['home']),
                     closure_seconds=round(sum(c.get(m, 0.0) for m in CL[name])),
                     imports_proofs_of=','.join(map(str, IMP[name])),
@@ -90,8 +96,10 @@ for name, num in sorted(NUM.items(), key=lambda kv: kv[1]):
                     top_modules=', '.join('%s %.0f' % (r['module'].split('.')[-1], cost(r)) for r in top if cost(r) > 0)))
 with open(os.path.join(OUT, 'companions.tsv'), 'w') as f:
     f.write('# M273 per-companion summary (companions.py). home: modules whose lowest companion users include it '
-            '(a shared module counts for each of its home companions). Seconds: measured elapsed where returned, '
-            'else the largest recorded time; 0 = unknown.\n')
+            '(a shared module counts for each of its home companions). Seconds: measured elapsed where complete '
+            '(M273/main, 33713390), else the larger of a timeout / OOM lower bound and the largest record; '
+            'home_own_seconds: elapsed minus the process import where measured; kernel / typeclass: profile '
+            'categories of the measured modules; peaks in GB (measured) or GiB (records).\n')
     f.write('\t'.join(out[0].keys()) + '\n')
     for o in out:
         f.write('\t'.join(str(v) for v in o.values()) + '\n')

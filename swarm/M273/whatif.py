@@ -27,8 +27,11 @@ if '--measured' in sys.argv:
     rows = list(csv.DictReader((l for l in open(os.path.join(ROOT, 'swarm', 'M273', 'modules.tsv'))
                                 if not l.startswith('#')), delimiter='\t'))
     for r in rows:
-        v = r['elapsed_s'] or r['rec_max_s'] or '0'
-        cost[r['module']] = float(v)
+        # measured elapsed where complete; timeout / OOM rows are lower bounds: take the larger record then
+        if r.get('meas_status') == 'ok' and r['elapsed_s']:
+            cost[r['module']] = float(r['elapsed_s'])
+        else:
+            cost[r['module']] = max(float(r['elapsed_s'] or 0), float(r['rec_max_s'] or 0))
 else:
     cost = json.load(open(os.path.join(ROOT, 'scratch', 'M273', 'coverage_plus.json')))['best']
 

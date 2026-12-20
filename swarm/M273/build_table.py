@@ -165,6 +165,20 @@ for d in mdirs:
         if r.get('status') in ('ok', 'timeout', 'error'):
             meas[r['module']] = r
 
+E_RE = re.compile(r'^\t(.+?) ([\d.]+e[+-]?\d+)(m?s)$')
+
+
+def full_profile(mm):
+    """measure.py's parser drops Lean's e-notation (times >= 1000 s print as `1.14e+03s`); recover such entries from
+    the output tail kept in the record (last 600 characters for an ok run, 4000 for a failed one)."""
+    p = dict(mm.get('profile') or {})
+    for ln in (mm.get('output_tail') or '').splitlines():
+        e = E_RE.match(ln)
+        if e and e.group(1) not in p:
+            p[e.group(1)] = float(e.group(2)) / (1000 if e.group(3) == 'ms' else 1)
+    return p
+
+
 # --- table ---------------------------------------------------------------------------------------------------
 rows = []
 for m in sorted(mods):
@@ -176,8 +190,8 @@ for m in sorted(mods):
     me = meas.get(m, {})
     mm = me.get('main') or {}
     hh = me.get('header') or {}
-    pr = mm.get('profile') or {}
-    where = ('top' if m in top else 'witness' if m in wcl else 'test' if m.startswith('QS.Tests') else
+    pr = full_profile(mm)
+    where =('top' if m in top else 'witness' if m in wcl else 'test' if m.startswith('QS.Tests') else
              'unused')
     rows.append(dict(
         module=m, dir=m.split('.')[1] if '.' in m else 'root', where=where,
@@ -189,7 +203,11 @@ for m in sorted(mods):
         cpu_s=round(mm['user'] + mm['sys'], 1) if mm else None,
         peak_rss_gb=round(mm['maxrss_kb'] / 2 ** 20, 2) if mm else None,
         anon_peak_gb=round(mm.get('anon_peak_kb', 0) / 2 ** 20, 2) if mm else None,
-        import_only_s=hh.get('wall'), kernel_s=pr.get('type checking'), threads=me.get('threads'),
+        import_only_s=hh.get('wall'), kernel_s=pr.get('type checking'),
+        typeclass_s=pr.get('typeclass inference'), main_import_s=pr.get('import'),
+        own_s=(round(max(mm['wall'] - (pr.get('import') if pr.get('import') is not None else hh.get('wall') or 0), 0), 1)
+               if mm and me.get('status') == 'ok' else None),
+        threads=me.get('threads'),
         meas_job=me.get('job', ''), meas_host=me.get('host', ''),
         meas_cpu=(me.get('cpu_model') or '').replace('INTEL(R) XEON(R) ', '').replace('(R)', '')[:40]))
 cols = list(rows[0].keys())
@@ -207,6 +225,10 @@ json.dump({'deps': deps, 'size': size}, open(os.path.join(ROOT, 'scratch', 'M273
 def cost(r, which):
     if which == 'meas':
         return best_cost(r)
+    if which == 'own':
+        # own work: elapsed minus the process's import where complete; else as best_cost (heavy modules, where the
+        # import is a negligible part)
+        return r['own_s'] if r['meas_status'] == 'ok' else best_cost(r)
     return r['rec_max_s'] or 0.0
 
 
@@ -220,8 +242,11 @@ def best_cost(r):
 
 print('modules', len(rows), collections.Counter(r['where'] for r in rows))
 print('recorded modules', sum(1 for r in rows if r['rec_n']), '; measured', sum(1 for r in rows if r['meas_status']))
-for which in (['rec', 'meas'] if meas else ['rec']):
+for which in (['rec', 'meas', 'own'] if meas else ['rec']):
     tot = sum(cost(r, which) for r in rows)
+    print('\n== totals (%s): all %.0f s; %s' % (which, tot, ', '.join(
+        '%s %.0f s' % (w, sum(cost(r, which) for r in rows if r['where'] == w))
+        for w in ('top', 'witness', 'test', 'unused'))))
     print('\n== by home companion (%s; seconds, share, modules, source MB)' % which)
     agg = collections.defaultdict(lambda: [0.0, 0, 0.0])
     for r in rows:

@@ -1,6 +1,26 @@
-STATUS 03:41 | now: analysing M273/main (calibration, faithfulness vs records, nodes, profile coverage) | since last: build_table merges main (Rigidity numbered 45; OOM rows kept as lower bounds); INBOX read | next: analyze_main.py, companions, whatif --measured, cost_map and result updates
+STATUS 03:40 | now: rewriting cost_map.md with the measurement | since last: analyze_main.py (calibration, faithfulness, nodes, profile classes); measure.py drops e-notation profile values, recovered from tails; 13's data = typeclass inference ~90 %, 21/23/25/27 checks = kernel ~100 %; INBOX read | next: cost_map.md, result.md, sync
 
 # M273 notes
+
+## 03:40 · M273/main merged (scratch/M273/main/, analyze_main.py -> scratch/M273/analyze_main.txt)
+- 4,289 ok, 4 timeout (MatchedLast, CubicExampleRows, FiveShape, ProfileSteps), 3 OOM error (FiveCompare,
+  AlgStarDirect, ProfileIdentity; job total 403 GB vs 384 GiB, 7 others running). All 7 on node2433.
+- Nodes: 74 modules on node2316 (EPYC 7543, restart 0), 630 on node2303 (EPYC 7763, restart 1), 3,592 on node2433
+  (Xeon 8580, restart 2). Longest-first order put the recorded-heavy modules on the AMD nodes. One cross-node pair:
+  TransverseEndSlowCubic CPU 401 s (EPYC 7763, main, 8 at once) vs 201 s (Xeon, calibration, 2 at once).
+- Calibration (16 modules, Xeon): profile overhead median 1.04; main/calibration elapsed 2.9 but CPU 1.04: small
+  modules' elapsed in main is storage wait (import-only: median 23 s elapsed, 1.35 s CPU; 91,942 s summed).
+- Faithfulness: olean differs from the cache's for every module, also unprofiled ones (likely the main module name,
+  which Lake passes and the plain lean call does not; unverified). Times: 36 of 46 modules with records >= 60 s
+  within [0.67 x fastest, 1.5 x slowest record]; 9 faster than any record (versions changed or contended records:
+  HalfLast 11 s vs 4,837 s), 1 slower (ClockDiskInputCompare on EPYC 7543).
+- measure.py PROF_RE misses e-notation (`2.97e+03s`), i.e. every category >= 1000 s. Recovered from output_tail
+  (600 chars of an ok run). build_table.py / analyze_main.py do this (full_profile / prof).
+- Mechanism (own time of ok modules, 65,383 s): kernel 40,656 (62 %), typeclass inference 16,152 (25 %),
+  interpretation 2,185, other 3,590, unattributed 2,801. 13's data families 0.83-0.93 typeclass; 21, 23, 25, 27,
+  large tilt 0.95-1.00 kernel. RawTangent: typeclass 2,480 of 2,694 s, ring 28 s, kernel 15 s.
+- whatif --measured: critical path 87,637 s (24.3 h) now with Mid 2,222 + RawTangent 2,737; split -> 73,868 s; 20's
+  chain 74,741 -> 5,658 s (Mid > Corrections). Caveat stronger now: typeclass time may sit in the definitions.
 
 ## RESUME HERE (paused 10:46; about 50 min of the 4 h budget used)
 Waiting for: M273/main = 33713390 (pending since 10:10), and the user's decision on M273/giants (held "until the
