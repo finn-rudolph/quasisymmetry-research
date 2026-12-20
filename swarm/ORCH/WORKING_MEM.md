@@ -104,6 +104,8 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    REVIEW proposes extending 0eb11dc3 to finite order >= 3 and a new fact (zero shear at order exactly two). M285 (B3)
    merged 91a4dd8. X315 PAUSED for X315/weights SUB 33833117. When X317 freezes: Opus proof writers for
    B4.1a-d, B4.2, B4.3, B4.4a, J1, J2, C.
+19. **10:15** M291 (the user: make explicit the unknown constant of a quantitative QS barrier, design implications; Opus
+   max): brief writer started; it identifies which statement the user means; check with the user before launch.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
