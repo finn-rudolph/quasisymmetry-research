@@ -17,6 +17,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import QS.Lib.ChebyshevIntegral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Claim D of J2 (M286 `J2_leanready.md` §6; M280 `B4.5_shear.md` Step D) in shape coordinates.
@@ -273,11 +275,6 @@ noncomputable def angleRe (e v θ : ℝ) : ℝ :=
 noncomputable def angleRv (e v θ : ℝ) : ℝ :=
   angleU e θ / (2 * Real.sqrt v * ((v + angleU e θ) * Real.sqrt (v + angleU e θ)))
 
-/-- **D3.2** (half-angle substitution `tan(ϑ/2) = √((1-e)/(1+e)) tan(t/2)`, with
-`dϑ = √(1-e²) dt/u` and `u = U(e, ϑ)`): `Θ̃(e, v) = ∫₀^π (1 + U/v)^{-1/2} dϑ`. -/
-theorem returnShape_eq_angle {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
-    returnShape e v = ∫ θ in (0 : ℝ)..Real.pi, angleR e v θ := sorry
-
 /-- **D3.1** (M280: `v̇ > v/e` along the locus): on the closure locus the derivative of `Ĉ` along
 the ray `(λe, λv)` is negative, `e ∂_e Ĉ + v ∂_v Ĉ < 0`. It is
 `½ ∫ (v + 2e cos t)(1 + v + e cos t)^{-3/2} dt`, negative by the strict form of D0. -/
@@ -476,6 +473,103 @@ theorem hasDerivAt_angle_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
     rw [← hS2]
     field_simp
     ring
+
+/-- The substitution map of D3.2, `t(ϑ) = arccos ((cos ϑ - e)/(1 - e cos ϑ))`, has derivative
+`√(1 - e²)/(1 - e cos ϑ)` on `(0, π)`. -/
+theorem hasDerivAt_halfAngle {e θ : ℝ} (he : 0 < e) (he1 : e < 1) (hθ : θ ∈ Set.Ioo 0 Real.pi) :
+    HasDerivAt (fun θ => Real.arccos ((Real.cos θ - e) / (1 - e * Real.cos θ)))
+      (Real.sqrt (1 - e ^ 2) / (1 - e * Real.cos θ)) θ := by
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hd : 0 < 1 - e * Real.cos θ := by nlinarith
+  have he2 : 0 < 1 - e ^ 2 := by nlinarith
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2
+  have hc1 : Real.cos θ < 1 := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl hθ.2.le hθ.1
+    rwa [Real.cos_zero] at this
+  have hc2 : -1 < Real.cos θ := by
+    have := Real.cos_lt_cos_of_nonneg_of_le_pi hθ.1.le le_rfl hθ.2
+    rwa [Real.cos_pi] at this
+  have hyne1 : (Real.cos θ - e) / (1 - e * Real.cos θ) ≠ 1 := by
+    rw [Ne, div_eq_one_iff_eq hd.ne']; intro h; nlinarith
+  have hyne2 : (Real.cos θ - e) / (1 - e * Real.cos θ) ≠ -1 := by
+    rw [Ne, div_eq_iff hd.ne']; intro h; nlinarith
+  have hyd : HasDerivAt (fun θ => (Real.cos θ - e) / (1 - e * Real.cos θ))
+      (-(Real.sin θ) * (1 - e ^ 2) / (1 - e * Real.cos θ) ^ 2) θ := by
+    have h1 : HasDerivAt (fun θ => Real.cos θ - e) (-Real.sin θ) θ :=
+      (Real.hasDerivAt_cos θ).sub_const e
+    have h2 : HasDerivAt (fun θ => 1 - e * Real.cos θ) (e * Real.sin θ) θ :=
+      (((Real.hasDerivAt_cos θ).const_mul e).const_sub 1).congr_deriv (by ring)
+    refine (h1.div h2 hd.ne').congr_deriv ?_
+    field_simp
+    ring
+  refine ((Real.hasDerivAt_arccos hyne2 hyne1).comp θ hyd).congr_deriv ?_
+  have h1y : 1 - ((Real.cos θ - e) / (1 - e * Real.cos θ)) ^ 2 =
+      (1 - e ^ 2) * (Real.sin θ / (1 - e * Real.cos θ)) ^ 2 := by
+    have hd2 : (1 - e * Real.cos θ) ^ 2 ≠ 0 := pow_ne_zero 2 hd.ne'
+    rw [div_pow, div_pow, Real.sin_sq, eq_comm, mul_div_assoc', div_eq_iff hd2,
+      sub_mul 1 ((Real.cos θ - e) ^ 2 / (1 - e * Real.cos θ) ^ 2), div_mul_cancel₀ _ hd2]
+    ring
+  rw [h1y, Real.sqrt_mul he2.le, Real.sqrt_sq (div_pos hs hd).le]
+  have hse : Real.sqrt (1 - e ^ 2) ^ 2 = 1 - e ^ 2 := Real.sq_sqrt he2.le
+  have hse0 : 0 < Real.sqrt (1 - e ^ 2) := Real.sqrt_pos.mpr he2
+  set S := Real.sqrt (1 - e ^ 2)
+  rw [← hse]
+  field_simp
+
+/-- **D3.2** (half-angle substitution `tan(ϑ/2) = √((1-e)/(1+e)) tan(t/2)`, with
+`dϑ = √(1-e²) dt/u` and `u = U(e, ϑ)`): `Θ̃(e, v) = ∫₀^π (1 + U/v)^{-1/2} dϑ`. -/
+theorem returnShape_eq_angle {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    returnShape e v = ∫ θ in (0 : ℝ)..Real.pi, angleR e v θ := by
+  have hd : ∀ θ, 0 < 1 - e * Real.cos θ := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
+  have hu : ∀ t, 0 < 1 + e * Real.cos t := fun t => by
+    have hc := Real.cos_le_one t; have hc' := Real.neg_one_le_cos t; nlinarith
+  have he2 : 0 < 1 - e ^ 2 := by nlinarith
+  have hy1 : ∀ θ, -1 ≤ (Real.cos θ - e) / (1 - e * Real.cos θ) ∧
+      (Real.cos θ - e) / (1 - e * Real.cos θ) ≤ 1 := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ
+    constructor
+    · rw [le_div_iff₀ (hd θ)]; nlinarith
+    · rw [div_le_iff₀ (hd θ)]; nlinarith
+  have hyc : Continuous fun θ => (Real.cos θ - e) / (1 - e * Real.cos θ) :=
+    Continuous.div (by fun_prop) (by fun_prop) fun θ => (hd θ).ne'
+  have hfc : Continuous fun θ => Real.arccos ((Real.cos θ - e) / (1 - e * Real.cos θ)) :=
+    Real.continuous_arccos.comp hyc
+  have hf'c : Continuous fun θ => Real.sqrt (1 - e ^ 2) / (1 - e * Real.cos θ) :=
+    Continuous.div continuous_const (by fun_prop) fun θ => (hd θ).ne'
+  have hgc : Continuous fun t => Real.sqrt (v * (1 - e ^ 2)) *
+      (1 / ((1 + e * Real.cos t) * Real.sqrt (1 + e * Real.cos t + v))) :=
+    continuous_const.mul (Continuous.div continuous_const (by fun_prop) fun t =>
+      (mul_pos (hu t) (Real.sqrt_pos.mpr (by linarith [hu t]))).ne')
+  have hsub := intervalIntegral.integral_comp_mul_deriv'' (a := 0) (b := Real.pi)
+    hfc.continuousOn (fun θ hθ => by
+      rw [min_eq_left Real.pi_pos.le, max_eq_right Real.pi_pos.le] at hθ
+      exact (hasDerivAt_halfAngle he he1 hθ).hasDerivWithinAt) hf'c.continuousOn hgc.continuousOn
+  have hf0 : Real.arccos ((Real.cos 0 - e) / (1 - e * Real.cos 0)) = 0 := by
+    rw [Real.cos_zero, mul_one, div_self (by linarith), Real.arccos_one]
+  have hfπ : Real.arccos ((Real.cos Real.pi - e) / (1 - e * Real.cos Real.pi)) = Real.pi := by
+    rw [Real.cos_pi, show (1 : ℝ) - e * -1 = 1 + e by ring, show (-1 : ℝ) - e = -(1 + e) by ring,
+      neg_div, div_self (by linarith), Real.arccos_neg_one]
+  simp only [Function.comp, hf0, hfπ] at hsub
+  unfold returnShape
+  rw [← intervalIntegral.integral_const_mul, ← hsub]
+  refine intervalIntegral.integral_congr fun θ _ => ?_
+  rw [Real.cos_arccos (hy1 θ).1 (hy1 θ).2]
+  have hdθ := (hd θ).ne'
+  have hU : 1 + e * ((Real.cos θ - e) / (1 - e * Real.cos θ)) = angleU e θ := by
+    unfold angleU; field_simp; ring
+  rw [hU, add_comm (angleU e θ) v]
+  have hUp := angleU_pos he he1 θ
+  have hUd : angleU e θ * (1 - e * Real.cos θ) = 1 - e ^ 2 := by
+    unfold angleU; field_simp
+  have hse : Real.sqrt (1 - e ^ 2) ^ 2 = 1 - e ^ 2 := Real.sq_sqrt he2.le
+  have hsq0 : 0 < Real.sqrt (v + angleU e θ) := Real.sqrt_pos.mpr (by linarith)
+  unfold angleR
+  rw [Real.sqrt_mul hv.le]
+  have := hd θ
+  field_simp
+  rw [hse, hUd]
 
 /-- **D3** (from D0 and D1): along the closure locus `v = v(e)` the family return angle
 increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below.
