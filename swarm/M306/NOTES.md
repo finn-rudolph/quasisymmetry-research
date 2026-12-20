@@ -1,4 +1,4 @@
-STATUS 11:55 | now: skeleton of J2 (assembly + number-level algebra) | since last: start, read sources | next: build skeleton, then QS/Lib helpers (Chebyshev, Cl, azimuth lift)
+STATUS 12:21 | now: Claim D (D3 next) | since last: J2 assembly compiles from J1 + 7 named lemmas; C', orientation, D5, D1 proved; QS/Lib Chebyshev (plain, strict, weighted) and Lemma Cl | next: D3 split, azimuth lift, result.md
 
 # M306 notes
 

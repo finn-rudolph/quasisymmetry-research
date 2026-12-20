@@ -15,6 +15,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import QS.Lib.ChebyshevIntegral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Claim D of J2 (M286 `J2_leanready.md` §6; M280 `B4.5_shear.md` Step D) in shape coordinates.
 
@@ -38,7 +41,7 @@ the assembly `claimD_core`. -/
 
 namespace QS.JoinShear
 
-open Filter Topology
+open Filter Topology MeasureTheory
 
 /-! ### Shape coordinates -/
 
@@ -116,9 +119,138 @@ theorem lemmaT_closure (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K 
     deriv (fun e' => closureShape e' (v 0)) (e 0) * deriv e 0 +
       deriv (fun v' => closureShape (e 0) v') (v 0) * deriv v 0 = 0 := sorry
 
-/-- **D1** (from D0): on the closure locus, `∂_v Ĉ = W ∂_v 𝒞 > W > 0`. -/
+theorem shape_q_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (t : ℝ) :
+    v < 1 + v + e * Real.cos t := by
+  have := Real.neg_one_le_cos t
+  nlinarith
+
+/-- The `v`-derivative of the integrand of `Ĉ`. -/
+noncomputable def closureShapeDv (e v t : ℝ) : ℝ :=
+  1 / Real.sqrt (1 + v + e * Real.cos t) -
+    (v + 2 * e * Real.cos t) /
+      (2 * (1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t))
+
+theorem continuous_closureShape_integrand {e x : ℝ} (hq : ∀ t, 0 < 1 + x + e * Real.cos t) :
+    Continuous fun t => (x + 2 * e * Real.cos t) / Real.sqrt (1 + x + e * Real.cos t) :=
+  Continuous.div (by fun_prop) (by fun_prop) fun t => (Real.sqrt_pos.mpr (hq t)).ne'
+
+theorem continuous_closureShapeDv {e x : ℝ} (hq : ∀ t, 0 < 1 + x + e * Real.cos t) :
+    Continuous fun t => closureShapeDv e x t := by
+  unfold closureShapeDv
+  refine Continuous.sub (Continuous.div continuous_const (by fun_prop)
+    fun t => (Real.sqrt_pos.mpr (hq t)).ne') (Continuous.div (by fun_prop) (by fun_prop)
+    fun t => (mul_pos (mul_pos two_pos (hq t)) (Real.sqrt_pos.mpr (hq t))).ne')
+
+/-- Differentiation of `Ĉ` in `v` under the integral sign. -/
+theorem hasDerivAt_closureShape_v {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun v' => closureShape e v') (∫ t in (0 : ℝ)..Real.pi, closureShapeDv e v t) v := by
+  have hs : Set.Ioo (v / 2) (v + 1) ∈ 𝓝 v := Ioo_mem_nhds (by linarith) (by linarith)
+  have hq : ∀ x ∈ Set.Ioo (v / 2) (v + 1), ∀ t, v / 2 < 1 + x + e * Real.cos t :=
+    fun x hx t => by have := shape_q_pos (v := x) he he1 t; linarith [hx.1]
+  have hq0 : ∀ x ∈ Set.Ioo (v / 2) (v + 1), ∀ t, 0 < 1 + x + e * Real.cos t :=
+    fun x hx t => by have := hq x hx t; linarith
+  have hvs : v ∈ Set.Ioo (v / 2) (v + 1) := ⟨by linarith, by linarith⟩
+  have hsv : 0 < Real.sqrt (v / 2) := Real.sqrt_pos.mpr (by linarith)
+  refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun x t => (x + 2 * e * Real.cos t) / Real.sqrt (1 + x + e * Real.cos t))
+    (F' := fun x t => closureShapeDv e x t)
+    (bound := fun _ => 1 / Real.sqrt (v / 2) + (v + 3) / (2 * (v / 2) * Real.sqrt (v / 2)))
+    hs ?_ ?_ ?_ ?_ ?_ ?_).2
+  · filter_upwards [hs] with x hx
+    exact (continuous_closureShape_integrand (hq0 x hx)).aestronglyMeasurable
+  · exact (continuous_closureShape_integrand (hq0 v hvs)).intervalIntegrable _ _
+  · exact (continuous_closureShapeDv (hq0 v hvs)).aestronglyMeasurable
+  · refine ae_of_all _ fun t _ x hx => ?_
+    have hqx := hq x hx t
+    have hsq : Real.sqrt (v / 2) ≤ Real.sqrt (1 + x + e * Real.cos t) := Real.sqrt_le_sqrt hqx.le
+    have hsq0 : 0 < Real.sqrt (1 + x + e * Real.cos t) := hsv.trans_le hsq
+    have h1 : 1 / Real.sqrt (1 + x + e * Real.cos t) ≤ 1 / Real.sqrt (v / 2) :=
+      one_div_le_one_div_of_le hsv hsq
+    have hc1 := Real.neg_one_le_cos t
+    have hc2 := Real.cos_le_one t
+    have hnum : |x + 2 * e * Real.cos t| ≤ v + 3 := by
+      rw [abs_le]; constructor <;> nlinarith [hx.1, hx.2]
+    have hden : 2 * (v / 2) * Real.sqrt (v / 2) ≤
+        2 * (1 + x + e * Real.cos t) * Real.sqrt (1 + x + e * Real.cos t) :=
+      mul_le_mul (by linarith) hsq hsv.le (by linarith)
+    have h2 : |x + 2 * e * Real.cos t| /
+        (2 * (1 + x + e * Real.cos t) * Real.sqrt (1 + x + e * Real.cos t)) ≤
+          (v + 3) / (2 * (v / 2) * Real.sqrt (v / 2)) :=
+      div_le_div₀ (by linarith [abs_nonneg (x + 2 * e * Real.cos t)]) hnum (by positivity) hden
+    rw [Real.norm_eq_abs]
+    unfold closureShapeDv
+    refine (abs_sub _ _).trans (add_le_add ?_ ?_)
+    · rw [abs_of_pos (by positivity)]; exact h1
+    · rw [abs_div, abs_of_pos (a := 2 * (1 + x + e * Real.cos t) *
+        Real.sqrt (1 + x + e * Real.cos t)) (mul_pos (mul_pos two_pos (by linarith)) hsq0)]
+      exact h2
+  · exact intervalIntegrable_const
+  · refine ae_of_all _ fun t _ x hx => ?_
+    have hqx := hq0 x hx t
+    have hS0 : 0 < Real.sqrt (1 + x + e * Real.cos t) := Real.sqrt_pos.mpr hqx
+    have hn : HasDerivAt (fun x => x + 2 * e * Real.cos t) 1 x := (hasDerivAt_id x).add_const _
+    have hd0 : HasDerivAt (fun x => 1 + x + e * Real.cos t) 1 x :=
+      ((hasDerivAt_id x).const_add 1).add_const _
+    have h := hn.div (hd0.sqrt hqx.ne') hS0.ne'
+    refine h.congr_deriv ?_
+    have hS2 : Real.sqrt (1 + x + e * Real.cos t) ^ 2 = 1 + x + e * Real.cos t :=
+      Real.sq_sqrt hqx.le
+    unfold closureShapeDv
+    set S := Real.sqrt (1 + x + e * Real.cos t)
+    rw [← hS2]
+    field_simp
+
+/-- **D1** (from D0): on the closure locus, `∂_v Ĉ ≥ W > 0`. Chebyshev's inequality with the
+weight `(1 + v + e cos t)^{-1/2}` for `v + 2e cos t` (increasing in `cos t`) and
+`1/(1 + v + e cos t)` (decreasing). -/
 theorem closureShape_deriv_v_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
-    (hcl : closureShape e v = 0) : 0 < deriv (fun v' => closureShape e v') v := sorry
+    (hcl : closureShape e v = 0) : 0 < deriv (fun v' => closureShape e v') v := by
+  rw [(hasDerivAt_closureShape_v he he1 hv).deriv]
+  have hq : ∀ t, 0 < 1 + v + e * Real.cos t := fun t => (shape_q_pos he he1 t).trans' hv
+  set w : ℝ → ℝ := fun t => 1 / Real.sqrt (1 + v + e * Real.cos t)
+  set g : ℝ → ℝ := fun t => v + 2 * e * Real.cos t
+  set k : ℝ → ℝ := fun t => 1 / (1 + v + e * Real.cos t)
+  have hwc : Continuous w :=
+    Continuous.div continuous_const (by fun_prop) fun t => (Real.sqrt_pos.mpr (hq t)).ne'
+  have hgc : Continuous g := by fun_prop
+  have hkc : Continuous k := Continuous.div continuous_const (by fun_prop) fun t => (hq t).ne'
+  have hpt : ∀ t, closureShapeDv e v t = w t - 1 / 2 * (w t * (g t * k t)) := fun t => by
+    have := hq t
+    have := Real.sqrt_pos.mpr (hq t)
+    simp only [w, g, k, closureShapeDv]
+    field_simp
+  have hwg : ∫ t in (0 : ℝ)..Real.pi, w t * g t = 0 := by
+    refine Eq.trans ?_ hcl
+    unfold closureShape
+    refine intervalIntegral.integral_congr fun t _ => ?_
+    simp only [w, g]
+    ring
+  have hcheb := intervalIntegral_weight_mul_le_of_opposite Real.pi_pos.le hwc.continuousOn
+    hgc.continuousOn hkc.continuousOn (fun t _ => by simp only [w]; positivity)
+    (fun s _ t _ => by
+      have hs := hq s
+      have ht := hq t
+      have : (g s - g t) * (k s - k t) =
+          -(2 * e ^ 2 * (Real.cos s - Real.cos t) ^ 2) /
+            ((1 + v + e * Real.cos s) * (1 + v + e * Real.cos t)) := by
+        simp only [g, k]
+        field_simp
+        ring
+      rw [this]
+      exact div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg (Real.cos s - Real.cos t)])
+        (by positivity))
+  rw [hwg, zero_mul] at hcheb
+  have hW : 0 < ∫ t in (0 : ℝ)..Real.pi, w t :=
+    intervalIntegral.intervalIntegral_pos_of_pos_on (hwc.intervalIntegrable _ _)
+      (fun t _ => by simp only [w]; exact div_pos one_pos (Real.sqrt_pos.mpr (hq t))) Real.pi_pos
+  have hneg : ∫ t in (0 : ℝ)..Real.pi, w t * (g t * k t) ≤ 0 := by
+    by_contra hc
+    linarith [mul_pos hW (lt_of_not_ge hc)]
+  have hc2 : Continuous fun t => 1 / 2 * (w t * (g t * k t)) :=
+    continuous_const.mul (hwc.mul (hgc.mul hkc))
+  rw [intervalIntegral.integral_congr (fun t _ => hpt t), intervalIntegral.integral_sub
+    (hwc.intervalIntegrable _ _) (hc2.intervalIntegrable _ _), intervalIntegral.integral_const_mul]
+  linarith
 
 /-- **D3** (from D0 and D1): along the closure locus `v = v(e)` the family return angle
 increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below. -/
