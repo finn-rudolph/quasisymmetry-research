@@ -115,6 +115,7 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
 22. **Run `date` before writing a time** into an inbox note or a row (10:50: three notes carried guessed times 10-20 min ahead; corrected). Brief writers must run tests through `swarm/sw run` (M296's ran plain taskset because no cores file existed: write `swarm/.state/<ID>.cores` when starting the brief writer).
 23. **The user, 10:54: until the weekly reset at 13:00 the round's aim does not restrict which lanes run** (use up the weekly limit). Started at 10:54: an Opus xhigh referee addendum to M275 review next step 1 (`swarm/M275/REVIEW_addendum.md`, cores 14-15).
 24. **12:19: Fable usage limit hit** (resets 13:00): M292 and M299 ended rc 1. Every other Fable lane (M289, M293, M295, M300) will stop at its next call. After 13:00, resume each with its remaining time (rename result.md to result_<n>.md first, and record the session in its row). M299 is PAUSED, M292 has gone to its referee. Opus lanes are unaffected.
+25. **The user, 12:24: no need to ask before long cluster jobs** (there was no such line in `rules/`; my own habit, from R16's strategy). M293's 48 h `gb_real_q` submitted. Brief writers M311 (Theorem Q without closed lines, Opus xhigh, 4-5, 4 h) and X319 (continuation from one resonant torus, Astra persistent, 6-7, 6 h) started 12:25, from X314's referee's recommendations: launch when in.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 

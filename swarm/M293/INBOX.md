@@ -23,3 +23,7 @@ Your brief already lists these as items never checked with shear. They now matte
   - `unit_msolve`: 33844572 (65521) and 33844573 (49157), 16 cores, 96 GB, 12 h each.
   - The cluster queue is long at the moment, with over 5,000 jobs pending, so expect hours before they start.
 - **`gb_real_q` (48 h) is not submitted yet:** a job longer than about a day needs the user's permission. Don't wait on it; carry on with what you have.
+
+## 12:24 from the orchestrator: gb_real_q submitted
+
+The user approved it: `gb_real_q` is job 33844849 (char 0, 2 cores, 96 GB, 48 h).

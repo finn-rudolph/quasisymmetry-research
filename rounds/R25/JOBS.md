@@ -55,3 +55,4 @@ report).
 | 12-20 12:19 | M293/unit_msolve | SUB | 33844572 | prime 65521: 16 cores, 96 GiB, 12:00:00; out ../out/M293/unit_msolve/65521. |
 | 12-20 12:19 | M293/unit_msolve | SUB | 33844573 | prime 49157: same resources; out ../out/M293/unit_msolve/49157. |
 | 12-20 12:19 | M293/gb_real_q | NOTE | - | not submitted: 48 h exceeds about a day, waiting for the user's permission. |
+| 12-20 12:24 | M293/gb_real_q | SUB | 33844849 | char 0: 2 cores, 96 GiB, 48:00:00, mit_preemptable (the user's go, 12:24); out ../out/M293/gb_real_q. |
