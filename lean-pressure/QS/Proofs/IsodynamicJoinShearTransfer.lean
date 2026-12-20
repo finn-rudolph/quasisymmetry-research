@@ -4,6 +4,8 @@ public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
 import QS.Proofs.JointBoozerFamily
 import QS.Proofs.PropagateFlat
+import QS.Proofs.IsodynamicJoinShearLoop
+import QS.Proofs.IsodynamicJoinGeometryCubic
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Data.Int.GCD
@@ -178,13 +180,105 @@ theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → �
           meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
             (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ := sorry
 
-/-- **Integrals over the meridian of the join** (M286 C.4, M280 transfer Step 3). The projection
-`(ρ, z) ∘ γ_{t₀}` runs once around the meridian `S₀ ∩ H`, since `det(k', k) = 1` and the `Z`-orbits
-are the lines `u + ℝ k` of the chart. By J1 it is two arcs from `x = a` to `x = b`, with `x`
-strictly monotone on each. On `S₀`, `∇ρ = ⟨∇ρ, N⟩ N + ⟨∇ρ, T⟩ T` with `⟨∇ρ, N⟩ = ρU/G` (J1), so
-`|dx/dl| = 2ρ |⟨∇ρ, T⟩| = 2ρ√c/G`, `G² = x F₀ - A²`, and `|π_⊥ γ'| = |⟨γ', T⟩|`. On each arc
-`∫ h(x) dl = ∫_a^b h G/(2ρ√c) dx`, and `x = meridianX a b t`, `c = (P²/4)(x - x₀)(x - a)(b - x)`
-give `dx/√c = -(2/|P|) dt/√(x - x₀)`. -/
+/-- **The meridian loop of the join** (M280 J1.6.2, M286 C.4). Along `γ(ϑ) = X t₀ (u₀ + ϑ k')`,
+`f = x ∘ γ` and `g = ⟨B × Z, e⟩ ∘ γ` solve J1's planar system with a time change `λ`. On `S₀`,
+`γ' = σT + εE`, and with `T = ⟨e, N⟩ e_ρ - ⟨e_ρ, N⟩ e` (`N = (B × Z)/G`, `G = |B × Z|`):
+`f' = 2ρσ⟨e_ρ, T⟩ = 2λg` with `λ = ρσ/G`; `g' = σ ∂_T q = λ c'(x)`, since `B = (G/ρ)T + (A/ρ)E`,
+`∂_B q = c'(x)` (J1.6.2) and `∂_E q = 0` (Cl from the known side); `g² = c(x)` (J1). Also
+`|π_⊥ γ'| = |σ| = |λ| G/ρ` with `G² = x F₀ - A²` (`Z = R` on `S₀`). `σ` is continuous and has no
+zero, since `k'` is not parallel to `k` and `DX k = Z = R`. The projection of `γ` to the meridian
+is injective on `[0, 2π)`, because `det(k', k) = 1` and the `Z`-orbits are the lines `u + ℝ k`.
+And `(x, q)` separates the points of the meridian, since `q` has opposite signs on its two arcs
+(J1.6). So the orbit first returns at `2π`. -/
+theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1)
+    (f : ℝ → ℝ) (hfdef : ∀ ϑ, f ϑ = ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) :
+    ∃ l g : ℝ → ℝ, Continuous l ∧ (∀ ϑ, l ϑ ≠ 0) ∧
+      (∀ ϑ, HasDerivAt f (2 * l ϑ * g ϑ) ϑ) ∧
+      (∀ ϑ, HasDerivAt g
+        (l ϑ * (F₀ - (K - P * f ϑ / 2) ^ 2 + f ϑ * P * (K - P * f ϑ / 2))) ϑ) ∧
+      (∀ ϑ, g ϑ ^ 2 = cubic F₀ A K P (f ϑ)) ∧ g (2 * Real.pi) = g 0 ∧
+      (∀ ϑ ∈ Set.Ioo 0 (2 * Real.pi), ¬ (f ϑ = f 0 ∧ g ϑ = g 0)) ∧
+      ∀ ϑ, meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+          (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) =
+        |l ϑ| * Real.sqrt (f ϑ * F₀ - A ^ 2) / Real.sqrt (f ϑ) := sorry
+
+/-- The cubic of J1 with the three roots, factored (the Vandermonde argument of J1.5). -/
+theorem cubic_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
+    cubic F₀ A K P r = P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
+  have hc : ∀ r, cubic F₀ A K P r = r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 := cubic_eq F₀ A K P
+  have hE : ∀ r, cubic F₀ A K P r + P ^ 2 / 4 * ((r - x₀) * (r - a) * (r - b)) =
+      (K * P - P ^ 2 / 4 * (x₀ + a + b)) * r ^ 2 +
+        (F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b)) * r +
+        (-A ^ 2 - P ^ 2 / 4 * (x₀ * a * b)) := by
+    intro r; rw [hc]; ring
+  generalize K * P - P ^ 2 / 4 * (x₀ + a + b) = α at hE
+  generalize F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b) = β at hE
+  generalize -A ^ 2 - P ^ 2 / 4 * (x₀ * a * b) = γ at hE
+  have e0 : α * x₀ ^ 2 + β * x₀ + γ = 0 := by
+    rw [← hE, (hroots x₀).2 (Or.inl rfl)]; ring
+  have ea : α * a ^ 2 + β * a + γ = 0 := by
+    rw [← hE, (hroots a).2 (Or.inr (Or.inl rfl))]; ring
+  have eb : α * b ^ 2 + β * b + γ = 0 := by
+    rw [← hE, (hroots b).2 (Or.inr (Or.inr rfl))]; ring
+  have hx₀a' : x₀ - a ≠ 0 := by linarith
+  have hab' : a - b ≠ 0 := by linarith
+  have hx₀b : x₀ - b ≠ 0 := by linarith
+  have l1 : α * (x₀ + a) + β = 0 := by
+    have : (x₀ - a) * (α * (x₀ + a) + β) = 0 := by linear_combination e0 - ea
+    exact (mul_eq_zero.1 this).resolve_left hx₀a'
+  have l2 : α * (a + b) + β = 0 := by
+    have : (a - b) * (α * (a + b) + β) = 0 := by linear_combination ea - eb
+    exact (mul_eq_zero.1 this).resolve_left hab'
+  have hα0 : α = 0 := by
+    have : (x₀ - b) * α = 0 := by linear_combination l1 - l2
+    exact (mul_eq_zero.1 this).resolve_left hx₀b
+  have hβ0 : β = 0 := by rw [hα0] at l1; linarith
+  have hγ0 : γ = 0 := by rw [hα0, hβ0] at e0; linarith
+  have := hE r
+  rw [hα0, hβ0, hγ0] at this
+  linear_combination this
+
+/-- The derivative of the factored cubic. -/
+theorem cubic_deriv_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
+    F₀ - (K - P * r / 2) ^ 2 + r * P * (K - P * r / 2) =
+      P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a)) := by
+  have h1 := QS.IsodynamicJoin.hasDerivAt_cubic F₀ A K P r
+  have hfun : (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) =
+      fun r => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
+    funext r; rw [← cubic_eq]; exact cubic_factor hx₀a hab hroots r
+  rw [hfun] at h1
+  have h2 : HasDerivAt (fun r : ℝ => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)))
+      (P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a))) r := by
+    have h := ((((hasDerivAt_id r).sub_const x₀).mul ((hasDerivAt_id r).sub_const a)).mul
+      ((hasDerivAt_const r b).sub (hasDerivAt_id r))).const_mul (P ^ 2 / 4)
+    convert h using 1
+    · funext y; simp only [Pi.mul_apply, Pi.sub_apply, id]
+    · simp only [Pi.mul_apply, Pi.sub_apply, id]; ring
+  exact h1.unique h2
+
+/-- **Integrals over the meridian of the join** (M286 C.4, M280 transfer Step 3), from
+`meridian_loop` and `loop_integral`: `∫ h(x) dl = ∫_a^b h G/(2ρ√c) dx` on each of the two arcs, and
+`dx/√c = -(2/|P|) dt/√(x - x₀)` for `x = meridianX a b t`. -/
 theorem meridian_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -211,7 +305,41 @@ theorem meridian_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : S
             (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) =
       2 / |P| * ∫ t in (0 : ℝ)..Real.pi, h (meridianX a b t) *
         Real.sqrt (meridianX a b t * F₀ - A ^ 2) /
-          (Real.sqrt (meridianX a b t) * Real.sqrt (meridianX a b t - x₀)) := sorry
+          (Real.sqrt (meridianX a b t) * Real.sqrt (meridianX a b t - x₀)) := by
+  set f : ℝ → ℝ := fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 with hfd
+  have hx₀a : x₀ < a := by linarith
+  obtain ⟨l, g, hl, hl0, hfder, hgder, hgc, hgper, hret, hspeed⟩ :=
+    meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP hA hF₀ hS
+      hx₀ ha hab hroots himg u₀ i j hij f (fun ϑ => rfl)
+  have ht₀ := hset.mem
+  have hch := hset.translation.family.chart t₀ ht₀
+  have hfab : ∀ ϑ, f ϑ ∈ Set.Icc a b := by
+    intro ϑ
+    rw [← himg]
+    exact ⟨_, JointBoozer.chart_mem hch _, rfl⟩
+  have hfper : f (2 * Real.pi) = f 0 := by
+    have hX : X t₀ (u₀ + (2 * Real.pi) • ((i : ℝ), (j : ℝ))) = X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ))) := by
+      rw [hch.fibers]
+      constructor
+      · exact ⟨i, by simp; ring⟩
+      · exact ⟨j, by simp; ring⟩
+    simp only [hfd]
+    rw [hX]
+  set Hf : ℝ → ℝ := fun x => h x * Real.sqrt (x * F₀ - A ^ 2) / Real.sqrt x with hHf
+  have hHc : ContinuousOn Hf (Set.Icc a b) := by
+    refine ContinuousOn.div (hh.mul (by fun_prop)) (by fun_prop) fun x hx => ?_
+    exact (Real.sqrt_pos.2 (lt_of_lt_of_le ha hx.1)).ne'
+  have hL := loop_integral hP hx₀a hab hl hl0 hfder
+    (fun ϑ => by rw [← cubic_deriv_factor hx₀a hab hroots]; exact hgder ϑ)
+    (fun ϑ => by rw [hgc ϑ, cubic_factor hx₀a hab hroots]) hfab ⟨hfper, hgper⟩ hret Hf hHc
+  have hlhs : ∀ ϑ, h (f ϑ) * meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+      (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) = Hf (f ϑ) * |l ϑ| := by
+    intro ϑ; rw [hspeed ϑ]; simp only [hHf]; ring
+  rw [intervalIntegral.integral_congr (fun ϑ _ => hlhs ϑ), hL]
+  congr 1
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  simp only [hHf]
+  rw [div_div]
 
 /-- `Z = R` on the join (as J1's `rot_eq_on_join`, which is private to its module). -/
 theorem rot_eq_on_join' {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
@@ -260,12 +388,6 @@ theorem sq_lt_left {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
   simp only at hya
   rw [hlag, hFy', hAy', hZ, hya] at hpos
   linarith
-
-theorem meridianX_mem {a b : ℝ} (hab : a ≤ b) (t : ℝ) : meridianX a b t ∈ Set.Icc a b := by
-  unfold meridianX
-  have h1 := Real.neg_one_le_cos t
-  have h2 := Real.cos_le_one t
-  constructor <;> nlinarith
 
 /-- **The first variation at the join** (M286 7.4–7.5, C.1–C.4): `Θ'(t₀) = w (C_Φ)`, with
 `(C_Φ) = (2/|P|) · shearIntegral`. From `advance_hasDerivAt_density` and `meridian_integral`. -/
