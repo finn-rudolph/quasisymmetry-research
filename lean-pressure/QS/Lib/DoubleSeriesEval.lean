@@ -232,19 +232,211 @@ theorem zw_le_rw' {z : ℝ × ℝ} {ρ : ℝ≥0} (ht : ‖z.1‖ₑ ≤ ρ) (hs
   rw [pow_add]
   gcongr
 
+theorem succ_mul_pow_le {ρ r : ℝ} (h0 : 0 ≤ ρ) (h : ρ ≤ r) (n : ℕ) :
+    ((n : ℝ) + 1) * ρ ^ n * (r - ρ) ≤ r ^ (n + 1) := by
+  induction n with
+  | zero => simp; linarith
+  | succ n ih =>
+    have h1 : ρ ^ (n + 1) ≤ r ^ (n + 1) := pow_le_pow_left₀ h0 h _
+    have h2 : 0 ≤ r - ρ := by linarith
+    have h3 : 0 ≤ ρ ^ n := pow_nonneg h0 n
+    calc ((↑(n + 1) : ℝ) + 1) * ρ ^ (n + 1) * (r - ρ)
+        = ρ * (((n : ℝ) + 1) * ρ ^ n * (r - ρ)) + ρ ^ (n + 1) * (r - ρ) := by push_cast; ring
+      _ ≤ ρ * r ^ (n + 1) + r ^ (n + 1) * (r - ρ) := by gcongr
+      _ = r ^ (n + 1 + 1) := by ring
+
+theorem wnorm_mono' {w w' : ℕ × ℕ → ℝ≥0∞} (h : ∀ m, w m ≤ w' m) (f : ℕ × ℕ → F) :
+    wnorm w f ≤ wnorm w' f :=
+  tsum_le_tsum fun m => mul_le_mul_left (h m) _
+
+theorem summable_of_wnorm {r : ℝ≥0} {f : ℕ × ℕ → F} (hf : wnorm (rw' r) f < ∞) :
+    Summable (fun m : ℕ × ℕ => (r : ℝ) ^ (m.1 + m.2) * ‖f m‖) := by
+  have h : ∑' m : ℕ × ℕ, ‖((r : ℝ) ^ (m.1 + m.2)) • f m‖ₑ ≠ ∞ := by
+    refine ne_of_lt (lt_of_le_of_lt (le_of_eq (tsum_congr fun m => ?_)) hf)
+    rw [eNorm_smul, eNorm_pow]
+    unfold rw'
+    congr 2
+    rw [Real.eNorm_of_nonneg r.coe_nonneg]
+    simp
+  have := tsum_eNorm_ne_top_iff_summable_norm.1 h
+  refine this.congr fun m => ?_
+  rw [norm_smul, norm_pow, Real.norm_of_nonneg r.coe_nonneg]
+
+
 /-- The formal s-derivative converges on every smaller square. -/
 theorem wnorm_ds_lt {r ρ : ℝ≥0} (hρ : ρ < r) {f : ℕ × ℕ → F} (hf : wnorm (rw' r) f < ∞) :
-    wnorm (rw' ρ) (ds f) < ∞ := sorry
+    wnorm (rw' ρ) (ds f) < ∞ := by
+  have hS := summable_of_wnorm hf
+  have hinj : Function.Injective (fun m : ℕ × ℕ => (m.1, m.2 + 1)) := fun m m' e => by
+    simp only [Prod.mk.injEq] at e
+    exact Prod.ext e.1 (by omega)
+  have hS' := (hS.comp_injective hinj).mul_left (((r : ℝ) - ρ)⁻¹)
+  have hρr : (ρ : ℝ) < r := by exact_mod_cast hρ
+  have hsum : Summable (fun m : ℕ × ℕ => ‖((ρ : ℝ) ^ (m.1 + m.2)) • ds f m‖) := by
+    refine Summable.of_nonneg_of_le (fun m => norm_nonneg _) (fun m => ?_) hS'
+    obtain ⟨j, k⟩ := m
+    simp only [DS.ds, Function.comp_apply]
+    rw [norm_smul, norm_smul, norm_pow, Real.norm_of_nonneg ρ.coe_nonneg, Real.norm_of_nonneg
+      (by positivity)]
+    have h1 : (ρ : ℝ) ^ j ≤ (r : ℝ) ^ j := pow_le_pow_left₀ ρ.coe_nonneg hρr.le j
+    have h2 : ((k + 1 : ℕ) : ℝ) * (ρ : ℝ) ^ k ≤ ((r : ℝ) - ρ)⁻¹ * (r : ℝ) ^ (k + 1) := by
+      rw [le_inv_mul_iff₀ (by linarith)]
+      have := succ_mul_pow_le ρ.coe_nonneg hρr.le k
+      push_cast
+      linarith
+    calc (ρ : ℝ) ^ (j + k) * (((k + 1 : ℕ) : ℝ) * ‖f (j, k + 1)‖)
+        = (ρ : ℝ) ^ j * (((k + 1 : ℕ) : ℝ) * (ρ : ℝ) ^ k) * ‖f (j, k + 1)‖ := by ring
+      _ ≤ (r : ℝ) ^ j * (((r : ℝ) - ρ)⁻¹ * (r : ℝ) ^ (k + 1)) * ‖f (j, k + 1)‖ := by gcongr
+      _ = ((r : ℝ) - ρ)⁻¹ * ((r : ℝ) ^ (j + (k + 1)) * ‖f (j, k + 1)‖) := by ring
+  have := tsum_eNorm_ne_top_iff_summable_norm.2 hsum
+  refine lt_of_le_of_lt (le_of_eq ?_) (lt_top_iff_ne_top.2 this)
+  unfold wnorm
+  refine tsum_congr fun m => ?_
+  rw [eNorm_smul, eNorm_pow, Real.eNorm_of_nonneg ρ.coe_nonneg]
+  unfold rw'
+  simp
 
 /-- Termwise differentiation in s. -/
 theorem hasDerivAt_eval_snd [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → F}
     (hf : wnorm (rw' r) f < ∞) {t s : ℝ} (ht : |t| < r) (hs : |s| < r) :
-    HasDerivAt (fun s => eval f (t, s)) (eval (ds f) (t, s)) s := sorry
+    HasDerivAt (fun s => eval f (t, s)) (eval (ds f) (t, s)) s := by
+  set ρ : ℝ := (max |t| |s| + r) / 2 with hρ
+  have hmx : max |t| |s| < r := max_lt ht hs
+  have hρ0 : 0 ≤ ρ := by rw [hρ]; have := le_max_left |t| |s|; positivity
+  have htρ : |t| < ρ := by rw [hρ]; linarith [le_max_left |t| |s|]
+  have hsρ : |s| < ρ := by rw [hρ]; linarith [le_max_right |t| |s|]
+  have hρr : ρ < r := by rw [hρ]; linarith
+  have hS := summable_of_wnorm hf
+  set g : ℕ × ℕ → ℝ → F := fun m y => (t ^ m.1 * y ^ m.2) • f m with hg
+  set g' : ℕ × ℕ → ℝ → F := fun m y => (t ^ m.1 * ((m.2 : ℝ) * y ^ (m.2 - 1))) • f m with hg'
+  set u : ℕ × ℕ → ℝ := fun m => |t| ^ m.1 * ((m.2 : ℝ) * ρ ^ (m.2 - 1)) * ‖f m‖ with hudef
+  have hu : Summable u := by
+    refine Summable.of_nonneg_of_le (fun m => by positivity) (fun m => ?_)
+      (hS.mul_left ((r - ρ)⁻¹))
+    obtain ⟨j, _ | k⟩ := m
+    · simp only [hudef, CharP.cast_eq_zero, zero_mul, mul_zero]
+      positivity
+    · simp only [hudef]
+      have h1 : |t| ^ j ≤ (r : ℝ) ^ j := pow_le_pow_left₀ (abs_nonneg t) ht.le j
+      have h2 : ((k + 1 : ℕ) : ℝ) * ρ ^ k ≤ (r - ρ)⁻¹ * (r : ℝ) ^ (k + 1) := by
+        rw [le_inv_mul_iff₀ (by linarith)]
+        have := succ_mul_pow_le hρ0 hρr.le k
+        push_cast
+        linarith
+      calc |t| ^ j * (((k + 1 : ℕ) : ℝ) * ρ ^ (k + 1 - 1)) * ‖f (j, k + 1)‖
+          ≤ (r : ℝ) ^ j * ((r - ρ)⁻¹ * (r : ℝ) ^ (k + 1)) * ‖f (j, k + 1)‖ := by
+            rw [Nat.add_sub_cancel]
+            gcongr
+        _ = (r - ρ)⁻¹ * ((r : ℝ) ^ ((j, k + 1).1 + (j, k + 1).2) * ‖f (j, k + 1)‖) := by
+            simp only [pow_add]
+            ring
+  have hmem : s ∈ Set.Ioo (-ρ) ρ := abs_lt.1 hsρ
+  have hzt : ‖t‖ₑ ≤ r := by
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    exact ENNReal.ofReal_le_ofReal ht.le
+  have hzs : ‖s‖ₑ ≤ r := by
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    exact ENNReal.ofReal_le_ofReal hs.le
+  have hg0 : Summable fun m => g m s :=
+    summable_eval (z := (t, s)) ((wnorm_mono' (zw_le_rw' hzt hzs) f).trans_lt hf)
+  have hd := hasDerivAt_tsum_of_isPreconnected (g := g) (g' := g') hu isOpen_Ioo
+    isPreconnected_Ioo (fun m y _ => ((hasDerivAt_pow m.2 y).const_mul (t ^ m.1)).smul_const (f m))
+    (fun m y hy => by
+      simp only [hg', hudef]
+      rw [norm_smul, norm_mul, norm_mul, norm_pow, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs,
+        Nat.abs_cast]
+      have : |y| ≤ ρ := (abs_lt.2 hy).le
+      have : ‖y‖ ≤ ρ := by rw [Real.norm_eq_abs]; exact (abs_lt.2 hy).le
+      gcongr) hmem hg0 hmem
+  have hsupp : Function.support (fun m => g' m s) ⊆
+      Set.range (fun m : ℕ × ℕ => (m.1, m.2 + 1)) := by
+    rintro ⟨j, _ | k⟩ hm
+    · simp [hg'] at hm
+    · exact ⟨(j, k), rfl⟩
+  have hinj : Function.Injective (fun m : ℕ × ℕ => (m.1, m.2 + 1)) := fun m m' e => by
+    simp only [Prod.mk.injEq] at e
+    exact Prod.ext e.1 (by omega)
+  have hval : ∑' m, g' m s = eval (ds f) (t, s) := by
+    rw [← hinj.tsum_eq hsupp]
+    unfold eval
+    refine tsum_congr fun m => ?_
+    simp only [hg', DS.ds, smul_smul, Nat.add_sub_cancel]
+    congr 1
+    push_cast
+    ring
+  rw [← hval]
+  exact hd
 
 /-- Termwise differentiation in t. -/
 theorem hasDerivAt_eval_fst [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → F}
     (hf : wnorm (rw' r) f < ∞) {t s : ℝ} (ht : |t| < r) (hs : |s| < r) :
-    HasDerivAt (fun t => eval f (t, s)) (eval (dt f) (t, s)) t := sorry
+    HasDerivAt (fun t => eval f (t, s)) (eval (dt f) (t, s)) t := by
+  set ρ : ℝ := (max |t| |s| + r) / 2 with hρ
+  have hmx : max |t| |s| < r := max_lt ht hs
+  have hρ0 : 0 ≤ ρ := by rw [hρ]; have := le_max_left |t| |s|; positivity
+  have htρ : |t| < ρ := by rw [hρ]; linarith [le_max_left |t| |s|]
+  have hρr : ρ < r := by rw [hρ]; linarith
+  have hS := summable_of_wnorm hf
+  set g : ℕ × ℕ → ℝ → F := fun m y => (y ^ m.1 * s ^ m.2) • f m with hg
+  set g' : ℕ × ℕ → ℝ → F := fun m y => ((m.1 : ℝ) * y ^ (m.1 - 1) * s ^ m.2) • f m with hg'
+  set u : ℕ × ℕ → ℝ := fun m => ((m.1 : ℝ) * ρ ^ (m.1 - 1)) * |s| ^ m.2 * ‖f m‖ with hudef
+  have hu : Summable u := by
+    refine Summable.of_nonneg_of_le (fun m => by positivity) (fun m => ?_)
+      (hS.mul_left ((r - ρ)⁻¹))
+    obtain ⟨_ | j, k⟩ := m
+    · simp only [hudef, CharP.cast_eq_zero, zero_mul]
+      positivity
+    · simp only [hudef]
+      have h1 : |s| ^ k ≤ (r : ℝ) ^ k := pow_le_pow_left₀ (abs_nonneg s) hs.le k
+      have h2 : ((j + 1 : ℕ) : ℝ) * ρ ^ j ≤ (r - ρ)⁻¹ * (r : ℝ) ^ (j + 1) := by
+        rw [le_inv_mul_iff₀ (by linarith)]
+        have := succ_mul_pow_le hρ0 hρr.le j
+        push_cast
+        linarith
+      calc ((j + 1 : ℕ) : ℝ) * ρ ^ (j + 1 - 1) * |s| ^ k * ‖f (j + 1, k)‖
+          ≤ ((r - ρ)⁻¹ * (r : ℝ) ^ (j + 1)) * (r : ℝ) ^ k * ‖f (j + 1, k)‖ := by
+            rw [Nat.add_sub_cancel]
+            gcongr
+        _ = (r - ρ)⁻¹ * ((r : ℝ) ^ ((j + 1, k).1 + (j + 1, k).2) * ‖f (j + 1, k)‖) := by
+            simp only [pow_add]
+            ring
+  have hmem : t ∈ Set.Ioo (-ρ) ρ := abs_lt.1 htρ
+  have hzt : ‖t‖ₑ ≤ r := by
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    exact ENNReal.ofReal_le_ofReal ht.le
+  have hzs : ‖s‖ₑ ≤ r := by
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    exact ENNReal.ofReal_le_ofReal hs.le
+  have hg0 : Summable fun m => g m t :=
+    summable_eval (z := (t, s)) ((wnorm_mono' (zw_le_rw' hzt hzs) f).trans_lt hf)
+  have hd := hasDerivAt_tsum_of_isPreconnected (g := g) (g' := g') hu isOpen_Ioo
+    isPreconnected_Ioo (fun m y _ => ((hasDerivAt_pow m.1 y).mul_const (s ^ m.2)).smul_const (f m))
+    (fun m y hy => by
+      simp only [hg', hudef]
+      rw [norm_smul, norm_mul, norm_mul, norm_pow, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs,
+        Nat.abs_cast]
+      have : |y| ≤ ρ := (abs_lt.2 hy).le
+      have : ‖y‖ ≤ ρ := by rw [Real.norm_eq_abs]; exact (abs_lt.2 hy).le
+      have : ‖s‖ ≤ |s| := (Real.norm_eq_abs s).le
+      gcongr) hmem hg0 hmem
+  have hsupp : Function.support (fun m => g' m t) ⊆
+      Set.range (fun m : ℕ × ℕ => (m.1 + 1, m.2)) := by
+    rintro ⟨_ | j, k⟩ hm
+    · simp [hg'] at hm
+    · exact ⟨(j, k), rfl⟩
+  have hinj : Function.Injective (fun m : ℕ × ℕ => (m.1 + 1, m.2)) := fun m m' e => by
+    simp only [Prod.mk.injEq] at e
+    exact Prod.ext (by omega) e.2
+  have hval : ∑' m, g' m t = eval (dt f) (t, s) := by
+    rw [← hinj.tsum_eq hsupp]
+    unfold eval
+    refine tsum_congr fun m => ?_
+    simp only [hg', DS.dt, smul_smul, Nat.add_sub_cancel]
+    congr 1
+    push_cast
+    ring
+  rw [← hval]
+  exact hd
 
 /-- The sum of a double series converging at radius r is analytic on the square of side r. -/
 theorem analyticAt_eval [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → F}
