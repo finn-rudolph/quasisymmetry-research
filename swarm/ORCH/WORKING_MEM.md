@@ -113,6 +113,7 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    890k files); clean redundant project copies of ended lanes, then resubmit M282/build, M279/bench(-e), X315/weights.
 21. **The user, 10:32: no NOTE rows for cluster deletions in JOBS.md** (cluster_rm.sh's own log suffices). Removed today's 21.
 22. **Run `date` before writing a time** into an inbox note or a row (10:50: three notes carried guessed times 10-20 min ahead; corrected). Brief writers must run tests through `swarm/sw run` (M296's ran plain taskset because no cores file existed: write `swarm/.state/<ID>.cores` when starting the brief writer).
+23. **The user, 10:54: until the weekly reset at 13:00 the round's aim does not restrict which lanes run** (use up the weekly limit). Started at 10:54: an Opus xhigh referee addendum to M275 review next step 1 (`swarm/M275/REVIEW_addendum.md`, cores 14-15).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
