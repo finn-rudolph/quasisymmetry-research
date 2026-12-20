@@ -6,6 +6,10 @@ import QS.Proofs.JointBoozerFamily
 import QS.Proofs.PropagateFlat
 import QS.Proofs.IsodynamicJoinShearLoop
 import QS.Proofs.IsodynamicJoinGeometryCubic
+import QS.Proofs.IsodynamicJoinGeometry
+import QS.Proofs.IsodynamicJoinGeometryLocal
+import QS.Proofs.ZeroMomentBracketCross
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Data.Int.GCD
@@ -180,16 +184,69 @@ theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → �
           meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
             (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ := sorry
 
+/-- **First return of the meridian loop** (M286 C.4, M280 transfer Step 3). Along
+`γ(ϑ) = X t₀ (u₀ + ϑ k')`, `(x, q) ∘ γ` with `q = ⟨B × Z, e⟩` does not return to its value at `0`
+before `ϑ = 2π`. Route: `(x, q)` solves the autonomous system of `meridian_loop`, so a return at
+`ϑ₁` makes it `ϑ₁`-periodic (uniqueness, J1's `planar_reflect` argument); then `z ∘ γ` has the same
+increment over each period, and it is bounded, so `(x, z) ∘ γ` returns too. Points of `S₀` with
+equal `(ρ, z)` lie on one `R`-orbit, which is a `Z`-orbit `X t₀ (u + ℝ k)` (`Z = R` on `S₀`).
+`det(k', k) = 1` and the fibres of `X t₀` then force `ϑ₁ ∈ 2πℤ`. -/
+theorem meridian_first_return (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    ∀ ϑ ∈ Set.Ioo 0 (2 * Real.pi),
+      ¬ (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 =
+          ‖rotationField o e (X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ))))‖ ^ 2 ∧
+        inner ℝ (cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+            (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) e =
+          inner ℝ (cross (B (X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ)))))
+            (Z (X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ)))))) e) := sorry
+
+/-- `⟨R, e × (μB + νR)⟩ = μ ⟨B × R, e⟩`. -/
+theorem inner_rot_cross_decomp (e R B : E3) (μ ν : ℝ) :
+    inner ℝ R (cross e (μ • B + ν • R)) = μ * inner ℝ (cross B R) e := by
+  simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.add_apply,
+    PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- `⟨(e × B) × R + B × (e × R), e⟩ = 0` (Jacobi). -/
+theorem inner_jacobi_axis (e R B : E3) :
+    inner ℝ (cross (cross e B) R + cross B (cross e R)) e = 0 := by
+  simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.add_apply]
+  ring
+
+/-- `|v|² - ⟨R, v⟩²/|R|² = μ² (|B|²|R|² - ⟨B, R⟩²)/|R|²` for `v = μB + νR`. -/
+theorem meridian_speed_sq (R B : E3) (μ ν : ℝ) (hR : ‖R‖ ≠ 0) :
+    ‖μ • B + ν • R‖ ^ 2 - inner ℝ R (μ • B + ν • R) ^ 2 / ‖R‖ ^ 2 =
+      μ ^ 2 * (‖B‖ ^ 2 * ‖R‖ ^ 2 - inner ℝ B R ^ 2) / ‖R‖ ^ 2 := by
+  have h2 : ‖R‖ ^ 2 ≠ 0 := pow_ne_zero 2 hR
+  field_simp
+  simp only [norm_sq_eq_sum3, inner_eq_sum3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
 /-- **The meridian loop of the join** (M280 J1.6.2, M286 C.4). Along `γ(ϑ) = X t₀ (u₀ + ϑ k')`,
-`f = x ∘ γ` and `g = ⟨B × Z, e⟩ ∘ γ` solve J1's planar system with a time change `λ`. On `S₀`,
-`γ' = σT + εE`, and with `T = ⟨e, N⟩ e_ρ - ⟨e_ρ, N⟩ e` (`N = (B × Z)/G`, `G = |B × Z|`):
-`f' = 2ρσ⟨e_ρ, T⟩ = 2λg` with `λ = ρσ/G`; `g' = σ ∂_T q = λ c'(x)`, since `B = (G/ρ)T + (A/ρ)E`,
-`∂_B q = c'(x)` (J1.6.2) and `∂_E q = 0` (Cl from the known side); `g² = c(x)` (J1). Also
-`|π_⊥ γ'| = |σ| = |λ| G/ρ` with `G² = x F₀ - A²` (`Z = R` on `S₀`). `σ` is continuous and has no
-zero, since `k'` is not parallel to `k` and `DX k = Z = R`. The projection of `γ` to the meridian
-is injective on `[0, 2π)`, because `det(k', k) = 1` and the `Z`-orbits are the lines `u + ℝ k`.
-And `(x, q)` separates the points of the meridian, since `q` has opposite signs on its two arcs
-(J1.6). So the orbit first returns at `2π`. -/
+`f = x ∘ γ` and `g = ⟨B × Z, e⟩ ∘ γ` solve J1's planar system with a constant time change `μ`. The
+Boozer rows give `DX k' = μB + νR` on `S₀` with constants `μ, ν` (`tangent_decomp`, `Z = R`), and
+`μ ≠ 0` because `det(k', k) ≠ 0`. Then `f' = 2μg` (`⟨R, e × B⟩ = ⟨B × R, e⟩`), `g' = μ c'(x)`
+(J1's `inner_fderiv_G_B` along `B`; along `R` the derivative vanishes by `[Z, B] = 0` and
+`DZ = DR` on the join), `g² = c(x)` (J1), and `|π_⊥ γ'| = |μ| |π_⊥ B| = |μ| √(x F₀ - A²)/√x`. The
+first return is `meridian_first_return`. -/
 theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -210,15 +267,150 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
     (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
     (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1)
     (f : ℝ → ℝ) (hfdef : ∀ ϑ, f ϑ = ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) :
-    ∃ l g : ℝ → ℝ, Continuous l ∧ (∀ ϑ, l ϑ ≠ 0) ∧
-      (∀ ϑ, HasDerivAt f (2 * l ϑ * g ϑ) ϑ) ∧
+    ∃ μ : ℝ, μ ≠ 0 ∧ ∃ g : ℝ → ℝ,
+      (∀ ϑ, HasDerivAt f (2 * μ * g ϑ) ϑ) ∧
       (∀ ϑ, HasDerivAt g
-        (l ϑ * (F₀ - (K - P * f ϑ / 2) ^ 2 + f ϑ * P * (K - P * f ϑ / 2))) ϑ) ∧
+        (μ * (F₀ - (K - P * f ϑ / 2) ^ 2 + f ϑ * P * (K - P * f ϑ / 2))) ϑ) ∧
       (∀ ϑ, g ϑ ^ 2 = cubic F₀ A K P (f ϑ)) ∧ g (2 * Real.pi) = g 0 ∧
       (∀ ϑ ∈ Set.Ioo 0 (2 * Real.pi), ¬ (f ϑ = f 0 ∧ g ϑ = g 0)) ∧
       ∀ ϑ, meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
           (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) =
-        |l ϑ| * Real.sqrt (f ϑ * F₀ - A ^ 2) / Real.sqrt (f ϑ) := sorry
+        |μ| * Real.sqrt (f ϑ * F₀ - A ^ 2) / Real.sqrt (f ϑ) := by
+  set k' : ℝ × ℝ := ((i : ℝ), (j : ℝ)) with hk'
+  have ht₀ := hset.mem
+  have hch := hset.translation.family.chart t₀ ht₀
+  have hF := JointBoozer.frameHyp_of_band hset.band
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hmem : ∀ u, X t₀ u ∈ leaf V s t₀ := JointBoozer.chart_mem hch
+  have hZR := QS.IsodynamicJoin.rot_eq_on_join hset hknown
+  obtain ⟨bθ, bφ, cθ, cφ, h1, h2⟩ := hch.coefficients
+  set ck : ℝ := (i : ℝ) * cθ + (j : ℝ) * cφ with hck
+  set bk : ℝ := (i : ℝ) * bθ + (j : ℝ) * bφ with hbk
+  set μ : ℝ := (bk - ck / w * A) / F₀ with hμ
+  set ν : ℝ := ck / w with hν
+  have hk'dec : k' = (i : ℝ) • ((1 : ℝ), (0 : ℝ)) + (j : ℝ) • ((0 : ℝ), (1 : ℝ)) := by
+    ext <;> simp [hk']
+  -- the decomposition `DX k' = μB + νR` on the join
+  have hdec : ∀ u, fderiv ℝ (X t₀) u k' = μ • B (X t₀ u) + ν • rotationField o e (X t₀ u) := by
+    intro u
+    have hy := hmem u
+    obtain ⟨-, hG, -, hAy, hFy, -, -⟩ := hS _ hy
+    have hb1 : inner ℝ (B (X t₀ u)) (fderiv ℝ (X t₀) u (1, 0)) = bθ := (h1 u).1
+    have hb2 : inner ℝ (B (X t₀ u)) (fderiv ℝ (X t₀) u (0, 1)) = bφ := (h2 u).1
+    have hc1 : inner ℝ (gradient s (X t₀ u)) (cross (B (X t₀ u)) (fderiv ℝ (X t₀) u (1, 0))) /
+        ‖gradient s (X t₀ u)‖ ^ 2 = cθ := (h1 u).2
+    have hc2 : inner ℝ (gradient s (X t₀ u)) (cross (B (X t₀ u)) (fderiv ℝ (X t₀) u (0, 1))) /
+        ‖gradient s (X t₀ u)‖ ^ 2 = cφ := (h2 u).2
+    have hb : inner ℝ (B (X t₀ u)) (fderiv ℝ (X t₀) u k') = bk := by
+      rw [hk'dec, map_add, map_smul, map_smul, inner_add_right, inner_smul_right,
+        inner_smul_right, hb1, hb2]
+    have hc : inner ℝ (gradient s (X t₀ u)) (cross (B (X t₀ u)) (fderiv ℝ (X t₀) u k')) /
+        ‖gradient s (X t₀ u)‖ ^ 2 = ck := by
+      rw [hk'dec, map_add, map_smul, map_smul, cross_add_right', cross_smul_right,
+        cross_smul_right, inner_add_right, inner_smul_right, inner_smul_right, add_div,
+        mul_div_assoc, mul_div_assoc, hc1, hc2]
+    have hv : inner ℝ (gradient s (X t₀ u)) (fderiv ℝ (X t₀) u k') = 0 :=
+      JointBoozer.chart_tangent hF hch u k'
+    have hN : cross (B (X t₀ u)) (rotationField o e (X t₀ u)) = w • gradient s (X t₀ u) := by
+      rw [← (hZR _ hy).1]; exact hG
+    have hBR : inner ℝ (B (X t₀ u)) (rotationField o e (X t₀ u)) = A := by
+      rw [← (hZR _ hy).1]; exact hAy
+    exact QS.IsodynamicJoin.tangent_decomp hw (hset.band.label.regular _ hy.1) hF₀ hN hFy hBR
+      hv hb hc
+  -- `μ ≠ 0`
+  have hμ0 : μ ≠ 0 := by
+    intro hμz
+    have hd0 := hdec 0
+    rw [hμz, zero_smul, zero_add, ← (hZR _ (hmem 0)).1] at hd0
+    have hZ0 : Z (X t₀ 0) = fderiv ℝ (X t₀) 0 ((N : ℝ), (M : ℝ)) := by
+      have h := ((hset.translation.orbit t₀ ht₀) 0).1
+      simpa using h
+    rw [hZ0, ← map_smul, ← sub_eq_zero, ← map_sub] at hd0
+    have hkk : k' - ν • ((N : ℝ), (M : ℝ)) = 0 :=
+      hch.immersion 0 (by rw [hd0, map_zero])
+    have e1 : (i : ℝ) = ν * N := by
+      have := congrArg Prod.fst hkk; simp [hk'] at this; linarith
+    have e2 : (j : ℝ) = ν * M := by
+      have := congrArg Prod.snd hkk; simp [hk'] at this; linarith
+    have hij' : (i : ℝ) * M - j * N = 1 := by exact_mod_cast hij
+    rw [e1, e2] at hij'
+    ring_nf at hij'
+    norm_num at hij'
+  -- the loop and its derivative
+  have hγd : ∀ ϑ, HasDerivAt (fun ϑ : ℝ => X t₀ (u₀ + ϑ • k'))
+      (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ϑ := by
+    intro ϑ
+    have hX : HasFDerivAt (X t₀) (fderiv ℝ (X t₀) (u₀ + ϑ • k')) (u₀ + ϑ • k') :=
+      ((hch.contDiff.differentiable one_ne_zero) _).hasFDerivAt
+    have hl : HasDerivAt (fun ϑ : ℝ => u₀ + ϑ • k') k' ϑ := by
+      simpa using ((hasDerivAt_id ϑ).smul_const k').const_add u₀
+    exact hX.comp_hasDerivAt ϑ hl
+  have hper : X t₀ (u₀ + (2 * Real.pi) • k') = X t₀ (u₀ + (0 : ℝ) • k') := by
+    rw [hch.fibers]
+    constructor
+    · exact ⟨i, by simp [hk']; ring⟩
+    · exact ⟨j, by simp [hk']; ring⟩
+  refine ⟨μ, hμ0, fun ϑ => inner ℝ (cross (B (X t₀ (u₀ + ϑ • k'))) (Z (X t₀ (u₀ + ϑ • k')))) e,
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- `f' = 2μg`
+    intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    have hfun : f = fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 := funext hfdef
+    rw [hfun]
+    have hR := (QS.IsodynamicJoin.hasFDerivAt_rot o e (X t₀ (u₀ + ϑ • k'))).comp_hasDerivAt ϑ
+      (hγd ϑ)
+    convert hR.norm_sq using 1
+    · rfl
+    rw [crossLeftCLM_apply, hdec, Function.comp_apply, inner_rot_cross_decomp]
+    beta_reduce
+    rw [(hZR _ hy).1]
+    ring
+  · -- `g' = μ c'(x)`
+    intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    have hBd : DifferentiableAt ℝ B (X t₀ (u₀ + ϑ • k')) :=
+      QS.IsodynamicJoin.diffAt_of_smooth hV hset.band.equilibrium.field_smooth hy.1
+    have hZd : DifferentiableAt ℝ Z (X t₀ (u₀ + ϑ • k')) :=
+      QS.IsodynamicJoin.diffAt_of_smooth hV hset.translation.action.generator_smooth hy.1
+    have hcd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) (X t₀ (u₀ + ϑ • k')) :=
+      (ZeroMoment.hasFDerivAt_cross hBd.hasFDerivAt hZd.hasFDerivAt).differentiableAt
+    have hc := hcd.hasFDerivAt.comp_hasDerivAt ϑ (hγd ϑ)
+    have hi := hc.inner ℝ (hasDerivAt_const ϑ e)
+    convert hi using 1
+    · rfl
+    have hGB := (QS.IsodynamicJoin.inner_fderiv_G_B hset hknown hjet P F₀ K
+      (fun y hy => (hS y hy).2.2.1) (fun y hy => (hS y hy).2.2.2.2.1)
+      (fun y hy => (hS y hy).2.2.2.2.2.1) hy).2
+    obtain ⟨hZy, hDZ⟩ := hZR _ hy
+    have hbr := QS.IsodynamicJoin.bracket_on_join hset hjet _ hy
+    rw [inner_zero_right, zero_add, hdec, map_add, map_smul, map_smul, inner_add_left,
+      real_inner_smul_left, real_inner_smul_left, hGB, ZeroMoment.fderiv_cross_apply hBd hZd,
+      ← hZy, hbr, hDZ, QS.IsodynamicJoin.fderiv_rot_apply, QS.IsodynamicJoin.fderiv_rot_apply, hZy,
+      inner_jacobi_axis, hfdef]
+    ring
+  · intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    rw [cubic_eq, hfdef]
+    exact (hS _ hy).2.2.2.2.2.2
+  · show inner ℝ (cross (B (X t₀ (u₀ + (2 * Real.pi) • k'))) (Z (X t₀ (u₀ + (2 * Real.pi) • k'))))
+        e = inner ℝ (cross (B (X t₀ (u₀ + (0 : ℝ) • k'))) (Z (X t₀ (u₀ + (0 : ℝ) • k')))) e
+    rw [hper]
+  · intro ϑ hϑ hc
+    have := meridian_first_return V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b
+      hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij ϑ hϑ
+    rw [hfdef, hfdef] at hc
+    exact this hc
+  · intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    obtain ⟨hρ, -, -, hAy, hFy, -, -⟩ := hS _ hy
+    have hBR : inner ℝ (B (X t₀ (u₀ + ϑ • k'))) (rotationField o e (X t₀ (u₀ + ϑ • k'))) = A := by
+      rw [← (hZR _ hy).1]; exact hAy
+    have hFy' : ‖B (X t₀ (u₀ + ϑ • k'))‖ ^ 2 = F₀ := hFy
+    unfold meridianSpeed
+    rw [hdec, meridian_speed_sq _ _ μ ν hρ.ne', hBR, hFy', ← hfdef]
+    have hf0 : 0 < f ϑ := by rw [hfdef]; positivity
+    rw [Real.sqrt_div' _ hf0.le, Real.sqrt_mul (sq_nonneg μ), Real.sqrt_sq_eq_abs]
+    ring_nf
 
 /-- The cubic of J1 with the three roots, factored (the Vandermonde argument of J1.5). -/
 theorem cubic_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
@@ -308,9 +500,12 @@ theorem meridian_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : S
           (Real.sqrt (meridianX a b t) * Real.sqrt (meridianX a b t - x₀)) := by
   set f : ℝ → ℝ := fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 with hfd
   have hx₀a : x₀ < a := by linarith
-  obtain ⟨l, g, hl, hl0, hfder, hgder, hgc, hgper, hret, hspeed⟩ :=
+  obtain ⟨μ, hμ, g, hfder, hgder, hgc, hgper, hret, hspeed⟩ :=
     meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP hA hF₀ hS
       hx₀ ha hab hroots himg u₀ i j hij f (fun ϑ => rfl)
+  set l : ℝ → ℝ := fun _ => μ with hl_def
+  have hl : Continuous l := continuous_const
+  have hl0 : ∀ ϑ, l ϑ ≠ 0 := fun _ => hμ
   have ht₀ := hset.mem
   have hch := hset.translation.family.chart t₀ ht₀
   have hfab : ∀ ϑ, f ϑ ∈ Set.Icc a b := by
