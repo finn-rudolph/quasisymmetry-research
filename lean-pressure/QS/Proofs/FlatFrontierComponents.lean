@@ -2,6 +2,16 @@ module
 
 public import QS.Proofs.FlatFrontierLevel
 public import QS.Statements.IsodynamicJoinShear
+import QS.Proofs.FlatFrontierLifting
+import QS.Proofs.JointBoozerPhase
+import Mathlib.Tactic.LinearCombination
+import QS.Proofs.FlatFrontierEstimatesModes
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Tactic.Module
 
 /-! Lanes M320 and X321, B4.5 sub-companion **S** (components and exact phase), M280 proofs/B4.5 §2 "S"
 and B4.5_expansions §5. Shared with M321 (E2b).
@@ -148,6 +158,53 @@ def ModeBoundOn (d : FlatCollar) (k : ℝ) (S : Set (Set ℝ × Modes)) : Prop :
 
 end
 
+theorem slopeNorm_one_le (r : ℝ) : 1 ≤ slopeNorm r := by
+  unfold slopeNorm
+  rw [Real.le_sqrt (by norm_num) (by positivity)]
+  nlinarith [sq_nonneg r]
+
+theorem slopeNorm_pos (r : ℝ) : 0 < slopeNorm r := zero_lt_one.trans_le (slopeNorm_one_le r)
+
+theorem IsSlopeComponent.mem_strip {d : FlatCollar} {ε₀ : ℝ} {k' : ℤ × ℤ} {J : Set ℝ}
+    {r ψ : ℝ} (h : d.IsSlopeComponent ε₀ k' J r) (hψ : ψ ∈ J) : ψ ∈ Icc 0 ε₀ :=
+  ⟨(h.sub hψ).2.1.le, (h.sub hψ).2.2.le⟩
+
+theorem IsAngleLift.phase_smooth {d : FlatCollar} {ε₀ : ℝ} {G : E3 → E3} {k' : ℤ × ℤ}
+    {θ γ : ℝ × ℝ → ℝ} (h : d.IsAngleLift ε₀ G k' θ γ) (r : ℝ) {y : ℝ × ℝ}
+    (hy : y.1 ∈ Icc 0 ε₀) : ContDiffAt ℝ ∞ (phase θ γ r) y :=
+  (contDiffAt_const.mul (h.smooth_θ _ hy)).sub (h.smooth_γ _ hy)
+
+theorem Valid.sigma_smooth {d : FlatCollar} (h : d.Valid) :
+    ContDiffOn ℝ ∞ d.sigmaA d.V := by
+  have he := h.frontier.band.equilibrium
+  have hs : ContDiffOn ℝ ∞ (strengthSq d.B) d.V :=
+    (contDiff_norm_sq ℝ).comp_contDiffOn he.field_smooth
+  have hl : ContDiffOn ℝ ∞ (fun x => Real.log (strengthSq d.B x)) d.V :=
+    hs.log fun x hx => pow_ne_zero 2 (norm_ne_zero_iff.mpr (he.nonzero x hx))
+  exact (hl.fderiv_of_isOpen he.isOpen (by simp : ∞ + 1 ≤ ∞)).clm_apply
+    h.frontier.translation.action.generator_smooth
+
+theorem Valid.source_smooth {d : FlatCollar} (h : d.Valid) :
+    ContDiffOn ℝ ∞ d.source d.V := by
+  have him : MapsTo d.s d.V d.I := fun x hx =>
+    h.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
+  exact h.smooth_l.neg.div (h.speed.comp h.frontier.band.label.smooth him)
+    fun x hx => (h.positive _ (him hx)).ne'
+
+theorem IsLevelMap.mode_smooth {d : FlatCollar} {ε₀ : ℝ} {G : E3 → E3} (h : d.IsLevelMap ε₀ G)
+    (hv : d.Valid) {f : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f d.V)
+    (n : ℤ) {y : ℝ × ℝ} (hy : y.1 ∈ Icc 0 ε₀) :
+    ContDiffAt ℝ ∞ (modesOf (fun z => (f (G (d.χ z)) : ℂ)) n) y := by
+  obtain ⟨U, hU, hsub, hs⟩ := h.smooth
+  refine modes_smooth (η := ε₀) ?_ n y hy
+  intro z hz
+  have hχ : d.χ z ∈ d.slab ε₀ := ⟨z, hz, rfl⟩
+  have hz' : z ∈ d.box := ⟨⟨by linarith [hz.1.1, hv.width], hz.1.2.trans h.le_width⟩, trivial⟩
+  have hfg := hf.contDiffAt (hv.frontier.band.label.isOpen.mem_nhds (h.maps _ hχ))
+  have hg := hs.contDiffAt (hU.mem_nhds (hsub hχ))
+  exact Complex.ofRealCLM.contDiff.contDiffAt.comp z
+    (hfg.comp z (hg.comp z (hv.chart z hz').1))
+
 end FlatCollar
 
 namespace FlatFrontierComponents
@@ -169,29 +226,227 @@ theorem components (_hJ2 : IsodynamicJoinShear) (d : FlatCollar) (_hv : d.Valid)
       (∀ c ∈ Ioc 0 ε₀, c ∉ d.active → ∀ x ∈ d.V, d.Ψ x = c →
         ∀ j : ℕ, iteratedFDeriv ℝ j d.source x = 0) := sorry
 
+private theorem weight_eq (n : ℤ) (x : ℝ) :
+    (fourier (-n) (x : AddCircle (2 * Real.pi - 0)) : ℂ) =
+      exp (-(Complex.I * n * (x : ℂ))) := by
+  rw [fourier_coe_apply]
+  congr 1
+  push_cast
+  have hp : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
+  field_simp
+  ring
+
+/-- Translation of an arbitrary periodic signal over a full period. -/
+theorem shiftedCoeff {f : ℝ → ℂ} (hp : Function.Periodic f (2 * Real.pi)) (n : ℤ) (a : ℝ) :
+    fourierCoeffOn Real.two_pi_pos (fun x => f (x + a)) n =
+    exp (Complex.I * n * (a : ℂ)) * fourierCoeffOn Real.two_pi_pos f n := by
+  let g (x : ℝ) := exp (-(Complex.I * n * (x : ℂ))) * f x
+  have hg : Function.Periodic g (2 * Real.pi) := by
+    intro x
+    dsimp [g]
+    rw [hp x, ofReal_add, ofReal_mul, ofReal_ofNat]
+    rw [show -(Complex.I * n * ((x : ℂ) + 2 * Real.pi)) =
+      -(Complex.I * n * x) + ((-n : ℤ) : ℂ) * (2 * Real.pi * Complex.I) by push_cast; ring]
+    rw [exp_add, exp_int_mul_two_pi_mul_I, mul_one]
+  have hi : (∫ x in (0 : ℝ)..(2 * Real.pi), g (x + a)) = ∫ x in (0 : ℝ)..(2 * Real.pi), g x := by
+    rw [intervalIntegral.integral_comp_add_right, zero_add, add_comm _ a, hg.intervalIntegral_add_eq a 0,
+      zero_add]
+  have hfn : (fun x : ℝ => exp (-(Complex.I * n * (x : ℂ))) * f (x + a)) =
+      fun x : ℝ => exp (Complex.I * n * (a : ℂ)) * g (x + a) := by
+    funext x
+    dsimp [g]
+    rw [← mul_assoc, ← exp_add, ofReal_add]
+    congr 2
+    ring
+  simp only [fourierCoeffOn_eq_integral, smul_eq_mul, weight_eq, hfn]
+  rw [intervalIntegral.integral_const_mul, hi, mul_smul_comm]
+
+section Levels
+
+variable {d : FlatCollar} (hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3}
+  (hG : d.IsLevelMap ε₀ G) {ψ t : ℝ}
+
+include hv
+
+theorem mem_label {x : E3} (hx : x ∈ d.V) : d.s x ∈ d.I :=
+  hv.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
+
+theorem label_eq {x y : E3} (hx : x ∈ d.V) (hy : y ∈ d.V) (he : d.Ψ x = d.Ψ y) :
+    d.s x = d.s y := by
+  obtain ⟨p, -, hp, hΨ⟩ := hv.radial
+  have hI := hv.frontier.band.label
+  have hmono : StrictMonoOn p d.I := by
+    refine strictMonoOn_of_deriv_pos (convex_iff_ordConnected.2 hI.interval_connected)
+      (fun z hz => (hp z hz).continuousAt.continuousWithinAt) ?_
+    intro z hz
+    rw [hI.interval_open.interior_eq] at hz
+    rw [(hp z hz).deriv]
+    exact hv.positive z hz
+  rw [hΨ x hx, hΨ y hy] at he
+  exact hmono.injOn (mem_label hv hx) (mem_label hv hy) he
+
+theorem flux_const (ht : t ∈ d.I) (u v : ℝ × ℝ) :
+    d.Ψ (d.X t u) = d.Ψ (d.X t v) := by
+  have hin : ∀ a, d.X t a ∈ leaf d.V d.s t := fun a =>
+    (hv.frontier.translation.family.chart t ht).range_eq ▸ Set.mem_range_self a
+  obtain ⟨p, -, -, hΨ⟩ := hv.radial
+  rw [hΨ _ (hin u).1, hΨ _ (hin v).1, (hin u).2, (hin v).2]
+
+theorem orbit (ht : t ∈ d.I) (u : ℝ × ℝ) (φ : ℝ) :
+    d.Φ φ (d.X t u) = d.X t (u + φ • d.zDir) := by
+  simpa only [one_smul, zDir] using (hv.frontier.translation.orbit t ht u).2 φ
+
+theorem period_shift (ht : t ∈ d.I) (u : ℝ × ℝ) (a : ℤ × ℤ) :
+    d.X t (u + (2 * Real.pi) • intVec a) = d.X t u := by
+  apply ((hv.frontier.translation.family.chart t ht).fibers _ _).mpr
+  exact ⟨⟨a.1, by simp [intVec, mul_comm]⟩, ⟨a.2, by simp [intVec, mul_comm]⟩⟩
+
+theorem periodic_orbit (ht : t ∈ d.I) (u : ℝ × ℝ) (f : E3 → ℝ) :
+    Function.Periodic (fun φ => (f (d.X t (u + φ • d.zDir)) : ℂ)) (2 * Real.pi) := by
+  intro φ
+  dsimp only
+  rw [add_smul, ← add_assoc]
+  exact congrArg (fun x => (f x : ℂ)) (period_shift hv ht (u + φ • d.zDir) (d.N, d.M))
+
+include hG
+
+theorem level_at (hψ : ψ ∈ Icc 0 ε₀) (m : ℝ) :
+    G (d.base (ψ, m)) ∈ d.V ∧ d.Ψ (G (d.base (ψ, m))) = ψ ∧
+    ∀ φ : ℝ, G (d.χ (ψ, m, φ)) = d.Φ φ (G (d.base (ψ, m))) := by
+  have hp : ψ ∈ Icc (-d.ε) d.ε :=
+    ⟨by linarith [hv.width, hψ.1], hψ.2.trans hG.le_width⟩
+  have hb : d.base (ψ, m) ∈ d.slab ε₀ :=
+    ⟨(ψ, m, 0), ⟨hψ, trivial⟩, rfl⟩
+  refine ⟨hG.maps _ hb, (hG.level _ hb).trans (hv.chart (ψ, m, 0) ⟨hp, trivial⟩).2.2.2.1, ?_⟩
+  intro φ
+  rw [hv.rotation ψ hp m φ]
+  exact hG.equivariant _ hb φ
+
+theorem mode_at (hψ : ψ ∈ Icc 0 ε₀) (m : ℝ) (ht : t ∈ d.I) (u : ℝ × ℝ)
+    (hu : G (d.base (ψ, m)) = d.X t u) (f : E3 → ℝ) (n : ℤ) :
+    modesOf (fun y => (f (G (d.χ y)) : ℂ)) n (ψ, m) =
+      fourierCoeffOn Real.two_pi_pos (fun φ => (f (d.X t (u + φ • d.zDir)) : ℂ)) n := by
+  simp only [modesOf, (level_at hv hG hψ m).2.2, hu, orbit hv ht]
+
+end Levels
+
 /-- **S.3** (support). If `f` is `K_r`-invariant on the levels of `J` and `n r ∉ ℤ`, the `n`-th
 mode of `f ∘ G` vanishes at those levels. Applied to `σ_a` and `h_a` it gives `σ_n = h_n = 0`. -/
-theorem support {d : FlatCollar} (_hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3} (_hG : d.IsLevelMap ε₀ G)
+theorem support {d : FlatCollar} (hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G)
     {k' : ℤ × ℤ} (_hk' : d.IsComplement k') {J : Set ℝ} {r : ℝ} {f : E3 → ℝ}
-    (_hc : ContinuousOn f d.V) (_hf : d.SlopeInvariant J k' r f) {n : ℤ} (_hn : ∀ z : ℤ, (n : ℝ) * r ≠ z) {y : ℝ × ℝ}
-    (_hy : y.1 ∈ J ∩ Icc 0 ε₀) :
-    modesOf (fun y => (f (G (d.χ y)) : ℂ)) n y = 0 := sorry
+    (_hc : ContinuousOn f d.V) (hf : d.SlopeInvariant J k' r f) {n : ℤ} (hn : ∀ z : ℤ, (n : ℝ) * r ≠ z) {y : ℝ × ℝ}
+    (hy : y.1 ∈ J ∩ Icc 0 ε₀) :
+    modesOf (fun y => (f (G (d.χ y)) : ℂ)) n y = 0 := by
+  obtain ⟨ψ, m⟩ := y
+  obtain ⟨hx, hxψ, -⟩ := level_at hv hG (ψ := ψ) hy.2 m
+  have ht := mem_label hv hx
+  let t := d.s (G (d.base (ψ, m)))
+  have ht' : G (d.base (ψ, m)) ∈ Set.range (d.X t) := by
+    rw [(hv.frontier.translation.family.chart t ht).range_eq]
+    exact ⟨hx, rfl⟩
+  obtain ⟨u, hu⟩ := ht'
+  rw [mode_at hv hG hy.2 m ht u hu.symm f n]
+  let g (φ : ℝ) : ℂ := f (d.X t (u + φ • d.zDir))
+  let a := (2 * Real.pi) * r
+  have hshift : (fun φ => g (φ + a)) = g := by
+    funext φ
+    have huJ : d.Ψ (d.X t (u + φ • d.zDir)) ∈ J := by
+      rw [flux_const hv ht _ u, hu, hxψ]
+      exact hy.1
+    have he := hf t ht _ huJ (2 * Real.pi)
+    rw [show (u + φ • d.zDir) + (2 * Real.pi) • d.slopeDir k' r =
+        u + (φ + a) • d.zDir + (2 * Real.pi) • intVec k' by unfold a slopeDir; module,
+      period_shift hv ht] at he
+    exact congrArg Complex.ofReal he
+  have he := shiftedCoeff (periodic_orbit hv ht u f) n a
+  change fourierCoeffOn _ (fun φ => g (φ + a)) n = exp _ * fourierCoeffOn _ g n at he
+  rw [hshift] at he
+  have hne : exp (Complex.I * n * (a : ℂ)) ≠ 1 := by
+    intro heq
+    obtain ⟨z, hz⟩ := exp_eq_one_iff.mp heq
+    apply hn z
+    apply ofReal_injective
+    apply mul_right_cancel₀ (show (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 from
+      mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero)
+    unfold a at hz
+    push_cast at hz ⊢
+    rw [← hz]
+    ring
+  exact (mul_left_eq_self₀.mp he.symm).resolve_left hne
+
+/-- A primitive direction extends to a positively oriented integral basis. -/
+theorem exists_complement {d : FlatCollar} (hv : d.Valid) :
+    ∃ k' : ℤ × ℤ, d.IsComplement k' := by
+  obtain ⟨a, b, hab⟩ := JointBoozer.isCoprime_of_coprime hv.frontier.translation.coprime
+  refine ⟨(a, -b), ?_⟩
+  simpa [IsComplement] using hab
 
 /-- The lifts of check §5 exist (`G_* D = Z`, and the family angles are a covering). -/
-theorem exists_angleLift {d : FlatCollar} (_hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3}
-    (_hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (_hk' : d.IsComplement k') :
-    ∃ θ γ : ℝ × ℝ → ℝ, d.IsAngleLift ε₀ G k' θ γ := sorry
+theorem exists_angleLift {d : FlatCollar} (hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3}
+    (hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (hk' : d.IsComplement k') :
+    ∃ θ γ : ℝ × ℝ → ℝ, d.IsAngleLift ε₀ G k' θ γ := by
+  obtain ⟨U, hU, hsub, hs⟩ := hG.smooth
+  have hx (y : ℝ × ℝ) (hy : y.1 ∈ Icc 0 ε₀) :
+      ContDiffAt ℝ ∞ (fun z => G (d.base z)) y ∧ G (d.base y) ∈ d.V := by
+    have hm : d.base y ∈ d.slab ε₀ := ⟨(y.1, y.2, 0), ⟨hy, trivial⟩, rfl⟩
+    have hb : (y.1, y.2, 0) ∈ d.box :=
+      ⟨⟨by linarith [hv.width, hy.1], hy.2.trans hG.le_width⟩, trivial⟩
+    have hc : ContDiffAt ℝ ∞ d.base y :=
+      (hv.chart _ hb).1.comp y (contDiffAt_fst.prodMk (contDiffAt_snd.prodMk contDiffAt_const))
+    exact ⟨(hs.contDiffAt (hU.mem_nhds (hsub hm))).comp y hc, hG.maps _ hm⟩
+  obtain ⟨u, hu⟩ := FlatFrontierLifting.lift_marking hv hG.width.le hx
+  let θ (y : ℝ × ℝ) := d.M * (u y).1 - d.N * (u y).2
+  let γ (y : ℝ × ℝ) := k'.1 * (u y).2 - k'.2 * (u y).1
+  refine ⟨θ, γ, ?_, ?_, ?_⟩
+  · intro y hy
+    exact (contDiffAt_const.mul (hu y hy).1.fst).sub (contDiffAt_const.mul (hu y hy).1.snd)
+  · intro y hy
+    exact (contDiffAt_const.mul (hu y hy).1.snd).sub (contDiffAt_const.mul (hu y hy).1.fst)
+  · intro y hy
+    have hdet : (k'.1 : ℝ) * d.M - k'.2 * d.N = 1 := by
+      unfold IsComplement at hk'
+      exact_mod_cast hk'
+    have hvec : θ y • intVec k' + γ y • d.zDir = u y := by
+      ext <;> simp only [θ, γ, intVec, zDir, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, smul_eq_mul]
+      · linear_combination (u y).1 * hdet
+      · linear_combination (u y).2 * hdet
+    rw [hvec]
+    exact (hu y hy).2.symm
 
 /-- **S.4, first part** (exact phase). If `f` is `K_r`-invariant on the levels of `J`, then on
 those levels `(f∘G)_n(ψ, m) = e^{-in(S_r(ψ,m) - S_r(ψ,m₀))} (f∘G)_n(ψ, m₀)`. Applied to `σ_a`
 and `h_a`. No condition on `n r` is needed with lifted `m`. -/
-theorem phase_mode {d : FlatCollar} (_hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3}
-    (_hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (_hk' : d.IsComplement k') {θ γ : ℝ × ℝ → ℝ}
-    (_hθ : d.IsAngleLift ε₀ G k' θ γ) {J : Set ℝ} {r : ℝ} {f : E3 → ℝ}
-    (_hc : ContinuousOn f d.V) (_hf : d.SlopeInvariant J k' r f) (n : ℤ) {ψ : ℝ} (_hψ : ψ ∈ J ∩ Icc 0 ε₀) (m m₀ : ℝ) :
+theorem phase_mode {d : FlatCollar} (hv : d.Valid) {ε₀ : ℝ} {G : E3 → E3}
+    (hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (_hk' : d.IsComplement k') {θ γ : ℝ × ℝ → ℝ}
+    (hθ : d.IsAngleLift ε₀ G k' θ γ) {J : Set ℝ} {r : ℝ} {f : E3 → ℝ}
+    (_hc : ContinuousOn f d.V) (hf : d.SlopeInvariant J k' r f) (n : ℤ) {ψ : ℝ} (hψ : ψ ∈ J ∩ Icc 0 ε₀) (m m₀ : ℝ) :
     modesOf (fun y => (f (G (d.χ y)) : ℂ)) n (ψ, m) =
       exp (-(Complex.I * n * (phase θ γ r (ψ, m) - phase θ γ r (ψ, m₀)))) *
-        modesOf (fun y => (f (G (d.χ y)) : ℂ)) n (ψ, m₀) := sorry
+        modesOf (fun y => (f (G (d.χ y)) : ℂ)) n (ψ, m₀) := by
+  let u (b : ℝ) := θ (ψ, b) • intVec k' + γ (ψ, b) • d.zDir
+  let x (b : ℝ) := G (d.base (ψ, b))
+  have hx (b : ℝ) : x b ∈ d.V := (level_at hv hG hψ.2 b).1
+  have hΨ (b : ℝ) : d.Ψ (x b) = ψ := (level_at hv hG hψ.2 b).2.1
+  let t := d.s (x m₀)
+  have ht : t ∈ d.I := mem_label hv (hx m₀)
+  have hu (b : ℝ) : x b = d.X t (u b) := by
+    have hl : x b = d.X (d.s (x b)) (u b) := hθ.lift (ψ, b) hψ.2
+    rwa [label_eq hv (hx b) (hx m₀) ((hΨ b).trans (hΨ m₀).symm)] at hl
+  rw [mode_at hv hG hψ.2 m ht _ (hu m), mode_at hv hG hψ.2 m₀ ht _ (hu m₀)]
+  let a := -(phase θ γ r (ψ, m) - phase θ γ r (ψ, m₀))
+  let g (φ : ℝ) : ℂ := f (d.X t (u m₀ + φ • d.zDir))
+  have hshift : (fun φ => (f (d.X t (u m + φ • d.zDir)) : ℂ)) = fun φ => g (φ + a) := by
+    funext φ
+    have huJ : d.Ψ (d.X t (u m₀ + (φ + a) • d.zDir)) ∈ J := by
+      rw [flux_const hv ht _ (u m₀), ← hu m₀, hΨ]
+      exact hψ.1
+    have he := hf t ht _ huJ (θ (ψ, m) - θ (ψ, m₀))
+    rw [show u m₀ + (φ + a) • d.zDir + (θ (ψ, m) - θ (ψ, m₀)) • d.slopeDir k' r =
+        u m + φ • d.zDir by unfold a u phase slopeDir; module] at he
+    exact congrArg Complex.ofReal he
+  rw [hshift, shiftedCoeff (f := g) (periodic_orbit hv ht (u m₀) f)]
+  simp only [a, ofReal_neg, ofReal_sub, mul_neg, g]
 
 /-- **S.4, second part**: on components of slope `r`, `Ĉ_r i n h_n = -(p'/b) σ_n + 𝔈²`,
 uniformly in the component and in `r`. From the row (3) `B_* h = p' σ + 𝔔` and the exact phase. -/
