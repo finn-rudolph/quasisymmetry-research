@@ -32,7 +32,7 @@ theorem Jet.{tag}_eq (z : Jet F) (H : F) :
     emit('Weight'+k+str(j),prev,'Homogenize '+k+' with spin weight '+str(j)+'.',t)
 
 if __name__=='__main__':
-    build('Q',2,'Weighted Q')
-    build('C',2,'WeightQ2 C')
+    build('Q',2,'Weighted Equations')
+    build('C',2,'WeightQ2')
     build('C',1,'WeightC2')
-    build('N',1,'WeightC1 N')
+    build('N',1,'WeightC1')

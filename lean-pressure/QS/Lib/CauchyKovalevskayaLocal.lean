@@ -3,6 +3,12 @@ module
 public import QS.Lib.CauchyKovalevskayaDefs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import QS.Lib.CauchyKovalevskayaUnique
+import QS.Lib.CauchyKovalevskayaKernel
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -13,7 +19,8 @@ import Mathlib.Analysis.Convex.PathConnected
 
 /-! The local existence theorem behind `QS.CauchyKovalevskaya`: an analytic solution on a box
 about one initial point. It is reduced here to quasilinear first-order Cauchy–Kovalevskaya
-(`CK.quasilinearLocal`, open) for the six unknowns (u, uₛ, uₜ, uₛₛ, uₜₛ, uₜₜ). Germ uniqueness is
+(`CK.quasilinearLocal`, reduced by M324 to the zero-data kernel `CK.quasilinearZero` of
+`QS/Lib/CauchyKovalevskayaKernel.lean`) for the six unknowns (u, uₛ, uₜ, uₛₛ, uₜₛ, uₜₜ). Germ uniqueness is
 proved in `QS/Lib/CauchyKovalevskayaUnique.lean`; the periodic theorem is assembled in
 `QS/Lib/CauchyKovalevskayaGlue.lean`. -/
 
@@ -25,12 +32,43 @@ open Filter Topology Set Metric
 
 namespace CK
 
+/-- For G affine in its last argument and differentiable at (x, v, w), an increment in the last
+argument is given by the partial derivative there. -/
+private theorem affine_step {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {G : (ℝ × ℝ) × E × E → E}
+    (affine : ∀ x v w w' (c : ℝ),
+      G (x, v, w + c • w') = G (x, v, w) + c • (G (x, v, w') - G (x, v, 0)))
+    {x : ℝ × ℝ} {v w : E} (hd : DifferentiableAt ℝ G (x, v, w)) (h : E) :
+    G (x, v, w + h) = G (x, v, w) + fderiv ℝ G (x, v, w) (0, 0, h) := by
+  have line : HasDerivAt (fun c : ℝ => ((x, v, w + c • h) : (ℝ × ℝ) × E × E)) (0, 0, h) 0 := by
+    have hw : HasDerivAt (fun c : ℝ => w + c • h) h 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const h).const_add w
+    exact (hasDerivAt_const _ x).prodMk ((hasDerivAt_const _ v).prodMk hw)
+  have hd' : HasFDerivAt G (fderiv ℝ G (x, v, w)) (x, v, w + (0 : ℝ) • h) := by
+    rw [zero_smul, add_zero]
+    exact hd.hasFDerivAt
+  have d1 : HasDerivAt (fun c : ℝ => G (x, v, w + c • h)) (fderiv ℝ G (x, v, w) (0, 0, h)) 0 :=
+    hd'.comp_hasDerivAt (0 : ℝ) line
+  have d2 : HasDerivAt (fun c : ℝ => G (x, v, w + c • h)) (G (x, v, h) - G (x, v, 0)) 0 := by
+    have e : (fun c : ℝ => G (x, v, w + c • h)) =
+        fun c => G (x, v, w) + c • (G (x, v, h) - G (x, v, 0)) :=
+      funext fun c => affine x v w h c
+    rw [e]
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (G (x, v, h) - G (x, v, 0))).const_add
+      (G (x, v, w))
+  have e1 := affine x v w h 1
+  rw [one_smul, one_smul] at e1
+  rw [e1, d1.unique d2]
+
 /-- Quasilinear first-order Cauchy–Kovalevskaya in normal form about one initial point:
 Vₜ = G(t, s, V, Vₛ), V(0, s) = V₀(s), for V with values in a finite-dimensional space, where G is
 affine in its last argument, V₀ is analytic at s₀ and G is analytic at ((0,s₀), V₀(s₀), V₀'(s₀)).
 Source: Evans, PDE, §4.6.3, Theorem 2 (after making the data zero and adding t as an unknown);
 Dubrovin–Bertola, Istituzioni di Fisica Matematica, Modulo A (2019), §7, Theorem 7.3. The majorant
-proof is in `swarm/M312/proof.md` §4. -/
+proof is in `swarm/M312/proof.md` §4.
+Proof (M324): W(t, s) = V(t, s₀ + s) − V₀(s₀ + s) solves the zero-data kernel `CK.quasilinearZero`
+with B(y) = G(P y), A(y) = ∂_w G(P y), P(y) = (y.1 + (0,s₀), y.2 + V₀(s), V₀'(s)), s = s₀ + y.1.2;
+affinity turns A(y)Wₛ + B(y) back into G(·, V, V₀' + Wₛ). -/
 theorem quasilinearLocal {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {G : (ℝ × ℝ) × E × E → E} {V₀ : ℝ → E} {s₀ : ℝ}
     (hV : AnalyticAt ℝ V₀ s₀) (hG : AnalyticAt ℝ G (((0 : ℝ), s₀), V₀ s₀, deriv V₀ s₀))
@@ -40,7 +78,104 @@ theorem quasilinearLocal {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       AnalyticOnNhd ℝ V (Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η)) ∧
       (∀ q ∈ Ioo (-ε) ε ×ˢ Ioo (s₀ - η) (s₀ + η),
         fderiv ℝ V q (1, 0) = G (q, V q, fderiv ℝ V q (0, 1))) ∧
-      ∀ r ∈ Ioo (s₀ - η) (s₀ + η), V (0, r) = V₀ r := sorry
+      ∀ r ∈ Ioo (s₀ - η) (s₀ + η), V (0, r) = V₀ r := by
+  set D : ℝ → E := deriv V₀ with hDdef
+  have hD : AnalyticAt ℝ D s₀ := hV.deriv
+  set o : ℝ × ℝ := ((0 : ℝ), s₀) with ho
+  set P : (ℝ × ℝ) × E → (ℝ × ℝ) × E × E := fun y =>
+    (y.1 + o, y.2 + V₀ (y.1.2 + s₀), D (y.1.2 + s₀)) with hPdef
+  have hP0 : P 0 = (o, V₀ s₀, D s₀) := by simp [hPdef, ho]
+  have hsn : AnalyticAt ℝ (fun y : (ℝ × ℝ) × E => y.1.2 + s₀) 0 :=
+    ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.fst ℝ (ℝ × ℝ) E)).analyticAt _
+      |>.add analyticAt_const
+  have hV' : AnalyticAt ℝ (fun y : (ℝ × ℝ) × E => V₀ (y.1.2 + s₀)) 0 :=
+    hV.comp_of_eq hsn (by simp)
+  have hD' : AnalyticAt ℝ (fun y : (ℝ × ℝ) × E => D (y.1.2 + s₀)) 0 :=
+    hD.comp_of_eq hsn (by simp)
+  have hPa : AnalyticAt ℝ P 0 :=
+    (((ContinuousLinearMap.fst ℝ (ℝ × ℝ) E).analyticAt _).add analyticAt_const).prod
+      ((((ContinuousLinearMap.snd ℝ (ℝ × ℝ) E).analyticAt _).add hV').prod hD')
+  set J : E →L[ℝ] (ℝ × ℝ) × E × E :=
+    (ContinuousLinearMap.inr ℝ (ℝ × ℝ) (E × E)).comp (ContinuousLinearMap.inr ℝ E E) with hJ
+  set A : (ℝ × ℝ) × E → E →L[ℝ] E := fun y => (fderiv ℝ G (P y)).comp J with hAdef
+  set B : (ℝ × ℝ) × E → E := fun y => G (P y) with hBdef
+  have hG' : AnalyticAt ℝ G (P 0) := by rw [hP0]; exact hG
+  have hA : AnalyticAt ℝ A 0 := by
+    have h1 : AnalyticAt ℝ (fun y => fderiv ℝ G (P y)) 0 :=
+      AnalyticAt.comp (g := fderiv ℝ G) hG'.fderiv hPa
+    exact (((ContinuousLinearMap.compL ℝ E ((ℝ × ℝ) × E × E) E).flip J).analyticAt _).comp h1
+  have hB : AnalyticAt ℝ B 0 := AnalyticAt.comp (g := G) hG' hPa
+  obtain ⟨ε, hε, W, hWan, hWe, hW0⟩ := quasilinearZero hA hB
+  set Q := Ioo (-ε) ε ×ˢ Ioo (-ε) ε with hQ
+  have hQo : IsOpen Q := isOpen_Ioo.prod isOpen_Ioo
+  have hQ0 : (0 : ℝ × ℝ) ∈ Q := ⟨⟨by simp [hε], by simp [hε]⟩, ⟨by simp [hε], by simp [hε]⟩⟩
+  have hW00 : W 0 = 0 := hW0 0 ⟨by linarith, hε⟩
+  set σ : ℝ × ℝ → ℝ × ℝ := fun q => q - o with hσ
+  have hσc : Continuous σ := continuous_id.sub continuous_const
+  have hσo : σ o = 0 := sub_self o
+  set V : ℝ × ℝ → E := fun q => W (σ q) + V₀ q.2 with hVdef
+  -- the map q ↦ P(σ q, W (σ q)) is the jet (q, V q, D q.2)
+  have hPσ : ∀ q, P (σ q, W (σ q)) = (q, V q, D q.2) := fun q => by
+    simp only [hPdef, hσ, hVdef, Prod.snd_sub, sub_add_cancel, ho]
+  -- shrink: W's box, analyticity of V₀ and of G along the jet
+  have hWc : ContinuousAt (fun q => P (σ q, W (σ q))) o := by
+    have hWa : ContinuousAt W (σ o) := by rw [hσo]; exact (hWan 0 hQ0).continuousAt
+    have hPc : ContinuousAt P (σ o, W (σ o)) := by rw [hσo, hW00]; exact hPa.continuousAt
+    have hin : ContinuousAt (fun q => (σ q, W (σ q))) o :=
+      hσc.continuousAt.prodMk (hWa.comp hσc.continuousAt)
+    exact ContinuousAt.comp (f := fun q => (σ q, W (σ q))) (g := P) hPc hin
+  have ev1 : ∀ᶠ q in 𝓝 o, AnalyticAt ℝ G (q, V q, D q.2) := by
+    have := hG'.eventually_analyticAt
+    have e : P (σ o, W (σ o)) = P 0 := by rw [hσo, hW00]; rfl
+    rw [← e] at this
+    filter_upwards [hWc.eventually this] with q hq
+    rwa [hPσ] at hq
+  have ev2 : ∀ᶠ q in 𝓝 o, AnalyticAt ℝ V₀ q.2 :=
+    continuous_snd.continuousAt.eventually hV.eventually_analyticAt
+  have ev3 : ∀ᶠ q in 𝓝 o, σ q ∈ Q := by
+    have := hQo.mem_nhds hQ0
+    rw [← hσo] at this
+    exact hσc.continuousAt.eventually this
+  obtain ⟨ρ, hρ, hball⟩ := Metric.eventually_nhds_iff_ball.1 ((ev1.and ev2).and ev3)
+  have hball' : ball o ρ = Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ) := by
+    rw [ho, ← ball_prod_same, Real.ball_eq_Ioo, Real.ball_eq_Ioo, zero_sub, zero_add]
+  have hin : ∀ q ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ),
+      (AnalyticAt ℝ G (q, V q, D q.2) ∧ AnalyticAt ℝ V₀ q.2) ∧ σ q ∈ Q :=
+    fun q hq => hball q (hball' ▸ hq)
+  -- derivatives of V
+  have hVd : ∀ q ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ), HasFDerivAt V
+      ((fderiv ℝ W (σ q)).comp (ContinuousLinearMap.id ℝ (ℝ × ℝ)) +
+        (fderiv ℝ V₀ q.2).comp (ContinuousLinearMap.snd ℝ ℝ ℝ)) q := fun q hq => by
+    obtain ⟨⟨-, hV₀q⟩, hσq⟩ := hin q hq
+    have h1 : HasFDerivAt (fun q => W (σ q))
+        ((fderiv ℝ W (σ q)).comp (ContinuousLinearMap.id ℝ (ℝ × ℝ))) q :=
+      (hWan _ hσq).differentiableAt.hasFDerivAt.comp q ((hasFDerivAt_id q).sub_const o)
+    have h2 : HasFDerivAt (fun q : ℝ × ℝ => V₀ q.2)
+        ((fderiv ℝ V₀ q.2).comp (ContinuousLinearMap.snd ℝ ℝ ℝ)) q :=
+      hV₀q.differentiableAt.hasFDerivAt.comp q (hasFDerivAt_snd)
+    exact h1.add h2
+  refine ⟨ρ, hρ, ρ, hρ, V, fun q hq => ?_, fun q hq => ?_, fun r hr => ?_⟩
+  · obtain ⟨⟨-, hV₀q⟩, hσq⟩ := hin q hq
+    have h1 : AnalyticAt ℝ (fun q => W (σ q)) q :=
+      (hWan _ hσq).comp ((analyticAt_id).sub analyticAt_const)
+    have h2 : AnalyticAt ℝ (fun q : ℝ × ℝ => V₀ q.2) q :=
+      hV₀q.comp ((ContinuousLinearMap.snd ℝ ℝ ℝ).analyticAt _)
+    exact h1.add h2
+  · obtain ⟨⟨hGq, -⟩, hσq⟩ := hin q hq
+    have e := hWe (σ q) hσq
+    rw [(hVd q hq).fderiv]
+    simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
+      ContinuousLinearMap.id_apply, ContinuousLinearMap.coe_snd', map_zero, add_zero]
+    rw [e, fderiv_apply_one_eq_deriv]
+    simp only [hAdef, hBdef, hPσ, ContinuousLinearMap.coe_comp, Function.comp_apply, hJ,
+      ContinuousLinearMap.inr_apply]
+    rw [add_comm (fderiv ℝ W (σ q) (0, 1)) (deriv V₀ q.2),
+      affine_step affine hGq.differentiableAt (fderiv ℝ W (σ q) (0, 1)), add_comm]
+  · have hq : ((0 : ℝ), r) ∈ Ioo (-ρ) ρ ×ˢ Ioo (s₀ - ρ) (s₀ + ρ) := ⟨⟨by linarith, hρ⟩, hr⟩
+    have hσq := (hin _ hq).2
+    have e : σ ((0 : ℝ), r) = ((0 : ℝ), r - s₀) := by simp [hσ, ho]
+    rw [e] at hσq
+    simp only [hVdef, e, hW0 _ hσq.2, zero_add]
 
 private theorem an_fst {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]

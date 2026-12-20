@@ -1,0 +1,6 @@
+records 79762 79762 kinds {'M': 6450, 'P': 1, 'I': 1, 'R': 1, 'D': 79643, 'S': 116, 'END': 1} {'M': 6443, 'P': 1, 'I': 1, 'R': 1, 'D': 79643, 'S': 116, 'END': 1}
+sha before d4c7a4d1b081400f after d4c7a4d1b081400f equal True
+QS modules imported 1224 1217 lost 9 gained ['["QS.Data.TransverseInvEquations","QS","Data","TransverseInvEquations"]', '["QS.Proofs.TransverseInvConditions","QS","Proofs","TransverseInvConditions"]']
+lost: ['QS.Data.TransverseInvCorrections', 'QS.Data.TransverseInvLow', 'QS.Data.TransverseInvMid', 'QS.Data.TransverseInvN', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvRawTangent', 'QS.Proofs.TransverseInvCorrect']
+QS modules owning reached declarations: 765
+reached declarations in the 9 late or 2 early modules: []

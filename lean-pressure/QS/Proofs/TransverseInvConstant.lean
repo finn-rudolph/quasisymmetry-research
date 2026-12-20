@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.TransverseInvLocal
 public import QS.Data.TransverseInvScaledRows
+import QS.Proofs.TransverseInvCorrect
 import Mathlib.Tactic.Ring
 
 /-! Companion 13. The fixed-curvature obstruction in any characteristic-zero

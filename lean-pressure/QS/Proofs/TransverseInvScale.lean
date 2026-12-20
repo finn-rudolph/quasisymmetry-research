@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvConditions
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 

@@ -1,0 +1,11 @@
+== merged
+407 rows, 193 frozen; 4504 files; 4504 graph nodes
+register/hash problems: []
+forbidden hits: 1
+   QS/Proofs/IsodynamicJoinShearClaimD.lean:1399: set_option maxHeartbeats without a comment saying why
+== x315
+351 rows, 139 frozen; 4320 files; 4320 graph nodes
+register/hash problems: []
+forbidden hits: 0
+
+[exited with code 0]

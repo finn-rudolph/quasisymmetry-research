@@ -1,7 +1,7 @@
 module
 
-public import QS.Data.TransverseInvN
-public import QS.Proofs.TransverseInvAssemble
+public import QS.Proofs.TransverseInvConditions
+import QS.Data.TransverseInvN
 
 /-! Companion 13. Corrected V rows. The two other degree-four raw rows
 are retained through System for use in the bounded case. The four identities
@@ -17,14 +17,6 @@ open QS.MomentField PowerSeries
 noncomputable section
 
 variable {F : Type*} [Field F] [CharZero F] [Algebra ℝ F] {z : Jet F}
-
-structure Correct (z : Jet F) : Prop extends Flow z where
-  system : System z
-  spin : z.G ≠ 0
-  Q : z.Q = 0
-  C : z.C = 0
-  M : z.M = 0
-  N : z.N = 0
 
 theorem Flow.correct (h : Flow z) (s : System z) (hg : z.G ≠ 0) : Correct z := by
   have h20 := h.val_R20.symm.trans s.row20
@@ -49,14 +41,6 @@ theorem Flow.correct (h : Flow z) (s : System z) (hg : z.G ≠ 0) : Correct z :=
 
 theorem Germ.correct [CharZero (LaurentSeries ℂ)] {u : Jet ℝ⟦X⟧} (h : Germ u) : Correct (complexJet u) :=
   Flow.correct ⟨h.systemC.toRates,complex_deriv u⟩ h.systemC h.spinC
-
-theorem Correct.fixed (h : Correct z) (hk : z.D z.K = 0) : z.p = z.X := by
-  have hk0 : z.K ≠ 0 := left_ne_zero_of_mul_eq_one h.unit
-  exact sub_eq_zero.mp ((mul_eq_zero.mp (h.dK.symm.trans hk)).resolve_left
-    (mul_ne_zero two_ne_zero hk0))
-
-theorem Correct.fixed_r (h : Correct z) (hk : z.D z.K = 0) : z.D z.r = 0 := by
-  rw [h.dr, h.fixed hk, sub_self, mul_zero, neg_zero]
 
 end
 
