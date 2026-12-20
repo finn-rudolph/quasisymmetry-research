@@ -28,7 +28,7 @@ The claim (25) holds for one exactly when it holds for the other, with another c
 
 **Route** (M280 B4.5_expansions §7, "E2b, the final integration"):
 1. (25) at every level (`body`, by periodic transport at fixed frequency and O.4
-   for large slope, from R, S, C, J1 and J2).
+   for large slope, using the fixed rows, S, C, J1 and J2).
 2. the amplitudes are flat at the join and differentiable in `ψ` (`FlatFixedFlat.amp_flat`,
    `amp_diff`, proved: the six fields are in the class 𝔏 of C, FlatFrontierFixedFlat);
 3. the final integration (`FlatFixed.flat_integration`, proved) gives `Y₀(ξ) ≤ D ξ^{M₁}` with
@@ -60,7 +60,8 @@ def BodyEstimate (d : FlatCollar) (n : ℤ) : Prop :=
 
 /-- **(25)**, the body of E2b (M280 proofs/B4.5_E2b §§1–4).
 J2 controls the periodic inverses for Pu and Ph at every level. At
-large slope use the three-point inverse of O.4 on the sixth row. -/
+large slope use the three-point inverse of O.4 on the twice
+differentiated fixed constraint (FixedPrincipal and FixedLarge). -/
 theorem body (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
     (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
     (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (n : ℤ) (hn : n ≠ 0) :

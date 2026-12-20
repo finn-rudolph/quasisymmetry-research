@@ -42,9 +42,9 @@ theorem datum_estimates (hJ₁ : IsodynamicJoinGeometry) (hJ₂ : IsodynamicJoin
   have he := pulled_error hv hG hp hn hv.sigma_smooth hG.sigma
   have hs : Est P (d.fieldMode (d.sigmaA ∘ G) n) := by
     simpa only [sub_add_cancel] using he.val.add hσ
-  obtain ⟨H,-⟩ := derive_system hv hC hJ₂ hjet hG hk hθ hp hn
+  obtain ⟨H,S⟩ := derive_system hv hC hJ₂ hjet hG hk hθ hp hn
     (datum_amp 0) (datum_amp 1) (datum_amp 2) (datum_amp 3) hs
-  obtain ⟨hu,hy,hd,he,hp',hx⟩ := level_estimates hJ₁ hJ₂ hC hv hjet hG hk hθ hn hp H
+  obtain ⟨hu,hy,hd,he,hp',hx⟩ := level_estimates hJ₁ hJ₂ hC hv hjet hG hk hθ hn S
   have ha := actual hv hG hp hn hv.sigma_smooth hG.sigma
     (allowsX hG.width hv.length Est.lose)
     ⟨⟨H.s.1,hs.lose⟩,xd.regular hG.width H.s.1,hx⟩

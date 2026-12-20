@@ -4,7 +4,7 @@ public import QS.Proofs.FlatFrontierFixedMatrix
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-! E2b, stable recovery of the first component from row 6 at three
+/-! E2b, stable recovery of the first component from the fixed row at three
 points. Only the inverse at the two ends of the direction space is needed. -/
 
 @[expose] public section
@@ -55,45 +55,37 @@ theorem recovers_open {M : Three} (hm : M.det ≠ 0) :
 namespace Shell
 
 variable {d : FlatCollar} (s : Shell d) (hv : d.Valid)
-    {ε₀ ε : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G)
+    {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G)
     {k : ℤ × ℤ} (hk : d.IsComplement k) {θ γ : Plane → ℝ} (hθ : d.IsAngleLift ε₀ G k θ γ)
-    {W : Model} (hw : FrontierRows.Valid W d ε₀ ε G k θ γ) (hl : W.lead = principal d θ γ)
 
 include s hv hG hk hθ
 
 theorem weight_ne {p : Plane} (hp : p ≠ 0) (he : p.2 = 0) (m) :
-    weight d θ γ p m ≠ 0 := by
-  have hx := center_reg hv m
-  have ht := (strength_formula hv hx).symm.trans (s.strength m)
-  have hη : 1 + d.frame.η (center d m) ≠ 0 :=
-    right_ne_zero_of_mul (ht.trans_ne s.strength_pos.ne')
+    weight θ γ p m ≠ 0 := by
   have hc := s.slopeC_eq hv hG hk hθ p m
-  have hn := hc.trans_ne (div_ne_zero (s.zeta_end hv hk hp he) (hv.regular.b_pos hx).ne')
-  exact Complex.ofReal_ne_zero.mpr (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr hn))
-    (div_ne_zero hη (mul_ne_zero two_ne_zero (hv.regular.ell_pos hx).ne')))
-
-include hl
+  have hn := hc.trans_ne (div_ne_zero (s.zeta_end hv hk hp he)
+    (hv.regular.b_pos (center_reg hv m)).ne')
+  rw [slopeC,he,zero_mul,sub_zero,tau_eq] at hn
+  exact pow_ne_zero _ (Complex.ofReal_ne_zero.mpr (right_ne_zero_of_mul hn))
 
 theorem raw_rank {F₁} (hr : StrengthRate d F₁) {p : Plane} (hp : p ≠ 0)
     (he : p.2 = 0) (t : ℂ) :
-    ∃ a : Fin 3 → ℝ, (raw W θ γ a ((t,p),0)).det ≠ 0 := by
+    ∃ a : Fin 3 → ℝ, (raw d θ γ a ((t,p),0)).det ≠ 0 := by
   obtain ⟨a,ha⟩ := s.end_rank hv hG hk hθ hr hp he
   refine ⟨a,?_⟩
-  rw [raw_end hθ hG.width hl he,Matrix.det_mul,Matrix.det_diagonal]
+  rw [raw_end hθ hG.width he,Matrix.det_mul,Matrix.det_diagonal]
   exact mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun i _ =>
     s.weight_ne hv hG hk hθ hp he (a i)) ha
 
-include hw
-
 theorem recovery_end {F₁} (hr : StrengthRate d F₁) {p : Plane} (hp : p ≠ 0)
-    (he : p.2 = 0) (hs : p ∈ square) {n : ℤ} (hn : n ≠ 0) :
+    (he : p.2 = 0) (n : ℤ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ z : Plane × ℝ in 𝓝 (p,0),
-      ∃ a, Recovers (raw W θ γ a ((freq n,z.1),z.2)) C := by
-  obtain ⟨a,ha⟩ := s.raw_rank hv hG hk hθ hl hr hp he (freq n)
+      ∃ a, Recovers (raw d θ γ a ((freq n,z.1),z.2)) C := by
+  obtain ⟨a,ha⟩ := s.raw_rank hv hG hk hθ hr hp he (freq n)
   obtain ⟨C,hC,H⟩ := recovers_open ha
-  have hc : ContinuousAt (fun z : Plane × ℝ => raw W θ γ a ((freq n,z.1),z.2)) (p,0) :=
-    (raw_smooth hw hθ a (p := (freq n,p)) ⟨freq_disk hn,hs⟩).comp
-      (x := (p,0)) (g := raw W θ γ a) (f := fun z : Plane × ℝ => ((freq n,z.1),z.2)) (by fun_prop)
+  have hc : ContinuousAt (fun z : Plane × ℝ => raw d θ γ a ((freq n,z.1),z.2)) (p,0) :=
+    (raw_smooth hv hG hk hθ a (freq n,p)).comp
+      (x := (p,0)) (g := raw d θ γ a) (f := fun z : Plane × ℝ => ((freq n,z.1),z.2)) (by fun_prop)
   refine ⟨C,hC,?_⟩
   filter_upwards [hc.eventually H] with z hz using ⟨a,hz⟩
 

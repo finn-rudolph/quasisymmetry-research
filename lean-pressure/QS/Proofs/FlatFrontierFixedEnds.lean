@@ -67,21 +67,20 @@ theorem near_ends {P : Plane × ℝ → Prop}
 
 theorem recovery (hJ : IsodynamicJoinGeometry) (hC : FlatFrontierEstimates)
     {d : FlatCollar} (hv : d.Valid) (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n)
-    {ε₀ ε : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G) {k : ℤ × ℤ} (hk : d.IsComplement k)
+    {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G) {k : ℤ × ℤ} (hk : d.IsComplement k)
     {θ γ : Plane → ℝ} (hθ : d.IsAngleLift ε₀ G k θ γ)
-    {W : Model} (hw : FrontierRows.Valid W d ε₀ ε G k θ γ)
-    (hl : W.lead = principal d θ γ) {n : ℤ} (hn : n ≠ 0) :
+    (n : ℤ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ ψ in 𝓝[>] (0:ℝ), ∀ r : ℝ, 1 ≤ slopeNorm r ^ 2 * ψ →
-      ∃ a : Fin 3 → ℝ, Recovers (raw W θ γ a (param r n,ψ)) C := by
+      ∃ a : Fin 3 → ℝ, Recovers (raw d θ γ a (param r n,ψ)) C := by
   obtain ⟨s⟩ := shell_exists hv hJ hC hjet hG
   obtain ⟨F₁,hr⟩ := strength_rate hv hjet hG
-  obtain ⟨C,hC,H⟩ := s.recovery_end hv hG hk hθ hw hl hr (p := (1,0))
-    (by simp) rfl (by norm_num [square]) hn
-  obtain ⟨D,hD,J⟩ := s.recovery_end hv hG hk hθ hw hl hr (p := (-1,0))
-    (by simp) rfl (by norm_num [square]) hn
+  obtain ⟨C,hC,H⟩ := s.recovery_end hv hG hk hθ hr (p := (1,0))
+    (by simp) rfl n
+  obtain ⟨D,hD,J⟩ := s.recovery_end hv hG hk hθ hr (p := (-1,0))
+    (by simp) rfl n
   refine ⟨max C D,hC.trans_le (le_max_left _ _),?_⟩
   apply near_ends (P := fun z => ∃ a : Fin 3 → ℝ,
-    Recovers (raw W θ γ a ((freq n,z.1),z.2)) (max C D))
+    Recovers (raw d θ γ a ((freq n,z.1),z.2)) (max C D))
   · filter_upwards [H] with z hz
     obtain ⟨a,ha⟩ := hz
     exact ⟨a,ha.mono (le_max_left _ _)⟩
