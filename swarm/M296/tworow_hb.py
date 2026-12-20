@@ -1,12 +1,12 @@
 """M296: periodic control for the two rows R20, R32 (gauge V, even constants) by harmonic balance.
 
 Unknowns: K = sum_{k<=M} a_k cos(k th), X = sum_{1<=k<=M} b_k sin(k th), th = 2 pi l/T, the period T and the
-constant P.  p = X + K'/(2K), Y = (K(X'-X^2)+1/K)/2 (tilt).  Equations: the cosine coefficients 0..M of the raw rows
+constant P.  M = 16 by default, HB_M in the environment overrides it (NG = 8M).  p = X + K'/(2K), Y = (K(X'-X^2)+1/K)/2 (tilt).  Equations: the cosine coefficients 0..M of the raw rows
 R20 and R32 (X312 flat-metric recurrence, gauge V, d3=H31=j=H13=0).  a_1 is prescribed (amplitude).
 Derivatives are spectral on a grid of NG points, modes |k|<=KCUT.  After Newton: residuals on a grid twice as fine, ranges of K,F,G,
 and the spread of (R30-12 K H40)/K  (R30 can vanish for some H40 iff that spread is 0).
 Numerical (float64).  Usage: tworow_hb.py e N H04 P1 amp1 amp2 ..."""
-import sys, time, warnings
+import os, sys, time, warnings
 warnings.filterwarnings("ignore")
 import numpy as np, sympy as sp
 from scipy.optimize import fsolve
@@ -15,7 +15,8 @@ from swarm.X312.metric import rankone
 e_val=sp.Rational(sys.argv[1]); N_val=sp.Rational(sys.argv[2])
 H04_val=sp.Rational(sys.argv[3]); P1_val=sp.Rational(sys.argv[4])
 amps=[float(a) for a in sys.argv[5:]]
-M=16; NG=128; KCUT=2*M
+M=int(os.environ.get('HB_M','16')); NG=8*M; KCUT=2*M   # HB_M=24 is the truncation check
+print(f'truncation M={M}, grid NG={NG}, derivative cutoff {KCUT}')
 
 r,m=rankone("V")
 rows=m.run()
@@ -113,6 +114,9 @@ for amp in amps:
     print(f'   period {u[2*M+1]:.12f} (linear {2*np.pi/float(w):.12f})  P {u[2*M+2]:.12f}  tail |a_M| {abs(u[M]):.1e} |b_M| {abs(u[2*M]):.1e}')
     print(f'   K in [{Kg.min():.6f},{Kg.max():.6f}]  max|X| {np.abs(Xg).max():.6f}  F in [{F.min():.6f},{F.max():.6f}]  G in [{G.min():.6f},{G.max():.6f}]')
     print(f'   (R30-12 K H40)/K: min {s30.min():.6f} max {s30.max():.6f} spread {s30.max()-s30.min():.3e}   ({time.time()-t0:.0f}s)',flush=True)
+    xi=Kg*Xg/F; eta=1/F; fr2=np.fft.fftfreq(2*NG,d=1.0/(2*NG)); k2=1j*np.where(np.abs(fr2)<=KCUT,fr2,0.0)*(2*np.pi/u[2*M+1])
+    d2=lambda f: np.real(np.fft.ifft(k2*np.fft.fft(f)))
+    print(f'   scalar test: mean(4G/F^2)-1 = {np.mean(4*G/F**2)-1:.6e}   mean((D xi)^2+(D eta)^2) = {np.mean(d2(xi)**2+d2(eta)**2):.6e}   max|4G/F^2-(1+D xi)^2-(D eta)^2| = {np.max(np.abs(4*G/F**2-(1+d2(xi))**2-d2(eta)**2)):.1e}',flush=True)
     if res>1e-9:
         print('   stopped: no convergence at this amplitude'); break
     hist.append((amp,v)); guess=v

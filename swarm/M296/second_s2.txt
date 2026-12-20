@@ -1,0 +1,29 @@
+definite, K0=9/4, nu=1, N=1.3867745691
+   checks: max|row at base| 3.12e-38, max|first-order coefficient| 4.91e-21, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.53259', '1.19009', '0.863077']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.25904', '0.923337']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.77055949
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.16677646
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=1.6213675926
+   checks: max|row at base| 1.48e-37, max|first-order coefficient| 6.97e-21, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.41201', '1.30336', '1.22298']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.33812', '1.249']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.93435273
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.27780974
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=2.7471176163
+   checks: max|row at base| 3.86e-35, max|first-order coefficient| 2.1e-18, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.25306', '1.38944', '0.371274']
+   singular values of the 6x2 matrix [a_U a_S]: ['1.39458', '0.446536']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.83464741
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.16280255
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=10.918193291
+   checks: max|row at base| 5.3e-37, max|first-order coefficient| 1.26e-16, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.47138', '0.0432105', '0.000636925']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45424', '0.0420236']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.0022685657
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -1.561893e-5
+   => second-order obstruction at harmonic 2: YES (rank 3)
+done

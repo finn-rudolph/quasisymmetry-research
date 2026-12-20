@@ -6,11 +6,11 @@ lam = i w.  For each row the t^2 coefficient is affine in (U,S):  a_U U + a_S S 
 Reports the singular values of the 6x3 augmented matrix (rank 3 = obstructed at second order) and the relative
 least-squares defect.  The first-order amplitude is normalised to max(|B|,|c|)=1.
 Numerical: mpmath 80 digits, t-derivatives by central differences (h=1e-12), inputs good to about 1e-36."""
-import sys, pickle, time
+import os, sys, pickle, time
 import mpmath as mp
 import sympy as sp
 mp.mp.dps=80
-H=mp.mpf(10)**(-12)
+H=mp.mpf(10)**(-int(os.environ.get('SECOND_HEXP','12')))   # finite-difference step; SECOND_HEXP=9 is the step check
 
 def series(kind,K0,nu,w):
     t,B,c,U,S=sp.symbols('t B c U S'); lam=sp.I*w
@@ -87,6 +87,10 @@ def test(tag,rows,names,kind,K0,nu,w,consts,Bv,cv,fixed):
     print(f'   checks: max|row at base| {mp.nstr(max(base),3)}, max|first-order coefficient| {mp.nstr(max(first),3)}, max imaginary part after rotation {mp.nstr(im/mx,3)}')
     print('   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]:',[mp.nstr(x,6) for x in sv])
     print('   singular values of the 6x2 matrix [a_U a_S]:',[mp.nstr(x,6) for x in sv2])
+    # scale-invariant measure: distance of the right side from the span of the two columns, relative to its norm
+    Q_,R_=mp.qr(Ar[:,0:2]); rhs=Ar[:,2]
+    proj=Q_[:,0:2]*(Q_[:,0:2].T*rhs)
+    print('   relative least-squares defect |rhs - proj|/|rhs| (row-scaled):',mp.nstr(mp.norm(rhs-proj)/mp.norm(rhs),8))
     keys=list(rows.keys())
     for trip in ([0,1,2],):
         sub=mp.matrix(3,3)
@@ -110,7 +114,7 @@ if which in ('D','both'):
     from speed import raw
     r,prev=raw(4); names=list(r.g.keys())
     rws={k:prev[k] for k in ['Q2','C32','Q3','C42','C43','Q4']}
-    for s in pickle.load(open('swarm/M296/scratch/d_first.pkl','rb')):
+    for s in pickle.load(open(os.environ.get('D_FIRST','swarm/M296/scratch/d_first.pkl'),'rb')):
         k0=sp.Rational(s['k0']); nu=sp.Rational(s['nu']); Nv=mp.mpf(s['N'])
         w=sp.Float(str(mp.sqrt(Nv)),60)
         test(f"definite, K0={k0**2}, nu={nu}, N={s['N'][:12]}",rws,names,'D',k0**2,nu,w,

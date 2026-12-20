@@ -85,7 +85,8 @@ I re-derived this with separate linearization code (same row generator): [sixrow
 - On these solutions $\delta K\ne0$, so $\delta F=-\delta K/K_0^2\ne0$ at first order.
 - Second order ([second.py](second.py) → [second.txt](second.txt), 80-digit numerics): at the harmonic $2n$ the six
   rows give six equations for two unknowns. The augmented $6\times3$ matrix has rank 3 for $n=2,3$ (smallest
-  row-scaled singular values $0.18$, $0.22$). Already rows $20,32,30$ are inconsistent. This agrees with vcircle §3.
+  row-scaled singular values $0.18$, $0.22$; relative least-squares defect of the right side $0.31$, $0.35$).
+  Already rows $20,32,30$ are inconsistent. This agrees with vcircle §3.
 
 ### 1.4 Consequences
 
@@ -135,6 +136,16 @@ I re-derived this with separate linearization code (same row generator): [sixrow
   $$
   $a=F-2/K$. Since $2p+X=D\log K+3X$, the transport rate is $3X$, which is zero at even circles. By (b) this
   transport cannot be closed on $DF$ or $DG$.
+- **$R_{20}$ in the chart $\omega$** ([chart.py](chart.py) → [chart.txt](chart.txt), exact). Put $\Omega=\omega+l$, so
+  $\Omega'=1+D\omega$, and $m=\eta|\omega|^2=K/F^2$. Then $3R_{20}$ is a rational function of the 3-jet of $\omega$ with
+  denominator $2\eta^4|\omega|^8$, and the constants enter only through
+  $$
+   3R_{20}=\dots-2P+I\Bigl(4-\frac{2|\Omega'|^2}{m}\Bigr)-\frac{2I^2\,\mathrm{Im}(\bar\omega\Omega')}{m}
+      -\frac{2j\,\mathrm{Re}(\bar\omega\Omega')}{m}-\frac{e\,(2\,\mathrm{Re}(\bar\omega^2\Omega')+|\omega|^2)}{m} .
+  $$
+  The five coefficients are checked symbolically in the transcript. The constant-free part is $|\omega|^6$ times a
+  polynomial with 61 terms in the 3-jet of $(\xi,\eta)$, over the same denominator. I found no shorter form for it.
+  The chart makes the constants transparent but does not produce a closed equation for $|\Omega'|^2$.
 
 ## 3. Two rows are not rigid on a period — numerical, to $10^{-9}$
 
@@ -146,6 +157,10 @@ $F,G$, bifurcating from the even circle $K=2$, $X=0$, $I=1/4$.
 - [tworow_hb.py](tworow_hb.py) → [tworow_hb.txt](tworow_hb.txt): harmonic balance, 16 harmonics, Newton. Galerkin
   residuals $\le3\cdot10^{-11}$, rows on a finer grid $\le2\cdot10^{-8}$, Fourier tails $\le5\cdot10^{-14}$.
   At the largest amplitude $K\in[1.8006,2.2015]$, $F\in[0.4542,0.5554]$, $G\in[0.0447,0.1004]$, period $2.25159$.
+  - Truncation check: 24 harmonics ([tworow_hb_M24.txt](tworow_hb_M24.txt), `HB_M=24`) give the same period and $P$
+    to all 12 printed digits at all nine amplitudes.
+  - Scalar test of §2 on the family: $\langle4G/F^2\rangle-1$ grows from $6.7\cdot10^{-5}$ ($a_1=0.004$) to $0.163$
+    ($a_1=0.2$), close to quadratically in the amplitude, and equals $\langle(D\xi)^2+(D\eta)^2\rangle$ to $10^{-14}$.
 - [tworow.py](tworow.py) → [tworow.txt](tworow.txt): independent reversible shooting at $K(0)=2.008$. Period
   $2.221491896$ against $2.221491914$ from harmonic balance at $a_1=0.008$, $P$ equal to $4\cdot10^{-9}$.
   Shooting fails beyond this amplitude (the orbit is strongly unstable). Its "spectral check" line is round-off
@@ -176,8 +191,18 @@ $B_{03}=0$, $j_2$ free. Here $F=n(1/K+K(1+\sigma^2))$.
 - Hence §1.2 applies verbatim: no second-order sign, monotone or maximum identity and no transport identity for
   $DF,DG$ in the definite case either.
 - **They are obstructed at second order**, at the second harmonic, at all four roots ([second.txt](second.txt):
-  augmented rank 3; smallest row-scaled singular values $0.16,\,0.53,\,0.89,\,3.7\cdot10^{-4}$). So they are not a
-  new P5 family. This is consistent with 20–22.
+  augmented rank 3; smallest row-scaled singular values $0.16,\,0.53,\,0.89,\,3.7\cdot10^{-4}$; relative
+  least-squares defects $0.20,\,0.54,\,0.74,\,1.7\cdot10^{-3}$). So they are not a new P5 family. This is consistent
+  with 20–22.
+- **Second sample, same pattern.** Base $K_0=9/4$, $(b_{20},b_{02},I_2)=(1/5,1/4,-1/3)$
+  ([def_lin2_s2.txt](def_lin2_s2.txt), [second_s2.txt](second_s2.txt)): the compatibility polynomial has the same
+  factor degrees and again four positive roots, $N=1.3868,\,1.6214,\,2.7471,\,10.918$. All six rows vanish at
+  first order to $2\cdot10^{-33}$ and all four are obstructed at second order (defects $0.77,\,0.93,\,0.83,\,2.3\cdot10^{-3}$).
+- The largest root is weakly obstructed in both samples (defect about $2\cdot10^{-3}$, and the two unknown columns
+  are nearly parallel there: second singular value $0.012$ and $0.043$). The value is resolved: a finite-difference
+  step of $10^{-9}$ instead of $10^{-12}$ reproduces all eight defects to eight digits
+  ([second_step.txt](second_step.txt)). I did not find out why it is small. The kernel ratio $B/c\approx-7$ is not
+  extreme there.
 - At a *round* circle ($K_0=1$, $\sigma=0$) $G_0=0$ and $F$ is at its minimum $2n$, so $\delta F=\delta G=0$ for
   every first-order perturbation. 22's conics bifurcate there. The obstruction above sits at elliptical circles.
 - **27:** not reached. With an active pair the rows carry the clock and are not autonomous. The particular
@@ -211,7 +236,10 @@ shortcut, and it is local in the data.
 - Shooting continuation of the two-row family beyond $K(0)=2.008$: failed (instability). Harmonic balance replaced it.
 - Regrouping $R_{20}$ in $F,G$ or in the frame adapted to $F$ closes nothing. §1 explains why.
 - Not done: the zero-mode quadratic invariants for one fixed set of constants (§1.4, scope).
-- The definite samples are one base and one choice of $(b_{20},b_{02},I_2)$. Nothing is claimed for other values.
+- The definite samples are two bases, each with one choice of $(b_{20},b_{02},I_2)$. Nothing is claimed for other
+  values, and nothing for a round base ($K_0=1$) or a helical one ($\sigma\ne0$).
+- The weak second-order obstruction at the largest definite root (§4) is unexplained.
+- The chart form of $R_{20}$ (§2) did not give a closed equation for $|\Omega'|^2=4G/F^2$.
 - No runs pending. No cluster requests.
 
 ## 8. Next steps I would take

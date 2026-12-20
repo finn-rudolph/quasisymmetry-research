@@ -1,4 +1,4 @@
-STATUS 11:40 | now: result.md v2 synced; checking the scalar test <4G/F^2> >= 1 against the two-row family and looking at what else the chart (xi,eta) gives | since last: maximum-principle case (c) proved; scalar identity 4G/F^2=(1+D xi)^2+(D eta)^2; second-harmonic obstruction confirmed in V (n=2,3) and found in the definite case (4 roots); generic linear rigidity without periodicity (gcd of minors = 1, exact at two samples) | next: rows in the chart (xi,eta); final wrap-up by 14:30
+STATUS 11:52 | now: result v3 written (chart form of R20, truncation check of the two-row family, second definite sample); deciding the last item | since last: tworow_hb at M=24 agrees with M=16 to 12 digits at nine amplitudes; scalar test evaluated on the family; R20 in the chart omega (constants enter through four compact terms); second definite base K0=9/4: four first-order solutions, all obstructed at order two; step check of second.py | next: one more structural look, final wrap-up by 14:30
 
 (Clock note: my first status line said 12:46 by a wrong estimate; the true time then was about 11:05. Use `date`.)
 
@@ -32,11 +32,24 @@ Start 10:52 EST, deadline 14:51 EST (2026-12-20). Results and evidence: [result.
 9. **Generic linear rigidity — exact at two samples.** `symbol_rank.py` → `symbol_rank.txt`: gcd of the 2x2 minors
    of the linearised six rows is 1.
 
+10. **Truncation check of the two-row family — numerical.** `HB_M=24 ... tworow_hb.py` (same arguments) →
+    `tworow_hb_M24.txt`: period and P equal to the M=16 values to 12 digits at all nine amplitudes. `tworow_hb.py`
+    now also prints the scalar test <4G/F^2>-1 (6.7e-5 to 0.163).
+11. **R20 in the chart omega=(z+i)/F — exact.** `chart.py` → `chart.txt`. Constants enter through
+    -2P, I(4-2|Om'|^2/m), -2 I^2 Im(conj(om) Om')/m, -2 j Re(conj(om) Om')/m, -e(2 Re(conj(om)^2 Om')+|om|^2)/m,
+    m=K/F^2, Om=om+l. Constant-free part: 61 terms times |om|^6, no closed form found.
+12. **Second definite sample — exact reduction + 40/80 digits.** `D_FIRST=swarm/M296/scratch/d_first_s2.pkl ...
+    def_lin2.py 3/2 1 1/5 1/4 -1/3` → `def_lin2_s2.txt`; `D_FIRST=... second.py D` → `second_s2.txt`. Four roots
+    N=1.3868, 1.6214, 2.7471, 10.918, all rank 3. `second.py` now prints a scale-invariant defect; step check
+    `SECOND_HEXP=9` → `second_step.txt` (same defects to 8 digits). The largest root is weakly obstructed in both
+    samples (defect 2e-3), unexplained. scratch/d_first_s1.pkl is the first sample's pickle (K0=4).
+
 ## Dead ends
 
 - Shooting for the two-row orbit beyond K(0)=2.008: diverges (strong instability, fsolve ier=5). Harmonic balance
   with a hand-written Newton (central-difference Jacobian, step 1e-6) works; scipy `fsolve` stalls on it.
 - Spectral derivative checks on shooting output are useless at 1e-9 closure (round-off amplified by k^3).
+- The chart omega does not close R20 on |Om'|^2=4G/F^2 (61-term constant-free part).
 - Looking for a slick identity by regrouping R20 in F,G or in the F-adapted frame: nothing closes; the
   proposition explains why (first-order solutions vary F and G).
 
