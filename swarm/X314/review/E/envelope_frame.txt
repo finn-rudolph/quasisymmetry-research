@@ -1,0 +1,20 @@
+(2) normal equation = N.Res (+ sheet): max |residual| = 1.12E-190 passed
+(2) normal equation = N.Res (- sheet): max |residual| = 1.12E-190 passed
+(3) Ta = d m makes E+ = E-: max |residual| = 5.61E-191 passed
+(4) a-dot residual = (E+ + E-)/2: max |residual| = 2.81E-191 passed
+(4) m-dot residual = (G+ + G-)/2: max |residual| = 7.01E-192 passed
+(4) H-dot residual = h (G+ - G-): max |residual| = 2.81E-191 passed
+kappa-dot = -a kappa^2: max |residual| = 0 passed
+T kappa = mu d: max |residual| = 0 passed
+d-dot = d(mu m - bdot/b - a kappa): max |residual| = 0 passed
+N-dot = kappa m T (x): max |residual| = 0 passed
+N-dot = kappa m T (y): max |residual| = 0 passed
+[V,T] = -(bdot/b) T (x): max |residual| = 0 passed
+[V,T] = -(bdot/b) T (y): max |residual| = 0 passed
+commutator: d(Pm - 3/2 TH - mu H) - (Td) H = T(R4a) - d R4b: max |residual| = 0 passed
+mean acceleration (x): max |residual| = 0 passed
+mean acceleration (y): max |residual| = 0 passed
+l^2-dot along mean flow: max |residual| = 0 passed
+r-dot/r = a kappa + mu m: max |residual| = 0 passed
+sanity |E+| = 6.9656  |G+| = 1.0307  |R4b| = 0.85421
+All frame identities hold up to the stated residual combinations (60 digits).

@@ -1,0 +1,14 @@
+poly 0: reduced, factors: []
+poly 1: reduced, factors: [('N', 1), ('2*N*t**2 + N*t - N + 2*m**2*t**3 - 2*m**2*t**2 - 2*t**2*u - ', 1)]
+poly 2: reduced, factors: [('N', 1), ('-8*N**2*t**4 - 10*N**2*t**3 + 3*N**2*t**2 + 4*N**2*t - N**2 ', 1)]
+poly 3: reduced, factors: [('N', 2), ('48*N**3*t**6 + 124*N**3*t**5 + 80*N**3*t**4 - 23*N**3*t**3 -', 1)]
+poly 4: reduced, factors: [('N', 3), ('-384*N**4*t**8 - 1616*N**4*t**7 - 2432*N**4*t**6 - 1278*N**4', 1)]
+poly 5: reduced, factors: [('N', 4), ('3840*N**5*t**10 + 23136*N**5*t**9 + 55168*N**5*t**8 + 62868*', 1)]
+E1_0 after reduction is zero: True
+t,m,N nonzero : size(G) = 1  G[1] = 1 | OK; script sha256 70fd6054a7f85e32; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.09 GB
+t=-1, m,N nonzero : size(G) = 1  G[1] = 1 | OK; script sha256 b88a2f9efcbb1a4c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB
+
+real	0m9.742s
+user	0m8.941s
+sys	0m0.324s
+exit 0

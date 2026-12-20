@@ -1,0 +1,6 @@
+difference of the two passes / dk  minus  (jG+bC+eS): 0
+pass 1 : Udot/F - lane formula - k_i*(Gram) = -G*h*k1*k2*(L11 - L12)/(k1 - k2)
+pass 2 : Udot/F - lane formula - k_i*(Gram) = -G*h*k1*k2*(L11 - L12)/(k1 - k2)
+mu = k_i (j_i - j) = -h*k1*k2*(L11 - L12)/(k1 - k2) ; same for i=2: True
+missing term is mu*G, zero iff L11 = L12 (or k1 k2 = 0); time independent, but G is eliminated only
+through G = -(bC+eS)/j with j = j0 + Gamma/F time dependent when Gamma != 0.
