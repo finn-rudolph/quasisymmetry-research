@@ -84,10 +84,12 @@ private theorem comp_isBigO {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 /-! ### Partial derivatives -/
 
+/-- The time derivative of an analytic function is analytic. -/
 theorem analyticAt_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
     AnalyticAt ℝ (d₁ f) q :=
   (ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : ℝ))).analyticAt _ |>.comp hf.fderiv
 
+/-- The tangential derivative of an analytic function is analytic. -/
 theorem analyticAt_d₂ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
     AnalyticAt ℝ (d₂ f) q :=
   (ContinuousLinearMap.apply ℝ ℝ ((0 : ℝ), (1 : ℝ))).analyticAt _ |>.comp hf.fderiv
@@ -99,22 +101,27 @@ private theorem analyticOnNhd_iterate_d₁ {f : ℝ × ℝ → ℝ} {U : Set (�
     rw [Function.iterate_succ_apply']
     exact analyticAt_d₁ (analyticOnNhd_iterate_d₁ hf i q hq)
 
+/-- The time derivative is local. -/
 theorem d₁_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
     d₁ u =ᶠ[𝓝 q] d₁ v :=
   (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₁, hy]
 
+/-- The tangential derivative is local. -/
 theorem d₂_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
     d₂ u =ᶠ[𝓝 q] d₂ v :=
   (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₂, hy]
 
+/-- The time derivative is the derivative along t ↦ (t, r). -/
 theorem hasDerivAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
     HasDerivAt (fun t => f (t, r)) (d₁ f (t, r)) t := by
   exact hf.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id t).prodMk (hasDerivAt_const t r))
 
+/-- The tangential derivative is the derivative along r ↦ (t, r). -/
 theorem hasDerivAt_col {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
     HasDerivAt (fun r => f (t, r)) (d₂ f (t, r)) r := by
   exact hf.hasFDerivAt.comp_hasDerivAt r ((hasDerivAt_const r t).prodMk (hasDerivAt_id r))
 
+/-- Restriction of an analytic function to t ↦ (t, r). -/
 theorem analyticAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : AnalyticAt ℝ f (t, r)) :
     AnalyticAt ℝ (fun t => f (t, r)) t :=
   AnalyticAt.comp (g := f) (f := fun t : ℝ => (t, r)) hf (analyticAt_id.prod analyticAt_const)
