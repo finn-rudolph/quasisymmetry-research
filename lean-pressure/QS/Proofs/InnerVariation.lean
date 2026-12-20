@@ -13,9 +13,10 @@ import Mathlib.Analysis.Normed.Module.Convex
 sufficiently small level of a flux label around a magnetic axis.
 
 Source: `statements/InnerVariation.md`, [df0ad718], X186 proof §1 ("The two rays"), X316 result
-(B2 reading). Only the axis, the topological fields of `IsFluxLabel` (`smooth` for continuity,
-`enclosed`, `small`, `shrinking`) and the equilibrium enter. No connectedness, compactness or
-regularity of the levels is used.
+(B2 reading). Only the axis, the fields `smooth` (for continuity), `enclosed`, `small` and
+`shrinking` of `IsFluxLabel`, and the equilibrium enter. Not used: the fields `pos`, `bounded`,
+`regular`, `tangent`, `compact` and `connected` of `IsFluxLabel`, solenoidality, and the injectivity
+of the axis curve. Leafwise pressure enters only on levels with small labels.
 
 * `frontier_inside_subset`: the frontier of `inside t` lies in the level `S_t`.
 * `exists_leaf_on_segment`: a segment from an axis point to a point outside `inside t` meets `S_t`.

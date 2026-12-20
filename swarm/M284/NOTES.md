@@ -1,4 +1,4 @@
-STATUS 08:25 | now: QS.InnerVariation.proof proved (std axioms), committing | since last: wrote and built QS/Proofs/InnerVariation.lean | next: result.md, final checks
+STATUS 08:35 | now: done; result.md written | since last: proof committed, axioms checked, docstring refined | next: none (lane finished)
 
 ## Route (for a fresh agent)
 
