@@ -1,8 +1,9 @@
 # M309 result: the strict hierarchy at zero transform on the circle, P6 to P8, against Grad–Shafranov
 
 Lane M309, 20 Dec 2026, 12:17–14:17 EST. Setting: $n=w_0/g=0$, circle axis, all data constant along the axis,
-$j_2\ne0$, X162 `disk.md` conventions, M278's strict notion. Everything below is exact (sympy / python-flint over
-$\mathbb Q$). It is internally checked only; nothing here has been refereed.
+$j_2\ne0$, X162 `disk.md` conventions, M278's strict notion. Every computation below is exact (sympy /
+python-flint over $\mathbb Q$). The order-5 comparison with GS (item 8) is on sample points of the profiles only,
+so it is a CLAIM. Everything is internally checked only; nothing here has been refereed.
 
 ## In one paragraph
 
@@ -41,7 +42,8 @@ $b_2,\dots,b_5$ and $f_2,\dots,f_5$ equal the strict P5–P8 values. All 22 coef
 and $f_4$ is fixed by toroidal-flux compatibility:
 - sample 1, $(3/7,-2/5,5/11,-1/3,2/9)$: two code paths, `gs5q.py` (all orders solved at once) → `gs5q_1.txt` and
   `gs5f.py` (degree by degree) → `gs5f_1.txt`. PASS.
-- sample 2, $(-1/5,3/4,-2/7,5/6,-7/3)$, where $i_3$ and $P_4$ also differ: `gs5f_2.txt` (§5).
+- sample 2, $(-1/5,3/4,-2/7,5/6,-7/3)$, where $i_3$ and $P_4$ also differ: `gs5f.py` → `gs5f_2.txt`. PASS.
+- sample 3, $(11/13,-5/3,1/4,-3/8,6/5)$: `gs5f.py` → `gs5f_3.txt`. PASS.
 
 The strict even $b_5$ does not read $j_6$ or pp8. So the samples also test that GS's $b_5$ does not depend on
 $i_3$ or $P_4$. Evidence level: **CLAIM** (sample points) for the order-5 identity in the profiles; exact at each
@@ -75,12 +77,13 @@ part of $b_4$. These are GS's values with $\mathrm{pp6}=P_3$ (the $q^3$ coeffici
   $-I_{m+1}q^{(m-1)/2}$ (through $E_2\ni-[IS]_{m+1}$). The computed matrices agree: $R/6$ with the $I_6$ column at
   $m=5$, $R/7$ at $m=6$, $R/8$ with the $I_8$ column at $m=7$.
 - **Mechanism, second half (exact at $m=4..7$, heuristic in general).** On the fibre the $m$-rows depend on
-  $\beta_{m-1}$ through $R\beta_{m-1}/(m+1)$, as just shown. $(\mathrm R_{m+1})_0$ depends on $\beta_{m-1}$ through $j_2qR\beta_{m-1}$. So the pair "rows $m$ +
-  $(\mathrm R_{m+1})_0$" is one condition set without $\beta_{m-1}$. Its unknowns at top degree are
-  $b_{m-2},f_{m-2}$ (and an existential pressure coefficient when $m$ is even). Its rank is full modulo the gauge
-  (rank 4, 6, 6 at $m=5,6,7$). This is the Boozer-disk form of GS at degree $m+1$, whose indicial factor
-  $\iota_1^2\rho^{j+2}[(j^2-m^2)/4+j-1]$ never vanishes (M294 review). That would explain why each order is fixed
-  completely, as in GS.
+  $\beta_{m-1}$ through $R\beta_{m-1}/(m+1)$, as just shown. $(\mathrm R_{m+1})_0$ depends on $\beta_{m-1}$
+  through $j_2qR\beta_{m-1}$. So the pair "rows $m$ + $(\mathrm R_{m+1})_0$" is one condition set without
+  $\beta_{m-1}$. Its unknowns at top degree are $b_{m-2},f_{m-2}$, plus an existential pressure coefficient
+  (pp4, pp6) when $m$ is even. Its rank is full except for one direction: the new pressure coefficient for even $m$
+  (4 conditions at $m=4$, M294; 6 at $m=6$), and the gauge $t_{(m-3)/2}$ for odd $m$ (4 at $m=5$, 6 at $m=7$).
+  This is the Boozer-disk form of GS at degree $m+1$, whose indicial factor $\iota_1^2\rho^{j+2}[(j^2-m^2)/4+j-1]$
+  never vanishes (M294 review). That would explain why each order is fixed completely, as in GS.
 - **The lag.** A $P_N$ jet carries $b,f$ through degree $N-1$. Its conditions reach GS degree $N$ only, which
   controls $b,f$ through degree $N-3$. So: strict $P_N$ = (GS truncation through degree $N-3$, mod gauge) ×
   (free $b_{N-2},b_{N-1},f_{N-2},f_{N-1}$). The image of strict $P_{N+2}$ in $P_N$ data is the GS truncation.
