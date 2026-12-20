@@ -1,0 +1,6 @@
+G_4 = -1/2*u^4*j2*I2 - 1/4*u^4*pp2 - u^2*v^2*j2*I2 - 1/2*u^2*v^2*pp2 - 1/2*v^4*j2*I2 - 1/4*v^4*pp2
+Geometry.first() passed: E1(1)=E2(1)=E3(0)=E3(1)=E4(0)=projected(2)=0 with D sigma = 2(I2-tau)/k^2
+m=2: terminal coefficients {'c20': 25, 'c21': 5} (0.1 s)
+m=3: terminal coefficients {'c30': 221, 'c31': 146, 'c32': 97} (0.2 s)
+m=4: terminal coefficients {'c40': 1427, 'c41': 1269, 'c42': 1100, 'c43': 535} (2.9 s)
+written scratch/M294_ref/x87_rows_4.json (2.9 s)
