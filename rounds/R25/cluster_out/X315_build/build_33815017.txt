@@ -1,0 +1,82 @@
+cluster_out.py copy of job 33815017 (request X315/build), 12-20 09:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33815017|X315-build|mit_preemptable|COMPLETED|0:0|01:33:34|08:00:00|2026-12-20T07:11:38|2026-12-20T08:45:12|0|node1620|12|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X315/build/slurm-%j.out
+33815017.batch|batch||COMPLETED|0:0|01:33:34||2026-12-20T07:11:38|2026-12-20T08:45:12||node1620|12||74687472K||
+33815017.extern|extern||COMPLETED|0:0|01:33:34||2026-12-20T07:11:38|2026-12-20T08:45:12||node1620|12||||
+
+== Slurm log slurm-33815017.out (6279 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X315/build/slurm-33815017.out
+host node1620 job 33815017 restart 0 start 2026-12-20T07:11:40-05:00 checkout c6bfe6ac6: bash swarm/X315/cluster/build.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1620: 12 CPUs are second threads of a core already in the allocation: workers beyond 12 share cores (sbatch --hint=nomultithread asks for whole cores)
+X315 2df7ddd7e6916ed4586db056f5026955ad5a0a98 from 33707756, job 33815017, threads 12
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-20T07:23:24-05:00 walk-before lake env lean --run ~ ~ ~ ~
+walk-before wall 77.96 s, user 10.17 s, system 5.05 s, largest process RSS 4733528 KiB
+420735591 ms processed 60000 / queued 62200
+420738099 ms finished 79643 names
+before visited 79643 names, imported 6450 modules, 1224 in QS
+loaded ['QS.Data.TransverseInvCorrections', 'QS.Data.TransverseInvLow', 'QS.Data.TransverseInvMid', 'QS.Data.TransverseInvN', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvRawTangent', 'QS.Proofs.TransverseInvCorrect']
+original extra raw constants []
+2026-12-20T07:24:42-05:00 early lake build QS.Proofs.ParticularAlgebraicity QS.Tests.ParticularInterfaces
+early wall 552.32 s, user 876.31 s, system 131.49 s, largest process RSS 5000196 KiB
+✔ [9460/9471] Built QS.Proofs.AlgFastBranchSecondary (8.7s)
+Build completed successfully (9471 jobs).
+2026-12-20T07:33:55-05:00 walk-after lake env lean --run ~ ~ ~ ~
+walk-after wall 28.17 s, user 9.11 s, system 2.91 s, largest process RSS 4668512 KiB
+421317215 ms processed 60000 / queued 62200
+421319042 ms finished 79643 names
+after visited 79643 names, imported 6443 modules, 1217 in QS
+loaded ['QS.Data.TransverseInvEquations', 'QS.Proofs.TransverseInvConditions']
+2026-12-20T07:34:23-05:00 axioms-early lake lean scratch/X315Early.lean
+axioms-early wall 20.07 s, user 2.81 s, system 4.27 s, largest process RSS 1477828 KiB
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+'QS.ParticularAlgebraicity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+1 axiom reports checked
+2026-12-20T07:34:43-05:00 rows lake build QS.Data.TransverseInvRawTangent QS.Data.TransverseInvMid
+rows wall 160.45 s, user 267.08 s, system 9.34 s, largest process RSS 7368480 KiB
+✔ [4814/4815] Built QS.Data.TransverseInvRawTangent (78s)
+Build completed successfully (4815 jobs).
+2026-12-20T07:37:24-05:00 raw lake build QS.Proofs.TransverseInvCorrect
+raw wall 1249.71 s, user 1571.20 s, system 46.87 s, largest process RSS 26955068 KiB
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Build completed successfully (6185 jobs).
+2026-12-20T07:58:13-05:00 poles lake build QS.Proofs.TransverseInvConstant
+poles wall 184.56 s, user 393.98 s, system 16.59 s, largest process RSS 8234356 KiB
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (6231 jobs).
+2026-12-20T08:01:18-05:00 local lake build QS.Proofs.TransverseInvTests QS.Proofs.TransverseEndFastGlobal
+local wall 2571.41 s, user 7273.62 s, system 266.26 s, largest process RSS 13022656 KiB
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Build completed successfully (9575 jobs).
+2026-12-20T08:44:10-05:00 consumers lake build QS.Proofs.TransverseKernelRigidity QS.Proofs.PressureRigidity QS.Proofs.TransverseKernelRigidity_witness QS.Proofs.ParticularAlgebraicity_witness QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness
+consumers wall 38.00 s, user 9.13 s, system 10.82 s, largest process RSS 1739156 KiB
+✔ [15680/15691] Built QS.Proofs.TransverseKernelRigidity (8.0s)
+Build completed successfully (15691 jobs).
+2026-12-20T08:44:48-05:00 axioms-final lake lean scratch/X315Proofs.lean
+axioms-final wall 23.66 s, user 6.61 s, system 8.53 s, largest process RSS 1692896 KiB
+'QS.RankTransverse.V.Path.fastCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.Correct.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QS.TransverseKernelRigidity.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+QS.RankOneCircle.proof Classical.choice Quot.sound propext
+QS.ParticularConics.proof Classical.choice Quot.sound propext
+QS.QuarticRigidity.proof Classical.choice Quot.sound propext
+QS.CubicFirstExclusion.proof Classical.choice Quot.sound propext
+QS.PressureP6Rigidity.proof Classical.choice Quot.sound propext
+QS.DefiniteCircle.proof Classical.choice Quot.sound propext
+QS.AngularRigidity.proof Classical.choice Quot.sound propext
+QS.ForceFreeProfile.proof Classical.choice Quot.sound propext
+QS.PressureRigidity.proof Classical.choice Quot.sound propext
+QS.TransverseKernelRigidity_witness.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity_witness.proof Classical.choice Quot.sound propext
+QS.RankTransverse.V.Flow.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Germ.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Path.fastCoefficient Classical.choice Quot.sound propext
+QS.RankTransverse.V.Correct.constant Classical.choice Quot.sound propext
+17 axiom reports checked
+X315 build 2df7ddd7e6916ed4586db056f5026955ad5a0a98 passed.
+rc=0 end 2026-12-20T08:45:11-05:00
+

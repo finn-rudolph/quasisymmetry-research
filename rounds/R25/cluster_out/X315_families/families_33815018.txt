@@ -1,0 +1,28 @@
+cluster_out.py copy of job 33815018 (request X315/families), 12-20 09:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33815018|X315-families|mit_preemptable|COMPLETED|0:0|00:44:53|03:00:00|2026-12-20T07:11:38|2026-12-20T07:56:31|0|node1332|16|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X315/families/slurm-%j.out
+33815018.batch|batch||COMPLETED|0:0|00:44:53||2026-12-20T07:11:38|2026-12-20T07:56:31||node1332|16||32011520K||
+33815018.extern|extern||COMPLETED|0:0|00:44:53||2026-12-20T07:11:38|2026-12-20T07:56:31||node1332|16||||
+
+== Slurm log slurm-33815018.out (2652 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X315/families/slurm-33815018.out
+host node1332 job 33815018 restart 0 start 2026-12-20T07:11:41-05:00 checkout c6bfe6ac6: bash swarm/X315/cluster/families.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+header 62baabc6c48a8db6c7afc41a1a41fec2f12a600223ffe00917f2ec575361a9e9 rc 0 wall user sys KiB 68.38 0.86 1.32 1259832 import 63.6 tc None kernel None
+InvScaledJets-typed 6f27919e1ce068347544ed5a9a1f763371a05a088a05425c75764b4827dbfbcf rc 0 wall user sys KiB 65.56 58.27 1.93 3589496 import 27.1 tc 2.53 kernel 6.78
+EndForceElimination-typed ffddb0b7268ebc39becb42d86d5bb5a11a960eea0887a5b6c4ae5351edfaec94 rc 0 wall user sys KiB 305.74 723.79 4.20 5833488 import 27.1 tc 671.0 kernel 12.0
+InvDegreeFour-orig 97ad44dd4dc32847b0b2e2dbb05b74018b2d78421fa698f6b258156a8d3b4c54 rc 0 wall user sys KiB 539.86 759.57 3.62 3568736 import 11.5 tc 503.0 kernel 14.0
+InvDegreeFour-typed 104ccbaf9e830eb752fcaf580d808613f37f0f9b3196ffc041cbfbdc6c4a8f1d rc 0 wall user sys KiB 92.00 290.38 2.64 3432184 import 7.13 tc 136.0 kernel 22.9
+EndSlowRules-typed d29551e10ee31d03f17a2bcd2cec69f9e3033261573cb2c5943ff8e98bbebced rc 0 wall user sys KiB 29.82 37.83 1.19 2830216 import 8.57 tc 2.8 kernel 3.4
+EndSliceFour-orig 4ca8b087199c622c0f1bd9d4a99b7dc1924be0941dc014b4bf16c86f863b3f2c rc 0 wall user sys KiB 1496.39 1886.60 19.77 12963024 import 27.0 tc 1320.0 kernel 66.4
+EndForceElimination-orig 7f6554ccd9f7a69e99587164ab3ee6f15a21d6ef6bcf0e185bcf882a26cd6642 rc 0 wall user sys KiB 1232.91 1843.40 11.00 6400816 import 8.12 tc 1600.0 kernel 10.2
+EndSlowRules-orig 57d7fb6340dbf3afd6f44cdbd5cd7c86441f5487ebf937b9c0adccd6632d08c8 rc 0 wall user sys KiB 971.92 970.06 7.51 5133488 import 6.64 tc 869.0 kernel 3.01
+EndSliceFour-typed e062bf844ad44d6514527bab4e27c7aebb36204696593c34eedc069fdb26537a rc 0 wall user sys KiB 212.70 563.82 8.50 13431064 import 8.52 tc 135.0 kernel 91.6
+InvScaledJets-orig 8e9f62dedb9da5a9a8fc5847017eb3e8ecbd1ddd23cb25a4b8df53acaf921612 rc 0 wall user sys KiB 2383.13 2366.74 16.38 7984512 import 8.42 tc 2170.0 kernel 6.26
+InvPoleLimits-orig aff1c3caac05ec7f7dd50ac84c8cef146d498a1f17e7228e665e7d8db870c8e7 rc 0 wall user sys KiB 1057.19 1053.86 3.18 5271440 import 6.22 tc 970.0 kernel 1.15
+InvPoleLimits-typed e30ceb76132b651d29c95315c5787ccabda8aaa573cbc146d56614a8f74ae5c9 rc 0 wall user sys KiB 21.58 24.01 0.83 2095712 import 6.56 tc 3.87 kernel 1.2
+0194da523539a3322ac5c0fd79e5e085967d89b8a3b4ceaf3bf309d12ebd0e67  ~
+rc=0 end 2026-12-20T07:56:31-05:00
+
