@@ -1,0 +1,20 @@
+Gamma_3 component alpha: 12 meetings
+  theta<1/2: 6 pts, A in [2.3538,13.8775], theta/pi at min A 0.281438, at max A 0.409261, W at max A 0.14323
+  theta>=1/2: 6 pts, A in [1.2812,12.7390], theta/pi at min A 0.787677, at max A 0.594753, W at max A 0.15008
+  closest to q<=12: A=11.599423 theta/pi=0.40065382 nearest 2/5 dist 6.54e-04
+  closest to q<=12: A=7.020918 theta/pi=0.37214393 nearest 3/8 dist 2.86e-03
+  closest to q<=12: A=5.867075 theta/pi=0.63982096 nearest 7/11 dist 3.46e-03
+  closest to q<=12: A=2.353812 theta/pi=0.28143757 nearest 2/7 dist 4.28e-03
+  closest to q<=12: A=10.458344 theta/pi=0.60467406 nearest 3/5 dist 4.67e-03
+  folded theta/pi range [0.21232,0.40926]
+  rationals q<=12 inside the folded range: 9
+Gamma_3 component beta: 175 meetings
+  theta<1/2: 87 pts, A in [1.1256,13.9774], theta/pi at min A 0.010952, at max A 0.226226, W at max A 0.01017
+  theta>=1/2: 88 pts, A in [1.0914,13.9212], theta/pi at min A 0.983180, at max A 0.774107, W at max A 0.01021
+  closest to q<=12: A=4.825909 theta/pi=0.88894765 nearest 8/9 dist 5.88e-05
+  closest to q<=12: A=13.349131 theta/pi=0.77762804 nearest 7/9 dist 1.50e-04
+  closest to q<=12: A=13.290922 theta/pi=0.22199885 nearest 2/9 dist 2.23e-04
+  closest to q<=12: A=10.514222 theta/pi=0.20022385 nearest 1/5 dist 2.24e-04
+  closest to q<=12: A=5.417783 theta/pi=0.87527123 nearest 7/8 dist 2.71e-04
+  folded theta/pi range [0.00947,0.41205]
+  rationals q<=12 inside the folded range: 18
