@@ -7,6 +7,7 @@ import QS.Proofs.PropagateFlat
 import QS.Proofs.IsodynamicJoinGeometryCubic
 import QS.Proofs.IsodynamicJoinGeometryLeaf
 import QS.Proofs.IsodynamicJoinGeometryLocal
+import QS.Proofs.ZeroMomentBracketCross
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Analysis.Calculus.MeanValue
@@ -56,27 +57,6 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ 
 theorem pairing_ne_zero_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1) :
     ∀ y ∈ leaf V s t₀, angularPairing B Z y ≠ 0 := sorry
-
-/-- J1.6.1 (B4.5_J1 §1): the second derivative of `ρ` along the meridian tangent at a turn. -/
-theorem turn_second_derivative (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
-    (P A F₀ K : ℝ)
-    (hH : ∀ y ∈ leaf V s t₀,
-      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
-    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
-    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
-    (hK : ∀ y ∈ leaf V s t₀,
-      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
-        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) :
-    let R := rotationField o e
-    let ρ := fun y => ‖R y‖
-    let x := fun y => ρ y ^ 2
-    let G := fun y => cross (B y) (Z y)
-    let T := fun y => cross ((ρ y)⁻¹ • R y) (‖G y‖⁻¹ • G y)
-    let Tρ := fun y => fderiv ℝ ρ y (T y)
-    let c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2
-    ∀ y ∈ leaf V s t₀, inner ℝ (G y) e = 0 →
-      fderiv ℝ Tρ y (T y) = ρ y * deriv c (x y) / (x y * F₀ - A ^ 2) := sorry
 
 /-- J1.6.2–4 (B4.5_J1 §1): the meridian is two graphs over `[a, b]` reflected in `z = z_c`. -/
 theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -317,6 +297,160 @@ theorem first_integral (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
   obtain ⟨u, rfl⟩ := chart_surj hX hy
   obtain ⟨u', rfl⟩ := chart_surj hX hy'
   exact is_const_of_fderiv_eq_zero hdiff hzero u u'
+
+/-! ### J1.6.1, the turns -/
+
+/-- `⟨r⊥, R × G⟩ = |R|² ⟨G, e⟩` for a unit axis. -/
+theorem inner_rperp_cross {o e : E3} (he : ‖e‖ = 1) (y G : E3) :
+    inner ℝ (rperp o e y) (cross (rotationField o e y) G) =
+      ‖rotationField o e y‖ ^ 2 * inner ℝ G e := by
+  have he' := norm_sq_one he
+  simp only [rperp, rotationField]
+  generalize y - o = r
+  simp only [inner_eq_sum3, norm_sq_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two,
+    PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  linear_combination
+    (-((G 0 * e 0 + G 1 * e 1 + G 2 * e 2) * (r 0 ^ 2 + r 1 ^ 2 + r 2 ^ 2) -
+      (G 0 * r 0 + G 1 * r 1 + G 2 * r 2) * (r 0 * e 0 + r 1 * e 1 + r 2 * e 2))) * he'
+
+/-- J1.6.1: at a turn, `T²ρ = ρ c'(x) / (x F₀ - A²)`. On a neighbourhood of the leaf point,
+`Tρ = ⟨G, e⟩ / |G|`; at a turn only `⟨DG(T), e⟩ / |G|` survives, and `T = (ρ|G|)⁻¹(ρ²B - A R)`,
+`⟨DG(B), e⟩ = P ρ² U + F₀ - U²`, `⟨DG(R), e⟩ = 0` with `U = K - P x / 2 = -⟨B, e⟩`. -/
+theorem turn_second_derivative (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) (hj : HasFluxStrengthJet B X t₀ 1)
+    (P A F₀ K : ℝ)
+    (hH : ∀ y ∈ leaf V s t₀,
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y))
+    (hA : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
+    (hF : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀)
+    (hK : ∀ y ∈ leaf V s t₀,
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2))
+    (hGne : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) ≠ 0) :
+    let R := rotationField o e
+    let ρ := fun y => ‖R y‖
+    let x := fun y => ρ y ^ 2
+    let G := fun y => cross (B y) (Z y)
+    let T := fun y => cross ((ρ y)⁻¹ • R y) (‖G y‖⁻¹ • G y)
+    let Tρ := fun y => fderiv ℝ ρ y (T y)
+    let c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2
+    ∀ y ∈ leaf V s t₀, inner ℝ (G y) e = 0 →
+      fderiv ℝ Tρ y (T y) = ρ y * deriv c (x y) / (x y * F₀ - A ^ 2) := by
+  intro R ρ x G T Tρ c y hy hGz
+  have hV : IsOpen V := h.band.label.isOpen
+  have he : ‖e‖ = 1 := h.unit
+  have hB : ContDiffOn ℝ ∞ B V := h.band.equilibrium.field_smooth
+  have hp : ContDiffOn ℝ ∞ p V := h.band.equilibrium.pressure_smooth
+  obtain ⟨hZy, hDZ⟩ := rot_eq_on_join h hm y hy
+  have hbr := bracket_on_join h hj y hy
+  have hRy : rotationField o e y ≠ 0 := hZy ▸ h.translation.action.nonzero y hy.1
+  have hρy : 0 < ‖rotationField o e y‖ := norm_pos_iff.2 hRy
+  have hBd : DifferentiableAt ℝ B y := diffAt_of_smooth hV hB hy.1
+  have hZd : DifferentiableAt ℝ Z y :=
+    diffAt_of_smooth hV h.translation.action.generator_smooth hy.1
+  have hGd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) y :=
+    ZeroMoment.differentiableAt_cross hBd hZd
+  have hGy := hGne y hy
+  -- Tρ = ⟨G, e⟩ / |G| near y
+  have hev : ∀ᶠ y' in 𝓝 y, rotationField o e y' ≠ 0 :=
+    (contDiff_rotationField o e).continuous.continuousAt.eventually_ne hRy
+  have hTρ : Tρ =ᶠ[𝓝 y] fun y' => ‖cross (B y') (Z y')‖⁻¹ * inner ℝ (cross (B y') (Z y')) e := by
+    filter_upwards [hev] with y' hy'
+    show fderiv ℝ (fun y => ‖rotationField o e y‖) y'
+        (cross ((‖rotationField o e y'‖)⁻¹ • rotationField o e y')
+          (‖cross (B y') (Z y')‖⁻¹ • cross (B y') (Z y'))) = _
+    rw [fderiv_rho_apply he hy', cross_smul_left, cross_smul_right, inner_smul_right,
+      inner_smul_right, inner_rperp_cross he]
+    have : 0 < ‖rotationField o e y'‖ := norm_pos_iff.2 hy'
+    field_simp
+  rw [hTρ.fderiv_eq]
+  have hnd : DifferentiableAt ℝ (fun y' => ‖cross (B y') (Z y')‖⁻¹) y :=
+    (hGd.norm ℝ hGy).inv (norm_ne_zero_iff.2 hGy)
+  have hgd : DifferentiableAt ℝ (fun y' => inner ℝ (cross (B y') (Z y')) e) y :=
+    hGd.inner ℝ (differentiableAt_const e)
+  rw [fderiv_fun_mul hnd hgd]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rw [show inner ℝ (cross (B y) (Z y)) e = 0 from hGz, zero_mul, add_zero,
+    fderiv_inner_apply ℝ hGd (differentiableAt_const e)]
+  simp only [fderiv_const_apply, ContinuousLinearMap.zero_apply, inner_zero_right, zero_add]
+  set D := fderiv ℝ (fun y => cross (B y) (Z y)) y with hDdef
+  have hDv : ∀ v, D v = cross (fderiv ℝ B y v) (Z y) + cross (B y) (fderiv ℝ Z y v) :=
+    ZeroMoment.fderiv_cross_apply hBd hZd
+  -- the data at y
+  have hBB : fderiv ℝ B y (B y) = P • cross (B y) (Z y) := by
+    apply ext_inner_right ℝ
+    intro w
+    rw [accel_eq hV hB hp h.band.equilibrium.balance hy.1, fderiv_eq_inner_gradient, hH y hy]
+  have hBR : fderiv ℝ B y (rotationField o e y) = cross e (B y) := by
+    rw [← hZy, hbr, hDZ, fderiv_rot_apply]
+  have hGperp : inner ℝ (rperp o e y) (cross (B y) (Z y)) =
+      ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+    have h1 := hK y hy
+    rw [real_inner_comm, ← fderiv_eq_inner_gradient, fderiv_rho_apply he hRy] at h1
+    field_simp at h1
+    linear_combination h1 / 2
+  have hBe : inner ℝ (B y) e = -(K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+    have h1 := inner_cross_rot_perp he (B y) (y - o)
+    rw [← norm_cross_unit_sq he] at h1
+    have h2 : inner ℝ (cross (B y) (cross e (y - o))) (rperp o e y) =
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+      rw [real_inner_comm, ← hGperp, hZy]; rfl
+    rw [rperp] at h2
+    rw [h2] at h1
+    have hx : ‖rotationField o e y‖ ^ 2 ≠ 0 := by positivity
+    change ‖rotationField o e y‖ ^ 2 * _ = -(‖rotationField o e y‖ ^ 2 * inner ℝ (B y) e) at h1
+    apply mul_left_cancel₀ hx
+    linear_combination h1
+  have hBn : ‖B y‖ ^ 2 = F₀ := hF y hy
+  have hRB : inner ℝ (rotationField o e y) (B y) = A := by
+    rw [real_inner_comm, ← hZy]; exact hA y hy
+  have hDB : inner ℝ (D (B y)) e =
+      P * (‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) +
+        (F₀ - (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2) := by
+    rw [hDv, hBB, hDZ, fderiv_rot_apply, hZy, inner_add_left, cross_smul_left, inner_smul_left]
+    have hRe : cross (rotationField o e y) e = rperp o e y := by
+      rw [rotationField, cross_cross_eq_left, real_inner_self_eq_norm_sq, he, one_pow, one_smul]
+      rfl
+    have h1 : inner ℝ (cross (cross (B y) (rotationField o e y)) (rotationField o e y)) e =
+        inner ℝ (rperp o e y) (cross (B y) (rotationField o e y)) := by
+      rw [inner_cross_eq, hRe, real_inner_comm]
+    have h2 : inner ℝ (cross (B y) (cross e (B y))) e = ‖B y‖ ^ 2 - inner ℝ (B y) e ^ 2 := by
+      rw [cross_cross_eq, inner_sub_left, inner_smul_left, inner_smul_left,
+        real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, he]
+      simp only [conj_trivial, one_pow, mul_one]
+      ring
+    have hGperpR : inner ℝ (rperp o e y) (cross (B y) (rotationField o e y)) =
+        ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+      have := hGperp; rw [hZy] at this; exact this
+    rw [h1, h2, hGperpR, hBn, hBe]
+    simp only [conj_trivial]
+    ring
+  have hDR : inner ℝ (D (rotationField o e y)) e = 0 := by
+    rw [hDv, hBR, hDZ, fderiv_rot_apply, hZy, inner_add_left, cross_cross_eq_left,
+      cross_cross_eq]
+    simp only [inner_sub_left, inner_smul_left, conj_trivial]
+    rw [real_inner_comm e (rotationField o e y)]
+    ring
+  -- T at y
+  have hT : T y = ((‖rotationField o e y‖)⁻¹ * ‖cross (B y) (Z y)‖⁻¹) •
+      (‖rotationField o e y‖ ^ 2 • B y - A • rotationField o e y) := by
+    show cross ((‖rotationField o e y‖)⁻¹ • rotationField o e y)
+      (‖cross (B y) (Z y)‖⁻¹ • cross (B y) (Z y)) = _
+    rw [cross_smul_left, cross_smul_right, smul_smul, hZy, cross_cross_eq,
+      real_inner_self_eq_norm_sq, hRB]
+  rw [hT, map_smul, map_sub, map_smul, map_smul, inner_smul_left, inner_sub_left,
+    inner_smul_left, inner_smul_left, hDB, hDR]
+  -- the norm of G and the derivative of the cubic
+  have hGn : ‖cross (B y) (Z y)‖ ^ 2 = ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 := by
+    rw [hZy, norm_cross_sq_eq, hBn, real_inner_comm, hRB]; ring
+  have hGpos : 0 < ‖cross (B y) (Z y)‖ := norm_pos_iff.2 hGy
+  show _ = ‖rotationField o e y‖ *
+      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) (‖rotationField o e y‖ ^ 2) /
+      (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2)
+  rw [deriv_cubic, ← hGn]
+  simp only [conj_trivial]
+  field_simp
+  ring
 
 /-! ### Assembly -/
 
@@ -567,7 +701,8 @@ theorem main : IsodynamicJoinGeometry := by
         (hroots _).2 (Or.inr hxy)
       rw [h2] at h1
       exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h1
-  · have hT := turn_second_derivative h hm hj P (A t₀) F₀ K hH hA hFS hGρ y hy h0
+  · have hT := turn_second_derivative h hm hj P (A t₀) F₀ K hH hA hFS hGρ
+      (fun y hy => by rw [hG y hy]; exact smul_ne_zero hw (hreg y hy.1)) y hy h0
     refine ⟨hT, ?_⟩
     rw [hT]
     have hroot : ‖rotationField o e y‖ ^ 2 * F₀ - A t₀ ^ 2 -
