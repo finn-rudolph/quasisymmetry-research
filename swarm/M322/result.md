@@ -2,7 +2,7 @@
 
 Lane M322 (proof writer). Targets in `lean-pressure/QS/Proofs/IsodynamicJoinShearGeometry.lean`
 (M306): `QS.JoinShear.meridian_closure` and `QS.JoinShear.profile_row_middle`.
-Revision: see the commit that adds this file (last code commit `19b88a1`; branch M322, with
+Revision: see the commit that adds this file (last code commit `0df3c5d`; branch M322, with
 `origin/swarm` merged at `79fea43`).
 
 **No GAP.** Both statements are proved with no `sorry` and no new named lemma.
@@ -46,6 +46,11 @@ on `QS/Statements`, `QS/Defs`, `QS/Data` and `QS/Lib` is empty.
   `meridian_two_graphs` is proved from it. `rot_eq_on_join` is now public.
 - `IsodynamicJoinGeometryLocal.lean` (J1): new `gradient_eq_deriv_smul` (the constant of
   `exists_gradient_const` made explicit). `exists_gradient_const` is now a one-liner from it.
+- `IsodynamicJoinShearClaimD.lean` (M306), as the INBOX asked at 16:51: at `shear_pointwise`
+  (Lemma T), `set_option maxHeartbeats 4000000` is now `400000`. The line before it has a
+  comment saying why: the `field_simp` steps time out at the default 200000 (measured at
+  `IsodynamicJoinShearClaimD.lean:1499`). 1000000 and 400000 pass; 200000 fails. The module
+  builds in about 105 s with a peak of 2.0 GB.
 
 ## Route, and where it departs from the source (M286 `J2_leanready.md`, M280 `B4.5_J1.md`)
 
