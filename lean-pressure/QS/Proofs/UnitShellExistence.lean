@@ -98,19 +98,117 @@ theorem unitStrength {L : ℝ} {γ ν : ℝ → ℝ × ℝ} (C : NormalCurve L �
 
 /-! ### The remaining analytic and geometric inputs -/
 
-/-- **M186's meridian and profiles** (fact [0eb11dc3]; M186 review/shell.md §§"What must hold at
-the join", "Closure and shear"). For `0 < e < 1` and the unique closing `v(e) ∈ (0, 2e)`, the
-normalized profiles `P, a` (`3P²/4 - P'/2 = 0`, ...) are analytic at flux `0`, the closed
-meridian `γ` is analytic, embedded and parametrized by arc length in `ρ > 0` with
-`a(0) < ρ²`, and on an open moving arc the integrable solution `∇ψ = (f, ±√c)` solves the same
-Cauchy problem with unit strength `ψ_ρ² + ψ_z² + a(ψ) = ρ²`. The normal `ν` is oriented along
-its gradient. -/
+/-- **M186's closed meridian, profiles and integrable arc solution** (fact [0eb11dc3]; M186
+review/shell.md §§"What must hold at the join", "Closure and shear"). For `0 < e < 1` and the unique
+closing `v(e) ∈ (0, 2e)`, the normalized profiles `P = p'`, `a = A²` (`3P²/4 - P'/2 = 0`, ...) are
+analytic at flux `0`; the closed meridian `γ` is analytic, embedded and parametrized by arc length
+in `ρ > 0` with `a(0) < ρ²`; and on an open moving arc the integrable solution `∇φ = (f, ±√c)`
+vanishes on `γ`, solves Grad–Shafranov `Δφ = φ_ρ/ρ - ρ² P(φ) - a'(φ)/2` and has unit strength
+`φ_ρ² + φ_z² + a(φ) = ρ²`. -/
+theorem meridianArc : ∃ (L : ℝ) (γ : ℝ → ℝ × ℝ) (P a : ℝ → ℝ), 0 < L ∧ Function.Periodic γ L ∧
+    (∀ s, AnalyticAt ℝ γ s) ∧ (∀ s r, γ s = γ r → ∃ k : ℤ, s - r = (k : ℝ) * L) ∧
+    (∀ s, lengthSq (deriv γ s) = 1) ∧ AnalyticAt ℝ P 0 ∧ AnalyticAt ℝ a 0 ∧ 0 < a 0 ∧
+    (∀ s, 0 < (γ s).1) ∧ (∀ s, a 0 < (γ s).1 ^ 2) ∧
+    ∃ (s₀ : ℝ) (φ : ℝ × ℝ → ℝ), AnalyticAt ℝ φ (γ s₀) ∧
+      (∀ᶠ y in 𝓝 (γ s₀), d₁ (d₁ φ) y + d₂ (d₂ φ) y = shellRHS P a (y, φ y, (d₁ φ y, d₂ φ y))) ∧
+      (∀ᶠ r in 𝓝 s₀, φ (γ r) = 0) ∧
+      ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := sorry
+
+/-- **M186's meridian as a Cauchy problem**: the unit normal of the arclength meridian, oriented
+along the gradient of the arc solution, and the normal derivative `√(ρ² - a(0))` that unit
+strength forces on the curve. -/
 theorem meridian : ∃ (L : ℝ) (γ ν : ℝ → ℝ × ℝ) (P a : ℝ → ℝ), NormalCurve L γ ν ∧
     AnalyticAt ℝ P 0 ∧ AnalyticAt ℝ a 0 ∧ 0 < a 0 ∧ (∀ s, 0 < (γ s).1) ∧
     (∀ s, a 0 < (γ s).1 ^ 2) ∧ (∀ s, lengthSq (deriv γ s) = 1) ∧
     ∃ (s₀ : ℝ) (φ : ℝ × ℝ → ℝ),
       CurveSolutionAt γ ν (shellRHS P a) (fun _ => 0) (shellNormal γ a) s₀ φ ∧
-      ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := sorry
+      ∀ᶠ y in 𝓝 (γ s₀), d₁ φ y ^ 2 + d₂ φ y ^ 2 + a (φ y) = y.1 ^ 2 := by
+  obtain ⟨L, γ, P, a, hL, hper, hγ, hemb, hspeed, hP, ha, ha0, hr, gap, s₀, φ, hφa, hφeq, hφ0,
+    hunit⟩ := meridianArc
+  have hγc : Continuous γ := continuous_iff_continuousAt.mpr fun s => (hγ s).continuousAt
+  set N : ℝ → ℝ := fun r => fderiv ℝ φ (γ r) (-(deriv γ r).2, (deriv γ r).1) with hN
+  have hev_an : ∀ᶠ r in 𝓝 s₀, AnalyticAt ℝ φ (γ r) :=
+    (hγc.tendsto s₀).eventually hφa.eventually_analyticAt
+  have hev_unit : ∀ᶠ r in 𝓝 s₀,
+      d₁ φ (γ r) ^ 2 + d₂ φ (γ r) ^ 2 + a (φ (γ r)) = (γ r).1 ^ 2 :=
+    (hγc.tendsto s₀).eventually hunit
+  have hNsq : ∀ᶠ r in 𝓝 s₀, N r ^ 2 = (γ r).1 ^ 2 - a 0 := by
+    filter_upwards [hev_an, hev_unit, hφ0.eventually_nhds, hφ0] with r han hu h0 h00
+    have hd : HasDerivAt (fun r' => φ (γ r')) (fderiv ℝ φ (γ r) (deriv γ r)) r :=
+      han.differentiableAt.hasFDerivAt.comp_hasDerivAt r (hγ r).differentiableAt.hasDerivAt
+    have hd0 : HasDerivAt (fun r' => φ (γ r')) 0 r :=
+      (hasDerivAt_const r (0 : ℝ)).congr_of_eventuallyEq (by
+        filter_upwards [h0] with r' h
+        exact h)
+    have ht := hd.unique hd0
+    rw [h00] at hu
+    have hs := hspeed r
+    simp only [lengthSq] at hs
+    simp only [d₁, d₂] at hu
+    rw [Tube.lin_expand] at ht
+    simp only [hN]
+    rw [Tube.lin_expand]
+    linear_combination (fderiv ℝ φ (γ r) (1, 0) ^ 2 + fderiv ℝ φ (γ r) (0, 1) ^ 2) * hs + hu -
+      ((deriv γ r).1 * fderiv ℝ φ (γ r) (1, 0) + (deriv γ r).2 * fderiv ℝ φ (γ r) (0, 1)) * ht
+  have hNc : ContinuousAt N s₀ := by
+    have hD : ContinuousAt (fun r => fderiv ℝ φ (γ r)) s₀ :=
+      hφa.fderiv.continuousAt.comp (f := γ) (hγ s₀).continuousAt
+    have hd : ContinuousAt (deriv γ) s₀ := (hγ s₀).deriv.continuousAt
+    exact hD.clm_apply ((continuous_snd.continuousAt.comp hd).neg.prodMk
+      (continuous_fst.continuousAt.comp hd))
+  have hN0 : N s₀ ≠ 0 := by
+    intro h
+    have e := hNsq.self_of_nhds
+    rw [h] at e
+    have := gap s₀
+    nlinarith
+  set σ : ℝ := if 0 < N s₀ then 1 else -1 with hσdef
+  have hσ : σ ^ 2 = 1 := by simp only [hσdef]; split_ifs <;> norm_num
+  have hσabs : |σ| = 1 := by simp only [hσdef]; split_ifs <;> norm_num
+  have hσN : 0 < σ * N s₀ := by
+    simp only [hσdef]
+    split_ifs with h
+    · linarith
+    · have : N s₀ < 0 := lt_of_le_of_ne (not_lt.mp h) hN0
+      linarith
+  have hpos : ∀ᶠ r in 𝓝 s₀, 0 < σ * N r :=
+    (continuousAt_const.mul hNc) (Ioi_mem_nhds hσN)
+  set ν : ℝ → ℝ × ℝ := fun s => (-(σ * (deriv γ s).2), σ * (deriv γ s).1) with hνdef
+  have C : NormalCurve L γ ν :=
+    { period_pos := hL
+      periodic := hper
+      analytic := hγ
+      regular := fun s => by rw [hspeed s]; exact one_pos
+      embedded := hemb
+      normal_periodic := fun s => by
+        simp only [hνdef]
+        rw [Flow.deriv_periodic hper s]
+      normal_analytic := fun s => by
+        have hd := (hγ s).deriv
+        have h1 : AnalyticAt ℝ (fun s => (deriv γ s).1) s :=
+          ((ContinuousLinearMap.fst ℝ ℝ ℝ).analyticAt _).comp hd
+        have h2 : AnalyticAt ℝ (fun s => (deriv γ s).2) s :=
+          ((ContinuousLinearMap.snd ℝ ℝ ℝ).analyticAt _).comp hd
+        exact ((analyticAt_const.mul h2).neg).prod (analyticAt_const.mul h1)
+      unit := fun s => by
+        have hs := hspeed s
+        simp only [lengthSq] at hs ⊢
+        linear_combination σ ^ 2 * hs + hσ
+      orthogonal := fun s => by ring }
+  refine ⟨L, γ, ν, P, a, C, hP, ha, ha0, hr, gap, hspeed, s₀, φ, ⟨hφa, hφeq, ?_⟩, hunit⟩
+  filter_upwards [hNsq, hpos, hφ0] with r hsq hp h0
+  refine ⟨h0, ?_⟩
+  have e : fderiv ℝ φ (γ r) (ν r) = σ * N r := by
+    have e1 := Tube.lin_expand (fderiv ℝ φ (γ r)) (ν r)
+    have e2 := Tube.lin_expand (fderiv ℝ φ (γ r)) (-(deriv γ r).2, (deriv γ r).1)
+    simp only [hN]
+    rw [e1, e2]
+    simp only [hνdef]
+    ring
+  rw [e]
+  show σ * N r = Real.sqrt ((γ r).1 ^ 2 - a 0)
+  rw [← hsq, Real.sqrt_sq_eq_abs, show |N r| = |σ * N r| by rw [abs_mul, hσabs, one_mul],
+    abs_of_pos hp]
 
 /-- Unit strength holds near one point of the curve, hence on the component of the curve by the
 identity theorem. -/
