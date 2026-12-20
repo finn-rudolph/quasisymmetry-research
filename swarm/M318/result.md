@@ -118,7 +118,8 @@ None.
   * **Not rebuilt locally:** `QS.Proofs.AngularRigidity`, `ForceFreeProfile`, `PressureRigidity`,
     `PropagateRotation`, `QS.Tests.PropagateInterfaces`. Their closure contains two uncached Data
     modules, `QS.Data.TransverseInvDegreeFour` (built, 800 s) and `QS.Data.TransverseInvMid`. The latter
-    was killed for memory (137) twice inside the 4 GB share, the second time after 2327 s.
+    was killed for memory (137) twice inside the 4 GB share, the second time after 2327 s. That run
+    then stopped at its 5400 s limit (exit 3) with no Lean error.
   * Why they cannot break on the re-base: none of them, and no module outside `ZeroJoinHigh*` and mine,
     mentions the changed API (`Meridian.High.Join`, `Point`, `lines_return`, `obs_visible`, `Join.tests`,
     `varies`). They reach 34 only through `QS.ZeroPairingJoin`/`zeroJoin_high_modes`, whose statements are
