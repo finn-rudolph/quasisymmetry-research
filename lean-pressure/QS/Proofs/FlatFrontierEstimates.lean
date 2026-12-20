@@ -2,9 +2,11 @@ module
 
 public import QS.Statements.FlatFrontierEstimates
 import QS.Proofs.FlatFrontierEstimatesRules
+import QS.Proofs.FlatFrontierEstimatesChart
 
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
-The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`.
+The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, the chart facts
+and C.1 in `FlatFrontierEstimatesChart`.
 None of the parts reads the flux jets: they use only `FlatCollar.Valid`. -/
 
 namespace QS.FlatCollar
@@ -12,12 +14,6 @@ namespace QS.FlatCollar
 open Set
 
 /-! ### Open parts, each with its exact statement -/
-
-/-- C.1. The departure is flat on the join, so the slab maxima decay faster than any power.
-Source: B4.5 §3.3, "Proof of C.1": Taylor along the `r`-lines of the chart, from the vanishing
-jet of `Z - R` on the join (known side below and continuity of derivatives). -/
-public theorem departure_flat (d : FlatCollar) (hd : d.Valid) :
-    ∀ M : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ τ ∈ Ioc 0 d.ε, d.F τ ≤ C * τ ^ M := sorry
 
 /-- C.2. Interpolation, B4.5 §3.3 I1–I3, with the order of choices given there. -/
 public theorem departure_bound (d : FlatCollar) (hd : d.Valid) :
@@ -74,7 +70,7 @@ public theorem F_nonneg (d : FlatCollar) (hd : d.Valid) : ∀ τ ∈ Ioc 0 d.ε,
 public theorem F_small (d : FlatCollar) (hd : d.Valid) :
     ∀ c > 0, ∃ η ∈ Ioc 0 d.ε, ∀ τ ∈ Ioc 0 η, d.F τ ≤ c := by
   intro c hc
-  obtain ⟨C, hC, h⟩ := departure_flat d hd 1
+  obtain ⟨C, hC, h⟩ := departure_flat_of_valid d hd 1
   refine ⟨min d.ε (c / C), ⟨lt_min hd.width (div_pos hc hC), min_le_left _ _⟩, fun τ hτ => ?_⟩
   have h1 := h τ ⟨hτ.1, hτ.2.trans (min_le_left _ _)⟩
   rw [pow_one] at h1
@@ -102,5 +98,5 @@ end QS.FlatCollar
 open QS.FlatCollar in
 public theorem QS.FlatFrontierEstimates.proof : QS.FlatFrontierEstimates := by
   intro d hd _
-  exact ⟨departure_flat d hd, departure_bound d hd, mean_bound d hd, star_bound d hd,
+  exact ⟨departure_flat_of_valid d hd, departure_bound d hd, mean_bound d hd, star_bound d hd,
     sigma_bound d hd, source_bound d hd, closureRules_of d hd, rotatingMean_bound d hd⟩
