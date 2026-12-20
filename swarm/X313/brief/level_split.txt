@@ -1,0 +1,56 @@
+home companion(s) | P6 s (modules, lower bounds) | P5-or-lower s (modules, lower bounds)
+20 ParticularAlgebraicity                |     1321 (41, 0) |    93693 (608, 1)
+21 ParticularPlaces                      |      671 (19, 0) |    23874 (273, 0)
+22 ParticularConics                      |        0 (0, 0) |      297 (13, 0)
+23 QuarticRigidity                       |     4401 (27, 0) |     7080 (65, 0)
+24 ActiveClockField                      |       11 (1, 0) |       18 (1, 0)
+25 ClockCurveExclusion                   |    31036 (57, 4) |    35553 (600, 1)
+26 CubicFirstExclusion                   |       57 (3, 0) |       25 (1, 0)
+27 IndependentClockDimension             |     1072 (5, 0) |     1644 (64, 0)
+28 IndependentClockExclusion             |      413 (12, 0) |     7294 (269, 0)
+29 PressureP6Rigidity                    |       32 (2, 0) |        0 (0, 0)
+30 DefiniteCircle                        |        0 (0, 0) |       54 (3, 0)
+shared 20+21                             |       58 (3, 0) |     1722 (67, 0)
+shared 20+21+24+27                       |       47 (4, 0) |      935 (59, 0)
+shared 20+21+25                          |       73 (3, 0) |     2581 (97, 0)
+shared 20+21+25+27                       |       26 (1, 0) |       55 (3, 0)
+shared 20+21+25+28                       |      108 (6, 0) |      477 (23, 0)
+shared 20+21+27                          |       66 (3, 0) |      225 (11, 0)
+shared 20+24+27                          |       52 (3, 0) |     2488 (109, 0)
+shared 20+25                             |       24 (2, 0) |      402 (27, 0)
+shared 20+25+28                          |       26 (1, 0) |      689 (23, 0)
+shared 20+27                             |      176 (8, 0) |     2544 (82, 0)
+shared 20+28                             |       53 (2, 0) |      856 (38, 0)
+shared 21+25                             |      139 (2, 0) |      676 (9, 0)
+shared 22+25                             |        0 (0, 0) |       58 (3, 0)
+shared 23+26                             |        0 (0, 0) |       15 (1, 0)
+total | 39859 | 183254
+modules whose source was not found: 0; timed-out or failed measurements: 6
+23 by role: total 11481 s, constant-curvature tables 1821 s, conic tests and their lower jets 9660 s
+
+largest modules of 23, 25, 26 by class (seconds, class, home, module, status)
+     8417 P5-  25 QS.Lib.ClockOrdinaryPoleDivergentCheck 
+     7211 P6   25 QS.Data.ClockHarmonicMatchedLast timeout
+     7204 P6   25 QS.Lib.ClockDiskInputFiveShape timeout
+     7204 P6   25 QS.Proofs.ClockProfileSteps timeout
+     5003 P6   25 QS.Lib.ClockBoundedCheck ok
+     2994 P6   23 QS.Data.QuarticRigidityFullFifth ok
+     2920 P5-  25 QS.Lib.ClockZeroPlaceSlowChecks 
+     2185 P5-  25 QS.Data.ClockSylvesterTests ok
+     1979 P5-  25 QS.Proofs.ClockProfileIdentity error
+     1880 P5-  25 QS.Lib.ClockDiskInputQ4Compare ok
+     1668 P5-  23 QS.Data.QuarticRigidityBoundQ4 ok
+     1556 P5-  25 QS.Lib.ClockDivergentCheck ok
+     1260 P6   25 QS.Lib.ClockDiskInputFiveCompare error
+     1014 P5-  23 QS.Data.QuarticRigidityHalfY5 ok
+      940 P6   23 QS.Data.QuarticRigidityHalfSplitWind ok
+      877 P5-  23 QS.Data.QuarticRigidityHalfLowerJets ok
+      759 P5-  25 QS.Lib.ClockZeroPlaceSmallChecks ok
+      667 P6   25 QS.Data.ClockHarmonicHalfFive ok
+      640 P5-  23 QS.Data.QuarticRigidityHalfSplitOUTU ok
+      611 P5-  23 QS.Data.QuarticRigidityHalfSplitBinormal ok
+      458 P5-  23 QS.Data.QuarticRigidityHalfSplitOUTV ok
+      449 P6   25 QS.Data.ClockHarmonicMatchedFive ok
+      370 P6   25 QS.Data.ClockDiskInputShape ok
+      324 P5-  23 QS.Data.QuarticRigidityHalfSplitNormal ok
+PASS (proxy table complete)

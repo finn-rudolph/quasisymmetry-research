@@ -1,0 +1,21 @@
+eta C = Matrix([[-P + b*s, -b/k**2 - eps*tau], [eps*(b*k**2*s**2 + ds*k**2 + h*k**2 + tau), eps*(P - b*s)]])
+half curl (coefficient of [[0,-1],[1,0]] in antisym(eta C)) = (b*eps*k**4*s**2 + b + ds*eps*k**4 + eps*h*k**4 + 2*eps*k**2*tau)/(2*k**2)
+tilt equation: Ds = -(-2*I*k**2 + b*eps*k**4*s**2 + b + eps*h*k**4 + 2*eps*k**2*tau)/(eps*k**4)
+sym(eta C) on the tilt equation = Matrix([[-P + b*s, -(-I*k**2 + b + eps*k**2*tau)/k**2], [-(-I*k**2 + b + eps*k**2*tau)/k**2, -eps*(-P + b*s)]])
+-det sym(eta C) = (I**2*k**4 - 2*I*b*k**2 - 2*I*eps*k**4*tau + P**2*eps*k**4 - 2*P*b*eps*k**4*s + b**2*eps*k**4*s**2 + b**2 + 2*b*eps*k**2*tau + eps**2*k**4*tau**2)/k**4
+det M = eps    tr M = (eps*k**4*s**2 + eps*k**4 + 1)/k**2
+eps=+1: -det sym = (I**2*k**4 - 2*I*b*k**2 - 2*I*k**4*tau + P**2*k**4 - 2*P*b*k**4*s + b**2*k**4*s**2 + b**2 + 2*b*k**2*tau + k**4*tau**2)/k**4
+        tilt Ds = -(-2*I*k**2 + b*k**4*s**2 + b + h*k**4 + 2*k**2*tau)/k**4
+        tr M = (k**4*s**2 + k**4 + 1)/k**2,  det M = 1
+eps=-1: -det sym = -(-I*k**2 - P*k**2 + b*k**2*s + b - k**2*tau)*(I*k**2 - P*k**2 + b*k**2*s - b + k**2*tau)/k**4
+        tilt Ds = -(2*I*k**2 + b*k**4*s**2 - b + h*k**4 + 2*k**2*tau)/k**4
+        tr M = -(k**4*s**2 + k**4 - 1)/k**2,  det M = -1
+Euclidean case reproduces X312 frame.py (G=p^2+Y^2 and its tilt equation).
+R^{2,1}: -det sym(eta C) = -(-I*k**2 - P*k**2 + b*k**2*s + b - k**2*tau)*(I*k**2 - P*k**2 + b*k**2*s - b + k**2*tau)/k**4
+R^{2,1}: -det sym(eta C) = Yl^2 - p^2 with p = P - b s, Yl = tau + I - b/K (indefinite).
+Riccati: Euclidean 2tau+k^2 Ds+n(k^-2+k^2(1+s^2))=2I; R^{2,1} 2tau+k^2 Ds+n(-k^-2+k^2(1+s^2))=-2I (sign of I is the orientation convention).
+R^{2,1}: tr M = (1-k^4(1+s^2))/k^2 takes every real value; Euclidean tr M >= 2 (det M = 1, M > 0).
+eps=+1, tau=s=Ds=I=0: Riccati requires n*(k**4 + 1)/k**2 = 0
+eps=-1, tau=s=Ds=I=0: Riccati requires n*(k - 1)*(k + 1)*(k**2 + 1)/k**2 = 0
+So a current-free circle needs n=0 in R^3 but only k=1 in R^{2,1}: M126 Thm 2 has R0=1, |B|=1, k=1.
+PASS
