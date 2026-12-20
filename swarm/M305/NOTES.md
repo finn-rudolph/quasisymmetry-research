@@ -1,4 +1,4 @@
-STATUS 11:55 | now: planning the split of J1 into lemmas, writing the cubic file | since last: read brief, statement, B4.5_J1 | next: cubic lemma, leaf lemmas, assembly
+STATUS 12:23 | now: J1 assembled and building; proving the named open lemmas | since last: cubic, leaf, local, main files build; J1.proof depends on 3 named sorry lemmas (J1.3 pairing_ne_zero_on_join, J1.6.1 turn_second_derivative, J1.6.2-4 meridian_two_graphs) + inherited B4.1a/B4.1d stubs | next: turn_second_derivative (pointwise), then J1.3
 
 # M305 notes (J1 `QS.IsodynamicJoinGeometry`)
 
@@ -15,3 +15,8 @@ Plan (route, departures from B4.5_J1 marked *):
 - J1.4: h = ⟨B,e⟩ - P x/2 has zero derivative along B (force balance) and along R ([Z,B] = σB, σ = 0 on S by
   B4.1d `TranslationDefect.proof`), hence along DX(u)(·); constant on S through the chart.
 - J1.5, J1.7: one-variable cubic lemma (file IsodynamicJoinGeometryCubic).
+
+Files (lean-pressure/QS/Proofs/): IsodynamicJoinGeometryCubic (J1.5/J1.7, proved), IsodynamicJoinGeometryLeaf (vector
+algebra, tangent = range DX, Lagrange; proved), IsodynamicJoinGeometryLocal (derivatives of x, ρ; normal derivative along
+the family; DB B = ∇(p+F/2); proved), IsodynamicJoinGeometry (inputs, first integral, assembly; three named sorry lemmas).
+Build: `swarm/sw lean-pressure M305 lake build QS.Proofs.IsodynamicJoinGeometry` (~30 s from cache).
