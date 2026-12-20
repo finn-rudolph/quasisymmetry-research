@@ -1,4 +1,4 @@
-STATUS 16:53 | now: done | since last: both targets PROVED (no sorry, no named lemma); downstream build OK; result.md written | next: none (no open lemma left)
+STATUS 17:01 | now: done | since last: ClaimD maxHeartbeats 4000000 → 400000 with reason comment (INBOX 16:51), root build OK | next: none
 
 # M322 notes
 
