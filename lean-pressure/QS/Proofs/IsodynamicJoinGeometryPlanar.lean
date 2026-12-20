@@ -10,6 +10,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
@@ -240,5 +241,79 @@ theorem planar_turn_after {c c' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hcc : 
       obtain ⟨ξ, hξ, hξ0⟩ := intermediate_value_Icc' ht hqc.continuousOn ⟨hc'.le, hpos0.le⟩
       exact hne ξ hξ.1 hξ0
     exact turn_generic (h := c') (C := c) hab hcc' hcc hpos hca.le hdb hx hq hE hxab hall
+
+/-- J1.6.2–4, the assembly (open). From turns after every time, the reflection at every turn
+and bounded height: take a turn `t₁` and the next turn `t₂` (turns are isolated since
+`c' ≠ 0` at `a, b`); `x` is strictly monotone between; the reflections at `t₁, t₂` make `x`
+`2T`-periodic and `z(t + 2T) = z(t) + 2(z(t₂) - z(t₁))`, so bounded height forces
+`z(t₁) = z(t₂) = z_c`; `z - z_c` has no zero inside the arc (Rolle twice would give two times
+with `x = 2K/P`); `h = |z - z_c| ∘ x⁻¹` on the arc. -/
+theorem planar_assemble {c c' : ℝ → ℝ} {K P a b : ℝ} (hP : P ≠ 0) (ha : 0 < a) (hab : a < b)
+    (hroot : ∀ r, a ≤ r → r ≤ b → (c r = 0 ↔ r = a ∨ r = b)) (hda : c' a ≠ 0) (hdb : c' b ≠ 0)
+    {xf qf zf : ℝ → ℝ}
+    (hx : ∀ t, HasDerivAt xf (2 * qf t) t) (hq : ∀ t, HasDerivAt qf (c' (xf t)) t)
+    (hz : ∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t)
+    (hE : ∀ t, qf t ^ 2 = c (xf t)) (hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b)
+    (hturn : ∀ t₀, ∃ t, t₀ ≤ t ∧ qf t = 0)
+    (hrefl : ∀ t₁, qf t₁ = 0 → ∀ s, xf (t₁ + s) = xf (t₁ - s) ∧ qf (t₁ + s) = -qf (t₁ - s) ∧
+      zf (t₁ + s) + zf (t₁ - s) = 2 * zf t₁)
+    (hzb : BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) :
+    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
+      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+      Set.range (fun t => (xf t, zf t)) =
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
+
+/-- J1.6.2–4, one variable (B4.5_J1 §1): an energy-zero orbit of `x'' = 2c'(x)` with bounded
+height `z' = -U(x)` traces two graphs over `[a, b]` reflected in `z = z_c`.
+`U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`. -/
+theorem planar_two_graphs {F₀ A K P x₀ a b : ℝ} (hP : P ≠ 0) (hF₀ : 0 < F₀) (hx₀ : x₀ < 0)
+    (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
+    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
+      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
+    (hda : 0 < deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) a)
+    (hdb : deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) b < 0)
+    {xf qf zf : ℝ → ℝ}
+    (hx : ∀ t, HasDerivAt xf (2 * qf t) t)
+    (hq : ∀ t, HasDerivAt qf
+      (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) (xf t)) t)
+    (hz : ∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t)
+    (hE : ∀ t, qf t ^ 2 = xf t * F₀ - A ^ 2 - xf t * (K - P * xf t / 2) ^ 2)
+    (hxp : ∀ t, 0 < xf t) (hzb : BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) :
+    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
+      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+      Set.range (fun t => (xf t, zf t)) =
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+  have hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b := fun t =>
+    (hsign _ (hxp t)).1 (by rw [← hE t]; positivity)
+  have hcc : Continuous (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) := by fun_prop
+  have hcc' : Continuous (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)) := by
+    have : deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) =
+        fun r => F₀ - (K - P * r / 2) ^ 2 + r * P * (K - P * r / 2) :=
+      funext fun r => deriv_cubic F₀ A K P r
+    rw [this]; fun_prop
+  have hca : a * F₀ - A ^ 2 - a * (K - P * a / 2) ^ 2 = 0 := (hroots a).2 (Or.inr (Or.inl rfl))
+  have hcb : b * F₀ - A ^ 2 - b * (K - P * b / 2) ^ 2 = 0 := (hroots b).2 (Or.inr (Or.inr rfl))
+  have hturn := planar_turn_after (c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
+    hab hcc hcc' hca hcb hpos hda hdb hx hq hE hxab
+  have hrefl : ∀ t₁, qf t₁ = 0 → ∀ s, xf (t₁ + s) = xf (t₁ - s) ∧ qf (t₁ + s) = -qf (t₁ - s) ∧
+      zf (t₁ + s) + zf (t₁ - s) = 2 * zf t₁ := fun t₁ h0 s =>
+    planar_reflect ha hab.le hx hq hz hxab h0 s
+  have hroot : ∀ r, a ≤ r → r ≤ b →
+      (r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = a ∨ r = b) := by
+    intro r h1 h2
+    rw [hroots r]
+    constructor
+    · rintro (h | h | h)
+      · exfalso; linarith
+      · exact Or.inl h
+      · exact Or.inr h
+    · rintro (h | h)
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+  exact planar_assemble (c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) hP ha hab
+    hroot hda.ne' hdb.ne hx hq hz hE hxab hturn hrefl hzb
 
 end QS.IsodynamicJoin

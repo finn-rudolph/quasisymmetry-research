@@ -79,7 +79,7 @@ theorem cubic_roots {F₀ A K P xs : ℝ} (hP : P ≠ 0) (hA : A ≠ 0) (hF : 0 
     ∃ x₀ a b : ℝ, x₀ < 0 ∧ 0 < a ∧ a < 2 * K / P ∧ 2 * K / P < b ∧ a * F₀ > A ^ 2 ∧
       (∀ r, c r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) ∧ (∀ r, c r = 0 → deriv c r ≠ 0) ∧
       (∀ r, 0 < r → (0 ≤ c r ↔ a ≤ r ∧ r ≤ b)) ∧ (∀ r, a < r → r < b → 0 < c r) ∧
-      A * (2 * K * F₀ - A ^ 2 * P) ≠ 0 := by
+      A * (2 * K * F₀ - A ^ 2 * P) ≠ 0 ∧ 0 < deriv c a ∧ deriv c b < 0 := by
   intro c
   have hcont : Continuous c := by
     simp only [c]; fun_prop
@@ -225,10 +225,24 @@ theorem cubic_roots {F₀ A K P xs : ℝ} (hP : P ≠ 0) (hA : A ≠ 0) (hF : 0 
   · intro r h1 h2
     rw [hfac r]
     exact pos_factor hP2 (by linarith) h1 h2
-  · have h1 : 2 * K * F₀ - A ^ 2 * P = P * (xs * F₀ - A ^ 2) := by linear_combination F₀ * hK * 2
-    have h2 : 0 < xs * F₀ - A ^ 2 := by rw [hK] at hpos; linarith
-    rw [h1]
-    exact mul_ne_zero hA (mul_ne_zero hP h2.ne')
+  · refine ⟨?_, ?_, ?_⟩
+    · have h1 : 2 * K * F₀ - A ^ 2 * P = P * (xs * F₀ - A ^ 2) := by
+        linear_combination F₀ * hK * 2
+      have h2 : 0 < xs * F₀ - A ^ 2 := by rw [hK] at hpos; linarith
+      rw [h1]
+      exact mul_ne_zero hA (mul_ne_zero hP h2.ne')
+    · rw [hderiv a]
+      have h1 : 0 < (a - x₀) * (b - a) := mul_pos (by linarith) (by linarith)
+      have e : (a - a) * (a - b) + (a - x₀) * (a - b) + (a - x₀) * (a - a) =
+          -((a - x₀) * (b - a)) := by ring
+      rw [e, neg_mul_neg]
+      exact mul_pos hP2 h1
+    · rw [hderiv b]
+      have h1 : 0 < (b - x₀) * (b - a) := mul_pos (by linarith) (by linarith)
+      have e : (b - a) * (b - b) + (b - x₀) * (b - b) + (b - x₀) * (b - a) =
+          (b - x₀) * (b - a) := by ring
+      rw [e, neg_mul]
+      exact neg_neg_of_pos (mul_pos hP2 h1)
 
 /-- J1.3, the algebra: with `A = 0`, `q² = x (F₀ - U²)`, the derivative along `B` of
 `z + ν q + μ q / x` is `-U + ν dq + μ (dq / x - 2q² / x²)`, and

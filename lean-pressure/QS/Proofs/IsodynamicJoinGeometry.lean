@@ -7,6 +7,7 @@ import QS.Proofs.PropagateFlat
 import QS.Proofs.IsodynamicJoinGeometryCubic
 import QS.Proofs.IsodynamicJoinGeometryLeaf
 import QS.Proofs.IsodynamicJoinGeometryLocal
+import QS.Proofs.IsodynamicJoinGeometryPlanar
 import QS.Proofs.ZeroMomentBracketCross
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
@@ -46,8 +47,7 @@ Route (departures from B4.5_J1 in brackets):
 * J1.6.2–4 [reduced to one variable: the Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ` with
   constant `β̂, γ`, so the meridian is the range of `t ↦ (x, z)(X(tβ̂))`, along which `x' = 2q`,
   `q' = c'(x)`, `z' = -U`; `meridian_two_graphs`].
-* Open, as a named lemma: the one-variable step `planar_two_graphs` (energy-zero orbit of
-  `x'' = 2c'(x)` with bounded height is two reflected graphs). -/
+* The one-variable step `planar_two_graphs` is in `IsodynamicJoinGeometryPlanar`. -/
 
 namespace QS.IsodynamicJoin
 
@@ -58,31 +58,6 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ 
   {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
 
 /-! ### Open steps -/
-
-/-- J1.6.2–4, one variable (B4.5_J1 §1): an energy-zero orbit of `x'' = 2c'(x)` with bounded
-height `z' = -U(x)` traces two graphs over `[a, b]` reflected in `z = z_c`. Open: turns are isolated
-(`q' = c'(x) ≠ 0` there), `(x, q)(t₁ + s) = (x, -q)(t₁ - s)` at a turn (uniqueness for the
-Lipschitz system), so `z(t₁ + s) + z(t₁ - s) = 2z(t₁)`; the drift over a period is constant and
-bounded, hence `0`; on a half period `x` is monotone and `z - z_c` unimodal.
-`U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`. -/
-theorem planar_two_graphs {F₀ A K P x₀ a b : ℝ} (hP : P ≠ 0) (hF₀ : 0 < F₀) (hx₀ : x₀ < 0)
-    (ha : 0 < a) (hab : a < b)
-    (hroots : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (hsign : ∀ r, 0 < r → (0 ≤ r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 ↔ a ≤ r ∧ r ≤ b))
-    (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
-    (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
-      deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
-    {xf qf zf : ℝ → ℝ}
-    (hx : ∀ t, HasDerivAt xf (2 * qf t) t)
-    (hq : ∀ t, HasDerivAt qf
-      (deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) (xf t)) t)
-    (hz : ∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t)
-    (hE : ∀ t, qf t ^ 2 = xf t * F₀ - A ^ 2 - xf t * (K - P * xf t / 2) ^ 2)
-    (hxp : ∀ t, 0 < xf t) (hzb : BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) :
-    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
-      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
-      Set.range (fun t => (xf t, zf t)) =
-        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
 
 /-! ### Inputs from the setting -/
 
@@ -700,6 +675,8 @@ theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hpos : ∀ r, a < r → r < b → 0 < r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
     (hsimple : ∀ r, r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 = 0 →
       deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) r ≠ 0)
+    (hda : 0 < deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) a)
+    (hdb : deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) b < 0)
     (hab : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
     ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
       (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
@@ -865,7 +842,7 @@ theorem meridian_two_graphs (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (xf := fun t => ‖rotationField o e (Y t)‖ ^ 2)
     (qf := fun t => inner ℝ (cross (B (Y t)) (Z (Y t))) e)
     (zf := fun t => inner ℝ (Y t - o) e) hP hF₀ hx₀ ha hab' hroots
-    hsign hpos hsimple hxf hqf hzf (fun t => hGz _ (hYS t))
+    hsign hpos hsimple hda hdb hxf hqf hzf (fun t => hGz _ (hYS t))
     (fun t => by have := norm_pos_iff.2 (hRne _ (hYS t)); positivity) hzb
   refine ⟨zc, hf, hcont, ha0, hb0, hpos', ?_⟩
   rw [← himg]
@@ -1083,7 +1060,7 @@ theorem main : IsodynamicJoinGeometry := by
   -- J1.3 and the cubic (J1.5, J1.7)
   have hA0 : A t₀ ≠ 0 := pairing_ne_zero_of h hm hj P (A t₀) F₀ K hP hF₀ hH hFS hGρ hGz
   have hx₁ : 0 < ‖rotationField o e y₁‖ ^ 2 := by have := hρ y₁ hy₁; positivity
-  obtain ⟨x₀, a, b, hx₀, ha, haK, hKb, haF, hroots, hsimple, hsign, hpos, h7⟩ :=
+  obtain ⟨x₀, a, b, hx₀, ha, haK, hKb, haF, hroots, hsimple, hsign, hpos, h7, hda, hdb⟩ :=
     cubic_roots hP hA0 hF₀ hx₁ hK₁ hc₁
   -- the image of x
   have hcx : ∀ y ∈ leaf V s t₀, 0 ≤ ‖rotationField o e y‖ ^ 2 * F₀ - A t₀ ^ 2 -
@@ -1151,7 +1128,7 @@ theorem main : IsodynamicJoinGeometry := by
     x₀, a, b, hx₀, ha, haK, hKb, haF, hroots, hsimple, himage, fun y hy => ⟨?_, fun h0 => ?_⟩,
     meridian_two_graphs h hm hj (w t₀) P (A t₀) F₀ K hw hP hA0 hF₀ hG hH hA hFS
       hGρ hGz x₀ a b hx₀ ha hab hroots (fun r hr => hsign r hr)
-      (fun r h1 h2 => hpos r h1 h2) hsimple himage⟩
+      (fun r h1 h2 => hpos r h1 h2) hsimple hda hdb himage⟩
   · constructor
     · exact hturn_root y hy
     · intro hxy
