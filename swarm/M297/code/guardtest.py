@@ -4,7 +4,8 @@ usage: guardtest.py pickle N rows pairs   -> runs gbt.py logic for each guard fa
 import sys, pickle, subprocess, re
 d = pickle.load(open(sys.argv[1], "rb"))
 N, rows, pk = sys.argv[2], sys.argv[3], sys.argv[4]
-P = 65537
+import os
+P = int(os.environ.get('QP', '65537'))
 for g in d["guards"]:
     # parse a univariate polynomial in T (n,h may appear as unit factors: set n=h=1)
     s = g.replace("^", "**")

@@ -96,6 +96,13 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
     1/3+i/2. Ten more slices with Re g at special values (-1/2, 1/2, -1/4, -1/6, -1, 0, -1/7) and 5+7i: UNIT over Q
     and mod 32003 (out/cplx_6_special.txt). Scope: generic (a,b) only; special curves not excluded.
   - 13:48: g=-1/6 at order 7 over Q started (out/batch_m16_q7.txt; mod 32003 UNIT again).
+  - 13:50: reality.py (sympy, g = a+ib symbolic, both S = +-i; input out/order1_complex.txt from place.py complex
+    mode): b11 = +-3b, c03 = c21 -+ (58ab+4b)/3, P = g/(2g+1), H = 1/4, d = -(18a+1)/2, W, b20 explicit; det of the
+    reality system b^2 |2g+1|^2/4 (out/reality.txt). Proof by hand: t = P(2g+1) - g is real by d, 4H = t(2g-1)+1,
+    so H real forces t = 0.
+  - 13:53: order 5 (M4 M5 B5 only) UNIT over Q at -2+i, 1+2i, 5+7i, -1/6+i/2, i (out/cplx_5.txt) and 1/3+i/2.
+  - Corollary: H = j2/n is a global constant, so non-real places need j2 = n/4 exactly (and Re g = -(2d+1)/18).
+    For any other shear only real g occurs.
 
 ## Running / next (13:32)
 
@@ -107,9 +114,10 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 
 ## For a successor (what to do next, in order)
 
-1. Non-real g with (a,b) symbolic (result.md Sec. 2.4): the slices are fast (GB < 1 s), so the family should be
-   feasible: place.py real=False with g and gb = conj(g) both symbolic, b11 = -3S(g-gb)/2, reality values of c03,
-   P, Pb, W (linear), Groebner in (g, gb, X2, rho3, y) with the pivot guards. Expect [1] off a finite list of curves.
+1. Non-real g with (a,b) symbolic (result.md Sec. 2.4, Sec. 7): reality.py proves P = g/(2g+1), H = 1/4,
+   d = -9 Re g - 1/2, W explicit (denominator |2g+1|^2), b11 = 3S(gb-g)/2, c03 = c21 -+ (58ab+4b)/3; nonsingular
+   for b != 0. Then place.py real=False with g, gb symbolic (inverse symbols also for 2gb+1), substitute, Groebner
+   with pivot guards. Slices GB < 1 s. Expect [1] off finitely many curves.
 2. Cluster results gb_real_p / gb_real_q / unit_msolve (real g symbolic).
 3. Over Q: g=-1/6 (order 7), 6g^2+115g+10, 2g^2+61g+5 (all UNIT mod primes).
 4. Rerun X158 Theorem A checks with j2 asserted symbolic.

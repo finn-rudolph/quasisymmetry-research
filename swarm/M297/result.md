@@ -1,14 +1,16 @@
 # M297 result: the divergent full-speed end is decided locally, at the end and its conjugate
 
-**Headline (CLAIM, exact arithmetic modulo one prime).** The divergent full-speed end needs no ordinary place, no
+**Headline (CLAIM: exact arithmetic modulo primes; internal checks only).** The divergent full-speed end needs no ordinary place, no
 global identity and no compact curve. Take the end $P$ and its complex-conjugate end $\bar P$. Reality of the germ
 supplies $\bar P$ in 21 and in 25. At these two places, Riccati and the P5 reductions with common real profiles have
 no common integer-exponent solution:
 
-- **21: through order 5 with $Q,C,M,N$ only, for every $g$.** The case analysis is complete modulo 65537: a guarded
-  elimination with $t_0$ symbolic, then every pivot factor tested ([runs.txt](runs.txt)).
+- **21: through order 5 with $Q,C,M,N$ only, for every $g$.** The case analysis is complete modulo **two primes**,
+  65537 and 65521: a guarded elimination with $t_0$ symbolic, then every pivot factor tested
+  ([runs.txt](runs.txt)).
 - **25 with all pairs present** ($(1,1)$, $(2,2)$, $(3,1)$, $(3,3)$, growing and opposite): through order 6 with all
-  six P5 reductions, at $g=4/49$, $9/25$, $-1/9$ and $-1$. Order 5 is not enough.
+  six P5 reductions, at the seven sampled values $g=4/49$, $9/25$, $1/4$, $1$, $-1/9$, $-4$, $-1$ (one prime). Order
+  5 is not enough. The case $g=-1$ is X152 P's resonant one, where $L$ is free.
 
 This is the opposite of the failure point the brief expected. Ordinary regularity, the count of principal parts and
 the missing curve in 28 are all avoided, because the argument never leaves the end. If the 25 case is completed for
@@ -95,10 +97,12 @@ The point $g=-1/2$ is X151 J's second order-one branch, where $P$ is free. It co
 3. Every pivot factor is tested with the full two-end system at order 5, with $T'$ independent
    ([`code/guardtest.py`](code/guardtest.py)). All 34 are inconsistent.
 
-The same holds for both signs. The output is in [runs.txt](runs.txt).
+The same holds for both signs at 65537. It holds again at the prime 65521, for the sign $+$: there are 33 pivot
+factors, the order-5 residual polynomial again has degree 30 with all its factors among them, and all 33 are
+inconsistent. The output is in [runs.txt](runs.txt).
 
-So in 21 the lemma holds for all $g\ne0$, with $Q,C,M,N$ through order 5, modulo one prime. The scaling $n=1$ in
-step 2 is an assumption. The cheap order-one reality of $g$ is kept.
+So in 21 the lemma holds for all $g\ne0$, with $Q,C,M,N$ through order 5, modulo two primes. The scaling $n=1$ in
+step 2 is an assumption, spot-checked (§5). The cheap order-one reality of $g$ is kept.
 
 ### 25: oscillators present, two ends
 
@@ -114,7 +118,7 @@ computes a Gröbner basis of the residual over $\mathbb F_p$. $T=2/7$ unless sta
 | no first pair; $(2,2),(3,1),(3,3)$ growing and opposite (the setting of K, L) | 5 | all six | consistent, dim 1 (the scaling $n$) |
 | same | 6 | all six | **inconsistent** |
 | all pairs | 5 | all six | consistent (msolve basis) |
-| **all pairs**, $g=4/49$, $9/25$, $-1/9$ | 6 | all six | **inconsistent** (msolve unit, exact linear algebra) |
+| **all pairs**, $g=4/49$, $9/25$, $1/4$, $1$, $-1/9$, $-4$ | 6 | all six | **inconsistent** (msolve unit, exact linear algebra) |
 | **all pairs**, $g=-1$ ($T=j$; $\lambda,\lambda'\ne0$) | 6 | all six | **inconsistent** |
 
 "First only" sets $B_2=0$. At generic $g$ this is a restriction on the profiles through J (1), so these rows cover a
@@ -198,8 +202,9 @@ cannot inherit Lemma E2, and does not need to.
 - **On the workstation, symbolic $T$ only worked over $\mathbb F_p$.** Singular `eliminate` on the full system ran
   over 590 s, msolve 0.11 refuses `-e` with 40 eliminated variables, and the guarded elimination over $\mathbb Q$
   swells. msolve on the residual works: under 2 s.
-- **One prime only** (65537). CLAIM level throughout. Only internal checks so far: the chart against X151 J at order
-  one; the engines Singular and msolve on the same equations.
+- **Primes.** 21 is done at two primes; everything in 25 uses one prime (65537). CLAIM level throughout. Only
+  internal checks so far: the chart against X151 J at order one; the engines Singular and msolve on the same
+  equations.
 - **Not tested:** $r=-2/3$ in 21.
 - **(E2) is an input.** Fractional exponents are excluded by the kept tests only below the orders where they were
   proved (X151: the first noninteger exponent at any order is $3/5$ or $3/2$, by the minor gcd in $R$). Logarithms
@@ -215,7 +220,8 @@ cannot inherit Lemma E2, and does not need to.
    workstation it is too slow, probably in `factor` of large contents. Then run `resms.py` on its residual, factor
    with `fac.py`, and test each factor with an all-pairs version of `gbt.py`. Use two primes, and also $g=1/2$ and
    complex $g$ (a second parameter $T'$).
-2. **21 at a second prime, and $n$ symbolic** in the residual elimination (msolve timed out at 300 s with $n,h$ free).
+2. **21 with $n$ symbolic** in the residual elimination (msolve timed out at 300 s with $n,h$ free), or a proof
+   that $n$ scales out.
 3. **The short form.** Find the few coefficient differences between the two ends that give the contradiction, in the
    way X165 uses two comparisons. That is the proof one would write and formalize.
 4. **Referee.** Re-derive from X161's complex disk ([corner.py](../X161/corner.py)) rather than X162's exporter.

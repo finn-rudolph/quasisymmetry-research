@@ -10,7 +10,9 @@ from flint import fmpq_mpoly_ctx, fmpq
 from qslib import singular
 from fractions import Fraction
 
-P, JV = 65537, 256
+import os
+P = int(os.environ.get('QP', '65537'))
+JV = next(x for x in range(2, P) if x * x % P == P - 1) if P != 65537 else 256
 N = int(sys.argv[1]); ROWS = sys.argv[2]; pk = sys.argv[3]
 fco = [int(c) for c in sys.argv[4].split(",")]
 extra = {"0": [], "1": ["lam", "O"]}[pk]
