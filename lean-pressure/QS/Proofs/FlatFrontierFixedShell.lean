@@ -26,6 +26,7 @@ structure Shell (d : FlatCollar) where
   a : ℝ
   b : ℝ
   strength_pos : 0 < F
+  pressure_ne : P ≠ 0
   pairing_ne : A ≠ 0
   gap : 2*K*F - A^2*P ≠ 0
   left : 0 < a
@@ -62,7 +63,7 @@ theorem square_range :
 theorem shell_exists (hJ : IsodynamicJoinGeometry) (hC : FlatFrontierEstimates)
     (hjet : ∀ i, HasFluxStrengthJet d.B d.X d.t₀ i)
     {ε : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε G) : Nonempty (Shell d) := by
-  obtain ⟨w,p,a,f,k,-,-,ha,hf,hgap,hgeom,-,l,r,-,hl,hlk,hkr,hlf,-,-,hrange,hturn,-⟩ :=
+  obtain ⟨w,p,a,f,k,-,hp,ha,hf,hgap,hgeom,-,l,r,-,hl,hlk,hkr,hlf,-,-,hrange,hturn,-⟩ :=
     hJ _ _ _ _ _ _ _ _ _ _ _ _ _ hv.frontier hv.below (hjet 1)
   let g (x) := cross (d.B x) (d.Z x)
   let T (x) := cross (d.frame.E x) (‖g x‖⁻¹ • g x)
@@ -79,7 +80,7 @@ theorem shell_exists (hJ : IsodynamicJoinGeometry) (hC : FlatFrontierEstimates)
     rfl
   have hz' (m) : radialT d m = 0 ↔ inner ℝ (g (center d m)) d.e = 0 := by
     rw [hz,mul_eq_zero,or_iff_right (hv.regular.ell_pos (center_reg hv m)).ne']
-  refine ⟨⟨f,a,k,p,l,r,hf,ha,right_ne_zero_of_mul hgap,hl,hlk.trans hkr,hlf,
+  refine ⟨⟨f,a,k,p,l,r,hf,hp,ha,right_ne_zero_of_mul hgap,hl,hlk.trans hkr,hlf,
     (square_range hv).trans hrange,?_,?_,?_,?_,?_,fun m =>
       (hz' m).trans (hturn _ (join_mem hv m)).1⟩⟩
   · intro m
