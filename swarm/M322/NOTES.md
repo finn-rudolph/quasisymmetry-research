@@ -1,4 +1,4 @@
-STATUS 16:21 | now: kappa_force_jet (A.1–A.2, D(Bκ)=0 on join) | since last: kappa_rotation_jet PROVED; merged origin/swarm; INBOX read (work until ~18:04) | next: A.1 vertical force balance on known side + Cl + L0
+STATUS 16:42 | now: result.md | since last: kappa_force_jet PROVED; meridian_closure and profile_row_middle fully proved, axioms [propext, Classical.choice, Quot.sound] | next: result.md, commit, sync
 
 # M322 notes
 
@@ -29,3 +29,15 @@ STATUS 16:21 | now: kappa_force_jet (A.1–A.2, D(Bκ)=0 on join) | since last: 
   ⟨G,Z⟩ ≡ 0 differentiated along r⊥, DZ r⊥ = e × r⊥ = R = Z; ⟨Z, e⟩ = 0), Dx(Z) = 2⟨r⊥, R⟩ = 0, Ds(Z) = 0.
   So Zκ = 0 on O ∩ U₋, D(Zκ) = 0 there; D(Zκ) continuous at y; limit along t ↦ X t u, t ↑ t₀.
 * Only open lemma now: `kappa_force_jet` (A.1–A.2).
+
+## 16:40 kappa_force_jet proved — both targets fully proved
+* Q = H'/wf with H = p̂ + Φpoly/2 (p = p̂(s) on V by leaf-constancy; F = Φpoly(s) + r by definition of r).
+  Q C² at t₀ (H smooth on I, wf t₀ = w ≠ 0); Q t₀ = P from hS's ∇(p+F/2) = P G and Dr = 0 on S₀.
+* On U₋ (Z = R): f = −x⟨B,e⟩ (R × r⊥ = −x e), Dx(B) = 2⟨B, r⊥⟩ = 2⟨G, e⟩ = 2 wf(s) Ds(e) (R × e = r⊥),
+  ⟨DB B, e⟩ = D(p+F/2)(e) = H'(s) Ds(e) + Dr(e)/2 (accel_eq) ⇒ Dκ(B) + Dr(e)/2 = 0 (A.1).
+* `fderiv_eq_zero_of_below` (limit along t ↦ X t u, t ↑ t₀) ⇒ D(Bκ + ½ Dr(·)e) = 0 at S₀; D²r = 0 (L0) ⇒ D(Bκ) = 0.
+* `fluxRemainder` got `@[expose]` (Flux module, mine).
+* #print axioms: meridian_closure, profile_row_middle, kappa_*, first_integral_jet, profile_rows_geom,
+  closureIntegral_of_curve, fderiv_fderiv_fluxRemainder, meridian_curve, IsodynamicJoinGeometry.proof,
+  rot_eq_on_join, gradient_eq_deriv_smul: [propext, Classical.choice, Quot.sound].
+  QS.IsodynamicJoinShear.proof: + sorryAx (via shear_formula, lane M323).

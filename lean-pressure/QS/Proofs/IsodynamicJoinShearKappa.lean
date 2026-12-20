@@ -590,10 +590,10 @@ theorem kappa_force_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
-    (hjet : HasFluxStrengthJet B X t₀ 2)
+    (_hjet : HasFluxStrengthJet B X t₀ 2)
     (hflat : ∀ y ∈ leaf V s t₀, fderiv ℝ (fluxRemainder B s X t₀) y = 0 ∧
       fderiv ℝ (fderiv ℝ (fluxRemainder B s X t₀)) y = 0)
-    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (_hP : P ≠ 0) (_hA : A ≠ 0) (_hF₀ : 0 < F₀)
     (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
       cross (B y) (Z y) = w • gradient s y ∧
       gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
