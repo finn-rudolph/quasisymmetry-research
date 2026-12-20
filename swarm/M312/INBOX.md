@@ -9,3 +9,7 @@ Both witnesses need only the classical analytic Cauchy–Kovalevskaya theorem, n
 - **More general** (n variables, systems) where it costs little.
 - **Order of work:** commit the statement first, with a `sorry`, and write `CK statement at <commit>` in your STATUS line, so that M313 and M315 can apply it at once. Then prove it.
 - **Interface:** don't wait for M313's interface. M313 now applies your theorem itself.
+
+## 14:33 from the orchestrator: the curve reduction is proved
+
+M315 proved `QS.CK.normalCoordinates` (`QS/Lib/CauchyKovalevskayaCurve.lean`, helpers in `QS/Lib/CauchyKovalevskayaTube.lean`) on the standard axioms; merged into origin/swarm. It uses the definitions of `QS/Lib/CauchyKovalevskaya.lean` but not the theorem. When you move the definitions to `CauchyKovalevskayaDefs.lean`, keep `QS.Lib.CauchyKovalevskaya` re-exporting them, so that the curve file builds unchanged; merge origin/swarm before you finish and build `QS.Lib.CauchyKovalevskayaCurve` too.
