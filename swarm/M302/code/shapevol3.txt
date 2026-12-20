@@ -1,0 +1,5 @@
+ellipse 1.00 x 0.80 mode nu = 2.226851: guard 1e-03: min residual 2.492e-03 at min|l1|/max|l1| = 1.00e-03; guard 1e-01: min residual 3.385e-02 at min|l1|/max|l1| = 1.00e-01
+ellipse 1.00 x 0.80 mode nu = 3.764779: guard 1e-03: min residual 2.379e-01 at min|l1|/max|l1| = 1.00e-03; guard 1e-01: min residual 7.321e-02 at min|l1|/max|l1| = 1.00e-01
+ellipse 1.00 x 0.80 mode nu = 5.634249: guard 1e-03: min residual 2.945e-02 at min|l1|/max|l1| = 1.00e-03; guard 1e-01: min residual 3.303e-01 at min|l1|/max|l1| = 1.00e-01
+ellipse 1.00 x 0.60 mode nu = 2.842435: guard 1e-03: min residual 1.317e-03 at min|l1|/max|l1| = 1.00e-03; guard 1e-01: min residual 1.825e-02 at min|l1|/max|l1| = 1.00e-01
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

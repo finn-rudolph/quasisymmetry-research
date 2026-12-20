@@ -1,11 +1,11 @@
-STATUS 12:59 | now: locking test of the 2/3 island, 17 lines for 2000 turns (lock_eps005.txt, background, until about 13:22); final result.md has its slot | since last: amplitude 0.002 scans done (resonance present, island not resolved at 400 turns, test inconclusive); two identical scans ran concurrently by my mistake (NOTES 12:46-13:00) | next: locking result into result.md and kam.md, final sync by 14:05
+STATUS 13:40 | now: returning | since last: RK4 step doubling (scan_eps005_h256.txt) leaves the 2/3 plateau unchanged (differences at most 1.3e-6); result.md, kam.md complete; no run pending | next: none (lane ends)
 
 # M289 notes
 
 Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:35. Clock times in this file are from
 `date`; the first two status lines of
 the morning carried estimated times that were wrong (real times 10:06 and 10:27), the 12:42 line
-committed in 29c92d9 was written at 12:37, and the 13:01 line of 78ebced at 12:59.
+committed in 29c92d9 was written at 12:37, the 13:01 line of 78ebced at 12:59, and the 13:42 line of 3667ea8 at 13:40.
 
 ## Orientation (10:10)
 - On an irrational torus QS depends only on the trace B|_S (invariant measure unique). So the problem is a normal
@@ -169,5 +169,23 @@ a boundary case. No later message (checked 10:55).
   periods), as a locking test. Inside an island the averaged transform should approach 2/3 much more closely
   than the 3.3e-4 of the 400-turn scan.
 
+## 12:59–13:24
+- lock_eps005.txt (17 lines, rho0 in [0.01155, 0.01235], 2000 turns, 12:59 to 13:22): the 12 lines in [0.0116,
+  0.01215] have averaged iota = 2/3 within 3e-5 (ten within 3e-6); 0.01155 gives 0.66569 and 0.0122, 0.01225,
+  0.0123, 0.01235 give 0.66752, 0.66789, 0.66817, 0.66843, with half-half about 1e-6 (quasi-periodic). Island
+  chain at 2/3, width 5.5e-4 to 6.5e-4 in rho0 along theta = phi = 0. Three lines near the edges deviate by
+  about 2e-5 with large half-half: maybe a thin chaotic layer, not resolved. numerical.
+- flat.md: the "defect has finite order k" wording for the indicial exception replaced by "the indicial
+  argument allows a defect of order k"; one sentence noting that no side of a sheared torus has all lines
+  closed. result.md: the same, and the Theorem Q remark corrected (13:06).
+- Heuristic labels added where the Jordan-block reading of trace_probe.py was stated as fact (kam.md,
+  result.md).
+
+## 13:24–13:40
+- extend.py got an option steps=N (RK4 steps per turn, default 128, printed in the output). scan_eps005_h256.txt
+  (256 steps, same 33 lines, 400 turns, 13:28 to 13:40): differences to scan_eps005.txt at most 1.3e-6 (read off
+  the tables), plateau extremes +3.310e-4 / -3.301e-4. The run passed the 10-minute foreground limit and
+  finished in the background; no second copy was started.
+
 ## Not done
-- No numerical search. No cluster request. No run pending.
+- No cluster request. No run pending (all background tasks have reported completion).

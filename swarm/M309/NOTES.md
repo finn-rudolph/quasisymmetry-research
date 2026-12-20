@@ -1,4 +1,4 @@
-STATUS 12:56 | now: GS b_5 (gs5.py running), result.md | since last: P8 strict fibre: odd b_5 = t2 orbit, even b_5 fixed by (b20,j2,j4,pp6) | next: cmp8, result.md
+STATUS 13:45 | now: done (result.md written) | since last: GS order 5 = strict P8 at 3 rational samples; gs5.py symbolic stopped by timeout (unfinished) | next: none (lane ends)
 
 # M309 notes
 
@@ -41,5 +41,18 @@ Start 12:17 EST, deadline 14:17 EST (2 h). Cores 14-15, 3 GB.
 - Strict P_N (N = 5, 6, 7) = GS truncation through shape degree N-3 (mod t1 gauge), with b_{N-2}, b_{N-1},
   f_{N-2}, f_{N-1} free (not read). So: larger than GS truncations at every fixed order, but converging (lag 2).
 
+9. `rows_b5fun.py`, `oq3.py` -> `oq3.txt`: non-QS b_5(l): m = 5 rows read only b_5' (linearly); with beta_4 and
+   I6 constant the b_5' terms vanish; the l-mean of (R6) is the QS (R6)_0. No strict P6 extension off the P6
+   relations, even with non-QS b_5.
+10. GS order 5: `gs5q.py` (all at once) and `gs5f.py` (degree by degree) at sample (3/7, -2/5, 5/11, -1/3, 2/9):
+   all 22 coefficients of b_2..b_5, f_2..f_5 = strict P5..P8. PASS both. Samples 2 (-1/5, 3/4, -2/7, 5/6, -7/3)
+   and 3 (11/13, -5/3, 1/4, -3/8, 6/5): `gs5f_2.txt`, `gs5f_3.txt`, PASS. Order 5 is CLAIM (sample points).
+
 ## Dead ends
-- none so far.
+- `gs5.py` (symbolic profiles, all psi_j unknowns at once): too slow (> 50 min, killed by SW_TIMEOUT, no output).
+  Use `gs5f.py sym` (degree by degree) instead; not run for lack of time. `gs5.txt` holds only the stop message.
+  `cmp8.py` (comparison for gs5.py's output) is therefore unused.
+
+## If continued
+- `gs5f.py sym` with interleaving (fix f3 at map degree 3 before solving psi_5, psi_6) to make order 5 exact.
+- A general proof of "rows m + (R_{m+1})_0 = GS degree m+1 through the Boozer map" on constant data (result.md §6).

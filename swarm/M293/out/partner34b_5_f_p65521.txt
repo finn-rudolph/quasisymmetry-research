@@ -1,0 +1,14 @@
+bounded side: free [('A', 'V', 6)] | equations [('C0', 7), ('M0', 3), ('M3', 22), ('Q6', 34), ('M6', 137), ('M9', 836), ('M12', 2981), ('M15', 8694)] | 20 s
+   C0 7 ['vH', 'vW', 'vZ', 'vc12', 'vc30', 'vd', 'vnu']
+   M0 3 ['vc12', 'vc30', 'vnu']
+   M3 22 ['vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vnu']
+   Q6 34 ['vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vd', 'vni', 'vnu']
+   M6 137 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+   M9 836 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+   M12 2981 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+   M15 8694 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+partner f d = 4
+    pc30 ['H'] -(48*H + 65)/240
+    pC3 ['C', 'H', 'L'] -20*C + 68*H + 20*L - 225
+    pC4 ['C', 'H', 'L', 'W'] 4*C + 12*H + 28*L + 32*W - 25
+partner f : char 65521 : variables ['vA', 'vC', 'vF', 'vH', 'vI4', 'vL', 'vN', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu', 'zh', 'zn'] | equations ['pc30', 'pC3', 'pC4', 'bC0', 'bM0', 'bM3', 'bQ6', 'bM6', 'bM9', 'bM12', 'bM15'] | dim -1 | UNIT | 5 s

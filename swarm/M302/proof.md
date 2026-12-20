@@ -140,7 +140,12 @@ The left side does not depend on sigma, so d_sig beta_s does not either, and per
 applies.
 
 **Collinear critical points**, on a line L_c. Then eta = eta0(s) + c(s,sig) eta1(s), where eta1 is the rotation
-about L_c. If c does not depend on sigma, the previous paragraph applies. Otherwise two values of c in (V) show
+about L_c. If c does not depend on sigma, the previous paragraph applies. (Its argument only uses eta = eta(s).
+Non-collinear points force d_sig eta = 0 at that s, so if they occur for a dense set of s in an interval, then
+d_sig eta = 0 on the whole interval by continuity. Otherwise there is an open interval on which d_sig eta(s,.) is
+not identically 0 for every s, and the critical points are collinear for every s. There, d_sig l^eta vanishes at the
+zeros of mu, so d_sig eta lies in R eta1(s). Fix sig* with eta(s,sig*) != eta(s,0). Locally in s,
+eta0 = eta(s,0), eta1 = eta(s,sig*) - eta(s,0) and c are then smooth.) Otherwise two values of c in (V) show
 that l^mu1 := nu l^eta1/mu and l^mu0 := (nu l^eta0 - Om h)/mu are affine, and
 eps = (beta_s eta + mu0 + c mu1)/I. MC splits into two parts:
 
