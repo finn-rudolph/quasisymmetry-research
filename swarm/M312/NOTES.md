@@ -1,4 +1,4 @@
-STATUS 14:47 | now: QS.CauchyKovalevskaya proved except the named lemma CK.quasilinearLocal (quasilinear first-order CK) | since last: germUniqueness proved; localExistence reduced to quasilinear CK for (u,uₛ,uₜ,uₛₛ,uₜₛ,uₜₜ) | next: result.md, final checks
+STATUS 14:52 | now: done: QS.CauchyKovalevskaya proved except the named lemma CK.quasilinearLocal; result.md written | since last: quasilinear reduction, proof.md, checks | next: none (lane complete)
 # M312 notes
 
 Task (13:58 scope change): prove `QS.CauchyKovalevskaya` (`lean-pressure/QS/Lib/CauchyKovalevskaya.lean`), statement
