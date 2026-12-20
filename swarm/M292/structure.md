@@ -110,19 +110,32 @@ and $\log p$ has a finite limit: $p\not\to0$, a contradiction. $r_0=-1$ is symme
 $M=\exp(-\tfrac{i\pi}2(r_0+1)\sigma_3)$. ∎
 
 Evidence: [exponent.py](exponent.py) → [exponent.txt](exponent.txt): 16 points, $|\Theta-\tfrac\pi2(1+r_0)|\le10^{-9}$
-(float64; typically $10^{-14}$).
+(float64; typically $10^{-14}$). [exponent_mp.py](exponent_mp.py) → [exponent_mp.txt](exponent_mp.txt): two points,
+agreement in all 28 digits printed. In the brief's Frenet terms: [frenet_check.txt](frenet_check.txt).
 
 **The fixed line and resonance.** $\{a=b=0\}$ is a line of fixed points of $V$, repelling with rates $1-r_0$ and
 $1+r_0$. The leaf $\{\Theta=\tfrac\pi2(1+r_0)\}$ is the unstable manifold $W^u(r_0)$ of $(0,0,r_0)$. **The angle is
 rational, $\Theta=\pi p/q$, exactly when the two rates are commensurable**: $(1-r_0):(1+r_0)=(q-p):p$. Then the orbit
 is a convergent power series in $x^{4/q}$ at the origin.
 
-**Coordinates on the set of orbits.** $(r_0,c_0)\in(-1,1)\times\mathbb R$, with $c_0=\lim(U+2r_0s)$. They are
-canonical: $dr\wedge dU=dr_0\wedge dc_0$ on every slice $s=$ const (the flow in $(U,r)$ is Hamiltonian with
-$H=-r^2-\tfrac12e^{2s}\cosh U$). That every $(r_0,c_0)$ occurs exactly once is the unstable-manifold theorem for the
-normally repelling fixed line plus linearisation of a planar node: **proof in outline only**; supported by
-[closed.py](closed.py). The reflection $(U,r,r_0,c_0)\mapsto-(U,r,r_0,c_0)$ is the mirror image of the curve
-($\Theta\mapsto\pi-\Theta$); the physical family is $U>0$.
+**Proposition 3′ (coordinates on the set of orbits).** For every orbit with $p,q>0$ the limit
+$c_0=\lim_{s\to-\infty}(U+2r_0s)$ exists, and the map orbit $\mapsto(r_0,c_0)$ is a bijection onto
+$(-1,1)\times\mathbb R$. The coordinates are canonical: $dr\wedge dU=dr_0\wedge dc_0$ on every slice $s=$ const (the
+flow in $(U,r)$ is Hamiltonian with $H=-r^2-\tfrac12e^{2s}\cosh U$, and at $s\to-\infty$ it is the free flow).
+
+*Proof.* Since $pq=e^{2s}/4$, an orbit is determined by $(U,r)$ as functions of $s$. By Theorem 3, $r\to r_0$ with
+$|r_0|<1$, so $p=O(e^{(1-r_0-\epsilon)s})$, $q=O(e^{(1+r_0-\epsilon)s})$ and $\varrho:=r-r_0=\int_{-\infty}^s(p^2-q^2)$
+is $O(e^{2(1-|r_0|-\epsilon)s})$, integrable. As $U_s+2r_0=-2\varrho$, $c_0$ exists, and
+$$\varrho(s)=\int_{-\infty}^s\tfrac12e^{2s'}\sinh\Big(c_0-2r_0s'-2\!\int_{-\infty}^{s'}\!\varrho\Big)ds'.$$
+Conversely, for given $(r_0,c_0)$ the right side maps the ball
+$\{\varrho:\ \sup_{s\le s_*}|\varrho|e^{-2(1-|r_0|)s}\le R\}$, $R=e^{|c_0|+1}/(4(1-|r_0|))$, into itself and is a
+contraction there for $s_*$ negative enough: $|e^{2s}\sinh(c_0-2r_0s+\delta)|\le e^{|c_0|+|\delta|}e^{2(1-|r_0|)s}$ for
+$s<0$, the inner integral is at most $Re^{2(1-|r_0|)s_*}/(2(1-|r_0|))$, and the Lipschitz constant carries the same
+small factor. So there is exactly one solution near $-\infty$ with these data, and
+it continues to all $s$ because $E_s\le2E$. ∎
+
+The reflection $(U,r,r_0,c_0)\mapsto-(U,r,r_0,c_0)$ is the mirror image of the curve ($\Theta\mapsto\pi-\Theta$); the
+physical family is $U>0$.
 
 ## 4. The pitch is a Jacobi field; meetings are conjugate points
 
@@ -144,7 +157,8 @@ Evidence: [jfield.py](jfield.py) → [jfield.txt](jfield.txt): 16 points, signed
 **Corollary 5 (Sturm).** Since $\cosh U\ge1$, on every orbit $J$ has infinitely many zeros $x_1<x_2<\dots$, all
 simple, and $x_m\le j_{0,m}$, the $m$-th zero of the Bessel function $J_0$ (Sturm comparison with $y''+y'/x+y=0$,
 $y=J_0$; at the singular end by the Picone identity, both solutions tending to 1). So:
-- every orbit carries infinitely many meetings, the first at $2\sqrt{A^2-1}/\omega^2=x_1^2\le j_{0,1}^2=5.783\ldots$;
+- every orbit carries infinitely many meetings, the first at $2\sqrt{A^2-1}/\omega^2=x_1^2\le j_{0,1}^2=5.783\ldots$
+  (the bound $x_m\le j_{0,m}$ holds at all 216 resolved recorded meetings, [datacheck.txt](datacheck.txt) (a));
 - **the meeting surface is $S=\bigsqcup_{m\ge1}S_m$, $S_m=\{x=x_m(r_0,c_0)\}$, each sheet a graph over the orbit space
   $(-1,1)\times\mathbb R$**; $S$ has infinitely many components, so it is not algebraic;
 - on $S_m$ the angle is the coordinate $r_0$: $(r_0,c_0)$ are coordinates on each sheet in which the closure web is
@@ -152,8 +166,8 @@ $y=J_0$; at the singular end by the Picone identity, both solutions tending to 1
 
 **Corollary 6 (all closed curves of the family).** Up to similarity and reflection the closed curves of the conic
 family are in bijection with triples $(p/q,\,c_0,\,m)$: $0<p/q<1$ in lowest terms, $c_0\in\mathbb R$, $m\ge1$. The curve
-is the point $x=x_m$ of the orbit with data $(2p/q-1,c_0)$; it closes after $q$ cells. (Rests on the outline
-statement of §3.) Evidence: [closed.py](closed.py) → [closed.txt](closed.txt): 63 curves with
+is the point $x=x_m$ of the orbit with data $(2p/q-1,c_0)$, or its mirror image where $U<0$ there; it closes after
+$q$ cells. (By Proposition 3′ and Theorems 3, 4.) Evidence: [closed.py](closed.py) → [closed.txt](closed.txt): 63 curves with
 $p/q\in\{1/2,1/3,2/3,1/4,3/4,2/5,1/7\}$, frame check $|\Theta/\pi-p/q|,|z|<10^{-11}$.
 
 ## 5. Contact structure, envelopes, and the differential of the angle at a meeting
@@ -193,7 +207,9 @@ $$\sin\Theta=\cosh(c_0'/2)\;e^{-\pi c^2/16}.$$
 Evidence: [connection.py](connection.py) → [connection.txt](connection.txt) and [connection2.py](connection2.py) →
 [connection2.txt](connection2.txt): the window mean of the energy at $X=3000$ and $12000$ differs from the formula by
 amounts in the ratio $4.00$ (six orbits, $|r_0|\le0.85$), so the difference is $O(1/X)$, of relative size $4\cdot10^{-5}$
-at $X=12000$. The row $r_0=0.95$ is not converged at the start of the orbit and is no evidence either way. The formula
+at $X=12000$. The row $r_0=0.95$ is not converged at the start of the orbit and is no evidence either way. At seven
+recorded meetings of $\Gamma_0,\Gamma_1,\Gamma_3$ the two sides agree to $10^{-4}$–$10^{-7}$
+([datacheck.txt](datacheck.txt) (b), amplitude measured at $X=6000$). The formula
 is of the type known for Painlevé III connection problems; I did not locate it in the literature. Its linearisation is
 exact: for small $U$, $U=c_1J_0(x)+c_2Y_0(x)$ with
 $$r_0=-\frac{c_2}\pi=r\,J_0(x)-\tfrac12xU\,J_1(x),\qquad J(x)=J_0(x)+O(U^2).$$
