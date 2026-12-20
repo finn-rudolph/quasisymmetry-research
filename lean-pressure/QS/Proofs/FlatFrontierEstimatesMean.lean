@@ -76,7 +76,7 @@ end Param
 
 /-! ### The rotation in the chart -/
 
-theorem chart_rotate (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ}
+public theorem chart_rotate (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ}
     (hy : y.1 ∈ Icc (-d.ε) d.ε) (t : ℝ) :
     rotatePoint d.o d.e t (d.χ y) = d.χ (y + (0, 0, t)) := by
   obtain ⟨r, m, φ⟩ := y

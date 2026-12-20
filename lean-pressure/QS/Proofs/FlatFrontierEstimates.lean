@@ -6,12 +6,13 @@ import QS.Proofs.FlatFrontierEstimatesChart
 import QS.Proofs.FlatFrontierEstimatesInterpolate
 import QS.Proofs.FlatFrontierEstimatesPhysical
 import QS.Proofs.FlatFrontierEstimatesMean
+import QS.Proofs.FlatFrontierEstimatesRotating
 
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
 The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, the chart facts
 and C.1 in `FlatFrontierEstimatesChart`, C.2 in `FlatFrontierEstimatesInterpolate`,
 the σ and h items of C.3 in `FlatFrontierEstimatesPhysical`, its Ψ - ψ item in
-`FlatFrontierEstimatesMean`.
+`FlatFrontierEstimatesMean`, C.5 in `FlatFrontierEstimatesRotating`.
 None of the parts reads the flux jets: they use only `FlatCollar.Valid`. -/
 
 namespace QS.FlatCollar
@@ -23,11 +24,6 @@ open Set
 /-- C.3, second item: the field minus the reference field. -/
 public theorem star_bound (d : FlatCollar) (hd : d.Valid) :
     d.VectorBound 1 (d.B - d.star) := sorry
-
-/-- C.5. The rotating mean is quadratic: B4.5 §3.3, "Proof of C.5". -/
-public theorem rotatingMean_bound (d : FlatCollar) (hd : d.Valid) :
-    ∀ γ ∈ Ioo (0 : ℝ) 1, ∃ C : ℝ, 0 < C ∧ ∃ η ∈ Ioc 0 d.ε,
-      ∀ τ ∈ Ioc 0 η, ∀ x ∈ d.slab τ, ‖d.rotatingMean x‖ ≤ C * d.F τ ^ (2 - γ) := sorry
 
 /-- Rule 3, smooth substitution. Generic: it needs only `0 ≤ F` and `F → 0` on short slabs. -/
 public theorem smoothSubstitution_of (d : FlatCollar) (hF0 : ∀ τ ∈ Ioc 0 d.ε, 0 ≤ d.F τ)
@@ -80,5 +76,6 @@ end QS.FlatCollar
 open QS.FlatCollar in
 public theorem QS.FlatFrontierEstimates.proof : QS.FlatFrontierEstimates := by
   intro d hd _
-  exact ⟨departure_flat_of_valid d hd, departure_bound_of_valid d hd, mean_bound_of_valid d hd, star_bound d hd,
-    sigma_bound_of_valid d hd, source_bound_of_valid d hd, closureRules_of d hd, rotatingMean_bound d hd⟩
+  exact ⟨departure_flat_of_valid d hd, departure_bound_of_valid d hd, mean_bound_of_valid d hd,
+    star_bound d hd, sigma_bound_of_valid d hd, source_bound_of_valid d hd, closureRules_of d hd,
+    rotatingMean_bound_of_valid d hd⟩

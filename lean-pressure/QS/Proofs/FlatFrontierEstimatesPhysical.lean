@@ -102,14 +102,14 @@ public theorem fderiv_eq_chart (d : FlatCollar) (hd : d.Valid) {E : Type*}
   rw [hc, ← he, ContinuousLinearMap.inverse_equiv]
   simp
 
-theorem chartInv_smooth (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} (hy : y ∈ d.box) :
+public theorem chartInv_smooth (d : FlatCollar) (hd : d.Valid) {y : ℝ × ℝ × ℝ} (hy : y ∈ d.box) :
     ContDiffAt ℝ ∞ (fun z => ContinuousLinearMap.inverse (fderiv ℝ d.χ z)) y := by
   obtain ⟨e, he⟩ := chart_equiv d hd hy
   have h1 : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (fderiv ℝ d.χ y) :=
     he ▸ contDiffAt_map_inverse e
   exact h1.comp y ((hd.chart y hy).1.fderiv_right (by simp))
 
-theorem fderiv_chart_periodic (d : FlatCollar) (p : ℝ × ℝ × ℝ)
+public theorem fderiv_chart_periodic (d : FlatCollar) (p : ℝ × ℝ × ℝ)
     (hp : ∀ y : ℝ × ℝ × ℝ, |y.1| < d.ε → d.χ (y + p) = d.χ y) {y : ℝ × ℝ × ℝ}
     (hy : |y.1| < d.ε) : fderiv ℝ d.χ (y + p) = fderiv ℝ d.χ y := by
   have hO : IsOpen {y : ℝ × ℝ × ℝ | |y.1| < d.ε} :=
