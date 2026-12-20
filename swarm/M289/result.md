@@ -191,8 +191,8 @@ order 10, from Laplace's equation in normal coordinates of $S$, and field lines 
       $10^{-6}$. Their transforms, $0.66569$ and then $0.66752$ rising, are about $10^{-3}$ from $2/3$.
     - So the lines inside are locked to $2/3$: an island chain. Along the line $\vartheta=\varphi=0$ its width
       in $\rho_0$ is between $5.5\cdot10^{-4}$ and $6.5\cdot10^{-4}$, about $0.2\%$ of the minor radius.
-- **Size.** The $(3,2)$ harmonic needs toroidal number 2, so it is of order $\epsilon^2$, and the island width
-  is of order $\epsilon$. The line from $\rho_0=-0.012$ lies next to $4/7$, which needs toroidal number 4. Its
+- **Size** (heuristic; the amplitude test above is inconclusive). The $(3,2)$ harmonic needs toroidal number
+  2, so it is of order $\epsilon^2$, and the island width should be of order $\epsilon$. The line from $\rho_0=-0.012$ lies next to $4/7$, which needs toroidal number 4. Its
   half-run difference is $9\cdot10^{-6}$. The first-order perturbation has toroidal number 1, and no
   rational $1/m$ lies in the range of $\iota$ near $S$.
 
