@@ -182,7 +182,9 @@ do_run() {
   # the Claude Code session with it). A run inside the slice is killed alone when the total is reached.
   if [ -z "${SW_ULIMIT:-}" ] && systemd-run --user --scope --quiet -p MemoryMax=64M true 2>/dev/null; then
     unit="sw-$id-$$-$RANDOM"
-    total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - 6 )); [ "$total" -ge 4 ] || total=4
+    # The reserve outside the slice: 6 GB, or the whole number in $STATE/slice_reserve_gb (the user, 20 Dec: 3).
+    reserve=$(cat "$STATE/slice_reserve_gb" 2>/dev/null || echo 6); [[ "$reserve" =~ ^[0-9]+$ ]] || reserve=6
+    total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - reserve )); [ "$total" -ge 4 ] || total=4
     systemctl --user set-property --runtime swarm.slice "MemoryMax=${total}G" MemorySwapMax=0 2>/dev/null || true
     wrap=(systemd-run --user --scope --quiet --slice=swarm.slice --unit="$unit" -p "MemoryMax=${mem}G" -p MemorySwapMax=0)
   else
@@ -291,7 +293,9 @@ do_lean() {
   [[ "$t" =~ ^[1-9][0-9]*$ ]] || die "SW_TIMEOUT: whole seconds, not '$t'"
   if [ -z "${SW_ULIMIT:-}" ] && systemd-run --user --scope --quiet -p MemoryMax=64M true 2>/dev/null; then
     unit="sw-lean-$id-$$-$RANDOM"
-    total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - 6 )); [ "$total" -ge 4 ] || total=4
+    # The reserve outside the slice: 6 GB, or the whole number in $STATE/slice_reserve_gb (the user, 20 Dec: 3).
+    reserve=$(cat "$STATE/slice_reserve_gb" 2>/dev/null || echo 6); [[ "$reserve" =~ ^[0-9]+$ ]] || reserve=6
+    total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - reserve )); [ "$total" -ge 4 ] || total=4
     systemctl --user set-property --runtime swarm.slice "MemoryMax=${total}G" MemorySwapMax=0 2>/dev/null || true
     wrap=(systemd-run --user --scope --quiet --slice=swarm.slice --unit="$unit" -p "MemoryMax=${mem}G" -p MemorySwapMax=0)
   else

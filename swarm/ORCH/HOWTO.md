@@ -17,7 +17,9 @@ referee) gets the file rewritten to its cores; a brief writer's first test gets 
 lane and an agent under its ID on different cores at the same time: resume a paused lane after its referee, on the
 cores its file names.
 
-Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less 6 GB, so 9 GB), independent lanes'
+Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less a reserve: 6 GB, so 9 GB, or the
+number in `swarm/.state/slice_reserve_gb`; 3 from 20 Dec, when the user stopped running programs: 12 GB; a worktree
+needs the file in its own `swarm/.state` and the current `swarm/sw`), independent lanes'
 scopes included. When agents run side by side, give each a memory share in its prompt, sized by what is actually
 free (`free -m`, available, less a margin for the desktop), not by a fixed 9 GB (the user, 10 Dec); the slice's cap
 stays as the safety net (`swarm/sw` sets it again on every run; past it, a run is killed alone). `SW_MEM_GB` takes whole numbers (`3.5` skips `swarm/sw`'s check of
