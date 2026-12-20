@@ -1,4 +1,4 @@
-STATUS 12:23 | now: J1 assembled and building; proving the named open lemmas | since last: cubic, leaf, local, main files build; J1.proof depends on 3 named sorry lemmas (J1.3 pairing_ne_zero_on_join, J1.6.1 turn_second_derivative, J1.6.2-4 meridian_two_graphs) + inherited B4.1a/B4.1d stubs | next: turn_second_derivative (pointwise), then J1.3
+STATUS 12:36 | now: reassessing J1.3 / J1.6.2-4 | since last: J1.6.1 turn_second_derivative proved pointwise; J1.proof depends on 2 named sorry lemmas (J1.3 pairing_ne_zero_on_join, J1.6.2-4 meridian_two_graphs) + inherited B4.1a/B4.1d stubs | next: try J1.3 or partial J1.6.2-4, result.md by 15:00
 
 # M305 notes (J1 `QS.IsodynamicJoinGeometry`)
 
