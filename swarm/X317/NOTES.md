@@ -1,0 +1,3 @@
+STATUS 09:57 | now: English companion statements and witnesses | since last: read rules, brief, B4, M280 split and local interfaces | next: encode eight Props and test examples
+Work in lean-pressure/ and swarm/X317/ on X317 (base 384aa1c). Cores 2-3, 4 GB, until 13:56. See BRIEF.md and rules/lean/STATEMENT_LANE.md. Only cached targeted builds. At updates read INBOX and check for M280/REVIEW, commit and sync. No inbox or M280 review at start.
+B4.2 is the assembly. Use M280's one-family translation and jet predicates. The resonant family of 01 and the explicit rotation action cover the varying case. Separate exact witness statements needed for the isodynamic examples, where the geometric constructions are not small Lean proofs.
