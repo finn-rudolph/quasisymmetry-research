@@ -1,4 +1,4 @@
-STATUS 07:32 | now: rotational total pressure, active pressure and closed lines | since last: all resonances and all constant pressure with nonclosed line, CLAIM | next: remove further geometric assumptions
+STATUS 07:54 | now: multiple winding and applications | since last: M183 two-circle conjecture false at winding zero, all rational and monotone degree one rigid, CLAIM | next: actual equilibrium mechanisms
 
 # X314 working record
 
@@ -76,3 +76,11 @@ $$
            w=(c+hL'\beta)/\alpha'.
 $$
 Thus if two branches project to the same data, subtract and divide by $\alpha'_1-\alpha'_2$. This gives $P G+b FC+e M=0$ with $b,e$ constant along the line. At a turning endpoint $\alpha'=0$, one has $b=w_0$ and $\dot U=\beta(P C+w_0 M)$. Additional folds where $U=0$ may occur at critical strength times. No contradiction yet. Other possible uses of Theorem J §4 include analytical continuation in the projected orbital parameter even in the presence of folds, and an averaged metric on the disk of closed lines. No active runs, cluster requests or inbox messages. Both unrestricted problems still open. Local cutoff 10:23 EST.
+
+## 07:54
+
+**CLAIM**, [two-circles.md](two-circles.md). Settled the **rational** two-circle problem in M183 §5 by strict Jensen on the inner Fourier weights and M183 D.2. For all analytic data both windings agree by comparison of $C(z)+C(r^2z)$ with the outer trace, and $k\le r^{|w|}$ with equality only on monomials. Nonmonomials require $k>1/3$ and both signs of $\log(|C|/k)$, where $C$ is the analytic continuation of the inner trace to the outer circle. If the outer phase is monotone of winding $\pm1$, harmonic univalence and lifting a straight segment force one strict sign and hence a monomial. **The full conjecture of M183 §5.5 is false**, for every pair of radii. Use the implicit function theorem near the constant trace with zero winding. After dividing out two orders the linearized variance of the Poisson extension at $\cos\theta$ in mode $j$ has only mode $j-1$, allowing bounded inversion in the appropriate analytic strips. The resulting nonrational examples have nonzero positive first harmonic. Their phases oscillate and they fail regular limiting Boozer spacing at winding zero. Thus this solves an auxiliary problem, not the pair question. Multiple monotone winding at the limiting test remains open.
+
+**CLAIM**, [zero-current.md](zero-current.md). A short recurrence argument, also a case of X170 Jacobi, gives rotation for **all** vacuum fields with rotational strength, even without QS. With all lines closed the same holds for any constant-pressure case where the current vanishes anywhere, including only on the axis. The defect must rotate by a full turn in the transported plane of covectors, impossible near a current zero.
+
+Other attempts. Noncongruent planar trajectories again resisted the entropy approach. The main obstacle is loss of an endpoint condition at a minimum of the inverse speed. In the closed force-free case with rotational strength and current everywhere nonzero, the projection of $R$ to the orbit disk rotates monotonically around the center determined by $dL+\lambda i_R\omega=0$. On a resonant torus this forces $D=0$ on every extremal line, but the momentum may vary along the transverse curve. No conclusion yet. No active runs, cluster requests or inbox messages. Both unrestricted versions of 2.b remain open. Local deadline 10:23 EST.
