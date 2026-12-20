@@ -1,8 +1,9 @@
-STATUS 07:55 | now: expanding the items of expansions §9 (E2b body, J2) | since last: proofs B4.4 (verdict on part 3), B4.5 and B4.5_expansions, result.md | next: more expansion while time allows; final sync
+STATUS 08:00 | now: expanding the items of expansions §9 (E1b, E2b body) | since last: J2 shear: explicit formula, numerical check (3e-13), B4.5_shear.md; result.md updated | next: E1b, E2b body, then final sync
 
 # M280 notes
 
-Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`).
+Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`); read again 08:00, nothing new.
+`swarm/M280/.claude/` is an empty sandbox placeholder, not mine; leave it.
 
 ## Decisions so far
 
@@ -32,6 +33,8 @@ Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`
 - `proofs/B4.4.md`: verdict on part 3 (M181 for all finite orders; flat frontier absorbs only order >= 3), B4.4a proof, outline and reuse map for B4.4b,c.
 - `proofs/B4.5.md`: setting, twelve sub-companions, error classes, interpolation, order of choices.
 - `proofs/B4.5_expansions.md`: G, R, E1a, E1c, S, O/E2a, final integration, summation, compactness table, what remains (§9), library gaps (§10).
+- `proofs/B4.5_shear.md`: J2. Profile equations pointwise on S_0, formula for Theta'(0), reduction to (★★).
+- `shear_check.py`, `shear_check.txt`: the formula against a finite difference, five samples, PASS.
 - `result.md`.
 
 ## Dead ends

@@ -7,8 +7,10 @@
    proofs. They use only 01, 02, 35 and the existing atlas lemmas.
 2. **Part 3: the finite-order join has no short proof of its own, and the flat frontier absorbs it
    only from transverse order 3.** At order 2 the shear input is not available: the 1-jet leaves
-   $A'(0)$ and $p'(0)$ free and the return angle's derivative is affine in them (my calculation,
-   CLAIM). At order 1 the pivot $J$ can vanish and the pairing can be zero. So B4.4 uses M181
+   $A'(0)$ free, and in unit strength $\Theta'(0)=A'(0)I_1+A_0(a_0P_0-2K_0)I_2$ with $I_1>0$
+   (formula numerical to 3e-13 against the return angle's derivative; that an equilibrium of order
+   exactly two realizes the zero is a CLAIM by Cauchy–Kovalevskaya, not checked by a program).
+   At order 1 the pivot $J$ can vanish and the pairing can be zero. So B4.4 uses M181
    (Propositions A and B) for every finite order, behind a new short common-line lemma.
    [B4.4 §1](proofs/B4.4.md#1-verdict-on-part-3).
 3. **No gap found** in X186, M181 or M186 at the depth of this expansion. Not every step was
@@ -26,7 +28,9 @@
 | B4.2: the assembly by a maximal interval | same | [proofs/B4.2.md](proofs/B4.2.md) |
 | B4.3: varying frontier from 01, 02, 35 and B4.1c | same | [proofs/B4.3.md](proofs/B4.3.md) |
 | B4.4a: common line at finite order by Taylor expansion, no Fourier coefficient; B4.4 from B4.4a–c | internally checked | [proofs/B4.4.md §§3–4](proofs/B4.4.md#3-proof-of-b44a) |
-| Verdict on part 3, with the table of joining inputs against the transverse order | reading of accepted proofs, internally checked; the failure of shear at order 2 is a CLAIM (hand calculation, no program) | [proofs/B4.4.md §1](proofs/B4.4.md#1-verdict-on-part-3) |
+| Verdict on part 3, with the table of joining inputs against the transverse order | reading of accepted proofs, internally checked; the failure of shear at order 2 is a CLAIM (explicit formula below, existence of the order-two equilibrium by Cauchy–Kovalevskaya, not checked) | [proofs/B4.4.md §1](proofs/B4.4.md#1-verdict-on-part-3) |
+| Shear formula at the join in unit strength, $\Theta'(0)=A'(0)I_1+A_0(a_0P_0-2K_0)I_2$, with the profile equations derived pointwise on $S_0$ | derivation internally checked; numerical (to 3e-13) at five members of the cubic family, 30 digits | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_check.py](shear_check.py), [shear_check.txt](shear_check.txt) |
+| J2 reduced to one inequality (★★) on the one-parameter cubic family | reduction internally checked; (★★) holds at the five samples (numerical); its proof quotes the M186 shell check, whose two integral identities are not re-derived | [proofs/B4.5_shear.md Step D](proofs/B4.5_shear.md) |
 | B4.5: twelve sub-companions with exact statements; the error classes $\mathfrak L,\mathfrak Q,\mathfrak E^\kappa$ with closure rules; interpolation I1–I3; the table of all choices in order | ACCEPTED mathematics; classes and orders internally checked | [proofs/B4.5.md](proofs/B4.5.md) |
 | Expansions: level map, rows, transverse estimate, last torus with circle interpolation, components without Fourier series, observations at chosen points (ten steps), final integration, summation, table of compactness uses | internally checked | [proofs/B4.5_expansions.md](proofs/B4.5_expansions.md) |
 
@@ -74,20 +78,25 @@
 
 ## Unfinished and pending
 
-No runs, no cluster requests. The lane wrote no code.
+No run is going and no cluster request is pending. The lane's only program is `shear_check.py`
+(mpmath, 30 digits, seconds).
 
 ## Not expanded, and what I would do next
 
 A follow-up mathematics lane (about one lane each, no cluster) should expand, in this order:
 
-1. **J2, shear** from the shell check's "Closure and shear". It blocks S, E1c, E2a and E2b.
+1. **J2, shear, the remaining part.** Steps A–C of [B4.5_shear.md](proofs/B4.5_shear.md) are
+   written. Still open: the two integral identities D4, the covariance inequalities D1 and D3 as
+   step lists, the reduction to unit strength, the transfer from the rows $c_i$ to the return angle.
+   J2 blocks S, E1c, E2a and E2b.
 2. **E1b**, the meridian estimates (8)–(11) of rotation.md §3, against rows.py.
 3. **E2b body**, (25)–(29) of sources.md §5.
 4. **O.1, O.4**: the recursion for the observation rows in $C^{18}$ and the formulas (22).
 5. **Proposition A of M181 at nonzero pairing**, written against the Lean route of `ZeroJoinHigh`
    (failure sequences), which does not build the degree-21 polynomial.
-6. A program check of the order-2 shear claim (a Cauchy–Kovalevskaya series for Grad–Shafranov near
-   a cubic-family curve with free $A'(0)$, $p'(0)$; minutes of sympy). It does not affect the route.
+6. A program check that an equilibrium of order exactly two with zero shear exists (a
+   Cauchy–Kovalevskaya series for Grad–Shafranov near a cubic-family curve with $A'(0)$ set to the
+   zero-shear value of `shear_check.txt`; minutes of sympy). It does not affect the route.
 
 Ideas not pursued: the two-point elimination of $h$ for order $\ge2$; a family-free definition of
 flatness by `iteratedFDeriv` of $|B|^2-f\circ s$, which would need a jet-transfer lemma and brings
