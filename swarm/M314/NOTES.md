@@ -1,4 +1,4 @@
-STATUS 14:45 | now: skeleton of the whole proof compiles (witness <- exists_valid + collar), filling named lemmas | since last: new plan (X320 CK), merged origin/swarm, wrote existence via X320 unitStrength and the 3-D assembly | next: prove field/chart lemmas, unit_extend, profiles, assemble
+STATUS 14:26 | now: open named lemmas: Existence.meridian (M186), Existence.normalFlow (ODE flow), Valid.divergence_B, Valid.balance_B (GS calculus), Valid.family (Boozer) | since last: proved field, chart, label, unit_extend, profiles, assemble | next: divergence/balance, family
 
 New plan 13:58 (orchestrator): M314 proves unitStrengthCollar completely, existence included, through X320's `unitStrength` (copied from swarm/X320/fit.lean into QS/Proofs/UnitShellExistence.lean).
 

@@ -3,6 +3,7 @@ module
 public import QS.Proofs.UnitShell
 import QS.Lib.CauchyKovalevskayaCurve
 import Mathlib.Analysis.Analytic.ChangeOrigin
+import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -133,12 +134,40 @@ theorem unit_extend {γ : ℝ → ℝ × ℝ} {U : Set (ℝ × ℝ)} {ψ : ℝ �
     (ha : ∀ y ∈ U, AnalyticAt ℝ a (ψ y)) (s₀ : ℝ)
     (h : ∀ᶠ y in 𝓝 (γ s₀), d₁ ψ y ^ 2 + d₂ ψ y ^ 2 + a (ψ y) = y.1 ^ 2) :
     ∃ U' ⊆ U, IsOpen U' ∧ Set.range γ ⊆ U' ∧
-      ∀ y ∈ U', d₁ ψ y ^ 2 + d₂ ψ y ^ 2 + a (ψ y) = y.1 ^ 2 := sorry
+      ∀ y ∈ U', d₁ ψ y ^ 2 + d₂ ψ y ^ 2 + a (ψ y) = y.1 ^ 2 := by
+  set f : ℝ × ℝ → ℝ := fun y => d₁ ψ y ^ 2 + d₂ ψ y ^ 2 + a (ψ y) - y.1 ^ 2 with hf
+  have hfa : AnalyticOnNhd ℝ f U := by
+    intro y hy
+    have hd := hψ.fderiv y hy
+    have h1 : AnalyticAt ℝ (fun y => fderiv ℝ ψ y (1, 0)) y :=
+      ((ContinuousLinearMap.apply ℝ ℝ ((1, 0) : ℝ × ℝ)).analyticAt _).comp hd
+    have h2 : AnalyticAt ℝ (fun y => fderiv ℝ ψ y (0, 1)) y :=
+      ((ContinuousLinearMap.apply ℝ ℝ ((0, 1) : ℝ × ℝ)).analyticAt _).comp hd
+    have h3 : AnalyticAt ℝ (fun y => a (ψ y)) y := (ha y hy).comp (hψ y hy)
+    exact (((h1.fun_pow 2).fun_add (h2.fun_pow 2)).fun_add h3).fun_sub (analyticAt_fst.fun_pow 2)
+  have h0 : γ s₀ ∈ U := hγ ⟨s₀, rfl⟩
+  refine ⟨connectedComponentIn U (γ s₀), connectedComponentIn_subset _ _,
+    hU.connectedComponentIn, (isPreconnected_range hc).subset_connectedComponentIn
+      ⟨s₀, rfl⟩ hγ, ?_⟩
+  have hz : f =ᶠ[𝓝 (γ s₀)] 0 := h.mono fun y hy => by simp only [hf, Pi.zero_apply, hy, sub_self]
+  have e := AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+    (hfa.mono (connectedComponentIn_subset U (γ s₀))) isPreconnected_connectedComponentIn
+    (mem_connectedComponentIn h0) hz
+  intro y hy
+  have := e hy
+  simp only [hf, Pi.zero_apply] at this
+  linarith
 
 /-- The profiles near flux `0`. -/
 theorem profile_interval {P a : ℝ → ℝ} (hP : AnalyticAt ℝ P 0) (ha : AnalyticAt ℝ a 0)
     (ha0 : 0 < a 0) : ∃ δ₀ > 0, ∀ r ∈ Set.Ioo (-δ₀) δ₀,
-      AnalyticAt ℝ P r ∧ AnalyticAt ℝ a r ∧ 0 < a r := sorry
+      AnalyticAt ℝ P r ∧ AnalyticAt ℝ a r ∧ 0 < a r := by
+  have h3 : ∀ᶠ r in 𝓝 0, 0 < a r := continuousAt_const.eventually_lt ha.continuousAt ha0
+  obtain ⟨ε, hε, hball⟩ :=
+    Metric.eventually_nhds_iff.mp (hP.eventually_analyticAt.and (ha.eventually_analyticAt.and h3))
+  refine ⟨ε, hε, fun r hr => hball ?_⟩
+  rw [Real.dist_eq, sub_zero, abs_lt]
+  exact hr
 
 /-- The pressure primitive and the pairing `A = √a`. -/
 theorem profiles {P a : ℝ → ℝ} {δ₀ : ℝ}
@@ -146,7 +175,28 @@ theorem profiles {P a : ℝ → ℝ} {δ₀ : ℝ}
     ContDiffOn ℝ ∞ (fun r => ∫ t in (0 : ℝ)..r, P t) (Set.Ioo (-δ₀) δ₀) ∧
       ContDiffOn ℝ ∞ (fun r => Real.sqrt (a r)) (Set.Ioo (-δ₀) δ₀) ∧
       ∀ r ∈ Set.Ioo (-δ₀) δ₀, deriv (fun r => ∫ t in (0 : ℝ)..r, P t) r = P r ∧
-        Real.sqrt (a r) * deriv (fun r => Real.sqrt (a r)) r = deriv a r / 2 := sorry
+        Real.sqrt (a r) * deriv (fun r => Real.sqrt (a r)) r = deriv a r / 2 := by
+  have hPc : ContinuousOn P (Set.Ioo (-δ₀) δ₀) := fun r hr => (h r hr).1.continuousAt.continuousWithinAt
+  have hd : ∀ r ∈ Set.Ioo (-δ₀) δ₀, HasDerivAt (fun r => ∫ t in (0 : ℝ)..r, P t) (P r) r := by
+    intro r hr
+    have h0 : (0 : ℝ) ∈ Set.Ioo (-δ₀) δ₀ := ⟨by linarith [hr.1, hr.2], by linarith [hr.1, hr.2]⟩
+    have hsub : Set.uIcc 0 r ⊆ Set.Ioo (-δ₀) δ₀ :=
+      (Set.ordConnected_Ioo.uIcc_subset h0 hr)
+    exact intervalIntegral.integral_hasDerivAt_right ((hPc.mono hsub).intervalIntegrable)
+      (hPc.stronglyMeasurableAtFilter isOpen_Ioo r hr) (h r hr).1.continuousAt
+  have hsq : ∀ r ∈ Set.Ioo (-δ₀) δ₀, HasDerivAt (fun r => Real.sqrt (a r))
+      (deriv a r / (2 * Real.sqrt (a r))) r := fun r hr =>
+    (h r hr).2.1.differentiableAt.hasDerivAt.sqrt (h r hr).2.2.ne'
+  refine ⟨?_, fun r hr => ((h r hr).2.1.contDiffAt.sqrt (h r hr).2.2.ne').contDiffWithinAt,
+    fun r hr => ⟨(hd r hr).deriv, ?_⟩⟩
+  · rw [contDiffOn_infty_iff_deriv_of_isOpen isOpen_Ioo]
+    refine ⟨fun r hr => (hd r hr).differentiableAt.differentiableWithinAt, ?_⟩
+    have hPs : ContDiffOn ℝ ∞ P (Set.Ioo (-δ₀) δ₀) :=
+      fun r hr => (h r hr).1.contDiffAt.contDiffWithinAt
+    exact hPs.congr fun r hr => (hd r hr).deriv
+  · rw [(hsq r hr).deriv]
+    have hpos := Real.sqrt_pos.mpr (h r hr).2.2
+    field_simp
 
 /-- Assembly of a valid shell from the curve solution, its unit strength and flux coordinates. -/
 theorem assemble {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {P a : ℝ → ℝ} {U : Set (ℝ × ℝ)} {ψ : ℝ × ℝ → ℝ}
@@ -156,7 +206,46 @@ theorem assemble {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {P a : ℝ → ℝ} {U :
     (prof : ∀ r ∈ Set.Ioo (-δ₀) δ₀, AnalyticAt ℝ P r ∧ AnalyticAt ℝ a r ∧ 0 < a r)
     (unit : ∀ y ∈ U, d₁ ψ y ^ 2 + d₂ ψ y ^ 2 + a (ψ y) = y.1 ^ 2)
     (band : ∀ y ∈ U, ψ y ∈ Set.Ioo (-δ₀) δ₀) (reg : ∀ y ∈ U, d₁ ψ y ^ 2 + d₂ ψ y ^ 2 ≠ 0) :
-    ∃ S : UnitShell, S.Valid := sorry
+    ∃ S : UnitShell, S.Valid := by
+  obtain ⟨δ, hδ, Y, hYs, hYU, hYo, hY0, hlev, hper, hemb, himm, hflow⟩ :=
+    normalFlow C.period_pos C.periodic C.analytic C.embedded
+      (fun s h => by have := C.regular s; rw [h] at this; simp [lengthSq] at this)
+      sol.isOpen sol.contains sol.analytic sol.value reg
+  have hJ : ∀ r ∈ Set.Ioo (-δ) δ, r ∈ Set.Ioo (-δ₀) δ₀ := fun r hr => by
+    have := band _ (hYU ⟨(r, 0), ⟨hr, trivial⟩, rfl⟩)
+    rwa [hlev r hr 0] at this
+  obtain ⟨hp, hA, hderiv⟩ := profiles prof
+  refine ⟨⟨δ, L, fun r => Real.sqrt (a r), fun r => ∫ t in (0 : ℝ)..r, P t, ψ, Y⟩, ?_⟩
+  exact
+    { width := hδ
+      length := C.period_pos
+      smooth_A := hA.mono hJ
+      smooth_p := hp.mono hJ
+      pairing := fun r hr => (Real.sqrt_pos.mpr (prof r (hJ r hr)).2.2).ne'
+      smooth_Y := hYs
+      open_D := hYo
+      smooth_ψ := (sol.analytic.mono hYU).contDiffOn_of_completeSpace
+      radius := fun q hq => hU q (hYU hq)
+      regular := fun q hq => reg q (hYU hq)
+      unit := fun q hq => by
+        show d₁ ψ q ^ 2 + d₂ ψ q ^ 2 + Real.sqrt (a (ψ q)) ^ 2 = q.1 ^ 2
+        rw [Real.sq_sqrt (prof _ (band q (hYU hq))).2.2.le]
+        exact unit q (hYU hq)
+      shafranov := fun q hq => by
+        have e := sol.equation q (hYU hq)
+        obtain ⟨h1, h2⟩ := hderiv _ (band q (hYU hq))
+        show d₁ (d₁ ψ) q - d₁ ψ q / q.1 + d₂ (d₂ ψ) q =
+          -(q.1 ^ 2 * deriv (fun r => ∫ t in (0 : ℝ)..r, P t) (ψ q)) -
+            Real.sqrt (a (ψ q)) * deriv (fun r => Real.sqrt (a r)) (ψ q)
+        rw [h1, h2]
+        simp only [shellRHS] at e
+        linarith
+      level := hlev
+      periodic := hper
+      embedded := hemb
+      immersed := himm
+      flow := hflow
+      arclength := fun m => by rw [hY0 m]; exact speed m }
 
 end
 
@@ -183,8 +272,27 @@ public theorem UnitShell.exists_valid : ∃ S : UnitShell, S.Valid := by
   obtain ⟨δ₀, hδ₀, prof⟩ := profile_interval hP ha ha0
   -- the regular part of the band
   set W := U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀ ∩ {y | d₁ ψ y ^ 2 + d₂ ψ y ^ 2 ≠ 0} with hW
-  have hWo : IsOpen W := sorry
-  have hγW : Set.range γ ⊆ W := sorry
+  have hψc : ContinuousOn ψ U := sol.analytic.continuousOn
+  have hG : ContinuousOn (fun y => d₁ ψ y ^ 2 + d₂ ψ y ^ 2) U := by
+    have hd := (sol.analytic.fderiv).continuousOn
+    exact ((hd.clm_apply continuousOn_const).pow 2).add ((hd.clm_apply continuousOn_const).pow 2)
+  have hW1 : IsOpen (U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀) :=
+    (hψc.mono hsub).isOpen_inter_preimage hU'o isOpen_Ioo
+  have hWo : IsOpen W :=
+    (hG.mono (show U' ∩ ψ ⁻¹' Set.Ioo (-δ₀) δ₀ ⊆ U from fun y hy => hsub hy.1)).isOpen_inter_preimage
+      hW1 isOpen_compl_singleton
+  have hγW : Set.range γ ⊆ W := by
+    rintro _ ⟨s, rfl⟩
+    have hv := sol.value s
+    refine ⟨⟨hγU' ⟨s, rfl⟩, ?_⟩, ?_⟩
+    · show ψ (γ s) ∈ Set.Ioo (-δ₀) δ₀
+      rw [hv]
+      exact ⟨neg_lt_zero.mpr hδ₀, hδ₀⟩
+    · show d₁ ψ (γ s) ^ 2 + d₂ ψ (γ s) ^ 2 ≠ 0
+      have hu := hunit' _ (hγU' ⟨s, rfl⟩)
+      rw [hv] at hu
+      have := gap s
+      linarith
   have solW : CurveSolution γ ν (shellRHS P a) (fun _ => 0) (shellNormal γ a) W ψ :=
     ⟨hWo, hγW, fun y hy => sol.analytic y (hsub hy.1.1), fun y hy => sol.equation y (hsub hy.1.1),
       sol.value, sol.normal⟩
