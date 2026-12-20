@@ -1,0 +1,240 @@
+export Q2   : constants ['hF', 'hFF', 'omF', 'omG'], max degree in constants other than hF 1, max degree in J 1
+export Qb2  : constants ['hF', 'hFF', 'omF', 'omG'], max degree in constants other than hF 1, max degree in J 1
+export ImQQ3: constants ['hF', 'hFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG'], max degree in constants other than hF 2, max degree in J 1
+export Xi   : constants ['hF', 'hFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG'], max degree in constants other than hF 2, max degree in J 2
+M126 polynomials: C3 35 terms, w11 126 terms, e03 363 terms, e12 331 terms
+Nsol(A, s) = A*(4*s - 5)/(2*(A - 1)*(A + 1)*(A**2 + 1)*(s - 1)**2*(2*s - 3)) (1 s)
+check at the real point: q = 8.7e-34, h = 7.0e-46, g = 1.8e-46, Nsol - n^2 = 1.3e-48
+
+primes p = 1 mod 4 from 10^6 with an F_p conic point (all square roots in F_p):
+p = 1000537 (23 primes tested): q has 4 roots mod p, all simple: True; usable (A, s, number of common roots of h, g): [(755436, 332286, 1), (245101, 332286, 1)]; leading coefficients in s of h, g at A nonzero (s integral)
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: point [110740, 110740, 78294, 922243, 465041, 535496, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (2 s)
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: point [889797, 889797, 922243, 78294, 465041, 535496, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (4 s)
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: point [313813, 313813, 968592, 31945, 535496, 465041, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: point [686724, 686724, 31945, 968592, 535496, 465041, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: point [110740, 110740, 922243, 78294, 535496, 465041, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: point [889797, 889797, 78294, 922243, 535496, 465041, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: point [313813, 313813, 31945, 968592, 465041, 535496, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: point [686724, 686724, 968592, 31945, 465041, 535496, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   control, random point: c_1..c_4 = [339124, 33815, 914963, 359073]
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: point [110740, 110740, 922243, 78294, 535496, 465041, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: point [889797, 889797, 78294, 922243, 535496, 465041, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: point [313813, 313813, 31945, 968592, 465041, 535496, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: point [686724, 686724, 968592, 31945, 465041, 535496, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: point [110740, 110740, 78294, 922243, 465041, 535496, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: point [889797, 889797, 922243, 78294, 465041, 535496, 645290, 645290, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: point [313813, 313813, 968592, 31945, 535496, 465041, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 788283
+   A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: point [686724, 686724, 31945, 968592, 535496, 465041, 355247, 355247, 0, 759867, 700229, 547517, 0, 350473, 0, 317227]
+      level 2 holds; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+p = 1000721 (31 primes tested): q has 2 roots mod p, all simple: True; usable (A, s, number of common roots of h, g): [(909291, 416276, 1), (91430, 416276, 1)]; leading coefficients in s of h, g at A nonzero (s integral)
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 398111: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 398111: point [398111, 398111, 776056, 224665, 502678, 498043, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 602610: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 602610: point [602610, 602610, 224665, 776056, 502678, 498043, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 498660: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 498660: point [498660, 498660, 159578, 841143, 498043, 502678, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 502061: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 502061: point [502061, 502061, 841143, 159578, 498043, 502678, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 398111: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 398111: point [398111, 398111, 224665, 776056, 498043, 502678, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 602610: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 602610: point [602610, 602610, 776056, 224665, 498043, 502678, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 498660: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 498660: point [498660, 498660, 841143, 159578, 502678, 498043, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (2 s)
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 502061: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 502061: point [502061, 502061, 159578, 841143, 502678, 498043, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   control, random point: c_1..c_4 = [635609, 562187, 258016, 163712]
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 398111: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 398111: point [398111, 398111, 224665, 776056, 498043, 502678, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 602610: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 602610: point [602610, 602610, 776056, 224665, 498043, 502678, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (3 s)
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 498660: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 498660: point [498660, 498660, 841143, 159578, 502678, 498043, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (2 s)
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 502061: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 502061: point [502061, 502061, 159578, 841143, 502678, 498043, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (1 s)
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 398111: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 398111: point [398111, 398111, 776056, 224665, 502678, 498043, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (1 s)
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 602610: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 602610: point [602610, 602610, 224665, 776056, 502678, 498043, 407767, 407767, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (1 s)
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 498660: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 498660: point [498660, 498660, 159578, 841143, 498043, 502678, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (1 s)
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 502061: C3 on 9 orders: rank 3, consistent; w11, e03, e12 on 27 rows: rank 4, consistent; omG = 0, lFG = 0, hFFF = 14030
+   A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 502061: point [502061, 502061, 841143, 159578, 498043, 502678, 592954, 592954, 0, 239176, 597072, 415405, 0, 588265, 0, 28128]
+      level 2 holds; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True
+      c_k mod p, k = 1..24: all zero = True
+      kernel residues (flow, rotation, scaling): [0, 0, 0]
+      rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (1 s)
+
+SUMMARY (p, signs, (c_k all zero, kernel residues, ranks)):
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 398111: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 602610: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 498660: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 502061: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 398111: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 602610: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 498660: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 502061: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 398111: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 602610: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 498660: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 502061: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 398111: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 602610: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 498660: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 502061: c_k = 0 True, kernel [0, 0, 0], rank at n = 16, 20, 24: [13, 13, 13]
+time 90 s

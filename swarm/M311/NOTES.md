@@ -1,4 +1,4 @@
-STATUS 13:55 | now: eps^12 growth run (N=19) | since last: (E_3) family exact to eps^10 (harmonics to 10), geometric growth; indicial eq derived; profile triangular; result.md, proof.md 7.1 updated | next: read eps^12, finalize, sync, return
+STATUS 14:21 | now: regenerating default-gauge eps^12 output; then (E_4) canonical | since last: canonical gauge: b_p = O(x^{p+2}), N-independent to eps^12, geometric growth ~90/order; P10 growth numbers withdrawn (gauge-dependent); MHS rational leading-order count | next: finalize result.md, sync, return
 
 # M311 notes
 
@@ -75,3 +75,16 @@ The key steps, from my own derivation (to be written out in proof.md):
   three lam1). Even-order profile equation triangular in n0 (coefficient (Bz0 - kap Bt0) != 0). In proof.md 7.1.
 - Self-review of proof.md §§2-6, 9: re-derived Lemma A, (B3) averages, (4.1)/(C1) orders, k = 1 monotonicity,
   §6 (ii)/(iii), Theorem 3 closedness (J~^x = O(x^{k+1})). No error found.
+- 13:58-14:17 Gauge. The default runs set every free symbol to 0, which adds the (E_3) mode of each harmonic with
+  a truncation-dependent coefficient. The growth numbers of the first helical_order_P10.txt are therefore
+  meaningless: WITHDRAWN. Option `canon`: [x^3]b_theta = 1 at eps^1, = 0 at every harmonic after; profile imposed
+  through c^{N-4}. (A first canonical attempt still used the short profile, and its p >= 8 leading coefficients
+  changed with N: caught by comparing N = 19 with N = 21, then fixed. The stale N = 17 file was deleted.)
+  Canonical results (exact): b_p = O(x^{p+2}), x_p = O(x^{p+1}), dL_{2q} = O(x^{2q+1}), a double series in eps x
+  and x. N = 19 vs 21 identical to eps^8; N = 21 vs 23 identical to eps^12; all checks pass (N = 23: residual zero
+  through x^18, profile zero through c^19). Growth: two-step increments of log10 of the leading coefficients level
+  off at 3.8-3.95 (about 90 per order); factorial growth would add about +0.64 over p = 4..10, observed +0.05.
+  Briot-Bouquet heuristic: b_p lives at n >= p+2, indicial factor (n-3)(n+4).
+- 14:05 Rational MHS, case 2, k >= 2, leading order (proof.md §9 end). After the Newcomb condition
+  (oint dl/B const), two free line functions (Y_k, Gamma) remain against (B3) and (C1); the curl equation is an
+  identity at that order. Undecided at leading order.

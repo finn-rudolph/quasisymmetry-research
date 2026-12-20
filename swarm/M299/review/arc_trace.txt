@@ -1,0 +1,2 @@
+d/dp tr MM^T = 2*p*(4*n**2 + 4*p**2 + 3*t**2)/(n*t*(-2*n + t)*(2*n + t))
+identically zero: False
