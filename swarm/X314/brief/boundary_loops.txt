@@ -1,0 +1,5 @@
+shrink 0.94: alpha 0.105: loop diameter 0.0098, distance to outer curve 0.0352, rel. rms of W on outer curve 2.4e-01
+shrink 0.94: alpha 0.314: loop diameter 0.0128, distance to outer curve 0.0344, rel. rms of W on outer curve 3.3e-01
+shrink 0.94: alpha 0.314: loop diameter 0.0196, distance to outer curve 0.0302, rel. rms of W on outer curve 3.3e-01
+done
+exit 0

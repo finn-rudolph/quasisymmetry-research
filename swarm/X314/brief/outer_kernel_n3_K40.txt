@@ -1,0 +1,14 @@
+detector control: 1 closed loop(s) for (R-1)^2+z^2-0.04 (expect 1)
+=== n = 3, basis l = 3..42
+curve 1 (mean radius 0.303): K=18: s_min 1.4e-01, s_2 1.6e-01, s_3 2.8e-01; K=24: s_min 8.2e-02, s_2 1.4e-01, s_3 2.1e-01; K=30: s_min 4.0e-02, s_2 9.4e-02, s_3 1.8e-01; K=40: s_min 7.5e-03, s_2 2.7e-02, s_3 1.7e-01; angles with an interior closed loop of W: 0/90
+curve 2 (mean radius 0.257): K=18: s_min 7.7e-02, s_2 1.2e-01, s_3 2.2e-01; K=24: s_min 3.0e-02, s_2 7.4e-02, s_3 1.7e-01; K=30: s_min 9.0e-03, s_2 3.0e-02, s_3 1.6e-01; K=40: s_min 7.8e-04, s_2 3.8e-03, s_3 1.6e-01; angles with an interior closed loop of W: 0/90
+curve 3 (mean radius 0.227): K=18: s_min 4.3e-02, s_2 8.4e-02, s_3 2.1e-01; K=24: s_min 1.1e-02, s_2 3.4e-02, s_3 1.8e-01; K=30: s_min 2.1e-03, s_2 8.9e-03, s_3 1.7e-01; K=40: s_min 8.5e-05, s_2 5.2e-04, s_3 1.7e-01; angles with an interior closed loop of W: 0/90
+curve 4 (mean radius 0.268): K=18: s_min 1.1e-01, s_2 1.5e-01, s_3 2.3e-01; K=24: s_min 5.1e-02, s_2 1.1e-01, s_3 2.0e-01; K=30: s_min 1.8e-02, s_2 5.1e-02, s_3 1.9e-01; K=40: s_min 2.0e-03, s_2 8.2e-03, s_3 1.9e-01; angles with an interior closed loop of W: 2/90
+curve 5 (mean radius 0.325): K=18: s_min 1.7e-01, s_2 1.9e-01, s_3 3.0e-01; K=24: s_min 1.2e-01, s_2 1.7e-01, s_3 2.4e-01; K=30: s_min 6.6e-02, s_2 1.3e-01, s_3 2.0e-01; K=40: s_min 1.8e-02, s_2 5.4e-02, s_3 1.9e-01; angles with an interior closed loop of W: 0/90
+curve 6 (mean radius 0.221): K=18: s_min 3.9e-02, s_2 8.0e-02, s_3 2.0e-01; K=24: s_min 9.1e-03, s_2 3.0e-02, s_3 1.8e-01; K=30: s_min 1.6e-03, s_2 7.1e-03, s_3 1.7e-01; K=40: s_min 6.3e-05, s_2 3.7e-04, s_3 1.7e-01; angles with an interior closed loop of W: 0/90
+curve 7 (mean radius 0.338): K=18: s_min 2.0e-01, s_2 2.1e-01, s_3 3.1e-01; K=24: s_min 1.5e-01, s_2 2.0e-01, s_3 2.6e-01; K=30: s_min 9.7e-02, s_2 1.7e-01, s_3 2.2e-01; K=40: s_min 3.3e-02, s_2 8.6e-02, s_3 2.0e-01; angles with an interior closed loop of W: 0/90
+curve 8 (mean radius 0.221): K=18: s_min 4.4e-02, s_2 8.5e-02, s_3 2.0e-01; K=24: s_min 1.1e-02, s_2 3.2e-02, s_3 1.8e-01; K=30: s_min 2.0e-03, s_2 7.8e-03, s_3 1.8e-01; K=40: s_min 8.9e-05, s_2 4.5e-04, s_3 1.8e-01; angles with an interior closed loop of W: 0/90
+curve 9 (mean radius 0.314): K=18: s_min 1.8e-01, s_2 2.0e-01, s_3 2.8e-01; K=24: s_min 1.2e-01, s_2 1.8e-01, s_3 2.3e-01; K=30: s_min 6.6e-02, s_2 1.3e-01, s_3 2.1e-01; K=40: s_min 1.7e-02, s_2 5.0e-02, s_3 2.0e-01; angles with an interior closed loop of W: 0/90
+curve 10 (mean radius 0.280): K=18: s_min 1.1e-01, s_2 1.4e-01, s_3 2.6e-01; K=24: s_min 5.2e-02, s_2 1.1e-01, s_3 1.9e-01; K=30: s_min 2.0e-02, s_2 5.9e-02, s_3 1.7e-01; K=40: s_min 2.4e-03, s_2 1.1e-02, s_3 1.6e-01; angles with an interior closed loop of W: 0/90
+n = 3: outer curves whose first-order kernel has an interior closed nodal loop: 1/10
+exit 0
