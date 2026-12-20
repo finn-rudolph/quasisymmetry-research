@@ -114,7 +114,7 @@ theorem contDiffOn_pairPres : ContDiffOn ℝ ∞ (pairPres B p X M N) I :=
 
 theorem pressure_eventually {x : E3} (hx : x ∈ V) :
     p =ᶠ[𝓝 x] fun y => presProf p X (s y) :=
-  eventually_of_mem (hb.label.isOpen.mem_nhds hx) fun y hy => pressure_eq hb hX hy
+  eventually_of_mem (hb.label.isOpen.mem_nhds hx) fun _ hy => pressure_eq hb hX hy
 
 theorem fderiv_pressure {x : E3} (hx : x ∈ V) (w : E3) :
     fderiv ℝ p x w = deriv (presProf p X) (s x) * fderiv ℝ s x w := by
@@ -225,7 +225,7 @@ theorem lam_transport {x : E3} (hx : x ∈ V) :
         (fun y => parallelCurrentCoeff B y * speedProf B s X M N (s y)) x := dlam.mul d3
     rw [e, fderiv_fun_add dT12 dT3, fderiv_fun_add d1 dT2, fderiv_fun_mul d2 dFi,
       fderiv_fun_mul dlam d3]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     rw [fderiv_comp_label dA' hsd hBn, fderiv_comp_label dPP hsd hBn,
       fderiv_comp_label da hsd hBn, hFi]
     ring
@@ -309,7 +309,7 @@ theorem departure_div (o e : E3) {x : E3} (hx : x ∈ V) :
   have hRd := (hasFDerivAt_rotField o e x).differentiableAt
   have : divergence (Z - rotationField o e) x =
       divergence Z x - divergence (rotationField o e) x := by
-    simp only [divergence, partialDeriv, fderiv_sub hZd hRd, ContinuousLinearMap.sub_apply,
+    simp only [divergence, partialDeriv, fderiv_sub hZd hRd, sub_apply,
       PiLp.sub_apply, Finset.sum_sub_distrib]
   rw [this, divergence_rotField, sub_zero, divergence_eq hb h hx]
 
@@ -321,7 +321,7 @@ theorem departure_strain (o e : E3) {x : E3} (hx : x ∈ V) (ξ : E3) :
   have hZd := h.action.differentiableAt_generator hb.label.isOpen hx
   have hRd := (hasFDerivAt_rotField o e x).differentiableAt
   rw [fderiv_sub hZd hRd, (hasFDerivAt_rotField o e x).fderiv]
-  simp only [ContinuousLinearMap.sub_apply, crossLeftCLM_apply, inner_sub_left, inner_sub_right]
+  simp only [sub_apply, crossLeftCLM_apply, inner_sub_left, inner_sub_right]
   have hk := inner_cross_skew e (B x) ξ
   have hl := lie_eq hb h hx ξ
   unfold lieMagneticForm at hl
