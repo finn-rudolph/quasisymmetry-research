@@ -1,0 +1,9 @@
+j=1 seed=1: X^i obs = 0 on the join for i<2j: True; X^(2j) obs = binom(2j,j) I^7 J^6 Delta^7 * bracket: True; nonzero: True; compared 4 coefficients, first = -34895335/27648; control without the pi term differs: True
+j=1 seed=2: X^i obs = 0 on the join for i<2j: True; X^(2j) obs = binom(2j,j) I^7 J^6 Delta^7 * bracket: True; nonzero: True; compared 4 coefficients, first = -9816974625600; control without the pi term differs: True
+j=2 seed=1: X^i obs = 0 on the join for i<2j: True; X^(2j) obs = binom(2j,j) I^7 J^6 Delta^7 * bracket: True; nonzero: True; compared 4 coefficients, first = -71177142272/3; control without the pi term differs: True
+j=2 seed=2: X^i obs = 0 on the join for i<2j: True; X^(2j) obs = binom(2j,j) I^7 J^6 Delta^7 * bracket: True; nonzero: True; compared 4 coefficients, first = 2908672249374441472000/531441; control without the pi term differs: True
+ALL CHECKS PASSED
+
+real	0m0.182s
+user	0m0.174s
+sys	0m0.007s

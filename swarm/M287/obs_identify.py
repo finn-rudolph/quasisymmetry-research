@@ -16,8 +16,8 @@ Checks
       3 (DG)^2 - 2 G D^2G - (2 D pi + pi^2) G^2 = (3 (D'u)^2 - 2 u D'D'u) / B2^4.
  (C5) exact, every H, c*ci = 1:  J*(a - t) + H*(b - m) = 0 (Data.block_relation), and
       (a + F b)/Delta = pu - A m F with F = H/J: 34's slow system is M181's system (20).
- (C6) first factor: quad = 16*Delta*B*(-beta)*((shear*r)^2 + (s*m)^2) is not re-derived here
-      (ZeroJoinHighCyclic.formula, ring-level for every A); only its value on H = 0 is printed.
+ (C7) the Wronskian in tau of (1, u, F + tau*u), u = dF/dtau, is 3 u'^2 - 2 u u'' (three-point elimination).
+ (C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau): the bracket vanishes iff F is a Moebius function of tau.
 Exit status 0 iff all checks pass."""
 import random, sys
 from fractions import Fraction as Fr
@@ -194,6 +194,19 @@ Dp = lambda e: B2*D(e)
 brb = br.subs(pi, D(B2)/B2).subs(G, u/B2).doit()
 report("(C4) bracket = (3 (D'u)^2 - 2 u D'D'u)/B2^4 with pi = D(B2)/B2, u = B2 G, D' = B2 D",
        sp.simplify(brb - (3*Dp(u)**2 - 2*u*Dp(Dp(u)))/B2**4) == 0)
+
+# ---------- (C7), (C8): the bracket as a Wronskian and as a Schwarzian (inbox test, three points) ----------
+tau = sp.Symbol('tau')
+Ff = sp.Function('F')(tau)
+uu = sp.diff(Ff, tau)
+Wr = sp.Matrix([[1, uu, Ff + tau*uu],
+                [0, sp.diff(uu, tau), sp.diff(Ff + tau*uu, tau)],
+                [0, sp.diff(uu, tau, 2), sp.diff(Ff + tau*uu, tau, 2)]]).det()
+report("(C7) Wronskian in tau of (1, u, F + tau u), u = dF/dtau, equals 3 u'^2 - 2 u u''",
+       sp.expand(Wr - (3*sp.diff(uu, tau)**2 - 2*uu*sp.diff(uu, tau, 2))) == 0)
+schw = sp.diff(Ff, tau, 3)/uu - sp.Rational(3, 2)*(sp.diff(Ff, tau, 2)/uu)**2
+report("(C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau)",
+       sp.simplify(3*sp.diff(uu, tau)**2 - 2*uu*sp.diff(uu, tau, 2) + 2*uu**2*schw) == 0)
 
 print('ALL CHECKS PASSED' if ok else 'SOME CHECK FAILED')
 sys.exit(0 if ok else 1)

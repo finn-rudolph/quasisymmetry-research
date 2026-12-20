@@ -12,4 +12,6 @@
 (C2) A0=0 seed 3: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
 (C3) pivot = i^3 q.u^4 * (3(DG)^2 - 2 G D^2G - (2 D pi + pi^2) G^2): PASS
 (C4) bracket = (3 (D'u)^2 - 2 u D'D'u)/B2^4 with pi = D(B2)/B2, u = B2 G, D' = B2 D: PASS
+(C7) Wronskian in tau of (1, u, F + tau u), u = dF/dtau, equals 3 u'^2 - 2 u u'': PASS
+(C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau): PASS
 ALL CHECKS PASSED
