@@ -2,8 +2,8 @@ module
 
 public import QS.Defs.CircularVacuum
 public import QS.Defs.FamilyTranslation
-import QS.Proofs.CircularVacuumField
-import QS.Proofs.CircularVacuumJoin
+public import QS.Proofs.CircularVacuumField
+public import QS.Proofs.CircularVacuumJoin
 import QS.Proofs.JointBoozerFamily
 import QS.Proofs.FillingExampleAngles
 import QS.Proofs.FillingExampleCalculus
@@ -20,6 +20,8 @@ The band, label and field are in `QS.Proofs.CircularVacuumField`; here the joint
 the join and the first label derivative `r = -2/ρ` there (`QS.Proofs.CircularVacuumJoin`).
 The conclusion is the statement of the private `circularVacuumCollar` of
 `QS.Proofs.FiniteOrderFrontier_witness`. -/
+
+@[expose] public section
 
 namespace QS.CircularVacuum
 
@@ -246,3 +248,5 @@ public theorem _root_.QS.circularVacuumCollar_of_solution {δ : ℝ} {Y : ℝ ×
     norm_num
 
 end QS.CircularVacuum
+
+end
