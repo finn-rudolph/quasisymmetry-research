@@ -75,6 +75,14 @@ two Lean proof lanes may share a core block, never three, never with another kin
    makes "practically useful" precise; check its reading with the user. Opus referee when it ends.
    Core plan after X316's freeze: proof writers P0+B1 share 12-13, B2 shares 0-1 with M279, B3 and B5 on 4-7 when
    X314 ends (about 10:25) or as the 10-lane limit allows.
+13. **X316 ENDED, FAITHFUL, frozen and merged (c6102f5)**; my cached rerun at ef144ed: build, axioms, fit ok.
+   Proof lanes (Opus xhigh, 4 GB, 4 h): M282 (45 assembly + B5) and M283 (B1) on 12-13, M284 (B2) on 0-1 with M279,
+   launched 07:51-07:53. M285 (B3) brief written (cores placeholder), waits for a core block. Final module of 45
+   imports 41's proof: cluster build only. B3's solid-torus argument needs a proof referee.
+   M281's brief is ready: show the user its reading of "practically useful" (U1 QS one helicity on every torus,
+   U2 no Killing field on any open part of the shell, U3 dp != 0) before launching on 14-15.
+   M278 URGENT 07:46: literal fourth-order jets with a first pair and shear have closed non-circular members;
+   forwarded to M277's INBOX (same pitfall at third order).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
