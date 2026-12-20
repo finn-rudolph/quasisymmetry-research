@@ -1,0 +1,42 @@
+M126 polynomials: C3 35 terms, w11 126 terms, e03 363 terms, e12 331 terms (0.3 s)
+highest jet of Q used: 4
+vacuum conic: A = 3.7481243052488845432, om/n = 1.0850227682025682316, n = 1.0245819880420186258, om = 1.1116947849158417111, J = 0.32650959126098535312
+
+level-2 dictionary search (M126 Thm 3(b)): a = eps1 sigma, om0 = eps2 n, hF = -n^2
+  a = +1 sigma, om0 = +1 n: |g' - hF K + 2 gb Q| = 5.82, w0 = 4.098328
+  a = +1 sigma, om0 = -1 n: |g' - hF K + 2 gb Q| = 4.26e-60, w0 = -4.098328
+  a = -1 sigma, om0 = +1 n: |g' - hF K + 2 gb Q| = 0.371, w0 = 4.098328
+  a = -1 sigma, om0 = -1 n: |g' - hF K + 2 gb Q| = 6.09, w0 = -4.098328
+  -> a = +1 sigma, om0 = -1 n, hF = -n^2 satisfies (L2) to working precision
+
+### VACUUM CONIC (lane point, 50 digits)
+  s0 = 0.076377: level-2 defect |g' - hF K + 2 gb Q| = 4.26e-60, |d w0/ds| = 2.45e-61, w0 = -4.09832795217
+  level 3: 18 real equations, 3 unknowns, singular values ['85.47', '78.18', '20.14']
+           solved hFF = -5.404339557141555039441736, omF = 4.106941986243369298173582, omG = 7.440412232539403101342784e-62
+           relative residual = 2.04e-52
+  level 4: 54 real equations, 4 unknowns, singular values ['81.23', '68.1', '58.63', '17.08']
+           solved hFFF = -12.28074839495028563044192, lFF = -4.133318170409706785746476, lFG = -3.492715040504654661654861e-49, lGG = 0.02423658463139731204055301
+           relative residual = 7.65e-49
+
+(control) om kept, n -> n + 1e-3, J = (om - n) A: n = 1.02558198804, om = 1.11169478492
+
+### NEGATIVE CONTROL
+  s0 = 0.076377: level-2 defect |g' - hF K + 2 gb Q| = 4.17e-60, |d w0/ds| = 3.11e-61, w0 = -4.10232795217
+  level 3: 18 real equations, 3 unknowns, singular values ['85.47', '78.29', '20.22']
+           solved hFF = -5.413183738701590303245435, omF = 4.105501734187938731766139, omG = -1.04671758496550337240489e-60
+           relative residual = 4.33e-6
+  level 4: 54 real equations, 4 unknowns, singular values ['81.4', '68.26', '58.72', '17.08']
+           solved hFFF = -12.29602425152901666154575, lFF = -4.131258940657386853625689, lFG = 0.007501391737181161896051505, lGG = 0.02473950409976657197285404
+           relative residual = 0.0165
+
+### POSITIVE CONTROL (Killing helix)
+  s0 = 0.076377: level-2 defect |g' - hF K + 2 gb Q| = 1.05e-61, |d w0/ds| = 3.89e-62, w0 = -2.4
+  level 3: 12 real equations, 3 unknowns, singular values ['4.83', '2.903e-61', '1.303e-62']
+           solved hFF = 0.5540104979879204870774139, omF = 0.3297168624904802956783392, omG = 0.04604406699981846508281129
+           relative residual = 1.57e-61
+  level 4: 36 real equations, 4 unknowns, singular values ['8.337', '1.994', '1.284e-60', '4.989e-61']
+           solved hFFF = 14.50023297986052084008226, lFF = -5.747347509499418737467034, lFG = -5.513912114957715362214972, lGG = -4.750464342958342382907926
+           relative residual = 1.63e-61
+
+RESULT: vacuum conic passes M126 levels <= 4: True; negative control fails: True; Killing control passes: True
+time 2.8 s

@@ -1,0 +1,6 @@
+Lemma 1 holds: True
+conic Riccati (all n): True
+p = (1 - n/om) k'/k: True
+Y = (om - n)(A - 1/K): True
+G = (om - n)^2 (A^2 - 1): True
+K (1 + sigma^2) + 1/K = 2A: True
