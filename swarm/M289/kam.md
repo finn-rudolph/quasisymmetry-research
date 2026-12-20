@@ -93,10 +93,11 @@ Sanity check of the pipeline at $\epsilon=0$: $T(0)=13.74$ (label increasing inw
 large-aspect-ratio value $\iota/\psi=13.42$ for a field $G\nabla\phi$ plus the field of an axial current
 ($\iota\propto1/\psi$, $\psi=G(R_0-\sqrt{R_0^2-r_0^2})$).
 
-What the runs do **not** show: existence for amplitudes that are not small. The linearised problem in the angle
-$\vartheta$ has exponents with real part of order $\sqrt{|n|}$ (the principal part is a Jordan block in the
-direction of $v$), so the response to a deformation is large and broad in the poloidal spectrum. At
-$\epsilon=0.05$ the iteration did not converge at any resolution tried (the angle map approached a fold).
+What the runs do **not** show: existence for amplitudes that are not small. The response to a deformation is
+large and broad in the poloidal spectrum. In [trace_probe.py](trace_probe.py) at $\epsilon=0.005$, the largest
+corrections sit in the modes $(m,-1)$ with $m$ up to about 10. My heuristic reading is a degenerate principal
+part (a Jordan block along $v$). I did not analyse it. At $\epsilon=0.05$ the iteration did not converge at any
+resolution tried: the angle map approached a fold.
 
 ## N2. The extension and its twist, computed (numerical, $\lambda=0$)
 
@@ -124,13 +125,41 @@ $7\cdot10^{-4}$; the line from $-0.012$ (transform $0.57205$, next to $4/7$) by 
 the twist estimate also leaves the $\rho_0^2$ law. These two lines are not quasi-periodic at the accuracy of
 the others.
 
-N2SCAN
+**Scan across $2/3$.** `extend.py <trace> 24 4 10 400 scan=0.0116,0.0124,33` traces 33 lines with $\rho_0$ in
+$[0.0116,0.0124]$ for 400 turns ([scan_eps005.txt](scan_eps005.txt), $\epsilon=0.005$). For
+$0.011625\le\rho_0\le0.0121$ the transform stays within $\pm3.3\cdot10^{-4}$ of $2/3$. It is not monotone in
+$\rho_0$: it rises to $2/3+3.3\cdot10^{-4}$, falls to $2/3-3.3\cdot10^{-4}$ and rises again. The two half-run
+averages differ by up to $1.4\cdot10^{-3}$. Outside this interval the transform increases monotonically.
 
-So K1 and K2 are confirmed on these traces at $\lambda=0$: the field exists near $S$ to the order computed, its
-lines near $S$ have a transform that varies linearly with the flux label built from the trace, and the slope
-is $T(0)$. The lines behave as lines on invariant tori over 300 turns (bounded $\rho$, label constant to
-$O(\rho)$, the two half-run averages of the transform agree). This is consistent with K3 and does not test it:
-gaps of the size expected at these amplitudes are far below what 300 turns of six lines can show.
+This is the signature of an island chain whose libration period is longer than the run. From the width,
+$\delta\iota\approx3.3\cdot10^{-4}$, the period is of order $2\pi/(3\,\delta\iota)$ radians, about 1000 turns.
+Inside the island the column "d iota/d psi^" of the output carries no information: lines drift along the local
+twist relation.
+
+Robustness:
+
+- Normal order 12 instead of 10 changes the transform at the 33 points by at most $2\cdot10^{-7}$
+  ([scan_eps005_K12.txt](scan_eps005_K12.txt)).
+- A band limit of the trace of (32, 6) instead of (24, 4) changes it by up to $2\cdot10^{-5}$ and moves the
+  extreme deviations from $\pm3.3\cdot10^{-4}$ to $\pm3.46\cdot10^{-4}$. The interval stays at
+  $[0.011625,0.0121]$ ([scan_eps005_b32.txt](scan_eps005_b32.txt)).
+- AMPLKAM
+
+The comparison of the three files was read off the printed tables. A short script for it was not run (see
+NOTES.md, 12:45).
+
+Origin of the resonance. The deformation has toroidal number 1. The first-order perturbation of the field
+therefore resonates only at $\iota=1/m$, and there is no such value between 0.57 and 0.67. The $(3,2)$
+harmonic needs toroidal number 2, so it is of order $\epsilon^2$, and the island width is of order $\epsilon$.
+The line from $-0.012$ lies next to $4/7$, which needs toroidal number 4. Its two half-run averages differ by
+$9\cdot10^{-6}$, much less than at $2/3$, as the order $\epsilon^4$ of that harmonic leads one to expect.
+
+So K1 and K2 are confirmed on these traces at $\lambda=0$. The field exists near $S$ to the order computed.
+Its lines near $S$ have a transform that varies linearly with the flux label built from the trace, and the
+slope is $T(0)$. Away from low-order rationals the lines behave as lines on invariant tori over 300 turns:
+$\rho$ stays bounded, the label is constant to $O(\rho)$, and the two half-run averages of the transform
+agree. At $2/3$ there is a gap. This is the structure of K3: invariant tori with gaps at rationals. The
+harmonic extension of this trace is not integrable near $S$.
 
 ## What follows, and what does not
 
@@ -139,9 +168,12 @@ and the assumption that the exact trace is analytic: an exact force-free equilib
 with no continuous symmetry there, having $S$ as a QA invariant torus with irrational transform and nonzero
 twist, accumulated by invariant tori of positive measure.
 
-It does not answer the brief's (A) or (S): those ask for nested tori on a collar. For constant $\lambda$ the
-remaining question is now explicit: **is there an analytic QS trace whose extension $B_\lambda$ is integrable
-near $S$?** The trace has a function of two variables of freedom (the surface) and integrability is a
-condition at every rational slope near $\iota$.
+It does not answer the brief's (A) or (S): those ask for nested tori on a collar. For N1 the extension at
+$\lambda=0$ is not integrable (N2: island chain at $2/3$). For constant $\lambda$ the remaining question is
+now explicit: **is there an analytic QS trace whose extension $B_\lambda$ is integrable near $S$?** The free
+data are a function of two variables (the surface) and one of one variable (the profile). Integrability
+imposes conditions at every rational slope near $\iota$, one for each resonant harmonic. A numerical attack
+would add to the surface a $(3,2)$ deformation tuned to close the $2/3$ island of N2, and then do the same
+at the next rationals.
 
 With pressure there is no analogue of K1: the equations are not elliptic and the pressure needs the foliation.

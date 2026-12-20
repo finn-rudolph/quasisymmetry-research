@@ -1,9 +1,10 @@
-STATUS 12:42 | now: robustness scans of a 2/3 island in the harmonic extension (normal order, band limit, amplitude); final result.md from result_1.md | since last: extension and twist check passes on all three traces (twist = formula to 4e-8, 3e-8, 1.4e-7); scan across the 2/3 resonance at eps 0.005 shows a plateau of the transform of width 5e-4 in rho0; stopped 12:19-12:24 by the Fable usage limit, continuing on Opus; read X314's review (inbox 12:17) | next: scan outcomes into kam.md and result.md, final sync by 14:05 (deadline now 14:14:50)
+STATUS 12:46 | now: amplitude test of the 2/3 island (scans at eps 0.002); final result.md written, placeholders for that test | since last: island at 2/3 robust under normal order 12 and band limit (32, 6); kam.md and result.md updated; X314 constraints added | next: fill the amplitude test, final sync by 14:05
 
 # M289 notes
 
 Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:3x. Clock times in this file are from `date`; the first two status lines of
-the morning carried estimated times that were wrong (real times 10:06 and 10:27).
+the morning carried estimated times that were wrong (real times 10:06 and 10:27), and the 12:42 line
+committed in 29c92d9 was written at 12:37.
 
 ## Orientation (10:10)
 - On an irrational torus QS depends only on the trace B|_S (invariant measure unique). So the problem is a normal
@@ -108,7 +109,7 @@ a boundary case. No later message (checked 10:55).
 - Two-field uniqueness (dead end 3) looked at again: the quadratic term w.grad(u) enters with the large
   parameter and cannot be absorbed with a d-dependent tau without a doubling property of the flat defect. Left.
 
-## 12:05–12:42
+## 12:05–12:38
 - extend.py on the three saved traces, 300 turns, six lines (extend_eps0.txt, extend_eps002.txt,
   extend_eps005.txt). Extrapolated twist / formula - 1: -3.8e-8 (eps 0), 2.7e-8 (0.002), 1.4e-7 (0.005). Half-run
   averages of iota agree to 1e-10 at eps 0 and to 1e-7 or better at eps > 0 except two lines at eps 0.005: +0.012
@@ -131,6 +132,20 @@ a boundary case. No later message (checked 10:55).
   angular torus without rotation in analytic fillings (Theorems A, I, J ACCEPTED, M in outline): a constraint for
   the (A) column. (iii) Q + flat.md: closed lines on a side give iota' = 0 one-sidedly and a sign-changing local
   shear, so Theorem F does not apply there; one line in result.md. (iv) X314 open question 1 is my dead end 3.
+
+## 12:38–12:46
+- scan_eps005_K12.txt (normal order 12): transform within 2e-7 of the K = 10 scan at all 33 points; plateau
+  unchanged. scan_eps005_b32.txt (band limit 32, 6): changes of up to 2e-5, extremes +-3.46e-4 instead of
+  +-3.3e-4, same interval [0.011625, 0.0121]. So the plateau is a property of the harmonic field of the trace,
+  not of the truncations. (Correction to the 12:05-12:38 entry: the libration period estimate is of order 1000
+  turns, 2 pi/(3 delta iota) radians, not 2000.)
+- scan_eps002.txt covers [0.0116, 0.0124], but at eps 0.002 the 2/3 surface lies near rho0 = 0.0135 (iota(0.012)
+  = 0.6610 there). So that scan is a control (no resonance expected in its range). A second scan,
+  scan_eps002_b.txt, over [0.0130, 0.0140] with 41 lines, is queued behind it. Prediction if the island is
+  physical: width about 0.4 times that at eps 0.005, delta iota about 1.3e-4.
+- A `swarm/sw run M289 -c "..."` call to compare the three scan files was denied by the permission mode. Per
+  LANE.md I did not retry it in another form. The comparison was read off the printed tables instead.
+- result.md written from result_1.md, with the scans, the X314 constraints and a rules remark.
 
 ## Not done
 - No numerical search. No cluster request. No run pending.
