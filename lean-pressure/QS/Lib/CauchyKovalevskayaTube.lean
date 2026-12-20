@@ -8,6 +8,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.Compactness.Compact
@@ -177,5 +178,123 @@ theorem exists_strip_injective {F : Type*} [TopologicalSpace F] [T2Space F] {L :
   rw [zsmul_eq_mul] at e1 e2
   push_cast
   linarith [hpq.2]
+
+/-- A linear form on the plane in coordinates. -/
+theorem lin_expand (l : ℝ × ℝ →L[ℝ] ℝ) (a : ℝ × ℝ) :
+    l a = a.1 * l (1, 0) + a.2 * l (0, 1) := by
+  conv_lhs => rw [show a = a.1 • ((1 : ℝ), (0 : ℝ)) + a.2 • ((0 : ℝ), (1 : ℝ)) by
+    ext <;> simp]
+  rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+
+/-- A bilinear form on the plane in coordinates. -/
+theorem bilin_expand (M : ℝ × ℝ →L[ℝ] ℝ × ℝ →L[ℝ] ℝ) (a b : ℝ × ℝ) :
+    M a b = a.1 * b.1 * M (1, 0) (1, 0) + a.1 * b.2 * M (1, 0) (0, 1) +
+      a.2 * b.1 * M (0, 1) (1, 0) + a.2 * b.2 * M (0, 1) (0, 1) := by
+  have hM : M a = a.1 • M (1, 0) + a.2 • M (0, 1) := by
+    conv_lhs => rw [show a = a.1 • ((1 : ℝ), (0 : ℝ)) + a.2 • ((0 : ℝ), (1 : ℝ)) by
+      ext <;> simp]
+    rw [map_add, map_smul, map_smul]
+  rw [lin_expand (M a) b, hM]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  ring
+
+/-- The orthogonal frame identities: a unit vector `n` and a vector `t ⊥ n` in the plane. -/
+theorem frame_identities {n1 n2 t1 t2 : ℝ} (hU : n1 ^ 2 + n2 ^ 2 = 1)
+    (hO : t1 * n1 + t2 * n2 = 0) :
+    (t1 ^ 2 + t2 ^ 2) * n1 ^ 2 + t1 ^ 2 = t1 ^ 2 + t2 ^ 2 ∧
+    (t1 ^ 2 + t2 ^ 2) * n1 * n2 + t1 * t2 = 0 ∧
+    (t1 ^ 2 + t2 ^ 2) * n2 ^ 2 + t2 ^ 2 = t1 ^ 2 + t2 ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination t2 ^ 2 * hU + (t1 * n1 - t2 * n2) * hO
+  · linear_combination (t1 * n2 + t2 * n1) * hO - t1 * t2 * hU
+  · linear_combination t1 ^ 2 * hU + (t2 * n2 - t1 * n1) * hO
+
+/-- Decomposition of a vector in the frame `(n, t)`, times `|t|²`. -/
+theorem frame_decomp {n1 n2 t1 t2 : ℝ} (hU : n1 ^ 2 + n2 ^ 2 = 1)
+    (hO : t1 * n1 + t2 * n2 = 0) (a1 a2 : ℝ) :
+    (t1 ^ 2 + t2 ^ 2) * a1 =
+        (t1 ^ 2 + t2 ^ 2) * (a1 * n1 + a2 * n2) * n1 + (a1 * t1 + a2 * t2) * t1 ∧
+    (t1 ^ 2 + t2 ^ 2) * a2 =
+        (t1 ^ 2 + t2 ^ 2) * (a1 * n1 + a2 * n2) * n2 + (a1 * t1 + a2 * t2) * t2 := by
+  obtain ⟨F1, F2, F3⟩ := frame_identities hU hO
+  constructor
+  · linear_combination (-a1) * F1 + (-a2) * F2
+  · linear_combination (-a1) * F2 + (-a2) * F3
+
+/-- The Laplacian in the normal coordinates `X(t,s) = γ(s) + t ν(s)`, as an identity of the
+values at one point: `B` is the Hessian, `p` the gradient, `n = Xₜ`, `t = Xₛ`, `S = Xₛₛ`,
+`N = Xₜₛ = ν'`, with `S·n + t·N = 0`. -/
+theorem laplacian_alg {n1 n2 t1 t2 S1 S2 N1 N2 B11 B12 B22 p1 p2 : ℝ}
+    (hU : n1 ^ 2 + n2 ^ 2 = 1) (hO : t1 * n1 + t2 * n2 = 0)
+    (hR : S1 * n1 + S2 * n2 + (t1 * N1 + t2 * N2) = 0) (hw : t1 ^ 2 + t2 ^ 2 ≠ 0) :
+    B11 + B22 =
+      (n1 * n1 * B11 + n1 * n2 * B12 + n2 * n1 * B12 + n2 * n2 * B22) +
+        2 * (t1 * N1 + t2 * N2) * (n1 * p1 + n2 * p2) / (2 * (t1 ^ 2 + t2 ^ 2)) +
+        ((S1 * p1 + S2 * p2) +
+          (t1 * t1 * B11 + t1 * t2 * B12 + t2 * t1 * B12 + t2 * t2 * B22)) / (t1 ^ 2 + t2 ^ 2) -
+        2 * (t1 * S1 + t2 * S2) * (t1 * p1 + t2 * p2) / (2 * (t1 ^ 2 + t2 ^ 2) ^ 2) := by
+  obtain ⟨F1, F2, F3⟩ := frame_identities hU hO
+  have key : 2 * (t1 ^ 2 + t2 ^ 2) ^ 2 * (B11 + B22) =
+      2 * (t1 ^ 2 + t2 ^ 2) ^ 2 *
+          (n1 * n1 * B11 + n1 * n2 * B12 + n2 * n1 * B12 + n2 * n2 * B22) +
+        (t1 ^ 2 + t2 ^ 2) * (2 * (t1 * N1 + t2 * N2)) * (n1 * p1 + n2 * p2) +
+        2 * (t1 ^ 2 + t2 ^ 2) * ((S1 * p1 + S2 * p2) +
+          (t1 * t1 * B11 + t1 * t2 * B12 + t2 * t1 * B12 + t2 * t2 * B22)) -
+        2 * (t1 * S1 + t2 * S2) * (t1 * p1 + t2 * p2) := by
+    linear_combination (-2 * (t1 ^ 2 + t2 ^ 2) * B11 + 2 * p1 * S1) * F1 +
+      (-2 * (t1 ^ 2 + t2 ^ 2) * B22 + 2 * p2 * S2) * F3 +
+      (-4 * (t1 ^ 2 + t2 ^ 2) * B12 + 2 * p1 * S2 + 2 * p2 * S1) * F2 +
+      (-2 * (t1 ^ 2 + t2 ^ 2) * (n1 * p1 + n2 * p2)) * hR
+  have h2 : (2 : ℝ) * (t1 ^ 2 + t2 ^ 2) ^ 2 ≠ 0 := by positivity
+  apply mul_left_cancel₀ h2
+  rw [key]
+  field_simp
+
+/-- A linear map on the plane in coordinates. -/
+theorem vec_expand {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (l : ℝ × ℝ →L[ℝ] E)
+    (a : ℝ × ℝ) : l a = a.1 • l (1, 0) + a.2 • l (0, 1) := by
+  conv_lhs => rw [show a = a.1 • ((1 : ℝ), (0 : ℝ)) + a.2 • ((0 : ℝ), (1 : ℝ)) by
+    ext <;> simp]
+  rw [map_add, map_smul, map_smul]
+
+theorem hasDerivAt_fst' {f : ℝ → ℝ × ℝ} {f' : ℝ × ℝ} {x : ℝ} (h : HasDerivAt f f' x) :
+    HasDerivAt (fun s => (f s).1) f'.1 x :=
+  (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt x h
+
+theorem hasDerivAt_snd' {f : ℝ → ℝ × ℝ} {f' : ℝ × ℝ} {x : ℝ} (h : HasDerivAt f f' x) :
+    HasDerivAt (fun s => (f s).2) f'.2 x :=
+  (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt x h
+
+/-- The first column of a derivative from the derivative along the line. -/
+theorem fderiv_apply_e₁ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ × ℝ → E}
+    {q : ℝ × ℝ} (hf : DifferentiableAt ℝ f q) {v : E}
+    (h : HasDerivAt (fun t => f (t, q.2)) v q.1) : fderiv ℝ f q (1, 0) = v := by
+  have hl : HasDerivAt (fun t : ℝ => ((t, q.2) : ℝ × ℝ)) ((1, 0) : ℝ × ℝ) q.1 :=
+    (hasDerivAt_id _).prodMk (hasDerivAt_const _ _)
+  exact (hf.hasFDerivAt.comp_hasDerivAt (f := fun t : ℝ => ((t, q.2) : ℝ × ℝ)) q.1 hl).unique h
+
+/-- The second column of a derivative from the derivative along the line. -/
+theorem fderiv_apply_e₂ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ × ℝ → E}
+    {q : ℝ × ℝ} (hf : DifferentiableAt ℝ f q) {v : E}
+    (h : HasDerivAt (fun s => f (q.1, s)) v q.2) : fderiv ℝ f q (0, 1) = v := by
+  have hl : HasDerivAt (fun s : ℝ => ((q.1, s) : ℝ × ℝ)) ((0, 1) : ℝ × ℝ) q.2 :=
+    (hasDerivAt_const _ _).prodMk (hasDerivAt_id _)
+  exact (hf.hasFDerivAt.comp_hasDerivAt (f := fun s : ℝ => ((q.1, s) : ℝ × ℝ)) q.2 hl).unique h
+
+theorem analyticAt_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : AnalyticAt ℝ f q) :
+    AnalyticAt ℝ (d₁ f) q :=
+  ((ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : ℝ))).analyticAt _).comp h.fderiv
+
+theorem analyticAt_d₂ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : AnalyticAt ℝ f q) :
+    AnalyticAt ℝ (d₂ f) q :=
+  ((ContinuousLinearMap.apply ℝ ℝ ((0 : ℝ), (1 : ℝ))).analyticAt _).comp h.fderiv
+
+/-- Second partial derivatives are entries of the second derivative. -/
+theorem fderiv_fderiv_apply {f : ℝ × ℝ → ℝ} {y : ℝ × ℝ} (hf : AnalyticAt ℝ f y) (e e' : ℝ × ℝ) :
+    fderiv ℝ (fun y => fderiv ℝ f y e) y e' = fderiv ℝ (fderiv ℝ f) y e' e := by
+  have hD : HasFDerivAt (fderiv ℝ f) (fderiv ℝ (fderiv ℝ f) y) y :=
+    hf.fderiv.differentiableAt.hasFDerivAt
+  rw [(HasFDerivAt.clm_apply hD (hasFDerivAt_const e y)).fderiv]
+  simp
 
 end QS.CK
