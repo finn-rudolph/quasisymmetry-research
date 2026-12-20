@@ -1,0 +1,13 @@
+sm p/q = 1/4: total curvature = [30.561083681745049 +/- 3.14e-16] = [9.72789506839 +/- 4.34e-13] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+sm p/q = 3/4: total curvature = [44.98459608544131 +/- 4.13e-15] = [14.3190416600 +/- 1.94e-11] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+sm p/q = 1/5: total curvature = [25.3556604745774368 +/- 7.06e-17] = [8.07095739978 +/- 2.42e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+sm p/q = 1/5: total curvature = [36.530471307723545 +/- 3.86e-16] = [11.6280101642 +/- 1.72e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+sm p/q = 4/5: total curvature = [56.66090918991275 +/- 3.97e-15] = [18.0357275553 +/- 1.13e-11] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+sm p/q = 4/5: total curvature = [66.532530635014905 +/- 6.72e-16] = [21.1779622540 +/- 4.89e-11] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+ff p/q = 1/2: total curvature = [6.723503823301509 +/- 5.89e-16] = [2.14015773675 +/- 1.39e-12] pi; direct quadrature agrees: True; UNKNOTTED (total curvature < 4 pi)
+ff p/q = 1/3: total curvature = [13.798354991397948 +/- 3.66e-16] = [4.39215280684 +/- 4.58e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+ff p/q = 2/3: total curvature = [32.10098377465017 +/- 5.12e-15] = [10.2180604917 +/- 3.40e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+fp p/q = 1/3: total curvature = [13.581241785402537 +/- 6.02e-16] = [4.32304352695 +/- 3.98e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+fp p/q = 2/3: total curvature = [31.63245189832373 +/- 7.03e-15] = [10.0689221635 +/- 3.04e-11] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+fp p/q = 1/4: total curvature = [20.083524909654970 +/- 4.63e-16] = [6.39278452816 +/- 1.60e-12] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided
+fp p/q = 3/4: total curvature = [41.25347739729865 +/- 1.72e-15] = [13.1313896950 +/- 1.98e-11] pi; direct quadrature agrees: True; total curvature > 4 pi: knot type not decided

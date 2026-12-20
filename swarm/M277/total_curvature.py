@@ -17,8 +17,13 @@ from flint import acb, arb, ctx
 
 ctx.dps = 50
 mp.mp.dps = 30
-recs = json.load(open("swarm/M277/closed_certified.json"))
-recs.insert(0, dict(kind="ff", p=1, q=3, A="[2.0598933352217466145 +/- 8.60e-20]", om="[0.9179841047460399478 +/- 4.90e-20]"))
+import sys
+
+if len(sys.argv) > 1:  # other certificate files: ... total_curvature.py FILE.json ... > total_curvature2.txt
+    recs = [r for fn in sys.argv[1:] for r in json.load(open(fn)) if r.get("certified_closed")]
+else:
+    recs = json.load(open("swarm/M277/closed_certified.json"))
+    recs.insert(0, dict(kind="ff", p=1, q=3, A="[2.0598933352217466145 +/- 8.60e-20]", om="[0.9179841047460399478 +/- 4.90e-20]"))
 
 
 def ball(s):

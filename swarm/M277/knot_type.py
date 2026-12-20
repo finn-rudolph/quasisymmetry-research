@@ -16,9 +16,14 @@ import re
 
 import numpy as np
 
-recs = json.load(open("swarm/M277/closed_certified.json"))
-recs.insert(0, dict(kind="ff", p=1, q=3, a="[2.1404341079214699078 +/- 1.47e-20]", b="[0.5544058631890631635 +/- 2.58e-20]",
-                    rho="[-0.31827749922245536730279 +/- 4.95e-24]"))
+import sys
+
+if len(sys.argv) > 1:  # other certificate files: swarm/sw run M277 swarm/M277/knot_type.py FILE.json ... > knot_type2.txt
+    recs = [r for fn in sys.argv[1:] for r in json.load(open(fn)) if r.get("certified_closed")]
+else:
+    recs = json.load(open("swarm/M277/closed_certified.json"))
+    recs.insert(0, dict(kind="ff", p=1, q=3, a="[2.1404341079214699078 +/- 1.47e-20]", b="[0.5544058631890631635 +/- 2.58e-20]",
+                        rho="[-0.31827749922245536730279 +/- 4.95e-24]"))
 
 
 def mid(s):

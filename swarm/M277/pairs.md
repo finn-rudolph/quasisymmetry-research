@@ -145,7 +145,7 @@ pass ([pairs_analyze.txt](pairs_analyze.txt)). Controls inside the same computat
 pair-free terms are constant, the first pair enters $Q_2$ as $\tfrac23\operatorname{Re}[(p-in)z_1e^{inl}]$ and then the
 second enters $C_{32}$ as $-\tfrac12\operatorname{Im}[z_2e^{2inl}]$, so $z_1=z_2=0$. (Exact, from the pair parts.)
 
-## 4. Closed members (numerical, float64; two certified)
+## 4. Closed members (numerical, float64; twelve certified)
 
 [closed_pairs.py](closed_pairs.py) → [closed_pairs.txt](closed_pairs.txt) evaluates each family's condition along
 the closed conic geometries of [forcefree_scan.py](forcefree_scan.py) (14 rational angles $\pi p/q$, $q\le7$,
@@ -188,8 +188,41 @@ on the whole box. $\square$
 At the refined midpoints X162's rows with the kernels vanish to $5\cdot10^{-32}$ and $j_2$ comes out as $10^{-30}$
 ([closed_check_rows.txt](closed_check_rows.txt)). Both curves wind once about their symmetry axis with monotone
 polar angle, so they are unknotted (numerical, [knot_type.txt](knot_type.txt)). They are admissible in all three
-conventions; at fourth order X152 §4.1 removes them. The closed members of S− found above lie outside the range of
-X31's validated integrator ($b\ge1$ or $|\rho|\ge\tfrac12$) and are not certified.
+conventions; at fourth order X152 §4.1 removes them.
+
+**Proposition I′ (interval arithmetic with a tail bound of this lane, not reviewed).** With the generalised tail
+bound of [closed_certify2.py](closed_certify2.py) (see [classification.md §7](classification.md), Proposition H′):
+
+*F+ on a plateau*, four more closed, embedded members with $V_1\ne0$
+([closed_certify2_fp.txt](closed_certify2_fp.txt)):
+
+| $p/q$ | $A$ | $\omega$ | $J$ | $\mathrm{pp}$ | $V_1$ | $w$ | shape (numerical) |
+|---|---|---|---|---|---|---|---|
+| 1/3 | 1.3796738119261201924 | 0.7874713046281128701 | 0.66350223100904084159 | −4.75965714702 | 4.55203757042 | 3 | winding −2, trefoil |
+| 2/3 | 3.2434332496859334753 | 0.49357040415396405420 | −0.35222608121230874474 | −1.08902330930 | 1.75995688894 | 3 | winding −1, unknotted |
+| 1/4 | 1.2183120270674104472 | 0.67528610829109798508 | 0.56322820476322427975 | −2.31576240466 | 2.48695602301 | 4 | winding −3: closed 3-braid, 8 crossings of one sign, determinant 3 (as the torus knot (3,4)) |
+| 3/4 | 2.1819689860826459082 | 0.42082170393244679162 | −0.37983541035228551731 | −0.415662261815 | 0.389780625605 | 4 | winding −1, unknotted |
+
+*S−* ($n=-\omega$, $H=0$; second pair free, shear $j_2$ as on `x31`), six closed geometries, each with
+$\mathrm{pp}$ certified nonzero, so admissible in the radial convention
+([closed_certify2_sm.txt](closed_certify2_sm.txt)):
+
+| $p/q$ | $A$ | $\omega$ | $J$ | $\mathrm{pp}$ | $j_2$ | $2w$ | embedding; shape (numerical) |
+|---|---|---|---|---|---|---|---|
+| 1/4 | 1.1606758585961574006 | 0.43536977294679077854 | 0.52033964809432054990 | −0.224535948584 | −0.0771706287293 | −4 | **certified embedded**; winding 5: closed 5-braid, 16 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
+| 3/4 | 1.6296212633009390827 | 0.33979480296536830837 | 0.32424525913582318669 | 0.227495748904 | −0.00209498752814 | −4 | not certified; shape not determined |
+| 1/5 | 1.0252207697879635587 | 0.62534141842971708677 | 0.61088727818245407351 | −0.770996248015 | −3.35000551802 | −5 | **certified embedded**; winding −4: closed 4-braid, 15 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
+| 1/5 | 1.1335620215860339584 | 0.45110014511640973868 | 0.54420867697384542240 | −0.284452532582 | −0.184431763418 | −5 | undecided: passes within 0.001 of its symmetry axis |
+| 4/5 | 1.6184047075343060769 | 0.33622832297134575537 | −0.120979721299649195709 | 0.417151837083 | −0.420222405057 | −5 | not certified; winding −1, determinant 1 |
+| 4/5 | 1.5837692478730478752 | 0.28373233810051166094 | 0.46002743104412581695 | −0.000808838911061 | 0.605311390997 | −5 | not certified; winding −1, determinant 1 |
+
+Where embedding is "not certified" the enclosure of the long curve became too wide for the test (the parameters are
+balls of radius $10^{-20}$ and $a>5$); this proves nothing either way. So **closed third-order solutions with a
+second pair and nonzero shear at $\mathrm{pp}\ne0$ exist off M23's conic** (certified closure), but the two whose
+embedding is certified are knotted axes (numerical: a closed braid on four or five strands with all crossings of
+one sign is not the unknot). All ten members of this proposition pass X162's rows with the
+kernels at 40 digits ($\le10^{-30}$, [closed_check_rows2.txt](closed_check_rows2.txt); S− with the pair values
+$a_{2C}=0.37$, $c_{30}=-0.21$). Shapes: [knot_type2.txt](knot_type2.txt).
 
 ## 5. Open
 

@@ -232,6 +232,7 @@ T3 = "2026-12-20 08:22 EST"
 T4 = "2026-12-20 08:37 EST"
 T5 = "2026-12-20 08:50 EST"
 T6 = "2026-12-20 09:07 EST"
+T7 = "2026-12-20 09:44 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -290,6 +291,18 @@ for e in E:
                                   "outside X31's integrator range (|a| < 3, |b| < 1, |rho| < 1/2) are not certified")
         e["history"].append(T6 + ": 'closed_force_free' extended by six more certified members and knot types; "
                                  "nothing removed")
+        e["closed_force_free"] += (". CERTIFIED with this lane's generalisation of X31's tail bound (not reviewed; "
+                                  "swarm/M277/closed_certify2_ff.txt): three more closed embedded members with pp = 0: "
+                                  "p/q = 1/2 (two cells; A = 1.5037704534496836774, om = 1.0988947517152711919, "
+                                  "J = 1.0196588984536440921, n = 0.42794037430798200, I2 = 0.0106975300958346, "
+                                  "I4 = -4.96595117134, j2 = -4.76693840796, L = 5.717731654803270365; total curvature "
+                                  "2.14 pi < 4 pi, so UNKNOTTED by Fary-Milnor, total_curvature2.txt), p/q = 1/3 "
+                                  "(A = 1.4638217120572703042, om = 0.7942325132094233356, J = 0.63865927347360655964, "
+                                  "n = 0.125212888078427388; trefoil, numerical), p/q = 2/3 (A = 3.1097349174775533169, "
+                                  "om = 0.47689589779805929997, J = -0.29676976819032464726, n = 0.74206242767833574; "
+                                  "unknotted, numerical). In all ten certified closed embedded force-free members")
+        e["history"].append(T7 + ": 'closed_force_free' extended by three members certified with the generalised tail "
+                                 "bound; nothing removed")
 PCHECK = "swarm/sw run M277 swarm/M277/pairs_shear.py {} ; swarm/sw run M277 swarm/M277/pairs_analyze.py"
 E.append(dict(
     label="m23_pair_shear", time=T3, history=[T3 + ": first version (S+ of pairs.md)"],
@@ -325,7 +338,22 @@ E.append(dict(
 E.append(dict(
     label="x31_m1_pair", time=T3, history=[T3 + ": first version (S- of pairs.md)",
                                                T4 + ": 'closed' changed from 'not computed' to the numerical closed "
-                                               "members of closed_pairs.txt"],
+                                               "members of closed_pairs.txt",
+                                               T7 + ": field 'closed_certified' added; no other field changed"],
+    closed_certified="interval arithmetic with this lane's generalisation of X31's tail bound (not reviewed; "
+                     "swarm/M277/closed_certify2_sm.txt, closed_certified2_sm.json): six closed geometries with n = -om, "
+                     "H = 0 and pp != 0 (certified nonzero): p/q = 1/4 (A = 1.1606758585961574006, "
+                     "om = 0.43536977294679077854, J = 0.52033964809432054990, pp = -0.224535948584, j2 = -0.0771706287293; "
+                     "EMBEDDED; closed 5-braid with crossings of one sign, as the (4,5) torus knot, numerical), 3/4 (A = 1.6296212633009390827, om = 0.33979480296536830837, "
+                     "J = 0.32424525913582318669, pp = 0.227495748904), 1/5 (A = 1.0252207697879635587, "
+                     "om = 0.62534141842971708677, J = 0.61088727818245407351, pp = -0.770996248015; EMBEDDED; closed 4-braid, as the (4,5) "
+                     "torus knot, numerical), 1/5 (A = 1.1335620215860339584, om = 0.45110014511640973868, "
+                     "J = 0.54420867697384542240, pp = -0.284452532582; passes within 0.001 of its symmetry axis, embedding "
+                     "undecided), 4/5 (A = 1.6184047075343060769, om = 0.33622832297134575537, "
+                     "J = -0.120979721299649195709, pp = 0.417151837083), 4/5 (A = 1.5837692478730478752, "
+                     "om = 0.28373233810051166094, J = 0.46002743104412581695, pp = -0.000808838911061). Embedding of the "
+                     "four not marked EMBEDDED: test failed or undecided (proves nothing). All six pass X162's rows with a "
+                     "second pair at 40 digits (closed_check_rows2.txt)",
     convention="literal; also radial where pp != 0. Plateau slice: the curve of conics H = F = 0 below, pair still free",
     branch="transported: second pair (index 2), both phases free, with the shear of x31; needs 2 w in Z on a closed axis",
     stratum="G = 4 n^2 (A^2 - 1) constant, moving curvature: the members om = -n of x31",
@@ -385,7 +413,9 @@ E.append(dict(
                                                  T4 + ": 'closed' changed from 'not computed' to the numerical closed "
                                                  "members of closed_pairs.txt",
                                                  T6 + ": 'closed' extended by two certified closed embedded members; "
-                                                 "the numerical text kept"],
+                                                 "the numerical text kept",
+                                                 T7 + ": 'closed' extended by four members certified with the "
+                                                 "generalised tail bound; nothing removed"],
     convention="literal: three parameters, shear free. Plateau = radial: the slice j2 = 0, two parameters, NEW as a "
                "third-order family (X152 axis.md 4.1 knows the case R = 1/2 and removes it at level 4)",
     branch="transported: first pair (index 1); needs w in Z on a closed axis",
@@ -413,6 +443,15 @@ E.append(dict(
            "p/q = 1/4, A = 1.4974260665268326026, om = 0.8687119879355737510, J = -0.40976042239124087216, "
            "I2 = 0.8910715526478305887, pp = -6.50459552074, V1 = 3.74371910384, w = 4; both pass X162's rows at 40 "
            "digits (closed_check_rows.txt) and are unknotted (numerical, knot_type.txt: winding 1, monotone angle). "
+           "Added " + T7 + ", certified with this lane's generalisation of X31's tail bound (not reviewed; "
+           "closed_certify2_fp.txt): four more closed EMBEDDED plateau members with V1 != 0: p/q = 1/3 "
+           "(A = 1.3796738119261201924, om = 0.7874713046281128701, J = 0.66350223100904084159, pp = -4.75965714702, "
+           "V1 = 4.55203757042; trefoil, numerical), 2/3 (A = 3.2434332496859334753, om = 0.49357040415396405420, "
+           "J = -0.35222608121230874474, pp = -1.08902330930, V1 = 1.75995688894; unknotted, numerical), 1/4 "
+           "(A = 1.2183120270674104472, om = 0.67528610829109798508, J = 0.56322820476322427975, pp = -2.31576240466, "
+           "V1 = 2.48695602301; closed 3-braid, as the (3,4) torus knot, numerical), 3/4 (A = 2.1819689860826459082, "
+           "om = 0.42082170393244679162, J = -0.37983541035228551731, pp = -0.415662261815, V1 = 0.389780625605; "
+           "unknotted, numerical). "
            "Before: yes on the plateau slice (numerical, float64): isolated geometries per rational angle; 38 sign changes of "
            "Phi on the closed conic geometries with q <= 7, six polished, eight Newton runs did not converge "
            "(swarm/M277/closed_pairs.txt), e.g. p/q = 1/3: A = 2.081924010, om = 0.933741968, J = -0.322949969, "
@@ -426,7 +465,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T6, **COMMON, components=E)
+out = dict(lane="M277", updated=T7, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

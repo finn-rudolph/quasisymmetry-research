@@ -68,7 +68,7 @@ Details, constants and check commands: [components.md](components.md).
 |---|---|---|---|---|---|---|
 | 1 | `killing` | particular | $k,\sigma,\tau$ constant | 10 | all | $\tau=0$: circles; $2I_2/n=K(1+\sigma^2)+1/K$ |
 | 2 | `m23` | particular, $G\equiv0$ | conic, $\omega=n$, $J=I_2$ | 3 | all | curves in $(n,A,I_2)$ for each rational angle; certified at $I_2/n=0,\tfrac15,\tfrac25$ |
-| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches; 36 force-free members (numerical; seven certified closed and embedded, §7) |
+| 3 | `x31` | particular, $G>0$ const | conic, $H(n,\omega,A,J)=0$ | 3 | all | seven certified branches; 36 force-free members (numerical; ten certified closed and embedded, §7) |
 | 3v | `x31_vacuum` | particular, vacuum | conic, one orbit (degree 20) | 0 | yes | **none** (new, §4) |
 | 4 | `helical` | particular | $k,Y$ constant, $Dx=x^2+C$ | 3 | none | none |
 | 5 | `arc` | particular | algebraic, $Y$ constant, $Dp>0$ | 0 | none | none |
@@ -214,7 +214,7 @@ census at small primes.
 | transported, conic | **complete** (Theorem F, [pairs.md](pairs.md)): S+, S−, F−, F+ in the literal convention; their slices $j_2=0$ on a plateau (`t_second`, a real curve×plane in S−, `t_first`, a real surface in F+); in the radial convention the second-pair families wherever $\mathrm{pp}\ne0$ and the plateau slices of the first-pair families. (An earlier version of this row listed only `t_first` and `t_second` and cited X152 §4 without re-deriving it; that was incomplete even on a plateau.) |
 | transported, not a conic | **open** ([`fec04cd5`](../../knowledge/graph/fec04cd5.md)); dimension bound [`c85d154f`](../../knowledge/graph/c85d154f.md). |
 | vacuum ($\mathrm{pp}=I_2=I_4=0$) | particular branch only. Killing helices, P* (`helical` ∩ vacuum), and the vacuum conic (Theorem C). **No closed member known; none on the conic stratum** (Theorem C, non-closure certified in interval arithmetic). Off the conics open (Q8). |
-| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$; closed members: §7 (36 numerical; seven certified closed and embedded, Proposition H). F+ on a plateau: two certified closed embedded members with $\mathrm{pp}\ne0$ ([pairs.md §4](pairs.md)). `t_second`: closed members for every large $m$ (X165). With a second pair the radial convention needs $j_2V=0$ at $\mathrm{pp}=0$. |
+| force-free ($\mathrm{pp}=0$) | `m23`: the surface $2A^2I_2^2n-An-2I_2^2n+4I_2=0$, which has closed members (M23 §8). `x31`: the surface $H=\mathrm{pp}=0$; closed members: §7 (36 numerical; ten certified closed and embedded, Propositions H, H′; the two-cell one certified unknotted). F+ on a plateau and S−: certified closed members, all with $\mathrm{pp}\ne0$ ([pairs.md §4](pairs.md)). `t_second`: closed members for every large $m$ (X165). With a second pair the radial convention needs $j_2V=0$ at $\mathrm{pp}=0$. |
 | current-free with pressure ($I_2=I_4=0$, $\mathrm{pp}\ne0$) | `m23`: **none** (at $I_2=0$, $I_4=An/8\ne0$; Theorem 6). `x31`: the curve $H=I_2=I_4=0$; closure is two more conditions, so no closed member is expected; not computed. |
 | $\eta=0$ | **empty** with a closed axis (Theorem D) |
 | $n=0$ | **excluded, open**. The elimination divides by $n$ at every level (pivot $m(m-1)nk$ of the free function), the particular $\beta$ has $\omega$ in the denominator, and every index resonates ($mw=0$), so pairs of all indices are stationary. First order alone: $\sigma'=-2(\tau-I_2)/K$, solvable iff $\oint(\tau-I_2)/K\,dl=0$, with $\sigma$ free up to a constant. No rows have been derived. |
@@ -239,7 +239,7 @@ starts it **did not converge**: the run `sym 150 11` was stopped by its time lim
 degenerate limit ($n\to0$ or period $\to\infty$, residual $10^{-5}$–$10^{-10}$) or stalled
 ([runs/psearch_sym_11.txt](runs/psearch_sym_11.txt)). So the search gives **no evidence for or against** (*).
 
-## 7. Closed force-free members of `x31` (36 numerical; seven certified, with embedding)
+## 7. Closed force-free members of `x31` (36 numerical; ten certified, with embedding)
 
 On a closed conic geometry $(A,\omega,J)$ the transforms are the real roots $n$ of $H(n)/n$ (degree 5), and
 $\mathrm{pp}$ is a rational function of $(A,\omega,J,n)$. [forcefree_scan.py](forcefree_scan.py) follows the closed
@@ -304,9 +304,26 @@ closed 2-braid with 5 or 7 crossings of one sign is the torus knot $(2,5)$ or $(
 give knotted axes here, and the unknotted certified members are the first two rows** (three and four field periods).
 The knot types are numerical, not certified.
 
-The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{pp}$, and closure criterion. Members
-with $|\rho|\ge\tfrac12$, $a\ge3$ or $b\ge1$ (among them $p/q=\tfrac12$, $\rho=0.93$) are outside the range of that
-integrator's tail bound and were not certified.
+The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{pp}$, and closure criterion.
 
-Here $w$ is not rational in general, so these lie on the particular branch by necessity. Evidence for the other 29:
+**Proposition H′ (interval arithmetic with a tail bound of this lane, not reviewed).** Members with
+$|\rho|\ge\tfrac12$, $a\ge3$ or $b\ge1$ are outside the range for which X31 proved its tail bound.
+[closed_certify2.py](closed_certify2.py) repeats X31's Cauchy argument with constants computed from the actual
+parameters (disk radius $\tfrac14$, matrix norm $\le(2\max(|a|,|b|)+2)\,e^{(|\rho|+1)/4}$, 32 steps; the derivation
+is in the file header; on the first member of the table above it reproduces X31's enclosure). With it three more
+closed, embedded, force-free members are certified ([closed_certify2_ff.txt](closed_certify2_ff.txt)):
+
+| $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $w=ng$ | length | shape |
+|---|---|---|---|---|---|---|---|
+| 1/2 | 1.5037704534496836774 | 1.0988947517152711919 | 1.0196588984536440921 | 0.42794037430798200 | 0.389427989932619 | 5.717731654803270365 | **unknotted, certified**: total curvature $2.14\pi<4\pi$ (Fáry–Milnor) |
+| 1/3 | 1.4638217120572703042 | 0.7942325132094233356 | 0.63865927347360655964 | 0.125212888078427388 | 0.236479027229293 | 11.866522465423488649 | winding −2, trefoil (numerical) |
+| 2/3 | 3.1097349174775533169 | 0.47689589779805929997 | −0.29676976819032464726 | 0.74206242767833574 | 2.33403903589215 | 19.762757457729872927 | winding −1, unknotted (numerical: a projection with two crossings) |
+
+The first row is the simplest closed force-free third-order solution found: **two cells, embedded, unknotted**, with
+$I_2=0.0106975300958346$, $I_4=-4.96595117134$, $j_2=-4.76693840796$. Its total curvature is
+$6.7235038233015\ldots$ on the whole box ([total_curvature2.txt](total_curvature2.txt), closed form with a complete
+elliptic integral in ball arithmetic). Second engine at the midpoints: $\le6\cdot10^{-32}$
+([closed_check_rows2.txt](closed_check_rows2.txt)); shapes: [knot_type2.txt](knot_type2.txt).
+
+Here $w$ is not rational in general, so these lie on the particular branch by necessity. Evidence for the other 26:
 numerical (float64; the family itself is X31's exact theorem). None has $I_2=I_4=0$ (that is Theorem C).

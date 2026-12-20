@@ -1,4 +1,4 @@
-STATUS 09:08 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final checks and sync | since last: INTERVAL CERTIFICATES for closed, embedded members: seven force-free members of x31 (Proposition H, classification.md section 7) and two plateau members with an active first pair at om = n/2 (Proposition I, pairs.md section 4); second engine <= 8e-28; knot types numerical (angles 2pi/5, 2pi/7 give torus knots; pi/3, pi/4 unknotted); Proposition G (pairs as defects of the particular rows); components updated 09:07 | next: final sync
+STATUS 09:45 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final checks and sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 18 with embedding: ten force-free members of x31 (the two-cell one certified unknotted), six plateau members with a first pair at om = n/2, six members with a second pair and shear at om = -n (two embedded, both knotted numerically); 13 of the 22 use this lane's generalisation of X31's tail bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:44 | next: final sync
 
 # M277 notes
 
@@ -101,6 +101,20 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   first ff 2/7: same with 7 = (2,7); second ff 2/7: determinant 7; ff 3/7: closed 3-braid, determinant 1.
   Numerical, not certified.
 - **components (09:07):** x31.closed_force_free and first_pair_p2.closed extended, with history.
+- **Generalised tail bound and 13 more certificates (09:10-09:43).** closed_certify2.py: X31's Taylor integrator with
+  the Cauchy tail constants computed from the actual parameters (disk radius 1/4, norm <= (2 max(|a|,|b|) + 2)
+  exp((|rho| + 1)/4), 32 steps, order 120; derivation in the file header; self-test: overlaps X31's enclosure on the
+  1/3 member). Runs (all exit 0): sm (S-, six members: closure certified for all, pp != 0 certified for all, embedding
+  certified for 1/4 and the first 1/5; for 3/4 and both 4/5 the enclosure of the long curve got too wide; the second
+  1/5 passes within 0.001 of its symmetry axis: undecided), ff (1/2, second 1/3, 2/3: closed and embedded), fp (second
+  1/3, 2/3, second 1/4, 3/4: closed and embedded). closed_check_rows2.txt: all 13 pass X162's rows (<= 1e-30).
+  knot_type2.txt, total_curvature2.txt: ff 1/2 has total curvature 2.14 pi < 4 pi, so it is unknotted (Fary-Milnor,
+  on the certified box); numerically: ff second 1/3 and fp second 1/3 are trefoils (closed 2-braids, three crossings),
+  fp second 1/4 a closed 3-braid (det 3), sm 1/4 and first 1/5 closed 5- and 4-braids (det 5), ff 2/3, fp 2/3, fp 3/4
+  unknotted (two-crossing projections); sm 3/4 and second 1/5: determinants differ between projections, no result.
+  Evidence: interval arithmetic, internally checked, with an unreviewed tail bound; shapes numerical.
+  Not run: t_first (fm) members; the other 26 force-free members; seven more S- geometries.
+- **components (09:44):** x31.closed_force_free, first_pair_p2.closed extended; x31_m1_pair.closed_certified added.
 
 ## Observations (structure)
 
