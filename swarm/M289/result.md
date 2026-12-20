@@ -1,12 +1,14 @@
 # M289 result: magnetic shear on a single quasisymmetric torus
 
-Lane M289, 20 Dec 2026, 10:01–14:01 EST. Everything new here is **CLAIM** (internal proofs, not refereed) or
-**internally checked**; "proved" refers to graph entries accepted by earlier referees.
+Lane M289, 20 Dec 2026, 10:01–14:01 EST. Everything new here is **CLAIM** (internal proofs, not refereed),
+**internally checked** or **numerical**, as marked; "proved" refers to graph entries accepted by earlier
+referees.
 
 ## Answer in short
 
-1. **No sheared example and no general theorem.** I found no exact QS torus with $\iota'(s_0)\ne0$ in a field
-   that is non-symmetric near it, analytic or smooth, and no proof that $\iota'(s_0)=0$ for all such fields.
+1. **No sheared example with nested tori, and no general theorem.** I found no exact QS torus with
+   $\iota'(s_0)\ne0$ in a collar or filling that is non-symmetric near it, analytic or smooth, and no proof that
+   $\iota'(s_0)=0$ for all such fields.
 2. **For a torus of revolution the answer is "shear forces rotation", now also for smooth fields (CLAIM).** If
    $S$ is a torus of revolution that is transverse QA or resonant QS, and $\iota'(s_0)\ne0$, then the field
    commutes with the rotation on a neighbourhood of $S$, provided the pressure is constant near $S$, or the
@@ -15,12 +17,20 @@ Lane M289, 20 Dec 2026, 10:01–14:01 EST. Everything new here is **CLAIM** (int
    rotational near $S$ has $\iota'(s_0)=0$. The smooth class has no more room than the analytic one there:
    the construction behind [5a842a33](../../knowledge/graph/5a842a33.md) (rotation lost with infinite-order
    contact) cannot be placed at a sheared torus. Proof: [flat.md](flat.md), Theorem F and Corollary F2.
-3. **For a torus that is not of revolution everything is open, in both regularities.** Such a torus cannot lie
-   in a field symmetric near it, so the question is whether a sheared equilibrium collar with a QS trace exists
-   at all. QS on $S$ is a condition on the pair $(S,\mathbf B|_S)$ only, and $\iota'(s_0)$ is then given by an
-   identity ((S1) below) whose right side QS does not constrain. Any obstruction must come from the equations at
-   positive distance from $S$ (the crossed rational tori), and there is no proof of one.
-4. **Smooth versus analytic.** At a sheared torus I know no mechanism by which a smooth field can do what an
+3. **For a torus that is not of revolution the question with nested tori is open in both regularities.** Such a
+   torus cannot lie in a field symmetric near it, so the question is whether a sheared equilibrium collar with a
+   QS trace exists at all. QS on $S$ is a condition on the pair $(S,\mathbf B|_S)$ only, and $\iota'(s_0)$ is
+   then given by an identity ((S1) below) whose right side QS does not constrain.
+4. **Without the foliation, shear at a QS torus is available (numerical trace + CLAIM).** A QA trace with
+   golden-mean transform on a torus that is not of revolution was computed to residual $2\cdot10^{-10}$. For
+   every constant $\lambda$ it is the trace of a unique analytic field with
+   $\operatorname{curl}\mathbf B=\lambda\mathbf B$ near $S$; $S$ is a QA invariant torus of it; the twist at
+   $S$ is affine in $\lambda$ and nonzero except at one value; the field has no continuous symmetry near $S$;
+   invariant tori of positive measure accumulate at $S$. This is an exact force-free equilibrium with one QS
+   flux surface and shear there, but with a Cantor family of tori instead of a collar
+   ([kam.md](kam.md)). So nothing on $S$, and nothing on the invariant tori near it, obstructs shear. What is
+   open is integrability in the gaps, at the rational slopes that accumulate at $\iota(s_0)$.
+5. **Smooth versus analytic.** At a sheared torus I know no mechanism by which a smooth field can do what an
    analytic one cannot, apart from flat changes of profile functions of the label. Theorem F proves this for
    rotation defects in two cases. The one remaining smooth window for a torus of revolution is a side with
    nonconstant pressure on which the local shear has a zero on $S$
@@ -37,8 +47,9 @@ Killing field, $[R,\mathbf B]$ flat on $S_0$ (it and all derivatives vanish ther
 $Rs=0$ on a one-sided neighbourhood $0\le s<\delta'$ if (1) $\Omega(N,\mathbf B,[N,\mathbf B])$ has no zero on
 $S_0$, with any pressure, or (2) $\iota'(0)\ne0$ and $p$ is constant for $0\le s<\delta$. Likewise for $s\le0$.
 Nothing is assumed on the other side. [ff24018c](../../knowledge/graph/ff24018c.md) is the case where the defect
-vanishes on one side. Case (1) is X167's Carleman proof with a second cutoff near $S_0$; case (2) has in
-addition a self-contained proof with the weight $s^{-\tau}$.
+vanishes on one side. Case (1) is X167's Carleman proof with a second cutoff near $S_0$ (I re-read X167
+§§1–6 for every use of the known side); case (2) has in addition a self-contained proof with the weight
+$s^{-\tau}$.
 
 **Corollary F2** (CLAIM; [flat.md](flat.md)). Smooth filling, $S$ a torus of revolution, $\iota'(s_0)\ne0$, $S$
 either transverse QA with finite transform outside the exception [rational $\iota(s_0)$, $dp\ne0$ on $S$,
@@ -62,17 +73,53 @@ Consequences: in vacuum $\iota'=-2G\langle\tau_g/|\nabla\psi|^2\rangle$ is a fun
 $\mathbf J=\lambda\mathbf B$ it is affine in $\lambda(s_0)$ with nonzero slope, so every real value is compatible
 with a given trace at first normal order; with pressure it is affine in $(I',p')$. No sign and no vanishing is
 forced on $S$. (S1) is the classical relation between transform shear and local shear; what is used here is
-its form on one torus. Check: symbolic on a screw pinch with arbitrary profiles,
-`swarm/sw run M289 swarm/M289/shear_check.py`, output [shear_check.txt](shear_check.txt) (`PASS`, both residuals
-identically zero). The check fixes the signs; the surface weights are trivial in that example.
+its form on one torus. Checks: symbolic on a screw pinch with arbitrary profiles ([shear_check.py](shear_check.py),
+both residuals identically zero); numerical on a Solov'ev equilibrium with pressure
+([s1_torus.py](s1_torus.py), [s1_torus.txt](s1_torus.txt)): on four surfaces the two sides agree to
+$2\cdot10^{-13}$ while the current and torsion terms are 6 to 60 in size and cancel to 0.47.
+
+**Propositions K1–K4** (CLAIM; [kam.md](kam.md)). Let $(S,X)$ be an analytic torus with an analytic tangent
+field whose one-form $X^\flat|_S$ is closed. K1: for each real $\lambda$ there is a unique analytic
+$\mathbf B_\lambda$ near $S$ with $\operatorname{curl}\mathbf B_\lambda=\lambda\mathbf B_\lambda$,
+$\mathbf B_\lambda|_S=X$ (Cauchy–Kovalevskaya and Holmgren). K2: if $(S,X)$ is a QS trace with Diophantine
+$\iota$, $S$ is a QS invariant torus of $\mathbf B_\lambda$ with twist
+$T(\lambda)=(G+\iota I)(\lambda a_1-2a_2)$, $a_1=\langle|\nabla\psi|^{-2}\rangle>0$,
+$a_2=\langle\tau_g|\nabla\psi|^{-2}\rangle$. K3: if $T(\lambda)\ne0$, invariant tori of positive measure
+accumulate at $S$ (twist theorem). K4: if $S$ is not a torus of revolution and $\iota$ is irrational, no
+Killing field commutes with $\mathbf B_\lambda$ near $S$.
+
+**N1** (numerical; [trace.py](trace.py)). Torus $r=r_0(1+\epsilon\cos(2t-p))$ about the circle of radius
+$R_0=1$, $r_0=0.3$; QA trace with $\iota=(\sqrt5-1)/2$, $G=1$.
+
+| $\epsilon$ | modes (pol., tor.) | residual of (T), solve grid / finer grid | $\varphi$-variation of $\lvert\mathbf B\rvert$ | $a_1$ | $a_2$ | $\lambda_*$ | file |
+|---|---|---|---|---|---|---|---|
+| 0.002 | 32, 4 | 4.5e-7 / 4.9e-7 | 1.2e-8 | 11.80448936 | −6.61111315 | −1.12010151 | (screen, in NOTES) |
+| 0.002 | 48, 6 | 1.25e-9 / 1.25e-9 | 3.0e-11 | 11.8044893565 | −6.6111131503 | −1.1201015056 | trace_eps002.txt |
+| 0.002 | 64, 6 | 1.85e-10 / 1.85e-10 | 1.8e-12 | 11.8044893565 | −6.6111131503 | −1.1201015056 | trace_eps002.txt |
+EPS005ROWS
+
+$\lvert\mathbf B\rvert$ on $S$ ranges over $[0.777,1.481]$; $I/G=0.0646187$. Fourier coefficients of the angle
+map decay geometrically (by about 55 per toroidal order at $\epsilon=0.002$, and to $10^{-14}$ at poloidal
+order 64). Twist at $\lambda=0$: $T(0)=13.7503$ with the label increasing inward, that is $|\iota|$ decreases
+outward, $\psi\,\iota'/\iota\approx-1.02$. Pipeline check on tori of revolution
+([trace_base.py](trace_base.py), [trace_base.txt](trace_base.txt)): $T(0)\psi/\iota-1=2.4\cdot10^{-2},
+1.0\cdot10^{-2},2.5\cdot10^{-3},6.3\cdot10^{-4}$ for $r_0=0.3,0.2,0.1,0.05$, the expected $(r_0/2R_0)^2$
+approach to the line-current law $\iota\propto1/\psi$.
+
+Limits of N1: the amplitude is small. At $\epsilon=0.05$ the iteration did not converge at the resolutions
+tried (poloidal and toroidal order up to 14): the angle map approached a fold. The linearised trace problem has
+a large, poloidally broad response (kam.md). The trace is a numerical solution, not a proved one, and its
+analyticity is inferred from the geometric decay of the coefficients. The extension $\mathbf B_\lambda$ was not
+computed, and no field line was traced; K1–K3 are theorems applied to the trace.
 
 ## Table
 
 "Rev": the set $S$ is invariant under the rotations about a line. "Gen": it is not. Shear $\iota'(s_0)\ne0$ is
 assumed in every row. "Rotational near $S$" means $[R,\mathbf B]=0$ on a neighbourhood of $S$, so neither (A)
 nor either version of (S) has an example in that cell. For Gen the field is non-symmetric on every neighbourhood
-of $S$ automatically (a commuting Killing field would be tangent to the tori by shear and zero flux, and a
-compact invariant torus is one of revolution), so (A) and strict (S) ask for existence only.
+of $S$ automatically (kam.md K4 at irrational transform; in general a commuting Killing field is tangent to the
+tori by shear and zero flux, and a compact invariant torus is one of revolution), so (A) and strict (S) ask for
+existence only.
 
 | $S$ | QS type | pressure near $S$ | (A) analytic through the axis | (S) smooth, strict | evidence |
 |---|---|---|---|---|---|
@@ -84,10 +131,10 @@ compact invariant torus is one of revolution), so (A) and strict (S) ask for exi
 | Rev | transverse QA, rational $\iota(s_0)$, $dp\ne0$, $\mathcal I=k(k+1)$, $k\ge2$ | $dp\ne0$ on $S$ | **open**; the defect has finite order $k$ on $S$ | **open** | 5b9fce30 (necessary condition only) |
 | Rev | transverse, $N\ne0$ | any | **open**; the trace is not rotation-invariant, treat as Gen | **open** | not covered by 8115bb9a |
 | Gen | resonant, any helicity | $p'(s_0)=0$ forced | **open**. Constraints: $\mathbf B\cdot\nabla\lvert\mathbf B\rvert^2$ has normal order one somewhere on $S$; spectral growth conditions of X170; excluded for separated total pressure | **open**; first constraint also holds | bde114cd, 8b534d33, 63f3e5d1, 9fb472d0 (proved) |
-| Gen | transverse, irrational $\iota(s_0)$, any helicity | vacuum | **open**. $\iota'$ is a trace functional; the field near $S$ is the unique harmonic extension of the trace | same as (A) on the collar: the field is analytic there | (S1) internally checked; Theorem V CLAIM |
-| Gen | transverse, irrational | constant $\lambda\ne0$ | **open**. Field determined by trace and $\lambda$; $\iota'$ affine in $\lambda$ | same as (A) on the collar | same |
+| Gen | transverse, irrational $\iota(s_0)$, any helicity | vacuum | **open** with nested tori. $\iota'$ is a trace functional; the field near $S$ is the unique harmonic extension of the trace. Exact sheared vacuum families tested so far have no QS torus. Without nested tori: K1–K4 with N1 | same as (A) on the collar: the field is analytic there | (S1) internally checked; Theorem V, K1–K4 CLAIM; N1 numerical; b640a3af, 0d9f7da2 proved |
+| Gen | transverse, irrational | constant $\lambda\ne0$ | **open** with nested tori. Field determined by trace and $\lambda$; $\iota'$ affine in $\lambda$. Without nested tori: K1–K4 with N1, any twist | same as (A) on the collar | same |
 | Gen | transverse, irrational | force-free, $\lambda(s)$ not constant | **open**. All-order approximate sheared QH trace exists (force residual flat on $S$) | **open** | 0abde6c6 |
-| Gen | transverse, irrational | $dp\ne0$ | **open**. Excluded for separated total pressure (irrational QS forces locally constant $\iota$). Formal all-order sheared deformations of the X148 QA and QH examples, convergence unknown | **open** | 9fb472d0 proved; 7b714b57 |
+| Gen | transverse, irrational | $dp\ne0$ | **open**. Excluded for separated total pressure (irrational QS forces locally constant $\iota$). Formal all-order sheared deformations of the X148 QA and QH examples, convergence unknown. Landreman's sheared family has no QS torus | **open** | 9fb472d0, a8cbc327 proved; 7b714b57 |
 | Gen | transverse, rational | any | **open**. Line-mean form of (S1) on each closed line; at integer $\iota$ the identity of 07660800; separated total pressure leaves only this row, with the restrictions of 9fb472d0 | **open** | 07660800, 9fb472d0 |
 
 **One-sided version of (S)** ($\mathbf B$ commutes with a rotation on one side of $S$ only). Then $S$ is a torus
@@ -101,53 +148,67 @@ $S$", also forbids symmetry on small patches. None of the statements above uses 
 symmetry on one-sided or full neighbourhoods of $S$.
 
 **Boundary cases outside the table.** Zero shear: non-symmetric single QS tori exist, also analytic (99f4cd15,
-2c218e3f, d4dd018b, 7a6b145b). Symmetric fields: every torus of a rotational field is QA with any shear; 5a842a33
-has a sheared QA interval inside a rotational region. Constant $|\mathbf B|$ on $S$ (not QS in the brief's
-sense): for axisymmetric fields M280's referee reports that transverse order at least 3 forces nonzero shear
-and order 2 allows zero shear (ORCH message of 10:12, not checked here).
+2c218e3f, d4dd018b, 7a6b145b); all have closed lines. I know no exact QS trace with irrational transform on a
+torus that is not of revolution; N1 is numerical. Symmetric fields: every torus of a rotational field is QA with
+any shear; 5a842a33 has a sheared QA interval inside a rotational region. Constant $|\mathbf B|$ on $S$ (not QS
+in the brief's sense): for axisymmetric fields M280's referee reports that transverse order at least 3 forces
+nonzero shear and order 2 allows zero shear (ORCH message of 10:12, not checked here).
 
 ## Where a sheared QS torus could still live
 
 - **(A)**: on a torus of revolution only in the indicial exception; otherwise on a torus that is not of
   revolution, or with $N\ne0$. Analytic sheared non-symmetric fillings with nested tori exist (Landreman's
-  family), but none of their tori is QS (a8cbc327) and their class of separated total pressure leaves only
-  transverse rational QS (9fb472d0). 2baabc0b stays open.
+  family, the vacuum family of Sengupta et al.), but none of their tori is QS (a8cbc327, b640a3af, 0d9f7da2).
+  2baabc0b stays open.
 - **(S), strict**: the same places, and in addition a torus of revolution with a side of nonconstant pressure
   where the local shear has a zero on $S$. On a collar of constant $\lambda$ the smooth and analytic questions
   coincide.
 - The step that is missing in every open cell is the same: exactness of the normal continuation of a QS trace
-  across the rational tori that accumulate at $S$. On $S$ itself, and to all formal orders, nothing obstructs
-  shear.
+  across the rational tori that accumulate at $S$. On $S$, to all formal orders, and on the invariant tori of
+  K3, nothing obstructs shear. For constant $\lambda$ the open question is concrete: is there an analytic QS
+  trace whose extension $\mathbf B_\lambda$ is integrable near $S$.
 
 ## What failed
 
-1. **No example.** Soft constructions do not give one: a flat non-symmetric change at a sheared torus of
-   revolution is excluded by Theorem F in its two cases; X167's loss of rotation needs a band of constant
-   rational transform, whose edge has $\iota'=0$; two rotations about different axes on the two sides of $S$
-   would both preserve $S$.
+1. **No example with nested tori.** Soft constructions do not give one: a flat non-symmetric change at a
+   sheared torus of revolution is excluded by Theorem F in its two cases; X167's loss of rotation needs a band
+   of constant rational transform, whose edge has $\iota'=0$; two rotations about different axes on the two
+   sides of $S$ would both preserve $S$.
 2. **ae364b1c in flat form** (pressure and a zero of the local shear). Shifting $N$ by a multiple of the tangent
    $T$ to change the local shear by a coboundary, and replacing $\mathbf J$ by $\mathbf J+\kappa(s)\mathbf B$,
    both leave one extra tangential derivative in the div–curl bound. The weight $s^{-\tau}$ of proof (b) was not
    carried through X167's pressure estimates. Scope of the failure: these two devices only.
-3. **Uniqueness for two fields** with the same trace and profiles on a sheared constant-pressure collar (the
-   analogue of Theorem F without a Killing field): not proved. Formal uniqueness is easy; the Carleman step was
-   not closed. This would make precise that the smooth class adds only profile functions.
-4. **General tori**: no theorem and no reduction beyond the trace principle and (S1).
+3. **Uniqueness for two fields** with the same trace and the same profile $\lambda(\psi)$ on a sheared
+   constant-pressure collar (the analogue of Theorem F without a Killing field): not proved. The difference
+   satisfies the same identities up to a term $w\cdot\nabla u$ that is quadratic and flat, but enters with the
+   large parameter $\tau$; I could not absorb it. This would make precise that the smooth class adds only
+   profile functions, and that the gaps of K3 cannot be repaired by a smooth field.
+4. **The trace solve at amplitude 0.05** (above). Scope: one deformation, isotropic truncation up to order 14.
+5. **General tori with nested surfaces**: no theorem and no reduction beyond the trace principle, (S1) and K1.
 
 ## Runs and requests
 
-One script, run twice locally on cores 10–11: [shear_check.py](shear_check.py) (`PASS`). No run is unfinished.
-No cluster request was made.
+All local, cores 10–11, through `swarm/sw run M289 swarm/M289/<script>`:
+
+| script | what | output | outcome |
+|---|---|---|---|
+| shear_check.py | (S1) and equation (1), screw pinch, symbolic | shear_check.txt | PASS |
+| s1_torus.py | (S1), Solov'ev equilibrium, numerical | s1_torus.txt | PASS, $2\cdot10^{-13}$ |
+| trace.py 0.002 6 48 64 | N1 | trace_eps002.txt | PASS |
+| trace.py 0.005 8 32 48 | N1 at larger amplitude | trace_eps005.txt | EPS005OUTCOME |
+| trace_base.py | twist evaluation on tori of revolution | trace_base.txt | PASS |
+| trace_probe.py 0.005 10 | which modes carry the residual | (screen, in NOTES) | diagnostic |
+
+Earlier calls of trace.py with isotropic truncation (amplitudes 0, 0.05, 0.005) are described in NOTES.md; their
+output was not saved. No run is unfinished. No cluster request was made.
 
 ## Ideas not pursued
 
-- Test single tori of the exact non-symmetric vacuum family of
-  [refs/vacuum_nested_surfaces.tex](../../refs/vacuum_nested_surfaces.tex) for QS with (T); by Theorem V the
-  vacuum row is a question about traces only. Needs a numerical Boozer transform per torus; an hour or two.
-- A KAM version of the constant-$\lambda$ row: an analytic Diophantine QS trace extended by Cauchy–Kovalevskaya
-  has a Cantor set of invariant tori near $S$ but need not be a collar. It would give a sheared "QS torus in a
-  Beltrami field" without a filling. Needs an analytic QS trace on a torus not of revolution, which I did not
-  construct.
+- Prove existence of analytic QS traces with Diophantine transform near a QA torus of revolution (a KAM scheme
+  for (T); the linearisation is a Jordan block along $v$, solvable mode by mode in the toroidal number).
+- Compute $\mathbf B_\lambda$ for N1 to a few normal orders and trace field lines, as a direct check of K2 and to
+  see the width of the first resonant gaps. Then vary the surface to close the lowest-order gaps: a numerical
+  approach to the integrability question for constant $\lambda$.
 - The indicial exception: whether $\mathcal I=k(k+1)$ can hold on $S$ in a field that is not rotational. The
   helical screw pinch realises the same indicial mechanism, but symmetric.
 - Theorem F for pressure without the local shear condition, with the singular weight.
@@ -155,5 +216,6 @@ No cluster request was made.
 ## Suggested edit (for the orchestrator, not made here)
 
 OPEN_QUESTIONS 2.c could say that for a torus of revolution the smooth answer "no" cannot be improved to a
-field non-symmetric near $S$ in the classes of Corollary F2 (CLAIM), and that for other tori the question
-is open in both regularities.
+field non-symmetric near $S$ in the classes of Corollary F2 (CLAIM), that for other tori the question with
+nested surfaces is open in both regularities, and that without nested surfaces a sheared QA torus in a
+force-free field is supported numerically (kam.md).

@@ -2,7 +2,8 @@
 
 **Evidence.** Propositions K1–K4: **CLAIM**, internal proofs from standard theorems (Cauchy–Kovalevskaya, Holmgren,
 the twist theorem), not refereed. The trace N1 they are applied to: **numerical** ([trace.py](trace.py), outputs
-`trace_eps*.txt`). Together: numerical evidence for an exact force-free field without symmetry that has one QS
+`trace_eps*.txt`). The extension at $\lambda=0$ and its twist, N2: **numerical** ([extend.py](extend.py), outputs
+`extend_*.txt`). Together: numerical evidence for an exact force-free field without symmetry that has one QS
 invariant torus with nonzero twist, surrounded by a Cantor family of invariant tori. It is **not** a filling or a
 collar in the sense of the brief: no first integral with nested tori on an open set is produced.
 
@@ -58,15 +59,16 @@ $|\psi|<\delta$ have relative measure tending to one as $\delta\to0$. In general
 
 ## K4. No symmetry
 
-Let $\iota$ be irrational, $T(\lambda)\ne0$, and $S$ not a torus of revolution. Then no nonzero Killing field
-commutes with $B_\lambda$ on a neighbourhood of $S$.
+Let $\iota$ be irrational and $S$ not a torus of revolution. Then no nonzero Killing field commutes with
+$B_\lambda$ on a neighbourhood of $S$. (This uses neither the twist nor the equation: it holds for any field with
+an invariant torus on which every line is dense.)
 
-*Proof.* Let $K$ commute with $B_\lambda$, with flow $g_t$. For small $t$, $g_t(S)$ is an invariant torus of
-$B_\lambda$ close to $S$, carrying a flow conjugate to that on $S$. Near $S$ the return map is a monotone twist
-map, and $S$ is an invariant circle on which it is conjugate to an irrational rotation. For a twist map an
-invariant circle with irrational rotation number that is minimal is the only invariant circle with that
-rotation number (every such circle contains the Mather set, here all of $S$). So $g_t(S)=S$, $K$ is tangent to
-the compact surface $S$, $K$ is a rotation field and $S$ a torus of revolution. $\square$
+*Proof.* Let $K$ commute with $B_\lambda$, with flow $g_t$. For small $t$, $g_t(S)$ is an invariant torus on
+which every line is dense. Two such tori are equal or disjoint. If $K\cdot n$ took both signs on $S$, $g_t(S)$
+would have points on both sides of $S$ for small $t\ne0$, hence meet $S$, hence equal $S$ for all small $t$,
+and $K$ would be tangent to $S$: contradiction. So $K\cdot n$ has one sign. The flux of the divergence-free $K$
+through the closed surface $S$ is zero, so $K\cdot n=0$: $K$ is tangent to the compact surface $S$, hence a
+rotation field, and $S$ is a torus of revolution. $\square$
 
 ## N1. A QA trace on a torus that is not of revolution (numerical)
 
@@ -77,8 +79,10 @@ $n=0$ or $(m,n)=(\pm1,1)$), so for small $\epsilon\ne0$ the surface is not a tor
 
 Unknowns: Boozer angles as a diffeomorphism $t=\vartheta+A$, $p=\varphi+C$, and $\kappa=I/G$. Equations (T) for
 QA with $\iota=(\sqrt5-1)/2$: $v\cdot Y=0$ and "$|v|^2$ independent of $\varphi$". Gauge: $A$ has no
-$\varphi$-independent modes (on each surface the QA traces come in a family with one free function of
-$\vartheta$; on the torus of revolution this is the freedom of $|\nabla\psi|(\vartheta)$). Fourier–Galerkin,
+$\varphi$-independent modes. (On the torus of revolution the rotation-invariant QA traces with a given $\iota$
+form a family with one free function of $\vartheta$, the freedom of $|\nabla\psi|(\vartheta)$: any
+parametrisation speed of the profile curve gives one. The gauge picks one member there; that it does so on
+nearby surfaces is an assumption, supported by the full rank of the Jacobian in the runs.) Fourier–Galerkin,
 Gauss–Newton with an exact (complex-step) Jacobian.
 
 Results are in the table of [result.md](result.md) and in the output files. What the runs show for
@@ -93,6 +97,25 @@ What the runs do **not** show: existence for amplitudes that are not small. The 
 $\vartheta$ has exponents with real part of order $\sqrt{|n|}$ (the principal part is a Jordan block in the
 direction of $v$), so the response to a deformation is large and broad in the poloidal spectrum. At
 $\epsilon=0.05$ the iteration did not converge at any resolution tried (the angle map approached a fold).
+
+## N2. The extension and its twist, computed (numerical, $\lambda=0$)
+
+[extend.py](extend.py) takes a saved trace, band-limits it, and computes the curl-free extension
+$\mathbf B=\nabla\Phi$, $\Phi=\varphi+\kappa\vartheta+\sum_{k\ge2}f_k\rho^k$, to normal order 10 in the
+coordinates $y=x(\vartheta,\varphi)+\rho\,n(\vartheta,\varphi)$ (Laplace's equation with the exact metric
+$g-2\rho h+\rho^2k$; recursion in $\rho$, spectral in the angles). It then integrates six field lines started at
+$\rho_0=\pm0.003,\pm0.006,\pm0.012$ over 300 toroidal turns and measures the transform by a weighted Birkhoff
+average. The flux label of a line is estimated to first order by the average of $\rho\,|\nabla\psi|$, with
+$|\nabla\psi|$ taken from the trace. The twist estimate from a pair $\pm\rho_0$ has error $O(\rho_0^2)$ and is
+extrapolated from the two smallest pairs.
+
+N2RESULTS
+
+So K1 and K2 are confirmed on these traces at $\lambda=0$: the field exists near $S$ to the order computed, its
+lines near $S$ have a transform that varies linearly with the flux label built from the trace, and the slope
+is $T(0)$. The lines behave as lines on invariant tori over 300 turns (bounded $\rho$, label constant to
+$O(\rho)$, the two half-run averages of the transform agree). This is consistent with K3 and does not test it:
+gaps of the size expected at these amplitudes are far below what 300 turns of six lines can show.
 
 ## What follows, and what does not
 
