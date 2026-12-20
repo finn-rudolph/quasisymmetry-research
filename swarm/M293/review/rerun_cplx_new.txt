@@ -1,0 +1,4 @@
+slice g = 2/5 + 3/7 i: reality solved P, Pb, W; H = 1/4
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2), ('M6', 20), ('N6', 24), ('B6', 8)] | series 5 s
+slice g = 2/5 + 3/7 i, L 6, char 0: UNIT | 0 s
+EXIT 0 5 s

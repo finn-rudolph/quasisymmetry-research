@@ -8,6 +8,7 @@ import QS.Proofs.FrontierBand
 import QS.Proofs.PropagateFlat
 import QS.Proofs.ZeroJoinTorus
 import QS.Proofs.FlatFrontierMean
+import QS.Proofs.FlatFrontierMeridian
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -22,9 +23,12 @@ interval `J ∋ t₀` with positive speed `w`, the primitive `Ψ = ψ ∘ s` wit
 `∇Ψ = w(s) ∇s = B × Z`, vanishing on the join, the pairing profile `A = A_s ∘ ψ⁻¹` in flux
 (smooth by the inverse function theorem), and the form `l` of B4.1d.
 
-Open: `exists_productChart`, the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with
+`exists_productChart` (lane M319): the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with
 `X = ∇ψ̄/|∇ψ̄|²`, `ψ̄` the rotation mean of `Ψ`, `γ₀` the meridian of the join by arclength, on
-`[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`).
+`[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`). The meridian comes from the torus
+chart `X t₀` of the join, on which the rotations are the translations by `v (N, M)`
+(`FlatFrontierChart.exists_meridian`); the chart from the meridian and a uniform flow near the
+join (`FlatFrontierChart.isChart_of_meridian`).
 
 Proved:
 * `Z = R` on the join by continuity from below, so the join is invariant under every rotation
@@ -71,7 +75,12 @@ vanishing on the join, the pairing profile in flux and the form `l`; `Z = R` on 
 rotation-invariant join; a rotation-invariant collar `W ⊆ V` of the join off the axis; and the
 rotation mean `ψ̄ = d.mean`, smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there,
 `dψ̄ ≠ 0` on `W` and `∇ψ̄` equivariant on `W`: there are a meridian length `L`, a width `ε` and
-the product chart `χ` into `W`. The slab maxima `F` play no part. -/
+the product chart `χ` into `W`. The slab maxima `F` play no part.
+
+Proof (lane M319): on the join the action is the rotation (`flow_eq_rotatePoint_of_mem`), so the
+rotations translate the angles of the torus chart `X t₀` by `v (N, M)`; this gives the meridian
+(`exists_meridian`), and `isChart_of_meridian` the chart. Only the torus chart, the action and
+the facts on `W` and `ψ̄` are used. -/
 theorem exists_productChart (d : FlatCollar)
     (_hfront : FrontierSetting d.V d.B d.p d.s d.I d.X d.M d.N d.Φ d.Z d.o d.e d.t₀)
     (_hbelow : MatchesRotationOn d.V d.s (d.I ∩ Iio d.t₀) d.Z d.o d.e)
@@ -98,7 +107,55 @@ theorem exists_productChart (d : FlatCollar)
     (_hmean_eqv : ∀ y ∈ d.W, ∀ φ : ℝ, gradient d.mean (rotatePoint d.o d.e φ y) =
       rotateVector d.e φ (gradient d.mean y)) :
     ∃ (χ : ℝ × ℝ × ℝ → E3) (L ε : ℝ), ∀ F : ℝ → ℝ,
-      IsProductChart ({ d with χ := χ, L := L, ε := ε, F := F } : FlatCollar) := sorry
+      IsProductChart ({ d with χ := χ, L := L, ε := ε, F := F } : FlatCollar) := by
+  have hI := _hfront.band.label.interval_open
+  have hchart := _hfront.translation.family.chart d.t₀ _hfront.mem
+  -- the torus chart of the join is smooth
+  have hYs : ContDiff ℝ ∞ (d.X d.t₀) := by
+    have hsm := _hfront.translation.family.smooth
+    refine contDiff_iff_contDiffAt.2 fun u => ?_
+    have h1 : ContDiffAt ℝ ∞ (Function.uncurry d.X) (d.t₀, u) :=
+      hsm.contDiffAt (prod_mem_nhds (hI.mem_nhds _hfront.mem) univ_mem)
+    exact h1.comp u (contDiffAt_const.prodMk contDiffAt_id)
+  have horbit := _hfront.translation.orbit d.t₀ _hfront.mem
+  -- on the join the action is the rotation, a translation of the torus angles
+  have hmemΦ : ∀ x ∈ leaf d.V d.s d.t₀, ∀ v : ℝ, d.Φ v x ∈ leaf d.V d.s d.t₀ := by
+    intro x hx v
+    rw [← hchart.range_eq] at hx ⊢
+    obtain ⟨u, rfl⟩ := hx
+    exact ⟨_, ((horbit u).2 v).symm⟩
+  have hΦT := FlatFrontierChart.flow_eq_rotatePoint_of_mem _hfront.translation.action
+    _hfront.unit (fun x (hx : x ∈ leaf d.V d.s d.t₀) => hx.1) _hZR hmemΦ
+  have hrot : ∀ (u : ℝ × ℝ) (v : ℝ), rotatePoint d.o d.e v (d.X d.t₀ u) =
+      d.X d.t₀ (u + v • ((d.N : ℝ), (d.M : ℝ))) := by
+    intro u v
+    have hu : d.X d.t₀ u ∈ leaf d.V d.s d.t₀ := by
+      rw [← hchart.range_eq]; exact mem_range_self u
+    rw [← hΦT _ hu v]
+    have := (horbit u).2 v
+    simpa using this
+  -- the meridian and the chart
+  obtain ⟨γ, Lm, a, hγ⟩ := FlatFrontierChart.exists_meridian _hfront.unit hYs hchart.range_eq
+    hchart.fibers hchart.immersion _hfront.translation.coprime hrot
+    (fun x hx => _haxis x (_hjoin hx))
+  have H : FlatFrontierChart.ChartHyp d.o d.e (leaf d.V d.s d.t₀) d.W d.mean :=
+    ⟨_hfront.unit, _hfront.band.label.compact d.t₀ _hfront.mem, _hinv, _hW, _hjoin, _hstable,
+      _haxis, _hmean, _hmean_inv, _hmean_zero, _hmean_reg, _hmean_eqv⟩
+  obtain ⟨χ, ε, hc⟩ := FlatFrontierChart.isChart_of_meridian H hγ
+  refine ⟨χ, Lm, ε, fun F => ?_⟩
+  exact
+    { op := _hW
+      sub := _hWV
+      stable := _hstable
+      off_axis := _haxis
+      width := hc.width
+      length := hc.length
+      chart := fun u hu => hc.chart u hu.1
+      fibers := fun u hu v hv => hc.fibers u v hu.1 hv.1
+      central := hc.central
+      meridian := hc.meridian
+      rotation := hc.rotation
+      flow := fun u hu => hc.flow u hu.1 }
 
 section Join
 

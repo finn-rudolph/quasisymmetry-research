@@ -16,6 +16,7 @@ import QS.Proofs.TranslationDefect
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinShear
 import QS.Proofs.FlatFrontierEstimates
+import QS.Proofs.FlatFrontierFixed
 import QS.Lib.FrenetCross
 import QS.Proofs.RegularActionReverse
 
@@ -29,7 +30,8 @@ The route of M280 proofs/B4.5 §2, "Σ":
    and the slab maxima, proved; the product chart of §1, `FlatFrontierCollar.exists_productChart`,
    open). B4.1c is not used: the join is rotation invariant by ZeroJoinTorus.
 3. C (`QS.FlatFrontierEstimates`, frozen): C.1 and the mean C.5.
-4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, open. They carry R, S, O, G.
+4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, from (25) (`FlatFixed.body`,
+   open) and the final integration (FlatFrontierFixed, M321). They carry R, S, O, G.
 5. Σ: `FlatCollar.exists_departure_eq_zero` (FlatFrontierSum), proved.
 6. B4.5.0: `FlatCollar.continues_of_F_eq_zero` (FlatFrontierReduce).
 -/
@@ -92,10 +94,12 @@ theorem flat_highModes (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShe
     (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.HighModes := sorry
 
 /-- **E2b** (M280 proofs/B4.5 §2 and B4.5_E2b). Each fixed nonzero mode of the departure is
-`O(τ^M F_τ^{3/2})` for every `M`. Uses J1, J2 and C. -/
-theorem flat_fixedModes (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinShear)
-    (_hC : FlatFrontierEstimates) (d : FlatCollar) (_hv : d.Valid)
-    (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.FixedModes := sorry
+`O(τ^M F_τ^{3/2})` for every `M`. Uses J1, J2 and C. Lane M321: from (25) and the final
+integration, `FlatFixed.fixedModes` (FlatFrontierFixed). -/
+theorem flat_fixedModes (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
+    (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
+    (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.FixedModes :=
+  FlatFixed.fixedModes hJ1 hJ2 hC d hv hjet
 
 /-- B4.5 with the known side below. -/
 theorem continues_of_below (h41a : FamilyTranslation)

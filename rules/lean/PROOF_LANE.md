@@ -12,8 +12,9 @@ in `lean/` and `swarm/<ID>/`, in your own git worktree.
   touches a careful statement or a proved fact of the graph, then try to close it.
 - If a frozen statement looks false, or its hypotheses stronger or its conclusion weaker than needed, report it with
   the statement you propose.
-- A step that has resisted about 30 minutes becomes a named lemma `theorem foo : <exact statement> := sorry`; move
-  on.
+- A step that has resisted about 1h becomes a named lemma `theorem foo : <exact statement> := sorry`; move on.
+  When the rest is done, return to your named lemmas and work on them until about 20 minutes before your time
+  limit. End early only if every remaining lemma clearly needs more than the time left, and say why in `result.md`.
 
 ## Be careful
 

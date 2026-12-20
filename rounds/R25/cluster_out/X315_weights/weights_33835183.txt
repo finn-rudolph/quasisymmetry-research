@@ -1,0 +1,74 @@
+cluster_out.py copy of job 33835183 (request X315/weights), 12-20 16:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33835183|X315-weights|mit_preemptable|COMPLETED|0:0|00:41:12|04:00:00|2026-12-20T15:29:51|2026-12-20T16:11:03|0|node1928|16|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X315/weights/slurm-%j.out
+33835183.batch|batch||COMPLETED|0:0|00:41:12||2026-12-20T15:29:51|2026-12-20T16:11:03||node1928|16||48292064K||
+33835183.extern|extern||COMPLETED|0:0|00:41:12||2026-12-20T15:29:51|2026-12-20T16:11:03||node1928|16||||
+
+== Slurm log slurm-33835183.out (6125 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X315/weights/slurm-33835183.out
+host node1928 job 33835183 restart 0 start 2026-12-20T15:29:56-05:00 checkout c84e41fd7: bash swarm/X315/cluster/weights.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X315 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f from 33815017, job 33835183
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-20T15:33:44-05:00 weights lake build QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseInvTests
+weights wall 125.57 s, user 231.65 s, system 16.34 s, largest process RSS 4632492 KiB
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Build completed successfully (9575 jobs).
+⚠ [9554/9575] Built QS.Data.TransverseEndForceQ (16s)
+⚠ [9558/9575] Built QS.Data.TransverseEndForceC (19s)
+⚠ [9560/9575] Built QS.Data.TransverseEndForceM (28s)
+⚠ [9562/9575] Built QS.Data.TransverseEndForceDerivatives (10s)
+⚠ [9564/9575] Built QS.Data.TransverseEndForceN (68s)
+⚠ [9566/9575] Built QS.Data.TransverseEndForceElimination (31s)
+2026-12-20T15:35:50-05:00 consumers lake build QS.Proofs.TransverseKernelRigidity QS.Proofs.PressureRigidity QS.Proofs.TransverseKernelRigidity_witness QS.Proofs.ParticularAlgebraicity_witness QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness QS.Tests.ParticularInterfaces
+consumers wall 17.32 s, user 4.88 s, system 8.44 s, largest process RSS 1061676 KiB
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (15693 jobs).
+2026-12-20T15:36:07-05:00 axioms lake lean scratch/X315Proofs.lean
+axioms wall 23.51 s, user 5.72 s, system 7.77 s, largest process RSS 1670672 KiB
+'QS.RankTransverse.V.FastSpin.wstripQone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RankTransverse.V.FastSpin.wstripFinish' depends on axioms: [propext, Classical.choice, Quot.sound]
+QS.TransverseKernelRigidity.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+QS.RankOneCircle.proof Classical.choice Quot.sound propext
+QS.ParticularConics.proof Classical.choice Quot.sound propext
+QS.QuarticRigidity.proof Classical.choice Quot.sound propext
+QS.CubicFirstExclusion.proof Classical.choice Quot.sound propext
+QS.PressureP6Rigidity.proof Classical.choice Quot.sound propext
+QS.DefiniteCircle.proof Classical.choice Quot.sound propext
+QS.AngularRigidity.proof Classical.choice Quot.sound propext
+QS.ForceFreeProfile.proof Classical.choice Quot.sound propext
+QS.PressureRigidity.proof Classical.choice Quot.sound propext
+QS.TransverseKernelRigidity_witness.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity_witness.proof Classical.choice Quot.sound propext
+QS.RankTransverse.V.Flow.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Germ.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Path.fastCoefficient Classical.choice Quot.sound propext
+QS.RankTransverse.V.Correct.constant Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowQ Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowC Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowM Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowN Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wstripQone Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wstripFinish Classical.choice Quot.sound propext
+23 axiom reports checked
+X315 weights Lake 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f passed.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+header f54c269215f9522d27f9f06076b141528a04ea830df94fde5b710674611737d1 rc 0 wall user sys KiB 10.95 0.82 0.74 1758076 import 10.1 tc None kernel None
+EndForceElimination-typed 472c26c4d1fcd83b5e65607f84db4d0680686f9c92ae68c1604a4fccd4eae796 rc 0 wall user sys KiB 45.77 95.57 2.71 4792604 import 12.5 tc 11.3 kernel 7.75
+EndForceC-orig 073678c062b1aae1bf7bc01e2b4a44644500b0225a85162e7e4708d0f0a592f4 rc 0 wall user sys KiB 45.80 36.22 1.07 2198084 import 12.5 tc 27.4 kernel 0.527
+EndForceC-typed 12783b8a77fdd463f5f3d9f4cdf3aa9c76e6dee9bc4b1d560194025d7d256878 rc 0 wall user sys KiB 11.65 7.52 1.01 2121708 import 7.52 tc 0.632 kernel 0.501
+EndForceN-typed bbf30c689b8cd3656fe3fe16ccaa609a3c2e68e3bae04edfabeee57f17f8feb4 rc 0 wall user sys KiB 66.70 81.60 2.83 4962952 import 12.6 tc 4.23 kernel 8.75
+EndForceDerivatives-typed 3be4aa5fa093c16a9dcad524bc667376aaa3e30b8822fe2285a687e40a8bce73 rc 0 wall user sys KiB 13.28 14.55 1.16 2271584 import 7.17 tc 1.84 kernel 1.09
+EndForceDerivatives-orig 9a7df3a9a9f79621a0bfd90248401ba208e21fc9d1fd863e274bcea8ff588ca4 rc 0 wall user sys KiB 29.96 32.98 1.35 2361624 import 6.84 tc 19.9 kernel 0.99
+EndForceElimination-orig ffddb0b7268ebc39becb42d86d5bb5a11a960eea0887a5b6c4ae5351edfaec94 rc 0 wall user sys KiB 213.12 555.56 5.29 5964532 import 7.5 tc 525.0 kernel 6.7
+EndForceM-orig 0a5d4ac7aaa6a91b9f04e7fd84518c5c76e74383b2b4a8da374d91ee1f4049b4 rc 0 wall user sys KiB 277.90 270.71 5.46 3381140 import 12.5 tc 226.0 kernel 2.24
+EndForceM-typed df3a58647bd5d9561957cda260d4a2bc62803acb0ea5497ae4994c01e1cfe751 rc 0 wall user sys KiB 24.87 26.15 2.14 2761392 import 8.66 tc 1.7 kernel 2.27
+EndForceQ-typed 5da1833be2019d40cf7f3124818faf1070d5f99c7e51d03ec6dbc9e32a457d42 rc 0 wall user sys KiB 7.83 2.70 1.02 1897724 import 6.54 tc 0.347 kernel 0.133
+EndForceQ-orig 375bba9f31d47febdd3c7c4f730f9c015a832e08d5b112cc95cbd4fd84ca975e rc 0 wall user sys KiB 8.29 3.30 0.99 1890036 import 6.59 tc 0.808 kernel 0.156
+EndForceN-orig a79e209c10e2ded9dfe3dae7c0b481049d9606c427930e597dc9c893f122cea3 rc 0 wall user sys KiB 1993.97 1997.77 22.83 10417748 import 6.91 tc 1750.0 kernel 9.01
+02777e2354a34501fef471bd8e0d47e0692a4f75ca7dc41586a34e0fa63a89f9  ~
+X315 weights pairs 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f passed.
+rc=0 end 2026-12-20T16:11:03-05:00
+
