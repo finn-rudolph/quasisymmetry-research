@@ -1,10 +1,11 @@
-STATUS 13:01 | now: locking test of the 2/3 island, 17 lines for 2000 turns (lock_eps005.txt, background, until about 13:22); final result.md has its slot | since last: amplitude 0.002 scans done (resonance present, island not resolved at 400 turns, test inconclusive); two identical scans ran concurrently by my mistake (NOTES 12:46-13:00) | next: locking result into result.md and kam.md, final sync by 14:05
+STATUS 12:59 | now: locking test of the 2/3 island, 17 lines for 2000 turns (lock_eps005.txt, background, until about 13:22); final result.md has its slot | since last: amplitude 0.002 scans done (resonance present, island not resolved at 400 turns, test inconclusive); two identical scans ran concurrently by my mistake (NOTES 12:46-13:00) | next: locking result into result.md and kam.md, final sync by 14:05
 
 # M289 notes
 
-Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:3x. Clock times in this file are from `date`; the first two status lines of
-the morning carried estimated times that were wrong (real times 10:06 and 10:27), and the 12:42 line
-committed in 29c92d9 was written at 12:37.
+Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:35. Clock times in this file are from
+`date`; the first two status lines of
+the morning carried estimated times that were wrong (real times 10:06 and 10:27), the 12:42 line
+committed in 29c92d9 was written at 12:37, and the 13:01 line of 78ebced at 12:59.
 
 ## Orientation (10:10)
 - On an irrational torus QS depends only on the trace B|_S (invariant measure unique). So the problem is a normal
@@ -130,8 +131,10 @@ a boundary case. No later message (checked 10:55).
   Lemma 1 QS of an irrational torus is a condition on (S, |B| on S, iota); consistent with the count in trace.py
   (one free function of theta = the profile). (ii) Under RQ = 0 on an open set (Q total pressure) no sheared
   angular torus without rotation in analytic fillings (Theorems A, I, J ACCEPTED, M in outline): a constraint for
-  the (A) column. (iii) Q + flat.md: closed lines on a side give iota' = 0 one-sidedly and a sign-changing local
-  shear, so Theorem F does not apply there; one line in result.md. (iv) X314 open question 1 is my dead end 3.
+  the (A) column. (iii) Q + flat.md: at a torus with iota'(s0) != 0 no side has all lines closed (iota strictly
+  monotone), so Q does not reach a sheared torus and does not combine with Theorem F there; one line in
+  result.md. (Corrected at 13:06: an earlier wording said a closed-line side gives a sign-changing local shear;
+  such a side cannot occur at a sheared torus.) (iv) X314 open question 1 is my dead end 3.
 
 ## 12:38–12:46
 - scan_eps005_K12.txt (normal order 12): transform within 2e-7 of the K = 10 scan at all 33 points; plateau
@@ -147,7 +150,7 @@ a boundary case. No later message (checked 10:55).
   LANE.md I did not retry it in another form. The comparison was read off the printed tables instead.
 - result.md written from result_1.md, with the scans, the X314 constraints and a rules remark.
 
-## 12:46–13:00
+## 12:46–12:59
 - My mistake: at 12:48 `ps` showed no python process, so I took the background scans to have died. Processes
   of other sandboxed commands are not visible to `ps` here. I started scan_eps002_b.txt in the foreground at
   12:49. The queued background copy of the same scan started at the same time. Two identical processes ran on
@@ -162,7 +165,7 @@ a boundary case. No later message (checked 10:55).
   of width proportional to eps would have a libration period of about 2500 turns. Amplitude test inconclusive.
 - At eps 0.005 the 400-turn scan starts inside the resonant region (half-half 1.1e-3 at 0.0116), so the width
   "5e-4" is a lower bound of order of magnitude only.
-- 13:00: lock_eps005.txt started, 17 lines rho0 in [0.01155, 0.01235], 2000 turns (about two libration
+- 12:59: lock_eps005.txt started, 17 lines rho0 in [0.01155, 0.01235], 2000 turns (about two libration
   periods), as a locking test. Inside an island the averaged transform should approach 2/3 much more closely
   than the 3.3e-4 of the 400-turn scan.
 

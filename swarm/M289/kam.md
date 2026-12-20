@@ -2,10 +2,12 @@
 
 **Evidence.** Propositions K1–K4: **CLAIM**, internal proofs from standard theorems (Cauchy–Kovalevskaya, Holmgren,
 the twist theorem), not refereed. The trace N1 they are applied to: **numerical** ([trace.py](trace.py), outputs
-`trace_eps*.txt`). The extension at $\lambda=0$ and its twist, N2: **numerical** ([extend.py](extend.py), outputs
-`extend_*.txt`). Together: numerical evidence for an exact force-free field without symmetry that has one QS
-invariant torus with nonzero twist, surrounded by a Cantor family of invariant tori. It is **not** a filling or a
-collar in the sense of the brief: no first integral with nested tori on an open set is produced.
+`trace_eps*.txt`). The extension at $\lambda=0$, its twist and a scan across the $2/3$ resonance, N2:
+**numerical** ([extend.py](extend.py), outputs `extend_*.txt`, `scan_*.txt`, `lock_eps005.txt`). Together they
+are numerical evidence for an exact force-free field without symmetry that has one QS invariant torus with
+nonzero twist, surrounded by a Cantor family of invariant tori. It is **not** a filling or a collar in the
+sense of the brief: no first integral with nested tori on an open set is produced, and the computed field has
+a resonant layer at $\iota=2/3$.
 
 ## Traces
 

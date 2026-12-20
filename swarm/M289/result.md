@@ -23,14 +23,19 @@ graph entries accepted by earlier referees.
    by an identity, (S1) below, whose right side QS does not constrain.
 4. **Without nested tori, shear at a QS torus without symmetry is supported numerically.** I computed a QA
    trace with golden-mean transform on a torus that is not of revolution, at two amplitudes, to residuals
-   $2\cdot10^{-10}$ and $2\cdot10^{-9}$. By K1–K4 ([kam.md](kam.md), CLAIM) such a trace extends, for each
-   constant $\lambda$, to a unique analytic field with $\operatorname{curl}\mathbf B=\lambda\mathbf B$ near $S$.
-   That field has $S$ as a QA invariant torus, has no continuous symmetry near $S$, and has twist at $S$
-   affine in $\lambda$, nonzero except at one value. Invariant tori of positive measure accumulate at $S$. For
-   $\lambda=0$ I computed the field off $S$ to tenth normal order and traced lines. Their transform varies with
-   the flux label at the predicted rate, $T(0)=13.81$ at amplitude 0.005. They also show an island chain at
-   $\iota=2/3$ at distance $0.012$ from $S$ (N2). This is the expected picture, a Cantor family of tori with
-   gaps at rationals. It is not a collar.
+   $2\cdot10^{-10}$ and $2\cdot10^{-9}$ (N1). K1–K4 ([kam.md](kam.md), CLAIM) apply to an exact analytic trace
+   of this kind. For each constant $\lambda$ it extends to a unique analytic field with
+   $\operatorname{curl}\mathbf B=\lambda\mathbf B$ near $S$, and that field:
+   - has $S$ as a QA invariant torus;
+   - has no continuous symmetry near $S$;
+   - has twist at $S$ affine in $\lambda$, nonzero except at one value;
+   - has invariant tori of positive measure accumulating at $S$.
+
+   For $\lambda=0$ I computed the field off $S$ to tenth normal order and traced lines (N2). Their transform
+   varies with the flux label at the predicted rate, $T(0)=13.81$ at amplitude 0.005. At $\iota=2/3$, a normal
+   distance $0.012$ from $S$, they show a resonant layer that survives changes of the numerical parameters
+   ISLANDSHORT. This is the expected picture: a Cantor family of tori with gaps at rationals, not a collar.
+
    So nothing on $S$, and nothing on the invariant tori near it, forces $\iota'=0$. The open step is
    integrability at the rationals that accumulate at $\iota(s_0)$. The extension of this trace does not have it.
 5. **Smooth versus analytic.** At a sheared torus I know no mechanism by which a smooth field can do what an
@@ -51,10 +56,10 @@ $Rs=0$ on a one-sided neighbourhood $0\le s<\delta'$ if (1) $\Omega(N,\mathbf B,
 $S_0$, with any pressure, or (2) $\iota'(0)\ne0$ and $p$ is constant for $0\le s<\delta$. Likewise for $s\le0$.
 Nothing is assumed on the other side. [ff24018c](../../knowledge/graph/ff24018c.md) is the case where the defect
 vanishes on one side. Case (1) is X167's Carleman proof with a second cutoff near $S_0$; I re-read X167 §§1–6
-for every use of the known side. Case (2) also has a self-contained proof with the weight $s^{-\tau}$. Theorem F
-says nothing on a side where all lines close. There $\iota$ is constant, so the one-sided shear is zero, and by
-X167 (2) the local shear has zero mean on $S$, hence a zero. So X314's smooth flatness at a closed-line force-free collar (its
-Theorem Q) does not combine with it at a sheared torus (X314 REVIEW, "Bearing on M281 and M289").
+for every use of the known side. Case (2) also has a self-contained proof with the weight $s^{-\tau}$. At a torus
+with $\iota'(s_0)\ne0$ no side has all lines closed, since $\iota$ is strictly monotone near $s_0$. So X314's
+smooth flatness at a closed-line force-free collar (its Theorem Q) does not reach a sheared torus, and does
+not combine with Theorem F there (X314 REVIEW, "Bearing on M281 and M289").
 
 **Corollary F2** (CLAIM; [flat.md](flat.md)). Smooth filling, $S$ a torus of revolution, $\iota'(s_0)\ne0$, $S$
 either transverse QA with finite transform outside the exception [rational $\iota(s_0)$, $dp\ne0$ on $S$,
@@ -157,10 +162,12 @@ order 10, from Laplace's equation in normal coordinates of $S$, and field lines 
   to $4\cdot10^{-8}$ ($\epsilon=0$), $3\cdot10^{-8}$ (0.002) and $1.4\cdot10^{-7}$ (0.005). This checks (S1) and
   K2 on a torus without symmetry.
 - **Resonance.** 33 lines across $\iota=2/3$, $\rho_0\in[0.0116,0.0124]$, 400 turns, $\epsilon=0.005$
-  ([scan_eps005.txt](scan_eps005.txt)). On an interval of width about $5\cdot10^{-4}$ in $\rho_0$ the
-  transform stays within $3.3\cdot10^{-4}$ of $2/3$ and is not monotone. The averages over the two half-runs
-  differ by up to $1.4\cdot10^{-3}$ there, against $10^{-7}$ elsewhere. Outside the interval the transform
-  rises monotonically. Reading: an island chain at $2/3$ whose libration period is longer than the run.
+  ([scan_eps005.txt](scan_eps005.txt)). On $[0.011625,0.0121]$ the transform stays within
+  $3.3\cdot10^{-4}$ of $2/3$ and is not monotone. That interval is $5\cdot10^{-4}$ wide; the layer is at
+  least that wide, since the scan starts inside it. The averages over the two half-runs differ by up to
+  $1.4\cdot10^{-3}$ there. For the twist lines away from low-order rationals they differ by $10^{-7}$ or less.
+  Above the interval the transform rises monotonically. Reading: an island chain at $2/3$ whose libration
+  period is longer than the run.
 - **Robustness of the resonance.**
   - Normal order 12 instead of 10 changes the transform at the 33 points by at most $2\cdot10^{-7}$
     ([scan_eps005_K12.txt](scan_eps005_K12.txt)).
@@ -176,9 +183,9 @@ order 10, from Laplace's equation in normal coordinates of $S$, and field lines 
     ([scan_eps002.txt](scan_eps002.txt): monotone, half-run differences at most $3.5\cdot10^{-7}$).
   - Locking. LOCK
 - **Size.** The $(3,2)$ harmonic needs toroidal number 2, so it is of order $\epsilon^2$, and the island width
-  of order $\epsilon$. The ±0.012 pair also shows a weaker defect at $4/7$, which needs toroidal number 4. The
-  first-order perturbation has toroidal number 1 and crosses no rational $1/m$ in the range of $\iota$
-  near $S$.
+  is of order $\epsilon$. The line from $\rho_0=-0.012$ lies next to $4/7$, which needs toroidal number 4. Its
+  half-run difference is $9\cdot10^{-6}$. The first-order perturbation has toroidal number 1, and no
+  rational $1/m$ lies in the range of $\iota$ near $S$.
 
 So the extension of this trace is not integrable near $S$. It has the generic structure of K3, invariant tori
 with gaps, and not a collar.
@@ -243,7 +250,8 @@ one-sided or full neighbourhoods of $S$. For analytic fields the two readings ag
 ## Where a sheared QS torus could still live
 
 - **(A)**: on a torus of revolution, only in the indicial exception. Otherwise on a torus that is not of
-  revolution, or with $N\ne0$, with a total pressure that is nowhere rotational (X314).
+  revolution, or with $N\ne0$. In either case the total pressure must not be invariant under the rotations
+  about any line on any open set (X314).
   - Analytic sheared non-symmetric fillings with nested tori exist (Landreman's family, the vacuum family of
     Sengupta et al.), but none of their tori is QS (a8cbc327, b640a3af, 0d9f7da2).
   - 2baabc0b stays open.
