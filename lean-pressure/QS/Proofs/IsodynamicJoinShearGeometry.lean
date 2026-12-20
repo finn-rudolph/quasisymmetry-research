@@ -4,6 +4,7 @@ public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinShearClosure
+import QS.Proofs.IsodynamicJoinShearProfile
 
 /-! Geometric part of J2 (`QS.IsodynamicJoinShear`): what the field near the join gives in numbers.
 
@@ -14,6 +15,8 @@ integral `K`, and the roots `x₀ < 0 < a < b` of the cubic `c`, with `x(S₀) =
 * `meridian_closure`: closure of the meridian, M280 B4.5_J1 J1.6.4, in the variable `t`. Proved
   (lane M322): J1's meridian curve (`QS.IsodynamicJoin.meridian_curve`) and the one-variable
   `closureIntegral_of_curve` (`IsodynamicJoinShearClosure`).
+* `profile_row_middle`: proved from `profile_rows_geom` (lane M322, `IsodynamicJoinShearProfile`),
+  up to its named lemma `first_integral_jet` (L0 and Step A).
 * `shear_transfer`: M286 `J2_leanready.md` §§1–4 and 7 (L0, Lemma Cl, Steps A–C, Lemma FV,
   7.1–7.5, C.4 in the variable `t`). The shear `c₁c₂' - c₂c₁'` at `t₀` is a nonzero multiple of the
   integral (C_Φ), and the first jets `Φ₁ K₁ P₁ A₁` satisfy the rows (B).
@@ -100,7 +103,20 @@ theorem profile_row_middle (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : 
     let Φ₁ := strengthJet B X t₀ w
     let A₁ := pairingJet B Z X t₀ w
     2 * integralJet F₀ K A A₁ * F₀ - 4 * K * P + forceJet F₀ Φ₁ P * A ^ 2 - Φ₁ * K -
-      A * A₁ * P = 0 := sorry
+      A * A₁ * P = 0 := by
+  obtain ⟨K₁, P₁, h2, h1, h0⟩ := profile_rows_geom V B p s I X M N Φ Z o e t₀ hset hknown hjet
+    w P A F₀ K a b hw hP hA hF₀ hS hab himg
+  set Φ₁ := deriv (fun t => strengthSq B (X t 0)) t₀ / w with hΦ₁
+  set A₁ := deriv (fun t => angularPairing B Z (X t 0)) t₀ / w with hA₁
+  have hP₁ : forceJet F₀ Φ₁ P = P₁ := by
+    unfold forceJet; rw [div_eq_iff hF₀.ne']; linarith
+  have hK₁ : integralJet F₀ K A A₁ = K₁ := by
+    have hA2 : 2 * A ^ 2 ≠ 0 := by positivity
+    unfold integralJet; rw [div_eq_iff hA2]; linarith
+  show 2 * integralJet F₀ K A A₁ * F₀ - 4 * K * P + forceJet F₀ Φ₁ P * A ^ 2 - Φ₁ * K -
+    A * A₁ * P = 0
+  rw [hP₁, hK₁]
+  linear_combination h1
 
 /-- The profile equations (B) at the join: `q₂ = 0` and `q₀ = 0` by the choice of `P₁, K₁`,
 `q₁ = 0` by `profile_row_middle`. -/

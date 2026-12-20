@@ -73,7 +73,7 @@ theorem fderiv_chart_eq_zero {X₀ : ℝ × ℝ → E3} {f : E3 → ℝ} {u : �
   simpa using this.symm
 
 /-- `Z = R` and `DZ = DR` on the join, from the match on the leaves below. -/
-theorem rot_eq_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+public theorem rot_eq_on_join (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) :
     ∀ y ∈ leaf V s t₀, Z y = rotationField o e y ∧
       fderiv ℝ Z y = fderiv ℝ (rotationField o e) y := by

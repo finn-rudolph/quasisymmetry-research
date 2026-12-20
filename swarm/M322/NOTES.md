@@ -1,4 +1,4 @@
-STATUS 14:48 | now: profile_row_middle | since last: meridian_closure PROVED (axioms propext, choice, Quot.sound; J1 meridian_curve made public) | next: L0 + Step A + B decomposition
+STATUS 15:31 | now: first_integral_jet (L0 + Step A) | since last: profile_row_middle proved up to named lemma first_integral_jet (B.1–B.3 proved) | next: attack first_integral_jet or split it
 
 # M322 notes
 
