@@ -1,0 +1,6 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p3105184-i19889082.scope, whose cap of 3072 MB is the share (SW_MEM_GB does not apply)
+timeout: failed to run command ‘lake’: No such file or directory
+
+real	0m0.016s
+user	0m0.008s
+sys	0m0.008s
