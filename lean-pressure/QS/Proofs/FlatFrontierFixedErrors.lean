@@ -1,0 +1,78 @@
+module
+
+public import QS.Proofs.FlatFrontierFixedSystem
+public import QS.Proofs.FlatFrontierObservationData
+import QS.Proofs.FlatFrontierModeLocal
+import QS.Proofs.FlatFrontierEstimatesRules
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+/-! E2b, passage from the global quadratic error class to a budget
+on the current meridian. The radius used in C is precisely the level. -/
+
+@[expose] public section
+
+namespace QS.FlatFixed
+
+open Set Filter Topology FrontierStrip FlatCollar
+open scoped ContDiff
+
+structure Pays (d : FlatCollar) (δ : ℝ) (P : Budget) : Prop where
+  delta : δ ∈ Ioo (0:ℝ) (1/2)
+  floor : ∀ᶠ ψ in 𝓝[>] (0:ℝ), ∀ K, P ψ K → d.F ψ ^ (2 - δ) ≤ K
+
+variable {d : FlatCollar} {δ : ℝ} {P : Budget} {n : ℤ} {f g : Field}
+
+theorem Near.m (he : Near f g) : Near (dm f) (dm g) := by
+  filter_upwards [he] with ψ he
+  intro m
+  exact congrArg (fun h => deriv h m) (funext he)
+
+theorem Near.x (he : Near f g) : Near (chartX f) (chartX g) := by
+  filter_upwards [he.local_eq] with ψ he
+  intro m
+  have ht : Tendsto (fun z : ℝ => (z,m)) (𝓝 ψ) (𝓝 (ψ,m)) :=
+    continuousAt_id.prodMk_nhds continuousAt_const
+  exact ((he m).comp_tendsto ht).deriv_eq
+
+theorem Error.replace (hf : Error P f) (he : Near g f) : Error P g :=
+  ⟨hf.val.replace he, hf.m.replace he.m, hf.mm.replace he.m.m, hf.X.replace he.x⟩
+
+namespace Pays
+
+variable (hp : Pays d δ P) (hn : n ≠ 0) {S : Set Modes} {a : Modes}
+include hp hn
+
+theorem est (hS : d.ModeBound 2 S) (ha : a ∈ S) : Est P (a n) := by
+  obtain ⟨C,hC,ε,hε,h⟩ := hS.2 0 0 δ hp.delta.1 (by linarith [hp.delta.2])
+    (by linarith [hp.delta.2])
+  refine ⟨C,hC,?_⟩
+  filter_upwards [hp.floor,Ioc_mem_nhdsGT hε.1] with ψ hf hψ
+  intro K hK m
+  have he := h ψ hψ a ha n hn (ψ,m) ⟨hψ.1.le,le_rfl⟩ 0 le_rfl
+  rw [pow_zero,one_mul,norm_iteratedFDeriv_zero] at he
+  exact he.trans (mul_le_mul_of_nonneg_left (hf K hK) hC.le)
+
+omit hp in
+theorem diff (hS : d.ModeBound 2 S) (ha : a ∈ S) {D : Field → Field}
+    {v : Plane} (hd : Direction D v) :
+    ∃ T : Set Modes, d.ModeBound 2 T ∧ ∃ b ∈ T, Near (D (a n)) (b n) := by
+  obtain ⟨η,hη,hs⟩ := hS.1
+  refine ⟨_, d.modeBound_diff _ _ hS v,_, ⟨a,ha,rfl⟩,?_⟩
+  filter_upwards [Ioc_mem_nhdsGT hη.1] with ψ hψ
+  intro m
+  exact hd.value ((hs a ha n hn (ψ,m) ⟨hψ.1.le,hψ.2⟩).differentiableAt (by simp))
+
+theorem error (hS : d.ModeBound 2 S) (ha : a ∈ S) : Error P (a n) := by
+  obtain ⟨T,hT,b,hb,hm⟩ := diff hn hS ha md
+  obtain ⟨V,hV,c,hc,hx⟩ := diff hn hS ha xd
+  obtain ⟨W,hW,e,he,hmm⟩ := diff hn hT hb md
+  exact ⟨hp.est hn hS ha,(hp.est hn hT hb).replace hm,
+    (hp.est hn hW he).replace (hm.m.trans hmm),(hp.est hn hV hc).replace hx⟩
+
+theorem physical (hv : d.Valid) {u : E3 → ℝ} (hu : d.ScalarBound 2 u) :
+    Error P (d.fieldMode u n) :=
+  hp.error hn (hu.modes hv) rfl
+
+end Pays
+
+end QS.FlatFixed
