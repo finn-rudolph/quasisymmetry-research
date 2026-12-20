@@ -106,7 +106,8 @@ NUM = {'JointBoozerAtlas': 1, 'RegularAngularAction': 2, 'AngularDefect': 3, 'Ax
        'DefiniteCircle': 30, 'MagneticTimeAnalytic': 31, 'ResonantAzimuthal': 32, 'NonzeroPairingJoin': 33,
        'ZeroPairingJoin': 34, 'PropagateRotation': 35, 'FormalRotation': 36, 'BinormalTraceRotation': 37,
        'BinormalKernelRotation': 38, 'ZeroHessianRotation': 39, 'CircleRotation': 40, 'AngularRigidity': 41,
-       'PreferredHelicity': 42, 'ForceFreeProfile': 43, 'PressureRigidity': 44}
+       'PreferredHelicity': 42, 'ForceFreeProfile': 43, 'PressureRigidity': 44,
+       'Rigidity': 45}  # 45: QS.Rigidity (M274, frozen 19 Dec; its proof is still `sorry`)
 cl = {n: closure(['QS.Proofs.' + n]) for n in comp}
 wit = [n for n in names if '_witness' in n]
 wcl = closure(['QS.Proofs.' + n for n in wit])
@@ -160,7 +161,8 @@ mdirs = sys.argv[sys.argv.index('--measured') + 1:] if '--measured' in sys.argv 
 for d in mdirs:
     for p in glob.glob(os.path.join(d, '*.json')):
         r = json.load(open(p))
-        if r.get('status') in ('ok', 'timeout'):
+        # ok: complete; timeout / error (OOM kill): elapsed and peak are lower bounds at the kill
+        if r.get('status') in ('ok', 'timeout', 'error'):
             meas[r['module']] = r
 
 # --- table ---------------------------------------------------------------------------------------------------
@@ -188,7 +190,8 @@ for m in sorted(mods):
         peak_rss_gb=round(mm['maxrss_kb'] / 2 ** 20, 2) if mm else None,
         anon_peak_gb=round(mm.get('anon_peak_kb', 0) / 2 ** 20, 2) if mm else None,
         import_only_s=hh.get('wall'), kernel_s=pr.get('type checking'), threads=me.get('threads'),
-        meas_job=me.get('job', '')))
+        meas_job=me.get('job', ''), meas_host=me.get('host', ''),
+        meas_cpu=(me.get('cpu_model') or '').replace('INTEL(R) XEON(R) ', '').replace('(R)', '')[:40]))
 cols = list(rows[0].keys())
 with open(os.path.join(OUT, 'modules.tsv'), 'w') as f:
     f.write('# M273 module table (build_table.py). rec_*: recorded Lake times in committed logs and registers '
@@ -203,8 +206,16 @@ json.dump({'deps': deps, 'size': size}, open(os.path.join(ROOT, 'scratch', 'M273
 # --- aggregates ----------------------------------------------------------------------------------------------
 def cost(r, which):
     if which == 'meas':
-        return r['elapsed_s'] or 0.0
+        return best_cost(r)
     return r['rec_max_s'] or 0.0
+
+
+def best_cost(r):
+    """Measured elapsed where complete; for timeout / OOM rows and unmeasured modules the larger of the measured
+    lower bound and the largest record."""
+    if r['meas_status'] == 'ok':
+        return r['elapsed_s']
+    return max(r['elapsed_s'] or 0.0, r['rec_max_s'] or 0.0)
 
 
 print('modules', len(rows), collections.Counter(r['where'] for r in rows))

@@ -1,4 +1,4 @@
-STATUS 10:46 | now: PAUSED for M273/main (33713390) and the user's giants decision | since last: result.md written; cost_map.md complete from records | next: on return, merge main per RESUME HERE
+STATUS 03:41 | now: analysing M273/main (calibration, faithfulness vs records, nodes, profile coverage) | since last: build_table merges main (Rigidity numbered 45; OOM rows kept as lower bounds); INBOX read | next: analyze_main.py, companions, whatif --measured, cost_map and result updates
 
 # M273 notes
 
