@@ -1,7 +1,8 @@
 """M291 design table: the two-term residual E_{1,N}(s) of public configurations against the fourth-order floor
 measured by M13 in one precise-QA basin, in consistent units.
 
-Part A: M13's validated floor spectra -> E at the outermost optimised line (rho in units of Delta, the outboard
+Part A: M13's validated floor spectra (amplitudes as stored: already divided by b00 in swarm/M13/spec3.py l.87;
+        version 1 divided again, review Error 1) -> E at the outermost optimised line (rho in units of Delta, the outboard
         axis-boundary distance at phi=0), E/rho^4 and E/rho^3, and the slope b_{1,N}/rho for the rho <-> sqrt(s)
         calibration.  QA: nfp 2, N = 0.  QH: nfp 4, nhel 1 (N = 4 in full-turn units).
 Part B: public boozmn / wout files (M182 data.py; wout through its own VMEC->Boozer transform with checks):
@@ -39,10 +40,10 @@ def m13(fname, nfp, nhel):
                     nf = nfp * n
                     if nf == N * m:
                         continue
-                    b = c / B00
+                    b = c
                     e2 += (N * m - nf) ** 2 * b * b / 2
                     r2 += b * b / 2
-            slope = row["cos"].get(f"1,{nhel}", 0.0) / B00 / rho
+            slope = row["cos"].get(f"1,{nhel}", 0.0) / rho
             out.append((rho, np.sqrt(e2), np.sqrt(r2), slope, row.get("iota", np.nan)))
         yield d, out
 
@@ -59,7 +60,8 @@ for fname, nfp, nhel, rmax in [("spec_B2b.jsonl", 2, 0, 0.3), ("spec_W15b.jsonl"
         edge = max(inside, key=lambda o: o[0])
         print(f"{fname:20s} nfp={nfp} N={nfp*nhel} Delta={d['DEL']:.4f} rho_max={rmax:<7} lines_in={len(inside)} "
               f"max_in E={Emax:.3e}  E/rho_max^4={Emax/rmax**4:.3e}  E/rho_max^3={Emax/rmax**3:.3e}  "
-              f"E/rms(edge)={edge[1]/edge[2]:.2f}  slope b1/rho={edge[3]:+.4f}  iota={edge[4]:.4f}")
+              f"E/rms(edge)={edge[1]/edge[2]:.2f}  slope b1/rho={edge[3]:+.4f}  iota={edge[4]:.4f}  "
+              f"edge_rho={edge[0]:.4f} E_edge={edge[1]:.3e} eps_edge={abs(edge[3])*edge[0]:.4f}")
 
 # ------------------------------------------------------------------ part B: public files
 
