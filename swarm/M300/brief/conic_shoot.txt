@@ -1,0 +1,14 @@
+conic symmetry point: k = 2.71300316511, g = (0.0 - 0.377656023856j), Q = (0.0 - 0.157337117209j), Q1 = (0.10274415566 + 0.0j), J = 0.0
+Fix check: |Re g| 0.0e+00 |Re Q| 0.0e+00 |Im Q1| 0.0e+00 |J| 0.0e+00
+Q2 from X vs Taylor: 8.604e-16 (|Q2| = 0.067)
+Xi_4(x0) = -12.280748394950249   hFFF (referee) = -12.280748394950285   diff 3.55e-14
+half cell T = 1.412974: max |Xi_4 - Xi_4(0)| = 1.15e-09; rotated-Fix residuals at T: [-3.98e-13  1.27e-14 -4.70e-13 -2.78e-12]; |K(T)|^2 = 0.135862 (A -/+ e = 0.135862, 7.360386)
+whole cell T = 2.825949: max |Xi_4 - Xi_4(0)| = 8.12e-10; rotated-Fix residuals at T: [ 3.09e-13 -4.20e-14  1.99e-13 -1.93e-14]; |K(T)|^2 = 7.360386 (A -/+ e = 0.135862, 7.360386)
+
+|F(conic)| = 3.76e-10
+Jacobian (28 x 10) singular values: 10 [1.602e+05 5.338e+02 2.022e+02 6.793e+01 7.330e+00 3.570e+00 9.252e-01
+ 2.973e-03 9.503e-04 4.208e-07]
+k fixed (28 x 9): 9 [1.602e+05 5.335e+02 2.022e+02 6.792e+01 7.330e+00 3.568e+00 9.251e-01
+ 2.952e-03 2.274e-04]
+basin test skipped (argument basin)
+time 2.3 s
