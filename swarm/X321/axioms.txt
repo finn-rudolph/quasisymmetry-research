@@ -1,0 +1,153 @@
+module
+
+import QS.Proofs.FlatFrontier
+import QS.Proofs.FlatFrontierHigh
+import QS.Proofs.FlatFrontierLevel
+import QS.Proofs.FlatFrontierComponents
+import QS.Proofs.FlatFrontierObservations
+import QS.Proofs.FlatFrontierPrimitive
+import QS.Proofs.FlatFrontierPhysical
+import QS.Proofs.FlatFrontierLeading
+import QS.Proofs.FlatFrontierDriveReduced
+import QS.Proofs.FlatFrontierDriveFull
+import QS.Proofs.FlatFrontierRowInput
+import QS.Proofs.FlatFrontierFullInput
+import QS.Proofs.FlatFrontierPairDet
+import QS.Proofs.FlatFrontierSourceGain
+import QS.Proofs.FlatFrontierRotation
+import QS.Proofs.FlatFrontierHighSum
+import QS.Proofs.IsodynamicJoinGeometry
+import QS.Proofs.IsodynamicJoinShear
+import QS.Proofs.IsodynamicJoinShearTransfer
+import QS.Proofs.FlatFrontierEstimates
+import QS.Proofs.IsodynamicContinuation
+import QS.Proofs.IsodynamicContinuation_of_witness
+import QS.Proofs.FiniteOrderFrontier
+
+import QS.Proofs.FamilyTranslation
+import QS.Proofs.TranslationDefect
+import QS.Proofs.IsodynamicContinuation_of
+import QS.Proofs.IsodynamicContinuation_witness
+import QS.Proofs.VaryingFrontier
+import QS.Proofs.JointBoozerAtlas
+import QS.Proofs.RotationIsTranslation
+import QS.Proofs.SymmetryOfMatch
+import QS.Proofs.IsodynamicJoinShearGeometry
+import QS.Proofs.FlatFrontierCollar
+
+open QS
+example (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
+    (hC : FlatFrontierEstimates) (d : FlatCollar) (hv : d.Valid)
+    (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.HighModes :=
+  QS.FlatFrontierProof.flat_highModes hJ1 hJ2 hC d hv hjet
+
+theorem X321_closed (d : FlatCollar) (hv : d.Valid)
+    (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.HighModes :=
+  QS.FlatFrontierProof.flat_highModes QS.IsodynamicJoinGeometry.proof
+    QS.IsodynamicJoinShear.proof QS.FlatFrontierEstimates.proof d hv hjet
+
+#print axioms X321_closed
+#print axioms QS.FlatFrontierLevel.exists_levelMap
+#print axioms QS.FlatFrontierComponents.exists_complement
+#print axioms QS.FlatFrontierComponents.exists_angleLift
+#print axioms QS.FlatFrontierComponents.components
+#print axioms QS.FlatFrontierComponents.support
+#print axioms QS.FlatFrontierComponents.phase_mode
+#print axioms QS.FlatFrontierComponents.phase_source
+#print axioms QS.FlatFrontierComponents.uniform
+#print axioms QS.FlatFrontierComponents.weighted_sigma
+#print axioms QS.FlatFrontierComponents.H_on_active
+#print axioms QS.FlatFrontierObservations.reduced
+#print axioms QS.FlatFrontierObservations.eliminated
+#print axioms QS.FlatFrontierObservations.transfer
+#print axioms QS.FrontierRows.Strip.driving
+#print axioms QS.FrontierRows.Strip.H_zero
+#print axioms QS.FrontierRows.Strip.regular
+#print axioms QS.FrontierRows.Strip.leading
+#print axioms QS.FrontierRows.Strip.drive_reduced
+#print axioms QS.FrontierRows.Strip.drive_full
+#print axioms QS.FrontierRows.primitive_rows
+#print axioms QS.FrontierRows.exists_model
+#print axioms QS.FrontierOrbit.exists_full
+#print axioms QS.FrontierPair.limit_det
+#print axioms QS.FrontierSeq.sources_gain
+#print axioms QS.FrontierOrbit.rotation
+#print axioms QS.FrontierSeq.high_sum
+#print axioms QS.FlatFrontierProof.high
+#print axioms QS.FlatFrontierProof.flat_highModes
+#print axioms QS.FlatFrontierProof.flat_fixedModes
+#print axioms QS.FlatFrontierProof.flatFrontier_of
+#print axioms QS.IsodynamicJoinGeometry.proof
+#print axioms QS.FlatFrontierEstimates.proof
+#print axioms QS.FamilyTranslation.proof
+#print axioms QS.TranslationDefect.proof
+#print axioms QS.IsodynamicContinuation_of.proof
+#print axioms QS.IsodynamicContinuation_witness.proof
+#print axioms QS.VaryingFrontier.proof
+#print axioms QS.JointBoozerAtlas.proof
+#print axioms QS.RotationIsTranslation.proof
+#print axioms QS.SymmetryOfMatch.proof
+#print axioms QS.FlatFrontierCollar.exists_productChart
+#print axioms QS.JoinShear.meridian_closure
+#print axioms QS.JoinShear.profile_row_middle
+#print axioms QS.JoinShear.shear_formula
+#print axioms QS.JoinShear.advance_first_variation_frame
+#print axioms QS.IsodynamicJoinShear.proof
+#print axioms QS.FlatFrontier.proof
+#print axioms QS.FiniteOrderFrontier.proof
+#print axioms QS.IsodynamicContinuation.proof
+#print axioms QS.IsodynamicContinuation_of_witness.proof
+
+/- Axiom output at bfe5600. Lake messages omitted.
+'_private._unknown.0.X321_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierLevel.exists_levelMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.exists_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.exists_angleLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.phase_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.phase_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.weighted_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierComponents.H_on_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierObservations.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierObservations.eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierObservations.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.driving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.H_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.drive_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.Strip.drive_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.primitive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierRows.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierOrbit.exists_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierPair.limit_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierSeq.sources_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierOrbit.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FrontierSeq.high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierProof.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierProof.flat_highModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierProof.flat_fixedModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierProof.flatFrontier_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinGeometry.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierEstimates.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FamilyTranslation.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TranslationDefect.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicContinuation_of.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicContinuation_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.VaryingFrontier.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JointBoozerAtlas.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RotationIsTranslation.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.SymmetryOfMatch.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontierCollar.exists_productChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JoinShear.meridian_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JoinShear.profile_row_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JoinShear.shear_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.JoinShear.advance_first_variation_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinShear.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FlatFrontier.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicContinuation.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicContinuation_of_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+-/

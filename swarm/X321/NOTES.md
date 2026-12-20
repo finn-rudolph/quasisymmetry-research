@@ -1,4 +1,4 @@
-STATUS 17:58 | now: shared statements at 3f79667, G S O.3 proved | since last: R on physical fields through normalized equations, one open primitive_rows | next: R forcing of (4), (15)–(16)
+STATUS 18:19 | now: SOLVED, shared statements at bfe5600 | since last: R closed, flat_highModes and FlatFrontier.proof on standard axioms | next: independent review
 
 # X321 · B4.5 high modes
 
@@ -160,3 +160,13 @@ constraint_eq, slow_eq, and FrontierRows.transport_V, err_sources, err_HW,
 forcing, valid. All just the three standard axioms. Next derive the
 forcing estimates of (4) and the explicit symbols for (15)–(16), then
 assemble primitive_rows. INBOX read through 17:24. Deadline 19:31 EST.
+
+18:19. End. No GAP. 682d26b resolves both input systems from the four
+strain estimates. 9d9cf68 proves those by projection on the closed strip,
+and 8573f87 closes FrontierRows.primitive_rows with only the zeroth jet
+needed for the central vanishing of H. This completes the high-mode proof
+and the shared model. Merged origin/swarm at 22391ed after the 18:14 inbox
+message about J2. The eight cached targets passed at bfe5600 (7819 jobs).
+Of 51 axiom queries, 48 including QS.FlatFrontier.proof are on the standard
+three, and the other three use the inherited QS.FiniteOrderFrontier.proof
+outside this lane. See result.md and axioms.txt. No remaining X321 work.
