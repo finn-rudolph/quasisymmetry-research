@@ -78,8 +78,8 @@ point of $S_0$.
    $\partial_t^j\partial_u^\alpha\varrho(t_0,u)=0$ whenever $j\le2$ (any $\alpha$). So every partial
    derivative of $\varrho$ of total order $\le2$ vanishes on $\{t_0\}\times\mathbb R^2$.
 4. Near $x_0\in S_0$, $r=\varrho\circ(\tau_{\rm loc},\upsilon)$ with the smooth local inverse of B4.1 L1.
-   By the chain rule (orders 1 and 2: `fderiv_comp`, and the second-order chain rule, or Mathlib's
-   Faà di Bruno `iteratedFDeriv_comp`), $Dr(x_0)=0$ and $D^2r(x_0)=0$. $\square$
+   By the chain rule ($Dr(x_0)=0$ and $D^2r(x_0)=0$): use `iteratedFDeriv_comp`
+   (Mathlib/Analysis/Calculus/ContDiff/Comp.lean, Faà di Bruno form), or `fderiv_comp` twice. $\square$
 
 $\Phi_0>0$ because $F>0$. **This answers the brief's question (3):** the definition gives exactly
 the zero 2-jet that Step A uses. The coefficient $\Phi_2$ is not $\varphi_2/w^2$; the $\tau''$ term
@@ -445,7 +445,8 @@ transfer, about 100 lines, against 150–300 for a reparametrization lemma.
 | inverse function theorem (shape map) | `HasStrictFDerivAt.localInverse`, `ContDiffAt.to_localInverse` | available |
 | covariance inequality (D0) | Fubini `MeasureTheory.integral_prod` | **gap**, about 30 lines |
 | reparametrization of a closed curve (7.4) | none | **avoided** by Lemma FV (7.4–7.5), about 100 lines with `dN_T` |
-| Kronecker density (7.6) | `AddCircle` density of irrational rotations (`dense_addSubmonoid_of_irrational`-type lemmas) | check names |
+| Kronecker density (7.6) | Mathlib/Topology/Instances/AddCircle/DenseSubgroup.lean (density of irrational rotations) | available; pick the lemma there |
+| symmetric second derivative (if A.4 is done by hand) | `ContDiffAt.isSymmSndFDerivAt` (FDeriv/Symmetric.lean) | available |
 
 No Cauchy–Kovalevskaya theorem, analytic continuation, contour integral or elliptic function is
 used. **The orbit mean is needed only to apply the `Meridian` lemmas on a two-sided open set.** All of
