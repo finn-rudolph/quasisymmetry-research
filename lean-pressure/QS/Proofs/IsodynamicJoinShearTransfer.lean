@@ -18,6 +18,8 @@ import QS.Lib.AzimuthLift
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Int.GCD
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -52,7 +54,7 @@ public section
 
 namespace QS.JoinShear
 
-open scoped Topology
+open scoped Topology ContDiff
 open Filter
 
 /-! ### The rotation number of a leaf -/
@@ -130,22 +132,215 @@ noncomputable def advance (B Z : E3 → E3) (X : ℝ → ℝ × ℝ → E3) (o e
   ∫ ϑ in (0 : ℝ)..(2 * Real.pi), advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
     meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')
 
+/-- **`Θ` is differentiable at `t₀` under the integral sign** (M286 7.4: "`Θ` is smooth on a
+two-sided interval about `t₀`, because `X` is"). Where `ρ`, `|B × Z|` and `|π_⊥ γ'|` do not
+vanish along `γ_{t₀}`, the integrand is `C¹` in `(t, ϑ)` near `{t₀} × [0, 2π]` (tube lemma), and its
+`t`-derivative is bounded there. -/
+theorem advance_hasDerivAt_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀) (u₀ k' : ℝ × ℝ)
+    (hgood : ∀ ϑ : ℝ, rotationField o e (X t₀ (u₀ + ϑ • k')) ≠ 0 ∧
+      cross (B (X t₀ (u₀ + ϑ • k'))) (Z (X t₀ (u₀ + ϑ • k'))) ≠ 0 ∧
+      0 < ‖fderiv ℝ (X t₀) (u₀ + ϑ • k') k'‖ ^ 2 * ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 -
+        inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k'))) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ^ 2) :
+    HasDerivAt (advance B Z X o e u₀ k')
+      (∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t => advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
+        meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')) t₀) t₀ := by
+  have hI : IsOpen I := hset.band.label.interval_open
+  have ht₀ : t₀ ∈ I := hset.mem
+  have hF := JointBoozer.frameHyp_of_band hset.band
+  have hfam := hset.translation.family
+  have hsm := hfam.smooth
+  have hV : IsOpen V := hF.isOpen
+  -- the pieces as functions of `q = (t, ϑ)`
+  have hg : ContDiff ℝ ∞ (fun q : ℝ × ℝ => (q.1, u₀ + q.2 • k')) :=
+    contDiff_fst.prodMk (contDiff_const.add (contDiff_snd.smul contDiff_const))
+  have hΓs : ∀ q : ℝ × ℝ, q.1 ∈ I → ContDiffAt ℝ ∞ (fun q : ℝ × ℝ => X q.1 (u₀ + q.2 • k')) q :=
+    fun q hq => by
+      have h := (JointBoozer.family_contDiffAt hI hfam hq (u₀ + q.2 • k')).comp q hg.contDiffAt
+      exact h
+  have hWs : ∀ q : ℝ × ℝ, q.1 ∈ I → ContDiffAt ℝ ∞ (fun q : ℝ × ℝ =>
+      fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) q := fun q hq =>
+    ((((JointBoozer.family_contDiffAt hI hfam hq (u₀ + q.2 • k')).fderiv_right (m := ∞) (le_of_eq rfl)).comp q
+      hg.contDiffAt).clm_apply contDiffAt_const)
+  have hWX : ∀ q : ℝ × ℝ, q.1 ∈ I →
+      fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k') =
+        fderiv ℝ (X q.1) (u₀ + q.2 • k') k' := fun q hq =>
+    (JointBoozer.fderiv_slice
+      ((JointBoozer.family_contDiffAt hI hfam hq (u₀ + q.2 • k')).differentiableAt (by simp)) k').symm
+  have hmV : ∀ q : ℝ × ℝ, q.1 ∈ I → X q.1 (u₀ + q.2 • k') ∈ V := fun q hq =>
+    (JointBoozer.chart_mem (hfam.chart q.1 hq) _).1
+  -- the good set: `ρ ≠ 0`, `B × Z ≠ 0`, `|π_⊥ γ'| ≠ 0`
+  set H : ℝ × ℝ → E3 × E3 × ℝ := fun q =>
+    (rotationField o e (X q.1 (u₀ + q.2 • k')),
+      cross (B (X q.1 (u₀ + q.2 • k'))) (Z (X q.1 (u₀ + q.2 • k'))),
+      ‖fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')‖ ^ 2 *
+          ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 -
+        inner ℝ (rotationField o e (X q.1 (u₀ + q.2 • k')))
+          (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) ^ 2) with hH
+  have hHc : ContinuousOn H (I ×ˢ Set.univ) := by
+    intro q hq
+    have h1 := hΓs q hq.1
+    have h2 := hWs q hq.1
+    have hB := (hF.contDiffAt_field (hmV q hq.1)).comp q h1
+    have hZ := (hset.translation.action.generator_smooth.contDiffAt
+      (hV.mem_nhds (hmV q hq.1))).comp q h1
+    have hR := QS.JointBoozer.contDiffAt_cross (contDiffAt_const (c := e)) (h1.sub (contDiffAt_const (c := o)))
+      (x := q)
+    refine ContinuousAt.continuousWithinAt ?_
+    refine (hR.continuousAt).prodMk ((QS.JointBoozer.contDiffAt_cross hB hZ).continuousAt.prodMk ?_)
+    exact (((h2.norm_sq ℝ).mul (hR.norm_sq ℝ)).sub ((hR.inner ℝ h2).pow 2)).continuousAt
+  set T : Set (E3 × E3 × ℝ) := {x | x.1 ≠ 0} ∩ ({x | x.2.1 ≠ 0} ∩ {x | 0 < x.2.2}) with hT
+  have hTo : IsOpen T :=
+    (isOpen_ne.preimage continuous_fst).inter ((isOpen_ne.preimage
+      (continuous_fst.comp continuous_snd)).inter (isOpen_lt continuous_const
+        (continuous_snd.comp continuous_snd)))
+  set good := (I ×ˢ (Set.univ : Set ℝ)) ∩ H ⁻¹' T with hgooddef
+  have hgo : IsOpen good := hHc.isOpen_inter_preimage (hI.prod isOpen_univ) hTo
+  have hgm : ∀ q ∈ good, q.1 ∈ I ∧
+      rotationField o e (X q.1 (u₀ + q.2 • k')) ≠ 0 ∧
+      cross (B (X q.1 (u₀ + q.2 • k'))) (Z (X q.1 (u₀ + q.2 • k'))) ≠ 0 ∧
+      0 < ‖fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')‖ ^ 2 *
+          ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 -
+        inner ℝ (rotationField o e (X q.1 (u₀ + q.2 • k')))
+          (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) ^ 2 :=
+    fun q hq => ⟨hq.1.1, hq.2.1, hq.2.2.1, hq.2.2.2⟩
+  have hline : ({t₀} : Set ℝ) ×ˢ Set.Icc 0 (2 * Real.pi) ⊆ good := by
+    rintro ⟨t, ϑ⟩ ⟨ht, -⟩
+    simp only [Set.mem_singleton_iff] at ht
+    rw [ht]
+    refine ⟨⟨ht₀, trivial⟩, ?_⟩
+    obtain ⟨g1, g2, g3⟩ := hgood ϑ
+    refine ⟨g1, g2, ?_⟩
+    show 0 < ‖fderiv ℝ (Function.uncurry X) (t₀, u₀ + ϑ • k') (0, k')‖ ^ 2 *
+          ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 -
+        inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k')))
+          (fderiv ℝ (Function.uncurry X) (t₀, u₀ + ϑ • k') (0, k')) ^ 2
+    rw [hWX (t₀, ϑ) ht₀]
+    exact g3
+  obtain ⟨u, v, hu, -, hu0, hv, huv⟩ := generalized_tube_lemma isCompact_singleton isCompact_Icc
+    hgo hline
+  obtain ⟨ε₁, hε₁, hball⟩ := Metric.isOpen_iff.1 hu t₀ (hu0 rfl)
+  set ε := ε₁ / 2 with hε
+  have hε0 : 0 < ε := by positivity
+  have hK : Metric.closedBall t₀ ε ×ˢ Set.Icc 0 (2 * Real.pi) ⊆ good := by
+    rintro ⟨t, ϑ⟩ ⟨ht, hϑ⟩
+    refine huv ⟨hball ?_, hv hϑ⟩
+    have : dist t t₀ ≤ ε := ht
+    show dist t t₀ < ε₁
+    linarith
+  -- the integrand, `C¹` on the good set
+  set Fq : ℝ × ℝ → ℝ := fun q => advanceDensity B Z o e (X q.1 (u₀ + q.2 • k')) *
+    meridianSpeed o e (X q.1 (u₀ + q.2 • k')) (fderiv ℝ (X q.1) (u₀ + q.2 • k') k') with hFq
+  have hFs : ∀ q ∈ good, ContDiffAt ℝ 1 Fq q := by
+    intro q hq
+    obtain ⟨hq1, hR0, hBZ0, hsp⟩ := hgm q hq
+    have h1 := (hΓs q hq1).of_le (m := 1) (by simp)
+    have h2 := (hWs q hq1).of_le (m := 1) (by simp)
+    have hB := ((hF.contDiffAt_field (hmV q hq1)).of_le (m := 1) (by simp)).comp q h1
+    have hZ := ((hset.translation.action.generator_smooth.contDiffAt
+      (hV.mem_nhds (hmV q hq1))).of_le (m := 1) (by simp)).comp q h1
+    have hR := QS.JointBoozer.contDiffAt_cross (contDiffAt_const (c := e)) (h1.sub (contDiffAt_const (c := o)))
+      (x := q)
+    have hBZ := QS.JointBoozer.contDiffAt_cross hB hZ
+    have hRn := hR.norm ℝ hR0
+    have hR2 : ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 ≠ 0 := pow_ne_zero 2
+      (norm_ne_zero_iff.2 hR0)
+    have hden : ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ *
+        ‖cross (B (X q.1 (u₀ + q.2 • k'))) (Z (X q.1 (u₀ + q.2 • k')))‖ ≠ 0 :=
+      mul_ne_zero (norm_ne_zero_iff.2 hR0) (norm_ne_zero_iff.2 hBZ0)
+    have hsp' : ‖fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')‖ ^ 2 -
+        inner ℝ (rotationField o e (X q.1 (u₀ + q.2 • k')))
+          (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) ^ 2 /
+          ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 ≠ 0 := by
+      have hpos : 0 < ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 :=
+        pow_pos (norm_pos_iff.2 hR0) 2
+      have : ‖fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')‖ ^ 2 -
+          inner ℝ (rotationField o e (X q.1 (u₀ + q.2 • k')))
+            (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) ^ 2 /
+            ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 =
+          (‖fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')‖ ^ 2 *
+            ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 -
+          inner ℝ (rotationField o e (X q.1 (u₀ + q.2 • k')))
+            (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k')) ^ 2) /
+            ‖rotationField o e (X q.1 (u₀ + q.2 • k'))‖ ^ 2 := by field_simp
+      rw [this]
+      exact (div_pos hsp hpos).ne'
+    have hW' : ContDiffAt ℝ 1 (fun q : ℝ × ℝ => advanceDensity B Z o e (X q.1 (u₀ + q.2 • k')) *
+        meridianSpeed o e (X q.1 (u₀ + q.2 • k'))
+          (fderiv ℝ (Function.uncurry X) (q.1, u₀ + q.2 • k') (0, k'))) q := by
+      unfold advanceDensity angularPairing meridianSpeed
+      exact ((hB.inner ℝ hZ).div (hRn.mul (hBZ.norm ℝ hBZ0)) hden).mul
+        (((h2.norm_sq ℝ).sub (((hR.inner ℝ h2).pow 2).div (hR.norm_sq ℝ) hR2)).sqrt hsp')
+    refine hW'.congr_of_eventuallyEq ?_
+    filter_upwards [(hI.prod isOpen_univ).mem_nhds (show q ∈ I ×ˢ Set.univ from ⟨hq1, trivial⟩)]
+      with r hr
+    simp only [hFq]
+    rw [hWX r hr.1]
+  have hFon : ContDiffOn ℝ 1 Fq good := fun q hq => (hFs q hq).contDiffWithinAt
+  have hF'c : ContinuousOn (fun q => fderiv ℝ Fq q (1, 0)) good :=
+    (hFon.continuousOn_fderiv_of_isOpen hgo le_rfl).clm_apply continuousOn_const
+  have hFd : ∀ q ∈ good, HasDerivAt (fun t => Fq (t, q.2)) (fderiv ℝ Fq q (1, 0)) q.1 := by
+    intro q hq
+    have h := ((hFs q hq).differentiableAt one_ne_zero).hasFDerivAt
+    have hl : HasDerivAt (fun t : ℝ => (t, q.2)) ((1 : ℝ), (0 : ℝ)) q.1 :=
+      (hasDerivAt_id q.1).prodMk (hasDerivAt_const q.1 q.2)
+    exact h.comp_hasDerivAt q.1 hl
+  -- the bound on the compact `closedBall × [0, 2π]`
+  obtain ⟨C, hC⟩ := (isCompact_closedBall t₀ ε |>.prod isCompact_Icc).exists_bound_of_continuousOn
+    (hF'c.mono hK)
+  have hsI : ∀ ϑ ∈ Set.uIoc (0 : ℝ) (2 * Real.pi), ϑ ∈ Set.Icc 0 (2 * Real.pi) := by
+    intro ϑ hϑ
+    rw [Set.uIoc_of_le (by positivity)] at hϑ
+    exact ⟨hϑ.1.le, hϑ.2⟩
+  have hball' : ∀ t ∈ Metric.ball t₀ ε, t ∈ Metric.closedBall t₀ ε := fun t ht =>
+    Metric.ball_subset_closedBall ht
+  have hcontF : ∀ t ∈ Metric.closedBall t₀ ε,
+      ContinuousOn (fun ϑ => Fq (t, ϑ)) (Set.Icc 0 (2 * Real.pi)) := fun t ht =>
+    (hFon.continuousOn.mono hK).comp (continuous_const.prodMk continuous_id).continuousOn
+      fun ϑ hϑ => ⟨ht, hϑ⟩
+  have hcontF' : ContinuousOn (fun ϑ => fderiv ℝ Fq (t₀, ϑ) (1, 0)) (Set.Icc 0 (2 * Real.pi)) :=
+    (hF'c.mono hK).comp (continuous_const.prodMk continuous_id).continuousOn fun ϑ hϑ =>
+      ⟨Metric.mem_closedBall_self hε0.le, hϑ⟩
+  have hmain := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun t ϑ => Fq (t, ϑ)) (F' := fun t ϑ => fderiv ℝ Fq (t, ϑ) (1, 0)) (x₀ := t₀)
+    (bound := fun _ => C) (a := 0) (b := 2 * Real.pi) (μ := MeasureTheory.volume)
+    (Metric.ball_mem_nhds t₀ hε0)
+    (Filter.eventually_of_mem (Metric.ball_mem_nhds t₀ hε0) fun t ht =>
+      ((hcontF t (hball' t ht)).mono fun ϑ hϑ => hsI ϑ hϑ).aestronglyMeasurable
+        measurableSet_uIoc)
+    ((hcontF t₀ (Metric.mem_closedBall_self hε0.le)).mono
+      (by rw [Set.uIcc_of_le (by positivity)])).intervalIntegrable
+    ((hcontF'.mono fun ϑ hϑ => hsI ϑ hϑ).aestronglyMeasurable measurableSet_uIoc)
+    (Filter.Eventually.of_forall fun ϑ hϑ t ht => hC (t, ϑ) ⟨hball' t ht, hsI ϑ hϑ⟩)
+    intervalIntegrable_const
+    (Filter.Eventually.of_forall fun ϑ hϑ t ht => hFd (t, ϑ) (hK ⟨hball' t ht, hsI ϑ hϑ⟩))
+  have hval : ∫ ϑ in (0 : ℝ)..(2 * Real.pi), fderiv ℝ Fq (t₀, ϑ) (1, 0) =
+      ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t => advanceDensity B Z o e (X t (u₀ + ϑ • k')) *
+        meridianSpeed o e (X t (u₀ + ϑ • k')) (fderiv ℝ (X t) (u₀ + ϑ • k') k')) t₀ := by
+    apply intervalIntegral.integral_congr
+    intro ϑ hϑ
+    rw [Set.uIcc_of_le (by positivity)] at hϑ
+    exact ((hFd (t₀, ϑ) (hK ⟨Metric.mem_closedBall_self hε0.le, hϑ⟩)).deriv).symm
+  rw [← hval]
+  exact hmain.2
+
 /-- The integrand `Xω - ℓkω` of Lemma FV on the join as a function of `x = ρ²` (M286 C.3):
 `ω (X log ω - ℓk) = (A/(ρG)) · x · shearNumerator/(A G⁴) = √x · shearNumerator / G⁵`
 with `G = √(x F₀ - A²)`. -/
 noncomputable def shearDensity (F₀ Φ₁ K P A A₁ x : ℝ) : ℝ :=
   Real.sqrt x * shearNumerator F₀ Φ₁ K P A A₁ x / Real.sqrt (x * F₀ - A ^ 2) ^ 5
 
-/-- **First variation of the advance at the join** (M286 7.4–7.5, Lemma FV, C.1–C.3).
-`Θ` is smooth on a two-sided interval about `t₀`, because `X` is. Write `Ψ = τ ∘ s` with `τ' = w`,
+/-- **Lemma FV on the join** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
+integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
 `G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
 join `∇Ψ = B × Z`. Lemma FV (with `λ = τ`; `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a
 `ϑ`-derivative of a periodic function, the `E`-term `0` since `R ω = 0` on the join by Cl) gives
-`Θ'(t₀) = w ∫₀^{2π} (Xω - ℓkω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`. On the join (C.2, from the J1 data, Cl
+`w ∫₀^{2π} (Xω - ℓkω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`. On the join (C.2, from the J1 data, Cl
 and the flux jet of order one): `X x = 2xU/G²`, `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`,
 `ℓk = P x/G² + A² U/G⁴` with `U = K - P x/2`, `G² = x F₀ - A²`, `X F = Φ₁`, `X ⟨B, Z⟩ = A₁`.
 C.3 (`field_simp; ring`) turns `Xω - ℓkω` into `shearDensity` of `x`. -/
-theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+theorem advance_first_variation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
@@ -164,13 +359,16 @@ theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → �
     (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
     (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
     (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
-    HasDerivAt (advance B Z X o e u₀ ((i : ℝ), (j : ℝ)))
-      (w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
+        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
+      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
         shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
             (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
             (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
           meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ := sorry
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := sorry
 
 /-- The frame `(d_⊥, e × d, e)` of a unit axis. -/
 theorem axis_frame (d e : E3) (he : ‖e‖ = 1) :
@@ -1092,6 +1290,79 @@ theorem sq_lt_left {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
   simp only at hya
   rw [hlag, hFy', hAy', hZ, hya] at hpos
   linarith
+
+/-- **First variation of the advance at the join** (M286 7.4–7.5): `advance_hasDerivAt_integral`
+(differentiation under the integral; `ρ`, `|B × Z| = |w| |∇s|` and `|π_⊥ γ'| = |μ| √(x F₀ - A²)/√x`
+do not vanish along `γ_{t₀}`) and Lemma FV (`advance_first_variation`). -/
+theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    HasDerivAt (advance B Z X o e u₀ ((i : ℝ), (j : ℝ)))
+      (w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
+            (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
+            (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ := by
+  set k' : ℝ × ℝ := ((i : ℝ), (j : ℝ)) with hk'
+  have ht₀ := hset.mem
+  have hch := hset.translation.family.chart t₀ ht₀
+  have hmem : ∀ u, X t₀ u ∈ leaf V s t₀ := JointBoozer.chart_mem hch
+  obtain ⟨μ, hμ0, g, -, -, -, -, -, hsp⟩ := meridian_loop V B p s I X M N Φ Z o e t₀ hset hknown
+    hjet w P A F₀ K x₀ a b hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij
+    (fun ϑ => ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2) (fun _ => rfl)
+  have hA2 : A ^ 2 < a * F₀ := sq_lt_left hset hknown hw
+    (fun y hy => ⟨(hS y hy).2.1, (hS y hy).2.2.2.1, (hS y hy).2.2.2.2.1⟩) hab.le himg
+  have hgood : ∀ ϑ : ℝ, rotationField o e (X t₀ (u₀ + ϑ • k')) ≠ 0 ∧
+      cross (B (X t₀ (u₀ + ϑ • k'))) (Z (X t₀ (u₀ + ϑ • k'))) ≠ 0 ∧
+      0 < ‖fderiv ℝ (X t₀) (u₀ + ϑ • k') k'‖ ^ 2 * ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 -
+        inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k'))) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ^ 2 := by
+    intro ϑ
+    have hy := hmem (u₀ + ϑ • k')
+    obtain ⟨hρ, hG, -⟩ := hS _ hy
+    refine ⟨norm_pos_iff.1 hρ, ?_, ?_⟩
+    · rw [hG]; exact smul_ne_zero hw (hset.band.label.regular _ hy.1)
+    · have hx : a ≤ ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 := by
+        have h := Set.mem_image_of_mem (fun y => ‖rotationField o e y‖ ^ 2) hy
+        rw [himg] at h
+        exact h.1
+      have hR2 : 0 < ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 := pow_pos hρ 2
+      have hpos : 0 < meridianSpeed o e (X t₀ (u₀ + ϑ • k')) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') := by
+        rw [hsp ϑ]
+        have h1 : 0 < ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 * F₀ - A ^ 2 := by nlinarith
+        exact div_pos (mul_pos (abs_pos.2 hμ0) (Real.sqrt_pos.2 h1)) (Real.sqrt_pos.2 hR2)
+      unfold meridianSpeed at hpos
+      have h2 := Real.sqrt_pos.1 hpos
+      have : ‖fderiv ℝ (X t₀) (u₀ + ϑ • k') k'‖ ^ 2 *
+            ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 -
+          inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k'))) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ^ 2 =
+          (‖fderiv ℝ (X t₀) (u₀ + ϑ • k') k'‖ ^ 2 -
+            inner ℝ (rotationField o e (X t₀ (u₀ + ϑ • k'))) (fderiv ℝ (X t₀) (u₀ + ϑ • k') k') ^ 2 /
+              ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2) *
+            ‖rotationField o e (X t₀ (u₀ + ϑ • k'))‖ ^ 2 := by
+        field_simp
+      rw [this]
+      exact mul_pos h2 hR2
+  have h := advance_hasDerivAt_integral V B p s I X M N Φ Z o e t₀ hset u₀ k' hgood
+  rw [advance_first_variation V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP
+    hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij] at h
+  exact h
 
 /-- **The first variation at the join** (M286 7.4–7.5, C.1–C.4): `Θ'(t₀) = w (C_Φ)`, with
 `(C_Φ) = (2/|P|) · shearIntegral`. From `advance_hasDerivAt_density` and `meridian_integral`. -/
