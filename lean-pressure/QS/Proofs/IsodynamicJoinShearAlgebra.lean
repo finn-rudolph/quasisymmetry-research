@@ -22,7 +22,7 @@ meridian are written in the variable `t ∈ [0, π]` of `x = (a+b)/2 + (b-a)/2 �
 * Step C′ (`shearIntegral_unit`, ...) and the orientation lemma (`shearIntegral_neg_KP`, ...).
 -/
 
-public section
+@[expose] public section
 
 namespace QS.JoinShear
 
@@ -178,68 +178,5 @@ theorem shearIntegral_neg_A (K P A A₁ x₀ a b : ℝ) :
   rw [← intervalIntegral.integral_neg]
   refine intervalIntegral.integral_congr fun t _ => ?_
   ring
-
-/-! ### Claim D -/
-
-/-- **Claim D** of M286 §6 at unit strength with `P > 0`, `A > 0` (M280 B4.5_shear Step D):
-on the closure locus, and for first jets on the unit rows (B′), the shear integral is nonzero.
-Proof route: shape coordinates (V) by the inverse function theorem (6.1), D0–D3, Lemma T in
-t-form (6.4), D4, D5. Open: see `swarm/M306/result.md`. -/
-theorem claimD_core {K P A K₁ P₁ A₁ x₀ a b : ℝ} (hP : 0 < P) (hA : 0 < A)
-    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b) (hgap : A ^ 2 < a)
-    (hroots : ∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁) :
-    shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := sorry
-
-/-- Claim D at unit strength, any signs of `P` and `A` (the orientation lemma). -/
-theorem claimD_unit {K P A K₁ P₁ A₁ x₀ a b : ℝ} (hP : P ≠ 0) (hA : A ≠ 0)
-    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b) (hgap : A ^ 2 < a)
-    (hroots : ∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁) :
-    shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := by
-  -- first `A > 0`, then `P > 0`
-  have posA : ∀ {K P A A₁ : ℝ}, 0 < P → A ≠ 0 → a < 2 * K / P → 2 * K / P < b → A ^ 2 < a →
-      (∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) → closureIntegral K P x₀ a b = 0 →
-      ProfileRows 1 0 K P A K₁ P₁ A₁ → shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := by
-    intro K P A A₁ hP hA haK hKb hgap hroots hcl hrows
-    rcases hA.lt_or_gt with hA' | hA'
-    · have h := claimD_core (A := -A) (A₁ := -A₁) hP (neg_pos.mpr hA') hx₀ ha haK hKb
-        (by rwa [neg_sq]) (fun r => by rw [cubic_neg_A]; exact hroots r) hcl
-        (profileRows_neg_A hrows)
-      rw [shearIntegral_neg_A] at h
-      exact fun h' => h (by rw [h', neg_zero])
-    · exact claimD_core hP hA' hx₀ ha haK hKb hgap hroots hcl hrows
-  rcases hP.lt_or_gt with hP' | hP'
-  · have hq : 2 * -K / -P = 2 * K / P := by rw [mul_neg, neg_div_neg_eq]
-    have h := posA (K := -K) (P := -P) (A₁ := -A₁) (neg_pos.mpr hP') hA (by rwa [hq])
-      (by rwa [hq]) hgap (fun r => by rw [cubic_neg_KP]; exact hroots r)
-      (by rw [closureIntegral_neg, hcl, neg_zero]) (profileRows_neg_KP hrows)
-    rw [shearIntegral_neg_KP] at h
-    exact fun h' => h (by rw [h', neg_zero])
-  · exact posA hP' hA haK hKb hgap hroots hcl hrows
-
-/-- **Claim D in general strength** (M286 §5 C′ with §6): the shear integral (C_Φ) is nonzero. -/
-theorem claimD {F₀ Φ₁ K P A K₁ P₁ A₁ x₀ a b : ℝ} (hF₀ : 0 < F₀) (hP : P ≠ 0) (hA : A ≠ 0)
-    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b)
-    (hgap : A ^ 2 < a * F₀)
-    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows F₀ Φ₁ K P A K₁ P₁ A₁) :
-    shearIntegral F₀ Φ₁ K P A A₁ x₀ a b ≠ 0 := by
-  have hl := unitScale_sq hF₀
-  have hl0 : 0 < unitScale F₀ := unitScale_pos hF₀
-  rw [← shearIntegral_unit hF₀]
-  have hq : 2 * (unitScale F₀ * K) / (unitScale F₀ * P) = 2 * K / P := by
-    field_simp
-  refine claimD_unit (mul_ne_zero hl0.ne' hP) (mul_ne_zero hl0.ne' hA) hx₀ ha (by rwa [hq])
-    (by rwa [hq]) ?_ ?_ ?_ (profileRows_unit hF₀ hrows)
-  · have : (unitScale F₀ * A) ^ 2 = unitScale F₀ ^ 2 * A ^ 2 := by ring
-    rw [this]
-    have h2 : unitScale F₀ ^ 2 * (A ^ 2 - a * F₀) < 0 :=
-      mul_neg_of_pos_of_neg (by positivity) (by linarith)
-    linear_combination h2 + a * hl
-  · intro r
-    rw [cubic_unit hF₀, mul_eq_zero, or_iff_right (by positivity)]
-    exact hroots r
-  · rw [closureIntegral_unit, hcl, mul_zero]
 
 end QS.JoinShear

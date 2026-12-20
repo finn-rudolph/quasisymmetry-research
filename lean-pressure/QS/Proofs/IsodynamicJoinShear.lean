@@ -2,7 +2,7 @@ module
 
 public import QS.Statements.IsodynamicJoinShear
 import QS.Proofs.IsodynamicJoinGeometry
-import QS.Proofs.IsodynamicJoinShearAlgebra
+import QS.Proofs.IsodynamicJoinShearClaimD
 import QS.Proofs.IsodynamicJoinShearGeometry
 
 /-! J2, `QS.IsodynamicJoinShear`, from J1 (`QS.IsodynamicJoinGeometry.proof`), the geometric

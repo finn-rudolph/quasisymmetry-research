@@ -1,0 +1,342 @@
+module
+
+public import QS.Proofs.IsodynamicJoinShearAlgebra
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+
+/-! Claim D of J2 (M286 `J2_leanready.md` §6; M280 `B4.5_shear.md` Step D) in shape coordinates.
+
+At unit strength with `P > 0`, `A > 0`, the roots `x₀ < 0 < a < b` of the cubic are
+`-m v, m (1 - e), m (1 + e)`, and (V) expresses `K, P, A²` by `(m, e, v)`. Along the line
+`θ₀ + s θ₁` of first jets, a shape path `(m, e, v)(s)` exists by the inverse function theorem.
+The claim follows from five analytic facts about two functions of `(e, v)`:
+the closure function `Ĉ = W · 𝒞` of D1 and the family return angle `Θ̃` of D2.
+
+* `exists_shapePath` (6.1, inverse function theorem);
+* `lemmaT_shear` (Lemma T in t-form, D4(ii), D2): the shear integral is `P/2 · DΘ̃ (e₁, v₁)`;
+* `lemmaT_closure` (Lemma T, D4(i), D1): `DĈ (e₁, v₁) = 0` on the closure locus;
+* `closureShape_deriv_v_pos` (D1, from D0): `∂_v Ĉ > 0` on the locus;
+* `shape_jacobian_pos` (D3, from D0): `∂_e Θ̃ ∂_v Ĉ - ∂_v Θ̃ ∂_e Ĉ > 0` on the locus
+  (the derivative of `Θ̃` along the locus, times `∂_v Ĉ`).
+
+Proved here: D5 (`deriv_e_ne_zero`), the closure in shape coordinates (`closureShape_zero`), and
+the assembly `claimD_core`. -/
+
+@[expose] public section
+
+namespace QS.JoinShear
+
+open Filter Topology
+
+/-! ### Shape coordinates -/
+
+/-- `L = (e² + v + v²/4)^{-1/2}` of (V). -/
+noncomputable def shapeL (e v : ℝ) : ℝ := (Real.sqrt (e ^ 2 + v + v ^ 2 / 4))⁻¹
+
+/-- `K = L (1 - v/2)` of (V). -/
+noncomputable def shapeK (e v : ℝ) : ℝ := shapeL e v * (1 - v / 2)
+
+/-- `P = 2 L / m` of (V). -/
+noncomputable def shapeP (m e v : ℝ) : ℝ := 2 * shapeL e v / m
+
+/-- `a = A² = m L² v (1 - e²)` of (V). -/
+noncomputable def shapeA2 (m e v : ℝ) : ℝ := m * shapeL e v ^ 2 * v * (1 - e ^ 2)
+
+/-- The closure function `Ĉ(e, v) = ∫₀^π (v + 2 e cos t)/√(1 + v + e cos t) dt`, which is
+`W · 𝒞(e, v)` of D1. At the join, closure is `Ĉ = 0` (`closureShape_zero`). -/
+noncomputable def closureShape (e v : ℝ) : ℝ :=
+  ∫ t in (0 : ℝ)..Real.pi, (v + 2 * e * Real.cos t) / Real.sqrt (1 + v + e * Real.cos t)
+
+/-- The family return angle `Θ̃(e, v) = √(v (1 - e²)) ∫₀^π dt / (u √(u + v))`,
+`u = 1 + e cos t`, of D2. -/
+noncomputable def returnShape (e v : ℝ) : ℝ :=
+  Real.sqrt (v * (1 - e ^ 2)) *
+    ∫ t in (0 : ℝ)..Real.pi, 1 / ((1 + e * Real.cos t) * Real.sqrt (1 + e * Real.cos t + v))
+
+/-- The J1 data at unit strength, oriented: `P > 0`, `A > 0`, roots `x₀ < 0 < a < b` of the
+cubic, the vertex `2K/P` between `a` and `b`, and `A² < a`. -/
+structure UnitJoin (K P A x₀ a b : ℝ) : Prop where
+  P_pos : 0 < P
+  A_pos : 0 < A
+  x₀_neg : x₀ < 0
+  a_pos : 0 < a
+  a_lt : a < 2 * K / P
+  lt_b : 2 * K / P < b
+  gap : A ^ 2 < a
+  roots : ∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b
+
+/-- A shape path along the line `θ₀ + s θ₁`, `θ = (K, P, A²)`, `θ₁ = (K₁, P₁, 2 A A₁)`:
+`C¹` functions `m, e, v` with `(V)(m, e, v)(s) = θ₀ + s θ₁` near `s = 0`, starting at the
+shape of the roots: `m = (a+b)/2`, `e = (b-a)/(b+a)`, `v = -x₀/m`. -/
+structure IsShapePath (K P A K₁ P₁ A₁ x₀ a b : ℝ) (m e v : ℝ → ℝ) : Prop where
+  m_smooth : ContDiffAt ℝ 1 m 0
+  e_smooth : ContDiffAt ℝ 1 e 0
+  v_smooth : ContDiffAt ℝ 1 v 0
+  m_zero : m 0 = (a + b) / 2
+  e_zero : e 0 = (b - a) / (b + a)
+  v_zero : v 0 = -2 * x₀ / (a + b)
+  shape : ∀ᶠ s in 𝓝 0, shapeK (e s) (v s) = K + s * K₁ ∧
+    shapeP (m s) (e s) (v s) = P + s * P₁ ∧ shapeA2 (m s) (e s) (v s) = A ^ 2 + s * (2 * A * A₁)
+
+variable {K P A K₁ P₁ A₁ x₀ a b : ℝ} {m e v : ℝ → ℝ}
+
+/-! ### The five analytic inputs (named, open) -/
+
+/-- **6.1.** Shape coordinates by the inverse function theorem: `(V)` is a local diffeomorphism
+at the shape of the roots (`det D𝒱 ≠ 0`), so the line `θ₀ + s θ₁` lifts to a shape path. -/
+theorem exists_shapePath (h : UnitJoin K P A x₀ a b) (K₁ P₁ A₁ : ℝ) :
+    ∃ m e v : ℝ → ℝ, IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v := sorry
+
+/-- **Lemma T (6.4) with D4(ii) and D2.** On the unit rows (B′) the shear integral is the
+derivative of the family return angle along the shape path:
+`(C) = DΘ_fam(θ₀) θ₁ = DΘ̃(e₀, v₀)(e₁, v₁)`, and `shearIntegral = P/2 · (C)`. -/
+theorem lemmaT_shear (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    shearIntegral 1 0 K P A A₁ x₀ a b =
+      P / 2 * (deriv (fun e' => returnShape e' (v 0)) (e 0) * deriv e 0 +
+        deriv (fun v' => returnShape (e 0) v') (v 0) * deriv v 0) := sorry
+
+/-- **Lemma T (6.4) with D4(i) and D1.** On the unit rows (B′) the closure integral
+`I = -(√m/2) Ĉ(e, v)` is stationary along the shape path; with `Ĉ(e₀, v₀) = 0` this is
+`DĈ(e₀, v₀)(e₁, v₁) = 0`. -/
+theorem lemmaT_closure (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) (hcl : closureShape (e 0) (v 0) = 0) :
+    deriv (fun e' => closureShape e' (v 0)) (e 0) * deriv e 0 +
+      deriv (fun v' => closureShape (e 0) v') (v 0) * deriv v 0 = 0 := sorry
+
+/-- **D1** (from D0): on the closure locus, `∂_v Ĉ = W ∂_v 𝒞 > W > 0`. -/
+theorem closureShape_deriv_v_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
+    (hcl : closureShape e v = 0) : 0 < deriv (fun v' => closureShape e v') v := sorry
+
+/-- **D3** (from D0 and D1): along the closure locus `v = v(e)` the family return angle
+increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below. -/
+theorem shape_jacobian_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
+    (hcl : closureShape e v = 0) :
+    0 < deriv (fun e' => returnShape e' v) e * deriv (fun v' => closureShape e v') v -
+      deriv (fun v' => returnShape e v') v * deriv (fun e' => closureShape e' v) e := sorry
+
+/-! ### Proved steps -/
+
+theorem shape_zero_mem (h : UnitJoin K P A x₀ a b) (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    0 < e 0 ∧ e 0 < 1 ∧ 0 < v 0 ∧ 0 < m 0 := by
+  have ha := h.a_pos
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have hx := h.x₀_neg
+  rw [hpath.e_zero, hpath.v_zero, hpath.m_zero]
+  refine ⟨div_pos (by linarith) (by linarith), (div_lt_one (by linarith)).mpr (by linarith),
+    div_pos (by linarith) (by linarith), by linarith⟩
+
+/-- The closure integral in shape coordinates: `closureIntegral = -(P √m / 4) · Ĉ(e, v)`. -/
+theorem closureShape_zero (h : UnitJoin K P A x₀ a b)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) (hcl : closureIntegral K P x₀ a b = 0) :
+    closureShape (e 0) (v 0) = 0 := by
+  obtain ⟨he0, he1, hv0, hm0⟩ := shape_zero_mem h hpath
+  obtain ⟨hK, hP, -⟩ := hpath.shape.self_of_nhds
+  simp only [zero_mul, add_zero] at hK hP
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have ha := h.a_pos
+  have hab0 : a + b ≠ 0 := by linarith
+  have hba0 : b + a ≠ 0 := by linarith
+  have hm0e : m 0 = (a + b) / 2 := hpath.m_zero
+  have he0e : e 0 = (b - a) / (b + a) := hpath.e_zero
+  have hv0e : v 0 = -2 * x₀ / (a + b) := hpath.v_zero
+  set m₀ := m 0
+  set e₀ := e 0
+  set v₀ := v 0
+  set L := shapeL e₀ v₀
+  have hKL : K = L * (1 - v₀ / 2) := by rw [← hK]; rfl
+  have hPL : P = 2 * L / m₀ := by rw [← hP]; rfl
+  have hsm : 0 < Real.sqrt m₀ := Real.sqrt_pos.mpr hm0
+  have key : closureIntegral K P x₀ a b = (-(P * m₀) / (4 * Real.sqrt m₀)) * closureShape e₀ v₀ := by
+    unfold closureIntegral closureShape
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_congr fun t _ => ?_
+    have hc1 := Real.neg_one_le_cos t
+    have hpos : 0 < 1 + v₀ + e₀ * Real.cos t := by nlinarith
+    have hsq : 0 < Real.sqrt (1 + v₀ + e₀ * Real.cos t) := Real.sqrt_pos.mpr hpos
+    have hx : meridianX a b t - x₀ = m₀ * (1 + v₀ + e₀ * Real.cos t) := by
+      unfold meridianX
+      rw [hm0e, hv0e, he0e]
+      field_simp
+      ring
+    have hxm : meridianX a b t = m₀ + m₀ * e₀ * Real.cos t := by
+      unfold meridianX
+      rw [hm0e, he0e]
+      field_simp
+      ring
+    rw [hx, Real.sqrt_mul hm0.le, hxm, hKL, hPL]
+    field_simp
+    ring
+  rw [key] at hcl
+  rcases mul_eq_zero.mp hcl with h0 | h0
+  · exfalso
+    have : 0 < P * m₀ / (4 * Real.sqrt m₀) := by
+      have := h.P_pos; positivity
+    rw [neg_div] at h0
+    linarith
+  · exact h0
+
+/-- **D5.** The shape parameter `e` moves along the line of first jets: `e₁ ≠ 0`. -/
+theorem deriv_e_ne_zero (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) (hcl : closureShape (e 0) (v 0) = 0) :
+    deriv e 0 ≠ 0 := by
+  intro he1
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  have hT2 := lemmaT_closure h hrows hpath hcl
+  have hD1 := closureShape_deriv_v_pos he0 he0' hv0 hcl
+  have hv1 : deriv v 0 = 0 := by
+    rw [he1, mul_zero, zero_add] at hT2
+    exact (mul_eq_zero.mp hT2).resolve_left hD1.ne'
+  have hed : HasDerivAt e 0 0 := by
+    have := (hpath.e_smooth.differentiableAt one_ne_zero).hasDerivAt
+    rwa [he1] at this
+  have hvd : HasDerivAt v 0 0 := by
+    have := (hpath.v_smooth.differentiableAt one_ne_zero).hasDerivAt
+    rwa [hv1] at this
+  have hg0 : 0 < e 0 ^ 2 + v 0 + v 0 ^ 2 / 4 := by positivity
+  have hg : HasDerivAt (fun s => e s ^ 2 + v s + v s ^ 2 / 4) 0 0 := by
+    exact (((hed.pow 2).add hvd).add ((hvd.pow 2).div_const 4)).congr_deriv (by simp)
+  have hL : HasDerivAt (fun s => shapeL (e s) (v s)) 0 0 := by
+    exact ((hg.sqrt hg0.ne').inv (Real.sqrt_pos.mpr hg0).ne').congr_deriv (by simp)
+  -- `K₁ = 0`
+  have hKd : HasDerivAt (fun s => shapeK (e s) (v s)) 0 0 := by
+    exact (hL.mul ((hvd.div_const 2).const_sub 1)).congr_deriv (by simp)
+  have hKd' : HasDerivAt (fun s => shapeK (e s) (v s)) K₁ 0 := by
+    have hlin : HasDerivAt (fun s : ℝ => K + s * K₁) K₁ 0 := by
+      exact (((hasDerivAt_id (0 : ℝ)).mul_const K₁).const_add K).congr_deriv (by simp)
+    exact hlin.congr_of_eventuallyEq (hpath.shape.mono fun s hs => hs.1)
+  have hK1 : K₁ = 0 := hKd'.unique hKd
+  -- `a₁ P + a P₁ = 0`, since `a P = 2 L³ v (1 - e²)` depends on `(e, v)` only
+  have hmpos : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < m s :=
+    continuousAt_const.eventually_lt hpath.m_smooth.continuousAt hm0
+  have haPd : HasDerivAt (fun s => shapeA2 (m s) (e s) (v s) * shapeP (m s) (e s) (v s)) 0 0 := by
+    have h3 : HasDerivAt (fun s => 2 * shapeL (e s) (v s) ^ 3 * v s * (1 - e s ^ 2)) 0 0 := by
+      exact ((((hL.pow 3).const_mul 2).mul hvd).mul ((hed.pow 2).const_sub 1)).congr_deriv
+        (by simp)
+    refine h3.congr_of_eventuallyEq (hmpos.mono fun s hs => ?_)
+    unfold shapeA2 shapeP
+    field_simp
+  have haPd' : HasDerivAt (fun s => shapeA2 (m s) (e s) (v s) * shapeP (m s) (e s) (v s))
+      (2 * A * A₁ * P + A ^ 2 * P₁) 0 := by
+    have hlin : HasDerivAt (fun s : ℝ => (A ^ 2 + s * (2 * A * A₁)) * (P + s * P₁))
+        (2 * A * A₁ * P + A ^ 2 * P₁) 0 := by
+      have h1 : HasDerivAt (fun s : ℝ => A ^ 2 + s * (2 * A * A₁)) (2 * A * A₁) 0 := by
+        exact (((hasDerivAt_id (0 : ℝ)).mul_const (2 * A * A₁)).const_add (A ^ 2)).congr_deriv
+          (by simp)
+      have h2 : HasDerivAt (fun s : ℝ => P + s * P₁) P₁ 0 := by
+        exact (((hasDerivAt_id (0 : ℝ)).mul_const P₁).const_add P).congr_deriv (by simp)
+      exact (h1.mul h2).congr_deriv (by simp)
+    exact hlin.congr_of_eventuallyEq (hpath.shape.mono fun s hs => by simp only [hs.2.1, hs.2.2])
+  have haP : 2 * A * A₁ * P + A ^ 2 * P₁ = 0 := haPd'.unique haPd
+  -- the rows (B′) are then inconsistent (M280 D5)
+  obtain ⟨h2, h1, h0⟩ := hrows
+  have hP := h.P_pos
+  subst hK1
+  have hP1 : P₁ = 3 / 2 * P ^ 2 := by linarith
+  have hy : A * A₁ = -(3 / 4) * A ^ 2 * P := by
+    have : P * (2 * (A * A₁) + 3 / 2 * A ^ 2 * P) = 0 := by
+      rw [hP1] at haP; linear_combination haP
+    have := (mul_eq_zero.mp this).resolve_left hP.ne'
+    linarith
+  have hK : K = 9 / 16 * P * A ^ 2 := by
+    have : P * (-4 * K + 9 / 4 * P * A ^ 2) = 0 := by
+      rw [hP1] at h1; linear_combination h1 + P * hy
+    have := (mul_eq_zero.mp this).resolve_left hP.ne'
+    linarith
+  have : -(2 / 3) * K ^ 2 - 2 = 0 := by
+    linear_combination h0 - 2 * K * hy - (8 / 3) * K * hK
+  nlinarith [sq_nonneg K]
+
+/-- **Claim D** of M286 §6 at unit strength with `P > 0`, `A > 0` (M280 B4.5_shear Step D):
+on the closure locus, and for first jets on the unit rows (B′), the shear integral is nonzero.
+Assembly: if the shear vanished, `(e₁, v₁)` would lie in the kernel of the Jacobian of
+`(Θ̃, Ĉ)`, which is invertible on the locus (D3), so `e₁ = 0`, against D5. -/
+theorem claimD_core (hP : 0 < P) (hA : 0 < A)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b) (hgap : A ^ 2 < a)
+    (hroots : ∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁) :
+    shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := by
+  have h : UnitJoin K P A x₀ a b := ⟨hP, hA, hx₀, ha, haK, hKb, hgap, hroots⟩
+  obtain ⟨m, e, v, hpath⟩ := exists_shapePath h K₁ P₁ A₁
+  obtain ⟨he0, he0', hv0, -⟩ := shape_zero_mem h hpath
+  have hcl' := closureShape_zero h hpath hcl
+  have hT1 := lemmaT_shear h hrows hpath
+  have hT2 := lemmaT_closure h hrows hpath hcl'
+  have hD3 := shape_jacobian_pos he0 he0' hv0 hcl'
+  have hD5 := deriv_e_ne_zero h hrows hpath hcl'
+  intro h0
+  rw [hT1] at h0
+  set Θe := deriv (fun e' => returnShape e' (v 0)) (e 0)
+  set Θv := deriv (fun v' => returnShape (e 0) v') (v 0)
+  set Ce := deriv (fun e' => closureShape e' (v 0)) (e 0)
+  set Cv := deriv (fun v' => closureShape (e 0) v') (v 0)
+  have hΘ : Θe * deriv e 0 + Θv * deriv v 0 = 0 :=
+    (mul_eq_zero.mp h0).resolve_left (by positivity)
+  have : (Θe * Cv - Θv * Ce) * deriv e 0 = 0 := by
+    linear_combination Cv * hΘ - Θv * hT2
+  exact hD5 ((mul_eq_zero.mp this).resolve_left hD3.ne')
+
+/-- Claim D at unit strength, any signs of `P` and `A` (the orientation lemma). -/
+theorem claimD_unit {K P A K₁ P₁ A₁ x₀ a b : ℝ} (hP : P ≠ 0) (hA : A ≠ 0)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b) (hgap : A ^ 2 < a)
+    (hroots : ∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁) :
+    shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := by
+  -- first `A > 0`, then `P > 0`
+  have posA : ∀ {K P A A₁ : ℝ}, 0 < P → A ≠ 0 → a < 2 * K / P → 2 * K / P < b → A ^ 2 < a →
+      (∀ r, cubic 1 A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) → closureIntegral K P x₀ a b = 0 →
+      ProfileRows 1 0 K P A K₁ P₁ A₁ → shearIntegral 1 0 K P A A₁ x₀ a b ≠ 0 := by
+    intro K P A A₁ hP hA haK hKb hgap hroots hcl hrows
+    rcases hA.lt_or_gt with hA' | hA'
+    · have h := claimD_core (A := -A) (A₁ := -A₁) hP (neg_pos.mpr hA') hx₀ ha haK hKb
+        (by rwa [neg_sq]) (fun r => by rw [cubic_neg_A]; exact hroots r) hcl
+        (profileRows_neg_A hrows)
+      rw [shearIntegral_neg_A] at h
+      exact fun h' => h (by rw [h', neg_zero])
+    · exact claimD_core hP hA' hx₀ ha haK hKb hgap hroots hcl hrows
+  rcases hP.lt_or_gt with hP' | hP'
+  · have hq : 2 * -K / -P = 2 * K / P := by rw [mul_neg, neg_div_neg_eq]
+    have h := posA (K := -K) (P := -P) (A₁ := -A₁) (neg_pos.mpr hP') hA (by rwa [hq])
+      (by rwa [hq]) hgap (fun r => by rw [cubic_neg_KP]; exact hroots r)
+      (by rw [closureIntegral_neg, hcl, neg_zero]) (profileRows_neg_KP hrows)
+    rw [shearIntegral_neg_KP] at h
+    exact fun h' => h (by rw [h', neg_zero])
+  · exact posA hP' hA haK hKb hgap hroots hcl hrows
+
+/-- **Claim D in general strength** (M286 §5 C′ with §6): the shear integral (C_Φ) is nonzero. -/
+theorem claimD {F₀ Φ₁ K P A K₁ P₁ A₁ x₀ a b : ℝ} (hF₀ : 0 < F₀) (hP : P ≠ 0) (hA : A ≠ 0)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (haK : a < 2 * K / P) (hKb : 2 * K / P < b)
+    (hgap : A ^ 2 < a * F₀)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (hcl : closureIntegral K P x₀ a b = 0) (hrows : ProfileRows F₀ Φ₁ K P A K₁ P₁ A₁) :
+    shearIntegral F₀ Φ₁ K P A A₁ x₀ a b ≠ 0 := by
+  have hl := unitScale_sq hF₀
+  have hl0 : 0 < unitScale F₀ := unitScale_pos hF₀
+  rw [← shearIntegral_unit hF₀]
+  have hq : 2 * (unitScale F₀ * K) / (unitScale F₀ * P) = 2 * K / P := by
+    field_simp
+  refine claimD_unit (mul_ne_zero hl0.ne' hP) (mul_ne_zero hl0.ne' hA) hx₀ ha (by rwa [hq])
+    (by rwa [hq]) ?_ ?_ ?_ (profileRows_unit hF₀ hrows)
+  · have : (unitScale F₀ * A) ^ 2 = unitScale F₀ ^ 2 * A ^ 2 := by ring
+    rw [this]
+    have h2 : unitScale F₀ ^ 2 * (A ^ 2 - a * F₀) < 0 :=
+      mul_neg_of_pos_of_neg (by positivity) (by linarith)
+    linear_combination h2 + a * hl
+  · intro r
+    rw [cubic_unit hF₀, mul_eq_zero, or_iff_right (by positivity)]
+    exact hroots r
+  · rw [closureIntegral_unit, hcl, mul_zero]
+
+end QS.JoinShear
