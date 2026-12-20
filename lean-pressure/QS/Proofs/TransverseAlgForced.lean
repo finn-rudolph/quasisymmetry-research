@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.TransverseInvConic
-public import QS.Proofs.TransverseInvCorrect
+public import QS.Proofs.TransverseInvConditions
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 

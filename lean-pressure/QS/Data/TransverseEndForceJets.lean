@@ -37,91 +37,91 @@ theorem Flow.defectP0 (h : Flow z) :
 
 set_option maxHeartbeats 5000000 in -- differentiate the speed after the second change of variables
 theorem Flow.defectP1 (h : Flow z) :
-    z.D^[1] z.p = ((z.rate ^ 2 + (-1) * z.r ^ 2 + 2 * z.r * (z.D^[0] z.T)) +
-    (z.X ^ 2 + (-1/4) * z.defB + (z.D^[0] z.force))) := by
+    z.D^[1] z.p = ((z.rate ^ (2 : ℕ) + (-1 : F) * z.r ^ (2 : ℕ) + (2 : F) * z.r * (z.D^[0] z.T)) +
+    (z.X ^ (2 : ℕ) + (-1/4 : F) * z.defB + (z.D^[0] z.force))) := by
   rw [Function.iterate_succ_apply',h.defectP0]
   simp only [h.der.mul,h.der.add,h.der.neg,h.der.sub,h.der.const,h.der.zero,h.der.one,h.der.div_ofNat,h.der.ofNat,h.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.dX,h.dK,h.forceR,h.forceRule,h.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
   ring
 
 set_option maxHeartbeats 5000000 in -- differentiate the speed after the second change of variables
 theorem Flow.defectP2 (h : Flow z) :
-    z.D^[2] z.p = ((2 * z.rate ^ 3 + 4 * z.rate * z.r ^ 2 + (-4) * z.rate * z.r * (z.D^[0] z.T) + (-1/2) * z.rate * z.defB) +
-    (((-2) * z.r ^ 2 * z.X + 4 * z.r * z.X * (z.D^[0] z.T)) +
-    (2 * z.r * (z.D^[1] z.T) + 2 * z.X ^ 3 + (z.D^[1] z.force)))) := by
+    z.D^[2] z.p = (((2 : F) * z.rate ^ (3 : ℕ) + (4 : F) * z.rate * z.r ^ (2 : ℕ) + (-4 : F) * z.rate * z.r * (z.D^[0] z.T) + (-1/2 : F) * z.rate * z.defB) +
+    (((-2 : F) * z.r ^ (2 : ℕ) * z.X + (4 : F) * z.r * z.X * (z.D^[0] z.T)) +
+    ((2 : F) * z.r * (z.D^[1] z.T) + (2 : F) * z.X ^ (3 : ℕ) + (z.D^[1] z.force)))) := by
   rw [Function.iterate_succ_apply',h.defectP1]
   simp only [h.der.mul,h.der.add,h.der.neg,h.der.sub,h.der.const,h.der.zero,h.der.one,h.der.div_ofNat,h.der.ofNat,h.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.dX,h.dK,h.forceR,h.forceRule,h.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
   ring
 
 set_option maxHeartbeats 5000000 in -- differentiate the speed after the second change of variables
 theorem Flow.defectP3 (h : Flow z) :
-    z.D^[3] z.p = ((((6 * z.rate ^ 4 + (-12) * z.rate ^ 2 * z.r ^ 2) +
-    (4 * z.rate ^ 2 * z.r * (z.D^[0] z.T) + (-2) * z.rate ^ 2 * z.defB + 2 * z.rate ^ 2 * (z.D^[0] z.force))) +
-    ((8 * z.rate * z.r ^ 2 * z.X + (-8) * z.rate * z.r * z.X * (z.D^[0] z.T) + (-8) * z.rate * z.r * (z.D^[1] z.T)) +
-    (2 * z.r ^ 4 + (-8) * z.r ^ 3 * (z.D^[0] z.T) + (-8) * z.r ^ 2 * z.X ^ 2))) +
-    (((8 * z.r ^ 2 * (z.D^[0] z.T) ^ 2 + (-1) * z.r ^ 2 * z.defB + 4 * z.r ^ 2 * (z.D^[0] z.force)) +
-    (16 * z.r * z.X ^ 2 * (z.D^[0] z.T) + 4 * z.r * z.X * (z.D^[1] z.T) + z.r * (z.D^[0] z.T) * z.defB)) +
-    (((-4) * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) + 2 * z.r * (z.D^[2] z.T) + 6 * z.X ^ 4) +
-    ((1/8) * z.defB ^ 2 + (-1/2) * z.defB * (z.D^[0] z.force) + (z.D^[2] z.force))))) := by
+    z.D^[3] z.p = (((((6 : F) * z.rate ^ (4 : ℕ) + (-12 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ)) +
+    ((4 : F) * z.rate ^ (2 : ℕ) * z.r * (z.D^[0] z.T) + (-2 : F) * z.rate ^ (2 : ℕ) * z.defB + (2 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.force))) +
+    (((8 : F) * z.rate * z.r ^ (2 : ℕ) * z.X + (-8 : F) * z.rate * z.r * z.X * (z.D^[0] z.T) + (-8 : F) * z.rate * z.r * (z.D^[1] z.T)) +
+    ((2 : F) * z.r ^ (4 : ℕ) + (-8 : F) * z.r ^ (3 : ℕ) * (z.D^[0] z.T) + (-8 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ)))) +
+    ((((8 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (-1 : F) * z.r ^ (2 : ℕ) * z.defB + (4 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((16 : F) * z.r * z.X ^ (2 : ℕ) * (z.D^[0] z.T) + (4 : F) * z.r * z.X * (z.D^[1] z.T) + z.r * (z.D^[0] z.T) * z.defB)) +
+    (((-4 : F) * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) + (2 : F) * z.r * (z.D^[2] z.T) + (6 : F) * z.X ^ (4 : ℕ)) +
+    ((1/8 : F) * z.defB ^ (2 : ℕ) + (-1/2 : F) * z.defB * (z.D^[0] z.force) + (z.D^[2] z.force))))) := by
   rw [Function.iterate_succ_apply',h.defectP2]
   simp only [h.der.mul,h.der.add,h.der.neg,h.der.sub,h.der.const,h.der.zero,h.der.one,h.der.div_ofNat,h.der.ofNat,h.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.dX,h.dK,h.forceR,h.forceRule,h.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
   ring
 
 set_option maxHeartbeats 5000000 in -- differentiate the speed after the second change of variables
 theorem Flow.defectP4 (h : Flow z) :
-    z.D^[4] z.p = (((((24 * z.rate ^ 5 + 24 * z.rate ^ 3 * z.r ^ 2) +
-    ((-10) * z.rate ^ 3 * z.defB + 12 * z.rate ^ 3 * (z.D^[0] z.force) + (-24) * z.rate ^ 2 * z.r ^ 2 * z.X)) +
-    ((8 * z.rate ^ 2 * z.r * z.X * (z.D^[0] z.T) + 12 * z.rate ^ 2 * z.r * (z.D^[1] z.T)) +
-    (2 * z.rate ^ 2 * (z.D^[1] z.force) + (-24) * z.rate * z.r ^ 4 + 72 * z.rate * z.r ^ 3 * (z.D^[0] z.T)))) +
-    (((40 * z.rate * z.r ^ 2 * z.X ^ 2 + (-48) * z.rate * z.r ^ 2 * (z.D^[0] z.T) ^ 2) +
-    (10 * z.rate * z.r ^ 2 * z.defB + (-48) * z.rate * z.r ^ 2 * (z.D^[0] z.force) + (-40) * z.rate * z.r * z.X ^ 2 * (z.D^[0] z.T))) +
-    (((-16) * z.rate * z.r * z.X * (z.D^[1] z.T) + (-4) * z.rate * z.r * (z.D^[0] z.T) * z.defB + 24 * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force)) +
-    ((-12) * z.rate * z.r * (z.D^[2] z.T) + z.rate * z.defB ^ 2 + (-3) * z.rate * z.defB * (z.D^[0] z.force))))) +
-    ((((16 * z.r ^ 4 * z.X + (-64) * z.r ^ 3 * z.X * (z.D^[0] z.T)) +
-    ((-12) * z.r ^ 3 * (z.D^[1] z.T) + (-40) * z.r ^ 2 * z.X ^ 3 + 64 * z.r ^ 2 * z.X * (z.D^[0] z.T) ^ 2)) +
-    (((-2) * z.r ^ 2 * z.X * z.defB + 8 * z.r ^ 2 * z.X * (z.D^[0] z.force)) +
-    (24 * z.r ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) + 4 * z.r ^ 2 * (z.D^[1] z.force) + 80 * z.r * z.X ^ 3 * (z.D^[0] z.T)))) +
-    (((20 * z.r * z.X ^ 2 * (z.D^[1] z.T) + 2 * z.r * z.X * (z.D^[0] z.T) * z.defB) +
-    ((-8) * z.r * z.X * (z.D^[0] z.T) * (z.D^[0] z.force) + 4 * z.r * z.X * (z.D^[2] z.T) + (-4) * z.r * (z.D^[0] z.T) * (z.D^[1] z.force))) +
-    ((3 * z.r * (z.D^[1] z.T) * z.defB + (-12) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + 2 * z.r * (z.D^[3] z.T)) +
-    (24 * z.X ^ 5 + (-1/2) * z.defB * (z.D^[1] z.force) + (z.D^[3] z.force)))))) := by
+    z.D^[4] z.p = ((((((24 : F) * z.rate ^ (5 : ℕ) + (24 : F) * z.rate ^ (3 : ℕ) * z.r ^ (2 : ℕ)) +
+    ((-10 : F) * z.rate ^ (3 : ℕ) * z.defB + (12 : F) * z.rate ^ (3 : ℕ) * (z.D^[0] z.force) + (-24 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ) * z.X)) +
+    (((8 : F) * z.rate ^ (2 : ℕ) * z.r * z.X * (z.D^[0] z.T) + (12 : F) * z.rate ^ (2 : ℕ) * z.r * (z.D^[1] z.T)) +
+    ((2 : F) * z.rate ^ (2 : ℕ) * (z.D^[1] z.force) + (-24 : F) * z.rate * z.r ^ (4 : ℕ) + (72 : F) * z.rate * z.r ^ (3 : ℕ) * (z.D^[0] z.T)))) +
+    ((((40 : F) * z.rate * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) + (-48 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ)) +
+    ((10 : F) * z.rate * z.r ^ (2 : ℕ) * z.defB + (-48 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.force) + (-40 : F) * z.rate * z.r * z.X ^ (2 : ℕ) * (z.D^[0] z.T))) +
+    (((-16 : F) * z.rate * z.r * z.X * (z.D^[1] z.T) + (-4 : F) * z.rate * z.r * (z.D^[0] z.T) * z.defB + (24 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[0] z.force)) +
+    ((-12 : F) * z.rate * z.r * (z.D^[2] z.T) + z.rate * z.defB ^ (2 : ℕ) + (-3 : F) * z.rate * z.defB * (z.D^[0] z.force))))) +
+    (((((16 : F) * z.r ^ (4 : ℕ) * z.X + (-64 : F) * z.r ^ (3 : ℕ) * z.X * (z.D^[0] z.T)) +
+    ((-12 : F) * z.r ^ (3 : ℕ) * (z.D^[1] z.T) + (-40 : F) * z.r ^ (2 : ℕ) * z.X ^ (3 : ℕ) + (64 : F) * z.r ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ))) +
+    (((-2 : F) * z.r ^ (2 : ℕ) * z.X * z.defB + (8 : F) * z.r ^ (2 : ℕ) * z.X * (z.D^[0] z.force)) +
+    ((24 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (4 : F) * z.r ^ (2 : ℕ) * (z.D^[1] z.force) + (80 : F) * z.r * z.X ^ (3 : ℕ) * (z.D^[0] z.T)))) +
+    ((((20 : F) * z.r * z.X ^ (2 : ℕ) * (z.D^[1] z.T) + (2 : F) * z.r * z.X * (z.D^[0] z.T) * z.defB) +
+    ((-8 : F) * z.r * z.X * (z.D^[0] z.T) * (z.D^[0] z.force) + (4 : F) * z.r * z.X * (z.D^[2] z.T) + (-4 : F) * z.r * (z.D^[0] z.T) * (z.D^[1] z.force))) +
+    (((3 : F) * z.r * (z.D^[1] z.T) * z.defB + (-12 : F) * z.r * (z.D^[1] z.T) * (z.D^[0] z.force) + (2 : F) * z.r * (z.D^[3] z.T)) +
+    ((24 : F) * z.X ^ (5 : ℕ) + (-1/2 : F) * z.defB * (z.D^[1] z.force) + (z.D^[3] z.force)))))) := by
   rw [Function.iterate_succ_apply',h.defectP3]
   simp only [h.der.mul,h.der.add,h.der.neg,h.der.sub,h.der.const,h.der.zero,h.der.one,h.der.div_ofNat,h.der.ofNat,h.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.dX,h.dK,h.forceR,h.forceRule,h.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
   ring
 
 set_option maxHeartbeats 5000000 in -- differentiate the speed after the second change of variables
 theorem Flow.defectP5 (h : Flow z) :
-    z.D^[5] z.p = ((((((120 * z.rate ^ 6 + (-24) * z.rate ^ 4 * z.r ^ 2) +
-    ((-60) * z.rate ^ 4 * z.defB + 76 * z.rate ^ 4 * (z.D^[0] z.force) + 48 * z.rate ^ 3 * z.r ^ 2 * z.X)) +
-    ((16 * z.rate ^ 3 * (z.D^[1] z.force) + 192 * z.rate ^ 2 * z.r ^ 4 + (-416) * z.rate ^ 2 * z.r ^ 3 * (z.D^[0] z.T)) +
-    ((-144) * z.rate ^ 2 * z.r ^ 2 * z.X ^ 2 + 160 * z.rate ^ 2 * z.r ^ 2 * (z.D^[0] z.T) ^ 2 + (-48) * z.rate ^ 2 * z.r ^ 2 * z.defB))) +
-    (((296 * z.rate ^ 2 * z.r ^ 2 * (z.D^[0] z.force) + 48 * z.rate ^ 2 * z.r * z.X ^ 2 * (z.D^[0] z.T)) +
-    (24 * z.rate ^ 2 * z.r * z.X * (z.D^[1] z.T) + 4 * z.rate ^ 2 * z.r * (z.D^[0] z.T) * z.defB + (-56) * z.rate ^ 2 * z.r * (z.D^[0] z.T) * (z.D^[0] z.force))) +
-    ((24 * z.rate ^ 2 * z.r * (z.D^[2] z.T) + (17/2) * z.rate ^ 2 * z.defB ^ 2 + (-26) * z.rate ^ 2 * z.defB * (z.D^[0] z.force)) +
-    (12 * z.rate ^ 2 * (z.D^[0] z.force) ^ 2 + 2 * z.rate ^ 2 * (z.D^[2] z.force) + (-208) * z.rate * z.r ^ 4 * z.X)))) +
-    ((((624 * z.rate * z.r ^ 3 * z.X * (z.D^[0] z.T) + 160 * z.rate * z.r ^ 3 * (z.D^[1] z.T)) +
-    (240 * z.rate * z.r ^ 2 * z.X ^ 3 + (-416) * z.rate * z.r ^ 2 * z.X * (z.D^[0] z.T) ^ 2 + 20 * z.rate * z.r ^ 2 * z.X * z.defB)) +
-    (((-96) * z.rate * z.r ^ 2 * z.X * (z.D^[0] z.force) + (-224) * z.rate * z.r ^ 2 * (z.D^[0] z.T) * (z.D^[1] z.T) + (-64) * z.rate * z.r ^ 2 * (z.D^[1] z.force)) +
-    ((-240) * z.rate * z.r * z.X ^ 3 * (z.D^[0] z.T) + (-96) * z.rate * z.r * z.X ^ 2 * (z.D^[1] z.T) + (-8) * z.rate * z.r * z.X * (z.D^[0] z.T) * z.defB))) +
-    (((48 * z.rate * z.r * z.X * (z.D^[0] z.T) * (z.D^[0] z.force) + (-24) * z.rate * z.r * z.X * (z.D^[2] z.T)) +
-    (32 * z.rate * z.r * (z.D^[0] z.T) * (z.D^[1] z.force) + (-16) * z.rate * z.r * (z.D^[1] z.T) * z.defB + 96 * z.rate * z.r * (z.D^[1] z.T) * (z.D^[0] z.force))) +
-    (((-16) * z.rate * z.r * (z.D^[3] z.T) + (-4) * z.rate * z.defB * (z.D^[1] z.force) + (-16) * z.r ^ 6) +
-    (96 * z.r ^ 5 * (z.D^[0] z.T) + 136 * z.r ^ 4 * z.X ^ 2 + (-192) * z.r ^ 4 * (z.D^[0] z.T) ^ 2))))) +
-    (((((8 * z.r ^ 4 * z.defB + (-32) * z.r ^ 4 * (z.D^[0] z.force)) +
-    ((-544) * z.r ^ 3 * z.X ^ 2 * (z.D^[0] z.T) + (-104) * z.r ^ 3 * z.X * (z.D^[1] z.T) + 128 * z.r ^ 3 * (z.D^[0] z.T) ^ 3)) +
-    (((-24) * z.r ^ 3 * (z.D^[0] z.T) * z.defB + 96 * z.r ^ 3 * (z.D^[0] z.T) * (z.D^[0] z.force) + (-16) * z.r ^ 3 * (z.D^[2] z.T)) +
-    ((-240) * z.r ^ 2 * z.X ^ 4 + 544 * z.r ^ 2 * z.X ^ 2 * (z.D^[0] z.T) ^ 2 + (-12) * z.r ^ 2 * z.X ^ 2 * z.defB))) +
-    (((48 * z.r ^ 2 * z.X ^ 2 * (z.D^[0] z.force) + 208 * z.r ^ 2 * z.X * (z.D^[0] z.T) * (z.D^[1] z.T)) +
-    (8 * z.r ^ 2 * z.X * (z.D^[1] z.force) + 16 * z.r ^ 2 * (z.D^[0] z.T) ^ 2 * z.defB + (-64) * z.r ^ 2 * (z.D^[0] z.T) ^ 2 * (z.D^[0] z.force))) +
-    ((32 * z.r ^ 2 * (z.D^[0] z.T) * (z.D^[2] z.T) + 24 * z.r ^ 2 * (z.D^[1] z.T) ^ 2 + (-5/2) * z.r ^ 2 * z.defB ^ 2) +
-    (22 * z.r ^ 2 * z.defB * (z.D^[0] z.force) + (-48) * z.r ^ 2 * (z.D^[0] z.force) ^ 2 + 4 * z.r ^ 2 * (z.D^[2] z.force))))) +
-    ((((480 * z.r * z.X ^ 4 * (z.D^[0] z.T) + 120 * z.r * z.X ^ 3 * (z.D^[1] z.T)) +
-    (12 * z.r * z.X ^ 2 * (z.D^[0] z.T) * z.defB + (-48) * z.r * z.X ^ 2 * (z.D^[0] z.T) * (z.D^[0] z.force) + 24 * z.r * z.X ^ 2 * (z.D^[2] z.T))) +
-    (((-8) * z.r * z.X * (z.D^[0] z.T) * (z.D^[1] z.force) + 6 * z.r * z.X * (z.D^[1] z.T) * z.defB + (-24) * z.r * z.X * (z.D^[1] z.T) * (z.D^[0] z.force)) +
-    (4 * z.r * z.X * (z.D^[3] z.T) + z.r * (z.D^[0] z.T) * z.defB ^ 2 + (-10) * z.r * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force)))) +
-    (((24 * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) ^ 2 + (-4) * z.r * (z.D^[0] z.T) * (z.D^[2] z.force) + (-16) * z.r * (z.D^[1] z.T) * (z.D^[1] z.force)) +
-    (6 * z.r * (z.D^[2] z.T) * z.defB + (-24) * z.r * (z.D^[2] z.T) * (z.D^[0] z.force) + 2 * z.r * (z.D^[4] z.T))) +
-    ((120 * z.X ^ 6 + (-1/4) * z.defB ^ 3 + (7/4) * z.defB ^ 2 * (z.D^[0] z.force)) +
-    ((-3) * z.defB * (z.D^[0] z.force) ^ 2 + (-1/2) * z.defB * (z.D^[2] z.force) + (z.D^[4] z.force))))))) := by
+    z.D^[5] z.p = (((((((120 : F) * z.rate ^ (6 : ℕ) + (-24 : F) * z.rate ^ (4 : ℕ) * z.r ^ (2 : ℕ)) +
+    ((-60 : F) * z.rate ^ (4 : ℕ) * z.defB + (76 : F) * z.rate ^ (4 : ℕ) * (z.D^[0] z.force) + (48 : F) * z.rate ^ (3 : ℕ) * z.r ^ (2 : ℕ) * z.X)) +
+    (((16 : F) * z.rate ^ (3 : ℕ) * (z.D^[1] z.force) + (192 : F) * z.rate ^ (2 : ℕ) * z.r ^ (4 : ℕ) + (-416 : F) * z.rate ^ (2 : ℕ) * z.r ^ (3 : ℕ) * (z.D^[0] z.T)) +
+    ((-144 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) + (160 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (-48 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ) * z.defB))) +
+    ((((296 : F) * z.rate ^ (2 : ℕ) * z.r ^ (2 : ℕ) * (z.D^[0] z.force) + (48 : F) * z.rate ^ (2 : ℕ) * z.r * z.X ^ (2 : ℕ) * (z.D^[0] z.T)) +
+    ((24 : F) * z.rate ^ (2 : ℕ) * z.r * z.X * (z.D^[1] z.T) + (4 : F) * z.rate ^ (2 : ℕ) * z.r * (z.D^[0] z.T) * z.defB + (-56 : F) * z.rate ^ (2 : ℕ) * z.r * (z.D^[0] z.T) * (z.D^[0] z.force))) +
+    (((24 : F) * z.rate ^ (2 : ℕ) * z.r * (z.D^[2] z.T) + (17/2 : F) * z.rate ^ (2 : ℕ) * z.defB ^ (2 : ℕ) + (-26 : F) * z.rate ^ (2 : ℕ) * z.defB * (z.D^[0] z.force)) +
+    ((12 : F) * z.rate ^ (2 : ℕ) * (z.D^[0] z.force) ^ (2 : ℕ) + (2 : F) * z.rate ^ (2 : ℕ) * (z.D^[2] z.force) + (-208 : F) * z.rate * z.r ^ (4 : ℕ) * z.X)))) +
+    (((((624 : F) * z.rate * z.r ^ (3 : ℕ) * z.X * (z.D^[0] z.T) + (160 : F) * z.rate * z.r ^ (3 : ℕ) * (z.D^[1] z.T)) +
+    ((240 : F) * z.rate * z.r ^ (2 : ℕ) * z.X ^ (3 : ℕ) + (-416 : F) * z.rate * z.r ^ (2 : ℕ) * z.X * (z.D^[0] z.T) ^ (2 : ℕ) + (20 : F) * z.rate * z.r ^ (2 : ℕ) * z.X * z.defB)) +
+    (((-96 : F) * z.rate * z.r ^ (2 : ℕ) * z.X * (z.D^[0] z.force) + (-224 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[1] z.T) + (-64 : F) * z.rate * z.r ^ (2 : ℕ) * (z.D^[1] z.force)) +
+    ((-240 : F) * z.rate * z.r * z.X ^ (3 : ℕ) * (z.D^[0] z.T) + (-96 : F) * z.rate * z.r * z.X ^ (2 : ℕ) * (z.D^[1] z.T) + (-8 : F) * z.rate * z.r * z.X * (z.D^[0] z.T) * z.defB))) +
+    ((((48 : F) * z.rate * z.r * z.X * (z.D^[0] z.T) * (z.D^[0] z.force) + (-24 : F) * z.rate * z.r * z.X * (z.D^[2] z.T)) +
+    ((32 : F) * z.rate * z.r * (z.D^[0] z.T) * (z.D^[1] z.force) + (-16 : F) * z.rate * z.r * (z.D^[1] z.T) * z.defB + (96 : F) * z.rate * z.r * (z.D^[1] z.T) * (z.D^[0] z.force))) +
+    (((-16 : F) * z.rate * z.r * (z.D^[3] z.T) + (-4 : F) * z.rate * z.defB * (z.D^[1] z.force) + (-16 : F) * z.r ^ (6 : ℕ)) +
+    ((96 : F) * z.r ^ (5 : ℕ) * (z.D^[0] z.T) + (136 : F) * z.r ^ (4 : ℕ) * z.X ^ (2 : ℕ) + (-192 : F) * z.r ^ (4 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ)))))) +
+    ((((((8 : F) * z.r ^ (4 : ℕ) * z.defB + (-32 : F) * z.r ^ (4 : ℕ) * (z.D^[0] z.force)) +
+    ((-544 : F) * z.r ^ (3 : ℕ) * z.X ^ (2 : ℕ) * (z.D^[0] z.T) + (-104 : F) * z.r ^ (3 : ℕ) * z.X * (z.D^[1] z.T) + (128 : F) * z.r ^ (3 : ℕ) * (z.D^[0] z.T) ^ (3 : ℕ))) +
+    (((-24 : F) * z.r ^ (3 : ℕ) * (z.D^[0] z.T) * z.defB + (96 : F) * z.r ^ (3 : ℕ) * (z.D^[0] z.T) * (z.D^[0] z.force) + (-16 : F) * z.r ^ (3 : ℕ) * (z.D^[2] z.T)) +
+    ((-240 : F) * z.r ^ (2 : ℕ) * z.X ^ (4 : ℕ) + (544 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) + (-12 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * z.defB))) +
+    ((((48 : F) * z.r ^ (2 : ℕ) * z.X ^ (2 : ℕ) * (z.D^[0] z.force) + (208 : F) * z.r ^ (2 : ℕ) * z.X * (z.D^[0] z.T) * (z.D^[1] z.T)) +
+    ((8 : F) * z.r ^ (2 : ℕ) * z.X * (z.D^[1] z.force) + (16 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * z.defB + (-64 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) ^ (2 : ℕ) * (z.D^[0] z.force))) +
+    (((32 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[2] z.T) + (24 : F) * z.r ^ (2 : ℕ) * (z.D^[1] z.T) ^ (2 : ℕ) + (-5/2 : F) * z.r ^ (2 : ℕ) * z.defB ^ (2 : ℕ)) +
+    ((22 : F) * z.r ^ (2 : ℕ) * z.defB * (z.D^[0] z.force) + (-48 : F) * z.r ^ (2 : ℕ) * (z.D^[0] z.force) ^ (2 : ℕ) + (4 : F) * z.r ^ (2 : ℕ) * (z.D^[2] z.force))))) +
+    (((((480 : F) * z.r * z.X ^ (4 : ℕ) * (z.D^[0] z.T) + (120 : F) * z.r * z.X ^ (3 : ℕ) * (z.D^[1] z.T)) +
+    ((12 : F) * z.r * z.X ^ (2 : ℕ) * (z.D^[0] z.T) * z.defB + (-48 : F) * z.r * z.X ^ (2 : ℕ) * (z.D^[0] z.T) * (z.D^[0] z.force) + (24 : F) * z.r * z.X ^ (2 : ℕ) * (z.D^[2] z.T))) +
+    (((-8 : F) * z.r * z.X * (z.D^[0] z.T) * (z.D^[1] z.force) + (6 : F) * z.r * z.X * (z.D^[1] z.T) * z.defB + (-24 : F) * z.r * z.X * (z.D^[1] z.T) * (z.D^[0] z.force)) +
+    ((4 : F) * z.r * z.X * (z.D^[3] z.T) + z.r * (z.D^[0] z.T) * z.defB ^ (2 : ℕ) + (-10 : F) * z.r * (z.D^[0] z.T) * z.defB * (z.D^[0] z.force)))) +
+    ((((24 : F) * z.r * (z.D^[0] z.T) * (z.D^[0] z.force) ^ (2 : ℕ) + (-4 : F) * z.r * (z.D^[0] z.T) * (z.D^[2] z.force) + (-16 : F) * z.r * (z.D^[1] z.T) * (z.D^[1] z.force)) +
+    ((6 : F) * z.r * (z.D^[2] z.T) * z.defB + (-24 : F) * z.r * (z.D^[2] z.T) * (z.D^[0] z.force) + (2 : F) * z.r * (z.D^[4] z.T))) +
+    (((120 : F) * z.X ^ (6 : ℕ) + (-1/4 : F) * z.defB ^ (3 : ℕ) + (7/4 : F) * z.defB ^ (2 : ℕ) * (z.D^[0] z.force)) +
+    ((-3 : F) * z.defB * (z.D^[0] z.force) ^ (2 : ℕ) + (-1/2 : F) * z.defB * (z.D^[2] z.force) + (z.D^[4] z.force))))))) := by
   rw [Function.iterate_succ_apply',h.defectP4]
   simp only [h.der.mul,h.der.add,h.der.neg,h.der.sub,h.der.const,h.der.zero,h.der.one,h.der.div_ofNat,h.der.ofNat,h.der.pow,Nat.reduceAdd,Nat.reduceSub,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero,zero_mul,mul_zero,zero_add,add_zero,pow_zero,pow_one,h.dX,h.dK,h.forceR,h.forceRule,h.forceB,Function.iterate_succ_apply',Function.iterate_zero_apply]
   ring

@@ -11,6 +11,7 @@ public import QS.Proofs.TransverseAlgAngular
 public import QS.Proofs.TransverseAlgCancelRate
 public import QS.Proofs.TransverseAlgComponents
 public import QS.Proofs.TransverseAlgLink
+import QS.Proofs.TransverseInvCorrect
 import QS.Proofs.MomentFieldChain
 public import QS.Proofs.TransverseAlgFinite
 public import QS.Proofs.TransverseAlgRapid

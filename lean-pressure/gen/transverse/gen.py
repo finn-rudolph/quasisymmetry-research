@@ -48,10 +48,18 @@ def balanced(ts):
     h=len(ts)//2
     return '('+balanced(ts[:h])+'\n      + '+balanced(ts[h:])+')'
 
-def poly(r,f,var):
+def power(e, typed=True):
+    if e<=1: return ''
+    return f' ^ ({e} : ℕ)' if typed else f' ^ {e}'
+
+def poly(r,f,var,ring=None):
+    # For the long rows, give Lean the ring of the coefficient and the
+    # type of the exponent at each leaf, before it elaborates the sum.
     def term(m,c):
-        a=[var(n) + (' ^ '+str(e) if e>1 else '') for n,e in zip(r.names,m) if e]
-        if c!=1 or not a: a.insert(0,str(c) if c>0 and c.q==1 else '('+str(c)+')')
+        a=[var(n) + power(e, ring is not None) for n,e in zip(r.names,m) if e]
+        if c!=1 or not a:
+            coeff=str(c) if c>0 and c.q==1 else '('+str(c)+')'
+            a.insert(0,f'({c} : {ring})' if ring else coeff)
         return ' * '.join(a)
     return balanced([term(m,c) for m,c in f.terms()])
 
@@ -249,13 +257,13 @@ def jetpoly(d,f):
         for n,e in zip(d.names,m):
             if not e: continue
             if n in ('e','j','I','P','P1','A1') or n.startswith('H'):
-                b.append('z.c.'+con(n)+(' ^ '+str(e) if e>1 else ''))
+                b.append('z.c.'+con(n)+power(e))
             else:
                 assert n[0] in 'WNLfD' or n in ('K','r','X','p0','t0'),n
                 val='z.D z.'+n[1:] if n.startswith('D') else 'z.'+env(n)
-                a.append(val+(' ^ '+str(e) if e>1 else ''))
+                a.append(val+power(e))
         if c!=1 or (not a and not b):
-            b.insert(0,str(c) if c>0 and c.q==1 else '('+str(c)+')')
+            b.insert(0,f'({c} : ℝ)')
         if b:
             a.insert(0,'algebraMap ℝ R ('+' * '.join(b)+')')
         return ' * '.join(a)
