@@ -1,4 +1,4 @@
-STATUS 16:11 | now: shared statements at d909859, G S O.3 proved | since last: O.1–2 from R normalized row model | next: E2a with two points, E1, R
+STATUS 16:41 | now: shared statements at 6826987, G S O.3 proved | since last: E2a for both sources from R, HighModes from three frame bounds | next: E1 and R
 
 # X321 · B4.5 high modes
 
@@ -88,3 +88,29 @@ This could bypass the transverse propagation (7), the integral log
 estimate, and the split on H in E1c. Requires derivatives of the row
 errors (available from C and source interpolation). This is a plan
 pending checks. The user deadline is 19:31 EST.
+
+16:41. No GAP. a12a743 proves FrontierSeq.sources_gain from the normalized
+row hypothesis without any sorry (checked by #print axioms). This proves
+exactly the version of E2a needed here, with some gain >1 for every
+transverse derivative of σ,h along any sequence of frequencies tending to
+infinity and any meridians. The sequential test above works. The determinant
+uses the simpler two-point proof even when one direction is vertical. The
+identity for G is in FlatFrontierSeparation, value. The different values
+follow from x₁<x₂ by strict decrease, no need to identify the turns. No
+support, reflected-arc observation, fixed numerical exponent or all-meridian
+differentiation of the exact phase is needed for this part. Also checked
+6826987 HighSum: from exclusion of a big sequence in each of y,d,u on
+the last level it restores any power of n by the square-root trick with
+C (losing some gain) and proves HighModes with κ=0. I marked FlatFixedFlat.sig
+exposed for this. Build both SourceGain and HighSum with
+SW_MEM_GB=4 swarm/sw lean-pressure X321 lake build QS.Proofs.FlatFrontierSourceGain QS.Proofs.FlatFrontierHighSum.
+
+Next E1: for U and W of rotation §3 use the earlier wedge plan with
+Z=Wψ/W and Y=Uψ-Z U. Then Z'=-in (aω)ψ + (B Y+err)/W and
+Y'= -in aω Y + M Y + err - (B Y+err)/W U. Here a is the meridional metric
+scale, M and Mψ are O(Λ), B and Bψ are O(1), the errors include the
+derivatives of the coefficients times U and W. To bound E·Z use C on Wψ,
+W comparable to the maximum, which bounds the big component from below
+up to a power of Λ. The critical point test for Im Z + n X S then only
+needs Y=O(Λ) times max. Revisit R (the named exists_model) after E1 and
+push for the complete statement before cutoff 19:31 EST.
