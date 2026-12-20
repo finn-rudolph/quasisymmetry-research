@@ -1,0 +1,5 @@
+rows parsed 0.1s
+end '' expanded 0.4s
+end 'c' expanded 0.8s
+variables 49 equations 60
+linear elimination: solved 1, residual 59 equations, 0.1s

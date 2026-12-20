@@ -1,0 +1,49 @@
+rows: {'Q': 46, 'C': 260, 'M': 813, 'N': 2243, 'A': 5310, 'B': 15311} | jet keys: {'Q': 32, 'C': 113, 'M': 294, 'N': 661, 'A': 1376, 'B': 4580}
+order 0 : nonzero {'Q': 4, 'C': 4, 'M': 18, 'N': 22, 'A': 4, 'B': 4} | 2 s
+   solve c30 from M0 (17 terms)
+   solve b02 from Q0 (3 terms)
+   c30 = -S*c21 + S*c03 + c12 + 17/98
+   b02 = S*b11 + b20 - 1/14
+   pool: []
+order 1 : nonzero {'Q': 8, 'C': 9, 'M': 18, 'N': 27, 'A': 8, 'B': 8, 'Ric': 2} | 2 s
+   solve X1 from Ric1 (1 terms)
+   solve pp from Q1 (4 terms)
+   solve j2 from C1 (3 terms)
+   solve b20 from M1 (4 terms)
+   solve cm3 from N1 (3 terms)
+   pool: []
+order 2 : nonzero {'Q': 13, 'C': 15, 'M': 29, 'N': 39, 'A': 13, 'B': 13, 'Ric': 2} | 2 s
+   solve V2 from Q2 (12 terms)
+   solve U2 from C2 (13 terms)
+   solve V1 from Ric2 (1 terms)
+   pool: [('M2', 10), ('N2', 16)]
+order 3 : nonzero {'Q': 16, 'C': 25, 'M': 35, 'N': 40, 'A': 16, 'B': 16, 'Ric': 10} | 2 s
+   solve X3 from Ric3 (9 terms)
+   solve V3 from C3 (22 terms)
+   solve U3 from N3 (29 terms)
+   pool: [('M2', 10), ('N2', 16), ('Q3', 8), ('M3', 46), ('A3', 8), ('B3', 8)]
+order 4 : nonzero {'Q': 58, 'C': 72, 'M': 100, 'N': 127, 'A': 60, 'B': 60, 'Ric': 33} | 3 s
+   solve X4 from Ric4 (32 terms)
+   solve V4 from Q4 (55 terms)
+   solve U4 from C4 (68 terms)
+   pool: [('M2', 10), ('N2', 16), ('Q3', 8), ('M3', 46), ('A3', 8), ('B3', 8), ('M4', 76), ('N4', 78), ('A4', 17), ('B4', 20)]
+order 5 : nonzero {'Q': 150, 'C': 158, 'M': 237, 'N': 281, 'A': 151, 'B': 152, 'Ric': 75} | 3 s
+   solve X5 from Ric5 (74 terms)
+   solve V5 from Q5 (147 terms)
+   solve U5 from C5 (154 terms)
+   pool: [('M2', 10), ('N2', 16), ('Q3', 8), ('M3', 46), ('A3', 8), ('B3', 8), ('M4', 76), ('N4', 78), ('A4', 17), ('B4', 20), ('M5', 230), ('N5', 162), ('A5', 47), ('B5', 55)]
+order 6 : nonzero {'Q': 340, 'C': 355, 'M': 525, 'N': 634, 'A': 341, 'B': 346, 'Ric': 172} | 5 s
+   solve X6 from Ric6 (171 terms)
+   solve V6 from Q6 (337 terms)
+   solve U6 from C6 (351 terms)
+   pool: [('M2', 10), ('N2', 16), ('Q3', 8), ('M3', 46), ('A3', 8), ('B3', 8), ('M4', 76), ('N4', 78), ('A4', 17), ('B4', 20), ('M5', 230), ('N5', 162), ('A5', 47), ('B5', 55), ('M6', 483), ('N6', 386), ('A6', 96), ('B6', 118)]
+   solve c12 from M2 (9 terms)
+   solve I4 from N2 (14 terms)
+   solve c21 from A4 (14 terms)
+   solve e40 from B4 (16 terms)
+   solve cp1 from N5 (300 terms)
+after elimination: [('Q3', 8, ['nu', 'X2', 'U1', 'I2']), ('M3', 69, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('A3', 8, ['nu', 'ni', 'X2', 'U1', 'I2']), ('B3', 8, ['nu', 'X2', 'U1', 'I2']), ('M4', 92, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('N4', 135, ['S', 'nu', 'ni', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('M5', 401, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('A5', 69, ['S', 'nu', 'ni', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('B5', 75, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('M6', 821, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('N6', 737, ['S', 'nu', 'ni', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('A6', 137, ['S', 'nu', 'ni', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1']), ('B6', 170, ['S', 'nu', 'X2', 'U1', 'e31', 'e22', 'e13', 'e04', 'I2', 'pp2', 'cm1'])] | 6 s
+j2 = -45/196*nu*U1 + 10/49*nu
+variables ['vS', 'vnu', 'vni', 'vX2', 'vU1', 'vI2', 've31', 've22', 've13', 've04', 'vpp2', 'vcm1', 'zh'] | equations ['Q3', 'M3', 'A3', 'B3', 'M4', 'N4', 'M5', 'A5', 'B5', 'M6', 'N6', 'A6', 'B6'] | dim -1
+RESULT g=-1/7 L=6 char=0: UNIT | 506 s
+EXIT 0
