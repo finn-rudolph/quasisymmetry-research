@@ -1,4 +1,4 @@
-STATUS 07:38 | now: writing proofs/B4.4.md (finite-order join, part 3 verdict) | since last: split.md with statements, definitions, graph; proofs B4.1 (a–d), B4.2, B4.3 | next: B4.5 sub-split and expansions, result.md
+STATUS 07:55 | now: expanding the items of expansions §9 (E2b body, J2) | since last: proofs B4.4 (verdict on part 3), B4.5 and B4.5_expansions, result.md | next: more expansion while time allows; final sync
 
 # M280 notes
 
@@ -23,3 +23,23 @@ Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`
 - Finite order: shear at the join is available from the jets only for transverse order `j ≥ 3`.
   At `j = 2` the pair `(A'(0), p'(0))` is free in the 1-jet and the return angle's derivative is
   affine in it with a nonzero coefficient, so shear can vanish. Details in `proofs/B4.4.md`.
+
+
+## Done (files)
+
+- `split.md`: companions, definitions, graph, sizes.
+- `proofs/B4.1.md` to `B4.3.md`: complete step lists.
+- `proofs/B4.4.md`: verdict on part 3 (M181 for all finite orders; flat frontier absorbs only order >= 3), B4.4a proof, outline and reuse map for B4.4b,c.
+- `proofs/B4.5.md`: setting, twelve sub-companions, error classes, interpolation, order of choices.
+- `proofs/B4.5_expansions.md`: G, R, E1a, E1c, S, O/E2a, final integration, summation, compactness table, what remains (§9), library gaps (§10).
+- `result.md`.
+
+## Dead ends
+
+- Absorbing finite order into B4.5: fails at order 2 (no shear from the jets) and order 1 (J can vanish).
+- Reusing the `ZeroJoinSetting` lemmas directly: they need `IsRegularAngularAction` and zero pairing.
+
+## Next steps for a fresh agent
+
+Expand the five items of `proofs/B4.5_expansions.md` §9 (J2 first). The sources are named there.
+Pitfall: `cd` into another directory makes the Write tool fail; stay in the repository root.
