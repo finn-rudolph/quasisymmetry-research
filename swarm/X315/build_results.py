@@ -35,8 +35,10 @@ for p in audit.git('diff','--name-only',rev,'--','lean-pressure/QS').splitlines(
     text = re.sub(r'\^\((\d+) : ℕ\)',r'^\1',text)
     assert text == orig, p
 print('X315 Lean sources', rev)
+slurm_logs = []
 for job in (33812014, 33815018, 33815017):
     path, = out.glob(f'*_{job}.txt')
+    slurm_logs.append(path)
     slurm = path.read_text()
     jobrows = {r[0]:r for line in slurm.splitlines() if line.startswith(str(job))
                for r in [line.split('|')]}
@@ -50,7 +52,7 @@ for job in (33812014, 33815018, 33815017):
           f'({int(batch[13][:-1])/2**20:.3f} GiB)')
 assert f'X315 build {rev} passed.' in slurm
 print('SHA256, bytes and name of returned inputs (large files excluded from git)')
-for p in sorted([*run.glob('*.tsv'), *logs.glob('*.log'), *out.glob('*.txt')]):
+for p in sorted([*run.glob('*.tsv'), *logs.glob('*.log'), *slurm_logs]):
     print(sha256(p.read_bytes()).hexdigest(), p.stat().st_size, p.relative_to(out))
 
 

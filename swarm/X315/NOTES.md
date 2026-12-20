@@ -1,6 +1,6 @@
-STATUS 16:14 | now: validating the final cluster return | since last: 33835183 passed on 8ba1846 with 23 axiom reports | next: check all six pairs and finish result.md
+STATUS 16:17 | now: DONE on 8ba1846 | since last: all four reports verified, 23 standard axiom reports, no GAP or open lemmas | next: ORCH combined check and merge
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
-frozen files. Deadlines use workstation time, 13:55 on resumption, cores 12-13 (shared) and 4 GB.
+frozen files. Deadlines use workstation time, 20:03 on final resumption, cores 12-13 (shared) and 4 GB.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
 rules/LANE.md (cluster), both Lean guides and carry AGENTS.md to every handoff.
 ORCH follows its working memory on restart. No local clean build.
@@ -136,12 +136,12 @@ candidate until the last job returns. No result.md until then.
   The worktree index restrictions described above still apply.
 * For weights use the following commands at the root, replacing the paths
   with the returned results/ and logs/ directories and the Slurm log.
-  Prefix with SW_CORES and SW_MEM_GB as applicable. Preserve the small
-  JSON files under evidence/weights/ like bench and families. No large logs.
+  Prefix with SW_CORES and SW_MEM_GB as applicable. For weights retain
+  only summaries and hashes as directed in the 16:13 inbox entry.
 
 ```bash
 swarm/sw run X315 swarm/X315/results.py RESULTS --weights 8ba1846 > swarm/X315/weights.txt
-swarm/sw run X315 swarm/X315/weight_build.py LOGS SLURM_TXT > swarm/X315/weight_build.txt
+swarm/sw run X315 swarm/X315/weight_build.py LOGS SLURM_TXT RESULTS > swarm/X315/weight_build.txt
 ```
 
 * The job first runs Lake then the pairs. The Lake and axiom stage is
@@ -162,3 +162,17 @@ to retain only summaries and hashes of the weights outputs. No raw files.
 Deadline 20:03 workstation time. Cores 12–13 shared, memory 4 GB.
 The updated proof lane rule on origin/swarm requires returning to any
 named unfinished lemmas. There are none in this lane.
+
+## 16:17 complete
+
+[Result](result.md) records the verified candidate and replay commands.
+Retain 8ba1846. [Six full pairs](weights.txt) verified against the source
+hashes, matched CPUs and raw profiles. EndForceN 1993.97 → 66.70 s,
+typeclass inference 1750 → 4.23 s. EndForceQ changed little. The full
+[weight check](weight_build.txt) passed, including all 23 axiom reports.
+Only summaries and hashes retained from the final return. The first
+report now selects only its three jobs when hashing Slurm logs. All
+four reports reproduced. No pending runs or requests. ORCH handles the
+merged incremental audit. The index was still read-only for sw sync.
+Direct Git commits with the approved prefix recorded the lane changes.
+The unrelated swarm/sw change is untouched.
