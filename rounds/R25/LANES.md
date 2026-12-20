@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M290 (Claude), X318 (Codex). Being briefed: M286 (shear check, 4-5), M287 (Prop A, 6-7), M288 (rows, 8-9), M289 (shear on one QS surface, 10-11). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M290 (Claude), X318 (Codex). Being briefed: M286 (shear check, 4-5), M287 (Prop A, 6-7), M289 (shear on one QS surface, 10-11). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -67,4 +67,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M285 | proof of B3 `QS.InnerFilling` ([brief](../../swarm/M285/BRIEF.md)) | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-20 09:40, 4 h | RUNNING. |
 | M281 | smooth equilibria QS on a shell that are practically useful (U1 one helicity on every torus, U2 no symmetry on any open part, U3 dp ≠ 0; the user's reading 07:58) ([brief](../../swarm/M281/BRIEF.md)) | repository, Opus xhigh, 14-15, 3 GB, cluster | 2026-12-20 09:38, 4 h | RUNNING. |
 | X317 | Lean statements for the companions B4.1a–d, B4.2–B4.5 of the bridge B4 (careful; Opus careful reviewer) ([brief](../../swarm/X317/BRIEF.md)) | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-20 09:54, 4 h | RUNNING. |
+| M288 | the rows R.1–R.6 of B4.5 as Lean-ready identities with step lists, checked by a program ([brief](../../swarm/M288/BRIEF.md)) | repository, Fable 5.2 xhigh, 8-9, 3 GB, cluster | 2026-12-20 09:56, 4 h | RUNNING. |
 | M278 | classify all fourth-order quasisymmetric jets with a closed axis: the strata no fact covers, then the whole classification as one theorem ([brief](../../swarm/M278/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 2 GB, cluster | 2026-12-20 06:56, 4 h | REVIEWING: ended 08:38 (102 min, 29.20 USD); Opus referee (cores 10-11). |
