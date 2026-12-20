@@ -1,4 +1,4 @@
-STATUS 12:32 | now: B4.4a proved (inherits B4.1c only; sorry-free with M303 branch); B4.4 §4 Step 3 lemma and above-mirror added | since last: TranslationAction.lean, common_line refactor | next: check X318 statements for B4.4 assembly; result.md
+STATUS 12:47 | now: done; result.md written | since last: fit test of X318 draft FiniteOrderFrontier_of proved (sorry-free with M303), M303 re-verification of refactored files, axiom audit | next: none (lane finished)
 
 ## Plan for B4.4a (`QS.FiniteOrderCommonLine`)
 
@@ -28,3 +28,6 @@ Witnesses: reduce to `circularVacuumCollar` and `unitStrengthCollar` (CK, not in
 - With M303's branch (d6ac9fb) B4.1a–d files checked out temporarily: FiniteOrderCommonLine.proof and
   regularAngularAction have axioms [propext, Classical.choice, Quot.sound].
 - Witness collars: not attempted beyond analysis (CK / M186 shell; see result.md).
+- Fit test (12:35): X318 draft `FiniteOrderFrontier_of` proved in scratch; evidence in fit/. With M303's
+  files: assemble, FiniteOrderCommonLine.proof, CommonLine.above, regularAngularAction all sorry-free.
+- check.py forbidden scan: no hits (4393 files). Worktree restored after temporary checkouts.
