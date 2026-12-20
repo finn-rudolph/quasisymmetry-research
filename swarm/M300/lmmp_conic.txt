@@ -1,0 +1,11 @@
+conic perturbed by 1e-3: start ['-0.0513606', '-0.0579274', '0.013977', '-0.14242', '-0.735401', '4.0999', '-4.14099', '0.178034'], scaled residual 0.00102
+   it  0: scaled residual 0.00027, lambda 0.0001, smallest singular values ['0.0002', '0.00011', '1.4e-5'], bet -0.0580989  (17 s)
+   it  1: scaled residual 0.000119, lambda 1.0e-5, smallest singular values ['8.9e-5', '4.6e-5', '1.2e-5'], bet -0.0584435  (26 s)
+   it  2: scaled residual 3.26e-5, lambda 0.033, smallest singular values ['0.0002', '1.2e-5', '2.3e-6'], bet -0.0584439  (42 s)
+   it  3: scaled residual 3.16e-5, lambda 0.0033, smallest singular values ['2.6e-5', '2.7e-6', '5.2e-7'], bet -0.058443  (55 s)
+   it  4: scaled residual 2.59e-5, lambda 0.00033, smallest singular values ['2.6e-5', '2.5e-6', '5.5e-7'], bet -0.0584363  (68 s)
+   it  5: scaled residual 1.06e-5, lambda 3.3e-5, smallest singular values ['2.5e-5', '2.1e-6', '6.4e-7'], bet -0.0584135  (80 s)
+   it  6: scaled residual 6.23e-6, lambda 3.3e-6, smallest singular values ['2.4e-5', '1.1e-6', '9.8e-7'], bet -0.0583688  (92 s)
+   it  7: scaled residual 1.67e-6, lambda 3.3e-7, smallest singular values ['2.3e-5', '1.2e-6', '1.7e-7'], bet -0.0582604  (104 s)
+   it  8: scaled residual 1.38e-7, lambda 3.3e-8, smallest singular values ['2.2e-5', '3.1e-7', '2.2e-8'], bet -0.0582211  (116 s)
+   it  9: scaled residual 8.38e-8, lambda 3.3e-9, smallest singular values ['2.2e-5', '3.5e-8', '8.4e-9'], bet -0.0582129  (129 s)

@@ -1,0 +1,10 @@
+[6] float residual 1.70e-09: start ['0.209066', '0.119499', '-0.324203', '-0.502577', '0.42245', '1.98333', '2.28086', '-6.21877'], scaled residual 1.73e-9
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M300/code/lm_mp.py", line 97, in <module>
+    run(L[i]['w'][:8], '[%d] float residual %.2e:' % (i, L[i]['res']))
+  File "/home/d92/Code/mhd/swarm/M300/code/lm_mp.py", line 73, in run
+    % (it, mp.nstr(cost, 3), mp.nstr(lam, 2), [mp.nstr(s, 2) for s in S[-3:]], mp.nstr(w[1], 6), time.time() - T0), flush=True)
+                                                                      ~^^^^^
+  File "/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/mpmath/matrices/matrices.py", line 459, in __getitem__
+    raise IndexError('Row index out of bounds')
+IndexError: Row index out of bounds

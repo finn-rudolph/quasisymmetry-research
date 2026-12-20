@@ -24,6 +24,7 @@ import eng  # noqa: E402
 
 M = 10
 CAND = 1e-6
+FLOOR = float(os.environ.get('M300_FLOOR', '0'))      # 0: no floors; else |gam|, |bet| >= FLOOR, hF <= -FLOOR
 NAMES = ['gam', 'bet', 'rho', 'hF', 'hFF', 'omF', 'lFF', 'lGG']
 BOXES = {
     'A': ([-1, -1, -1, -3, -8, -8, -8, -8], [1, 1, 1, 0, 8, 8, 8, 8]),
@@ -159,6 +160,11 @@ def lm(w0, iters=60, deflate=True, verbose=False):
         sc = np.max(np.abs(d) / (0.3 * (np.abs(w[act]) + 0.05)), axis=1)
         d = d / np.maximum(1.0, sc)[:, None]
         wt = w[act] + d
+        if FLOOR:
+            # keep off the chart boundary Q(0) = 0 (bet), the W = 0 locus (gam) and the parabolic boundary hF = 0
+            wt[:, 0] = np.where(np.abs(wt[:, 0]) < FLOOR, np.copysign(FLOOR, wt[:, 0]), wt[:, 0])
+            wt[:, 1] = np.where(np.abs(wt[:, 1]) < FLOOR, np.copysign(FLOOR, wt[:, 1]), wt[:, 1])
+            wt[:, 3] = np.minimum(wt[:, 3], -FLOOR)
         rt, knt = F(wt, deflate)
         ct = np.sum((rt * D[act])**2, axis=1)
         ct = np.where(np.isfinite(ct), ct, np.inf)
@@ -226,7 +232,9 @@ if __name__ == '__main__':
                 hist += np.bincount(lg, minlength=16)
                 for i in np.where(res < CAND)[0]:
                     ncand += 1
-                    fh.write(json.dumps(dict(box=box, seed=seed, batch=b, w=w[i].tolist(), start=W[i].tolist(), res=float(res[i]), kc=float(kn[i]))) + '\n')
+                    atf = bool(FLOOR and (min(abs(w[i, 0]), abs(w[i, 1])) <= FLOOR * (1 + 1e-9) or w[i, 3] >= -FLOOR * (1 + 1e-9)))
+                    fh.write(json.dumps(dict(box=box, seed=seed, batch=b, w=w[i].tolist(), start=W[i].tolist(), res=float(res[i]), kc=float(kn[i]),
+                                             floor=FLOOR, at_floor=atf)) + '\n')
                 fh.flush()
                 print('box %s seed %d batch %d: starts %d, dead %d, candidates %d, histogram of -log10(res): %s  (%.0f s)'
                       % (box, seed, b + 1, nstart, ndead, ncand, hist.tolist(), time.time() - T0), flush=True)
