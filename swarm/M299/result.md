@@ -1,6 +1,6 @@
 # M299 result: the rigid-ellipse stratum at third order, and singular places for two free functions
 
-Lane M299, 20 December 2026 (11:00–12:24 on Fable, 12:40–15:00 on Opus). Proof and all statements:
+Lane M299, 20 December 2026 (11:00–12:24 on Fable, 12:40–13:50 on Opus). Proof and all statements:
 [proof.md](proof.md). Working notes: [NOTES.md](NOTES.md). The previous version of this file is
 [result_1.md](result_1.md). Its corrections are listed at the end.
 
