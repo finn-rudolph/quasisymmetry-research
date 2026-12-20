@@ -1,4 +1,4 @@
-STATUS 09:45 | now: shape and pressure condition at a single closed-line trace | since last: a scalar trace and orbit class determine the full analytic closed force-free field, mirror criterion for vacuum | next: remove pressure derivatives from the extension criterion
+STATUS 09:56 | now: return calculations and coincident trajectories | since last: two surface tests for a rotational trace with closed lines and arbitrary pressure | next: persistence of angular data and geometry at a reversal
 
 # X314 working record
 
@@ -142,3 +142,11 @@ No active runs, cluster requests or inbox messages. Both unrestricted versions o
 I reread and internally audited the main chains for H, P, N, D and the finite trajectory statements. Clarified the independent scalings of units in orthogonal.md and the supplied regular torus in finite.md §4. I found no further issue in these checks. These remain long claims needing independent verification.
 
 Next express the exceptional slope condition by normal geometry of one regular torus. Both unrestricted versions of 2.b remain open. No active runs, cluster requests or inbox messages. Local cutoff 10:23 EST.
+
+## 09:56
+
+**CLAIM**, [trace-geometry.md](trace-geometry.md) Proposition 15 and [next-return.md](next-return.md) Theorem R. At nonconstant pressure with closed lines the slope obstruction of Q equals a curvature integral using just the embedded surface, magnetic tangent trace and spacing, whose vanishing is independent of the spacing. The formula is related to [X170 return](../X170/return.md) at zero shear. For a rotational strength trace on a regular torus of revolution with all lines closed, a nonzero rotation defect requires two separate vanishing integrals (1) on an orbit and contact to first order in (2) between the slope and the surface return form. No rotational spacing required. In particular these apply to one QA selection of any pair whose physical set is a torus of revolution. The second test uses the next degree of the divergence equation and the rotated pressure identity (4). Both pertain to the exceptional case of Q, which remains open when all necessary tests pass.
+
+Further investigations. With rotational total pressure and variable angular momentum, two opposite passages near a reversal can have the same Cartesian orbit after a rotation. At constant pressure the difference of the spatial derivatives on that orbit, divided by speed, is a constant traceless matrix in the parallel normal frame by the Riccati equation. Its nonzero case forces diagonal normal Jacobi equations and trivial linearized mechanical return modulo energy and time, using the definite sign of the force-free multiplier. The geometric restrictions at ordinary folds or critical times do not yet give an incompatibility. Next isolate what this observation proves and check normal return arguments. Another route concerns nonclosed lines and a rational rotational scalar trace, for which the force-free shear crossing can be of any order.
+
+No active runs, cluster requests or inbox messages. Both unrestricted versions of 2.b remain open. Local cutoff 10:23 EST.
