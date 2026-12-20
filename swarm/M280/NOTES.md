@@ -1,4 +1,4 @@
-STATUS 08:38 | now: B4.4c, Proposition A of M181 against the Lean route of 34 | since last: split.md file map, inverse lemma, result.md library gaps and structure | next: write what B4.4c needs step by step; final sync
+STATUS 08:47 | now: final check of files and links | since last: pointers for B4.4c (first factor explicit, node lemma, second factor) | next: final sync and return
 
 # M280 notes
 
