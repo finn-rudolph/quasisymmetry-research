@@ -147,9 +147,14 @@ $[R,B]=0$ and $Rs=0$ near $S$. In particular:
 *Proof.* (T): by 5b9fce30 ([X170 indicial.md](../X170/indicial.md)) at nonzero shear the defect $[R,B]$ is flat on
 $S$ outside the exception. (R): by 8115bb9a the defect is flat on $S$. Apply Theorem F on each side. $\square$
 
-What stays open for a QS torus of revolution with shear, smooth field: the exception in (T), where the defect
-has finite order $k\ge2$ on $S$; and a side with nonconstant pressure where $\Omega(N,B,[N,B])$ has a zero on $S$
-(ae364b1c). Helicities other than QA on a transverse torus of revolution are not covered by 8115bb9a: their trace
+What stays open for a QS torus of revolution with shear, smooth field:
+
+- the exception in (T), where the indicial argument of 5b9fce30 allows a defect of finite order $k\ge2$ on
+  $S$;
+- a side with nonconstant pressure where $\Omega(N,B,[N,B])$ has a zero on $S$ (ae364b1c).
+
+A side on which all lines close does not occur here: with $\iota'(s_0)\ne0$, $\iota$ is strictly monotone near
+$s_0$ on both sides. Helicities other than QA on a transverse torus of revolution are not covered by 8115bb9a: their trace
 need not be rotation-invariant, and they belong to the general case.
 
 Consequence for the brief's (S): the smooth one-sided version (rotation on one side of a sheared QS torus, lost

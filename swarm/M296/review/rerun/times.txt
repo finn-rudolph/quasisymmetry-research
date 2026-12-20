@@ -1,0 +1,21 @@
+zeromode status=0 time=39s
+sixrow_lin status=0 time=6s
+symbol_rank status=0 time=3s
+frames status=0 time=3s
+rawcols status=0 time=3s
+gop status=0 time=1s
+def_lin status=0 time=42s
+def_lin2 status=0 time=93s
+def_rank status=0 time=21s
+second V status=0 time=4s
+second D status=0 time=24s
+ALLDONE
+def_lin2_s2 status=0 time=159s
+emb_d status=1 time=1s
+emb_d status=0 time=99s
+gen_rows status=0 time=0s
+chart status=0 time=3s
+tworow_hb_M24 status=0 time=6s
+tworow status=0 time=5s
+ALL2
+vcircle status=0 time=15s

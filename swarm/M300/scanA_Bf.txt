@@ -1,0 +1,8 @@
+box B seed 31 batch 1: starts 48, dead 0, candidates 3, histogram of -log10(res): [1, 11, 9, 9, 12, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (89 s)
+box B seed 31 batch 2: starts 96, dead 0, candidates 5, histogram of -log10(res): [2, 21, 31, 16, 15, 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (190 s)
+box B seed 31 batch 3: starts 144, dead 0, candidates 6, histogram of -log10(res): [5, 34, 43, 24, 22, 10, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (257 s)
+box B seed 31 batch 4: starts 192, dead 0, candidates 7, histogram of -log10(res): [7, 45, 53, 35, 29, 16, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (325 s)
+box B seed 31 batch 5: starts 240, dead 0, candidates 10, histogram of -log10(res): [10, 55, 58, 50, 38, 19, 9, 0, 0, 1, 0, 0, 0, 0, 0, 0]  (390 s)
+box B seed 31 batch 6: starts 288, dead 0, candidates 13, histogram of -log10(res): [10, 68, 69, 58, 49, 21, 12, 0, 0, 1, 0, 0, 0, 0, 0, 0]  (436 s)
+box B seed 31 batch 7: starts 336, dead 0, candidates 18, histogram of -log10(res): [10, 78, 83, 66, 56, 25, 14, 2, 0, 2, 0, 0, 0, 0, 0, 0]  (497 s)
+box B seed 31 batch 8: starts 384, dead 0, candidates 20, histogram of -log10(res): [10, 89, 93, 77, 64, 31, 16, 2, 0, 2, 0, 0, 0, 0, 0, 0]  (592 s)

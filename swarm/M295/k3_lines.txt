@@ -1,0 +1,56 @@
+[F1] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = p**4/4 + 2*p**2 + 4
+  X_tau solves (1),(2): True
+  p = 1/2: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 3/4: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 5/3: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 9/7: rank 19 of 21 unknowns -> kernel dimension 2
+  rank below 20 at the first test values: kernel larger than X_tau generically; see nullspace
+  kernel dimension at p = 1/2: 2
+[F1] exit 0
+[F2] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = 4*p**2 + 16
+  X_tau solves (1),(2): True
+  p = 1/2: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 3/4: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 5/3: rank 20 of 21 unknowns -> kernel dimension 1
+  p = -2/3: rank 20 of 21 unknowns -> kernel dimension 1
+  a 20 x 20 minor (rows/columns chosen at p = 1/2), factored: -16777216*p
+  its real roots (the only possible exceptional parameter values): [0]
+    p = 0: rank 19, kernel dimension 2
+DONE
+[F2] exit 0
+[F3a] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = p**4/4 + 2*p**2 + 4
+  X_tau solves (1),(2): True
+  p = 1/2: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 3/4: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 5/3: rank 19 of 21 unknowns -> kernel dimension 2
+  p = 9/7: rank 19 of 21 unknowns -> kernel dimension 2
+  rank below 20 at the first test values: kernel larger than X_tau generically; see nullspace
+  kernel dimension at p = 1/2: 2
+[F3a] exit 0
+[F3b] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = 4*p**2 + 16
+  X_tau solves (1),(2): True
+  p = 1/2: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 3/4: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 5/3: rank 20 of 21 unknowns -> kernel dimension 1
+  p = -2/3: rank 20 of 21 unknowns -> kernel dimension 1
+  a 20 x 20 minor (rows/columns chosen at p = 1/2), factored: 524288*p*(p**2 + 2)
+  its real roots (the only possible exceptional parameter values): [0]
+    p = 0: rank 19, kernel dimension 2
+DONE
+[F3b] exit 0
+[F3c] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = 16*p**4 + 64*p**2 / p^4  (after reduction)
+  X_tau solves (1),(2): True
+  p = 1/2: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 3/4: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 7/5: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 9/7: rank 20 of 21 unknowns -> kernel dimension 1
+  exceptional set not computed symbolically for this family (parameter on an elliptic curve); ranks at the listed rational p only
+[F3c] exit 0
+[F3d] constant speed: harmonics 1..6 of |X_tau|^2 vanish: True;  |X_tau|^2 = 16*p**4 + 64*p**2 / p^4  (after reduction)
+  X_tau solves (1),(2): True
+  p = 1/2: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 3/4: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 7/5: rank 20 of 21 unknowns -> kernel dimension 1
+  p = 9/7: rank 20 of 21 unknowns -> kernel dimension 1
+  exceptional set not computed symbolically for this family (parameter on an elliptic curve); ranks at the listed rational p only
+[F3d] exit 0

@@ -1,6 +1,6 @@
 """M294 Task 1. The n = 0 rows of shape degree 2 and 3 ARE X156's energy equation and two moments (exact).
 
-Input: swarm/M294/free0_rows.json (free0.py; free axis, n = 0, constant beta_1..3 and b through 4).
+Input: scratch/M294/free0_rows.json (free0.py; free axis, n = 0, constant beta_1..3 and b through 4).
 Notation: x = (log k)' = P0, y = tau - I2 = T0 - I2, w = k^2, m = -sigma (then m' = 2y/w by the degree-1 pairing),
 E = x^2 + y^2 + w/4, r = x^2 + y^2.  X156 / fact 68049543:
     S = x y' - y x' + (E + r) y,  G = g + w^2/16 - (x' - 2y^2)^2 - (y' + 2xy)^2 - lam S,  T = G/w - C y - m S',
@@ -21,7 +21,7 @@ import json
 import sympy as sp
 from flint import fmpq_mpoly_ctx, fmpq_mpoly, fmpq
 
-d = json.load(open("swarm/M294/free0_rows.json"))
+d = json.load(open("scratch/M294/free0_rows.json"))
 names = d.pop("names")
 ring = fmpq_mpoly_ctx.get(names)
 g = dict(zip(names, ring.gens()))
@@ -84,7 +84,11 @@ s3 = {key: subst(val, "F3", im3) for key, val in s2.items()}
 for key in ("c31", "c32"):
     deg = dict(zip(names, s3[key].degrees()))
     assert all(deg[s] <= 0 for s in names if s.startswith("F"))
+    raw = dict(zip(names, rows[key].degrees()))
+    assert all(raw[s] <= 0 for s in names if s.startswith("F3") or s.startswith("F4"))
+    assert s3[key] == s2[key]
 print("(b) f_2', f_3' solved with pivots 2k/3, 3k/4; reduced c31, c32 contain no f_2, f_3   CHECKED")
+print("    (the raw c31, c32 contain no f_3 at all: only c20 is needed to eliminate f; c30 is not used)")
 
 # (c) in sympy, X156 chart
 LEV = 8
@@ -144,4 +148,4 @@ M1f = sp.expand(-w*(p1 + 2*p2*m + p3*(m**2 + 1/w**2)) + alpha)
 M2f = sp.expand(-w*(p0 + 2*p1*m + p2*(m**2 + 1/w**2)) + beta)
 assert sp.expand(c32f + M1f) == 0 and sp.expand(c31f + 2*M2f) == 0
 print("(c) on int{r = 0}: the same identities                                    CHECKED")
-print("PASS theorem1: rows c20, c21, c30, c31, c32 = energy equation and X156's two moments (68049543)")
+print("PASS theorem1: rows c20, c21, c31, c32 = energy equation and X156's two moments (68049543)")

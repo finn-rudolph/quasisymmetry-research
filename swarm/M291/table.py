@@ -1,6 +1,6 @@
 """M291: design table from design.txt (no new computation): per configuration the edge first-harmonic |B|
 modulation eps_B = b_{1,N}/B00 at s ~ 1 (from b1/r * r), E at the axis, minimum and edge, and E/eps_B^4, E/eps_B^3.
-The M13 QA basin floor in these units (part A of design.txt with the slope b1/rho): E_floor ~ c4t * eps_B^4.
+The M13 basin floors in these units (part A of design.txt, E and eps_B on the same outermost line).
 Run: SW_MEM_GB=1 swarm/sw run M291 swarm/M291/table.py > swarm/M291/table.txt"""
 import os
 import re
@@ -8,15 +8,22 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 txt = open(os.path.join(HERE, "design.txt")).read()
 
-print("# M13 floors in mirror units: E_max / (slope*rho_max)^k, k = 4 and 3")
+print("# M13 floors in mirror units: E and eps_B = |b_(1,N)|/B00 on the SAME line, the outermost line inside rho_max")
+print("# (version 1 took E as the max over lines and eps_B = slope*rho_max; for QH H1 the outermost line is rho = 0.45")
+print("#  < rho_max = 0.5, review Error 2).  Amplitudes as stored by swarm/M13/spec3.py (review Error 1).")
+seen = {}
 for line in txt.splitlines():
     if line.startswith("spec_"):
         f = line.split()[0]
+        seen[f] = seen.get(f, 0) + 1
         rmax = float(re.search(r"rho_max=([0-9.]+)", line).group(1))
-        E = float(re.search(r"max_in E=([0-9.e+-]+)", line).group(1))
-        sl = abs(float(re.search(r"slope b1/rho=([0-9.e+-]+)", line).group(1)))
-        eps = sl * rmax
-        print(f"  {f:20s} rho_max={rmax:<7} eps_B={eps:.4f} E={E:.3e} E/eps^4={E/eps**4:.3f} E/eps^3={E/eps**3:.4f}")
+        Emax = float(re.search(r"max_in E=([0-9.e+-]+)", line).group(1))
+        rho = float(re.search(r"edge_rho=([0-9.]+)", line).group(1))
+        E = float(re.search(r"E_edge=([0-9.e+-]+)", line).group(1))
+        # eps_B from the 4-digit slope times the line's rho (eps_edge is printed with 4 decimals only)
+        eps = abs(float(re.search(r"slope b1/rho=([0-9.e+-]+)", line).group(1))) * rho
+        print(f"  {f:20s} block={seen[f]} rho_max={rmax:<7} edge_rho={rho:.4f} eps_B={eps:.4f} E_edge={E:.3e} "
+              f"(max_in {Emax:.3e}) E/eps^4={E/eps**4:.3f} E/eps^3={E/eps**3:.4f}")
 
 VAC = {"LPQA": "vacuum", "QAlp": "vacuum", "QAreac": "vacuum", "QHreac": "vacuum", "QHb5": "beta 5%",
        "HSX": "vacuum", "NCSX": "finite beta", "LSP53": "vacuum (near-axis)", "QAasym": "vacuum",

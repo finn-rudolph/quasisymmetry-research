@@ -1,0 +1,16 @@
+PASS  identities along C hold at s0: b_2.c_1 = 0, b_1.c_1 = 0, b_0.c_1 = b_2.conj(c_1)
+PASS  the three derivative identities determine y2, y1, x2
+PASS  beta_s on C equals Im(alpha_s): mean of X_s.X_tau is b R^2, |X_tau|^2 = R^2
+  harmonic 4 of the order-n tangential equation (direction s): 0
+  harmonic 3 of the order-n tangential equation (direction s): I*eps2*gamma_s
+  harmonic 2 of the order-n tangential equation (direction s): 2*I*eps2*l
+  harmonic 1 of the order-n tangential equation (direction s): I*(B0b*R*a + D*l - b3*gamma_s + 3*eps2*gamma_sb)
+PASS  harmonic 3 is a nonzero multiple of gamma_s eps2
+PASS  harmonic 1 is a nonzero multiple (I) of a R conj(B0) - gamma_s b3 + l D + 3 conj(gamma_s) eps2
+PASS  step 2: with eps2 = 0, volume H2 reads 2 conj(B0) gamma_s
+PASS  step 3: l*H1 + a R*T1 = gamma_s*(2 Re(A) l - a R b3) = gamma_s*(mu R) when eps2 = B0 = 0
+PASS  volume harmonic 2 (nu3 = 0) equals H2/2
+PASS  volume harmonic 1 (nu3 = 0) equals H1
+PASS  volume mean (nu3 = 0) equals mu R = 2 Re(A) l + 2 Re(B0 gamma_s) - a R b3
+PASS  volume harmonics 3, 4, 5 vanish when nu3 = 0
+ALL OK

@@ -1,0 +1,68 @@
+STATUS 13:42 | now: self-review of proof.md | since last: helical family exact to eps^6 (k=3), eps^4 (k=4); control rho=6 obstructed; indicial l=1..6; sheared cylinder no modes; result.md drafted | next: review proof, finalize
+
+# M311 notes
+
+Start 12:33 EST, deadline 16:33 EST.
+
+## Plan / route (12:50)
+
+The key steps, from my own derivation (to be written out in proof.md):
+
+- **Lemma A (leading coefficient, force-free).** Write B - B~ = x^k C + O(x^{k+1}), with x the label of B, k >= 1
+  the first differing order. The curl equation at order x^{k-1} gives lambda - lambda~ = x^{k-1} mu + O(x^k) and
+  C|_S = (mu/k) B x grad x / |grad x|^2. So C is fixed by ONE scalar mu on S, with B.grad mu = 0. This is
+  stronger than X314 §2 at constant pressure.
+- **Lemma B (labels).** x~ - x = y. B.grad y = D.grad x + D.grad y = O(x^{k+1}) (D = B - B~). Order by order,
+  y_i is constant along the lines of S; the solvability on closed lines at order i + j (j = order of iota - iota_0)
+  forces y_i = const for i + j <= k. Irrational: y = O(x^{k+1}) after relabelling. Case 2 (j=1): y = O(x^k).
+  So in cases 1, 2: mu = [x^{k-1}](Lambda(x) - Lambda~(x)) is a CONSTANT.
+- **Lemma C (flux identity).** Volume formulas for toroidal/poloidal fluxes with B's straight-line angles give,
+  for k >= 2 (and k=1 irrational): <J_0 C^alpha> = 0, i.e. mu * int_S |B|^2 |grad x|^{-3} dA = 0, so mu = 0.
+  At k = 1 with shear the identity is nonlinear: <(1 - mu qbar/iota_1)^{-1/2}> = 1, monotone in mu, so mu = 0.
+- Hence cases 1, 2: B = B~ (analytic), B - B~ flat at S (smooth).
+- **Case 3.** mu can be nonconstant through the tilt y_{j0} = Y(alpha) (j0 <= k-1, j0 >= k+1-j).
+  - k < j: return-map/rotation-number argument (smooth invariant measure) gives mu = 0.
+  - k >= j: leading-order inner problem. For j = 2: rigid unless qbar const on S and Lambda_1 qbar = k(k+1) iota_2
+    (an indicial exception). To be checked.
+- **Slab test of the brief.** Its shearless b = O(x) mode has b_x ~ x^2, xi_x(0) != 0: it moves S
+  (S is invariant but not a level of the perturbed label). Excluded by the shared-torus hypothesis.
+
+## Done
+
+- 12:55 `slab_xi.py` -> `slab_xi.txt` (exact): the brief's shearless slab mode has xi_x(0) = -612615150/1460513 z7
+  != 0. It moves S. So it is not a pair with a shared torus. (The slab has rho = Lambda_1 qbar/iota_2 = 2, whose
+  tilt exponents (j0+1)(j0+2) = 2 are j0 in {0, -3}: exactly the brief's b_x pair {2, -1}.)
+- 13:00 `cyl_kernel.py` -> `cyl_kernel.txt`, `cyl_kernel_ell2.txt` (exact over Q, N = 11): force-free cylinder,
+  shearless resonant surface, linearised with the same lambda profile. Predicted tilt exponents from the
+  leading-order case-3 equation: a mode with xi_r ~ x^{j0} iff rho = (j0+1)(j0+2). Result: modes exist exactly at
+  lam1 = -12/25 (rho 6, b = O(x^2), b_r ~ x^3), -48/125 (rho 12, b = O(x^3), b_r ~ x^4), -16/45 (rho 20,
+  b = O(x^4), b_r ~ x^5), and none at the generic lam1 = -1/3, 1/7; the same for harmonics ell = 1 and 2.
+  This checks Lemmas A-B and the linearised (L) independently of the derivation (different geometry, direct ODE).
+- Case 3 classification (my derivation, to be written in proof.md §6): first differing order k; tilt order
+  j0 = max(1, k+1-j); r = order of Lambda - Lambda(0).
+  - k < j: rigid. k >= j, r != j-1: rigid.
+  - k >= j+1, r = j-1: rigid unless (E_k): k(k+1) iota_j = (j-1) Lambda_{j-1} qbar on S (so qbar constant).
+  - k = j, r = j-1: rigid unless (E_j): a nonconstant W > 0, <1/W> = 1, with
+    j iota_j (1 - W^{j+1}) = Lambda_{j-1} qbar (1 - W^{j-1}) (needs qbar NONconstant: codim-1 condition).
+  - Cylinder at rho = 6 (k = j = 2): the linear mode exists but (E_2) fails (qbar const), so it is obstructed
+    nonlinearly. At rho = 12, 20: (E_3), (E_4) hold; leading order free; persistence open.
+- Helical-symmetry remark: CK for helical GS does NOT exclude a helical B~ because lambda is not a smooth function
+  of the helical flux at a degenerate level (chi_h ~ x^3): the GS nonlinearity is singular, the problem is Fuchsian.
+- 13:31 `helical_formal.py` -> `helical_formal.txt` (exact over Q(i), N = 15, trusted x^0..x^6; residual is zero
+  through x^10, first nonzero at the truncation edge x^11). Cylinder of cyl_kernel at lam1 = -48/125 (rho = 12,
+  (E_3)). Helically symmetric B~ = B + eps b1 + eps^2 b2 + eps^3 b3, b1 = the (E_3) mode at l = +-1,
+  lambda~ = Lambda~(x~) with x~ = chi_h^{-1}(chi~_h), the profile psi~(S~_c) = psi(c) imposed at eps^2 (automatic
+  at eps^3 by parity). Every forced system is consistent (eps^2: l = 0, 2; eps^3: l = 1, 3), the l = 0 radial
+  constraint <nu1 b1_r> vanishes, the profile is solvable, and every x_p = O(x^2) (admissible: S is a regular level
+  of B~'s collar, the tilt is j0 = 2). Lambda~ changes at eps^2 from x^3 on. So the (E_3) leading-order freedom
+  persists formally through eps^3. The eps^3 forcing starts at x^3, one order above the resonant forcing order x^2.
+  Bugs fixed on the way: a float 1/a[0] in inv (first run found nothing); unsubstituted chi2_0 in the eps^3 forcing
+  (second run reported a false inconsistency at eps^3, l = 1).
+- 13:37 `helical_order.py` (generic: Taylor inversion of chi_h at every order, full flux functional for the profile,
+  independent of helical_formal's hand formulas). k = 3: eps^4 (N = 15) and eps^6 (N = 17), all checks pass,
+  residual zero through x^12, every x_p = O(x^2). k = 4 (lam1 = -16/45): eps^4, all pass, x_p = O(x^3), forcing
+  from x^5 = x^{2k-3}. Control rho = 6 (k = j = 2): eps^2, l = 2 system inconsistent (forcing from x^1 = resonant
+  order k-1): the predicted obstruction. Agreement with helical_formal on dL_2, n0, x1.
+- 13:38 `indicial_ell.py`: at rho = 12 the only exponent in 1..6 is 3, for every harmonic l = 1..6.
+- 13:40 `cyl_shear.py`: sheared resonant cylinder (lam0 = 7/10): no modes at all, 4 lam1 x 2 harmonics x b = O(x^1..4).
+- 13:41 result.md drafted; proof.md §7.1 (Proposition 5, formal persistence, heuristic for all orders).

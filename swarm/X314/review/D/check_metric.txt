@@ -1,0 +1,20 @@
+ok   metric (1): om^dom = -det H * <C, g x dg> (sign immaterial)
+ok   metric (3): limit of (2) at H = v v^T
+ok   metric §2: K log c = -m
+ok   metric §2 bullet1: (M^TG+GM)G^-1 e - m e = G M G^-1 e
+     compression commutator / det = -sqrt(3)/9
+ok   metric §3: compression commutator proportional to det
+ok   metric §3: det with double eigenvalue
+ok   metric §3: d^2 H_t at 0 = 4S^2 + 2[S,W]
+ok   metric §4: sym([g]x N) supported on 12,13
+     integrability solution at n=e3: [{hk0: 0, hk1: 0, hk2: -h**2}]
+ok   metric §4: grad h = -h^2 n
+ok   diagonal §1: E12 pair gives Z3 (Z1' - Z2')
+ok   diagonal (2): grad(K^3U - aK^2U - bKU) = c grad U
+ok   diagonal §2: K^3 U = R''' y^3 + 3R'' y z + R' Kz
+ok   diagonal (3)
+ok   diagonal §3 separated form
+ok   diagonal §3: K v = (m1-m2) v on test function
+ok   diagonal §3: K log v_x = -m2 on test function
+ok   diagonal §3: G12 pair gives z (1 - Y')
+FAILURES: []

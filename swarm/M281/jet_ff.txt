@@ -1,0 +1,8 @@
+force-free beta=1.0 s0=0.02 iota=0.93002 n=1 M=32 jet=1: smallest 1.142e-13 7.653e-06 2.591e-01 3.126e-01 | max 3.85e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=1 M=48 jet=1: smallest 3.024e-13 1.231e-08 4.190e-02 3.805e-01 | max 6.95e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=1 M=32 jet=2: smallest 7.929e-13 8.225e-06 3.155e-01 3.855e-01 | max 5.11e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=1 M=48 jet=2: smallest 1.509e-13 1.525e-08 3.733e-01 3.898e-01 | max 7.92e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=2 M=32 jet=1: smallest 4.935e-02 1.532e-01 4.413e-01 5.037e-01 | max 3.86e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=2 M=48 jet=1: smallest 6.026e-02 9.265e-02 1.872e-01 6.131e-01 | max 6.96e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=2 M=32 jet=2: smallest 6.307e-02 1.919e-01 5.024e-01 6.098e-01 | max 5.11e+03
+force-free beta=1.0 s0=0.02 iota=0.93002 n=2 M=48 jet=2: smallest 7.702e-02 2.343e-01 5.195e-01 6.176e-01 | max 7.93e+03

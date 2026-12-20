@@ -215,5 +215,5 @@ for m in range(2, top + 1):
         used = [s for s in jets + consts if deg[s] > 0]
         print(f"m={m} c_{i}: {len(c)} terms; reads: {used}")
 json.dump({"names": names, **{key: str(val) for key, val in rows.items()}},
-          open(f"swarm/M294/free0_rows{TAG}.json", "w"), indent=0)
+          open(f"scratch/M294/free0_rows{TAG}.json", "w"), indent=0)
 print("PASS free-axis n = 0 rows written", TAG)

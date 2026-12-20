@@ -1,4 +1,4 @@
-STATUS 11:40 | now: writing arc.md (six rows + (W,R) on one arc, then pointwise) | since last: rows_r.py exact, 23 checks pass (R.3 has I'R; row 1 = JI'(h+F_*R+GW); (w,r) columns in the H-ideal) | next: arc.md, result.md
+STATUS 11:45 | DONE | result.md: six rows with W alone fail at R.3 (witness); eight-state arc estimate uniform in nA covers B4.4b, B4.4c (CLAIM, numerically checked); no Lean gain vs M287 | next: none
 
 # M298 notes
 
@@ -42,3 +42,25 @@ Start 10:54, deadline 14:54 (4 h). Cores 6-7, 3 GB.
   $JI'(h+F_*R+\mathcal GW)$. C6 the $A=0$ limit exists.
   C2–C4 plus $C_{i+1}=TC_i+C_iM$ give the H-ideal lemma: the $(w,r)$ columns are
   $c_w^{(i)}=(T+p_u)^iH$ and $c_r^{(i+1)}=Tc_r^{(i)}+I'Dc_w^{(i)}$.
+
+- **check2.py** (exact arithmetic at 6 random rational points, 3 with $A=0$; output check2.txt):
+  D1 $m_W$ has no $h$ entry and is $O(A)$ on $U$. D2/D3 the leading $6\times6$ on $(Y,s,w)$ is
+  $\pm\det\mathcal F\cdot J^2I'\mathcal G$ and on $(Y,s,h)$ it is $\pm\det\mathcal F\cdot J^2I'$;
+  $\det\mathcal F=\pm B_0q(L_f)q(L_fN_2)$.
+- **arc.md**: failure point and witness (§2); Lemma O (observability on an arc), Lemma M (not
+  Möbius in the clock), Lemma 1 = HM1, Lemma 2 = HM2, Lemma 3 = HM3; assembly; scope (two gaps,
+  34 only); remark: B4.4c at $j\ge2$ = Lemmas 1–2 + E1b verbatim. CLAIM, by hand.
+- **result.md**: answers 1–3, cost (no Lean gain against M287's 200–300 / 1,300–2,100 lines),
+  recommendation to keep 34's route for B4.4b and M287's for B4.4c.
+- 34's witness (02/41 poloidal band): $b\rho^2\approx2\sqrt t(4\cos^2a+\sin^2a)^{1/2}$ near the
+  circle (by hand), not constant, so gap (a) does not occur there.
+
+## Tool denials
+
+- 11:24 `swarm/sw run M298 -c "..."` (numerical check of $b\rho^2$ on 34's witness) was denied
+  (don't-ask mode). Not retried in another form; replaced by the leading-order formula by hand.
+
+- **arc_numeric.py** (float64; output arc_numeric.txt): free-coefficient model meridians.
+  $c_{\rm obs}$ stable in $N\ge10^3$, uniform in $\xi$ after scaling, the same at
+  $nA\oint I'/2\pi$ integer and half-integer. The Möbius control gives 0.0023 against 0.29. The
+  determinant ratio tends to $\mathcal G$ at $O(1/N)$. Added to result.md items 8b and 8c.

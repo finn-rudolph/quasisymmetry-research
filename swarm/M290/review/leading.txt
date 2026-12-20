@@ -1,0 +1,20 @@
+== CK modes (m, k), gamma != 0
+  m=0 | curl B - B: lowest nonzero power r^21 (truncation) | lowest power of G: r^0 | G coefficient / formula = -I
+  m=1 | curl B - B: lowest nonzero power r^22 (truncation) | lowest power of G: r^1 | G coefficient / formula = -I
+  m=2 | curl B - B: lowest nonzero power r^23 (truncation) | lowest power of G: r^2 | G coefficient / formula = -I
+  m=3 | curl B - B: lowest nonzero power r^24 (truncation) | lowest power of G: r^3 | G coefficient / formula = -I
+  m=4 | curl B - B: lowest nonzero power r^25 (truncation) | lowest power of G: r^4 | G coefficient / formula = -I
+  m=5 | curl B - B: lowest nonzero power r^26 (truncation) | lowest power of G: r^5 | G coefficient / formula = -I
+== CK (1, 0): G identically 0 to the truncation order?
+  lowest nonzero power of G: (None, 0)
+== gamma = 0 modes (k = lam = 1), exact polynomials
+  N_0 | curl - B = [0, 0, 0] | G ~ -2 r^1   (lane: -(j+4)/2 r^(j+1) = -2)
+  N_1 | curl - B = [0, 0, 0] | G ~ -5/2 r^2   (lane: -(j+4)/2 r^(j+1) = -5/2)
+  N_2 | curl - B = [0, 0, 0] | G ~ -3 r^3   (lane: -(j+4)/2 r^(j+1) = -3)
+  N_3 | curl - B = [0, 0, 0] | G ~ -7/2 r^4   (lane: -(j+4)/2 r^(j+1) = -7/2)
+  N_4 | curl - B = [0, 0, 0] | G ~ -4 r^5   (lane: -(j+4)/2 r^(j+1) = -4)
+  M_0 | curl - B = [0, 0, 0] | G ~ (2*I) r^0 | bracket at k = -1: (n^2 - 5n + 8)/2 = 4 | ratio I/2
+  M_1 | curl - B = [0, 0, 0] | G ~ (I) r^1 | bracket at k = -1: (n^2 - 5n + 8)/2 = 2 | ratio I/2
+  M_2 | curl - B = [0, 0, 0] | G ~ (I/2) r^2 | bracket at k = -1: (n^2 - 5n + 8)/2 = 1 | ratio I/2
+  M_3 | curl - B = [0, 0, 0] | G ~ (I/2) r^3 | bracket at k = -1: (n^2 - 5n + 8)/2 = 1 | ratio I/2
+  M_4 | curl - B = [0, 0, 0] | G ~ (I) r^4 | bracket at k = -1: (n^2 - 5n + 8)/2 = 2 | ratio I/2

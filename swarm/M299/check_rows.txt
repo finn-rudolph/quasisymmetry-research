@@ -1,0 +1,7 @@
+trial 0: raw {'Q2': 962002, 'C32': 114360, 'Q3': 867263}  stratum polynomial {'Q2': 962002, 'C32': 114360, 'Q3': 867263}  equal
+trial 1: raw {'Q2': 121723, 'C32': 470132, 'Q3': 80869}  stratum polynomial {'Q2': 121723, 'C32': 470132, 'Q3': 80869}  equal
+trial 2: raw {'Q2': 81414, 'C32': 491138, 'Q3': 768225}  stratum polynomial {'Q2': 81414, 'C32': 491138, 'Q3': 768225}  equal
+trial 3: raw {'Q2': 65958, 'C32': 316403, 'Q3': 785477}  stratum polynomial {'Q2': 65958, 'C32': 316403, 'Q3': 785477}  equal
+trial 4: raw {'Q2': 641611, 'C32': 349700, 'Q3': 589600}  stratum polynomial {'Q2': 641611, 'C32': 349700, 'Q3': 589600}  equal
+trial 5: raw {'Q2': 29381, 'C32': 735821, 'Q3': 668210}  stratum polynomial {'Q2': 29381, 'C32': 735821, 'Q3': 668210}  equal
+V1: PASS (rows.py = raw X162 rows on the stratum at 6 random points mod 1000003)

@@ -15,6 +15,7 @@ having this trace,  iota'(psi) = (G + iota I)(lambda a1 - 2 a2).
 
 Usage: swarm/sw run M289 swarm/M289/trace.py [eps] [Nn] [M1 M2 ...]
 """
+import os
 import sys
 import numpy as np
 import scipy.linalg
@@ -203,16 +204,26 @@ def nonaxisym(u, modes):
 def main():
     eps = float(sys.argv[1]) if len(sys.argv) > 1 else 0.002
     Nn = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    Ms = [int(a) for a in sys.argv[3:]] if len(sys.argv) > 3 else [16, 24, 32]
+    init = [a[5:] for a in sys.argv[3:] if a.startswith("init=")]
+    Ms = [int(a) for a in sys.argv[3:] if not a.startswith("init=")] or [16, 24, 32]
     print("QA trace on the torus r = r0(1 + eps cos(%d t - %d p)), R0 = %g, r0 = %g, eps = %g, iota = %.15f" %
           (mf, nf, R0, r0, eps, iota))
     print("Fourier modes |m| <= M (poloidal), |n| <= %d (toroidal)" % Nn)
     u, modes, prev = None, None, None
+    if init:
+        z = np.load(init[0])
+        u, modes = z['u'], (z['mA'], z['mC'])
+        print("initial guess from %s (%d coefficients)" % (init[0], u.size))
+    here = os.path.dirname(os.path.abspath(__file__))
     for M in Ms:
         u, modes, nrm = solve(eps, M, u, modes, Nn=Nn)
+        os.makedirs(os.path.join(here, "out"), exist_ok=True)
+        np.savez(os.path.join(here, "out", "trace_eps%g_M%d_N%d.npz" % (eps, M, Nn)), u=u, mA=modes[0], mC=modes[1],
+                 eps=eps, iota=iota, R0=R0, r0=r0, mf=mf, nf=nf)
         Nf = min(8 * M, 288)
-        d = diagnostics(u, modes, eps, Nf, 8 * Nn)
-        print("M = %d: residual on the solve grid %.2e, on the grid %dx%d %.2e" % (M, nrm, Nf, 8 * Nn, d['res']))
+        Npf = min(8 * Nn, 48)
+        d = diagnostics(u, modes, eps, Nf, Npf)
+        print("M = %d: residual on the solve grid %.2e, on the grid %dx%d %.2e" % (M, nrm, Nf, Npf, d['res']))
         print("   kappa = I/G = %.12f, G + iota I = %.12f" % (d['kappa'], d['GI']))
         print("   |B| in [%.6f, %.6f], max phi-variation of |B| at fixed theta %.2e" % (d['Bmin'], d['Bmax'], d['Bphi']))
         print("   max|A| = %.4e, max|C| = %.4e, min Jacobian of the angle map %.4f" % (d['A'], d['C'], d['jac'].min()))

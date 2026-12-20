@@ -1,0 +1,6 @@
+ok  inverse-metric Frobenius coefficients and both normalizations
+ok  symmetric/skew split, restriction to a tilted plane, length-three Jordan span
+ok  two rates, period comparison coefficients and squared-amplitude midpoint
+ok  oblique gradient one-form and its exterior derivative
+ok  change of scalar coordinate in the third derivative equation
+all exact internal coefficient checks passed

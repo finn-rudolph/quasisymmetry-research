@@ -1,0 +1,27 @@
+Q2: known up to l^2  (2.1 s)
+C32: known up to l^-2  (2.3 s)
+Q3: known up to l^-3  (3.2 s)
+relative order 0:
+   Q2: 0
+   C32: 0
+   Q3: 0
+relative order 1:
+   Q2: 0
+   C32: 0
+   Q3: 0
+relative order 2:
+   Q2: 11 terms; degrees in Laurent coefficients {'kap1': 2, 'x0': 2}; constants ['b20', 'b11', 'b02', 'pp']
+   C32: 11 terms; degrees in Laurent coefficients {'kap1': 2, 'x0': 2}; constants ['b20', 'b11', 'b02', 'pp']
+   Q3: 11 terms; degrees in Laurent coefficients {'kap1': 2, 'x0': 3}; constants ['b20', 'b11', 'b02', 'pp']
+relative order 3:
+   Q2: 46 terms; degrees in Laurent coefficients {'kap1': 3, 'kap2': 1, 'kap3': 1, 'x0': 9, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   C32: 46 terms; degrees in Laurent coefficients {'kap1': 3, 'kap2': 1, 'kap3': 1, 'x0': 9, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   Q3: 52 terms; degrees in Laurent coefficients {'kap1': 3, 'kap2': 1, 'kap3': 1, 'x0': 10, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+relative order 4:
+   Q2: 103 terms; degrees in Laurent coefficients {'kap1': 4, 'kap2': 2, 'kap3': 1, 'kap4': 1, 'x0': 10, 'x3': 2, 'x4': 2, 'x5': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   C32: 85 terms; degrees in Laurent coefficients {'kap1': 4, 'kap2': 1, 'kap3': 1, 'x0': 10, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   Q3: 102 terms; degrees in Laurent coefficients {'kap1': 4, 'kap2': 1, 'kap3': 1, 'x0': 11, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+relative order 5:
+   Q2: 185 terms; degrees in Laurent coefficients {'kap1': 5, 'kap2': 2, 'kap3': 1, 'kap4': 1, 'kap5': 1, 'x0': 11, 'x3': 2, 'x4': 2, 'x5': 1, 'x6': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   C32: 147 terms; degrees in Laurent coefficients {'kap1': 4, 'kap2': 2, 'kap3': 1, 'x0': 11, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']
+   Q3: 191 terms; degrees in Laurent coefficients {'kap1': 4, 'kap2': 2, 'kap3': 1, 'x0': 12, 'x3': 2, 'x4': 1}; constants ['I2', 'b20', 'b11', 'b02', 'pp']

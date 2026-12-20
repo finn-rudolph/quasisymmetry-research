@@ -1,0 +1,18 @@
+== controls
+  brief sum (1,1/2)+(2,1/3) at [0.31, 0.22, 0.4] : T_cart * r = -1.12947e-5 | curl res 7.4e-61 div res 9.5e-62
+  single helical field about a shifted tilted axis: T contains 0: True |T| <= 1.2e-59 | curl res 3.9e-60
+  brief sum (1,1/2)+(2,1/3) at [-0.2, 0.45, -1.1] : T_cart * r = -4.38755e-5 | curl res 4.1e-61 div res 6.1e-62
+  single helical field about a shifted tilted axis: T contains 0: True |T| <= 1.4e-61 | curl res 4.3e-61
+  brief point (r,th,z)=(0.3,0.7,0.4): T_cart * r = -4.47351e-6 (brief: T_cyl = -4.474e-06)
+== different axes (Beltrami lam = 1)
+  pt [0.31, 0.22, 0.4] | D1 parallel axes T=-0.000116 NZ True | D2 tilted T=0.126 NZ True | D3 L+L(tilted) T=0.0150 NZ True
+  pt [-0.2, 0.45, -1.1] | D1 parallel axes T=-0.000242 NZ True | D2 tilted T=0.110 NZ True | D3 L+L(tilted) T=-0.0336 NZ True
+  pt [0.15, -0.33, 2.3] | D1 parallel axes T=1.36e-5 NZ True | D2 tilted T=-0.0414 NZ True | D3 L+L(tilted) T=-0.0831 NZ True
+== different axes (vacuum): z-hat + grad(I3 sin(z+3th)) about z-axis and about the parallel axis through (a,0,0)
+  pt [0.31, 0.22, 0.4] | D4 T=-1.35e-8 NZ True | control single shifted T contains 0: True | curl 2.6e-62 div 2.9e-62
+  pt [-0.2, 0.45, -1.1] | D4 T=3.20e-7 NZ True | control single shifted T contains 0: True | curl 4.2e-62 div 4.8e-62
+  pt [0.15, -0.33, 2.3] | D4 T=2.65e-9 NZ True | control single shifted T contains 0: True | curl 2.6e-62 div 3.0e-62
+== exception E3: Lundquist about (a,0,0) + Re N_0 (N_0 = (1,i,0) e^{iz}); near miss with Re N_1 (about the z-axis)
+  pt [0.31, 0.22, 0.4] | E3 T contains 0: True (|T|<=2.5e-59), curl res 1.5e-61 | near miss T=-0.00119 NZ True
+  pt [-0.2, 0.45, -1.1] | E3 T contains 0: True (|T|<=3.4e-60), curl res 3.6e-62 | near miss T=-0.0411 NZ True
+  pt [0.15, -0.33, 2.3] | E3 T contains 0: True (|T|<=2.2e-59), curl res 8.5e-62 | near miss T=0.0512 NZ True

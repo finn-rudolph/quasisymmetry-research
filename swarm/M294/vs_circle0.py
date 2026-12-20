@@ -16,7 +16,7 @@ for m in (2, 3, 4):
     h = ns["terminal"](m)
     for i in range(m):
         theirs[f"c{m}{i}"] = ns["coeff"](h, m - 1, i)
-dat = json.load(open("swarm/M294/free0_rows.json"))
+dat = json.load(open("scratch/M294/free0_rows.json"))
 names = dat.pop("names")
 ring = fmpq_mpoly_ctx.get(names)
 mine = {key: fmpq_mpoly(val, ring) for key, val in dat.items()}

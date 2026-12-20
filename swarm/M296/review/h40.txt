@@ -1,0 +1,2 @@
+embedded dR30/dH40 = 12*K ; R30 linear in H40: True
+metric dR30/dH40 = 12*K ; R30 linear in H40: True

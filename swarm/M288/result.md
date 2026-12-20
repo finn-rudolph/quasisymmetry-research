@@ -6,7 +6,7 @@ They follow from four short relations between about 25 coefficient names, the sa
 
 Files: [rows_identities.md](rows_identities.md) (the mathematics: setting, identities, step lists),
 [rows_check.py](rows_check.py) and its transcript [rows_check.txt](rows_check.txt)
-(`ALL CHECKS PASSED: 199 exact checks`, 45–80 s), [lean/FlatRows.lean](lean/FlatRows.lean)
+(`ALL CHECKS PASSED: 205 exact checks`, 19 min with `--deep=3`; 10–20 s without `--deep`), [lean/FlatRows.lean](lean/FlatRows.lean)
 (generated draft, **not compiled**).
 
 Evidence level of everything below: **exact, internally checked** (my program, sympy, free
@@ -49,7 +49,8 @@ compiled in Lean.
 7. **The other inputs** ([§7](rows_identities.md#7-the-remaining-algebraic-inputs)): (5); the
    $D$-degrees of the transverse rows; both $J$ pivots with $D$-free remainders; E1b Steps 2–3
    ($\det(\varphi_1,\varphi_2)=\Delta$, $\det N_2=-B\Delta$,
-   $\det(\mathbf r,\mathbf rN_2)=Jr_d^2-B\beta r_u^2$); E2b Step 3; the count: derivatives of
+   $q(\mathbf r)=\det(\mathbf r,\mathbf rN_2)=Jr_d^2-B\beta r_u^2$) and Step 4
+   ($\det\mathcal F=B\,q(\mathbf r)\,q(\mathbf rN_2)$); E2b Step 3; the count: derivatives of
    $\sigma_n$ of order $\le7$ in rows 0–5, so $j_1=7$.
 8. **Row orders reconciled**: $d_0=d_1=5$, $d_i=4+i$. B4.5.md lists seven rows because
    sub-companion O reads row 6. E1b lists the six that E1 reads. (M280's referee said the same.)
@@ -93,8 +94,10 @@ compiled in Lean.
 * A first claim of mine, that $L_d\gamma-L_u\beta=4m\Delta$ closes by `ring` alone, was false when
   $c^{-1}$ is a separate field: it needs a multiple of $cc^{-1}=1$. The transcript has the
   multiplier.
-* Lemma G is proved on paper (two lines) and checked by the program only for rows 1 and 2
-  (`--deep`: 1,353 and 5,447 terms). Rows 3–6 were not formed.
+* Lemma G is proved on paper (two lines) and checked by brute force for rows 1–3 only
+  (`--deep=3`: 1,353, 5,447 and 24,142 terms; weights $\le5,6,7$, top parts $L$, $L\circ M_1$,
+  $L\circ M_1^2$). A run to row 4 was stopped by its 45-minute limit before row 4 was formed.
+  Rows 4–6 rest on the paper proof.
 
 ## Unfinished runs, cluster
 

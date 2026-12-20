@@ -1,0 +1,24 @@
+constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 5), ('C42', 0), ('C43', 5), ('Q4', 0)]
+c30 (6*c12 + 58*g**2 + 8*g + 1)/6
+order 1: solve Q d (2*P*g + P - 19*g - 1)/2
+order 1: solve C H (2*g + 1)*(2*P*g - P - g + 1)/4
+order 1: solve M b20 -(162*P*g**2 + 111*P*g + 3*P + 72*W*g + 72*W - 59*g**2 - 70*g - 35)/72
+order 1: N_1 = -I*g**2*(2*g + 1)*(2*P*g - P - g + 1)/(10*nu) | A_1 = 0 | B_1 = 0
+   new inverse symbol y1 for g + 1/4
+   new inverse symbol y2 for g + 1/6
+   new inverse symbol y3 for g + 1
+order 2 : coefficient X is free -> A
+order 2 residuals: {'M': 37, 'N': 56} 0.2 s
+   new inverse symbol y4 for g + 1/13
+order 3 : coefficient U is free -> R
+order 3 residuals: {'Q': 28, 'M': 211, 'N': 177, 'A': 28, 'B': 28} 0.8 s
+   new inverse symbol y5 for g**2 + 21*g/2 + 1
+order 4 residuals: {'M': 521, 'N': 491, 'A': 60, 'B': 72} 6.4 s
+   new inverse symbol y6 for g**2 + 115*g/6 + 5/3
+order 5 residuals: {'M': 1880, 'N': 1897, 'A': 246, 'B': 328} 26.1 s
+   new inverse symbol y7 for g**2 + 61*g/2 + 5/2
+order 6 residuals: {'M': 4919, 'N': 6185, 'A': 596, 'B': 824} 106.9 s
+FLINT exception (General error):
+    Unable to allocate memory (20849120).
+timeout: the monitored command dumped core
+swarm/sw: line 113:    13 Aborted                    "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

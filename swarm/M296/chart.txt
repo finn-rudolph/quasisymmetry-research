@@ -1,0 +1,14 @@
+p check: True   Y check: True
+3*R20 = N/D with D = 2*eta0**4*(eta0**2 + xi0**2)**4 ; N has 237 terms
+  coefficient of 1: (eta0**2 + xi0**2)**3*(2*eta0**6*eta2 - 2*eta0**5*eta1**2 + 4*eta0**5*xi0*xi2 + 4*eta0**5*xi1**2 - 8*eta0**5*xi1 - 8*eta0**5 + 4*eta0**4*eta1*eta3 - 16*eta0**4*eta1*xi0*xi1 + 10*eta0**4*eta1*xi0 + 4*eta0**4*eta2**2 + 4*eta0**4*xi1*xi3 + 4*eta0**4*xi2**2 + 4*eta0**4*xi3 - 24*eta0**3*eta1**2*eta2 + 8*eta0**3*eta1**2*xi0**2 - 20*eta0**3*eta1*xi1*xi2 - 22*eta0**3*eta1*xi2 - 4*eta0**3*eta2*xi1**2 - 6*eta0**3*eta2*xi1 - 2*eta0**3*eta2 + 4*eta0**3*xi0**3*xi2 - 4*eta0**3*xi0**2*xi1**2 - 4*eta0**3*xi0**2*xi1 + 4*eta0**3*xi0**2 + 16*eta0**2*eta1**4 + 16*eta0**2*eta1**2*xi1**2 + 33*eta0**2*eta1**2*xi1 + 17*eta0**2*eta1**2 - 8*eta0**2*eta1*eta2*xi0*xi1 - 10*eta0**2*eta1*eta2*xi0 + 4*eta0**2*eta1*eta3*xi0**2 + 6*eta0**2*eta1*xi0**3 + 4*eta0**2*eta2**2*xi0**2 - 2*eta0**2*eta2*xi0**4 + 4*eta0**2*xi0**2*xi1*xi3 + 4*eta0**2*xi0**2*xi2**2 + 4*eta0**2*xi0**2*xi3 - 8*eta0**2*xi0*xi1**2*xi2 - 18*eta0**2*xi0*xi1*xi2 - 10*eta0**2*xi0*xi2 + eta0**2*xi1**3 + 3*eta0**2*xi1**2 + 3*eta0**2*xi1 + eta0**2 + 8*eta0*eta1**3*xi0*xi1 + 11*eta0*eta1**3*xi0 - 16*eta0*eta1**2*eta2*xi0**2 + 2*eta0*eta1**2*xi0**4 - 12*eta0*eta1*xi0**2*xi1*xi2 - 12*eta0*eta1*xi0**2*xi2 + 8*eta0*eta1*xi0*xi1**3 + 27*eta0*eta1*xi0*xi1**2 + 30*eta0*eta1*xi0*xi1 + 11*eta0*eta1*xi0 - 4*eta0*eta2*xi0**2*xi1**2 - 8*eta0*eta2*xi0**2*xi1 - 4*eta0*eta2*xi0**2 + 8*eta1**4*xi0**2 + 8*eta1**2*xi0**2*xi1**2 + 16*eta1**2*xi0**2*xi1 + 8*eta1**2*xi0**2)
+  coefficient of j: -4*eta0**3*(eta0**2 + xi0**2)**3*(eta0*eta1 + xi0*xi1 + xi0)
+  coefficient of e: 2*eta0**3*(eta0**2 + xi0**2)**3*(2*eta0**2*xi1 + eta0**2 - 4*eta0*eta1*xi0 - 2*xi0**2*xi1 - 3*xi0**2)
+  coefficient of P: -4*eta0**4*(eta0**2 + xi0**2)**4
+  coefficient of I: 4*eta0**3*(eta0**2 + xi0**2)**3*(2*eta0**3 + 2*eta0*xi0**2 - eta1**2 - xi1**2 - 2*xi1 - 1)
+  coefficient of I^2: 4*eta0**3*(eta0**2 + xi0**2)**3*(eta0*xi1 + eta0 - eta1*xi0)
+coefficient of P in 3*R20 equals the compact form: True
+coefficient of I^2 in 3*R20 equals the compact form: True
+coefficient of I in 3*R20 equals the compact form: True
+coefficient of j in 3*R20 equals the compact form: True
+coefficient of e in 3*R20 equals the compact form: True
+m = eta|omega|^2 = K/F^2: True

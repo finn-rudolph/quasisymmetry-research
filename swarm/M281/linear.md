@@ -5,8 +5,8 @@ field $W$, $b=B/|B|$. A *shell* is a region $\psi_1<\psi<\psi_2$ filled by regul
 
 ## 1. The exact transport principle
 
-**Lemma 1 (proved).** Let $(B,p)$ be a smooth MHS equilibrium on $U\subset\mathbb R^3$ ($i_B\,dB^\flat=-dp$,
-$\operatorname{div}B=0$) and $\Phi:U\to\mathbb R^3$ a smooth embedding with
+**Lemma 1 (proved).** Let $(B,p)$ be a smooth MHS equilibrium on $U\subset\mathbb R^3$ ($i_B\,dB^\flat=dp$, which is
+$J\times B=\nabla p$ since $dB^\flat=i_J\mathrm{vol}$; $\operatorname{div}B=0$) and $\Phi:U\to\mathbb R^3$ a smooth embedding with
 $$\det D\Phi=1,\qquad (\Phi^*g)(B,\cdot)=g(B,\cdot).$$
 Then $B'=\Phi_*B$, $p'=p\circ\Phi^{-1}$ is an MHS equilibrium on $\Phi(U)$, $|B'|=|B|\circ\Phi^{-1}$, its flux tori are the
 images of those of $B$, and $\Phi$ carries Boozer coordinates of $B$ to Boozer coordinates of $B'$ with the same data
@@ -14,7 +14,7 @@ $(G,I,\iota,K,p,|B|)$. In particular QS of helicity $(M,N)$ is preserved.
 
 *Proof.* Pull everything back by $\Phi$: $B'$ becomes $B$, the metric becomes $\tilde g=\Phi^*g$, the volume form is
 unchanged. $B'^\flat$ pulls back to $\tilde g(B,\cdot)=B^\flat$, so $dB'^\flat$ pulls back to $dB^\flat$, and
-$i_{B'}dB'^\flat=-dp'$ is the push-forward of $i_BdB^\flat=-dp$. $\operatorname{div}B'=0$ since the volume form is
+$i_{B'}dB'^\flat=dp'$ is the push-forward of $i_BdB^\flat=dp$. $\operatorname{div}B'=0$ since the volume form is
 preserved. $|B'|^2\circ\Phi=\tilde g(B,B)=B^\flat(B)=|B|^2$. In Boozer coordinates $B=V/\sqrt g$ with
 $V=\partial_\varphi+\iota\partial_\theta$ and $B^\flat=G\,d\varphi+I\,d\theta+K\,d\psi$; both expressions and $\sqrt g$
 are preserved. ∎
@@ -57,12 +57,16 @@ Remarks.
 
 **Equivalent forms.** $\sigma(W)B=2\nabla_BW+B\times\operatorname{curl}W$, so $(R_n)$ is
 $2\nabla_bW+b\times\operatorname{curl}W=0$, $\operatorname{div}W=0$; equivalently
-$\operatorname{curl}(W\times B)=W\times J-\nabla(W\cdot B)$ (the frozen-in perturbation equals minus the variation of
-$B^\flat$).
+$\operatorname{curl}(W\times B)=W\times J-\nabla(W\cdot B)$. That is, $\delta(B^\flat)=(\delta B)^\flat$ under the flow
+of $W$: transporting $B$ as a vector field and $B^\flat$ as a 1-form gives the same result, i.e. the metric does not
+change in the direction of $B$ ($\delta B=-L_WB$, $\delta B^\flat=-L_WB^\flat$, and
+$L_WB^\flat=d(W\cdot B)+(J\times W)^\flat$).
 
-**Higher orders (proved, as in C7's induction).** If for the background shell $(R_n)$ has only rigid solutions for every
-$n\ne0$, then every $C^\infty$ family as in Proposition 2 is, after a smooth family of rigid motions, axisymmetric to
-infinite order in $\varepsilon$: at the first order $k$ where the conjugacy $\Phi_\varepsilon$ fails to commute with
+**Higher orders (proved in outline, as in C7's induction; not written in full).** If for the background shell $(R_n)$
+has only rigid solutions for every $n\ne0$, then every $C^\infty$ family as in Proposition 2 is, after a smooth family
+of rigid motions, axisymmetric to infinite order in $\varepsilon$. Use the exact conjugacy $\Phi_\varepsilon$
+($\Phi_\varepsilon^*\tilde u_\varepsilon=K_0$; free circle actions, smooth in $\varepsilon$). At the first order $k$ where
+$\Phi_\varepsilon$ fails to commute with
 $K_0$, its $n\ne0$ part $W_k$ solves $(R_n)$ about the *same* background (all lower-order terms are $K_0$-invariant, so
 their products are mode $0$), hence is a rigid motion of modes $\pm1$, which is removed. A family analytic in
 $\varepsilon$ is then axisymmetric.
@@ -83,8 +87,9 @@ Then $\operatorname{div}W=0$ gives $u'=\alpha u$, $\alpha=-k^2/(rk_\parallel^2)$
 first-order equation $u'=\beta u$ (all $a'$ terms cancel). They agree iff, with $\rho=kr\cot a$,
 $$(m+\rho)^4=(m+2\rho)^2+(kr)^2 .\qquad(\ast)$$
 On a periodic cylinder of length $2\pi R$, $k=n/R$ and $\rho=nq(r)$, $q=rb_z/(Rb_\theta)$. So a mode $(m,n)$ has a
-nonzero solution on an interval iff the pitch profile satisfies $(\ast)$ identically there; otherwise $u=0$ wherever
-$(\ast)$ fails, hence everywhere by uniqueness for $u'=\alpha u$. $(\ast)$ holds for the translations ($m=\pm1$, $k=0$)
+nonzero solution on an interval free of resonances ($k_\parallel\ne0$) iff the pitch profile satisfies $(\ast)$
+identically there; otherwise $u=0$ wherever $(\ast)$ fails, hence on the whole resonance-free interval by uniqueness
+for $u'=\alpha u$. $(\ast)$ holds for the translations ($m=\pm1$, $k=0$)
 and never at resonance ($m+\rho=0$). For each $(m,k)$ with $k\ne0$ the exceptional profile exists (a real root
 $\rho(r)$), and the explicit $W$ is a non-rigid solution: residuals $<10^{-39}$ for $(m,k)=(0,2),(2,1),(3,1)$
 (`cylinder_check.py`). A generic profile violates $(\ast)$ by $O(1)$.
@@ -111,8 +116,9 @@ the four equations collocated with oversampling; generalized singular values $\m
 | same | | 12 | 0.72 (16), 0.58 (20), 0.149 (24) (under-resolved) |
 
 The rigid motions appear exactly where predicted (two per $n=0,\pm1$, converging spectrally to 0) and nothing else
-converges to 0. For $n\ge4$ new small values appear as resolution grows (modes near resonant surfaces); $n=2$ has
-converged, $n=4,7$ not yet. Evidence: numerical (float64; CLAIM).
+converges to 0. For $n\ge4$ new small values appear as resolution grows (their origin was not examined); $n=2$ has
+converged, $n=4,7$ not yet. The per-torus test of §5 does not need this convergence. Evidence: numerical (float64;
+CLAIM).
 
 ## 5. The local obstruction about one torus: normal order 2
 
@@ -131,17 +137,39 @@ Numerics (`jetk.py`; `jet_scan.txt`, `jet_highn.txt`, `jet1_plateau.txt`, `jet2_
 `jet_resonant.py`): Taylor coefficients by Chebyshev fits in $\psi$ (16–24 nodes), Fourier $|m|\le M$, collocation with
 2× oversampling, plain SVD. The rigid motions ($n=1$) give singular values $10^{-13}$–$10^{-14}$ at every $M$: this is
 the floor of an exact kernel in this normalization.
-- $j=2$: **no kernel** for $n\ge2$. Smallest value $8.7\cdot10^{-3}$–$0.57$, stable or growing with $M$ (32, 48, 80),
+- $j=2$: **no kernel** for $n\ge2$. Smallest value $3\cdot10^{-3}$–$0.57$ (the low end near the axis), stable or
+  growing with $M$ (32, 48, 56, 80),
   on every case run: Solov'ev $(E,F_0)=(1.3,1.8),(1.0,1.0),(1.8,2.6)$ at $\psi_0=0.01,0.03,0.06$, $n=2,3,4,6$
   (44 of the 45 planned lines; the last, $n=6$ at $(1.8,2.6,0.06)$, was not reached); $n=10,16$ at
-  $(1.3,1.8,0.03)$; the resonant torus $\iota=2/3$ for $n=2$; the up-down asymmetric $\delta=0.3$, $0.6$; and along
-  $F_0\in[0.6,4]$ ($\iota$ from 3.0 to 0.44) at $E=1.0$ and $F_0\in[0.6,2]$ at $E=1.6$, with no dip. For $n=1$:
+  $(1.3,1.8,0.03)$ ($\mathcal J^2$: 0.34→0.44 for $n=10$ at $M=48\to80$; 0.56 for $n=16$ at $M=48$, the $M=80$
+  run was killed for memory); the resonant torus $\iota=2/3$ for $n=2$; the up-down asymmetric $\delta=0.3$, $0.6$; and along
+  $F_0\in[0.6,4]$ at $E=1.0$ ($\iota$ from 3.0 to 0.44; minimum $8.7\cdot10^{-3}$) and at $E=1.6$ ($\iota$ from 1.85
+  to 0.28; minimum $1.06\cdot10^{-2}$ near $\iota=0.40$, then rising), $M=40$, with no dip; the same lines with the
+  up-down asymmetric $\delta=0.3$ ($E=1.0$: $\iota$ 2.7→0.40, minimum $2.5\cdot10^{-2}$; $E=1.6$: first 7 of 18
+  points, $\iota$ 1.22→0.41, minimum 0.125; the run stopped at its 2400 s cap), no dip. For $n=1$:
   exactly the two rigid motions.
 - $j=1$: **injective but nearly singular** for small $\iota/n$. At $(1.3,1.8,0.03)$, $n=2$ the smallest value
   is $3.0$–$4.5\cdot10^{-8}$, unchanged from $M=64$ to $96$, scaling with the oversampling as a true residual
   (`jet1_plateau.txt`), six orders above the rigid-motion floor. Along $F_0$ at $E=1$ it falls smoothly from $0.34$
   ($\iota=3$) to $3\cdot10^{-9}$ ($\iota=0.74$) and then rises with an avoided crossing near $\iota\approx0.49$. Where
   it is $O(10^{-2})$ (e.g. $(1.0,1.0)$, $\iota\approx1.5$–$1.9$) the obstruction is already at first normal order.
+
+- **Across the shell** (`jet2_psi.py`, `jet2_psi.txt`; $(1.3,1.8)$, $n=2$, $M=40$, checked at $M=56$): the
+  $\mathcal J^2$ gap rises from $3.1\cdot10^{-3}$ at $\psi_0=0.005$ (minor radius about 0.07) to $0.18$ at
+  $\psi_0=0.0325$ and about $0.28$ from $\psi_0=0.055$ to the edge (31 tori, $\psi_0=0.005$–$0.0775$, including the
+  resonant torus $\iota=2/3$ near $\psi_0=0.058$, with no dip), and grows with $M$. For $n=3$ only $\psi_0=0.005$ was
+  reached ($8.7\cdot10^{-3}\to1.0\cdot10^{-2}$) before the 3000 s cap. It shrinks toward the axis. That is the expected behaviour if the small-torus
+  limit approaches the near-axis expansion, where QS can be met to a finite order in $r$ (Garren–Boozer); heuristic.
+- **Force-free background** (`jet_ff.py`, `jet_ff.txt`): $\psi=RJ_1(\alpha R)\cos\beta Z$, $F=\lambda\psi$,
+  $\lambda^2=\alpha^2+\beta^2$, $\beta=1$, torus $s=\psi_{\max}-\psi=0.02$, $\iota=0.93$. For $n=1$, exactly the two
+  rigid motions. For $n=2$, $\mathcal J^1$: $0.049\to0.060$ ($M=32\to48$), and $\mathcal J^2$: $0.063\to0.077$, both
+  injective. The obstruction does not need pressure.
+- The near-solution of $\mathcal J^1$ (`jet1_vector.py`, `jet1_vector.txt`) is localized on the **outboard** side:
+  $|W_0|$ falls from 1 at $\theta=0$ to $0.01$ at $\theta=\pi/2$ and stays there on the inboard side, with dominant
+  poloidal harmonics $|m|=4$–$10$, at $(1.3,1.8)$ and $(1.0,2.4)$, $n=2$. A WKB quasi-mode in $\theta$ with an
+  exponentially small tunnelling residual fits all three observations: the outboard localization, the growth of the
+  harmonics with $n/\iota$, and the exponentially small value. (Plunk's and Sengupta et al.'s single-surface
+  solutions localize on the inboard side; they are a different object, order 0 only.)
 
 **Reading.** On one torus, the first-order QA deformations of a mode form a space of one free function (order 0,
 Plunk's single-surface problem). At first normal order one *approximate* solution survives, with a residual that is
