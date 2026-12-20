@@ -499,7 +499,210 @@ theorem leaf_XG2 {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
   rw [hsG, hG2]
   field_simp
 
-/-- **Lemma FV on the join** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
+/-- `D(|f|²) v = 2 |f| D|f| v` where `f ≠ 0`. -/
+theorem fderiv_norm_sq_eq_mul {f : E3 → E3} {y v : E3} (hf : DifferentiableAt ℝ f y) (h0 : f y ≠ 0) :
+    fderiv ℝ (fun y => ‖f y‖ ^ 2) y v = 2 * ‖f y‖ * fderiv ℝ (fun y => ‖f y‖) y v := by
+  have hd : DifferentiableAt ℝ (fun y => ‖f y‖) y := hf.norm ℝ h0
+  rw [(hd.hasFDerivAt.pow 2).fderiv]
+  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
+  norm_num
+
+/-- `∇⟨B, Z⟩ = λ_A ∇s` on the join (B4.1a: `⟨B, Z⟩ = A(s)`). -/
+theorem leaf_gradient_pairing {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀) {A : ℝ}
+    (hAl : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A) {y : E3} (hy : y ∈ leaf V s t₀) :
+    gradient (angularPairing B Z) y =
+      deriv (fun t => angularPairing B Z (X t 0)) t₀ • gradient s y := by
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := hset.band.label.regular
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hB : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  have hfam := hset.translation.family
+  have ht₀ := hset.mem
+  have hX := hfam.chart t₀ ht₀
+  obtain ⟨-, Af, wf, -, hwsm, hAw, -⟩ :=
+    (FamilyTranslation.proof V B p s I hset.band X hfam M N hset.translation.coprime).2 Φ Z
+      hset.translation
+  have hAsm : ContDiffOn ℝ ∞ (angularPairing B Z) V := by
+    have : angularPairing B Z = fun y => inner ℝ (B y) (Z y) := rfl
+    rw [this]; exact hB.inner ℝ hZs
+  have hAev : ∀ u : ℝ × ℝ, (fun t => angularPairing B Z (X t u)) =ᶠ[𝓝 t₀] Af := by
+    intro u
+    filter_upwards [hI.mem_nhds ht₀] with t ht
+    have hm := QS.IsodynamicJoin.chart_mem (hfam.chart t ht) u
+    rw [(hAw _ hm.1).1, hm.2]
+  have hAy' : ∀ u, angularPairing B Z (X t₀ u) = A :=
+    fun u => hAl _ (QS.IsodynamicJoin.chart_mem hX u)
+  exact QS.IsodynamicJoin.gradient_eq_deriv_smul hV hs hreg hI ht₀ hfam hAsm
+    (fun u u' => by rw [hAy' u, hAy' u'])
+    (fun u u' => by rw [(hAev u).deriv_eq, (hAev u').deriv_eq]) y hy
+
+/-- **M286 C.3 on the join, with (F1)–(F2) and `X log ω`**: for `X = G/|G|²`, `G = B × Z`,
+`X ω - ω (P x/G² + A² U/G⁴) = shearDensity` of `x = ρ²` (quotient rule for `ω = ⟨B,Z⟩/(ρ |G|)`:
+`X⟨B,Z⟩ = A₁`, `X ρ = ρU/G²`, `X|G| = X(G²)/(2|G|)`; `leaf_XG2`, `inner_gradient_xsq`,
+`leaf_shear_integrand`). The bracket is `ℓk` by C.2 (F3). -/
+theorem leaf_Xomega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1) {w P A F₀ K : ℝ} (hw : w ≠ 0) (hA : A ≠ 0)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    {y : E3} (hy : y ∈ leaf V s t₀) :
+    fderiv ℝ (advanceDensity B Z o e) y (cross (B y) (Z y)) / ‖cross (B y) (Z y)‖ ^ 2 -
+        advanceDensity B Z o e y *
+          (P * ‖rotationField o e y‖ ^ 2 / (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2) +
+            A ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) /
+              (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2) ^ 2) =
+      shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
+        (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) (‖rotationField o e y‖ ^ 2) := by
+  obtain ⟨hρ, hGs, -, hAy, hFy, hK, -⟩ := hS y hy
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := hset.band.label.regular
+  have hB : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  obtain ⟨hZR, -⟩ := QS.IsodynamicJoin.rot_eq_on_join hset hknown y hy
+  have hBd : DifferentiableAt ℝ B y := QS.IsodynamicJoin.diffAt_of_smooth hV hB hy.1
+  have hZd : DifferentiableAt ℝ Z y := QS.IsodynamicJoin.diffAt_of_smooth hV hZs hy.1
+  have hGd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) y :=
+    QS.ZeroMoment.differentiableAt_cross hBd hZd
+  have hRd : DifferentiableAt ℝ (rotationField o e) y :=
+    (QS.IsodynamicJoin.hasFDerivAt_rot o e y).differentiableAt
+  have hAsm : ContDiffOn ℝ ∞ (angularPairing B Z) V := by
+    have : angularPairing B Z = fun y => inner ℝ (B y) (Z y) := rfl
+    rw [this]; exact hB.inner ℝ hZs
+  have hAd := (QS.IsodynamicJoin.diffAt_of_smooth hV hAsm hy.1).hasFDerivAt
+  have hRne : rotationField o e y ≠ 0 := norm_pos_iff.1 hρ
+  have hGne : cross (B y) (Z y) ≠ 0 := by
+    rw [hGs]; exact smul_ne_zero hw (hreg y hy.1)
+  have hg : 0 < ‖cross (B y) (Z y)‖ := norm_pos_iff.2 hGne
+  have hρd := (hRd.norm ℝ hRne).hasFDerivAt
+  have hgd := (hGd.norm ℝ hGne).hasFDerivAt
+  have hden : ‖rotationField o e y‖ * ‖cross (B y) (Z y)‖ ≠ 0 := (mul_pos hρ hg).ne'
+  have hLag : ‖cross (B y) (Z y)‖ ^ 2 = ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 := by
+    rw [norm_cross_sq_eq, ← hZR, ← hAy, ← hFy]
+    simp only [strengthSq, angularPairing]
+    ring
+  have hx : 0 < ‖rotationField o e y‖ ^ 2 := by positivity
+  have hGpos : 0 < ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 := by rw [← hLag]; positivity
+  -- the derivatives along `G`
+  have hsG : inner ℝ (gradient s y) (cross (B y) (Z y)) = w * ‖gradient s y‖ ^ 2 := by
+    rw [hGs, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  have hG2 : ‖cross (B y) (Z y)‖ ^ 2 = w ^ 2 * ‖gradient s y‖ ^ 2 := by
+    rw [hGs, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  have hDA : fderiv ℝ (angularPairing B Z) y (cross (B y) (Z y)) =
+      deriv (fun t => angularPairing B Z (X t 0)) t₀ / w * ‖cross (B y) (Z y)‖ ^ 2 := by
+    rw [fderiv_eq_inner_gradient, leaf_gradient_pairing hset (fun y hy => (hS y hy).2.2.2.1) hy,
+      real_inner_smul_left, hsG, hG2]
+    field_simp
+  have hDρ : fderiv ℝ (fun y => ‖rotationField o e y‖) y (cross (B y) (Z y)) =
+      ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+    rw [fderiv_eq_inner_gradient, real_inner_comm]; exact hK
+  have hDg : 2 * ‖cross (B y) (Z y)‖ *
+      fderiv ℝ (fun y => ‖cross (B y) (Z y)‖) y (cross (B y) (Z y)) =
+      F₀ * (2 * ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) +
+      ‖rotationField o e y‖ ^ 2 * (deriv (fun t => strengthSq B (X t 0)) t₀ / w) *
+        ‖cross (B y) (Z y)‖ ^ 2 -
+      2 * A * (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) *
+        ‖cross (B y) (Z y)‖ ^ 2 := by
+    rw [← fderiv_norm_sq_eq_mul hGd hGne, fderiv_eq_inner_gradient, real_inner_comm,
+      leaf_XG2 hset hknown hjet hw (fun y hy => (hS y hy).2.1) (fun y hy => (hS y hy).2.2.2.1)
+        (fun y hy => (hS y hy).2.2.2.2.1) hy, inner_gradient_xsq hρ hK]
+  -- the quotient rule
+  have hinv : HasFDerivAt (fun y => (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹)
+      ((ContinuousLinearMap.toSpanSingleton ℝ
+        (-((‖rotationField o e y‖ * ‖cross (B y) (Z y)‖) ^ 2)⁻¹)).comp
+        (‖rotationField o e y‖ • fderiv ℝ (fun y => ‖cross (B y) (Z y)‖) y +
+          ‖cross (B y) (Z y)‖ • fderiv ℝ (fun y => ‖rotationField o e y‖) y)) y :=
+    (hasFDerivAt_inv hden).comp y (hρd.mul hgd)
+  have hω : advanceDensity B Z o e = fun y => angularPairing B Z y *
+      (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹ := by
+    funext y'; rw [advanceDensity, div_eq_mul_inv]
+  rw [← leaf_shear_integrand (Xx := 2 * ‖rotationField o e y‖ ^ 2 *
+      (K - P * ‖rotationField o e y‖ ^ 2 / 2) / (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2))
+    (XG2 := F₀ * (2 * ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) /
+      (‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2)) + ‖rotationField o e y‖ ^ 2 *
+        (deriv (fun t => strengthSq B (X t 0)) t₀ / w) -
+      2 * A * (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w))
+    hZR hAy hFy hA hx hGpos rfl rfl rfl]
+  have hall : HasFDerivAt (fun y => angularPairing B Z y *
+      (‖rotationField o e y‖ * ‖cross (B y) (Z y)‖)⁻¹) _ y := hAd.mul hinv
+  rw [hω, hall.fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul]
+  rw [hAy, hDA, hDρ]
+  have hDg' : fderiv ℝ (fun y => ‖cross (B y) (Z y)‖) y (cross (B y) (Z y)) =
+      (F₀ * (2 * ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) +
+      ‖rotationField o e y‖ ^ 2 * (deriv (fun t => strengthSq B (X t 0)) t₀ / w) *
+        ‖cross (B y) (Z y)‖ ^ 2 -
+      2 * A * (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) *
+        ‖cross (B y) (Z y)‖ ^ 2) / (2 * ‖cross (B y) (Z y)‖) := by
+    rw [← hDg]; field_simp
+  rw [hDg', ← hLag]
+  generalize deriv (fun t => strengthSq B (X t 0)) t₀ / w = Φ₁
+  generalize deriv (fun t => angularPairing B Z (X t 0)) t₀ / w = A₁
+  generalize ‖cross (B y) (Z y)‖ = g at hg ⊢
+  generalize ‖rotationField o e y‖ = ρ at hρ ⊢
+  field_simp
+  ring
+
+/-- **Lemma FV on the join with C.2 (F3)** (M286 7.4–7.5, Lemma FV, C.1, C.2 (F3)): the
+`t`-derivative of the integrand of `Θ` at `t₀`, integrated over the loop, is
+`w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
+join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
+`N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
+`∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a `ϑ`-derivative of a periodic function
+(`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join by Cl) gives the
+integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
+C.2 facts and C.3 are proved (`leaf_Xomega`). -/
+theorem advance_first_variation_frame (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), deriv (fun t =>
+        advanceDensity B Z o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+          meridianSpeed o e (X t (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ =
+      w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        (fderiv ℝ (advanceDensity B Z o e) (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) /
+            ‖cross (B (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))
+              (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))‖ ^ 2 -
+          advanceDensity B Z o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))) *
+            (P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 /
+                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) +
+              A ^ 2 * (K - P * ‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 / 2) /
+                (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2 * F₀ - A ^ 2) ^ 2)) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := sorry
+
+/-- **Lemma FV on the join, in `x`** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
 integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
 `G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
 join `∇Ψ = B × Z`. Lemma FV (with `λ = τ`; `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a
@@ -536,7 +739,16 @@ theorem advance_first_variation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) 
             (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
             (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
           meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
-            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := sorry
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) := by
+  rw [advance_first_variation_frame V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b
+    hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro ϑ _
+  have hy := QS.IsodynamicJoin.chart_mem (hset.translation.family.chart t₀ hset.mem)
+    (u₀ + ϑ • ((i : ℝ), (j : ℝ)))
+  simp only
+  rw [leaf_Xomega hset hknown hjet hw hA hS hy]
 
 /-- The frame `(d_⊥, e × d, e)` of a unit axis. -/
 theorem axis_frame (d e : E3) (he : ‖e‖ = 1) :
