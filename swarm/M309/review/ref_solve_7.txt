@@ -1,0 +1,54 @@
+c10 (pairing): 1 equations, rank 1 in 1 unknowns; free: []  (15.8 s)
+r1: 1 equations, rank 1 in 1 unknowns; free: []  (15.8 s)
+m=2 rows: 2 equations, rank 2 in 2 unknowns; free: []  (15.8 s)
+r3: 2 equations, rank 1 in 1 unknowns; free: []  (15.8 s)
+m=3 rows: 3 equations, rank 3 in 4 unknowns; free: [be2_2]  (15.8 s)
+   I4 = j2 ; beta_2 = be2_2*(u**2 + v**2)
+   r4 on this fibre: [0, 0, 0, 0, 0]
+m=4 rows: 4 equations, rank 4 in 4 unknowns; free: []  (15.9 s)
+r5 solved: [{b2_1: 0, b2_2: 3*b2_0 - 2, f2: 0, pp4: -8*b2_0*j2**2 + 17*j2**2/2}]
+STRICT P5 (k = 1, sigma = 0): f2 = b11 = 0, b02 = 3 b20 - 2, pp4 = -j2^2 (16 b20 - 17)/2  [M294 verdict 9]
+   c50 on the P5 fibre reads ['I6', 'b2_0', 'b3_0', 'b3_2', 'be4_1', 'j2', 'j4']
+   c51 on the P5 fibre reads ['b3_1', 'b3_3', 'be4_0', 'be4_2', 'f3', 'j2']
+   c52 on the P5 fibre reads ['I6', 'b2_0', 'b3_0', 'b3_2', 'be4_1', 'be4_3', 'j2', 'j4']
+   c53 on the P5 fibre reads ['b3_1', 'b3_3', 'be4_2', 'be4_4', 'f3', 'j2']
+   c54 on the P5 fibre reads ['I6', 'b2_0', 'b3_0', 'b3_2', 'be4_3', 'j2', 'j4']
+m=5 rows: 5 equations, rank 5 in 6 unknowns; free: [be4_4]  (16.1 s)
+   I6 = (8*b2_0**2*j2 - 12*b2_0*j2 + 7*j2 + 4*j4)/4
+   r6 reads ['b2_0', 'b3_0', 'b3_1', 'b3_2', 'b3_3', 'f3', 'j2']
+r6: 7 equations, rank 4 in 5 unknowns; free: [f3]  (16.6 s)
+STRICT P6: {b3_0: (96*b2_0**2 - 68*b2_0 + 59)/96, b3_1: -f3, b3_2: -(96*b2_0**2 - 188*b2_0 + 61)/32, b3_3: -f3}
+   c60 on the P6 fibre reads ['b2_0', 'b4_0', 'b4_2', 'be5_1', 'j2', 'j4']
+   c61 on the P6 fibre reads ['b2_0', 'b4_1', 'b4_3', 'be5_0', 'be5_2', 'f3', 'f4', 'j2']
+   c62 on the P6 fibre reads ['b2_0', 'b4_0', 'b4_2', 'b4_4', 'be5_1', 'be5_3', 'j2', 'j4']
+   c63 on the P6 fibre reads ['b2_0', 'b4_1', 'b4_3', 'be5_2', 'be5_4', 'f3', 'f4', 'j2']
+   c64 on the P6 fibre reads ['b2_0', 'b4_0', 'b4_2', 'b4_4', 'be5_3', 'be5_5', 'j2', 'j4']
+   c65 on the P6 fibre reads ['b2_0', 'b4_1', 'b4_3', 'be5_4', 'f3', 'j2']
+m=6 rows: 6 equations, rank 6 in 6 unknowns; free: []  (17.3 s)
+   r7 reads ['b2_0', 'b4_0', 'b4_1', 'b4_2', 'b4_3', 'b4_4', 'f3', 'f4', 'j2', 'j4', 'pp6']
+r7: 8 equations, rank 6 in 7 unknowns; free: [pp6]  (18.3 s)
+   b4_0 = (15360*b2_0**3*j2**2 - 59008*b2_0**2*j2**2 + 90500*b2_0*j2**2 - 15360*b2_0*j2*j4 - 33823*j2**2 + 16128*j2*j4 - 768*pp6)/(15360*j2**2)
+   b4_1 = 4*f3*(b2_0 - 1)
+   b4_2 = (46080*b2_0**3*j2**2 - 160384*b2_0**2*j2**2 + 204260*b2_0*j2**2 - 46080*b2_0*j2*j4 - 76039*j2**2 + 48384*j2*j4 - 2304*pp6)/(7680*j2**2)
+   b4_3 = 4*f3*(b2_0 - 1)
+   b4_4 = -(27648*b2_0**3*j2**2 + 5504*b2_0**2*j2**2 - 100924*b2_0*j2**2 + 46080*b2_0*j2*j4 + 58289*j2**2 - 48384*j2*j4 + 2304*pp6)/(9216*j2**2)
+   f4 = -f3*(2*b2_0 - 1)
+   c70 on the P7 fibre reads ['I8', 'b2_0', 'b5_0', 'b5_2', 'be6_1', 'f3', 'j2', 'j4', 'j6', 'pp6']
+   c71 on the P7 fibre reads ['b2_0', 'b5_1', 'b5_3', 'be6_0', 'be6_2', 'f3', 'f5', 'j2']
+   c72 on the P7 fibre reads ['I8', 'b2_0', 'b5_0', 'b5_2', 'b5_4', 'be6_1', 'be6_3', 'f3', 'j2', 'j4', 'j6', 'pp6']
+   c73 on the P7 fibre reads ['b2_0', 'b5_1', 'b5_3', 'b5_5', 'be6_2', 'be6_4', 'f3', 'f5', 'j2']
+   c74 on the P7 fibre reads ['I8', 'b2_0', 'b5_0', 'b5_2', 'b5_4', 'be6_3', 'be6_5', 'f3', 'j2', 'j4', 'j6', 'pp6']
+   c75 on the P7 fibre reads ['b2_0', 'b5_1', 'b5_3', 'b5_5', 'be6_4', 'be6_6', 'f3', 'j2']
+   c76 on the P7 fibre reads ['I8', 'b2_0', 'b5_2', 'b5_4', 'be6_5', 'f3', 'j2', 'j4', 'j6', 'pp6']
+m=7 rows: 7 equations, rank 7 in 8 unknowns; free: [be6_6]  (21.6 s)
+   I8 = -(133632*b2_0**3*j2**2 - 380048*b2_0**2*j2**2 + 46080*b2_0**2*j2*j4 + 350672*b2_0*j2**2 - 95232*b2_0*j2*j4 + 3072*b2_0*pp6 - 108603*j2**2 + 43008*j2*j4 - 7680*j2*j6 - 2688*pp6)/(7680*j2)
+   r8 reads ['b2_0', 'b5_0', 'b5_1', 'b5_2', 'b5_3', 'b5_4', 'b5_5', 'f3', 'f5', 'j2', 'j4', 'pp6']
+r8: 9 equations, rank 6 in 7 unknowns; free: [f5]  (29.0 s)
+   b5_0 = -(-2396160*b2_0**4*j2**2 + 15964160*b2_0**3*j2**2 - 30842624*b2_0**2*j2**2 + 3686400*b2_0**2*j2*j4 + 21300260*b2_0*j2**2 - 5544960*b2_0*j2*j4 + 184320*b2_0*pp6 + 798720*f3**2*j2**2 - 5227439*j2**2 + 1768704*j2*j4 - 82944*pp6)/(1597440*j2**2)
+   b5_1 = -(16*b2_0**2*f3 - 30*b2_0*f3 + 15*f3 + 2*f5)/2
+   b5_2 = -(-299520*b2_0**4*j2**2 - 57088*b2_0**3*j2**2 + 1963688*b2_0**2*j2**2 - 1013760*b2_0**2*j2*j4 - 2753698*b2_0*j2**2 + 2034048*b2_0*j2*j4 - 50688*b2_0*pp6 + 99840*f3**2*j2**2 + 1000293*j2**2 - 1014048*j2*j4 + 48768*pp6)/(99840*j2**2)
+   b5_3 = -(64*b2_0**2*f3 - 164*b2_0*f3 + 119*f3 + 32*f5)/16
+   b5_4 = -(-83865600*b2_0**4*j2**2 + 124819456*b2_0**3*j2**2 + 71669376*b2_0**2*j2**2 - 59719680*b2_0**2*j2*j4 - 187233084*b2_0*j2**2 + 114269184*b2_0*j2*j4 - 2985984*b2_0*pp6 + 2396160*f3**2*j2**2 + 71465441*j2**2 - 53980416*j2*j4 + 2589696*pp6)/(4792320*j2**2)
+   b5_5 = (64*b2_0**2*f3 - 76*b2_0*f3 + f3 - 16*f5)/16
+   f5 = f5
+done (29.0 s)

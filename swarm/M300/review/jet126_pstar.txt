@@ -1,0 +1,105 @@
+pstar, M = 16 (q_j for j <= 16), primes [41, 53, 73, 89]
+p = 41, i = 9, sqrt(D) = 11, gam = 11
+  hFFF solved from e03 (13 rows, rank 1): 20
+  series solved to order 16; 2x2 minors all units: True
+  p = 41: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 5 (flow/rotation/scaling rank 3, combined 5), rows nonzero 0
+p = 53, i = 23, sqrt(D) = 28, gam = 12
+  hFFF solved from e03 (13 rows, rank 1): 25
+  series solved to order 16; 2x2 minors all units: True
+  p = 53: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 5 (flow/rotation/scaling rank 3, combined 5), rows nonzero 0
+p = 73, i = 27, sqrt(D) = 7, gam = 18
+  hFFF solved from e03 (13 rows, rank 1): 38
+  series solved to order 16; 2x2 minors all units: True
+  p = 73: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 73: projected kernel dimension 5 (flow/rotation/scaling rank 3, combined 5), rows nonzero 0
+p = 89, i = 34, sqrt(D) = 23, gam = 16
+  hFFF solved from e03 (13 rows, rank 1): 56
+  series solved to order 16; 2x2 minors all units: True
+  p = 89: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 89: projected kernel dimension 5 (flow/rotation/scaling rank 3, combined 5), rows nonzero 0
+pstar, M = 18 (q_j for j <= 18), primes [41, 53, 73, 89]
+p = 41, i = 9, sqrt(D) = 11, gam = 11
+  hFFF solved from e03 (15 rows, rank 1): 20
+  series solved to order 18; 2x2 minors all units: True
+  p = 41: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 53, i = 23, sqrt(D) = 28, gam = 12
+  hFFF solved from e03 (15 rows, rank 1): 25
+  series solved to order 18; 2x2 minors all units: True
+  p = 53: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 73, i = 27, sqrt(D) = 7, gam = 18
+  hFFF solved from e03 (15 rows, rank 1): 38
+  series solved to order 18; 2x2 minors all units: True
+  p = 73: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 73: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 89, i = 34, sqrt(D) = 23, gam = 16
+  hFFF solved from e03 (15 rows, rank 1): 56
+  series solved to order 18; 2x2 minors all units: True
+  p = 89: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 89: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+pstar, M = 19 (q_j for j <= 19), primes [41, 53, 73, 89]
+p = 41, i = 9, sqrt(D) = 11, gam = 11
+  hFFF solved from e03 (16 rows, rank 1): 20
+  series solved to order 19; 2x2 minors all units: True
+  p = 41: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 53, i = 23, sqrt(D) = 28, gam = 12
+  hFFF solved from e03 (16 rows, rank 1): 25
+  series solved to order 19; 2x2 minors all units: True
+  p = 53: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 73, i = 27, sqrt(D) = 7, gam = 18
+  hFFF solved from e03 (16 rows, rank 1): 38
+  series solved to order 19; 2x2 minors all units: True
+  p = 73: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 73: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+p = 89, i = 34, sqrt(D) = 23, gam = 16
+  hFFF solved from e03 (16 rows, rank 1): 56
+  series solved to order 19; 2x2 minors all units: True
+  p = 89: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 89: projected kernel dimension 4 (flow/rotation/scaling rank 3, combined 4), rows nonzero 0
+pstar, M = 20 (q_j for j <= 20), primes [41, 53, 73, 89]
+p = 41, i = 9, sqrt(D) = 11, gam = 11
+  hFFF solved from e03 (17 rows, rank 1): 20
+  series solved to order 20; 2x2 minors all units: True
+  p = 41: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 53, i = 23, sqrt(D) = 28, gam = 12
+  hFFF solved from e03 (17 rows, rank 1): 25
+  series solved to order 20; 2x2 minors all units: True
+  p = 53: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 73, i = 27, sqrt(D) = 7, gam = 18
+  hFFF solved from e03 (17 rows, rank 1): 38
+  series solved to order 20; 2x2 minors all units: True
+  p = 73: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 73: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 89, i = 34, sqrt(D) = 23, gam = 16
+  hFFF solved from e03 (17 rows, rank 1): 56
+  series solved to order 20; 2x2 minors all units: True
+  p = 89: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 89: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+pstar, M = 26 (q_j for j <= 26), primes [41, 53, 73, 89]
+p = 41, i = 9, sqrt(D) = 11, gam = 11
+  hFFF solved from e03 (23 rows, rank 1): 20
+  series solved to order 26; 2x2 minors all units: True
+  p = 41: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 53, i = 23, sqrt(D) = 28, gam = 12
+  hFFF solved from e03 (23 rows, rank 1): 25
+  series solved to order 26; 2x2 minors all units: True
+  p = 53: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 73, i = 27, sqrt(D) = 7, gam = 18
+  hFFF solved from e03 (23 rows, rank 1): 38
+  series solved to order 26; 2x2 minors all units: True
+  p = 73: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 73: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0
+p = 89, i = 34, sqrt(D) = 23, gam = 16
+  hFFF solved from e03 (23 rows, rank 1): 56
+  series solved to order 26; 2x2 minors all units: True
+  p = 89: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 89: projected kernel dimension 3 (flow/rotation/scaling rank 3, combined 3), rows nonzero 0

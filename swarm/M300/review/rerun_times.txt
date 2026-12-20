@@ -1,0 +1,4 @@
+rigid_modp.py 24 4: real 1m39s
+conic_modp.py 24 2: real 1m30s
+pstar_modp.py 10 6: real 0m8.7s
+screw.py: real 0m1.7s

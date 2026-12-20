@@ -1,0 +1,3 @@
+p = 41, M = 22: base series is a Killing series: True; rows nonzero at the point: 0; parametrisation rank 13 of 13; Killing family tangent dimension 9 (complex; with hFFF); solution-set tangent dimension (full kernel) 9
+p = 53, M = 22: base series is a Killing series: True; rows nonzero at the point: 0; parametrisation rank 13 of 13; Killing family tangent dimension 9 (complex; with hFFF); solution-set tangent dimension (full kernel) 9
+p = 1000537, M = 22: base series is a Killing series: True; rows nonzero at the point: 0; parametrisation rank 13 of 13; Killing family tangent dimension 9 (complex; with hFFF); solution-set tangent dimension (full kernel) 9

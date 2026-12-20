@@ -1,0 +1,42 @@
+e=0.2 v=0.0198278189059 K=4.0445009 P=6.2846142 A=0.64259411
+OK     roots of the cubic 1.9721523e-31
+OK     vertex a < 2K/P < b, gap A^2 < a 0
+OK     rows (B') 8.2830395e-30
+OK     lemmaT_shear: shear - P/2 (Te e1 + Tv v1) 1.5777218e-30
+OK     lemmaT_closure: Ce e1 + Cv v1 3.9443045e-31
+OK     D1: Cv > 0 0
+OK     D3.1: e Ce + v Cv < 0 0
+OK     D3: Te Cv - Tv Ce > 0 0
+OK     D5: e1 != 0 0
+   shear = -13.4404674498  e1 = -1.906415062
+e=0.5 v=0.118788983468 K=1.5415275 P=2.5213341 A=0.55774301
+OK     roots of the cubic 9.8607613e-31
+OK     vertex a < 2K/P < b, gap A^2 < a 0
+OK     rows (B') 1.1832914e-30
+OK     lemmaT_shear: shear - P/2 (Te e1 + Tv v1) -2.3665827e-30
+OK     lemmaT_closure: Ce e1 + Cv v1 -7.8886091e-31
+OK     D1: Cv > 0 0
+OK     D3.1: e Ce + v Cv < 0 0
+OK     D3: Te Cv - Tv Ce > 0 0
+OK     D5: e1 != 0 0
+   shear = -6.13653109569  e1 = -2.01744871
+e=0.8 v=0.284183927737 K=0.88281299 P=1.5831229 A=0.37527589
+OK     roots of the cubic 7.8886091e-31
+OK     vertex a < 2K/P < b, gap A^2 < a 0
+OK     rows (B') 1.9721523e-31
+OK     lemmaT_shear: shear - P/2 (Te e1 + Tv v1) 1.5777218e-30
+OK     lemmaT_closure: Ce e1 + Cv v1 7.8886091e-31
+OK     D1: Cv > 0 0
+OK     D3.1: e Ce + v Cv < 0 0
+OK     D3: Te Cv - Tv Ce > 0 0
+OK     D5: e1 != 0 0
+   shear = -5.61128252654  e1 = -2.203896722
+off locus e=0.5 v=0.25 Chat=0.42104884
+OK     lemmaT_shear off locus 1.8932662e-29
+off locus e=0.5 v=0.05 Chat=-0.24997401
+OK     lemmaT_shear off locus -1.2621774e-29
+off locus e=0.8 v=0.5 Chat=0.72671284
+OK     lemmaT_shear off locus -1.735494e-29
+off locus e=0.3 v=0.6 Chat=1.4291738
+SKIP  hypotheses of UnitJoin fail here (not a test of the lemma)
+ALL OK
