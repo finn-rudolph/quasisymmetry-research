@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M293 (Claude), X318 (Codex). Being briefed: M291 (explicit constant of a quantitative QS barrier and design implications, Opus max, 12-13; awaiting the user's choice of statement), M292 (closure of strict fourth-order jets on Γ₀, Γ₁, Γ₃, Fable xhigh, 10-11). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M295 (Claude), X318 (Codex). Being briefed: M291 (explicit constant of a quantitative QS barrier and design implications, Opus max, 12-13; awaiting the user's choice of statement), M292 (closure of strict fourth-order jets on Γ₀, Γ₁, Γ₃, Fable xhigh, 10-11), M293 ((K), Fable xhigh, 12-13), M294 (jet version of w₀ = 0 forces a circle, Opus xhigh, 14-15). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
