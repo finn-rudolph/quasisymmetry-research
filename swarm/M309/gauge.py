@@ -77,5 +77,19 @@ for nm, val in rel.items():
     z_ = sp.expand(val) == 0
     ok &= z_
     print(f"   {nm} = {sp.expand(val)}: {'0' if z_ else 'NONZERO'}")
-print("PASS gauge: the odd line of the strict P6/P7 fibre is the t1-orbit of the up-down symmetric point" if ok
-      else "FAIL gauge")
+# t2: theta_B -> theta_B + t2 q^2 at t1 = 0 (gauge f3 = 0).  Through degree 5 only b_1 = u and Y_1 = v move.
+t2 = sp.Symbol("t2")
+d_b5 = sp.expand(-t2*q*q*Rop(u))
+d_Y5 = sp.expand(-t2*q*q*Rop(v))
+orb2 = {"g41": co(d_b5, 4, 1), "g23": co(d_b5, 2, 3), "g05": co(d_b5, 0, 5), "g50": co(d_b5, 5, 0),
+        "g32": co(d_b5, 3, 2), "g14": co(d_b5, 1, 4), "f5": co(d_Y5, 5, 0)}
+print("t2 orbit tangent:", orb2)
+rel2 = {"g41 + f5": orb2["g41"] + orb2["f5"], "g23 + 2 f5": orb2["g23"] + 2*orb2["f5"],
+        "g05 + f5": orb2["g05"] + orb2["f5"], "even b_5 unchanged": orb2["g50"]**2 + orb2["g32"]**2 + orb2["g14"]**2}
+for nm, val in rel2.items():
+    z_ = sp.expand(val) == 0
+    ok &= z_
+    print(f"   {nm} = {sp.expand(val)}: {'0' if z_ else 'NONZERO'}")
+print("   (strict P8, solve8.txt: g41 = g05 = -f5, g23 = -2 f5)")
+print("PASS gauge: the odd lines of the strict P6/P7 (t1) and P8 (t2) fibres are gauge orbits of the up-down"
+      " symmetric point" if ok else "FAIL gauge")

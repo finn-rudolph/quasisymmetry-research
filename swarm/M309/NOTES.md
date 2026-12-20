@@ -1,4 +1,4 @@
-STATUS 12:42 | now: P8 (m=7 rows, (R8)_0) and GS b_5 | since last: P6, P7 strict fibres = GS (mod t1 gauge) at degrees 3, 4, exact | next: P8, result.md
+STATUS 12:56 | now: GS b_5 (gs5.py running), result.md | since last: P8 strict fibre: odd b_5 = t2 orbit, even b_5 fixed by (b20,j2,j4,pp6) | next: cmp8, result.md
 
 # M309 notes
 
@@ -24,6 +24,15 @@ Start 12:17 EST, deadline 14:17 EST (2 h). Cores 14-15, 3 GB.
    u^2 + v^2 = 2 psi, det = F/R, b = F/R, binormal = Z), symmetric gauge. Toroidal-flux compatibility fixes f3
    (FF' at q^3). Results: b_3, b_4 (even), I4 = j2, I6 all EQUAL the strict P6/P7 values with b20 = 1 - C,
    j2 = i1/2, j4 = i2/4, pp4 = P2, pp6 = P3; odd data 0. PASS.
+
+6. `radial8.py` -> `radial8.txt` (215 s): degree 8 at pp = 0, closed form asserted; (R8)_0 on the fibre
+   j2 R beta_6 = pp4 q (S_4 - <S_4>) + pp6 q^2 (S_2 - <S_2>) - j4 q R beta_4.
+7. `rows8.py` -> `rows8.txt` (10 s): m = 2..7 (b_7, beta_6, j6, I8, pp6 added at run time). m <= 6 rows have the
+   same term counts as rows.txt. `solve8.py` -> `solve8.txt` (550 s, mostly parsing), gauge f3 = 0: P6, P7 as
+   before; m = 7 rows: matrix (R/8 | I8 column), rank 7: I8 fixed (reads j6, pp6), beta_6 mod q^3.
+   (R8)_0: rank 6: g41 = g05 = -f5, g23 = -2 f5 (t2 orbit), g50, g32, g14 explicit in (b20, j2, j4, pp6);
+   no j6, no pp8.
+8. `gauge.py` extended with the t2 orbit (g41, g23, g05, f5) = t2 (1, 2, 1, -1).
 
 ## Structure seen
 - The m-rows read beta_{m-1} only through R beta_{m-1}/(m+1) (matrix = R/(m+1) at m = 6; m = 5 likewise with the
