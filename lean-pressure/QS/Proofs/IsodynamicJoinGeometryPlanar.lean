@@ -242,13 +242,191 @@ theorem planar_turn_after {c c' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hcc : 
       exact hne ξ hξ.1 hξ0
     exact turn_generic (h := c') (C := c) hab hcc' hcc hpos hca.le hdb hx hq hE hxab hall
 
-/-- J1.6.2–4, the assembly (open). From turns after every time, the reflection at every turn
-and bounded height: take a turn `t₁` and the next turn `t₂` (turns are isolated since
-`c' ≠ 0` at `a, b`); `x` is strictly monotone between; the reflections at `t₁, t₂` make `x`
-`2T`-periodic and `z(t + 2T) = z(t) + 2(z(t₂) - z(t₁))`, so bounded height forces
-`z(t₁) = z(t₂) = z_c`; `z - z_c` has no zero inside the arc (Rolle twice would give two times
-with `x = 2K/P`); `h = |z - z_c| ∘ x⁻¹` on the arc. -/
-theorem planar_assemble {c c' : ℝ → ℝ} {K P a b : ℝ} (hP : P ≠ 0) (ha : 0 < a) (hab : a < b)
+/-- The next turn: turns are isolated (`q' = c'(x) ≠ 0` at a turn), and the turns after
+`t₁ + ε` form a closed nonempty set. -/
+theorem planar_next_turn {c c' : ℝ → ℝ} {a b : ℝ}
+    (hroot : ∀ r, a ≤ r → r ≤ b → (c r = 0 ↔ r = a ∨ r = b)) (hda : c' a ≠ 0) (hdb : c' b ≠ 0)
+    {xf qf : ℝ → ℝ} (hq : ∀ t, HasDerivAt qf (c' (xf t)) t)
+    (hE : ∀ t, qf t ^ 2 = c (xf t)) (hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b)
+    (hturn : ∀ t₀, ∃ t, t₀ ≤ t ∧ qf t = 0) {t₁ : ℝ} (h0 : qf t₁ = 0) :
+    ∃ t₂, t₁ < t₂ ∧ qf t₂ = 0 ∧ ∀ t, t₁ < t → t < t₂ → qf t ≠ 0 := by
+  have hx1 : xf t₁ = a ∨ xf t₁ = b :=
+    (hroot _ (hxab t₁).1 (hxab t₁).2).1 (by rw [← hE t₁, h0]; ring)
+  have hne : c' (xf t₁) ≠ 0 := by rcases hx1 with h | h <;> rw [h] <;> assumption
+  have hev := eventually_nhdsWithin_iff.1 ((hq t₁).eventually_ne (c := 0) hne)
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  have hiso : ∀ t, t₁ < t → t < t₁ + ε → qf t ≠ 0 := by
+    intro t h1 h2
+    have hd : dist t t₁ < ε := by rw [Real.dist_eq, abs_lt]; constructor <;> linarith
+    have := hball hd (show t ∈ ({t₁}ᶜ : Set ℝ) from fun h => by
+      rw [Set.mem_singleton_iff] at h; linarith)
+    exact this
+  have hqc : Continuous qf := continuous_iff_continuousAt.2 fun t => (hq t).continuousAt
+  have hSc : IsClosed {t | t₁ + ε ≤ t ∧ qf t = 0} :=
+    (isClosed_le continuous_const continuous_id).inter (isClosed_eq hqc continuous_const)
+  obtain ⟨t', ht', hq'⟩ := hturn (t₁ + ε)
+  have hSne : ({t | t₁ + ε ≤ t ∧ qf t = 0} : Set ℝ).Nonempty := ⟨t', ht', hq'⟩
+  have hSb : BddBelow {t | t₁ + ε ≤ t ∧ qf t = 0} := ⟨t₁ + ε, fun t ht => ht.1⟩
+  have hmem := hSc.csInf_mem hSne hSb
+  refine ⟨sInf {t | t₁ + ε ≤ t ∧ qf t = 0}, by linarith [hmem.1], hmem.2, ?_⟩
+  intro t h1 h2 hqt
+  by_cases ht : t < t₁ + ε
+  · exact hiso t h1 ht hqt
+  · push_neg at ht
+    have := csInf_le hSb ⟨ht, hqt⟩
+    linarith
+
+/-- An arc from a turn at `a` to the next turn at `b` with `q > 0` between. -/
+theorem planar_arc {c c' : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hroot : ∀ r, a ≤ r → r ≤ b → (c r = 0 ↔ r = a ∨ r = b)) (hda : c' a ≠ 0) (hdb : c' b ≠ 0)
+    {xf qf : ℝ → ℝ} (hx : ∀ t, HasDerivAt xf (2 * qf t) t) (hq : ∀ t, HasDerivAt qf (c' (xf t)) t)
+    (hE : ∀ t, qf t ^ 2 = c (xf t)) (hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b)
+    (hturn : ∀ t₀, ∃ t, t₀ ≤ t ∧ qf t = 0)
+    (hrefl : ∀ t₁, qf t₁ = 0 → ∀ s, xf (t₁ + s) = xf (t₁ - s) ∧ qf (t₁ + s) = -qf (t₁ - s)) :
+    ∃ t₁ t₂, t₁ < t₂ ∧ qf t₁ = 0 ∧ qf t₂ = 0 ∧ xf t₁ = a ∧ xf t₂ = b ∧
+      ∀ t, t₁ < t → t < t₂ → 0 < qf t := by
+  obtain ⟨t₀, -, h0⟩ := hturn 0
+  obtain ⟨t₂, h02, h2, hne⟩ := planar_next_turn hroot hda hdb hq hE hxab hturn h0
+  have hqc : Continuous qf := continuous_iff_continuousAt.2 fun t => (hq t).continuousAt
+  have hxroot : ∀ t, qf t = 0 → xf t = a ∨ xf t = b := fun t h =>
+    (hroot _ (hxab t).1 (hxab t).2).1 (by rw [← hE t, h]; ring)
+  -- one sign on the open arc
+  have hsgn : ∀ t s, t₀ < t → t < t₂ → t₀ < s → s < t₂ → 0 < qf t → 0 < qf s := by
+    intro t s ht1 ht2 hs1 hs2 hpt
+    by_contra hc
+    push_neg at hc
+    have hc' : qf s < 0 := lt_of_le_of_ne hc (hne s hs1 hs2)
+    obtain ⟨ξ, hξ, hξ0⟩ := intermediate_value_uIcc (a := t) (b := s) hqc.continuousOn
+      (show (0 : ℝ) ∈ Set.uIcc (qf t) (qf s) from Set.mem_uIcc.2 (Or.inr ⟨hc'.le, hpt.le⟩))
+    have h1 : t₀ < ξ := by
+      rcases Set.mem_uIcc.1 hξ with h | h <;> linarith [h.1]
+    have h2' : ξ < t₂ := by
+      rcases Set.mem_uIcc.1 hξ with h | h <;> linarith [h.2]
+    exact hne ξ h1 h2' hξ0
+  -- the slope of x on [t₀, t₂]
+  have hxc : ContinuousOn xf (Set.Icc t₀ t₂) := fun u _ => (hx u).continuousAt.continuousWithinAt
+  obtain ⟨ξ, hξ, hslope⟩ := exists_hasDerivAt_eq_slope xf (fun t => 2 * qf t) h02 hxc
+    (fun u _ => hx u)
+  have hξne := hne ξ hξ.1 hξ.2
+  have hT : 0 < t₂ - t₀ := by linarith
+  rcases lt_or_gt_of_ne hξne with hneg | hpos
+  · -- decreasing: x t₀ = b, x t₂ = a; take the reflected arc after t₂
+    have hall : ∀ t, t₀ < t → t < t₂ → qf t < 0 := by
+      intro t h1 h2'
+      by_contra hc
+      push_neg at hc
+      have hc' : 0 < qf t := lt_of_le_of_ne hc (hne t h1 h2').symm
+      have := hsgn t ξ h1 h2' hξ.1 hξ.2 hc'
+      linarith
+    have hdec : xf t₂ < xf t₀ := by
+      have : (xf t₂ - xf t₀) / (t₂ - t₀) < 0 := by rw [← hslope]; linarith
+      have := (div_neg_iff.1 this)
+      rcases this with h | h
+      · linarith [h.2]
+      · linarith [h.1]
+    have hx0 : xf t₀ = b := by
+      rcases hxroot t₀ h0 with h | h
+      · rcases hxroot t₂ h2 with h' | h' <;> linarith [(hxab t₂).1]
+      · exact h
+    have hx2 : xf t₂ = a := by
+      rcases hxroot t₂ h2 with h' | h'
+      · exact h'
+      · linarith
+    refine ⟨t₂, t₂ + (t₂ - t₀), by linarith, h2, ?_, hx2, ?_, ?_⟩
+    · have := (hrefl t₂ h2 (t₂ - t₀)).2
+      rw [show t₂ - (t₂ - t₀) = t₀ by ring, h0, neg_zero] at this
+      exact this
+    · have := (hrefl t₂ h2 (t₂ - t₀)).1
+      rw [show t₂ - (t₂ - t₀) = t₀ by ring, hx0] at this
+      exact this
+    · intro t h1 h2'
+      have := (hrefl t₂ h2 (t - t₂)).2
+      rw [show t₂ + (t - t₂) = t by ring] at this
+      rw [this]
+      have := hall (t₂ - (t - t₂)) (by linarith) (by linarith)
+      linarith
+  · have hall : ∀ t, t₀ < t → t < t₂ → 0 < qf t := fun t h1 h2' =>
+      hsgn ξ t hξ.1 hξ.2 h1 h2' (by linarith)
+    have hinc : xf t₀ < xf t₂ := by
+      have : 0 < (xf t₂ - xf t₀) / (t₂ - t₀) := by rw [← hslope]; linarith
+      have := (div_pos_iff.1 this)
+      rcases this with h | h
+      · linarith [h.1]
+      · linarith [h.2]
+    have hx0 : xf t₀ = a := by
+      rcases hxroot t₀ h0 with h | h
+      · exact h
+      · linarith [(hxab t₂).2]
+    have hx2 : xf t₂ = b := by
+      rcases hxroot t₂ h2 with h' | h'
+      · linarith [(hxab t₀).1]
+      · exact h'
+    exact ⟨t₀, t₂, h02, h0, h2, hx0, hx2, hall⟩
+
+/-- Closing: the reflections at two turns make `x` `2T`-periodic and shift `z` by
+`2(z(t₂) - z(t₁))` per period; bounded height forces no shift. -/
+theorem planar_close {xf qf zf : ℝ → ℝ}
+    (hrefl : ∀ t₁, qf t₁ = 0 → ∀ s, xf (t₁ + s) = xf (t₁ - s) ∧ qf (t₁ + s) = -qf (t₁ - s) ∧
+      zf (t₁ + s) + zf (t₁ - s) = 2 * zf t₁)
+    (hzb : BddAbove (Set.range zf) ∧ BddBelow (Set.range zf)) {t₁ t₂ : ℝ} (h12 : t₁ < t₂)
+    (h1 : qf t₁ = 0) (h2 : qf t₂ = 0) :
+    zf t₂ = zf t₁ ∧ ∀ t, xf (t + 2 * (t₂ - t₁)) = xf t ∧ zf (t + 2 * (t₂ - t₁)) = zf t := by
+  have hper : ∀ t, xf (t + 2 * (t₂ - t₁)) = xf t ∧
+      zf (t + 2 * (t₂ - t₁)) = zf t + 2 * (zf t₂ - zf t₁) := by
+    intro t
+    obtain ⟨a1, -, a3⟩ := hrefl t₂ h2 (t - t₁ + (t₂ - t₁))
+    obtain ⟨b1, -, b3⟩ := hrefl t₁ h1 (t - t₁)
+    rw [show t₂ + (t - t₁ + (t₂ - t₁)) = t + 2 * (t₂ - t₁) by ring,
+      show t₂ - (t - t₁ + (t₂ - t₁)) = t₁ - (t - t₁) by ring] at a1 a3
+    rw [show t₁ + (t - t₁) = t by ring] at b1 b3
+    exact ⟨a1.trans b1.symm, by linarith⟩
+  have hn : ∀ n : ℕ, zf (t₁ + n * (2 * (t₂ - t₁))) = zf t₁ + n * (2 * (zf t₂ - zf t₁)) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      have := (hper (t₁ + k * (2 * (t₂ - t₁)))).2
+      rw [show t₁ + k * (2 * (t₂ - t₁)) + 2 * (t₂ - t₁) = t₁ + ((k : ℝ) + 1) * (2 * (t₂ - t₁)) by
+        ring, ih] at this
+      push_cast
+      linarith
+  have hΔ : zf t₂ = zf t₁ := by
+    by_contra hne
+    obtain ⟨M, hM⟩ := hzb.1
+    obtain ⟨m, hm⟩ := hzb.2
+    rcases lt_or_gt_of_ne (sub_ne_zero.2 hne) with hlt | hgt
+    · obtain ⟨n, hn'⟩ := exists_nat_gt ((zf t₁ - m) / (-(2 * (zf t₂ - zf t₁))))
+      have h3 := hm (Set.mem_range_self (t₁ + n * (2 * (t₂ - t₁))))
+      rw [hn n] at h3
+      rw [div_lt_iff₀ (by linarith)] at hn'
+      nlinarith
+    · obtain ⟨n, hn'⟩ := exists_nat_gt ((M - zf t₁) / (2 * (zf t₂ - zf t₁)))
+      have h3 := hM (Set.mem_range_self (t₁ + n * (2 * (t₂ - t₁))))
+      rw [hn n] at h3
+      rw [div_lt_iff₀ (by linarith)] at hn'
+      nlinarith
+  exact ⟨hΔ, fun t => ⟨(hper t).1, by rw [(hper t).2, hΔ]; ring⟩⟩
+
+/-- J1.6.2–4, the graphs (open). An arc `[t₁, t₂]` from `x = a` to `x = b` with `x' = 2q > 0`
+inside, equal heights `z_c` at both ends, `(x, z)` periodic with period `2(t₂ - t₁)` and reflected
+at `t₂`: the range of `(x, z)` is two graphs `z_c ± h` over `[a, b]`. Open: `x` is strictly
+monotone on the arc, with continuous inverse `φ` (`StrictMonoOn.orderIso`, `OrderIso.continuous`);
+`z - z_c` has no zero inside (Rolle twice gives two times with `x = 2K/P`), so `h = |z∘φ - z_c|`;
+the range is the arc on `[t₁, t₂]` and its mirror on `[t₂, t₂ + T]` (`Periodic.exists_mem_Ico`). -/
+theorem planar_graph {K P a b : ℝ} (hP : P ≠ 0) (hab : a < b) {xf qf zf : ℝ → ℝ}
+    (hx : ∀ t, HasDerivAt xf (2 * qf t) t) (hz : ∀ t, HasDerivAt zf (-(K - P * xf t / 2)) t)
+    {t₁ t₂ : ℝ} (h12 : t₁ < t₂) (hxa : xf t₁ = a) (hxb : xf t₂ = b)
+    (hqpos : ∀ t, t₁ < t → t < t₂ → 0 < qf t) (hz12 : zf t₂ = zf t₁)
+    (hper : ∀ t, xf (t + 2 * (t₂ - t₁)) = xf t ∧ zf (t + 2 * (t₂ - t₁)) = zf t)
+    (hrefl₂ : ∀ s, xf (t₂ + s) = xf (t₂ - s) ∧ zf (t₂ + s) + zf (t₂ - s) = 2 * zf t₂) :
+    ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
+      (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
+      Set.range (fun t => (xf t, zf t)) =
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
+
+/-- J1.6.2–4, the assembly: an increasing arc between consecutive turns (`planar_arc`), closing
+(`planar_close`), and the graphs (`planar_graph`). -/
+theorem planar_assemble {c c' : ℝ → ℝ} {K P a b : ℝ} (hP : P ≠ 0) (hab : a < b)
     (hroot : ∀ r, a ≤ r → r ≤ b → (c r = 0 ↔ r = a ∨ r = b)) (hda : c' a ≠ 0) (hdb : c' b ≠ 0)
     {xf qf zf : ℝ → ℝ}
     (hx : ∀ t, HasDerivAt xf (2 * qf t) t) (hq : ∀ t, HasDerivAt qf (c' (xf t)) t)
@@ -261,7 +439,12 @@ theorem planar_assemble {c c' : ℝ → ℝ} {K P a b : ℝ} (hP : P ≠ 0) (ha 
     ∃ (zc : ℝ) (hf : ℝ → ℝ), ContinuousOn hf (Set.Icc a b) ∧ hf a = 0 ∧ hf b = 0 ∧
       (∀ r ∈ Set.Ioo a b, 0 < hf r) ∧
       Set.range (fun t => (xf t, zf t)) =
-        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := sorry
+        {q : ℝ × ℝ | q.1 ∈ Set.Icc a b ∧ (q.2 = zc + hf q.1 ∨ q.2 = zc - hf q.1)} := by
+  obtain ⟨t₁, t₂, h12, h1, h2, hxa, hxb, hqpos⟩ := planar_arc hab hroot hda hdb hx hq hE hxab
+    hturn (fun t₁ h s => ⟨(hrefl t₁ h s).1, (hrefl t₁ h s).2.1⟩)
+  obtain ⟨hz12, hper⟩ := planar_close hrefl hzb h12 h1 h2
+  exact planar_graph hP hab hx hz h12 hxa hxb hqpos hz12 hper
+    (fun s => ⟨(hrefl t₂ h2 s).1, (hrefl t₂ h2 s).2.2⟩)
 
 /-- J1.6.2–4, one variable (B4.5_J1 §1): an energy-zero orbit of `x'' = 2c'(x)` with bounded
 height `z' = -U(x)` traces two graphs over `[a, b]` reflected in `z = z_c`.
@@ -313,7 +496,7 @@ theorem planar_two_graphs {F₀ A K P x₀ a b : ℝ} (hP : P ≠ 0) (hF₀ : 0 
     · rintro (h | h)
       · exact Or.inr (Or.inl h)
       · exact Or.inr (Or.inr h)
-  exact planar_assemble (c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) hP ha hab
+  exact planar_assemble (c := fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) hP hab
     hroot hda.ne' hdb.ne hx hq hz hE hxab hturn hrefl hzb
 
 end QS.IsodynamicJoin
