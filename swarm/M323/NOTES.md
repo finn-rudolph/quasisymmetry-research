@@ -1,4 +1,4 @@
-STATUS 15:46 | now: shear_formula proved up to 3 named lemmas (advance_eq_rotation, advance_hasDerivAt_density, meridian_first_return) | since last: meridian_loop proved (constant mu), loop_integral, cubic factorization | next: attempt meridian_first_return, #print axioms, result.md
+STATUS 16:04 | now: shear_formula proved up to 2 named lemmas (advance_eq_rotation 7.3, advance_hasDerivAt_density FV/C.1-C.3) | since last: C.4 fully proved: meridian_loop, first return (meridian_same_orbit 3D + loop_return_height 1D via loop angle) | next: scope FV / 7.3, #print axioms, result.md
 
 # M323 notes
 
