@@ -1,0 +1,5 @@
+A0=3/2 seed=1: (1) eps^0,eps^1 vanish: True; (2) eps^2 independent of g1: True; (3) zero for constant F: True, nonzero here: True; deg_l(eps^2 coeff) = 148
+A0=3/2 seed=2: (1) eps^0,eps^1 vanish: True; (2) eps^2 independent of g1: True; (3) zero for constant F: True, nonzero here: True; deg_l(eps^2 coeff) = 145
+A0=0 seed=1: (1) eps^0,eps^1 vanish: True; (2) eps^2 independent of g1: True; (3) zero for constant F: True, nonzero here: True; deg_l(eps^2 coeff) = 148
+A0=0 seed=2: (1) eps^0,eps^1 vanish: True; (2) eps^2 independent of g1: True; (3) zero for constant F: True, nonzero here: True; deg_l(eps^2 coeff) = 145
+ALL CHECKS PASSED
