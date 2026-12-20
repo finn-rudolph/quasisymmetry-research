@@ -1,4 +1,4 @@
-STATUS 12:06 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6) has a units slip: M13's rho is in units of Delta = 0.087 R, the floor is ~1e-4 in E at the edge; precise QA is 3.4-9x and precise QH 2.5x above the basin laws there | now: result.md written and proofread; literature check (the non-QS sigma equation is the known omnigenous one, Plunk-Landreman-Helander 2019) | since last: identity (T) in the Boozer measure matches VMEC iota0 to <= 0.5% on precise vacuum designs (identity.txt); near-circle O(delta^2) transform form with axis closure (omega3/4.txt): QS through degree 2 at first order carries no transform, Gamma_min ~ 0.79 sqrt|w0| (crude) | next: final check of result.md, sync, return
+STATUS 12:10 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6) has a units slip: M13's rho is in units of Delta = 0.087 R, the floor is ~1e-4 in E at the edge; precise QA is 3.4-9x and precise QH 2.5x above the basin laws there | now: result.md written and proofread; literature check (the non-QS sigma equation is the known omnigenous one, Plunk-Landreman-Helander 2019) | since last: identity (T) in the Boozer measure matches VMEC iota0 to <= 0.5% on precise vacuum designs (identity.txt); near-circle O(delta^2) transform form with axis closure (omega3/4.txt): QS through degree 2 at first order carries no transform, Gamma_min ~ 0.79 sqrt|w0| (crude) | next: final sync and return
 
 # M291 notes (started 10:36 EST 20 Dec, deadline 14:36)
 
@@ -58,6 +58,9 @@ STATUS 12:06 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6)
   [[-0.004,-276.49],[-12.51,-0.003]] vs [[0,-276.46],[-12.57,0]]; wobble alone and breathing alone G = 0 (1e-5);
   rotating ellipse iota0 = 7.996e-6 vs 8.0e-6. breathing + i wobble alone is hyperbolic (|S| > |omega|): the
   S-cancelling O(delta^2) n = 0 Hessian is needed.
+- 12:09 omega5.py/omega5.txt: elliptical near-axis surfaces (free O(delta^2) n = 0 Hessian, iota0 / cosh eta):
+  crude prefactor n = 2: 0.79 (e=1), 0.66 (1.65), 0.53 (2.7), 0.39 (4.5), 0.30 (7.4), 0.18 (20), ~ e^-1/2;
+  n = 1 minimum 0.72 at e = 2.7. Gamma_min = c(e_max) sqrt|w0|.
 - Literature (quick): the non-QS sigma equation is the omnigenous/QI near-axis one (Plunk-Landreman-Helander 2019,
   Camacho Mata-Plunk-Jorge 2022); no explicit (T1)/(T2) found.
 - Not feasible here: an M13-type outward continuation (rho_max .45-.6) to test the rho^4 extrapolation to the edge
