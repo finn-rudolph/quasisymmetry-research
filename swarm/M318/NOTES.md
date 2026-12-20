@@ -1,4 +1,4 @@
-STATUS 15:42 | now: write-up; downstream roots (AngularRigidity, PressureRigidity, …) rebuilding with 1 thread | since last: B4.4b PROVED (QS.IsodynamicZeroPairingJoin.proof on the standard axioms, commit 9004fec) via the isodynamic slow test Join.obs_visible_iso; Prop B open only in IsoFixedModes.core | next: result.md
+STATUS 16:37 | now: done, result.md written | since last: B4.4b PROVED (standard axioms); origin/swarm merged (79f74c7); small proof QS.FiniteOrderFrontier.proof assembled from B4.4a/b/c (96e71ca; sorryAx inherited via B4.4c only); Prop B open only in IsoFixedModes.core | next: none (lane ends)
 
 # M318 notes
 
@@ -27,6 +27,7 @@ STATUS 15:42 | now: write-up; downstream roots (AngularRigidity, PressureRigidit
 * `QS/Proofs/IsodynamicZeroPairingJoin.lean`: assembly (copy of 34's `collar_of_open`).
 * `QS/Proofs/IsodynamicFixedModesCore.lean`: named open `core`.
 * `QS/Proofs/IsodynamicJoinFixedModes.lean`: profile independence + assembly.
+* `QS/Proofs/FiniteOrderFrontier.lean`: B4.4 = `FiniteOrderFrontier_of` applied to B4.4a/b/c (inbox 15:20).
 * 34 re-base (commit a426269): `ZeroJoinHighJoin` (setting := JoinSetting, new field `orbit`),
   `ZeroJoinHighPath` (`lines_return_of_orbit`), `ZeroJoinHighCurve/Max/Second/Geometry`
   (`varying`, `varies`, `Inflection.impossible`, `View.exclude`, `Point.second`,
@@ -45,3 +46,6 @@ STATUS 15:42 | now: write-up; downstream roots (AngularRigidity, PressureRigidit
   4 GB share; no Lean error. Unbuilt since the re-base: AngularRigidity, ForceFreeProfile,
   PressureRigidity, PropagateRotation, Tests.PropagateInterfaces. None of them (nor any module outside
   ZeroJoinHigh* and mine) mentions the changed `Meridian.High.Join` API.
+* 16:28: the second root build (1 thread) stalled at the 4 GB cap on `QS.Data.TransverseInvMid`
+  (uncached, unrelated); it could not be stopped from the sandbox, so the requested FiniteOrderFrontier
+  build was started beside it and displaced it (OOM kill of TransverseInvMid). See result.md, Checks.
