@@ -1,4 +1,4 @@
-STATUS 13:12 | now: result.md written; done unless time allows more | since last: J1.3 proved without area (max of z + nu q + mu q/x); J1.proof depends only on meridian_two_graphs (J1.6.2-4) + inherited B4.1a/B4.1d stubs; open lemma now takes all join facts | next: commit, sync
+STATUS 13:20 | now: pieces of planar_two_graphs (one-variable ODE) | since last: J1.3 proved (no area); J1.6.2-4 reduced to one-variable planar_two_graphs (chart straightening proved); J1.proof depends only on planar_two_graphs + inherited B4.1a/B4.1d; result.md current | next: try turn existence / reflection lemmas, final sync by 15:10
 
 # M305 notes (J1 `QS.IsodynamicJoinGeometry`)
 
