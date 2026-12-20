@@ -84,11 +84,11 @@ private theorem comp_isBigO {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 /-! ### Partial derivatives -/
 
-private theorem analyticAt_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
+theorem analyticAt_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
     AnalyticAt ℝ (d₁ f) q :=
   (ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : ℝ))).analyticAt _ |>.comp hf.fderiv
 
-private theorem analyticAt_d₂ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
+theorem analyticAt_d₂ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
     AnalyticAt ℝ (d₂ f) q :=
   (ContinuousLinearMap.apply ℝ ℝ ((0 : ℝ), (1 : ℝ))).analyticAt _ |>.comp hf.fderiv
 
@@ -99,24 +99,28 @@ private theorem analyticOnNhd_iterate_d₁ {f : ℝ × ℝ → ℝ} {U : Set (�
     rw [Function.iterate_succ_apply']
     exact analyticAt_d₁ (analyticOnNhd_iterate_d₁ hf i q hq)
 
-private theorem d₁_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
+theorem d₁_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
     d₁ u =ᶠ[𝓝 q] d₁ v :=
   (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₁, hy]
 
-private theorem hasDerivAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
+theorem d₂_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
+    d₂ u =ᶠ[𝓝 q] d₂ v :=
+  (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₂, hy]
+
+theorem hasDerivAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
     HasDerivAt (fun t => f (t, r)) (d₁ f (t, r)) t := by
   exact hf.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id t).prodMk (hasDerivAt_const t r))
 
-private theorem hasDerivAt_col {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
+theorem hasDerivAt_col {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : DifferentiableAt ℝ f (t, r)) :
     HasDerivAt (fun r => f (t, r)) (d₂ f (t, r)) r := by
   exact hf.hasFDerivAt.comp_hasDerivAt r ((hasDerivAt_const r t).prodMk (hasDerivAt_id r))
 
-private theorem analyticAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : AnalyticAt ℝ f (t, r)) :
+theorem analyticAt_row {f : ℝ × ℝ → ℝ} {t r : ℝ} (hf : AnalyticAt ℝ f (t, r)) :
     AnalyticAt ℝ (fun t => f (t, r)) t :=
   AnalyticAt.comp (g := f) (f := fun t : ℝ => (t, r)) hf (analyticAt_id.prod analyticAt_const)
 
 /-- The two first derivatives commute on analytic functions. -/
-private theorem d₂_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
+theorem d₂_d₁ {f : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hf : AnalyticAt ℝ f q) :
     d₂ (d₁ f) q = d₁ (d₂ f) q := by
   have hs := (hf.contDiffAt (n := ω)).isSymmSndFDerivAt_of_omega
   have hd : DifferentiableAt ℝ (fderiv ℝ f) q := hf.fderiv.differentiableAt

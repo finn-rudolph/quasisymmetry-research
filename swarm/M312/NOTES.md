@@ -1,4 +1,4 @@
-STATUS 14:40 | now: QS.CauchyKovalevskaya proved except the named lemma CK.localExistence (germUniqueness now proved) | since last: germ uniqueness proved in QS/Lib/CauchyKovalevskayaUnique.lean | next: attack localExistence (majorants), proof.md
+STATUS 14:28 | now: QS.CauchyKovalevskaya proved except the named lemma CK.firstOrderLocal (first-order CK for 3 unknowns) | since last: germUniqueness proved; localExistence reduced to first-order CK | next: proof.md, then attack firstOrderLocal
 # M312 notes
 
 Task (13:58 scope change): prove `QS.CauchyKovalevskaya` (`lean-pressure/QS/Lib/CauchyKovalevskaya.lean`), statement

@@ -31,14 +31,6 @@ variable {L : ℝ} {F : Args → ℝ} {g h : ℝ → ℝ}
 
 /-! ### Locality of the jet -/
 
-private theorem d₁_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
-    d₁ u =ᶠ[𝓝 q] d₁ v :=
-  (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₁, hy]
-
-private theorem d₂_eventuallyEq {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
-    d₂ u =ᶠ[𝓝 q] d₂ v :=
-  (huv.fderiv (𝕜 := ℝ)).mono fun y hy => by simp only [d₂, hy]
-
 private theorem jet_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (huv : u =ᶠ[𝓝 q] v) :
     jet u q = jet v q := by
   simp only [jet, huv.eq_of_nhds, (d₁_eventuallyEq huv).eq_of_nhds,
