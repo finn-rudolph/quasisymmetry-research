@@ -1,8 +1,8 @@
-STATUS 12:00 | now: type (R) with three line-time harmonics (first-order rank problem at the candidate curve) | since last: Theorem K2 proved by hand and checked exactly (k2_check.py, 22 lines pass): with at most two harmonics every (R) torus is a torus of revolution, any current profile; general-K identity p (a+iK beta)^b = 0 | next: K=3 attempt until about 13:30, then final result.md and sync before 14:30
+STATUS 12:42 | now: resumed on Opus after the 12:19-12:24 stop; K=3 type (R): shape-monotonicity argument for the non-circle line families F1, F3a; exact exceptional sets for F3c, F3d | since last: k3_lines.py (constant-speed closed curves with 3 harmonics: six families; only F1, F3a admit a second variation), k3_normal.py (first order at C does not exclude F1, F3a); hm_chart.py first version stopped at 900 s (sympy trig integrals), rewritten with Laurent arithmetic | next: k3_shape.py, rerun hm_chart.py, final result.md (from result_1.md) and sync by 14:35
 
 # M295 notes
 
-Start 10:39 EST, deadline 14:39 EST (20 Dec 2026). INBOX read at 11:33 (two orchestrator messages, 10:42 and
+Start 10:39 EST, deadline 14:39 EST (20 Dec 2026); after the Fable usage stop (12:19-12:24) resumed on Opus at 12:35, new deadline 14:49:54 EST. result.md of the first part is result_1.md. INBOX read at 11:33 (two orchestrator messages, 10:42 and
 10:47; nothing newer). The addendum in BRIEF.md (10:45) sets the primary target: type (R) in class K, zero shear,
 constant pressure, finitely many line-time harmonics, force-free preferred; smooth closed forms count.
 
