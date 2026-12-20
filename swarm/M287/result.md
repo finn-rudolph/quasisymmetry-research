@@ -67,6 +67,10 @@ join. Nothing was built in Lean: the toolchain is not reachable from this lane.
   source; cited line numbers of the High files were verified by search. The scratch file
   `lean-pressure/scratch/M287.lean` (copy in this directory) is ready for a lane with Lean. I could
   not delete it (the call was denied), so it is still there, untracked.
+* **Two refused calls besides that** (details in [NOTES](NOTES.md)): one compound shell command and
+  the first write of proof.md, both while my shell's working directory had drifted into
+  `lean-pressure/QS/Proofs`. I returned to the repository root and wrote the same file there. No
+  file outside this directory was changed, apart from the scratch file above, which I created.
 * **Two-point elimination** ([inbox_test.md §1](inbox_test.md)): fails as sketched because
   $r_h=A\,Xh$ is not small when $h$ is not. Shown: at leading order the corrected relation has three
   unknowns and its Wronskian is Proposition A's bracket. Might still work as a three-point version
