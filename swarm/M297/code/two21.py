@@ -46,6 +46,8 @@ print("guards:")
 for g in guards:
     print("   ", g)
 print("residual:", len(res))
+import pickle
+pickle.dump([(l, str(p)) for l, p in res], open(f"scratch/M297_two21_N{N}_{ROWS}_{sign}.pkl", "wb"))
 for lab, p in res:
     vs = [nm for nm, d in zip(names, p.degrees()) if d]
     print(lab, len(p), vs)

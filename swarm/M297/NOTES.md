@@ -1,4 +1,4 @@
-STATUS 12:50 | now: exceptional g for the two-end local obstruction in 21 | since last: 21's end + conjugate end, Q,C,M,N through order 4, inconsistent at generic g (F_p) | next: guarded elimination, special g, then 25 with first pair
+STATUS 12:52 | now: 25 with all pairs, two ends, order 6 (Singular) | since last: two-end local obstruction holds in 21 (generic g + special g), 25 first-pair-only (order 5), 25 no-first-pair K/L setting (order 6) | next: exceptional-g census request, result.md
 
 # M297 notes
 
@@ -43,3 +43,31 @@ So at generic g the divergent full-speed end of 21 is excluded **locally**, by Q
 and its conjugate (reality: profiles real, the conjugate place has -J and conjugate t_0). No ordinary place, no
 global identity. Symbolic T in Singular is too slow; `code/two21.py` does a guarded elimination over Q[j,T,n,h]
 (each non-unit pivot factor recorded as a guard) to list the exceptional g.
+
+(Times in my earlier status lines were estimates; the clock: 12:52 now.)
+
+### 21: special g (two ends, QCMN, order 4; `code/gbx.py`, T a root of f(g), conjugate T' independent)
+
+Inconsistent at g=-1, -1/4, 1/2, 2/3, -1/7 and at roots of 10g^2-7g-1, 6g^2-11g+1, 88g^2-74g-13,
+128g^3-70g^2-23g-1, 400g^3-288g^2-90g-5, 2g^2+21g+2 (the small pivots of the guarded elimination).
+g=-1/2 (X151's second order-one branch, P free): consistent at order 4 (dim 3; dim 1 with A,B), **inconsistent at
+order 5 with QCMN**. Not tested: the degree-8 guard 362g^4-15g^3+33g^2-25g-3 (timed out at 100 s) and the large
+guards from orders 3-4 (pivot artefacts of the elimination order, degrees in the hundreds). So the exceptional set
+is not certified.
+
+### 25: two ends, guarded elimination (`code/two25.py`) then `code/resid.py` over F_p (T = 2/7 unless stated)
+
+| pairs present | N | rows | answer |
+|---|---|---|---|
+| first only (lam, O per end) | 4 | QCMN | consistent, dim 5 |
+| first only | 5 | QCMN | consistent, dim 3 |
+| first only | 5 | QCMNAB | **inconsistent** |
+| first only, g=-1 (T=j, T'=-j) | 5 | QCMNAB | **inconsistent** |
+| first only, g=-1/4 | 5 | QCMNAB | **inconsistent** |
+| no first pair; (2,2),(3,1),(3,3) growing+opposite (K, L setting) | 5 | QCMNAB | consistent, dim 1 |
+| same | 6 | QCMNAB | **inconsistent** |
+| all pairs | 5 | QCMNAB | Singular unfinished (1400 s) |
+| all pairs | 6 | QCMNAB | running |
+
+"first only" forces B_2=0 and no cubic pairs, a genuine subcase only. Per end the amplitudes are free (the truth has
+lam' = conj lam, O' = conj O: weaker system, so inconsistency is the stronger statement).
