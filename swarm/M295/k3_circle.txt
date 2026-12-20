@@ -1,0 +1,13 @@
+PASS  harmonics 1..4 of X_n . X_tau vanish for the stated b_k
+PASS  b_3 null; X_s solves (1) and (2)
+  harmonic 5 of det/R: 0
+  harmonic 4 of det/R: 0
+  harmonic 3 of det/R: 2*gamma_s*nu3
+  harmonic 2 of det/R: (2*B0b*gamma_s - R*alpha_s*eps2 - R*alpha_sb*eps2 + 4*l*nu3)/2
+  harmonic 1 of det/R: (2*A*gamma_s + 2*Ab*gamma_s + 2*B0b*l - D*R*alpha_s - D*R*alpha_sb + 4*gamma_sb*nu3)/2
+  harmonic 0 of det/R: -(-2*A*l - 2*Ab*l - 2*B0*gamma_s - 2*B0b*gamma_sb + R*alpha_s*b3 + R*alpha_sb*b3)/2
+  solving harmonics 1..5 = 0 for (nu3, eps2, B0b, D, l) with gamma_s != 0:
+    {B0b: -(2*A*gamma_s + 2*Ab*gamma_s - D*R*alpha_s - D*R*alpha_sb)/(2*l), eps2: -gamma_s*(2*A*gamma_s + 2*Ab*gamma_s - D*R*alpha_s - D*R*alpha_sb)/(R*l*(alpha_s + alpha_sb)), nu3: 0}
+      remaining harmonics: [0, 0, 0]
+      mean (mu R) on this branch: -(2*A*gamma_s*gamma_sb - 2*A*l**2 + 2*Ab*gamma_s*gamma_sb - 2*Ab*l**2 - 2*B0*gamma_s*l - D*R*alpha_s*gamma_sb - D*R*alpha_sb*gamma_sb + R*alpha_s*b3*l + R*alpha_sb*b3*l)/(2*l)
+ALL OK
