@@ -106,3 +106,13 @@ If $d=0$ this is impossible, so the matrix is scalar and $X_0=0$. Otherwise $Y\n
 The two Jacobi components, strict comparison and logarithmic derivative have [exact internal coefficient checks](envelope_check.py) with [output](envelope_check.txt). Run from the repository root
 
     SW_MEM_GB=2 SW_THREADS=1 SW_TIMEOUT=300 swarm/sw run X314 swarm/X314/envelope_check.py
+
+## 7. A restriction between distinct helicities
+
+**Corollary 21. CLAIM.** For two selections satisfying Theorem T, let the common oriented primitive orbit class be $(p,q)$, with $q>0$ the longitude degree. Choose $M_1=M_2=1$ by changing signs of the phases if necessary. Put $d_i=|p-N_iq|$ and $g=\operatorname{lcm}(d_1,d_2)$. The number of repetitions of the angular profile on torus $i$ in $0\le\chi<2\pi$ must be divisible by $g/d_i$. In particular, if both profiles have least period $2\pi$ and $N_1\ne N_2$, necessarily
+$$
+                       q\in\{1,2\},\qquad N_1+N_2=2p/q .
+$$
+No such least-period assumption occurs in the main problem, where the integer line is primitive even if the waveform repeats.
+
+Indeed $E=B/|B|^2$ has constant components in the joint angles, so its time-$A_0/g$ map advances the phase by $2\pi(p-N_i q)/g$. By Corollary 18 this is an actual spatial rotation preserving strength. Thus the shift of order $g/d_i$ is a period of the profile. The subgroup of its periods modulo $2\pi$ is finite because the profile is continuous and nonconstant, proving divisibility. With least periods $2\pi$ one has $d_1=d_2$, and for distinct $N_i$ this forces the displayed sum. Coprimality of $p,q$ gives the asserted denominator. The same proof with only one moving fold, of traversal count $d$, requires the repetition number on **any** other transverse angular torus of the filling to be divisible by $d/\gcd(d,|M p-N q|)$.

@@ -1,4 +1,4 @@
-STATUS 10:18 | now: final audit and report | since last: a discrete rotation acts on the entire filling, curvature sign at moving folds and critical axis crossings | next: verify final outputs and sync before cutoff
+STATUS 10:21 | now: end report complete, unrestricted pair open | since last: planar single-orbit restriction, two-helicity divisibility test, final eight exact reruns passed | next: independent review of Q, H/P, N and moving-fold reduction
 
 # X314 working record
 
@@ -166,3 +166,9 @@ Neither unrestricted version of 2.b is decided. The ordinary moving fold require
 **CLAIM**, [axis.md](axis.md) Proposition 17 and [paired.md §§5–6](paired.md) Corollaries 18–19. At any transverse angular selection in the remaining closed force-free scalar-symmetric case an axis crossing must be a spatial critical point of strength. The off-diagonal entries of the normal magnetic variational equation give a translation rule for the entire set of crossing heights, even without the angular condition. A moving fold gives a rotation of order the phase traversal count acting by a fixed normalized time shift throughout the domain. The simultaneous normal axes on a matched orbit pair and positivity of both scalar Wronskians force the derivative of orbital curvature along the fold to have sign opposite to the difference of the two curvatures of the rotational contour. The two Jacobi components, strict comparison and logarithmic derivative now also have **exact** internal checks in [envelope_check.py](envelope_check.py) with [updated output](envelope_check.txt), rerun under the lane wrapper, exit zero.
 
 The end report is [result.md](result.md). An internal documentation check found all local links present. Both unrestricted versions of 2.b remain open. No active runs, cluster requests or inbox messages. Finish before 10:23 EST.
+
+## 10:21 · End
+
+**CLAIM**, [axis.md §3](axis.md) Corollary 20 and [paired.md §7](paired.md) Corollary 21. In the remaining rotational-strength closed force-free case, even a single planar line with nonzero momentum on a transverse selection has to be horizontal, with two additional critical times at spatial critical points. For two moving-fold selections the repetition numbers of the two waveforms must be multiples of the least common multiple of the traversal counts divided by their own count. This uses the global normalized time identity. If the profiles both have least period $2\pi$, two distinct helicities then require primitive longitude degree at most two. The brief does allow shorter least periods.
+
+The final eight exact scripts including the extended envelope checks were rerun serially with SW_MEM_GB=2 SW_THREADS=1 SW_TIMEOUT=45 swarm/sw run X314 swarm/X314/NAME_check.py, exit 0 with output matching each saved log byte for byte. All cited files in the end report are present. No active runs, pending cluster requests or inbox messages. No example and no resolution of unrestricted (C) or (I). See [result.md](result.md) for precise structural outcomes, limitations, review priorities and recommendations with resources. All analytic claims await independent review.
