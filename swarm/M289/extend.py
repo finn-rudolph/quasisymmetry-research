@@ -200,6 +200,10 @@ def rhs(rr, tt, pp):
 
 
 steps = 128
+for a_ in sys.argv:
+    if a_.startswith("steps="):
+        steps = int(a_[6:])
+print("RK4 steps per toroidal turn: %d" % steps)
 hph = 2 * np.pi / steps
 rho0 = np.array([0.003, -0.003, 0.006, -0.006, 0.012, -0.012])
 scan = [a_[5:] for a_ in sys.argv if a_.startswith("scan=")]

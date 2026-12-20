@@ -1,5 +1,6 @@
 """M297. Consistency of a residual system (pickle from two21/two25) over Q with j^2+1, n h-1, extra nonzero guards."""
 import sys, pickle, time
+sys.set_int_max_str_digits(0)
 sys.path.insert(0, ".")
 from qslib import singular
 import sympy as sp

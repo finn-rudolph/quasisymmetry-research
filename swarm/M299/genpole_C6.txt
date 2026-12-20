@@ -1,0 +1,16 @@
+case C6, sigma 1: K = l^-6 (-4*y**2 + ...), Y = (y) l^-3 + ..., p = (-3) (series variable)^-1 + ...
+Q2: series from l^-8, known to l^-1  (1.4 s)
+C32: series from l^-16, known to l^-9  (2.0 s)
+Q3: series from l^-17, known to l^-10  (4.7 s)
+trial 0: m = -6 (exponents printed in l), y = 1/2, n = -3, x0 = -28; conjectured first C32 obstruction -(3m(3m-2)/4) y^3 = -45/4; base free data ['kap1', 'kap2', 'x5']; x6 from [l^-6]Q2; x7 from [l^-5]Q2; x8 from [l^-4]Q2; x9 from [l^-3]Q2; kap5 from [l^-2]Q2; x11 from [l^-1]Q2; free (random) Laurent coefficients that occur: ['kap3', 'kap4', 'kap6', 'kap7', 'kap8', 'kap9', 'kap10', 'x10', 'kap11', 'kap12', 'x12', 'kap13']
+   Q2: l^-8: 0;  l^-7: 0;  l^-6: 0;  l^-5: 0;  l^-4: 0;  l^-3: 0;  l^-2: 0;  l^-1: 0
+   C32: l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: 0;  l^-11: -45/4;  l^-10: 517677455187/56;  l^-9: 14557476388110590025649/3920
+   Q3: l^-17: 0;  l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: -1050;  l^-11: 690236647596;  l^-10: 29114948780613814899173/140
+trial 1: m = -6 (exponents printed in l), y = -7/2, n = -12, x0 = -19/5; conjectured first C32 obstruction -(3m(3m-2)/4) y^3 = 15435/4; base free data ['kap1', 'kap2', 'x5']; x6 from [l^-6]Q2; x7 from [l^-5]Q2; x8 from [l^-4]Q2; x9 from [l^-3]Q2; kap5 from [l^-2]Q2; x11 from [l^-1]Q2; free (random) Laurent coefficients that occur: ['kap3', 'kap4', 'kap6', 'kap7', 'kap8', 'kap9', 'kap10', 'x10', 'kap11', 'kap12', 'x12', 'kap13']
+   Q2: l^-8: 0;  l^-7: 0;  l^-6: 0;  l^-5: 0;  l^-4: 0;  l^-3: 0;  l^-2: 0;  l^-1: 0
+   C32: l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: 0;  l^-11: 15435/4;  l^-10: 45049323492159/5000;  l^-9: -101242817307799388485562677/9843750000
+   Q3: l^-17: 0;  l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: 97755/8;  l^-11: 285306942145757/12500;  l^-10: -1923690135564457308469434613/98437500000
+trial 2: m = -6 (exponents printed in l), y = -1, n = 6, x0 = 3/2; conjectured first C32 obstruction -(3m(3m-2)/4) y^3 = 90; base free data ['kap1', 'kap2', 'x5']; x6 from [l^-6]Q2; x7 from [l^-5]Q2; x8 from [l^-4]Q2; x9 from [l^-3]Q2; kap5 from [l^-2]Q2; x11 from [l^-1]Q2; free (random) Laurent coefficients that occur: ['kap3', 'kap4', 'kap6', 'kap7', 'kap8', 'kap9', 'kap10', 'x10', 'kap11', 'kap12', 'x12', 'kap13']
+   Q2: l^-8: 0;  l^-7: 0;  l^-6: 0;  l^-5: 0;  l^-4: 0;  l^-3: 0;  l^-2: 0;  l^-1: 0
+   C32: l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: 0;  l^-11: 90;  l^-10: -47490411/32;  l^-9: -772318599890045/64512
+   Q3: l^-17: 0;  l^-16: 0;  l^-15: 0;  l^-14: 0;  l^-13: 0;  l^-12: 225;  l^-11: -47413371/16;  l^-10: -774918878795213/43008

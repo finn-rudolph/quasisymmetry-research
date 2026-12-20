@@ -1,0 +1,38 @@
+degree 4: f2 = -5/4
+psi_3 solved (2.6 s)
+psi_4 solved (11.9 s)
+psi_5 solved (67.4 s)
+psi_6 solved (200.6 s)
+map degree 2 (200.6 s)
+map degree 3: toroidal-flux compatibility fixes f3 = -5535/3328
+map degree 3 (200.7 s)
+map degree 4 (200.8 s)
+map degree 5: toroidal-flux compatibility fixes f4 = -234791/108160
+map degree 5 (201.0 s)
+GS disk data computed (204.6 s)
+profiles: i1=1, i2=11/13, i3=-5/3, P2=1/4, P3=-3/8, P4=6/5; b20 = 15/16
+   b20: =   GS 15/16
+   b11: =   GS 0
+   b02: =   GS 13/16
+   c30: =   GS 637/768
+   c21: =   GS 0
+   c12: =   GS 247/256
+   c03: =   GS 0
+   e40: =   GS 356137/399360
+   e31: =   GS 0
+   e22: =   GS 235433/99840
+   e13: =   GS 0
+   e04: =   GS 373301/239616
+   g50: =   GS 20450789/25559040
+   g41: =   GS 0
+   g32: =   GS 5755407/4259840
+   g23: =   GS 0
+   g14: =   GS 38683999/76677120
+   g05: =   GS 0
+   F2_0: =   GS 0
+   F3_0: =   GS 0
+   F4_0: =   GS 0
+   F5_0: =   GS 0
+GS b_5 reads: []
+(204.6 s)
+PASS gs5f

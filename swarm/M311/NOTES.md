@@ -1,4 +1,4 @@
-STATUS 13:15 | now: helical formal test of persistence at (E_3) in the cylinder | since last: proof.md written (Thms 1-3, case-3 classification, tests) | next: helical_formal.py, then result.md
+STATUS 13:55 | now: eps^12 growth run (N=19) | since last: (E_3) family exact to eps^10 (harmonics to 10), geometric growth; indicial eq derived; profile triangular; result.md, proof.md 7.1 updated | next: read eps^12, finalize, sync, return
 
 # M311 notes
 
@@ -48,3 +48,30 @@ The key steps, from my own derivation (to be written out in proof.md):
     nonlinearly. At rho = 12, 20: (E_3), (E_4) hold; leading order free; persistence open.
 - Helical-symmetry remark: CK for helical GS does NOT exclude a helical B~ because lambda is not a smooth function
   of the helical flux at a degenerate level (chi_h ~ x^3): the GS nonlinearity is singular, the problem is Fuchsian.
+- 13:31 `helical_formal.py` -> `helical_formal.txt` (exact over Q(i), N = 15, trusted x^0..x^6; residual is zero
+  through x^10, first nonzero at the truncation edge x^11). Cylinder of cyl_kernel at lam1 = -48/125 (rho = 12,
+  (E_3)). Helically symmetric B~ = B + eps b1 + eps^2 b2 + eps^3 b3, b1 = the (E_3) mode at l = +-1,
+  lambda~ = Lambda~(x~) with x~ = chi_h^{-1}(chi~_h), the profile psi~(S~_c) = psi(c) imposed at eps^2 (automatic
+  at eps^3 by parity). Every forced system is consistent (eps^2: l = 0, 2; eps^3: l = 1, 3), the l = 0 radial
+  constraint <nu1 b1_r> vanishes, the profile is solvable, and every x_p = O(x^2) (admissible: S is a regular level
+  of B~'s collar, the tilt is j0 = 2). Lambda~ changes at eps^2 from x^3 on. So the (E_3) leading-order freedom
+  persists formally through eps^3. The eps^3 forcing starts at x^3, one order above the resonant forcing order x^2.
+  Bugs fixed on the way: a float 1/a[0] in inv (first run found nothing); unsubstituted chi2_0 in the eps^3 forcing
+  (second run reported a false inconsistency at eps^3, l = 1).
+- 13:37 `helical_order.py` (generic: Taylor inversion of chi_h at every order, full flux functional for the profile,
+  independent of helical_formal's hand formulas). k = 3: eps^4 (N = 15) and eps^6 (N = 17), all checks pass,
+  residual zero through x^12, every x_p = O(x^2). k = 4 (lam1 = -16/45): eps^4, all pass, x_p = O(x^3), forcing
+  from x^5 = x^{2k-3}. Control rho = 6 (k = j = 2): eps^2, l = 2 system inconsistent (forcing from x^1 = resonant
+  order k-1): the predicted obstruction. Agreement with helical_formal on dL_2, n0, x1.
+- 13:38 `indicial_ell.py`: at rho = 12 the only exponent in 1..6 is 3, for every harmonic l = 1..6.
+- 13:40 `cyl_shear.py`: sheared resonant cylinder (lam0 = 7/10): no modes at all, 4 lam1 x 2 harmonics x b = O(x^1..4).
+- 13:41 result.md drafted; proof.md §7.1 (Proposition 5, formal persistence, heuristic for all orders).
+- 13:49 `helical_order.py 10 17 -48/125 3 growth` -> `helical_order_P10.txt`: all checks pass to eps^10 (harmonics to
+  +-10). A first run imposed only c^0..c^{N-3-p} of the profile (c^0..c^4 at p = 10) and so failed its own c^5, c^6
+  check: my truncation choice, not an obstruction. Now at least c^0..c^7 are imposed; earlier runs unchanged by this.
+  Growth: |[x^3]dL_p| for p = 2..10 (even) has two-step ratios 1.18, 1.78, 1.65, 1.53 e12: geometric, not
+  factorial. Weak evidence for a positive eps-radius.
+- Indicial equation in the cylinder by hand: n(n+1) = lam1 Bz0 (1+kap^2)/f2, independent of l (= 12, 20, 6 at the
+  three lam1). Even-order profile equation triangular in n0 (coefficient (Bz0 - kap Bt0) != 0). In proof.md 7.1.
+- Self-review of proof.md §§2-6, 9: re-derived Lemma A, (B3) averages, (4.1)/(C1) orders, k = 1 monotonicity,
+  §6 (ii)/(iii), Theorem 3 closedness (J~^x = O(x^{k+1})). No error found.

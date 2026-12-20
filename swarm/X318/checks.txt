@@ -1,0 +1,98 @@
+X318 pressure package 7d6e934fa0156a851b9850e18316aa3995c118b0
+Selected output from the successful commands in result.md
+
+Cached Lake build of the twelve proof roots
+warning: QS/Proofs/IsodynamicZeroPairingJoin.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/IsodynamicNonzeroPairingJoin.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/FiniteOrderFrontier_of.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/IsodynamicJoinTests.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/IsodynamicJoinFixedModes.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/IsodynamicJoinInputs.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/IsodynamicJoinInputs_witness.lean:10:15: declaration uses `sorry`
+warning: QS/Proofs/FiniteOrderCommonLine.lean:5:15: declaration uses `sorry`
+warning: QS/Proofs/FiniteOrderFrontier_witness.lean:14:16: declaration uses `sorry`
+Build completed successfully (6387 jobs).
+
+Axiom queries
+'QS.HasIsodynamicJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.ExactOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.modeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicZeroPairingJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicZeroPairingJoin_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinTests_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinInputs_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicZeroPairingJoin.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_of.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinTests.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinInputs.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsoJoin.circularVacuum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsoJoin.Vacuum.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Vacuum.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Vacuum.mean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoJoin.Vacuum.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicZeroPairingJoin_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_of_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinTests_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinInputs_witness.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+Companion 34 checks
+warning: QS/Proofs/NonzeroJoinCarleman.lean:40:31: Variable name `hBne` is not explicitly referenced.
+'_private._unknown.0.QS.X318.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.of_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.X318.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.High.Uniform.cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Register and forbidden constructs
+step 1: 404 rows, 176 frozen, 4421 project files
+step 2: 0 forbidden-construct hits
+PASS (steps 1 and 2)
+
+New register hashes
+QS/Defs/IsodynamicJoin.lean: OK
+QS/Defs/IsodynamicReference.lean: OK
+QS/Defs/IsodynamicTests.lean: OK
+QS/Defs/IsodynamicSlabs.lean: OK
+QS/Defs/IsodynamicModes.lean: OK
+QS/Statements/IsodynamicZeroPairingJoin.lean: OK
+QS/Statements/IsodynamicZeroPairingJoin_witness.lean: OK
+QS/Statements/IsodynamicNonzeroPairingJoin.lean: OK
+QS/Statements/IsodynamicNonzeroPairingJoin_witness.lean: OK
+QS/Statements/FiniteOrderFrontier_of.lean: OK
+QS/Statements/FiniteOrderFrontier_of_witness.lean: OK
+QS/Statements/IsodynamicJoinTests.lean: OK
+QS/Statements/IsodynamicJoinTests_witness.lean: OK
+QS/Statements/IsodynamicJoinFixedModes.lean: OK
+QS/Statements/IsodynamicJoinFixedModes_witness.lean: OK
+QS/Statements/IsodynamicJoinInputs.lean: OK
+QS/Statements/IsodynamicJoinInputs_witness.lean: OK
+
+Blind packet
+blind: 34 files

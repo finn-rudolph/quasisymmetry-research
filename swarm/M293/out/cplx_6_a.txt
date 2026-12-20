@@ -1,0 +1,3 @@
+slice g = 1/3 + 1/2 i: reality solved P, Pb, W; H = 1/4
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2), ('M6', 20), ('N6', 24), ('B6', 8)] | series 40 s
+slice g = 1/3 + 1/2 i, char 32003: UNIT

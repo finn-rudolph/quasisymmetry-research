@@ -1,0 +1,51 @@
+k=1 psi0=0.03 E=13/10 F0=9/5 (c=2.36686, s=0.1200): |det M|=1.0000e+00 (1 if resolved)
+  |multipliers|: 3.9235e+03 1.0000e+00 2.5489e-04 1.0000e+00 1.0000e+00 | unimodular arg/2pi: -0.3132 -0.0000 +0.0000
+  singular values of M_k - 1: 1.7445e+06 1.6675e+00 7.3237e-01 4.9303e-11 9.2708e-12
+k=2 psi0=0.01 E=13/10 F0=9/5 (c=2.36686, s=0.0400): |det M|=4.5795e+05 (1 if resolved)
+  |multipliers|: 1.6767e+09 1.0011e+00 1.0206e+00 1.0007e+00 2.7033e-04 | unimodular arg/2pi: +0.3739
+  singular values of M_k - 1: 1.1695e+11 1.0415e+03 1.6664e+00 1.3202e-01 3.7800e-04
+k=2 psi0=0.015 E=13/10 F0=9/5 (c=2.36686, s=0.0600): |det M|=5.5471e+03 (1 if resolved)
+  |multipliers|: 7.1286e+08 9.9948e-01 9.9927e-01 9.9994e-01 8.8841e-06 | unimodular arg/2pi: -0.3346 +0.1544 +0.4725
+  singular values of M_k - 1: 1.1051e+10 5.9541e+02 1.8947e+00 2.1674e-01 8.5069e-04
+k=2 psi0=0.02 E=13/10 F0=9/5 (c=2.36686, s=0.0800): |det M|=1.3067e+03 (1 if resolved)
+  |multipliers|: 4.6810e+08 9.9984e-01 3.5556e-06 1.0000e+00 9.9996e-01 | unimodular arg/2pi: -0.4542 -0.3280 +0.4654
+  singular values of M_k - 1: 7.7992e+09 1.5027e+02 1.9009e+00 2.8597e-01 4.9586e-03
+k=2 psi0=0.025 E=13/10 F0=9/5 (c=2.36686, s=0.1000): |det M|=2.1612e+02 (1 if resolved)
+  |multipliers|: 3.8591e+08 1.0000e+00 1.0000e+00 1.0000e+00 2.8234e-07 | unimodular arg/2pi: -0.4385 -0.3065 +0.1139
+  singular values of M_k - 1: 4.1992e+09 7.1613e+01 1.8513e+00 3.5712e-01 4.3809e-03
+k=2 psi0=0.03 E=13/10 F0=9/5 (c=2.36686, s=0.1200): |det M|=1.4959e+02 (1 if resolved)
+  |multipliers|: 3.6691e+08 1.0000e+00 3.8528e-07 1.0000e+00 1.0000e+00 | unimodular arg/2pi: -0.4074 -0.2695 -0.0985
+  singular values of M_k - 1: 2.4449e+09 2.7129e+01 1.7821e+00 4.3122e-01 1.2582e-02
+k=2 psi0=0.035 E=13/10 F0=9/5 (c=2.36686, s=0.1400): |det M|=8.4867e+01 (1 if resolved)
+  |multipliers|: 3.8584e+08 2.0503e-07 1.0000e+00 1.0000e+00 1.0000e+00 | unimodular arg/2pi: -0.3814 -0.2400 -0.1872
+  singular values of M_k - 1: 2.1189e+09 1.0075e+01 1.7678e+00 4.8274e-01 5.9917e-02
+k=2 psi0=0.04 E=13/10 F0=9/5 (c=2.36686, s=0.1600): |det M|=1.2600e+02 (1 if resolved)
+  |multipliers|: 4.3879e+08 1.0000e+00 5.0697e-07 9.9999e-01 1.0000e+00 | unimodular arg/2pi: -0.3583 -0.2597 -0.1440
+  singular values of M_k - 1: 2.5659e+09 2.3125e+01 1.6849e+00 5.0961e-01 1.9798e-02
+k=2 psi0=0.045 E=13/10 F0=9/5 (c=2.36686, s=0.1800): |det M|=1.9212e+02 (1 if resolved)
+  |multipliers|: 5.3260e+08 9.9999e-01 6.5051e-07 1.0000e+00 1.0000e+00 | unimodular arg/2pi: -0.3354 -0.2398 -0.0786
+  singular values of M_k - 1: 3.3786e+09 2.1842e+01 1.6172e+00 5.2726e-01 9.8405e-03
+k=2 psi0=0.05 E=13/10 F0=9/5 (c=2.36686, s=0.2000): |det M|=1.4556e+02 (1 if resolved)
+  |multipliers|: 6.8424e+08 1.0000e+00 1.2766e-07 1.0000e+00 1.0000e+00 | unimodular arg/2pi: -0.3126 -0.1721 -0.0101
+  singular values of M_k - 1: 4.5401e+09 1.5385e+01 1.5486e+00 5.2039e-01 1.3252e-03
+k=2 psi0=0.055 E=13/10 F0=9/5 (c=2.36686, s=0.2200): |det M|=6.2410e+02 (1 if resolved)
+  |multipliers|: 9.2546e+08 1.0000e+00 1.0000e+00 7.3791e-07 1.0000e+00 | unimodular arg/2pi: -0.2901 -0.0575 +0.0560
+  singular values of M_k - 1: 6.2257e+09 7.7249e+00 1.4812e+00 4.7050e-01 5.4894e-03
+k=2 psi0=0.06 E=13/10 F0=9/5 (c=2.36686, s=0.2400): |det M|=5.8064e+02 (1 if resolved)
+  |multipliers|: 1.3134e+09 1.0000e+00 3.3772e-07 1.2052e+00 8.2977e-01 | unimodular arg/2pi: -0.2676
+  singular values of M_k - 1: 8.7721e+09 1.8622e+00 1.4028e+00 2.1777e-01 1.9268e-01
+k=2 psi0=0.065 E=13/10 F0=9/5 (c=2.36686, s=0.2600): |det M|=2.3114e+03 (1 if resolved)
+  |multipliers|: 1.9519e+09 1.2225e+00 8.1799e-01 1.1017e-06 1.0000e+00 | unimodular arg/2pi: -0.2446
+  singular values of M_k - 1: 1.2774e+10 3.4938e+00 1.2774e+00 6.8796e-01 1.3138e-01
+k=2 psi0=0.07 E=13/10 F0=9/5 (c=2.36686, s=0.2800): |det M|=3.4579e+03 (1 if resolved)
+  |multipliers|: 3.0355e+09 9.9999e-01 1.0000e+00 1.5215e-06 1.0000e+00 | unimodular arg/2pi: -0.2211 +0.2919 +0.4799
+  singular values of M_k - 1: 1.9310e+10 4.2873e+00 1.2616e+00 7.4158e-01 1.5899e-01
+k=3 psi0=0.03 E=13/10 F0=9/5 (c=2.36686, s=0.1200): |det M|=5.9052e+07 (1 if resolved)
+  |multipliers|: 5.0936e+11 9.9638e-01 2.1933e-04 1.0015e+00 9.9997e-01 | unimodular arg/2pi: +0.1814
+  singular values of M_k - 1: 1.9330e+12 3.9125e+01 1.1361e+00 4.6447e-01 6.0113e-04
+k=2 psi0=0.03 E=1 F0=1 (c=4.00000, s=0.1200): |det M|=1.0000e+00 (1 if resolved)
+  |multipliers|: 1.6365e+02 3.7539e+01 1.0000e+00 2.6639e-02 6.1107e-03 | unimodular arg/2pi: +0.2611
+  singular values of M_k - 1: 1.7926e+03 9.7049e+01 1.4528e+00 6.4409e-01 5.5466e-02
+k=2 psi0=0.03 E=9/5 F0=13/5 (c=1.23457, s=0.1200): |det M|=1.5634e+47 (1 if resolved)
+  |multipliers|: 8.5392e+20 3.1834e+08 2.2205e+06 1.5027e+06 6.2395e+05 | unimodular arg/2pi: 
+  singular values of M_k - 1: 4.7199e+21 1.4632e+09 1.2723e+06 2.7683e+05 3.9873e+04
