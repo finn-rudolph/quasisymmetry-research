@@ -4,6 +4,7 @@ public import QS.Proofs.CircularVacuumOneField
 public import QS.Defs.AngularAction
 public import QS.Defs.RegularBand
 public import QS.Defs.Rotation
+import QS.Proofs.CircularVacuumOneReparam
 import QS.Proofs.RotationExampleOrbit
 import QS.Proofs.RotationExampleAction
 import QS.Proofs.FillingExampleAngles
@@ -22,7 +23,7 @@ In the flux chart `(θ, φ) ↦ G (t, θ, φ)` the two forms of `IsJointChart` a
 With `σ` the inverse of the normalized primitive of the weight `w = a⁻¹ + κ` on the leaf
 (`σ' w(σ) = λ`), the chart `(ϑ, ζ) ↦ G (t, σ ϑ, ζ + pot (σ ϑ) - c₀ ϑ)`, `c₀ = pot (2π)/(2π)`,
 has `b = -c₀ dϑ + dζ` and `c = (λ - c₀) dϑ + dζ`. The reparametrization `σ`, smooth in the
-label, is `exists_reparam`. -/
+label, is `exists_reparam` (`CircularVacuumOneReparam`). -/
 
 @[expose] public section
 
@@ -305,22 +306,19 @@ end Leaf
 
 /-! ### The family -/
 
-/-- **Open: the reparametrization lemma.** For a weight `w`, smooth and positive on the strip
-`|t| < ε` and `2π`-periodic in the second variable, the leafwise inverse `σ t` of
-`θ ↦ 2π ∫₀^θ w(t, ·) / ∫₀^{2π} w(t, ·)` is smooth in `(t, ϑ)`, a lift of a circle
-diffeomorphism, and `σ' w(σ) = λ(t) > 0`. Proof: the parametric primitive
-`W(t, θ) = θ ∫₀¹ w(t, θ s) ds` is smooth (`ContDiffOn.parametric_intervalIntegral`), with
-`∂_θW = w`; `F = 2π W/W(t, 2π)` has `F(t, θ + 2π) = F + 2π` and `∂_θF > 0`, so `F(t, ·)` is an
-increasing bijection; the inverse of `(t, θ) ↦ (t, F)` is smooth by the inverse function
-theorem (as in `exists_local_inverse`). -/
-theorem exists_reparam {w : ℝ × ℝ → ℝ} (hε : 0 < ε)
+/-- The reparametrization lemma (`Reparam.exists_inverse`): for a weight `w`, smooth and
+positive on the strip `|t| < ε` and `2π`-periodic in the second variable, the leafwise inverse
+of `θ ↦ 2π ∫₀^θ w(t, ·) / ∫₀^{2π} w(t, ·)` is smooth in `(t, ϑ)`, a lift of a circle
+diffeomorphism, and `σ' w(σ) = λ(t) > 0`. -/
+theorem exists_reparam {w : ℝ × ℝ → ℝ}
     (hw : ContDiffOn ℝ ∞ w (Set.Ioo (-ε) ε ×ˢ Set.univ))
     (hpos : ∀ p, 0 < w p)
     (hper : ∀ t ∈ Set.Ioo (-ε) ε, ∀ θ, w (t, θ + 2 * π) = w (t, θ)) :
     ∃ S : ℝ × ℝ → ℝ, ContDiffOn ℝ ∞ S (Set.Ioo (-ε) ε ×ˢ Set.univ) ∧
       ∀ t ∈ Set.Ioo (-ε) ε, (∀ ϑ, S (t, ϑ + 2 * π) = S (t, ϑ) + 2 * π) ∧
         StrictMono (fun ϑ => S (t, ϑ)) ∧ Function.Surjective (fun ϑ => S (t, ϑ)) ∧
-        ∃ lam > 0, ∀ ϑ, HasDerivAt (fun ϑ => S (t, ϑ)) (lam / w (t, S (t, ϑ))) ϑ := sorry
+        ∃ lam > 0, ∀ ϑ, HasDerivAt (fun ϑ => S (t, ϑ)) (lam / w (t, S (t, ϑ))) ϑ :=
+  Reparam.exists_inverse hw hpos hper
 
 /-- The Boozer chart family of the pairing-one collar. -/
 theorem exists_boozerFamily (h : IsPairingOneSolution δ Y) (C : IsCollar δ ε Y) :
@@ -330,7 +328,7 @@ theorem exists_boozerFamily (h : IsPairingOneSolution δ Y) (C : IsCollar δ ε 
     fun p hp => ⟨⟨by linarith [hp.1.1, C.le], by linarith [hp.1.2, C.le]⟩, trivial⟩
   have hεδ : ∀ t ∈ Set.Ioo (-ε) ε, t ∈ Set.Ioo (-δ) δ := fun t ht =>
     ⟨by linarith [ht.1, C.le], by linarith [ht.2, C.le]⟩
-  obtain ⟨S, hS, hS2⟩ := exists_reparam C.pos ((wgt_smooth h).mono hstrip) wgt_pos
+  obtain ⟨S, hS, hS2⟩ := exists_reparam ((wgt_smooth h).mono hstrip) wgt_pos
     fun t ht θ => wgt_periodic h (hεδ t ht) θ
   have hslice : ∀ t ∈ Set.Ioo (-ε) ε, ContDiff ℝ ∞ fun ϑ => S (t, ϑ) := fun t ht =>
     hS.comp_contDiff (contDiff_const.prodMk contDiff_id) fun ϑ => ⟨ht, trivial⟩
