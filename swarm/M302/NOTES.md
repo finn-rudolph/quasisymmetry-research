@@ -1,4 +1,4 @@
-STATUS 12:24 | now: next class, planar lines whose shape varies along the torus | since last: result.md written; the non-analytic pure-rotation sub-case closed, so congruent-line QS bands in K are always symmetric (written proof, CLAIM) | next: planar non-congruent lines with a fixed speed profile
+STATUS 12:28 | now: reviewing the proof; planar non-congruent lines (hand-off in section 4) | since last: pure-rotation sub-case closed (congruent-line QS bands in K always symmetric, CLAIM); density fixes in planar case B (ii); section 4 reduction of planar lines with varying shape | next: test the section 4 flow on an explicit profile, final result.md
 
 # M302 notes
 
@@ -82,12 +82,13 @@ Symmetric. (Uses neither the volume identity nor omega = Om(s).)
 **Planar case** (curves in Pi0 = {x3 = 0} after absorbing an s-dependent motion into g). se(3) = se(2) + p,
 [se2,se2] in se2, [se2,p] in p, [p,p] in se2; L vanishes on p and is injective on se(2) for closed curves. eta in p
 acts on Pi0 by eta x = l^eta(x) e3 with l^eta affine; [eps, eta] for eps, eta in p is the in-plane Killing field
-+-(l^eps grad l^eta - l^eta grad l^eps) (sign checked in congruent.py). L(xi0) = 1 with xi0 in se(2) forces xi0 =
+l^eps grad l^eta - l^eta grad l^eps [congruent.txt 1c]. L(xi0) = 1 with xi0 in se(2) forces xi0 =
 rotation omega0 about a point p with polar angle about p strictly monotone along the curve (a translation would make
 <Y, w> strictly monotone): h = |Y_tau| = omega0 <Y - p, T x e3>-type support function, every line through p meets
 the curve. mu := <xi0 Y, n> = omega0 <Y - p, T> (n = e3 x T) vanishes exactly at critical points of |Y - p| (>= 2;
 mu = 0 identically means a circle about p, F constant on the torus, excluded by property 2).
-(b) with d_sig beta_s != 0 gives xi^s = beta_s xi0 + eps1(s) + eps (eps in p).
+(b) in case B (and in case A where d_sig beta_s != 0, which makes 1 a value of L) gives
+xi^s = beta_s xi0 + eps1(s) + eps (eps in p), L(eps1) = -q.
 (V) volume: mu (beta_s l^eta - I l^eps) + nu l^eta = omega h along the curve, nu := <eps1 Y + Y_s, n>
 (det[A, B, Y_tau]/|Y_tau| = A_n B_3 - A_3 B_n).
 - **Case A (I = 0)**: xi^sig = eta in p. se(2) part of MC: d_sig xi^s_{se2} = [eps, eta]; applying L:
@@ -110,17 +111,22 @@ mu = 0 identically means a circle about p, F constant on the torus, excluded by 
   in c (s-coefficients). p part (E2): coefficient of c_sig is -(beta_s eta1 + mu1)/I.
   (i) mu1, eta1 independent: a functional killing eta1 gives c_sig = R_s(c), R_s polynomial: periodic solution
   of an autonomous scalar ODE, so c is constant: contradiction (back to eta = eta(s)).
-  (ii) mu1 = kappa eta1: nu = kappa mu off L_c, hence everywhere; at zeros of mu, nu = 0, contradicting nu l^eta =
-  Om h != 0.  So the planar case is a rotation (B) or vacuum (A).
+  (ii) mu1 = kappa eta1: mu l^mu1 = nu l^eta1 gives (nu - kappa mu) l^eta1(Y) = 0, so nu = kappa mu off L_c. The
+  maximum point of |Y - p| is a zero of mu and a limit of curve points off L_c (|Y - p| has no interior maximum on a
+  segment of L_c), so nu = 0 there, contradicting nu l^eta = Om h != 0.  So the planar case is a rotation (B) or
+  vacuum (A).
+  (Density facts used: {mu != 0} contains three non-collinear points, since a smooth closed curve made of pieces of
+  one line and arcs of circles about p has curvature in {0, 1/r}, hence constant; the curve is never inside a line.)
 
 **Non-planar, dim ker L = 1** (ker L = R eta1).
 - Case A: xi^sig = a eta1, g(s,sig) = g(s,0) exp(A eta1), A = int a. Screw: exp(A(2pi) eta1) must preserve the
   curve, so A(2pi) = 0 and a vanishes somewhere: X_sig = 0, degenerate. Pure rotation: the curve meets the axis,
   where X_sig = a eta1 Y = 0: degenerate.
-- Case B: xi^sig = I xi0 + c eta1. If c is sig-independent: d_sig(MC) gives -d_sig^2 beta_s xi0 - d_sig d eta1 +
-  (c d_sig beta_s - d I)[xi0, eta1] = 0 (d_sig xi^s = d_sig beta_s xi0 + d eta1); span(xi0, eta1) is not a
-  non-abelian subalgebra (se(3) has none: ad has no nonzero real eigenvalue), so in both cases d_sig^2 beta_s = 0:
-  symmetric. If c varies (re-derived 12:20; expansions exact in congruent.txt 4, 5a-5c):
+- Case B: xi^sig = I xi0 + c eta1. If c is sig-independent: d_sig(MC) gives -d_sig^2 beta_s xi0 - d_sig d' eta1 +
+  (c d_sig beta_s - d' I)[xi0, eta1] = 0 (d_sig xi^s = d_sig beta_s xi0 + d' eta1); span(xi0, eta1) is not a
+  non-abelian subalgebra (se(3) has none: ad has no nonzero real eigenvalue [3a]). If [xi0, eta1] is independent of
+  xi0, eta1, all three coefficients vanish; if [xi0, eta1] = 0, d_sig^2 beta_s = d_sig d' = 0 and periodicity gives
+  d_sig beta_s = d' = 0. Either way d_sig xi^s = 0: symmetric. If c varies (re-derived 12:20; expansions exact in congruent.txt 4, 5a-5c):
   write xi^s = beta_s xi0 + xi1(s) + d eta1 (L(xi1) = -q), u0 = xi0 Y, u1 = eta1 Y, u2 = xi1 Y + Y_s,
   Dij = det[ui, uj, Y_tau], G = |Y_tau|^2. Volume [5a]: (c beta_s - d I) D01 + c D21 + I D20 = Om G.
   D01 = 0 identically would give D20 = 0 and Om G = 0; so D01 != 0 and two values of c give D21 = kappa(s) D01, i.e.
@@ -170,3 +176,25 @@ lambda = I'/Om constant on tori (h = <lambda> - lambda = 0, the brief's item 4) 
 - Self-similar (spiral similarity) fields: orbits of the similarity enter and leave any solid torus, no nested bands.
 - Where a shell could still live: non-congruent lines (shape of the line varying along the torus; K not linewise
   Killing; K(|K|^2) != 0 needed by fact 6628b8e7), with F depending on sigma and k(sigma) nonconstant.
+
+## 4. Hand-off: planar lines whose shape varies along the torus (not finished; derivation by hand, 12:40)
+X = g(s,sig) Y(s,sig,tau), Y in Pi0. Section with a sigma-independent speed profile h(s,tau) = |Y_tau| (QS, k = 0),
+case B normalization beta_sig = I(s), omega = Om(s) as before (1.1 is unchanged). Gauge: the in-plane part of
+xi^sig can be set to 0 by g -> g k(s,sig), k in SE(2); then xi^sig = eta^sig in p. Write T = (cos th, sin th),
+n = e3 x T, th_tau = h kappa. In-plane velocity V = (in-plane part of xi Y) + Y_.; tangential part beta h T, normal part N.
+Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau - N th_tau, h th_sig = beta h th_tau + N_tau.
+- Speed fixed (h_sig = 0): N_sig = I h_tau/th_tau, and the shape flows by
+  th_sig = I [ th_tau + (1/h) d_tau(h_tau/th_tau) ]  (Y_sig = I W[Y], W = Y_tau + (h_tau/th_tau) n).
+  Rigid (congruent) iff the bracket is a constant omega0: then W = xi0 Y (rotation about p), and mu = h_tau/th_tau
+  is the mu of section 2 (check: h = -omega0 <Y - p, n> gives h_tau = h kappa mu).
+- s-direction: N_s = (beta_s h_tau - h_s)/th_tau.
+- Volume: omega h = N_s l^{eta^sig}(Y) - N_sig l^{eta^s}(Y), i.e.
+  Om h th_tau = -h_s l1(Y) + h_tau m(Y),  l1 = l^{eta^sig}, m = beta_s l1 - I l^{eta^s} (both affine).
+  So for every sigma the function h th_tau must lie in h_s Aff(Y) + h_tau Aff(Y) (6-dim), and the shape flow above
+  must preserve this and be periodic modulo rigid motions; then MC (se2: d_sig eps^s = [eta^s, eta^sig];
+  p: d_s eta^sig - d_sig eta^s + [eps^s, eta^sig] = 0) and d_s Y_sig = d_sig Y_s.
+- At the speed-critical points (h_tau = 0, fixed in sigma): Om h th_tau = -h_s l1(Y): curvature there and the
+  out-of-plane rate there are tied, but both may move with sigma, so the argument of section 2 does not close.
+- The linearized shape flow about a rigid profile: phi_sig = I [phi_tau - (1/h) d_tau((h_tau/th0_tau^2) phi_tau)] is
+  of mixed type (the diffusion coefficient -h_tau/(h th0_tau^2) changes sign), so sigma-periodic shape changes are
+  very constrained; whether the volume condition and MC leave any is the open question.

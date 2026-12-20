@@ -91,11 +91,13 @@ None. Every run finished: circles.py exit 0, congruent.py exit 0. No cluster req
 
 ## Ideas not pursued, next steps
 
-1. **Planar lines of fixed speed profile with varying shape** (about half a day). Take a common speed function
-   v(tau + k(sig)) and let the curvature-in-arclength function vary with sigma. Here ker L = p is still 3-dimensional,
-   and the conditions are Fourier identities in tau, as in circles.py. Test first whether the volume identity with a
-   sigma-dependent shape still pins the out-of-plane rate at the critical points of |Y - p|. Each critical point
-   moves with sigma, and that is where R3's argument would break.
+1. **Planar lines of fixed speed profile with varying shape** (about half a day). The reduction is written as a
+   hand-off in `NOTES.md` §4. In the gauge where xi^sig has no in-plane part, speed preservation fixes the normal
+   velocities, and the shape must flow by th_sig = I [th_tau + (1/h) d_tau(h_tau/th_tau)]. The volume identity
+   becomes Om h th_tau = -h_s l1(Y) + h_tau m(Y) with l1, m affine. Open question: does a sigma-periodic,
+   non-rigid shape flow keep h th_tau in the 6-dimensional space h_s Aff(Y) + h_tau Aff(Y), and satisfy the
+   Maurer-Cartan equations? The linearized flow is of mixed type, which suggests such flows are rare. At the speed
+   critical points the argument of R3 no longer closes, because the curve point moves with sigma.
 2. **Linear analysis** about the rotational congruent bands of R1/R3 (about a day). Inside K, look for first-order
    directions in which the shape varies along the torus. The brief's item 3 says rigidity fails only at zero shear
    with constant rational transform, which is exactly K. Use the M281 transport set-up.
