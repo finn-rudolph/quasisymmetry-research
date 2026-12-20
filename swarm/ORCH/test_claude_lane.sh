@@ -14,7 +14,7 @@ git config user.name Test
 git config user.email test@example.invalid
 s=swarm/.state
 mkdir -p "$s" swarm/ORCH rules rounds/R1
-cp "$root"/swarm/ORCH/{claude_lane,codex_lane,launch_research,codex_referee}.sh swarm/ORCH/
+cp "$root"/swarm/ORCH/{claude_lane,codex_lane,launch_research,codex_referee,check_lane_slot}.sh swarm/ORCH/
 cp "$root/swarm/sw" swarm/
 echo R1 > rounds/CURRENT
 echo rules > rules/LANE.md

@@ -26,7 +26,9 @@ log "waiting for $id to finish"
 
 # The lane can write result.md mid-turn. The launcher also exits on a cluster pause
 # or a stop request. In that case wait for a resume, including its final wrap-up.
-until_time=$((SECONDS + 6 * 3600))
+wait_h=${REFEREE_WAIT_H:-6}
+[[ $wait_h =~ ^[1-9][0-9]?$ ]] || fail "invalid REFEREE_WAIT_H"
+until_time=$((SECONDS + wait_h * 3600))
 while :; do
   (( SECONDS < until_time )) || fail "wait expired, check $id manually"
   [[ ! -e $dir/REVIEW.md ]] || fail "review already exists"

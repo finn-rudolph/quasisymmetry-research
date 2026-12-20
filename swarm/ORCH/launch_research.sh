@@ -23,12 +23,16 @@ cores=$(cat "$s/$id.cores")
 [[ $cores =~ ^([0-9]+-[0-9]+)$ ]] || fail "unexpected core block"
 row=$(grep -F "| $id |" "$reg")
 [[ $row == "| $id |"* && $row == *" | RUNNING."* ]] || fail "missing launch row"
-pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent|max), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
+pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent|max), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-9]) h [|]"
 [[ $row =~ $pattern ]] || fail "check setup, cores and time limit"
 model=${BASH_REMATCH[1]}
 effort=${BASH_REMATCH[2]}
 mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
+# Over 5 h only with the user's go for this lane, given as LAUNCH_LONG_OK=<ID>.
+(( hours <= 5 )) || [[ ${LAUNCH_LONG_OK:-} == "$id" ]] || fail "over 5 h needs the user's go: LAUNCH_LONG_OK=$id"
+# The referee waits for the lane: its limit plus two hours for grace, final turn and pauses, at least 6 h.
+export REFEREE_WAIT_H=$(( hours + 2 > 6 ? hours + 2 : 6 ))
 if [[ $agent == codex ]]; then
   [[ $model == Astra ]] || fail "X lanes require Astra"
   [[ $effort != max ]] || fail "Astra supports xhigh or persistent here"
