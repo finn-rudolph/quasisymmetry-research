@@ -1,4 +1,4 @@
-STATUS 13:20 | now: pieces of planar_two_graphs (one-variable ODE) | since last: J1.3 proved (no area); J1.6.2-4 reduced to one-variable planar_two_graphs (chart straightening proved); J1.proof depends only on planar_two_graphs + inherited B4.1a/B4.1d; result.md current | next: try turn existence / reflection lemmas, final sync by 15:10
+STATUS 13:46 | now: done; result.md final | since last: J1.6.2-4 proved (planar file: turns, reflection by ODE uniqueness, closing by bounded height, graphs); J1.proof has no own sorry, depends only on inherited B4.1a/B4.1d stubs | next: none
 
 # M305 notes (J1 `QS.IsodynamicJoinGeometry`)
 
@@ -17,7 +17,9 @@ Plan (route, departures from B4.5_J1 marked *):
 - J1.5, J1.7: one-variable cubic lemma (file IsodynamicJoinGeometryCubic).
 - * J1.3: if A = 0, H = z + ν q + μ q/x (q = ⟨G,e⟩) has B·∇H ≠ 0 on S (j13_algebra); fails at max of H.
 - * J1.6.1: pointwise at each turn (⟨DG(B),e⟩ = c'(x), ⟨DG(R),e⟩ = 0).
-- J1.6.2-4 open (meridian_two_graphs); route without improper integrals in result.md §4.
+- * J1.6.2-4: Boozer rows straighten B and R in the chart; meridian = one curve with x'=2q, q'=c'(x),
+  z'=-U; turns after every time, reflection (ODE uniqueness), closing by bounded z; graphs via the
+  homeomorphism inverse of x on an arc (IsodynamicJoinGeometryPlanar).
 
 Files (lean-pressure/QS/Proofs/): IsodynamicJoinGeometryCubic (J1.5/J1.7, proved), IsodynamicJoinGeometryLeaf (vector
 algebra, tangent = range DX, Lagrange; proved), IsodynamicJoinGeometryLocal (derivatives of x, ρ; normal derivative along
