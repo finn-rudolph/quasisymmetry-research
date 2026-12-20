@@ -1,0 +1,14 @@
+ellipse 1.00 x 0.80: T0 = 6.44026494, pi(A^2+B^2)/(AB) = 6.44026494
+   mode nu = 1.0000000000 (absolute units; omega0 = 1): closure defect 8.4e-01 -> skipped
+   mode nu = 2.226851: best residual 4.076e-01 at rho = 1.418 (max|a.Y| = 0.889269), Om = -0.662, b0 = 1.087, |b| = 1.732, max|h_s|/max|h_tau| = 49.9
+      same base data at other N: N=128 (|dnu| 8.4e-06) residual 4.077e-01; N=224 (|dnu| 3.9e-06) residual 4.086e-01
+   mode nu = 3.764779: best residual 8.334e-01 at rho = -1.457 (max|a.Y| = -0.897117), Om = 0.1201, b0 = 0.1389, |b| = 2.009, max|h_s|/max|h_tau| = 20.3
+      same base data at other N: N=128 (|dnu| 2.8e-03) residual 9.092e-01; N=224 (|dnu| 1.7e-03) residual 8.509e-01
+   mode nu = 5.634249: best residual 9.744e-01 at rho = -1.486 (max|a.Y| = -0.902614), Om = -3.012, b0 = -0.1542, |b| = 1.137, max|h_s|/max|h_tau| = 72.1
+      same base data at other N: N=128 (|dnu| 4.4e-03) residual 9.826e-01; N=224 (|dnu| 2.1e-03) residual 9.794e-01
+ellipse 1.00 x 0.60: T0 = 7.12094335, pi(A^2+B^2)/(AB) = 7.12094335
+   mode nu = 1.0000000018 (absolute units; omega0 = 1): closure defect 5.4e-01 -> skipped
+   mode nu = 2.842435: best residual 5.695e-01 at rho = -0.953 (max|a.Y| = -0.740937), Om = 0.1215, b0 = 0.4179, |b| = 1.526, max|h_s|/max|h_tau| = 6.76
+      same base data at other N: N=128 (|dnu| 1.1e-02) residual 5.591e-01; N=224 (|dnu| 9.3e-03) residual 5.937e-01
+   mode nu = 3.533063: best residual 6.536e-01 at rho = -0.516 (max|a.Y| = -0.474306), Om = 2.473, b0 = 2.315, |b| = 1.234, max|h_s|/max|h_tau| = 22.2
+      same base data at other N: N=128 (|dnu| 1.8e-01) residual 7.683e-01; N=224 (|dnu| 2.6e-01) residual 8.225e-01

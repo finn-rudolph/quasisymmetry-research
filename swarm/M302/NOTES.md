@@ -1,4 +1,4 @@
-STATUS 12:40 | now: final checks | since last: all circle-line QS bands in K are congruent, hence symmetric (short proof, NOTES 1.2); shape-flow probe (numerical): linearized planar shape flow has imaginary spectrum, so planar lines with varying shape are not excluded by the flow alone | next: final result.md pass, sync
+STATUS 13:42 | now: final result.md pass | since last: resonant shape-flow pair explained exactly (+-i omega0, closure map intertwines L with -omega0 J; NOTES 4); single-torus linear volume test (numerical probe): no closed mode passes at regular base data, small residuals only near a singular h_s; varying shape still open | next: proof.md read-through, final sync, return
 
 # M302 notes
 
@@ -227,9 +227,45 @@ Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau
     (higher modes there come in quadruplets +-x +-iy, the mixed-type instability). The flow is reversible (tau -> -tau
     with sigma -> -sigma for symmetric profiles), so imaginary eigenvalues are robust: sigma-periodic non-rigid
     shape oscillations exist at linear order of the shape flow alone, with the frequency tunable through I.
-  * The first nonzero pair is +-i (a^2 + b^2)/(2ab) (2 pi/T0) to 8 digits, so it looks exact. Its eigenvector is
+  * The first nonzero pair is +-i (a^2 + b^2)/(2ab) (2 pi/T0) to 8 digits. Its eigenvector is
     not an affine-plus-sliding deformation of the ellipse, and that span is not invariant (relative residuals 1.0,
-    0.2-0.4), so ellipses are not preserved. The origin of the exact frequency is not understood.
+    0.2-0.4), so ellipses are not preserved.
+  * Explanation of that pair (hand derivation, 13:00; numerics in `code/shapevol2.txt`): it is +-i omega0. For every
+    periodic th, int h n(th) F(th) dtau = 0 with F(th) = th_tau + (1/h) d_tau(h_tau/th_tau) (integrate by parts with
+    T_tau = th_tau n, n_tau = -th_tau T). Linearizing at the rigid profile (F = omega0) gives
+    C_n(L phi) = omega0 C_T(phi) = -omega0 J C_n(phi), with C_n(phi) = int h n phi, C_T(phi) = int h T phi and J the
+    quarter turn. So the closure map C_n intertwines L with -omega0 J: +-i omega0 is always in the spectrum, with
+    eigenvectors that do not close the line, and every eigenmode with nu != +-omega0 closes automatically. For the
+    ellipse, T0 = int ds/support = pi (a^2 + b^2)/(ab), so omega0 = 1 is the pair above. shapevol2.txt: T0 matches
+    to 8 digits, nu = 1.0000000000 (b = 0.8) and 1.0000000018 (b = 0.6), closure defects 0.84 and 0.54.
   * Consequence for the hand-off: the shape flow does not exclude planar lines with varying shape. The volume
     condition (h th_tau in h_s Aff(Y) + h_tau Aff(Y)) and MC must do it, if anything does; testing them at linear
     order needs a base congruent band with its s-dependence (h_s), which I did not construct.
+- **Single-torus linear volume test** (13:00-13:45; `code/shapevol.py`, `shapevol2.py`, `shapevol3.py`,
+  `shapevol4.py`, outputs `.txt`; float64, N = 160; a numerical probe, not a result). For a closed shape-flow mode
+  (L phi = i nu phi, nu != +-omega0), linearize the volume condition at one torus in the co-rotating frame:
+  Om h phi_tau + (h_s grad l1_0 - h_tau grad m_0) . dY[phi] must lie in
+  span{h_s Aff(Y), h_tau Aff(Y), (h_tau grad m_0 - h_s grad l1_0) . c}, where dY[phi] = int h n phi and c is a
+  translation. That is 8 complex unknowns against N collocation equations. The base data are left free: l1_0 and m_0
+  affine, Om, and h_s from the base condition. I did not check that they come from an actual congruent band, so this
+  is a necessary test on a larger family. The relative residual is invariant under scaling the base data.
+  * Random base data (6 trials): closed-mode residuals are at least 0.57 (b = 0.8) and 0.77 (b = 0.6).
+  * Gauss-Newton with l1_0 bounded away from 0 (max|a.Y| < |a0|, 40 starts; shapevol2.txt): 0.41 to 0.97. These are
+    local minima. The residual at the minimizer is the same at N = 128 and 224 to 1e-2 for the resolved modes.
+  * Nelder-Mead with guard min|l1_0| >= g max|l1_0| (shapevol.txt, shapevol3.txt): for g = 1e-3 the best residuals
+    are 1.3e-3 to 0.24, and **every minimizer sits on the guard** (min|l1_0|/max|l1_0| = g exactly). For g = 0.1 the
+    two lowest modes give 3.4e-2 (b = 0.8) and 1.8e-2 (b = 0.6). So small residuals appear only as l1_0 gets a zero
+    on the line, where h_s = (h_tau m_0 - Om h u0)/l1_0 blows up unless the numerator also vanishes. The Nelder-Mead
+    values are not monotone in g (0.24 vs 0.07 for nu = 3.76), so these searches are rough.
+  * l1_0 crossing zero on the line with h_s kept smooth (numerator forced to vanish at both zeros; 45-55 chords on a
+    12-point grid, 2 starts each; shapevol4.txt; h_s Fourier tail <= 6e-5): best residuals 0.13, 0.70, 0.89 (b = 0.8)
+    and 0.42 (b = 0.6). The best chords are short, with max|h_s|/max|h_tau| ~ 1e3, so again near tangency.
+  * Reading (heuristic): at regular base data no closed mode passed the linearized volume test in these searches.
+    Small residuals occur only as the line {l1_0 = 0} approaches tangency to the profile, where h_s becomes singular.
+    The searches are not exhaustive (local optimizers, a 6-parameter base family, two ellipses, one torus, linear
+    order), so **varying shape is not excluded**. The next step is to replace the free base data with an actual
+    congruent band (from the planar case B of section 2) and to add MC.
+  * Runs stopped by limits: shapevol3 (900 s) stopped before its last mode (b = 0.6, nu ~ 3.53). That mode is not
+    resolved in N anyway: its frequency moves by ~0.2 between N = 128, 160 and 224 (shapevol2.txt). Earlier, larger
+    versions of shapevol3 (1200 s) and shapevol4 (580 s) were stopped with no output; I reran them smaller (noted in
+    their docstrings).
