@@ -536,6 +536,185 @@ theorem meridian_speed_sq (R B : E3) (μ ν : ℝ) (hR : ‖R‖ ≠ 0) :
   simp only [norm_sq_eq_sum3, inner_eq_sum3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 
+/-- `b(t)(k' + q_B k)`, the first row on the field direction `k' + q_B k` of a leaf
+(M286 7.2, `y = τ₀ (k' + q_B k)`); its sign is the `ς` of M286 7.3. -/
+noncomputable def lineRow (B : E3 → E3) (s : E3 → ℝ) (X : ℝ → ℝ × ℝ → E3) (k k' : ℝ × ℝ)
+    (t : ℝ) : ℝ :=
+  JointBoozer.rowB B (X t) k' + rotationNumber B s X k k' t * JointBoozer.rowB B (X t) k
+
+/-- **M286 7.3 on one known leaf.** For `t < t₀` with `c(t)(k) ≠ 0`, `Z = R` on `S_t`, so
+`DX k = R`, and `DX(k' + q_B k) = (β/|B|²) B` with `β = lineRow ≠ 0` (the second row vanishes on
+`k' + q_B k`). Then `γ_t' = DX k' = (β/|B|²) B - q_B R`, `|π_⊥ γ_t'| = |β| |B × R|/(|B|² ρ)`, and
+`|β| ω |π_⊥ γ_t'| = β (⟨γ_t', R⟩/ρ² + q_B)`. The winding of the closed loop `γ_t` is an integer:
+`|β| Θ(t) = 2π β (q_B(t) + n)`. -/
+theorem advance_known_leaf (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) {t : ℝ} (ht : t ∈ I) (htt : t < t₀)
+    (hc : boozerRow B s X ((N : ℝ), (M : ℝ)) t ≠ 0) :
+    lineRow B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t ≠ 0 ∧
+      ∃ n : ℤ, |lineRow B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t| *
+          advance B Z X o e u₀ ((i : ℝ), (j : ℝ)) t =
+        lineRow B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t *
+          (2 * Real.pi * (rotationNumber B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t + n)) := by
+  set k' : ℝ × ℝ := ((i : ℝ), (j : ℝ)) with hk'
+  set k : ℝ × ℝ := ((N : ℝ), (M : ℝ)) with hk
+  have hch := hset.translation.family.chart t ht
+  have hF := JointBoozer.frameHyp_of_band hset.band
+  have he : ‖e‖ = 1 := hset.unit
+  have hmem : ∀ u, X t u ∈ leaf V s t := JointBoozer.chart_mem hch
+  have hZR : ∀ u, Z (X t u) = rotationField o e (X t u) := fun u =>
+    hknown t ⟨ht, htt⟩ (hmem u)
+  have hZk : ∀ u, fderiv ℝ (X t) u k = rotationField o e (X t u) := by
+    intro u
+    have h : Z (X t u) = fderiv ℝ (X t) u k := by
+      simpa using ((hset.translation.orbit t ht) u).1
+    rw [← h, hZR u]
+  obtain ⟨bθ, bφ, cθ, cφ, h1, h2⟩ := hch.coefficients
+  have hdv : ∀ u (v : ℝ × ℝ), fderiv ℝ (X t) u v =
+      v.1 • fderiv ℝ (X t) u (1, 0) + v.2 • fderiv ℝ (X t) u (0, 1) := by
+    intro u v
+    rw [← map_smul, ← map_smul, ← map_add]
+    congr 1
+    ext <;> simp
+  have hb : ∀ u (v : ℝ × ℝ), inner ℝ (B (X t u)) (fderiv ℝ (X t) u v) = v.1 * bθ + v.2 * bφ := by
+    intro u v
+    rw [hdv, inner_add_right, real_inner_smul_right, real_inner_smul_right, (h1 u).1, (h2 u).1]
+  have hcf : ∀ u (v : ℝ × ℝ),
+      inner ℝ (gradient s (X t u)) (cross (B (X t u)) (fderiv ℝ (X t) u v)) /
+        ‖gradient s (X t u)‖ ^ 2 = v.1 * cθ + v.2 * cφ := by
+    intro u v
+    rw [hdv, cross_add_right', cross_smul_right, cross_smul_right, inner_add_right,
+      real_inner_smul_right, real_inner_smul_right, add_div, mul_div_assoc, mul_div_assoc,
+      (h1 u).2, (h2 u).2]
+  have hck : boozerRow B s X k t = k.1 * cθ + k.2 * cφ := hcf 0 k
+  have hck' : boozerRow B s X k' t = k'.1 * cθ + k'.2 * cφ := hcf 0 k'
+  have hbk : JointBoozer.rowB B (X t) k = k.1 * bθ + k.2 * bφ := hb 0 k
+  have hbk' : JointBoozer.rowB B (X t) k' = k'.1 * bθ + k'.2 * bφ := hb 0 k'
+  set q := rotationNumber B s X k k' t with hq
+  set β := lineRow B s X k k' t with hβ
+  set v : ℝ × ℝ := k' + q • k with hv
+  have hc0 : k.1 * cθ + k.2 * cφ ≠ 0 := by rw [← hck]; exact hc
+  have hcv : v.1 * cθ + v.2 * cφ = 0 := by
+    simp only [hv, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    have key : ∀ x : ℝ, x * (k.1 * cθ + k.2 * cφ) = -(k'.1 * cθ + k'.2 * cφ) →
+        (k'.1 + x * k.1) * cθ + (k'.2 + x * k.2) * cφ = 0 := by
+      intro x hx; linear_combination hx
+    apply key
+    rw [hq, rotationNumber, hck, hck']
+    exact div_mul_cancel₀ _ hc0
+  have hβv : ∀ u, inner ℝ (B (X t u)) (fderiv ℝ (X t) u v) = β := by
+    intro u
+    rw [hb u v, hβ, lineRow, hbk, hbk', ← hq]
+    simp only [hv, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    ring
+  have hDXv : ∀ u, fderiv ℝ (X t) u v = (β / ‖B (X t u)‖ ^ 2) • B (X t u) := by
+    intro u
+    have hy := (hmem u).1
+    have hnum : inner ℝ (gradient s (X t u)) (cross (B (X t u)) (fderiv ℝ (X t) u v)) = 0 := by
+      have h := hcf u v
+      rw [hcv, div_eq_zero_iff] at h
+      exact h.resolve_right (pow_ne_zero 2 (norm_ne_zero_iff.2 (hF.regular _ hy)))
+    rw [← hβv u]
+    exact eq_smul_of_cross (hF.regular _ hy) (hF.nonzero _ hy) (hF.tangent _ hy)
+      (JointBoozer.chart_tangent hF hch u v) hnum
+  have hdk' : ∀ u, fderiv ℝ (X t) u k' =
+      (β / ‖B (X t u)‖ ^ 2) • B (X t u) + (-q) • rotationField o e (X t u) := by
+    intro u
+    have : k' = v - q • k := by simp [hv]
+    rw [this, map_sub, map_smul, hDXv u, hZk u, neg_smul, sub_eq_add_neg]
+  have hβ0 : β ≠ 0 := by
+    intro h0
+    have hv0 : fderiv ℝ (X t) 0 v = 0 := by rw [hDXv 0, h0, zero_div, zero_smul]
+    have hvz : v = 0 := hch.immersion 0 (by rw [hv0, map_zero])
+    have e1 : (i : ℝ) = -(q * N) := by
+      have := congrArg Prod.fst hvz; simp [hv, hk', hk] at this; linarith
+    have e2 : (j : ℝ) = -(q * M) := by
+      have := congrArg Prod.snd hvz; simp [hv, hk', hk] at this; linarith
+    have hij' : (i : ℝ) * M - j * N = 1 := by exact_mod_cast hij
+    rw [e1, e2] at hij'
+    ring_nf at hij'
+    norm_num at hij'
+  have hBR0 : ∀ u, cross (B (X t u)) (rotationField o e (X t u)) ≠ 0 := by
+    intro u h0
+    apply hc0
+    rw [← hcf u k, hZk u, h0, inner_zero_right, zero_div]
+  have hR0 : ∀ u, rotationField o e (X t u) ≠ 0 := fun u h0 =>
+    hBR0 u (by rw [h0, cross_zero_right])
+  have hLag : ∀ a b : E3, ‖a‖ ^ 2 * ‖b‖ ^ 2 - inner ℝ a b ^ 2 = ‖cross a b‖ ^ 2 := by
+    intro a b
+    simp only [norm_sq_eq_sum3, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]
+    ring
+  -- the integrand, pointwise
+  have hpt : ∀ u, |β| * (advanceDensity B Z o e (X t u) *
+      meridianSpeed o e (X t u) (fderiv ℝ (X t) u k')) =
+      β * (inner ℝ (fderiv ℝ (X t) u k') (rotationField o e (X t u)) /
+        ‖rotationField o e (X t u)‖ ^ 2 + q) := by
+    intro u
+    have hy := (hmem u).1
+    have hF0 : 0 < ‖B (X t u)‖ ^ 2 := pow_pos (norm_pos_iff.2 (hF.nonzero _ hy)) 2
+    have hRn : 0 < ‖rotationField o e (X t u)‖ := norm_pos_iff.2 (hR0 u)
+    have hBRn : 0 < ‖cross (B (X t u)) (rotationField o e (X t u))‖ := norm_pos_iff.2 (hBR0 u)
+    unfold advanceDensity angularPairing meridianSpeed
+    rw [hZR u, hdk' u, meridian_speed_sq _ _ _ _ hRn.ne', hLag, inner_add_left,
+      real_inner_smul_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
+    generalize ‖B (X t u)‖ ^ 2 = F at hF0 ⊢
+    generalize inner ℝ (B (X t u)) (rotationField o e (X t u)) = A' at ⊢
+    generalize ‖cross (B (X t u)) (rotationField o e (X t u))‖ = c at hBRn ⊢
+    generalize ‖rotationField o e (X t u)‖ = r at hRn ⊢
+    have hsq : (|β| / F * c / r) ^ 2 = (β / F) ^ 2 * c ^ 2 / r ^ 2 := by
+      rw [show (β / F) ^ 2 = (|β| / F) ^ 2 by rw [div_pow, div_pow, sq_abs]]; ring
+    have hs : Real.sqrt ((β / F) ^ 2 * c ^ 2 / r ^ 2) = |β| / F * c / r := by
+      rw [← hsq]
+      exact Real.sqrt_sq (div_nonneg (mul_nonneg (div_nonneg (abs_nonneg β) hF0.le) hBRn.le)
+        hRn.le)
+    rw [hs]
+    have hab : |β| * |β| = β * β := by rw [← sq, ← sq, sq_abs]
+    calc |β| * (A' / (r * c) * (|β| / F * c / r)) = (|β| * |β|) * A' / (F * r ^ 2) := by
+          field_simp
+      _ = (β * β) * A' / (F * r ^ 2) := by rw [hab]
+      _ = β * ((β / F * A' + -q * r ^ 2) / r ^ 2 + q) := by field_simp; ring
+  -- the loop and its winding
+  have hγd : ∀ ϑ, HasDerivAt (fun ϑ : ℝ => X t (u₀ + ϑ • k'))
+      (fderiv ℝ (X t) (u₀ + ϑ • k') k') ϑ := by
+    intro ϑ
+    have hX : HasFDerivAt (X t) (fderiv ℝ (X t) (u₀ + ϑ • k')) (u₀ + ϑ • k') :=
+      ((hch.contDiff.differentiable one_ne_zero) _).hasFDerivAt
+    have hl : HasDerivAt (fun ϑ : ℝ => u₀ + ϑ • k') k' ϑ := by
+      simpa using ((hasDerivAt_id ϑ).smul_const k').const_add u₀
+    exact hX.comp_hasDerivAt ϑ hl
+  have hγc : ContDiff ℝ 1 (fun ϑ : ℝ => X t (u₀ + ϑ • k')) :=
+    hch.contDiff.comp (contDiff_const.add (contDiff_id.smul contDiff_const))
+  have hper : X t (u₀ + (2 * Real.pi) • k') = X t (u₀ + (0 : ℝ) • k') := by
+    rw [hch.fibers]
+    constructor
+    · exact ⟨i, by simp [hk']; ring⟩
+    · exact ⟨j, by simp [hk']; ring⟩
+  obtain ⟨n, hn⟩ := winding_integral (γ := fun ϑ : ℝ => X t (u₀ + ϑ • k')) he hγc
+    (fun ϑ => hR0 _) hper
+  refine ⟨hβ0, n, ?_⟩
+  have hRc : Continuous (fun ϑ : ℝ => rotationField o e (X t (u₀ + ϑ • k'))) :=
+    (continuous_iff_continuousAt.2 fun y =>
+      (QS.IsodynamicJoin.hasFDerivAt_rot o e y).continuousAt).comp hγc.continuous
+  have hcont : Continuous (fun ϑ : ℝ =>
+      inner ℝ (deriv (fun ϑ : ℝ => X t (u₀ + ϑ • k')) ϑ)
+          (rotationField o e (X t (u₀ + ϑ • k'))) /
+        ‖rotationField o e (X t (u₀ + ϑ • k'))‖ ^ 2) :=
+    ((hγc.continuous_deriv le_rfl).inner hRc).div (hRc.norm.pow 2) fun ϑ =>
+      pow_ne_zero 2 (norm_ne_zero_iff.2 (hR0 _))
+  unfold advance
+  rw [← intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_congr (g := fun ϑ : ℝ => β *
+      (inner ℝ (deriv (fun ϑ : ℝ => X t (u₀ + ϑ • k')) ϑ)
+          (rotationField o e (X t (u₀ + ϑ • k'))) /
+        ‖rotationField o e (X t (u₀ + ϑ • k'))‖ ^ 2 + q))
+      (fun ϑ _ => by simp only; rw [(hγd ϑ).deriv]; exact hpt _),
+    intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_add (hcont.intervalIntegrable _ _) intervalIntegrable_const,
+    intervalIntegral.integral_const, hn, smul_eq_mul]
+  ring
+
 /-- The cubic of J1 with the three roots, factored (the Vandermonde argument of J1.5). -/
 theorem cubic_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
     (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
