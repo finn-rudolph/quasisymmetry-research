@@ -133,6 +133,82 @@ theorem hasDerivAt_fF_col {K P : ℝ → ℝ} {k p ρ ψ : ℝ} (hK : HasDerivAt
   have := (hK.sub ((hP.mul_const (ρ ^ 2)).div_const 2)).const_mul ρ
   exact this
 
+
+/-! ### The hodograph map -/
+
+theorem analyticAt_cF_comp {K P a r : ℝ → ℝ} {q : ℝ × ℝ} (hK : AnalyticAt ℝ K q.1)
+    (hP : AnalyticAt ℝ P q.1) (ha : AnalyticAt ℝ a q.1) (hr : AnalyticAt ℝ r q.2) :
+    AnalyticAt ℝ (fun q : ℝ × ℝ => cF K P a (r q.2) q.1) q := by
+  have hR : AnalyticAt ℝ (fun q : ℝ × ℝ => r q.2) q := hr.comp_of_eq analyticAt_snd rfl
+  have hK' : AnalyticAt ℝ (fun q : ℝ × ℝ => K q.1) q := hK.comp_of_eq analyticAt_fst rfl
+  have hP' : AnalyticAt ℝ (fun q : ℝ × ℝ => P q.1) q := hP.comp_of_eq analyticAt_fst rfl
+  have ha' : AnalyticAt ℝ (fun q : ℝ × ℝ => a q.1) q := ha.comp_of_eq analyticAt_fst rfl
+  simp only [cF, fF]
+  exact ((hR.fun_pow 2).fun_sub ha').fun_sub
+    ((hR.fun_mul (hK'.fun_sub ((hP'.fun_mul (hR.fun_pow 2)).div_const))).fun_pow 2)
+
+theorem analyticAt_invSqrt {C : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hC : AnalyticAt ℝ C q) (hpos : 0 < C q) :
+    AnalyticAt ℝ (fun q => (Real.sqrt (C q))⁻¹) q :=
+  ((hC.contDiffAt.sqrt hpos.ne').analyticAt).inv (Real.sqrt_pos.mpr hpos).ne'
+
+/-- **The lifts commute along the flux**: the `ψ`-derivative of the defect
+`Y_t + r' f/√c + z'` vanishes when `Y_ψ = 1/√c(r(t), ψ)`. -/
+theorem lift_defect_deriv {K a P K' a' P' : ℝ → ℝ} {ε : ℝ}
+    (dK : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt K (K' ψ) ψ)
+    (da : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt a (a' ψ) ψ)
+    (dP : ∀ ψ ∈ Ioo (-ε) ε, HasDerivAt P (P' ψ) ψ)
+    (e0 : ∀ ψ ∈ Ioo (-ε) ε, K ψ ^ 2 - 1 - a ψ * K' ψ + K ψ * a' ψ / 2 = 0)
+    (e1 : ∀ ψ ∈ Ioo (-ε) ε, K' ψ - 2 * K ψ * P ψ + a ψ * P' ψ / 2 - P ψ * a' ψ / 4 = 0)
+    (e2 : ∀ ψ ∈ Ioo (-ε) ε, 3 * P ψ ^ 2 / 4 - P' ψ / 2 = 0)
+    {r r' : ℝ → ℝ} {w : ℝ} {Y : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hq : q.1 ∈ Ioo (-ε) ε)
+    (hcq : 0 < cF K P a (r q.2) q.1) (hrq : HasDerivAt r (r' q.2) q.2) (hY : AnalyticAt ℝ Y q)
+    (hYh : d₁ Y =ᶠ[𝓝 q] fun q => (Real.sqrt (cF K P a (r q.2) q.1))⁻¹)
+    (hh : DifferentiableAt ℝ (fun q : ℝ × ℝ => (Real.sqrt (cF K P a (r q.2) q.1))⁻¹) q) :
+    HasDerivAt (fun ψ => d₂ Y (ψ, q.2) +
+      r' q.2 * fF K P (r q.2) ψ / Real.sqrt (cF K P a (r q.2) ψ) + w) 0 q.1 := by
+  have hS : 0 < Real.sqrt (cF K P a (r q.2) q.1) := Real.sqrt_pos.mpr hcq
+  have hS2 : Real.sqrt (cF K P a (r q.2) q.1) ^ 2 = cF K P a (r q.2) q.1 := Real.sq_sqrt hcq.le
+  have hcolh := ((hasDerivAt_cF_rad (K := K) (P := P) (a := a) (ψ := q.1) hrq).sqrt
+    hcq.ne').inv hS.ne'
+  have hd2h := d₂_eq_of_col hh hcolh
+  have hmix : d₁ (d₂ Y) q =
+      d₂ (fun q : ℝ × ℝ => (Real.sqrt (cF K P a (r q.2) q.1))⁻¹) q := by
+    rw [← d₂_d₁ hY]
+    exact (d₂_eventuallyEq hYh).self_of_nhds
+  have hrow := hasDerivAt_row' (analyticAt_d₂ hY).differentiableAt
+  rw [hmix, hd2h] at hrow
+  have hf := hasDerivAt_fF_col (ρ := r q.2) (dK _ hq) (dP _ hq)
+  have hc := hasDerivAt_cF_col (K := K) (P := P) (a := a) (u := fun s => s) (ρ := r q.2)
+    (dK _ hq) (dP _ hq) (da _ hq) (hasDerivAt_id' q.1)
+  have hq2 := (hf.const_mul (r' q.2)).div (hc.sqrt hcq.ne') hS.ne'
+  have htot := (hrow.add hq2).add (hasDerivAt_const q.1 w)
+  refine htot.congr_deriv ?_
+  have comm := commutator (ρ := r q.2) (e0 _ hq) (e1 _ hq) (e2 _ hq)
+  have key : -(2 * r q.2 - 2 * fF K P (r q.2) q.1 * (K q.1 - 3 * P q.1 * r q.2 ^ 2 / 2)) +
+      2 * (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2)) * Real.sqrt (cF K P a (r q.2) q.1) ^ 2 -
+      fF K P (r q.2) q.1 * (-a' q.1 - 2 * fF K P (r q.2) q.1 *
+        (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2))) = 0 := by
+    rw [hS2]
+    simp only [cF, fF]
+    linear_combination comm
+  have e : -((2 * r q.2 - 2 * fF K P (r q.2) q.1 * (K q.1 - 3 * P q.1 * r q.2 ^ 2 / 2)) *
+        r' q.2 / (2 * Real.sqrt (cF K P a (r q.2) q.1))) /
+        Real.sqrt (cF K P a (r q.2) q.1) ^ 2 +
+      ((r' q.2 * (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2))) *
+          Real.sqrt (cF K P a (r q.2) q.1) -
+        r' q.2 * fF K P (r q.2) q.1 *
+          ((-a' q.1 - 2 * fF K P (r q.2) q.1 * (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2))) * 1 /
+            (2 * Real.sqrt (cF K P a (r q.2) q.1)))) /
+        Real.sqrt (cF K P a (r q.2) q.1) ^ 2 + 0 =
+      r' q.2 / (2 * Real.sqrt (cF K P a (r q.2) q.1) ^ 3) *
+        (-(2 * r q.2 - 2 * fF K P (r q.2) q.1 * (K q.1 - 3 * P q.1 * r q.2 ^ 2 / 2)) +
+          2 * (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2)) * Real.sqrt (cF K P a (r q.2) q.1) ^ 2 -
+          fF K P (r q.2) q.1 * (-a' q.1 - 2 * fF K P (r q.2) q.1 *
+            (r q.2 * (K' q.1 - P' q.1 * r q.2 ^ 2 / 2)))) := by
+    field_simp
+    ring
+  exact e.trans (by rw [key, mul_zero])
+
 /-! ### From the gradient to the equations -/
 
 /-- **Unit strength and Grad–Shafranov from `∇φ = (f, √c)`**: `f² + c + a = ρ²`, and
