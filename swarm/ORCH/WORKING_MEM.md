@@ -95,6 +95,8 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    Opus, 4-5), M287 (M181 Prop A for B4.4, Fable, 6-7), M288 (rows R.1-R.6, Fable, 8-9 after M277), M289 (the
    user 09:56: shear iota' at a single QS surface, smooth vs analytic; Fable, 10-11 after M278's referee).
    Brief writers for M286-M289 running.
+16. **10:00:** X317 RUNNING (09:56), M288 RUNNING (09:56), M286 RUNNING (09:58). M277 ENDED 09:57, Opus referee on 8-9.
+   M290 (the user: OPEN_QUESTIONS Question 4, **Opus max**, with brief writer) brief writer started 10:00.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
