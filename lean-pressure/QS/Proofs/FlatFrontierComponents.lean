@@ -4,6 +4,7 @@ public import QS.Proofs.FlatFrontierDirections
 import QS.Proofs.FlatFrontierShearSource
 import QS.Proofs.FlatFrontierWeight
 import QS.Proofs.FlatFrontierPitch
+import QS.Proofs.FlatFrontierPhaseSource
 import QS.Proofs.JointBoozerActionVector
 
 /-! S.1–2 and the uniform estimates in S.4–7. -/
@@ -74,14 +75,17 @@ theorem components (hJ2 : IsodynamicJoinShear) (d : FlatCollar) (hv : d.Valid)
 
 /-- **S.4, second part**: on components of slope `r`, `Ĉ_r i n h_n = -(p'/b) σ_n + 𝔈²`,
 uniformly in the component and in `r`. From the row (3) `B_* h = p' σ + 𝔔` and the exact phase. -/
-theorem phase_source (_hC : FlatFrontierEstimates) (_hJ2 : IsodynamicJoinShear) (d : FlatCollar)
-    (_hv : d.Valid) (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (k' : ℤ × ℤ)
+theorem phase_source (hC : FlatFrontierEstimates) (_hJ2 : IsodynamicJoinShear) (d : FlatCollar)
+    (hv : d.Valid) (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) (k' : ℤ × ℤ)
     (_hk' : d.IsComplement k') :
     ∀ ε₀ : ℝ, ∀ G : E3 → E3, d.IsLevelMap ε₀ G → ∀ θ γ : ℝ × ℝ → ℝ,
       d.IsAngleLift ε₀ G k' θ γ →
       d.ModeBoundOn 2 {p | ∃ J r, d.IsSlopeComponent ε₀ k' J r ∧
         p = (J, fun n y => (d.phaseCoeff θ γ r y : ℂ) * (Complex.I * n) * d.sourceMode G n y +
-          ((d.pPrime G y / d.bRef y : ℝ) : ℂ) * d.sigmaMode G n y)} := sorry
+          ((d.pPrime G y / d.bRef y : ℝ) : ℂ) * d.sigmaMode G n y)} := by
+  intro ε₀ G hG θ γ hθ
+  obtain ⟨-, -, -, -, -, hs, -⟩ := hC d hv hjet
+  exact FrontierMarked.phase_source hv hG hθ hs
 
 /-- **S.5** (uniformity in the slope). The normalized `Ĉ_r/b_r`, `Ĵ_r/b_r`, `ĝ_r/b_r²` are bounded
 in every `C^j` on the collar uniformly in `r ∈ ℝ`; they are affine (quadratic for `ĝ`) in the
