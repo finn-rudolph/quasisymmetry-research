@@ -1,4 +1,4 @@
-STATUS 17:23 | now: done; shear_formula proved up to 1 named lemma advance_first_variation_frame (FV speed variation + C.2 F3), result.md final | since last: leaf_Romega, leaf_alpha proved; origin/swarm merged; final root build and axioms OK | next: none
+STATUS 17:57 | now: session 2, proving advance_first_variation_frame via 2D reduction (fv_point pointwise identity in scratch) | since last: meridian_loop exports g, z', DX k'; FV file (mixed_partials, fv_plane); integrability from advance_hasDerivAt_integral; frame_expand, decomp_2d, curv_identity (F3 1D form) in scratch | next: finish fv_point, assemble FTC + periodicity, move into Transfer
 
 # M323 notes
 
@@ -43,3 +43,8 @@ join by Cl; dN_T gives -alpha k |sigma|; the beta-term is a th-derivative, integ
 (ii) C.2 (F2) X(G^2) = F0 Xx + x Phi1 - 2 A A1 (needs X F = Phi1, X<B,Z> = A1 from the 1-jet and Cl
 for |Z|^2 = x across S0) and (F3) l k = P x/G^2 + A^2 U/G^4 (from (N): nabla_B B = P G N_perp);
 (F1) is inner_gradient_xsq, C.3 is leaf_shear_integrand.
+
+
+## Session 2 (17:30-20:50)
+
+- Route for `advance_first_variation_frame`: 2D reduction in the parameter plane (t, ϑ). φ₁ = ρ∘Γ, φ₂ = z∘Γ, Ω = ω∘Γ. Generic first variation `fv_plane` (new file `IsodynamicJoinShearFV.lean`). Then pointwise identity `fv_point`: ∂_t(ΩS) − ∂_ϑQ = w·(Xω/|G|² − ω ℓk)·S, with E1 (Dω(V) = β̃Dω(W) + (w/H)Dω(G), rest along R, `leaf_Romega`), α relation (`leaf_alpha` + frame), `decomp_2d`, and F3 as `curv_identity` (Gr c1 + Gz c2 = H ℓk S²; orientation checked: b = l·(−Gz, Gr) with l = −μ/ρ).
