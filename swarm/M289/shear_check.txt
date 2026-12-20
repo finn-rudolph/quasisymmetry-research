@@ -1,0 +1,3 @@
+screw pinch: lhs - rhs = 0
+screw pinch: (***) residual = 0
+PASS
