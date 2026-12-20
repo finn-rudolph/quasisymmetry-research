@@ -1,0 +1,289 @@
+
+====================================================================================================
+LAYER A. Abstract rows with forcing (names of QS.Meridian.High.Data)
+====================================================================================================
+hypotheses: (4a) P y = al y + be d + ga u + ph1      (4b) P u = B D y + py y + pd d + pu u + ph2
+            (4c) X y = c e + de h + jy y + jd d + ju u + ph3   (4d) X d = f D u + ly y + ld d + lu u + ph4
+            e := P d,  s := X u - c B D d,  P h = phh,  w := X h + A X s,  r := A X h
+            bracket X P x = P X x + kap P x + m D x;  T c = -jd;  T de = al de - c H;  T A = 0;  ga = A H c
+A1  c*P e = be f D u + ga (s + c B D d) - (m + ju B) D y + al c e + c H h + eps_y y + eps_d d + eps_u u + S_e
+  eps_y        = (X al) - (T jy) + be*ly - al*kap - ju*py
+  eps_d        = (X be) - (T jd) + al*jd + be*ld - be*jy - be*kap - ju*pd
+  eps_u        = -(T ju) + al*ju + be*lu - ju*pu + A*H*(X c) + A*(X H)*c + H*(X A)*c - A*H*c*jy - A*H*c*kap
+  S_e          = (X ph1) - (P ph3) + al*ph3 + be*ph4 - de*phh - ju*ph2 - jy*ph1 - kap*ph1
+A2  X e = f B D^2 y + D ((f py + lu B) y + U1 d + U2 u) + nu_y y + nu_d d + nu_u u + (ld + kap) e + S_x
+  nu_y         = (T ly) + al*ly + lu*py
+  nu_d         = (T ld) + be*ly + lu*pd
+  nu_u         = (T lu) + lu*pu + A*H*c*ly
+  S_x          = (P ph4) + lu*ph2 + ly*ph1 + D*f*ph2
+A3  P s = D (Ys y + Cd d + V1 u + I h) + sg_y y + sg_d d + sg_u u + py c e + pu s + py de h + S_s
+  Ys           = (X B) + B*jy - B*kap
+  sg_y         = (X py) + jy*py + ly*pd - kap*py
+  sg_d         = (X pd) + jd*py + ld*pd - kap*pd
+  sg_u         = (X pu) + ju*py + lu*pd - kap*pu
+  S_s          = (X ph2) + pd*ph4 + ph3*py - kap*ph2 + B*D*ph3
+    (the D e terms cancel: B D c e from X(P u) against c B D e from P(c B D d))
+A4  constraint (6):  0 = X(P e) - P(X e) - kap P e - m D e = H w + sum_x k_x x + S_0   (no r, no A^-1)
+    with a_x, b_x the coefficients of P e, X e (A1, A2), a_e = al, b_e = ld + kap:
+    k_y = X a_y - T b_y + a_y jy + a_d ly - b_u (B D + py) - (b_e + kap) a_y
+    k_d = X a_d - T b_d + a_y jd + a_d ld + a_u c B D + al b_d - b_y be - b_u pd - (b_e + kap) a_d
+    k_u = X a_u - T b_u + a_y ju + a_d (f D + lu) + al b_u - b_y ga - b_u pu - (b_e + kap) a_u
+    k_e = X al - T b_e + a_y c - b_d - kap al - m D
+    k_s = X a_s + a_u - (b_e + kap) a_s          k_h = X a_h + a_y de - (b_e + kap) a_h
+    S_0 = X(S_e/c) - P S_x + a_y ph3 + a_d ph4 + al S_x - b_y ph1 - b_u ph2 - (b_e + kap) S_e/c
+    coefficients of the powers of D (D-free; lowest power first):
+      k_y[D^0] = -(T (T ly)) + ci*(X (X al)) - (T al)*ly - (T ly)*al - (T py)*lu - ci*(X (T jy)) - 2*(T lu)*py + (T jy)*(X c)*ci^2 + ci*(T jy)*ld + ci*(X al)*jy + ci*(X ly)*be - ci*(T jd)*ly - ci*(T jy)*jy - (X al)*(X c)*ci^2 - ci*(X al)*ld - ci*(X ju)*py - ci*(X kap)*al - ci*(X py)*ju - lu*pu*py - 3*ci*(X al)*kap + 2*ci*(T jy)*kap + 2*ci*(X be)*ly + 2*ci*al*kap^2 + (X c)*al*ci^2*kap + (X c)*ci^2*ju*py + ci*al*jd*ly + ci*al*kap*ld + ci*ju*ld*py - (X c)*be*ci^2*ly - ci*al*jy*kap - ci*ju*jy*py - ci*ju*ly*pd - 3*ci*be*kap*ly + 2*ci*ju*kap*py - A*H*c*ly*py
+      k_y[D^1] = -(T B)*lu - (T py)*f - ci*(X m) - 2*B*(T lu) - 2*(T f)*py + (X c)*ci^2*m + ci*ld*m - ci*B*(X ju) - B*lu*pu - ci*(X B)*ju - f*pu*py - ci*jy*m + 2*ci*kap*m + B*(X c)*ci^2*ju + ci*B*ju*ld - ci*B*ju*jy + 2*ci*B*ju*kap
+      k_y[D^2] = -(T B)*f - 2*B*(T f) - B*f*pu
+      k_d[D^0] = -(T (T ld)) + (T ld)*al + ci*(X (X be)) - (T be)*ly - (T pd)*lu - ci*(X (T jd)) - 2*(T lu)*pd - 2*(T ly)*be + (T jd)*(X c)*ci^2 + ci*(X be)*ld + ci*(X jd)*al + ci*(X ld)*be + al*lu*pd - ci*(T jy)*jd - (X be)*(X c)*ci^2 - ci*(X be)*jy - ci*(X ju)*pd - ci*(X jy)*be - ci*(X kap)*be - ci*(X pd)*ju - be*lu*py - lu*pd*pu - 3*ci*(X be)*kap + 2*ci*(T jd)*kap + 2*ci*(X al)*jd + 2*ci*be*kap^2 + (X c)*be*ci^2*jy + (X c)*be*ci^2*kap + (X c)*ci^2*ju*pd + ci*be*jd*ly - (X c)*al*ci^2*jd - (X c)*be*ci^2*ld - ci*jd*ju*py - 3*ci*al*jd*kap - 2*ci*be*kap*ld + 2*ci*be*jy*kap + 2*ci*ju*kap*pd - A*H*c*ly*pd
+      k_d[D^1] = -(T m) + al*m - B*(T ju) - (T pd)*f - 2*(T f)*pd + B*al*ju + al*f*pd - B*ju*pu - be*f*py - f*pd*pu - ci*jd*m + A*H*(X B)*c - ci*B*jd*ju + 2*A*B*H*(X c) + 2*A*B*(X H)*c + 2*B*H*(X A)*c - A*B*H*c*jy - 3*A*B*H*c*kap
+      k_u[D^0] = -(T (T lu)) + A*(X (X H)) + H*(X (X A)) + (T lu)*al - (T pu)*lu - ci*(X (T ju)) - lu*pu^2 - 2*(T lu)*pu + 2*(X A)*(X H) + (T ju)*(X c)*ci^2 + ci*(T ju)*ld + ci*(X ju)*al + ci*(X lu)*be + al*lu*pu - A*H*(X jy) - A*H*(X kap) - A*(X H)*jy - A*(X H)*ld - H*(X A)*jy - H*(X A)*ld - ci*(T jd)*lu - ci*(T jy)*ju - ci*(X ju)*pu - ci*(X pu)*ju - ci*ju^2*py - 3*A*(X H)*kap - 3*H*(X A)*kap + 2*A*H*kap^2 + 2*ci*(T ju)*kap + 2*ci*(X al)*ju + 2*ci*(X be)*lu + ci*A*H*(X (X c)) + A*H*jd*ly + A*H*jy*ld + A*H*kap*ld + ci*A*(X H)*(X c) + ci*H*(X A)*(X c) + (X c)*ci^2*ju*pu + ci*al*jd*lu + ci*be*ju*ly + ci*ju*ld*pu - A*H*(X c)^2*ci^2 - A*(T H)*c*ly - (X c)*al*ci^2*ju - (X c)*be*ci^2*lu - ci*al*ju*ld - ci*be*jy*lu - ci*ju*lu*pd - 3*ci*al*ju*kap - 3*ci*be*kap*lu - 2*A*H*(T ly)*c + 2*A*H*jy*kap + 2*ci*ju*kap*pu - ci*A*H*(X c)*ld - A*H*c*lu*py - A*H*c*ly*pu - 2*ci*A*H*(X c)*kap
+      k_u[D^1] = -(T (T f)) + (T f)*al - (T pu)*f - f*pu^2 - 2*(T f)*pu + ci*(X f)*be + al*f*pu - ci*B*ju^2 - ci*(T jd)*f - ci*ju*m + 2*ci*(X be)*f + ci*al*f*jd - (X c)*be*ci^2*f - ci*be*f*jy - ci*f*ju*pd - 3*ci*be*f*kap - A*H*c*f*py
+      k_e[D^0] = -(T jy) - (T kap) - 2*(T ld) + 2*(X al) - ju*py - lu*pd - 2*al*kap
+      k_e[D^1] = -3*m - B*ju - f*pd
+      k_s[D^0] = -ci*(T ju) + 2*A*(X H) + 2*H*(X A) + ci*al*ju + ci*be*lu - A*H*jy - A*H*ld - ci*ju*pu - 3*A*H*kap + ci*A*H*(X c)
+      k_s[D^1] = ci*be*f
+      k_h[D^0] = (X H) - H*ld - 2*H*kap + ci*(X al)*de - ci*(T jy)*de + ci*be*de*ly - ci*al*de*kap - ci*de*ju*py
+      k_h[D^1] = -ci*de*m - ci*B*de*ju
+A5  P r = -A m D h + A (X phh - kap phh)
+    P w = pu w + (I D + py de - bar) r - m D h + A sum_x w_x x + S_w   (uses pu = A bar; no A^-1)
+    with as_x the coefficients of P s (A3):
+    w_y = X as_y + as_y jy + as_d ly + as_e b_y - kap as_y
+    w_d = X as_d + as_y jd + as_d ld + as_u c B D + as_e b_d - kap as_d
+    w_u = X as_u + as_y ju + as_d (f D + lu) + as_e b_u - kap as_u
+    w_e = X as_e + as_y c + as_e b_e - kap as_e
+    w_s = X pu + as_u - kap pu - m D            w_h = X as_h + as_y de - kap as_h
+    S_w = X phh - kap phh + A (X S_s - kap S_s + as_y ph3 + as_d ph4 + as_e S_x)
+      w_y[D^0] = (X (X py)) + (X jy)*py + (X ly)*pd + jy^2*py + kap^2*py - (X kap)*py - 2*(X py)*kap + 2*(X pd)*ly + 2*(X py)*jy + (T ly)*c*py + c*lu*py^2 + jd*ly*py + jy*ly*pd + ld*ly*pd - 2*jy*kap*py - 2*kap*ly*pd + al*c*ly*py
+      w_y[D^1] = (X (X B)) + B*(X jy) + B*jy^2 + B*kap^2 - B*(X kap) - 2*(X B)*kap + 2*(X B)*jy + c*f*py^2 - (T B)*c*ly - 2*B*jy*kap + 2*B*jd*ly + B*c*lu*py + B*c*ly*pu
+      w_y[D^2] = B*c*f*py
+      w_d[D^0] = (X (X pd)) + (X jd)*py + (X ld)*pd + kap^2*pd + ld^2*pd - (X kap)*pd - 2*(X pd)*kap + 2*(X pd)*ld + 2*(X py)*jd + (T ld)*c*py + jd*jy*py + jd*ld*py + jd*ly*pd - 2*jd*kap*py - 2*kap*ld*pd + be*c*ly*py + c*lu*pd*py
+      w_d[D^1] = -(T B)*(X c) - (X (T B))*c + 2*B*(X jd) + 3*(X B)*jd + B*(X c)*pu + B*jd*jy + (T B)*c*kap + (X B)*c*pu + c*m*py - (T B)*c*ld - 3*B*jd*kap + 2*B*(X pu)*c + 2*B*jd*ld + B*c*ju*py + B*c*ld*pu + B*c*lu*pd + c*f*pd*py - 2*B*c*kap*pu
+      w_d[D^2] = B^2*c*ju - B*c*m + B*c*f*pd
+      w_u[D^0] = (X (X pu)) + (X ju)*py + (X lu)*pd + kap^2*pu - (X kap)*pu - 2*(X pu)*kap + 2*(X pd)*lu + 2*(X py)*ju + (T lu)*c*py + jd*lu*py + ju*jy*py + ju*ly*pd + ld*lu*pd - 2*ju*kap*py - 2*kap*lu*pd + c*lu*pu*py + A*H*c^2*ly*py
+      w_u[D^1] = -(X m) + B*(X ju) + (X f)*pd + kap*m + 2*(X B)*ju + 2*(X pd)*f + B*ju*jy + (T f)*c*py + f*jd*py + f*ld*pd - (T B)*c*lu - 2*B*ju*kap - 2*f*kap*pd + 2*B*jd*lu + B*c*lu*pu + c*f*pu*py
+      w_u[D^2] = -(T B)*c*f + 2*B*f*jd + B*c*f*pu
+      w_e[D^0] = (X c)*py + 2*(X py)*c + c*jy*py + c*ld*py + c*ly*pd - c*kap*py
+      w_e[D^1] = (X B)*c + B*c*jy - B*c*kap
+      w_s[D^0] = 2*(X pu) + ju*py + lu*pd - 2*kap*pu
+      w_s[D^1] = -2*m + B*ju + f*pd
+      w_h[D^0] = (X de)*py + 2*(X py)*de + de*jy*py + de*ly*pd - 2*de*kap*py
+      w_h[D^1] = B*(X de) + 2*(X B)*de + B*de*jy - 2*B*de*kap
+
+====================================================================================================
+LAYER A. Weights (D = lam^2; y,d,u,e,s,h,w,r of weights 0,1,1,2,3,1,5,3): R.1-R.5
+====================================================================================================
+R.1  P U = (lam M1 + M0 + lam^-1 M_-1 + lam^-2 M_-2 + lam^-3 M_-3) U + sources; every matrix D-free;
+     no w, r in the six rows.  Rows of the matrices (as linear forms in the scaled variables):
+       (P U)_y [lam^+1] = be*d + A*H*c*u
+       (P U)_y [lam^+0] = al*y
+       (P U)_d [lam^+1] = e
+       (P U)_u [lam^+1] = B*y
+       (P U)_u [lam^+0] = d*pd + pu*u
+       (P U)_u [lam^-1] = py*y
+       (P U)_e [lam^+1] = A*H*s + ci*be*f*u + A*B*H*c*d
+       (P U)_e [lam^+0] = al*e - ci*m*y - ci*B*ju*y
+       (P U)_e [lam^-1] = H*h + A*(X H)*u + H*(X A)*u + ci*(X be)*d - ci*(T jd)*d - ci*(T ju)*u + ci*al*d*jd + ci*al*ju*u + ci*be*d*ld + ci*be*lu*u - A*H*jy*u - A*H*kap*u - ci*be*d*jy - ci*be*d*kap - ci*d*ju*pd - ci*ju*pu*u + ci*A*H*(X c)*u
+       (P U)_e [lam^-2] = ci*(X al)*y - ci*(T jy)*y + ci*be*ly*y - ci*al*kap*y - ci*ju*py*y
+       (P U)_s [lam^+0] = pu*s - m*u + B*de*h + B*ju*u + f*pd*u - (T B)*c*d + 2*B*d*jd + B*c*d*pu
+       (P U)_s [lam^-1] = (X B)*y + B*jy*y + c*e*py - B*kap*y
+       (P U)_s [lam^-2] = (X pd)*d + (X pu)*u + d*jd*py + d*ld*pd + de*h*py + ju*py*u + lu*pd*u - d*kap*pd - kap*pu*u
+       (P U)_s [lam^-3] = (X py)*y + jy*py*y + ly*pd*y - kap*py*y
+       (P U)_h = 0 (homogeneous part)
+R.2  M1 U = (be d + ga u, e, B y, J u + ga B d + A H s, 0, 0)   [ga = A H c = A chi]
+R.3  P W = pu W + m_W(U, r) + ..., powers lam^0..lam^-5, no lam^1:
+       (P W) [lam^+0] = pu*w + B*de*r - 2*A*m*s + A*B*ju*s + A*f*pd*s + A*B^2*c*d*ju - A*B*c*d*m - A*(T B)*c*f*u + 2*A*B*f*jd*u + A*B*c*d*f*pd + A*B*c*f*pu*u
+       (P W) [lam^-1] = A*(X B)*c*e + A*B*c*e*jy - A*B*c*e*kap + A*B*c*f*py*y
+       (P W) [lam^-2] = -bar*r - h*m + de*py*r - A*(X m)*u + 2*A*(X pu)*s + A*B*(X de)*h + A*B*(X ju)*u + A*(X f)*pd*u + A*ju*py*s + A*kap*m*u + A*lu*pd*s - A*(T B)*(X c)*d - A*(X (T B))*c*d - 2*A*kap*pu*s + 2*A*B*(X jd)*d + 2*A*(X B)*de*h + 2*A*(X B)*ju*u + 2*A*(X pd)*f*u + 3*A*(X B)*d*jd + A*B*(X c)*d*pu + A*B*d*jd*jy + A*B*de*h*jy + A*B*ju*jy*u + A*(T B)*c*d*kap + A*(T f)*c*py*u + A*(X B)*c*d*pu + A*c*d*m*py + A*f*jd*py*u + A*f*ld*pd*u - A*(T B)*c*d*ld - A*(T B)*c*lu*u - 3*A*B*d*jd*kap - 2*A*B*de*h*kap - 2*A*B*ju*kap*u - 2*A*f*kap*pd*u + 2*A*B*(X pu)*c*d + 2*A*B*d*jd*ld + 2*A*B*jd*lu*u + A*B*c*d*ju*py + A*B*c*d*ld*pu + A*B*c*d*lu*pd + A*B*c*lu*pu*u + A*c*d*f*pd*py + A*c*f*pu*py*u - 2*A*B*c*d*kap*pu
+       (P W) [lam^-3] = A*(X (X B))*y + A*B*(X jy)*y + A*B*jy^2*y + A*B*kap^2*y + A*(X c)*e*py - A*B*(X kap)*y - 2*A*(X B)*kap*y + 2*A*(X B)*jy*y + 2*A*(X py)*c*e + A*c*e*jy*py + A*c*e*ld*py + A*c*e*ly*pd + A*c*f*py^2*y - A*(T B)*c*ly*y - A*c*e*kap*py - 2*A*B*jy*kap*y + 2*A*B*jd*ly*y + A*B*c*lu*py*y + A*B*c*ly*pu*y
+       (P W) [lam^-4] = A*(X (X pd))*d + A*(X (X pu))*u + A*(X de)*h*py + A*(X jd)*d*py + A*(X ju)*py*u + A*(X ld)*d*pd + A*(X lu)*pd*u + A*d*kap^2*pd + A*d*ld^2*pd + A*kap^2*pu*u - A*(X kap)*d*pd - A*(X kap)*pu*u - 2*A*(X pd)*d*kap - 2*A*(X pu)*kap*u + 2*A*(X pd)*d*ld + 2*A*(X pd)*lu*u + 2*A*(X py)*d*jd + 2*A*(X py)*de*h + 2*A*(X py)*ju*u + A*(T ld)*c*d*py + A*(T lu)*c*py*u + A*d*jd*jy*py + A*d*jd*ld*py + A*d*jd*ly*pd + A*de*h*jy*py + A*de*h*ly*pd + A*jd*lu*py*u + A*ju*jy*py*u + A*ju*ly*pd*u + A*ld*lu*pd*u - 2*A*d*jd*kap*py - 2*A*d*kap*ld*pd - 2*A*de*h*kap*py - 2*A*ju*kap*py*u - 2*A*kap*lu*pd*u + A*be*c*d*ly*py + A*c*d*lu*pd*py + A*c*lu*pu*py*u + A^2*H*c^2*ly*py*u
+       (P W) [lam^-5] = A*(X (X py))*y + A*(X jy)*py*y + A*(X ly)*pd*y + A*jy^2*py*y + A*kap^2*py*y - A*(X kap)*py*y - 2*A*(X py)*kap*y + 2*A*(X pd)*ly*y + 2*A*(X py)*jy*y + A*(T ly)*c*py*y + A*c*lu*py^2*y + A*jd*ly*py*y + A*jy*ly*pd*y + A*ld*ly*pd*y - 2*A*jy*kap*py*y - 2*A*kap*ly*pd*y + A*al*c*ly*py*y
+       (P r/lam^3) [lam^+0] = -A*h*m
+R.4  constraint = lam^5 (C5 + lam^-1 C4 + ... + lam^-5 C0)(U, W), all D-free, no r:
+       C5 = H*w + ci*be*f*s
+       C4 = -3*e*m - B*e*ju - (T B)*f*y - e*f*pd - 2*B*(T f)*y - B*f*pu*y
+       C3 = -(T (T f))*u - (T m)*d + (T f)*al*u + al*d*m - B*(T ju)*d - ci*(T ju)*s - (T pd)*d*f - (T pu)*f*u - f*pu^2*u - 2*(T f)*d*pd - 2*(T f)*pu*u + 2*A*(X H)*s + 2*H*(X A)*s + B*al*d*ju + ci*(X f)*be*u + al*d*f*pd + al*f*pu*u + ci*al*ju*s + ci*be*lu*s - A*H*jy*s - A*H*ld*s - B*d*ju*pu - ci*B*ju^2*u - ci*(T jd)*f*u - be*d*f*py - d*f*pd*pu - ci*d*jd*m - ci*de*h*m - ci*ju*m*u - ci*ju*pu*s - 3*A*H*kap*s + 2*ci*(X be)*f*u + A*H*(X B)*c*d + ci*A*H*(X c)*s + ci*al*f*jd*u - ci*B*d*jd*ju - ci*B*de*h*ju - (X c)*be*ci^2*f*u - ci*be*f*jy*u - ci*f*ju*pd*u - 3*ci*be*f*kap*u + 2*A*B*H*(X c)*d + 2*A*B*(X H)*c*d + 2*B*H*(X A)*c*d - A*B*H*c*d*jy - A*H*c*f*py*u - 3*A*B*H*c*d*kap
+       C2 = -(T jy)*e - (T kap)*e - 2*(T ld)*e + 2*(X al)*e - (T B)*lu*y - (T py)*f*y - ci*(X m)*y - e*ju*py - e*lu*pd - 2*B*(T lu)*y - 2*(T f)*py*y - 2*al*e*kap + (X c)*ci^2*m*y + ci*ld*m*y - ci*B*(X ju)*y - B*lu*pu*y - ci*(X B)*ju*y - f*pu*py*y - ci*jy*m*y + 2*ci*kap*m*y + B*(X c)*ci^2*ju*y + ci*B*ju*ld*y - ci*B*ju*jy*y + 2*ci*B*ju*kap*y
+       C1 = (X H)*h - (T (T ld))*d - (T (T lu))*u + A*(X (X H))*u + H*(X (X A))*u + (T ld)*al*d + (T lu)*al*u + ci*(X (X be))*d - H*h*ld - (T be)*d*ly - (T pd)*d*lu - (T pu)*lu*u - ci*(X (T jd))*d - ci*(X (T ju))*u - lu*pu^2*u - 2*H*h*kap - 2*(T lu)*d*pd - 2*(T lu)*pu*u - 2*(T ly)*be*d + 2*(X A)*(X H)*u + (T jd)*(X c)*ci^2*d + (T ju)*(X c)*ci^2*u + ci*(T ju)*ld*u + ci*(X al)*de*h + ci*(X be)*d*ld + ci*(X jd)*al*d + ci*(X ju)*al*u + ci*(X ld)*be*d + ci*(X lu)*be*u + al*d*lu*pd + al*lu*pu*u - A*H*(X jy)*u - A*H*(X kap)*u - A*(X H)*jy*u - A*(X H)*ld*u - H*(X A)*jy*u - H*(X A)*ld*u - ci*(T jd)*lu*u - ci*(T jy)*d*jd - ci*(T jy)*de*h - ci*(T jy)*ju*u - (X be)*(X c)*ci^2*d - ci*(X be)*d*jy - ci*(X ju)*d*pd - ci*(X ju)*pu*u - ci*(X jy)*be*d - ci*(X kap)*be*d - ci*(X pd)*d*ju - ci*(X pu)*ju*u - be*d*lu*py - d*lu*pd*pu - ci*ju^2*py*u - 3*A*(X H)*kap*u - 3*H*(X A)*kap*u - 3*ci*(X be)*d*kap + 2*A*H*kap^2*u + 2*ci*(T jd)*d*kap + 2*ci*(T ju)*kap*u + 2*ci*(X al)*d*jd + 2*ci*(X al)*ju*u + 2*ci*(X be)*lu*u + 2*ci*be*d*kap^2 + ci*A*H*(X (X c))*u + A*H*jd*ly*u + A*H*jy*ld*u + A*H*kap*ld*u + ci*A*(X H)*(X c)*u + ci*H*(X A)*(X c)*u + (X c)*be*ci^2*d*jy + (X c)*be*ci^2*d*kap + (X c)*ci^2*d*ju*pd + (X c)*ci^2*ju*pu*u + ci*al*jd*lu*u + ci*be*d*jd*ly + ci*be*de*h*ly + ci*be*ju*ly*u + ci*ju*ld*pu*u - A*H*(X c)^2*ci^2*u - A*(T H)*c*ly*u - (X c)*al*ci^2*d*jd - (X c)*al*ci^2*ju*u - (X c)*be*ci^2*d*ld - (X c)*be*ci^2*lu*u - ci*al*de*h*kap - ci*al*ju*ld*u - ci*be*jy*lu*u - ci*d*jd*ju*py - ci*de*h*ju*py - ci*ju*lu*pd*u - 3*ci*al*d*jd*kap - 3*ci*al*ju*kap*u - 3*ci*be*kap*lu*u - 2*A*H*(T ly)*c*u - 2*ci*be*d*kap*ld + 2*A*H*jy*kap*u + 2*ci*be*d*jy*kap + 2*ci*d*ju*kap*pd + 2*ci*ju*kap*pu*u - ci*A*H*(X c)*ld*u - A*H*c*d*ly*pd - A*H*c*lu*py*u - A*H*c*ly*pu*u - 2*ci*A*H*(X c)*kap*u
+       C0 = -(T (T ly))*y + ci*(X (X al))*y - (T al)*ly*y - (T ly)*al*y - (T py)*lu*y - ci*(X (T jy))*y - 2*(T lu)*py*y + (T jy)*(X c)*ci^2*y + ci*(T jy)*ld*y + ci*(X al)*jy*y + ci*(X ly)*be*y - ci*(T jd)*ly*y - ci*(T jy)*jy*y - (X al)*(X c)*ci^2*y - ci*(X al)*ld*y - ci*(X ju)*py*y - ci*(X kap)*al*y - ci*(X py)*ju*y - lu*pu*py*y - 3*ci*(X al)*kap*y + 2*ci*(T jy)*kap*y + 2*ci*(X be)*ly*y + 2*ci*al*kap^2*y + (X c)*al*ci^2*kap*y + (X c)*ci^2*ju*py*y + ci*al*jd*ly*y + ci*al*kap*ld*y + ci*ju*ld*py*y - (X c)*be*ci^2*ly*y - ci*al*jy*kap*y - ci*ju*jy*py*y - ci*ju*ly*pd*y - 3*ci*be*kap*ly*y + 2*ci*ju*kap*py*y - A*H*c*ly*py*y
+     C5 = J s + H w;  C4 = CY y + CE e
+R.5  C5(M1 U) = 0 (M1 has zero s and w rows)
+Pivots: coeff of u in P e = J D + eps_u/c;  coeff of s in (6) = J D + eps_u/c + X(A H) - (ld + 2 kap) A H
+
+====================================================================================================
+LAYER A. R.6: the weight-five part of P(constraint)
+====================================================================================================
+L = T C5 + C5 M0 + C4 M1 = L_f(d,u) + c_s s + J I h + c_w W + H I r, with
+  L_f = S1 (be d + ga u) - 4 m (ga B d + J u),   S1 := f Cd/c + CY = -2 (T(f B) - f B jd/c) = -2 T(c f B)/c
+  c_s = T J + pu J - 5 m A H,   c_w = T H + pu H,   h pivot J I,   r coefficient H I
+  (V1 + CE = -4 m and the form of S1 are identities of the abstract layer)
+Lemma G on rows 1, 2 (--deep): row 1 has 1353 terms, row 2 has 5447; weight(row 2) <= 6 and its part of weight 6 is L o M1  [35 s]
+Slow factor: with (d,u,s) = (A ga H, -A be H, Delta) [ker M1],
+  J Delta c_w - H L(null) = Delta (J T H - H T J + A m H^2), from  L_d ga - L_u be = 4 m Delta
+E1b Steps 2-3: det(phi1,phi2) = Delta; r Mf = (B ru,0,0,rd); r Mf^2 = (0, r N2, 0); det N2 = -B Delta;
+  det(r, r N2) = J rd^2 - B be ru^2
+Transverse D-degrees on (y,d,u,e,Pe) [-1 = absent]: [(0, 0, 0, 0, -1), (0, 0, 1, -1, -1), (2, 1, 1, 0, -1), (2, 2, 2, 1, 0)]
+Orders of derivatives of the forcings (number of T/X/P applied):
+   P e  {'ph1': 1, 'ph2': 0, 'ph3': 1, 'ph4': 0, 'phh': 0}
+   X e  {'ph1': 0, 'ph2': 0, 'ph4': 1}
+   P s  {'ph2': 1, 'ph3': 0, 'ph4': 0}
+   (6)  {'ph1': 2, 'ph2': 1, 'ph3': 2, 'ph4': 2, 'phh': 1}
+   P w  {'ph1': 0, 'ph2': 2, 'ph3': 1, 'ph4': 1, 'phh': 1}
+   P r  {'phh': 1}
+
+====================================================================================================
+LAYER K. Concrete coefficients (rows.py's free setting: T rho = t rho, T b = g b, T A = T dp = 0, X rho = z rho ell, X a = -ell k a)
+====================================================================================================
+  ell    = bi*rhoi
+  L      = A*bi
+  omega  = A*bi*rhoi^2
+  eta    = A^2*bi^2*rhoi^2
+  g      = -(q + t)
+values of the abstract coefficients:
+  c      = -bi*rhoi
+  de     = -bi
+  B      = -rhoi^2
+  A      = A
+  H      = -(A^2*t + b^2*q*rho^2 + b^2*rho^2*t)*rhoi*bi^2
+  kap    = k*bi*rhoi
+  m      = -(A*k + 2*A*z + A*(X b)*rho - (X A)*b*rho)*bi^2*rhoi^3
+  al     = -t*A^2*bi^2*rhoi^2
+  be     = -(A^2*z - b^2*k*rho^2)*bi^2*rhoi^2
+  f      = -(A^2 + b^2*rho^2)*bi^3*rhoi^3
+  py     = -2*A*t*bi*rhoi^2
+  pd     = -2*A*z*bi*rhoi^2
+  pu     = 2*t*A^2*bi^2*rhoi^2
+  bar    = 2*A*t*bi^2*rhoi^2
+  jy     = -k*bi*rhoi
+  jd     = q*bi*rhoi
+  ju     = (A*k + (X A)*b*rho - A*(X b)*rho)*rhoi*bi^2
+  ly     = -(A^2*t + b^2*q*rho^2 + b^2*rho^2*t)*bi^3*rhoi^3
+  ld     = -z*(A^2 + b^2*rho^2)*bi^3*rhoi^3
+  lu     = A*(A^2*t + b^2*q*rho^2 + b^2*rho^2*t)*rhoi^3*bi^4
+forcings: ph1 = Q sigma (Q = -(1+eta)/2), ph2 = -omega sigma, ph3 = 0, ph4 = f sigma/2, phh = dp sigma/b;  P sigma = -C D sigma
+identities: T c + jd = 0;  al de - T de = c H;  pu = A bar;  T A = 0;  jy + kap = 0;  de = c rho;
+  ga = A chi;  J = (1+eta) be;  I = 1/(b rho^2);  Delta = (1+eta) be^2 + A^2 chi^2/rho^2;
+  S1 = -4 f B0 hat S with hat S = q - t + eta q/(1+eta) = (1/2) T log(c f B0),  c f B0 = -(1+eta)/(b^2 rho^4)
+  hat S = 2 q + H/(rho (1+eta));  H = -rho (q + (1+eta) t);  pu - 2 T log b = -2 H/rho;  J c/Q = 2 be/(b rho)
+concrete values of the derived coefficients:
+  J      = -(A^2 + b^2*rho^2)*(A^2*z - b^2*k*rho^2)*bi^4*rhoi^4
+  M      = -2*A*(k + z)*bi*rhoi^2
+  I      = bi*rhoi^2
+  U1     = (2*A^3*z + (X A)*b^3*rho^3 - A*(X b)*b^2*rho^3 - A*b^2*k*rho^2)*bi^4*rhoi^5
+  U2     = -(2*A^4*t + b^4*q*rho^4 + 2*A^2*b^2*rho^2*t + 3*A^2*b^2*q*rho^2)*bi^5*rhoi^5
+  V1     = 2*(A^3*z - (X A)*b^3*rho^3 + A*(X b)*b^2*rho^3 + 2*A*b^2*rho^2*z)*bi^4*rhoi^5
+  Cd     = -2*(-A^2*t + b^2*q*rho^2 - b^2*rho^2*t)*bi^3*rhoi^5
+  CY     = -2*(A^4*t + b^4*q*rho^4 - b^4*rho^4*t + 3*A^2*b^2*q*rho^2)*bi^5*rhoi^7
+  CE     = 2*(-A^3*z - (X A)*b^3*rho^3 + A*(X b)*b^2*rho^3 + 2*A*b^2*k*rho^2 + 2*A*b^2*rho^2*z)*bi^4*rhoi^5
+  Ys     = 2*(k + z)*bi*rhoi^3
+  eps_y  = ((T k)*b^4*rho^4 + A^4*t*z - A^2*(X t)*b^3*rho^3 - b^4*k*rho^4*t + A^2*b^2*q*rho^2*z + 2*A^2*b^2*k*rho^2*t + 3*A^2*b^2*rho^2*t*z)*bi^5*rhoi^5
+  eps_d  = (A^4*z^2 + (X k)*b^5*rho^5 - (T q)*b^4*rho^4 - b^4*q^2*rho^4 - A^2*(X z)*b^3*rho^3 - b^4*k*rho^4*z + 3*A^2*b^2*rho^2*z^2 + A^2*b^2*k*rho^2*z - A^2*b^2*q*rho^2*t)*bi^5*rhoi^5
+  eps_u  = -((T (X A))*b^5*rho^5 + A^5*t*z + A*(T k)*b^4*rho^4 - A*(T (X b))*b^4*rho^5 - A*(X q)*b^5*rho^5 - A*(X t)*b^5*rho^5 - A^3*(X t)*b^3*rho^3 + A*b^4*k*q*rho^4 + A^3*b^2*q*rho^2*z - A*(X b)*b^4*q*rho^5 - A*(X b)*b^4*rho^5*t + 2*A^3*b^2*k*rho^2*t + 3*A^3*b^2*rho^2*t*z)*rhoi^5*bi^6
+  nu_y   = -(A^4*t^2 + (T q)*b^4*rho^4 + (T t)*b^4*rho^4 + b^4*q^2*rho^4 + A^2*(T t)*b^2*rho^2 + b^4*q*rho^4*t + A^2*b^2*rho^2*t^2 + 4*A^2*b^2*q*rho^2*t)*bi^5*rhoi^5
+  nu_d   = -((T z)*b^4*rho^4 + A^4*t*z + A^2*(T z)*b^2*rho^2 + b^4*k*q*rho^4 + b^4*k*rho^4*t + b^4*q*rho^4*z + A^2*b^2*k*rho^2*t + A^2*b^2*rho^2*t*z + 4*A^2*b^2*q*rho^2*z)*bi^5*rhoi^5
+  nu_u   = A*(A^4*t^2 + (T q)*b^4*rho^4 + (T t)*b^4*rho^4 + b^4*q^2*rho^4 + A^2*(T t)*b^2*rho^2 + b^4*q*rho^4*t + A^2*b^2*rho^2*t^2 + 4*A^2*b^2*q*rho^2*t)*rhoi^5*bi^6
+  sg_y   = 2*(A^3*t*z - A*(X t)*b^3*rho^3 - (X A)*b^3*rho^3*t + A*(X b)*b^2*rho^3*t + A*b^2*q*rho^2*z + 2*A*b^2*k*rho^2*t + 3*A*b^2*rho^2*t*z)*bi^4*rhoi^5
+  sg_d   = 2*(A^3*z^2 - A*(X z)*b^3*rho^3 - (X A)*b^3*rho^3*z + 3*A*b^2*rho^2*z^2 + A*(X b)*b^2*rho^3*z + A*b^2*k*rho^2*z - A*b^2*q*rho^2*t)*bi^4*rhoi^5
+  sg_u   = -2*A*(A^3*t*z - A*(X t)*b^3*rho^3 - (X A)*b^3*rho^3*t + A*(X b)*b^2*rho^3*t + A*b^2*q*rho^2*z + 2*A*b^2*k*rho^2*t + 3*A*b^2*rho^2*t*z)*bi^5*rhoi^5
+  c_s    = -(-(T k)*b^6*rho^6 + 2*A^6*t*z + A^2*(T z)*b^4*rho^4 + A^4*(T z)*b^2*rho^2 - A^2*(T k)*b^4*rho^4 - 5*A*(X A)*b^5*q*rho^5 - 5*A*(X A)*b^5*rho^5*t - 5*A^3*(X A)*b^3*rho^3*t + 3*A^2*b^4*k*q*rho^4 + 3*A^2*b^4*k*rho^4*t + 3*A^4*b^2*k*rho^2*t + 4*A^4*b^2*q*rho^2*z + 5*A^2*(X b)*b^4*q*rho^5 + 5*A^2*(X b)*b^4*rho^5*t + 5*A^4*(X b)*b^2*rho^3*t + 10*A^2*b^4*rho^4*t*z + 12*A^2*b^4*q*rho^4*z + 12*A^4*b^2*rho^2*t*z)*bi^6*rhoi^6
+  c_w    = -(2*A^4*t^2 + (T q)*b^4*rho^4 + (T t)*b^4*rho^4 + b^4*rho^4*t^2 + A^2*(T t)*b^2*rho^2 + b^4*q*rho^4*t + 3*A^2*b^2*rho^2*t^2 + 4*A^2*b^2*q*rho^2*t)*rhoi^3*bi^4
+sources (15): in P e:  (Q/c) X sigma + o_e sigma;   in X e:  -f (omega + C/2) D sigma + o_x sigma;
+              in P s:  -omega X sigma + o_s sigma     (o_e, o_x, o_s free of D and of C)
+  o_e = (-1/2)*(A^4*z - b^4*k*rho^4 + 2*b^3*dp*rho^5 + A^2*b^2*k*rho^2 + 3*A^2*b^2*rho^2*z)*bi^4*rhoi^4
+  o_x = (-1/2)*(A^4*t - b^4*rho^4*t + 4*A^2*b^2*q*rho^2)*bi^5*rhoi^5
+  o_s = (A^3*z - (X A)*b^3*rho^3 + A*(X b)*b^2*rho^3 + A*b^2*k*rho^2 + 3*A*b^2*rho^2*z)*bi^4*rhoi^5
+source (16) in (6): (Q/c)(X^2 sigma + g_c D^2 sigma) + o_1 X sigma + (o_01 D + o_00) sigma,
+  o_1 free of D, C, TC, XC; o_01, o_00 of total degree <= 1 in (C, TC, XC)
+  o_1  = (1/2)*(-3*A^2*k - 2*A^2*z + (X b)*b^2*rho^3 - A^2*(X b)*rho - b^2*k*rho^2 - 2*b*dp*rho^3 + 2*b^2*rho^2*z + 2*A*(X A)*b*rho)*bi^2*rhoi^2
+  o_01 = (-1/2)*(4*A^5*t + (T C)*b^5*rho^6 + C*b^5*q*rho^6 + A^2*(T C)*b^3*rho^4 - C*b^5*rho^6*t - 4*A*b^4*rho^4*t + 6*A*b^4*q*rho^4 + 14*A^3*b^2*q*rho^2 + A^2*C*b^3*rho^4*t + 2*A^4*C*b*rho^2*t + 7*A^2*C*b^3*q*rho^4)*bi^6*rhoi^7
+  o_00 = (A^6*t^2 + (X k)*b^7*rho^7 - (T q)*b^6*rho^6 - (T t)*b^6*rho^6 - (X dp)*b^6*rho^8 - b^6*k^2*rho^6 - b^6*q^2*rho^6 + A^4*(T t)*b^2*rho^2 + (X b)*b^5*dp*rho^8 + A^2*b^4*k^2*rho^4 - A^4*(X z)*b^3*rho^3 - b^6*q*rho^6*t - A^2*b^4*rho^4*t^2 - 2*A^2*(X z)*b^5*rho^5 - 2*b^5*dp*rho^7*z + 2*A^2*(T q)*b^4*rho^4 + 2*b^5*dp*k*rho^7 + 2*A^4*b^2*rho^2*z^2 + 3*A^2*b^4*rho^4*z^2 + 6*A^2*b^4*q^2*rho^4 + A^2*(X b)*b^4*k*rho^5 + A^4*b^2*k*rho^2*z - A*(X A)*b^5*k*rho^5 - A^2*b^3*dp*rho^5*z - 3*A*(X A)*b^5*rho^5*z - 2*A^3*(X A)*b^3*rho^3*z - 2*A^2*b^4*q*rho^4*t + 2*A^4*(X b)*b^2*rho^3*z + 3*A^2*(X b)*b^4*rho^5*z + 4*A^2*b^4*k*rho^4*z + 6*A^4*b^2*q*rho^2*t)*bi^7*rhoi^7
+source in P w: orders {'XXsigma', 'Xsigma', 'sigma'}
+
+====================================================================================================
+LAYER F. (4) from the strain equations, two routes
+====================================================================================================
+the four strain equations in the chart (each = 0):
+   E1 = a*sigma + 2*(T y)*a - 2*a*d*k - bi*A*(T u)*a - 2*bi*A*a*q*u - 2*bi*A*a*t*u + bi*A*D*a*rhoi^2*y - A^2*D*a*bi^2*rhoi^2*u
+   E2 = D*y + (T u)*rho^2 + bi*A*sigma + bi*A*D*u - 2*A^2*bi^2*t*u + 2*bi*A*d*z + 2*bi*A*t*y
+   E3 = (X y) + bi*h + bi*rhoi*e - bi*(X A)*u + A*(X b)*bi^2*u + bi*rhoi*k*y - bi*rhoi*d*q - rhoi*A*bi^2*k*u
+   E4 = (T y) + sigma + D*u + d*z + q*y + t*y - d*k + (X d)*b*rho - bi*A*(T u) - 2*bi*A*q*u - 2*bi*A*t*u
+route 1 (chart): with E1,E2,E3 the m, phi, psi components of (E + sigma G0) P + (h/b) dpsi and E4 = tr(G0^-1 E)/2 + sigma:
+   T y - [..]  = ((1/2)*ai)*E1 + ((1/2)*A*bi*rhoi^2)*E2
+   T u - [..]  = (rhoi^2)*E2
+   X y - [..]  = (1)*E3
+   X d - [..]  = ((-1/2)*ai*bi*rhoi)*E1 + ((1/2)*A*bi^2*rhoi^3)*E2 + (bi*rhoi)*E4
+route 2 (frame, connection coefficients k, q, t, z, no coordinates): the same four rows. 
+   Inputs of route 2: nabla_T T = k N, nabla_N T = q N, T rho = t rho, N rho = z rho, T b = -(q+t) b, T A = 0.
+   Inputs of route 1: X a = -ell k a, T ell = q ell (as T b = -(q+t) b), T rho = t rho, X rho = z rho ell, T A = 0.
+(4) concretely:
+   P y = al y + be d + A chi u + Q sigma,   P u = B0 D y + py y + pd d + pu u - omega sigma,
+   X y = c e + de h + jy y + jd d + ju u,   X d = f D u + ly y + ld d + lu u + f sigma/2
+
+====================================================================================================
+LAYER C. Cross-check against swarm/X186/review/rows.py (run unchanged)
+====================================================================================================
+rows.py prints:
+   | Metric divergence and strain solve -> all four rows (4)
+   | All sources (15)-(16), remaining D and C degrees, H couplings and both J pivots
+   | Transverse degrees in rotation section 2
+   | Scaled transport, closure, constraint weights, fast row and h pivot
+   | Slow coefficient after solving for s equals J I' times the claimed factor
+   Py                   agrees (8 terms)
+   Pu                   agrees (5 terms)
+   Xy                   agrees (7 terms)
+   Xd                   agrees (12 terms)
+   Pe                   agrees (52 terms)
+   Xe                   agrees (48 terms)
+   Ps                   agrees (40 terms)
+   constraint row       agrees (351 terms)
+   Pw (homogeneous)     agrees (203 terms)
+   Pw source kept by rows.py agrees (21 terms)
+   row1 = L             agrees (69 terms)
+   fast = L_f           agrees (45 terms)
+   lead = C5            agrees (7 terms)
+   M1, M0 (8 rows each) agree
+   slow_times_JDelta    agrees
+   random rational points (3 each, exact): constraint, Pw, row1, Pe, Ps, Xe agree
+
+====================================================================================================
+LAYER L. Certificates: each row as one `linear_combination` of the bracket instance and the hypotheses
+====================================================================================================
+Model of the Lean proof: `have h := comm x; rw [rows] at h; simp only [map_add, Leibniz rules] at h;
+linear_combination e*h + sum mu_i*hyp_i (+ Q*inv)`. Atoms X y, P y, ... are NOT substituted here; ci is an
+independent symbol with c*ci = 1 (inv), X ci = -ci^2 X c, T ci = ci^2 jd. Each line below was checked as a
+polynomial identity:  goal.lhs - goal.rhs = sum (multiplier)*(hyp.lhs - hyp.rhs).
+  cPe        linear_combination  (-1)*h + (al)*q.Xy + (be)*q.Xd + (A*H*c)*q.Xu + (-jy)*q.Py + (-ju)*q.Pu + (-jd)*q.Pd + (-de)*q.Ph
+               [size for ring: goal 37 monomials, products 57 monomials, 49 atoms]
+  Pe         linear_combination  (ci)*cPe + (-(P e) + H*h + al*e + A*H*s + A*(X H)*u + H*(X A)*u - A*H*jy*u - A*H*kap*u + A*B*D*H*c*d)*p.inv
+               [size for ring: goal 37 monomials, products 55 monomials, 43 atoms]
+  Xe         linear_combination  (1)*h + (ly)*q.Py + (lu + D*f)*q.Pu + (ld)*q.Pd
+               [size for ring: goal 23 monomials, products 31 monomials, 31 atoms]
+  Ps         linear_combination  (-1)*h + (py + B*D)*q.Xy + (pd)*q.Xd + (pu)*q.Xu + (-B*D*c)*q.Pd
+               [size for ring: goal 31 monomials, products 44 monomials, 36 atoms]
+  constraint linear_combination  (1)*h + (kap + ld)*Pe + (-al)*Xe + ((T jy)*ci - (X al)*ci + D*ci*m + al*ci*kap + ci*ju*py - be*ci*ly + B*D*ci*ju)*q.Xy + ((T jd)*ci - (X be)*ci + be*ci*jy + be*ci*kap + ci*ju*pd - al*ci*jd - be*ci*ld - A*B*D*H*c)*q.Xd + ((T ju)*ci - A*(X H) - H*(X A) + A*H*jy + A*H*kap + ci*ju*pu - al*ci*ju - be*ci*lu - A*H*(X c)*ci - D*be*ci*f)*q.Xu + ((T ly) + al*ly + lu*py + B*D*lu + B*D^2*f + D*f*py)*q.Py + ((T lu) + D*(T f) + lu*pu + D*f*pu + A*H*c*ly)*q.Pu + ((T ld) + D*m + be*ly + lu*pd + D*f*pd)*q.Pd + (H)*q.w + ((T jy)*e - (X al)*e + D*e*m + al*e*kap + e*ju*py - be*e*ly + B*D*(T ju)*d + B*D*e*ju + B*D*d*ju*pu - B*D*al*d*ju - B*D*be*d*lu - B*D^2*be*d*f - A*B*D*H*(X c)*d)*p.inv
+               [size for ring: goal 280 monomials, products 530 monomials, 102 atoms]
+  Pr         linear_combination  (1)*hPr + (-A)*hh
+               [size for ring: goal 4 monomials, products 6 monomials, 9 atoms]
+  Pw         linear_combination  (1)*hPw + (-1)*hh + (-A)*hs + (A*c*py)*Xe + (A*(X py) + A*D*(X B) + A*jy*py + A*ly*pd - A*kap*py + A*B*D*jy - A*B*D*kap)*q.Xy + (A*(X pd) + A*jd*py + A*ld*pd - A*kap*pd - A*D*(T B)*c + 2*A*B*D*jd + A*B*D*c*pu)*q.Xd + (A*(X pu) + A*ju*py + A*lu*pd - A*D*m - A*kap*pu + A*B*D*ju + A*D*f*pd)*q.Xu + (-pu)*q.w + (bar - de*py - B*D*de)*q.r + (-(X h))*p.bar
+               [size for ring: goal 163 monomials, products 259 monomials, 74 atoms]
+  (in `Pw` the last multiplier is on p.bar : pu = A*bar)
+  identities of the abstract layer with J := ci*be*f, M := ci*(-m - ju*B), CE := M*c - U1 - m, S1 := f*Cd*ci + CY:
+  F2         linear_combination  (-m - B*ju)*p.inv
+               [size for ring: goal 4 monomials, products 4 monomials, 5 atoms]
+  F1         linear_combination  (-(T B)*f + B*f*pu)*p.inv
+               [size for ring: goal 4 monomials, products 4 monomials, 6 atoms]
+  L_d        linear_combination  (-A*B*H*c*m - A*B^2*H*c*ju)*p.inv
+               [size for ring: goal 4 monomials, products 4 monomials, 7 atoms]
+  L_u        linear_combination  (-be*ci*f*m + A*H*(T B)*c*f - B*be*ci*f*ju - 2*A*B*H*f*jd - A*B*H*c*f*pu)*p.inv
+               [size for ring: goal 10 monomials, products 10 monomials, 12 atoms]
+  c_s        linear_combination  (-A*H*m - A*B*H*ju)*p.inv
+               [size for ring: goal 4 monomials, products 4 monomials, 7 atoms]
+  null       linear_combination  (be^2*ci*f*m + B*be^2*ci*f*ju - A^2*B*H^2*c^2*m - A^2*B^2*H^2*c^2*ju - A*H*(T B)*be*c*f + 2*A*B*H*be*f*jd + A*B*H*be*c*f*pu)*p.inv
+               [size for ring: goal 14 monomials, products 14 monomials, 12 atoms]
+  (null: L_d*ga - L_u*be = 4*m*(be*J - ga^2*B), with L_d, L_u in the raw forms of section 4)
+  certificates cPe and constraint also hold at random rational points (exact)
+
+Lean draft written: swarm/M288/lean/FlatRows.lean (342 lines; uncompiled)
+Lean printer: the printed statements of constraint, Pe, Pw, Ps evaluate to the checked expressions
+
+ALL CHECKS PASSED: 199 exact checks, 45.2 s

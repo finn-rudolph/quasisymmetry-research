@@ -402,6 +402,8 @@ def scaled(ex, wt):
 
 TRANSPORT = {y: Py, d: e, u: Pu, e: Pe, s: Ps, h: phh, w: Pw, r: Pr}
 SC = {v: scaled(TRANSPORT[v], WT[v]) for v in STATE}
+CS = scaled(R0, 5)
+assert max(CS) == 0 and min(CS) >= -5
 for v in (y, d, u, e, s, h):
     assert max(SC[v], default=0) <= 1, v
     assert all(row.free_symbols.isdisjoint({w, r}) for row in SC[v].values()), v
@@ -439,12 +441,26 @@ for k_ in sorted(SC[w], reverse=True):
 for k_ in sorted(SC[r], reverse=True):
     print("       (P r/lam^3) [lam^%+d] = %s" % (k_, lean(SC[r][k_])))
 
-CS = scaled(R0, 5)
-assert max(CS) == 0 and min(CS) >= -5
 C5, C4 = CS[0], CS[-1]
 zero(C5 - (J * s + H * w), "R.4 C5")
 zero(C4 - (CY * y + CE * e), "R.4 C4")
 zero(C5.xreplace(M1), "R.5")
+zero(SC[w][-1] - A * (c * Ys * e + B * c * f * py * y), "R.3 m_W^(1)")
+for j_ in range(0, 6):
+    form = sum(A * cf * v for v in (y, d, u, e, s, h) for i, cf in enumerate(dpoly(ww[v], D)) if 2 * i + WT[v] == 5 - j_)
+    if j_ == 0:
+        form += I * r + pu * w
+    if j_ == 2:
+        form += (py * de - bar) * r - m * h
+    zero(SC[w].get(-j_, 0) - form, "R.3 m_W^(%d)" % j_)
+for j_ in range(0, 6):
+    form = sum(cf * v for v in (y, d, u, e, s, h) for i, cf in enumerate(dpoly(kk[v], D)) if 2 * i + WT[v] == j_)
+    if j_ == 5:
+        form += H * w
+    zero(CS.get(j_ - 5, 0) - form, "R.4 C_%d" % j_)
+zero(dpoly(kk[y], D)[2] - CY, "k_y2 = CY")
+zero(dpoly(kk[e], D)[1] - CE, "k_e1 = CE")
+assert len(dpoly(kk[d], D)) == 2 and len(dpoly(kk[u], D)) == 2
 print("R.4  constraint = lam^5 (C5 + lam^-1 C4 + ... + lam^-5 C0)(U, W), all D-free, no r:")
 for k_ in sorted(CS, reverse=True):
     print("       C%d = %s" % (5 + k_, lean(CS[k_])))
@@ -484,6 +500,22 @@ print("L = T C5 + C5 M0 + C4 M1 = L_f(d,u) + c_s s + J I h + c_w W + H I r, with
 print("  L_f = S1 (be d + ga u) - 4 m (ga B d + J u),   S1 := f Cd/c + CY = -2 (T(f B) - f B jd/c) = -2 T(c f B)/c")
 print("  c_s = T J + pu J - 5 m A H,   c_w = T H + pu H,   h pivot J I,   r coefficient H I")
 print("  (V1 + CE = -4 m and the form of S1 are identities of the abstract layer)")
+DEEP = [int(a_.split("=")[1]) if "=" in a_ else 2 for a_ in sys.argv if a_.startswith("--deep")]
+if DEEP:
+    # Lemma G by brute force: form row i = P(row i-1) in full and read its weights.
+    t1 = time.time()
+    Ri, top, sizes = PR0, Lrow, [len(sp.Add.make_args(PR0))]  # row 1 = P(6), homogeneous
+    for i in range(2, DEEP[0] + 1):
+        Ri = P(Ri)
+        PSi = scaled(Ri, 4 + i)
+        assert max(PSi) == 0, "row %d has weight <= %d" % (i, 4 + i)
+        zero(PSi[0] - top.xreplace(M1), "Lemma G: top part of row %d is (top part of row %d) o M1" % (i, i - 1))
+        zero(PSi[0].coeff(w) - sp.Integer(0), "no w at top weight of row %d" % i)
+        top = PSi[0]
+        sizes.append(sum(len(sp.Add.make_args(v)) for v in PSi.values()))
+        print("Lemma G, row %d (--deep): %d terms; weight <= %d and the part of weight %d is m_%d o M1, "
+              "m_1 = L  [%.0f s]" % (i, sizes[-1], 4 + i, 4 + i, i - 1, time.time() - t1), flush=True)
+    print("Lemma G on rows 1..%d: term counts %s" % (DEEP[0], sizes))
 # slow factor
 null = {y: 0, e: 0, d: A * ga * H, u: -A * be * H, s: Delta, h: 0, r: 0, w: 0}
 for v in STATE:
@@ -491,6 +523,8 @@ for v in STATE:
 slow = sp.expand(J * Delta * Lw - H * Lrow.xreplace(null))
 zero(slow - Delta * (J * T(H) - H * T(J) + A * m * H**2), "slow factor")
 zero(Lx * ga - Lv * be - 4 * m * Delta, "L_f on the null direction")
+zero(Lrow.xreplace(null) - Delta * (T(J) + pu * J - m * A * H), "L on the null vector")
+zero(J * (Lw - (H / J) * (T(J) + pu * J - m * A * H)) - J**2 * (T(H) / J - H * T(J) / J**2 + A * m * H**2 / J**2), "J I G")
 print("Slow factor: with (d,u,s) = (A ga H, -A be H, Delta) [ker M1],")
 print("  J Delta c_w - H L(null) = Delta (J T H - H T J + A m H^2), from  L_d ga - L_u be = 4 m Delta")
 # E1b Step 3
@@ -615,10 +649,12 @@ zero(VAL[c] * VAL[f] * VAL[B] + (1 + eta) / (b**2 * rho**4), "K c f B0")
 zero(Shat_times - (2 * q * (1 + eta) + VAL[H] / rho), "K hat S = 2 q + H/(rho (1+eta))")
 zero(VAL[H] + rho * (q + (1 + eta) * t), "K H = -rho (q + (1+eta) t)")
 zero(spec(Lw) - (KA.T(VAL[H]) + VAL[pu] * VAL[H]), "K c_w")
+zero(VAL[pu] - 2 * g + 2 * VAL[H] / rho, "K pu - 2 T log b = -2 H/rho (E2b Step 3)")
+zero(spec(J) * VAL[c] / (-(1 + eta) / 2) - 2 * VAL[be] / (b * rho), "K J c/Q = 2 be/(b rho) (E2b Step 3)")
 print("identities: T c + jd = 0;  al de - T de = c H;  pu = A bar;  T A = 0;  jy + kap = 0;  de = c rho;")
 print("  ga = A chi;  J = (1+eta) be;  I = 1/(b rho^2);  Delta = (1+eta) be^2 + A^2 chi^2/rho^2;")
 print("  S1 = -4 f B0 hat S with hat S = q - t + eta q/(1+eta) = (1/2) T log(c f B0),  c f B0 = -(1+eta)/(b^2 rho^4)")
-print("  hat S = 2 q + H/(rho (1+eta));  H = -rho (q + (1+eta) t)")
+print("  hat S = 2 q + H/(rho (1+eta));  H = -rho (q + (1+eta) t);  pu - 2 T log b = -2 H/rho;  J c/Q = 2 be/(b rho)")
 print("concrete values of the derived coefficients:")
 for name, ex in (("J", J), ("M", M), ("I", I), ("U1", U1), ("U2", U2), ("V1", V1), ("Cd", Cd), ("CY", CY),
                  ("CE", CE), ("Ys", Ys), ("eps_y", eps_y), ("eps_d", eps_d), ("eps_u", eps_u),
@@ -634,16 +670,19 @@ Se_k = spec(S_e / c)
 zero(Se_k - (Se_k.coeff(xs_) * xs_ + Se_k.coeff(sigma) * sigma), "(15) Pe form")
 zero(Se_k.coeff(xs_) - Qk / c_k, "(15) Pe leading")
 assert Se_k.coeff(sigma).free_symbols.isdisjoint({D, C})
+zero(Se_k.coeff(sigma) - (KA.X(Qk) + VAL[ju] * omega + VAL[be] * VAL[f] / 2 - VAL[de] * dp / b) / c_k, "o_e")
 Sx_k = spec(S_x)
 zero(Sx_k - Sx_k.coeff(sigma) * sigma, "(15) Xe form")
 lead_x = -VAL[f] * (omega + C / 2) * D
 tail_x = sp.expand(Sx_k.coeff(sigma) - lead_x)
 assert tail_x.free_symbols.isdisjoint({D, C})
+zero(tail_x - (VAL[ly] * Qk - VAL[lu] * omega + KA.T(VAL[f]) / 2), "o_x")
 Ss_k = spec(S_s)
 zero(Ss_k.coeff(xs_) + omega, "(15) Ps leading")
 tail_s = sp.expand(Ss_k - Ss_k.coeff(xs_) * xs_)
 zero(tail_s - tail_s.coeff(sigma) * sigma, "(15) Ps form")
 assert tail_s.coeff(sigma).free_symbols.isdisjoint({D, C})
+zero(tail_s.coeff(sigma) - (VAL[pd] * VAL[f] / 2 - VAL[m]), "o_s")
 S0_k = spec(S_0)
 gc = c_k**2 * (1 / rho**2 + (omega + C)**2)
 rest = sp.expand(S0_k - Qk / c_k * (xxs_ + gc * D**2 * sigma))
@@ -819,6 +858,9 @@ def divide_inv(E):
 CERTS = {}
 
 
+SIZES = {}
+
+
 def certify(name, G, hyps, use_inv=False):
     """hyps: list of (label, H = lhs - rhs, pivot atom). Returns the multipliers."""
     E = sp.expand(G)
@@ -850,6 +892,16 @@ def certify(name, G, hyps, use_inv=False):
                                                if sum(len(str(mu)) for _, mu in used) < 900 else
                                                "[%d multipliers, %d terms in all; see the generated Lean file]"
                                                % (len(used), sum(len(sp.Add.make_args(mu)) for _, mu in used))))
+    # size of the problem `ring` has to normalize: goal, and the products multiplier*(hyp.lhs - hyp.rhs)
+    hd = dict((l_, h_) for l_, h_, _ in hyps)
+    hd["p.inv"] = c * ci - 1
+    nt = lambda ex: len(sp.Add.make_args(sp.expand(ex))) if sp.expand(ex) != 0 else 0
+    atoms = set(sp.expand(G).free_symbols)
+    for label, mu in used:
+        atoms |= sp.expand(hd[label]).free_symbols | sp.sympify(mu).free_symbols
+    SIZES[name] = (nt(G), sum(nt(mu * hd[label]) for label, mu in used), len(atoms))
+    print("  %-10s   [size for ring: goal %d monomials, products %d monomials, %d atoms]"
+          % ("", SIZES[name][0], SIZES[name][1], SIZES[name][2]))
     return used
 
 
@@ -883,6 +935,334 @@ certify("Pr", aPr - Pr, [("hPr", aPr - A * aPXh, aPr), ("hh", hh, aPXh)])
 certify("Pw", aPw - Pw, [("hPw", aPw - aPXh - A * aPXs, aPw), ("hh", hh, aPXh), ("hs", hs, aPXs)]
         + THM[:2] + ROWH + WR + [("p.bar", pu - A * bar, pu)])
 print("  (in `Pw` the last multiplier is on p.bar : pu = A*bar)")
+
+# small identities of section 4 in the form a Lean file would hold them (ci independent)
+JL, ML = ci * be * f, ci * (-m - ju * B)
+CEL = ML * c - U1 - m
+S1L = f * Cd * ci + CY
+print("  identities of the abstract layer with J := ci*be*f, M := ci*(-m - ju*B), CE := M*c - U1 - m, S1 := f*Cd*ci + CY:")
+certify("F2", V1 + CEL + 4 * m, [], use_inv=True)
+certify("F1", S1L - (2 * f * B * jd * ci - 2 * RAW.T(f * B)), [], use_inv=True)
+LdL = JL * Cd + H * A * V1 * c * B + CY * be + CEL * ga * B
+LuL = JL * V1 + H * A * Cd * f + CY * ga + CEL * JL
+LsL = RAW.T(JL) + JL * pu + H * A * (V1 - m) + CEL * A * H
+certify("L_d", LdL - (S1L * be - 4 * m * ga * B), [], use_inv=True)
+certify("L_u", LuL - (S1L * ga - 4 * m * JL), [], use_inv=True)
+certify("c_s", LsL - (RAW.T(JL) + pu * JL - 5 * m * A * H), [], use_inv=True)
+certify("null", LdL * ga - LuL * be - 4 * m * (be * JL - ga**2 * B), [], use_inv=True)
+print("  (null: L_d*ga - L_u*be = 4*m*(be*J - ga^2*B), with L_d, L_u in the raw forms of section 4)")
+# the certificates once more at random rational points (no polynomial algebra)
+rng_pairs = []
+for name_, G_, hyps_ in (("cPe", c * aPe - cPe, [("h", h1)] + [(l_, h_) for l_, h_, _ in ROWH]),
+                          ("constraint", R0_red, [("h", h4)] + [(l_, h_) for l_, h_, _ in THM[:2] + ROWH + WR])):
+    table = dict(hyps_)
+    table["p.inv"] = c * ci - 1
+    rng_pairs.append((G_, sum(mu * table[label] for label, mu in CERTS[name_]), "certificate " + name_))
+rand_eval(rng_pairs)
+print("  certificates cPe and constraint also hold at random rational points (exact)")
+
+# =====================================================================================
+# Lean draft
+# =====================================================================================
+GREEK = {"de": "δ", "kap": "κ", "al": "α", "be": "β", "ph1": "φ₁", "ph2": "φ₂", "ph3": "φ₃", "ph4": "φ₄", "phh": "φh"}
+COEFN = {v.name for v in COEF} | {"ci", "D"}
+MODEN = {v.name for v in STATE + FORC}
+
+
+def split_atom(name):
+    i = 0
+    while i < len(name) and name[i] in OPS and name[i:] not in BASE_NAMES:
+        i += 1
+    return name[:i], name[i:]
+
+
+def l2atom(sym):
+    word, base = split_atom(sym.name)
+    assert base in COEFN or base in MODEN, sym
+    out = ("g." if base in COEFN else "z.") + GREEK.get(base, base)
+    for op in reversed(word):
+        out = "p.%s %s" % (op, out if " " not in out else "(" + out + ")")
+    return out if not word else "(" + out + ")"
+
+
+def is_mode_atom(sym):
+    return split_atom(sym.name)[1] in MODEN
+
+
+def l2(ex, nonum=False):
+    """Lean term over g : Data R, p : Frame g, z : State R. The mode atom is the last factor of each
+    monomial (so that Pmul applies). nonum: no numerals and no powers (safe under simp with Leibniz)."""
+    ex = sp.expand(ex)
+    if ex == 0:
+        return "0"
+    terms = []
+    for term in sp.Add.make_args(ex):
+        cf, rest = term.as_coeff_Mul()
+        assert cf.is_Integer, term
+        pw = {} if rest == 1 else rest.as_powers_dict()
+        coefs = sorted([v for v in pw if not is_mode_atom(v)], key=lambda v: (len(split_atom(v.name)[0]), v.name))
+        modes = [v for v in pw if is_mode_atom(v)]
+        assert len(modes) <= 1 and all(pw[v] == 1 for v in modes), term
+        fs = []
+        for v in coefs + modes:
+            n_ = int(pw[v])
+            assert n_ > 0
+            fs += [l2atom(v)] * n_ if nonum else [l2atom(v) if n_ == 1 else "%s^%d" % (l2atom(v), n_)]
+        body = "*".join(fs) if fs else "1"
+        n_, sgn = abs(int(cf)), ("-" if cf < 0 else "+")
+        if nonum and n_ > 1:
+            terms += [(sgn, body)] * n_
+        else:
+            terms.append((sgn, body if n_ == 1 else ("%d*%s" % (n_, body) if fs else str(n_))))
+    out = terms[0][1] if terms[0][0] == "+" else "-" + terms[0][1]
+    for sgn, body in terms[1:]:
+        out += " %s %s" % (sgn, body)
+    return out
+
+
+def wrap(text, indent="      ", width=100):
+    words, lines, cur = text.split(" "), [], ""
+    for wd in words:
+        if cur and len(cur) + len(wd) + 1 > width:
+            lines.append(cur)
+            cur = wd
+        else:
+            cur = wd if not cur else cur + " " + wd
+    lines.append(cur)
+    return ("\n" + indent).join(lines)
+
+
+LABEL = {"cPe": "cPe q", "Pe": "Pe q", "Xe": "Xe q", "Ps": "Ps q"}
+
+
+def cert_lean(name):
+    return wrap(" + ".join("(%s)*%s" % (l2(mu), LABEL.get(label, label)) for label, mu in CERTS[name]), "    ")
+
+
+SIMP = "simp only [map_add, map_sub, map_neg, p.Xmul, p.Pmul, p.Tmul, p.TD, p.XD, p.jd, p.defect, p.ta"
+LEAN = """/-
+GENERATED by swarm/M288/rows_check.py. NOT COMPILED: no Lean toolchain was reachable from the lane's
+sandbox. Treat as text to paste. What IS checked (by the generator, exactly): every statement below, and
+every `linear_combination` as a polynomial identity in the atoms, under this model of the proof state:
+`h` is the bracket instance after `rw` with the rows and after Leibniz expansion down to atoms.
+The simp calls and the small lemmas X_one, T_one, Xci, Tci are untested Lean.
+
+Mathematics: swarm/M288/rows_identities.md, section 2 (layer A). Names follow
+QS.Meridian.High.Data (lean-pressure/QS/Proofs/ZeroJoinHighSystem.lean); here the variables are
+unscaled, D = i n is a field of Data, and the rows carry forcing terms φ₁..φ₄, φh.
+-/
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Group.Hom.Defs
+
+namespace QS.FlatRows
+
+/-- Coefficients of the rows (4). -/
+structure Data (R : Type) where
+  c : R
+  ci : R
+  δ : R
+  B : R
+  A : R
+  H : R
+  κ : R
+  m : R
+  α : R
+  β : R
+  f : R
+  py : R
+  pd : R
+  pu : R
+  bar : R
+  jy : R
+  jd : R
+  ju : R
+  ly : R
+  ld : R
+  lu : R
+  D : R
+
+/-- T, X are derivations; P = T + ω D on modes, so P (a*b) = T a*b + a*P b. `comm` is (Br). -/
+structure Frame {R : Type} [CommRing R] (g : Data R) where
+  T : R →+ R
+  X : R →+ R
+  P : R →+ R
+  Tmul : ∀ a b, T (a*b) = T a*b + a*T b
+  Xmul : ∀ a b, X (a*b) = X a*b + a*X b
+  Pmul : ∀ a b, P (a*b) = T a*b + a*P b
+  TD : T g.D = 0
+  XD : X g.D = 0
+  comm : ∀ x, X (P x) = P (X x) + g.κ*P x + g.m*g.D*x
+  inv : g.c*g.ci = 1
+  jd : T g.c = -g.jd
+  defect : T g.δ = g.α*g.δ - g.c*g.H
+  ta : T g.A = 0
+  bar : g.pu = g.A*g.bar
+
+structure State (R : Type) where
+  y : R
+  d : R
+  u : R
+  e : R
+  s : R
+  h : R
+  w : R
+  r : R
+  φ₁ : R
+  φ₂ : R
+  φ₃ : R
+  φ₄ : R
+  φh : R
+
+variable {R : Type} [CommRing R] {g : Data R}
+
+/-- The rows (4) with forcing, and the definitions of e, s, w, r. -/
+structure Rows (p : Frame g) (z : State R) : Prop where
+  Py : p.P z.y = PYROW
+  Pu : p.P z.u = PUROW
+  Xy : p.X z.y = XYROW
+  Xd : p.X z.d = XDROW
+  Pd : p.P z.d = z.e
+  Xu : p.X z.u = z.s + g.c*g.B*g.D*z.d
+  Ph : p.P z.h = z.φh
+  w : z.w = p.X z.h + g.A*p.X z.s
+  r : z.r = g.A*p.X z.h
+
+namespace Frame
+
+variable (p : Frame g)
+
+theorem X_one : p.X 1 = 0 := by
+  have h := p.Xmul 1 1
+  simp only [mul_one, one_mul] at h
+  linear_combination -h
+
+theorem T_one : p.T 1 = 0 := by
+  have h := p.Tmul 1 1
+  simp only [mul_one, one_mul] at h
+  linear_combination -h
+
+theorem Xci : p.X g.ci = -(g.ci*g.ci*p.X g.c) := by
+  have h := congrArg p.X p.inv
+  rw [p.Xmul, p.X_one] at h
+  linear_combination g.ci*h - (p.X g.ci)*p.inv
+
+theorem Tci : p.T g.ci = g.ci*g.ci*g.jd := by
+  have h := congrArg p.T p.inv
+  rw [p.Tmul, p.T_one, p.jd] at h
+  linear_combination g.ci*h - (p.T g.ci)*p.inv
+
+end Frame
+
+namespace Rows
+
+variable {p : Frame g} {z : State R} (q : Rows p z)
+include q
+
+/-- A1, form c * P e. -/
+theorem cPe : g.c*p.P z.e =
+      CPE := by
+  have h := p.comm z.y
+  rw [q.Py, q.Xy] at h
+  SIMP] at h
+  linear_combination
+    CERT_CPE
+
+/-- A1: P e = J D u + γ B D d + M D y + α e + A H s + H h + ci (ε_y y + ε_d d + ε_u u + S_e). -/
+theorem Pe : p.P z.e =
+      PE := by
+  linear_combination
+    CERT_PE
+
+/-- A2: X e = f B D² y + D ((f py + lu B) y + U₁ d + U₂ u) + ν_y y + ν_d d + ν_u u + (ld + κ) e + S_x. -/
+theorem Xe : p.X z.e =
+      XE := by
+  have h := p.comm z.d
+  rw [q.Pd, q.Xd] at h
+  SIMP] at h
+  linear_combination
+    CERT_XE
+
+/-- A3: P s = D (Y_s y + C_d d + V₁ u + I h) + ς_y y + ς_d d + ς_u u + py c e + pu s + py δ h + S_s. -/
+theorem Ps : p.P z.s =
+      PS := by
+  have h := p.comm z.u
+  rw [q.Pu, q.Xu] at h
+  SIMP] at h
+  linear_combination
+    CERT_PS
+
+/-- A4, the constraint (6): H w + Σ k_x x + S_0 = 0, every coefficient explicit. No r, no inverse of A. -/
+theorem constraint :
+      CONSTRAINT = 0 := by
+  have h := p.comm z.e
+  rw [q.Pe, q.Xe] at h
+  SIMP, p.Xci, p.Tci] at h
+  linear_combination
+    CERT_CONSTRAINT
+
+/-- A5. -/
+theorem Pr : p.P z.r =
+      PR := by
+  have hPr : p.P z.r = g.A*p.P (p.X z.h) := by rw [q.r, p.Pmul, p.ta]; ring
+  have hh := p.comm z.h
+  rw [q.Ph] at hh
+  linear_combination
+    CERT_PR
+
+/-- A5: P w = pu w + (I D + py δ - bar) r - m D h + A Σ w_x x + S_w. Uses pu = A bar; no inverse of A. -/
+theorem Pw : p.P z.w =
+      PW := by
+  have hPw : p.P z.w = p.P (p.X z.h) + g.A*p.P (p.X z.s) := by
+    rw [q.w, map_add, p.Pmul, p.ta]; ring
+  have hh := p.comm z.h
+  rw [q.Ph] at hh
+  have hs := p.comm z.s
+  rw [q.Ps] at hs
+  SIMP] at hs
+  linear_combination
+    CERT_PW
+
+end Rows
+
+end QS.FlatRows
+"""
+FILL = {
+    "PYROW": l2(Py, True), "PUROW": l2(Pu, True), "XYROW": l2(Xy, True), "XDROW": l2(Xd, True),
+    "CPE": wrap(l2(cPe)), "PE": wrap(l2(Pe_red, True)), "XE": wrap(l2(Xe, True)), "PS": wrap(l2(Ps, True)),
+    "CONSTRAINT": wrap(l2(R0_red)), "PR": wrap(l2(Pr)), "PW": wrap(l2(Pw)),
+    "CERT_CPE": cert_lean("cPe"), "CERT_PE": cert_lean("Pe"), "CERT_XE": cert_lean("Xe"),
+    "CERT_PS": cert_lean("Ps"), "CERT_CONSTRAINT": cert_lean("constraint"), "CERT_PR": cert_lean("Pr"),
+    "CERT_PW": cert_lean("Pw"), "SIMP": SIMP,
+}
+for key in sorted(FILL, key=len, reverse=True):
+    LEAN = LEAN.replace(key, FILL[key])
+if "--lean" in sys.argv:
+    out_path = sys.argv[sys.argv.index("--lean") + 1]
+    with open(out_path, "w") as fh:
+        fh.write(LEAN)
+    print()
+    print("Lean draft written: %s (%d lines; uncompiled)" % (out_path, LEAN.count("\n")))
+# the statements of the Lean draft are the checked objects: re-read them through the printer's inverse
+# is not attempted; instead the printer is checked on the constraint by evaluation at a random point
+import re
+def l2_eval(text, point):
+    """evaluate a printed Lean term (no nested p.T/p.X of compounds) at a point {atom name: value}"""
+    names = {}
+    def repl(mo):
+        key = "v%d" % len(names)
+        names[key] = point[mo.group(0)]
+        return key
+    # atoms: parenthesized operator words or plain g./z. names
+    expr = re.sub(r"\((?:p\.[TXP] \(?)+[gz]\.[^\s()*+\-^]+\)*|[gz]\.[^\s()*+\-^]+", repl, text)
+    return eval(expr.replace("^", "**"), {"__builtins__": {}}, names)
+rng = random.Random(7)
+for nm_, ex_, nonum_ in (("constraint", R0_red, False), ("Pe", Pe_red, True), ("Pw", Pw, False), ("Ps", Ps, True)):
+    syms = sorted(ex_.free_symbols, key=str)
+    pt = {v: sp.Rational(rng.randint(2, 50), rng.randint(2, 50)) for v in syms}
+    val_text = l2_eval(l2(ex_, nonum_), {l2atom(v): pt[v] for v in syms})
+    zero(val_text - ex_.xreplace(pt), "Lean printer round trip " + nm_)
+print("Lean printer: the printed statements of constraint, Pe, Pw, Ps evaluate to the checked expressions")
 
 print()
 print("ALL CHECKS PASSED: %d exact checks, %.1f s" % (NCHECK[0], time.time() - T0))
