@@ -71,6 +71,7 @@ Mx,rhs=sp.linear_eq_to_matrix(eqs,*vars4)
 print('five equations linear in (H40,H04,H32,P1):',all(not Mx[i,j].has(*vars4) for i in range(5) for j in range(4)))
 Z=sp.factor(Mx.row_join(rhs).det(method='berkowitz'))
 print('augmented determinant Z =',Z)
+dump=[]
 for n in (2,3):
     Zn=sp.Poly(sp.numer(sp.together(Z.subs(N,n*n))),e)
     roots=[rt for rt in Zn.nroots(n=40) if abs(sp.im(rt))<1e-30]
@@ -87,5 +88,8 @@ for n in (2,3):
         print(f'   e={sp.N(e0,15)}: H40={sp.N(x[0],15)} H04={sp.N(x[1],15)} H32={sp.N(x[2],15)} P1={sp.N(x[3],15)}')
         print(f'   base constants {basec}')
         print(f'   max |first-harmonic coefficient| over the six rows = {sp.N(chk,3)} ; fifth equation residual {sp.N(resid,3)}')
+        dump.append(dict(n=n,consts={str(k_):str(sp.N(v,40)) for k_,v in {**{k2:v2.subs(full) for k2,v2 in sol.items()},**vals,e:e0}.items()},
+                         B=str(sp.N(bb.subs(full),40)),c=str(sp.N(cc.subs(full),40)),N=n*n))
         print(f'   first-order variation: dK = 2 B = {sp.N(2*bb.subs(full),8)} (so dF = -dK/4 is not 0), c = {sp.N(cc.subs(full),8)}')
+import pickle; pickle.dump(dump,open('swarm/M296/scratch/v_first.pkl','wb'))
 print('done')

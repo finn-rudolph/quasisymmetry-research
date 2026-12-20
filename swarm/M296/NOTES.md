@@ -1,4 +1,4 @@
-STATUS 11:29 | now: result.md v1 written and synced; continuing with the open items (fixed-constant zero-mode forms, definite second order) | since last: obstruction proposition written; six-row first-order V harmonics re-derived independently; definite case has the same first-order solutions at elliptical circles | next: zero-mode quadratic forms on the first-order solutions; then second-order continuation in the definite case
+STATUS 11:40 | now: result.md v2 synced; checking the scalar test <4G/F^2> >= 1 against the two-row family and looking at what else the chart (xi,eta) gives | since last: maximum-principle case (c) proved; scalar identity 4G/F^2=(1+D xi)^2+(D eta)^2; second-harmonic obstruction confirmed in V (n=2,3) and found in the definite case (4 roots); generic linear rigidity without periodicity (gcd of minors = 1, exact at two samples) | next: rows in the chart (xi,eta); final wrap-up by 14:30
 
 (Clock note: my first status line said 12:46 by a wrong estimate; the true time then was about 11:05. Use `date`.)
 
@@ -26,6 +26,11 @@ Start 10:52 EST, deadline 14:51 EST (2026-12-20). Results and evidence: [result.
    `def_lin2.py` → `def_lin2.txt` (first-order six-row solutions at K0=4, n=1; four frequencies), `def_rank.py` →
    `def_rank.txt` (rank 6 at that base, c03 excluded).
 7. **Structure — exact.** `frames.py` → `frames.txt`; `rawcols.py` → `rawcols.txt` (R20 = c0 + Df - (2p+X) f).
+   Scalar test: xi=z/F, eta=1/F, 4G/F^2=(1+D xi)^2+(D eta)^2, so <4G/F^2> >= 1 on a period, equality iff rigid.
+8. **Second harmonic — 80 digits.** `second.py [V|D]` → `second.txt`; needs scratch/v_first.pkl and d_first.pkl,
+   written by `sixrow_lin.py` and `def_lin2.py`. Rank 3 everywhere: obstructed at order two (V n=2,3; definite 4 roots).
+9. **Generic linear rigidity — exact at two samples.** `symbol_rank.py` → `symbol_rank.txt`: gcd of the 2x2 minors
+   of the linearised six rows is 1.
 
 ## Dead ends
 

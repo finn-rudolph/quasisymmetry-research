@@ -1,0 +1,36 @@
+V, even circle K=2, n=2, e=-0.67640536754
+   checks: max|row at base| 4.35e-38, max|first-order coefficient| 1.17e-18, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.31039', '1.20366', '0.180687']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.30276', '1.01408']
+   determinant of rows [(2, 0), (3, 2), (3, 0)] (row-scaled): 0.011126035
+   => second-order obstruction at harmonic 2: YES (rank 3)
+V, even circle K=2, n=3, e=-7.88529243218
+   checks: max|row at base| 2.86e-36, max|first-order coefficient| 3.23e-17, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.40368', '1.23399', '0.219022']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.35819', '1.15551']
+   determinant of rows [(2, 0), (3, 2), (3, 0)] (row-scaled): 0.021642582
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=0.7386399959
+   checks: max|row at base| 7.15e-37, max|first-order coefficient| 6.71e-21, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.37425', '1.71839', '0.157785']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.30288', '1.60656']
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.03135367
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=1.0967783962
+   checks: max|row at base| 6.25e-36, max|first-order coefficient| 2.82e-20, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.46331', '1.62895', '0.525335']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.35582', '1.47533']
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -0.33349992
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=1.5571508460
+   checks: max|row at base| 4.01e-35, max|first-order coefficient| 2.11e-18, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.68576', '1.13108', '0.893855']
+   singular values of the 6x2 matrix [a_U a_S]: ['1.68773', '0.920213']
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.18836411
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=8.8383253816
+   checks: max|row at base| 4.74e-36, max|first-order coefficient| 1.95e-16, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.46526', '0.0121455', '0.000374131']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45477', '0.011514']
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -2.789155e-6
+   => second-order obstruction at harmonic 2: YES (rank 3)

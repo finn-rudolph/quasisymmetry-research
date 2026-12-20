@@ -102,6 +102,7 @@ for f_,m_ in fl[1]:
         mid=(rt[0]+rt[1])/2
         if mid>0: roots.append(sp.N(mid,45))
 print('positive real roots N of the remaining factors of Zdef:',[sp.N(x_,12) for x_ in roots])
+dump=[]
 for N0 in roots:
     full=dict(sv); full[N]=N0
     Mn=M5.subs(full).evalf(40); rn=r5.subs(full).evalf(40)
@@ -123,6 +124,8 @@ for N0 in roots:
     print(f' N={sp.N(N0,15)} (frequency w={sp.N(sp.sqrt(N0),10)}):')
     print('   constants:',{str(k_):sp.N(v,10) for k_,v in allc.items() if k_!=N})
     print(f'   max|base rows| {sp.N(chk0,3)}; max|first-harmonic coefficients of the six rows| {sp.N(chk1,3)} (kernel scale {sp.N(scale,3)})')
+    dump.append(dict(k0=str(k0v),nu=str(nuv),N=str(N0),consts={str(k_):str(sp.N(v,40)) for k_,v in allc.items() if k_!=N},B=str(kk[B]),c=str(kk[c])))
     dF=nuv*(K0-1/K0)*kk[B]; dG=2*Y0*sp.N(sp.expand(Ys.coeff(eps,1).coeff(T,1)).subs(Cx,sp.I*sp.sqrt(N0)*kk[c]).subs(B,kk[B]).subs(w,sp.sqrt(N0)),30)
     print(f'   first-order variations: dK/K0 = {sp.N(kk[B],8)},  dF = {sp.N(dF,8)},  dG = {sp.N(dG,8)}')
+import pickle; pickle.dump(dump,open('swarm/M296/scratch/d_first.pkl','wb'))
 print('done (%.0fs)'%(time.time()-t0))
