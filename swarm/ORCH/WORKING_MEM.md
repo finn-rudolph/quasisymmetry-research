@@ -60,7 +60,8 @@ was already running and continues.
    the first free block. P1's plan done (rounds/R25/rigidity_formalization/plan.md): 41 + bridges B1-B6; B4
    (collar, cb833b77) is the bulk; next lane proposed: L1, the B4 split.
 11. **M280** (B4 split for QS.Rigidity; repository, Fable 5.2 xhigh, cores 2-3, 3 GB, 4 h; the user's go 20 Dec):
-   brief writer started 07:14; launch when ready. Opus referee when it ends.
+   LAUNCHED 07:21. Opus referee when it ends. X316's drafts copied to swarm/M280/x316_drafts/ (Claude lanes
+   cannot read worktrees); tell it if the review changes B4.
 **Standing decisions of the user, 20 Dec 07:15:** (a) freeze a statement on a FAITHFUL careful review without
 asking (reopening a frozen row still needs the user's go); (b) when Lean proof writing is ready, start **Opus xhigh**
 proof writers (M numbers, `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh`) without asking. Plan for
