@@ -42,6 +42,10 @@ REFEREE=astra). X314's queued Astra referee stopped; give it an Opus referee whe
 was already running and continues.
 7. **M277** (third-order QS classification) and **M278** (fourth-order), repository, Fable 5.2 xhigh, cores 8-9
    and 10-11, 2 GB, 4 h: brief writers started 06:45; launch when ready (the user's go).
+8. **P1** (planner, not a lane; Opus xhigh via Agent tool, cores 18-19, started 06:55; the user, 20 Dec): plan for
+   formalizing `QS.Rigidity` and how X313 feeds in, in rounds/R25/rigidity_formalization/plan.md (statements to
+   write, proof-writer lanes). No brief writer, no referee. The user runs no programs today: slice reserve 3 GB
+   (cap 12 GB) via swarm/.state/slice_reserve_gb, also in X315's worktree (its swarm/sw updated, uncommitted).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
