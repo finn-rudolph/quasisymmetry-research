@@ -1,0 +1,18 @@
+PASS 0  R^T dR is antisymmetric (R orthogonal)
+PASS a  <X_tau, X_sig> = <Y_tau, xi^sig Y>
+PASS b  <X_tau, X_s> = <Y_tau, xi^s Y + Y_s>
+PASS    |X_tau|^2 = |Y_tau|^2
+PASS c  det[X_s, X_sig, X_tau] = det[xi^s Y + Y_s, xi^sig Y, Y_tau]
+PASS d  Maurer-Cartan d_s xi^sig - d_sig xi^s + [xi^s, xi^sig] = 0 (both components)
+PASS e1 X_sig = zeta(X) with zeta = Ad_g xi^sig
+PASS e2 d_sig zeta = Ad_g d_sig xi^sig
+PASS e3 d_s zeta = Ad_g (d_s xi^sig + [xi^s, xi^sig])
+PASS f0 eta Y = l^eta e3 for eta in p (no in-plane part on Pi0)
+PASS f  (V): det[...]/G = (mu (b_s l^eta - I l^eps) + nu l^eta)/h
+PASS f1 mu = <xi0 Y, n> = omega0 <Y - p, T>
+PASS g  c = I  <=>  -(M G + N I) = I (M iota - N)  <=>  M (G + iota I) = 0
+ALL PASS
+
+real	3m4.185s
+user	2m30.825s
+sys	0m28.121s
