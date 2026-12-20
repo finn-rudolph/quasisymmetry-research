@@ -1391,11 +1391,15 @@ theorem hasDerivAt_shearBoundary {P m e v e₁ θ : ℝ} (he : 0 < e) (he1 : e <
   field_simp
   ring
 
+set_option maxHeartbeats 4000000 in
 /-- **Lemma T for the shear, pointwise** (the algebraic core of D4(ii) in the angle variable):
 on (V), the linearized (V) and the unit rows (B′), the shear integrand after the half-angle
 substitution is `P/2 · (∂_e R e₁ + ∂_v R v₁)` plus the derivative of the explicit boundary
 term `shearBoundary`. A rational identity in `cos θ`, `sin² θ`, `√v`, `√(v + U)`, `√m`,
-`√(1-e²)`; checked numerically in `swarm/M306/check/shear_pointwise_check.py`. -/
+`√(1-e²)`; checked numerically in `swarm/M306/check/shear_pointwise_check.py`.
+Proof: solve the rows for the jets, write `m = sm²`, `v = sv²`, `U = W² - v` and `cos θ` through
+`U`; then the identity is polynomial modulo `hS2`, with the cofactor from
+`swarm/M306/check/shear_pointwise_cert.py`. -/
 theorem shear_pointwise {K P A A₁ x₀ m e v P₁ m₁ e₁ v₁ : ℝ} (hP : 0 < P) (hm : 0 < m)
     (he : 0 < e) (he1 : e < 1) (hv : 0 < v) (hA : 0 < A) (hv2e : v < 2 * e)
     (hgap : A ^ 2 < m * (1 - e)) (hx₀ : x₀ = -(m * v))
@@ -1409,7 +1413,94 @@ theorem shear_pointwise {K P A A₁ x₀ m e v P₁ m₁ e₁ v₁ : ℝ} (hP : 
     (R0 : m * v₁ * (2 + v) + m₁ * v * (1 + v) - 2 * m * e * e₁ - 2 * e ^ 2 * m₁ = 0)
     (R2 : P * m ^ 2 * (v ^ 2 - 4 * e ^ 2) * e₁ = 8 * e * (v + 2)) (θ : ℝ) :
     shearAngle K P A A₁ x₀ m e θ =
-      P / 2 * (angleRe e v θ * e₁ + angleRv e v θ * v₁) + shearBoundaryD P m e v e₁ θ := sorry
+      P / 2 * (angleRe e v θ * e₁ + angleRv e v θ * v₁) + shearBoundaryD P m e v e₁ θ := by
+  subst hP₁ hx₀
+  have hA0 := hA.ne'
+  have hm0 := hm.ne'
+  have hP0 := hP.ne'
+  have he0 := he.ne'
+  have h2v : (2 + v) ≠ 0 := by linarith
+  have hv0 := hv.ne'
+  have hv4 : v ^ 2 - 4 * e ^ 2 ≠ 0 := by nlinarith
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hd : 0 < 1 - e * Real.cos θ := by nlinarith
+  have hU := angleU_ge he he1 θ
+  have hq : 0 < v + angleU e θ := by linarith
+  -- the first jets
+  obtain rfl : A₁ = (2 * P * (3 / 2 * P ^ 2) * m ^ 3 * v * (1 - e ^ 2) +
+      3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) + P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) -
+      2 * P ^ 2 * m ^ 3 * v * e * e₁) / (8 * A) := by
+    field_simp; linarith
+  obtain rfl : v₁ = (2 * m * e * e₁ + 2 * e ^ 2 * m₁ - m₁ * v * (1 + v)) / (m * (2 + v)) := by
+    field_simp; linarith
+  obtain rfl : m₁ = -(m * v * e₁) / (e * (2 + v)) := by
+    field_simp; linarith
+  obtain rfl : e₁ = 8 * e * (v + 2) / (P * m ^ 2 * (v ^ 2 - 4 * e ^ 2)) := by
+    rw [eq_div_iff (mul_ne_zero (mul_ne_zero hP0 (pow_ne_zero 2 hm0)) hv4)]; linarith
+  obtain rfl : K = P * m * (2 - v) / 4 := by linarith
+  -- radicals
+  have hsUd : Real.sin θ * angleUd e θ =
+      -((1 - e ^ 2) * e * (1 - Real.cos θ ^ 2)) / (1 - e * Real.cos θ) ^ 2 := by
+    unfold angleUd
+    rw [show 1 - Real.cos θ ^ 2 = Real.sin θ ^ 2 by rw [Real.sin_sq]]
+    ring
+  have hy : 1 + e * ((Real.cos θ - e) / (1 - e * Real.cos θ)) = angleU e θ := by
+    unfold angleU; field_simp; ring
+  have hsq : Real.sqrt (m * angleU e θ - -(m * v)) = Real.sqrt m * Real.sqrt (v + angleU e θ) := by
+    rw [← Real.sqrt_mul hm.le]; congr 1; ring
+  have hse : Real.sqrt (1 - e ^ 2) = 2 * A / (P * m * Real.sqrt m * Real.sqrt v) := by
+    have hsm := Real.sq_sqrt hm.le
+    have hsv := Real.sq_sqrt hv.le
+    have hsm0 := Real.sqrt_pos.mpr hm
+    have hsv0 := Real.sqrt_pos.mpr hv
+    rw [eq_div_iff (by positivity)]
+    have he2 : 0 < 1 - e ^ 2 := by nlinarith
+    have hse0 := Real.sqrt_pos.mpr he2
+    have hse2 := Real.sq_sqrt he2.le
+    have h1 : (Real.sqrt (1 - e ^ 2) * (P * m * Real.sqrt m * Real.sqrt v)) ^ 2 = (2 * A) ^ 2 := by
+      rw [mul_pow, hse2, mul_pow, mul_pow, mul_pow, hsm, hsv]; linear_combination (-1) * hS3
+    exact (pow_left_inj₀ (by positivity) (by positivity) two_ne_zero).mp h1
+  have hW2 := Real.sq_sqrt hq.le
+  unfold shearAngle shearCos shearNumerator angleRe angleRv angleUe shearBoundaryD
+  rw [hy, hsq, hse, hsUd]
+  have hUC : angleU e θ * (1 - e * Real.cos θ) = 1 - e ^ 2 := by unfold angleU; field_simp
+  have hsm0 := Real.sqrt_pos.mpr hm
+  have hsv0 := Real.sqrt_pos.mpr hv
+  have hsm := Real.sq_sqrt hm.le
+  have hsv := Real.sq_sqrt hv.le
+  have hW0 : 0 < Real.sqrt (v + angleU e θ) := Real.sqrt_pos.mpr hq
+  generalize Real.sqrt (v + angleU e θ) = W at hW0 hW2 ⊢
+  generalize angleU e θ = U at hU hq hW2 hUC ⊢
+  generalize Real.cos θ = C at hc hc' hd hUC ⊢
+  generalize Real.sqrt m = sm at hsm0 hsm ⊢
+  generalize Real.sqrt v = sv at hsv0 hsv ⊢
+  subst hsm hsv
+  obtain rfl : U = W ^ 2 - sv ^ 2 := by linarith
+  have hU0 : W ^ 2 - sv ^ 2 ≠ 0 := (by linarith : (0 : ℝ) < W ^ 2 - sv ^ 2).ne'
+  obtain rfl : C = (W ^ 2 - sv ^ 2 - (1 - e ^ 2)) / (e * (W ^ 2 - sv ^ 2)) := by
+    rw [eq_div_iff (mul_ne_zero he0 hU0)]; linarith
+  clear hc hc' hd hq hy hsq hse hsUd R1 R0 R2 hD3 hS1
+  have he21 : e ^ 2 - 1 ≠ 0 := by nlinarith
+  have h1e2 : 1 - e ^ 2 ≠ 0 := by nlinarith
+  have hDpos : 0 < sm ^ 2 * (W ^ 2 - sv ^ 2) - A ^ 2 := by nlinarith
+  have hD0 := hDpos.ne'
+  have h1eC : 1 - e * ((W ^ 2 - sv ^ 2 - (1 - e ^ 2)) / (e * (W ^ 2 - sv ^ 2))) =
+      (1 - e ^ 2) / (W ^ 2 - sv ^ 2) := by field_simp; ring
+  have hα : P ^ 2 * (sm ^ 2) ^ 2 * sv ^ 2 * (1 - e ^ 2) / 4 = A ^ 2 / sm ^ 2 := by
+    rw [eq_div_iff hm0]; linear_combination (-1/4 : ℝ) * hS3
+  have hUα : W ^ 2 - sv ^ 2 - A ^ 2 / sm ^ 2 = (sm ^ 2 * (W ^ 2 - sv ^ 2) - A ^ 2) / sm ^ 2 := by
+    field_simp
+  rw [h1eC, hα, hUα, show sv ^ 2 + (W ^ 2 - sv ^ 2) = W ^ 2 by ring,
+    show sm ^ 2 * (W ^ 2 - sv ^ 2) * 1 - A ^ 2 = sm ^ 2 * (W ^ 2 - sv ^ 2) - A ^ 2 by ring]
+  generalize hD : sm ^ 2 * (W ^ 2 - sv ^ 2) - A ^ 2 = D at hD0 ⊢
+  have hv4' : sv ^ 4 - e ^ 2 * 4 ≠ 0 := by
+    intro h0; apply hv4; linear_combination h0
+  field_simp
+  subst hD
+  generalize A ^ 2 = Asq at hS3 ⊢
+  obtain rfl : Asq = P ^ 2 * (sm ^ 2) ^ 3 * sv ^ 2 * (1 - e ^ 2) / 4 := by linarith
+  linear_combination (8*P*sm^4*sv^2*(W - sv)^2*(W + sv)^2*(e - 1)^2*(e + 1)^2*(sv^2 + 2)*(P^2*W^2*e^2*sm^4*sv^4 + 2*P^2*W^2*e^2*sm^4*sv^2 - P^2*W^2*sm^4*sv^4 - 2*P^2*W^2*sm^4*sv^2 + 2*P^2*e^4*sm^4*sv^2 - 2*P^2*e^2*sm^4*sv^6 - 4*P^2*e^2*sm^4*sv^4 - 4*P^2*e^2*sm^4*sv^2 + 2*P^2*sm^4*sv^6 + 4*P^2*sm^4*sv^4 + 2*P^2*sm^4*sv^2 + 12*W^4*sv^2 + 24*W^4 + 8*W^2*e^2 - 24*W^2*sv^4 - 56*W^2*sv^2 - 24*W^2 - 8*e^2*sv^2 + 8*sv^6 + 16*sv^4 + 8*sv^2)) * hS2
 
 theorem continuous_shearBoundaryD {P m e v e₁ : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
     (hα : P ^ 2 * m ^ 2 * v * (1 - e ^ 2) / 4 < 1 - e) :
