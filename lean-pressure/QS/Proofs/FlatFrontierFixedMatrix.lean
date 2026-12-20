@@ -76,6 +76,6 @@ theorem raw_end {W : Model} (hw : W.lead = principal d θ γ) {p : Plane} (he : 
   all_goals
     simp [Matrix.vecMul,dotProduct,Fin.sum_univ_succ,FrontierPair.shift,
       shift_signal hθ hε,FrontierPair.u,he,samples,sampleRow]
-    <;> ring
+  ring
 
 end QS.FlatFixed
