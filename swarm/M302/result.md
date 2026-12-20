@@ -26,7 +26,8 @@ circles are congruent after a section change. With I = 0, either d_sig beta_s !=
 and then a contradiction, or lambda = 0. Vacuum with non-congruent circles is left to the brief's item 2
 (constant lambda, M289 Theorem V, CLAIM).
 
-**R3. General congruent lines: always symmetric.** Evidence: CLAIM, written proof (`NOTES.md` §2).
+**R3. General congruent lines: always symmetric.** Evidence: CLAIM, written proof (`proof.md`, the clean version
+for a referee; working notes in `NOTES.md` §2).
 The identities it uses are exact, **ALL PASS** (`code/congruent.py`, output `code/congruent.txt`): the bracket of the
 out-of-plane algebra, the planar volume formula, the spectrum of ad on se(3), the Legendrian transport identity, and
 the volume and Maurer-Cartan expansions. The kernel lemma also has a numerical sanity check (part 6).
