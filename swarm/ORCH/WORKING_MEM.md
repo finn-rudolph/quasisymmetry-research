@@ -13,7 +13,7 @@ are frozen from the opening of R25.
    `statements/Rigidity.md` is its source of truth; the paper excerpt `swarm/M274/paper_main.tex` is only its
    origin (the user). No cluster check for this merge (the user, 19 Dec). Proof lane later.
 1b. **M275** (definitions lane): independent, Fable 5.2 xhigh, cores 4-7, 3 GB, 5 h, started 2026-12-19 15:08. pyenv copied from M163.
-2. **M273** (cost map) PAUSED 10:38 for M273/main (resume when it reports; map from records done), started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
+2. **M273** (cost map) RESUMED 12-20 03:28 (195 min, until about 06:45 plus grace) after M273/main returned; results in scratch/M273/main/; referee re-queued 03:29 (the first wait expired at 15:56). Started 09:56: Opus xhigh, cores 0-3, 2 GB, 4 h, main checkout,
    launched with `launch_research.sh M273` (its Astra referee is queued). Brief writer's first test:
    13's raw-row chain RawNormal → RawArea → RawR43 → N → SignedForms holds about 23 h of the
    46 h recorded, a lower bound for any cold build; 25 and 21 come next. Expect a cluster request
