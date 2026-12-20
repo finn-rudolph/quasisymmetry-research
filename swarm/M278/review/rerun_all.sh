@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Referee rerun of the lane's commands on copies (swarm/M278/review/rerun/), outputs to *.out
-cd /home/d92/Code/mhd
+cd ~/Code/mhd
 export SW_MEM_GB=2
 D=swarm/M278/review/rerun
 for f in circle0 circle_pairs curve cross_check x31_match res43 points43 cross_check_43 audit_log audit_lift audit_lift2 quad_shear quad_shear_m1
