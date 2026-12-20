@@ -1,4 +1,4 @@
-STATUS 14:50 | now: shear_formula proved up to advance_eq_rotation (7.3) and advance_hasDerivAt (FV, C.1-C.4) | since last: Transfer module, assembly, Binet-Cauchy, 1D Cl | next: split advance_hasDerivAt (FV vs C.2-C.4), prove pieces
+STATUS 15:05 | now: shear_formula proved up to 3 named lemmas: advance_eq_rotation (7.3), advance_hasDerivAt_density (FV, C.1-C.3), meridian_integral (C.4) | since last: split FV/C.4, glue proved, A^2 < aF0 proved | next: attack meridian_integral or FV pieces
 
 # M323 notes
 

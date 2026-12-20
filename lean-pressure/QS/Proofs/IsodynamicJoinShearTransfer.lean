@@ -3,6 +3,7 @@ module
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
 import QS.Proofs.JointBoozerFamily
+import QS.Proofs.PropagateFlat
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Data.Int.GCD
@@ -135,15 +136,139 @@ theorem advance_eq_rotation (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I :
       advance B Z X o e u₀ ((i : ℝ), (j : ℝ)) t =
         2 * Real.pi * ς * rotationNumber B s X ((N : ℝ), (M : ℝ)) ((i : ℝ), (j : ℝ)) t + C := sorry
 
-/-- **First variation of the advance at the join** (M286 7.4–7.5, Lemma FV, and C.1–C.4).
-`Θ` is smooth on a two-sided interval about `t₀`, because `X` is. Write `Ψ = τ ∘ s` with `τ' = w`
-and `X = ∇Ψ/|∇Ψ|²`. Lemma FV with `λ = τ` gives `Θ'(t₀) = w ∮_{S₀ ∩ H} (Xω - ℓkω) dl`. The
-term `R ω` drops out, since `ω` is `R`-invariant on the known side (Cl). On `S₀` (C.2–C.3,
-from the J1 data and Cl) the integrand is `x · shearNumerator / (A G⁴) · ω` with
-`G² = x F₀ - A²`, `X F = Φ₁` (flux jet of order one) and `X A = A₁`. The projection of `γ_{t₀}`
-runs once around the meridian (`det(k', k) = 1`), and `|dx/dl| = 2ρ√c/G` on its two arcs. So the
-loop integral is `∫_a^b shearNumerator/((xF₀ - A²)² √c) dx = (2/|P|) · shearIntegral` (C.4, with
-`x = meridianX a b t`). -/
+/-- The integrand `Xω - ℓkω` of Lemma FV on the join as a function of `x = ρ²` (M286 C.3):
+`ω (X log ω - ℓk) = (A/(ρG)) · x · shearNumerator/(A G⁴) = √x · shearNumerator / G⁵`
+with `G = √(x F₀ - A²)`. -/
+noncomputable def shearDensity (F₀ Φ₁ K P A A₁ x : ℝ) : ℝ :=
+  Real.sqrt x * shearNumerator F₀ Φ₁ K P A A₁ x / Real.sqrt (x * F₀ - A ^ 2) ^ 5
+
+/-- **First variation of the advance at the join** (M286 7.4–7.5, Lemma FV, C.1–C.3).
+`Θ` is smooth on a two-sided interval about `t₀`, because `X` is. Write `Ψ = τ ∘ s` with `τ' = w`,
+`G = |∇Ψ|`, `N = ∇Ψ/G`, `X = ∇Ψ/G²`, `ℓ = 1/G`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3); on the
+join `∇Ψ = B × Z`. Lemma FV (with `λ = τ`; `∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a
+`ϑ`-derivative of a periodic function, the `E`-term `0` since `R ω = 0` on the join by Cl) gives
+`Θ'(t₀) = w ∫₀^{2π} (Xω - ℓkω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`. On the join (C.2, from the J1 data, Cl
+and the flux jet of order one): `X x = 2xU/G²`, `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`,
+`ℓk = P x/G² + A² U/G⁴` with `U = K - P x/2`, `G² = x F₀ - A²`, `X F = Φ₁`, `X ⟨B, Z⟩ = A₁`.
+C.3 (`field_simp; ring`) turns `Xω - ℓkω` into `shearDensity` of `x`. -/
+theorem advance_hasDerivAt_density (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
+    HasDerivAt (advance B Z X o e u₀ ((i : ℝ), (j : ℝ)))
+      (w * ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        shearDensity F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
+            (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w)
+            (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ)))) t₀ := sorry
+
+/-- **Integrals over the meridian of the join** (M286 C.4, M280 transfer Step 3). The projection
+`(ρ, z) ∘ γ_{t₀}` runs once around the meridian `S₀ ∩ H`, since `det(k', k) = 1` and the `Z`-orbits
+are the lines `u + ℝ k` of the chart. By J1 it is two arcs from `x = a` to `x = b`, with `x`
+strictly monotone on each. On `S₀`, `∇ρ = ⟨∇ρ, N⟩ N + ⟨∇ρ, T⟩ T` with `⟨∇ρ, N⟩ = ρU/G` (J1), so
+`|dx/dl| = 2ρ |⟨∇ρ, T⟩| = 2ρ√c/G`, `G² = x F₀ - A²`, and `|π_⊥ γ'| = |⟨γ', T⟩|`. On each arc
+`∫ h(x) dl = ∫_a^b h G/(2ρ√c) dx`, and `x = meridianX a b t`, `c = (P²/4)(x - x₀)(x - a)(b - x)`
+give `dx/√c = -(2/|P|) dt/√(x - x₀)`. -/
+theorem meridian_integral (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1)
+    (w P A F₀ K x₀ a b : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2)
+    (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
+    (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1)
+    (h : ℝ → ℝ) (hh : ContinuousOn h (Set.Icc a b)) :
+    ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+        h (‖rotationField o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))‖ ^ 2) *
+          meridianSpeed o e (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ))))
+            (fderiv ℝ (X t₀) (u₀ + ϑ • ((i : ℝ), (j : ℝ))) ((i : ℝ), (j : ℝ))) =
+      2 / |P| * ∫ t in (0 : ℝ)..Real.pi, h (meridianX a b t) *
+        Real.sqrt (meridianX a b t * F₀ - A ^ 2) /
+          (Real.sqrt (meridianX a b t) * Real.sqrt (meridianX a b t - x₀)) := sorry
+
+/-- `Z = R` on the join (as J1's `rot_eq_on_join`, which is private to its module). -/
+theorem rot_eq_on_join' {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hm : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) :
+    ∀ y ∈ leaf V s t₀, Z y = rotationField o e y := by
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 h.band.label.interval_open t₀ h.mem
+  have hmatch : MatchesRotationOn V s (Set.Ioo (t₀ - ε) t₀) Z o e := by
+    intro t ht
+    refine hm t ⟨hball ?_, ht.2⟩
+    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    constructor <;> linarith [ht.1, ht.2]
+  have hall := matchesRotationToAllOrders_of_below h.band.label.isOpen h.band.label.smooth
+    h.band.label.regular h.translation.action.generator_smooth (by linarith : t₀ - ε < t₀) hmatch
+  intro y hy
+  have h0 := congrArg (fun L => L (fun _ => (0 : E3))) (hall y hy 0)
+  simp only [iteratedFDeriv_zero_apply, Pi.sub_apply] at h0
+  exact sub_eq_zero.1 (by simpa using h0)
+
+/-- `A² < a F₀`: at a point of the join with `x = a`, `0 < |B × Z|² = F₀ a - A²`. -/
+theorem sq_lt_left {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e) {w A F₀ a b : ℝ} (hw : w ≠ 0)
+    (hS : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀)
+    (hab : a ≤ b) (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
+    A ^ 2 < a * F₀ := by
+  have ha : a ∈ (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ := by
+    rw [himg]; exact ⟨le_rfl, hab⟩
+  obtain ⟨y, hy, hya⟩ := ha
+  obtain ⟨hG, hAy, hFy⟩ := hS y hy
+  have hZ := rot_eq_on_join' hset hknown y hy
+  have hreg : gradient s y ≠ 0 := hset.band.label.regular y hy.1
+  have hpos : 0 < ‖cross (B y) (Z y)‖ ^ 2 := by
+    rw [hG, norm_smul]
+    have : 0 < ‖gradient s y‖ := norm_pos_iff.2 hreg
+    have : 0 < ‖w‖ := norm_pos_iff.2 hw
+    positivity
+  have hlag : ‖cross (B y) (Z y)‖ ^ 2 = ‖B y‖ ^ 2 * ‖Z y‖ ^ 2 - inner ℝ (B y) (Z y) ^ 2 := by
+    simp only [norm_sq_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two, inner_eq_sum3]
+    ring
+  have hFy' : ‖B y‖ ^ 2 = F₀ := hFy
+  have hAy' : inner ℝ (B y) (Z y) = A := hAy
+  simp only at hya
+  rw [hlag, hFy', hAy', hZ, hya] at hpos
+  linarith
+
+theorem meridianX_mem {a b : ℝ} (hab : a ≤ b) (t : ℝ) : meridianX a b t ∈ Set.Icc a b := by
+  unfold meridianX
+  have h1 := Real.neg_one_le_cos t
+  have h2 := Real.cos_le_one t
+  constructor <;> nlinarith
+
+/-- **The first variation at the join** (M286 7.4–7.5, C.1–C.4): `Θ'(t₀) = w (C_Φ)`, with
+`(C_Φ) = (2/|P|) · shearIntegral`. From `advance_hasDerivAt_density` and `meridian_integral`. -/
 theorem advance_hasDerivAt (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -165,7 +290,37 @@ theorem advance_hasDerivAt (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : 
     (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) :
     HasDerivAt (advance B Z X o e u₀ ((i : ℝ), (j : ℝ)))
       (w * (2 / |P|) * shearIntegral F₀ (deriv (fun t => strengthSq B (X t 0)) t₀ / w) K P A
-        (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) x₀ a b) t₀ := sorry
+        (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) x₀ a b) t₀ := by
+  set Φ₁ := deriv (fun t => strengthSq B (X t 0)) t₀ / w
+  set A₁ := deriv (fun t => angularPairing B Z (X t 0)) t₀ / w
+  have hlt : A ^ 2 < a * F₀ := sq_lt_left hset hknown hw
+    (fun y hy => ⟨(hS y hy).2.1, (hS y hy).2.2.2.1, (hS y hy).2.2.2.2.1⟩) hab.le himg
+  have hG : ∀ x ∈ Set.Icc a b, 0 < x * F₀ - A ^ 2 := fun x hx => by nlinarith [hx.1]
+  have hcont : ContinuousOn (shearDensity F₀ Φ₁ K P A A₁) (Set.Icc a b) := by
+    unfold shearDensity shearNumerator
+    refine ContinuousOn.div (by fun_prop) (by fun_prop) fun x hx => ?_
+    exact pow_ne_zero 5 (Real.sqrt_ne_zero'.2 (hG x hx))
+  have h1 := advance_hasDerivAt_density V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K
+    x₀ a b hw hP hA hF₀ hS hx₀ ha hab hroots himg u₀ i j hij
+  rw [meridian_integral V B p s I X M N Φ Z o e t₀ hset hknown hjet w P A F₀ K x₀ a b hw hP hA hF₀
+    hS hx₀ ha hab hroots himg u₀ i j hij _ hcont] at h1
+  convert h1 using 1
+  rw [mul_assoc]
+  congr 2
+  unfold shearIntegral
+  refine intervalIntegral.integral_congr fun t _ => ?_
+  have hx := meridianX_mem hab.le t
+  set x := meridianX a b t
+  have hx0 : 0 < x := lt_of_lt_of_le ha hx.1
+  have hg := hG x hx
+  have hsx : 0 < Real.sqrt x := Real.sqrt_pos.2 hx0
+  have hsg : 0 < Real.sqrt (x * F₀ - A ^ 2) := Real.sqrt_pos.2 hg
+  have hsg2 : Real.sqrt (x * F₀ - A ^ 2) ^ 2 = x * F₀ - A ^ 2 := Real.sq_sqrt hg.le
+  unfold shearDensity
+  have e1 : (x * F₀ - A ^ 2) ^ 2 = Real.sqrt (x * F₀ - A ^ 2) ^ 4 := by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hsg2]
+  rw [e1]
+  field_simp
 
 /-! ### Assembly -/
 
