@@ -1,13 +1,15 @@
 module
 
 public import QS.Proofs.FlatFrontierFixedNormal
+public import QS.Proofs.FlatFrontierFixedWord
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import QS.Proofs.FlatFrontierEstimatesInterpolate
 import QS.Proofs.FlatFrontierModeLocal
 import QS.Proofs.FlatFrontierPhaseSource
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! E2b, active levels. Products of two quantities controlled by C with
-exponent 1 - δ/2 pay for their own transverse derivative in the budget. -/
+exponent 1 - δ/2 pay for all derivatives of the product in the budget. -/
 
 @[expose] public section
 
@@ -54,55 +56,74 @@ theorem small_u (hV : d.VectorBound 1 d.departure) :
   exact norm_inner_le_norm _ _
 
 omit hv in
-theorem cost_mode {a : Modes} (h : d.ModeBound 1 {a}) (hn : n ≠ 0)
-    (hδ : δ ∈ Ioo (0:ℝ) (1/2)) :
-    Est (linearCost d δ) (a n) ∧ Est (linearCost d δ) (chartX (a n)) := by
-  obtain ⟨η,hη,hs⟩ := h.1
-  obtain ⟨C,hC,b,hb,hb'⟩ := h.2 0 1 (δ/2) (by linarith [hδ.1]) (by linarith [hδ.2])
-    (by linarith [hδ.2])
-  constructor
-  · refine ⟨C,hC,?_⟩
+theorem cost_mode {a : Modes} {S : Set Modes} (h : d.ModeBound 1 S)
+    (ha : a ∈ S) (hn : n ≠ 0) (hδ : δ ∈ Ioo (0:ℝ) (1/2)) :
+    Error (linearCost d δ) (a n) := by
+  intro w
+  induction w generalizing a S with
+  | nil =>
+    obtain ⟨C,hC,b,hb,hb'⟩ := h.2 0 0 (δ/2) (by linarith [hδ.1]) (by linarith [hδ.2])
+      (by linarith [hδ.2])
+    refine ⟨C,hC,?_⟩
     filter_upwards [Ioc_mem_nhdsGT hb.1] with ψ hψ
     rintro K rfl m
-    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
-      hb' ψ hψ a rfl n hn (ψ,m) ⟨hψ.1.le,le_rfl⟩ 0 (by decide)
-  · refine ⟨C,hC,?_⟩
-    filter_upwards [Ioc_mem_nhdsGT hb.1,Ioc_mem_nhdsGT hη.1] with ψ hψ hη'
-    rintro K rfl m
-    have hh := hb' ψ hψ a rfl n hn (ψ,m) ⟨hψ.1.le,le_rfl⟩ 1 le_rfl
-    rw [pow_zero,one_mul,norm_iteratedFDeriv_one] at hh
-    rw [chartX_eq ((hs a rfl n hn (ψ,m) ⟨hη'.1.le,hη'.2⟩).differentiableAt (by simp))]
-    refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
-    simpa [Prod.norm_def] using hh
+    simpa only [jet,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+      hb' ψ hψ a ha n hn (ψ,m) ⟨hψ.1.le,le_rfl⟩ 0 le_rfl
+  | cons b w ih =>
+    cases b
+    · obtain ⟨_,hT,_,hb,he⟩ := Pays.diff hn h ha xd
+      exact (ih hT hb).replace (he.jet_eq w)
+    · obtain ⟨_,hT,_,hb,he⟩ := Pays.diff hn h ha md
+      exact (ih hT hb).replace (he.jet_eq w)
+
+/- Restricting to the base azimuth and sampling any ordered coordinate
+derivatives costs at most the norm of the full iterated derivative. -/
+omit hv in
+private theorem base_jet {a : Signal} {y : Plane} (w : List Bool)
+    (ha : ContDiffAt ℝ ∞ a (y.1,y.2,0)) :
+    ‖jet w (fun z => a (z.1,z.2,0)) y‖ ≤ ‖iteratedFDeriv ℝ w.length a (y.1,y.2,0)‖ := by
+  induction w generalizing a with
+  | nil => simp only [jet,List.length_nil,norm_iteratedFDeriv_zero,le_refl]
+  | cons b w ih =>
+    let p : Plane → ℝ × ℝ × ℝ := fun z => (z.1,z.2,0)
+    have ht : Tendsto p (𝓝 y) (𝓝 (p y)) :=
+      (continuous_fst.prodMk (continuous_snd.prodMk continuous_const)).continuousAt
+    have hr := ht.eventually ((contDiffAt_infty.mp ha 1).eventually (by simp))
+    have step {f : Field} (v : ℝ × ℝ × ℝ) (hv : ‖v‖ = 1)
+        (he : f =ᶠ[𝓝 y] fun z => fderiv ℝ a (p z) v) :
+        ‖jet w f y‖ ≤ ‖iteratedFDeriv ℝ (w.length+1) a (p y)‖ := by
+      have hd : ContDiffAt ℝ ∞ (fderiv ℝ a) (p y) := ha.fderiv_right (by simp)
+      rw [(jet_local w he).self_of_nhds]
+      refine (ih (a := fun z => fderiv ℝ a z v) (hd.clm_apply contDiffAt_const)).trans ?_
+      simpa only [hv,one_mul,norm_iteratedFDeriv_fderiv] using
+        norm_iteratedFDeriv_clm_apply_const (c := v) (n := w.length) hd (by simp)
+    cases b
+    · refine step (f := chartX (fun z => a (p z))) (1,0,0) (by simp [Prod.norm_def]) ?_
+      filter_upwards [hr] with z hz
+      have h : HasDerivAt (fun t => p (t,z.2)) (1,0,0) z.1 :=
+        (hasDerivAt_id' _).prodMk (hasDerivAt_const _ (z.2,(0:ℝ)))
+      exact ((hz.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt z.1 h).deriv
+    · refine step (f := dm (fun z => a (p z))) (0,1,0) (by simp [Prod.norm_def]) ?_
+      filter_upwards [hr] with z hz
+      have h : HasDerivAt (fun t => p (z.1,t)) (0,1,0) z.2 :=
+        (hasDerivAt_const _ z.1).prodMk ((hasDerivAt_id' _).prodMk (hasDerivAt_const _ _))
+      exact ((hz.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt z.2 h).deriv
 
 theorem cost_H (hδ : δ ∈ Ioo (0:ℝ) (1/2))
     (h : d.BoundOn 1 {(d.active ∩ Ioo 0 d.ε, fun y => (d.Hcoef (d.χ y) : ℂ))}) :
-    Est (cut (linearCost d δ) d.active) (value d d.Hcoef) ∧
-    Est (cut (linearCost d δ) d.active) (chartX (value d d.Hcoef)) := by
+    Error (cut (linearCost d δ) d.active) (value d d.Hcoef) := by
+  intro w
   let a : Signal := fun y => d.Hcoef (d.χ y)
   let p := (d.active ∩ Ioo 0 d.ε,a)
   obtain ⟨η,hη,hs⟩ := h.1
-  obtain ⟨C,hC,b,hb,hb'⟩ := h.2 1 (δ/2) (by linarith [hδ.1]) (by linarith [hδ.2])
+  obtain ⟨C,hC,b,hb,hb'⟩ := h.2 w.length (δ/2) (by linarith [hδ.1]) (by linarith [hδ.2])
     (by linarith [hδ.2])
-  constructor
-  · refine ⟨C,hC,?_⟩
-    filter_upwards [Ioc_mem_nhdsGT hb.1,Ioo_mem_nhdsGT hv.width] with ψ hψ hu
-    rintro K ⟨rfl,hK⟩ m
-    have hh := hb' ψ hψ p rfl (ψ,m,0) ⟨⟨hψ.1.le,le_rfl⟩,trivial⟩ ⟨hK,hu⟩ 0 (by decide)
-    rw [norm_iteratedFDeriv_zero] at hh
-    exact hh
-  · refine ⟨C,hC,?_⟩
-    filter_upwards [Ioc_mem_nhdsGT hb.1,Ioc_mem_nhdsGT hη.1,Ioo_mem_nhdsGT hv.width]
-      with ψ hψ hη' hu
-    rintro K ⟨rfl,hK⟩ m
-    have hh := hb' ψ hψ p rfl (ψ,m,0) ⟨⟨hψ.1.le,le_rfl⟩,trivial⟩ ⟨hK,hu⟩ 1 le_rfl
-    rw [norm_iteratedFDeriv_one] at hh
-    have h₁ : HasDerivAt (fun z => (z,m,(0:ℝ))) (1,0,0) ψ :=
-      (hasDerivAt_id' ψ).prodMk (hasDerivAt_const _ (m,(0:ℝ)))
-    have hd := ((hs p rfl (ψ,m,0) ⟨⟨hη'.1.le,hη'.2⟩,trivial⟩ ⟨hK,hu⟩).differentiableAt
-      (by simp)).hasFDerivAt.comp_hasDerivAt ψ h₁
-    rw [show chartX (value d d.Hcoef) (ψ,m) = fderiv ℝ a (ψ,m,0) (1,0,0) from hd.deriv]
-    refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
-    simpa [p,Prod.norm_def] using hh
+  refine ⟨C,hC,?_⟩
+  filter_upwards [Ioc_mem_nhdsGT hb.1,Ioc_mem_nhdsGT hη.1,Ioo_mem_nhdsGT hv.width]
+    with ψ hψ hη' hu
+  rintro K ⟨rfl,hK⟩ m
+  have hh := hs p rfl (ψ,m,0) ⟨⟨hη'.1.le,hη'.2⟩,trivial⟩ ⟨hK,hu⟩
+  exact (base_jet (y := (ψ,m)) w hh).trans
+    (hb' ψ hψ p rfl (ψ,m,0) ⟨⟨hψ.1.le,le_rfl⟩,trivial⟩ ⟨hK,hu⟩ w.length le_rfl)
 
 end QS.FlatFixed
