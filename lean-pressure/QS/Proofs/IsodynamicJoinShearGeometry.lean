@@ -2,6 +2,8 @@ module
 
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
+import QS.Proofs.IsodynamicJoinGeometry
+import QS.Proofs.IsodynamicJoinShearClosure
 
 /-! Geometric part of J2 (`QS.IsodynamicJoinShear`): what the field near the join gives in numbers.
 
@@ -9,7 +11,9 @@ The inputs are the setting of J2 and the J1 numbers (`QS.IsodynamicJoinGeometry`
 `w` of `B × Z = w ∇s`, the force coefficient `P`, the pairing `A`, the strength `F₀`, the first
 integral `K`, and the roots `x₀ < 0 < a < b` of the cubic `c`, with `x(S₀) = [a, b]`.
 
-* `meridian_closure`: closure of the meridian, M280 B4.5_J1 J1.6.4, in the variable `t`.
+* `meridian_closure`: closure of the meridian, M280 B4.5_J1 J1.6.4, in the variable `t`. Proved
+  (lane M322): J1's meridian curve (`QS.IsodynamicJoin.meridian_curve`) and the one-variable
+  `closureIntegral_of_curve` (`IsodynamicJoinShearClosure`).
 * `shear_transfer`: M286 `J2_leanready.md` §§1–4 and 7 (L0, Lemma Cl, Steps A–C, Lemma FV,
   7.1–7.5, C.4 in the variable `t`). The shear `c₁c₂' - c₂c₁'` at `t₀` is a nonzero multiple of the
   integral (C_Φ), and the first jets `Φ₁ K₁ P₁ A₁` satisfy the rows (B).
@@ -40,7 +44,22 @@ theorem meridian_closure (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Se
     (hx₀ : x₀ < 0) (ha : 0 < a) (hab : a < b)
     (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
     (himg : (fun y => ‖rotationField o e y‖ ^ 2) '' leaf V s t₀ = Set.Icc a b) :
-    closureIntegral K P x₀ a b = 0 := sorry
+    closureIntegral K P x₀ a b = 0 := by
+  obtain ⟨xf, qf, zf, hxf, hqf, hzf, hE, -, hzb, hrange⟩ :=
+    QS.IsodynamicJoin.meridian_curve hset hknown hjet w P A F₀ K hw hF₀
+      (fun y hy => (hS y hy).2.1) (fun y hy => (hS y hy).2.2.1) (fun y hy => (hS y hy).2.2.2.1)
+      (fun y hy => (hS y hy).2.2.2.2.1) (fun y hy => (hS y hy).2.2.2.2.2.1)
+      (fun y hy => (hS y hy).2.2.2.2.2.2)
+  have hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b := by
+    intro t
+    have hmem : (xf t, zf t) ∈
+        (fun y => (‖rotationField o e y‖ ^ 2, inner ℝ (y - o) e)) '' leaf V s t₀ := by
+      rw [hrange]; exact ⟨t, rfl⟩
+    obtain ⟨y, hy, hyt⟩ := hmem
+    have hx : ‖rotationField o e y‖ ^ 2 ∈ Set.Icc a b := by rw [← himg]; exact ⟨y, hy, rfl⟩
+    rw [show ‖rotationField o e y‖ ^ 2 = xf t from congrArg Prod.fst hyt] at hx
+    exact hx
+  exact closureIntegral_of_curve hP hx₀ ha hab hroots hxf hqf hzf hE hxab hzb
 
 /-- The first jet `Φ₁ = dF/dΨ` of the strength at the join: `∂_t F(X_t u) = w Φ₁` at `t₀`
 (M286 L0; independent of `u` by `HasFluxStrengthJet`). -/
