@@ -1,0 +1,7 @@
+Mid 0cf1a997372a production 9ebe8e739934
+ diff lines: 3
+   @@ -231 +231 @@
+   -      + z.p * z.D (z.T) + (2/3 : F) * z.D (z.p) * z.T + 1))))))
+   +      + z.p * z.D (z.T) + (2/3 : F) * z.D (z.p) * z.T + (1 : F)))))))
+RawTangent 0486803bb687 production 0486803bb687
+ diff lines: 0

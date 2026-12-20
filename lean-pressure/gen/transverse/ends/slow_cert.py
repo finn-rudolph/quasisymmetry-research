@@ -4,7 +4,7 @@ import reduce
 from collections import defaultdict
 
 def expr(f):
-    return poly(r,f,slow_nm) if f else '0'
+    return poly(r,f,slow_nm,'F') if f else '0'
 
 def parts(name,f):
     assert f

@@ -122,9 +122,9 @@ def ssum(ts):
     n=len(ts)//2
     return '('+ssum(ts[:n])+' +\n    '+ssum(ts[n:])+')'
 
-def poly(r,f,nm):
+def poly(r,f,nm,ring=None):
     import reduce
-    return ssum([reduce.poly(r,r.ctx.from_dict({m:c}),nm) for m,c in f.terms()])
+    return ssum([reduce.poly(r,r.ctx.from_dict({m:c}),nm,ring) for m,c in f.terms()])
 
 class Row:
     def __init__(self,k,mode=''):
@@ -638,7 +638,7 @@ def jets_slow(d):
             # At j=0 simp alone may not reorder the three summands.
             if k=='p' and j==0:proof='  simp only [Function.iterate_zero_apply];rw [h.slowp I];ring'
             pre+=beat(2,'differentiate the jet substitution')+f"""theorem Flow.slow{n} (h : Flow z) (im : I^2 = -1) :
-    z.D^[{j}] {base} = {poly(r,d[n],slow_nm)} := by
+    z.D^[{j}] {base} = {poly(r,d[n],slow_nm,'F')} := by
 {proof}
 
 """
@@ -678,7 +678,7 @@ def slow_row(k,f,d,R,G,F,mult):
     simp only [layerSlowQ,layerSQ,{','.join(row.n+str(i) for i in range(len(row.gs)))},
       {','.join(bare.n+str(i) for i in range(len(bare.gs)))}]
     conv_rhs => simp only [h.toFlow.slowX I,{','.join('h.toFlow.slow'+n+' im' for n in d if n!='X' and int(n[1:])<5)}]
-    linear_combination -({poly(r,c1*row.den,slow_nm)})*h.unit - ({poly(r,c2*row.den,slow_nm)})*im
+    linear_combination -({poly(r,c1*row.den,slow_nm,'F')})*h.unit - ({poly(r,c2*row.den,slow_nm,'F')})*im
   rw [e,hz,mul_zero]
 
 """

@@ -1,0 +1,63 @@
+cluster_out.py copy of job 33835186 (request M279/bench), 12-20 16:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33835186|M279-bench|mit_preemptable|COMPLETED|0:0|01:07:37|1-00:00:00|2026-12-20T15:29:51|2026-12-20T16:37:28|0|node1928|8|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M279/bench/slurm-%j.out
+33835186.batch|batch||COMPLETED|0:0|01:07:37||2026-12-20T15:29:51|2026-12-20T16:37:28||node1928|8||250366564K||
+33835186.extern|extern||COMPLETED|0:0|01:07:37||2026-12-20T15:29:51|2026-12-20T16:37:28||node1928|8||||
+
+== Slurm log slurm-33835186.out (4197 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M279/bench/slurm-33835186.out
+host node1928 job 33835186 restart 0 start 2026-12-20T15:29:56-05:00 checkout c84e41fd7: cd ../mhd-M279 && bash swarm/M279/cluster/bench.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M279 bench job 33835186 restart 0 host node1928 cpu AMD EPYC 75F3 32-Core Processor Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lib.ProjectedCheck ok rc 0 wall 60.21 user 0.86 maxrss GiB 1.26 kernel 0.00916 elab 0.0859 import 59.2
+P2 ok rc 0 wall 64.72 user 2.21 maxrss GiB 1.5 kernel 1.08 elab 0.29 import 59.2
+Data.ProjectedFullCert ok rc 0 wall 7.56 user 2.57 maxrss GiB 1.0 kernel 1.57 elab 0.249 import 4.8
+Proofs.ProjectedFullCert ok rc 0 wall 4.53 user 0.48 maxrss GiB 0.86 kernel 0.00637 elab 0.00622 import 4.15
+R2 ok rc 0 wall 12.3 user 2.28 maxrss GiB 1.56 kernel 1.2 elab 0.2 import 6.59
+Data.ProjectedHalfCert ok rc 0 wall 7.05 user 0.85 maxrss GiB 0.83 kernel 0.251 elab 0.0805 import 4.5
+Proofs.ProjectedHalfCert ok rc 0 wall 5.46 user 0.91 maxrss GiB 0.95 kernel 0.0348 elab 0.037 import 4.98
+G2 ok rc 0 wall 11.97 user 2.23 maxrss GiB 1.55 kernel 1.17 elab 0.194 import 6.75
+P3 ok rc 0 wall 12.77 user 6.8 maxrss GiB 2.33 kernel 5.83 elab 0.176 import 6.24
+Data.ProjectedFullEval ok rc 0 wall 22.32 user 21.24 maxrss GiB 1.87 kernel 11.2 elab 3.86 import 6.36
+R3 ok rc 0 wall 12.86 user 6.85 maxrss GiB 2.36 kernel 5.94 elab 0.221 import 6.23
+G3 ok rc 0 wall 17.17 user 11.69 maxrss GiB 3.08 kernel 10.8 elab 0.177 import 5.67
+Data.ProjectedHalfEval ok rc 0 wall 42.87 user 44.17 maxrss GiB 2.35 kernel 30.7 elab 5.8 import 5.69
+R4 ok rc 0 wall 61.27 user 54.08 maxrss GiB 9.08 kernel 54.6 elab 0.203 import 5.86
+axioms ok rc 0 wall 67.31 user 0.95 maxrss GiB 2.94 kernel None elab 0.00139 import 62.8
+QuarticRigidityFullPivots ok rc 0 wall 12.23 user 2.84 maxrss GiB 1.54 kernel 0.815 elab 0.54 import 10.7
+P4 ok rc 0 wall 52.37 user 42.85 maxrss GiB 8.78 kernel 42.6 elab 0.18 import 9.11
+QuarticRigidityFullRaw ok rc 0 wall 19.99 user 14.93 maxrss GiB 2.02 kernel 4.25 elab 3.75 import 9.22
+G4 ok rc 0 wall 164.54 user 150.39 maxrss GiB 21.72 kernel 158.0 elab 0.177 import 5.66
+QuarticRigidityFullLowerJets ok rc 0 wall 187.8 user 173.25 maxrss GiB 21.89 kernel 181.0 elab 0.577 import 5.95
+R5 ok rc 0 wall 614.65 user 555.29 maxrss GiB 70.62 kernel 607.0 elab 0.202 import 5.88
+P5 ok rc 0 wall 441.84 user 418.29 maxrss GiB 62.43 kernel 433.0 elab 0.171 import 7.36
+G5 ok rc 0 wall 2556.96 user 1819.05 maxrss GiB 237.66 kernel 2540.0 elab 0.165 import 7.34
+name	group	status	wall_s	user_s	maxrss_GiB	sampled_peak_GiB	kernel_s	elab_s	import_s
+Data.ProjectedFullCert	chain	ok	7.56	2.57	1.0	0.99	1.57	0.249	4.8
+Data.ProjectedFullEval	chain	ok	22.32	21.24	1.87	1.85	11.2	3.86	6.36
+Data.ProjectedHalfCert	chain	ok	7.05	0.85	0.83	0.71	0.251	0.0805	4.5
+Data.ProjectedHalfEval	chain	ok	42.87	44.17	2.35	2.34	30.7	5.8	5.69
+G2	probe	ok	11.97	2.23	1.55	1.53	1.17	0.194	6.75
+G3	probe	ok	17.17	11.69	3.08	3.08	10.8	0.177	5.67
+G4	probe	ok	164.54	150.39	21.72	21.72	158.0	0.177	5.66
+G5	probe	ok	2556.96	1819.05	237.66	237.66	2540.0	0.165	7.34
+Lib.ProjectedCheck	chain	ok	60.21	0.86	1.26	1.25	0.00916	0.0859	59.2
+P2	probe	ok	64.72	2.21	1.5	1.49	1.08	0.29	59.2
+P3	probe	ok	12.77	6.8	2.33	2.33	5.83	0.176	6.24
+P4	probe	ok	52.37	42.85	8.78	8.78	42.6	0.18	9.11
+P5	probe	ok	441.84	418.29	62.43	62.43	433.0	0.171	7.36
+Proofs.ProjectedFullCert	chain	ok	4.53	0.48	0.86	0.65	0.00637	0.00622	4.15
+Proofs.ProjectedHalfCert	chain	ok	5.46	0.91	0.95	0.83	0.0348	0.037	4.98
+QuarticRigidityFullLowerJets	calib	ok	187.8	173.25	21.89	21.89	181.0	0.577	5.95
+QuarticRigidityFullPivots	calib	ok	12.23	2.84	1.54	1.53	0.815	0.54	10.7
+QuarticRigidityFullRaw	calib	ok	19.99	14.93	2.02	2.01	4.25	3.75	9.22
+R2	probe	ok	12.3	2.28	1.56	1.56	1.2	0.2	6.59
+R3	probe	ok	12.86	6.85	2.36	2.36	5.94	0.221	6.23
+R4	probe	ok	61.27	54.08	9.08	9.08	54.6	0.203	5.86
+R5	probe	ok	614.65	555.29	70.62	70.62	607.0	0.202	5.88
+axioms	chain	ok	67.31	0.95	2.94	2.87	None	0.00139	62.8
+
+8277b5d11858ba5c3c703c9e2882c9271ca87cb5d725b18b0ba06a6580b3cf85  ~
+rc=0 end 2026-12-20T16:37:28-05:00
+

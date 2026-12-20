@@ -20,6 +20,12 @@ keeps the short applications and the hypotheses of conditional checks in Proofs.
 The checks in Data use those same hypotheses. The kernel checks the resulting
 equalities and bounds against the jet definitions.
 
+The long jet polynomials give each exponent type `ℕ` and each scalar
+coefficient the type of the ring where it is evaluated. In the initial
+recurrence this is `ℝ` before applying the algebra map. In the solved
+rows and the pole tests it is the target field or ring. This lets Lean
+resolve the overloaded arithmetic within each monomial.
+
 ## Corrected equations and poles
 
 * [disk.py](disk.py) implements the centered transverse disk in gauge V.
@@ -34,7 +40,10 @@ equalities and bounds against the jet definitions.
   values of the corrected equations. [correct.py](correct.py) constructs
   $Q,C,M,N$ in that order, keeping $H_{40}$ and differentiating $Q$ through
   order three and $C,M$ once. Each row, derivative, and cofactor is checked
-  against its predecessors. The argument using those checks is
+  against its predecessors. The four jet polynomials go to
+  [InvEquations](../../QS/Data/TransverseInvEquations.lean) for use by both
+  branches. The construction of [Correct](../../QS/Proofs/TransverseInvConditions.lean)
+  from the checks is
   [Flow.correct](../../QS/Proofs/TransverseInvCorrect.lean).
 * [fixed.py](fixed.py) and [face.py](face.py) calculate the constant-curvature
   pole equations with $E=1/T$, $A=EX$, $B=E^2 DT$. [polar.py](polar.py)

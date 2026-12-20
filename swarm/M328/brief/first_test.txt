@@ -1,0 +1,42 @@
+M328 brief writer's first test, 20 Dec 2026, 16:05-17:00 EST, cores 12-13. Everything over F_65537 (j = 256):
+CLAIM level, internally checked only. Scripts in this directory; scratch files start with scratch/M328B_.
+System: M297's 21 two-end system (swarm/M297/code/local.py: Riccati and Q,C,M,N, no pairs, conjugate end
+j -> -j with its own jets). For each coefficient F_m: Re = (F(P)+F(Pbar))/2, Im = (F(P)-F(Pbar))/(2j)
+(parts21.py; an invertible recombination of the two ends, i.e. the Weil restriction with real profiles).
+
+1. Minimal inconsistent subsets at order 4 (mus21.py; deletion filter, msolve UNIT tests, ~1 s each)
+   ONLY=MN (R,Q,C kept in full; delete parts of M_0..M_4, N_0..N_4):
+   T=2/7  n=1 lo : M1r M2r M3r M4r | N1i N2i N3i N4i
+   T=3/5  n=3 hi : M2r M3r M4r | N0i N1i N2i N3i N4i
+   T=2/7  n=2 hi : M2r M3r M4r | N0i N1i N2i N3i N4i
+   T=12345/7 n=5 hi: M2r M3r M4r | N0i N1i N2i N3i N4i
+   T=2j/7 n=1 hi (g<0): M2r M3i M4r | N0i N1r N2i N3r N4i
+   T=3j/5 n=2 lo (g<0): M1i M2r M3i M4r | N1r N2i N3r N4i
+   -> 8 of the 20 real parts, one per row and order; real T: Re M_m, Im N_m; imaginary T: alternating with m.
+   Full deletion (R,Q,C also tried), T=2/7, n=1, hi: R,Q,C needed at orders 2-4 except R4i, Q4i, C4i (dropped);
+   R2i: msolve timeout 300 s (kept); R1, Q0, Q1, C0, C1 not tested (run stopped).
+
+2. The two halves (parity21.py, dims21.py; Singular dim), T=2/7, n=1.
+   order 3: R,Q,C dim 13; + right half (Re M_m, Im N_m) dim 7; + wrong half (Im M_m, Re N_m) dim 10; all dim 4.
+            wrong parts in the ideal of RQC + right half: M0i M1i M2i N0r N1r yes; M3i N2r N3r no.
+   order 4: RQC + right half UNIT; RQC + wrong half consistent, dim 10.
+
+3. Guarded elimination with T, n symbolic (elimpar.py = M297 referee's elimp.py on R,Q,C in full + right half)
+   order 4 residual: N3i (332 terms), M4r (353), N4i (641) in T, n, e22, e04, I2, pp2.
+   order 5 residual: + M5r (1822) in the same unknowns, + N5i (2872; also linear in e31, e13 and the jet U3c).
+   rank.py at T=2/7, n=1: Jacobian rank 2 on (e22, e04, I2, pp2); constant kernel (3/2,1,0,0), (-1/8,0,0,1).
+   usub.py, T and n symbolic: with e22 = u + (3/2)e04 - (1/8)pp2 the variables e04, pp2 drop out of all five.
+     N3i 171 terms, degrees T 40, n 4, I2 4, u 2;   M4r 181, T 42, n 4, I2 4, u 2;   N4i 306, T 46, n 6, I2 5, u 2;
+     M5r 711, T 66, n 8, I2 6, u 3.   (T-degrees include pseudo-division by guard pivots.)
+   resfix.py, order 4 at T=2/7, n=1: N3i, M4r, N4i have 20, 20, 30 terms (total degree 4, 4, 5): msolve UNIT.
+   resu_mu.py, order 5, W = n I2, mu = n^4 symbolic, the four conditions N3i, M4r, N4i, M5r in (W, u):
+     msolve -e (103 s, 0.46 GB): elimination ideal in F_p[mu, T] has 19 generators (T-degree 64, mu-degree 34).
+     gcd = a degree-30 polynomial in T alone with factors T+256, T+65281 (mult 2), T+661, T+64876 (mult 3),
+     T^2+27234T+54782, T^2+38303T+54782, T^4+30218T^2+12320, T^4+14862T^2+10721 (mult 3): M297's f_30.
+     Cofactors coprime: the rest is a finite set of (mu, T).
+   resms_mu.py on the full order-4 residual (both halves), mu symbolic: msolve timeout 900 s (unfinished).
+
+Calibration for Lean (no run): reduced rows (X162 cartesian, width 6) have Q 48, C 269, M 881, N 2392, A 5817,
+B 16964 terms. lean-pressure/CALCULATIONS.md section 25: ClockOrdinaryPoleDivergentCheck checks Q2, C, M, N
+through order six in M and three in N at a divergent end (8,417 s recorded maximum, no uniform measurement);
+ClockDivergentCheck (two raw quartic rows through order three, decide +kernel): 1,556 s, 39 GB peak (M273).
