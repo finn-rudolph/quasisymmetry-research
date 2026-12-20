@@ -1,0 +1,27 @@
+(a) radial force equation, residual = D beta_j + [omega R beta]_j - [G_psi + omega I_psi + p_psi S]_j
+   degree 0: 0
+   degree 1: u*B10p + 2*u*pp + v*B01p
+   degree 2: u^2*B2cp + u^2*b20*pp - u^2*b02*pp - 3/2*u^2*pp + 2*u*v*B2dp + 2*u*v*b11*pp - v^2*B2cp - v^2*b20*pp + v^2*b02*pp + 3/2*v^2*pp
+   degree 3: u^3*B01*j2 + u^3*B30p - 6*u^3*b20*pp + 2*u^3*c30*pp - u^3*pp^2 + 4*u^3*pp + 2*u^3*pp2 - u^2*v*B10*j2 + u^2*v*B21p - 6*u^2*v*b11*pp + 2*u^2*v*c21*pp + u*v^2*B01*j2 + u*v^2*B12p - 6*u*v^2*b02*pp + 2*u*v^2*c12*pp - u*v^2*pp^2 + 2*u*v^2*pp2 - v^3*B10*j2 + v^3*B03p + 2*v^3*c03*pp
+degree 1: euler, longitudinal, jac(0): 0 0 0
+degree 1 terminal (the curl pairing 2 tau + k^2 D sg - 2 I2 at n = 0, tau = 0, D sg = 0): -I2
+(b) terminal polynomials
+   m = 2, c_0: coefficient of D f_2 = 2/3*k; of f_2 = 0; rest has 2 terms, functions of l in the rest: ['B01']
+        on l-independent lower data c_0 - (coefficient) D f_2 = 1/3*B01 + 2*I2  [2 terms]
+   m = 2, c_1: coefficient of D f_2 = 0; of f_2 = 0; rest has 1 terms, functions of l in the rest: ['B10']
+        on l-independent lower data c_1 - (coefficient) D f_2 = -1/3*B10  [1 terms]
+   m = 3, c_0: coefficient of D f_3 = 3/4*k; of f_3 = 0; rest has 17 terms, functions of l in the rest: ['B01', 'B01pp', 'B10pp', 'B2d', 'F2p', 'F2ppp']
+        on l-independent lower data c_0 - (coefficient) D f_3 = 1/4*k^2*sg^2*j2 + 3/4*k^2*j2 + 1/4*ki^2*j2 - 2/3*B01 + 1/2*B2d + 2*b20*I2 + 1/2*I2*pp - 3*I2 - I4  [9 terms]
+   m = 3, c_1: coefficient of D f_3 = 0; of f_3 = 0; rest has 10 terms, functions of l in the rest: ['B01pp', 'B10', 'B10pp', 'B2c', 'F2p', 'F2ppp']
+        on l-independent lower data c_1 - (coefficient) D f_3 = -k^2*sg*j2 + 2/3*B10 - B2c + 2*b11*I2  [4 terms]
+   m = 3, c_2: coefficient of D f_3 = 0; of f_3 = 0; rest has 14 terms, functions of l in the rest: ['B01pp', 'B10pp', 'B2d', 'F2p', 'F2ppp']
+        on l-independent lower data c_2 - (coefficient) D f_3 = 3/4*k^2*sg^2*j2 + 1/4*k^2*j2 + 3/4*ki^2*j2 - 1/2*B2d + 2*b02*I2 + 1/2*I2*pp - I4  [7 terms]
+   m = 4, c_0: coefficient of D f_4 = 4/5*k; of f_4 = 0; rest has 65 terms, functions of l in the rest: ['B01', 'B01pp', 'B01pppp', 'B10p', 'B10pp', 'B10pppp', 'B21', 'B2cpp', 'B2d', 'B2dpp', 'F2', 'F2p', 'F2ppp', 'F2ppppp', 'F3p', 'F3ppp']
+        on l-independent lower data c_0 - (coefficient) D f_4 = -2/5*k^2*sg^2*b02*j2 - 1/5*k^2*sg^2*pp*j2 - 1/10*k^2*sg^2*j2 + 8/5*k^2*sg*b11*j2 - 14/5*k^2*b20*j2 - 7/5*k^2*pp*j2 + 3/2*k^2*j2 + 4/5*k*sg*F2*j2 + 4/5*ki^2*b20*j2 - 2/5*ki^2*b02*j2 + 1/5*ki^2*pp*j2 - 9/10*ki^2*j2 - 2/3*B01*b20 - 7/30*B01*pp + B01 - B2d + 1/5*B21 - 6*b20*I2 + 2*c30*I2 - I2*pp + 4*I2  ...  [22 terms]
+   m = 4, c_1: coefficient of D f_4 = 0; of f_4 = 0; rest has 60 terms, functions of l in the rest: ['B01', 'B01p', 'B01pp', 'B01pppp', 'B10', 'B10pp', 'B10pppp', 'B12', 'B2c', 'B2cpp', 'B2dpp', 'B30', 'F2', 'F2p', 'F2pp', 'F2ppp', 'F2ppppp', 'F3p', 'F3ppp']
+        on l-independent lower data c_1 - (coefficient) D f_4 = -1/5*k^2*sg^2*b11*j2 + 2/5*k^2*sg*b20*j2 + 12/5*k^2*sg*b02*j2 + 7/5*k^2*sg*pp*j2 - 1/5*k^2*sg*j2 - 6/5*k^2*b11*j2 - 2*k*F2*j2 - 1/5*ki^2*b11*j2 + 2/3*B10*b20 + 7/30*B10*pp - B10 - 2/3*B01*b11 + 2*B2c - 3/5*B30 + 2/5*B12 - 6*b11*I2 + 2*c21*I2  [17 terms]
+   m = 4, c_2: coefficient of D f_4 = 0; of f_4 = 0; rest has 72 terms, functions of l in the rest: ['B01', 'B01pp', 'B01pppp', 'B03', 'B10', 'B10p', 'B10pp', 'B10pppp', 'B21', 'B2d', 'B2dpp', 'F2', 'F2p', 'F2ppp', 'F2ppppp', 'F3p', 'F3ppp']
+        on l-independent lower data c_2 - (coefficient) D f_4 = -2*k^2*sg^2*b02*j2 - k^2*sg^2*pp*j2 - 3/10*k^2*sg^2*j2 + 4/5*k^2*sg*b11*j2 + 2/5*k^2*b20*j2 + 1/5*k^2*pp*j2 + 1/10*k^2*j2 + 12/5*k*sg*F2*j2 + 12/5*ki^2*b20*j2 - 2*ki^2*b02*j2 + 1/5*ki^2*pp*j2 - 27/10*ki^2*j2 + 2/3*B10*b11 - 2/3*B01*b02 - 7/30*B01*pp + B2d - 2/5*B21 + 3/5*B03 - 6*b02*I2 + 2*c12*I2 -  ...  [22 terms]
+   m = 4, c_3: coefficient of D f_4 = 0; of f_4 = 0; rest has 42 terms, functions of l in the rest: ['B01p', 'B01pp', 'B01pppp', 'B10', 'B10pp', 'B10pppp', 'B12', 'B2cpp', 'B2dpp', 'F2', 'F2p', 'F2ppp']
+        on l-independent lower data c_3 - (coefficient) D f_4 = 7/5*k^2*sg^2*b11*j2 - 14/5*k^2*sg*b20*j2 + 4/5*k^2*sg*b02*j2 - k^2*sg*pp*j2 + k^2*sg*j2 - 2/5*k^2*b11*j2 - 2/5*k*F2*j2 + 7/5*ki^2*b11*j2 + 2/3*B10*b02 + 7/30*B10*pp - 1/5*B12 + 2*c03*I2  [12 terms]
+PASS structure at n = 0
