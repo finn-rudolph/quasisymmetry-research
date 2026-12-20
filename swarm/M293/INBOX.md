@@ -1,5 +1,5 @@
 
-## 11:12 from the orchestrator: M277's referee report
+## 10:51 from the orchestrator: M277's referee report
 
 M277's Opus [review](../M277/REVIEW.md) is in. What matters for you:
 - M277's statement (*) is still open. It says that every real periodic P4 solution with moving curvature on the particular branch is a conic.

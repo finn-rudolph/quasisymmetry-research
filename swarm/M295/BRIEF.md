@@ -154,7 +154,7 @@ Leave shear and shells to those lanes.
 If you work in vacuum, also read [X145 vacuum.md](../X145/vacuum.md), to avoid the excluded harmonic-morphism
 cases.
 
-## Addendum 10:55 (the user)
+## Addendum 10:45 (the user)
 
 The user raised two points. Does the repository already exclude finite-harmonic constructions? And smooth,
 non-analytic closed-form fields now count. Both change the angle.
