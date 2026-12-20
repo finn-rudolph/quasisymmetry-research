@@ -64,3 +64,7 @@ report).
 | 12-20 10:30 | M279/bench | OUT | 33831723 | FAILED at start (10:10): Disk quota exceeded on scratch (file count) while copying or linking the cached build; nothing measured. Resubmitted after the cleanup. |
 | 12-20 10:30 | M279/bench-e | OUT | 33831724 | FAILED at start (10:10): Disk quota exceeded on scratch (file count) while copying or linking the cached build; nothing measured. Resubmitted after the cleanup. |
 | 12-20 10:30 | X315/weights | OUT | 33833117 | FAILED at start (10:10): Disk quota exceeded on scratch (file count) while copying or linking the cached build; nothing measured. Resubmitted after the cleanup. |
+| 12-20 10:30 | M282/build | SUB | 33835181 | resubmission after the cleanup; 027074e, same command and resources (8 cores, 64 GiB, 02:00:00, mit_preemptable); archive in/ORCH-M282-c6a979c….tar unchanged. |
+| 12-20 10:30 | X315/weights | SUB | 33835183 | resubmission after the cleanup; same command and resources (16 cores, 96 GiB, 04:00:00); archive in/ORCH-X315-8ba1846….tar unchanged. |
+| 12-20 10:30 | M279/bench | SUB | 33835186 | resubmission after the cleanup; same (8 cores, 380 GiB, 24:00:00; worktree ../mhd-M279; the user's go). |
+| 12-20 10:30 | M279/bench-e | SUB | 33835195 | resubmission after the cleanup; same (4 cores, 380 GiB, 08:00:00; the user's go). |
