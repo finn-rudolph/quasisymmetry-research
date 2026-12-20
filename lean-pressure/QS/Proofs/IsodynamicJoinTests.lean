@@ -1,7 +1,7 @@
 module
 
 public import QS.Statements.IsodynamicJoinTests
-import QS.Proofs.IsoTestPivots
+import QS.Proofs.IsoTestFast
 
 /-! Lane M317. Proposition A, `QS.IsodynamicJoinTests` (M287 proof.md §§1–2, M181 §3).
 
@@ -51,7 +51,9 @@ public theorem delta_visible (h : d.TestSetting c α U j x) : d.Visible x (d.tes
 /-- **Test `quad`**, the fast factor (M287 §2.5: shear `-2c(1+η)²t` on the join,
 `Cyclic.degenerate`, `t ≢ 0` by `turns`). -/
 public theorem quad_visible (h : d.TestSetting c α U j x) :
-    d.Visible x (d.tests α).quad := sorry
+    d.Visible x (d.tests α).quad := by
+  obtain ⟨r, hr⟩ := h.lam
+  exact Meridian.Iso.Join.quad_visible (b := h.join) hr h.mem
 
 /-- **Test `obs`**, the slow factor (M287 §2.6: the instance of `Layer₀` at the flux order
 `j`, `obstruction₀`, the Wronskian in the clock `E = b² D`, N1–N4 and Lemma 2 (G6)). -/
