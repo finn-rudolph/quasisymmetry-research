@@ -77,7 +77,7 @@ public theorem quad_visible (h : d.TestSetting c α U j x) :
 `j`, `obstruction₀`, the Wronskian in the clock `E = b² D`, N1–N4 and Lemma 2 (G6)). -/
 public theorem obs_visible (h : d.TestSetting c α U j x) :
     d.Visible x (d.tests α).obs := by
-  have o : h.join.Order j := ⟨h.order.1, h.order.2.1, h.order.2.2, h.pairing⟩
+  have o : h.join.Order j := ⟨h.order.1, h.order.2.1, h.order.2.2⟩
   rw [obs_eq']
   exact Meridian.Iso.Join.obs_visible o h.mem
 

@@ -624,7 +624,7 @@ theorem gen : ∀ n, Gen b n
   | n + 1 => (gen n).succ
 
 /-- G5 of M287 (the tower). -/
-theorem tower (b : Join) (_hα : b.α b.c ≠ 0) (n : ℕ) :
+theorem tower (b : Join) (n : ℕ) :
     b.Trace ((along b.f.X)^[n] (Lam b)) := by
   have G := gen (b := b) n
   have hL : b.Tower n (Lam b) :=

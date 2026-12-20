@@ -28,12 +28,11 @@ open QS.Meridian.High
 open scoped ContDiff
 noncomputable section
 
-/-- The order hypotheses of the slow test, and the pairing. -/
+/-- The order hypotheses of the slow test (no hypothesis on the pairing is needed). -/
 structure Join.Order (b : Join) (j : ℕ) : Prop where
   pos : 0 < j
   lower : ∀ i < j, ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[i] (Join.Lam b) y = r
   exact : ¬ ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[j] (Join.Lam b) y = r
-  pairing : b.α b.c ≠ 0
 
 namespace Join.Order
 
@@ -312,7 +311,7 @@ theorem yH_eq (o : b.join.Order j) :
 /-- The tracked value `λ` of the `j`-th flux derivative of `Λ`. -/
 theorem track_lam (o : b.join.Order j) :
     v.Track (v.p ((⇑b.X)^[j] b.lam)) ((along b.f.X)^[j] (Join.Lam b.join)) :=
-  v.track (b.rlam.Xn j) (Join.tower b.join o.pairing j)
+  v.track (b.rlam.Xn j) (Join.tower b.join j)
 
 theorem ratio_F (o : b.join.Order j) :
     v.Ratio (v.p ((⇑b.X)^[j] b.data.H) / v.p b.data.J) := by
