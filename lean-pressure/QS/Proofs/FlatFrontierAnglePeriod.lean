@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.FlatFrontierMeridian
+public import QS.Proofs.FlatFrontierVelocity
 public import QS.Proofs.FlatFrontierStrips
 import QS.Proofs.FlatFrontierLifting
 import QS.Proofs.FlatFrontierEstimatesChart
