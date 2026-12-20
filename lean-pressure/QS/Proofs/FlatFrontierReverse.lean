@@ -173,7 +173,7 @@ theorem orbit_neg_pair {Φ : ℝ → E3 → E3} {K : E3 → E3} {X : ℝ × ℝ 
     (h : HasAngularOrbit Φ K X M N (-1)) : HasAngularOrbit Φ K X (-M) (-N) 1 := by
   unfold HasAngularOrbit at h ⊢
   have hk : (1 : ℝ) • (((-N : ℤ) : ℝ), ((-M : ℤ) : ℝ)) = (-1 : ℝ) • ((N : ℝ), (M : ℝ)) := by
-    simp [Prod.smul_mk]
+    simp
   simp only [] at h ⊢
   rw [hk]
   exact h

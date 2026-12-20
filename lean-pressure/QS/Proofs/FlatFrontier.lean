@@ -2,7 +2,6 @@ module
 
 public import QS.Statements.FlatFrontier
 public import QS.Statements.FamilyTranslation
-public import QS.Statements.SymmetryOfMatch
 public import QS.Statements.TranslationDefect
 public import QS.Statements.IsodynamicJoinGeometry
 public import QS.Statements.IsodynamicJoinShear
@@ -13,7 +12,6 @@ import QS.Proofs.FlatFrontierCollar
 import QS.Proofs.FlatFrontierReduce
 import QS.Proofs.FrontierBand
 import QS.Proofs.FamilyTranslation
-import QS.Proofs.SymmetryOfMatch
 import QS.Proofs.TranslationDefect
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinShear
@@ -27,8 +25,9 @@ The route of M280 proofs/B4.5 §2, "Σ":
 1. Label reversal (normalization (i)): `FlatReverse`, proved.
 2. The sign of the speed (normalization (ii)), from J1: `exists_flatCollar`, proved from
    `FlatReverse.frontierSetting_flip` and `FlatFrontierCollar.exists_flatCollar_pos`
-   (normalization (iii), the primitive and the profile, proved; the product chart of §1,
-   `FlatFrontierCollar.exists_productChart`, open).
+   (normalization (iii), the primitive, the profile, the rotation-invariant join, the collar
+   and the slab maxima, proved; the product chart of §1, `FlatFrontierCollar.exists_productChart`,
+   open). B4.1c is not used: the join is rotation invariant by ZeroJoinTorus.
 3. C (`QS.FlatFrontierEstimates`, frozen): C.1 and the mean C.5.
 4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, open. They carry R, S, O, G.
 5. Σ: `FlatCollar.exists_departure_eq_zero` (FlatFrontierSum), proved.
@@ -43,7 +42,7 @@ open Set
 
 /-- The collar after the sign normalization (ii): J1 gives `w(t₀) ≠ 0`, and if `w(t₀) < 0` the
 data `(-M, -N, Φ_{-v}, -Z, -e)` have positive speed. -/
-theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
+theorem exists_flatCollar (h41a : FamilyTranslation)
     (h41d : TranslationDefect) (hJ1 : IsodynamicJoinGeometry)
     {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
     {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
@@ -73,7 +72,7 @@ theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
       simp only [conj_trivial]
       nlinarith
     obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
-      FlatFrontierCollar.exists_flatCollar_pos h41a h41c h41d (FlatReverse.frontierSetting_flip h)
+      FlatFrontierCollar.exists_flatCollar_pos h41a h41d (FlatReverse.frontierSetting_flip h)
         (FlatReverse.matches_flip_iff.2 hbelow) hjet hp
     exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inr ⟨hZ, he⟩⟩
   · have hp : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) (Z x)) (gradient s x) := by
@@ -82,7 +81,7 @@ theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
       simp only [conj_trivial]
       positivity
     obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
-      FlatFrontierCollar.exists_flatCollar_pos h41a h41c h41d h hbelow hjet hp
+      FlatFrontierCollar.exists_flatCollar_pos h41a h41d h hbelow hjet hp
     exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inl ⟨hZ, he⟩⟩
 
 /-- **E1 with E2a** (M280 proofs/B4.5 §2; B4.5_E1b, B4.5_O4, B4.5_expansions; the rows R of
@@ -99,7 +98,7 @@ theorem flat_fixedModes (_hJ1 : IsodynamicJoinGeometry) (_hJ2 : IsodynamicJoinSh
     (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) : d.FixedModes := sorry
 
 /-- B4.5 with the known side below. -/
-theorem continues_of_below (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
+theorem continues_of_below (h41a : FamilyTranslation)
     (h41d : TranslationDefect) (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
     (hC : FlatFrontierEstimates)
     {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
@@ -109,7 +108,7 @@ theorem continues_of_below (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
     (hjet : ∀ n, HasFluxStrengthJet B X t₀ n) :
     FrontierSetting.Continues V s I Z o e t₀ := by
   obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZe⟩ :=
-    exists_flatCollar h41a h41c h41d hJ1 h hbelow hjet
+    exists_flatCollar h41a h41d hJ1 h hbelow hjet
   have hjet' : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n := by
     rw [hB, hX, ht]; exact hjet
   obtain ⟨hC1, -, -, -, -, -, -, hmean⟩ := hC d hv hjet'
@@ -129,15 +128,15 @@ theorem continues_of_below (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
   · rw [hZ, he] at hm'; exact FlatReverse.matches_flip_iff.1 hm'
 
 /-- B4.5 from its companions. -/
-theorem flatFrontier_of (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
+theorem flatFrontier_of (h41a : FamilyTranslation)
     (h41d : TranslationDefect) (hJ1 : IsodynamicJoinGeometry) (hJ2 : IsodynamicJoinShear)
     (hC : FlatFrontierEstimates) : FlatFrontier := by
   intro V B p s I X M N Φ Z o e t₀ h hjet
   rcases h.known with hb | ha
-  · exact continues_of_below h41a h41c h41d hJ1 hJ2 hC h hb hjet
+  · exact continues_of_below h41a h41d hJ1 hJ2 hC h hb hjet
   · have hb' : MatchesRotationOn V (fun y => -s y) (Neg.neg ⁻¹' I ∩ Iio (-t₀)) Z o e := by
       rw [FlatReverse.preimage_inter_Iio, FlatReverse.matches_neg_iff]; exact ha
-    exact FlatReverse.continues_of_neg (continues_of_below h41a h41c h41d hJ1 hJ2 hC
+    exact FlatReverse.continues_of_neg (continues_of_below h41a h41d hJ1 hJ2 hC
       (FlatReverse.frontierSetting_neg h) hb' fun n => FlatReverse.fluxJet_neg (hjet n))
 
 end QS.FlatFrontierProof
@@ -145,6 +144,6 @@ end QS.FlatFrontierProof
 end
 
 public theorem QS.FlatFrontier.proof : QS.FlatFrontier :=
-  QS.FlatFrontierProof.flatFrontier_of QS.FamilyTranslation.proof QS.SymmetryOfMatch.proof
+  QS.FlatFrontierProof.flatFrontier_of QS.FamilyTranslation.proof
     QS.TranslationDefect.proof QS.IsodynamicJoinGeometry.proof QS.IsodynamicJoinShear.proof
     QS.FlatFrontierEstimates.proof

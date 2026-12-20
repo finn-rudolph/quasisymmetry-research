@@ -2,9 +2,10 @@ module
 
 public import QS.Defs.FlatCollar
 public import QS.Statements.FamilyTranslation
-public import QS.Statements.SymmetryOfMatch
 public import QS.Statements.TranslationDefect
 import QS.Proofs.FrontierBand
+import QS.Proofs.PropagateFlat
+import QS.Proofs.ZeroJoinTorus
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -19,9 +20,15 @@ interval `J ∋ t₀` with positive speed `w`, the primitive `Ψ = ψ ∘ s` wit
 `∇Ψ = w(s) ∇s = B × Z`, vanishing on the join, the pairing profile `A = A_s ∘ ψ⁻¹` in flux
 (smooth by the inverse function theorem), and the form `l` of B4.1d.
 
-Open: `exists_productChart`, the rotation-invariant collar `W` and the product chart
-`χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with `X = ∇ψ̄/|∇ψ̄|²`, `ψ̄` the rotation mean of `Ψ`, `γ₀` the
-meridian of the join by arclength, on `[-ε, ε] × ℝ²`, and the slab maxima `F`. -/
+Open: `exists_productChart`, the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ₀(m))` with
+`X = ∇ψ̄/|∇ψ̄|²`, `ψ̄` the rotation mean of `Ψ`, `γ₀` the meridian of the join by arclength, on
+`[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`).
+
+Proved: `Z = R` on the join by continuity from below, so the join is invariant under every
+rotation (`join_invariant`, by ZeroJoinTorus; this is the use of B4.1c in M280, which is not
+needed); the collar `W`, a thickening of the join (`exists_collar`); the slabs are compact (one
+period of both angles covers them, by the fibers), so the slab maxima `F_τ = max_{D_τ} |Z - R|`
+exist (`IsProductChart.isGreatest_slab`). -/
 
 public section
 
@@ -30,12 +37,34 @@ namespace QS.FlatFrontierCollar
 open Set Filter Topology
 open scoped ContDiff
 
-/-- **The product chart** (M280 proofs/B4.5 §1, "Product chart" and "Slabs"; §4, choice 1).
+/-- The chart conditions of `FlatCollar.Valid` (M280 proofs/B4.5 §1, "Product chart"): all of
+them except the slab maxima `maximum`, which follow (`IsProductChart.isGreatest_slab`). -/
+structure IsProductChart (d : FlatCollar) : Prop where
+  op : IsOpen d.W
+  sub : d.W ⊆ d.V
+  stable : ∀ y ∈ d.W, ∀ φ : ℝ, rotatePoint d.o d.e φ y ∈ d.W
+  off_axis : ∀ y ∈ d.W, rotationField d.o d.e y ≠ 0
+  width : 0 < d.ε
+  length : 0 < d.L
+  chart : ∀ u ∈ d.box, ContDiffAt ℝ ∞ d.χ u ∧ Function.Bijective (fderiv ℝ d.χ u) ∧
+    d.χ u ∈ d.W ∧ d.mean (d.χ u) = u.1 ∧ gradient d.mean (d.χ u) ≠ 0
+  fibers : ∀ u ∈ d.box, ∀ v ∈ d.box, d.χ u = d.χ v ↔
+    u.1 = v.1 ∧ (∃ i : ℤ, u.2.1 - v.2.1 = (i : ℝ) * d.L) ∧ SameAngle u.2.2 v.2.2
+  central : d.slab 0 = leaf d.V d.s d.t₀
+  meridian : ∃ a : E3, ‖a‖ = 1 ∧ inner ℝ a d.e = 0 ∧
+    ∀ m : ℝ, ‖deriv (fun z => d.χ (0, z, 0)) m‖ = 1 ∧
+      ∃ r z : ℝ, 0 < r ∧ d.χ (0, m, 0) = d.o + r • a + z • d.e
+  rotation : ∀ r ∈ Set.Icc (-d.ε) d.ε, ∀ m φ : ℝ,
+    d.χ (r, m, φ) = rotatePoint d.o d.e φ (d.χ (r, m, 0))
+  flow : ∀ u ∈ d.box, fderiv ℝ d.χ u (1, 0, 0) =
+    (‖gradient d.mean (d.χ u)‖ ^ 2)⁻¹ • gradient d.mean (d.χ u)
+
+/-- **The product chart** (M280 proofs/B4.5 §1, "Product chart"; §4, choice 1).
 For a frontier setting with the known side below, positive speed, the radial primitive vanishing
-on the join, the pairing profile in flux and the form `l`, there are a rotation-invariant collar
-`W`, a meridian length `L`, a width `ε`, the product chart `χ` and the slab maxima `F` that
-complete these data to a valid flat collar. Uses B4.1c (the join is rotation invariant). -/
-theorem exists_productChart (_h41c : SymmetryOfMatch) (d : FlatCollar)
+on the join, the pairing profile in flux and the form `l`, with `Z = R` on the rotation-invariant
+join and a rotation-invariant collar `W ⊆ V` of the join off the axis, there are a meridian
+length `L`, a width `ε` and the product chart `χ` into `W`. The slab maxima `F` play no part. -/
+theorem exists_productChart (d : FlatCollar)
     (_hfront : FrontierSetting d.V d.B d.p d.s d.I d.X d.M d.N d.Φ d.Z d.o d.e d.t₀)
     (_hbelow : MatchesRotationOn d.V d.s (d.I ∩ Iio d.t₀) d.Z d.o d.e)
     (_hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n)
@@ -46,9 +75,111 @@ theorem exists_productChart (_h41c : SymmetryOfMatch) (d : FlatCollar)
     (_hpair : ∀ x ∈ d.V, angularPairing d.B d.Z x = d.A (d.Ψ x))
     (_hl : ContDiffOn ℝ ∞ d.l d.V)
     (_hform : ∀ x ∈ d.V, ∀ ξ : E3,
-      lieMagneticForm d.B d.Z x ξ = d.l x * inner ℝ (gradient d.s x) ξ) :
-    ∃ (W : Set E3) (χ : ℝ × ℝ × ℝ → E3) (L ε : ℝ) (F : ℝ → ℝ),
-      ({ d with W := W, χ := χ, L := L, ε := ε, F := F } : FlatCollar).Valid := sorry
+      lieMagneticForm d.B d.Z x ξ = d.l x * inner ℝ (gradient d.s x) ξ)
+    (_hZR : EqOn d.Z (rotationField d.o d.e) (leaf d.V d.s d.t₀))
+    (_hinv : ∀ x ∈ leaf d.V d.s d.t₀, ∀ v : ℝ,
+      rotatePoint d.o d.e v x ∈ leaf d.V d.s d.t₀)
+    (_hW : IsOpen d.W) (_hWV : d.W ⊆ d.V)
+    (_hstable : ∀ y ∈ d.W, ∀ φ : ℝ, rotatePoint d.o d.e φ y ∈ d.W)
+    (_haxis : ∀ y ∈ d.W, rotationField d.o d.e y ≠ 0) (_hjoin : leaf d.V d.s d.t₀ ⊆ d.W) :
+    ∃ (χ : ℝ × ℝ × ℝ → E3) (L ε : ℝ), ∀ F : ℝ → ℝ,
+      IsProductChart ({ d with χ := χ, L := L, ε := ε, F := F } : FlatCollar) := sorry
+
+section Join
+
+variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
+  {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+
+/-- **The join** (M280 proofs/B4.5 §1, "Objects"): `Z = R` on `S₀` by continuity from below
+(order zero of B4.4a Step 6), so the action is the rotation on `S₀` (uniqueness for `x' = R x`)
+and `S₀` is invariant under every rotation. M280 cites B4.1c here; it is not needed. -/
+theorem join_invariant (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hbelow : MatchesRotationOn V s (I ∩ Iio t₀) Z o e)
+    (hs : ∀ x ∈ V, ∀ v : ℝ, s (Φ v x) = s x) :
+    EqOn Z (rotationField o e) (leaf V s t₀) ∧
+      ∀ x ∈ leaf V s t₀, ∀ v : ℝ, rotatePoint o e v x ∈ leaf V s t₀ := by
+  have L := h.band.label
+  obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ :=
+    mem_nhds_iff_exists_Ioo_subset.1 (L.interval_open.mem_nhds h.mem)
+  have hm : MatchesRotationOn V s (Ioo l t₀) Z o e := fun t ht =>
+    hbelow t ⟨hsub ⟨ht.1, ht.2.trans hu⟩, ht.2⟩
+  have hK : EqOn Z (rotationField o e) (leaf V s t₀) :=
+    eqOn_of_matchesRotationToAllOrders (matchesRotationToAllOrders_of_below L.isOpen L.smooth
+      L.regular h.translation.action.generator_smooth hl hm)
+  exact ⟨hK, rotatePoint_mem_leaf h.translation.action h.unit hs hK⟩
+
+/-- **The collar** `U₀` (M280 proofs/B4.5 §1, "Objects"): an open thickening of the join inside
+`V`, off the axis and invariant under every rotation. -/
+theorem exists_collar (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hZR : EqOn Z (rotationField o e) (leaf V s t₀))
+    (hinv : ∀ x ∈ leaf V s t₀, ∀ v : ℝ, rotatePoint o e v x ∈ leaf V s t₀) :
+    ∃ W : Set E3, IsOpen W ∧ W ⊆ V ∧ (∀ y ∈ W, ∀ φ : ℝ, rotatePoint o e φ y ∈ W) ∧
+      (∀ y ∈ W, rotationField o e y ≠ 0) ∧ leaf V s t₀ ⊆ W := by
+  have hT : IsOpen (V ∩ {y | rotationField o e y ≠ 0}) :=
+    h.band.label.isOpen.inter
+      (isOpen_ne_fun (contDiff_rotationField o e).continuous continuous_const)
+  have hST : leaf V s t₀ ⊆ V ∩ {y | rotationField o e y ≠ 0} := fun x hx =>
+    ⟨hx.1, show rotationField o e x ≠ 0 by
+      rw [← hZR hx]; exact h.translation.action.nonzero x hx.1⟩
+  obtain ⟨δ, hδ, hsub⟩ :=
+    (h.band.label.compact t₀ h.mem).exists_thickening_subset_open hT hST
+  exact ⟨Metric.thickening δ (leaf V s t₀), Metric.isOpen_thickening, fun y hy => (hsub hy).1,
+    fun y hy φ => rotatePoint_mem_thickening h.unit hinv hy φ, fun y hy => (hsub hy).2,
+    Metric.self_subset_thickening hδ _⟩
+
+end Join
+
+namespace IsProductChart
+
+variable {d : FlatCollar}
+
+/-- The slabs are compact: by the fibers, `D_τ` is the image of `[0, τ] × [0, L] × [0, 2π]`. -/
+theorem isCompact_slab (hc : IsProductChart d) {τ : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ d.ε) :
+    IsCompact (d.slab τ) := by
+  set K : Set (ℝ × ℝ × ℝ) := Icc 0 τ ×ˢ Icc 0 d.L ×ˢ Icc 0 (2 * Real.pi) with hK
+  have hKbox : K ⊆ d.box := fun u hu =>
+    ⟨⟨by linarith [hu.1.1, hc.width], hu.1.2.trans hτ⟩, mem_univ _⟩
+  have hslab : d.slab τ = d.χ '' K := by
+    apply Subset.antisymm
+    · rintro _ ⟨⟨r, m, φ⟩, ⟨hr, -⟩, rfl⟩
+      have hL := hc.length
+      have hπ := Real.two_pi_pos
+      set i := ⌊m / d.L⌋
+      set k := ⌊φ / (2 * Real.pi)⌋
+      have h1 : (i : ℝ) * d.L ≤ m := (le_div_iff₀ hL).1 (Int.floor_le _)
+      have h2 : m < ((i : ℝ) + 1) * d.L := (div_lt_iff₀ hL).1 (Int.lt_floor_add_one _)
+      have h3 : (k : ℝ) * (2 * Real.pi) ≤ φ := (le_div_iff₀ hπ).1 (Int.floor_le _)
+      have h4 : φ < ((k : ℝ) + 1) * (2 * Real.pi) :=
+        (div_lt_iff₀ hπ).1 (Int.lt_floor_add_one _)
+      have hv : ((r, m - i * d.L, φ - k * (2 * Real.pi)) : ℝ × ℝ × ℝ) ∈ K :=
+        ⟨hr, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+      have hu : ((r, m, φ) : ℝ × ℝ × ℝ) ∈ d.box := ⟨(hKbox hv).1, mem_univ _⟩
+      refine ⟨_, hv, (hc.fibers _ (hKbox hv) _ hu).2 ⟨rfl, ⟨-i, ?_⟩, ⟨-k, ?_⟩⟩⟩
+      · push_cast; ring
+      · push_cast; ring
+    · rintro _ ⟨u, hu, rfl⟩
+      exact ⟨u, ⟨hu.1, mem_univ _⟩, rfl⟩
+  rw [hslab]
+  exact (isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)).image_of_continuousOn
+    fun u hu => (hc.chart u (hKbox hu)).1.continuousAt.continuousWithinAt
+
+/-- **The slab maxima** (M280 proofs/B4.5 §1, "Slabs"): `|Z - R|` attains its supremum on each
+slab `D_τ`, `0 < τ ≤ ε`. -/
+theorem isGreatest_slab (hc : IsProductChart d) (hZ : ContinuousOn d.Z d.V) {τ : ℝ}
+    (hτ : τ ∈ Ioc 0 d.ε) :
+    IsGreatest ((fun y => ‖d.departure y‖) '' d.slab τ)
+      (sSup ((fun y => ‖d.departure y‖) '' d.slab τ)) := by
+  have hsub : d.slab τ ⊆ d.V := by
+    rintro _ ⟨u, ⟨hu, -⟩, rfl⟩
+    exact hc.sub (hc.chart u ⟨⟨by linarith [hu.1, hτ.1, hτ.2], hu.2.trans hτ.2⟩,
+      mem_univ _⟩).2.2.1
+  have hdep : ContinuousOn d.departure d.V :=
+    hZ.sub (contDiff_rotationField d.o d.e).continuous.continuousOn
+  have hne : (d.slab τ).Nonempty := ⟨_, ⟨(0, 0, 0), ⟨⟨le_rfl, hτ.1.le⟩, mem_univ _⟩, rfl⟩⟩
+  exact ((hc.isCompact_slab hτ.1.le hτ.2).image_of_continuousOn
+    (hdep.mono hsub).norm).isGreatest_sSup (hne.image _)
+
+end IsProductChart
 
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
 
@@ -148,8 +279,7 @@ theorem gradient_comp {ψ : ℝ → ℝ} {c : ℝ} {x : E3} (hψ : HasDerivAt ψ
 
 /-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1), from B4.1a, B4.1c, B4.1d and the
 product chart. -/
-theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
-    (h41d : TranslationDefect)
+theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41d : TranslationDefect)
     {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
     (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     (hbelow : MatchesRotationOn V s (I ∩ Iio t₀) Z o e)
@@ -217,13 +347,30 @@ theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41c : SymmetryOfMatch
     intro x hx
     simp only
     rw [hleft hx.2, (hAw x hx.1).1]
+  -- the join and the collar
+  obtain ⟨hZR, hjinv⟩ := join_invariant hfront hbelow' fun x hx v => (hinv x hx.1 v).1
+  obtain ⟨W, hW, hWV, hWst, hWax, hWj⟩ := exists_collar hfront hZR hjinv
   -- the chart
   let d₀ : FlatCollar := ⟨V', B, p, s, J, X, M, N, Φ, Z, o, e, t₀, w, fun x => ψ (s x),
-    fun a => A₀ (Function.invFunOn ψ J a), l, ∅, fun _ => 0, 1, 1, fun _ => 0⟩
-  obtain ⟨W, χ, Lm, ε, F, hv⟩ := exists_productChart h41c d₀ hfront hbelow' hjet
+    fun a => A₀ (Function.invFunOn ψ J a), l, W, fun _ => 0, 1, 1, fun _ => 0⟩
+  obtain ⟨χ, Lm, ε, hc⟩ := exists_productChart d₀ hfront hbelow' hjet
     (hw.mono hJ.1) hwJ hprim hrad hcent hprof hpair (hl.mono fun _ hx => hx.1)
-    (fun x hx => hform x hx.1)
-  exact ⟨_, hv, hJ, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    (fun x hx => hform x hx.1) hZR hjinv hW hWV hWst hWax hWj
+  -- the slab maxima
+  let F : ℝ → ℝ := fun τ =>
+    sSup ((fun y => ‖(Z - rotationField o e) y‖) '' (χ '' FlatCollar.strip τ))
+  have hc' := hc F
+  have hZ : ContinuousOn Z V' := hfront.translation.action.generator_smooth.continuousOn
+  refine ⟨{ d₀ with χ := χ, L := Lm, ε := ε, F := F },
+    { frontier := hfront, below := hbelow', speed := hw.mono hJ.1, positive := hwJ,
+      primitive := hprim, radial := hrad, centered := hcent, profile := hprof,
+      pairing := hpair, smooth_l := hl.mono fun _ hx => hx.1,
+      form := fun x hx => hform x hx.1, op := hc'.op, sub := hc'.sub, stable := hc'.stable,
+      off_axis := hc'.off_axis, width := hc'.width, length := hc'.length, chart := hc'.chart,
+      fibers := hc'.fibers, central := hc'.central, meridian := hc'.meridian,
+      rotation := hc'.rotation, flow := hc'.flow,
+      maximum := fun τ hτ => hc'.isGreatest_slab hZ hτ },
+    hJ, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end QS.FlatFrontierCollar
 
