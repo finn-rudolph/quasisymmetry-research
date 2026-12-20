@@ -1,0 +1,10 @@
+# merged tree vs X315 tree, edited = the 49 QS files of 9efd254..8ba1846
+modules 4503 edited 49 affected 443
+affected modules absent from /tmp/claude-1000/s/540343430912/scratchpad/X315ref/x315/lean-pressure : 0
+statements whose proof module is affected: 11 ['AngularRigidity', 'CubicFirstExclusion', 'DefiniteCircle', 'ForceFreeProfile', 'ParticularAlgebraicity', 'ParticularConics', 'PressureP6Rigidity', 'PressureRigidity', 'QuarticRigidity', 'RankOneCircle', 'TransverseKernelRigidity']
+# X315 tree, coverage of the build targets of build.sh and weights.sh
+modules 4319 edited 49 affected 443
+affected modules absent from /tmp/claude-1000/s/540343430912/scratchpad/X315ref/x315/lean-pressure : 0
+targets 15 closure 4064 affected not covered: 0 []
+affected tests: ['QS.Tests.OneCircleWitness']
+maximal affected modules (no affected importer): ['QS.Proofs.PressureRigidity', 'QS.Proofs.TransverseEndFastGlobal', 'QS.Tests.OneCircleWitness']

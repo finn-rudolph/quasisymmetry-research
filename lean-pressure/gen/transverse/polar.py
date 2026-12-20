@@ -47,4 +47,4 @@ theorem Jet.mem_{name} (S : IntermediateField ℝ F)
     terms=[mem(m,c) for m,c in f.terms()]
     t+=simp(unfold(name))+'  exact '+balmem(terms)+'\n\n'
 t='\n'.join(line.rstrip() for line in t.split('\n'))
-emit('Polar','C System','Leading derivatives in Q and C and their lower jet fields.',t)
+emit('Polar','Equations System','Leading derivatives in Q and C and their lower jet fields.',t)

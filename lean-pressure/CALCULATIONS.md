@@ -148,6 +148,9 @@ For $K=k^2$, $Kr=1$ and $G=p^2+T^2\ne0$,
 [the first three corrections](QS/Data/TransverseInvCorrections.lean)
 and [`Flow.identity_N`](QS/Data/TransverseInvN.lean) to turn
 $R_{20},R_{32},R_{30},R_{43}$ into $Q,C,M,N$.
+The [four polynomials](QS/Data/TransverseInvEquations.lean) and
+[conditions on a jet](QS/Proofs/TransverseInvConditions.lean) are also
+inputs to [20](statements/ParticularAlgebraicity.md). The polynomials use only the jet. Only 13 imports the derivation from the raw rows.
 The [differential subtraction](gen/transverse/correct.py) uses $Q$ through
 its third derivative and $C,M$ through their first. The bounded case
 retains $R_{40},R_{42}$.

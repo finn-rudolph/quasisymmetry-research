@@ -31,7 +31,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra ℝ R] [Algebra ℝ S]
 variable {d : Data} {J : Set ℝ} {f : R →ₐ[ℝ] S} {z : Jet R} {w : Jet S}
 
 def Jet.W20 (z : Jet R) : R :=
-    algebraMap ℝ R ((-1/2)) * z.r * z.p
+    algebraMap ℝ R ((-1/2 : ℝ)) * z.r * z.p
 
 theorem Maps.W20 (h : Maps f z w) : f z.W20 = w.W20 := by
   simp only [Jet.W20, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p]
@@ -70,7 +70,7 @@ theorem On.rep_W20 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).W20
   ring
 
 def Jet.W11 (z : Jet R) : R :=
-    algebraMap ℝ R ((1/2)) * z.K * z.r ^ 2 + algebraMap ℝ R ((-1)) * z.K * z.r * z.T + algebraMap ℝ R ((-1/2)) * z.r
+    algebraMap ℝ R ((1/2 : ℝ)) * z.K * z.r ^ (2 : ℕ) + algebraMap ℝ R ((-1 : ℝ)) * z.K * z.r * z.T + algebraMap ℝ R ((-1/2 : ℝ)) * z.r
 
 theorem Maps.W11 (h : Maps f z w) : f z.W11 = w.W11 := by
   simp only [Jet.W11, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p]
@@ -109,7 +109,7 @@ theorem On.rep_W11 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).W11
   ring
 
 def Jet.W02 (z : Jet R) : R :=
-    algebraMap ℝ R ((1/2)) * z.K * z.p
+    algebraMap ℝ R ((1/2 : ℝ)) * z.K * z.p
 
 theorem Maps.W02 (h : Maps f z w) : f z.W02 = w.W02 := by
   simp only [Jet.W02, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p]
@@ -148,10 +148,10 @@ theorem On.rep_W02 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).W02
   ring
 
 def Jet.N20 (z : Jet R) : R :=
-    ((algebraMap ℝ R ((1/2) * z.c.I ^ 2) * z.K * z.r ^ 2 + algebraMap ℝ R ((-1) * z.c.I) * z.K * z.r ^ 2 * z.T
-      + algebraMap ℝ R ((1/2)) * z.K * z.r ^ 2 * z.T ^ 2 + algebraMap ℝ R ((-1)) * z.r ^ 2 * z.W11 + algebraMap ℝ R ((1/2)) * z.r * z.p ^ 2)
-      + (algebraMap ℝ R (2) * z.r * z.T * z.W11 + algebraMap ℝ R ((1/2) * z.c.P) * z.X ^ 2
-      + algebraMap ℝ R (2) * z.X * z.W20 + algebraMap ℝ R ((-1)) * z.D z.W20 + algebraMap ℝ R ((-1))))
+    ((algebraMap ℝ R ((1/2 : ℝ) * z.c.I ^ (2 : ℕ)) * z.K * z.r ^ (2 : ℕ) + algebraMap ℝ R ((-1 : ℝ) * z.c.I) * z.K * z.r ^ (2 : ℕ) * z.T
+      + algebraMap ℝ R ((1/2 : ℝ)) * z.K * z.r ^ (2 : ℕ) * z.T ^ (2 : ℕ) + algebraMap ℝ R ((-1 : ℝ)) * z.r ^ (2 : ℕ) * z.W11 + algebraMap ℝ R ((1/2 : ℝ)) * z.r * z.p ^ (2 : ℕ))
+      + (algebraMap ℝ R ((2 : ℝ)) * z.r * z.T * z.W11 + algebraMap ℝ R ((1/2 : ℝ) * z.c.P) * z.X ^ (2 : ℕ)
+      + algebraMap ℝ R ((2 : ℝ)) * z.X * z.W20 + algebraMap ℝ R ((-1 : ℝ)) * z.D z.W20 + algebraMap ℝ R ((-1 : ℝ))))
 
 theorem Maps.N20 (h : Maps f z w) : f z.N20 = w.N20 := by
   simp only [Jet.N20, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -192,8 +192,8 @@ theorem On.rep_N20 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).N20
   ring
 
 def Jet.N11 (z : Jet R) : R :=
-    (algebraMap ℝ R ((-1)) * z.K * z.r ^ 2 * z.p + algebraMap ℝ R (2 * z.c.I) * z.K * z.r * z.p + algebraMap ℝ R ((-2)) * z.r ^ 2 * z.W02 + z.r * z.p
-      + algebraMap ℝ R (4) * z.r * z.T * z.W02 + algebraMap ℝ R (z.c.P) * z.X + algebraMap ℝ R (2) * z.W20 + algebraMap ℝ R ((-1)) * z.D z.W11)
+    (algebraMap ℝ R ((-1 : ℝ)) * z.K * z.r ^ (2 : ℕ) * z.p + algebraMap ℝ R ((2 : ℝ) * z.c.I) * z.K * z.r * z.p + algebraMap ℝ R ((-2 : ℝ)) * z.r ^ (2 : ℕ) * z.W02 + z.r * z.p
+      + algebraMap ℝ R ((4 : ℝ)) * z.r * z.T * z.W02 + algebraMap ℝ R (z.c.P) * z.X + algebraMap ℝ R ((2 : ℝ)) * z.W20 + algebraMap ℝ R ((-1 : ℝ)) * z.D z.W11)
 
 theorem Maps.N11 (h : Maps f z w) : f z.N11 = w.N11 := by
   simp only [Jet.N11, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -234,10 +234,10 @@ theorem On.rep_N11 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).N11
   ring
 
 def Jet.N02 (z : Jet R) : R :=
-    ((algebraMap ℝ R ((1/2)) * z.K ^ 2 * z.r ^ 3 + algebraMap ℝ R ((-1) * z.c.I) * z.K ^ 2 * z.r ^ 2 + algebraMap ℝ R ((-1)) * z.K ^ 2 * z.r ^ 2 * z.T
-      + algebraMap ℝ R ((1/2) * z.c.I ^ 2) * z.K ^ 2 * z.r + algebraMap ℝ R (z.c.I) * z.K ^ 2 * z.r * z.T + algebraMap ℝ R ((1/2)) * z.K ^ 2 * z.r * z.T ^ 2 + algebraMap ℝ R ((-1)) * z.K * z.r ^ 2)
-      + (algebraMap ℝ R (z.c.I) * z.K * z.r + z.K * z.r * z.T + algebraMap ℝ R ((1/2)) * z.K * z.p ^ 2 + algebraMap ℝ R ((1/2)) * z.r
-      + algebraMap ℝ R ((-2)) * z.X * z.W02 + algebraMap ℝ R ((1/2) * z.c.P) + z.W11 + algebraMap ℝ R ((-1)) * z.D z.W02))
+    ((algebraMap ℝ R ((1/2 : ℝ)) * z.K ^ (2 : ℕ) * z.r ^ (3 : ℕ) + algebraMap ℝ R ((-1 : ℝ) * z.c.I) * z.K ^ (2 : ℕ) * z.r ^ (2 : ℕ) + algebraMap ℝ R ((-1 : ℝ)) * z.K ^ (2 : ℕ) * z.r ^ (2 : ℕ) * z.T
+      + algebraMap ℝ R ((1/2 : ℝ) * z.c.I ^ (2 : ℕ)) * z.K ^ (2 : ℕ) * z.r + algebraMap ℝ R (z.c.I) * z.K ^ (2 : ℕ) * z.r * z.T + algebraMap ℝ R ((1/2 : ℝ)) * z.K ^ (2 : ℕ) * z.r * z.T ^ (2 : ℕ) + algebraMap ℝ R ((-1 : ℝ)) * z.K * z.r ^ (2 : ℕ))
+      + (algebraMap ℝ R (z.c.I) * z.K * z.r + z.K * z.r * z.T + algebraMap ℝ R ((1/2 : ℝ)) * z.K * z.p ^ (2 : ℕ) + algebraMap ℝ R ((1/2 : ℝ)) * z.r
+      + algebraMap ℝ R ((-2 : ℝ)) * z.X * z.W02 + algebraMap ℝ R ((1/2 : ℝ) * z.c.P) + z.W11 + algebraMap ℝ R ((-1 : ℝ)) * z.D z.W02))
 
 theorem Maps.N02 (h : Maps f z w) : f z.N02 = w.N02 := by
   simp only [Jet.N02, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -278,7 +278,7 @@ theorem On.rep_N02 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).N02
   ring
 
 def Jet.L11 (z : Jet R) : R :=
-    algebraMap ℝ R (2) * z.N20 + algebraMap ℝ R (1)
+    algebraMap ℝ R ((2 : ℝ)) * z.N20 + algebraMap ℝ R ((1 : ℝ))
 
 theorem Maps.L11 (h : Maps f z w) : f z.L11 = w.L11 := by
   simp only [Jet.L11, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -319,7 +319,7 @@ theorem On.rep_L11 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).L11
   ring
 
 def Jet.L02 (z : Jet R) : R :=
-    algebraMap ℝ R ((1/2)) * z.N11
+    algebraMap ℝ R ((1/2 : ℝ)) * z.N11
 
 theorem Maps.L02 (h : Maps f z w) : f z.L02 = w.L02 := by
   simp only [Jet.L02, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -360,10 +360,10 @@ theorem On.rep_L02 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).L02
   ring
 
 def Jet.f2 (z : Jet R) : R :=
-    ((algebraMap ℝ R ((-1)) * z.K * z.r ^ 3 * z.N11 + algebraMap ℝ R (z.c.I) * z.K * z.r ^ 2 * z.N11 + algebraMap ℝ R ((-2) * z.c.I) * z.K * z.r ^ 2 * z.L02
-      + z.K * z.r ^ 2 * z.T * z.N11 + algebraMap ℝ R (2) * z.K * z.r ^ 2 * z.T * z.L02 + z.K * z.r ^ 2 * z.W02 + algebraMap ℝ R ((1/2) * z.c.j) * z.K * z.r * z.X ^ 2)
-      + (algebraMap ℝ R (z.c.e) * z.K * z.r * z.X + algebraMap ℝ R ((1/2)) * z.K * z.r * z.X * z.L11 + algebraMap ℝ R ((-1/2)) * z.K * z.r * z.D z.L11 + algebraMap ℝ R ((-3)) * z.r ^ 2 * z.X * z.N02
-      + algebraMap ℝ R ((1/2) * z.c.j) * z.r ^ 2 + algebraMap ℝ R ((3/2)) * z.r ^ 2 * z.N11 + algebraMap ℝ R ((-1)) * z.r ^ 2 * z.D z.N02 + z.r * z.W02))
+    ((algebraMap ℝ R ((-1 : ℝ)) * z.K * z.r ^ (3 : ℕ) * z.N11 + algebraMap ℝ R (z.c.I) * z.K * z.r ^ (2 : ℕ) * z.N11 + algebraMap ℝ R ((-2 : ℝ) * z.c.I) * z.K * z.r ^ (2 : ℕ) * z.L02
+      + z.K * z.r ^ (2 : ℕ) * z.T * z.N11 + algebraMap ℝ R ((2 : ℝ)) * z.K * z.r ^ (2 : ℕ) * z.T * z.L02 + z.K * z.r ^ (2 : ℕ) * z.W02 + algebraMap ℝ R ((1/2 : ℝ) * z.c.j) * z.K * z.r * z.X ^ (2 : ℕ))
+      + (algebraMap ℝ R (z.c.e) * z.K * z.r * z.X + algebraMap ℝ R ((1/2 : ℝ)) * z.K * z.r * z.X * z.L11 + algebraMap ℝ R ((-1/2 : ℝ)) * z.K * z.r * z.D z.L11 + algebraMap ℝ R ((-3 : ℝ)) * z.r ^ (2 : ℕ) * z.X * z.N02
+      + algebraMap ℝ R ((1/2 : ℝ) * z.c.j) * z.r ^ (2 : ℕ) + algebraMap ℝ R ((3/2 : ℝ)) * z.r ^ (2 : ℕ) * z.N11 + algebraMap ℝ R ((-1 : ℝ)) * z.r ^ (2 : ℕ) * z.D z.N02 + z.r * z.W02))
 
 theorem Maps.f2 (h : Maps f z w) : f z.f2 = w.f2 := by
   simp only [Jet.f2, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,
@@ -405,14 +405,14 @@ theorem On.rep_f2 (H : On d J) : RankDisk.Rep (realJet d H.isOpen).f2
   ring
 
 def Jet.R20 (z : Jet R) : R :=
-    (((algebraMap ℝ R ((-4)) * z.K * z.r ^ 2 * z.N20 + algebraMap ℝ R ((-1)) * z.K * z.r ^ 2 * z.L11
-      + algebraMap ℝ R (4 * z.c.I) * z.K * z.r * z.N20 + algebraMap ℝ R ((-2) * z.c.I) * z.K * z.r * z.L11 + algebraMap ℝ R (4) * z.K * z.r * z.T * z.N20)
-      + (algebraMap ℝ R (4) * z.K * z.r * z.T * z.L11 + z.K * z.r * z.W11
-      + algebraMap ℝ R (z.c.j) * z.K * z.X ^ 3 + algebraMap ℝ R (3 * z.c.e) * z.K * z.X ^ 2 + algebraMap ℝ R ((-6)) * z.K * z.X * z.f2))
-      + ((algebraMap ℝ R (2) * z.K * z.D z.f2 + algebraMap ℝ R ((-2)) * z.r ^ 3 * z.N02
-      + algebraMap ℝ R (4) * z.r ^ 2 * z.T * z.N02 + algebraMap ℝ R (z.c.j) * z.r * z.X + algebraMap ℝ R ((-1)) * z.r * z.X * z.N11)
-      + (algebraMap ℝ R (z.c.e) * z.r + algebraMap ℝ R (4) * z.r * z.N20 + algebraMap ℝ R ((-1)) * z.r * z.D z.N11
-      + algebraMap ℝ R (6 * z.c.I) + algebraMap ℝ R ((-2) * z.c.P) + z.W11)))
+    (((algebraMap ℝ R ((-4 : ℝ)) * z.K * z.r ^ (2 : ℕ) * z.N20 + algebraMap ℝ R ((-1 : ℝ)) * z.K * z.r ^ (2 : ℕ) * z.L11
+      + algebraMap ℝ R ((4 : ℝ) * z.c.I) * z.K * z.r * z.N20 + algebraMap ℝ R ((-2 : ℝ) * z.c.I) * z.K * z.r * z.L11 + algebraMap ℝ R ((4 : ℝ)) * z.K * z.r * z.T * z.N20)
+      + (algebraMap ℝ R ((4 : ℝ)) * z.K * z.r * z.T * z.L11 + z.K * z.r * z.W11
+      + algebraMap ℝ R (z.c.j) * z.K * z.X ^ (3 : ℕ) + algebraMap ℝ R ((3 : ℝ) * z.c.e) * z.K * z.X ^ (2 : ℕ) + algebraMap ℝ R ((-6 : ℝ)) * z.K * z.X * z.f2))
+      + ((algebraMap ℝ R ((2 : ℝ)) * z.K * z.D z.f2 + algebraMap ℝ R ((-2 : ℝ)) * z.r ^ (3 : ℕ) * z.N02
+      + algebraMap ℝ R ((4 : ℝ)) * z.r ^ (2 : ℕ) * z.T * z.N02 + algebraMap ℝ R (z.c.j) * z.r * z.X + algebraMap ℝ R ((-1 : ℝ)) * z.r * z.X * z.N11)
+      + (algebraMap ℝ R (z.c.e) * z.r + algebraMap ℝ R ((4 : ℝ)) * z.r * z.N20 + algebraMap ℝ R ((-1 : ℝ)) * z.r * z.D z.N11
+      + algebraMap ℝ R ((6 : ℝ) * z.c.I) + algebraMap ℝ R ((-2 : ℝ) * z.c.P) + z.W11)))
 
 theorem Maps.R20 (h : Maps f z w) : f z.R20 = w.R20 := by
   simp only [Jet.R20, map_mul, map_pow, map_add, AlgHom.commutes, h.D, h.c, h.K, h.r, h.X, h.T, h.p,

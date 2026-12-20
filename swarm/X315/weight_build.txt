@@ -1,0 +1,74 @@
+Lake and pair stages passed on 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f
+33835183 X315-weights COMPLETED elapsed 00:41:12 cores 16 requested 96G batch_MaxRSS 48292064K (46.055 GiB)
+EndForceC matched CPUs 46 47 48 53
+EndForceDerivatives matched CPUs 46 47 48 53
+EndForceElimination matched CPUs 28 32 33 34
+EndForceM matched CPUs 17 18 26 27
+EndForceN matched CPUs 0 1 2 16
+EndForceQ matched CPUs 17 18 26 27
+SHA256, bytes and name of returned inputs
+55565f4faaf48fc26c07f5de458171970f78c9a0b1e84c8d3211d90e469784d1 6844 weights_33835183.txt
+4e6fe05ca65cec17979dbf3932fac04e05a37e4f40db772ef902506a6ceed0be 2221065 logs/axioms.log
+42699eb7b125c61f77c6e68de2beb019110e33b9a8baa85538a0a7787e58542d 1619 logs/axioms.txt
+82eaa6ecfcb226955625110ce3361ef514058e06e1059ace358ab52a51dd8254 2218561 logs/consumers.log
+dbee8ef8533432a639d3771688ce908edad69ae132c9aa8215ec840a2da8aca0 251 logs/times.txt
+2686dfe1f9b2e7b894877fcbc3d2995720a59b068eb0eb1cbed1254b16becb91 1763318 logs/weights.log
+bd8c9097ccbe6bb5fff9c3825e5f2e2eb0138a722b83f3a7d85f72307a75ec77 1302 results/EndForceC-orig.json
+43f3236bf3346bb71284751596096d88f6dcc5e8157f7a9b0f2f90edc3eb6ac7 947 results/EndForceC-orig.log
+4f9bd90c45ecf1c49c764f7d523f1a7ba08ef248e202b87762da9f5f3fc217dc 1287 results/EndForceC-typed.json
+35acbbcb5405452bfabc721d1fd18f6e623ccdd744a1e533abaf2987942d2846 890 results/EndForceC-typed.log
+85317c887dcec439888a8185b3eef8e92597a95d347087c5cf64422f80194181 1267 results/EndForceDerivatives-orig.json
+3f84449ac6356ea0f8969cbd20c9d4dbae089b9b47ae9cd874952d2a1d7c7517 1704 results/EndForceDerivatives-orig.log
+3f74f512f89ff9bb2e4ccaaf2bab72d928f0da792f4a137d14362e7d2d18ae6b 1313 results/EndForceDerivatives-typed.json
+e80663562caa5c82658d03aad7de9dcdc188d14cfca6e33671ac8578d35c5c5b 1648 results/EndForceDerivatives-typed.log
+859087490bb98adf6a845e1ad812f276aa7c6e033649f7d36f8aa1fce62d79a8 1285 results/EndForceElimination-orig.json
+96dc84f058079e948947cbc9fb55c1c67f2742356c029a795f89d77342be7f9b 2445 results/EndForceElimination-orig.log
+197786d2f58c9e7872d1b1642c75d55339d249ed7d055b393e8c210e4fff1003 1272 results/EndForceElimination-typed.json
+49185f2b3352b92d5f704ef74a51b9e6940129b9c58d2bcbde755477fa9d7fb2 2408 results/EndForceElimination-typed.log
+b2ed19af9b5b8889816f1a09118cdb0a25fbe1d0d11ee37150b87a865389caf7 1263 results/EndForceM-orig.json
+60b6fba30fff552ac052f022bfe67d8f7a0fb903bff2e8e55b3a77d34f931076 1044 results/EndForceM-orig.log
+9ee867430c78f95cc42b439673300d203f4c6830238406d4284b3b28d7c2c335 1262 results/EndForceM-typed.json
+ebd1c433ecbf33d4084e5ec9d115d4c04d85ac6965bdd05a44524e3837bd4364 988 results/EndForceM-typed.log
+d4f770cf152ab83a479c133eec574c466166d0469a927dcf4307b5d3e4963da0 1251 results/EndForceN-orig.json
+22977b890d9f2c5a7d725fda76c6b9d45503d2304a5e9c7fccf2791e3f6a8ee6 1299 results/EndForceN-orig.log
+8a9165a3eb5059142d9634faf6d4e3eb643ce6fb9331221872e88504e4137ec7 1239 results/EndForceN-typed.json
+60c40fbbbe2c8d4ca9a74a566a5b2ca71c90a46366096c8f2f0e76d0536a7f90 1186 results/EndForceN-typed.log
+c4a9f99c4551da9a20c6bb53b22d5de5ea60bf7262373f5eee51f97cabe39e48 1307 results/EndForceQ-orig.json
+5c08905c224abd18f543340db86d2c53a48609a212f54569c3addc318b57a017 1075 results/EndForceQ-orig.log
+c9be4199f41875f24ee9a27c99308660f0702fff8fe1d0886a13a16b04b2c2d5 1323 results/EndForceQ-typed.json
+9e0fa240274117d6ad13e394f4b28c76fdcc85971af0828494bf87c07443f2f9 1076 results/EndForceQ-typed.log
+1f09c050f76c0dfc642b09f102e24d80444d3dc8d41975a6de43909ef1ad4aa1 750 results/header.json
+7d478301a62df25d0f5f33d212173f6ff73385cbd1d2d2617ead2c1a15e2f1cc 291 results/header.log
+weights wall 125.57 s, user 231.65 s, system 16.34 s, largest process RSS 4632492 KiB
+consumers wall 17.32 s, user 4.88 s, system 8.44 s, largest process RSS 1061676 KiB
+axioms wall 23.51 s, user 5.72 s, system 7.77 s, largest process RSS 1670672 KiB
+weights QS.Data.TransverseEndForceQ 16 s
+weights QS.Data.TransverseEndForceC 19 s
+weights QS.Data.TransverseEndForceM 28 s
+weights QS.Data.TransverseEndForceDerivatives 10 s
+weights QS.Data.TransverseEndForceN 68 s
+weights QS.Data.TransverseEndForceElimination 31 s
+QS.TransverseKernelRigidity.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity.proof Classical.choice Quot.sound propext
+QS.RankOneCircle.proof Classical.choice Quot.sound propext
+QS.ParticularConics.proof Classical.choice Quot.sound propext
+QS.QuarticRigidity.proof Classical.choice Quot.sound propext
+QS.CubicFirstExclusion.proof Classical.choice Quot.sound propext
+QS.PressureP6Rigidity.proof Classical.choice Quot.sound propext
+QS.DefiniteCircle.proof Classical.choice Quot.sound propext
+QS.AngularRigidity.proof Classical.choice Quot.sound propext
+QS.ForceFreeProfile.proof Classical.choice Quot.sound propext
+QS.PressureRigidity.proof Classical.choice Quot.sound propext
+QS.TransverseKernelRigidity_witness.proof Classical.choice Quot.sound propext
+QS.ParticularAlgebraicity_witness.proof Classical.choice Quot.sound propext
+QS.RankTransverse.V.Flow.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Germ.correct Classical.choice Quot.sound propext
+QS.RankTransverse.V.Path.fastCoefficient Classical.choice Quot.sound propext
+QS.RankTransverse.V.Correct.constant Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowQ Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowC Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowM Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wforceLowN Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wstripQone Classical.choice Quot.sound propext
+QS.RankTransverse.V.FastSpin.wstripFinish Classical.choice Quot.sound propext
+23 axiom reports checked

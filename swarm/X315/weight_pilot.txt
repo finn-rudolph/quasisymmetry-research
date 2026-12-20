@@ -1,0 +1,22 @@
+Workstation pilot of the residual wC terms from 2df7ddd. A subtree of
+wforceLowN, with an inductively generated Weight using only the required
+rules and simplified parameters. This isolates the synthesis of a proof
+term. It omits substitutions, ring, the final equality and real imports.
+
+At repo root, for each DEPTH VARIANT below
+export LEAN_NUM_THREADS=1 SW_CORES=12-13 SW_MEM_GB=4
+swarm/sw run X315 swarm/X315/weight_pilot.py DEPTH VARIANT
+/usr/bin/time -f 'real=%e user=%U sys=%S peak_kib=%M' flock swarm/.state/pressure-slot-audit.lock swarm/sw lean-pressure X315 lake lean scratch/X315/WeightPilot.lean
+
+DEPTH VARIANT terms wall s user s sys s peak KiB typeclass s exit
+3     typed     156   6.94   3.51  1.79   937804       0.202    0
+3     base      156  57.08  54.51  1.89  1059952      48        0
+2     base      312 182.57 177.14  2.80  1355136           -    1
+2     typed     312   9.09   4.68  1.86   982052       0.324    0
+0     typed    1248  19.45  17.40  2.15  1198260       1.47     0
+
+Wall includes the shared lock, wrapper, Lake and imports. The 312 base
+run reached the pilot's default recursion limit in HPow and HMul
+synthesis, so it is no timing baseline. The actual generated Lean module
+has maxRecDepth 32768 and already passed on the cluster. Depth 0 means
+the whole bound expression. No depth 0 base workstation run.

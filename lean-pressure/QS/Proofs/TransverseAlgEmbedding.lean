@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.TransverseAlgCancel
+import QS.Proofs.TransverseInvCorrect
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
