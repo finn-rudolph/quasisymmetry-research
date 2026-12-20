@@ -2,6 +2,7 @@ module
 
 public import QS.Statements.IsodynamicJoinTests
 import QS.Proofs.IsoTestFast
+import QS.Proofs.IsoTestSlow
 
 /-! Lane M317. Proposition A, `QS.IsodynamicJoinTests` (M287 proof.md §§1–2, M181 §3).
 
@@ -28,6 +29,23 @@ public structure TestSetting (d : IsoJoin) (c : ℝ) (α : ℝ → ℝ) (U : Set
   mem : x ∈ d.S
 
 variable {d : IsoJoin} {c : ℝ} {α : ℝ → ℝ} {U : Set E3} {j : ℕ} {x : E3}
+
+private theorem slow_eq' (T : (E3 → ℝ) → E3 → ℝ) (J H : E3 → ℝ) (q : Meridian.High.Block (E3 → ℝ)) :
+    IsoJoin.observation T J H q.d q.a q.b q.i q.t q.m = Meridian.High.Row.obstruction T q J H := rfl
+
+private theorem tests_eq' (d : IsoJoin) (α : ℝ → ℝ) :
+    let g := Meridian.High.terms (Meridian.reference d.o d.e d.Ψ α)
+    let T := Meridian.along (Meridian.reference d.o d.e d.Ψ α).T
+    let q := g.block T
+    d.tests α = ⟨g.J, g.Δ, g.quad T,
+      IsoJoin.observation T g.J g.H q.d q.a q.b q.i q.t q.m⟩ := rfl
+
+/-- M317's `obs_eq` (`IsodynamicJoinGlue`), repeated to keep the imports light. -/
+private theorem obs_eq' (d : IsoJoin) (α : ℝ → ℝ) :
+    (d.tests α).obs = (Meridian.High.terms (Meridian.reference d.o d.e d.Ψ α)).obs
+      (Meridian.along (Meridian.reference d.o d.e d.Ψ α).T) := by
+  rw [tests_eq']
+  exact slow_eq' _ _ _ _
 
 /-- The setting as M326's `Meridian.Iso.Join` (no pairing, no order). -/
 private def TestSetting.join (h : d.TestSetting c α U j x) : Meridian.Iso.Join :=
@@ -58,7 +76,10 @@ public theorem quad_visible (h : d.TestSetting c α U j x) :
 /-- **Test `obs`**, the slow factor (M287 §2.6: the instance of `Layer₀` at the flux order
 `j`, `obstruction₀`, the Wronskian in the clock `E = b² D`, N1–N4 and Lemma 2 (G6)). -/
 public theorem obs_visible (h : d.TestSetting c α U j x) :
-    d.Visible x (d.tests α).obs := sorry
+    d.Visible x (d.tests α).obs := by
+  have o : h.join.Order j := ⟨h.order.1, h.order.2.1, h.order.2.2, h.pairing⟩
+  rw [obs_eq']
+  exact Meridian.Iso.Join.obs_visible o h.mem
 
 end QS.IsoJoin
 
