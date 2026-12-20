@@ -1,4 +1,4 @@
-STATUS 17:20 | now: shared statements at 9bb918b, G S O.3 proved | since last: flat_highModes from full and reduced R, E1 proof and both pivots | next: R source recurrence, errors, physical rows
+STATUS 17:58 | now: shared statements at 3f79667, G S O.3 proved | since last: R on physical fields through normalized equations, one open primitive_rows | next: R forcing of (4), (15)–(16)
 
 # X321 · B4.5 high modes
 
@@ -139,3 +139,24 @@ give the needed E1b inputs and reduced pivot by evaluation at t=ψ=0.
 Next add the inhomogeneous recurrence for (19), justify the error calculus
 for the iterates, and work on evaluating R at the physical fields. Time
 limit 19:31 EST with end checks from 19:11. INBOX read through 16:08.
+
+17:58. No GAP. Merged origin/swarm at 2229503 including the fixed mode
+solution. At 6757001 the two pending lemmas for R are proved from one
+named primitive_rows in FlatFrontierPrimitive, and the error propagation
+in both recurrences is proved. The input is the homogeneous system R,
+inhomogeneous symbol I including the exact V transport, and the order
+bounds for the initial equations only. At 3f79667 I have proved the
+actual system R with all its required leading data. This uses the ring
+of restrictions of smooth periodic functions on the closed strip,
+Strip.C in FlatFrontierStripRing. It carries two derivations, which give
+M310's Concrete using the metric bracket and K identities. I use M310's
+A1–3, derive A4–5 with unexpanded coefficients, and use K8, L_d, L_u.
+The scale changes for all the equations are proved. The V transport N is
+proved and the mixed derivative estimates from Gain are in place, as is
+S.7 times the unscaled slow coordinate. Built with
+SW_MEM_GB=4 swarm/sw lean-pressure X321 lake build QS.Proofs.FlatFrontierScaleConstraint QS.Proofs.FlatFrontierLeading QS.Proofs.FlatFrontierTrackBundle QS.Proofs.FlatFrontierStripError.
+Printed axioms of FrontierRows.Strip.regular, leading, fast_eq,
+constraint_eq, slow_eq, and FrontierRows.transport_V, err_sources, err_HW,
+forcing, valid. All just the three standard axioms. Next derive the
+forcing estimates of (4) and the explicit symbols for (15)–(16), then
+assemble primitive_rows. INBOX read through 17:24. Deadline 19:31 EST.
