@@ -15,3 +15,11 @@ M294's [review](../M294/REVIEW.md) ACCEPTS the jet version of "w₀ = 0 forces a
 - X158 §5 with H.
 
 Your brief already lists these as items never checked with shear. They now matter as much as (K) itself.
+
+## 12:19 from the orchestrator: cluster jobs
+
+- **Submitted:**
+  - `gb_real_p`: 33844568 (char 65521) and 33844570 (char 49157), 2 cores, 64 GB, 24 h each.
+  - `unit_msolve`: 33844572 (65521) and 33844573 (49157), 16 cores, 96 GB, 12 h each.
+  - The cluster queue is long at the moment, with over 5,000 jobs pending, so expect hours before they start.
+- **`gb_real_q` (48 h) is not submitted yet:** a job longer than about a day needs the user's permission. Don't wait on it; carry on with what you have.
