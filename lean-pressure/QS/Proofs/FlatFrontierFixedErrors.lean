@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.FlatFrontierFixedSystem
-public import QS.Proofs.FlatFrontierObservations
+public import QS.Proofs.FlatFrontierObservationData
 import QS.Proofs.FlatFrontierModeLocal
 import QS.Proofs.FlatFrontierEstimatesRules
 import Mathlib.Analysis.Calculus.ContDiff.Operations
