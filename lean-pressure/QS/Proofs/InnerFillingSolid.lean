@@ -186,7 +186,7 @@ theorem contDiffOn_field : ContDiffOn ℝ ∞ (unitField s) V := by
   have hn : ContDiffAt ℝ ∞ (fun y => ‖gradient s y‖ ^ 2) x := hga.norm_sq ℝ
   exact ((hn.inv (pow_ne_zero 2 (norm_ne_zero_iff.2 (hB.regular x hx)))).smul hga).contDiffWithinAt
 
-theorem c1 {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W V) : ∀ x ∈ V, ContDiffAt ℝ 1 W x := fun x hx =>
+theorem c1 {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W V) : ∀ x ∈ V, ContDiffAt ℝ 1 W x := fun _ hx =>
   (hW.contDiffAt (hB.isOpen.mem_nhds hx)).of_le (WithTop.coe_le_coe.2 le_top)
 
 theorem hasFDerivAt_label {x : E3} (hx : x ∈ V) : HasFDerivAt s (fderiv ℝ s x) x :=
@@ -201,8 +201,8 @@ theorem fderiv_field {x : E3} (hx : x ∈ V) : fderiv ℝ s x (unitField s x) = 
 theorem fwd_sol {x : E3} (hx : x ∈ V) {T : ℝ} (hT : 0 ≤ T) (hTc : s x + T < c) :
     ∃ γ : ℝ → E3, γ 0 = x ∧ IsSolIcc (unitField s) V T γ :=
   exists_solIcc_of_compact hB.isOpen (hB.c1 hB.contDiffOn_field) (f := s)
-    (f' := fun y => fderiv ℝ s y) (fun y hy => hB.hasFDerivAt_label hy)
-    (fun y hy => hB.fderiv_field hy) hx hT (hB.compact _ _ (hB.range x hx).1 hTc)
+    (f' := fun y => fderiv ℝ s y) (fun _ hy => hB.hasFDerivAt_label hy)
+    (fun _ hy => hB.fderiv_field hy) hx hT (hB.compact _ _ (hB.range x hx).1 hTc)
 
 theorem bwd_sol {x : E3} (hx : x ∈ V) {T : ℝ} (hT : 0 ≤ T) (hTs : T < s x) :
     ∃ γ : ℝ → E3, γ 0 = x ∧ IsSolIcc (-unitField s) V T γ := by
@@ -223,7 +223,7 @@ theorem bwd_sol {x : E3} (hx : x ∈ V) {T : ℝ} (hT : 0 ≤ T) (hTs : T < s x)
 
 theorem fwd_label {T : ℝ} {γ : ℝ → E3} (hγ : IsSolIcc (unitField s) V T γ) :
     ∀ τ ∈ Icc 0 T, s (γ τ) = s (γ 0) + τ :=
-  hγ.first_integral (fun y hy => hB.hasFDerivAt_label hy) (fun y hy => hB.fderiv_field hy)
+  hγ.first_integral (fun _ hy => hB.hasFDerivAt_label hy) (fun _ hy => hB.fderiv_field hy)
 
 theorem bwd_label {T : ℝ} {γ : ℝ → E3} (hγ : IsSolIcc (-unitField s) V T γ) :
     ∀ τ ∈ Icc 0 T, s (γ τ) = s (γ 0) - τ := by
@@ -259,7 +259,7 @@ theorem down_eq {x : E3} (hx : x ∈ V) :
   have hpos := hR.dn_range (hB.range x hx).1 (hB.range x hx).2
   obtain ⟨γ, h0, hγ⟩ := hB.bwd_sol hx hT (by linarith)
   refine ⟨γ, h0, hγ, ?_⟩
-  rw [down, if_pos hx]
+  rw [down, ite_eq_left hx]
   exact timeMap_eq (hB.c1 hB.contDiffOn_field.neg) hγ hT h0
 
 theorem down_spec {x : E3} (hx : x ∈ V) :
@@ -277,7 +277,7 @@ theorem upMap_eq {y : E3} (hy : y ∈ V) (hyt : s y < t₁) :
   have hT : 0 ≤ up (s y) - s y := sub_nonneg.2 (hR.le _)
   obtain ⟨δ, h0, hδ⟩ := hB.fwd_sol hy hT (by linarith [hR.up_lt hyt])
   refine ⟨δ, h0, hδ, ?_⟩
-  rw [upMap, if_pos hy]
+  rw [upMap, ite_eq_left hy]
   exact timeMap_eq (hB.c1 hB.contDiffOn_field) hδ hT h0
 
 theorem upMap_spec {y : E3} (hy : y ∈ V) (hyt : s y < t₁) :
@@ -297,7 +297,7 @@ theorem down_upMap {y : E3} (hy : y ∈ V) (hyt : s y < t₁) :
   have hT : 0 ≤ T := sub_nonneg.2 (hR.le _)
   have htime : s (upMap V s up y) - dn (s (upMap V s up y)) = T := by
     rw [hxs, hR.dn_up]
-  rw [down, if_pos hxV, htime]
+  rw [down, ite_eq_left hxV, htime]
   have hrev := hδ.reverse
   exact (timeMap_eq (W := -unitField s) (hB.c1 hB.contDiffOn_field.neg) hrev hT
     (by simp [he])).trans (by simp [h0])
@@ -309,7 +309,7 @@ theorem upMap_down {x : E3} (hx : x ∈ V) : upMap V s up (down V s dn x) = x :=
   have hT : 0 ≤ T := sub_nonneg.2 (hR.dn_le _)
   have htime : up (s (down V s dn x)) - s (down V s dn x) = T := by
     rw [hys, hR.up_dn]
-  rw [upMap, if_pos hyV, htime]
+  rw [upMap, ite_eq_left hyV, htime]
   have hrev := hγ.reverse
   rw [neg_neg] at hrev
   rw [timeMap_eq (hB.c1 hB.contDiffOn_field) hrev hT (by simp [he])]
@@ -322,7 +322,7 @@ theorem down_near {x : E3} (hx : x ∈ V) (hxs : s x ≤ t₁ / 3) : down V s dn
 theorem contDiffAt_down {x : E3} (hx : x ∈ V) : ContDiffAt ℝ ∞ (down V s dn) x := by
   have hev : down V s dn =ᶠ[𝓝 x] fun x => timeMap (-unitField s) V (s x - dn (s x)) x := by
     filter_upwards [hB.isOpen.mem_nhds hx] with y hy
-    rw [down, if_pos hy]
+    rw [down, ite_eq_left hy]
   refine ContDiffAt.congr_of_eventuallyEq ?_ hev
   obtain ⟨γ, h0, hγ, -⟩ := down_eq hB hR hx
   have hsa : ContDiffAt ℝ ∞ s x := hB.smooth.contDiffAt (hB.isOpen.mem_nhds hx)
@@ -334,7 +334,7 @@ theorem contDiffAt_upMap {y : E3} (hy : y ∈ V) (hyt : s y < t₁) :
     ContDiffAt ℝ ∞ (upMap V s up) y := by
   have hev : upMap V s up =ᶠ[𝓝 y] fun y => timeMap (unitField s) V (up (s y) - s y) y := by
     filter_upwards [hB.isOpen.mem_nhds hy] with z hz
-    rw [upMap, if_pos hz]
+    rw [upMap, ite_eq_left hz]
   refine ContDiffAt.congr_of_eventuallyEq ?_ hev
   obtain ⟨δ, h0, hδ, -⟩ := upMap_eq hB hR hy hyt
   have hsa : ContDiffAt ℝ ∞ s y := hB.smooth.contDiffAt (hB.isOpen.mem_nhds hy)
@@ -363,7 +363,7 @@ theorem bijective_fderiv_down {x : E3} (hx : x ∈ V) :
     intro v w hvw
     have hv := congrArg (fun L : E3 →L[ℝ] E3 => L v) hL
     have hw := congrArg (fun L : E3 →L[ℝ] E3 => L w) hL
-    simp only [ContinuousLinearMap.coe_comp', Function.comp_apply,
+    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
       ContinuousLinearMap.coe_id', id_eq] at hv hw
     rw [← hv, ← hw, hvw]
   exact ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
@@ -411,7 +411,7 @@ theorem band_of_filling {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
       exact isCompact_empty
 
 theorem isOpenSolidTorus_inner {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
-    (hF : IsQuasisymmetricFilling U Γ B p s) {c : ℝ} (hc : 0 < c)
+    (hF : IsQuasisymmetricFilling U Γ B p s) {c : ℝ}
     (hJ : s '' (U \ Γ) = Ioo 0 c) (hV : IsOpen (U \ Γ)) {t₁ : ℝ} (ht₁ : t₁ ∈ Ioo 0 c) :
     IsOpenSolidTorus (Γ ∪ {x ∈ U \ Γ | s x < t₁}) := by
   have hB := band_of_filling hF hJ hV
@@ -419,7 +419,7 @@ theorem isOpenSolidTorus_inner {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ
   have hR : Reparam up dn t₁ c := ⟨ht₁.1, ht₁.2, h1, h2, h3, h4, h5, h6, h7, h8⟩
   set G := down (U \ Γ) s dn with hG
   have hGΓ : ∀ x ∈ Γ, G x = x := fun x hx => by
-    rw [hG, down, if_neg fun h => h.2 hx]
+    rw [hG, down, ite_eq_right fun h => h.2 hx]
   have hthird : t₁ / 3 ∈ s '' (U \ Γ) := hJ ▸ ⟨by linarith [ht₁.1], by linarith [ht₁.1, ht₁.2]⟩
   have hnear : ∀ x ∈ Γ, G =ᶠ[𝓝 x] id := by
     intro x hx

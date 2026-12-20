@@ -63,7 +63,7 @@ end QS.InnerFillingProof
 open QS QS.InnerFillingProof Set in
 public theorem QS.InnerFilling.proof : QS.InnerFilling := by
   intro U Γ B p s hF t₁ ht₁ hvar
-  obtain ⟨hEq, -, -, ⟨c, hc, hJ⟩, hBand, -⟩ := QS.FillingBand.proof U Γ B p s hF
+  obtain ⟨hEq, -, -, ⟨c, -, hJ⟩, hBand, -⟩ := QS.FillingBand.proof U Γ B p s hF
   set V := U \ Γ with hV
   set V₁ : Set E3 := {x ∈ U \ Γ | s x < t₁} with hV₁
   have ht₁J : t₁ ∈ Ioo 0 c := hJ ▸ ht₁
@@ -100,7 +100,7 @@ public theorem QS.InnerFilling.proof : QS.InnerFilling := by
     exact isOpen_interior.union hV₁o
   have hU₁U : Γ ∪ V₁ ⊆ U := union_subset hF.axis.1 fun x hx => hx.1.1
   refine
-    { solid := QS.InnerSolid.isOpenSolidTorus_inner hF hc hJ hVo ht₁J
+    { solid := QS.InnerSolid.isOpenSolidTorus_inner hF hJ hVo ht₁J
       equilibrium := ?_
       axis := ⟨subset_union_left, hF.axis.2⟩
       label := ?_
