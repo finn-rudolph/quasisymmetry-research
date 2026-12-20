@@ -1,4 +1,4 @@
-STATUS 14:35 | now: QS.CauchyKovalevskaya proved from two named local lemmas (localExistence, germUniqueness); next attacking germUniqueness | since last: scope change to X320's CK statement; gluing/periodicity/uniqueness assembly compiles | next: prove germUniqueness, write proof.md for localExistence
+STATUS 14:40 | now: QS.CauchyKovalevskaya proved except the named lemma CK.localExistence (germUniqueness now proved) | since last: germ uniqueness proved in QS/Lib/CauchyKovalevskayaUnique.lean | next: attack localExistence (majorants), proof.md
 # M312 notes
 
 Task (13:58 scope change): prove `QS.CauchyKovalevskaya` (`lean-pressure/QS/Lib/CauchyKovalevskaya.lean`), statement

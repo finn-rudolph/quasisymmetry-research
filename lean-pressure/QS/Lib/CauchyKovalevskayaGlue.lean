@@ -2,6 +2,7 @@ module
 
 public import QS.Lib.CauchyKovalevskayaDefs
 import QS.Lib.CauchyKovalevskayaLocal
+import QS.Lib.CauchyKovalevskayaUnique
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Constructions
@@ -11,8 +12,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Order.Compact
 
-/-! The periodic Cauchy–Kovalevskaya theorem from the two local theorems of
-`QS/Lib/CauchyKovalevskayaLocal.lean`. Local solutions of one size exist about every initial
+/-! The periodic Cauchy–Kovalevskaya theorem from local existence
+(`QS/Lib/CauchyKovalevskayaLocal.lean`) and germ uniqueness (`QS/Lib/CauchyKovalevskayaUnique.lean`). Local solutions of one size exist about every initial
 point (compactness of one period and translation by multiples of the period). Two of them agree
 on their common box by germ uniqueness and the identity theorem, so they glue to one solution
 on a strip. Uniqueness on common strips is the identity theorem again; periodicity is
