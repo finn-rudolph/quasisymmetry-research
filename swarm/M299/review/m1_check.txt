@@ -1,0 +1,9 @@
+Q2: lowest exponent at m=1: l^-4; groups tied: [(0, -4), (-2, -2), (-6, 2), (-4, 0)]
+   divisible by (kap0^2 xi^2 + n^2)(kap0^2 (xi+1)^2 + n^2): True; cofactor: kap0**2*xi**2 + 12*kap0**2*xi + 16*kap0**2 + n**2
+C32: lowest exponent at m=1: l^-5; groups tied: [(0, -5), (-2, -3), (-4, -1), (-8, 3), (-6, 1)]
+   divisible by (kap0^2 xi^2 + n^2)(kap0^2 (xi+1)^2 + n^2): True; cofactor: -11*kap0**4*xi**4 - 196*kap0**4*xi**3 - 330*kap0**4*xi**2 + 80*kap0**4*xi + 320*kap0**4 - 22*kap0**2*n**2*xi**2 - 196*kap0**2*n**2*xi + 438*kap0**2*n**2 - 11*n**4
+Q3: lowest exponent at m=1: l^-7; groups tied: [(0, -7), (-2, -5), (-4, -3), (-6, -1), (-10, 3), (-8, 1)]
+   divisible by (kap0^2 xi^2 + n^2)(kap0^2 (xi+1)^2 + n^2): True; cofactor: 3*kap0**6*xi**6 + 160*kap0**6*xi**5 + 2183*kap0**6*xi**4 + 8184*kap0**6*xi**3 + 11558*kap0**6*xi**2 + 5600*kap0**6*xi + 9*kap0**4*n**2*xi**4 + 320*kap0**4*n**2*xi**3 + 2478*kap0**4*n**2*xi**2 + 3384*kap0**4*n**2*xi - 2282*kap0**4*n**2 + 9*kap0**2*n**4*xi**2 + 160*kap0**2*n**4*xi + 295*kap0**2*n**4 + 3*n**6
+Res_xi(Q2 cof, C32 cof): 46656*kap0**14*(80*kap0**2 + 841*n**2)
+gcd of Q2, C32 cofactors there: 29*n**2*xi/6400 + 11*n**2/1600
+  root xi = -44/29 ; Q3 cofactor there: -6365529*n**6/50

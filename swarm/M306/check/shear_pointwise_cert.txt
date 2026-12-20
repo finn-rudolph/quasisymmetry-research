@@ -1,0 +1,3 @@
+terms 285
+remainder zero True
+LEAN linear_combination (8*P*sm^4*sv^2*(W - sv)^2*(W + sv)^2*(e - 1)^2*(e + 1)^2*(sv^2 + 2)*(P^2*W^2*e^2*sm^4*sv^4 + 2*P^2*W^2*e^2*sm^4*sv^2 - P^2*W^2*sm^4*sv^4 - 2*P^2*W^2*sm^4*sv^2 + 2*P^2*e^4*sm^4*sv^2 - 2*P^2*e^2*sm^4*sv^6 - 4*P^2*e^2*sm^4*sv^4 - 4*P^2*e^2*sm^4*sv^2 + 2*P^2*sm^4*sv^6 + 4*P^2*sm^4*sv^4 + 2*P^2*sm^4*sv^2 + 12*W^4*sv^2 + 24*W^4 + 8*W^2*e^2 - 24*W^2*sv^4 - 56*W^2*sv^2 - 24*W^2 - 8*e^2*sv^2 + 8*sv^6 + 16*sv^4 + 8*sv^2)) * hS2

@@ -1,0 +1,15 @@
+Q2 linear in w2 with coefficient (8/3) e^2 w0: OK
+g1: 193 terms; Xg1: 636 terms  (0.1 s)
+g1: degree in v = 2
+   v^0: w-degree 4  (bound 4)  OK  top coeff = -5*L^2*nu*A^4 + 5*L^2*nu
+   v^1: w-degree 2  (bound 5/2)  OK  top coeff = -25*S*L^4*nu*A^2 + 25*S*L^4*nu - 13/2*S*L^2*nu*A^3 + 13/2*S*L^2*nu*A
+   v^2: w-degree 1  (bound 1)  OK  top coeff = -6*L^2*A^2 + 6*L^2
+Xg1: degree in v = 3
+   v^0: w-degree 5  (bound 5)  OK  top coeff = -10*S*L^4*nu*A^4 + 10*S*L^4*nu
+   v^1: w-degree 3  (bound 7/2)  OK  top coeff = 50*L^6*nu*A^2 - 50*L^6*nu - 56*L^4*nu*A^3 + 56*L^4*nu*A - 7*L^2*nu*A^4 - 19*L^2*nu*A^2 + 26*L^2*nu - 13*nu*A^3 + 13*nu*A
+   v^2: w-degree 2  (bound 2)  OK  top coeff = 12*S*L^4*A^2 - 12*S*L^4
+   v^3: w-degree 0  (bound 1/2)  OK  top coeff = 6*L^2*A^2 - 6*L^2
+f2^ h0^ - f0^ h2^ = 120*S*L^6*nu*A^6 - 120*S*L^6*nu*A^4 - 120*S*L^6*nu*A^2 + 120*S*L^6*nu
+check = 120 e^2 n (A^4-1) S / K^3 : True
+T3 symbolic part done (0.1 s)
+full resultant at a rational point: degree in w after removing the shift w^60 = 13 (0.4 s)
