@@ -1,4 +1,4 @@
-STATUS 16:30 | now: skeleton of meridianArc with named lemmas | since last: start, plan fixed | next: QS/Lib/AnalyticODE.lean, curve, local solution
+STATUS 16:35 | now: proving the named lemmas of the curve file | since last: AnalyticODE.lean proved (CK only), meridianArc assembled from named lemmas in UnitShellMeridian{Curve,Local}.lean, builds | next: closure, curve facts, arclength, profiles, integrable solution
 
 # M327 notes (`QS.UnitShell.Existence.meridianArc`)
 
