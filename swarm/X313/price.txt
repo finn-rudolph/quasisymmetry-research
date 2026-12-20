@@ -1,0 +1,137 @@
+30 imports before 2776 modules  elapsed  261099.6  own  205193.3  brief  225323.4  incomplete 13
+30 imports kept 2675 modules  elapsed  200535.0  own  146142.5  brief  190855.7  incomplete 10
+removed  101 modules  elapsed   60564.5  own   59050.8  brief   34467.7  incomplete 3
+Incomplete flag T timeout, E error, - unmeasured, . ok. Seconds from M273.
+23 conic   50 modules  elapsed    8943.7  own    8225.1  brief    8943.7  incomplete 0
+ elapsed    own     brief  flag module
+ 2994.2   2985.7   2994.2  .   QS.Data.QuarticRigidityFullFifth
+ 1013.9    989.9   1013.9  .   QS.Data.QuarticRigidityHalfY5
+  940.1    933.5    940.1  .   QS.Data.QuarticRigidityHalfSplitWind
+  876.7    870.2    876.7  .   QS.Data.QuarticRigidityHalfLowerJets
+  640.4    633.6    640.4  .   QS.Data.QuarticRigidityHalfSplitOUTU
+  610.6    601.9    610.6  .   QS.Data.QuarticRigidityHalfSplitBinormal
+  458.4    449.8    458.4  .   QS.Data.QuarticRigidityHalfSplitOUTV
+  324.2    300.0    324.2  .   QS.Data.QuarticRigidityHalfSplitNormal
+  248.7    242.2    248.7  .   QS.Data.QuarticRigidityFullLowerJets
+   87.2     62.5     87.2  .   QS.Data.QuarticRigidityHalfC52
+   59.0     37.2     59.0  .   QS.Data.QuarticRigidityHalfPU23
+   56.4     31.3     56.4  .   QS.Data.QuarticRigidityHalfPV32
+   29.8      7.2     29.8  .   QS.Data.QuarticRigidityHalfRaw
+   29.5     15.6     29.5  .   QS.Data.QuarticRigidityFullRaw
+   23.4     16.9     23.4  .   QS.Data.QuarticRigidityHalfBasis
+   23.2      2.9     23.2  .   QS.Proofs.QuarticRigidityLast
+   23.2      2.1     23.2  .   QS.Proofs.QuarticRigidityMoving
+   22.7      0.3     22.7  .   QS.Proofs.QuarticRigidityHalfPV32
+   22.7      0.3     22.7  .   QS.Proofs.QuarticRigidityHalfPU23
+   21.8      0.6     21.8  .   QS.Proofs.QuarticRigidityFullLower
+   20.5      0.4     20.5  .   QS.Proofs.QuarticRigidityHalfSummary
+   20.0      0.8     20.0  .   QS.Proofs.QuarticRigidityHalfLower
+   19.8      0.3     19.8  .   QS.Proofs.QuarticRigidityHalfSplit
+   19.8      0.4     19.8  .   QS.Proofs.QuarticRigidityFullSummary
+   19.7      0.5     19.7  .   QS.Proofs.QuarticRigidityTests
+   19.7      0.6     19.7  .   QS.Proofs.QuarticRigidityRecurrence
+   19.5      0.4     19.5  .   QS.Proofs.QuarticRigidityHalfSplitGuards
+   19.3      1.3     19.3  .   QS.Proofs.QuarticRigidityRecode
+   18.9      2.7     18.9  .   QS.Proofs.QuarticRigidityDisplacement
+   18.5      0.7     18.5  .   QS.Proofs.QuarticRigidityColumns
+   18.3      1.5     18.3  .   QS.Proofs.QuarticRigidityChart
+   18.0      0.7     18.0  .   QS.Proofs.QuarticRigidityHalfDirect
+   17.8      0.5     17.8  .   QS.Proofs.QuarticRigidityQuintic
+   17.0      0.9     17.0  .   QS.Proofs.QuarticRigidityCoefficients
+   17.0      0.8     17.0  .   QS.Proofs.QuarticRigidityRaw
+   14.7      0.3     14.7  .   QS.Proofs.QuarticRigidityHalfSplitFold
+   11.6      5.4     11.6  .   QS.Data.QuarticRigidityFullBasis
+   10.9      2.3     10.9  .   QS.Data.QuarticRigidityHalfTests
+   10.8      4.8     10.8  .   QS.Data.QuarticRigidityFullTests
+   10.7      0.7     10.7  .   QS.Proofs.QuarticRigidityInputs
+   10.6      1.2     10.6  .   QS.Proofs.QuarticRigidityTop
+   10.6      0.4     10.6  .   QS.Proofs.QuarticRigidityHalfLast
+   10.5      0.5     10.5  .   QS.Proofs.QuarticRigidityHalfSplitScale
+   10.4      0.6     10.4  .   QS.Proofs.QuarticRigidityFifth
+   10.4      0.5     10.4  .   QS.Proofs.QuarticRigidityFullLast
+    9.8      3.5      9.8  .   QS.Data.QuarticRigidityHalfPivots
+    9.7      0.3      9.7  .   QS.Proofs.QuarticRigidityHalfBasisC52
+    8.0      2.1      8.0  .   QS.Data.QuarticRigidityFullPivots
+    8.0      3.8      8.0  .   QS.Data.QuarticRigidityFullCert
+    6.8      2.5      6.8  .   QS.Data.QuarticRigidityHalfCert
+25 bounded   11 modules  elapsed    5266.9  own    5013.1  brief    5266.9  incomplete 0
+ elapsed    own     brief  flag module
+ 5002.6   4988.8   5002.6  .   QS.Lib.ClockBoundedCheck
+   29.2      8.6     29.2  .   QS.Lib.ClockBoundedSlots
+   29.1      2.9     29.1  .   QS.Lib.ClockBoundedAxis
+   28.5      3.2     28.5  .   QS.Lib.ClockBoundedWaves
+   27.8      2.7     27.8  .   QS.Lib.ClockBoundedRules
+   27.0      1.4     27.0  .   QS.Lib.ClockBoundedRows
+   26.8      2.4     26.8  .   QS.Lib.ClockBoundedRead
+   26.3      0.7     26.3  .   QS.Lib.ClockBoundedOscillator
+   25.0      1.4     25.0  .   QS.Lib.ClockBoundedCode
+   22.9      0.6     22.9  .   QS.Lib.ClockBoundedApply
+   21.7      0.4     21.7  .   QS.Lib.ClockBoundedFourth
+25 harmonic   24 modules  elapsed   14332.8  own   13983.8  brief    9170.6  incomplete 1
+ elapsed    own     brief  flag module
+12373.0  12373.0   7210.7  T   QS.Data.ClockHarmonicMatchedLast
+  667.3    653.2    667.3  .   QS.Data.ClockHarmonicHalfFive
+  448.9    437.3    448.9  .   QS.Data.ClockHarmonicMatchedFive
+  242.0    235.2    242.0  .   QS.Data.ClockHarmonicHalfFour
+  115.2    107.5    115.2  .   QS.Data.ClockHarmonicMatchedFour
+   81.4     75.0     81.4  .   QS.Data.ClockHarmonicMatched
+   31.4     18.3     31.4  .   QS.Lib.ClockHarmonicInput
+   27.2      3.0     27.2  .   QS.Lib.ClockHarmonicFifth
+   26.9      3.4     26.9  .   QS.Lib.ClockHarmonicSubst
+   26.4     13.5     26.4  .   QS.Lib.ClockHarmonicEleven
+   26.4      3.9     26.4  .   QS.Lib.ClockHarmonicReflection
+   25.2      3.8     25.2  .   QS.Lib.ClockHarmonicTrim
+   24.9     17.0     24.9  .   QS.Data.ClockHarmonicHalf
+   24.2      3.5     24.2  .   QS.Lib.ClockHarmonicModes
+   24.1      1.6     24.1  .   QS.Lib.ClockHarmonicFinish
+   23.9      1.0     23.9  .   QS.Lib.ClockHarmonicJets
+   23.4      2.0     23.4  .   QS.Lib.ClockHarmonicProjection
+   23.2      1.5     23.2  .   QS.Lib.ClockHarmonicCheck
+   23.1      2.2     23.1  .   QS.Lib.ClockHarmonicReduced
+   20.2      1.1     20.2  .   QS.Lib.ClockHarmonicRows
+   16.8      8.1     16.8  .   QS.Data.ClockHarmonicHalfLow
+   16.3     10.2     16.3  .   QS.Data.ClockHarmonicMatchedEnd
+   12.2      4.8     12.2  .   QS.Data.ClockHarmonicMatchedLow
+    9.2      3.7      9.2  .   QS.Data.ClockHarmonicHalfEnd
+25 input   16 modules  elapsed   32021.1  own   31828.8  brief   11086.6  incomplete 2
+ elapsed    own     brief  flag module
+21591.0  21591.0   7204.3  T   QS.Lib.ClockDiskInputFiveShape
+ 7808.0   7808.0   1260.2  E   QS.Lib.ClockDiskInputFiveCompare
+ 1879.7   1873.4   1879.7  .   QS.Lib.ClockDiskInputQ4Compare
+  369.5    359.2    369.5  .   QS.Data.ClockDiskInputShape
+   75.6     69.4     75.6  .   QS.Lib.ClockDiskInputWeightFive
+   74.2     60.6     74.2  .   QS.Data.ClockDiskInputRow52
+   40.1     29.6     40.1  .   QS.Data.ClockDiskInputRow54
+   27.2      3.8     27.2  .   QS.Lib.ClockDiskInputBaseFive
+   27.0     16.5     27.0  .   QS.Lib.ClockDiskInputSources
+   23.9      1.2     23.9  .   QS.Lib.ClockDiskInputFiveCurve
+   20.4      2.3     20.4  .   QS.Lib.ClockDiskInputFiveMethod
+   18.6      0.3     18.6  .   QS.Proofs.ClockDiskInputFive
+   18.6      0.9     18.6  .   QS.Lib.ClockDiskInputFive
+   18.5      4.9     18.5  .   QS.Lib.ClockDiskInputJets
+   15.5      7.2     15.5  .   QS.Lib.ClockDiskInputSupport
+   13.3      0.5     13.3  .   QS.Proofs.ClockDiskInputQ4
+by home (shared modules included in each, before cut)
+19   72 modules  elapsed    1348.2  own      97.7  brief    1348.2  incomplete 0
+20 1224 modules  elapsed  109733.3  own   86007.4  brief  108695.7  incomplete 5
+21  583 modules  elapsed   31730.9  own   20263.5  brief   31730.9  incomplete 1
+22   16 modules  elapsed     354.7  own      29.6  brief     354.7  incomplete 0
+23   93 modules  elapsed   11496.3  own   10084.8  brief   11496.3  incomplete 0
+24  177 modules  elapsed    3551.6  own     560.5  brief    3551.6  incomplete 0
+25  857 modules  elapsed  106659.2  own   89964.5  brief   71920.6  incomplete 7
+26    5 modules  elapsed      97.7  own       7.3  brief      97.7  incomplete 0
+27  352 modules  elapsed    9329.6  own    2570.9  brief    9329.6  incomplete 0
+28  374 modules  elapsed    9915.4  own    1749.8  brief    9915.4  incomplete 0
+29    2 modules  elapsed      31.7  own       3.0  brief      31.7  incomplete 0
+30    3 modules  elapsed      53.7  own       2.5  brief      53.7  incomplete 0
+union 20-30 2654 modules  elapsed  258889.6  own  204977.8  brief  223113.5  incomplete 13
+retained 23 after cut   43 modules  elapsed    2552.6  own    1859.7  brief    2552.6  incomplete 0
+retained check
+QS.Data.QuarticRigidityBoundQ4 ok 1667.806
+QS.Lib.ClockDiskInputCompare ok 347.027
+QS.Lib.ClockDiskInputJac ok 173.223
+QS.Lib.ClockDiskInputLong ok 116.5
+QS.Proofs.ClockProfileCached ok 161.658
+QS.Proofs.ClockProfileIdentity error 10621.0
+QS.Proofs.ClockProfileSteps timeout 7203.51
+PASS. Static import comparison only.

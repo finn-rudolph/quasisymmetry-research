@@ -1,3 +1,7 @@
-STATUS 03:48 | now: auditing the P5 leaves and projection interface | since last: read rules and brief | next: check source dependencies and construct a smaller evaluation
+STATUS 03:53 | now: writing the P5 cuts and projection theorem | since last: exact sparse evaluator and import audit pass | next: cost the certificates and compare both cubic routes
 - Working in X313 only. No Lean edits. Deadline 08:47 EST. No inbox at start.
 - Goal and deliverables are in BRIEF.md. Check the actual P5 inputs, especially the dependent clock and cubic-first branch, before assigning any savings.
+- projection.py and projection.txt (exact internal) pull X312 scalar eqs (2),(3) back to products of shapes through four. Raw free profiles and the Regular pivots both match. Upper data cancel. A failed trial omitting the half-speed T source missed -4 omega^2 V/5, now retained. Shared lower solve and reference, no independence claim.
+- price.py and price.txt (static import model) remove 101 modules from 30 by changing three imports groups. Gross 60,565 s with record fallback, 34,468 s using brief convention, no prediction of savings. ProfileSteps stays (mixed P5 jet order five). Q4Compare loses all current users in this model.
+- The P5 classification can reuse 25, provided we restore R=3/4 before ClockEndBalanceBounded.classify, drop all quartic restrictions, add profile comparisons and the X158 C test. ClockEndBalanceStationaryEnd and ClockEndBalanceBounded already supply three profiles. NoEarly in Lean includes absence of (3,3). Apply it only after that is established. Use 24 at 3 for cubic, 20 on moving subarc.
+- Workstation sandbox quota failed before the first script write, then recovered. All initial runs finished. No Lean work.

@@ -1,0 +1,53 @@
+speed 1 raw
+source terms 0 52
+H stencil / used / terms in used slots T X d f
+  T 18 18 1553
+  X 12 12 1782
+  d 8 8 1766
+  f 4 4 1660
+L stencil / used / terms in used slots T X d f
+  T 31 27 2204
+  X 22 21 2868
+  d 19 19 3327
+  f 7 7 2492
+products visited / evaluated 1817/839 3285/1254 4314/1869 6638/1396
+verified vs scalar curl, projection terms 388 496
+reference x t delta s forcing curl terms 8514 4728 7876 7181 12720 11480
+speed 1 pivoted and pruned
+source terms 0 66
+H stencil / used / terms in used slots T X d f
+  T 18 0 0
+  X 12 0 0
+  d 8 0 0
+  f 4 0 0
+L stencil / used / terms in used slots T X d f
+  T 31 14 406
+  X 22 10 430
+  d 19 10 465
+  f 7 7 475
+products visited / evaluated 202/196 339/269 666/593 426/248
+verified vs scalar curl, projection terms 0 82
+reference x t delta s forcing curl terms 696 455 542 642 724 954
+speed 2 raw
+source terms 1
+half source -4/5*om^2*V
+B stencil / used / terms in used slots T X d f
+  T 33 18 1379
+  X 22 14 2281
+  d 17 11 1633
+  f 2 1 193
+products visited / evaluated 2329/543 3970/815 6796/1878 7596/211
+verified vs scalar curl, projection terms 90
+reference x t delta s forcing curl terms 11700 6350 11825 9015 16304 14253
+speed 2 pivoted and pruned
+source terms 1
+half source -4/5*om^2*V
+B stencil / used / terms in used slots T X d f
+  T 33 18 411
+  X 22 14 555
+  d 17 11 406
+  f 2 1 39
+products visited / evaluated 418/380 616/494 1540/1283 818/130
+verified vs scalar curl, projection terms 6
+reference x t delta s forcing curl terms 1332 751 993 876 1844 1670
+PASS. Sparse adjoints agree before all pivots and after pruning.
