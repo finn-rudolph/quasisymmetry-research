@@ -1,0 +1,25 @@
+PASS 1a bracket (Om x Om', Om x w' - Om' x w) = commutator of hats
+PASS 1b p acts on Pi0 by eta x = l^eta(x) e3, l^eta = w3 + Om1 x2 - Om2 x1
+PASS 1c [eps, eta] acts on Pi0 as l^eps grad l^eta - l^eta grad l^eps (in-plane)
+PASS 1d [se2, se2] in se2, [se2, p] in p, [p, p] in se2
+PASS 1e l1 grad l2 - l2 grad l1 is an in-plane Killing field (constant antisymmetric Jacobian)
+PASS 1f it vanishes at the common zero of l1, l2
+PASS 2a det[A, B, h T] = h (A_n B_3 - A_3 B_n), n = e3 x T
+PASS 2b xi0 = (0,0,omega0; omega0 p2, -omega0 p1, 0) acts as omega0 e3 x (Y - p)
+PASS 2c mu = <xi0 Y, n> = omega0 <Y - p, T>
+PASS 2d <T, xi0 Y> = omega0 <Y - p, T x e3> (so L(xi0) = 1 iff h = omega0 <Y - p, T x e3>)
+PASS 3a char poly of ad_xi = x^2 (x^2 + |Om|^2)^2: x**2*(x**2 + z1**2 + z2**2 + z3**2)**2
+PASS 4  d_s<Y_tau, eta1 Y> = <Y_tau,(eta1' - [rho,eta1])Y> + mu_tau|eta1 Y|^2 + d_tau(nu <Y_tau, eta1 Y>)
+PASS 5a det[b u0 + u2 + d u1, I u0 + c u1, Y_tau] = (c b - d I) D01 + c D21 + I D20
+PASS 5b u2 = kappa u0 + mu u1 + nu Y_tau gives D21 = kappa D01, D20 = -mu D01
+PASS 5c [b xi0 + xi1 + d eta1, I xi0 + c eta1] = A0 [xi0, eta1] + I [xi1, xi0] - c [rho, eta1], A0 = c b - d I + c kappa, rho = kappa xi0 - xi1
+PASS 5d [(b/I) xi^sig + kappa, xi^sig] = [kappa, xi^sig]
+   generic: dim ker L = 0, singular values [19.503 15.026 11.816  6.712  2.994  0.735]
+   planar: dim ker L = 3, singular values [2.330e+01 1.411e+01 9.200e+00 1.081e-15 0.000e+00 0.000e+00]
+   Legendrian: dim ker L = 1, singular values [3.047e+01 1.552e+01 1.953e+00 1.717e+00 1.115e+00 2.002e-09]
+PASS 6  (numerical) dim ker L: generic 0, planar 3, closed Legendrian 1 (curve closes: True)
+ALL PASS
+
+real	0m1.377s
+user	0m1.171s
+sys	0m0.151s
