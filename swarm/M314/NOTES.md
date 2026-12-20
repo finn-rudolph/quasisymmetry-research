@@ -1,4 +1,8 @@
-STATUS 13:52 | interface at 43ceaaa | now: building the geometric construction | since last: start, read sources, designed and committed interface | next: define the FlatCollar from a UnitShell, prove Valid field by field
+STATUS 14:45 | now: skeleton of the whole proof compiles (witness <- exists_valid + collar), filling named lemmas | since last: new plan (X320 CK), merged origin/swarm, wrote existence via X320 unitStrength and the 3-D assembly | next: prove field/chart lemmas, unit_extend, profiles, assemble
+
+New plan 13:58 (orchestrator): M314 proves unitStrengthCollar completely, existence included, through X320's `unitStrength` (copied from swarm/X320/fit.lean into QS/Proofs/UnitShellExistence.lean).
+
+Files: UnitShell (interface), UnitShellExistence (2-D existence), UnitShellField (3-D field), UnitShellChart (leaves, label, chart), UnitShellFamily (Boozer family), UnitShellCollar (assembly of FlatCollar.Valid).
 
 ## Interface (for M315)
 
