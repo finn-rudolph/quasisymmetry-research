@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M324 (Claude), X322 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M326 (Claude), X322 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -107,5 +107,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M322 | proof of J2's meridian closure and middle profile row (M306's named lemmas) ([brief](../../swarm/M322/BRIEF.md)) | worktree, Opus xhigh, 14-15, 4 GB | 2026-12-20 14:23, 4 h | RUNNING. |
 | M323 | proof of J2's shear formula (M306's named lemmas) ([brief](../../swarm/M323/BRIEF.md)) | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-20 14:23, 4 h | RUNNING. |
 | X321 | proof of B4.5 high modes (E1 with E2a; M310's named lemma; M320 restarted, the user) ([brief](../../swarm/X321/BRIEF.md)) | worktree, Astra persistent, 6-7, 4 GB | 2026-12-20 14:29, 5 h | RUNNING. |
+| M324 | proof of the local quasilinear Cauchy–Kovalevskaya theorem (M312's named lemma) ([brief](../../swarm/M324/BRIEF.md)) | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-20 15:00, 4 h | RUNNING. |
+| M325 | proof of the pairing-one circular vacuum witness (M313's named lemma) ([brief](../../swarm/M325/BRIEF.md)) | worktree, Opus xhigh, 8-9, 4 GB | 2026-12-20 15:00, 4 h | RUNNING. |
 | X318 | Lean statements for B4.4b (zero pairing) and B4.4c (nonzero pairing) with Prop A, Prop B and A4 as companions (careful; Opus careful reviewer) ([brief](../../swarm/X318/BRIEF.md)) | worktree, Astra xhigh, 10-11, 4 GB | 2026-12-20 11:30, 4 h | ENDED. [Careful review](../../swarm/X318/REVIEW.md) (Opus): all six statements, five definition files and six witness statements FAITHFUL; frozen and merged 13:46 (orchestrator's rerun: cached build of the 12 modules successful, 6387 jobs; axioms: 41 declarations, 13 with sorryAx as expected, 28 standard only; fit compiles; 17 hashes match). The review's first save was refused (shell cwd moved); one resume saved it unchanged. |
 | M278 | classify all fourth-order quasisymmetric jets with a closed axis: the strata no fact covers, then the whole classification as one theorem ([brief](../../swarm/M278/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 2 GB, cluster | 2026-12-20 06:56, 4 h | ENDED 08:38 (102 min, 29.20 USD). Opus referee 09:42–10:16 ([REVIEW](../../swarm/M278/REVIEW.md)): literal fourth-order jets are NOT rigid on closed axes (surface Σ with closed embedded non-circular members; exact, two engines; closure numerical to 1e-30); with the strict definition (R4, ACCEPTED: degree-4 radial equation solvable iff j₂V = 0) rigidity returns conditional on (K); Γ₃ ACCEPTED; circle w₀≠0 ACCEPTED. The user chooses the definition. |
