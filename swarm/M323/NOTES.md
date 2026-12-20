@@ -1,4 +1,4 @@
-STATUS 18:12 | now: advance_first_variation_frame proved; QS.IsodynamicJoinShear builds with no sorry, axioms standard | since last: fv_point (pointwise Lemma FV), curv_point (F3), fv_algebra, fvQ_periodic, FTC assembly; moved into Transfer | next: result.md, final sync
+STATUS 18:16 | now: done; advance_first_variation_frame proved, shear_formula complete (no sorry, standard axioms); result.md written | since last: docstring, end checks, result.md | next: none
 
 # M323 notes
 
