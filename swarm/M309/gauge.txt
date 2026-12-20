@@ -1,0 +1,9 @@
+engine: binormal Y_2 on the strict fibre (f2 = 0) = -u*v*(2*b20 - 1)
+orbit tangent: {'c21': t1, 'c03': t1, 'c30': 0, 'c12': 0, 'f3': -t1, 'e31': -4*t1*(b20 - 1), 'e13': -4*t1*(b20 - 1), 'e40': 0, 'e22': 0, 'e04': 0, 'f4': t1*(2*b20 - 1)}
+   c21 + f3 = 0: 0
+   c03 + f3 = 0: 0
+   e31 - 4 f3 (b20 - 1) = 0: 0
+   e13 - 4 f3 (b20 - 1) = 0: 0
+   f4 + f3 (2 b20 - 1) = 0: 0
+   even data unchanged = 0: 0
+PASS gauge: the odd line of the strict P6/P7 fibre is the t1-orbit of the up-down symmetric point

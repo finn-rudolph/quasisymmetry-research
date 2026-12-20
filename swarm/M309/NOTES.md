@@ -1,0 +1,36 @@
+STATUS 12:42 | now: P8 (m=7 rows, (R8)_0) and GS b_5 | since last: P6, P7 strict fibres = GS (mod t1 gauge) at degrees 3, 4, exact | next: P8, result.md
+
+# M309 notes
+
+Start 12:17 EST, deadline 14:17 EST (2 h). Cores 14-15, 3 GB.
+
+## Done (all exact, internally checked; GS is the derivation independent from the equations on)
+1. `radial.py` -> `radial.txt` (70 s). Own sympy derivation of (D + omega R) beta = p_psi (S - <S>) at n = 0,
+   S = (G + omega I)/b^2, G from the mean condition, beta_d(l) general, b general through 7. Closed forms of
+   degrees 1..7 asserted. On the strict P5 fibre: (R6)_0: j2 R beta_4 = pp4 q (S_2 - <S_2>) (the brief's guess is
+   right); (R7)_0: j2 R beta_5 = pp4 q S_3 + pp6 q^2 S_1 - j4 q R beta_3. R on degree 5: det 225 (so (R7) vacuous
+   at P6). Fibre right sides -> scratch/M309/radial_fibre.json.
+2. `boozer6.py` = X87 boozer.py + STRENGTH[6] (diff: only that). `rows.py` -> `rows.txt` (1 s): c_mj, m = 2..6,
+   circle, n = 0, sources as in M294 review/x87_n0.py one order up. -> scratch/M309/rows_circle_6.json.
+3. `solve.py` -> `solve.txt` (40 s). Strict P5 fibre reproduced. m=5: I6, beta_4 mod q^2. (R6)_0:
+   c30 = (96 b20^2 - 68 b20 + 59)/96, c12 = -(96 b20^2 - 188 b20 + 61)/32, c21 = c03 = -f3. m=6 rows: matrix in
+   beta_5 = R/7 (det 225/7^6), beta_5 unique. (R7)_0: rank 6 in (e40..e04, f4, pp6):
+   e31 = e13 = 4 f3 (b20 - 1), f4 = -f3 (2 b20 - 1), e40, e22, e04 = explicit in (b20, j2, j4, pp6).
+   Not read: b_4, f_4, b_5, f_5 at P6; b_5, f_5, b_6, f_6 at P7.
+4. `gauge.py` -> `gauge.txt`: theta_B -> theta_B + t1 q acts (first order exact through degree 4) as
+   dc21 = dc03 = t1, df3 = -t1, de31 = de13 = -4 t1 (b20 - 1), df4 = t1 (2 b20 - 1) (Y_2 = -(2 b20 - 1) uv from the
+   engine): exactly the odd line of P6 and P7. Coordinate artifact (disk.md §1 gauge c03 = 0).
+5. `gs3.py` -> `gs3.txt` (340 s). GS psi_3..psi_5, Boozer disk map through degree 4 (kinematic up to O(rho^6):
+   u^2 + v^2 = 2 psi, det = F/R, b = F/R, binormal = Z), symmetric gauge. Toroidal-flux compatibility fixes f3
+   (FF' at q^3). Results: b_3, b_4 (even), I4 = j2, I6 all EQUAL the strict P6/P7 values with b20 = 1 - C,
+   j2 = i1/2, j4 = i2/4, pp4 = P2, pp6 = P3; odd data 0. PASS.
+
+## Structure seen
+- The m-rows read beta_{m-1} only through R beta_{m-1}/(m+1) (matrix = R/(m+1) at m = 6; m = 5 likewise with the
+  q^2 kernel), and (R_{m+1})_0 reads it only through j2 q R beta_{m-1}. So rows(m) + (R_{m+1})_0 eliminate
+  beta_{m-1}: one condition set on b_{m-2}, f_{m-2}, matching GS at degree m+1 (which fixes psi_{m-1}).
+- Strict P_N (N = 5, 6, 7) = GS truncation through shape degree N-3 (mod t1 gauge), with b_{N-2}, b_{N-1},
+  f_{N-2}, f_{N-1} free (not read). So: larger than GS truncations at every fixed order, but converging (lag 2).
+
+## Dead ends
+- none so far.
