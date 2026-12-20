@@ -5,13 +5,11 @@ false.
 
 **Status.** `QS.FlatFrontier.proof` (`lean-pressure/QS/Proofs/FlatFrontier.lean`) is **proved except for three
 named `sorry` lemmas**. These are new obligations. It also uses five frozen companions through their `.proof`.
-These are inherited obligations, all still `sorry` on this branch:
 
-* B4.1a `FamilyTranslation`
-* B4.1d `TranslationDefect`
-* J1 `IsodynamicJoinGeometry`
-* J2 `IsodynamicJoinShear`
-* C `FlatFrontierEstimates`
+* After merging origin/swarm (14:07, INBOX: M307 and M305 merged), four of them are proved on the standard axioms
+  (`#print axioms` here): B4.1a `FamilyTranslation`, B4.1d `TranslationDefect`, J1 `IsodynamicJoinGeometry`
+  and C `FlatFrontierEstimates`.
+* **The only inherited obligation is J2 `IsodynamicJoinShear.proof`** (a `sorry` stub; M306 is running).
 
 B4.1c `SymmetryOfMatch` is **no longer used** (see "Departures" 5). B4.1b is not used either.
 
@@ -57,19 +55,23 @@ The R files are not yet used by the open lemmas. They are inputs for E1/E2b.
 **Checks** (README "Proof checks"; cached Lake build of the affected roots, cores 12–13, 4 GB; no local clean
 build):
 
-* Revision: the Lean files are as of commit `6b33f48` on branch M310. This file is committed after it.
+* Revision: merge commit `770fc80` (origin/swarm into M310). The M310 Lean files are unchanged since `6b33f48`.
+  This file is committed after the merge. All checks below were run after the merge.
 * Build:
   `swarm/sw lean-pressure M310 lake build QS.Proofs.FlatFrontier QS.Proofs.FlatFrontierRowsDet QS.Proofs.IsodynamicContinuation QS.Proofs.IsodynamicContinuation_of_witness`
-  passes (exit 0). The last two are the existing importers of `QS.Proofs.FlatFrontier`.
+  passes (exit 0; 7,323 jobs; it compiled the merged C and J1 files). The last two are the existing importers of
+  `QS.Proofs.FlatFrontier`.
   * In the eight M310 files, the only warnings are `declaration uses sorry` for the three open lemmas
     (`FlatFrontierCollar.lean:74`, `FlatFrontier.lean:90`, `:96`).
-  * The five inherited `.proof`s warn in their own files.
-* Axioms: `#print axioms` on the 30 main declarations (`lean-pressure/scratch/M310.lean`, not in git; exit 0).
-  * `sorryAx` occurs exactly in the three open lemmas and in the declarations above them: `exists_flatCollar_pos`,
-    `exists_flatCollar`, `continues_of_below`, `flatFrontier_of`, `QS.FlatFrontier.proof`.
+  * J2's `.proof` warns in its own file.
+* Axioms: `#print axioms` on the 30 main declarations and the five companions' `.proof`
+  (`lean-pressure/scratch/M310.lean`, not in git; exit 0).
+  * `sorryAx` occurs exactly in the three open lemmas, in `IsodynamicJoinShear.proof` and in the declarations
+    above them: `exists_flatCollar_pos`, `exists_flatCollar`, `continues_of_below`, `flatFrontier_of`,
+    `QS.FlatFrontier.proof`.
   * Every other listed declaration uses only standard axioms.
 * Forbidden constructs: `check.forbidden` of `lean-pressure/check.py` on the eight files gives no hits.
-* Imports: no file in their import closure is `QS.Proofs.AngularRigidity` (54 project modules).
+* Imports: no file in their import closure is `QS.Proofs.AngularRigidity` (88 project modules after the merge).
 * Register: no new file in `QS/Defs`, `QS/Statements` or `QS/Data`, so no register row.
 
 Files (all new, `lean-pressure/QS/Proofs/`): `FlatFrontier.lean` (replaces the stub), `FlatFrontierSum.lean`,

@@ -1,4 +1,4 @@
-STATUS 14:05 | now: result.md written; final checks done | since last: FlatFrontierMean (ψ̄ smooth, invariant, zero and dψ̄ = dΨ on the join, ∇ψ̄ equivariant), subcollar with dψ̄ ≠ 0; final build (4 roots) and axioms pass | next: commit, sync; optional small additions
+STATUS 14:11 | now: merged origin/swarm (C, J1 proved); rebuilt and rechecked | since last: result.md final; after merge only J2 inherited | next: commit, sync; idle checks until the deadline
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 
@@ -26,3 +26,6 @@ Log:
 - 14:00-14:05: final cached build of FlatFrontier, FlatFrontierRowsDet, IsodynamicContinuation,
   IsodynamicContinuation_of_witness: pass. Axioms (30 declarations): sorryAx only via the three open lemmas.
   check.forbidden: no hits. AngularRigidity not in the import closure. result.md written.
+- 14:07-14:11: INBOX 14:01 (C, J1 merged). Merged origin/swarm (no overlapping files) as 770fc80. Rebuilt the four
+  roots (pass, 7,323 jobs). Axioms: FamilyTranslation, TranslationDefect, IsodynamicJoinGeometry,
+  FlatFrontierEstimates .proof standard; IsodynamicJoinShear .proof sorry. result.md updated.
