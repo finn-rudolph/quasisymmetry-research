@@ -196,6 +196,7 @@ $Q_3$ (msolve 0.11.0, `-l 44`). This was the first sign; (4.1) is the reason.
 | V3 | vacuum, M126's hierarchy (equations independent of X162): the stratum's Laurent series with $I_2=0$ | `m126_pole.py`, [m126_pole.txt](m126_pole.txt), mod 1000033, 3 random points | after C3 is solved, $[l^{-5}]w_{11}=96iA(A^2-1)$; level-4 constants enter $w_{11}$ from $l^{-2}$ |
 | V4 | Proposition G (§6) on raw rows and in M126's hierarchy | `check_genpole_modp.py` | (6.1) holds; $[l^{-5}]w_{11}=-96y(1+y^2)$ |
 | V5 | Proposition G′ (§6) on raw rows and in M126's hierarchy | `check_alpha_modp.py`, [check_alpha_modp.txt](check_alpha_modp.txt), mod 1000033, 4 random points | both identities hold; after C3 is solved for $x_1$, $[l^{-5}]w_{11}=-72y(1+y^2)$ |
+| V6 | Proposition M (§6.2) on raw rows and in M126's hierarchy, $m=0,-2,-4$ | `check_mixed_modp.py`, [check_mixed_modp.txt](check_mixed_modp.txt) (mod 1000033), [check_mixed_modp_200017.txt](check_mixed_modp_200017.txt) (mod 200017, where $c_m$ has roots) | (A) the $Q_2$, $C_{32}$ leading coefficients equal the formulas, and the lower orders vanish (all trials). (B) M126, $m=0,-2$: C3's first order moves up by one exactly at the tested root of $q_m$, and there $w_{11}$ is non-zero at $C_{32}$'s order, so the place is excluded in M126 too. $w_{11}$'s leading coefficient is not a multiple of $c_m$ (non-zero at a root of $c_m$); it is presumably a combination of both rows. $m=-4$ is outside M126's precision window (N = 18) |
 
 What is by hand: the case distinction of §3 (orders of the terms of (1.1), three leading coefficients) and Lemma 2.2.
 What a referee should re-derive: (1.1) from the rows; the three leading balances; (4.1) in an engine of their own.
@@ -319,8 +320,32 @@ Put $Y=y\lambda^s(1+o(1))$, $s\ge m$.
   $$[\lambda^{-4}]C_{32}=\pm\tfrac32\,i\,\kappa_0\ne0 .$$
   **So a simple pole of $K$ with $x$ regular is excluded by $Q_2$ and $C_{32}$**, an obstruction of the same kind as
   (4.1) and (6.1).
-- $m<-2$, $s=m/2$: $Q_2$ gives $\kappa_0=-4y^2$, with the same dependence of $C_{32}$ and $Q_3$. At $m=-4$
-  (`genpole_BC.py C4`) the rows are dependent through the orders computed (§6.3).
+- $m<-2$, $s=m/2$: $Q_2$ gives $\kappa_0=-4y^2$, with the same dependence of $C_{32}$ and $Q_3$. The next orders
+  are in §6.3: at $m=-3,-4,-5,-6$, $C_{32}$ leaves $-\tfrac34m(3m-2)\,y^3\ne0$.
+
+### 6.3 $x$ regular at a pole of $K$ of order $\ge3$: one formula (CLAIM, exact at random points)
+
+`genpole_BC.py C4|C6|C3h|C5h 1 PREC fast 3` ([genpole_C4.txt](genpole_C4.txt), [genpole_C6.txt](genpole_C6.txt),
+[genpole_C3h.txt](genpole_C3h.txt), [genpole_C5h.txt](genpole_C5h.txt)). For odd $m$, $s=m/2$ is a half-integer,
+and the series are in $\mu=\lambda^{1/2}$ with $d/d\lambda\,\mu^b=\tfrac b2\mu^{b-2}$.
+
+Setup:
+- $\kappa_0=-4y^2$; $x$ is regular, with $x'-x^2-n^2=O(\lambda^{-m/2})$ and the first coefficient of that bracket
+  equal to $-n/(2y)$, so that $Y=y\lambda^{m/2}+\cdots$.
+- The constants and $x_0$ get random rational values, and the Laurent coefficients stay unknown.
+- Each coefficient of $Q_2$ is solved in turn for the unknown of highest index that occurs linearly with a constant
+  coefficient. When none does, the lowest unknown in the coefficient is made free data (random). All known
+  coefficients of $Q_2$ then vanish.
+
+Result, at three random points for each $m$:
+$$[\lambda^{3m/2-2}]\,C_{32}=-\frac{3m(3m-2)}4\,y^3=\frac{3m(3m-2)}{16}\,y\,\kappa_0
+\qquad(m=-3,-4,-5,-6),$$
+and all lower coefficients of $C_{32}$ vanish. The values are exact rationals, they match the formula at all 12
+points, and they do not depend on any other datum. In the second form the formula also covers $m=-2$, where
+$\kappa_0=-4(1+y^2)$ and it gives $-12y(1+y^2)$, i.e. (6.1). Since $y\ne0$ when $m<-2$, **such places are
+excluded for $m=-3,\dots,-6$.** That it holds for every real $m<-2$ is a conjecture supported by four values of $m$.
+$Q_3$ gives the analogue $-\tfrac{c_m}{n}y^3x_0$ (for example $c_{-4}=336$), which vanishes at $x_0=0$; $C_{32}$ is
+the decisive row. Evidence level: CLAIM (exact values at random points; not a symbolic identity).
 
 **Summary of the places** ($K\sim\kappa_0\lambda^m$, $x$ with at most a simple pole; formal expansions; exact):
 
@@ -337,7 +362,8 @@ Put $Y=y\lambda^s(1+o(1))$, $s\ge m$.
 | $m=-1$ | regular | impossible ($Q_2,C_{32}$) |
 | $-2<m<-1$ | regular | $y=\pm im/2$; open (Puiseux) |
 | $m=-2$ | regular | G: $y=0$, consistent through relative order 5 (§6.1) |
-| $m<-2$ | regular | $\kappa_0=-4y^2$, $Y\sim y\lambda^{m/2}$; open |
+| $m=-3,-4,-5,-6$ | regular | impossible ($Q_2,C_{32}$; §6.3, CLAIM) |
+| other $m<-2$ | regular | $\kappa_0=-4y^2$, $Y\sim y\lambda^{m/2}$; expected impossible (§6.3 formula); open |
 | $m<0$ | $\xi=-1$ | open; X151's `arc` has such a place at $m=-2$ |
 
 Not covered: $x$ with a pole of order $>1$, essential singularities (the conics' ends), and places at infinity.
@@ -353,6 +379,7 @@ Not covered: $x$ with a pole of order $>1$, essential singularities (the conics'
 - The method is not an invariant-curve elimination with thirteen parameters; the resultant is used only through
   its top coefficient. The decisive step is a local expansion at a singular place, where the jets are confined to a
   two-parameter family and the constants drop out.
-- For two unknown functions the local step survives unchanged (Proposition G). The global step (a non-trivial
-  solution has such a place) is what is missing there: it needs algebraicity, which on the stratum came from the
-  three-dimensional phase space.
+- For two unknown functions the local step survives unchanged: Propositions G, G′ and M, and §§6.2–6.3. Most kinds
+  of singular place are excluded by $Q_2$ and $C_{32}$ through a coefficient that contains no free constant. The
+  global step (a non-trivial solution has such a place) is what is missing there. It needs algebraicity, which on
+  the stratum came from the three-dimensional phase space.

@@ -1,4 +1,4 @@
-STATUS 13:45 | now: writing proof.md §6.2-6.3 and the final result.md | since last: NEW exact exclusions for two free functions: K ~ l^m with x ~ xi/l, xi(1+xi) != 0, impossible for every real m < 1 (Q2 + C32); zeros of K of order > 1 impossible (Q2); simple pole of K with x regular impossible (C32 = 3i kap0/2 after Q2); x regular at a pole of K of order 3, 4, 5, 6: C32 leaves -(3m(3m-2)/4) y^3 != 0 (random rational points; one formula, which at m = -2 is G's -12y(1+y^2)); y = 0 of G consistent through order 5 | next: final sync by 14:45
+STATUS 13:50 | now: result.md final; control run at X151's arc place (residue -1 at a double pole of K) if time allows | since last: V6 cross-check of Proposition M (X162 raw rows mod p + M126) PASS; result.md written; NEW exact exclusions for two free functions: K ~ l^m with x ~ xi/l, xi(1+xi) != 0, impossible for every real m < 1 (Q2 + C32); zeros of K of order > 1 impossible (Q2); simple pole of K with x regular impossible (C32 = 3i kap0/2 after Q2); x regular at a pole of K of order 3, 4, 5, 6: C32 leaves -(3m(3m-2)/4) y^3 != 0 (random rational points; one formula, which at m = -2 is G's -12y(1+y^2)); y = 0 of G consistent through order 5 | next: final sync by 14:45
 
 # M299 notes
 
@@ -58,6 +58,9 @@ Start 11:00 EST, deadline 15:00 EST (20 Dec 2026). Result: [result.md](result.md
    Pitfalls met: (i) leave the newest unknowns symbolic, give the base data random values, else a coefficient is not
    constant; (ii) evaluate solved expressions repeatedly (compose is one pass); (iii) sympy factoring over Q(i) of
    coefficients with many variables takes > 15 min: factor only small ones.
+17. `check_mixed_modp.py` (V6): Proposition M at m = 0, -2, -4 on the raw rows with the mod-p engine of V5 (formulas
+   hold), and in M126 for m = 0, -2: C3's first order moves up at the root of q_m, and w11 != 0 there at C32's order.
+   w11's leading coefficient is not a multiple of c_m (non-zero at a root of c_m, mod 200017). m = -4 needs N > 18.
 
 ## General pole: leading balance by hand (matches genpole.py)
 Raw Q2 (M277 q2_print.txt). Simple pole of k, x regular: p = -1/lambda, Y = y/lambda, K = kappa/lambda^2.
