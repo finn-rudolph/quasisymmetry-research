@@ -252,12 +252,160 @@ theorem closureShape_deriv_v_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 
     (hwc.intervalIntegrable _ _) (hc2.intervalIntegrable _ _), intervalIntegral.integral_const_mul]
   linarith
 
+/-! ### D3 in the angle `ϑ` of the half-angle substitution -/
+
+/-- `u` as a function of the eccentric angle: `U(e, ϑ) = (1 - e²)/(1 - e cos ϑ)`. -/
+noncomputable def angleU (e θ : ℝ) : ℝ := (1 - e ^ 2) / (1 - e * Real.cos θ)
+
+/-- `∂_e U`. -/
+noncomputable def angleUe (e θ : ℝ) : ℝ :=
+  (-2 * e * (1 - e * Real.cos θ) + (1 - e ^ 2) * Real.cos θ) / (1 - e * Real.cos θ) ^ 2
+
+/-- The integrand of `Θ̃` after the half-angle substitution, `(1 + U/v)^{-1/2}`. -/
+noncomputable def angleR (e v θ : ℝ) : ℝ := Real.sqrt v / Real.sqrt (v + angleU e θ)
+
+/-- `∂_e` of `angleR`. -/
+noncomputable def angleRe (e v θ : ℝ) : ℝ :=
+  -(Real.sqrt v / 2) * angleUe e θ /
+    ((v + angleU e θ) * Real.sqrt (v + angleU e θ))
+
+/-- `∂_v` of `angleR`. -/
+noncomputable def angleRv (e v θ : ℝ) : ℝ :=
+  angleU e θ / (2 * Real.sqrt v * ((v + angleU e θ) * Real.sqrt (v + angleU e θ)))
+
+/-- **D3.2** (half-angle substitution `tan(ϑ/2) = √((1-e)/(1+e)) tan(t/2)`, with
+`dϑ = √(1-e²) dt/u` and `u = U(e, ϑ)`): `Θ̃(e, v) = ∫₀^π (1 + U/v)^{-1/2} dϑ`. -/
+theorem returnShape_eq_angle {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    returnShape e v = ∫ θ in (0 : ℝ)..Real.pi, angleR e v θ := sorry
+
+/-- Differentiation of the angle form of `Θ̃` in `e` under the integral sign. -/
+theorem hasDerivAt_angle_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun e' => ∫ θ in (0 : ℝ)..Real.pi, angleR e' v θ)
+      (∫ θ in (0 : ℝ)..Real.pi, angleRe e v θ) e := sorry
+
+/-- Differentiation of the angle form of `Θ̃` in `v` under the integral sign. -/
+theorem hasDerivAt_angle_v {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun v' => ∫ θ in (0 : ℝ)..Real.pi, angleR e v' θ)
+      (∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ) v := sorry
+
+/-- **D3.1** (M280: `v̇ > v/e` along the locus): on the closure locus the derivative of `Ĉ` along
+the ray `(λe, λv)` is negative, `e ∂_e Ĉ + v ∂_v Ĉ < 0`. It is
+`½ ∫ (v + 2e cos t)(1 + v + e cos t)^{-3/2} dt`, negative by the strict form of D0. -/
+theorem closureShape_scaling_neg {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
+    (hcl : closureShape e v = 0) :
+    e * deriv (fun e' => closureShape e' v) e + v * deriv (fun v' => closureShape e v') v < 0 :=
+  sorry
+
+/-- **D3.3**: `∂_e log U ≤ 1/(1+e)`, with equality only at `cos ϑ = 1`. -/
+theorem angleUe_le {e : ℝ} (he : 0 < e) (he1 : e < 1) (θ : ℝ) :
+    angleUe e θ ≤ angleU e θ / (1 + e) := by
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hd : 0 < 1 - e * Real.cos θ := by nlinarith
+  unfold angleUe angleU
+  rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
+  have key : (-2 * e * (1 - e * Real.cos θ) + (1 - e ^ 2) * Real.cos θ) *
+      ((1 - e * Real.cos θ) * (1 + e)) - (1 - e ^ 2) * (1 - e * Real.cos θ) ^ 2 =
+        (1 - e * Real.cos θ) * (1 + e) ^ 2 * (Real.cos θ - 1) := by ring
+  have : (1 - e * Real.cos θ) * (1 + e) ^ 2 * (Real.cos θ - 1) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
+  linarith
+
+theorem angleU_pos {e : ℝ} (he : 0 < e) (he1 : e < 1) (θ : ℝ) : 0 < angleU e θ := by
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hd : 0 < 1 - e * Real.cos θ := by nlinarith
+  unfold angleU
+  have : 0 < 1 - e ^ 2 := by nlinarith
+  positivity
+
+theorem continuous_angleU {e : ℝ} (he : 0 < e) (he1 : e < 1) : Continuous (angleU e) := by
+  have hd : ∀ θ, 0 < 1 - e * Real.cos θ := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
+  unfold angleU
+  exact Continuous.div continuous_const (by fun_prop) fun θ => (hd θ).ne'
+
+theorem continuous_angleUe {e : ℝ} (he : 0 < e) (he1 : e < 1) : Continuous (angleUe e) := by
+  have hd : ∀ θ, 0 < 1 - e * Real.cos θ := fun θ => by
+    have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
+  unfold angleUe
+  exact Continuous.div (by fun_prop) (by fun_prop) fun θ => (pow_pos (hd θ) 2).ne'
+
 /-- **D3** (from D0 and D1): along the closure locus `v = v(e)` the family return angle
-increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below. -/
+increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below.
+Proof: in the angle form, `∂_v Ĉ · ∂_e R - ∂_e Ĉ · ∂_v R` is a positive multiple of
+`-∂_e Ĉ - v ∂_v Ĉ ∂_e log U`, and `-∂_e Ĉ > v ∂_v Ĉ / e` (D3.1) while
+`∂_e log U ≤ 1/(1+e)` (D3.3). -/
 theorem shape_jacobian_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v)
     (hcl : closureShape e v = 0) :
     0 < deriv (fun e' => returnShape e' v) e * deriv (fun v' => closureShape e v') v -
-      deriv (fun v' => returnShape e v') v * deriv (fun e' => closureShape e' v) e := sorry
+      deriv (fun v' => returnShape e v') v * deriv (fun e' => closureShape e' v) e := by
+  have hΘe : deriv (fun e' => returnShape e' v) e = ∫ θ in (0 : ℝ)..Real.pi, angleRe e v θ := by
+    rw [← (hasDerivAt_angle_e he he1 hv).deriv]
+    refine Filter.EventuallyEq.deriv_eq ?_
+    filter_upwards [Ioo_mem_nhds he he1] with e' he'
+    exact returnShape_eq_angle he'.1 he'.2 hv
+  have hΘv : deriv (fun v' => returnShape e v') v = ∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ := by
+    rw [← (hasDerivAt_angle_v he he1 hv).deriv]
+    refine Filter.EventuallyEq.deriv_eq ?_
+    filter_upwards [Ioi_mem_nhds hv] with v' hv'
+    exact returnShape_eq_angle he he1 hv'
+  have hCv := closureShape_deriv_v_pos he he1 hv hcl
+  have hsc := closureShape_scaling_neg he he1 hv hcl
+  rw [hΘe, hΘv]
+  set Ce := deriv (fun e' => closureShape e' v) e
+  set Cv := deriv (fun v' => closureShape e v') v
+  have hU := angleU_pos he he1
+  have hUc := continuous_angleU he he1
+  have hUec := continuous_angleUe he he1
+  have hsv : 0 < Real.sqrt v := Real.sqrt_pos.mpr hv
+  have hsU : ∀ θ, 0 < Real.sqrt (v + angleU e θ) := fun θ =>
+    Real.sqrt_pos.mpr (by linarith [hU θ])
+  have hden : ∀ θ, 0 < (v + angleU e θ) * Real.sqrt (v + angleU e θ) := fun θ =>
+    mul_pos (by linarith [hU θ]) (hsU θ)
+  have hsUc : Continuous fun θ => Real.sqrt (v + angleU e θ) := by fun_prop
+  have hRe : Continuous (angleRe e v) := by
+    unfold angleRe
+    exact Continuous.div (continuous_const.mul hUec) ((continuous_const.add hUc).mul hsUc)
+      fun θ => (hden θ).ne'
+  have hRv : Continuous (angleRv e v) := by
+    unfold angleRv
+    exact Continuous.div hUc (continuous_const.mul ((continuous_const.add hUc).mul hsUc))
+      fun θ => (mul_pos (mul_pos two_pos hsv) (hden θ)).ne'
+  have hc1 : Continuous fun θ => Cv * angleRe e v θ := continuous_const.mul hRe
+  have hc2 : Continuous fun θ => Ce * angleRv e v θ := continuous_const.mul hRv
+  have hc3 : Continuous fun θ => Cv * angleRe e v θ - Ce * angleRv e v θ := hc1.sub hc2
+  have hi1 := hc1.intervalIntegrable (μ := MeasureTheory.volume) 0 Real.pi
+  have hi2 := hc2.intervalIntegrable (μ := MeasureTheory.volume) 0 Real.pi
+  rw [mul_comm, mul_comm (∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ),
+    ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_sub hi1 hi2]
+  refine intervalIntegral.intervalIntegral_pos_of_pos_on (hc3.intervalIntegrable _ _)
+    (fun θ _ => ?_) Real.pi_pos
+  have hle := angleUe_le he he1 θ
+  have hUθ := hU θ
+  have hpt : Cv * angleRe e v θ - Ce * angleRv e v θ =
+      (-(Cv * v * angleUe e θ) - Ce * angleU e θ) /
+        (2 * Real.sqrt v * ((v + angleU e θ) * Real.sqrt (v + angleU e θ))) := by
+    unfold angleRe angleRv
+    have := hden θ
+    have h2 : Real.sqrt v ^ 2 = v := Real.sq_sqrt hv.le
+    field_simp
+    linear_combination (-(Cv * angleUe e θ)) * h2
+  rw [hpt]
+  refine div_pos ?_ (mul_pos (mul_pos two_pos hsv) (hden θ))
+  -- `-Ce > v Cv / e` and `Ue ≤ U/(1+e) < U/e`
+  have hCe : v * Cv < -(e * Ce) := by linarith
+  have h1 : Cv * v * angleUe e θ ≤ Cv * v * (angleU e θ / (1 + e)) :=
+    mul_le_mul_of_nonneg_left hle (by positivity)
+  have h3 : Cv * v * (angleU e θ / (1 + e)) < Cv * v * angleU e θ / e := by
+    rw [mul_div_assoc]
+    refine mul_lt_mul_of_pos_left ?_ (by positivity)
+    exact div_lt_div_of_pos_left hUθ he (by linarith)
+  have h4 : Cv * v * angleU e θ / e < -(Ce * angleU e θ) := by
+    rw [div_lt_iff₀ he]
+    nlinarith
+  linarith
 
 /-! ### Proved steps -/
 
