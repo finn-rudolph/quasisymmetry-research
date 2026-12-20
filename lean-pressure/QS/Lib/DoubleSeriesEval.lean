@@ -64,13 +64,52 @@ theorem eval_add [CompleteSpace F] {z : ℝ × ℝ} {f g : ℕ × ℕ → F} (hf
 /-- Absolutely convergent sums over ℕ × ℕ × ℕ × ℕ regroup along antidiagonals. -/
 theorem tsum_antidiagonal_eq [CompleteSpace F] (Φ : ℕ × ℕ → ℕ × ℕ → F)
     (h : ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖Φ m₁ m₂‖ₑ < ∞) :
-    ∑' m : ℕ × ℕ, ∑ p ∈ antidiagonal m, Φ p.1 p.2 = ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, Φ m₁ m₂ :=
-  sorry
+    ∑' m : ℕ × ℕ, ∑ p ∈ antidiagonal m, Φ p.1 p.2 = ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, Φ m₁ m₂ := by
+  set ψ : (ℕ × ℕ) × (ℕ × ℕ) → F := fun q => Φ q.1 q.2 with hψdef
+  have hψ : Summable ψ := Summable.of_eNorm (by rw [ENNReal.tsum_prod']; exact h.ne)
+  set e := HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ × ℕ)
+  have hσ : Summable (ψ ∘ e) := e.summable_iff.2 hψ
+  rw [← hψ.tsum_prod, ← e.tsum_eq, show (∑' c, ψ (e c)) = ∑' c, (ψ ∘ e) c from rfl,
+    hσ.tsum_sigma' (fun b => Summable.of_finite)]
+  refine tsum_congr fun m => ?_
+  rw [← Finset.tsum_subtype]
+  rfl
 
 /-- The sum of a Cauchy product is the product of the sums. -/
 theorem eval_conv [CompleteSpace F] [CompleteSpace G] [CompleteSpace H] {z : ℝ × ℝ}
     (β : F →L[ℝ] G →L[ℝ] H) {f : ℕ × ℕ → F} {g : ℕ × ℕ → G} (hf : wnorm (zw z) f < ∞)
-    (hg : wnorm (zw z) g < ∞) : eval (conv β f g) z = β (eval f z) (eval g z) := sorry
+    (hg : wnorm (zw z) g < ∞) : eval (conv β f g) z = β (eval f z) (eval g z) := by
+  have hsf := summable_eval hf
+  have hsg := summable_eval hg
+  set a := fun m : ℕ × ℕ => (z.1 ^ m.1 * z.2 ^ m.2) • f m with ha
+  set b := fun m : ℕ × ℕ => (z.1 ^ m.1 * z.2 ^ m.2) • g m with hb
+  have key : ∀ m : ℕ × ℕ, (z.1 ^ m.1 * z.2 ^ m.2) • conv β f g m =
+      ∑ p ∈ antidiagonal m, β (a p.1) (b p.2) := by
+    intro m
+    unfold conv
+    rw [Finset.smul_sum]
+    refine Finset.sum_congr rfl fun p hp => ?_
+    have hm : p.1 + p.2 = m := mem_antidiagonal.1 hp
+    simp only [ha, hb, map_smul, smul_apply, smul_smul]
+    congr 1
+    rw [← hm]
+    simp only [Prod.fst_add, Prod.snd_add, pow_add]
+    ring
+  have hfin : ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖β (a m₁) (b m₂)‖ₑ < ∞ := by
+    calc ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖β (a m₁) (b m₂)‖ₑ
+        ≤ ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖β‖ₑ * ‖a m₁‖ₑ * ‖b m₂‖ₑ :=
+          tsum_le_tsum fun _ => tsum_le_tsum fun _ => β.le_opENorm₂ _ _
+      _ = ‖β‖ₑ * wnorm (zw z) f * wnorm (zw z) g := by
+          simp only [ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, wnorm, ha, hb, enorm_term]
+      _ < ∞ := ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top hf) hg
+  unfold eval
+  rw [tsum_congr key, tsum_antidiagonal_eq (fun m₁ m₂ => β (a m₁) (b m₂)) hfin]
+  calc ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, β (a m₁) (b m₂)
+      = ∑' m₁ : ℕ × ℕ, β (a m₁) (∑' m₂ : ℕ × ℕ, b m₂) :=
+        tsum_congr fun m₁ => ((β (a m₁)).map_tsum hsg).symm
+    _ = (∑' m₁ : ℕ × ℕ, β (a m₁)) (∑' m₂ : ℕ × ℕ, b m₂) :=
+        ((ContinuousLinearMap.apply ℝ H (∑' m₂ : ℕ × ℕ, b m₂)).map_tsum (β.summable hsf)).symm
+    _ = β (∑' m₁ : ℕ × ℕ, a m₁) (∑' m₂ : ℕ × ℕ, b m₂) := by rw [β.map_tsum hsf]
 
 /-- The sum of a Cauchy power is the multilinear map at the sum. -/
 theorem eval_mpow [CompleteSpace F] [CompleteSpace G] {z : ℝ × ℝ} {x : ℕ × ℕ → F}
