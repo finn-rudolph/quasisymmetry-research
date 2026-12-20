@@ -1,0 +1,6 @@
+bytes 97336 sha256 736e4158f3aee1a1e3af0d1e01af3bd4f9d200b5833a2840c60352e07a3d5f9d
+full-0 identity checked, products 4787 positive factor bits 452
+full-1 identity checked, products 4787 positive factor bits 431
+half identity checked, products 981 positive factor bits 376
+third identity checked, products 1060 positive factor bits 393
+PASS. Serialized integer identities, 11615 products in total.

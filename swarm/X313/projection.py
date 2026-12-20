@@ -98,6 +98,8 @@ class Project:
         self.p=p
         self.names = 'HL' if p.a==1 else 'B'
         self.weights = {name:stencil(p,name) for name in self.names}
+        assert all(not (h=='X' and k==e==0) for w in self.weights.values()
+                   for h,i,k,e in w)
         self.cache={}
         self.total=Counter()
         self.kept=Counter()
@@ -107,10 +109,14 @@ class Project:
         # Use id but retain the input too.
         if id(f) not in self.cache:
             tab=defaultdict(dict)
+            degree=None
             for m,c in f.to_dict().items():
                 e,k,l,*_ = m
                 i=m[8]
                 assert e<=1 and not (k*l)
+                if degree is None:
+                    degree=m[7]+i
+                assert degree==m[7]+i
                 t=list(m)
                 for j in (0,1,2,7,8):
                     t[j]=0
@@ -204,6 +210,7 @@ def test(p,raw):
     source=check.contract()
     print('source terms',*(len(t) for t in source.values()))
     if p.a==2:
+        assert source['B']==-4*p.om**2*p.g['V']/5
         print('half source',source['B'])
     # Drop B_5, I_6, j4, both quartic oscillators. Compare to the original
     # completely unspecialized calculation after using the sparse recipe.

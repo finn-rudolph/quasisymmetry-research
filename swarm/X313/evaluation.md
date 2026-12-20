@@ -59,7 +59,7 @@ $$
 $$
 These follow by differentiating each Laurent monomial, also for negative powers. Multiplication by $K^\ell$ uses input $k-\ell$. On disk degree $m$, $(Rg)_i=(i+1)g_{i+1}-(m+1-i)g_{i-1}$, with out-of-range coefficients zero. **Do not differentiate a truncated series.** Start with the requested output slots and propagate the complete indicated supports backwards. The weights contain only parameters constant along the arc.
 
-* For full speed the seeds for $6H$ and the $Q_5$ part of $6L$ are $[K^k b^0](4\omega c_0+D c_1)$ for $k=-2,0$. Add to the latter the even $c_2$ slots $k=0,1,2$ with weights $-2\omega,4A\omega/3,8(3A^2+1)\omega/3$ and the $c_3$ slot $(k,e)=(0,1)$ with weight $-4A\omega$. This last weight accounts for $b=kw/\omega$ with $k$ here meaning curvature in that conversion.
+* For full speed the seeds for $6H$ and the $Q_5$ part of $6L$ are $[K^k b^0]\left(4\omega c_0+D c_1\right)$ for $k=-2,0$. Add to the latter the even $c_2$ slots $k=0,1,2$ with weights $-2\omega,4A\omega/3,8(3A^2+1)\omega/3$ and the $c_3$ slot $(k,e)=(0,1)$ with weight $-4A\omega$. This last weight accounts for $b=kw/\omega$ with $k$ here meaning curvature in that conversion.
 * For half speed seed $6B$ with the even $c_2$ slots $k=2,4$ with weights $1,-(5A^2+1)$.
 * Substitute the formula for $c$ backwards. The coefficient on the arbitrary $s_0$ cancels. For $1\le i\le4$ use
 $$
@@ -67,7 +67,7 @@ $$
        +b(2(5-i)x_i-d_i)-C(i+1)x_{i+1}.
 $$
 This is the coefficient of $v^{i-1}$ in $s_v$ divided by $i$. Finish by pulling $x$ back to $X,t$ and $t$ back to $T$. Divide all weights by six. This constructs linear functionals on the four lower forcing terms with no degree-five unknowns.
-* For each required product split each factor into its $(i,k,e)$ groups with coefficients in the profile ring. Add the indices. There are at most three factors, so $e\le3$ before reduction. When $e\ge2$ replace one $b^2$ by $-1+2AK-K^2$. A product missing all requested slots after these shifts has exactly zero weight. [Lines 106–181](projection.py#L106) perform this test before multiplying the profile polynomials. This supplies a support proof for the skipped entries.
+* For each required product split each factor into its $(i,k,e)$ groups with coefficients in the profile ring. Add the indices. There are at most three factors, so $e\le3$ before reduction. When $e\ge2$ replace one $b^2$ by $-1+2AK-K^2$. A product missing all requested slots after these shifts has exactly zero weight. [Lines 108–187](projection.py#L108) perform this test before multiplying the profile polynomials. This supplies a support proof for the skipped entries.
 
 ## Removing upper inputs
 
@@ -91,7 +91,7 @@ At half speed the only surviving pure scalar source contribution is $-4\omega^2 
 
 The zero in the $H$ row **costs** the fourth pole test. First use the $j=3$ response in [X312 scalar 79–101](../X312/scalar.md#L79) in P5. The pole of $y_3$ has only $b/K$ part, whose coefficient at $I=0$ is $(A-1/A)\omega^2/3+1/2>0$. Hence $I\ne0$. After the remaining pivots the pole of $y_4$ again has only $b/K$ part, with residue $J_*$. The same response at $j=4$ says exactly $H=-8n^2 I^2 J_*/3$ with the previous pole zero. Thus erase this pole **after** $H=0$, then evaluate $L$ on the regular shapes. No pole is erased at half speed.
 
-The code uses X312's source builder, which prepares some unused scalar entries. It never needs a fifth shape in the sparse calculation. For regression only, [test](projection.py#L191) restores every upper input and computes a reference full scalar curl. The tests agree as rational polynomials before **all** profile constraints and again after the regular pivots. The direct full-speed product counts after pruning are 1,306 of 1,633 grouped products, half speed 2,287 of 3,392. The reduction in the number of products at full speed is modest. The main advantage is eliminating intermediate shapes, large tables and their evaluation theorems. No assertion of minimality or of a measured Lean gain follows.
+The code uses X312's source builder, which prepares some unused scalar entries. It never needs a fifth shape in the sparse calculation. For regression only, [test](projection.py#L197) restores every upper input and computes a reference full scalar curl. The tests agree as rational polynomials before **all** profile constraints and again after the regular pivots. The direct full-speed product counts after pruning are 1,306 of 1,633 grouped products, half speed 2,287 of 3,392. The reduction in the number of products at full speed is modest. The main advantage is eliminating intermediate shapes, large tables and their evaluation theorems. No assertion of minimality or of a measured Lean gain follows.
 
 ~~~sh
 PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 swarm/sw run X313 -u swarm/X313/projection.py

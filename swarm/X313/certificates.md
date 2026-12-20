@@ -46,3 +46,11 @@ PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 swarm/sw run X313 -u swarm/X313/certificat
 Append `--json` to emit the inputs, multipliers and targets on standard output, with the log on standard error. Each sorted term is a list of exponents in the given variable order followed by the signed integer coefficient. The target includes $d$. The serialized stream has 97,336 bytes and SHA256 `736e4158f3aee1a1e3af0d1e01af3bd4f9d200b5833a2840c60352e07a3d5f9d`.
 
 For reproducibility, take monomial multiples in the degree boxes $(4,9,6),(9,13),(13,10)$ respectively. [Lines 131–194](certificates.py#L131) use one modular echelon calculation solely to pick submatrices of sizes 301, 132, 140 for an exact rational solve. The proof uses **only** the final integer coefficient equalities, checked by ordinary multiplication over all exponents with no truncation. No matrix rank or ideal claim over a finite field is used. There is no need to implement that search, any determinant, or an exact solver in Lean.
+
+[replay.py](replay.py) checks the JSON with only integer arithmetic and the Python standard library. It substitutes each variable by a distinct power of a single indeterminate, with base-32 exponent positions. Every individual exponent in every input and multiplier is below 16, so no sum can carry. It checks the three expanded target forms, including the positive factors, and all coefficients of each identity. [Transcript](replay.txt). This separate reader tests the export. Both checks are internal and use the same derived inputs.
+
+~~~sh
+mkdir -p swarm/X313/scratch
+PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 swarm/sw run X313 -u swarm/X313/certificates.py --json >swarm/X313/scratch/certificates.json
+PYTHONDONTWRITEBYTECODE=1 SW_MEM_GB=2 swarm/sw run X313 -u swarm/X313/replay.py swarm/X313/scratch/certificates.json
+~~~

@@ -10,7 +10,7 @@ Keep 24 for $r=2,3$ only. At level P4 for $r=2$, P5 for $r=3$, suppose some pair
 
 Assume Taylor P5, $k$ algebraic over $\mathbb C(u)$, and activity of at least one of $(1,1),(2,2)$. Then $(1,1)$ is zero, $(2,2)$ is active, both cubics vanish and $p_d=Y=0$. No restrictions on quartic pairs beyond selection. The value of the quadratic need not be returned. Keep the paired activity hypotheses even if testing at a turn.
 
-Use 24′ at $r=2$. With [28](../../../lean-pressure/statements/IndependentClockExclusion.md), the conclusion holds at **every** center if an early pair is active on an interval satisfying P5. Thus $p_d=Y=0$ on that interval and Riccati gives $D^2k=n^2(k^{-3}-k)$. The conserved $2A=(Dk)^2/n^2+K+1/K$ gives $(DK)^2=4n^2(2AK-K^2-1)$ and $D^2K=4n^2(A-K)$. Since 24′ rules out constant $k$, $A>1$. The solution is of type 1, with nonzero lower wave. The oscillator equation gives its two real constants.
+Use 24′ at $r=2$ and adjoin the phase $\zeta$ with $\zeta^h=u^{p_*}$ if needed for later pairs. Equivalently apply 24′ at $r=3$ to the same P5 germ. With [28](../../../lean-pressure/statements/IndependentClockExclusion.md), the conclusion holds at **every** center if an early pair is active on an interval satisfying P5. Thus $p_d=Y=0$ on that interval and Riccati gives $D^2k=n^2(k^{-3}-k)$. The conserved $2A=(Dk)^2/n^2+K+1/K$ gives $(DK)^2=4n^2(2AK-K^2-1)$ and $D^2K=4n^2(A-K)$. Since 24′ rules out constant $k$, $A>1$. The solution is of type 1, with nonzero lower wave. The oscillator equation gives its two real constants.
 
 ## 25C · Dependent cubic with particular lower degrees
 

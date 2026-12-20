@@ -102,6 +102,18 @@ def main():
     diff=after-closure(['QS.Proofs.DefiniteCircle'],True,True)
     print(group(diff))
     print(' '.join(sorted(diff)))
+    print('sensitivity and break-even budgets for old imports only')
+    print('completed measurements alone',group(n for n in drop if rows[n]['meas_status']=='ok'))
+    print('25 only',group(n for n in drop if home(rows[n])=={25}))
+    q=closure(['QS.Proofs.ClockDiskInputQ4'],True)-after
+    print('charge back Q4 proof and dependencies',group(q))
+    print('all except Q4',group(drop-q))
+    print('25 only, except Q4',group(n for n in drop-q if home(rows[n])=={25}))
+    print('direct cut edges')
+    for n in sorted(before):
+        for m in sorted(read(n)):
+            if skip(n,m):
+                print(n,'->',m)
     print('PASS. Static import comparison only.')
 
 if __name__=='__main__':

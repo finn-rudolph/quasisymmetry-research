@@ -138,4 +138,22 @@ QS.Proofs.ClockProfileSteps timeout 7203.51
 possible extra if replacing just two NoEarly spin imports (not credited)
   32 modules  elapsed     907.8  own     136.4  brief     907.8  incomplete 0
 QS.Lib.ClockSpinAffine QS.Lib.ClockSpinBase QS.Lib.ClockSpinBounds QS.Lib.ClockSpinCode QS.Lib.ClockSpinCommon QS.Lib.ClockSpinDefect QS.Lib.ClockSpinDerivative QS.Lib.ClockSpinDifference QS.Lib.ClockSpinEstimates QS.Lib.ClockSpinFirst QS.Lib.ClockSpinFull QS.Lib.ClockSpinFullCheck QS.Lib.ClockSpinHigh QS.Lib.ClockSpinHighCheck QS.Lib.ClockSpinHighData QS.Lib.ClockSpinHighEnd QS.Lib.ClockSpinHighKill QS.Lib.ClockSpinHighRow QS.Lib.ClockSpinInput QS.Lib.ClockSpinIntegral QS.Lib.ClockSpinJet QS.Lib.ClockSpinLeading QS.Lib.ClockSpinReality QS.Lib.ClockSpinRecover QS.Lib.ClockSpinRules QS.Lib.ClockSpinSecond QS.Lib.ClockSpinSlowCheck QS.Lib.ClockSpinSlowRules QS.Lib.ClockSpinTilt QS.Lib.ClockSpinTriple QS.Lib.ClockSpinVariation QS.Lib.ClockSpinVariationRows
+sensitivity and break-even budgets for old imports only
+completed measurements alone   98 modules  elapsed   18792.5  own   17278.8  brief   18792.5  incomplete 0
+25 only   51 modules  elapsed   51620.8  own   50825.7  brief   25524.0  incomplete 3
+charge back Q4 proof and dependencies    3 modules  elapsed    1908.5  own    1881.1  brief    1908.5  incomplete 0
+all except Q4   98 modules  elapsed   58656.0  own   57169.7  brief   32559.2  incomplete 3
+25 only, except Q4   48 modules  elapsed   49712.3  own   48944.6  brief   23615.5  incomplete 3
+direct cut edges
+QS.Lib.ClockEndBalanceBounded -> QS.Lib.ClockBoundedApply
+QS.Lib.ClockEndBalanceBounded -> QS.Lib.ClockBoundedCheck
+QS.Lib.ClockEndBalanceBounded -> QS.Proofs.ClockDiskInputFive
+QS.Proofs.ClockCurveExclusionFilters -> QS.Data.ClockHarmonicHalfFive
+QS.Proofs.ClockCurveExclusionFilters -> QS.Data.ClockHarmonicHalfFour
+QS.Proofs.ClockCurveExclusionFilters -> QS.Data.ClockHarmonicMatchedFive
+QS.Proofs.ClockCurveExclusionFilters -> QS.Data.ClockHarmonicMatchedFour
+QS.Proofs.ClockCurveExclusionFilters -> QS.Data.ClockHarmonicMatchedLast
+QS.Proofs.ClockCurveExclusionFilters -> QS.Lib.ClockDiskInputFiveCompare
+QS.Proofs.ClockCurveExclusionFilters -> QS.Lib.ClockHarmonicFinish
+QS.Proofs.QuarticRigidity -> QS.Proofs.QuarticRigidityMoving
 PASS. Static import comparison only.

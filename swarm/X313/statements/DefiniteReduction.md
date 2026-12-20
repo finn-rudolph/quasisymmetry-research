@@ -25,7 +25,7 @@ For a **physical** use let E(d,J) mean just particularity in degrees one and two
 
 Given common interval data on $J$, assume P5 and Π. Then $k,\tau,\sigma$ are constant on all of $J$.
 
-First prove the same implication with E(d,J) supplied. [26′](ClockAndCubicP5.md) and 23H exclude a first cubic on any moving subarc and 24′ excludes it on constant curvature. Thus the first three degrees are particular. On moving data use [22](../../../lean-pressure/statements/ParticularConics.md#L16) followed by 23F or 23H. Otherwise 23K applies. Now supply E. No quartic vanishing conclusion is required or implied on constant data with only these tests.
+First prove the same implication with E(d,J) supplied. [26′](ClockAndCubicP5.md) and 23H exclude a first cubic on any moving subarc and 24′ excludes it on constant curvature. Thus the first three degrees are particular. On moving data use [22](../../../lean-pressure/statements/ParticularConics.md#L16) followed by 23F or 23H. Otherwise 23K applies. Now supply E. There is no need to test whether quartic transport vanishes on constant data.
 
 The [old first witness](../../../lean-pressure/statements/PressureP6Rigidity.md#L65) remains valid. One can add arbitrary allowed quartics to any constant particular P5 control respecting the selection rule without triggering Π. The [old second witness](../../../lean-pressure/statements/PressureP6Rigidity.md#L71) shows why the type 1 test cannot be deleted altogether on open intervals.
 
