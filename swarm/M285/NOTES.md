@@ -1,4 +1,4 @@
-STATUS 11:02 | now: cleanup of warnings, result.md | since last: InnerFilling.proof complete except inherited B1 (QS.FillingBand.proof); solid torus fully proved | next: lint, review notes, result
+STATUS 11:30 | now: done, result.md written | since last: cleanup, combined check with M283's B1 (3 std axioms), forbidden filter clean | next: none (lane finished)
 
 What is done (all compiled with `swarm/sw lean-pressure M285 lake build QS.Proofs.InnerFilling`)
 - QS/Proofs/InnerFilling.lean: QS.InnerFilling.proof. Every field of IsAngularFilling; only
