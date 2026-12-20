@@ -25,7 +25,7 @@ theorem SmoothPeriod.reduce (h : SmoothPeriod ε L f) (hL : 0 < L)
   obtain ⟨b,hb,he⟩ := hp.exists_mem_Ico₀ hL m
   exact ⟨b,Ico_subset_Icc_self hb,he⟩
 
-theorem SmoothPeriod.bound (h : SmoothPeriod ε L f) (hL : 0 < L) :
+theorem SmoothPeriod.bound_one (h : SmoothPeriod ε L f) (hL : 0 < L) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ x ∈ Icc 0 ε, ∀ m : ℝ, ‖f (x,m)‖ ≤ K := by
   have hc : ContinuousOn f (Icc 0 ε ×ˢ Icc 0 L) :=
     fun y hy => (h.smooth y hy.1).continuousAt.continuousWithinAt
@@ -63,7 +63,7 @@ theorem SmoothPeriod.lower {g : Plane → ℝ} (h : SmoothPeriod ε L g) (hL : 0
   have hi : SmoothPeriod (min ε δ) L (fun y => (g y)⁻¹) :=
     ⟨fun y hy => (h.smooth _ (he hy)).inv (hne hy y.2),
       fun y hy => congrArg (·⁻¹) (h.step _ (he hy))⟩
-  obtain ⟨K,hK,hb⟩ := hi.bound hL
+  obtain ⟨K,hK,hb⟩ := hi.bound_one hL
   refine ⟨K,hK,min ε δ,⟨lt_min hε hδ,min_le_left _ _⟩,fun x hx m => ?_⟩
   have hu := hb x hx m
   rw [norm_inv,Real.norm_eq_abs,← one_div,div_le_iff₀ (abs_pos.mpr (hne hx m))] at hu
