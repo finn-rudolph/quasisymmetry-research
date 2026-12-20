@@ -1,0 +1,20 @@
+OK   Step B x^2 coefficient
+OK   Step B x^1 coefficient
+OK   Step B x^0 coefficient
+OK   d_rho Upsilon / rho = Step B polynomial
+OK   (*) general strength = rho/2 * polyB
+solutions of (B) for (K1,P1,a1): 1
+OK   Lemma T step 1 on (B)
+OK   D4(i) integrand identity on (B)
+OK   D4(ii) integrand identity (no (B) needed)
+OK   Step C (C_Phi) integrand (two arcs, dx/sqrt c)
+OK   C'(a) x^2: Phi0*unit(tilde) = general
+OK   C'(a) x^1: Phi0*unit(tilde) = general
+OK   C'(a) x^0: Phi0*unit(tilde) = general
+OK   C'(b) c~ = lambda0^2 c
+OK   C'(c) Theta'(C_Phi) = lambda0 * (C)[tilde]
+D5: real solutions with K1=0, (aP)_1=0: []
+e=0.3: I(theta0)=5.4e-32  dI/dpsi=6.38e-15  dTheta_fam/dpsi=-5.71963746552  (C)=-5.71963746552  rel.diff=8.94e-15
+e=0.5: I(theta0)=1.09e-31  dI/dpsi=1.16e-14  dTheta_fam/dpsi=-6.32799162695  (C)=-6.32799162695  rel.diff=3.9e-15
+e=0.85: I(theta0)=2.12e-31  dI/dpsi=2.33e-14  dTheta_fam/dpsi=-10.5135785576  (C)=-10.5135785576  rel.diff=3.05e-15
+ALL OK
