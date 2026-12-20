@@ -41,7 +41,7 @@ open scoped ContDiff
 variable {d : FlatCollar}
 
 /-- A real field read in the chart, as a signal. -/
-noncomputable def sig (d : FlatCollar) (h : E3 → ℝ) : Signal := fun y => (h (d.χ y) : ℂ)
+@[expose] noncomputable def sig (d : FlatCollar) (h : E3 → ℝ) : Signal := fun y => (h (d.χ y) : ℂ)
 
 /-- A coefficient of a physical field in the chart: `π((Dχ y)⁻¹ ξ(χ y))`. -/
 noncomputable def pullCoeff (d : FlatCollar) (π : (ℝ × ℝ × ℝ) →L[ℝ] ℝ) (ξ : E3 → E3) : Signal :=
