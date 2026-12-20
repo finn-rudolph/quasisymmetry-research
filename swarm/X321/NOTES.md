@@ -1,4 +1,4 @@
-STATUS 16:41 | now: shared statements at 6826987, G S O.3 proved | since last: E2a for both sources from R, HighModes from three frame bounds | next: E1 and R
+STATUS 17:20 | now: shared statements at 9bb918b, G S O.3 proved | since last: flat_highModes from full and reduced R, E1 proof and both pivots | next: R source recurrence, errors, physical rows
 
 # X321 · B4.5 high modes
 
@@ -114,3 +114,28 @@ W comparable to the maximum, which bounds the big component from below
 up to a power of Λ. The critical point test for Im Z + n X S then only
 needs Y=O(Λ) times max. Revisit R (the named exists_model) after E1 and
 push for the complete statement before cutoff 19:31 EST.
+
+17:20. No GAP. Merged X322 through 5fa1827 and extended Shell with the
+pressure pivot from J1. b6649f0 builds QS.Proofs.FlatFrontier with high
+modes now from two named obligations on R, FrontierRows.exists_model
+(reduced rows with sources) and FrontierOrbit.exists_full (full rows).
+Proved the shorter E1 above in FlatFrontierRotation, using a local interval
+of size 1/Λ near the simple zeros of Ld itself, and the same two by two
+identities evaluated for unit real directions at the join plus compactness
+for the inverse. The inverse of the normalized system solves the slow
+column uniformly because only the first two right hand sides are nonzero.
+No logarithmic losses, no integration in ψ, and no exponent bookkeeping
+besides some gain over 1. Printed axioms of FrontierOrbit.rotation, prepare,
+R_bound, driven, all just the three standard axioms. Verified the full
+root with SW_MEM_GB=4 swarm/sw lean-pressure X321 lake build QS.Proofs.FlatFrontier.
+No change to the G, S, O statements.
+
+R work at 9bb918b. Kernel is the homogeneous normalized row recurrence
+with Boolean flag to keep/drop the slow column. K.A is the normalized
+transport t M, t=λ⁻¹, K.b,K.p the W transport, K.C, K.H the constraint.
+K.cancel = (K.C K.A)/t by R.5, taken as smooth on the disk. From the
+leading terms at t=0 (Leading in KernelShape), KernelBlock and KernelPivot
+give the needed E1b inputs and reduced pivot by evaluation at t=ψ=0.
+Next add the inhomogeneous recurrence for (19), justify the error calculus
+for the iterates, and work on evaluating R at the physical fields. Time
+limit 19:31 EST with end checks from 19:11. INBOX read through 16:08.
