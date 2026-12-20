@@ -106,6 +106,11 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    B4.1a-d, B4.2, B4.3, B4.4a, J1, J2, C.
 19. **10:15** M291 (the user: make explicit the unknown constant of a quantitative QS barrier, design implications; Opus
    max): brief writer started; it identifies which statement the user means; check with the user before launch.
+20. **The user, 10:25: "fourth-order QS" means M278's STRICT definition** (the degree-4 radial force equation has a
+   periodic beta_4); literal-order counting gets a note in the graph at the close. M292 (closure on Gamma_0/1/3 at
+   rational meeting angles, b99627ae; Fable xhigh) brief writer started 10:26. M291: waiting for the user to confirm
+   candidate 1 (cb049dac). Cluster: all four jobs FAILED 10:10 with Disk quota exceeded = file count (scratch out/ has
+   890k files); clean redundant project copies of ended lanes, then resubmit M282/build, M279/bench(-e), X315/weights.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
