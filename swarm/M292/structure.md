@@ -284,20 +284,56 @@ Evidence: [local.py](local.py) → [local.txt](local.txt): the gradient of $\The
 frame angle against $\tfrac\pi4J_s\eta$ at six meetings of $\Gamma_0,\Gamma_1$, relative agreement $10^{-6}$ to
 $10^{-9}$; the sign rule holds at all of them.
 
-## 6. The connection formula at large $A$ (numerical CLAIM; the formula was guessed)
+## 6. The connection formula at large $A$ (a known theorem of Novokshenov, translated)
 
 Along every orbit $U\to0$ oscillating as $x\to\infty$, which is the end $A\to\infty$, with
-$x\,(U^2+U_x^2)\to c^2$. Numerically
+$x\,(U^2+U_x^2)\to c^2$. I first guessed from numerics
 $$c^2=\frac{16}{\pi}\log\frac{\cosh(c_0'/2)}{\cos(\pi r_0/2)},\qquad
   c_0'=c_0-6r_0\log2+2\log\frac{\Gamma(\frac{1-r_0}2)}{\Gamma(\frac{1+r_0}2)},$$
 that is
-$$\sin\Theta=\cosh(c_0'/2)\;e^{-\pi c^2/16}.$$
-Evidence: [connection.py](connection.py) → [connection.txt](connection.txt) and [connection2.py](connection2.py) →
-[connection2.txt](connection2.txt): the window mean of the energy at $X=3000$ and $12000$ differs from the formula by
-amounts in the ratio $4.00$ (six orbits, $|r_0|\le0.85$), so the difference is $O(1/X)$, of relative size at most $6\cdot10^{-5}$
-at $X=12000$. The row $r_0=0.95$ is not converged at the start of the orbit and is no evidence either way. At seven
-recorded meetings of $\Gamma_0,\Gamma_1,\Gamma_3$ the two sides agree to $10^{-4}$–$10^{-7}$
-([datacheck.txt](datacheck.txt) (b), amplitude measured at $X=6000$). The formula
-is of the type known for Painlevé III connection problems; I did not locate it in the literature. Its linearisation is
-the Bessel solution: for small $U$, $U=c_1J_0(x)+c_2Y_0(x)$ with
+$$\sin\Theta=\cosh(c_0'/2)\;e^{-\pi c^2/16}.\tag{6.1}$$
+
+**This is Novokshenov's connection formula (1985) for the radial sine-Gordon equation.** In the form quoted by Its
+and Prokhorov ([arXiv:1506.07485](https://arxiv.org/abs/1506.07485), equations (1), (4)–(9); read from the ar5iv
+rendering, not from the 1985 paper): for $u_{xx}+u_x/x+\sin u=0$ with $u=\alpha\ln x+\beta+O(x^{2-|\Im\alpha|})$ at
+$0$, $|\Im\alpha|<2$,
+$$u=b_+e^{ix}x^{i\nu-1/2}+b_-e^{-ix}x^{-i\nu-1/2}+\dots\ (x\to\infty),\qquad\nu=-\tfrac14b_+b_-,\qquad
+  e^{\pi\nu}=\frac{\sin2\pi\eta}{\sin2\pi\sigma},$$
+$$b_\pm=-e^{\frac{\pi\nu}2\mp\frac{i\pi}4}\,2^{1\pm2i\nu}\,\frac{\Gamma(1\mp i\nu)}{\sqrt{2\pi}}\,
+  \frac{\sin2\pi(\sigma\mp\eta)}{\sin2\pi\eta},\qquad
+  \sigma=\frac14+\frac{i\alpha}8,\quad
+  \eta=\frac14+\frac{\beta+\alpha\ln8}{4\pi}+\frac i{2\pi}\ln\frac{\Gamma(\frac12-\frac{i\alpha}4)}{\Gamma(\frac12+\frac{i\alpha}4)},$$
+valid for $\sin2\pi\eta\ne0$ and $|\Im\nu|<\tfrac12$.
+
+**Translation.** $u=iU$ turns $U_{xx}+U_x/x+\sinh U=0$ into that equation, with $\alpha=-2ir_0$, $\beta=ic_0$
+($|\Im\alpha|=2|r_0|<2$). Then
+$$\boxed{\;2\pi\sigma=\tfrac\pi2(1+r_0)=\Theta,\qquad2\pi\eta=\tfrac\pi2+\tfrac i2c_0'\;}$$
+so $\sin2\pi\sigma=\sin\Theta$, $\sin2\pi\eta=\cosh(c_0'/2)>0$, and $\nu$ is real and positive. Reality of $U$ is
+$b_-=-\overline{b_+}$, which the formulae satisfy, and gives $U=2\,\Re\big(Be^{i(x+\nu\ln x)}\big)x^{-1/2}+\dots$ with
+$B=-ib_+$, $c^2=4|B|^2=16\nu$. So $e^{\pi\nu}=\sin2\pi\eta/\sin2\pi\sigma$ is (6.1). The consistency
+$\nu=|b_+|^2/4$ is the identity $|\cos(\Theta-\tfrac i2c_0')|^2=\cosh^2(c_0'/2)-\sin^2\Theta$ with
+$|\Gamma(1-i\nu)|^2=\pi\nu/\sinh\pi\nu$.
+
+So **the pair (meeting angle, regularised constant) is the pair of monodromy coordinates $(\sigma,\eta)$ of
+Painlevé III**: $\sigma=\Theta/2\pi$, $\eta=\tfrac14+ic_0'/4\pi$. The closure web is $\sigma\in\tfrac12\mathbb Q$. The
+family $c_0'=0$ ($\eta=\tfrac14$) has the least amplitude for its angle, $c^2=-\tfrac{16}\pi\log\sin\Theta$. The phase
+of the oscillation at $A\to\infty$ is explicit as well: $\arg B$.
+
+Level: the theorem is cited (source above; its hypotheses allow complex $\alpha,\beta$ with $|\Im\alpha|<2$ as
+quoted, which I did not check in the original). The translation is the algebra above. Numerical checks of the
+translated statement, amplitude and phase:
+- [novok.py](novok.py) → [novok.txt](novok.txt): on eight orbits ($|r_0|\le0.85$) the complex amplitude
+  $B_{\rm num}(x)=\tfrac12(U-iU_x)\sqrt x\,e^{-i(x+\nu\ln x)}$ agrees with $B=-ib_+$; the largest difference over a
+  window falls by $3.99$ to $4.01$ from $x\approx3000$ to $x\approx12000$, so it is $O(1/x)$, of relative size
+  $4\cdot10^{-5}$ to $8\cdot10^{-5}$ at $12000$. $\nu+b_+b_-/4$ and $b_-+\overline{b_+}$ vanish to $10^{-15}$.
+- [connection.py](connection.py) → [connection.txt](connection.txt) and [connection2.py](connection2.py) →
+  [connection2.txt](connection2.txt), made before the source was found: the window mean of the energy at $X=3000$
+  and $12000$ differs from (6.1) by amounts in the ratio $4.00$ (six orbits, $|r_0|\le0.85$), of relative size at
+  most $6\cdot10^{-5}$ at $X=12000$. The row $r_0=0.95$ there is not converged at the start of the orbit and is no
+  evidence either way.
+- At seven recorded meetings of $\Gamma_0,\Gamma_1,\Gamma_3$ the two sides of (6.1) agree to $10^{-4}$–$10^{-7}$
+  ([datacheck.txt](datacheck.txt) (b), amplitude measured at $X=6000$).
+- At the edge $r_0\to1$, $c_0'$ is the quantity that stays finite (Lemma 3″), as $\eta$ must.
+
+The linearisation is the Bessel solution: for small $U$, $U=c_1J_0(x)+c_2Y_0(x)$ with
 $$r_0=-\frac{c_2}\pi=r\,J_0(x)-\tfrac12xU\,J_1(x),\qquad J(x)=J_0(x)+O(U^2).$$

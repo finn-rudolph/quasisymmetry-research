@@ -1,0 +1,18 @@
+trace swarm/M289/out/trace_eps0_M24_N1.npz: eps = 0, band limit |m| <= 20, |n| <= 1, grid 160x16, normal order K = 10
+band-limited trace: max|E1| = 1.05e-13, max|E2| = 1.06e-13; kappa = 0.0646084852
+twist from the trace: T(0) = 13.73861172  (a1 = 11.77757690, a2 = -6.60554487)
+size of the normal coefficients: max|f_k| r0^k: ['2:1.4e-02', '3:1.8e-02', '4:2.0e-02', '5:2.3e-02', '6:2.6e-02', '7:3.0e-02', '8:3.4e-02', '9:4.0e-02', '10:4.7e-02']
+     rho0           iota           psi^   var(label)    half-half              rho range
+   0.0030   0.6274632857   6.787952e-04     2.04e-04      1.9e-11    [0.00153, 0.00300]
+  -0.0030   0.6088112577  -6.786929e-04     1.93e-04      1.3e-11    [-0.00300, -0.00153]
+   0.0060   0.6371055703   1.357709e-03     4.19e-04      4.4e-11    [0.00307, 0.00600]
+  -0.0060   0.5997889122  -1.357300e-03     3.74e-04      2.2e-11    [-0.00600, -0.00306]
+   0.0120   0.6570560678   2.715959e-03     8.83e-04      1.2e-10    [0.00613, 0.01200]
+  -0.0120   0.5823218013  -2.714317e-03     7.04e-04      3.1e-11    [-0.01200, -0.00612]
+(half-half: difference of the weighted averages of iota over the two halves of the run; it is small for a quasi-periodic line)
+pair rho0 = +-0.0030: twist estimate 13.740104 (formula 13.738612, ratio - 1 = 1.09e-04); mean iota - iota_S = 1.03e-04
+pair rho0 = +-0.0060: twist estimate 13.744582 (formula 13.738612, ratio - 1 = 4.35e-04); mean iota - iota_S = 4.13e-04
+pair rho0 = +-0.0120: twist estimate 13.762517 (formula 13.738612, ratio - 1 = 1.74e-03); mean iota - iota_S = 1.65e-03
+extrapolated to rho0 = 0 (error O(rho0^2) assumed): 13.738611, ratio to the formula - 1 = -3.80e-08
+PASS
+exit 0

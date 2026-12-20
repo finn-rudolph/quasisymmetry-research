@@ -1,0 +1,15 @@
+(1) W_t - B_phi - [W,B] = [[0, 0], [0, 0]]
+(1x) A_t - B_X - [A,B] = [[0, 0], [0, 0]]
+symmetries W(phi+pi) = s3 W s3 and B(-X) = s3 B s3: ok
+V = ( a - b*r , -a*r + b , a*b )
+V p = -p*(r - 1)   V q = q*(r + 1)   V r = p**2 - q**2
+(2) V: s_t = 1, U_s = -2r, r_s = (x^2/2) sinh U  ->  U_xx + U_x/x + sinh U = 0: ok
+V E = a**2 + b**2
+V(p^2+(1-r)^2) = 2(1-r)q^2: ok
+rho_s - 2 r sinh rho = 0
+(log w)_s - (r cosh rho - 1) = 0
+r_s - 1/w^2 = 0
+(4) A_s/r_s = 0 (difference to 2 r y (A^2-1)),  y_s/r_s - (-2 y^2 (1 - r A)) = 0
+eta_A = (A*r - 1)/((A - 1)*(A + 1))  expected (A*r - 1)/((A - 1)*(A + 1))
+eta_y = -r/y  expected -r/y
+ALL PASS

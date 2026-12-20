@@ -20,3 +20,32 @@ order 5 residuals: {'M': 1880, 'N': 1897, 'A': 246, 'B': 328} 113.9 s
 order 6 residuals: {'M': 4919, 'N': 6185, 'A': 596, 'B': 824} 785.3 s
    new inverse symbol y8 for g + 1/7
 eliminate c12 from Q3 26
+eliminate I4 from M2 33
+eliminate c21 from N2 49
+eliminate e40 from A4 50
+eliminate e31 from B4 46
+eliminate L from N3 151
+eliminate e22 from A5 208
+eliminate e04 from N4 511
+eliminate pp2 from A6 257
+eliminate Y from N5 1399
+H = (2*g + 1)*(2*P*g - P - g + 1)/4  N_1 = -I*g**2*(2*g + 1)*(2*P*g - P - g + 1)/(10*nu)
+inverted factors of g (exceptional values):
+    gi g  roots {0: 1}
+    y1 (4*g + 1)/4  roots {-1/4: 1}
+    y2 (6*g + 1)/6  roots {-1/6: 1}
+    y3 g + 1  roots {-1: 1}
+    y4 (13*g + 1)/13  roots {-1/13: 1}
+    y5 (2*g**2 + 21*g + 2)/2  roots {-21/4 - 5*sqrt(17)/4: 1, -21/4 + 5*sqrt(17)/4: 1}
+    y6 (6*g**2 + 115*g + 10)/6  roots {-115/12 - 7*sqrt(265)/12: 1, -115/12 + 7*sqrt(265)/12: 1}
+    y7 (2*g**2 + 61*g + 5)/2  roots {-61/4 - 3*sqrt(409)/4: 1, -61/4 + 3*sqrt(409)/4: 1}
+    y8 (7*g + 1)/7  roots {-1/7: 1}
+   M3 194 ['nu', 'g', 'gi', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y8'] 
+   M4 257 ['nu', 'g', 'gi', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y8'] 
+   M5 1210 ['nu', 'g', 'gi', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y5', 'y6', 'y8'] 
+   B5 194 ['nu', 'g', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y8'] 
+   M6 3078 ['nu', 'g', 'gi', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'] 
+   N6 3521 ['S', 'nu', 'ni', 'g', 'gi', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'] 
+   B6 257 ['nu', 'g', 'W', 'P', 'A', 'R', 'y3', 'y4', 'y8'] 
+wrote swarm/M293/out/sym_real_6.json {'M3': 4152, 'M4': 5747, 'M5': 38363, 'B5': 4202, 'M6': 121128, 'N6': 168719, 'B6': 6404}
+Singular NOT OK: FAILED (timeout after 1200 s (killed)); script sha256 18b494ea626b662e; Singular 4.4.1 /usr/bin/Singular; 1200.5 s; peak 1.39 GB

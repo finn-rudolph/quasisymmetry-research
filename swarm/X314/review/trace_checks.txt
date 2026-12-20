@@ -1,0 +1,4 @@
+Q (6) dual-norm integrand: passed
+c*ell closed form: passed 1.69302526231838457148705728504
+K per meridian closed form: passed 1.43632720656285843833560474683
+exceptional slope <=> one azimuthal turn per meridian: passed

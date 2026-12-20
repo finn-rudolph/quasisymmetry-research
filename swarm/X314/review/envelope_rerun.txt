@@ -1,0 +1,12 @@
+commutator passed
+mean radial passed
+mean tangential passed
+momentum passed
+compatibility constant passed
+compatibility next passed
+contour derivative 2 passed
+Jacobi diagonal difference passed
+Jacobi mixed term passed
+strict curvature inequality passed
+curvature logarithmic derivative passed
+All checks passed over Q.

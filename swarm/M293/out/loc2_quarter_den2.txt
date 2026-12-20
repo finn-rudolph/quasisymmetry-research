@@ -1,0 +1,50 @@
+index 1 residuals: {}
+index 2 residuals: {}
+index 3 (z^3/2) : coefficient V is free -> A
+index 3 (z^3/2) : coefficient U is free -> R
+index 3 residuals: {'M': 2, 'N': 2}
+index 4 (z^2) : coefficient X is free -> D
+index 4 residuals: {'M': 10, 'N': 16}
+index 5 residuals: {'M': 5, 'N': 6}
+index 6 (z^3) : coefficient U is free -> E
+index 6 residuals: {'Q': 9, 'M': 32, 'N': 33, 'A': 9, 'B': 9}
+index 7 residuals: {'M': 21, 'N': 21, 'A': 2, 'B': 2}
+index 8 residuals: {'M': 63, 'N': 75, 'A': 17, 'B': 21}
+index 9 residuals: {'M': 60, 'N': 66, 'A': 6, 'B': 12}
+index 10 residuals: {'M': 170, 'N': 190, 'A': 40, 'B': 54}
+index 11 residuals: {'M': 145, 'N': 165, 'A': 21, 'B': 35}
+index 12 residuals: {'M': 363, 'N': 472, 'A': 83, 'B': 142}
+H = -(6*P - 5)/32 | N_1 = I*(6*P - 5)/(1280*nu) | free coefficients: [('A', 'V', 3), ('R', 'U', 3), ('D', 'X', 4), ('E', 'U', 6)]
+eliminate A from M3 1
+eliminate c12 from Q6 8
+eliminate I4 from M4 8
+eliminate c21 from N4 13
+eliminate e40 from A8 13
+eliminate e31 from B8 11
+eliminate L from N6 25
+eliminate e22 from A10 30
+eliminate e04 from N8 61
+eliminate pp2 from A12 40
+eliminate Y from N10 118
+   M5 3 ['W', 'P', 'R']
+   N5 3 ['S', 'ni', 'W', 'P', 'R']
+   M6 28 ['nu', 'W', 'P', 'R', 'D', 'E']
+   M7 9 ['nu', 'W', 'P', 'R', 'D']
+   N7 9 ['S', 'nu', 'ni', 'W', 'P', 'R', 'D']
+   M8 40 ['nu', 'W', 'P', 'R', 'D', 'E']
+   M9 29 ['nu', 'W', 'P', 'R', 'D', 'E']
+   N9 29 ['S', 'nu', 'ni', 'W', 'P', 'R', 'D', 'E']
+   A9 3 ['ni', 'W', 'P', 'R']
+   B9 3 ['W', 'P', 'R']
+   M10 103 ['nu', 'W', 'P', 'R', 'D', 'E']
+   B10 28 ['nu', 'W', 'P', 'R', 'D', 'E']
+   M11 55 ['nu', 'W', 'P', 'R', 'D', 'E']
+   N11 64 ['S', 'nu', 'ni', 'W', 'P', 'R', 'D', 'E']
+   A11 9 ['nu', 'ni', 'W', 'P', 'R', 'D']
+   B11 9 ['nu', 'W', 'P', 'R', 'D']
+   M12 199 ['nu', 'W', 'P', 'R', 'D', 'E']
+   N12 224 ['S', 'nu', 'ni', 'W', 'P', 'R', 'D', 'E']
+   B12 40 ['nu', 'W', 'P', 'R', 'D', 'E']
+variables ['Si', 'vnu', 'vni', 'vW', 'vP', 'vR', 'vD', 'vE', 'zh'] | equations ['M5', 'N5', 'M6', 'M7', 'N7', 'M8', 'M9', 'N9', 'A9', 'B9', 'M10', 'B10', 'M11', 'N11', 'A11', 'B11', 'M12', 'N12', 'B12'] | 20.7 s
+dim -1 size 1
+UNIT

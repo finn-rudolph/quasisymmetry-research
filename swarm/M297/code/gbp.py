@@ -15,13 +15,18 @@ from fractions import Fraction
 
 P = 65537
 JV = 256
+import os
+NVAL = int(os.environ.get("NVAL", "1"))
 N = int(sys.argv[1])
 kind = sys.argv[2]
 num, den = map(int, sys.argv[3].split("/"))
 pairs_kind = sys.argv[4] if len(sys.argv) > 4 else "0"
 double = len(sys.argv) > 5 and sys.argv[5] == "1"
 ROWS = sys.argv[6] if len(sys.argv) > 6 else "QCMNAB"
-extra = ["lam", "O"] if pairs_kind == "1" else []
+extra = {"0": [], "1": ["lam", "O"], "2": ["lam", "O", "be", "ga", "al", "alo", "F3"]}[pairs_kind]
+GVAL = None
+if kind == "g":
+    GVAL = fmpq(num, den)
 unk = [f"{s}{i}" for i in range(1, N + 1) for s in "XUV"]
 vars_ = ["j", "T", "n", "h"] + extra + PROF + unk
 R = fmpq_mpoly_ctx.get(vars_)
@@ -32,6 +37,15 @@ if pairs_kind == "1":
     # (a,b) = (jn,-n) lam / t + (jn, n) O t  ; lifts = value * t
     pairs = {"a": (1, [j * n * lam, R.constant(0), j * n * O]),
              "b": (1, [-n * lam, R.constant(0), n * O])}
+if pairs_kind == "2":
+    j, n = G["j"], G["n"]
+    z = R.constant(0)
+    lam, O, be, ga, al, alo, F3 = [G[v] for v in extra]
+    # growing (j,-1)/t^m, opposite (j,1) t^m for index m; lifts = value * t^m
+    pairs = {"a": (1, [j * n * lam, z, j * n * O]), "b": (1, [-n * lam, z, n * O]),
+             "c": (2, [j * be, z, z, z, j * ga]), "d": (2, [-be, z, z, z, ga]),
+             "a3": (1, [j * al, z, j * alo]), "b3": (1, [-al, z, alo]),
+             "c3": (3, [j * F3]), "d3": (3, [-F3])}
 t0 = time.time()
 S, eqs = expand(R, G, N, pairs=pairs, verbose=False, rows=ROWS)
 print("expanded %.1fs" % (time.time() - t0), flush=True)
@@ -54,7 +68,7 @@ allv = []
 for _, u2, e2 in copies:
     allv += u2 + e2
 allv = PROF + sorted(set(allv), key=allv.index)
-if kind in ("sym", "symi"):
+if kind in ("sym", "symi", "g"):
     allv = allv + ["T", "sT"]
 gens = []
 for jv, u2, e2 in copies:
@@ -66,8 +80,12 @@ for jv, u2, e2 in copies:
             e = dict(zip(names, map(int, mono)))
             coef = to_fp(c)
             coef = coef * pow(jv, e["j"], P) % P
+            coef = coef * pow(NVAL, e["n"], P) * pow(pow(NVAL, -1, P), e["h"], P) % P
             if kind == "sym":
                 pass
+            elif kind == "g":
+                if jv != JV and GVAL < 0:
+                    coef = coef * pow(P - 1, e["T"], P) % P
             elif kind == "symi":
                 if jv != JV:
                     coef = coef * pow(P - 1, e["T"], P) % P
@@ -81,8 +99,10 @@ for jv, u2, e2 in copies:
         terms = {k: v for k, v in terms.items() if v}
         if terms:
             gens.append(terms)
-if kind in ("sym", "symi"):
+if kind in ("sym", "symi", "g"):
     gens.append({tuple(1 if vv in ("T", "sT") else 0 for vv in allv): 1, tuple(0 for vv in allv): P - 1})
+if kind == "g":
+    gens.append({tuple(2 if vv == "T" else 0 for vv in allv): 1, tuple(0 for vv in allv): (P - to_fp(GVAL)) % P})
 print("variables", len(allv), "equations", len(gens), flush=True)
 script = singular.ring(P, allv, "dp") + "\n"
 script += singular.ideal([{k: Fraction(v) for k, v in g.items()} for g in gens], allv, char=P, name="I0") + "\n"

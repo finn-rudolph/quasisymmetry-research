@@ -1,0 +1,13 @@
+modes M_n, N_j (n, j <= 5): curl B = B exactly
+  M_0 + t N_0: T = 0 identically (all t)   [0 s]
+  M_0 + t N_1: gcd of the coefficient polynomials = t*(2*t - 1)*(2*t + 1)/4 ; positive roots: [1/2]   [0 s]
+  M_1 + t N_0: gcd of the coefficient polynomials = t ; positive roots: []   [0 s]
+  M_1 + t N_1: gcd of the coefficient polynomials = t ; positive roots: []   [1 s]
+  M_2 + t N_0: gcd of the coefficient polynomials = t ; positive roots: []   [4 s]
+  M_0 + t N_2: gcd of the coefficient polynomials = t ; positive roots: []   [1 s]
+  M_3 + t N_0: gcd of the coefficient polynomials = t ; positive roots: []   [7 s]
+  M_0 + t N_3: gcd of the coefficient polynomials = t ; positive roots: []   [1 s]
+  M_4 + t N_0: gcd of the coefficient polynomials = t ; positive roots: []   [24 s]
+  M_0 + t N_4: gcd of the coefficient polynomials = t ; positive roots: []   [4 s]
+  M_0 + t N_5: gcd of the coefficient polynomials = t ; positive roots: []   [4 s]
+done in 48 s

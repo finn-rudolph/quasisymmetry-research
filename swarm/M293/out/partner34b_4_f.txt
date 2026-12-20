@@ -1,0 +1,13 @@
+bounded side: free [('A', 'V', 6)] | equations [('C0', 7), ('M0', 3), ('M3', 22), ('Q6', 34), ('M6', 137), ('M9', 836), ('M12', 2981)] | 10 s
+   C0 7 ['vH', 'vW', 'vZ', 'vc12', 'vc30', 'vd', 'vnu']
+   M0 3 ['vc12', 'vc30', 'vnu']
+   M3 22 ['vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vnu']
+   Q6 34 ['vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vd', 'vni', 'vnu']
+   M6 137 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+   M9 836 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+   M12 2981 ['vA', 'vH', 'vI4', 'vW', 'vZ', 'vb20', 'vc12', 'vc30', 'vd', 'vni', 'vnu']
+partner f d = 4
+    pc30 ['H'] -(48*H + 65)/240
+    pC3 ['C', 'H', 'L'] -20*C + 68*H + 20*L - 225
+    pC4 ['C', 'H', 'L', 'W'] 4*C + 12*H + 28*L + 32*W - 25
+partner f : NO ANSWER FAILED (timeout after 600 s (killed)); script sha256 6052ba2a1b83b40e; Singular 4.4.1 /usr/bin/Singular; 600.0 s; peak 0.11 GB

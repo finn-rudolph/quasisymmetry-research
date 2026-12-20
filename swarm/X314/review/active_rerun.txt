@@ -1,0 +1,10 @@
+two-pass subtraction passed
+elimination passed
+m second passed
+m third passed
+fold equation two passed
+fold equation three passed
+first change of Gram at arbitrary order passed
+logarithmic derivative passed
+vertical arc obstruction passed
+All checks passed over Q.

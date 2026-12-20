@@ -1,8 +1,8 @@
-STATUS 12:00 | now: type (R) with three line-time harmonics (first-order rank problem at the candidate curve) | since last: Theorem K2 proved by hand and checked exactly (k2_check.py, 22 lines pass): with at most two harmonics every (R) torus is a torus of revolution, any current profile; general-K identity p (a+iK beta)^b = 0 | next: K=3 attempt until about 13:30, then final result.md and sync before 14:30
+STATUS 13:36 | now: done; final message | since last: numerical cross-check of the K=3 line classification (k3_classify_check.txt: 200 random points all in F1..F3d, kernel dimensions as claimed); result.md final | next: return
 
 # M295 notes
 
-Start 10:39 EST, deadline 14:39 EST (20 Dec 2026). INBOX read at 11:33 (two orchestrator messages, 10:42 and
+Start 10:39 EST, deadline 14:39 EST (20 Dec 2026); after the Fable usage stop (12:19-12:24) resumed on Opus at 12:35, new deadline 14:49:54 EST. result.md of the first part is result_1.md. INBOX read at 11:33 (two orchestrator messages, 10:42 and
 10:47; nothing newer). The addendum in BRIEF.md (10:45) sets the primary target: type (R) in class K, zero shear,
 constant pressure, finitely many line-time harmonics, force-free preferred; smooth closed forms count.
 
@@ -29,6 +29,36 @@ is established, with level and file:
    c_K.c_{K-1} = 0 or (dlog f + iK beta)^ds = 0. Planar fields x+iy = g(r e^{i tau}), g polynomial of degree K,
    are finite-harmonic charts for every K (part 4). Constant-speed closed curves with 3 harmonics exist that are
    not circles (part 5), so the K2 proof does not extend verbatim.
+3d. **Theorem K3** (CLAIM; result.md §3). At most three harmonics, any smooth lambda: every (R) torus is of
+   revolution. (a) Closed constant-speed curves with top harmonic 3: six one-parameter families F1, F2, F3a, F3b,
+   F3c, F3d (hand classification; constant speed checked in k3_lines.py). (b) Variations along C solve
+   (i) X_s.X_tau const, (ii) X_s,tau.X_tau const: only multiples of X_tau for F2, F3b (p != 0), F3c, F3d (all p in
+   (0,2)); span(X_tau, W2) for F1, F3a (all p > 0) (k3_lines.txt, k3_shape.txt). (c) I = |d3|^2/|d1|^2 has
+   nonzero derivative along W2 (512(p^2+4)/(p^4(p^2+8)^2) on F1, -256/p^6 on F3a), so at its maximum on closed C
+   it is 0: all lines circles. (d) Circle case: first order allows tilting (k3_circle.txt: eps2 absorbs gamma_s),
+   but the order-n tangential equation in direction s gives i gamma_s eps2 = 0 (harmonic 3) and
+   i(aR conj(B0) + l D - gamma_s b3 + 3 conj(gamma_s) eps2) = 0 (harmonic 1), and then gamma_s mu R = 0
+   (k3_circle2.txt). No analyticity used.
+   k3_normal.py (first-order normal test for F1, F3a; it does not exclude them) is superseded by (c); its output
+   was not saved and result.md does not cite it.
+   k3_circle2.py first version used a lex Groebner basis in 16 variables and hit the 600 s limit; replaced by the
+   three explicit elimination identities, which run in seconds.
+3f. **Theorem KC** (CLAIM, induction by hand; circle_general.py K -> circle_general.txt, K = 3..6 all pass).
+   Circle lines on C, any K: on U1 = {gamma_s != 0}, descending in k: volume harmonic k = 2 gamma_s x_k, tangential
+   order-n harmonic k = (k-2) i gamma_s z_{k-1}; at the end l*H1 + aR*T1 = gamma_s mu R. So the planes cannot turn.
+   For K >= 4 only non-circular lines remain open.
+3h. **K3 classification cross-check** (NUMERICAL, k3_classify_check.py -> k3_classify_check.txt): 200 random
+   points of the constant-speed variety with top harmonic 3 all lie in the six families (F1 60, F2 42, F3a 43,
+   F3b 25, F3c 11, F3d 19), kernel dimension 2 exactly on F1, F3a.
+3g. **K = 4 survey** (NUMERICAL, k4_survey.py -> k4_survey.txt). Generic constant-speed curves with top harmonic
+   4: kernel of (i), (ii) = span(X_tau) at 20 random points; a minimisation found one curve with a second
+   variation, |d_1..d_4| ~ (0.514, 0.094, 0.0027, 1.414). First run printed nothing (output buffered, killed at
+   500 s); rerun with flushed output and fewer trials finished in ~90 s. A 40-trial rerun was not done (that
+   Bash call was denied; not retried).
+3e. **Harmonic-morphism charts** (hm_chart.py). zeta - t^2 conj(zeta) + 2 t z = t h(t), Phi = arg t: polynomial h
+   of degree d gives d+1 harmonics, beta = 0, null top coefficient. Degree 1 exact: mu = (1+r^2)/(2r), harmonic 2
+   of |X_tau|^2 is -4 h1^2 r^6/(1+r^2)^6, so no (R) line unless h1 = 0. First version (sympy trig integrals) and
+   the degree-2 case of the rewritten version (Laurent arithmetic) both stopped at 900 s.
 4. **Mirror tower** (tower.py, exact on 6 random jets; derivation by hand). 1/|B| = w + N2 tau^2 + N4 tau^4,
    N2 = -w^2 Lap w/2, N4 = (w^2 K3 + w^3 (Lap w)^2)/4.
 5. **Two-jet exclusions** (exclude.py -> exclude.txt, exact). All h of degree <= 2; the three homogeneous cubic
@@ -62,6 +92,6 @@ is established, with level and file:
 
 ## Next steps
 
-- K = 3, type (R): first-order rank problem at C (see result.md §10 item 1).
+- K = 4, type (R): line shapes only (result.md §10 item 1); the circle case is done for all K (KC).
 - Polynomial h in general from Lemma B (places at infinity of the line curves).
 - Entire Beltrami fields with B.grad|B| = 0: symmetric?

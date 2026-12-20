@@ -200,8 +200,16 @@ def rhs(rr, tt, pp):
 
 
 steps = 128
+for a_ in sys.argv:
+    if a_.startswith("steps="):
+        steps = int(a_[6:])
+print("RK4 steps per toroidal turn: %d" % steps)
 hph = 2 * np.pi / steps
 rho0 = np.array([0.003, -0.003, 0.006, -0.006, 0.012, -0.012])
+scan = [a_[5:] for a_ in sys.argv if a_.startswith("scan=")]
+if scan:
+    lo, hi, nsc = scan[0].split(",")
+    rho0 = np.linspace(float(lo), float(hi), int(nsc))
 rr, tt = rho0.copy(), np.zeros_like(rho0)
 pp = 0.0
 nst = turns * steps
@@ -246,6 +254,13 @@ for i in range(len(rho0)):
            rmin[i], rmax[i]))
 print("(half-half: difference of the weighted averages of iota over the two halves of the run; it is small"
       " for a quasi-periodic line)")
+if scan:
+    # scan across a rational: a plateau of iota marks an island chain
+    print("scan: rho0, iota, iota - 2/3, d iota/d psi^ between neighbours, half-half")
+    for i in range(len(rho0)):
+        sl = (iot[i] - iot[i - 1]) / (psih[i] - psih[i - 1]) if i > 0 else float('nan')
+        print("%.7f %.10f %+.3e %10.4f %.1e" % (rho0[i], iot[i], iot[i] - 2.0 / 3, sl, abs(iot_a[i] - iot_b[i])))
+    sys.exit(0)
 ok = True
 est = []
 for i in range(0, len(rho0), 2):

@@ -1,0 +1,23 @@
+P*: Taylor coefficients c_k = [t^k] Xi_4(x(t)), k = 1..24, Jacobian in the 9 state coordinates and the 7 constants
+p = 37: P* reduces to bet = 0 (outside the chart): skipped
+p = 41, i = 9, sqrt(D) = 11: P* = [1, 1, 17, 24, 20, 21, 10, 10, 0, 10, 40, 33, 0, 20, 0, 32]
+   c_k mod p, k = 1..24: all zero = True
+   Jacobian (16 unknowns) applied to flow, rotation, scaling: max residue [0, 0, 0] (0 = in the kernel)
+   rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (13 s)
+   control, random point: c_1..c_4 = [38, 1, 22, 15]
+p = 53, i = 23, sqrt(D) = 28: P* = [1, 1, 11, 42, 29, 24, 9, 9, 0, 22, 41, 18, 0, 28, 0, 19]
+   c_k mod p, k = 1..24: all zero = True
+   Jacobian (16 unknowns) applied to flow, rotation, scaling: max residue [0, 0, 0] (0 = in the kernel)
+   rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (8 s)
+   control, random point: c_1..c_4 = [18, 25, 2, 40]
+p = 73, i = 27, sqrt(D) = 7: P* = [1, 1, 48, 25, 20, 53, 48, 48, 0, 37, 72, 2, 0, 62, 0, 39]
+   c_k mod p, k = 1..24: all zero = True
+   Jacobian (16 unknowns) applied to flow, rotation, scaling: max residue [0, 0, 0] (0 = in the kernel)
+   rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (11 s)
+   control, random point: c_1..c_4 = [32, 46, 40, 58]
+p = 89, i = 34, sqrt(D) = 23: P* = [1, 1, 10, 79, 44, 45, 73, 73, 0, 21, 38, 48, 0, 82, 0, 18]
+   c_k mod p, k = 1..24: all zero = True
+   Jacobian (16 unknowns) applied to flow, rotation, scaling: max residue [0, 0, 0] (0 = in the kernel)
+   rank of the Jacobian of c_1..c_n: {13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 13, 19: 13, 20: 13, 21: 13, 22: 13, 23: 13, 24: 13}   (13 s)
+   control, random point: c_1..c_4 = [3, 78, 13, 9]
+time 89 s

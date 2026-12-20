@@ -1,0 +1,17 @@
+brief/bishop.py status=0 time=1s vs transcript: identical
+isomono.py status=0 time=2s vs transcript: identical
+exponent.py status=0 time=1s vs transcript: identical
+jfield.py status=0 time=1s vs transcript: differs (8 lines)
+closed.py status=0 time=1s vs transcript: identical
+local.py status=0 time=3s vs transcript: differs (2 lines)
+qs_vs_p3.py status=0 time=3s vs transcript: identical
+frenet_check.py status=0 time=1s vs transcript: identical
+helix.py status=0 time=1s vs transcript: identical
+novok.py status=0 time=46s vs transcript: differs (8 lines)
+sym.py status=0 time=256s vs transcript: identical
+exponent_mp.py status=0 time=133s vs transcript: identical
+meetings.py status=0 time=73s vs transcript: differs (14 lines)
+datacheck.py status=0 time=20s vs transcript: differs (8 lines)
+connection2.py status=0 time=64s vs transcript: identical
+edge_diag.py status=0 time=6s vs transcript: differs (6 lines)
+edge.py status=0 time=168s vs transcript: differs (12 lines)

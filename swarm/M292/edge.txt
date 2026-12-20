@@ -5,17 +5,17 @@
    1.569499   0.720068   +0.50119   2.1601   0.714180271    5.716395e-01  -     +0.61401     +0.58974   1   0   +4.8e-13  6.0e-13     7.820379760e-01 7.4e-15   -0.245
    2.883002   0.440984   +0.62147   5.2735   0.344274787    6.885496e-01  +     -0.63563     -0.66295   2   0   +1.4e-12  3.2e-12     8.826972420e-01 4.5e-15   -0.247
    4.776298   0.565102   +0.45868   5.4084   0.404980158    8.099603e-01  +     -0.43089     -0.46512   2   0   +3.0e-13  7.2e-13     9.557746838e-01 5.3e-15   -0.112
-/home/d92/Code/mhd/swarm/M292/edge.py:40: RuntimeWarning: overflow encountered in exp
+~/Code/mhd/swarm/M292/edge.py:40: RuntimeWarning: overflow encountered in exp
   return [1 - r, 1 + r, np.exp(2*P) - np.exp(2*Q)]
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
   err5 = np.dot(K.T, self.E5) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
   err3 = np.dot(K.T, self.E3) / scale
-/home/d92/Code/mhd/swarm/M292/edge.py:45: RuntimeWarning: overflow encountered in exp
+~/Code/mhd/swarm/M292/edge.py:45: RuntimeWarning: overflow encountered in exp
   e1, e2 = np.exp(2*P), np.exp(2*Q)
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
   dy = np.dot(K[:s].T, a[:s]) * h
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:66: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:66: RuntimeWarning: invalid value encountered in dot
   y_new = y + h * np.dot(K[:-1].T, B)
    Gamma_0, resolved rows: max |J(x)| = 1.4e-12;  max rel.diff of sin Theta (rows ' ' and 'e') = 2.7e-09;  max |(1+r0)/2 - theta/pi(src)| up to the mirror = 3.5e-13
    sheet indices in order of A (e, * = not meaningful): 3e 1 1 2 2

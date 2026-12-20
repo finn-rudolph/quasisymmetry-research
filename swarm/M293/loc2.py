@@ -299,24 +299,32 @@ class Loc2:
         a = self.a
         return [a.names[j] for j, dg in enumerate(f.degrees()) if dg > 0]
 
+    PREFER = ['c12', 'I4', 'c21', 'c03', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'Z', 'e13', 'b11']
+
     def linear_units(self, keep=()):
+        """eliminate unknowns that occur linearly with a unit coefficient: the profile unknowns and pair amplitudes
+        first (in the order PREFER), each from the smallest equation that allows it; then any other."""
         a = self.a
         prog = True
         while prog:
             prog = False
-            for k, f in sorted(self.eqs, key=lambda kv: len(kv[1])):
-                for v in self.used(f):
-                    if v in a.base or v in keep:
-                        continue
-                    val = a.gpivot(f, v)
-                    if val is None:
-                        continue
-                    if self.verbose:
-                        print('eliminate', v, 'from', k, len(val), flush=True)
-                    self._subst({v: val})
-                    self.sol.append((v, k, val))
-                    prog = True
-                    break
+            cands = [v for v in self.PREFER] + [None]
+            for want in cands:
+                for k, f in sorted(self.eqs, key=lambda kv: len(kv[1])):
+                    for v in self.used(f):
+                        if v in a.base or v in keep or (want is not None and v != want):
+                            continue
+                        val = a.gpivot(f, v)
+                        if val is None:
+                            continue
+                        if self.verbose:
+                            print('eliminate', v, 'from', k, len(val), flush=True)
+                        self._subst({v: val})
+                        self.sol.append((v, k, val))
+                        prog = True
+                        break
+                    if prog:
+                        break
                 if prog:
                     break
 
@@ -324,7 +332,7 @@ class Loc2:
         for k, f in self.eqs:
             print('  ', k, len(f), self.used(f), flush=True)
 
-    def groebner(self, labels=None, timeout=600, order='dp', guard=True, show=True, extra=()):
+    def groebner(self, labels=None, timeout=600, order='dp', guard=True, show=True, extra=(), char=0):
         from qslib import singular
         import time
         a = self.a
@@ -347,7 +355,9 @@ class Loc2:
         polys = [singular.poly(tod(f), vs[:-1]) for f in [f for _, f in eqs] + rel + list(extra)]
         if guard:
             polys += ['(' + singular.poly(tod(self.Hval), vs[:-1]) + ')*zh-1']
-        script = singular.ring(0, vs, order) + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
+        if char:
+            polys = [singular.poly(tod(f), vs[:-1], char) for f in [f for _, f in eqs] + rel + list(extra)] + polys[len(eqs) + len(rel) + len(extra):]
+        script = singular.ring(char, vs, order) + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
         script += singular.emit('dim', 'dim(G)') + singular.emit('size', 'size(G)') + singular.emit('G', 'G')
         t0 = time.time()
         run = singular.run(script, timeout=timeout, max_rss_gb=2.5)

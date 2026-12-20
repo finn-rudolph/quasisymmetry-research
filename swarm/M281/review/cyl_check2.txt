@@ -1,0 +1,24 @@
+tangential rows contain U1,V1,W1: [False, False]
+v, w minus lane formulas (should be 0 0): 0 0
+alpha + k^2/(r kpar^2) at random points:
+   0.0
+   0.0
+   1.1102230246251565e-16
+radial residual R(m,k,r,a,a') / (*) at random points, two values of a' each:
+   m=2 k=1.057 r=0.777 a=0.397: R(a'=0.7)=0.000000e+00+1.684160e+00j R(a'=-1.9)=0.000000e+00+1.684160e+00j (*)=2.096582e+02+0.000000e+00j ratio=0.000000e+00+8.032881e-03j ratio*r^2*kpar^2/k^2=0.000000e+00+1.686219e-02j
+   m=-3 k=1.832 r=0.224 a=0.133: R(a'=0.7)=0.000000e+00-1.555683e+04j R(a'=-1.9)=0.000000e+00-1.555683e+04j (*)=-1.006115e+01+0.000000e+00j ratio=-0.000000e+00+1.546227e+03j ratio*r^2*kpar^2/k^2=-0.000000e+00+4.270449e-02j
+   m=1 k=0.316 r=0.905 a=0.992: R(a'=0.7)=0.000000e+00+8.368840e-03j R(a'=-1.9)=0.000000e+00+8.368840e-03j (*)=1.510732e-02+0.000000e+00j ratio=0.000000e+00+5.539592e-01j ratio*r^2*kpar^2/k^2=0.000000e+00+5.488048e+00j
+   m=0 k=1.534 r=0.622 a=1.093: R(a'=0.7)=0.000000e+00-2.160056e+01j R(a'=-1.9)=0.000000e+00-2.160056e+01j (*)=-1.828498e+00+0.000000e+00j ratio=-0.000000e+00+1.181328e+01j ratio*r^2*kpar^2/k^2=-0.000000e+00+9.673745e-01j
+   m=0 k=1.240 r=0.477 a=0.980: R(a'=0.7)=0.000000e+00-2.666243e+01j R(a'=-1.9)=0.000000e+00-2.666243e+01j (*)=-9.529211e-01+0.000000e+00j ratio=-0.000000e+00+2.797968e+01j ratio*r^2*kpar^2/k^2=-0.000000e+00+1.972194e+00j
+radial residual at roots of (*):
+   m=2 k=1 r=0.5: |R| = 1.74e-15
+   m=0 k=2 r=0.4: |R| = 1.13e-16
+   m=3 k=1 r=0.7: |R| = 1.77e-15
+a' in numerator: False
+numerator = q * s^4(*) + rem, rem mod (s^2+c^2-1) = 0
+quotient q = I*(c*k*r + m*s) | q has I only as overall factor: True
+denominator = r*(c*k*r + m*s)**4
+
+real	0m4.056s
+user	0m1.729s
+sys	0m0.129s

@@ -1,0 +1,11 @@
+Q2: known up to l^2  (1.7 s)
+C32: known up to l^-2  (1.9 s)
+Q3: known up to l^-3  (2.6 s)
+sizes: E2 11, E3 46, C5 147, M5 191 terms  (3.4 s)
+coefficient of pp in num(E2): 4*(n**2 + x0**2)/3
+coefficient of kap3 in num(E3): 128*n**2
+after pp, kap3: C5 14 terms, degree in x4 1; M5 14 terms, degree in x4 1  (5.1 s)
+x4-coefficient of C5 (numerator, factored): -49152*n**2*(n**2 + x0**2)
+R5 := M5 after pp, kap3, x4: 1 terms; variables []  (5.2 s)
+R5 = 0: relative order 5 brings no condition beyond Q2
+(5.2 s)

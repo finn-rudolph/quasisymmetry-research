@@ -1,0 +1,32 @@
+PASS  F1: constant speed
+PASS  F1: symbolic kernel of (1),(2) has dimension 2
+PASS  F1: a real kernel vector W2 independent of X_tau exists
+PASS  F1: W2 is real and solves (1),(2)
+   W2 coefficients k = 0..3: [[0, 0, 0], [I, 1, 4/p], [0, 0, 0], [-4*I/p**2, -4/p**2, 0]]
+   I = |d_3|^2/|d_1|^2 = 16/(p**2*(p**2 + 8));  dI along W2 = 512*(p**2 + 4)/(p**4*(p**2 + 8)**2)
+PASS  F1: dI along W2 has no zero and no pole for p > 0 (zeros [], poles [])
+PASS  F1: rank 19 at p = 1/2
+   a 19 x 19 minor: -64*I*p**9*(p**2 + 4)**2;  positive real roots: []
+PASS  F3a: constant speed
+PASS  F3a: symbolic kernel of (1),(2) has dimension 2
+PASS  F3a: a real kernel vector W2 independent of X_tau exists
+PASS  F3a: W2 is real and solves (1),(2)
+   W2 coefficients k = 0..3: [[0, 0, 0], [-I, 1, 0], [0, 0, 4*I/p], [4*I/p**2, 4/p**2, 0]]
+   I = |d_3|^2/|d_1|^2 = 16/p**4;  dI along W2 = -256/p**6
+PASS  F3a: dI along W2 has no zero and no pole for p > 0 (zeros [], poles [])
+PASS  F3a: rank 19 at p = 1/2
+   a 19 x 19 minor: -p**9*(p**2 + 4)**6/512;  positive real roots: []
+PASS  F3c: constant speed
+PASS  F3c: rank 20 at p = 1/2
+   minor 1: candidates in (0,2): []
+   minor 2: candidates in (0,2): []
+   common candidates: []
+PASS  F3c: kernel = span(X_tau) for all p in (0,2) outside the common candidates []
+PASS  F3d: constant speed
+PASS  F3d: rank 20 at p = 1/2
+   minor 1: candidates in (0,2): []
+   minor 2: candidates in (0,2): []
+   common candidates: []
+PASS  F3d: kernel = span(X_tau) for all p in (0,2) outside the common candidates []
+ALL OK
+exit 0

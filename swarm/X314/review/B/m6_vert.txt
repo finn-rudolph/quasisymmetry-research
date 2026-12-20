@@ -1,0 +1,38 @@
+--- m* = 2, random rational point 0
+
+m*=2 (a) first alpha-dependence of r at t^4, coefficient as claimed: True
+m*=2 (b) first alpha-dependence of z beyond z0 at t^6 (claim >= 6)
+m*=2 (c) alpha-derivative of Q at t^4 as claimed: True
+m*=2 (d1) alpha-derivative of Gram at t^4 vanishes: True
+m*=2 (d2) Gram at t^5 equals -J0*[phi_alpha]: True
+m*=2      [phi_alpha]_(2m+1) = -4852612296261000*(598*z0 - 25)/8879045674151649581
+m*=2      odd Gram coefficients below 2m+1 vanish: True
+--- m* = 2, random rational point 1
+
+m*=2 (a) first alpha-dependence of r at t^4, coefficient as claimed: True
+m*=2 (b) first alpha-dependence of z beyond z0 at t^6 (claim >= 6)
+m*=2 (c) alpha-derivative of Q at t^4 as claimed: True
+m*=2 (d1) alpha-derivative of Gram at t^4 vanishes: True
+m*=2 (d2) Gram at t^5 equals -J0*[phi_alpha]: True
+m*=2      [phi_alpha]_(2m+1) = -6488*(88*z0 - 7)/2734375
+m*=2      odd Gram coefficients below 2m+1 vanish: True
+--- m* = 3, random rational point 0
+
+m*=3 (a) first alpha-dependence of r at t^6, coefficient as claimed: True
+m*=3 (b) first alpha-dependence of z beyond z0 at t^8 (claim >= 8)
+m*=3 (c) alpha-derivative of Q at t^6 as claimed: True
+m*=3 (d1) alpha-derivative of Gram at t^6 vanishes: True
+m*=3 (d2) Gram at t^7 equals -J0*[phi_alpha]: True
+m*=3      [phi_alpha]_(2m+1) = 1710083231504971331487300*(598*z0 - 25)/2733936644956006732420546459
+m*=3      odd Gram coefficients below 2m+1 vanish: True
+--- m* = 3, random rational point 1
+
+m*=3 (a) first alpha-dependence of r at t^6, coefficient as claimed: True
+m*=3 (b) first alpha-dependence of z beyond z0 at t^8 (claim >= 8)
+m*=3 (c) alpha-derivative of Q at t^6 as claimed: True
+m*=3 (d1) alpha-derivative of Gram at t^6 vanishes: True
+m*=3 (d2) Gram at t^7 equals -J0*[phi_alpha]: True
+m*=3      [phi_alpha]_(2m+1) = 7892652*(88*z0 - 7)/2392578125
+m*=3      odd Gram coefficients below 2m+1 vanish: True
+done
+exit 0

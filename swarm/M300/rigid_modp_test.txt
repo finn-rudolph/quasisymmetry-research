@@ -1,0 +1,8 @@
+P*: Taylor coefficients c_k = [t^k] Xi_4(x(t)), k = 1..14, Jacobian in the 9 state coordinates and the 7 constants
+p = 37: P* reduces to bet = 0 (outside the chart): skipped
+p = 41, i = 9, sqrt(D) = 11: P* = [1, 1, 17, 24, 20, 21, 10, 10, 0, 10, 40, 33, 0, 20, 0, 32]
+   c_k mod p, k = 1..14: all zero = True
+   Jacobian (16 unknowns) applied to flow, rotation, scaling: max residue [0, 0, 0] (0 = in the kernel)
+   rank of the Jacobian of c_1..c_n: {13: 11, 14: 12}   (4 s)
+   control, random point: c_1..c_4 = [38, 1, 22, 15]
+time 8 s

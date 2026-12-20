@@ -137,11 +137,16 @@ Numerics (`jetk.py`; `jet_scan.txt`, `jet_highn.txt`, `jet1_plateau.txt`, `jet2_
 `jet_resonant.py`): Taylor coefficients by Chebyshev fits in $\psi$ (16–24 nodes), Fourier $|m|\le M$, collocation with
 2× oversampling, plain SVD. The rigid motions ($n=1$) give singular values $10^{-13}$–$10^{-14}$ at every $M$: this is
 the floor of an exact kernel in this normalization.
-- $j=2$: **no kernel** for $n\ge2$. Smallest value $8.7\cdot10^{-3}$–$0.57$, stable or growing with $M$ (32, 48, 80),
+- $j=2$: **no kernel** for $n\ge2$. Smallest value $3\cdot10^{-3}$–$0.57$ (the low end near the axis), stable or
+  growing with $M$ (32, 48, 56, 80),
   on every case run: Solov'ev $(E,F_0)=(1.3,1.8),(1.0,1.0),(1.8,2.6)$ at $\psi_0=0.01,0.03,0.06$, $n=2,3,4,6$
   (44 of the 45 planned lines; the last, $n=6$ at $(1.8,2.6,0.06)$, was not reached); $n=10,16$ at
-  $(1.3,1.8,0.03)$; the resonant torus $\iota=2/3$ for $n=2$; the up-down asymmetric $\delta=0.3$, $0.6$; and along
-  $F_0\in[0.6,4]$ ($\iota$ from 3.0 to 0.44) at $E=1.0$ and $F_0\in[0.6,2]$ at $E=1.6$, with no dip. For $n=1$:
+  $(1.3,1.8,0.03)$ ($\mathcal J^2$: 0.34→0.44 for $n=10$ at $M=48\to80$; 0.56 for $n=16$ at $M=48$, the $M=80$
+  run was killed for memory); the resonant torus $\iota=2/3$ for $n=2$; the up-down asymmetric $\delta=0.3$, $0.6$; and along
+  $F_0\in[0.6,4]$ at $E=1.0$ ($\iota$ from 3.0 to 0.44; minimum $8.7\cdot10^{-3}$) and at $E=1.6$ ($\iota$ from 1.85
+  to 0.28; minimum $1.06\cdot10^{-2}$ near $\iota=0.40$, then rising), $M=40$, with no dip; the same lines with the
+  up-down asymmetric $\delta=0.3$ ($E=1.0$: $\iota$ 2.7→0.40, minimum $2.5\cdot10^{-2}$; $E=1.6$: first 7 of 18
+  points, $\iota$ 1.22→0.41, minimum 0.125; the run stopped at its 2400 s cap), no dip. For $n=1$:
   exactly the two rigid motions.
 - $j=1$: **injective but nearly singular** for small $\iota/n$. At $(1.3,1.8,0.03)$, $n=2$ the smallest value
   is $3.0$–$4.5\cdot10^{-8}$, unchanged from $M=64$ to $96$, scaling with the oversampling as a true residual
@@ -151,7 +156,9 @@ the floor of an exact kernel in this normalization.
 
 - **Across the shell** (`jet2_psi.py`, `jet2_psi.txt`; $(1.3,1.8)$, $n=2$, $M=40$, checked at $M=56$): the
   $\mathcal J^2$ gap rises from $3.1\cdot10^{-3}$ at $\psi_0=0.005$ (minor radius about 0.07) to $0.18$ at
-  $\psi_0=0.0325$, and grows with $M$. It shrinks toward the axis. That is the expected behaviour if the small-torus
+  $\psi_0=0.0325$ and about $0.28$ from $\psi_0=0.055$ to the edge (31 tori, $\psi_0=0.005$–$0.0775$, including the
+  resonant torus $\iota=2/3$ near $\psi_0=0.058$, with no dip), and grows with $M$. For $n=3$ only $\psi_0=0.005$ was
+  reached ($8.7\cdot10^{-3}\to1.0\cdot10^{-2}$) before the 3000 s cap. It shrinks toward the axis. That is the expected behaviour if the small-torus
   limit approaches the near-axis expansion, where QS can be met to a finite order in $r$ (Garren–Boozer); heuristic.
 - **Force-free background** (`jet_ff.py`, `jet_ff.txt`): $\psi=RJ_1(\alpha R)\cos\beta Z$, $F=\lambda\psi$,
   $\lambda^2=\alpha^2+\beta^2$, $\beta=1$, torus $s=\psi_{\max}-\psi=0.02$, $\iota=0.93$. For $n=1$, exactly the two

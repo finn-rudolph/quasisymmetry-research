@@ -1,9 +1,11 @@
-STATUS 12:05 | now: extension and twist check (extend.py) running on three traces; then final result.md | since last: QA trace on a non-axisymmetric torus converged at amplitudes 0.002 (residual 1.9e-10) and 0.005 (2.1e-9), second evaluation passes; extension check passes on the base (twist matches the formula to 4e-8) and on the amplitude 0.005 trace (1.4e-7) | next: fill result.md and kam.md with the final numbers, final sync before 13:50
+STATUS 13:40 | now: returning | since last: RK4 step doubling (scan_eps005_h256.txt) leaves the 2/3 plateau unchanged (differences at most 1.3e-6); result.md, kam.md complete; no run pending | next: none (lane ends)
 
 # M289 notes
 
-Start 10:01 EST 20 Dec, deadline 14:01. Clock times in this file are from `date`; the first two status lines of
-the morning carried estimated times that were wrong (real times 10:06 and 10:27).
+Start 10:01 EST 20 Dec, deadline 14:01, extended to 14:14:50 after the switch to Opus at 12:35. Clock times in this file are from
+`date`; the first two status lines of
+the morning carried estimated times that were wrong (real times 10:06 and 10:27), the 12:42 line
+committed in 29c92d9 was written at 12:37, the 13:01 line of 78ebced at 12:59, and the 13:42 line of 3667ea8 at 13:40.
 
 ## Orientation (10:10)
 - On an irrational torus QS depends only on the trace B|_S (invariant measure unique). So the problem is a normal
@@ -108,5 +110,82 @@ a boundary case. No later message (checked 10:55).
 - Two-field uniqueness (dead end 3) looked at again: the quadratic term w.grad(u) enters with the large
   parameter and cannot be absorbed with a d-dependent tau without a doubling property of the flat defect. Left.
 
+## 12:05–12:38
+- extend.py on the three saved traces, 300 turns, six lines (extend_eps0.txt, extend_eps002.txt,
+  extend_eps005.txt). Extrapolated twist / formula - 1: -3.8e-8 (eps 0), 2.7e-8 (0.002), 1.4e-7 (0.005). Half-run
+  averages of iota agree to 1e-10 at eps 0 and to 1e-7 or better at eps > 0 except two lines at eps 0.005: +0.012
+  (iota 0.66661, next to 2/3, half-half 7e-4) and -0.012 (iota 0.57205, next to 4/7, 9e-6).
+- scan_eps005.txt: 33 lines rho0 in [0.0116, 0.0124], 400 turns. For rho0 in [0.011625, 0.0121] iota stays within
+  +-3.3e-4 of 2/3 and is not monotone in rho0 (half-half 1e-3); outside, iota rises monotonically. Reading: an
+  island chain (or a thin chaotic layer) at 2/3 of width about 5e-4 in rho0, with a libration period much longer
+  than 400 turns (estimated about 2000 turns from the width). The d iota/d psi^ column of the scan is useless
+  inside the island (lines move along the local twist relation). If physical, the harmonic extension of this
+  trace is not integrable: the expected generic picture, gaps at rationals. Size check: a resonant normal
+  component of relative size about 2e-7 suffices for this width, comparable to the normal truncation error at
+  K = 10 (estimated 1e-7 to 1e-6 at rho = 0.012 from the growth of f_k); hence the robustness scans.
+  Prediction if physical: the (3,2) harmonic needs toroidal number 2, so it is O(eps^2) and the width is O(eps):
+  at eps 0.002 about 2e-4.
+- Fable usage limit stopped the lane 12:19-12:24; continuing on Opus at 12:35. result.md was renamed result_1.md
+  by the orchestrator; the final result.md is written from it.
+- Inbox 12:17 (X314 review): (i) circulation lemma: on an irrational torus |B| and iota fix the trace, so with
+  Lemma 1 QS of an irrational torus is a condition on (S, |B| on S, iota); consistent with the count in trace.py
+  (one free function of theta = the profile). (ii) Under RQ = 0 on an open set (Q total pressure) no sheared
+  angular torus without rotation in analytic fillings (Theorems A, I, J ACCEPTED, M in outline): a constraint for
+  the (A) column. (iii) Q + flat.md: at a torus with iota'(s0) != 0 no side has all lines closed (iota strictly
+  monotone), so Q does not reach a sheared torus and does not combine with Theorem F there; one line in
+  result.md. (Corrected at 13:06: an earlier wording said a closed-line side gives a sign-changing local shear;
+  such a side cannot occur at a sheared torus.) (iv) X314 open question 1 is my dead end 3.
+
+## 12:38–12:46
+- scan_eps005_K12.txt (normal order 12): transform within 2e-7 of the K = 10 scan at all 33 points; plateau
+  unchanged. scan_eps005_b32.txt (band limit 32, 6): changes of up to 2e-5, extremes +-3.46e-4 instead of
+  +-3.3e-4, same interval [0.011625, 0.0121]. So the plateau is a property of the harmonic field of the trace,
+  not of the truncations. (Correction to the 12:05-12:38 entry: the libration period estimate is of order 1000
+  turns, 2 pi/(3 delta iota) radians, not 2000.)
+- scan_eps002.txt covers [0.0116, 0.0124], but at eps 0.002 the 2/3 surface lies near rho0 = 0.0135 (iota(0.012)
+  = 0.6610 there). So that scan is a control (no resonance expected in its range). A second scan,
+  scan_eps002_b.txt, over [0.0130, 0.0140] with 41 lines, is queued behind it. Prediction if the island is
+  physical: width about 0.4 times that at eps 0.005, delta iota about 1.3e-4.
+- A `swarm/sw run M289 -c "..."` call to compare the three scan files was denied by the permission mode. Per
+  LANE.md I did not retry it in another form. The comparison was read off the printed tables instead.
+- result.md written from result_1.md, with the scans, the X314 constraints and a rules remark.
+
+## 12:46–12:59
+- My mistake: at 12:48 `ps` showed no python process, so I took the background scans to have died. Processes
+  of other sandboxed commands are not visible to `ps` here. I started scan_eps002_b.txt in the foreground at
+  12:49. The queued background copy of the same scan started at the same time. Two identical processes ran on
+  cores 10–11 from 12:49 to 12:58, next to the third background scan until about 12:49. That broke "one heavy
+  process at a time" within my own cores. Both copies wrote the same deterministic output to the same file,
+  which therefore ends with two "exit 0" lines.
+- scan_eps002.txt (control, rho0 in [0.0116, 0.0124]): iota rises monotonically from 0.65946 to 0.66247 and the
+  half-half differences are at most 3.5e-7. No low-order rational in range; quasi-periodic lines.
+- scan_eps002_b.txt (rho0 in [0.0130, 0.0140], 41 lines): 2/3 is crossed at rho0 = 0.01351. iota is monotone at
+  400 turns, but its step falls from 9.5e-5 to 5.9e-5 near 2/3. The half-half differences rise from 1e-6 to
+  1.8e-4 on [0.01335, 0.0137]. The resonance is present. Whether there is an island is not resolved: an island
+  of width proportional to eps would have a libration period of about 2500 turns. Amplitude test inconclusive.
+- At eps 0.005 the 400-turn scan starts inside the resonant region (half-half 1.1e-3 at 0.0116), so the width
+  "5e-4" is a lower bound of order of magnitude only.
+- 12:59: lock_eps005.txt started, 17 lines rho0 in [0.01155, 0.01235], 2000 turns (about two libration
+  periods), as a locking test. Inside an island the averaged transform should approach 2/3 much more closely
+  than the 3.3e-4 of the 400-turn scan.
+
+## 12:59–13:24
+- lock_eps005.txt (17 lines, rho0 in [0.01155, 0.01235], 2000 turns, 12:59 to 13:22): the 12 lines in [0.0116,
+  0.01215] have averaged iota = 2/3 within 3e-5 (ten within 3e-6); 0.01155 gives 0.66569 and 0.0122, 0.01225,
+  0.0123, 0.01235 give 0.66752, 0.66789, 0.66817, 0.66843, with half-half about 1e-6 (quasi-periodic). Island
+  chain at 2/3, width 5.5e-4 to 6.5e-4 in rho0 along theta = phi = 0. Three lines near the edges deviate by
+  about 2e-5 with large half-half: maybe a thin chaotic layer, not resolved. numerical.
+- flat.md: the "defect has finite order k" wording for the indicial exception replaced by "the indicial
+  argument allows a defect of order k"; one sentence noting that no side of a sheared torus has all lines
+  closed. result.md: the same, and the Theorem Q remark corrected (13:06).
+- Heuristic labels added where the Jordan-block reading of trace_probe.py was stated as fact (kam.md,
+  result.md).
+
+## 13:24–13:40
+- extend.py got an option steps=N (RK4 steps per turn, default 128, printed in the output). scan_eps005_h256.txt
+  (256 steps, same 33 lines, 400 turns, 13:28 to 13:40): differences to scan_eps005.txt at most 1.3e-6 (read off
+  the tables), plateau extremes +3.310e-4 / -3.301e-4. The run passed the 10-minute foreground limit and
+  finished in the background; no second copy was started.
+
 ## Not done
-- No numerical search. No cluster request. No run pending.
+- No cluster request. No run pending (all background tasks have reported completion).

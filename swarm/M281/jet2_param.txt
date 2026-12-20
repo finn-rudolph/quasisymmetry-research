@@ -40,3 +40,23 @@ delta=0.3 n=2 E=1.0 F0=1.000 iota=1.6071 jet1 3.72e-02 3.36e-01 | jet2 8.95e-02 
 delta=0.3 n=2 E=1.0 F0=1.200 iota=1.3392 jet1 1.26e-02 2.39e-01 | jet2 1.27e-01 2.60e-01
 delta=0.3 n=2 E=1.0 F0=1.400 iota=1.1479 jet1 1.75e-03 2.11e-01 | jet2 1.69e-01 2.28e-01
 delta=0.3 n=2 E=1.0 F0=1.600 iota=1.0044 jet1 1.05e-04 2.07e-01 | jet2 2.02e-01 2.22e-01
+delta=0.3 n=2 E=1.0 F0=1.800 iota=0.8928 jet1 8.77e-06 2.01e-01 | jet2 2.06e-01 2.41e-01
+delta=0.3 n=2 E=1.0 F0=2.000 iota=0.8035 jet1 2.25e-06 1.80e-01 | jet2 1.87e-01 2.68e-01
+delta=0.3 n=2 E=1.0 F0=2.200 iota=0.7305 jet1 1.96e-06 1.40e-01 | jet2 1.50e-01 2.96e-01
+delta=0.3 n=2 E=1.0 F0=2.400 iota=0.6696 jet1 7.54e-06 7.53e-02 | jet2 9.42e-02 2.60e-01
+delta=0.3 n=2 E=1.0 F0=2.600 iota=0.6181 jet1 3.51e-05 2.70e-02 | jet2 5.52e-02 2.34e-01
+delta=0.3 n=2 E=1.0 F0=2.800 iota=0.5740 jet1 1.52e-04 7.20e-03 | jet2 4.09e-02 2.19e-01
+delta=0.3 n=2 E=1.0 F0=3.000 iota=0.5357 jet1 6.12e-04 1.53e-03 | jet2 3.49e-02 2.06e-01
+delta=0.3 n=2 E=1.0 F0=3.200 iota=0.5022 jet1 2.71e-04 2.26e-03 | jet2 3.09e-02 1.94e-01
+delta=0.3 n=2 E=1.0 F0=3.400 iota=0.4727 jet1 4.12e-05 7.56e-03 | jet2 2.78e-02 1.83e-01
+delta=0.3 n=2 E=1.0 F0=3.600 iota=0.4464 jet1 5.66e-06 2.28e-02 | jet2 2.56e-02 1.73e-01
+delta=0.3 n=2 E=1.0 F0=3.800 iota=0.4229 jet1 6.05e-06 6.13e-02 | jet2 2.46e-02 1.64e-01
+delta=0.3 n=2 E=1.0 F0=4.000 iota=0.4018 jet1 2.52e-05 1.46e-01 | jet2 2.53e-02 1.56e-01
+delta=0.3 n=2 E=1.6 F0=0.600 iota=1.2171 jet1 9.55e-02 4.27e-01 | jet2 1.68e-01 5.35e-01
+delta=0.3 n=2 E=1.6 F0=0.800 iota=0.9128 jet1 4.64e-02 2.44e-01 | jet2 2.16e-01 4.12e-01
+delta=0.3 n=2 E=1.6 F0=1.000 iota=0.7302 jet1 2.21e-02 1.80e-01 | jet2 2.18e-01 4.32e-01
+delta=0.3 n=2 E=1.6 F0=1.200 iota=0.6085 jet1 1.63e-02 1.36e-01 | jet2 1.91e-01 4.70e-01
+delta=0.3 n=2 E=1.6 F0=1.400 iota=0.5216 jet1 2.11e-02 9.19e-02 | jet2 1.65e-01 5.07e-01
+delta=0.3 n=2 E=1.6 F0=1.600 iota=0.4564 jet1 3.77e-02 5.16e-02 | jet2 1.42e-01 5.19e-01
+delta=0.3 n=2 E=1.6 F0=1.800 iota=0.4057 jet1 2.96e-02 6.83e-02 | jet2 1.25e-01 4.79e-01
+[sw] stopped after 2400s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

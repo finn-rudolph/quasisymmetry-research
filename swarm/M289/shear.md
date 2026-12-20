@@ -84,3 +84,15 @@ to shear must come from the equations at a positive distance from $S$.
 `swarm/sw run M289 swarm/M289/shear_check.py` verifies (S1) and (1) symbolically on a screw pinch
 $B=B_\theta(r)e_\theta+B_z(r)e_z$ with arbitrary profiles (both residuals are identically zero). This fixes the
 signs of the two terms; the weights are trivial there. sha256 of the script begins `9889a9e8`.
+
+`swarm/sw run M289 swarm/M289/s1_torus.py` verifies (S1) numerically on a Solov'ev equilibrium
+($\psi_p=R^4/8+z^2/2-R^2/4$, $p'=-1$, $F^2=4-2s$), where the weights $|\nabla\psi|^{-2}$ and the Boozer mean are
+not trivial: on the surfaces $s=0.002,0.005,0.01,0.02$ the left side (Richardson difference of $\iota$ between
+neighbouring surfaces) and the right side (contour integrals, $\tau_g$ from the Hessian of the label) agree to
+$2\cdot10^{-13}$, while the current term and the torsion term are each between 6 and 60 and cancel to about 0.47.
+Output [s1_torus.txt](s1_torus.txt).
+
+Two further checks through the trace: on tori of revolution the vacuum value $-2(G+\iota I)\langle\tau_g/|\nabla
+\psi|^2\rangle$ approaches the line-current law $\iota/\psi$ like $(r_0/2R_0)^2$
+([trace_base.py](trace_base.py)); and the transform of field lines traced in the computed harmonic extension of a
+trace varies with the flux label at the rate given by (S1) ([extend.py](extend.py), see [kam.md](kam.md) N2).

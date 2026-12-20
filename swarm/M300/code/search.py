@@ -47,20 +47,21 @@ def F(w, M=MSQ, deflate=True):
     """rows: xi_2..xi_2M (deflated), KC norm, raw xi (B, 2M+1)."""
     with np.errstate(all='ignore'):
         r, kc, xi = eng.resid_np(full(w), M)
-        kn = np.sqrt(np.sum(kc**2, axis=1))
+        kn2 = np.sum(kc**2, axis=1)
         if deflate:
-            r = r * (1 + 1 / kn**PDEF)[:, None]
+            r = r * (1 + 1 / kn2)[:, None]
+        kn = np.sqrt(np.abs(kn2))
     return r, kn, xi
 
 
-def jac(w, r0, M, deflate, h=1e-6):
+def jac(w, r0, M, deflate, h=1e-25):
+    """complex-step Jacobian (B, M, 8): exact to rounding (engine A's chart is real-analytic); r0 is not used"""
     B, n = w.shape
-    W = np.repeat(w, n, axis=0)
-    step = h * np.maximum(1.0, np.abs(w))
+    W = np.repeat(w, n, axis=0).astype(complex)
     idx = np.arange(B * n)
-    W[idx, idx % n] += step.reshape(-1)
+    W[idx, idx % n] += 1j * h
     r, _, _ = F(W, M, deflate)
-    return (r.reshape(B, n, -1) - r0[:, None, :]).transpose(0, 2, 1) / step[:, None, :]
+    return (r.imag / h).reshape(B, n, -1).transpose(0, 2, 1)
 
 
 def newton(w0, iters=60, deflate=True, tol=1e-11, verbose=False):
@@ -84,14 +85,11 @@ def newton(w0, iters=60, deflate=True, tol=1e-11, verbose=False):
         D = 1 / np.maximum(np.sqrt(np.sum(J**2, axis=2)), 1e-300)          # row scales
         Js, rs = J * D[:, :, None], ra * D
         m0 = np.sqrt(np.sum(rs**2, axis=1))
-        # least-squares step with a small relative Tikhonov term
-        lam = 1e-12
-        A = np.einsum('bij,bik->bjk', Js, Js) + lam * np.eye(n)[None]
-        g = np.einsum('bij,bi->bj', Js, rs)
-        try:
-            d = -np.linalg.solve(A, g[:, :, None])[:, :, 0]
-        except np.linalg.LinAlgError:
-            d = -np.stack([np.linalg.lstsq(A[i], g[i], rcond=None)[0] for i in range(len(act))])
+        # full Newton step by SVD (the soft directions, singular values down to 1e-8, are kept)
+        U_, s_, Vt_ = np.linalg.svd(Js, full_matrices=False)
+        c_ = np.einsum('bij,bi->bj', U_, rs)
+        s_ = np.maximum(s_, 1e-14 * s_[:, :1])
+        d = -np.einsum('bji,bj->bi', Vt_, c_ / s_)
         d = np.where(np.isfinite(d), d, 0.0)
         # trust region: at most 0.5 * (1 + |w|) per step
         sc = np.max(np.abs(d) / (0.5 * (1 + np.abs(wa))), axis=1)
