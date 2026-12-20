@@ -17,8 +17,9 @@ namespace QS.Meridian.High
 open Set
 open scoped ContDiff
 
-theorem Inflection.impossible {j : Join} (h : Inflection j) : False := by
-  obtain ⟨z,hz,_⟩ := j.varying
+theorem Inflection.impossible {j : Join} (h : Inflection j)
+    (hl : HasAngularLeaves j.V j.B j.s j.I) : False := by
+  obtain ⟨z,hz,_⟩ := j.varying hl
   obtain ⟨x,hx,hm⟩ := j.compact.exists_isMaxOn ⟨z,hz⟩ (j.reg.smooth_b.continuousOn.mono j.inside)
   obtain ⟨hg,hn⟩ := Join.at_max hx hm
   have hd := h.nz x hx
@@ -42,31 +43,34 @@ theorem Inflection.impossible {j : Join} (h : Inflection j) : False := by
 
 namespace Point
 
-theorem View.exclude {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K) :
+theorem View.exclude {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K)
+    (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.join.I) :
     b.data.obs b.T ≠ 0 := by
   intro he
   obtain ⟨c,d,h,h₁⟩ := v.constants he
   have hc : c ≠ 0 := by
     intro hz
-    apply b.join.varies
+    apply b.join.varies hl
     have hs := v.slope.equal ((v.D_track c).mul v.curvature) (v.gD h)
     intro x hx
     simpa only [Pi.mul_apply,hz,zero_mul,Pi.zero_apply] using hs hx
   obtain ⟨law⟩ := v.laws hc h h₁
-  exact law.impossible
+  exact law.impossible hl
 
-theorem second (b : Point) : b.data.obs b.T ≠ 0 := by
+theorem second (b : Point) (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.join.I) :
+    b.data.obs b.T ≠ 0 := by
   let hd := b.arc.domain
   let hc := b.arc.charZero
   let hk := charZero_of_injective_algebraMap (IsFractionRing.injective b.arc.Q (FractionRing b.arc.Q))
   obtain ⟨v⟩ := b.realize (K := FractionRing b.arc.Q)
-  exact v.exclude
+  exact v.exclude hl
 
 end Point
 
-theorem Join.obs_visible {b : Join} {x : E3} (hx : x ∈ b.S) :
+theorem Join.obs_visible {b : Join} {x : E3} (hx : x ∈ b.S)
+    (hl : HasAngularLeaves b.V b.B b.s b.I) :
     Visible b.f x ((terms b.f).obs (along b.f.T)) :=
   let a : Point := ⟨b,x,hx⟩
-  a.pair.obs.visible.mp a.second
+  a.pair.obs.visible.mp (a.second hl)
 
 end QS.Meridian.High

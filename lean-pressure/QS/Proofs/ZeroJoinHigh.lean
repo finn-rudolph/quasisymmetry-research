@@ -50,14 +50,19 @@ theorem zeroJoin_high_modes (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
   refine ⟨r₀,hr₀,fun r hr τ hτ => ?_⟩
   have H := hd r hr τ hτ
   have hu : leaf V s t₀ ⊆ U := (self_subset_cthickening (δ := r) _).trans H.slabs.inside
-  let b : Meridian.High.Join := ⟨V,B,p,s,I,Φ,K,Ψ,A,a,o,e,t₀,c,α,U,h,hc,hα,ha,hu,
-    fun x hx i => ⟨(H.jets x hx i).1,(H.jets x hx i).2.1⟩⟩
+  have horb : ∃ (X : ℝ × ℝ → E3) (M N : ℤ) (ε : ℝ),
+      IsJointChart (leaf V s t₀) B s X ∧ HasAngularOrbit Φ K X M N ε := by
+    obtain ⟨X, M, N, bb, hrep⟩ := h.leaves t₀ h.mem
+    obtain ⟨ε, -, horb⟩ := h.action.orbit t₀ h.mem X M N bb hrep
+    exact ⟨X, M, N, ε, hrep.1, horb⟩
+  let b : Meridian.High.Join := ⟨V,B,p,s,I,Φ,K,Ψ,A,a,o,e,t₀,c,α,U,h.toJoinSetting,horb,hc,hα,ha,
+    hu,fun x hx i => ⟨(H.jets x hx i).1,(H.jets x hx i).2.1⟩⟩
   have Z : Meridian.High.Uniform (Meridian.reference o e Ψ α) (leaf V s t₀)
       (cthickening r (leaf V s t₀)) U (joinSlab (leaf V s t₀) o e Ψ c r τ)
       (K - rotationField o e) B Ψ (currentDefect B Φ) := ⟨H,
     fun _ _ hx => rotatePoint_mem_joinSlab h.unit h.leaf_rotates hx,
     fun x hx => h.divergence_departure x (ha.subset hx),b.compact,hu,
-    fun _ hx => Meridian.High.Join.tests (b := b) hx⟩
+    fun _ hx => Meridian.High.Join.tests (b := b) hx h.leaves⟩
   exact Z.cartesian
 
 end QS

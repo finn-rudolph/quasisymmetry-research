@@ -125,8 +125,9 @@ theorem turns (hx : x ∈ b.S) : ¬ EqOn b.f.t 0 b.S := by
     simpa using he
   simp [hc,ho,b.setting.unit,b.reg.norm_T (b.inside hy)] at hn
 
-theorem varying : ∃ x ∈ b.S, ∃ y ∈ b.S, b.f.b x ≠ b.f.b y := by
-  obtain ⟨X,M,N,v,hX,hc,_,⟨u,w,hne⟩,hv⟩ := b.setting.leaves _ b.setting.mem
+theorem varying (hl : HasAngularLeaves b.V b.B b.s b.I) :
+    ∃ x ∈ b.S, ∃ y ∈ b.S, b.f.b x ≠ b.f.b y := by
+  obtain ⟨X,M,N,v,hX,hc,_,⟨u,w,hne⟩,hv⟩ := hl _ b.setting.mem
   have hs (r : ℝ) : ∃ x ∈ b.S, b.f.b x = v r := by
     obtain ⟨z,hz⟩ : ∃ z : ℝ × ℝ, (M:ℝ)*z.1 - (N:ℝ)*z.2 = r := by
       by_cases hm : M = 0
