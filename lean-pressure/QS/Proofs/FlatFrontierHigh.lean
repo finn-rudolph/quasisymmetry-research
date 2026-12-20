@@ -20,7 +20,7 @@ import QS.Proofs.FlatFrontierRowInput
   mode would contradict the shear at a periodic critical point
   (`FrontierOrbit.rotation`).
 * `FrontierSeq.high_sum` restores arbitrary decay in the mode number and
-  passes from the individual levels to slab maxima.
+  passes from the frame components to all Cartesian components on each level.
 -/
 
 public section
