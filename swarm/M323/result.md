@@ -1,119 +1,92 @@
-# M323 result
+# M323 result (session 2)
 
 **GAP: none.**
 
-Target (brief): `QS.JoinShear.shear_formula` in `lean-pressure/QS/Proofs/IsodynamicJoinShearGeometry.lean`
-(M306's named lemma; M286 `J2_leanready.md` §4 Step C, Lemma FV, transfer 7.1–7.5, C.4).
+Target (session 2): `QS.JoinShear.advance_first_variation_frame` in
+`lean-pressure/QS/Proofs/IsodynamicJoinShearTransfer.lean`. This was the one named `sorry` lemma left
+by session 1 (see `result_1.md`): M286 Lemma FV 7.4–7.5 with C.1, plus C.2 (F3).
 
 ## Per statement
 
-* `QS.JoinShear.shear_formula`: **proved except for one named `sorry` lemma**,
-  `QS.JoinShear.advance_first_variation_frame` (`QS/Proofs/IsodynamicJoinShearTransfer.lean`).
-  The frozen statement is unchanged; its body is `shear_formula_of ...` (with `κ = ς w³/(π |P|)`).
-  * `advance_first_variation_frame` is open. It is M286 Lemma FV (7.4–7.5, C.1) together with
-    C.2 (F3). Statement: `∫₀^{2π} ∂_t[ω(γ_t)|π_⊥ γ_t'|]_{t₀} dϑ =
-    w ∫₀^{2π} (Xω - ω(P x/G² + A² U/G⁴))(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ`, where `X = G/|G|²`,
-    `G = B × Z`, `U = K - P x/2`, `G² = x F₀ - A²` and `x = ρ²`. Two things are missing:
-    1. The pointwise first variation along `γ_t = X t (u₀ + ϑk')`. This needs the frame
-       `N = G/|G|`, `T = E × N`, `E` and the split `∂_t γ = αN + βT + εE`. The term `-αk|σ|`
-       comes from `dN_T`. Three ingredients are already proved:
-       * `α = w/|G|` (`leaf_alpha`: `⟨G, ∂_t X⟩ = w`);
-       * the integral of the `β`-term, a `ϑ`-derivative of a periodic function, vanishes
-         (`integral_deriv_periodic`);
-       * the `E`-term is `0` because `Rω = 0` on the join (`leaf_Romega`).
+* `QS.JoinShear.advance_first_variation_frame`: **proved**. Its statement is unchanged from
+  session 1.
+* So `QS.JoinShear.shear_formula` (M306's named lemma, frozen statement unchanged) is now
+  **proved**, with no named lemmas left. `QS.IsodynamicJoinShear.proof` has no `sorryAx`.
+* New named `sorry` lemmas: none. Inherited obligations: none.
 
-       What is missing is the variation of the projected speed `∂_t|π_⊥ γ'|` (second
-       derivatives of `X`, the frame and `dN_T`) and putting the pieces together.
-    2. (F3) `ℓk = P x/G² + A²U/G⁴`. It comes from (N), `∇_B B = P G N_⊥` on `S₀` (the C.2
-       remark), and needs the curvature `k = ⟨D_T T, N⟩` of the meridian level line.
+I did not split the frame lemma into FV and (F3). Both parts are proved, so a split with my own
+`T` and `k` was not needed. (F3) appears only as a 1D identity along the loop (`curv_point`),
+whose orientation is fixed by `meridian_loop` (see route departure 2).
 
-    Each is a differential-geometric computation of its own, roughly 100+ lines (M286 estimates
-    about 100 lines for FV with `dN_T`). At 17:22 about 40 minutes remained before the end checks,
-    which is clearly too little for either, so the lane stopped there. I did not split the lemma
-    into FV and (F3): that would need my own definitions of `T` and `k`, and an orientation slip
-    there would make a named lemma false.
-  * The rest of FV/C.2/C.3 is proved:
-    * `advance_hasDerivAt_integral`: `Θ` is differentiable under the integral sign at `t₀`
-      (tube lemma, joint C¹ of the integrand, dominated derivative).
-    * `advance_hasDerivAt_density`: `Θ'(t₀) = w ∫ shearDensity · speed`, from FV.
-    * `advance_first_variation`: the FV integrand in `x`, from `advance_first_variation_frame`
-      and `leaf_Xomega`.
-    * `leaf_Xomega`: C.3 on the join. `Xω - ω(Px/G² + A²U/G⁴) = shearDensity(x)`, by the
-      quotient rule for `ω = ⟨B,Z⟩/(ρ|G|)` with `X⟨B,Z⟩ = A₁`, `Xρ = ρU/G²` and
-      `X|G| = X(G²)/(2|G|)`.
-    * `leaf_XG2`: C.2 (F2), `X(G²) = F₀ Xx + xΦ₁ - 2AA₁`, from Lagrange, `DZ = DR` on the
-      join, `∇F = λ_F ∇s` and `∇⟨B,Z⟩ = λ_A ∇s`.
-    * `inner_gradient_xsq`: C.2 (F1).
-    * `leaf_Romega` (`Rω = 0` on `S₀`) and `leaf_alpha` (`⟨G, ∂_t X⟩ = w`): ingredients of FV.
-    * `leaf_gradient_pairing`.
-    * `shear_algebra`: C.3, `field_simp; ring`.
-    * `shearDensity_eq`, `advanceDensity_eq` and `leaf_shear_integrand`.
-  * Everything else is proved, with `#print axioms` = `[propext, Classical.choice, Quot.sound]`:
-    * 7.1–7.2: `hasDerivAt_rotation_quotient`.
-    * 7.3: `advance_eq_rotation`, from `advance_known_leaf`, `winding_integral` and
-      `advance_continuousOn`.
-    * 7.5: Lemma Cl in one variable, `hasDerivAt_eq_of_eqOn_left`.
-    * C.4: `meridian_integral`, from `meridian_loop`, `meridian_same_orbit`,
-      `loop_return_height` and `loop_integral`.
-    * Assembly: `shear_formula_of`.
+## Proof (all in `IsodynamicJoinShearTransfer.lean` unless noted)
 
-Inherited obligations: none remain. M322 is merged (its STATUS 17:01 says done):
-`QS.JoinShear.meridian_closure` and `QS.JoinShear.profile_row_middle` are proved there and have no
-`sorryAx`. The only obligation left under `QS.IsodynamicJoinShear.proof` is the new named lemma
-`advance_first_variation_frame` of this lane.
+The loop `γ_t(ϑ) = X t (u₀ + ϑk')` is written in the meridian half-plane:
+`Γ(t, ϑ) = γ_t(ϑ)`, `φ₁ = ρ∘Γ` (`fvRho`), `φ₂ = ⟨Γ - o, e⟩` (`fvHeight`) and
+`Ω = ω∘Γ` (`fvOmega`).
 
-## Checks (branch M323, after merging origin/swarm and M322)
+1. `fv_plane` (new module `IsodynamicJoinShearFV.lean`, together with `mixed_partials`): for any
+   `Ω` and `C²` functions `φ₁, φ₂` of `(t, ϑ)`, the `t`- and `ϑ`-derivatives of `Ω|∂_ϑφ|` and of
+   `Q = Ω⟨∂_tφ, ∂_ϑφ⟩/|∂_ϑφ|` (`fvQ`). It uses the symmetry of second derivatives.
+2. `meridianSpeed_eq`: `|π_⊥ v| = √((⟨r⊥, v⟩/ρ)² + ⟨v, e⟩²)`, from the frame expansion
+   `join_frame_expand` in `(r⊥, R, e)`. So `|π_⊥ γ'| = |∂_ϑφ|`. `fv_partials` gives the first
+   partials of `φ₁, φ₂, Ω` through `DΓ`.
+3. `fv_point` (pointwise Lemma FV at `t₀`):
+   `∂_ϑ Q = ∂_t(Ω|∂_ϑφ|) - w (Xω - ℓk ω)|π_⊥ γ'|`. The facts used along the loop:
+   * from `meridian_loop`: `∂_ϑφ₁ = μg/ρ`, `∂_ϑφ₂ = -μU`, `∂²_ϑφ₁`, `∂²_ϑφ₂ = μ²Pg`, with
+     `g = ⟨G, e⟩`, `g' = μc'(x)`, `x' = 2μg`, `g² = cubic(x)` (`fv_loop_partials`);
+   * `⟨G, ∂_tγ⟩ = w` (`leaf_alpha`, expanded in the frame);
+   * Lagrange `|G|² = xF₀ - A² = (ρU)² + g²`;
+   * `Dω(∂_tγ) = β̃ Dω(γ') + (w/|G|²) Dω(G)`. The remainder lies in the frame and is orthogonal to
+     `r⊥` and `e`, so it is a multiple of `R`, and `Rω = 0` (`leaf_Romega`, `eq_zero_of_frame`);
+   * `decomp_2d`: with `∂_ϑφ = l(-G_z, G_r)`, `l = -μ/ρ`, `G_r = ⟨r⊥, G⟩/ρ = ρU`, `G_z = g`;
+   * (F3) `curv_point` / `curv_identity`: `G_r ∂²_ϑφ₁ + G_z ∂²_ϑφ₂ = |G|² ℓk |∂_ϑφ|²` with
+     `ℓk = Px/G² + A²U/G⁴` (`field_simp; ring` after substituting `g² = cubic(x)`).
 
-* Cached build: `lake build QS.Proofs.IsodynamicJoinShear` succeeded (5901 jobs). The only `sorry`
-  warning is `IsodynamicJoinShearTransfer.lean:801` (`advance_first_variation_frame`).
-* `#print axioms`:
-  * `[propext, sorryAx, Classical.choice, Quot.sound]`: `QS.IsodynamicJoinShear.proof`,
-    `shear_formula`, `shear_formula_of`, `advance_first_variation`,
-    `advance_first_variation_frame` and `advance_hasDerivAt_density`.
-  * `[propext, Classical.choice, Quot.sound]`: `meridian_closure`, `profile_row_middle`,
-    `advance_hasDerivAt_integral`, `advance_eq_rotation`, `advance_known_leaf`,
-    `advance_continuousOn`, `winding_integral`, `meridian_loop`, `meridian_integral`,
-    `meridian_same_orbit`, `loop_return_height`, `leaf_Xomega`, `leaf_XG2`, `leaf_Romega`,
-    `leaf_alpha`,
-    `leaf_shear_integrand`, `shear_algebra`, `inner_gradient_xsq`, `integral_deriv_periodic` and
-    `QS.IsodynamicJoinGeometry.proof`.
+   `fv_algebra` closes the identity.
+4. `fvQ_periodic`: `Q(t₀, 2π) = Q(t₀, 0)`. `X t` is `2π`-periodic along `k'` for every `t ∈ I`
+   (`fv_periodic`, from the chart fibres). Then use `EventuallyEq.fderiv_eq` and
+   `fderiv_comp_add_right`.
+5. Assembly in `advance_first_variation_frame`: FTC for `Q` (`integral_eq_sub_of_hasDerivAt`).
+   * Integrability of the left integrand: `advance_hasDerivAt_integral`, whose conclusion now
+     also gives it.
+   * Integrability of the right integrand: continuity. By `leaf_Xomega` and `meridian_loop` it
+     equals `shearDensity(x) · |μ|√(xF₀ - A²)/√x`.
 
-## Route departures (from M286 §4 and §7)
+## Checks (branch M323, Lean revision `ef86feb`; origin/swarm has no `lean-pressure/` changes since the merge base)
 
-1. The rotation number is `q_B = -c(k')/c(k)` in the basis `(k', k)`, with `k = (N, M)`,
-   `k' = (i, j)` and `iM - jN = 1` (Bézout). Binet–Cauchy gives `c₁c₂' - c₂c₁' = c(k)² q_B'`
-   directly, with no first row `b`, no `D` and no `y` (M286 7.1–7.2).
-2. The advance is `Θ(t) = ∫₀^{2π} ω(γ_t) |π_⊥ γ_t'|`, using the 3D `meridianSpeed`
-   `|π_⊥ v| = √(|v|² - ⟨R, v⟩²/|R|²)` (= `|Γ'|` of the projected curve). There is no
-   meridian-plane chart. So `Γ` of Lemma FV is not in a half-plane, and the Lean FV
-   (`advance_first_variation_frame`) has the extra `E`-component of `∂_t γ`. It vanishes because
-   `Rω = 0` on the join.
-3. 7.3 uses no field-line ODEs. On a known leaf `DX(k' + q_B k) = (β/|B|²) B`, because the second
-   row vanishes on `k' + q_B k`. So `γ_t' = (β/|B|²)B - q_B R`, and pointwise
-   `|β| ω |π_⊥ γ_t'| = β (⟨γ_t', R⟩/ρ² + q_B)`. The winding `∫⟨γ', R⟩/ρ² ∈ 2πℤ` comes from
-   `QS.exists_azimuth_lift`, applied to the projection of `γ_t` to the plane `⊥ e`. Neither the
-   R-invariance of `A/(|B|²ρ²)` nor `div Z` is needed.
-4. On `S₀` the time change is constant: `DX k' = μB + νR` with constants `μ, ν` (from the Boozer
-   rows and J1's `tangent_decomp`), and `μ ≠ 0` from `det(k', k) = 1`.
-5. C.4 is done in one variable, with no ODE uniqueness and no complex lift. It uses the angle
-   `φ = φ₀ + ∫ω` with `⟨(C, S), (cos φ, sin φ)⟩ = 1` (`loop_angle`). The first return (the loop
-   covers the oval once) is proved, not assumed:
-   * The height `z = ⟨γ - o, e⟩` has `z' = -μ(K - P x/2)`, a function of the angle, so it
-     returns together with `(x, q)` (`loop_return_height`).
-   * Equal `(ρ, z)` on `S₀` put two points on one `Z`-orbit (the Rodrigues form of the `R`-flow,
-     `rot_orbit_eq`).
-   * The fibres of `X t₀` with `det(k', k) = 1` then force `ϑ ∈ 2πℤ` (`meridian_same_orbit`).
+* Cached build: `SW_MEM_GB=4 ../swarm/sw lean-pressure M323 lake build QS.Proofs.IsodynamicJoinShear`
+  succeeded (5903 jobs), with no `sorry` warning.
+* `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for:
+  * `QS.IsodynamicJoinShear.proof`, `shear_formula`, `shear_formula_of`;
+  * `advance_first_variation`, `advance_first_variation_frame`, `advance_hasDerivAt_density`,
+    `advance_hasDerivAt_integral`;
+  * `fv_point`, `fvQ_periodic`, `fv_plane`;
+  * `meridian_loop`, `meridian_closure`, `profile_row_middle`, `leaf_Xomega`, `leaf_Romega`,
+    `leaf_alpha`;
+  * the session-1 list in `result_1.md`;
+  * `QS.IsodynamicJoinGeometry.proof`.
 
-   J1's planar uniqueness (`planar_reflect`) is not needed.
-6. C.3 is applied to `Xω` directly, by the quotient rule (`leaf_Xomega`), not to `X log ω`.
+## Route departures (from M286 7.4–7.5, Lemma FV, C.2)
 
-## Changes outside the new modules
+1. There is no 3D frame `N, T, E` and no `dN_T`. Lemma FV is reduced to the meridian half-plane
+   `(ρ, z)` with the parameters `(t, ϑ)`. The `β`-term is the `ϑ`-derivative of `fvQ`, the
+   `E`-component (along `R`) drops out of `Dω` because `Rω = 0`, and `α = w/|G|` enters as
+   `⟨G, ∂_tγ⟩ = w`.
+2. (F3) is not derived from (N) `∇_B B = P G N_⊥`. On the loop it is the 1D identity `curv_point`,
+   which uses `meridian_loop`'s ODE `x' = 2μg`, `g' = μc'(x)` and `g² = cubic(x)`, together with
+   `z' = -μU`. The orientation is fixed in Lean: `∂_ϑφ = (-μ/ρ)(-G_z, G_r)` (`decomp_2d`), so no
+   sign convention for `T` or `k` is needed.
+3. Session-1 lemmas changed (own, non-frozen lemmas, all strengthened):
+   * `meridian_loop` also exports `g = ⟨G, e⟩`, `z' = -μU` and `DX k' = μB + νR`.
+   * `advance_hasDerivAt_integral` also exports integrability of the derivative integrand.
 
-* `QS/Proofs/IsodynamicJoinShearGeometry.lean`: one `import` and the body of `shear_formula`. In the
-  merge with M322, both sides' imports are kept.
-* `QS/Proofs/IsodynamicJoinGeometry.lean` (J1): `public` on `rot_eq_on_join`, `bracket_on_join`,
-  `inner_fderiv_G_B` and `tangent_decomp`; statements and proofs unchanged. M322 makes
-  `rot_eq_on_join` public too, and the merge was clean.
+## Changes outside `IsodynamicJoinShearTransfer.lean`
+
+* New module `QS/Proofs/IsodynamicJoinShearFV.lean`. It imports only Mathlib (not
+  `AngularRigidity`). `IsodynamicJoinShearTransfer` imports it privately.
+* No other files changed this session. `QS.contDiff_rotationField` (PropagateFlat) is reused.
+  The lemmas whose statements mention `IsodynamicJoin.rperp` (imported privately) are
+  `private`.
 
 ## Proposed changes to frozen statements
 
@@ -121,12 +94,14 @@ None.
 
 ## Observations
 
-* `HasFluxStrengthJet B X t₀ 1` suffices for the whole transfer (`shear_formula_of` takes order 1).
-* `hA : A ≠ 0` is used only in C.3 (`leaf_Xomega`).
-* The time change of the meridian loop is constant on the join (`DX k' = μB + νR`).
-* These lemmas are reusable:
-  * `loop_integral`: the integral of any continuous `H(x)` over one period of the planar system.
-  * `loop_return_height`, `meridian_integral` (general `h`) and `winding_integral`.
-  * `rot_orbit_eq`, `axis_frame`, `meridian_same_orbit` and `advance_known_leaf`.
-  * `leaf_XG2` and `leaf_gradient_pairing`: normal derivatives on `S₀` from the 1-jet.
-  * `integral_deriv_periodic`.
+* `fv_point` needs only the data at `t₀` along the loop, plus `C²` of `Γ` near `t₀`. The
+  hypotheses `hP`, `hA`, `hx₀`, `hroots` and `himg` of the frame lemma enter only through
+  `meridian_loop` and through integrability (`A² < aF₀`).
+* `DX k' = μB + νR` (the constant time change) is not needed for Lemma FV.
+* Reusable lemmas:
+  * `fv_plane` and `mixed_partials` (first variation of any weighted planar length);
+  * `join_frame_expand` and `meridianSpeed_eq`;
+  * `fvQ_periodic` / `fv_periodic`.
+* Session 1 estimated about 100+ lines per part. Session 2 adds about 960 lines, including the
+  generic plane lemma (130 lines).
+* The lane ends at 18:15, about 2.5 h before the limit, because no named lemma remains.
