@@ -88,7 +88,7 @@ def CurveSolutionAt (γ ν : ℝ → ℝ × ℝ) (H : PlaneArgs → ℝ) (g h : 
   ∀ᶠ r in 𝓝 s, φ (γ r) = g r ∧ fderiv ℝ φ (γ r) (ν r) = h r
 
 /-- Second derivative Xₛₛ of X = tube γ ν (lane M315, for the proof below). -/
-def curvature (γ ν : ℝ → ℝ × ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
+private def curvature (γ ν : ℝ → ℝ × ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   deriv (deriv γ) q.2 + q.1 • deriv (deriv ν) q.2
 
 end
@@ -99,24 +99,24 @@ namespace NormalCurve
 
 variable {L : ℝ} {γ ν : ℝ → ℝ × ℝ}
 
-theorem hasDerivAt_γ (hc : NormalCurve L γ ν) (s : ℝ) : HasDerivAt γ (deriv γ s) s :=
+private theorem hasDerivAt_γ (hc : NormalCurve L γ ν) (s : ℝ) : HasDerivAt γ (deriv γ s) s :=
   (hc.analytic s).differentiableAt.hasDerivAt
 
-theorem hasDerivAt_dγ (hc : NormalCurve L γ ν) (s : ℝ) :
+private theorem hasDerivAt_dγ (hc : NormalCurve L γ ν) (s : ℝ) :
     HasDerivAt (deriv γ) (deriv (deriv γ) s) s :=
   (hc.analytic s).deriv.differentiableAt.hasDerivAt
 
-theorem hasDerivAt_ν (hc : NormalCurve L γ ν) (s : ℝ) : HasDerivAt ν (deriv ν s) s :=
+private theorem hasDerivAt_ν (hc : NormalCurve L γ ν) (s : ℝ) : HasDerivAt ν (deriv ν s) s :=
   (hc.normal_analytic s).differentiableAt.hasDerivAt
 
-theorem hasDerivAt_dν (hc : NormalCurve L γ ν) (s : ℝ) :
+private theorem hasDerivAt_dν (hc : NormalCurve L γ ν) (s : ℝ) :
     HasDerivAt (deriv ν) (deriv (deriv ν) s) s :=
   (hc.normal_analytic s).deriv.differentiableAt.hasDerivAt
 
-theorem normal_deriv (hc : NormalCurve L γ ν) (s : ℝ) :
+private theorem normal_deriv (hc : NormalCurve L γ ν) (s : ℝ) :
     (ν s).1 * (deriv ν s).1 + (ν s).2 * (deriv ν s).2 = 0 := by
-  have h := ((hasDerivAt_fst' (hc.hasDerivAt_ν s)).pow 2).add
-    ((hasDerivAt_snd' (hc.hasDerivAt_ν s)).pow 2)
+  have h := ((Tube.hasDerivAt_fst' (hc.hasDerivAt_ν s)).pow 2).add
+    ((Tube.hasDerivAt_snd' (hc.hasDerivAt_ν s)).pow 2)
   have h0 : HasDerivAt (fun s => (ν s).1 ^ 2 + (ν s).2 ^ 2) 0 s := by
     have : (fun s => (ν s).1 ^ 2 + (ν s).2 ^ 2) = fun _ => (1 : ℝ) := funext hc.unit
     rw [this]; exact hasDerivAt_const _ _
@@ -124,37 +124,37 @@ theorem normal_deriv (hc : NormalCurve L γ ν) (s : ℝ) :
   norm_num at this
   linear_combination this / 2
 
-theorem tangent_normal (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem tangent_normal (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     (tangent γ ν q).1 * (ν q.2).1 + (tangent γ ν q).2 * (ν q.2).2 = 0 := by
   have h1 := hc.orthogonal q.2
   have h2 := hc.normal_deriv q.2
   simp only [tangent, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   linear_combination h1 + q.1 * h2
 
-theorem tube_t (t s : ℝ) : HasDerivAt (fun t => tube γ ν (t, s)) (ν s) t := by
+private theorem tube_t (t s : ℝ) : HasDerivAt (fun t => tube γ ν (t, s)) (ν s) t := by
   have := ((hasDerivAt_id t).smul_const (ν s)).const_add (γ s)
   simpa [tube] using this
 
-theorem tube_s (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem tube_s (hc : NormalCurve L γ ν) (t s : ℝ) :
     HasDerivAt (fun s => tube γ ν (t, s)) (tangent γ ν (t, s)) s := by
   exact (hc.hasDerivAt_γ s).add ((hc.hasDerivAt_ν s).const_smul t)
 
-theorem tangent_t (t s : ℝ) : HasDerivAt (fun t => tangent γ ν (t, s)) (deriv ν s) t := by
+private theorem tangent_t (t s : ℝ) : HasDerivAt (fun t => tangent γ ν (t, s)) (deriv ν s) t := by
   have := ((hasDerivAt_id t).smul_const (deriv ν s)).const_add (deriv γ s)
   simpa [tangent] using this
 
-theorem tangent_s (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem tangent_s (hc : NormalCurve L γ ν) (t s : ℝ) :
     HasDerivAt (fun s => tangent γ ν (t, s)) (curvature γ ν (t, s)) s := by
   exact (hc.hasDerivAt_dγ s).add ((hc.hasDerivAt_dν s).const_smul t)
 
-theorem curvature_normal (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem curvature_normal (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     (curvature γ ν q).1 * (ν q.2).1 + (curvature γ ν q).2 * (ν q.2).2 +
       ((tangent γ ν q).1 * (deriv ν q.2).1 + (tangent γ ν q).2 * (deriv ν q.2).2) = 0 := by
   obtain ⟨t, s⟩ := q
   have hT := hc.tangent_s t s
   have hn := hc.hasDerivAt_ν s
-  have h := ((hasDerivAt_fst' hT).mul (hasDerivAt_fst' hn)).add
-    ((hasDerivAt_snd' hT).mul (hasDerivAt_snd' hn))
+  have h := ((Tube.hasDerivAt_fst' hT).mul (Tube.hasDerivAt_fst' hn)).add
+    ((Tube.hasDerivAt_snd' hT).mul (Tube.hasDerivAt_snd' hn))
   have h0 : HasDerivAt
       (fun s => (tangent γ ν (t, s)).1 * (ν s).1 + (tangent γ ν (t, s)).2 * (ν s).2) 0 s := by
     have : (fun s => (tangent γ ν (t, s)).1 * (ν s).1 + (tangent γ ν (t, s)).2 * (ν s).2) =
@@ -163,13 +163,13 @@ theorem curvature_normal (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
   have := h.unique h0
   linear_combination this
 
-theorem analyticAt_tube (hc : NormalCurve L γ ν) (q : ℝ × ℝ) : AnalyticAt ℝ (tube γ ν) q := by
+private theorem analyticAt_tube (hc : NormalCurve L γ ν) (q : ℝ × ℝ) : AnalyticAt ℝ (tube γ ν) q := by
   have h1 : AnalyticAt ℝ (fun q : ℝ × ℝ => γ q.2) q := (hc.analytic q.2).comp analyticAt_snd
   have h2 : AnalyticAt ℝ (fun q : ℝ × ℝ => ν q.2) q :=
     (hc.normal_analytic q.2).comp analyticAt_snd
   exact h1.add ((analyticAt_fst).smul h2)
 
-theorem analyticAt_tangent (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem analyticAt_tangent (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     AnalyticAt ℝ (tangent γ ν) q := by
   have h1 : AnalyticAt ℝ (fun q : ℝ × ℝ => deriv γ q.2) q :=
     (hc.analytic q.2).deriv.comp analyticAt_snd
@@ -177,7 +177,7 @@ theorem analyticAt_tangent (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     (hc.normal_analytic q.2).deriv.comp analyticAt_snd
   exact h1.add ((analyticAt_fst).smul h2)
 
-theorem analyticAt_weight (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem analyticAt_weight (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     AnalyticAt ℝ (weight γ ν) q := by
   have hT := hc.analyticAt_tangent q
   have h1 : AnalyticAt ℝ (fun q => (tangent γ ν q).1) q :=
@@ -186,46 +186,46 @@ theorem analyticAt_weight (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).analyticAt _).comp hT
   exact (h1.pow 2).add (h2.pow 2)
 
-theorem weight_d₁ (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem weight_d₁ (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     d₁ (weight γ ν) q = 2 * ((tangent γ ν q).1 * (deriv ν q.2).1 +
       (tangent γ ν q).2 * (deriv ν q.2).2) := by
   obtain ⟨t, s⟩ := q
-  rw [d₁_eq_deriv (hc.analyticAt_weight _).differentiableAt]
+  rw [Tube.d₁_eq_deriv (hc.analyticAt_weight _).differentiableAt]
   have hT := tangent_t (γ := γ) (ν := ν) t s
-  have h := ((hasDerivAt_fst' hT).pow 2).add ((hasDerivAt_snd' hT).pow 2)
+  have h := ((Tube.hasDerivAt_fst' hT).pow 2).add ((Tube.hasDerivAt_snd' hT).pow 2)
   refine h.deriv.trans ?_
   push_cast; ring
 
-theorem weight_d₂ (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
+private theorem weight_d₂ (hc : NormalCurve L γ ν) (q : ℝ × ℝ) :
     d₂ (weight γ ν) q = 2 * ((tangent γ ν q).1 * (curvature γ ν q).1 +
       (tangent γ ν q).2 * (curvature γ ν q).2) := by
   obtain ⟨t, s⟩ := q
-  rw [d₂_eq_deriv (hc.analyticAt_weight _).differentiableAt]
+  rw [Tube.d₂_eq_deriv (hc.analyticAt_weight _).differentiableAt]
   have hT := hc.tangent_s t s
-  have h := ((hasDerivAt_fst' hT).pow 2).add ((hasDerivAt_snd' hT).pow 2)
+  have h := ((Tube.hasDerivAt_fst' hT).pow 2).add ((Tube.hasDerivAt_snd' hT).pow 2)
   refine h.deriv.trans ?_
   push_cast; ring
 
-theorem weight_pos0 (hc : NormalCurve L γ ν) (s : ℝ) : 0 < weight γ ν (0, s) := by
+private theorem weight_pos0 (hc : NormalCurve L γ ν) (s : ℝ) : 0 < weight γ ν (0, s) := by
   simpa [weight, tangent] using hc.regular s
 
-theorem deriv_periodic {f : ℝ → ℝ × ℝ} (hf : Function.Periodic f L) (s : ℝ) :
+private theorem deriv_periodic {f : ℝ → ℝ × ℝ} (hf : Function.Periodic f L) (s : ℝ) :
     deriv f (s + L) = deriv f s := by
   rw [← deriv_comp_add_const, show (fun x => f (x + L)) = f from funext hf]
 
-theorem tube_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem tube_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
     tube γ ν (t, s + L) = tube γ ν (t, s) := by
   simp only [tube, hc.periodic s, hc.normal_periodic s]
 
-theorem tangent_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem tangent_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
     tangent γ ν (t, s + L) = tangent γ ν (t, s) := by
   simp only [tangent, deriv_periodic hc.periodic s, deriv_periodic hc.normal_periodic s]
 
-theorem weight_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem weight_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
     weight γ ν (t, s + L) = weight γ ν (t, s) := by
   simp only [weight, hc.tangent_periodic]
 
-theorem fderiv_weight_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
+private theorem fderiv_weight_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
     fderiv ℝ (weight γ ν) (t, s + L) = fderiv ℝ (weight γ ν) (t, s) := by
   have e : (fun x : ℝ × ℝ => weight γ ν (x + (0, L))) = weight γ ν := funext fun x => by
     obtain ⟨a, b⟩ := x
@@ -234,13 +234,13 @@ theorem fderiv_weight_periodic (hc : NormalCurve L γ ν) (t s : ℝ) :
   have : ((t, s + L) : ℝ × ℝ) = (t, s) + (0, L) := by simp
   rw [this, ← fderiv_comp_add_right, e]
 
-theorem fderiv_tube (hc : NormalCurve L γ ν) (q v : ℝ × ℝ) :
+private theorem fderiv_tube (hc : NormalCurve L γ ν) (q v : ℝ × ℝ) :
     fderiv ℝ (tube γ ν) q v = v.1 • ν q.2 + v.2 • tangent γ ν q := by
   have hd := (hc.analyticAt_tube q).differentiableAt
-  rw [vec_expand (fderiv ℝ (tube γ ν) q) v, fderiv_apply_e₁ hd (tube_t q.1 q.2),
-    fderiv_apply_e₂ hd (hc.tube_s q.1 q.2)]
+  rw [Tube.vec_expand (fderiv ℝ (tube γ ν) q) v, Tube.fderiv_apply_e₁ hd (tube_t q.1 q.2),
+    Tube.fderiv_apply_e₂ hd (hc.tube_s q.1 q.2)]
 
-theorem exists_equiv (hc : NormalCurve L γ ν) (q : ℝ × ℝ) (hq : 0 < weight γ ν q) :
+private theorem exists_equiv (hc : NormalCurve L γ ν) (q : ℝ × ℝ) (hq : 0 < weight γ ν q) :
     ∃ i : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), (i : ℝ × ℝ →L[ℝ] ℝ × ℝ) = fderiv ℝ (tube γ ν) q := by
   have hU : (ν q.2).1 ^ 2 + (ν q.2).2 ^ 2 = 1 := hc.unit q.2
   have hO := hc.tangent_normal q
@@ -265,20 +265,20 @@ theorem exists_equiv (hc : NormalCurve L γ ν) (q : ℝ × ℝ) (hq : 0 < weigh
     · linear_combination (v.1 * W) * hO + v.2 * hinv
   · intro y
     rw [hc.fderiv_tube, hinvapp]
-    obtain ⟨e1, e2⟩ := frame_decomp hU hO y.1 y.2
+    obtain ⟨e1, e2⟩ := Tube.frame_decomp hU hO y.1 y.2
     ext <;> simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
     · linear_combination (-W) * e1 + (y.1 - (y.1 * (ν q.2).1 + y.2 * (ν q.2).2) * (ν q.2).1) *
         hinv
     · linear_combination (-W) * e2 + (y.2 - (y.1 * (ν q.2).1 + y.2 * (ν q.2).2) * (ν q.2).2) *
         hinv
 
-theorem hasStrict (hc : NormalCurve L γ ν) (q : ℝ × ℝ) (hq : 0 < weight γ ν q) :
+private theorem hasStrict (hc : NormalCurve L γ ν) (q : ℝ × ℝ) (hq : 0 < weight γ ν q) :
     ∃ i : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), HasStrictFDerivAt (tube γ ν) (i : ℝ × ℝ →L[ℝ] ℝ × ℝ) q := by
   obtain ⟨i, hi⟩ := hc.exists_equiv q hq
   exact ⟨i, hi ▸ (hc.analyticAt_tube q).hasStrictFDerivAt⟩
 
 /-- The first and second derivatives of `φ ∘ X` in normal coordinates. -/
-theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ × ℝ}
+private theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ × ℝ}
     (hφ : AnalyticAt ℝ φ (tube γ ν q)) :
     d₁ (φ ∘ tube γ ν) q = fderiv ℝ φ (tube γ ν q) (ν q.2) ∧
     d₂ (φ ∘ tube γ ν) q = fderiv ℝ φ (tube γ ν q) (tangent γ ν q) ∧
@@ -290,12 +290,12 @@ theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ
   have hX := hc.analyticAt_tube
   have D1 : ∀ t' s', AnalyticAt ℝ φ (tube γ ν (t', s')) →
       d₁ (φ ∘ tube γ ν) (t', s') = fderiv ℝ φ (tube γ ν (t', s')) (ν s') := fun t' s' h => by
-    rw [d₁_eq_deriv (h.comp (hX _)).differentiableAt]
+    rw [Tube.d₁_eq_deriv (h.comp (hX _)).differentiableAt]
     exact (h.differentiableAt.hasFDerivAt.comp_hasDerivAt t' (tube_t t' s')).deriv
   have D2 : ∀ t' s', AnalyticAt ℝ φ (tube γ ν (t', s')) →
       d₂ (φ ∘ tube γ ν) (t', s') = fderiv ℝ φ (tube γ ν (t', s')) (tangent γ ν (t', s')) :=
     fun t' s' h => by
-    rw [d₂_eq_deriv (h.comp (hX _)).differentiableAt]
+    rw [Tube.d₂_eq_deriv (h.comp (hX _)).differentiableAt]
     exact (h.differentiableAt.hasFDerivAt.comp_hasDerivAt s' (hc.tube_s t' s')).deriv
   have hev : ∀ᶠ q' in 𝓝 ((t, s) : ℝ × ℝ), AnalyticAt ℝ φ (tube γ ν q') :=
     (hX _).continuousAt.eventually hφ.eventually_analyticAt
@@ -305,7 +305,7 @@ theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ
   have hls : Tendsto (fun s' => ((t, s') : ℝ × ℝ)) (𝓝 s) (𝓝 (t, s)) :=
     (continuous_const.prodMk continuous_id).tendsto s
   refine ⟨D1 t s hφ, D2 t s hφ, ?_, ?_⟩
-  · rw [d₁_eq_deriv (analyticAt_d₁ hv).differentiableAt]
+  · rw [Tube.d₁_eq_deriv (Tube.analyticAt_d₁ hv).differentiableAt]
     show deriv (fun t' => d₁ (φ ∘ tube γ ν) (t', s)) t = _
     have heq : (fun t' => d₁ (φ ∘ tube γ ν) (t', s)) =ᶠ[𝓝 t]
         fun t' => deriv (fun t'' => φ (tube γ ν (t'', s))) t' := by
@@ -313,11 +313,11 @@ theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ
       rw [D1 t' s ht']
       exact ((ht'.differentiableAt.hasFDerivAt.comp_hasDerivAt t' (tube_t t' s)).deriv).symm
     rw [heq.deriv_eq]
-    have := hasDerivAt_deriv_comp (c := fun t' => tube γ ν (t', s)) (c' := fun _ => ν s)
+    have := Tube.hasDerivAt_deriv_comp (c := fun t' => tube γ ν (t', s)) (c' := fun _ => ν s)
       (c'' := 0) hφ (Eventually.of_forall fun t' => tube_t t' s) (hasDerivAt_const _ _)
     refine this.deriv.trans ?_
     simp
-  · rw [d₂_eq_deriv (analyticAt_d₂ hv).differentiableAt]
+  · rw [Tube.d₂_eq_deriv (Tube.analyticAt_d₂ hv).differentiableAt]
     show deriv (fun s' => d₂ (φ ∘ tube γ ν) (t, s')) s = _
     have heq : (fun s' => d₂ (φ ∘ tube γ ν) (t, s')) =ᶠ[𝓝 s]
         fun s' => deriv (fun s'' => φ (tube γ ν (t, s''))) s' := by
@@ -325,13 +325,13 @@ theorem normal_jet (hc : NormalCurve L γ ν) {φ : ℝ × ℝ → ℝ} {q : ℝ
       rw [D2 t s' hs']
       exact ((hs'.differentiableAt.hasFDerivAt.comp_hasDerivAt s' (hc.tube_s t s')).deriv).symm
     rw [heq.deriv_eq]
-    have := hasDerivAt_deriv_comp (c := fun s' => tube γ ν (t, s'))
+    have := Tube.hasDerivAt_deriv_comp (c := fun s' => tube γ ν (t, s'))
       (c' := fun s' => tangent γ ν (t, s')) (c'' := curvature γ ν (t, s)) hφ
       (Eventually.of_forall fun s' => hc.tube_s t s') (hc.tangent_s t s)
     exact this.deriv
 
 /-- **The equation in normal coordinates** is the Cartesian equation, pointwise. -/
-theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ : ℝ × ℝ → ℝ}
+private theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ : ℝ × ℝ → ℝ}
     {q : ℝ × ℝ} (hφ : AnalyticAt ℝ φ (tube γ ν q)) (hw : 0 < weight γ ν q) :
     d₁ (d₁ (φ ∘ tube γ ν)) q = normalRHS γ ν H (jet (φ ∘ tube γ ν) q) ↔
       d₁ (d₁ φ) (tube γ ν q) + d₂ (d₂ φ) (tube γ ν q) =
@@ -341,9 +341,9 @@ theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ :
       fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (1, 0) (0, 1) :=
     (hφ.contDiffAt (n := ⊤).isSymmSndFDerivAt le_top) _ _
   have h11 : d₁ (d₁ φ) (tube γ ν q) = fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (1, 0) (1, 0) :=
-    fderiv_fderiv_apply hφ _ _
+    Tube.fderiv_fderiv_apply hφ _ _
   have h22 : d₂ (d₂ φ) (tube γ ν q) = fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (0, 1) (0, 1) :=
-    fderiv_fderiv_apply hφ _ _
+    Tube.fderiv_fderiv_apply hφ _ _
   have hd1 : d₁ φ (tube γ ν q) = fderiv ℝ φ (tube γ ν q) (1, 0) := rfl
   have hd2 : d₂ φ (tube γ ν q) = fderiv ℝ φ (tube γ ν q) (0, 1) := rfl
   have hU : (ν q.2).1 ^ 2 + (ν q.2).2 ^ 2 = 1 := hc.unit q.2
@@ -356,9 +356,9 @@ theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ :
   have hgrad : d₁ (φ ∘ tube γ ν) q • ν q.2 +
       (d₂ (φ ∘ tube γ ν) q / weight γ ν q) • tangent γ ν q =
       (d₁ φ (tube γ ν q), d₂ φ (tube γ ν q)) := by
-    rw [J1, J2, hwT, lin_expand (fderiv ℝ φ (tube γ ν q)) (ν q.2),
-      lin_expand (fderiv ℝ φ (tube γ ν q)) (tangent γ ν q), hd1, hd2]
-    obtain ⟨e1, e2⟩ := frame_decomp hU hO (fderiv ℝ φ (tube γ ν q) (1, 0))
+    rw [J1, J2, hwT, Tube.lin_expand (fderiv ℝ φ (tube γ ν q)) (ν q.2),
+      Tube.lin_expand (fderiv ℝ φ (tube γ ν q)) (tangent γ ν q), hd1, hd2]
+    obtain ⟨e1, e2⟩ := Tube.frame_decomp hU hO (fderiv ℝ φ (tube γ ν q) (1, 0))
       (fderiv ℝ φ (tube γ ν q) (0, 1))
     ext <;> simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
       div_eq_mul_inv]
@@ -374,12 +374,12 @@ theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ :
         d₂ (d₂ (φ ∘ tube γ ν)) q / weight γ ν q -
         d₂ (weight γ ν) q * d₂ (φ ∘ tube γ ν) q / (2 * weight γ ν q ^ 2) := by
     rw [h11, h22, J11, J22, J1, J2, hc.weight_d₁, hc.weight_d₂, hwT,
-      bilin_expand (fderiv ℝ (fderiv ℝ φ) (tube γ ν q)) (ν q.2) (ν q.2),
-      bilin_expand (fderiv ℝ (fderiv ℝ φ) (tube γ ν q)) (tangent γ ν q) (tangent γ ν q),
-      lin_expand (fderiv ℝ φ (tube γ ν q)) (ν q.2),
-      lin_expand (fderiv ℝ φ (tube γ ν q)) (tangent γ ν q),
-      lin_expand (fderiv ℝ φ (tube γ ν q)) (curvature γ ν q), hsym]
-    have := laplacian_alg (B11 := fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (1, 0) (1, 0))
+      Tube.bilin_expand (fderiv ℝ (fderiv ℝ φ) (tube γ ν q)) (ν q.2) (ν q.2),
+      Tube.bilin_expand (fderiv ℝ (fderiv ℝ φ) (tube γ ν q)) (tangent γ ν q) (tangent γ ν q),
+      Tube.lin_expand (fderiv ℝ φ (tube γ ν q)) (ν q.2),
+      Tube.lin_expand (fderiv ℝ φ (tube γ ν q)) (tangent γ ν q),
+      Tube.lin_expand (fderiv ℝ φ (tube γ ν q)) (curvature γ ν q), hsym]
+    have := Tube.laplacian_alg (B11 := fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (1, 0) (1, 0))
       (B12 := fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (1, 0) (0, 1))
       (B22 := fderiv ℝ (fderiv ℝ φ) (tube γ ν q) (0, 1) (0, 1))
       (p1 := fderiv ℝ φ (tube γ ν q) (1, 0)) (p2 := fderiv ℝ φ (tube γ ν q) (0, 1)) hU hO hR hw0
@@ -394,7 +394,7 @@ theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ :
   rw [hrhs]
   constructor <;> intro h <;> linarith
 
-theorem rhs_periodic (hc : NormalCurve L γ ν) (H : PlaneArgs → ℝ) (t s z : ℝ) (p r : ℝ × ℝ) :
+private theorem rhs_periodic (hc : NormalCurve L γ ν) (H : PlaneArgs → ℝ) (t s z : ℝ) (p r : ℝ × ℝ) :
     normalRHS γ ν H ((t, s + L), z, p, r) = normalRHS γ ν H ((t, s), z, p, r) := by
   have e1 : d₁ (weight γ ν) (t, s + L) = d₁ (weight γ ν) (t, s) := by
     simp only [d₁, hc.fderiv_weight_periodic]
@@ -403,7 +403,7 @@ theorem rhs_periodic (hc : NormalCurve L γ ν) (H : PlaneArgs → ℝ) (t s z :
   simp only [normalRHS, hc.tube_periodic, hc.normal_periodic s, hc.weight_periodic,
     hc.tangent_periodic, e1, e2]
 
-theorem map_nhds (hc : NormalCurve L γ ν) (s : ℝ) :
+private theorem map_nhds (hc : NormalCurve L γ ν) (s : ℝ) :
     Filter.map (tube γ ν) (𝓝 (0, s)) = 𝓝 (γ s) := by
   obtain ⟨i, hi⟩ := hc.hasStrict (0, s) (hc.weight_pos0 s)
   rw [hi.map_nhds_eq_of_equiv]
@@ -411,13 +411,13 @@ theorem map_nhds (hc : NormalCurve L γ ν) (s : ℝ) :
 
 end NormalCurve
 
-theorem d₁_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₁ u q = d₁ v q := by
+private theorem d₁_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₁ u q = d₁ v q := by
   unfold d₁; rw [h.fderiv_eq]
 
-theorem d₂_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₂ u q = d₂ v q := by
+private theorem d₂_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₂ u q = d₂ v q := by
   unfold d₂; rw [h.fderiv_eq]
 
-theorem jet_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) :
+private theorem jet_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) :
     jet u q = jet v q ∧ d₁ (d₁ u) q = d₁ (d₁ v) q := by
   have h1 : d₁ u =ᶠ[𝓝 q] d₁ v := (h.fderiv (𝕜 := ℝ)).mono fun x hx => by simp only [d₁, hx]
   have h2 : d₂ u =ᶠ[𝓝 q] d₂ v := (h.fderiv (𝕜 := ℝ)).mono fun x hx => by simp only [d₂, hx]
@@ -430,7 +430,7 @@ namespace CurveData
 
 variable {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {H : PlaneArgs → ℝ} {g h : ℝ → ℝ}
 
-theorem rhs_analytic (data : CurveData L γ ν H g h) (s : ℝ) :
+private theorem rhs_analytic (data : CurveData L γ ν H g h) (s : ℝ) :
     AnalyticAt ℝ (normalRHS γ ν H) (initialJet g h s) := by
   have hc := data.curve
   set x := initialJet g h s with hx
@@ -459,9 +459,9 @@ theorem rhs_analytic (data : CurveData L γ ν H g h) (s : ℝ) :
     (hc.analyticAt_tangent x.1).comp hq
   have hW : AnalyticAt ℝ (fun a : Args => weight γ ν a.1) x := (hc.analyticAt_weight x.1).comp hq
   have hW1 : AnalyticAt ℝ (fun a : Args => d₁ (weight γ ν) a.1) x :=
-    (analyticAt_d₁ (hc.analyticAt_weight x.1)).comp hq
+    (Tube.analyticAt_d₁ (hc.analyticAt_weight x.1)).comp hq
   have hW2 : AnalyticAt ℝ (fun a : Args => d₂ (weight γ ν) a.1) x :=
-    (analyticAt_d₂ (hc.analyticAt_weight x.1)).comp hq
+    (Tube.analyticAt_d₂ (hc.analyticAt_weight x.1)).comp hq
   have hw0 : weight γ ν x.1 ≠ 0 := (hc.weight_pos0 s).ne'
   have hgrad : AnalyticAt ℝ (fun a : Args =>
       a.2.2.1.1 • ν a.1.2 + (a.2.2.1.2 / weight γ ν a.1) • tangent γ ν a.1) x :=
@@ -484,7 +484,7 @@ theorem rhs_analytic (data : CurveData L γ ν H g h) (s : ℝ) :
   exact ((hHc.sub ((hW1.mul hp1).div (hc2.mul hW) h2w)).sub (hr2.div hW hw0)).add
     ((hW2.mul hp2).div (hc2.mul (hW.pow 2)) h2w2)
 
-theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → ℝ}
+private theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → ℝ}
     (hu : Solution (normalRHS γ ν H) g h δ u) (hper : PeriodicOnStrip L δ u) :
     ∃ ε ∈ Set.Ioc 0 δ, (∀ q ∈ strip ε, 0 < weight γ ν q) ∧
       ∃ ψ, CurveSolution γ ν H g h (tube γ ν '' strip ε) ψ ∧
@@ -496,7 +496,7 @@ theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → 
     continuous_iff_continuousAt.2 fun q => (hc.analyticAt_weight q).continuousAt
   have hXc : Continuous (tube γ ν) :=
     continuous_iff_continuousAt.2 fun q => (hc.analyticAt_tube q).continuousAt
-  obtain ⟨ε₁, hε₁, hpos⟩ := exists_strip_pos hL hwc hc.weight_periodic hc.weight_pos0
+  obtain ⟨ε₁, hε₁, hpos⟩ := Tube.exists_strip_pos hL hwc hc.weight_periodic hc.weight_pos0
   have h0 : ∀ s, tube γ ν (0, s) = γ s := fun s => by simp [tube]
   have hloc : ∀ s, ∃ N ∈ 𝓝 ((0 : ℝ), s), Set.InjOn (tube γ ν) N := fun s => by
     obtain ⟨i, hi⟩ := hc.hasStrict (0, s) (hc.weight_pos0 s)
@@ -504,7 +504,7 @@ theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → 
       (hi.toOpenPartialHomeomorph _).open_source.mem_nhds hi.mem_toOpenPartialHomeomorph_source, ?_⟩
     have := (hi.toOpenPartialHomeomorph _).injOn
     rwa [hi.toOpenPartialHomeomorph_coe] at this
-  obtain ⟨ε₂, hε₂, hinj⟩ := exists_strip_injective hL hXc hc.tube_periodic
+  obtain ⟨ε₂, hε₂, hinj⟩ := Tube.exists_strip_injective hL hXc hc.tube_periodic
     (fun s r e => hc.embedded s r (by rwa [h0, h0] at e)) hloc
   obtain ⟨ε, hεdef⟩ : ∃ ε, ε = min (min ε₁ ε₂) δ := ⟨_, rfl⟩
   have hε : 0 < ε := hεdef ▸ lt_min (lt_min hε₁ hε₂) hu.width
@@ -522,7 +522,7 @@ theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → 
     have hy : ∃ q' ∈ strip ε, tube γ ν q' = tube γ ν q := ⟨q, hq, rfl⟩
     have hspec := hy.choose_spec
     show (if hy' : ∃ q' ∈ strip ε, tube γ ν q' = tube γ ν q then u hy'.choose else 0) = u q
-    rw [dif_pos hy]
+    rw [dite_eq_left hy]
     obtain ⟨h1, k, hk⟩ := hinj _ (hS2 hspec.1) q (hS2 hq) hspec.2
     have e : hy.choose = (q.1, q.2 + k * L) := Prod.ext h1 (by simp only; linarith)
     rw [e]
@@ -538,7 +538,7 @@ theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → 
   have hana : ∀ q ∈ strip ε, AnalyticAt ℝ ψ (tube γ ν q) := by
     intro q hq
     obtain ⟨i, hi⟩ := hc.hasStrict q (hpos q (hS1 hq))
-    have hA := analyticAt_localInverse (hc.analyticAt_tube q) hi
+    have hA := Tube.analyticAt_localInverse (hc.analyticAt_tube q) hi
     have hφq : hi.localInverse (tube γ ν) i q (tube γ ν q) = q := hi.localInverse_apply_image
     have huA : AnalyticAt ℝ u (hi.localInverse (tube γ ν) i q (tube γ ν q)) := by
       rw [hφq]; exact hu.analytic q (hSδ hq)
@@ -572,7 +572,7 @@ theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → 
     rw [← h0 s, ← hj, ← d₁_congr (hev _ (h0S s))]
     exact hu.velocity s
 
-theorem arc (data : CurveData L γ ν H g h) (s : ℝ) (φ : ℝ × ℝ → ℝ)
+private theorem arc (data : CurveData L γ ν H g h) (s : ℝ) (φ : ℝ × ℝ → ℝ)
     (hφ : CurveSolutionAt γ ν H g h s φ) : SolutionAt (normalRHS γ ν H) g h s (φ ∘ tube γ ν) := by
   have hc := data.curve
   obtain ⟨hA, hEq, hData⟩ := hφ

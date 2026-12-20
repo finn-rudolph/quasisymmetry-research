@@ -20,7 +20,7 @@ second derivatives along curves, and two compactness lemmas on the periodic stri
 
 public section
 
-namespace QS.CK
+namespace QS.CK.Tube
 
 open Filter Topology Set
 
@@ -195,7 +195,7 @@ theorem bilin_expand (M : ℝ × ℝ →L[ℝ] ℝ × ℝ →L[ℝ] ℝ) (a b : 
       ext <;> simp]
     rw [map_add, map_smul, map_smul]
   rw [lin_expand (M a) b, hM]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul]
   ring
 
 /-- The orthogonal frame identities: a unit vector `n` and a vector `t ⊥ n` in the plane. -/
@@ -297,4 +297,4 @@ theorem fderiv_fderiv_apply {f : ℝ × ℝ → ℝ} {y : ℝ × ℝ} (hf : Anal
   rw [(HasFDerivAt.clm_apply hD (hasFDerivAt_const e y)).fderiv]
   simp
 
-end QS.CK
+end QS.CK.Tube
