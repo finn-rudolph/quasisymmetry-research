@@ -252,7 +252,8 @@ theorem closing_zero : closing 0 < 0 := by
   rw [hsplit]
   linarith
 
-/-- **The closing parameter** `v ∈ (0, 1)` (M186: unique, by monotonicity; only existence is used). -/
+/-- **The closing parameter** `v ∈ (0, 1)` (M186: unique, by monotonicity; only existence is
+used). -/
 theorem exists_closing : ∃ v ∈ Ioo (0 : ℝ) 1, closing v = 0 := by
   have := intermediate_value_Ioo (zero_le_one' ℝ) continuousOn_closing
   exact this ⟨closing_zero, closing_one⟩

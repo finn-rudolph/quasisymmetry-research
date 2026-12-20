@@ -103,7 +103,8 @@ theorem hasDerivAt_cF_col {K P a u : ℝ → ℝ} {k p α u' ρ s₀ : ℝ} (hK 
     ((h1.sub ((h2.mul_const (ρ * ρ)).div_const 2)).const_mul ρ)
   have h3 := ((hasDerivAt_const s₀ (ρ * ρ)).sub h4).sub (hf.mul hf)
   have e : (fun s => cF K P a ρ (u s)) = fun s => ρ * ρ - (a ∘ u) s -
-      (ρ * ((K ∘ u) s - (P ∘ u) s * (ρ * ρ) / 2)) * (ρ * ((K ∘ u) s - (P ∘ u) s * (ρ * ρ) / 2)) := by
+      (ρ * ((K ∘ u) s - (P ∘ u) s * (ρ * ρ) / 2)) *
+        (ρ * ((K ∘ u) s - (P ∘ u) s * (ρ * ρ) / 2)) := by
     funext s; simp only [cF, fF, Function.comp_apply]; ring
   rw [e]
   convert h3 using 1
