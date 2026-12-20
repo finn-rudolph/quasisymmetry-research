@@ -1,4 +1,4 @@
-STATUS 11:40 | now: wrap-up (all deliverables written) | since last: arc_numeric.py: Lemma 1 numerically confirmed (c_obs uniform in N, xi, nA; Moebius control collapses x100); Lemma 3 ratio -> G at O(1/N) | next: final sync and return
+STATUS 11:45 | DONE | result.md: six rows with W alone fail at R.3 (witness); eight-state arc estimate uniform in nA covers B4.4b, B4.4c (CLAIM, numerically checked); no Lean gain vs M287 | next: none
 
 # M298 notes
 
