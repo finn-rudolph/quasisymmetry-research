@@ -336,9 +336,9 @@ theorem enorm_le_of_mem_box {ε : ℝ≥0} {q : ℝ × ℝ}
   have a1 : |q.1| < ε := abs_lt.2 ⟨h1, h2⟩
   have a2 : |q.2| < ε := abs_lt.2 ⟨h3, h4⟩
   refine ⟨?_, ?_, a1, a2⟩
-  · rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+  · rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal a1.le
-  · rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+  · rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal a2.le
 
 /-- A convergent double series solving the coefficient recursion sums to an analytic solution of

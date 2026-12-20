@@ -164,7 +164,7 @@ theorem quasilinearLocal {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   · obtain ⟨⟨hGq, -⟩, hσq⟩ := hin q hq
     have e := hWe (σ q) hσq
     rw [(hVd q hq).fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
+    simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
       ContinuousLinearMap.id_apply, ContinuousLinearMap.coe_snd', map_zero, add_zero]
     rw [e, fderiv_apply_one_eq_deriv]
     simp only [hAdef, hBdef, hPσ, ContinuousLinearMap.coe_comp, Function.comp_apply, hJ,

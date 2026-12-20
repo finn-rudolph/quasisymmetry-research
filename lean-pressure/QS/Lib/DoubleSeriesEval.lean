@@ -2,11 +2,16 @@ module
 
 public import QS.Lib.DoubleSeries
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Operator.Prod
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! Sums of double series (`QS.DS.eval`): absolute convergence under the weight |t|ʲ|s|ᵏ
 (`zw`), evaluation of Cauchy products, Cauchy powers and formal substitutions, termwise
@@ -66,7 +71,7 @@ theorem tsum_antidiagonal_eq [CompleteSpace F] (Φ : ℕ × ℕ → ℕ × ℕ �
     (h : ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖Φ m₁ m₂‖ₑ < ∞) :
     ∑' m : ℕ × ℕ, ∑ p ∈ antidiagonal m, Φ p.1 p.2 = ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, Φ m₁ m₂ := by
   set ψ : (ℕ × ℕ) × (ℕ × ℕ) → F := fun q => Φ q.1 q.2 with hψdef
-  have hψ : Summable ψ := Summable.of_eNorm (by rw [ENNReal.tsum_prod']; exact h.ne)
+  have hψ : Summable ψ := Summable.of_eNorm (by rw [tsum_prod']; exact h.ne)
   set e := HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ × ℕ)
   have hσ : Summable (ψ ∘ e) := e.summable_iff.2 hψ
   rw [← hψ.tsum_prod, ← e.tsum_eq, show (∑' c, ψ (e c)) = ∑' c, (ψ ∘ e) c from rfl,
@@ -226,6 +231,42 @@ theorem eval_mpow [CompleteSpace F] [CompleteSpace G] {z : ℝ × ℝ} {x : ℕ 
           congr 1
           exact Fin.cons_self_tail (fun _ : Fin (n + 1) => eval x z)
 
+/-- The sum of a formal substitution is the power series at the sum. -/
+theorem eval_subst [CompleteSpace F] [CompleteSpace G] {z : ℝ × ℝ} {x : ℕ × ℕ → F}
+    (hx0 : x 0 = 0) (hx : wnorm (zw z) x < ∞) {p : FormalMultilinearSeries ℝ F G}
+    (hp : ∑' n, ‖p n‖ₑ * wnorm (zw z) x ^ n < ∞) :
+    HasSum (fun n => p n (fun _ => eval x z)) (eval (subst p x) z) := by
+  set ψ : ℕ × (ℕ × ℕ) → G := fun q => (z.1 ^ q.2.1 * z.2 ^ q.2.2) • mpow q.1 (p q.1) x q.2
+    with hψdef
+  have hψ : Summable ψ := by
+    refine Summable.of_eNorm (ne_of_lt (lt_of_le_of_lt ?_ hp))
+    rw [tsum_prod']
+    refine tsum_le_tsum fun n => ?_
+    calc ∑' m : ℕ × ℕ, ‖ψ (n, m)‖ₑ = wnorm (zw z) (mpow n (p n) x) :=
+          tsum_congr fun m => enorm_term z (mpow n (p n) x) m
+      _ ≤ _ := wnorm_mpow_le (zw_mul z) (zw_zero z) n (p n) x
+  have h1 : HasSum (fun n => ∑' m : ℕ × ℕ, ψ (n, m)) (∑' q, ψ q) :=
+    hψ.hasSum.prod_fiberwise fun n => (hψ.prod_factor n).hasSum
+  have hψ' : HasSum (ψ ∘ Equiv.prodComm (ℕ × ℕ) ℕ) (∑' q, ψ q) :=
+    (Equiv.prodComm (ℕ × ℕ) ℕ).hasSum_iff.2 hψ.hasSum
+  have h2 : HasSum (fun m : ℕ × ℕ => ∑' n : ℕ, ψ (n, m)) (∑' q, ψ q) :=
+    hψ'.prod_fiberwise fun m => ((hψ'.summable).prod_factor m).hasSum
+  have h3 : ∀ m : ℕ × ℕ, ∑' n : ℕ, ψ (n, m) = (z.1 ^ m.1 * z.2 ^ m.2) • subst p x m := by
+    intro m
+    rw [tsum_eq_sum (s := range (m.1 + m.2 + 1)) fun n hn => by
+      have : m.1 + m.2 < n := by simp only [mem_range, not_lt] at hn; omega
+      simp only [hψdef]
+      rw [mpow_eq_zero_of_lt hx0 n (p n) this, smul_zero]]
+    rw [subst, smul_sum]
+  have h4 : ∑' q, ψ q = eval (subst p x) z := by
+    rw [← h2.tsum_eq]
+    exact tsum_congr h3
+  have h5 : ∀ n, ∑' m : ℕ × ℕ, ψ (n, m) = p n (fun _ => eval x z) := fun n =>
+    eval_mpow hx n (p n)
+  rw [← h4]
+  simp_rw [← h5]
+  exact h1
+
 theorem zw_le_rw' {z : ℝ × ℝ} {ρ : ℝ≥0} (ht : ‖z.1‖ₑ ≤ ρ) (hs : ‖z.2‖ₑ ≤ ρ) (m : ℕ × ℕ) :
     zw z m ≤ rw' ρ m := by
   unfold zw rw'
@@ -332,10 +373,10 @@ theorem hasDerivAt_eval_snd [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → 
             ring
   have hmem : s ∈ Set.Ioo (-ρ) ρ := abs_lt.1 hsρ
   have hzt : ‖t‖ₑ ≤ r := by
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal ht.le
   have hzs : ‖s‖ₑ ≤ r := by
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal hs.le
   have hg0 : Summable fun m => g m s :=
     summable_eval (z := (t, s)) ((wnorm_mono' (zw_le_rw' hzt hzs) f).trans_lt hf)
@@ -402,10 +443,10 @@ theorem hasDerivAt_eval_fst [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → 
             ring
   have hmem : t ∈ Set.Ioo (-ρ) ρ := abs_lt.1 htρ
   have hzt : ‖t‖ₑ ≤ r := by
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal ht.le
   have hzs : ‖s‖ₑ ≤ r := by
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal hs.le
   have hg0 : Summable fun m => g m t :=
     summable_eval (z := (t, s)) ((wnorm_mono' (zw_le_rw' hzt hzs) f).trans_lt hf)
@@ -438,10 +479,115 @@ theorem hasDerivAt_eval_fst [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → 
   rw [← hval]
   exact hd
 
+noncomputable section
+
+/-- The monomial tʲ sⁿ⁻ʲ as a continuous multilinear map in n arguments. -/
+def monoML (n j : ℕ) : ContinuousMultilinearMap ℝ (fun _ : Fin n => ℝ × ℝ) ℝ :=
+  (ContinuousMultilinearMap.mkPiAlgebraFin ℝ n ℝ).compContinuousLinearMap
+    (fun i => if (i : ℕ) < j then ContinuousLinearMap.fst ℝ ℝ ℝ else ContinuousLinearMap.snd ℝ ℝ ℝ)
+
+/-- The power series of a double series, grouped by total degree. -/
+def evalSeries (f : ℕ × ℕ → F) : FormalMultilinearSeries ℝ (ℝ × ℝ) F :=
+  fun n => ∑ p ∈ antidiagonal n, (monoML n p.1).smulRight (f p)
+
+end
+
+theorem monoML_apply {n j : ℕ} (h : j ≤ n) (y : ℝ × ℝ) :
+    monoML n j (fun _ => y) = y.1 ^ j * y.2 ^ (n - j) := by
+  simp only [monoML, ContinuousMultilinearMap.compContinuousLinearMap_apply,
+    ContinuousMultilinearMap.mkPiAlgebraFin_apply, List.prod_ofFn]
+  rw [Fin.prod_univ_eq_prod_range (fun i => (if i < j then ContinuousLinearMap.fst ℝ ℝ ℝ
+    else ContinuousLinearMap.snd ℝ ℝ ℝ) y) n, ← prod_range_mul_prod_Ico _ h]
+  congr 1
+  · rw [prod_congr rfl (g := fun _ => y.1), prod_const, card_range]
+    intro i hi
+    simp only [mem_range.1 hi, ↓reduceIte]
+    rfl
+  · rw [prod_congr rfl (g := fun _ => y.2), prod_const, Nat.card_Ico]
+    intro i hi
+    have hij : ¬ i < j := by have := (mem_Ico.1 hi).1; omega
+    simp only [hij, ↓reduceIte]
+    rfl
+
+theorem evalSeries_apply (f : ℕ × ℕ → F) (n : ℕ) (y : ℝ × ℝ) :
+    evalSeries f n (fun _ => y) = ∑ p ∈ antidiagonal n, (y.1 ^ p.1 * y.2 ^ p.2) • f p := by
+  simp only [evalSeries, _root_.sum_apply, ContinuousMultilinearMap.smulRight_apply]
+  refine sum_congr rfl fun p hp => ?_
+  have hp' := mem_antidiagonal.1 hp
+  rw [monoML_apply (by omega)]
+  congr 3
+  omega
+
+theorem norm_monoML_le (n j : ℕ) : ‖monoML n j‖ ≤ 1 := by
+  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+  have h1 : ‖ContinuousMultilinearMap.mkPiAlgebraFin ℝ n ℝ‖ ≤ 1 :=
+    ContinuousMultilinearMap.norm_mkPiAlgebraFin_le.trans (by simp)
+  have h2 : ∏ i : Fin n, ‖(if (i : ℕ) < j then ContinuousLinearMap.fst ℝ ℝ ℝ
+      else ContinuousLinearMap.snd ℝ ℝ ℝ)‖ ≤ 1 := by
+    refine prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => ?_
+    split_ifs
+    · exact ContinuousLinearMap.norm_fst_le ..
+    · exact ContinuousLinearMap.norm_snd_le ..
+  simpa using mul_le_mul h1 h2 (by positivity) zero_le_one
+
+theorem norm_evalSeries_le (f : ℕ × ℕ → F) (n : ℕ) :
+    ‖evalSeries f n‖ ≤ ∑ p ∈ antidiagonal n, ‖f p‖ := by
+  refine (norm_sum_le _ _).trans (sum_le_sum fun p _ => ?_)
+  rw [ContinuousMultilinearMap.norm_smulRight]
+  calc ‖monoML n p.1‖ * ‖f p‖ ≤ 1 * ‖f p‖ := by gcongr; exact norm_monoML_le n p.1
+    _ = ‖f p‖ := one_mul _
+
+theorem le_radius_evalSeries {r : ℝ≥0} {f : ℕ × ℕ → F} (hf : wnorm (rw' r) f < ∞) :
+    (r : ℝ≥0∞) ≤ (evalSeries f).radius := by
+  have hS := summable_of_wnorm hf
+  refine (evalSeries f).le_radius_of_bound (∑' m : ℕ × ℕ, (r : ℝ) ^ (m.1 + m.2) * ‖f m‖)
+    fun n => ?_
+  calc ‖evalSeries f n‖ * (r : ℝ) ^ n ≤ (∑ p ∈ antidiagonal n, ‖f p‖) * (r : ℝ) ^ n := by
+        gcongr; exact norm_evalSeries_le f n
+    _ = ∑ p ∈ antidiagonal n, (r : ℝ) ^ (p.1 + p.2) * ‖f p‖ := by
+        rw [sum_mul]
+        refine sum_congr rfl fun p hp => ?_
+        rw [mem_antidiagonal.1 hp, mul_comm]
+    _ ≤ _ := hS.sum_le_tsum _ fun m _ => by positivity
+
+theorem hasFPowerSeriesOnBall_eval [CompleteSpace F] {r : ℝ≥0} (hr : 0 < r) {f : ℕ × ℕ → F}
+    (hf : wnorm (rw' r) f < ∞) :
+    HasFPowerSeriesOnBall (eval f) (evalSeries f) 0 r where
+  r_le := le_radius_evalSeries hf
+  r_pos := by exact_mod_cast hr
+  hasSum := by
+    intro y hy
+    rw [zero_add]
+    have hy' := mem_eball_zero_iff.1 hy
+    rw [eNorm_eq_nnNorm, ENNReal.coe_lt_coe, Prod.nnNorm_def] at hy'
+    have h1 : ‖y.1‖ₑ ≤ r := by
+      rw [eNorm_eq_nnNorm]
+      exact ENNReal.coe_le_coe.2 ((le_max_left _ _).trans hy'.le)
+    have h2 : ‖y.2‖ₑ ≤ r := by
+      rw [eNorm_eq_nnNorm]
+      exact ENNReal.coe_le_coe.2 ((le_max_right _ _).trans hy'.le)
+    have hw : wnorm (zw y) f < ∞ := lt_of_le_of_lt (wnorm_mono' (zw_le_rw' h1 h2) f) hf
+    set g : ℕ × ℕ → F := fun m => (y.1 ^ m.1 * y.2 ^ m.2) • f m with hg
+    have hgs : Summable g := summable_eval hw
+    set e := Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)
+    have hσ : HasSum (g ∘ e) (eval f y) := e.hasSum_iff.2 hgs.hasSum
+    simp_rw [evalSeries_apply]
+    refine hσ.sigma fun n => ?_
+    have := hasSum_fintype (fun c : antidiagonal n => g c)
+    rw [Finset.sum_coe_sort] at this
+    exact this
+
 /-- The sum of a double series converging at radius r is analytic on the square of side r. -/
 theorem analyticAt_eval [CompleteSpace F] {r : ℝ≥0} {f : ℕ × ℕ → F}
     (hf : wnorm (rw' r) f < ∞) {t s : ℝ} (ht : |t| < r) (hs : |s| < r) :
-    AnalyticAt ℝ (eval f) (t, s) := sorry
+    AnalyticAt ℝ (eval f) (t, s) := by
+  have hr : 0 < r := by
+    have : (0 : ℝ) < r := lt_of_le_of_lt (abs_nonneg t) ht
+    exact_mod_cast this
+  refine (hasFPowerSeriesOnBall_eval hr hf).analyticAt_of_mem (mem_eball_zero_iff.2 ?_)
+  rw [eNorm_eq_nnNorm, ENNReal.coe_lt_coe, Prod.nnNorm_def, max_lt_iff, ← NNReal.coe_lt_coe,
+    ← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm, Real.norm_eq_abs, Real.norm_eq_abs]
+  exact ⟨ht, hs⟩
 
 end DS
 
