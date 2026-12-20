@@ -29,7 +29,8 @@ Open: `exists_productChart`, the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ�
 Proved: `Z = R` on the join by continuity from below, so the join is invariant under every
 rotation (`join_invariant`, by ZeroJoinTorus; this is the use of B4.1c in M280, which is not
 needed); the collar `W`, a thickening of the join (`exists_collar`); the rotation mean `ψ̄` is
-smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there (`FlatFrontierMean`); the slabs are compact (one
+smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there (`FlatFrontierMean`), and
+`dψ̄ ≠ 0` on a smaller collar (`exists_subcollar`); the slabs are compact (one
 period of both angles covers them, by the fibers), so the slab maxima `F_τ = max_{D_τ} |Z - R|`
 exist (`IsProductChart.isGreatest_slab`). -/
 
@@ -66,7 +67,8 @@ structure IsProductChart (d : FlatCollar) : Prop where
 For a frontier setting with the known side below, positive speed, the radial primitive vanishing
 on the join, the pairing profile in flux and the form `l`, with `Z = R` on the rotation-invariant
 join, a rotation-invariant collar `W ⊆ V` of the join off the axis, and the rotation mean
-`ψ̄ = d.mean` smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there, there are a
+`ψ̄ = d.mean` smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there and `dψ̄ ≠ 0`
+on `W`, there are a
 meridian length `L`, a width `ε` and the product chart `χ` into `W`. The slab maxima `F` play
 no part. -/
 theorem exists_productChart (d : FlatCollar)
@@ -90,7 +92,8 @@ theorem exists_productChart (d : FlatCollar)
     (_hmean : ContDiffOn ℝ ∞ d.mean d.W)
     (_hmean_inv : ∀ y : E3, ∀ φ : ℝ, d.mean (rotatePoint d.o d.e φ y) = d.mean y)
     (_hmean_zero : ∀ x ∈ leaf d.V d.s d.t₀, d.mean x = 0)
-    (_hdmean : ∀ x ∈ leaf d.V d.s d.t₀, fderiv ℝ d.mean x = fderiv ℝ d.Ψ x) :
+    (_hdmean : ∀ x ∈ leaf d.V d.s d.t₀, fderiv ℝ d.mean x = fderiv ℝ d.Ψ x)
+    (_hmean_reg : ∀ y ∈ d.W, fderiv ℝ d.mean y ≠ 0) :
     ∃ (χ : ℝ × ℝ × ℝ → E3) (L ε : ℝ), ∀ F : ℝ → ℝ,
       IsProductChart ({ d with χ := χ, L := L, ε := ε, F := F } : FlatCollar) := sorry
 
@@ -137,6 +140,21 @@ theorem exists_collar (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
   exact ⟨Metric.thickening δ (leaf V s t₀), Metric.isOpen_thickening, fun y hy => (hsub hy).1,
     fun y hy φ => rotatePoint_mem_thickening h.unit hinv hy φ, fun y hy => (hsub hy).2,
     Metric.self_subset_thickening hδ _⟩
+
+/-- **Shrinking the collar** so that `dψ̄ ≠ 0` on it (X155 §1, "Shrink so `dψ ≠ 0`"): a smooth
+`f` on `W` with `df ≠ 0` on the compact invariant `S` has `df ≠ 0` on a thickening of `S`. -/
+theorem exists_subcollar {S W : Set E3} {f : E3 → ℝ} (he : ‖e‖ = 1) (hS : IsCompact S)
+    (hSinv : ∀ x ∈ S, ∀ v : ℝ, rotatePoint o e v x ∈ S) (hW : IsOpen W) (hSW : S ⊆ W)
+    (hf : ContDiffOn ℝ ∞ f W) (hfS : ∀ x ∈ S, fderiv ℝ f x ≠ 0) :
+    ∃ W' : Set E3, IsOpen W' ∧ W' ⊆ W ∧ (∀ y ∈ W', ∀ φ : ℝ, rotatePoint o e φ y ∈ W') ∧
+      S ⊆ W' ∧ ∀ y ∈ W', fderiv ℝ f y ≠ 0 := by
+  have hc : ContinuousOn (fderiv ℝ f) W := hf.continuousOn_fderiv_of_isOpen hW (by simp)
+  have hT : IsOpen (W ∩ fderiv ℝ f ⁻¹' {0}ᶜ) :=
+    hc.isOpen_inter_preimage hW isOpen_compl_singleton
+  obtain ⟨δ, hδ, hsub⟩ := hS.exists_thickening_subset_open hT fun x hx => ⟨hSW hx, hfS x hx⟩
+  exact ⟨Metric.thickening δ S, Metric.isOpen_thickening, fun y hy => (hsub hy).1,
+    fun y hy φ => rotatePoint_mem_thickening he hSinv hy φ, Metric.self_subset_thickening hδ S,
+    fun y hy => (hsub hy).2⟩
 
 end Join
 
@@ -288,8 +306,8 @@ theorem gradient_comp {ψ : ℝ → ℝ} {c : ℝ} {x : E3} (hψ : HasDerivAt ψ
   simp only [gradient]
   rw [show (fun y => ψ (s y)) = ψ ∘ s from rfl, h.fderiv, map_smul]
 
-/-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1), from B4.1a, B4.1c, B4.1d and the
-product chart. -/
+/-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1), from B4.1a, B4.1d and the product
+chart. -/
 theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41d : TranslationDefect)
     {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
     (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -365,12 +383,24 @@ theorem exists_flatCollar_pos (h41a : FamilyTranslation) (h41d : TranslationDefe
   obtain ⟨hm, hminv, hm0, hdm⟩ := FlatFrontierMean.mean_props hV'o h.unit hprim
     hfront.translation.action.generator_smooth (hfront.band.label.compact t₀ ht₀J) hjinv hflat
     hcent hW hWV hWst hWj
+  have hreg0 : ∀ x ∈ leaf V' s t₀,
+      fderiv ℝ (actionMean (rotatePoint o e) fun x => ψ (s x)) x ≠ 0 := by
+    intro x hx
+    rw [hdm x hx]
+    apply fderiv_ne_zero_of_gradient_ne_zero
+    have hsd : DifferentiableAt ℝ s x :=
+      (L.smooth.contDiffAt (L.isOpen.mem_nhds hx.1.1)).differentiableAt (by simp)
+    rw [gradient_comp (hψd (s x) hx.1.2) hsd]
+    exact smul_ne_zero (hwJ _ hx.1.2).ne' (L.regular x hx.1.1)
+  obtain ⟨W₁, hW₁, hW₁W, hW₁st, hW₁j, hW₁r⟩ := exists_subcollar h.unit
+    (hfront.band.label.compact t₀ ht₀J) hjinv hW hWj hm hreg0
   -- the chart
   let d₀ : FlatCollar := ⟨V', B, p, s, J, X, M, N, Φ, Z, o, e, t₀, w, fun x => ψ (s x),
-    fun a => A₀ (Function.invFunOn ψ J a), l, W, fun _ => 0, 1, 1, fun _ => 0⟩
+    fun a => A₀ (Function.invFunOn ψ J a), l, W₁, fun _ => 0, 1, 1, fun _ => 0⟩
   obtain ⟨χ, Lm, ε, hc⟩ := exists_productChart d₀ hfront hbelow' hjet
     (hw.mono hJ.1) hwJ hprim hrad hcent hprof hpair (hl.mono fun _ hx => hx.1)
-    (fun x hx => hform x hx.1) hZR hjinv hW hWV hWst hWax hWj hm hminv hm0 hdm
+    (fun x hx => hform x hx.1) hZR hjinv hW₁ (hW₁W.trans hWV) hW₁st
+    (fun y hy => hWax y (hW₁W hy)) hW₁j (hm.mono hW₁W) hminv hm0 hdm hW₁r
   -- the slab maxima
   let F : ℝ → ℝ := fun τ =>
     sSup ((fun y => ‖(Z - rotationField o e) y‖) '' (χ '' FlatCollar.strip τ))
