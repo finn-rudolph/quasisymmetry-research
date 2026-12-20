@@ -1,0 +1,7 @@
+seed 1: D^2F(0) = 2  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+seed 2: D^2F(0) = 4/9  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+seed 3: D^2F(0) = -12/5  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+seed 4: D^2F(0) = -2/9  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+seed 5: D^2F(0) = 0  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+seed 6: D^2F(0) = -23/6  matches N2 formula: True;  D^4F(0) matches N4 formula: True
+ALL OK
