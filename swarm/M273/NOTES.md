@@ -1,4 +1,4 @@
-STATUS 03:40 | now: rewriting cost_map.md with the measurement | since last: analyze_main.py (calibration, faithfulness, nodes, profile classes); measure.py drops e-notation profile values, recovered from tails; 13's data = typeclass inference ~90 %, 21/23/25/27 checks = kernel ~100 %; INBOX read | next: cost_map.md, result.md, sync
+STATUS 03:47 | now: DONE; final sync | since last: cost_map.md rewritten on the measurement, result.md written (giants: not needed), companions.tsv with own / kernel / typeclass columns; INBOX read | next: none (giants decision is the user's)
 
 # M273 notes
 
@@ -22,9 +22,13 @@ STATUS 03:40 | now: rewriting cost_map.md with the measurement | since last: ana
 - whatif --measured: critical path 87,637 s (24.3 h) now with Mid 2,222 + RawTangent 2,737; split -> 73,868 s; 20's
   chain 74,741 -> 5,658 s (Mid > Corrections). Caveat stronger now: typeclass time may sit in the definitions.
 
-## RESUME HERE (paused 10:46; about 50 min of the 4 h budget used)
-Waiting for: M273/main = 33713390 (pending since 10:10), and the user's decision on M273/giants (held "until the
-cost map is in"; cost_map.md section 9 recommends the narrowed run).
+## Done 20 Dec: steps 1-2 below completed (main merged; cost_map.md and result.md rewritten)
+Only the user's giants decision is open. cost_map section 9 now recommends **no giants**: the measured run shows each
+family's mechanism, and the open question (where 13's typeclass time sits) needs a Lean-editing lane's RawTangent
+experiment, not a cumulative profile. If the user still wants giants, fix `PROF_RE` in cluster/measure.py to
+`[\d.e+-]+` first, then step 4.
+
+Old plan (paused 10:46 on 19 Dec), kept for the record:
 1. Read INBOX.md and `swarm/sw jobs M273`. Strip any user names or home paths from logs before committing anything.
 2. **main returned.**
    - Extract `../out/M273/main/M273_main.tgz` into `scratch/M273/main/`. Check the smoke results, the number of
