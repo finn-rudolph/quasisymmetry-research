@@ -1,4 +1,4 @@
-STATUS 10:03 | now: PAUSED waiting for X315/weights on 8ba1846 | since last: all 117 outputs checked, all 19 affected modules covered by requested targets | next: analyze weights and finish
+STATUS 16:14 | now: validating the final cluster return | since last: 33835183 passed on 8ba1846 with 23 axiom reports | next: check all six pairs and finish result.md
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
 frozen files. Deadlines use workstation time, 13:55 on resumption, cores 12-13 (shared) and 4 GB.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
@@ -109,7 +109,7 @@ write result.md. Keep the raw exports and build logs out of git.
   including the real Nat.add_comm axiom report. The 2df7ddd project is
   read only. Only keep the extension with a successful build and gains.
 
-## RESUME HERE
+## Second pause (resolved)
 
 Paused at 10:03 on 20 Dec under rules/LANE.md (Cluster 3). X315/weights
 requested in 5798962 at 09:59, awaiting ORCH. All local runs have ended.
@@ -153,3 +153,12 @@ swarm/sw run X315 swarm/X315/weight_build.py LOGS SLURM_TXT > swarm/X315/weight_
   job results per root in result.md as PROOF_LANE End and pressure guide
   say, then commit, sync and finish. The orchestrator runs the integrated
   check before merging. Make no claims of independent review.
+
+## 16:14 resumed
+
+Read the 16:13 inbox entry. X315/weights returned successfully in job
+33835183 after the quota failure of 33833117. Follow the newest instruction
+to retain only summaries and hashes of the weights outputs. No raw files.
+Deadline 20:03 workstation time. Cores 12–13 shared, memory 4 GB.
+The updated proof lane rule on origin/swarm requires returning to any
+named unfinished lemmas. There are none in this lane.
