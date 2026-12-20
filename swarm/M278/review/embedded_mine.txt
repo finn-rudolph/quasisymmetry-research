@@ -1,0 +1,5 @@
+closure |gamma(L) - gamma(0)| = 8.288039123900325e-13  length 11.584361330530077
+k in [0.52997, 1.88689]; separations < pi/k_max = 1.6650 excluded by Schur
+min distance at arclength separation >= 1.6650: 0.153374 (sample spacing 3.86e-04); lower bound 0.152602 > 0
+diameter 2.4302635671307597
+torsion range -2.5125929291918427 0.15551164497395306

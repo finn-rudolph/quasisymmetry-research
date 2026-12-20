@@ -1,0 +1,6 @@
+Q2 max k-power 2  max ki-power 4
+Q3 max k-power 4  max ki-power 10
+C32 max k-power 4  max ki-power 6
+Q4 max k-power 6  max ki-power 16
+C42 max k-power 6  max ki-power 12
+C43 max k-power 6  max ki-power 8

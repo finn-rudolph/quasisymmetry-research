@@ -1,0 +1,21 @@
+('Q4', -2, 0) main factor: degrees (A, v, y) [3, 6, 3]
+('Q4', 0, 0) main factor: degrees (A, v, y) [4, 6, 3]
+('Q3', 0, 0) main factor: degrees (A, v, y) [3, 4, 2]
+polished: ['1.00008024385743', '0.372188491659524', '6.82590857371281']  residuals ['-1.88e-37', '-1.05e-33', '-1.41e-37']  b3C = 0.2935583367  4W^3/243 = 0.2935583367  j2 = 1.797030606
+polished: ['2.09728605032101', '0.792792474799126', '0.0828398728826221']  residuals ['1.18e-38', '7.52e-37', '2.57e-39']  b3C = 0.0003924757729  4W^3/243 = 0.0003924757729  j2 = 0.03611396457
+deg Res_y(F,G), Res_y(F,J): 12 21 9 15
+gcd of the two y-resultants: 46656*(A - 1)*(A + 1)*(9*v**2 + 1)
+nontrivial factors: [(10, 19)] [(1, 2), (6, 11)]
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 2 real roots > 1: []
+  A-factor degree 2 real roots > 1: []
+  A-factor degree 30 real roots > 1: []
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 1 real roots > 1: []
+  A-factor degree 4 real roots > 1: []
+  A-factor degree 58 real roots > 1: [1.00008024386, 2.09728605032]
+  A-factor degree 134 real roots > 1: [1.00009203379, 1.00069480260]
+real common zeros with A > 1, y > 0: [(1.000080244, 0.372188492, 6.825908574), (2.09728605, 0.792792475, 0.082839873)]
