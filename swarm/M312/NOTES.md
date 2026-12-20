@@ -1,4 +1,4 @@
-STATUS 14:52 | now: done: QS.CauchyKovalevskaya proved except the named lemma CK.quasilinearLocal; result.md written | since last: quasilinear reduction, proof.md, checks | next: none (lane complete)
+STATUS 14:56 | now: done: QS.CauchyKovalevskaya proved except the named lemma CK.quasilinearLocal; result.md written | since last: merged origin/swarm 742def1 (M315 normalCoordinates), rebuilt CK + Curve + Witness, fit and axioms re-checked | next: none (lane complete)
 # M312 notes
 
 Task (13:58 scope change): prove `QS.CauchyKovalevskaya` (`lean-pressure/QS/Lib/CauchyKovalevskaya.lean`), statement

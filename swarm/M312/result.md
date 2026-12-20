@@ -1,6 +1,8 @@
 # M312 · result: `QS.CauchyKovalevskaya`
 
-The Lean revision is `549a080` on branch M312. It includes origin/swarm at `d65be65` (X320 merged). The task
+The Lean revision is `549a080` on branch M312, merged with origin/swarm at `742def1` (which includes M315's
+`normalCoordinates` proof) in the commit that adds this line. The Lean files did not change in that merge, and
+the checks below were re-run after it. The task
 is the 13:58 scope change: prove `QS.CauchyKovalevskaya` from `lean-pressure/QS/Lib/CauchyKovalevskaya.lean`,
 with its statement unchanged. The proofs are in [proof.md](proof.md).
 
@@ -30,7 +32,8 @@ a formalization plan.
 
 **This is the only open obligation of the theorem, and it is new.** Neither `QS.CauchyKovalevskaya`
 nor its new lemmas inherit any other obligation. `QS.CK.normalCoordinates`
-(`CauchyKovalevskayaCurve.lean`, M315's) is separate and still `sorry`. I did not touch it.
+(`CauchyKovalevskayaCurve.lean`, proved by M315) is separate. In the merged tree its axioms are
+`[propext, Classical.choice, Quot.sound]`. I did not touch it.
 
 ## What was done
 
@@ -105,14 +108,16 @@ None. `QS.CauchyKovalevskaya` is not in the register (it is in `QS/Lib`), and I 
 These are targeted cached builds under `swarm/sw lean-pressure M312`, within the 4 GB cap
 (`lean-pressure/README.md`, Proof checks).
 
-- `lake build QS.Lib.CauchyKovalevskaya QS.Lib.CauchyKovalevskayaCurve QS.Lib.CauchyKovalevskayaWitness`:
-  **Build completed successfully (4599 jobs).** The only warnings are `declaration uses 'sorry'` at
-  `CK.quasilinearLocal` and at the existing `CK.normalCoordinates`.
+- `lake build QS.Lib.CauchyKovalevskaya QS.Lib.CauchyKovalevskayaCurve QS.Lib.CauchyKovalevskayaWitness`,
+  after merging origin/swarm `742def1`: **Build completed successfully (4617 jobs).** The only warning
+  is `declaration uses 'sorry'` at `CK.quasilinearLocal`. M315's curve and tube files build unchanged
+  on top of the moved definitions, because `QS.Lib.CauchyKovalevskaya` re-exports `…Defs`.
 - `lake lean scratch/M312-fit.lean`, a copy of `swarm/X320/fit.lean`: no errors.
 - `lake lean scratch/M312-axioms.lean`, a copy of [axioms.lean](axioms.lean):
   - `QS.CauchyKovalevskaya`, `CK.periodicCauchyKovalevskaya`, `CK.localExistence` and
     `CK.quasilinearLocal`: `[propext, sorryAx, Classical.choice, Quot.sound]`;
-  - `CK.germUniqueness` and `CK.wave_witness`: `[propext, Classical.choice, Quot.sound]`.
+  - `CK.germUniqueness`, `CK.wave_witness` and `CK.normalCoordinates`:
+    `[propext, Classical.choice, Quot.sound]`.
 - Forbidden-construct scan (`lean-pressure/check.py`, `forbidden`) on the five CK files
   (`CauchyKovalevskaya`, `…Defs`, `…Local`, `…Unique`, `…Glue`): no hits. The only `sorry` is the whole
   proof of the named lemma `CK.quasilinearLocal`.

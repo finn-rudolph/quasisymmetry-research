@@ -13,3 +13,4 @@ import QS.Lib.CauchyKovalevskayaWitness
 #print axioms QS.CK.localExistence
 #print axioms QS.CK.quasilinearLocal
 #print axioms QS.CK.wave_witness
+#print axioms QS.CK.normalCoordinates
