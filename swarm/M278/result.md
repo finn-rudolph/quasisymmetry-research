@@ -24,6 +24,8 @@ Lane M278, 20 Dec 2026. All levels below are **internally checked** (CLAIM until
    - Closure on $\Gamma_3$ is again arithmetic: the lines meet at discrete parameters.
    - **Not proved:** that every cubic-first solution with shear lies on a conic. X158's proof of this does not
      transfer: one of its local exclusions fails when $j_2\ne0$ ([§3.5](#35-the-reduction-to-the-conic-with-shear)).
+   - The natural non-conic candidate is empty: X151's "quadratic in a sinusoid" carries **no third-order solution
+     at all** on a real arc, for any profile constants and any shear (exact; rows confirmed in a second engine).
 3. **Over a circular axis every fourth-order QS jet is axisymmetric through order four**, for $w_0\ne0$ and for
    $w_0=0$, in both conventions. At $w_0=0$ also $p_\psi(0)=p_{\psi\psi}(0)=0$, $I_2=0$, $\beta_1=0$.
 
@@ -270,7 +272,55 @@ Reading of the changed line. With $H\ne0$, a divergent-spin place of ratio $-1$ 
 So the one configuration that X158's method does not exclude with shear is: third harmonic, divergent spin
 ($\tau\sim t\,k$ at large curvature), ratio $-1$. The natural candidate is X151 J's "quadratic in a sinusoid"
 ([spin.md (J4)](../X151/spin.md#a-quadratic-in-a-sinusoid)), on which pairs of index one and three are polynomial.
-It has not been tested here.
+
+**The sinusoid is empty at third order (exact).** In a parametrization without inverse polynomials
+($t=T/e$, $\zeta=Z/e$, $e=1-c^2=1/v$, $M=me$):
+
+```math
+K=\frac{T^2-T-M}{Mc},\qquad Z^2=(1-c^2)(T+M)-T^2,\qquad DT=-nZ,\quad DZ=n\big(T-\tfrac{1-c^2}2\big),\qquad
+x=-n\sigma=\frac{n(T-1)Z}{T^2-T-M},
+```
+
+and $\tau$ from Riccati with $I_2$ free. Then $f=K(1+\sigma^2)+1/K$ is affine in $T$ and $\tau\sim k$ at large
+curvature (checked by the engine): this is (J4) with ratio $-1$.
+
+1. [sinusoid.py](sinusoid.py): X87's recurrence on this ring, shear free. Level 2 gives 9 coefficient equations,
+   level 3 gives 42 more. The cubic pairs do not enter these levels.
+2. [sinusoid_solve.py](sinusoid_solve.py) → [sinusoid_solve_3.txt](sinusoid_solve_3.txt): $b_{11}=0$, $c_{21}=c_{03}$,
+   and $b_{20},b_{02},\mathrm{pp},c_{30},c_{12},I_4,j_2$ are solved with pivots that are monomials in $c,M,n$. Left over:
+   two level-2 polynomials $G_1,G_2$ and four level-3 polynomials in $(c,M,n,I_2)$. Ten further level-3 equations are
+   multiples of $G_2$.
+3. [sinusoid_p4.py](sinusoid_p4.py) → [sinusoid_p4.txt](sinusoid_p4.txt): with $N=n^2$, $\rho=I_2/n$ one has
+   $G_i=Nq_i(\rho)+k_i$ and $k_2=16M^2c^3\ne0$. So $N=-k_2/q_2$ and $E_0=q_1k_2-q_2k_1$ is quadratic in $\rho$.
+   Eliminating $\rho$ from the four level-3 polynomials gives four irreducible $S_i(c,M)$ of bidegrees
+   $(32,10),(34,13),(32,10),(28,8)$.
+4. [sinusoid_p4_gcd.py](sinusoid_p4_gcd.py) → [sinusoid_p4_gcd.txt](sinusoid_p4_gcd.txt) (FLINT, over $\mathbb Z$):
+   $\gcd_c$ of the three resultants $\operatorname{Res}_M(S_4,S_i)$ is
+   $c^{58}(c^2-1)^{104}(c^2+3)^2(7c^2+9)^4$.
+
+So a solution needs $c\in\{0,\pm1\}$ or $c^2\in\{-3,-9/7\}$. None has a real moving arc:
+- $c=0$ is not in the family; $c=\pm1$ gives $f=\mp2$ constant, hence $K=1$, no motion;
+- on a real moving arc $f$ is real and not constant, $T-1=(f+c+1/c)/\alpha$ with $\alpha=(1-c^2)/(cM)$, and $K$ is a
+  real quadratic in $f$ with leading coefficient $1/(\alpha(1-c^2))$ and next coefficient
+  $(\alpha+2(c+1/c))/(\alpha(1-c^2))$. For $c^2$ real this makes $\alpha$ and $c+1/c$ real; for $c^2<0$ that
+  forces $c^2=-1$.
+
+**Proposition 3.** *No real moving arc of the sinusoid family (J4) satisfies Riccati and $Q_2=C_{32}=Q_3=0$, whatever
+the profile constants and the shear.* In particular no cubic-first jet lives on it. (This also rejects the sinusoid
+in X151 J without its order-one profile formulas.)
+
+Second engine: [cross_check_sinusoid.py](cross_check_sinusoid.py) → [cross_check_sinusoid.txt](cross_check_sinusoid.txt).
+At a real point of $\{G_1=G_2=0\}$ ($c=3$, $M=1/2$) X162's Cartesian rows give $Q_2=0$ to $10^{-47}$, and $C_{32}$,
+$Q_3$ agree with engine 1 to $10^{-44}$ at three arclengths and are of size $10^3$–$10^4$.
+
+**What is still missing for (K).** X158 L §4 puts a ratio $-1$ divergent-spin arc on the sinusoid through X151's
+compact-curve argument (J1)–(J4). With shear and a third harmonic three steps of that argument are not available:
+1. the exclusion of the fractional exponent $3/2$ (X151 uses $N$ through order $5/2$; the third harmonic now enters
+   $N$ from order one, with amplitude fixed by $H$);
+2. "all infinities have the same type": the comparison uses the profile table at $H=0$;
+3. X158 L §5 (no ordinary pole beside a bounded logarithmic pole) uses the same table.
+
+If these three transfer, Proposition 3 closes the divergent case and (K) holds.
 
 ### 3.6 Quadratic-first transport with shear: the surface $\Sigma$
 
@@ -333,6 +383,8 @@ $\Gamma_0,\Gamma_1$ this is in `3a5e47e5`, `cba99382`. At $n=0$ the same holds w
 | $\lambda=4$, $2/3$ impossible | exact | `conic_shear.py` |
 | Meeting points on $\Gamma_3$; none at the $4/3$ points | numerical (RK4) | [closure_scan2.txt](closure_scan2.txt), `points43.py` |
 | X158 L with shear: which faces change | exact | `audit_log.py`, `audit_lift.py` |
+| Sinusoid (J4): no third-order solution on a real arc | exact | [sinusoid_solve_3.txt](sinusoid_solve_3.txt), [sinusoid_p4.txt](sinusoid_p4.txt), [sinusoid_p4_gcd.txt](sinusoid_p4_gcd.txt) |
+| Sinusoid rows in a second engine | numerical, 50 digits | [cross_check_sinusoid.txt](cross_check_sinusoid.txt) |
 | $\Sigma$: pivots, $F_q$, $V+j_2$ | exact | [quad_shear.txt](quad_shear.txt), [sigma_scan.txt](sigma_scan.txt) |
 | Closed embedded example on $\Sigma$ | numerical ($10^{-11}$) | [sigma_closed_2_3.txt](sigma_closed_2_3.txt) |
 | Its rows in a second engine | numerical, 50 digits | [cross_check_sigma.txt](cross_check_sigma.txt) |
@@ -347,6 +399,11 @@ swarm/sw run M278 swarm/M278/conic_shear.py 4 1
 swarm/sw run M278 swarm/M278/conic_shear.py 2/3 3
 swarm/sw run M278 swarm/M278/sigma_closed.py 1.92 0.472 2 3
 swarm/sw run M278 swarm/M278/frenet_check.py swarm/M278/sigma_closed_2_3.json
+swarm/sw run M278 swarm/M278/sinusoid.py 2,3,4 1 3
+swarm/sw run M278 swarm/M278/sinusoid_solve.py swarm/M278/sinusoid_eqs_2,3,4_13.json 3
+swarm/sw run M278 swarm/M278/sinusoid_p4.py swarm/M278/sinusoid_solved_2,3,4_13.json
+swarm/sw run M278 swarm/M278/sinusoid_p4_gcd.py
+swarm/sw run M278 swarm/M278/cross_check_sinusoid.py
 ~~~
 
 (`cross_check_sigma.py` takes `swarm/M278/sigma_closed_2_3.json` as argument; `res43.py` reads
@@ -368,9 +425,10 @@ swarm/sw run M278 swarm/M278/frenet_check.py swarm/M278/sigma_closed_2_3.json
 ## 6. What failed or is unfinished
 
 - **(K) is not proved.** Scope: cubic-first, $j_2\ne0$, $p_\psi(0)\ne0$. Shown: on the conic ansatz the list is
-  complete; X158 L §3 and the $-3/4$ part of §4 survive; the ratio $-1$ exclusion fails. Not shown: that no
-  divergent-spin geometry with a third harmonic exists. This could add geometries to case (b) of Theorem 1, even a
-  two-parameter family.
+  complete; X158 L §3 and the $-3/4$ part of §4 survive; the local ratio $-1$ exclusion fails; the sinusoid itself is
+  empty (Proposition 3). Not shown: the three transfer steps listed at the end of
+  [§3.5](#35-the-reduction-to-the-conic-with-shear). Until then case (b) of Theorem 1 may miss cubic-first
+  geometries with a third harmonic and shear.
 - **Quadratic-first with shear off the matched conic** (literal jets only): not examined.
 - **$w_0=0$ forces a circle** is taken from `365e972e`, proved for fields with $E=o(r^3)$. Its proof (X156's two
   moments) uses finite-order inputs, so the jet version is plausible, but I did not re-derive it for jets.
@@ -384,11 +442,11 @@ swarm/sw run M278 swarm/M278/frenet_check.py swarm/M278/sigma_closed_2_3.json
 
 ## 7. Not pursued; what I would do next
 
-1. **Test the sinusoid (J4) with shear and both cubic pairs** in the same engine (ring: $t,\zeta$ with
-   $\zeta^2=t(1-t)+m$, $aK=t(t-v)-vm$). One to two hours on the workstation. Decides whether the open case of §3.5 is
-   empty on its natural candidate.
-2. **Prove (K)**: redo X158 L §4 (ratio $-1$) and §5 with $H$ free, as X151 level5.md did for the particular
-   branch ("Excluding mixtures"). A day; referee-heavy.
+1. **Prove (K)**: the three transfer steps of §3.5. Step 1 is one indicial computation in X158's `logarithmic.py`
+   with the third-harmonic term of $N$ added (its amplitude is $-2iHn^3/5$ at order one). Steps 2, 3 need the profile
+   table with $H$ (X151 [level5.md](../X151/level5.md) "Excluding mixtures" has the shifts $-H/5$, $H/3$ for the
+   particular branch). A day; referee-heavy.
+2. The level-4 equations on the sinusoid are computed (`sinusoid_eqs_2,3,4_13.json`, 103 equations) but not needed.
 3. **Decide the convention with the user**, then certify the closed example on $\Sigma$ by interval Taylor
    integration (X158's `closure.py` does this for one point). Half a day.
 4. **Third order (M277):** look for first-pair transport with shear at literal P4; by the pattern above it should add

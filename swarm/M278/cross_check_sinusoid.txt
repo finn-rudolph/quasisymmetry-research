@@ -1,0 +1,25 @@
+point of the level-2 surface: c=3.0 M=0.5 n=1.320167605190090095906624 I2=-1.952304195842366272967019
+   G1, G2 = 5.5075e-47 4.5731e-48
+   b11 = 0.0
+   b20 = 3.4493693890005658626
+   b02 = -10.993370657346134924
+   pp = 12.154686279932244258
+   c21 = 0.0
+   c30 = 39.775607944088083696
+   c12 = -175.38783207651044999
+   I4 = -299.10369399903815442
+   j2 = -19.440266682726432251
+l=0.37: Riccati defect of the data 3.74e-50
+      Q2: engine 2 = -2.9934964753032591237e-48   engine 1 = -3.9981030887601016722e-48   difference 1.0e-48
+      C32: engine 2 = -689.82584280625244269   engine 1 = -689.82584280625244269   difference -4.11e-48
+      Q3: engine 2 = 5398.0293849432732495   engine 1 = 5398.0293849432732495   difference -1.75e-46
+l=1.21: Riccati defect of the data -1.34e-50
+      Q2: engine 2 = -9.4936602502474789351e-48   engine 1 = -1.1388598511665357409e-47   difference 1.89e-48
+      C32: engine 2 = -2999.8498719978254023   engine 1 = -2999.8498719978254023   difference -1.15e-46
+      Q3: engine 2 = 9302.4819488788780224   engine 1 = 9302.4819488788780224   difference -4.8e-45
+l=2.6: Riccati defect of the data -1.34e-51
+      Q2: engine 2 = -9.8999204861814926733e-48   engine 1 = -1.5256417933533846787e-47   difference 5.36e-48
+      C32: engine 2 = -5365.0816721306902044   engine 1 = -5365.0816721306902044   difference -5.04e-46
+      Q3: engine 2 = 15254.085599898563049   engine 1 = 15254.085599898563049   difference -3.13e-45
+worst |Q2| in engine 2: 9.9e-48 ; worst engine difference: 4.8e-45 ; least max(|C32|,|Q3|): 5398.0
+PASS: engines agree on the sinusoid; Q2 = 0 on the level-2 surface; the level-3 rows do not vanish there

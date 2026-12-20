@@ -1,4 +1,4 @@
-STATUS 08:05 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: result.md written (first full version); next test = sinusoid ansatz for the open reduction (K) | since last: closure_scan2 (meeting points on Gamma_3, both components), Gamma_3 passes through X31's a=2 point and X158's point, theorem drafted in strict and literal conventions | next: sinusoid test if it fits, then final sync
+STATUS 08:20 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: second-engine check of the two lambda = 4/3 points | since last: sinusoid (X151 J4) tested with free shear: NO third-order solution on a real arc (exact elimination, gcd c^58 (c^2-1)^104 (c^2+3)^2 (7c^2+9)^4; rows agree with X162's engine to 1e-44); result.md updated (Proposition 3, remaining steps for (K)) | next: lambda = 4/3 cross-check, look at M277 components, final sync
 
 # M278 notes
 
@@ -66,3 +66,9 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
 ## Open, in order
 1. Sinusoid ansatz (X151 spin.md (J4)) with shear and cubic pairs: the only case X158 L does not exclude with shear.
 2. (K) itself. 3. Interval certificate of the closed example on Sigma. See result.md Sec. 7.
+- 08:06-08:14 sinusoid. `sinusoid.py` (ring T, Z, k, Di; K = (T^2-T-M)/(Mc)); levels 2,3,4 in 5 s (154 equations).
+  `sinusoid_solve.py ... 3`: monomial pivots; 2 + 4 constraints in (c, M, n, I2). `sinusoid_p4.py`, `sinusoid_p4_gcd.py`:
+  no common zero except c in {0, +-1}, c^2 in {-3, -9/7}; none has a real moving arc (K real quadratic in real f forces
+  alpha = (1-c^2)/(cM) and c + 1/c real). `cross_check_sinusoid.py`: PASS (Q2 = 0 to 1e-47, C32/Q3 agree to 1e-44).
+  Meaning: the candidate left open by the ratio -1 audit is empty already at P4, independent of cubic pairs. (K) still
+  needs: 3/2 exponent exclusion with third harmonic in N, single-type argument with H, X158 L Sec. 5 with H.
