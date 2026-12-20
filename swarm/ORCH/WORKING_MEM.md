@@ -61,6 +61,11 @@ was already running and continues.
    (collar, cb833b77) is the bulk; next lane proposed: L1, the B4 split.
 11. **M280** (B4 split for QS.Rigidity; repository, Fable 5.2 xhigh, cores 2-3, 3 GB, 4 h; the user's go 20 Dec):
    brief writer started 07:14; launch when ready. Opus referee when it ends.
+**Standing decisions of the user, 20 Dec 07:15:** (a) freeze a statement on a FAITHFUL careful review without
+asking (reopening a frozen row still needs the user's go); (b) when Lean proof writing is ready, start **Opus xhigh**
+proof writers (M numbers, `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh`) without asking. Plan for
+QS.Rigidity: after X316's freeze, P0 (assembly) and proof lanes for B1, B2, B3, B5; B4's lanes after M280 (split)
+and its statements. Mind the 12 GB slice: Lean lanes need 3-4 GB each.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
