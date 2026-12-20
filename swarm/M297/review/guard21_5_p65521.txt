@@ -1,0 +1,33 @@
+T ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 7850 ->  ok=True 4.1s reduce(1,G) = 0  dim = -1
+T + 57671 ->  ok=True 4.4s reduce(1,G) = 0  dim = -1
+T + 181 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 65340 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 10137 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T + 55384 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T^2 + 10301 ->  ok=True 0.6s reduce(1,G) = 0  dim = -1
+T^2 + 35563 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T^2 + 31424*T + 27692 ->  ok=True 2.9s reduce(1,G) = 0  dim = -1
+T^2 + 34097*T + 27692 ->  ok=True 2.8s reduce(1,G) = 0  dim = -1
+T + 24297 ->  ok=True 0.6s reduce(1,G) = 0  dim = -1
+T + 41224 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T^2 + 28045*T + 22584 ->  ok=True 2.8s reduce(1,G) = 0  dim = -1
+T^2 + 37476*T + 22584 ->  ok=True 3.0s reduce(1,G) = 0  dim = -1
+T + 15330 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T + 50191 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T^2 + 8670*T + 43179 ->  ok=True 2.5s reduce(1,G) = 0  dim = -1
+T^2 + 56851*T + 43179 ->  ok=True 2.5s reduce(1,G) = 0  dim = -1
+T^3 + 6740*T^2 + 54017*T + 10429 ->  ok=True 6.4s reduce(1,G) = 0  dim = -1
+T^3 + 58781*T^2 + 54017*T + 55092 ->  ok=True 7.6s reduce(1,G) = 0  dim = -1
+T + 13929 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T + 51592 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T + 14968 ->  ok=True 0.3s reduce(1,G) = 0  dim = -1
+T + 21801 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T + 43720 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T + 50553 ->  ok=True 0.4s reduce(1,G) = 0  dim = -1
+T^2 + 38177 ->  ok=True 0.8s reduce(1,G) = 0  dim = -1
+T^2 + 43621 ->  ok=True 0.7s reduce(1,G) = 0  dim = -1
+T^2 + 26271*T + 65520 ->  ok=True 2.2s reduce(1,G) = 0  dim = -1
+T^2 + 39250*T + 65520 ->  ok=True 2.3s reduce(1,G) = 0  dim = -1
+T^2 + 1356 ->  ok=True 0.5s reduce(1,G) = 0  dim = -1
+T^2 + 53264 ->  ok=True 0.6s reduce(1,G) = 0  dim = -1

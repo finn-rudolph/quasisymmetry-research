@@ -1,0 +1,12 @@
+    raise ValueError("no generators: msolve prints nothing for an empty list")
+ValueError: no generators: msolve prints nothing for an empty list
+[two_s N=3 rows=QCMNAB T=2/7 sign=T=3/5 pairs=1 n=1 p=65537] msolve 2.8s BASIS (g2, 5 elements); 
+VERDICT NOT UNIT (consistent) pairs 1234 nz []
+[two_s N=4 rows=QCMNAB T=2/7 sign=T=3/5 pairs=1 n=1 p=65537] msolve 6.6s BASIS (g2, 223 elements); 
+VERDICT NOT UNIT (consistent) pairs 1234 nz []
+[two_s N=5 rows=QCMNAB T=2/7 sign=T=3/5 pairs=1 n=1 p=65537] msolve 9.3s UNIT (g2, 1 elements); 
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+    raise RuntimeError("qslib.msolve writer self-check failed (%s): this is a bug in qslib" % back.report.summary())
+RuntimeError: qslib.msolve writer self-check failed (ERROR: header x1): this is a bug in qslib
+    raise RuntimeError("qslib.msolve writer self-check failed (%s): this is a bug in qslib" % back.report.summary())
+RuntimeError: qslib.msolve writer self-check failed (ERROR: header x1): this is a bug in qslib

@@ -1,0 +1,13 @@
+[two_s N=4 rows=QCMN T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 2.6s BASIS (g2, 240 elements); input sha256 9a4324bb6264cc9b; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.05 GB
+VERDICT NOT UNIT (consistent) pairs 1 nz []
+Singular dim: 4
+[two_s N=5 rows=QCMN T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 5.2s UNIT (g2, 1 elements); input sha256 dc474fd16c8776a6; msolve 0.11.0 /usr/bin/msolve; 3.5 s; peak 0.14 GB
+VERDICT UNIT (inconsistent) pairs 1 nz []
+[two_s N=5 rows=QCMNAB T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 11.6s UNIT (g2, 1 elements); input sha256 9a939211250f40b5; msolve 0.11.0 /usr/bin/msolve; 2.8 s; peak 0.10 GB
+VERDICT UNIT (inconsistent) pairs 1 nz []
+[two_s N=5 rows=QCMNAB T=j1/1 sign=- pairs=1 n=1 p=65537] msolve 266.8s UNIT (g2, 1 elements); input sha256 82abc1933214e269; msolve 0.11.0 /usr/bin/msolve; 258.4 s; peak 1.03 GB
+VERDICT UNIT (inconsistent) pairs 1 nz []
+[two_s N=5 rows=QCMNAB T=j1/2 sign=- pairs=1 n=1 p=65537] msolve 9.0s UNIT (g2, 1 elements); input sha256 d66a29e401d2d432; msolve 0.11.0 /usr/bin/msolve; 1.6 s; peak 0.09 GB
+VERDICT UNIT (inconsistent) pairs 1 nz []
+[two_s N=5 rows=QCMNAB T=2/7 sign=+ pairs=1 n=1 p=65537] msolve 10.3s UNIT (g2, 1 elements); input sha256 2600fd83d042d618; msolve 0.11.0 /usr/bin/msolve; 2.9 s; peak 0.09 GB
+VERDICT UNIT (inconsistent) pairs 234 nz []
