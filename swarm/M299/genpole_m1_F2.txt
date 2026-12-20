@@ -1,0 +1,31 @@
+family F2: xi = w - 1, kap0 = -i n / w;  p = ((2*w - 1)/2)/l + ...,  Y = (I*(2*w - 1)/2) l^-1 + ...
+Q2: series from l^-4, known to l^0  (1.6 s)
+C32: series from l^-5, known to l^-1  (1.8 s)
+Q3: series from l^-7, known to l^-3  (2.4 s)
+  Q2[l^-4] = 0
+  Q2[l^-3]: 4 terms; variables ['kap1', 'w', 'x0']
+      = 16*(w - 1/2)*(I*kap1*w**2 + n*x0)/(3*n)
+  Q2[l^-2]: 25 terms; variables ['I2', 'b11', 'kap1', 'kap2', 'n', 'w', 'x0', 'x1']
+      = (not factored)
+  Q2[l^-1]: 86 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  Q2[l^0]: 180 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'kap4', 'n', 'pp', 'w', 'x0', 'x1', 'x2', 'x3']
+      = (not factored)
+  C32[l^-5] = 0
+  C32[l^-4]: 6 terms; variables ['kap1', 'w', 'x0']
+      = 52*I*(w - 1/2)*(w + 1)*(I*kap1*w**2 + n*x0)/(3*n*w)
+  C32[l^-3]: 47 terms; variables ['I2', 'b02', 'b11', 'kap1', 'kap2', 'n', 'pp', 'w', 'x0', 'x1']
+      = (not factored)
+  C32[l^-2]: 160 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  C32[l^-1]: 449 terms; variables ['I2', 'b02', 'b11', 'b20', 'c12', 'j2', 'kap1', 'kap2', 'kap3', 'kap4', 'n', 'pp', 'w', 'x0', 'x1', 'x2', 'x3']
+      = (not factored)
+  Q3[l^-7] = 0
+  Q3[l^-6]: 8 terms; variables ['kap1', 'w', 'x0']
+      = -80*I*(w - 1/2)*(I*kap1*w**2 + n*x0)*(w**2 + 23*w/10 + 8/5)/(n**2*w)
+  Q3[l^-5]: 41 terms; variables ['I2', 'b11', 'kap1', 'kap2', 'n', 'w', 'x0', 'x1']
+      = (not factored)
+  Q3[l^-4]: 141 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  Q3[l^-3]: 347 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'kap4', 'n', 'pp', 'w', 'x0', 'x1', 'x2', 'x3']
+      = (not factored)

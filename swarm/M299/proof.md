@@ -235,7 +235,8 @@ exist there. `genpole.py` works on the raw rows with a general ansatz and shares
 
 **Proposition G′ (the other simple pole; exact, `genpole_alpha.py`, [genpole_alpha.txt](genpole_alpha.txt);
 checked as V5 on X162's raw rows and in M126's vacuum hierarchy).** Let $K=K_0+K_1\lambda+\cdots$ with $K_0\ne0$ and let $x$
-have a pole. Riccati forces $x=-1/\lambda+x_0+x_1\lambda+\cdots$; then $p=-1/\lambda+\cdots$ and $Y=y/\lambda+\cdots$,
+have a simple pole. If its residue is not $-1$, $Y$ has a double pole and the place is excluded by Proposition M
+(§6.2, $m=0$). So $x=-1/\lambda+x_0+x_1\lambda+\cdots$; then $p=-1/\lambda+\cdots$ and $Y=y/\lambda+\cdots$,
 $y=K_0x_0/n$. The leading coefficients $[\lambda^{-4}]Q_2$, $[\lambda^{-6}]C_{32}$, $[\lambda^{-8}]Q_3$ vanish
 identically, and
 $$[\lambda^{-5}]C_{32}=\frac{5K_0}{4n}[\lambda^{-3}]Q_2-9\,y\,(1+y^2),\qquad
@@ -253,8 +254,93 @@ exponents; the essential ends of the conics), and what happens on the surviving 
 coefficients through relative order 5 are printed by `genpole_y0.py` ([genpole_y0.txt](genpole_y0.txt)): $Q_2$ brings
 one equation and two new Laurent coefficients per order, and $C_{32}$, $Q_3$ lag two orders behind in the Laurent
 coefficients. `genpole_y0b.py` ([genpole_y0b.txt](genpole_y0b.txt)) shows that the orders 2, 3 and 4 of $C_{32}$
-and $Q_3$ are consequences of $E_2=[\lambda^{-2}]Q_2$ and $E_3=[\lambda^{-1}]Q_2$ (exact): the first possible
-condition is at relative order 5. The higher orders are treated in §6.1 below.
+and $Q_3$ are consequences of $E_2=[\lambda^{-2}]Q_2$ and $E_3=[\lambda^{-1}]Q_2$ (exact). Relative order 5 is
+§6.1.
+
+### 6.1 The branch $y=0$ of Proposition G through relative order 5
+
+Data: $K=\lambda^{-2}(-4+\kappa_1\lambda+\kappa_2\lambda^2+\cdots)$, $x=x_0+(x_0^2+n^2)\lambda+(x_0^3+n^2x_0)\lambda^2
++x_3\lambda^3+\cdots$ (this is $y=0$). `genpole_y0b.py` and `genpole_y0c.py` ([genpole_y0b.txt](genpole_y0b.txt),
+[genpole_y0c.txt](genpole_y0c.txt); sympy, exact) give:
+- $E_2=[\lambda^{-2}]Q_2$ is linear in $\mathrm{pp}$ with coefficient $\tfrac43(n^2+x_0^2)$ (numerator), and
+  $[\lambda^{-6}]C_{32}=-\tfrac3nE_2$, $[\lambda^{-7}]Q_3=-\tfrac{24x_0}{n^2}E_2$.
+- $E_3=[\lambda^{-1}]Q_2$ is linear in $(\kappa_3,x_4)$, coefficient of $\kappa_3$: $128n^2$. Relative orders 3 and 4
+  of $C_{32}$ and $Q_3$ are combinations of $E_2,E_3$ with polynomial multipliers.
+- Relative order 5: after $\mathrm{pp}$ and $\kappa_3$ are eliminated, $[\lambda^{-3}]C_{32}$ is linear in $x_4$ with
+  coefficient $-49152\,n^2(n^2+x_0^2)$ (numerator), and once $x_4$ is eliminated, $[\lambda^{-4}]Q_3$ vanishes
+  identically.
+
+So for $n^2+x_0^2\ne0$ the branch is consistent through relative order 5. $\mathrm{pp}$, $\kappa_3$, $x_4$ are
+determined, $x_0,\kappa_1,\kappa_2,x_3$ and $n,I_2,b_{20},b_{11},b_{02}$ are free, and the $c$-constants have not
+entered yet. No obstruction has been found on this branch. Whether one appears at higher order is open.
+
+### 6.2 Other singular places for two free functions
+
+General data, with formal (Puiseux) expansions at a place $\lambda=l-l_0=0$:
+$$K=\kappa_0\lambda^m(1+o(1)),\ \kappa_0\ne0,\ m\in\mathbb R,\qquad x=\xi\lambda^{-1}(1+o(1))\ \text{or }x\text{ regular}.$$
+Every monomial of a raw row then has a leading power $\lambda^{a+bm}$ (or $\lambda^{a+bm+cs}$ with a second exponent
+$s$ for $Y$). The scripts group the monomials by these exponents, find the lowest group on whole intervals of $m$
+(all tie points are examined), and factor its coefficient. All computations are exact.
+
+**Proposition M (generic mixed place; `genpole_mixed_m.py`, [genpole_mixed_m.txt](genpole_mixed_m.txt), checked
+against the integer runs of `genpole_mixed.py`, [genpole_mixed.txt](genpole_mixed.txt), $m=-6,\dots,2$).** Let $m<1$
+and $\xi(1+\xi)\ne0$. Then $Y=-\kappa_0\xi(1+\xi)/(2n)\,\lambda^{m-2}(1+o(1))$. For all $m<1$ the lowest groups are
+unique and
+$$[\lambda^{2m-6}]Q_2=\frac{\kappa_0^2\xi^2(1+\xi)^2}{6n^2}\,q_m(\xi),\qquad q_m=\xi^2+(23-11m)\xi+4(m-2)(m-5),$$
+$$[\lambda^{3m-8}]C_{32}=\frac{\kappa_0^3\xi^2(1+\xi)^2}{48n^3}\,c_m(\xi)\quad(c_m\text{ quartic in }\xi,\text{ printed}),
+\qquad \operatorname{Res}_\xi(q_m,c_m)=144(m-5)^2(m-2)^3(4m-9)(13m-31)^2 .$$
+The resultant has no root with $m<1$. **So $Q_2=C_{32}=0$ admit no such place**, whether $K$ has a pole ($m<0$), is
+regular and non-zero ($m=0$), or has a zero of order $0<m<1$. With $Q_3$ in place of $C_{32}$ one exponent,
+$m\approx-1.5231$, survives.
+At $m=-2$, $q_{-2}=\xi^2+45\xi+112$ (the hand balance of NOTES.md, now confirmed).
+
+**Zeros of $K$ (`genpole_zero_m.py`, [genpole_zero_m.txt](genpole_zero_m.txt)).**
+- If $m>1$ and $x$ has at most a simple pole, then $n^2K^{-2}$ dominates Riccati:
+  $Y=\frac n{2\kappa_0}\lambda^{-m}(1+o(1))$. On all of $m>1$ the lowest group of $Q_2$ is
+  $[\lambda^{-4m}]Q_2=n^4/(6\kappa_0^4)\ne0$, so **$Q_2$ alone excludes it**.
+- If $0<m<1$ and $x=o(1/\lambda)$, then $[\lambda^{-4}]Q_2=\tfrac23m^2(m+3)\ne0$.
+- If $\tfrac12<m<1$ and $\xi=-1$, then $[\lambda^{-4}]Q_2=\tfrac56m(m-2)^2\ne0$.
+- At $m=1$ (`genpole_mixed.txt`, [m1_third.txt](m1_third.txt), [genpole_m1_F1.txt](genpole_m1_F1.txt),
+  [genpole_m1_F2.txt](genpole_m1_F2.txt)) the leading coefficients of all three rows contain
+  $(\kappa_0^2\xi^2+n^2)(\kappa_0^2(\xi+1)^2+n^2)$, and their remaining factors have no common root. That last step
+  needs $Q_3$: $Q_2$ and $C_{32}$ alone leave $\xi=-44/29$. Two families survive:
+  - F1, $n=\pm i\kappa_0\xi$: the three lowest orders of $Q_2$, $C_{32}$, $Q_3$ vanish identically.
+  - F2, $n=\pm i\kappa_0(\xi+1)$: the next order requires $(2\xi+1)\,(\pm i\kappa_1(\xi+1)^2+n x_0)=0$.
+
+  On both, one of the complex strains $p\pm iY$ is regular. These are candidates for genuine places.
+
+**$x$ regular at a pole of $K$ (`genpole_xreg_m.py`, [genpole_xreg_m.txt](genpole_xreg_m.txt); `genpole_BC.py`).**
+Put $Y=y\lambda^s(1+o(1))$, $s\ge m$.
+- $-1<m<0$: $[\lambda^{-4}]Q_2=\tfrac23m^2(m+3)\ne0$. Excluded.
+- $m<-2$, $s\ne m/2$: the lowest group of $Q_2$ is a single non-zero term. Excluded.
+- $-2<m\le-1$, $s=-1$: $Q_2$ gives $y=\pm im/2$, and the leading coefficients of $C_{32}$ and $Q_3$ are multiples of
+  $Q_2$'s. At $m=-1$ ([genpole_B1.txt](genpole_B1.txt), [genpole_B1m.txt](genpole_B1m.txt)), after $Q_2$ is solved
+  order by order for $x_2,x_4,x_5$ (coefficients $\pm4i\kappa_0^2$, $\pm64i\kappa_0^4n$, $\pm320i\kappa_0^5n$),
+  $$[\lambda^{-4}]C_{32}=\pm\tfrac32\,i\,\kappa_0\ne0 .$$
+  **So a simple pole of $K$ with $x$ regular is excluded by $Q_2$ and $C_{32}$**, an obstruction of the same kind as
+  (4.1) and (6.1).
+- $m<-2$, $s=m/2$: $Q_2$ gives $\kappa_0=-4y^2$, with the same dependence of $C_{32}$ and $Q_3$. At $m=-4$
+  (`genpole_BC.py C4`) the rows are dependent through the orders computed (§6.3).
+
+**Summary of the places** ($K\sim\kappa_0\lambda^m$, $x$ with at most a simple pole; formal expansions; exact):
+
+| $m$ | $x$ | status |
+|---|---|---|
+| $m>1$ | any | impossible ($Q_2$) |
+| $m=1$ | $\xi$ off F1, F2 | impossible ($Q_2,C_{32},Q_3$) |
+| $m=1$ | F1, F2 | admissible at the orders computed; one of $p\pm iY$ regular |
+| $0<m<1$ | $\xi\notin\{0,-1\}$, or $x=o(1/\lambda)$, or $\xi=-1$ with $m>\tfrac12$ | impossible |
+| $0<m\le\tfrac12$ | $\xi=-1$ | open |
+| $m\le0$ | $\xi\notin\{0,-1\}$ | impossible ($Q_2,C_{32}$; Proposition M) |
+| $m=0$ | $\xi=-1$ | G′: $y\in\{0,\pm i\}$; `helical` has $y=0$ |
+| $-1<m<0$ | regular | impossible ($Q_2$) |
+| $m=-1$ | regular | impossible ($Q_2,C_{32}$) |
+| $-2<m<-1$ | regular | $y=\pm im/2$; open (Puiseux) |
+| $m=-2$ | regular | G: $y=0$, consistent through relative order 5 (§6.1) |
+| $m<-2$ | regular | $\kappa_0=-4y^2$, $Y\sim y\lambda^{m/2}$; open |
+| $m<0$ | $\xi=-1$ | open; X151's `arc` has such a place at $m=-2$ |
+
+Not covered: $x$ with a pole of order $>1$, essential singularities (the conics' ends), and places at infinity.
 
 ## 7. Why it works, and what it says beyond the stratum
 
