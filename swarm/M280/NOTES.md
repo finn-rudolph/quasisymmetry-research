@@ -1,4 +1,4 @@
-STATUS 08:32 | now: consistency pass over split.md and result.md | since last: O.4 written; shear proof scanned on 25 shapes (PASS); symbolic check extended to (22) (24 identities, PASS) | next: final sync and return
+STATUS 08:38 | now: B4.4c, Proposition A of M181 against the Lean route of 34 | since last: split.md file map, inverse lemma, result.md library gaps and structure | next: write what B4.4c needs step by step; final sync
 
 # M280 notes
 

@@ -52,6 +52,13 @@
 * With the exact phase of check §5 the source transport has no error. The remaining error calculus
   has three classes and six closure rules; all thresholds are chosen in a fixed order
   ([B4.5 §4](proofs/B4.5.md#4-the-order-of-the-choices)).
+* The leading six-by-six matrix of the meridian estimate has an explicit inverse: on the pair
+  $(d,u)$ the determinant of a row and its second iterate is $\beta((1+\eta)r_d^2+\rho^{-2}r_u^2)$.
+  The compactness argument of rotation §3 is not needed (internally checked, by hand).
+* The shear of an isodynamic rotational join is
+  $\Theta'(0)=A'I_1+A(aP_0-2K_0)I_2$ in unit strength, and the profile equations are equivalent to
+  one identity $G^2f_\psi+ff_\rho+a'f/2-\rho=0$, which transports every integral over the cubic
+  (Lemma T). (CLAIM, with the checks listed above.)
 * Shear enters B4.5 in four places: $h_a=0$ or its flatness off $\mathcal O$ (S.1, S.2), the
   second case of the last torus (E1c), the recovery of $h_n$ (E2a Step 9), and the order-18 zero at
   alignment (E2a Step 5). First-order shear suffices in all four.
@@ -77,8 +84,11 @@
 * **Mathlib:** interpolation between $C^j$ norms on a product slab (I3; the one-variable core is in
   `ZeroJoinInterpolate`); chain-rule bounds for compositions with a near-identity map (rules 3 and
   6); $C^k$ bounds for inverses of matrix-valued functions; smooth dependence on parameters of linear
-  ODE with estimates. Existing and sufficient: smooth flows and ODE uniqueness, Gronwall, Fourier
-  coefficients on the circle, inverse function theorem.
+  ODE with estimates; the covariance inequality for two monotone functions (shear file, D0).
+  **Cauchy–Kovalevskaya is not in Mathlib**: the accepted proof of the shear input builds an
+  analytic model shell with it; the route of [B4.5_shear.md](proofs/B4.5_shear.md) does not need it.
+  Existing and sufficient: smooth flows and ODE uniqueness, Gronwall, Fourier coefficients on the
+  circle, inverse function theorem, differentiation under the integral sign.
 * **`lean-pressure`:** a generalization of `contDiffOn_orbit` and the `RegularAction*` lemmas to an
   arbitrary integral vector (B4.1a); restriction and label-reversal lemmas for bands and families;
   a setting weaker than `ZeroJoinSetting` shared by 34, B4.4 and B4.5; the reference frame of
@@ -104,7 +114,7 @@ A follow-up mathematics lane (about one lane each, no cluster) should expand, in
 3. The two quoted jet identities ($j_u$ of X155 (22); the normal force balance of M181 Lemma 1)
    as step lists.
 4. The rows R.1–R.6 as Lean identities (they are assertions of rows.py; no step list exists).
-5. The $C^{18}$ bound of the inverse in O.2 as an induction.
+5. J1 (join geometry) as step lists; B4.5 §2 has each item with a proof sketch and its source.
 6. A program check that an equilibrium of order exactly two with zero shear exists (a
    Cauchy–Kovalevskaya series for Grad–Shafranov near a cubic-family curve with $A'(0)$ set to the
    zero-shear value of `shear_check.txt`; minutes of sympy). It does not affect the route.
