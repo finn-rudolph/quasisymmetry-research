@@ -70,6 +70,11 @@ and its statements. **Memory (the user, 07:25):** don't ration it; proof writers
 oleans, so per-lane allocations may sum past 15 GB (the 12 GiB slice cap still protects the machine). The binding
 limits are cores and the lane count. check_lane_slot (the user's go, 07:30): at most 10 active lanes (LANE_LIMIT);
 two Lean proof lanes may share a core block, never three, never with another kind of lane.
+12. **M281** (the user, 07:45: "Are there smooth equilibria that are QS on a shell and practically useful?";
+   repository, Opus xhigh, cores 14-15 once X316's review frees them, 3 GB, 4 h): brief writer started 07:46; it
+   makes "practically useful" precise; check its reading with the user. Opus referee when it ends.
+   Core plan after X316's freeze: proof writers P0+B1 share 12-13, B2 shares 0-1 with M279, B3 and B5 on 4-7 when
+   X314 ends (about 10:25) or as the 10-lane limit allows.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
