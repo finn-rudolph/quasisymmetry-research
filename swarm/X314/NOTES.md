@@ -1,4 +1,4 @@
-STATUS 10:09 | now: testing global pairing for further obstructions and preparing report | since last: a moving fold forces |M|=1, paired orbits, finite rotation and identity mechanical return on the entire selection | next: check remaining exceptions and assemble proof map
+STATUS 10:18 | now: final audit and report | since last: a discrete rotation acts on the entire filling, curvature sign at moving folds and critical axis crossings | next: verify final outputs and sync before cutoff
 
 # X314 working record
 
@@ -160,3 +160,9 @@ No active runs, cluster requests or inbox messages. Both unrestricted versions o
 All **eight** exact internal scripts were rerun in sequence with SW_MEM_GB=2 SW_THREADS=1 SW_TIMEOUT=300 swarm/sw run X314 swarm/X314/NAME_check.py, where NAME is active, envelope, finite, fold, motion, normal, orthogonal or planar. All returned exit 0. Output matched each corresponding NAME_check.txt byte for byte. No unfinished runs, cluster requests or inbox messages.
 
 Neither unrestricted version of 2.b is decided. The ordinary moving fold requires all the above coincidences, with no exclusion yet. In addition the pressure-active case, tangencies only at critical times or only on stopped orbits and the absence of scalar symmetry remain possible. Local cutoff 10:23 EST. Next check further implications and write the end report.
+
+## 10:18
+
+**CLAIM**, [axis.md](axis.md) Proposition 17 and [paired.md §§5–6](paired.md) Corollaries 18–19. At any transverse angular selection in the remaining closed force-free scalar-symmetric case an axis crossing must be a spatial critical point of strength. The off-diagonal entries of the normal magnetic variational equation give a translation rule for the entire set of crossing heights, even without the angular condition. A moving fold gives a rotation of order the phase traversal count acting by a fixed normalized time shift throughout the domain. The simultaneous normal axes on a matched orbit pair and positivity of both scalar Wronskians force the derivative of orbital curvature along the fold to have sign opposite to the difference of the two curvatures of the rotational contour. The two Jacobi components, strict comparison and logarithmic derivative now also have **exact** internal checks in [envelope_check.py](envelope_check.py) with [updated output](envelope_check.txt), rerun under the lane wrapper, exit zero.
+
+The end report is [result.md](result.md). An internal documentation check found all local links present. Both unrestricted versions of 2.b remain open. No active runs, cluster requests or inbox messages. Finish before 10:23 EST.

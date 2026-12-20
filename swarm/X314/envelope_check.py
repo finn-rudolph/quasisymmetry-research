@@ -1,4 +1,4 @@
-"""Exact local checks of the contour equations in envelope.md."""
+"""Exact local checks for envelope.md and the curvature comparison in paired.md."""
 import sys
 import traceback
 import sympy as sp
@@ -45,6 +45,27 @@ def main():
     Hs = chi/(b*(1+s*bs))**2/(Es*(1+s*es))**4
     THs = sp.diff(Hs,s)/(b*(1+s*bs))
     check("contour derivative 2",(sp.diff(THs,s)-(z/x-5*bs-8*es)*THs).subs(s,0))
+
+    # paired.md section 6. Here B is speed, U azimuthal speed.
+    B, U, h, gp = sp.symbols("B U h gp")
+    g = a*P
+    N = sp.Matrix([h/B, -a*m/(B*h), -a*U/(B*h)])
+    Z = sp.Matrix([0, -U/h, m/h])
+    Hess = sp.Matrix([[(gp + P*d*m*m)/a, -P*d*m, 0],
+                      [-P*d*m, g*(K+d), 0], [0, 0, g*K]])
+    H0 = h*h/B**2 * (gp/a - g*K - 3*g*g/B**2)
+    X = H0 + P*d*(B**2*m**2-a*a*U**2)/(a*h*h)
+    Y = 2*P*d*B*U*m/(h*h)
+    def frame_check(name, expr):
+        num = sp.cancel(expr).as_numer_denom()[0]
+        rem = sp.rem(num, B**2-a*a-h*h, B)
+        check(name, sp.rem(rem, h*h-m*m-U*U, h))
+    frame_check("Jacobi diagonal difference",
+                N.dot(Hess*N)-Z.dot(Hess*Z)-3*g**2*h**2/B**4-X)
+    frame_check("Jacobi mixed term", 2*N.dot(Hess*Z)-Y)
+    ratio = a*U/(B*m)
+    check("strict curvature inequality", (X+ratio*Y)**2-X**2-Y**2-4*a*P*d*U**2*H0/h**2)
+    check("curvature logarithmic derivative", H0 - h*h*P/B**2*(gp/g-a*K-3*a*g/B**2))
     print("All checks passed over Q.")
 
 
