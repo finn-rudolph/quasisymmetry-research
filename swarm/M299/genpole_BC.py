@@ -31,8 +31,12 @@ HALF = CASE.endswith("h")   # C3h, C5h: m = -M (M odd), s = -M/2: Puiseux series
 MH = int(CASE[1:-1]) if HALF else None
 KC = int(CASE[1:]) // 2 if CASE[0] == "C" and not HALF else None   # C4: k = 2, C6: k = 3 (m = -2k, s = -k)
 KN = [f"kap{j}" for j in range(1, PREC + 4 + (KC or 0) + (MH + 1 if HALF else 0))]
+ARC = CASE in ("D2", "D2y0")   # control (D2y0: with y = 0, i.e. x1 = n^2/3): x = -1/l + 0 + x1 l + ..., K = l^-2 (kap0 + ...): the type of place of X151's arc
 if CASE == "B1":
     XN = ["x0"] + [f"x{j}" for j in range(2, PREC + 2)]
+    head = ["i", "kap0", "ki0"]
+elif ARC:
+    XN = [f"x{j}" for j in range(1, PREC + 3)]
     head = ["i", "kap0", "ki0"]
 elif HALF:
     XN = ["x0"] + [f"x{j}" for j in range(MH + 3, PREC + MH + 5)]
@@ -44,7 +48,7 @@ CN = head + ["n", "ni", "I2"] + CONST2 + CONST3 + KN + XN
 cr = fmpq_mpoly_ctx.get(CN, "degrevlex")
 g = dict(zip(CN, cr.gens()))
 I, n, ni = g["i"], g["n"], g["ni"]
-if CASE == "B1":
+if CASE == "B1" or ARC:
     rel = [I * I + 1, g["kap0"] * g["ki0"] - 1, n * ni - 1]
 else:
     rel = [I * I + 1, g["y"] * g["yi"] - 1, n * ni - 1]
@@ -63,8 +67,15 @@ def cred(f):
 Ser = GS.make(cr, cred)
 c1 = cr.constant(1)
 half = fmpq(1, 2)
-x0 = g["x0"]
-if CASE == "B1":
+x0 = g["x0"] if "x0" in g else cr.constant(0)
+XV = -1 if ARC else 0      # valuation of x
+if ARC:
+    m_, kap0, ki0 = -2, g["kap0"], g["ki0"]
+    xs = [cr.constant(-1), cr.constant(0)] + [g[f"x{j}"] for j in range(1, PREC + 3)]
+    if CASE == "D2y0":
+        xs[2] = cred(n * n * fmpq(1, 3))
+    sval, yv = None, None
+elif CASE == "B1":
     m_, kap0, ki0 = -1, g["kap0"], g["ki0"]
     yv = cred(I * SIG * half)
     x1 = cred(x0 * x0 + n * n + 2 * n * yv * ki0)
@@ -105,19 +116,20 @@ else:
 assert cred(kap0 * ki0) == 1
 K = Ser(m_, [kap0] + [g[s] for s in KN])
 Kinv = K.inv(ki0)
-x = Ser(0, xs)
+x = Ser(XV, xs)
 p = (x + (K.der() * Kinv).scale(cr.constant(half))).trim(-2 if HALF else -1, PREC + 1)
 inner = x.der() - x * x - (Ser.const(c1, len(xs)) - Kinv * Kinv).scale(n * n)
 Y = (K * inner).scale(ni * half)
 first = next(j for j, c in enumerate(Y.cf) if c != 0)
 Y = Y.trim(Y.val + first, PREC + 1)
-assert Y.val == sval and cred(Y.cf[0] - yv) == 0, (Y.val, Y.cf[0])
-x = x.trim(0, PREC + 1)
+if not ARC:
+    assert Y.val == sval and cred(Y.cf[0] - yv) == 0, (Y.val, Y.cf[0])
+x = x.trim(XV, PREC + 1)
 
 sy = {s_: sp.Symbol(s_) for s_ in CN}
 sy["i"] = sp.I
 sy["ni"] = 1 / sy["n"]
-if CASE == "B1":
+if CASE == "B1" or ARC:
     sy["ki0"] = 1 / sy["kap0"]
 else:
     sy["yi"] = 1 / sy["y"]
@@ -152,20 +164,26 @@ for nm in ("Q2", "C32", "Q3"):
     out[nm] = ser
     print(f"{nm}: series from l^{ser.val}, known to l^{ser.top()-1}  ({time.time()-t0:.1f} s)", flush=True)
 
-if len(sys.argv) > 4 and sys.argv[4] == "fast" and CASE[0] == "C":
+if len(sys.argv) > 4 and sys.argv[4] == "fast" and CASE[0] in "CD":
     # exact elimination at random rational points (python-flint): the constants and x0 get random values; the
     # Laurent coefficients kap_j, x_j stay symbolic; each Q2 coefficient (lowest first) is solved for the unknown of
     # highest index that occurs linearly with a constant coefficient; the unknowns left over get random values at the
     # end; then the coefficients of C32 and Q3 are evaluated (exact rationals).
     import random
     UNK = [v for v in KN + XN if v != "x0"]
-    idx = lambda v: (int(v[3:]) if v.startswith("kap") else int(v[1:]), v.startswith("x"))
+    if CASE == "D2y0":
+        UNK = ["pp"] + UNK      # [l^-4]Q2 is linear in pp (as E2 for G): solve it for pp
+    idx = lambda v: (10**6, True) if v == "pp" else (int(v[3:]) if v.startswith("kap") else int(v[1:]), v.startswith("x"))
     ntr = int(sys.argv[5]) if len(sys.argv) > 5 else 4
     for trial in range(ntr):
         rnd = random.Random(7000 + trial)
         rv = lambda: fmpq(rnd.choice([-1, 1]) * rnd.randint(1, 40), rnd.randint(1, 9))
-        val = {v: rv() for v in CN if v not in UNK and v not in ("i", "yi", "ni")}
-        val["yi"], val["ni"] = 1 / val["y"], 1 / val["n"]
+        val = {v: rv() for v in CN if v not in UNK and v not in ("i", "yi", "ni", "ki0")}
+        val["ni"] = 1 / val["n"]
+        if "y" in val:
+            val["yi"] = 1 / val["y"]
+        if "kap0" in val:
+            val["ki0"] = 1 / val["kap0"]
         solved = {}
 
         def ev(c):
@@ -240,10 +258,19 @@ if len(sys.argv) > 4 and sys.argv[4] == "fast" and CASE[0] == "C":
         used_free = sorted({u for nm in out for c in out[nm].cf for u in free
                             if int(dict(zip(CN, c.degrees()))[u])}, key=idx)
         mlam = m_ // 2 if HALF else m_
-        pred = fmpq(-3 * mlam * (3 * mlam - 2), 4) * val["y"] ** 3
-        print(f"trial {trial}: m = {mlam} (exponents printed in {'mu = l^(1/2)' if HALF else 'l'}), y = {val['y']}, "
-              f"n = {val['n']}, x0 = {val['x0']}; conjectured first C32 obstruction -(3m(3m-2)/4) y^3 = {pred}; "
-              + "; ".join(log)
+        pred = fmpq(-3 * mlam * (3 * mlam - 2), 4) * val["y"] ** 3 if "y" in val else None
+        if ARC:
+            if CASE == "D2y0":
+                yA = 2 * val["kap0"] * val["x2"] / val["n"] if "x2" in val else "x2 solved"
+            else:
+                yA = val["kap0"] * (3 * val["x1"] - val["n"] ** 2) / (2 * val["n"]) if "x1" in val else "x1 solved"
+            head_ = (f"trial {trial}: arc type, kap0 = {val['kap0']}, n = {val['n']}, x1 = {val.get('x1')}, "
+                     f"{'y1 = residue of Y = 2 kap0 x2/n' if CASE == 'D2y0' else 'y = kap0 (3 x1 - n^2)/(2n)'} = {yA}; ")
+        else:
+            head_ = (f"trial {trial}: m = {mlam} (exponents printed in {'mu = l^(1/2)' if HALF else 'l'}), "
+                     f"y = {val['y']}, n = {val['n']}, x0 = {val['x0']}; "
+                     f"conjectured first C32 obstruction -(3m(3m-2)/4) y^3 = {pred}; ")
+        print(head_ + "; ".join(log)
               + f"; free (random) Laurent coefficients that occur: {used_free}")
         for nm in ("Q2", "C32", "Q3"):
             ser = out[nm]
@@ -267,7 +294,7 @@ for nm, ser in out.items():
         print(f"  {nm}[l^{ser.val + j}]: {len(c)} terms; variables {used}\n      = {txt[:700]}")
 
 # ---- elimination: solve the Q2 coefficients in turn for one Laurent coefficient each, then reduce C32 and Q3 ----
-SOLVE = {"B1": [(-3, ["x2"]), (-1, ["x4"]), (0, ["x5"])],
+SOLVE = {"B1": [(-3, ["x2"]), (-1, ["x4"]), (0, ["x5"])], "D2": [], "D2y0": [],
          "C4": [(-4, ["x5", "pp"]), (-3, ["x6", "kap3"]), (-2, ["kap3", "x4", "kap2"]), (-1, ["x7", "kap4"]),
                 (0, ["x8", "kap5"])]}[CASE]
 GENERIC = CASE == "C4"     # allow solving with a coefficient that depends on pole data (generic branch; printed)

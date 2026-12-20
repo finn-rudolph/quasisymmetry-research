@@ -364,9 +364,25 @@ the decisive row. Evidence level: CLAIM (exact values at random points; not a sy
 | $m=-2$ | regular | G: $y=0$, consistent through relative order 5 (§6.1) |
 | $m=-3,-4,-5,-6$ | regular | impossible ($Q_2,C_{32}$; §6.3, CLAIM) |
 | other $m<-2$ | regular | $\kappa_0=-4y^2$, $Y\sim y\lambda^{m/2}$; expected impossible (§6.3 formula); open |
-| $m<0$ | $\xi=-1$ | open; X151's `arc` has such a place at $m=-2$ |
+| $m=-2$ | $\xi=-1$, $Y\sim y\lambda^{-2}$ ($x_0=0$ is forced, see below) | impossible ($Q_2,C_{32}$: $-\tfrac{31}2y^3$; CLAIM) |
+| $m=-2$ | $\xi=-1$, $Y\sim y_1\lambda^{-1}$ or regular | open; contains X151's `arc` ($Y$ regular) |
+| other $m<0$ | $\xi=-1$ | open |
 
 Not covered: $x$ with a pole of order $>1$, essential singularities (the conics' ends), and places at infinity.
+
+**The control: places of the type of X151's `arc`** ($m=-2$, $\xi=-1$; `genpole_BC.py D2`, `D2y0`,
+[genpole_D2.txt](genpole_D2.txt), [genpole_D2y0.txt](genpole_D2y0.txt),
+[genpole_D2y0_sym.txt](genpole_D2y0_sym.txt)).
+- With $x=-1/\lambda+x_0+\cdots$, Riccati gives $Y\sim(\kappa_0x_0/n)\lambda^{m-1}$. The lowest group of $Q_2$ is
+  then $\tfrac23m(4m-5)y^2$ (by hand, the weights of §6.2), so $x_0=0$.
+- Then $Y=y\lambda^{-2}+\cdots$ with $y=\kappa_0(3x_1-n^2)/(2n)$. After $Q_2$ is solved at random points,
+  $[\lambda^{-8}]C_{32}=-\tfrac{31}2y^3$ in all three trials, independent of $\kappa_0$, $n$ and the rest. So $y=0$.
+- With $y=0$: $Y=y_1\lambda^{-1}+\cdots$, $y_1=2\kappa_0x_2/n$. Here $[\lambda^{-4}]Q_2$ fixes $\mathrm{pp}$ (it is
+  linear in pp), $[\lambda^{-8}]C_{32}=\tfrac{19\kappa_0}{8n}[\lambda^{-4}]Q_2$, and after $Q_2$ is solved
+  $[\lambda^{-5}]C_{32}$ is a non-zero number that does not fit a function of $y_1$ alone. It is presumably a
+  condition on the data, not an exclusion. This branch contains the arc ($Y$ regular) and is open.
+- So the machinery does not exclude the arc's type of place. It removes the part with a double pole of $Y$, which
+  the arc does not have.
 
 ## 7. Why it works, and what it says beyond the stratum
 

@@ -65,8 +65,14 @@ Lane M299, 20 December 2026 (11:00–12:24 on Fable, 12:40–15:00 on Opus). Pro
          [genpole_C4.txt](genpole_C4.txt), [genpole_C5h.txt](genpole_C5h.txt), [genpole_C6.txt](genpole_C6.txt)).
        - Written as $\tfrac{3m(3m-2)}{16}y\kappa_0$, the same formula gives G's $-12y(1+y^2)$ at $m=-2$.
 
+   - **Control at X151's `arc`** (CLAIM, random points; [genpole_D2.txt](genpole_D2.txt),
+     [genpole_D2y0.txt](genpole_D2y0.txt)). At its type of place ($m=-2$, residue $-1$), $Q_2$ forces $x_0=0$, and
+     then $C_{32}$ leaves $-\tfrac{31}2y^3$ for a double pole $y\lambda^{-2}$ of $Y$. So $Y$ has at most a simple pole
+     there. The remaining branch contains the arc ($Y$ regular): the method does not exclude a known solution.
+
    **Open places** (named):
-   - $x$ with residue $-1$ at a pole of $K$; X151's `arc` has such a place at $m=-2$.
+   - $x$ with residue $-1$ at a pole of $K$, apart from the case just excluded. X151's `arc` has such a place at
+     $m=-2$.
    - $x$ with residue $-1$ at a zero of order $\le\tfrac12$.
    - $x$ regular with $-2<m<-1$, and the other $m<-2$ (the formula predicts that they are excluded).
    - The families F1 and F2; the branch $y=0$ of G beyond order 5; poles of $x$ of order $>1$.

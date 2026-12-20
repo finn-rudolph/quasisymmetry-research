@@ -1,4 +1,4 @@
-STATUS 13:50 | now: result.md final; control run at X151's arc place (residue -1 at a double pole of K) if time allows | since last: V6 cross-check of Proposition M (X162 raw rows mod p + M126) PASS; result.md written; NEW exact exclusions for two free functions: K ~ l^m with x ~ xi/l, xi(1+xi) != 0, impossible for every real m < 1 (Q2 + C32); zeros of K of order > 1 impossible (Q2); simple pole of K with x regular impossible (C32 = 3i kap0/2 after Q2); x regular at a pole of K of order 3, 4, 5, 6: C32 leaves -(3m(3m-2)/4) y^3 != 0 (random rational points; one formula, which at m = -2 is G's -12y(1+y^2)); y = 0 of G consistent through order 5 | next: final sync by 14:45
+STATUS 13:48 | now: done; final sync | since last: control at X151 arc place: Y double pole excluded (-(31/2)y^3), arc branch open; V6 cross-check of Proposition M (X162 raw rows mod p + M126) PASS; result.md written; NEW exact exclusions for two free functions: K ~ l^m with x ~ xi/l, xi(1+xi) != 0, impossible for every real m < 1 (Q2 + C32); zeros of K of order > 1 impossible (Q2); simple pole of K with x regular impossible (C32 = 3i kap0/2 after Q2); x regular at a pole of K of order 3, 4, 5, 6: C32 leaves -(3m(3m-2)/4) y^3 != 0 (random rational points; one formula, which at m = -2 is G's -12y(1+y^2)); y = 0 of G consistent through order 5 | next: final sync by 14:45
 
 # M299 notes
 
@@ -61,6 +61,10 @@ Start 11:00 EST, deadline 15:00 EST (20 Dec 2026). Result: [result.md](result.md
 17. `check_mixed_modp.py` (V6): Proposition M at m = 0, -2, -4 on the raw rows with the mod-p engine of V5 (formulas
    hold), and in M126 for m = 0, -2: C3's first order moves up at the root of q_m, and w11 != 0 there at C32's order.
    w11's leading coefficient is not a multiple of c_m (non-zero at a root of c_m, mod 200017). m = -4 needs N > 18.
+18. Control at X151's arc type of place (`genpole_BC.py D2`, `D2y0`): m = -2, residue -1. Q2 forces x0 = 0 (hand:
+   lowest group (2/3) m (4m-5) y^2 at Y ~ l^(m-1)). Then Y = y l^-2 + ...: C32 leaves -(31/2) y^3 after Q2 (3 random
+   points), so y = 0. With y = 0 ([l^-4]Q2 fixes pp): the first surviving C32 coefficient ([l^-5]) is not a
+   function of the residue y1 alone. Open; contains the arc (Y regular). The method does not exclude the arc.
 
 ## General pole: leading balance by hand (matches genpole.py)
 Raw Q2 (M277 q2_print.txt). Simple pole of k, x regular: p = -1/lambda, Y = y/lambda, K = kappa/lambda^2.
