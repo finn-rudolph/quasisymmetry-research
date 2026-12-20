@@ -3,14 +3,17 @@ module
 public import QS.Statements.FiniteOrderFrontier_witness
 public import QS.Statements.FiniteOrderCommonLine_witness
 import QS.Proofs.JointBoozerFamily
+import QS.Proofs.CircularVacuumExistence
+import QS.Proofs.CircularVacuumCollar
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 namespace QS
 
 open Filter Topology JointBoozer
 
-/-- Geometric input still required. The circular Cauchy construction in
-statements/FiniteOrderFrontier.md gives dF = r ds with r = -2/(aρ) on the join. -/
+/-- The circular Cauchy construction in statements/FiniteOrderFrontier.md gives dF = r ds
+with nonconstant r on the join: the analytic solution (M312, `exists_circularVacuumSolution`)
+and the geometric construction from it (M313, `circularVacuumCollar_of_solution`). -/
 private theorem circularVacuumCollar :
     ∃ (V : Set E3) (B : E3 → E3) (s : E3 → ℝ) (I : Set ℝ)
       (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3),
@@ -18,7 +21,9 @@ private theorem circularVacuumCollar :
       MatchesRotationOn V s (I ∩ Set.Iio 0) Z o e ∧
       (∀ x ∈ V, angularPairing B Z x = 0) ∧ (∀ x ∈ leaf V s 0, strengthSq B x = 1) ∧
       ∃ r : E3 → ℝ, (∀ x ∈ leaf V s 0, fderiv ℝ (strengthSq B) x = r x • fderiv ℝ s x) ∧
-        ∃ x ∈ leaf V s 0, ∃ y ∈ leaf V s 0, r x ≠ r y := sorry
+        ∃ x ∈ leaf V s 0, ∃ y ∈ leaf V s 0, r x ≠ r y := by
+  obtain ⟨δ, Y, h⟩ := exists_circularVacuumSolution
+  exact circularVacuumCollar_of_solution h
 
 public theorem FiniteOrderFrontier_witness.below : FiniteOrderCommonLine_witness := by
   obtain ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, below, pairing, unit, r, df, x, hx, y, hy, ne⟩ :=
