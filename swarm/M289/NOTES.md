@@ -1,4 +1,4 @@
-STATUS 10:35 | now: reading done (brief, OPEN_QUESTIONS 2.c, facts 5a842a33 ff24018c 9fb472d0 5b9fce30 7b714b57 0abde6c6); choosing route | since last: start 10:01 | next: field-line mechanics view (B-lines are Newtonian orbits in -(p+|B|^2/2)); look for an exact sheared class with free functions
+STATUS 12:27 | now: writing proofs (flat-defect unique continuation on a force-free side; shear identity on one QS torus) | since last: found that X167's Carleman proof extends to a defect that is only flat on S when the side has constant pressure -> sheared QS tori of revolution in constant-pressure collars are rotational (smooth) | next: sympy check of the shear identity, flat.md, result.md table
 
 # M289 notes
 
