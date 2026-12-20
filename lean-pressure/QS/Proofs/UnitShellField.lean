@@ -262,19 +262,4 @@ theorem Valid.lieForm_B (hS : S.Valid) {x : E3} (hx : x ∈ S.V) (ξ : E3) :
   simp only [vec3_apply0, vec3_apply1, vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2]
   ring
 
-/-- Grad–Shafranov, divergence part. -/
-theorem Valid.divergence_B (hS : S.Valid) {x : E3} (hx : x ∈ S.V) : divergence S.B x = 0 := sorry
-
-/-- Grad–Shafranov, force balance. -/
-theorem Valid.balance_B (hS : S.Valid) {x : E3} (hx : x ∈ S.V) :
-    cross (curl S.B x) (S.B x) = gradient S.pres x := sorry
-
-theorem Valid.equilibrium (hS : S.Valid) : IsEquilibrium S.V S.B S.pres where
-  isOpen := hS.isOpen_V
-  field_smooth := hS.contDiffOn_B
-  pressure_smooth := hS.contDiffOn_pres
-  nonzero _ hx := hS.B_ne_zero hx
-  solenoidal _ hx := hS.divergence_B hx
-  balance _ hx := hS.balance_B hx
-
 end QS.UnitShell

@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.UnitShellChart
+public import QS.Proofs.UnitShellEquilibrium
 
 /-! Lane M314. The joint (Boozer) family of a `UnitShell`, translated by the rotation. -/
 
