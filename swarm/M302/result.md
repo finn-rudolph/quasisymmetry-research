@@ -4,9 +4,8 @@ Lane M302, 20 Dec 2026, 11:07 to 15:07 EST, cores 12-13, 3 GB. Brief: a closed-f
 
 **Outcome: (N).** I found no (A0) and no (A1). The brief suggested class K (constant pressure, zero shear, closed
 lines) with congruent lines X = Z(s,sig) + R(s,sig) Y(s,tau). That class cannot give property 3. Every QS band in it
-(property 2) has a nonzero Euclidean Killing field commuting with B on an open set. One non-analytic sub-case is not
-finished. For **circle lines** the exclusion is complete, and it does not assume congruence: when I != 0, QS forces
-it.
+(property 2) has a nonzero Euclidean Killing field commuting with B on an open set. No analyticity is assumed. For
+**circle lines** the exclusion does not assume congruence: when I != 0, QS forces it.
 
 ## Results
 
@@ -27,7 +26,7 @@ circles are congruent after a section change. With I = 0, either d_sig beta_s !=
 and then a contradiction, or lambda = 0. Vacuum with non-congruent circles is left to the brief's item 2
 (constant lambda, M289 Theorem V, CLAIM).
 
-**R3. General congruent lines: symmetric except for one sub-case.** Evidence: CLAIM, written proof (`NOTES.md` §2).
+**R3. General congruent lines: always symmetric.** Evidence: CLAIM, written proof (`NOTES.md` §2).
 The identities it uses are exact, **ALL PASS** (`code/congruent.py`, output `code/congruent.txt`): the bracket of the
 out-of-plane algebra, the planar volume formula, the spectrum of ad on se(3), the Legendrian transport identity, and
 the volume and Maurer-Cartan expansions. The kernel lemma also has a numerical sanity check (part 6).
@@ -35,8 +34,8 @@ the volume and Maurer-Cartan expansions. The kernel lemma also has a numerical s
 Setting: the chart is X = g(s,sig) Y(s,tau). L(xi) = <Y_tau, xi Y>/|Y_tau|^2 maps se(3) to functions of tau, and
 ker L is the set of Killing fields normal to the curve.
 - **Lemma K:** dim ker L is 0, 1 or 3. It is 3 exactly for planar curves, where ker L is the out-of-plane algebra p.
-  When the dimension is 1 and the line is real-analytic, the kernel is spanned by a genuine screw and the curve is
-  Legendrian.
+  When the dimension is 1, the kernel is spanned by a genuine screw (the curve is Legendrian), or by a pure rotation.
+  The pure rotation occurs only for non-analytic curves: they lie in meridian half-planes of the axis and meet it.
 - **ker L = 0:** xi^sig = I xi0(s). Then d_sig^2 beta_s = 0, so d_sig beta_s = 0, and the band is symmetric. This
   case does not use the volume identity.
 - **Planar, I != 0:** at the critical points of |Y - p| the volume identity fixes the out-of-plane rate. Either eta
@@ -51,6 +50,10 @@ ker L is the set of Killing fields normal to the curve.
   3. se(3) has no non-abelian 2-dimensional subalgebra [3a], so the frame lies in the abelian algebra of the screw
      axis.
   Result: vacuum, and the band is invariant under the rotation about that axis.
+- **Non-planar, kernel a pure rotation:** I = 0 is degenerate. For I != 0 with c varying, steps 1 and 2 hold off
+  the axis. A limit at the arc endpoints (or at accumulation points of axis crossings) gives a = 0, so mu is constant
+  on each arc. Then the volume identity (A0 - I mu) D01 = Om G fails at an axis point, where D01 = 0 and Om G != 0.
+  So c is constant in sigma, and the band is symmetric.
 
 **R4. What the obstruction is.** CLAIM, from R3. For congruent lines the frame-integrability condition forces
 d_sig beta_s = 0. So lambda = I'/Om is constant on each torus, which means h = <lambda> - lambda = 0 in the brief's
@@ -75,11 +78,9 @@ along each torus while their |B| profile stays the same up to a phase shift. Cir
   - Class K only.
   - Lines congruent on each torus up to a rigid motion and a section change; discrete line symmetries are allowed.
   - Band tori with b_s nonconstant (property 2).
-  - Smooth fields. Analyticity is used only to rule out the gap.
-- **Gap (open):** non-planar, non-analytic lines whose kernel is spanned by a pure rotation. Such a curve lies in at
-  least two meridian half-planes of one axis and meets the axis with flat contact. The open part is I != 0 with c
-  varying in sigma. A flatness estimate gives a = 0, so mu is constant on each arc. The constants may differ between
-  arcs, which would let the dihedral angles move with s; I did not finish this case (`NOTES.md` §2, "Gap").
+  - Smooth fields; no analyticity assumed.
+  - The conclusion is a symmetry on an open subset: an open s-interval on which the type of the line (dim ker L,
+    planarity, kernel type) is constant.
 - **Still possible:** non-congruent lines in K. The lines on each torus would share a speed profile up to a phase
   shift, F(s, tau + k(sig)), while their shapes (curvature, torsion) vary with sigma. In addition K(|K|^2) != 0 is
   needed (fact 6628b8e7), and lambda must vary along the tori.
@@ -90,14 +91,12 @@ None. Every run finished: circles.py exit 0, congruent.py exit 0. No cluster req
 
 ## Ideas not pursued, next steps
 
-1. **Close the gap** (about 1-2 h of hand work): carry the per-arc rotation rates mu_j through Xi0, Xi1 in
-   span(xi0, eta1), and use L(xi0) = 1 on each arc.
-2. **Planar lines of fixed speed profile with varying shape** (about half a day). Take a common speed function
+1. **Planar lines of fixed speed profile with varying shape** (about half a day). Take a common speed function
    v(tau + k(sig)) and let the curvature-in-arclength function vary with sigma. Here ker L = p is still 3-dimensional,
    and the conditions are Fourier identities in tau, as in circles.py. Test first whether the volume identity with a
    sigma-dependent shape still pins the out-of-plane rate at the critical points of |Y - p|. Each critical point
    moves with sigma, and that is where R3's argument would break.
-3. **Linear analysis** about the rotational congruent bands of R1/R3 (about a day). Inside K, look for first-order
+2. **Linear analysis** about the rotational congruent bands of R1/R3 (about a day). Inside K, look for first-order
    directions in which the shape varies along the torus. The brief's item 3 says rigidity fails only at zero shear
    with constant rational transform, which is exactly K. Use the M281 transport set-up.
 

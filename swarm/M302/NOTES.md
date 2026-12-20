@@ -1,4 +1,4 @@
-STATUS 12:19 | now: writing result.md | since last: congruent.py ALL PASS (exact identities); general congruent-line exclusion written (NOTES section 2): a rotation in every branch except one non-analytic sub-case; all circle lines reduce to congruent ones | next: result.md, then the open sub-case
+STATUS 12:24 | now: next class, planar lines whose shape varies along the torus | since last: result.md written; the non-analytic pure-rotation sub-case closed, so congruent-line QS bands in K are always symmetric (written proof, CLAIM) | next: planar non-congruent lines with a fixed speed profile
 
 # M302 notes
 
@@ -136,16 +136,29 @@ mu = 0 identically means a circle about p, F constant on the torus, excluded by 
   So [xi0, eta1] in span(xi0, eta1): abelian [3a], [xi0, eta1] = 0, d_sig beta_s = I' (periodic, so 0): lambda = 0,
   vacuum. And xi^sig, xi^s lie in the abelian algebra a = span(xi0, eta1) (rotation + translation about the screw
   axis), g = g0 exp(a xi0 + b eta1), and the rotation in a commutes with B on the band: symmetric.
-- **Gap (non-analytic only).** ker L = R eta1 with eta1 a pure rotation: the curve lies in >= 2 meridian
-  half-planes of the axis and switches between them at axis points with flat contact. Case A is degenerate (X_sig = 0
-  on the axis). Case B with c sig-independent is symmetric (above). Case B with c varying: everything up to
-  "L(Xi1) G + mu_tau |eta1 Y|^2 = 0" holds off the axis points; near a flat axis point the distance f = |eta1 Y|
-  is flat, so int f^-2 grows faster than 1/f, while mu |eta1 Y| = <u2 - kappa u0, u1/|u1|> is bounded: a = 0. Then
-  mu is constant on each arc, possibly different constants (the dihedral angles between the half-planes may move
-  with s). Not finished. For real-analytic line shapes this case does not occur.
+- **Pure-rotation kernel (non-analytic lines only; closed 12:30).** ker L = R eta1 with eta1 a pure rotation: the
+  curve lies in meridian half-planes of the axis (phi_tau = 0 where r > 0). Case A is degenerate (X_sig = a eta1 Y = 0
+  where the curve meets the axis, which it must, being non-planar). Case B with c sig-independent: symmetric (above).
+  Case B with c varying: the volume step and MC step above hold verbatim off the axis set Z = {r = 0}
+  (D01 != 0 identically, D21 = kappa D01 everywhere, u2 = kappa u0 + mu u1 + nu Y_tau off Z, (A0 - I mu) D01 = Om G
+  off Z, Xi0, Xi1 in span(xi0, eta1), a G + mu_tau f^2 = 0 off Z with f = |eta1 Y|, a = L(Xi1) one constant).
+  (1) a = 0. Write Y - o = z e + d (e the axis, d normal to it, r = |d|), w = u2 - kappa u0 (smooth). On an arc
+  (half-plane direction e_phi, azimuthal e_psi constant) u1 = |Om1| r e_psi, f = |Om1| r, mu = <w, e_psi>/(|Om1| r),
+  so mu_tau f^2 = |Om1| (<w_tau, e_psi> r - <w, e_psi> r_tau) -> -|Om1| <w, e_psi> r_tau at an arc endpoint t_k.
+  Hence a G(t_k) = |Om1| <w(t_k), e_psi> r_tau(t_k+), and |a| G(t_k) <= |Om1| |w| |d_tau(t_k)|.
+  Points of Z: (i) transversal crossings (d_tau != 0): isolated, the curve keeps its plane through them; (ii) d_tau = 0.
+  If Z has no type (ii) point, Z is finite and the curve is planar: excluded. A type (ii) point is an arc endpoint
+  (directly, or as an endpoint of an interval in Z), or a limit of arc endpoints t_k with d_tau(t_k) -> 0. Either
+  way the bound gives a = 0. So mu is constant on each arc.
+  (2) Contradiction. On an arc with endpoint t_a in Z: (A0 - I mu_arc) D01 = Om G with constant left factor, but
+  D01 = det[u0, u1, Y_tau] -> 0 at t_a (u1 = 0 there) while Om G(t_a) != 0. So c cannot vary: symmetric.
+  Hence the pure-rotation kernel gives no exception, and the exclusion has no gap.
 
 **Conclusion (written proof, CLAIM; circle algebra exact).** In class K, a QS band (b_s nonconstant) with congruent
-lines has a Euclidean Killing field commuting with B on an open set, except possibly in the non-analytic gap above.
+lines has a Euclidean Killing field commuting with B on an open set. (Restrict first to an open s-interval where
+dim ker L, planarity and the kernel type are constant: dim ker L is upper semicontinuous, so such intervals exist.)
+Consistency check with section 1: for a Möbius circle p = (0, rho tanh chi, 0), the critical points of |Y - p| are
+th = +-pi/2 (collinear), eta1 is the rotation about the x2-axis, and c is the tilt rate Om2 of circles.py.
 The condition that fails: (1.1) + tau-independence of beta_sig put xi^sig in I xi0 + ker L, and the Maurer-Cartan
 integrability (with the volume identity in the planar/Legendrian cases) forces d_sig beta_s = 0, i.e.
 lambda = I'/Om constant on tori (h = <lambda> - lambda = 0, the brief's item 4) and a constant frame generator.
