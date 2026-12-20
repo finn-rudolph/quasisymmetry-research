@@ -1,4 +1,4 @@
-STATUS 14:37 | now: circularVacuumCollar proved (only inherited sorry: QS.CauchyKovalevskaya) | since last: strength_deriv_join, exists_collar | next: assess X318 IsoJoin.circularVacuum, result.md
+STATUS 14:53 | now: circularVacuumCollar and X318 m=0 witness proved (inherited sorry: QS.CauchyKovalevskaya only) | since last: exists_collar, CircularVacuumIsoJoin, IsoJoin.circularVacuum split | next: result.md; assess m=1
 
 # M313 notes (`circularVacuumCollar`, whole proof)
 
