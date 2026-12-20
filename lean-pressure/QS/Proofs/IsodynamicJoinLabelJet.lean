@@ -27,14 +27,14 @@ open Set Filter Topology
 open scoped ContDiff
 
 /-- The `m`-th label derivative at `t₀` at fixed angles `u`. -/
-noncomputable def jet (t₀ : ℝ) (g : ℝ × (ℝ × ℝ) → ℝ) (m : ℕ) (u : ℝ × ℝ) : ℝ :=
+@[expose] noncomputable def jet (t₀ : ℝ) (g : ℝ × (ℝ × ℝ) → ℝ) (m : ℕ) (u : ℝ × ℝ) : ℝ :=
   iteratedDeriv m (fun t => g (t, u)) t₀
 
 /-- The label derivative. -/
-noncomputable def dt (g : ℝ × (ℝ × ℝ) → ℝ) (q : ℝ × (ℝ × ℝ)) : ℝ := fderiv ℝ g q (1, 0)
+@[expose] noncomputable def dt (g : ℝ × (ℝ × ℝ) → ℝ) (q : ℝ × (ℝ × ℝ)) : ℝ := fderiv ℝ g q (1, 0)
 
 /-- The angle derivative in the direction `v`. -/
-noncomputable def du (v : ℝ × ℝ) (g : ℝ × (ℝ × ℝ) → ℝ) (q : ℝ × (ℝ × ℝ)) : ℝ :=
+@[expose] noncomputable def du (v : ℝ × ℝ) (g : ℝ × (ℝ × ℝ) → ℝ) (q : ℝ × (ℝ × ℝ)) : ℝ :=
   fderiv ℝ g q (0, v)
 
 variable {t₀ : ℝ} {O : Set (ℝ × (ℝ × ℝ))}
