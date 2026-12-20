@@ -1,4 +1,4 @@
-STATUS 13:50 | now: interface committed; building the geometric construction | since last: start, read sources, designed interface | next: define the FlatCollar from a UnitShell, prove Valid field by field
+STATUS 13:52 | interface at 43ceaaa | now: building the geometric construction | since last: start, read sources, designed and committed interface | next: define the FlatCollar from a UnitShell, prove Valid field by field
 
 ## Interface (for M315)
 
