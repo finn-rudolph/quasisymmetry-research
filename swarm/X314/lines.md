@@ -33,9 +33,11 @@ $$
 $$
 If $b\ne0$ then $b\cdot B=0$ on its open set. The parallel-plane observation proves the result in that case, since the continued field is azimuthal. If $b=0$, $K$ is an infinitesimal similarity. The local polynomial field extends globally, and (1) continues analytically from its open set.
 
-## 3. An affine symmetry at constant pressure reduces to a similarity
+## 3. Reduction of affine line motions
 
-For this case see [affine.md](affine.md). The argument is local up to the use of bounded complete trajectories and an invariant subsolid. Unless the values of $B$ have proper span, the metric changes under the affine motion force $M+M^T$ to be scalar, so again we have only an infinitesimal similarity. In this alternative too (1) holds globally by analyticity.
+For the nonclosed trajectory or tangency hypotheses see [tangent.md](tangent.md). Those arguments give a physical Killing field in the full-span case on the selected torus, and in the proper-span case either a contradiction or the same Killing conclusion.
+
+For constant pressure see [affine.md](affine.md). The argument is local up to the use of bounded complete trajectories and an invariant subsolid. Unless the values of $B$ have proper span, the metric changes under the affine motion force $M+M^T$ to be scalar, so again we have only an infinitesimal similarity. In this alternative too (1) holds globally by analyticity.
 
 ## 4. Infinitesimal similarities
 
