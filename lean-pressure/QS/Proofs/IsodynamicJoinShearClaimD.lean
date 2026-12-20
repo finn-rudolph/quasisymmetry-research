@@ -278,16 +278,6 @@ noncomputable def angleRv (e v θ : ℝ) : ℝ :=
 theorem returnShape_eq_angle {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
     returnShape e v = ∫ θ in (0 : ℝ)..Real.pi, angleR e v θ := sorry
 
-/-- Differentiation of the angle form of `Θ̃` in `e` under the integral sign. -/
-theorem hasDerivAt_angle_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
-    HasDerivAt (fun e' => ∫ θ in (0 : ℝ)..Real.pi, angleR e' v θ)
-      (∫ θ in (0 : ℝ)..Real.pi, angleRe e v θ) e := sorry
-
-/-- Differentiation of the angle form of `Θ̃` in `v` under the integral sign. -/
-theorem hasDerivAt_angle_v {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
-    HasDerivAt (fun v' => ∫ θ in (0 : ℝ)..Real.pi, angleR e v' θ)
-      (∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ) v := sorry
-
 /-- **D3.1** (M280: `v̇ > v/e` along the locus): on the closure locus the derivative of `Ĉ` along
 the ray `(λe, λv)` is negative, `e ∂_e Ĉ + v ∂_v Ĉ < 0`. It is
 `½ ∫ (v + 2e cos t)(1 + v + e cos t)^{-3/2} dt`, negative by the strict form of D0. -/
@@ -330,6 +320,162 @@ theorem continuous_angleUe {e : ℝ} (he : 0 < e) (he1 : e < 1) : Continuous (an
     have hc := Real.cos_le_one θ; have hc' := Real.neg_one_le_cos θ; nlinarith
   unfold angleUe
   exact Continuous.div (by fun_prop) (by fun_prop) fun θ => (pow_pos (hd θ) 2).ne'
+
+theorem angleU_le_two {e : ℝ} (he : 0 < e) (he1 : e < 1) (θ : ℝ) : angleU e θ ≤ 2 := by
+  have hc := Real.neg_one_le_cos θ
+  have hc' := Real.cos_le_one θ
+  have hd : 1 - e ≤ 1 - e * Real.cos θ := by nlinarith
+  unfold angleU
+  rw [div_le_iff₀ (by linarith)]
+  nlinarith
+
+theorem continuous_angleR {e x : ℝ} (he : 0 < e) (he1 : e < 1) (hx : 0 < x) :
+    Continuous (angleR e x) := by
+  have hU := angleU_pos he he1
+  have hUc := continuous_angleU he he1
+  unfold angleR
+  exact Continuous.div continuous_const (by fun_prop)
+    fun θ => (Real.sqrt_pos.mpr (by linarith [hU θ])).ne'
+
+theorem continuous_angleRv {e x : ℝ} (he : 0 < e) (he1 : e < 1) (hx : 0 < x) :
+    Continuous (angleRv e x) := by
+  have hU := angleU_pos he he1
+  have hUc := continuous_angleU he he1
+  have hsU : ∀ θ, 0 < Real.sqrt (x + angleU e θ) := fun θ =>
+    Real.sqrt_pos.mpr (by linarith [hU θ])
+  unfold angleRv
+  exact Continuous.div hUc (by fun_prop) fun θ =>
+    (mul_pos (mul_pos two_pos (Real.sqrt_pos.mpr hx))
+      (mul_pos (by linarith [hU θ]) (hsU θ))).ne'
+
+theorem continuous_angleRe {e x : ℝ} (he : 0 < e) (he1 : e < 1) (hx : 0 < x) :
+    Continuous (angleRe e x) := by
+  have hU := angleU_pos he he1
+  have hUc := continuous_angleU he he1
+  have hUec := continuous_angleUe he he1
+  have hsU : ∀ θ, 0 < Real.sqrt (x + angleU e θ) := fun θ =>
+    Real.sqrt_pos.mpr (by linarith [hU θ])
+  unfold angleRe
+  exact Continuous.div (continuous_const.mul hUec) (by fun_prop) fun θ =>
+    (mul_pos (by linarith [hU θ]) (hsU θ)).ne'
+
+/-- Differentiation of the angle form of `Θ̃` in `v` under the integral sign. -/
+theorem hasDerivAt_angle_v {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun v' => ∫ θ in (0 : ℝ)..Real.pi, angleR e v' θ)
+      (∫ θ in (0 : ℝ)..Real.pi, angleRv e v θ) v := by
+  have hU := angleU_pos he he1
+  have hs : Set.Ioi (v / 2) ∈ 𝓝 v := Ioi_mem_nhds (by linarith)
+  have hsv : 0 < Real.sqrt (v / 2) := Real.sqrt_pos.mpr (by linarith)
+  refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun x θ => angleR e x θ) (F' := fun x θ => angleRv e x θ)
+    (bound := fun _ => 2 / (2 * Real.sqrt (v / 2) * ((v / 2) * Real.sqrt (v / 2))))
+    hs ?_ ?_ ?_ ?_ ?_ ?_).2
+  · filter_upwards [hs] with x hx
+    have hx' : v / 2 < x := hx
+    exact (continuous_angleR he he1 (by linarith)).aestronglyMeasurable
+  · exact (continuous_angleR he he1 hv).intervalIntegrable _ _
+  · exact (continuous_angleRv he he1 hv).aestronglyMeasurable
+  · refine MeasureTheory.ae_of_all _ fun θ _ x hx => ?_
+    have hx' : v / 2 < x := hx
+    have hUθ := hU θ
+    have h1 : Real.sqrt (v / 2) ≤ Real.sqrt x := Real.sqrt_le_sqrt hx'.le
+    have h3 : v / 2 ≤ x + angleU e θ := by linarith
+    have h2 : Real.sqrt (v / 2) ≤ Real.sqrt (x + angleU e θ) := Real.sqrt_le_sqrt h3
+    have hden : 0 < 2 * Real.sqrt x * ((x + angleU e θ) * Real.sqrt (x + angleU e θ)) :=
+      mul_pos (mul_pos two_pos (hsv.trans_le h1)) (mul_pos (by linarith) (hsv.trans_le h2))
+    rw [Real.norm_eq_abs]
+    unfold angleRv
+    rw [abs_of_pos (div_pos hUθ hden)]
+    exact div_le_div₀ (by norm_num) (angleU_le_two he he1 θ) (by positivity)
+      (mul_le_mul (mul_le_mul_of_nonneg_left h1 (by norm_num)) (mul_le_mul h3 h2 hsv.le
+        (by linarith)) (by positivity) (by positivity))
+  · exact intervalIntegrable_const
+  · refine MeasureTheory.ae_of_all _ fun θ _ x hx => ?_
+    have hx' : 0 < x := by have : v / 2 < x := hx; linarith
+    have hq : 0 < x + angleU e θ := by linarith [hU θ]
+    have hn := Real.hasDerivAt_sqrt hx'.ne'
+    have hd := ((hasDerivAt_id x).add_const (angleU e θ)).sqrt hq.ne'
+    refine (hn.div hd (Real.sqrt_pos.mpr hq).ne').congr_deriv ?_
+    have hS2 : Real.sqrt (x + angleU e θ) ^ 2 = x + angleU e θ := Real.sq_sqrt hq.le
+    have hT2 : Real.sqrt x ^ 2 = x := Real.sq_sqrt hx'.le
+    have hS0 := Real.sqrt_pos.mpr hq
+    have hT0 := Real.sqrt_pos.mpr hx'
+    unfold angleRv
+    simp only [id]
+    set S := Real.sqrt (x + angleU e θ)
+    set T := Real.sqrt x
+    rw [← hS2]
+    field_simp
+    linear_combination hS2 - hT2
+
+/-- Differentiation of the angle form of `Θ̃` in `e` under the integral sign. -/
+theorem hasDerivAt_angle_e {e v : ℝ} (he : 0 < e) (he1 : e < 1) (hv : 0 < v) :
+    HasDerivAt (fun e' => ∫ θ in (0 : ℝ)..Real.pi, angleR e' v θ)
+      (∫ θ in (0 : ℝ)..Real.pi, angleRe e v θ) e := by
+  set e₁ := (1 + e) / 2
+  have he₁ : e₁ < 1 := by simp only [e₁]; linarith
+  have hs : Set.Ioo (e / 2) e₁ ∈ 𝓝 e := Ioo_mem_nhds (by linarith) (by simp only [e₁]; linarith)
+  have hsv : 0 < Real.sqrt v := Real.sqrt_pos.mpr hv
+  have hmem : ∀ x ∈ Set.Ioo (e / 2) e₁, 0 < x ∧ x < 1 := fun x hx =>
+    ⟨by linarith [hx.1], hx.2.trans he₁⟩
+  refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun x θ => angleR x v θ) (F' := fun x θ => angleRe x v θ)
+    (bound := fun _ => Real.sqrt v / 2 * (5 / (1 - e₁) ^ 2) / (v * Real.sqrt v))
+    hs ?_ ?_ ?_ ?_ ?_ ?_).2
+  · filter_upwards [hs] with x hx
+    exact (continuous_angleR (hmem x hx).1 (hmem x hx).2 hv).aestronglyMeasurable
+  · exact (continuous_angleR he he1 hv).intervalIntegrable _ _
+  · exact (continuous_angleRe he he1 hv).aestronglyMeasurable
+  · refine MeasureTheory.ae_of_all _ fun θ _ x hx => ?_
+    obtain ⟨hx0, hx1⟩ := hmem x hx
+    have hxe : x < e₁ := hx.2
+    have hU := angleU_pos hx0 hx1 θ
+    have hc := Real.neg_one_le_cos θ
+    have hc' := Real.cos_le_one θ
+    have hd : 1 - e₁ < 1 - x * Real.cos θ := by nlinarith
+    have hd0 : 0 < 1 - e₁ := by linarith
+    have hnum : |-2 * x * (1 - x * Real.cos θ) + (1 - x ^ 2) * Real.cos θ| ≤ 5 := by
+      rw [abs_le]; constructor <;> nlinarith [mul_pos hx0 hx0]
+    have hUe : |angleUe x θ| ≤ 5 / (1 - e₁) ^ 2 := by
+      unfold angleUe
+      rw [abs_div, abs_of_pos (pow_pos (hd0.trans hd) 2)]
+      exact div_le_div₀ (by norm_num) hnum (by positivity)
+        (pow_le_pow_left₀ hd0.le hd.le 2)
+    have hq : v ≤ v + angleU x θ := by linarith
+    have hsq : Real.sqrt v ≤ Real.sqrt (v + angleU x θ) := Real.sqrt_le_sqrt hq
+    have hden : 0 < (v + angleU x θ) * Real.sqrt (v + angleU x θ) :=
+      mul_pos (by linarith) (hsv.trans_le hsq)
+    rw [Real.norm_eq_abs]
+    unfold angleRe
+    rw [abs_div, abs_mul, abs_neg, abs_of_pos (by positivity : 0 < Real.sqrt v / 2),
+      abs_of_pos hden]
+    exact div_le_div₀ (by positivity) (mul_le_mul_of_nonneg_left hUe (by positivity))
+      (by positivity) (mul_le_mul hq hsq hsv.le (by linarith))
+  · exact intervalIntegrable_const
+  · refine MeasureTheory.ae_of_all _ fun θ _ x hx => ?_
+    obtain ⟨hx0, hx1⟩ := hmem x hx
+    have hU := angleU_pos hx0 hx1 θ
+    have hc := Real.neg_one_le_cos θ
+    have hc' := Real.cos_le_one θ
+    have hd : 0 < 1 - x * Real.cos θ := by nlinarith
+    have hq : 0 < v + angleU x θ := by linarith
+    have hUd : HasDerivAt (fun x => angleU x θ) (angleUe x θ) x := by
+      have h1 : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-(2 * x)) x := by
+        exact ((hasDerivAt_pow 2 x).const_sub 1).congr_deriv (by simp)
+      have h2 : HasDerivAt (fun x : ℝ => 1 - x * Real.cos θ) (-Real.cos θ) x := by
+        exact (((hasDerivAt_id x).mul_const (Real.cos θ)).const_sub 1).congr_deriv (by simp)
+      refine (h1.div h2 hd.ne').congr_deriv ?_
+      unfold angleUe
+      ring
+    have hd' := (hUd.const_add v).sqrt hq.ne'
+    refine ((hasDerivAt_const x (Real.sqrt v)).div hd' (Real.sqrt_pos.mpr hq).ne').congr_deriv ?_
+    have hS2 : Real.sqrt (v + angleU x θ) ^ 2 = v + angleU x θ := Real.sq_sqrt hq.le
+    have hS0 := Real.sqrt_pos.mpr hq
+    unfold angleRe
+    set S := Real.sqrt (v + angleU x θ)
+    rw [← hS2]
+    field_simp
+    ring
 
 /-- **D3** (from D0 and D1): along the closure locus `v = v(e)` the family return angle
 increases, `d/de Θ̃(e, v(e)) > 0`; multiplied by `∂_v Ĉ > 0` this is the Jacobian below.
