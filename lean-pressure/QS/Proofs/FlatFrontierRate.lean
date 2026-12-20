@@ -22,7 +22,7 @@ def Rate (d : FlatCollar) (f : Modes) (k : ℝ) (N : ℕ) : Prop :=
     ∀ τ ∈ Ioc 0 η, ∀ a : ℝ, ∀ n : ℤ, n ≠ 0 → (N : ℝ) ≤ |(n : ℝ)| →
       ‖f n (τ,a)‖ ≤ C * |(n : ℝ)| ^ (0 - (m:ℝ)) * d.F τ ^ b
 
-private theorem mix {F x y C k a b : ℝ} (hC : 0 < C) (h0 : 0 ≤ F) (h1 : F ≤ 1)
+theorem mix_weights {F x y C k a b : ℝ} (hC : 0 < C) (h0 : 0 ≤ F) (h1 : F ≤ 1)
     (hx : 0 < x) (hy : 0 ≤ y) (_ha : 0 < a) (hk : 0 < k) (hb : 0 < b)
     (hm : b ≤ (k + a) / 2) (hy' : y ≤ F ^ k) (h : x ^ 2 * y ≤ C * F ^ a) :
     y ≤ (C+1) * x⁻¹ * F ^ b := by
@@ -62,7 +62,7 @@ theorem rate {d : FlatCollar} (hv : d.Valid)
   have H := h' τ ⟨ht,ht'.2.2⟩ _ rfl n hn (τ,a) ⟨ht.le,le_rfl⟩ 0 le_rfl
   rw [norm_iteratedFDeriv_zero,pow_mul] at H
   rw [zero_sub,Real.rpow_neg (abs_nonneg _),Real.rpow_natCast]
-  exact mix hC (d.F_nonneg_of_valid hv _ ⟨ht,ht'.1.trans hw.2⟩)
+  exact mix_weights hC (d.F_nonneg_of_valid hv _ ⟨ht,ht'.1.trans hw.2⟩)
     (hs' τ ⟨ht,ht'.2.1⟩) (pow_pos (zero_lt_one.trans_le (FrontierRows.one_le hn)) _)
     (norm_nonneg _) (by linarith) (by linarith) (zero_lt_one.trans hb.1) hb.2
     (hh τ ⟨ht,ht'.1⟩ τ ⟨ht.le,le_rfl⟩ rfl a n hn hN) H
