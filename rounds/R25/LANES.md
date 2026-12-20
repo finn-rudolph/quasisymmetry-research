@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M280 (Claude), X317 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M281 (Claude), X317 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -60,4 +60,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X316 | the bridge statements from the frozen companions to `QS.Rigidity` (careful; Opus careful reviewer) ([brief](../../swarm/X316/BRIEF.md)) | worktree, Astra xhigh, 12-15, 4 GB | 2026-12-20 06:53, 4 h | REVIEWING: ended 07:10 (17 min, 13,289,435 tokens) with B1 FillingBand, B2 InnerVariation, B3 InnerFilling, B4 IsodynamicContinuation, B5 QuasisymmetricMarking and their witnesses proved, at ef144ed; Opus careful review started 07:11 (cores 12-15). |
 | M277 | classify all third-order (P4) quasisymmetric solutions with a closed axis: families, dimensions, closed members ([brief](../../swarm/M277/BRIEF.md)) | repository, Fable 5.2 xhigh, 8-9, 2 GB, cluster | 2026-12-20 06:57, 4 h | RUNNING. |
 | M279 | prototype of X313's shorter definite ending: the evaluator and the regular L test in Lean, measured against 23 and 25 ([brief](../../swarm/M279/BRIEF.md)) | worktree, Opus xhigh, 0-1, 3 GB | 2026-12-20 06:59, 4 h | RUNNING. |
+| M280 | split the bridge B4 (continuation across surfaces of constant strength, `cb833b77`) into companions with Lean-ready proofs ([brief](../../swarm/M280/BRIEF.md)) | repository, Fable 5.2 xhigh, 2-3, 3 GB, cluster | 2026-12-20 07:21, 4 h | RUNNING. |
 | M278 | classify all fourth-order quasisymmetric jets with a closed axis: the strata no fact covers, then the whole classification as one theorem ([brief](../../swarm/M278/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 2 GB, cluster | 2026-12-20 06:56, 4 h | RUNNING. |
