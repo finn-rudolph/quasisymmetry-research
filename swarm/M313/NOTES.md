@@ -1,4 +1,4 @@
-STATUS 14:25 | now: proving strength_deriv_join, then exists_collar | since last: merged origin/swarm (X320); exists_circularVacuumSolution PROVED from QS.CauchyKovalevskaya (potential route, no normalCoordinates); collar assembled (5821047): equilibrium, label, charts, QS, translation, unit strength proved | next: the two named lemmas in QS/Proofs/CircularVacuumJoin.lean; X318 circularVacuum
+STATUS 14:37 | now: circularVacuumCollar proved (only inherited sorry: QS.CauchyKovalevskaya) | since last: strength_deriv_join, exists_collar | next: assess X318 IsoJoin.circularVacuum, result.md
 
 # M313 notes (`circularVacuumCollar`, whole proof)
 
