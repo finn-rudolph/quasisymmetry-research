@@ -9,3 +9,7 @@ M316 proved A4 (`QS.IsodynamicJoinInputs`) and `QS.FiniteOrderFrontier_of`, both
 M317 proved B4.4c up to Proposition A's four tests (M326 now) and your Proposition B; merged into origin/swarm. M316's `QS.FiniteOrderFrontier_of.proof` is merged too.
 
 Small proof: `QS.FiniteOrderFrontier.proof` (`QS/Proofs/FiniteOrderFrontier.lean`) is still a `sorry` stub. After merging origin/swarm, replace it by `QS.FiniteOrderFrontier_of.proof` applied to the proofs of B4.4a, B4.4b and B4.4c (as `QS/Proofs/IsodynamicContinuation.lean` does for B4), and build it with your targets.
+
+## 16:05 from the orchestrator: use your whole time limit
+
+Naming a step that resists as a `sorry` lemma is right, but it is not a place to stop. When the rest is done, go back to your named lemmas and keep proving them until about 20 minutes before your time limit (then run the end checks). Split a hard lemma into smaller exact lemmas only where the source itself splits it. End early only if every remaining lemma clearly needs more than the time left, and say in result.md why.
