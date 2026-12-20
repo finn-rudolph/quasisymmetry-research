@@ -92,7 +92,7 @@ EOF
 cat >"$temp/bin/claude" <<'EOF'
 #!/usr/bin/env bash
 set -eu
-[[ $* == *"claude-fable-5-2 --effort xhigh"* ]]
+[[ $* == *"claude-opus-5-5 --effort xhigh"* ]]
 p=swarm/X1/review
 if [[ $* == *--session-id* ]]; then
   test -x lean-pressure/.lake/toolchain/bin/lean
@@ -125,12 +125,26 @@ for i in {1..6}; do
 done
 echo 0-1 >swarm/.state/X1.cores
 swarm/ORCH/check_lane_slot.sh M6 10-11
-if swarm/ORCH/check_lane_slot.sh M7 12-13; then echo 'missed seventh agent'; exit 1; fi
+if LANE_LIMIT=6 swarm/ORCH/check_lane_slot.sh M7 12-13; then echo 'missed seventh agent'; exit 1; fi
+swarm/ORCH/check_lane_slot.sh M7 12-13
 if swarm/ORCH/check_lane_slot.sh M6 8-11; then echo 'missed partial overlap'; exit 1; fi
 if swarm/ORCH/check_lane_slot.sh M6 16-19; then echo 'missed ORCH cores'; exit 1; fi
 # A writer waiting on the cluster has exited and releases its slot.
 sed -i '/^| M6 /s/RUNNING[.]/PAUSED./' rounds/R24/LANES.md
 swarm/ORCH/check_lane_slot.sh M7 10-11
+# Two Lean proof lanes may share a core block; a third, or any other lane, may not.
+if swarm/ORCH/check_lane_slot.sh M7 4-5; then echo 'missed overlap with a research lane'; exit 1; fi
+mkdir -p swarm/M3 swarm/M7 swarm/M8
+echo '# Lean proof lane M3 · test' >swarm/M3/BRIEF.md
+echo '# Lean proof lane M7 · test' >swarm/M7/BRIEF.md
+echo '# M8 · a research lane' >swarm/M8/BRIEF.md
+swarm/ORCH/check_lane_slot.sh M7 4-5
+if swarm/ORCH/check_lane_slot.sh M8 4-5; then echo 'missed research lane on proof cores'; exit 1; fi
+echo 4-5 >swarm/.state/M7.cores
+echo "| M7 | test | test | today | RUNNING. |" >>rounds/R24/LANES.md
+echo '# Lean proof lane M8 · test' >swarm/M8/BRIEF.md
+if swarm/ORCH/check_lane_slot.sh M8 4-5; then echo 'missed third lane on shared cores'; exit 1; fi
+rm -r swarm/M3 swarm/M7 swarm/M8 swarm/.state/M7.cores
 cp "$temp/original" rounds/R24/LANES.md
 echo 0-3 >swarm/.state/M2.cores
 if swarm/ORCH/pressure_lane.sh X1 >/dev/null 2>&1; then echo 'missed core collision'; exit 1; fi
