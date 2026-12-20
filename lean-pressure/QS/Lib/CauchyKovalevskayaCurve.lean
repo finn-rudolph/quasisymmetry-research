@@ -394,7 +394,211 @@ theorem normal_equation (hc : NormalCurve L γ ν) {H : PlaneArgs → ℝ} {φ :
   rw [hrhs]
   constructor <;> intro h <;> linarith
 
+theorem rhs_periodic (hc : NormalCurve L γ ν) (H : PlaneArgs → ℝ) (t s z : ℝ) (p r : ℝ × ℝ) :
+    normalRHS γ ν H ((t, s + L), z, p, r) = normalRHS γ ν H ((t, s), z, p, r) := by
+  have e1 : d₁ (weight γ ν) (t, s + L) = d₁ (weight γ ν) (t, s) := by
+    simp only [d₁, hc.fderiv_weight_periodic]
+  have e2 : d₂ (weight γ ν) (t, s + L) = d₂ (weight γ ν) (t, s) := by
+    simp only [d₂, hc.fderiv_weight_periodic]
+  simp only [normalRHS, hc.tube_periodic, hc.normal_periodic s, hc.weight_periodic,
+    hc.tangent_periodic, e1, e2]
+
+theorem map_nhds (hc : NormalCurve L γ ν) (s : ℝ) :
+    Filter.map (tube γ ν) (𝓝 (0, s)) = 𝓝 (γ s) := by
+  obtain ⟨i, hi⟩ := hc.hasStrict (0, s) (hc.weight_pos0 s)
+  rw [hi.map_nhds_eq_of_equiv]
+  simp [tube]
+
 end NormalCurve
+
+theorem d₁_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₁ u q = d₁ v q := by
+  unfold d₁; rw [h.fderiv_eq]
+
+theorem d₂_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) : d₂ u q = d₂ v q := by
+  unfold d₂; rw [h.fderiv_eq]
+
+theorem jet_congr {u v : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (h : u =ᶠ[𝓝 q] v) :
+    jet u q = jet v q ∧ d₁ (d₁ u) q = d₁ (d₁ v) q := by
+  have h1 : d₁ u =ᶠ[𝓝 q] d₁ v := (h.fderiv (𝕜 := ℝ)).mono fun x hx => by simp only [d₁, hx]
+  have h2 : d₂ u =ᶠ[𝓝 q] d₂ v := (h.fderiv (𝕜 := ℝ)).mono fun x hx => by simp only [d₂, hx]
+  refine ⟨?_, d₁_congr h1⟩
+  show (q, u q, (d₁ u q, d₂ u q), (d₂ (d₁ u) q, d₂ (d₂ u) q)) =
+    (q, v q, (d₁ v q, d₂ v q), (d₂ (d₁ v) q, d₂ (d₂ v) q))
+  rw [h.eq_of_nhds, h1.eq_of_nhds, h2.eq_of_nhds, d₂_congr h1, d₂_congr h2]
+
+namespace CurveData
+
+variable {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {H : PlaneArgs → ℝ} {g h : ℝ → ℝ}
+
+theorem rhs_analytic (data : CurveData L γ ν H g h) (s : ℝ) :
+    AnalyticAt ℝ (normalRHS γ ν H) (initialJet g h s) := by
+  have hc := data.curve
+  set x := initialJet g h s with hx
+  have hq : AnalyticAt ℝ (fun a : Args => a.1) x := analyticAt_fst
+  have h2 : AnalyticAt ℝ (fun a : Args => a.2) x := analyticAt_snd
+  have hz : AnalyticAt ℝ (fun a : Args => a.2.1) x :=
+    AnalyticAt.comp (g := fun p : ℝ × (ℝ × ℝ) × (ℝ × ℝ) => p.1) analyticAt_fst h2
+  have h22 : AnalyticAt ℝ (fun a : Args => a.2.2) x :=
+    AnalyticAt.comp (g := fun p : ℝ × (ℝ × ℝ) × (ℝ × ℝ) => p.2) analyticAt_snd h2
+  have hP : AnalyticAt ℝ (fun a : Args => a.2.2.1) x :=
+    AnalyticAt.comp (g := fun p : (ℝ × ℝ) × (ℝ × ℝ) => p.1) analyticAt_fst h22
+  have hR : AnalyticAt ℝ (fun a : Args => a.2.2.2) x :=
+    AnalyticAt.comp (g := fun p : (ℝ × ℝ) × (ℝ × ℝ) => p.2) analyticAt_snd h22
+  have hp1 : AnalyticAt ℝ (fun a : Args => a.2.2.1.1) x :=
+    AnalyticAt.comp (g := fun p : ℝ × ℝ => p.1) analyticAt_fst hP
+  have hp2 : AnalyticAt ℝ (fun a : Args => a.2.2.1.2) x :=
+    AnalyticAt.comp (g := fun p : ℝ × ℝ => p.2) analyticAt_snd hP
+  have hr2 : AnalyticAt ℝ (fun a : Args => a.2.2.2.2) x :=
+    AnalyticAt.comp (g := fun p : ℝ × ℝ => p.2) analyticAt_snd hR
+  have hs2 : AnalyticAt ℝ (fun a : Args => a.1.2) x :=
+    AnalyticAt.comp (g := fun p : ℝ × ℝ => p.2) analyticAt_snd hq
+  have hX : AnalyticAt ℝ (fun a : Args => tube γ ν a.1) x := (hc.analyticAt_tube x.1).comp hq
+  have hν : AnalyticAt ℝ (fun a : Args => ν a.1.2) x :=
+    AnalyticAt.comp (g := ν) (f := fun a : Args => a.1.2) (hc.normal_analytic x.1.2) hs2
+  have hT : AnalyticAt ℝ (fun a : Args => tangent γ ν a.1) x :=
+    (hc.analyticAt_tangent x.1).comp hq
+  have hW : AnalyticAt ℝ (fun a : Args => weight γ ν a.1) x := (hc.analyticAt_weight x.1).comp hq
+  have hW1 : AnalyticAt ℝ (fun a : Args => d₁ (weight γ ν) a.1) x :=
+    (analyticAt_d₁ (hc.analyticAt_weight x.1)).comp hq
+  have hW2 : AnalyticAt ℝ (fun a : Args => d₂ (weight γ ν) a.1) x :=
+    (analyticAt_d₂ (hc.analyticAt_weight x.1)).comp hq
+  have hw0 : weight γ ν x.1 ≠ 0 := (hc.weight_pos0 s).ne'
+  have hgrad : AnalyticAt ℝ (fun a : Args =>
+      a.2.2.1.1 • ν a.1.2 + (a.2.2.1.2 / weight γ ν a.1) • tangent γ ν a.1) x :=
+    (hp1.smul hν).add ((hp2.div hW hw0).smul hT)
+  have hpt : (tube γ ν x.1, x.2.1,
+      x.2.2.1.1 • ν x.1.2 + (x.2.2.1.2 / weight γ ν x.1) • tangent γ ν x.1) =
+      (γ s, g s, h s • ν s + (deriv g s / lengthSq (deriv γ s)) • deriv γ s) := by
+    simp [hx, initialJet, tube, tangent, weight]
+  have hH : AnalyticAt ℝ H (tube γ ν x.1, x.2.1,
+      x.2.2.1.1 • ν x.1.2 + (x.2.2.1.2 / weight γ ν x.1) • tangent γ ν x.1) := by
+    rw [hpt]; exact data.H_analytic s
+  have hHc : AnalyticAt ℝ (fun a : Args => H (tube γ ν a.1, a.2.1,
+      a.2.2.1.1 • ν a.1.2 + (a.2.2.1.2 / weight γ ν a.1) • tangent γ ν a.1)) x :=
+    AnalyticAt.comp (g := H) (f := fun a : Args => (tube γ ν a.1, a.2.1,
+      a.2.2.1.1 • ν a.1.2 + (a.2.2.1.2 / weight γ ν a.1) • tangent γ ν a.1)) hH
+      (hX.prod (hz.prod hgrad))
+  have h2w : (2 : ℝ) * weight γ ν x.1 ≠ 0 := mul_ne_zero two_ne_zero hw0
+  have h2w2 : (2 : ℝ) * weight γ ν x.1 ^ 2 ≠ 0 := mul_ne_zero two_ne_zero (pow_ne_zero 2 hw0)
+  have hc2 : AnalyticAt ℝ (fun _ : Args => (2 : ℝ)) x := analyticAt_const
+  exact ((hHc.sub ((hW1.mul hp1).div (hc2.mul hW) h2w)).sub (hr2.div hW hw0)).add
+    ((hW2.mul hp2).div (hc2.mul (hW.pow 2)) h2w2)
+
+theorem descent (data : CurveData L γ ν H g h) {δ : ℝ} {u : ℝ × ℝ → ℝ}
+    (hu : Solution (normalRHS γ ν H) g h δ u) (hper : PeriodicOnStrip L δ u) :
+    ∃ ε ∈ Set.Ioc 0 δ, (∀ q ∈ strip ε, 0 < weight γ ν q) ∧
+      ∃ ψ, CurveSolution γ ν H g h (tube γ ν '' strip ε) ψ ∧
+        Set.EqOn (ψ ∘ tube γ ν) u (strip ε) := by
+  classical
+  have hc := data.curve
+  have hL := hc.period_pos
+  have hwc : Continuous (weight γ ν) :=
+    continuous_iff_continuousAt.2 fun q => (hc.analyticAt_weight q).continuousAt
+  have hXc : Continuous (tube γ ν) :=
+    continuous_iff_continuousAt.2 fun q => (hc.analyticAt_tube q).continuousAt
+  obtain ⟨ε₁, hε₁, hpos⟩ := exists_strip_pos hL hwc hc.weight_periodic hc.weight_pos0
+  have h0 : ∀ s, tube γ ν (0, s) = γ s := fun s => by simp [tube]
+  have hloc : ∀ s, ∃ N ∈ 𝓝 ((0 : ℝ), s), Set.InjOn (tube γ ν) N := fun s => by
+    obtain ⟨i, hi⟩ := hc.hasStrict (0, s) (hc.weight_pos0 s)
+    refine ⟨(hi.toOpenPartialHomeomorph _).source,
+      (hi.toOpenPartialHomeomorph _).open_source.mem_nhds hi.mem_toOpenPartialHomeomorph_source, ?_⟩
+    have := (hi.toOpenPartialHomeomorph _).injOn
+    rwa [hi.toOpenPartialHomeomorph_coe] at this
+  obtain ⟨ε₂, hε₂, hinj⟩ := exists_strip_injective hL hXc hc.tube_periodic
+    (fun s r e => hc.embedded s r (by rwa [h0, h0] at e)) hloc
+  obtain ⟨ε, hεdef⟩ : ∃ ε, ε = min (min ε₁ ε₂) δ := ⟨_, rfl⟩
+  have hε : 0 < ε := hεdef ▸ lt_min (lt_min hε₁ hε₂) hu.width
+  have hmono : ∀ {a b : ℝ}, a ≤ b → strip a ⊆ strip b := fun hab q hq =>
+    ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩, trivial⟩
+  have hS1 : strip ε ⊆ strip ε₁ := hmono (hεdef ▸ (min_le_left _ _).trans (min_le_left _ _))
+  have hS2 : strip ε ⊆ strip ε₂ := hmono (hεdef ▸ (min_le_left _ _).trans (min_le_right _ _))
+  have hSδ : strip ε ⊆ strip δ := hmono (hεdef ▸ min_le_right _ _)
+  have hSo : IsOpen (strip ε) := isOpen_Ioo.prod isOpen_univ
+  have h0S : ∀ s, ((0 : ℝ), s) ∈ strip ε := fun s => ⟨⟨by linarith, hε⟩, trivial⟩
+  let ψ : ℝ × ℝ → ℝ := fun y =>
+    if hy : ∃ q ∈ strip ε, tube γ ν q = y then u hy.choose else 0
+  have hψ : ∀ q ∈ strip ε, ψ (tube γ ν q) = u q := by
+    intro q hq
+    have hy : ∃ q' ∈ strip ε, tube γ ν q' = tube γ ν q := ⟨q, hq, rfl⟩
+    have hspec := hy.choose_spec
+    show (if hy' : ∃ q' ∈ strip ε, tube γ ν q' = tube γ ν q then u hy'.choose else 0) = u q
+    rw [dif_pos hy]
+    obtain ⟨h1, k, hk⟩ := hinj _ (hS2 hspec.1) q (hS2 hq) hspec.2
+    have e : hy.choose = (q.1, q.2 + k * L) := Prod.ext h1 (by simp only; linarith)
+    rw [e]
+    exact (hper q.1 (hSδ hq).1).int_mul k q.2
+  have hmap : ∀ q ∈ strip ε, Filter.map (tube γ ν) (𝓝 q) = 𝓝 (tube γ ν q) := fun q hq => by
+    obtain ⟨i, hi⟩ := hc.hasStrict q (hpos q (hS1 hq))
+    exact hi.map_nhds_eq_of_equiv
+  have hopen : IsOpen (tube γ ν '' strip ε) := by
+    rw [isOpen_iff_mem_nhds]
+    rintro y ⟨q, hq, rfl⟩
+    rw [← hmap q hq]
+    exact image_mem_map (hSo.mem_nhds hq)
+  have hana : ∀ q ∈ strip ε, AnalyticAt ℝ ψ (tube γ ν q) := by
+    intro q hq
+    obtain ⟨i, hi⟩ := hc.hasStrict q (hpos q (hS1 hq))
+    have hA := analyticAt_localInverse (hc.analyticAt_tube q) hi
+    have hφq : hi.localInverse (tube γ ν) i q (tube γ ν q) = q := hi.localInverse_apply_image
+    have huA : AnalyticAt ℝ u (hi.localInverse (tube γ ν) i q (tube γ ν q)) := by
+      rw [hφq]; exact hu.analytic q (hSδ hq)
+    refine (huA.comp hA).congr ?_
+    have hS : ∀ᶠ y in 𝓝 (tube γ ν q), hi.localInverse (tube γ ν) i q y ∈ strip ε :=
+      hi.localInverse_continuousAt.preimage_mem_nhds (by rw [hφq]; exact hSo.mem_nhds hq)
+    filter_upwards [hS, hi.eventually_right_inverse] with y hyS hyr
+    simp only [Function.comp_apply]
+    rw [← hψ _ hyS, hyr]
+  have hev : ∀ q ∈ strip ε, u =ᶠ[𝓝 q] ψ ∘ tube γ ν := fun q hq => by
+    filter_upwards [hSo.mem_nhds hq] with q' hq'
+    exact (hψ q' hq').symm
+  refine ⟨ε, ⟨hε, hεdef ▸ min_le_right _ _⟩, fun q hq => hpos q (hS1 hq), ψ, ?_,
+    fun q hq => hψ q hq⟩
+  refine ⟨hopen, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro y ⟨s, rfl⟩
+    exact ⟨(0, s), h0S s, h0 s⟩
+  · rintro y ⟨q, hq, rfl⟩
+    exact hana q hq
+  · rintro y ⟨q, hq, rfl⟩
+    have hj := jet_congr (hev q hq)
+    have heq := hu.equation q (hSδ hq)
+    rw [hj.1, hj.2] at heq
+    exact (hc.normal_equation (hana q hq) (hpos q (hS1 hq))).1 heq
+  · intro s
+    rw [← h0 s, hψ _ (h0S s)]
+    exact hu.value s
+  · intro s
+    have hj : d₁ (ψ ∘ tube γ ν) (0, s) = fderiv ℝ ψ (tube γ ν (0, s)) (ν s) :=
+      (hc.normal_jet (hana (0, s) (h0S s))).1
+    rw [← h0 s, ← hj, ← d₁_congr (hev _ (h0S s))]
+    exact hu.velocity s
+
+theorem arc (data : CurveData L γ ν H g h) (s : ℝ) (φ : ℝ × ℝ → ℝ)
+    (hφ : CurveSolutionAt γ ν H g h s φ) : SolutionAt (normalRHS γ ν H) g h s (φ ∘ tube γ ν) := by
+  have hc := data.curve
+  obtain ⟨hA, hEq, hData⟩ := hφ
+  have h0 : ∀ r, tube γ ν (0, r) = γ r := fun r => by simp [tube]
+  have hT : Tendsto (tube γ ν) (𝓝 ((0 : ℝ), s)) (𝓝 (γ s)) := by
+    have := (hc.analyticAt_tube ((0 : ℝ), s)).continuousAt
+    rwa [ContinuousAt, h0] at this
+  have hAn : ∀ᶠ q in 𝓝 ((0 : ℝ), s), AnalyticAt ℝ φ (tube γ ν q) :=
+    hT.eventually hA.eventually_analyticAt
+  have hw : ∀ᶠ q in 𝓝 ((0 : ℝ), s), 0 < weight γ ν q :=
+    (hc.analyticAt_weight _).continuousAt.eventually (lt_mem_nhds (hc.weight_pos0 s))
+  have hl : Tendsto (fun r : ℝ => ((0 : ℝ), r)) (𝓝 s) (𝓝 ((0 : ℝ), s)) :=
+    (continuous_const.prodMk continuous_id).tendsto s
+  refine ⟨?_, ?_, ?_⟩
+  · have hA' : AnalyticAt ℝ φ (tube γ ν (0, s)) := by rw [h0]; exact hA
+    exact hA'.comp (hc.analyticAt_tube _)
+  · filter_upwards [hw, hAn, hT.eventually hEq] with q hwq hAq hEq'
+    exact (hc.normal_equation hAq hwq).2 hEq'
+  · filter_upwards [hData, hl.eventually hAn] with r hr hAr
+    refine ⟨by simp only [Function.comp_apply, h0, hr.1], ?_⟩
+    have hj : d₁ (φ ∘ tube γ ν) (0, r) = fderiv ℝ φ (tube γ ν (0, r)) (ν r) :=
+      (hc.normal_jet hAr).1
+    rw [hj, h0]
+    exact hr.2
+
+end CurveData
 
 /-- Normal coordinates for the second-order Cauchy problem, as used in M186
 review/shell.md (lines 22–30) and X317 REVIEW §4. The normal coefficient is one.
@@ -409,6 +613,11 @@ theorem normalCoordinates {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {H : PlaneArgs 
           Set.EqOn (ψ ∘ tube γ ν) u (strip ε)) ∧
     (∀ s φ, CurveSolutionAt γ ν H g h s φ →
       SolutionAt (normalRHS γ ν H) g h s (φ ∘ tube γ ν)) ∧
-    ∀ s, Filter.map (tube γ ν) (𝓝 (0, s)) = 𝓝 (γ s) := sorry
+    ∀ s, Filter.map (tube γ ν) (𝓝 (0, s)) = 𝓝 (γ s) := by
+  have hc := data.curve
+  exact ⟨⟨hc.period_pos, data.g_periodic, data.h_periodic, data.g_analytic, data.h_analytic,
+      fun t s z p r => hc.rhs_periodic H t s z p r, data.rhs_analytic⟩,
+    fun δ u hu hper => data.descent hu hper, fun s φ hφ => data.arc s φ hφ,
+    fun s => hc.map_nhds s⟩
 
 end QS.CK
