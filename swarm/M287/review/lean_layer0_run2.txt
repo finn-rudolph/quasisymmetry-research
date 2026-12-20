@@ -1,0 +1,18 @@
+⚠ [3206/3206] Ran prepare lean scratch/M287R2.lean
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:211:70: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [out, Row.advance, E_eq, hs, hw, hu, hr, h.prod, map_sub, Row.mk.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'M287R.Layer₀.obstruction₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M287R.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M287R.smooth' depends on axioms: [propext, Quot.sound]
+
+real	0m6.950s
+user	0m5.188s
+sys	0m2.093s

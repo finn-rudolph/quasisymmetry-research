@@ -1,0 +1,123 @@
+⚠ [3206/3206] Ran prepare lean scratch/M287R2.lean
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R2.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:62:66: error: Application type mismatch: The argument
+  h0
+has type
+  p a = 0
+but is expected to have type
+  p (X c) = 0
+in the application
+  And.intro h0
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:97:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+
+case succ.succ.refine_1
+R K : Type
+inst✝¹ : CommRing R
+inst✝ : Field K
+p : R →+* K
+X : R →+ R
+hX : ∀ (a b : R), X (a * b) = X a * b + a * X b
+m : ℕ
+ihm :
+  ∀ (n : ℕ) {a d : R},
+    Zp p X m a →
+      Zp p X n d →
+        Zp p X (m + n) (a * d) ∧ p ((⇑X)^[m + n] (a * d)) = ↑((m + n).choose m) * p ((⇑X)^[m] a) * p ((⇑X)^[n] d)
+n : ℕ
+ihn :
+  ∀ {a d : R},
+    Zp p X (m + 1) a →
+      Zp p X n d →
+        Zp p X (m + 1 + n) (a * d) ∧
+          p ((⇑X)^[m + 1 + n] (a * d)) = ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m + 1] a) * p ((⇑X)^[n] d)
+a d : R
+a0 : p a = 0
+a1 : Zp p X m (X a)
+d0 : p d = 0
+d1 : Zp p X n (X d)
+h₁ :
+  Zp p X (m + 1 + n) (X a * d) ∧
+    p ((⇑X)^[m + 1 + n] (X a * d)) = ↑((m + 1 + n).choose m) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n + 1] d)
+h₂ :
+  Zp p X (m + 1 + n) (a * X d) ∧
+    p ((⇑X)^[m + 1 + n] (a * X d)) = ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m + 1] a) * p ((⇑X)^[n] (X d))
+⊢ Zp p X ((m + 1).add n) (X (a * d))
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:101:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f^[Nat.succ ?n] ?x
+in the target expression
+  ↑((m + 1 + n).choose m) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d)) +
+      ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d)) =
+    ↑((m + 1 + n + 1).choose (m + 1)) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d))
+
+case succ.succ.refine_2
+R K : Type
+inst✝¹ : CommRing R
+inst✝ : Field K
+p : R →+* K
+X : R →+ R
+hX : ∀ (a b : R), X (a * b) = X a * b + a * X b
+m : ℕ
+ihm :
+  ∀ (n : ℕ) {a d : R},
+    Zp p X m a →
+      Zp p X n d →
+        Zp p X (m + n) (a * d) ∧ p ((⇑X)^[m + n] (a * d)) = ↑((m + n).choose m) * p ((⇑X)^[m] a) * p ((⇑X)^[n] d)
+n : ℕ
+ihn :
+  ∀ {a d : R},
+    Zp p X (m + 1) a →
+      Zp p X n d →
+        Zp p X (m + 1 + n) (a * d) ∧
+          p ((⇑X)^[m + 1 + n] (a * d)) = ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m + 1] a) * p ((⇑X)^[n] d)
+a d : R
+a0 : p a = 0
+a1 : Zp p X m (X a)
+d0 : p d = 0
+d1 : Zp p X n (X d)
+h₁ :
+  Zp p X (m + 1 + n) (X a * d) ∧
+    p ((⇑X)^[m + 1 + n] (X a * d)) = ↑((m + 1 + n).choose m) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n + 1] d)
+h₂ :
+  Zp p X (m + 1 + n) (a * X d) ∧
+    p ((⇑X)^[m + 1 + n] (a * X d)) = ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m + 1] a) * p ((⇑X)^[n] (X d))
+⊢ ↑((m + 1 + n).choose m) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d)) +
+      ↑((m + 1 + n).choose (m + 1)) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d)) =
+    ↑((m + 1 + n + 1).choose (m + 1)) * p ((⇑X)^[m] (X a)) * p ((⇑X)^[n] (X d))
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:113:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ?a - ?f ?b
+in the target expression
+  p ((⇑X)^[n + n] (a * d) - (⇑X)^[n + n] (b * c)) = 0
+
+R K : Type
+inst✝² : CommRing R
+inst✝¹ : Field K
+p : R →+* K
+X : R →+ R
+hX : ∀ (a b : R), X (a * b) = X a * b + a * X b
+inst✝ : CharZero K
+n : ℕ
+a b c d : R
+ha : Zp p X n a
+hb : Zp p X n b
+hc : Zp p X n c
+hd : Zp p X n d
+h : a * d - b * c = 0
+e₁ : p ((⇑X)^[n + n] (a * d)) = ↑((n + n).choose n) * p ((⇑X)^[n] a) * p ((⇑X)^[n] d)
+e₂ : p ((⇑X)^[n + n] (b * c)) = ↑((n + n).choose n) * p ((⇑X)^[n] b) * p ((⇑X)^[n] c)
+⊢ p ((⇑X)^[n + n] (a * d) - (⇑X)^[n + n] (b * c)) = 0
+~/Code/mhd/lean-pressure/scratch/M287R2.lean:212:70: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [out, Row.advance, E_eq, hs, hw, hu, hr, h.prod, map_sub, Row.mk.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'M287R.Layer₀.obstruction₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M287R.minor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'M287R.smooth' depends on axioms: [propext, sorryAx, Quot.sound]
+
+real	0m20.925s
+user	0m6.780s
+sys	0m3.664s

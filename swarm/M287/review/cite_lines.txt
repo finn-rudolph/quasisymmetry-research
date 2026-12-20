@@ -1,0 +1,135 @@
+Basic:14-27 [ZeroJoinHighBasic.lean] theorem eta_zero (hx : x ∈ b.S) : b.f.η x = 0 := by
+Basic:29-47 [ZeroJoinHighBasic.lean] theorem trace_J (b : Join) : b.Trace (terms b.f).J :=
+Block:29-62 [ZeroJoinHighBlock.lean] theorem beta : v.p b.data.β = v.p b.k := by
+Block:33 [ZeroJoinHighBlock.lean] theorem H : v.p b.data.H = v.p b.r*v.p b.g := by
+Block:47 [ZeroJoinHighBlock.lean] theorem pu : v.p b.data.pu = 0 := by
+Block:64 [ZeroJoinHighBlock.lean] theorem scale_d (x) : v.p b.slow.d*v.T x = v.p b.slow.i*v.dot x := by
+Block:68 [ZeroJoinHighBlock.lean] theorem dp (x) : v.p (b.slow.d*b.T x) = v.p b.slow.i*v.dot (v.p x) := by
+Block:71 [ZeroJoinHighBlock.lean] theorem dx (x) (hx : v.p x = 0) : v.X (b.slow.d*b.T x) = v.p b.slow.i*v.dot (v.X x) := by
+Constants:20 [ZeroJoinHighConstants.lean] theorem inverse_track {x : K} {u : E3 → ℝ} (h : v.Track x u) (hx : x ≠ 0)
+Constants:29 [ZeroJoinHighConstants.lean] theorem an_n : v.Analytic (v.p b.n) := by
+Constants:29-69 [ZeroJoinHighConstants.lean] theorem an_n : v.Analytic (v.p b.n) := by
+Constants:62 [ZeroJoinHighConstants.lean] theorem an_Xg : v.Analytic (v.X b.g) := by
+Constants:91 [ZeroJoinHighConstants.lean] theorem constants [CharZero K] (h : b.data.obs b.T = 0) :
+Curve:126 [ZeroJoinHighCurve.lean] simp [hc,ho,b.setting.unit,b.reg.norm_T (b.inside hy)] at hn
+Curve:128 [ZeroJoinHighCurve.lean] theorem varying : ∃ x ∈ b.S, ∃ y ∈ b.S, b.f.b x ≠ b.f.b y := by
+Curve:129 [ZeroJoinHighCurve.lean] obtain ⟨X,M,N,v,hX,hc,_,⟨u,w,hne⟩,hv⟩ := b.setting.leaves _ b.setting.mem
+Curve:36 [ZeroJoinHighCurve.lean] theorem R_an (t) : AnalyticAt ℝ (b.f.R ∘ p.γ) t :=
+Curve:39 [ZeroJoinHighCurve.lean] theorem rho_an (t) : AnalyticAt ℝ (b.f.ρ ∘ p.γ) t :=
+Curve:39-95 [ZeroJoinHighCurve.lean] theorem rho_an (t) : AnalyticAt ℝ (b.f.ρ ∘ p.γ) t :=
+Curve:56 [ZeroJoinHighCurve.lean] theorem k_an (t) : AnalyticAt ℝ (b.f.k ∘ p.γ) t := by
+Curve:71-86 [ZeroJoinHighCurve.lean] theorem trace_k : b.Trace b.f.k :=
+Curve:88 [ZeroJoinHighCurve.lean] theorem max_point (hu : ContDiffOn ℝ ∞ u b.U) (hx : x ∈ b.S) (hm : IsMaxOn u b.S x) :
+Curve:97 [ZeroJoinHighCurve.lean] theorem curved (hx : x ∈ b.S) : ¬ EqOn b.f.k 0 b.S := by
+Cyclic:33 [ZeroJoinHighCyclic.lean] theorem J : g.J = g.β*(1+η) := by
+Cyclic:59 [ZeroJoinHighCyclic.lean] theorem formula {r s : R} (hr : g.B = -r^2) (hs : s^2 = 1+η) :
+Cyclic:70 [ZeroJoinHighCyclic.lean] theorem Cyclic.degenerate {A : Type} [CommRing A] {j : Fibre A} {g : Data j.Q}
+First:15-52 [ZeroJoinHighFirst.lean] theorem force_radial (ha : b.data.A = 0) :
+First:57 [ZeroJoinHighFirst.lean] theorem Join.quad_visible {b : Join} {x : E3} (hx : x ∈ b.S) :
+Flat:74 [ZeroJoinHighFlat.lean] b.join.setting.band.equilibrium.field_smooth.mono b.join.adapted.subset
+Force:57 [ZeroJoinHighForce.lean] b.join.setting.band.equilibrium.pressure_smooth.mono b.join.adapted.subset
+Force:61 [ZeroJoinHighForce.lean] theorem force {w : E3 → E3} (hw : ContDiffOn ℝ ∞ w b.U) {v : b.Q}
+Force:69 [ZeroJoinHighForce.lean] rw [along,fderiv_eq_inner_gradient,Pi.sub_apply,form,form,inner_fderiv_sub_inner_fderiv,
+Force:95 [ZeroJoinHighForce.lean] theorem pressureX : ∃ d, b.X b.pressure =
+Frame:52 [ZeroJoinHighFrame.lean] theorem Pair.ids (h : b.Pair g (terms b.f)) : g.Identities b.T := by
+Geometry:11 [ZeroJoinHighGeometry.lean] theorem tests {b : Join} {x : E3} (hx : x ∈ b.S) : Tests b.f x :=
+Join:18 [ZeroJoinHighJoin.lean] structure Join where
+Join:51-52 [ZeroJoinHighJoin.lean] theorem compact : IsCompact b.S := b.setting.band.label.compact b.t b.setting.mem
+Join:61 [ZeroJoinHighJoin.lean] theorem pair (hx : x ∈ b.S) : b.f.A x = 0 := by
+Join:65 [ZeroJoinHighJoin.lean] theorem field (hx : x ∈ b.S) : b.B x = b.f.b x • b.f.T x := by
+Join:70 [ZeroJoinHighJoin.lean] theorem strength (hx : x ∈ b.S) : ‖b.B x‖ = b.f.b x := by
+Layer:10 [ZeroJoinHighLayer.lean] the join in order one. Y takes that coefficient. -/
+Layer:119-139 [ZeroJoinHighLayer.lean] theorem left_mem (hq : h.Good q) (hl : h.Good l) : left h.J h.H q l ∈ h.Z :=
+Layer:151 [ZeroJoinHighLayer.lean] theorem obstruction {M : K} (hm : h.L = h.p h.g.i * M)
+Layer:18 [ZeroJoinHighLayer.lean] structure Layer (R K : Type) [CommRing R] [Field K] where
+Link:64 [ZeroJoinHighLink.lean] /-- Four scalar tests on the reference at a point of the join. The first
+Link:66-118 [ZeroJoinHighLink.lean] structure Tests (f : Meridian) (x : E3) : Prop where
+Max:35 [ZeroJoinHighMax.lean] theorem varies (b : Join) : ¬ EqOn b.f.g 0 b.S := by
+Orders:19 [ZeroJoinHighOrders.lean] theorem second_product (p : R →+* K) (X : R →+ R)
+Path:181 [ZeroJoinHighPath.lean] theorem path (hx : x ∈ b.S) (hy : y ∈ b.S) :
+Path:185 [ZeroJoinHighPath.lean] lines_return h.band h.leaves h.action h.mem h.speed_ne_zero hx hy
+Path:91 [ZeroJoinHighPath.lean] theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+Path:91-193 [ZeroJoinHighPath.lean] theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+Path:98 [ZeroJoinHighPath.lean] obtain ⟨X, M, N, b, hrep⟩ := angles t ht
+Path:99 [ZeroJoinHighPath.lean] have hX := hrep.1
+Periodic:26 [ZeroJoinHighPeriodic.lean] def Ratio (v : b.View K) (x : K) := ∃ s, s ≠ 0 ∧ v.Analytic s ∧ v.Analytic (x*s)
+Periodic:28 [ZeroJoinHighPeriodic.lean] theorem track_ratio {a : ℝ} (hn : v.Track (x*y) n) (hd : v.Track y d)
+Periodic:75 [ZeroJoinHighPeriodic.lean] theorem no_one (hx : v.Ratio x) : v.dot x ≠ 1 := by
+Periodic:91 [ZeroJoinHighPeriodic.lean] theorem constant (hx : v.Ratio x) (he : v.dot x = 0) : ∃ r, x = v.num r := by
+Physical:77-107 [ZeroJoinHighPhysical.lean] theorem gt : b.g = -b.q-b.t :=
+Physical:87 [ZeroJoinHighPhysical.lean] theorem TA : b.T b.data.A = 0 :=
+Plane:9 [ZeroJoinHighPlane.lean] of the join. The two derivatives are T and X in the ambient space. -/
+Pressure:22 [ZeroJoinHighPressure.lean] theorem prT : b.T b.pressure + b.pitch*b.ofFun b.Rpressure = 0 := by
+Pressure:38 [ZeroJoinHighPressure.lean] theorem on_zero {a} {u : E3 → ℝ} (ha : b.Rel a u) (he : EqOn u 0 b.join.S) :
+Pressure:54 [ZeroJoinHighPressure.lean] b.join.setting.band.label.pressure _ b.join.setting.mem _ (b.join.rotates _ hx φ) x hx
+Pressure:56 [ZeroJoinHighPressure.lean] theorem pressure_T : v.p (b.T b.pressure) = 0 := by
+Pressure:56-71 [ZeroJoinHighPressure.lean] theorem pressure_T : v.p (b.T b.pressure) = 0 := by
+Pressure:60 [ZeroJoinHighPressure.lean] theorem pressure_TX : v.T (v.X b.pressure) = 0 := by
+Pressure:69 [ZeroJoinHighPressure.lean] theorem pressure_force :
+Radial:52 [ZeroJoinHighRadial.lean] have he : ‖b.f.e‖ = 1 := b.join.setting.unit
+Radial:57 [ZeroJoinHighRadial.lean] theorem Tn : b.T (b.n*b.r) = -b.k*(b.t*b.r) := by
+Radial:79 [ZeroJoinHighRadial.lean] theorem Xn : b.X (b.n*b.r) = -b.ell*b.q*(b.t*b.r) := by
+Radial:88 [ZeroJoinHighRadial.lean] theorem Xr : b.X b.r = b.ell*(b.n*b.r) := by
+Ratio:26 [ZeroJoinHighRatio.lean] theorem Ratio.wronskian (hx : v.Ratio x) (h : 3*(v.dot x)^2 - 2*x*v.dot (v.dot x) = 0) :
+Real:96 [ZeroJoinHighReal.lean] theorem T_const {a : b.Q} (h : b.T a = 0) : b.T (b.X a) = 0 := by
+Second:20 [ZeroJoinHighSecond.lean] theorem Inflection.impossible {j : Join} (h : Inflection j) : False := by
+Second:45 [ZeroJoinHighSecond.lean] theorem View.exclude {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K) :
+Second:58-64 [ZeroJoinHighSecond.lean] theorem second (b : Point) : b.data.obs b.T ≠ 0 := by
+Second:58-70 [ZeroJoinHighSecond.lean] theorem second (b : Point) : b.data.obs b.T ≠ 0 := by
+Second:67 [ZeroJoinHighSecond.lean] theorem Join.obs_visible {b : Join} {x : E3} (hx : x ∈ b.S) :
+Shear:23 [ZeroJoinHighShear.lean] theorem H_eq : b.data.H = b.r*(b.g-b.eta*b.t) := rfl
+Shear:24 [ZeroJoinHighShear.lean] theorem pu_eq : b.data.pu = 2*b.eta*b.t := by
+Shear:27 [ZeroJoinHighShear.lean] theorem B_eq : b.data.B = -b.ri^2 := by
+Shear:27-55 [ZeroJoinHighShear.lean] theorem B_eq : b.data.B = -b.ri^2 := by
+Shear:38 [ZeroJoinHighShear.lean] theorem cyclic : b.data.Cyclic b.T b.q b.t b.eta := by
+Shear:49 [ZeroJoinHighShear.lean] theorem sqrt_eta : ∃ s : b.Q, s^2 = 1+b.eta := by
+Shear:57 [ZeroJoinHighShear.lean] theorem depair (hm : b.data.m = 0) : b.data.A = 0 := by
+Shear:68-69 [ZeroJoinHighShear.lean] (b.pair.Δ.visible.mpr (Join.delta_visible b.mem))
+Slope:42 [ZeroJoinHighSlope.lean] theorem ell_ne : v.p b.ell ≠ 0 :=
+Slope:45 [ZeroJoinHighSlope.lean] theorem Tb : v.T (v.p b.speed) = v.p b.g*v.p b.speed := by
+Slope:50 [ZeroJoinHighSlope.lean] theorem Tt : v.T (v.p b.t) = v.p b.k*v.p b.n-(v.p b.t)^2 := by
+Slow:37 [ZeroJoinHighSlow.lean] def next (T : A → A) (g : Block A) (q : Row A) : Row A where
+System:57-62 [ZeroJoinHighSystem.lean] def dd := g.γ*g.A*g.H
+System:60 [ZeroJoinHighSystem.lean] def block (T : R → R) : Block R where
+System:76 [ZeroJoinHighSystem.lean] structure Identities (T : R → R) : Prop where
+Tail:61 [ZeroJoinHighTail.lean] theorem tail (hdiv : ∀ z ∈ s.b.U, divergence s.v z = 0) (hf : Tests s.b.f s.b.z)
+Trace:111-160 [ZeroJoinHighTrace.lean] theorem T (hu : b.Trace u) : b.Trace (along b.f.T u) :=
+Trace:116 [ZeroJoinHighTrace.lean] theorem congr (hu : b.Trace u) (hv : Inv b.f b.U v) (he : EqOn u v b.S) : b.Trace v := by
+Trace:155 [ZeroJoinHighTrace.lean] theorem visible (hu : b.Trace u) (hx : x ∈ b.S) (hn : ¬ EqOn u 0 b.S) :
+Trace:33 [ZeroJoinHighTrace.lean] theorem curve (t) : AnalyticAt ℝ p.γ t := by
+Trace:37 [ZeroJoinHighTrace.lean] have he := b.setting.band.equilibrium
+Trace:42 [ZeroJoinHighTrace.lean] theorem speed (t) : HasDerivAt p.γ (b.f.b (p.γ t) • b.f.T (p.γ t)) t :=
+Trace:42-90 [ZeroJoinHighTrace.lean] theorem speed (t) : HasDerivAt p.γ (b.f.b (p.γ t) • b.f.T (p.γ t)) t :=
+Trace:54 [ZeroJoinHighTrace.lean] theorem speed_an (t) : AnalyticAt ℝ (b.f.b ∘ p.γ) t := by
+Trace:92 [ZeroJoinHighTrace.lean] structure Trace (b : Join) (u : E3 → ℝ) : Prop extends Inv b.f b.U u where
+Track:123-125 [ZeroJoinHighTrack.lean] theorem speed_ne : v.p b.speed ≠ 0 := fun h => (b.reg.b_pos b.inside).ne'
+Track:20 [ZeroJoinHighTrack.lean] structure Track (v : b.View K) (x : K) (u : E3 → ℝ) : Prop where
+Track:54 [ZeroJoinHighTrack.lean] theorem vanish (h : v.Track x u) (hz : x = 0) : EqOn u 0 b.join.S := by
+Track:65 [ZeroJoinHighTrack.lean] theorem equal (h : v.Track x u) (k : v.Track y w) (he : x = y) : EqOn u w b.join.S :=
+Track:88 [ZeroJoinHighTrack.lean] def Analytic (v : b.View K) (x : K) : Prop := ∃ u, v.Track x u
+Uniform:24 [ZeroJoinHighUniform.lean] structure Uniform (f : Meridian) (S C U : Set E3) (D : ℝ → Set E3)
+View:105 [ZeroJoinHighView.lean] theorem num_of_T {a} (h : v.T (v.p a) = 0) : v.p a = v.num (b.j.ev a) := by
+View:114 [ZeroJoinHighView.lean] theorem A : v.p b.data.A = 0 := v.zero_of_deriv
+View:114-127 [ZeroJoinHighView.lean] theorem A : v.p b.data.A = 0 := v.zero_of_deriv
+View:32 [ZeroJoinHighView.lean] structure View (b : Point) (K : Type) [Field K] where
+View:71 [ZeroJoinHighView.lean] def dot : K →+ K where
+View:77 [ZeroJoinHighView.lean] theorem dprod (x y) : v.dot (x*y) = v.dot x*y + x*v.dot y := by
+View:85 [ZeroJoinHighView.lean] theorem scale (x) : v.I * v.dot x = v.T x := by rw [dot_eq,← mul_assoc,v.inv,one_mul]
+View:89 [ZeroJoinHighView.lean] theorem xt (x) : v.X (b.T x) = v.T (v.X x) + v.p b.ell*v.p b.k*v.T (v.p x) := by
+Wronskian:49 [ZeroJoinHighWronskian.lean] theorem wronskian {j : K} (hi : i ≠ 0) (hj : j ≠ 0) (q l k : Row K)
+ZeroJoinEstimates:47 [ZeroJoinEstimates.lean] pairing_zero : A t₀ = 0
+ZeroJoinFacts:25 [ZeroJoinFacts.lean] theorem speed_ne_zero (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) : a t₀ ≠ 0 :=
+ZeroJoinHigh:41 [ZeroJoinHigh.lean] theorem zeroJoin_high_modes (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
+ZeroJoinMeridian:63 [ZeroJoinMeridian.lean] /-- Regularity on an invariant open collar, with no restriction on zeros of the pairing. -/
+ZeroJoinMeridianCalculus:57 [ZeroJoinMeridianCalculus.lean] theorem dR_T_N (hx : x ∈ U) : inner ℝ (fderiv ℝ f.R x (f.T x)) (f.N x) = 0 := by
+ZeroJoinMeridianCollar:49 [ZeroJoinMeridianCollar.lean] theorem pairing_profile {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
+ZeroJoinMeridianCollar:58 [ZeroJoinMeridianCollar.lean] obtain ⟨L, hL⟩ := scalar_iso (hd t₀ h.mem) h.speed_ne_zero
+ZeroJoinMeridianComponents:29 [ZeroJoinMeridianComponents.lean] theorem R_invariant {g : E3 → ℝ} (he : ‖f.e‖ = 1) (hg : DifferentiableAt ℝ g x)
+ZeroJoinMeridianEquiv:69 [ZeroJoinMeridianEquiv.lean] theorem equiv_T (hx : x ∈ U) : IsEquivariantAlong f.o f.e f.T x :=
+ZeroJoinMeridianInputs:24 [ZeroJoinMeridianInputs.lean] structure Inputs (f : Meridian) (S C U : Set E3) (D : ℝ → Set E3)
+ZeroJoinMeridianInputs:72 [ZeroJoinMeridianInputs.lean] theorem meridian_inputs (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+ZeroJoinMeridianReference:210 [ZeroJoinMeridianReference.lean] <past end>
+ZeroJoinMeridianReference:84 [ZeroJoinMeridianReference.lean] (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a h.action).identities.defect_smooth
+ZeroJoinShrink:37 [ZeroJoinShrink.lean] (Filter.eventually_of_mem hI fun t ht => ht).and (ha.eventually_ne h.speed_ne_zero)
+ZeroJoinStrain:131 [ZeroJoinStrain.lean] exact smul_ne_zero h.speed_ne_zero (h.band.label.regular x hx.1)
+ZeroJoinStrain:69 [ZeroJoinStrain.lean] have hlie := (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a
