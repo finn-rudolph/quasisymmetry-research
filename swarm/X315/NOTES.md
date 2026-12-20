@@ -1,4 +1,4 @@
-STATUS 04:50 | now: cluster verification and matched timings | since last: candidate 2df7ddd regenerated, 139 frozen hashes OK, X315/bench submitted, build and families requested | next: inspect returned logs before any further split
+STATUS 05:18 | now: PAUSED waiting for X315/bench, X315/build and X315/families | since last: all three submitted, all workstation runs ended | next: analyze profiles and verify Lake plus axioms on 2df7ddd
 X315, base 9efd254 on the dedicated worktree branch. No GAP. Preserve all
 frozen files. Deadlines use workstation time, 09:31 unless paused.
 Read [BRIEF](BRIEF.md), rules/lean/PROOF_LANE.md, rules/COMMON.md,
@@ -42,6 +42,14 @@ Use one thread under the shared pressure-slot-audit.lock for small Lean jobs.
   this worktree.
 
 ## RESUME HERE
+
+Paused at 05:18 on 20 Dec under rules/LANE.md (Cluster 3). The
+orchestrator owns the three cluster submissions. No local processes
+are running. ORCH reports bench 33812014 still queued at 05:18, build
+33815017 and families 33815018 just submitted. No cluster output yet.
+No result.md until the checks return. The prepared sources are on X315.
+The main JOBS log contains the merged requests and submissions. Preserve
+it when merging the lane, whose worktree JOBS log contains requests only.
 
 See [requests](cluster/README.md) for all commands and output paths, and
 [INBOX](INBOX.md) for job updates. 35e1c2e bench (33812014), 6df2518 build,
