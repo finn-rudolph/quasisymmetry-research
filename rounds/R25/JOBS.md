@@ -49,3 +49,4 @@ report).
 | 12-20 10:30 | M279/bench-e | SUB | 33835195 | resubmission after the cleanup; same (4 cores, 380 GiB, 08:00:00; the user's go). |
 | 12-20 12:18 | M293/gb_real_p | REQ | - | Singular mod two primes: unit ideal of the symbolic-g local system (ratio -1 divergent-spin place with third harmonic and shear), g a variable (swarm/M293/cluster/README.md) |
 | 12-20 12:18 | M293/gb_real_q | REQ | - | the same ideal in characteristic 0 (Singular) (swarm/M293/cluster/README.md) |
+| 12-20 12:18 | M293/unit_msolve | REQ | - | the same ideal with msolve at two primes, guards weight 4 (untested to an answer on the workstation) (swarm/M293/cluster/README.md) |
