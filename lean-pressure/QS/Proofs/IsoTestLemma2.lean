@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.IsoTestPivots
+public import QS.Proofs.IsoTestPressure
 import QS.Lib.Vector3
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.MeanValue
@@ -8,7 +9,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-! Lane M326. The function-level inputs of the slow test (M287 §2.3): Lemma 1 (G2) as an
-identity on the join, the pressure's normal derivative, the tower G5 for `X^n Λ`, and
+identity on the join (the constancy of the pressure's normal derivative is in
+`IsoTestPressure`), the tower G5 for `X^n Λ`, and
 Lemma 2 (G6) for functions: a tangential law `T (X^j Λ) = 2 r b² J / ρ` on the join forces
 `X^j Λ` to be constant there.
 
@@ -69,13 +71,6 @@ theorem star_sq (hx : x ∈ b.U) : inner ℝ (b.f.star x) (b.f.star x) = Lam b x
   field_simp
   ring
 
-/-- The balance `∇p = curl B × B` read along `w`, at a point of the band. -/
-theorem balance (hx : x ∈ b.d.V) (w : E3) :
-    fderiv ℝ b.d.p x w =
-      inner ℝ (fderiv ℝ b.B x (b.B x)) w - inner ℝ (fderiv ℝ b.B x w) (b.B x) := by
-  rw [inner_fderiv_sub_inner_fderiv, b.core.band.equilibrium.balance x hx,
-    fderiv_eq_inner_gradient]
-
 /-- G2 (Lemma 1, M181) on the join: `X p = ℓ b² β - (X Λ) / 2`. -/
 theorem pressure_X (hx : x ∈ b.S) :
     along b.f.X b.d.p x =
@@ -100,13 +95,6 @@ theorem pressure_X (hx : x ∈ b.S) :
     linarith
   rw [along_X, along_X, along, balance hx.1, hDB, field hx, N_dstar hxU, h2]
   ring
-
-/-- **Open (T4′ of M287 at `m = 1`).** The normal derivative of the pressure is constant on
-the join. Route: `curl star × star` is normal to the reference surfaces (Grad–Shafranov:
-its `T` and `R` components vanish on `U` since `T A = 0`); `B = star` to all orders on the
-join, so `X (T p) = X (R p) = 0` there; `[R, X] = 0` and `[T, X]` is tangent, so `T (X p)` and
-`R (X p)` vanish on the join, and `X p` is constant along paths and rotations. -/
-theorem pressure_X_const (b : Join) : ∃ P₁ : ℝ, ∀ y ∈ b.S, along b.f.X b.d.p y = P₁ := sorry
 
 /-- **Open (G5 of M287, the tower).** Every transverse derivative of the squared strength is
 a trace: rotation invariant (true on `U`) and analytic along the paths of the join.
