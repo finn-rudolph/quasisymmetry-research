@@ -1,4 +1,4 @@
-STATUS 11:00 | now: final sync, then return | since last: appendix proof.md §5 (the four tests at zero pairing, B4.4b; Lemma 3 by a monotone function), lemma1_check.py (frame formulas of Lemma 1 at general A, exact), A3 paper proof; INBOX 10:54 read (M298 runs beside; its NOTES.md does not exist yet) | next: nothing running; a Lean lane should build scratch/M287.lean and start with Layer₀ and O0-O3
+STATUS 10:59 | now: done, returning | since last: appendix proof.md §5 (the four tests at zero pairing, B4.4b; Lemma 3 by a monotone function), lemma1_check.py (frame formulas of Lemma 1 at general A, exact), A3 paper proof; INBOX 10:54 read (M298 runs beside; its NOTES.md does not exist yet) | next: nothing running; a Lean lane should build scratch/M287.lean and start with Layer₀ and O0-O3
 
 # M287 · Proposition A at nonzero pairing as the four tests of 34
 
