@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M311 (Claude), X319 (Codex). Being briefed: M309 (strict hierarchy at n = 0 one order up vs Grad–Shafranov, M294 review, Opus xhigh, 14-15, 2 h). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M311 (Claude), X319 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -84,6 +84,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M300 | periodic orbits of M126's reduced vacuum level-≤4 problem by shooting (symmetric first, then non-symmetric), with the vacuum conic as control; a counterexample search and local-dimension test, not a proof of Q8 ([brief](../../swarm/M300/BRIEF.md)) | repository, Fable 5.2 xhigh, 14-15, 3 GB, cluster | 2026-12-20 11:11, 4 h | RUNNING. |
 | M301 | selected tori in d26e56f8 (analytic, constant pressure, all lines closed, QS on a shrinking sequence): curvature zeros in the rank-one case (A), and (E) of 9f1389bc without a finite-order label (B) (M275 review step 2) ([brief](../../swarm/M301/BRIEF.md)) | repository, Opus xhigh, 0-1, 3 GB, cluster | 2026-12-20 11:06, 4 h | REVIEWING: ended 12:09 (63 min, 12.0 USD). (E) cannot come from the selection; d26e56f8 (constant pressure, all closed) is equivalent to rigidity of weakly QS force-free fields via a canonical analytic label G (Theorem B: (E) iff C = C(G)); converse construction (CLAIMs). Opus referee (cores 0-1). |
 | M302 | closed-form smooth field, QS on a shell of positive thickness, non-symmetric on the shell itself (strong sense); standalone collar (A0), filled (A1), or exact exclusion (N) ([brief](../../swarm/M302/BRIEF.md)) | repository, Opus max, 12-13, 3 GB, cluster | 2026-12-20 11:07, 4 h | RUNNING. |
+| M309 | strict hierarchy at n = 0 on the circle fibre at P6 (and P7 if needed) against Grad–Shafranov: does up-down symmetry (b₂₁ = b₀₃ = f₃ = 0) follow? (M294 review; M278 open question 3) ([brief](../../swarm/M309/BRIEF.md)) | repository, Opus xhigh, 14-15, 3 GB, cluster | 2026-12-20 12:17, 2 h | RUNNING. |
 | M303 | proof of B4.1a–d `QS.FamilyTranslation`, `RotationIsTranslation`, `SymmetryOfMatch`, `TranslationDefect` ([brief](../../swarm/M303/BRIEF.md)) | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-20 11:24, 4 h | RUNNING. |
 | M304 | proof of B4.2 `QS.IsodynamicContinuation_of` and B4.3 `QS.VaryingFrontier` ([brief](../../swarm/M304/BRIEF.md)) | worktree, Opus xhigh, 2-3, 4 GB | 2026-12-20 11:24, 4 h | ENDED 12:12 (45 min, 5.12 USD): B4.2 `IsodynamicContinuation_of` and B4.3's implication `varyingFrontier_of` proved, standard axioms; B4 `.proof` now assembles the companions (sorryAx only from B4.1a–c, B4.4, B4.5); no GAP; checked (cached build, axioms, forbidden scan) and merged. |
 | M305 | proof of J1 `QS.IsodynamicJoinGeometry` ([brief](../../swarm/M305/BRIEF.md)) | worktree, Opus xhigh, 4-5, 4 GB | 2026-12-20 11:24, 4 h | RUNNING. |
