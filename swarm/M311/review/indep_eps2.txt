@@ -1,0 +1,38 @@
+=== 1 2 2
+Bt0 = 1/2, lam0 = 4/5, harmonic 1 = (m, kz) = (2, -1), k = 2, rho = 6, lam1 = -12/25, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [3, 2, 2, 1]
+eps^2 harmonic-2 forcing starts at x^3 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = False
+  first inconsistency when equations through x^3 are imposed
+FINAL: obstructed
+=== 1 2 3
+Bt0 = 1/2, lam0 = 4/5, harmonic 1 = (m, kz) = (2, -1), k = 3, rho = 12, lam1 = -48/125, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [4, 3, 3, 2]
+eps^2 harmonic-2 forcing starts at x^5 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = True
+FINAL: consistent
+=== 1 2 4
+Bt0 = 1/2, lam0 = 4/5, harmonic 1 = (m, kz) = (2, -1), k = 4, rho = 20, lam1 = -16/45, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [5, 4, 4, 3]
+eps^2 harmonic-2 forcing starts at x^7 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = True
+FINAL: consistent
+=== 1 3 2
+Bt0 = 1/3, lam0 = 3/5, harmonic 1 = (m, kz) = (3, -1), k = 2, rho = 6, lam1 = -9/50, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [3, 2, 2, 1]
+eps^2 harmonic-2 forcing starts at x^3 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = False
+  first inconsistency when equations through x^3 are imposed
+FINAL: obstructed
+=== 1 3 3
+Bt0 = 1/3, lam0 = 3/5, harmonic 1 = (m, kz) = (3, -1), k = 3, rho = 12, lam1 = -18/125, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [4, 3, 3, 2]
+eps^2 harmonic-2 forcing starts at x^5 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = True
+FINAL: consistent
+=== 1 3 4
+Bt0 = 1/3, lam0 = 3/5, harmonic 1 = (m, kz) = (3, -1), k = 4, rho = 20, lam1 = -2/15, N = 14
+eps^1 mode: coefficients stable (N vs N+4) through x^9; orders (b_r, b_t, b_z, xi): [5, 4, 4, 3]
+eps^2 harmonic-2 forcing starts at x^7 (trusted through x^8)
+eps^2 harmonic-2 system (equations x^0..x^6, unknowns to x^9): consistent = True
+FINAL: consistent
