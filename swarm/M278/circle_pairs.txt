@@ -1,0 +1,8 @@
+rows with shear on constant data, terms: {'Q2': 34, 'Q3': 209, 'C32': 147, 'Q4': 999, 'C42': 772, 'C43': 410}
+(1) Q2 has no shear; 3 (Q2 - Q2_0) = 2 (x a + n b)
+(2) C32 = C32_0 - d/2 with free shear; C32_0 contains j2 and no pair
+(3) 5 (C43 - C43_0) = 3 c3 - a3 and 5 (C42 - C42_0) = b3 - 9 d3 with free shear
+    C43_0 depends on shear: True ; C42_0 depends on shear: True
+    Q3: pair variables present with shear: ['c', 'd']
+    Q4: pair variables present with shear: ['c', 'd', 'a3', 'b3', 'c3', 'd3']
+PASS: on constant data every pair enters its first row linearly with a nonzero constant coefficient, shear or not

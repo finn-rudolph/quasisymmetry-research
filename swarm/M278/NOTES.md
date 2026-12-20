@@ -1,4 +1,4 @@
-STATUS 08:20 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: second-engine check of the two lambda = 4/3 points | since last: sinusoid (X151 J4) tested with free shear: NO third-order solution on a real arc (exact elimination, gcd c^58 (c^2-1)^104 (c^2+3)^2 (7c^2+9)^4; rows agree with X162's engine to 1e-44); result.md updated (Proposition 3, remaining steps for (K)) | next: lambda = 4/3 cross-check, look at M277 components, final sync
+STATUS 08:27 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: full reproduction pass (all commands of result.md pass; closure_scan2 rerun going), final review of result.md | since last: lambda = 4/3 points confirmed in X162's engine (50 digits); F_s = H/W with X31's third-order H (exact); circle fibre pair increments with shear (exact); (K) located: third harmonic + shear + ratio -1 divergent-spin place; (K) would follow from M277's (*) | next: final sync and return
 
 # M278 notes
 
@@ -72,3 +72,14 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
   alpha = (1-c^2)/(cM) and c + 1/c real). `cross_check_sinusoid.py`: PASS (Q2 = 0 to 1e-47, C32/Q3 agree to 1e-44).
   Meaning: the candidate left open by the ratio -1 audit is empty already at P4, independent of cubic pairs. (K) still
   needs: 3/2 exponent exclusion with third harmonic in N, single-type argument with H, X158 L Sec. 5 with H.
+- 08:17 `cross_check_43.py`: both lambda = 4/3 points polished to 50 digits; all 9 remaining engine-1 equations < 1e-45;
+  X162 rows relative < 1e-49. b3C = 0.2936, 0.000392.
+- 08:18 `x31_match.py`: Q3[-2,0] = (W/(3A)) H(2W, W, A, Wv) and = (2W/(15A)) H(4W/3, W, A, Wv), H = X31's third-order
+  hypersurface (1c5c866f, M277 components x31). So Gamma_3 = {H = 0 at om = n/2} cut by G_s = 0.
+- 08:20 `circle_pairs.py`: on constant data with free shear, 3(Q2 - Q2_0) = 2(xa + nb), C32 = C32_0 - d/2,
+  5(C43 - C43_0) = 3c3 - a3, 5(C42 - C42_0) = b3 - 9 d3 (exact, X162 engine). Q2 has no shear.
+- 08:21 read M277 components/classification: its list (killing, m23, x31, helical, arc, t_second, t_first) agrees with
+  my strata; M277 uses plateau rows (j2 = 0) for pairs. M277's open (*) (periodic P4 particular moving => conic)
+  implies my (K) for closed axes. X151 spin.md local equations: C_1 gives 4H = (2g+1)(2Pg-P-g+1), N_1 gives 0 = same on
+  the particular branch -> with shear a ratio -1 divergent-spin place needs the third harmonic.
+- 08:22-08:27 reproduction pass of every command in result.md Sec. 4: all rc = 0, PASS lines present.

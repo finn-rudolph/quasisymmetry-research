@@ -1,0 +1,27 @@
+family 2 level 2 raw terms [('Q2', 22)]
+family 2 level 3 raw terms [('C32', 103), ('Q3', 179)]
+pivot ('Q2', 1, 1) b11 -8*om terms 0
+pivot ('C32', 1, 1) c21 -3 terms 1
+pivot ('Q2', 2, 0) b02 -8*om^2 terms 1
+pivot ('C32', 2, 0) b20 -1/2*om terms 5
+pivot ('Q3', 2, 0) c12 -48*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 7
+pivot ('C32', 0, 0) I4 -1 terms 20
+pivot ('Q3', 0, 0) c30 -48*A*om^2 terms 18
+family 2 level 4 raw terms [('C42', 662), ('C43', 358), ('Q4', 955)]
+pivot ('Q2', -2, 0) j2 -16/3*om terms 6
+lambda = 2: Q3[-2,0] / H(n = lambda W, om = W, J = W v) = W/(3*A)
+family 4/3 level 2 raw terms [('Q2', 23)]
+family 4/3 level 3 raw terms [('C32', 108), ('Q3', 189)]
+pivot ('Q2', 1, 1) b11 -32/9*om terms 0
+pivot ('C32', 1, 1) c21 -2 terms 1
+pivot ('Q2', 2, 0) b02 -32/9*om^2 terms 2
+pivot ('C32', 2, 0) b20 1/6*om terms 7
+pivot ('Q3', 2, 0) c12 -64/3*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 7
+pivot ('C32', 0, 0) I4 -1 terms 20
+pivot ('Q3', 0, 0) c30 -160/9*A*om^2 terms 18
+family 4/3 level 4 raw terms [('C42', 699), ('C43', 385), ('Q4', 1001)]
+pivot ('Q2', -2, 0) j2 32/9*om terms 6
+lambda = 4/3: Q3[-2,0] / H(n = lambda W, om = W, J = W v) = 2*W/(15*A)
+PASS: the level-3 constraint of the cubic-first conic solutions is X31's hypersurface H = 0 (1c5c866f)

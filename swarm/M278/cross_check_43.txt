@@ -1,0 +1,56 @@
+family 4/3 level 2 raw terms [('Q2', 23)]
+family 4/3 level 3 raw terms [('C32', 108), ('Q3', 189)]
+pivot ('Q2', 1, 1) b11 -32/9*om terms 0
+pivot ('C32', 1, 1) c21 -2 terms 1
+pivot ('Q2', 2, 0) b02 -32/9*om^2 terms 2
+pivot ('C32', 2, 0) b20 1/6*om terms 7
+pivot ('Q3', 2, 0) c12 -64/3*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 7
+pivot ('C32', 0, 0) I4 -1 terms 20
+pivot ('Q3', 0, 0) c30 -160/9*A*om^2 terms 18
+family 4/3 level 4 raw terms [('C42', 699), ('C43', 385), ('Q4', 1001)]
+pivot ('Q2', -2, 0) j2 32/9*om terms 6
+pivot ('C43', 4, 0) a3C 6/5 terms 0
+pivot ('C42', 4, 0) b3C -18/5 terms 1
+pivot ('C43', 0, 0) e13 8/3*A*om terms 1
+pivot ('C42', 1, 1) e31 -24/5 terms 1
+pivot ('C43', 1, 1) e04 32/15 terms 60
+pivot ('C42', 0, 0) pp2 -3/10*omi terms 63
+pivot ('C42', 2, 0) e22 -8/5*om terms 77
+pivot ('Q4', 2, 0) e40 -64/3*om^2 terms 76
+remaining engine-1 equations: [('C42', -4, 0), ('C42', -2, 0), ('C43', -1, 1), ('Q3', -2, 0), ('Q4', -8, 0), ('Q4', -6, 0), ('Q4', -4, 0), ('Q4', -2, 0), ('Q4', 0, 0)]
+point: A=1.00008024385743435238719246539 v=0.372188491659524113954742745344 y=W^2=6.82590857371281169213323695128
+   moved from the 12-digit input by 2.57e-12, 4.76e-13, 2.81e-12
+   largest of ALL remaining engine-1 equations: 1.2453e-46
+   j2=1.7970306065 pp=0.711749146288 pp2=-0.417255556155 I4=-1.01536294816 a3C=0.0 b3C=0.293558336674 b20=-1.17977863465 b02=-1.42977863465 c30=0.205962765061 c12=0.143462765061
+      s=0.3 Q2: residual 2.3788e-49  (largest term 27.489)
+      s=0.3 Q3: residual 5.5914e-48  (largest term 666.56)
+      s=0.3 C32: residual -1.0851e-48  (largest term 80.606)
+      s=0.3 Q4: residual -4.8631e-46  (largest term 37924.0)
+      s=0.3 C42: residual 1.1493e-46  (largest term 4796.8)
+      s=0.3 C43: residual 6.9232e-50  (largest term 131.77)
+      s=1.7 Q2: residual 2.3119e-49  (largest term 27.489)
+      s=1.7 Q3: residual -5.7839e-48  (largest term 681.33)
+      s=1.7 C32: residual 7.4837e-50  (largest term 78.86)
+      s=1.7 Q4: residual 3.5435e-46  (largest term 39191.0)
+      s=1.7 C42: residual 1.8667e-46  (largest term 4744.6)
+      s=1.7 C43: residual -1.5674e-48  (largest term 70.991)
+   worst relative residual in engine 2: 3.9343e-50
+point: A=2.09728605032101425754764605335 v=0.792792474799125838751338923659 y=W^2=0.0828398728826220781364942200769
+   moved from the 12-digit input by 1.01e-12, 1.26e-13, 2.21e-14
+   largest of ALL remaining engine-1 equations: 2.0046e-51
+   j2=0.0361139645677 pp=0.066698927429 pp2=0.195706813675 I4=0.205502693083 a3C=0.0 b3C=0.000392475772939 b20=0.755507583539 b02=0.505507583539 c30=0.536930170268 c12=0.474430170268
+      s=0.3 Q2: residual 8.3524e-53  (largest term 0.38845)
+      s=0.3 Q3: residual 6.6819e-51  (largest term 4.4022)
+      s=0.3 C32: residual -4.0091e-51  (largest term 1.2095)
+      s=0.3 Q4: residual -4.5771e-50  (largest term 23.946)
+      s=0.3 C42: residual 1.6705e-50  (largest term 14.495)
+      s=0.3 C43: residual 8.0849e-52  (largest term 0.48816)
+      s=1.7 Q2: residual 5.8467e-52  (largest term 0.31033)
+      s=1.7 Q3: residual -2.3387e-51  (largest term 3.5168)
+      s=1.7 C32: residual -2.6728e-51  (largest term 0.96628)
+      s=1.7 Q4: residual 6.9158e-50  (largest term 19.13)
+      s=1.7 C42: residual -6.0137e-51  (largest term 9.251)
+      s=1.7 C43: residual -6.9951e-52  (largest term 1.8831)
+   worst relative residual in engine 2: 3.6151e-51
+PASS: both lambda = 4/3 points solve all engine-1 equations and X162's six raw P5 rows (50 digits)

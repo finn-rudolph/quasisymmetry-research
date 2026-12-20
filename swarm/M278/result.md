@@ -141,9 +141,9 @@ Let $k$ be constant and $\tau=0$.
 1. *The tilt is constant.* Riccati is $Dx=x^2+c_0$ with $x=-n\sigma$ and
    $c_0=n^2(1-K^{-2})+2n(n/K-I_2)/K$ constant. A periodic solution of an autonomous scalar equation is constant.
    Then Riccati is relation (C).
-2. *No pair survives.* All particular rows are now constants. The pairs enter their first rows linearly, with no
-   product with $j_2$ ([cubic_shear.txt](brief/cubic_shear.txt); $Q_2$ has no $j_2$; $P_{[3]}$ has no product of
-   $j_2$ with $\beta_2$):
+2. *No pair survives.* All particular rows are now constants. The pairs enter their first rows linearly, with
+   coefficients that do not contain $j_2$ (exact, X162's engine on constant data with free shear:
+   [circle_pairs.py](circle_pairs.py) → [circle_pairs.txt](circle_pairs.txt)):
    - $Q_2=Q_2^{\rm part}+\tfrac23(pa+nb)$ and $pa+nb=\Re\big((p-in)(a_0+ib_0)e^{inl}\big)$ is constant only if the
      pair vanishes, since $n\ne0$;
    - then $C_{32}=C_{32}^{\rm part}-d/2$ with $c+id\propto e^{2inl}$: zero;
@@ -153,8 +153,8 @@ Let $k$ be constant and $\tau=0$.
    (pivot $-(m-1)mnk/(m+1)$). Constant input gives constant output, by induction on $m\le4$.
 
 So $X(u,v,l+s)=\rho_sX(u,v,l)$ for the rotation $\rho_s$ of the circle: the jet is axisymmetric. $N=0$ as in
-[X166 §1](../X166/core.md#1-disk-and-leading-geometry). Level: proof (short), using the ACCEPTED recurrence. No use
-of (R4).
+[X166 §1](../X166/core.md#1-disk-and-leading-geometry). Level: proof (short), using the ACCEPTED recurrence; the
+increments of step 2 are exact. No use of (R4): a first pair is removed by $Q_2$, which contains no shear.
 
 ### 3.2 The jet over a circle, $w_0=0$
 
@@ -210,6 +210,18 @@ F_s=(A^2-1)\big[12(v^2+1)(3Av^2+11A-2v)\,y^2+4(5v^2-22)\,y\big]-(3A-8v),
 ```
 
 except $Q_4[-2,0]=G_s$ (cubic in $y$, 46 terms, [curve.txt](curve.txt)). So $\Gamma_3=\{F_s=G_s=0\}$, a curve.
+
+*Agreement with third order.* A cubic-first jet is particular through level 3, so its conic must lie on X31's
+third-order hypersurface $H(n,\omega,A,J)=0$ (`1c5c866f`; M277 [components.md](../M277/components.md), entry `x31`).
+Indeed, exactly ([x31_match.py](x31_match.py) → [x31_match.txt](x31_match.txt)), with $\omega=W$, $J=Wv$:
+
+```math
+Q_3[-2,0]=\frac{W}{3A}\,H(2W,W,A,Wv)\quad(\lambda=2),\qquad
+Q_3[-2,0]=\frac{2W}{15A}\,H(\tfrac43W,W,A,Wv)\quad(\lambda=\tfrac43).
+```
+
+So $F_s=H/W$ at $\omega=n/2$: $\Gamma_3$ is the curve cut out of X31's third-order surface at $\omega=n/2$ by the one
+fourth-order equation $G_s=0$, the pair and the shear being solved.
 $\operatorname{Res}_y(F_s,G_s)=A^2(A^2-1)^2(v^2+1)\,P(A,v)$ with $P$ irreducible over $\mathbb Q$ of bidegree $(7,13)$.
 
 Real points with $A>1$, $W>0$ (numerical continuation, [closure_scan2.txt](closure_scan2.txt)): two components.
@@ -229,7 +241,10 @@ free shear and the cubic kernel, evaluated with 50 digits on the explicit conic 
 **The two $\lambda=4/3$ points.** $n=4W/3$, $I_2=W(v+A/3)$. $(A,v,W^2)=(1.00008024386,\ 0.372188491660,\
 6.82590857371)$ with $j_2=1.79703$, and $(2.09728605032,\ 0.792792474799,\ 0.0828398728826)$ with $j_2=0.036114$.
 They are the real roots $A>1$ of a degree-58 factor of the iterated resultant; the other real roots do not solve all
-three equations. Level: exact elimination, numerical root selection (30 digits). Not checked with the second engine.
+three equations. Level: exact elimination, numerical root selection (30 digits). Second engine
+([cross_check_43.py](cross_check_43.py) → [cross_check_43.txt](cross_check_43.txt)): at both points, polished to 50
+digits, all nine remaining engine-1 equations vanish ($<10^{-45}$) and X162's six raw rows vanish (relative
+$<10^{-49}$). There $b_{3C}=0.2936$ and $0.000392$.
 
 ### 3.4 Closure
 
@@ -322,6 +337,17 @@ compact-curve argument (J1)–(J4). With shear and a third harmonic three steps 
 
 If these three transfer, Proposition 3 closes the divergent case and (K) holds.
 
+Two remarks that locate the open case.
+- X151's local equations at a ratio $-1$ divergent-spin place already carry $H$
+  ([spin.md, "Local restrictions"](../X151/spin.md#local-restrictions)): order one of $C$ gives
+  $4H=(2g+1)(2Pg-P-g+1)$ and order one of $N$ gives $0=(2g+1)(2Pg-P-g+1)$ on the particular branch. A first harmonic
+  does not reach order one, so **with shear such a place needs a third harmonic**; then the $N$ equation fixes its
+  amplitude instead. The open configuration is therefore exactly: $(a_3,b_3)$ of index three active, $j_2\ne0$, and
+  at least one logarithmic place with $T/k\to t\ne0$ and ratio $-1$.
+- For a closed axis (K) would follow from M277's statement (*) "every real periodic third-order solution with moving
+  curvature on the particular branch is a conic" ([M277 classification.md §5](../M277/classification.md)), because
+  the cubic pairs do not enter levels 2 and 3. (*) is unproved as well.
+
 ### 3.6 Quadratic-first transport with shear: the surface $\Sigma$
 
 [quad_shear.py](quad_shear.py) → [quad_shear.txt](quad_shear.txt). Same engine, $\lambda=1$, pair
@@ -374,12 +400,14 @@ $\Gamma_0,\Gamma_1$ this is in `3a5e47e5`, `cba99382`. At $n=0$ the same holds w
 
 | Result | Level | File |
 |---|---|---|
-| Circle fibre, $w_0\ne0$ | proof | §3.1 |
+| Circle fibre, $w_0\ne0$ | proof; pair increments exact | §3.1, [circle_pairs.txt](circle_pairs.txt) |
 | Circle fibre, $w_0=0$: structure and constants | exact | [circle0.txt](circle0.txt) |
 | $\Gamma_3$: pivots, $F_s$, $G_s$, resultant | exact | [curve.txt](curve.txt) |
 | $\Gamma_3$ in a second engine | numerical, 50 digits, 3 points | [cross_check.txt](cross_check.txt) |
 | $\Gamma_3\ni$ X158's and X31's points | numerical, 5–6 digits | [closure_scan2.txt](closure_scan2.txt) |
 | $\lambda=4/3$: two points | exact elimination, numerical roots | [conic_solve43.txt](conic_solve43.txt), `res43.py` |
+| $\lambda=4/3$ points in a second engine | numerical, 50 digits | [cross_check_43.txt](cross_check_43.txt) |
+| Level-3 constraint $=$ X31's $H$ at $\lambda=2,4/3$ | exact | [x31_match.txt](x31_match.txt) |
 | $\lambda=4$, $2/3$ impossible | exact | `conic_shear.py` |
 | Meeting points on $\Gamma_3$; none at the $4/3$ points | numerical (RK4) | [closure_scan2.txt](closure_scan2.txt), `points43.py` |
 | X158 L with shear: which faces change | exact | `audit_log.py`, `audit_lift.py` |
@@ -393,7 +421,7 @@ Reproduce, from the repository root (each a few seconds to two minutes; `closure
 
 ~~~sh
 export SW_MEM_GB=2
-for f in circle0 curve cross_check res43 points43 audit_log audit_lift quad_shear sigma_scan cross_check_sigma closure_scan2
+for f in circle0 circle_pairs curve cross_check x31_match res43 points43 cross_check_43 audit_log audit_lift quad_shear sigma_scan closure_scan2
 do swarm/sw run M278 swarm/M278/$f.py || exit 3; done
 swarm/sw run M278 swarm/M278/conic_shear.py 4 1
 swarm/sw run M278 swarm/M278/conic_shear.py 2/3 3
@@ -404,10 +432,10 @@ swarm/sw run M278 swarm/M278/sinusoid_solve.py swarm/M278/sinusoid_eqs_2,3,4_13.
 swarm/sw run M278 swarm/M278/sinusoid_p4.py swarm/M278/sinusoid_solved_2,3,4_13.json
 swarm/sw run M278 swarm/M278/sinusoid_p4_gcd.py
 swarm/sw run M278 swarm/M278/cross_check_sinusoid.py
+swarm/sw run M278 swarm/M278/cross_check_sigma.py swarm/M278/sigma_closed_2_3.json
 ~~~
 
-(`cross_check_sigma.py` takes `swarm/M278/sigma_closed_2_3.json` as argument; `res43.py` reads
-`conic_solve43.txt`.)
+(`res43.py` reads `conic_solve43.txt`; the sinusoid scripts read each other's JSON in the order given.)
 
 ## 5. What this says about the structure (heuristic unless marked)
 
