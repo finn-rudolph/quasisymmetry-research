@@ -84,9 +84,9 @@ principle $D^2\Psi=\alpha D\Psi+\beta\Psi+\dots$ with $\beta\ge0$ has $\chi(i\om
 The same proofs apply to any sub-collection of rows with its own first-order solutions.
 
 Scope of (a) and (c): $N\ge0$ is used on all jets near the constant jet, including constant states that are not
-solutions. An $N$ that is nonnegative only on jets of solutions is not covered. It cannot be reduced to the
-covered case by adding multiples of the rows, because six rows in two unknowns are not independent at a circle jet
-(their linearizations have syzygies).
+solutions. An $N$ that is nonnegative only on jets of solutions is not covered. The usual reduction to the
+covered case, adding multiples of the rows, needs the prolonged rows to be independent at the constant jet. They
+are not: the linearizations of six rows in two unknowns have syzygies.
 
 ### 1.3 The first-order solutions exist — exact reduction, then 40 digits
 
@@ -98,12 +98,15 @@ I re-derived this with separate linearization code (same row generator): [sixrow
 - Base solve, kernel $(b,c)=(8N(e-N-2),\,-(7N+e-4)/2)$ and the compatibility polynomial $Z(e,N)$ (leading
   $26336N^7$) agree with X312.
 - $n=2$: $e=-0.676405\ldots$, $H_{40}=0.2282>0$, $P=-0.669$. $n=3$: $e=-7.88529\ldots$, $H_{40}=1.2003$.
-  All six first-harmonic coefficients vanish to $10^{-34}$.
+  All six first-harmonic coefficients vanish to $4\cdot10^{-34}$.
 - On these solutions $\delta K\ne0$, so $\delta F=-\delta K/K_0^2\ne0$ at first order.
 - Second order ([second.py](second.py) → [second.txt](second.txt), 80-digit numerics): at the harmonic $2n$ the six
   rows give six equations for two unknowns. The augmented $6\times3$ matrix has rank 3 for $n=2,3$ (smallest
   row-scaled singular values $0.18$, $0.22$; relative least-squares defect of the right side $0.31$, $0.35$).
   Already rows $20,32,30$ are inconsistent. This agrees with vcircle §3.
+- $n=4,5,6$, same scripts ([sixrow_lin_n456.txt](sixrow_lin_n456.txt), [second_n456.txt](second_n456.txt)):
+  $e=-17.9805,\,-30.9614,\,-46.8273$ with $H_{40}=3.69,\,8.82,\,18.05>0$; first-harmonic coefficients vanish to
+  $4\cdot10^{-31}$; obstructed at second order with defects $0.22,\,0.21,\,0.21$.
 
 ### 1.4 Consequences
 
@@ -172,7 +175,7 @@ I re-derived this with separate linearization code (same row generator): [sixrow
   polynomial with 61 terms in the 3-jet of $(\xi,\eta)$, over the same denominator. I found no shorter form for it.
   The chart makes the constants transparent but does not produce a closed equation for $|\Omega'|^2$.
 
-## 3. Two rows are not rigid on a period — numerical, to $10^{-9}$
+## 3. Two rows are not rigid on a period — numerical (Galerkin residual $10^{-10}$, rows pointwise $2\cdot10^{-8}$)
 
 **New periodic control.** $R_{20}=R_{32}=0$ has a one-parameter family of periodic solutions with nonconstant
 $F,G$, bifurcating from the even circle $K=2$, $X=0$, $I=1/4$.

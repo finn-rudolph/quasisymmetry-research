@@ -105,7 +105,7 @@ if which in ('V','both'):
     r,m=rankone("V"); rows=m.run(); names=r.names
     order=[(2,0),(3,2),(3,0),(4,3),(4,2),(4,0)]
     rws={k:rows[k] for k in order}
-    for s in pickle.load(open('swarm/M296/scratch/v_first.pkl','rb')):
+    for s in pickle.load(open(os.environ.get('V_FIRST','swarm/M296/scratch/v_first.pkl'),'rb')):
         n=s['n']; w=sp.sqrt(2*s['N'])
         test(f"V, even circle K=2, n={n}, e={s['consts']['e'][:14]}",rws,names,'V',sp.Integer(2),None,w,
              {k:v for k,v in s['consts'].items()},mp.mpf(s['B']),mp.mpf(s['c']),dict(I='0.25',b='1',ib='1'))

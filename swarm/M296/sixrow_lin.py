@@ -72,7 +72,8 @@ print('five equations linear in (H40,H04,H32,P1):',all(not Mx[i,j].has(*vars4) f
 Z=sp.factor(Mx.row_join(rhs).det(method='berkowitz'))
 print('augmented determinant Z =',Z)
 dump=[]
-for n in (2,3):
+import os
+for n in [int(x_) for x_ in os.environ.get('SIX_NS','2,3').split(',')]:   # SIX_NS=4,5,6 for further harmonics
     Zn=sp.Poly(sp.numer(sp.together(Z.subs(N,n*n))),e)
     roots=[rt for rt in Zn.nroots(n=40) if abs(sp.im(rt))<1e-30]
     good=[sp.re(rt) for rt in roots if -2*n*n<sp.re(rt)<4-n*n]
@@ -91,5 +92,5 @@ for n in (2,3):
         dump.append(dict(n=n,consts={str(k_):str(sp.N(v,40)) for k_,v in {**{k2:v2.subs(full) for k2,v2 in sol.items()},**vals,e:e0}.items()},
                          B=str(sp.N(bb.subs(full),40)),c=str(sp.N(cc.subs(full),40)),N=n*n))
         print(f'   first-order variation: dK = 2 B = {sp.N(2*bb.subs(full),8)} (so dF = -dK/4 is not 0), c = {sp.N(cc.subs(full),8)}')
-import pickle; pickle.dump(dump,open('swarm/M296/scratch/v_first.pkl','wb'))
+import pickle; pickle.dump(dump,open(os.environ.get('V_FIRST','swarm/M296/scratch/v_first.pkl'),'wb'))
 print('done')
