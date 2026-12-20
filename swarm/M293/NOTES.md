@@ -1,4 +1,4 @@
-STATUS 13:49 | now: g=-1/6 order 7 over Q (batch2.py, out/batch_m16_q7.txt, timeout 1500 s); result.md final apart from that | since last: fast partner at bounded h^5 UNIT over Q in two engines (all three ordinary partners excluded beside bounded r=-3/4); non-real g: 17 slices UNIT over Q at order 6 (H=1/4 forced by reality), family not symbolic; quadratic fields, g=-1/6 UNIT mod primes | next: end
+STATUS 14:16 | now: done; result.md final | since last: non-real g reduced exactly (reality: P=g/(2g+1), H=1/4, so only at j2=n/4, codim-4 corner; reality.py), 17 non-real slices UNIT over Q (order 5 suffices at 6); g=-1/6 order 7 over Q no answer in 1500 s (mod 32003 UNIT) | next: cluster results; (a,b) symbolic; over-Q exceptional values
 
 # M293 notes
 
@@ -103,8 +103,13 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
   - 13:53: order 5 (M4 M5 B5 only) UNIT over Q at -2+i, 1+2i, 5+7i, -1/6+i/2, i (out/cplx_5.txt) and 1/3+i/2.
   - Corollary: H = j2/n is a global constant, so non-real places need j2 = n/4 exactly (and Re g = -(2d+1)/18).
     For any other shear only real g occurs.
+  - Leading face (loc2.py:48): Delta = b02 - b20 = -1/2 - 3g + S b11, so g = (S b11 - Delta - 1/2)/3 is fixed by
+    the profiles; g real iff b11 = 0. Non-real: a = -(Delta+1/2)/3, b = +-b11/3, and d = 3 Delta + 1, W, b20 fixed:
+    with H = 1/4 a codimension-4 corner of profile space.
+  - 14:15: g=-1/6 order 7 over Q: NO ANSWER (1500 s, peak 0.21 GB; out/batch_m16_q7.txt). Not a result.
+  - All runs of this lane have ended.
 
-## Running / next (13:32)
+## Running / next (13:32; superseded: all finished, see above)
 
 - out/partner34b_5_f.txt: fast partner, bounded side through h^5 (M15), eliminant to N if dim 0.
 - out/batch_modp.txt: quadratic fields mod 65521, 49157; g=-1/6 mod primes at orders 6 and 7.

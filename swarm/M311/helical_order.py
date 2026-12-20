@@ -26,7 +26,12 @@ lam0 = sp.Rational(4, 5)
 lam1 = sp.Rational(sys.argv[3]) if len(sys.argv) > 3 else sp.Rational(-48, 125)   # -48/125: rho 12, (E_3)
 KM = int(sys.argv[4]) if len(sys.argv) > 4 else 3      # order of the eps^1 mode, b = O(x^KM) (k = KM)
 Z0 = sp.Integer(0)
-print('P =', P, ' N =', N, ' lam1 =', lam1, ' mode b = O(x^%d)' % KM, ' trusted orders x^0..x^%d' % (T-1), flush=True)
+# argv[6] == 'canon': N-independent gauge for the free (E_k) modes: [x^KM] b_theta = 1 at eps^1 (harmonic 1) and
+# [x^KM] b_theta = 0 at every harmonic for p >= 2. Default: all free symbols set to 0 (a truncation-dependent
+# choice of the homogeneous parts; every choice gives a formal solution, but growth is only meaningful in a fixed gauge).
+CANON = len(sys.argv) > 6 and sys.argv[6] == 'canon'
+print('P =', P, ' N =', N, ' lam1 =', lam1, ' mode b = O(x^%d)' % KM, ' trusted orders x^0..x^%d' % (T-1),
+      ' gauge:', 'canonical' if CANON else 'free symbols = 0', flush=True)
 
 def z(): return [Z0]*N
 def one():
@@ -253,6 +258,12 @@ for comp in b1p:
 assert len(lowsyms) == 1, lowsyms
 amp = list(lowsyms)[0]
 rep = {s: (1 if s == amp else 0) for s in syms_of(b1p)}
+if CANON:
+    rep0 = {s: 0 for s in syms_of(b1p) if s != amp}
+    lead = sp.expand(sp.sympify(b1p[1][KM]).subs(rep0))      # = a * amp
+    a = sp.expand(lead.coeff(amp))
+    assert a != 0 and sp.expand(lead - a*amp) == 0
+    rep = dict(rep0); rep[amp] = 1/a
 b1p = subs_all(b1p, rep)
 b[1] = {1: b1p, -1: [conj(c) for c in b1p]}
 xs[1] = {l: div_chp(chi_of(b[1][l], l)) for l in (1, -1)}
@@ -279,6 +290,22 @@ for p in range(2, P+1):
             consistent = False
             continue
         bl, _ = r
+        if CANON:
+            fr = syms_of(bl)
+            lowf = set()
+            for comp in bl:
+                for t in comp[:T]:
+                    lowf |= sp.sympify(t).free_symbols
+            bl = subs_all(bl, {s: 0 for s in fr - lowf})
+            assert len(lowf) <= 1, ('more than one low-order free symbol', p, l, lowf)
+            if lowf:
+                s0 = list(lowf)[0]
+                e = sp.expand(bl[1][KM])
+                a = sp.expand(e.coeff(s0))
+                assert a != 0 and not syms_of(sp.expand(e - a*s0))
+                bl = subs_all(bl, {s0: -sp.expand(e - a*s0)/a})
+            print(f'  gauge: [x^{KM}] b_theta = {bl[1][KM]} (low-order free symbols {sorted(map(str, lowf))})',
+                  flush=True)
         bl = subs_all(bl, {s: 0 for s in syms_of(bl)})
         bp[l] = bl; bp[-l] = [conj(c) for c in bl]
         for ll in (l, -l):
@@ -299,6 +326,8 @@ for p in range(2, P+1):
             prof = profile_order(p, bp, Xp)
             free = sorted(syms_of([b0l, n0]), key=str)
             npr = min(N-3, max(N-2-p, T+1))      # impose c^0..c^{npr-1}; at least the trusted orders and one more
+            if CANON:
+                npr = N-3                        # canonical runs: impose the profile as far as the series reach
             psol = sp.linsolve([sp.expand(t) for t in prof[:npr]], free)
             print(f'eps^{p}: profile solvable (orders c^0..c^{npr-1}): {psol != sp.S.EmptySet}', flush=True)
             if psol == sp.S.EmptySet:
@@ -357,14 +386,27 @@ print('FINAL: all forced systems consistent and all checks pass to eps^%d:' % P,
 # optional (argv[5] == 'growth'): size of the eps-coefficients, a weak indication on convergence in eps.
 # A_p = max over harmonics, components and x^0..x^6 of |coefficient|; d_p = |[x^3] dL_p| (even p).
 if len(sys.argv) > 5 and sys.argv[5] == 'growth':
-    print('---- growth (floats, amplitude normalised by the eps^1 mode as above) ----', flush=True)
-    prevA = None
+    TR = N - 5      # x-orders trusted for this report (the residual check is zero through x^{N-4} at least)
+    print('---- growth (floats of exact values; x-orders <= %d) ----' % TR, flush=True)
+    print('m_p = lowest x-order of b_p (all harmonics, components); c_p(i) = max |[x^{m_p+i}] b_p|', flush=True)
+    prev = None
     for p in range(1, P+1):
         if p not in b:
             break
+        orders = [low(comp, TR+1) for l in b[p] for comp in b[p][l]]
+        orders = [o for o in orders if o is not None]
+        mp = min(orders) if orders else None
+        cs = []
+        if mp is not None:
+            for i in range(3):
+                n = mp + i
+                if n <= TR:
+                    cs.append(max(float(sp.Abs(comp[n])) for l in b[p] for comp in b[p][l]))
         A = max(float(sp.Abs(t)) for l in b[p] for comp in b[p][l] for t in comp[:T])
-        d = float(sp.Abs(dL[p][3])) if p in dL else None
-        ratio = A/prevA if prevA else None
-        print(f'p = {p}: A_p = {A:.6e}   A_p/A_(p-1) = {ratio if ratio is None else f"{ratio:.4f}"}   '
-              f'|[x^3]dL_p| = {d if d is None else f"{d:.6e}"}', flush=True)
-        prevA = A
+        dlow = low(dL[p], TR+1) if p in dL else None
+        dval = float(sp.Abs(dL[p][dlow])) if dlow is not None else None
+        ratio = (cs[0]/prev) if (cs and prev) else None
+        print(f'p = {p}: m_p = {mp}  c_p(0,1,2) = {["%.4e" % c for c in cs]}  c_p(0)/c_(p-1)(0) = '
+              f'{None if ratio is None else "%.4f" % ratio}  max|b_p| on x^0..x^{T-1} = {A:.4e}  '
+              f'dL_p: lowest order {dlow}, |coef| {None if dval is None else "%.4e" % dval}', flush=True)
+        prev = cs[0] if cs else None

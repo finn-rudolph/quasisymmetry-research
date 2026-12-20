@@ -27,7 +27,7 @@ by the extreme active harmonic $m$.
        - the brief's fractional branch $z^{3/2}$ at $g=-1/4$;
        - the exceptional $g=-1,-1/7,-1/13,-1/4$ and $2g^2+21g+2=0$.
      - The other exceptional values give unit ideals mod two or three primes (CLAIM); over $\mathbb Q$ there was no
-       answer in 400–900 s (§2.3). These are $g=-1/6$, $6g^2+115g+10=0$ and $2g^2+61g+5=0$.
+       answer in 400–1500 s (§2.3). These are $g=-1/6$, $6g^2+115g+10=0$ and $2g^2+61g+5=0$.
      - No global (J1)–(J4) step is needed.
      - With $g$ symbolic: the exact system is in git, and its Gröbner basis is on the cluster (5 jobs). Slices cannot
        rule out isolated special $g$; this run can.
@@ -36,9 +36,9 @@ by the extreme active harmonic $m$.
      - Exactly, for every non-real $g$: the reality of the profiles at orders 0 and 1 forces $P=g/(2g+1)$, $H=1/4$
        and $d=-9\,\mathrm{Re}\,g-\tfrac12$, and it fixes $W$. The reality system is nonsingular, with determinant
        $b^2|2g+1|^2/4$ ([reality.py](reality.py)).
-     - **Corollary (exact): a non-real place needs $j_2=n/4$**, since $H=j_2/n$ is a global constant. For every other
-       shear only real $g$ occurs, and (a) applies. The real part is then fixed by the profiles,
-       $\mathrm{Re}\,g=-(2d+1)/18$.
+     - **Corollary (exact): a non-real place needs $j_2=n/4$**, since $H=j_2/n$ is a global constant. It also needs
+       $d=3\Delta+1$, with $I_2$ and $b_{20}$ fixed by $(\Delta,b_{11})$: a codimension-4 corner of profile space. For
+       every other profile only real $g$ occurs, and then $b_{11}=0$; (a) applies.
      - Order 6 then gives the unit ideal over $\mathbb Q$ at 17 slices $g=a+ib$. Nine of them have real part at a
        special real value: $\pm1/2$, $-1/4$, $-1/6$, $-1$, $0$ or $-1/7$. Mod 32003 and 65521 agree. Order 5, with only $M_4,M_5,B_5$,
        is enough at the six slices tested.
@@ -161,7 +161,7 @@ the brief's local solution $(P,W,H)=(-5/14,-59/56,25/112)$ of order $5/2$, and t
 | $-1/4$ | unit (both branches) | [out/loc2_quarter_den2.txt](out/loc2_quarter_den2.txt) |
 | $-1$ | unit (integer branch; $3/5$ excluded as above) | [out/batch_exc2.txt](out/batch_exc2.txt) |
 | $-1/7$, $-1/13$ | unit | [out/batch_exc2.txt](out/batch_exc2.txt), [out/batch_exc.txt](out/batch_exc.txt) |
-| $-1/6$ | unit mod 65521 and 49157 (order 6), mod 32003 and 65521 (order 7): CLAIM. Over $\mathbb Q$: no answer (400 s) | [out/batch_modp.txt](out/batch_modp.txt), [out/batch_exc2.txt](out/batch_exc2.txt) |
+| $-1/6$ | unit mod 65521 and 49157 (order 6), mod 32003 and 65521 (order 7): CLAIM. Over $\mathbb Q$: no answer (order 6, 400 s; order 7, 1500 s) | [out/batch_modp.txt](out/batch_modp.txt), [out/batch_exc2.txt](out/batch_exc2.txt), [out/batch_m16_q7.txt](out/batch_m16_q7.txt) |
 | $2g^2+21g+2=0$ | unit over $\mathbb Q$ (876 s); mod 32003, 65521, 49157 | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
 | $6g^2+115g+10=0$ | unit mod 32003, 65521, 49157: CLAIM. Over $\mathbb Q$: no answer (900 s) | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
 | $2g^2+61g+5=0$ | unit mod 32003, 65521, 49157: CLAIM. Over $\mathbb Q$: no answer (900 s) | [out/batch_quad.txt](out/batch_quad.txt), [out/batch_modp.txt](out/batch_modp.txt) |
@@ -201,8 +201,14 @@ Write $g=a+ib$ with $b\ne0$, and $S=\pm i$. Then:
 - $b_{20}$ real then fixes $W=-(176a^3+388a^2+176ab^2+256a+212b^2+41)/(72|2g+1|^2)$.
 - The $3\times3$ reality system in $(\mathrm{Re}P,\mathrm{Im}P,W)$ has determinant $b^2|2g+1|^2/4\ne0$. So there is no
   degenerate branch.
-- $H=j_2/n$ is a constant of the configuration. So **non-real places occur only when $j_2=n/4$**, and then
-  $\mathrm{Re}\,g=-(2d+1)/18$ is fixed by $d$.
+- $H=j_2/n$ is a constant of the configuration. So **non-real places occur only when $j_2=n/4$**.
+- More is true. The leading face gives $g=(Sb_{11}-\Delta-\tfrac12)/3$, so $g$ is fixed by the profile constants
+  $\Delta=b_{02}-b_{20}$ and $b_{11}$:
+  - $g$ is real iff $b_{11}=0$;
+  - otherwise $a=-(\Delta+\tfrac12)/3$ and $b=\pm b_{11}/3$.
+- A non-real place therefore needs four relations among the profile constants: $j_2=n/4$, $d=3\Delta+1$, and the
+  values of $W=nI_2$ and $b_{20}$ above in terms of $(\Delta,b_{11})$. That is a codimension-4 corner, parametrised
+  by $(a,b)$.
 
 The slice values in [out/cplx_diag.txt](out/cplx_diag.txt) agree. For example, at $g=1/3+i/2$:
 $P=(19+9i)/68$, $W=-3289/3672$, $d=-7/2$.
@@ -325,6 +331,9 @@ shear.
   argument.
 - On the bounded side, shear turns each of X158's leading contradictions into one equation for $H$. The bounded pole
   then has to supply further equations ($X_{4/3}=0$, $Q_2$, $M_2$, $M_3,\dots$).
+- **Non-real $g$ is more rigid than real $g$.** Reality at order one already fixes $P$ and $W$, and pins the global
+  shear to $H=1/4$. Three equations at order 5 then suffice at every slice tested; real $g$ needs six at order 6. The
+  non-real branch is thus a codimension-4 corner of profile space, not a second generic family.
 
 ## 6. What failed or is unfinished
 
@@ -334,9 +343,11 @@ shear.
   - `unit_msolve`: jobs 33844572, 33844573.
 
   The workstation runs gave no answer: Singular mod 32003 in 600 s, over $\mathbb Q$ in 1200 s, msolve in 480 s.
-- Over $\mathbb Q$, no answer: $g=-1/6$ (400 s); $6g^2+115g+10=0$ and $2g^2+61g+5=0$ (900 s each). Mod primes all
+- Over $\mathbb Q$, no answer: $g=-1/6$ (order 6 in 400 s, order 7 in 1500 s); $6g^2+115g+10=0$ and
+  $2g^2+61g+5=0$ (900 s each). Mod primes all
   three are units (CLAIM).
-- Non-real $g$: slices only (§2.4). $(a,b)$ symbolic was not attempted.
+- Non-real $g$: the order-one reduction is exact (§2.4), but the exclusion is by slices only. $(a,b)$ symbolic was
+  not attempted.
 - Theorem A with shear: read, not rerun. X151 Theorem K (linear tilt with divergent spin): read, not rerun.
 - Killed by the 12:19 pause, so not results: biv5.py (gcd of the $(P,g)$ resultants) and two exceptional batches.
 - msolve 0.11.0 crashes (SIGSEGV) on the fixed-$g$ input, and the master build is not reachable here.
@@ -356,7 +367,7 @@ shear.
    curves, which are then sliced.
 2. Read the cluster results (real $g$ symbolic). $[1]$ closes §2.1 for all real $g$ off $\Lambda$.
 3. Run over $\mathbb Q$, longer or on the cluster:
-   - $g=-1/6$ at order 7 ([batch3.py](batch3.py) has the slice);
+   - $g=-1/6$ at order 7, where 1500 s was not enough ([batch2.py](batch2.py) `7 32003 <timeout> -1/6`);
    - the fields $6g^2+115g+10$ and $2g^2+61g+5$.
 4. Rerun X158's Theorem A checks with an assertion that $j_2$ stays symbolic. Do the same for X151 Theorem K.
 5. Not pursued: the period argument for $m=3$ beside bounded $r=-3/4$ places, rechecked with shear. Here it was

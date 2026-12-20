@@ -1,0 +1,325 @@
+# Lane M316: diff of the A4 copies against companion 34 (revision 6931591)
+# Original side: the sed -n line ranges of swarm/M316/NOTES.md (Copies), ZeroJoinSetting -> JoinSetting,
+# and in the meridian part alpha c = 0 -> alpha c = A t0. Only headers, section wrappers and the listed patches differ.
+
+--- 34-setting-chunks
++++ JoinInputsSetting.lean
+@@ -1,11 +1,87 @@
++module
++
++public import QS.Proofs.ZeroJoinEstimates
++public import QS.Defs.ActionAverage
++import QS.Proofs.ZeroJoinFacts
++import QS.Proofs.ZeroJoinAverage
++import QS.Proofs.ZeroJoinReference
++import QS.Proofs.ZeroJoinShrink
++import QS.Proofs.ZeroJoinStrain
++import QS.Proofs.AngularDefectBand
++import QS.Proofs.AngularDefectCurrent
++import QS.Proofs.AngularDefectFlow
++import QS.Proofs.PropagateFlat
++import QS.Proofs.PropagateFlow
++import QS.Proofs.ZeroJoinTorus
++import QS.Proofs.ZeroJoinSlab
++import QS.Lib.FrenetCross
++import QS.Lib.Vector3
++import QS.Lib.LevelDeriv
++import Mathlib.Analysis.Calculus.ContDiff.Basic
++import Mathlib.Analysis.Calculus.ContDiff.Operations
++import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
++import Mathlib.Analysis.Calculus.MeanValue
++import Mathlib.Analysis.Calculus.LocalExtr.Rolle
++import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
++import Mathlib.Analysis.InnerProductSpace.Calculus
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++import Mathlib.Topology.Order.IntermediateValue
++import Mathlib.Topology.Order.Compact
++import Mathlib.Topology.MetricSpace.Thickening
++import Mathlib.Tactic.FieldSimp
++
++/-! Lane M316, A4 (`statements/IsodynamicJoinInputs.md`). Companion 34's lemmas about
++`ZeroJoinSetting` from `ZeroJoinFacts`, `ZeroJoinAverage`, `ZeroJoinReference`, `ZeroJoinShrink`
++and `ZeroJoinStrain` (revision 6931591), restated for `JoinSetting`. The text is 34's, extracted
++by line range and with the structure renamed (`swarm/M316/NOTES.md`, "Copies").
++
++`JoinSetting` is `ZeroJoinSetting` without `leaves` (angular leaves on the whole band, false at
++an isodynamic join) and without `pairing_zero`, with the speed `a t₀ ≠ 0` as a field: at zero
++pairing it is `no_common_zero`, at nonzero pairing M287 A2. The readers of `leaves` through 03
++change as X318 result, "A4 without angular variation on S", proposes:
++* `strain_eq` uses `lie_eq_of_band`, which needs no leaf variation;
++* `defect_transport` holds where `∇Ψ ≠ 0`, i.e. off zero speed, by the regular branch of
++  `fderiv_parallelCurrentCoeff_comp` (`fderiv_parallelCurrentCoeff_regular`);
++* `smooth_defect` (in `JoinInputsMeridian`) is `contDiffOn_currentDefect`. -/
++
++public section
++
++namespace QS
++
++open Set Metric
++
++/-- The hypotheses of 34 at one joining leaf, without angular leaves and at any pairing. -/
++structure JoinSetting (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
++    (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (o e : E3) (t₀ : ℝ) :
++    Prop where
++  band : IsRegularBand V B p s I
++  action : IsRegularAngularAction V B s I Φ K Ψ A a
++  unit : ‖e‖ = 1
++  mem : t₀ ∈ I
++  speed : a t₀ ≠ 0
++  flat : MatchesRotationToAllOrders (leaf V s t₀) K o e
++
++/-- 34's setting is a special case. -/
++theorem ZeroJoinSetting.toJoinSetting {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
++    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
++    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
++    JoinSetting V B p s I Φ K Ψ A a o e t₀ :=
++  ⟨h.band, h.action, h.unit, h.mem, h.speed_ne_zero, h.flat⟩
++
++section Facts
++
++open scoped ContDiff
++
+ namespace JoinSetting
+ 
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
+ 
+-/-- The phase speed does not vanish at a joining leaf of zero pairing. -/
++/-- The phase speed does not vanish at the joining leaf. -/
+ theorem speed_ne_zero (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) : a t₀ ≠ 0 :=
+-  (h.action.no_common_zero t₀ h.mem).resolve_left fun hA => hA h.pairing_zero
++  h.speed
+ 
+ /-- The joining leaf avoids the rotation axis. -/
+ theorem rotationField_ne_zero (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
+@@ -47,6 +123,12 @@
+ 
+ end JoinSetting
+ 
++end Facts
++
++section Average
++
++open Real
++
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
+ 
+@@ -167,6 +249,12 @@
+     _ = 2 * π * (L * ‖x - y‖) := by field_simp
+ 
+ 
++end Average
++
++section Reference
++
++open scoped ContDiff
++
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
+ 
+@@ -325,6 +413,12 @@
+   rw [gradient, h0, map_zero]
+ 
+ 
++end Reference
++
++section Shrink
++
++open Real Filter Topology
++
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
+ 
+@@ -470,6 +564,10 @@
+     linarith [hε.2]
+ 
+ 
++end Shrink
++
++section Strain
++
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
+ 
+@@ -489,8 +587,7 @@
+           inner ℝ (B x) (fderiv ℝ (K - rotationField o e) x w) =
+         -currentDefect B Φ x * fderiv ℝ Ψ x w := by
+   intro x hx w
+-  have hlie := (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a
+-    h.action).identities.lie_eq x hx w
++  have hlie := lie_eq_of_band h.band h.action hx w
+   have hcomm := h.action.commute x hx
+   rw [VectorField.lieBracket, sub_eq_zero] at hcomm
+   simp only [lieMagneticForm] at hlie
+@@ -513,11 +610,51 @@
+   simp only [sub_apply, PiLp.sub_apply, Finset.sum_sub_distrib, hK, hR',
+     sub_zero]
+ 
+-/-- **The defect is transported by `B`** (03). -/
+-theorem JoinSetting.defect_transport (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
+-    ∀ x ∈ V, fderiv ℝ (currentDefect B Φ) x (B x) = 0 :=
+-  (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a
+-    h.action).identities.defect_transport
++/-- **The defect is transported by `B`** where `∇Ψ ≠ 0`, i.e. off zero speed. This is
++`defect_transport_of_band` with only the regular branch of `fderiv_parallelCurrentCoeff_comp`:
++the orbit keeps the label, hence the speed. -/
++theorem JoinSetting.defect_transport (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
++    {x : E3} (hx : x ∈ V) (hg : gradient Ψ x ≠ 0) :
++    fderiv ℝ (currentDefect B Φ) x (B x) = 0 := by
++  have hB := h.band
++  have hR := h.action
++  have hV := hB.label.isOpen
++  have hΦ := hR.action
++  have hE := hB.equilibrium
++  have hlam := hE.contDiffOn_parallelCurrentCoeff
++  have ha : a (s x) ≠ 0 := fun h0 => hg (by rw [hR.speed x hx, h0, zero_smul])
++  have hcomp : ∀ v, fderiv ℝ (parallelCurrentCoeff B) (Φ v x) (B (Φ v x)) =
++      fderiv ℝ (parallelCurrentCoeff B) x (B x) := by
++    intro v
++    have hz := hΦ.mem hx v
++    have hzt : s (Φ v x) = s x := hR.label_invariant x hx v
++    have ha' : a (s (Φ v x)) ≠ 0 := by rwa [hzt]
++    rw [fderiv_parallelCurrentCoeff_regular hB hR hz ha',
++      fderiv_parallelCurrentCoeff_regular hB hR hx ha]
++    have hPeq := level_deriv_eq hV hB.label.smooth hB.label.regular
++      (fun y hy => hE.differentiableAt_pressure hy) (pressure_level_const hB) hz hx hzt
++    have hFd : DifferentiableAt ℝ (strengthSq B) (Φ v x) :=
++      differentiableAt_of_contDiffOn hE.contDiffOn_strengthSq hV hz
++    have hBF : fderiv ℝ (strengthSq B) (Φ v x) (B (Φ v x)) =
++        fderiv ℝ (strengthSq B) x (B x) := by
++      rw [← hR.field_invariant x hx v]
++      exact hΦ.fderiv_invariant hV (fun z hz => hR.strength_invariant z hz v) hx hFd (B x)
++    rw [hPeq, pairing_comp hR hx v, hzt, hR.strength_invariant x hx v, hBF]
++  have hmean : fderiv ℝ (actionMean Φ (parallelCurrentCoeff B)) x (B x) =
++      fderiv ℝ (parallelCurrentCoeff B) x (B x) := by
++    rw [hΦ.fderiv_actionMean hV hlam hx]
++    have : ∀ v, fderiv ℝ (parallelCurrentCoeff B) (Φ v x) (fderiv ℝ (Φ v) x (B x)) =
++        fderiv ℝ (parallelCurrentCoeff B) x (B x) := fun v => by
++      rw [hR.field_invariant x hx v, hcomp v]
++    simp_rw [this]
++    rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero]
++    have hpi : (2 * Real.pi) ≠ 0 := by positivity
++    field_simp
++  have dm := differentiableAt_of_contDiffOn (hΦ.contDiffOn_actionMean hV hlam) hV hx
++  have dl := differentiableAt_of_contDiffOn hlam hV hx
++  have : currentDefect B Φ = fun y =>
++      actionMean Φ (parallelCurrentCoeff B) y - parallelCurrentCoeff B y := rfl
++  rw [this, fderiv_fun_sub dm dl, sub_apply, hmean, sub_self]
+ 
+ /-- **The defect is controlled by `Dv`**: `|h| |∇Ψ|² ≤ 2 |B| |Dv| |∇Ψ|`. -/
+ theorem JoinSetting.abs_defect_mul_le (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
+@@ -613,3 +750,7 @@
+     angularPairing, real_inner_self_eq_norm_sq, real_inner_comm]
+   abel
+ 
++
++end Strain
++
++end QS
+
+--- 34-meridian-chunks
++++ JoinInputsMeridian.lean
+@@ -1,3 +1,40 @@
++module
++
++public import QS.Proofs.JoinInputsSetting
++public import QS.Proofs.ZeroJoinMeridianInputs
++import QS.Proofs.ZeroJoinFacts
++import QS.Proofs.ZeroJoinReference
++import QS.Proofs.ZeroJoinShrink
++import QS.Proofs.ZeroJoinStrain
++import QS.Proofs.ZeroJoinAverage
++import QS.Proofs.ZeroJoinCompare
++import QS.Proofs.AngularDefectBand
++import QS.Lib.Vector3
++import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
++import Mathlib.Analysis.Calculus.ContDiff.RCLike
++import Mathlib.Analysis.InnerProductSpace.Calculus
++import Mathlib.Analysis.Calculus.Deriv.MeanValue
++import Mathlib.Analysis.Calculus.FDeriv.CompCLM
++import Mathlib.Analysis.Calculus.ContDiff.Operations
++import Mathlib.Tactic.Module
++
++/-! Lane M316, A4 (`statements/IsodynamicJoinInputs.md`). Companion 34's construction of
++`Meridian.Inputs` (`meridian_inputs`), from the `ZeroJoinSetting` parts of
++`ZeroJoinMeridianCollar`, `ZeroJoinMeridianReference`, `ZeroJoinMeridianSegments`,
++`ZeroJoinMeridianErrors`, `ZeroJoinMeridianJets` and `ZeroJoinMeridianInputs` (revision 6931591),
++restated for `JoinSetting`. Changes against 34:
++* the profile has `α c = A t₀` (34: `α c = 0`). Only the radial primitive is inverted, which
++  needs `a t₀ ≠ 0`, as 34's collar already notes;
++* `smooth_defect` is `contDiffOn_currentDefect`, without angular leaves;
++* `transport_bound` asks `∇Ψ ≠ 0` at the point, which every point of an adapted `U` has. -/
++
++@[expose] public section
++
++namespace QS
++
++open Set Metric Filter Topology
++open scoped ContDiff
++
+ namespace JoinSetting
+ 
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+@@ -30,7 +67,7 @@
+   have hu : r t₀ ∈ H.target := H.map_source hs
+   have hleft : H.symm (r t₀) = t₀ := H.left_inv hs
+   rw [← h0]
+-  refine ⟨A ∘ H.symm, by rw [Function.comp_apply, hleft, h.pairing_zero], ?_, ?_⟩
++  refine ⟨A ∘ H.symm, by rw [Function.comp_apply, hleft], ?_, ?_⟩
+   · have hnear : ∀ᶠ t in 𝓝 t₀, t ∈ I ∧ a t ≠ 0 :=
+       (eventually_mem_set.mpr ht).and
+         ((h.action.speed_smooth.continuousOn.continuousAt ht).eventually_ne h.speed_ne_zero)
+@@ -109,6 +146,13 @@
+ 
+ end JoinSetting
+ 
++end QS
++
++namespace QS
++
++open Set
++open scoped ContDiff
++
+ namespace JoinSetting
+ 
+ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
+@@ -119,7 +163,7 @@
+ include h
+ 
+ theorem smooth_defect : ContDiffOn ℝ ∞ (currentDefect B Φ) V :=
+-  (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a h.action).identities.defect_smooth
++  contDiffOn_currentDefect h.band.equilibrium h.action.action
+ 
+ theorem field_eq_rebuild {x : E3} (hx : x ∈ V) (ha : α (Ψ x) = A (s x)) :
+     B x = Meridian.rebuild α (K x, gradient Ψ x, Ψ x) := by
+@@ -191,15 +235,17 @@
+   rw [Real.norm_eq_abs, Meridian.strain_apply]
+   exact h.strain_reference_error x hx w
+ 
+-theorem transport_bound {x : E3} (hx : x ∈ V) :
++theorem transport_bound {x : E3} (hx : x ∈ V) (hg : gradient Ψ x ≠ 0) :
+     ‖f.transport (currentDefect B Φ) x‖ ≤
+       ‖fderiv ℝ (currentDefect B Φ) x‖ * ‖B x - f.star x‖ := by
+   have he := (fderiv ℝ (currentDefect B Φ) x).le_opNorm (B x - f.star x)
+-  rw [map_sub, h.defect_transport x hx, zero_sub, norm_neg] at he
++  rw [map_sub, h.defect_transport hx hg, zero_sub, norm_neg] at he
+   exact he
+ 
+ end JoinSetting
+ 
++end QS
++
+ namespace QS.JoinSetting
+ 
+ open Set Metric Filter Topology
+@@ -342,6 +388,7 @@
+       ((Meridian.reference o e Ψ α).transport (currentDefect B Φ)) :=
+     (hs.fderiv_order hf hHs hH).quadratic hB hf fun ε _ hx =>
+       h.transport_bound (ha.subset (hs.inside (hs.subset ε hx)))
++        (ha.nonzero _ (hs.inside (hs.subset ε hx)))
+   exact ⟨hf, fun j => hs.jets hf j hv hv',
+     fun j => hs.jets hf j ((h.action.primitive.smooth.mono ha.subset).sub ha.regular.smooth) hp,
+     fun j => hs.jets hf j ((h.band.equilibrium.field_smooth.mono ha.subset).sub

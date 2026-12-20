@@ -1,0 +1,9 @@
+largest |Lap(K)|/scale: 8.78e-06
+grid residual at rho = 0.012: max 9.46e-05, rms 1.94e-05
+   |mode (m,n) = (0,0)| = 6.36e-11
+   |mode (m,n) = (1,0)| = 2.05e-07
+   |mode (m,n) = (2,0)| = 1.11e-07
+   |mode (m,n) = (2,1)| = 9.65e-08
+   |mode (m,n) = (3,2)| = 4.59e-08
+   |mode (m,n) = (1,1)| = 7.06e-08
+   |mode (m,n) = (4,2)| = 5.71e-08

@@ -1,0 +1,9 @@
+sources (0.0 s); G2 = -1/2*u^2*pp - 1/2*v^2*pp
+m=2: rows built (0.0 s)
+m=3: rows built (0.1 s)
+m=4: rows built (0.1 s)
+m=5: rows built (0.1 s)
+m=6: rows built (0.1 s)
+m=7: rows built (0.3 s)
+m=8: rows built (0.9 s)
+written scratch/M309_ref/myrows_8.json (0.9 s)

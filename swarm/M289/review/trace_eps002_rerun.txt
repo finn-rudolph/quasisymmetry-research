@@ -1,0 +1,53 @@
+Sun 20 Dec 13:53:27 EST 2026
+QA trace on the torus r = r0(1 + eps cos(2 t - 1 p)), R0 = 1, r0 = 0.3, eps = 0.002, iota = 0.618033988749895
+Fourier modes |m| <= M (poloidal), |n| <= 6 (toroidal)
+  M=48 it  0  max|res| = 4.279e-01
+  unknowns 2425, residuals 9216, rank 2425
+  M=48 it  1  max|res| = 1.537e-02
+  M=48 it  2  max|res| = 1.106e-05
+  M=48 it  3  max|res| = 1.273e-09
+  M=48 it  4  max|res| = 1.248e-09
+M = 48: residual on the solve grid 1.25e-09, on the grid 288x48 1.25e-09
+   kappa = I/G = 0.064618655904, G + iota I = 1.039936525656
+   |B| in [0.776771, 1.481151], max phi-variation of |B| at fixed theta 3.03e-11
+   max|A| = 1.9390e-02, max|C| = 4.1343e-02, min Jacobian of the angle map 0.9082
+   |grad psi| in [0.20501, 0.44424], consistency |Y| - sqrt(g)|B||grad psi| 2.2e-16
+   a1 = <1/|grad psi|^2> = 11.8044893565, a2 = <tau_g/|grad psi|^2> = -6.6111131503, lambda_* = 2 a2/a1 = -1.1201015056
+   vacuum-type value (lambda = 0): iota'(psi) = 13.7502760804
+   largest non-axisymmetric coefficient of C: 5.4379e-04
+largest coefficient of A and of C by toroidal number n (all m), and by poloidal number m (all n):
+   |n| = 0  A 0.000e+00  C 4.029e-02
+   |n| = 1  A 3.497e-03  C 5.438e-04
+   |n| = 2  A 4.960e-05  C 3.523e-06
+   |n| = 3  A 9.144e-07  C 8.257e-08
+   |n| = 4  A 1.677e-08  C 1.878e-09
+   |n| = 5  A 4.002e-10  C 3.936e-11
+   |n| = 6  A 1.189e-11  C 7.818e-13
+   m =  0  A 1.891e-04  C 5.438e-04
+   m =  2  A 1.627e-03  C 4.875e-03
+   m =  4  A 3.175e-03  C 1.683e-04
+   m =  6  A 2.130e-03  C 1.218e-04
+   m =  8  A 1.048e-03  C 6.080e-05
+   m = 10  A 3.856e-04  C 2.210e-05
+   m = 12  A 1.092e-04  C 6.099e-06
+   m = 14  A 2.455e-05  C 1.327e-06
+   m = 16  A 4.533e-06  C 2.359e-07
+   m = 18  A 3.063e-06  C 3.559e-08
+   m = 20  A 1.531e-06  C 2.752e-08
+   m = 22  A 6.000e-07  C 1.301e-08
+   m = 24  A 1.965e-07  C 4.608e-09
+   m = 26  A 5.576e-08  C 1.353e-09
+   m = 28  A 2.915e-08  C 3.456e-10
+   m = 30  A 1.545e-08  C 2.006e-10
+   m = 32  A 6.807e-09  C 1.011e-10
+   m = 34  A 2.601e-09  C 4.147e-11
+   m = 36  A 8.857e-10  C 1.468e-11
+   m = 38  A 4.117e-10  C 4.631e-12
+   m = 40  A 2.242e-10  C 2.478e-12
+   m = 42  A 1.047e-10  C 1.257e-12
+   m = 44  A 4.306e-11  C 5.228e-13
+   m = 46  A 1.552e-11  C 1.002e-13
+   m = 48  A 1.556e-12  C 5.980e-13
+PASS
+exit 0
+Sun 20 Dec 13:55:27 EST 2026

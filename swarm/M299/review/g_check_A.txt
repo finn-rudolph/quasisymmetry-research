@@ -1,0 +1,6 @@
+Y from l^-3: ['0', '-1/2*ni*kap0*x0^2 + 1/2*ni*kap0*x1 - 1/2*kap0*n', '-1/2*ni*kap1*x0^2 - ni*kap0*x0*x1 + 1/2*ni*kap1*x1 + ni*kap0*x2 - 1/2*n*kap1']
+Q2 from l^-8, known below l^0 (0.1 s)
+[l^-8] Q2 = 0
+[l^-7] Q2 = 0
+[l^-6] Q2 = 4*ni^2*kap0^2*x0^4 - 8*ni^2*kap0^2*x0^2*x1 + 4*ni^2*kap0^2*x1^2 + 4*kap0^2*n^2 + 8*kap0^2*x0^2 - 8*kap0^2*x1
+lowest Q2 coefficient at l^-6; equals 16 Y_{-2}^2: True

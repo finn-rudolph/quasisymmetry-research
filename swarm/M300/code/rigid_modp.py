@@ -279,6 +279,16 @@ for p in range(N + 2, 1 << 16):
         xr = [rnd.randrange(1, p) for _ in range(16)]
         xir, _ = coeffs(jets(xr, p)[:9], jets(xr, p)[9:], p, ii, H, TP)
         print('   control, random point: c_1..c_4 = %s' % [int(xir[k][0]) for k in range(1, 5)])
+        # control with a positive-dimensional solution set: X64's Killing point (r4_mod.KILLING_PAR, killing_point)
+        kp = [Fraction(v) for v in ('-4/5', '-616/125', '3/10', '-1/5', '-11241/700', '2/5', '1/2')]
+        ck = [v.numerator * pow(v.denominator, -1, p) % p for v in kp]
+        q = (1 + 2 * ii) * pow(10, -1, p) % p
+        qb = (1 - 2 * ii) * pow(10, -1, p) % p
+        xk = [1, 1, (ii + 2 * q) % p, (-ii + 2 * qb) % p, q, qb, 2 * ii * q % p, -2 * ii * qb % p, 0]
+        xik, _ = coeffs(jets(xk + ck, p)[:9], jets(xk + ck, p)[9:], p, ii, H, TP)
+        Jk = np.array([xik[k][1:] for k in range(1, N + 1)])
+        print('   control, Killing point (X64): c_k all zero = %s; rank of the Jacobian of c_1..c_n: %s'
+              % (all(int(xik[k][0]) == 0 for k in range(1, N + 1)), {n: rank_mod(Jk[:n], p) for n in range(13, N + 1, 3)}), flush=True)
         done += 1
         break
 print('time %.0f s' % (time.time() - T0))
