@@ -1,4 +1,4 @@
-STATUS 13:50 | now: internal interface committed; building the geometric part | since last: start; INBOX 13:30 read (scope: whole collar, apply M312's CK theorem) | next: map G, local inverse, label, field, equilibrium; merge M312's CK statement when it lands
+STATUS 13:52 | now: interface at b29c4f6 (internal; INBOX 13:30: I apply M312's CK theorem myself); building the geometric part | since last: start | next: map G, local inverse, label, field, equilibrium; merge M312's CK statement when it lands
 
 # M313 notes (`circularVacuumCollar`, whole proof)
 
