@@ -1,4 +1,4 @@
-STATUS 11:47 | now: K=2 finite-harmonic charts in class K (null top coefficient), the open part of addendum target 1 | since last: result.md v1 written (no example; Theorems A, A', A'', K1, Lemma KK, mirror tower, exact two-jet exclusions); all check outputs saved (tower.txt, exclude.txt, k1_check.txt, all pass) | next: K=2 analysis, then final result.md and sync before 14:30
+STATUS 12:00 | now: type (R) with three line-time harmonics (first-order rank problem at the candidate curve) | since last: Theorem K2 proved by hand and checked exactly (k2_check.py, 22 lines pass): with at most two harmonics every (R) torus is a torus of revolution, any current profile; general-K identity p (a+iK beta)^b = 0 | next: K=3 attempt until about 13:30, then final result.md and sync before 14:30
 
 # M295 notes
 
@@ -19,6 +19,16 @@ is established, with level and file:
    lambda: grad phi or confocal ellipses.
 3. **Lemma KK** (CLAIM). Harmonics <= K: q = c_K.c_K obeys d_i q = 2iK beta_i q; q != 0 means vacuum with |q|
    constant and no (R) line; lambda != 0 or one (R) line means c_K null everywhere.
+3b. **Theorem K2** (CLAIM; jet identities exact in k2_check.py parts 1-3). Harmonics <= 2, any smooth lambda:
+   on an (R) curve c_2 = 0 and the lines are uniformly run circles; harmonics 2, 1, 0 of the volume equation on the
+   curve plus the symmetry of second derivatives of c_0 give gamma_s * mu = 0, so the plane normal is constant
+   and S_C is a torus of revolution. No analyticity used.
+   First run of k2_check.py had two failing lines; both were mistakes in the check lines (a conjugate in the
+   stated first harmonic of X_n.X_tau; a sympy subs pattern that did not match), fixed, all 22 pass.
+3c. **Structure for K >= 2** (identity exact, k2_check.py part 6): with c_K = f n(s) null, either
+   c_K.c_{K-1} = 0 or (dlog f + iK beta)^ds = 0. Planar fields x+iy = g(r e^{i tau}), g polynomial of degree K,
+   are finite-harmonic charts for every K (part 4). Constant-speed closed curves with 3 harmonics exist that are
+   not circles (part 5), so the K2 proof does not extend verbatim.
 4. **Mirror tower** (tower.py, exact on 6 random jets; derivation by hand). 1/|B| = w + N2 tau^2 + N4 tau^4,
    N2 = -w^2 Lap w/2, N4 = (w^2 K3 + w^3 (Lap w)^2)/4.
 5. **Two-jet exclusions** (exclude.py -> exclude.txt, exact). All h of degree <= 2; the three homogeneous cubic
@@ -52,6 +62,6 @@ is established, with level and file:
 
 ## Next steps
 
-- K = 2 with null top coefficient (harmonics 2K-1.. of the tangential equations, 3K, 3K-1 of the volume equation).
+- K = 3, type (R): first-order rank problem at C (see result.md §10 item 1).
 - Polynomial h in general from Lemma B (places at infinity of the line curves).
 - Entire Beltrami fields with B.grad|B| = 0: symmetric?
