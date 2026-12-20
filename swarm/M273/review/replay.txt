@@ -1,0 +1,94 @@
+Brief and task generation against 5a74eef
+brief/coverage.py --top 25 3.01 s
+current modules 4310 by dir Counter({'Proofs': 2097, 'Lib': 1827, 'Data': 211, 'Statements': 88, 'Defs': 48, 'Tests': 39})
+modules with a Lake time in a committed log: 483 ; only a time in a register text: 3 ; logged modules no longer in the tree: 145
+sum of max known times over current modules: 117501 s (32.6 h)
+modules reachable from QS.Proofs.PressureRigidity: 3991 of 4310 ; source MB 242.7 of 244.8
+witness closures add 241 modules beyond the top proof, source 1.3 MB, known 81 s
+modules used by no proof or witness proof (Tests excluded): 39 source 0.6 MB
+brief/register_extra.py 0.10 s
+recorded total with register additions: 166849 s (46.3 h)
+top 20 modules: 156721 s = 94% of recorded
+brief/critical.py 0.03 s
+longest recorded chain 82195 s (22.8 h), ending at QS.Proofs.AngularRigidity
+brief/users.py QS.Data.TransverseInvRawNormal QS.Data.AlgStarMixed QS.Data.QuarticRigidityHalfSplitOUTU QS.Proofs.PlaceMixtureJCheck QS.Lib.ClockOrdinaryPoleDivergentCheck 0.04 s
+QS.Data.TransverseInvRawNormal 
+  lowest users: ['ParticularAlgebraicity', 'TransverseKernelRigidity'] 
+  all users: 11
+QS.Data.AlgStarMixed 
+  lowest users: ['ParticularAlgebraicity', 'TransverseKernelRigidity'] 
+  all users: 11
+QS.Data.QuarticRigidityHalfSplitOUTU 
+  lowest users: ['QuarticRigidity'] 
+  all users: 6
+QS.Proofs.PlaceMixtureJCheck 
+  lowest users: ['ParticularPlaces'] 
+  all users: 8
+QS.Lib.ClockOrdinaryPoleDivergentCheck 
+  lowest users: ['ClockCurveExclusion'] 
+  all users: 7
+make_tasks.py 0.41 s
+tasks_main.txt 4296 modules, prior sum 16199 s
+tasks_giants.txt 15 modules, prior sum 152383 s
+tasks_smoke.txt 3 modules, prior sum 0 s
+Task lists identical
+cluster/pick_calib.py scratch/M273/main/modules <copy>/swarm/M273/cluster/tasks_main.txt <copy>/swarm/M273/sample.txt 0.17 s
+Calibration list identical
+Records only at 64ecaf2
+build_table.py 3.16 s
+modules 4311 Counter({'top': 3991, 'witness': 241, 'unused': 40, 'test': 39})
+recorded modules 504 ; measured 0
+companions.py 0.09 s
+Record tables identical
+whatif.py 7.23 s
+as the imports stand: 82195 s (22.8 h), ending at QS.Proofs.AngularRigidity
+after the definition/proof split: 68232 s (19.0 h), ending at QS.Proofs.AngularRigidity
+  ParticularAlgebraicity             68283 s ->     873 s   
+Measurement at fccaed0
+build_table.py --measured scratch/M273/main/modules 3.47 s
+modules 4318 Counter({'top': 3991, 'witness': 245, 'unused': 43, 'test': 39})
+recorded modules 504 ; measured 4296
+== totals (rec): all 258929 s; top 229737 s, witness 29166 s, test 0 s, unused 26 s
+== totals (meas): all 397251 s; top 358895 s, witness 36885 s, test 842 s, unused 629 s
+== totals (own): all 313439 s; top 280102 s, witness 33173 s, test 105 s, unused 59 s
+Data modules without a family: 4 AngularEightData AngularEightJets AngularEightLead AngularEightMinors
+companions.py 0.10 s
+Measured tables identical
+whatif.py --measured 7.27 s
+as the imports stand: 87637 s (24.3 h), ending at QS.Proofs.PressureRigidity
+modules outside the chain naming a chain theorem: []
+modules calling .correct (Flow.correct, Germ.correct, x.correct): ['QS.Proofs.TransverseAlgComponents', 'QS.Proofs.TransverseAlgEmbedding', 'QS.Proofs.TransverseInvConstant', 'QS.Proofs.TransverseInvPath']
+after the definition/proof split: 73868 s (20.5 h), ending at QS.Proofs.PressureRigidity
+  ParticularAlgebraicity             74741 s ->    5658 s   TransverseInvMid > TransverseInvCorrections
+paths.py QS.Proofs.ParticularAlgebraicity QS.Data.TransverseInvRawNormal 0.68 s
+shortest import path (26 edges):
+  QS.Proofs.ParticularAlgebraicity -> QS.Proofs.ParticularAlgPositive : 1 of 2 declarations of the target named in the importer ['QS.ParticularAlg.regular_algebraic']
+  QS.Proofs.ParticularAlgPositive -> QS.Proofs.ParticularAlgSurface : 1 of 2 declarations of the target named in the importer ['QS.ParticularAlg.norm_algebraic']
+  QS.Proofs.ParticularAlgSurface -> QS.Proofs.AlgFastBranchFinish : 1 of 1 declarations of the target named in the importer ['QS.ParticularAlg.Fast.Branch.construct']
+  QS.Proofs.AlgFastBranchFinish -> QS.Proofs.AlgFastBranchSelection : 1 of 3 declarations of the target named in the importer ['QS.ParticularAlg.Fast.Branch.Signed.select']
+  QS.Proofs.AlgFastBranchSelection -> QS.Proofs.AlgFastBranchSecondary : 0 of 16 declarations of the target named in the importer []
+  QS.Proofs.AlgFastBranchSecondary -> QS.Proofs.AlgSecondaryEliminate : 1 of 15 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Right.Compute.Eliminate.second']
+  QS.Proofs.AlgSecondaryEliminate -> QS.Proofs.AlgSecondaryCompare : 4 of 13 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Right.Compute.Reads.tilt', 'QS.RankTransverse.V.Fast.Angle.Right.Compute.Reads.pressure', 'QS.RankTransverse.V.Fast.Angle.Right.Compute.Relations', 'QS.RankTransverse.V.Fast.Angle.Right.Compute.relations']
+  QS.Proofs.AlgSecondaryCompare -> QS.Proofs.AlgSecondaryTransport : 2 of 5 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Right.Transport', 'QS.RankTransverse.V.Fast.Angle.Right.transported']
+  QS.Proofs.AlgSecondaryTransport -> QS.Proofs.AlgSecondarySection : 1 of 17 declarations of the target named in the importer ['QS.ParticularAlg.Fast.Branch.Signed.Path.trace']
+  QS.Proofs.AlgSecondarySection -> QS.Proofs.TransverseCenterMiddleHigh : 3 of 12 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section.angular', 'QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section.fourth', 'QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section.sixth']
+  QS.Proofs.TransverseCenterMiddleHigh -> QS.Proofs.TransverseCenterMiddleCubic : 2 of 14 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section.field', 'QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section.first']
+  QS.Proofs.TransverseCenterMiddleCubic -> QS.Proofs.TransverseCenterSectionRows : 2 of 10 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Chart.polynomial', 'QS.RankTransverse.V.Fast.Angle.Chart.Trace.Section']
+  QS.Proofs.TransverseCenterSectionRows -> QS.Proofs.TransverseCenterPlane : 0 of 9 declarations of the target named in the importer []
+  QS.Proofs.TransverseCenterPlane -> QS.Proofs.TransverseCenterNormal : 0 of 13 declarations of the target named in the importer []
+  QS.Proofs.TransverseCenterNormal -> QS.Proofs.TransverseCenterIdeal : 1 of 27 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Chart.axis_iff']
+  QS.Proofs.TransverseCenterIdeal -> QS.Proofs.TransverseCenterM : 1 of 12 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.M.four']
+  QS.Proofs.TransverseCenterM -> QS.Proofs.TransverseCenterWeight : 4 of 11 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Weight', 'QS.RankTransverse.V.Fast.Angle.Weight.num', 'QS.RankTransverse.V.Fast.Angle.Weight.one', 'QS.RankTransverse.V.Fast.Angle.Strict']
+  QS.Proofs.TransverseCenterWeight -> QS.Proofs.TransverseCenterScale : 12 of 38 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Signed.Bound', 'QS.RankTransverse.V.Fast.Angle.Signed.Bound.base', 'QS.RankTransverse.V.Fast.Angle.Signed.Bound.minus', 'QS.RankTransverse.V.Fast.Angle.Signed.Bound.frac', 'QS.RankTransverse.V.Fast.Angle.Signed.Bound.real', 'QS.RankTransverse.V.Fast.Angle.Signed.Bound.tilt']
+  QS.Proofs.TransverseCenterScale -> QS.Proofs.TransverseCenterChart : 2 of 22 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Signed', 'QS.RankTransverse.V.Fast.Angle.Signed.chart']
+  QS.Proofs.TransverseCenterChart -> QS.Proofs.TransverseCenterMap : 3 of 14 declarations of the target named in the importer ['QS.RankTransverse.V.Fast.Angle.Arc.angular', 'QS.RankTransverse.V.Fast.Angle.scalar_I', 'QS.RankTransverse.V.Fast.Angle.Map.center']
+  QS.Proofs.TransverseCenterMap -> QS.Proofs.TransverseInvPathBase : 0 of 1 declarations of the target named in the importer []
+  QS.Proofs.TransverseInvPathBase -> QS.Proofs.TransverseInvCorrect : 1 of 5 declarations of the target named in the importer ['QS.RankTransverse.V.Correct']
+  QS.Proofs.TransverseInvCorrect -> QS.Data.TransverseInvN : 0 of 3 declarations of the target named in the importer []
+  QS.Data.TransverseInvN -> QS.Data.TransverseInvRawR43 : 1 of 3 declarations of the target named in the importer ['QS.RankTransverse.V.Jet.vR43']
+  QS.Data.TransverseInvRawR43 -> QS.Data.TransverseInvRawArea : 3 of 9 declarations of the target named in the importer ['QS.RankTransverse.V.Jet.vL22', 'QS.RankTransverse.V.Jet.vL13', 'QS.RankTransverse.V.Jet.vL04']
+  QS.Data.TransverseInvRawArea -> QS.Data.TransverseInvRawNormal : 3 of 12 declarations of the target named in the importer ['QS.RankTransverse.V.Jet.vN31', 'QS.RankTransverse.V.Jet.vN22', 'QS.RankTransverse.V.Jet.vN13']
+register_times.py 0.04 s
+analyze_main.py scratch/M273/main 0.54 s
+Analysis identical in order: True
+Analysis identical as a multiset of lines

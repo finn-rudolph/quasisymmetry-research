@@ -1,0 +1,173 @@
+sources, main, giants, disjoint, extra 4318 4296 15 True ['QS.Defs.QuasisymmetricFilling', 'QS.Proofs.Rigidity', 'QS.Proofs.RigidityScope', 'QS.Proofs.RigidityZeros', 'QS.Proofs.Rigidity_witness', 'QS.Statements.Rigidity', 'QS.Statements.Rigidity_witness']
+header DAG vertices, arcs, top, witness-only, 41 contains 1..40 4318 9756 3991 245 True
+45 inherited and new 7 3
+direct file imports hidden by transitive reduction [(23, 19), (25, 19), (26, 19), (29, 25), (30, 18), (30, 19), (33, 3), (39, 3), (39, 31), (39, 32), (40, 6), (40, 8), (40, 32), (40, 33), (41, 6), (44, 41)]
+historical source differs by comment only QS.Lib.ClockDiskInputFiveCompare 33394723 36ff150
+historical source differs by comment only QS.Lib.ClockDiskInputFiveShape 33394723 36ff150
+Checked 21 historical weights, giants 152383
+same module file? QS.Proofs.ClockProfileSteps abcd6dc True
+same module file? QS.Proofs.ClockProfileSteps d94bb28 True
+same module file? QS.Proofs.QuarticRigidityHalfLast 95f28bb True
+same module file? QS.Lib.ClockBoundedCheck dd02ce8 True
+failed QS.Data.ClockHarmonicMatchedLast timeout 7210.747 4737.508 275.96 running at start/end 7 8
+failed QS.Lib.ClockDiskInputFiveCompare error 1260.167 1039.978 147.28 running at start/end 7 6
+failed QS.Lib.ClockDiskInputFiveShape timeout 7204.29 4920.787 127.21 running at start/end 7 2
+failed QS.Proofs.AlgStarDirect error 1889.401 1721.22 160.74 running at start/end 7 8
+failed header QS.Proofs.ClockCurveExclusion 22.094 ['import took 21.5s', "QS/Proofs/ClockCurveExclusion.lean:10:0: error: unexpected end of input; expected 'lemma'"]
+failed QS.Proofs.ClockProfileIdentity error 1979.206 1677.924 169.15 running at start/end 7 8
+failed QS.Proofs.ClockProfileSteps timeout 7203.51 5667.661 127.09 running at start/end 7 4
+failed QS.Proofs.CubicExampleRows timeout 7204.442 7166.657 46.76 running at start/end 7 1
+modules Counter({'ok': 4289, 'timeout': 4, 'error': 3}) digest dfca0193909a950f57f99948595ac963ed32861d059464562645c53227b1214a
+smoke Counter({'ok': 3}) digest 3c9b4f11b9e68458481fa44697f25c78b7a3eceb5689ad0d878c7f0945f55855
+calib_prof Counter({'ok': 16}) digest 5d7494b5a9ad77de77f3832c110e231244a31096a67f59051190e20e2fd04731
+calib_plain Counter({'ok': 16}) digest 252a395c25dcbb6240a9c734a70c4c82fdd3bb3e00b972d1ba5ca75577196822
+restart 0 74 Counter({'node2316': 74})
+restart 1 630 Counter({'node2303': 630})
+restart 2 3592 Counter({'node2433': 3592})
+tail recoveries Counter({'blocked (unaccounted)': 9, 'type checking': 9, 'typeclass inference': 6, 'interpretation': 2})
+raw seconds {'import_profile': 83812.26000000007, 'cpu': 75015.84999999979, 'wall': 153259.9609999997, 'header': 91941.82199999999, 'header_cpu': 5796.233999999985, 'own_prof': 69447.70099999983, 'own_header': 65383.28999999998, 'clamp': 4065.1509999999944, 'type checking': 41636.652499999946, 'typeclass inference': 17584.64129999996, 'interpretation': 5049.797900000004}
+header wall exceeds main 1551 heavy only {'import_profile': 1127.24, 'cpu': 56523.628000000004, 'wall': 55568.59000000002, 'header': 1698.0089999999998, 'header_cpu': 151.76400000000004, 'own_prof': 54441.349999999984, 'own_header': 53870.58099999999, 'clamp': 0, 'type checking': 36858.7152, 'typeclass inference': 14600.854300000003, 'interpretation': 2818.4290000000005} median CPU/wall (>=300) 0.9867022511741959
+header own, capped K/T/I, family 980.15 909.77 13.9 3.67 
+header own, capped K/T/I, family 7243.93 52.07 6659.0 25.6 13 corrected rows (raw rows R20..R43 -> Q,C,M,N)
+header own, capped K/T/I, family 5080.97 103.72 4594.98 90.74 13 local tests and ends
+header own, capped K/T/I, family 489.59 18.91 84.74 19.78 13 moving K (fast point, signed heads, projective)
+header own, capped K/T/I, family 394.61 82.23 69.83 78.63 13 polar, center and projective rows
+header own, capped K/T/I, family 2221.47 4.96 2062.0 4.22 13 pole tests at constant K
+header own, capped K/T/I, family 1036.15 1031.0 0.01 1.67 13+20 large tilt at the origin
+header own, capped K/T/I, family 344.59 300.25 0.0 0.84 13+20 signed pressure equation (AlgStar)
+header own, capped K/T/I, family 1470.22 77.02 651.04 734.56 14 binormal mixed cubic
+header own, capped K/T/I, family 70.72 70.7 0.0 0.02 20 particular algebraicity
+header own, capped K/T/I, family 5079.05 5075.24 0.01 0.34 21 places (Bezout mixtures)
+header own, capped K/T/I, family 11172.9 11036.03 0.8 43.29 23 quartic transport
+header own, capped K/T/I, family 8118.3 7759.98 0.0 66.16 25 fifth-order inputs, bounded comparisons
+header own, capped K/T/I, family 1500.67 1424.72 65.3 2.7 25 harmonic filters
+header own, capped K/T/I, family 2276.69 2276.69 0.0 0.0 25 mixed poles
+header own, capped K/T/I, family 223.84 217.7 0.0 0.36 25 ordinary curvature poles
+header own, capped K/T/I, family 4024.83 4018.21 0.0 1.04 25 other clock arguments
+header own, capped K/T/I, family 1200.2 1200.2 0.0 0.0 25 zero and unit places
+header own, capped K/T/I, family 941.68 941.68 0.0 0.0 27 independent clock dimension
+header own, capped K/T/I, family 65383.29 40655.78 16151.61 2184.61 all
+calibration ratio min, median, max 0.8691162925977991 1.0442341451192698 1.3215176344852155
+calibration ratio min, median, max 1.1272498953537045 2.932158457993762 4.368200836820083
+calibration ratio min, median, max 0.8267080745341615 1.0383363990653285 1.993555210200444
+median profile import, header 21.5 23.044
+same-process import fraction all ok 0.5468633781004305
+same-process and separate-header seconds on heavy group differ by 570.7689999999998
+logged system CPU [('QS.Lib.ClockBoundedCheck', 2406.948), ('QS.Data.ClockHarmonicMatchedLast', 3217.82)]
+total closure own, elapsed, witness own, missing own, ok own 280102.31 358895.43000000005 33173.0 214906.51 65195.8
+CPU of ok top (summed from rounded TSV) 70785.0
+header and profile import of top ok 86575.111 78792.89
+single-record sensitivity for Steps [(3675.67, 276574.47), (4438.71, 277337.51)]
+top 7 completed peaks [(237.05, 'QS.Data.QuarticRigidityFullFifth'), (194.92, 'QS.Lib.ClockDiskInputQ4Compare'), (179.75, 'QS.Proofs.PlaceSpinLiftDropVerify'), (130.72, 'QS.Data.QuarticRigidityBoundQ4'), (113.77, 'QS.Proofs.PlaceZeroSignedQuarticCheck'), (111.23, 'QS.Lib.ClockBoundedCheck'), (109.68, 'QS.Lib.HorizonSectionCheck')]
+shared witnesses, #39 extra, 20 and 26
+QS.Proofs.AngularRigidity_witness_resonant 13 16.4 199.16
+QS.Proofs.AngularRigidity_witness_varying 13 16.5 196.28
+QS.Proofs.CubicFirstExclusion_witness 16 29110.4 29368.74
+QS.Proofs.ParticularAlgebraicity_witness 20 30620.2 30933.33
+QS.Proofs.Rigidity_witness 15 15.6 181.95
+QS.Proofs.ZeroHessianRotation_witness 19 24.2 276.6
+QS.Proofs.ZeroHessianRotation_witness_quartic 46 100.3 769.81
+CubicExampleRows witnessed by ['QS.Proofs.CubicFirstExclusion_witness', 'QS.Proofs.ParticularAlgebraicity_witness']
+13 exclusive 308 71458.8 completed 9783.8
+13 including shared 1230 155970.3 completed 23143.3
+14 exclusive 79 1659.7 completed 1659.7
+14 including shared 222 2212.3 completed 2212.3
+20 exclusive 180 838.2 completed 838.2
+20 including shared 1224 86007.4 completed 14855.4
+21 exclusive 292 18095.7 completed 6949.7
+21 including shared 583 20263.5 completed 9117.5
+23 exclusive 92 10083.6 completed 10083.6
+23 including shared 93 10084.8 completed 10084.8
+25 exclusive 657 87889.7 completed 16956.2
+25 including shared 857 89964.5 completed 19031.0
+27 exclusive 69 1129.9 completed 1129.9
+27 including shared 352 2570.9 completed 2570.9
+28 exclusive 281 1094.5 completed 1094.5
+28 including shared 374 1749.8 completed 1749.8
+45 exclusive 3 0.0 completed 0
+45 including shared 10 3.4 completed 3.4
+13 and 20 exact vs pair overlap 81622.9 84450.1
+five exact home sets, all/ok/percent ({13}, 71458.8, 9783.8, 25.51) ({20, 13}, 81622.9, 10470.9, 29.14) ({25}, 87889.7, 16956.2, 31.38) ({21}, 18095.7, 6949.7, 6.46) ({23}, 10083.6, 10083.6, 3.6)
+five exact home sets combined 96.09
+family sizes, own all/top/witness, peak completed 1342 3587 3112 373 67.49 
+family sizes, own all/top/witness, peak completed 12 75554 75554 0 10.02 13 corrected rows (raw rows R20..R43 -> Q,C,M,N)
+family sizes, own all/top/witness, peak completed 134 33132 33129 0 12.32 13 local tests and ends
+family sizes, own all/top/witness, peak completed 122 992 992 0 4.11 13 moving K (fast point, signed heads, projective)
+family sizes, own all/top/witness, peak completed 168 1168 1157 10 6.26 13 polar, center and projective rows
+family sizes, own all/top/witness, peak completed 8 36722 36722 0 7.63 13 pole tests at constant K
+family sizes, own all/top/witness, peak completed 80 1251 1251 0 93.13 13+20 large tilt at the origin
+family sizes, own all/top/witness, peak completed 139 3900 3900 0 25.62 13+20 signed pressure equation (AlgStar)
+family sizes, own all/top/witness, peak completed 140 2052 2051 0 15.42 14 binormal mixed cubic
+family sizes, own all/top/witness, peak completed 266 916 915 1 13.46 20 particular algebraicity
+family sizes, own all/top/witness, peak completed 452 19230 19219 1 179.75 21 places (Bezout mixtures)
+family sizes, own all/top/witness, peak completed 104 11624 10085 1539 237.05 23 quartic transport
+family sizes, own all/top/witness, peak completed 68 37856 37856 0 194.92 25 fifth-order inputs, bounded comparisons
+family sizes, own all/top/witness, peak completed 24 13984 13984 0 93.64 25 harmonic filters
+family sizes, own all/top/witness, peak completed 70 20331 20331 0 37.87 25 mixed poles
+family sizes, own all/top/witness, peak completed 80 8898 8885 0 16.04 25 ordinary curvature poles
+family sizes, own all/top/witness, peak completed 911 6879 4782 2090 41.24 25 other clock arguments
+family sizes, own all/top/witness, peak completed 91 4470 4470 0 50.41 25 zero and unit places
+family sizes, own all/top/witness, peak completed 24 1031 1031 0 109.68 27 independent clock dimension
+family sizes, own all/top/witness, peak completed 19 29159 0 29159 6.91 examples for witnesses
+family sizes, own all/top/witness, peak completed 64 706 678 0 4.99 quartic input shared by the pole tests (C43)
+faithfulness band Counter({'in': 36, 'low': 9, 'high': 1})
+actual graph, elapsed weights [(13, 87577.14), (20, 74741.23), (21, 16741.71), (22, 74766.34), (23, 74782.45), (25, 30456.31), (26, 74765.26), (29, 74806.82), (30, 74831.39), (41, 87610.77), (44, 87636.77)]
+actual graph, own weights [(13, 87215.3), (20, 73471.9), (21, 14755.7), (22, 73474.1), (23, 73474.4), (25, 29769.3), (26, 73473.6), (29, 73477.1), (30, 73477.8), (41, 87217.5), (44, 87218.4)]
+44 path length, main import sum, heavy steps 33 422.81 ['QS.Data.TransverseInvMid', 'QS.Data.TransverseInvRawTangent', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvN', 'QS.Data.TransverseInvSignedForms']
+20 heavy steps on its path ['QS.Data.TransverseInvMid', 'QS.Data.TransverseInvRawTangent', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvN']
+21 heavy steps on its path ['QS.Proofs.PlaceZeroSignedQuarticCheck', 'QS.Proofs.PlaceSpinLiftDropVerify', 'QS.Proofs.PlaceMixtureJCheck']
+25 heavy steps on its path ['QS.Lib.ClockDiskInputFiveShape', 'QS.Lib.ClockDiskInputFiveCompare']
+max end QS.Proofs.PressureRigidity
+44 if three #13 families were free 30566
+intermediate declarations 41 ['coL04', 'coL13', 'coL22', 'coN', 'coN04', 'coN13', 'coN22', 'coN31', 'coR43', 'coW04', 'coW13', 'coW22', 'coW31', 'coW40', 'identity_N', 'vL04', 'vL13', 'vL22', 'vN04', 'vN13', 'vN22', 'vN31', 'vR43', 'vW04', 'vW13', 'vW22', 'vW31', 'vW40', 'val_L04', 'val_L13', 'val_L22', 'val_N04', 'val_N13', 'val_N22', 'val_N31', 'val_R43', 'val_W04', 'val_W13', 'val_W22', 'val_W31', 'val_W40']
+N definition accesses ['D', 'K', 'T', 'X', 'c', 'p', 'r']
+direct outside consumer QS.Data.TransverseInvSignedForms in 20? False
+direct outside consumer QS.Data.TransverseInvWeights in 20? False
+correct token QS.Proofs.TransverseAlgComponents in 20? False
+correct token QS.Proofs.TransverseAlgEmbedding in 20? False
+direct outside consumer QS.Proofs.TransverseAlgForced in 20? True
+direct outside consumer QS.Proofs.TransverseAlgHead in 20? False
+direct outside consumer QS.Proofs.TransverseEndRows in 20? False
+correct token QS.Proofs.TransverseInvConstant in 20? False
+fixed_r QS.Proofs.TransverseInvConstant
+correct token QS.Proofs.TransverseInvPath in 20? False
+direct outside consumer QS.Proofs.TransverseInvPathBase in 20? True
+fixed_r QS.Proofs.TransverseInvScale
+direct outside consumer QS.Proofs.TransverseInvScale in 20? False
+val_L22 ['val_N31']
+val_L13 ['val_N22']
+val_L04 ['val_N13']
+val_N31 ['val_W22', 'val_W31', 'val_W40']
+val_N22 ['val_W13', 'val_W22', 'val_W31']
+val_N13 ['val_W04', 'val_W13', 'val_W22']
+val_N04 ['val_W04', 'val_W13']
+val_R43 ['val_L04', 'val_L13', 'val_L22', 'val_N04', 'val_N13', 'val_W04']
+val_W40 []
+val_W31 []
+val_W22 []
+val_W13 []
+val_W04 []
+zero cost split [(13, 73808.24), (20, 5658.2), (21, 16741.71), (22, 16766.82), (23, 16782.92), (25, 30456.31), (26, 30480.34), (29, 30504.71), (30, 30529.29), (41, 73841.87), (44, 73867.87)]
+13 after split retains raw chain? True
+20 after split retains raw chain? False
+22 after split retains raw chain? False
+23 after split retains raw chain? False
+26 after split retains raw chain? False
+29 after split retains raw chain? False
+30 after split retains raw chain? False
+records top 229736.8 top ten 158610.0
+records homes, without new 45
+13 1 companions, modules, seconds 308 62733.0
+13 2 companions, modules, seconds 428 71838.7
+25 1 companions, modules, seconds 657 69834.8
+21 1 companions, modules, seconds 292 13588.4
+23 1 companions, modules, seconds 92 7940.6
+1 31 companions, modules, seconds 1012 16.7
+1 38 companions, modules, seconds 1319 16.7
+records by 13 families [('13 corrected', 68225), ('13 pole', 35301), ('13 local', 27229)]
+records using modules.tsv [(13, 82188.0), (20, 68283.0), (21, 12250.6), (22, 68283.0), (23, 68283.0), (25, 29745.5), (26, 68283.0), (29, 68283.0), (30, 68283.0), (41, 82194.7), (44, 82194.7)]
+records split using modules.tsv [(13, 68225.0), (20, 3799.9), (21, 12250.6), (22, 12250.6), (23, 12250.6), (25, 29745.5), (26, 29745.5), (29, 29745.5), (30, 29745.5), (41, 68231.7), (44, 68231.7)]
+N and Correct bases charge 0.00 + 22.66 [(13, 73808.24), (20, 5658.2), (21, 16741.71), (22, 16766.82), (23, 16782.92), (25, 30456.31), (26, 30480.34), (29, 30504.71), (30, 30529.29), (41, 73841.87), (44, 73867.87)]
+N and Correct bases charge 2549.00 + 22.66 [(13, 73808.24), (20, 8129.37), (21, 16741.71), (22, 16766.82), (23, 16782.92), (25, 30456.31), (26, 30480.34), (29, 30504.71), (30, 30529.29), (41, 73841.87), (44, 73867.87)]
+columns independent of shape [(13, 87577.14), (20, 74741.23), (21, 16741.71), (22, 74766.34), (23, 74782.45), (25, 22648.31), (26, 74765.26), (29, 74806.82), (30, 74831.39), (41, 87610.77), (44, 87636.77)]
+complete
