@@ -1,4 +1,4 @@
-STATUS 07:46 | URGENT: 'j2=0 is forced' for a first pair of degree j uses the radial force equation at degree j+2; the P5 rows read beta only through 3, so for the LITERAL fourth-order jet quadratic-first transport WITH shear is not excluded: on the matched conic it is a 2-parameter surface Sigma (contains Gamma_0 at V=0 and Gamma_1 at j2=0) and it has closed embedded non-circular members (example checked with X162's engine at 50 digits; closes after 3 periods). Same pitfall one order down for M277: first pair + shear at literal third order. | now: closure roots on Gamma_3 at moderate A, then result.md | since last: Sigma found, closed example, second-engine checks of Gamma_3 and Sigma | next: theorem in both conventions
+STATUS 08:05 | URGENT (unchanged): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members; same pitfall for M277 (first pair + shear at literal P4) | now: result.md written (first full version); next test = sinusoid ansatz for the open reduction (K) | since last: closure_scan2 (meeting points on Gamma_3, both components), Gamma_3 passes through X31's a=2 point and X158's point, theorem drafted in strict and literal conventions | next: sinusoid test if it fits, then final sync
 
 # M278 notes
 
@@ -57,3 +57,12 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
   w_0 = 3/2. Min distance between non-neighbouring points 0.153 (diameter 2.43, min curvature radius 0.530): embedded.
   `cross_check_sigma.py` -> `cross_check_sigma.txt`: X162's six raw rows vanish there to 50 digits; b11 = c21 = e31 = e13 = 0.
   The degree-4 radial equation has resonant source amplitude 2 j2 |V| sqrt(A^2-1) = 1.885 != 0: no beta_4.
+- 07:57 `closure_scan2.py` -> `closure_scan2.txt/.json` (A <= 14, 16000 RK4 steps): component alpha 12 meetings, beta 175
+  (11 on its first half, the rest on the small-W half, lower accuracy). On beta: j2 = 0 at (2.05147, 1.17004, 0.22313)
+  = X158's point; bC = 0 at (1.10478, 0.46401, 0.15037) = X31's a=2 point (A = 1.1047775..., J/omega = 0.4640089...,
+  omega^2 = 0.0226128...). pp = 0 on alpha at A ~ 1.610 and on beta at A ~ 1.1074.
+- 08:05 `result.md` written: Theorem 1 (strict jets, hypothesis (K) open), Proposition 2 (literal jets, Sigma).
+
+## Open, in order
+1. Sinusoid ansatz (X151 spin.md (J4)) with shear and cubic pairs: the only case X158 L does not exclude with shear.
+2. (K) itself. 3. Interval certificate of the closed example on Sigma. See result.md Sec. 7.
