@@ -1,4 +1,4 @@
-STATUS 06:25 | now: last short runs (i2check over 41 modes, circlefind 0 steps, circleall reruns), then final read of result.md | since last: complete ten-minor test for 41 polarizations (no second-order lift at any real n != 0, one void point for s=-2); s=-1 done with the circle condition imposed; found and recorded that the obstruction is the same at v=0 | next: sync, return
+STATUS 06:33 | now: final read of result.md, final sync, return; no runs are going | since last: i2check over 41 modes (I2 solved only for s=-1), elongated circles K=4, 1/4, 9/4 (circleA.py: no second-order lift, also at v=0), result.md and notes updated | next: nothing queued; next steps are in result.md section 7
 
 # M276 notes
 
@@ -67,6 +67,10 @@ Start 03:52 EST 20 Dec; deadline 07:52.
 - **The obstruction is to the wave, not to the pair**: nothing divides by v (no vi in the relations or minors), so
   v = 0 is included. The K=1 circle has no first-harmonic deformation to second order among P5 plateau germs, with
   or without first pair. This is local rigidity of the circle (the conclusion of 30), not item 1.
+- **Elongated circles K = A != 1** (`circleA.py MODE A0`, K = A0^2, I2 = n(A+1/A)/2; `circleA_runs.txt`):
+  A = 4 (return, null, s=1/2), A = 1/4 (return, null), A = 9/4 (return): one first-order relation, complete
+  test gives constant * n^k, no lift at any n != 0; also on the slice v = 0. A0 = 1 reproduces circlerank
+  (`circleA_return_1.txt`). Same picture as K = 1.
 - `circlefind.py` first run (secant search in s, 8 steps): UNFINISHED, stopped by the 900 s limit after five
   evaluations (rational s with 20 digits is slow). `circlefind_1.txt` is a later finished run with 0 steps.
 - **s = -1 is special**: the unit-pivot elimination solves I2 itself (I2 = n v/2 + 3n/4 + pp/(2n)) and leaves
@@ -112,7 +116,7 @@ not repeat it: scripts are written with the Write tool into `swarm/M276/` only, 
 
 1. Local rigidity of the circle by waves: the complete test (`circlerank.py`) with the polarization s as a symbol
    (watch for values like s = -1 where the elimination solves I2; run `i2check.py`), the isolated solutions with
-   Re x1 != 0, higher harmonics, circles with K != 1. This
+   Re x1 != 0, higher harmonics, K of the circle as a symbol. This
    aims at "the axis is a circle", not at item 1 (the obstruction does not depend on the pair). To see the pair:
    second-order waves on X165's conics, where the exclusion is linear in v; look for 3j C43 + C42 and
    Q4 + 2n C42 in the minors.

@@ -1,0 +1,16 @@
+
+==== circleA, mode return | A0 = 1 | K = A = 1 | engine 6 s
+solved constants: ['b11', 'c21', 'r3', 'e31', 'e13', 'b20', 'b02', 'c30', 'I4', 'c12', 'e40', 's3', 'e22', 'e04', 'pp2']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = -156*n**4*v + 84*n**4 - 132*n**2*pp - 16*n**2*v**2 + 46*n**2*v - 45*n**2 - 8*pp*v + 18*pp
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (4, 2, 1) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 9 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (10, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^220 times irreducible factors of (degree, multiplicity) [(4, 25), (26, 1)]; real zeros other than 0: 4 | 9 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = n^220 times irreducible factors of (degree, multiplicity) [(4, 25)]; real zeros other than 0: 0 | 10 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = n^220 times irreducible factors of (degree, multiplicity) [(4, 25)]; real zeros other than 0: 0
+RESULT: no second-order lift for this wave at any real n != 0 (complex v, pp)
+SLICE v = 0: L degrees (n, pp) (4, 1) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^10
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 9.5

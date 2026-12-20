@@ -16,15 +16,16 @@ What this file contains instead:
    P5 first-pair exclusion. It is not one: the first pair dies there by exactly X165's three residues. Two linear
    combinations of the top coefficients of two P5 rows each equal the pair amplitude times a unit;
 4. a second new exact computation (§2.4): the brief's linear control at $n=2$ (returnmode) exists for every $n$
-   and in other polarizations of the wave. None of the 41 polarizations tested has a second-order
-   lift at any integer $n$; for 40 of them at any real $n\ne0$ (complete rank test, resultants in $n$, all $n$
-   at once). But the obstruction is the same without a first pair: it is an obstruction to the wave, so it does
-   not isolate the pair. At $n=2$ my series reproduce X312's formula for $p'$ and its three numerators of degree
-   eleven;
+   and in other polarizations of the wave. None of the 41 polarizations tested has a second-order lift at any
+   integer $n$; for 40 of them at any real $n\ne0$ (complete rank test, resultants in $n$, all $n$ at once). The
+   same holds in six cases on elongated circles. But the obstruction is the same without a first pair: it is an
+   obstruction to the wave, so it does not isolate the pair. At $n=2$ my series reproduce X312's formula for
+   $p'$ and its three numerators of degree eleven;
 5. what I would try next (§7).
 
 Evidence words: **exact** = exact computer algebra with script and output in this directory, internally checked
-only; **hand** = derived by hand here, not machine-checked; **heuristic** = a reading, no proof. Nothing below was
+only; **numerical** = high-precision floating point on top of an exact computation, said where it occurs;
+**hand** = derived by hand here, not machine-checked; **heuristic** = a reading, no proof. Nothing below was
 reviewed by anyone else.
 
 ## 1. Setting
@@ -341,6 +342,16 @@ not at item 1, and it is only local: second order, near one circle, in the direc
   first order, with no common factor. For given $n$ that is three equations for $\mathrm{pp},v$, so a linear
   first-pair mode exists at most for isolated values. I did not look for those.
 
+**Circles with constant $K=A\ne1$** (script [circleA.py](circleA.py); outputs
+[circleA_return_1.txt](circleA_return_1.txt), [circleA_runs.txt](circleA_runs.txt)). Background $K=A$, $x=p=0$,
+$Y=-n(A-A^{-1})/2$ from Riccati; zero torsion means $I_2=n(A+A^{-1})/2$. Wave $K=A+\xi+U\xi^2$, the rest as
+before. Six cases: $A=4$ (return, null, $s=\tfrac12$), $A=\tfrac14$ (return, null), $A=\tfrac94$ (return). In
+each: one relation at first order again; the gcd for the three minors has one irreducible factor of degree 28
+with real zeros; after one more minor the gcd is a constant times a power of $n$. So **no second-order lift at
+any $n\ne0$** on these elongated circles either. The script also runs the test on the slice $v=0$ alone: there
+too the gcd is a constant times a power of $n$, so the wave without a first pair does not lift. The picture is
+the same as on the round circle.
+
 **Cross-checks (internal).**
 
 - At $n=2$ the return relation is $\mathrm{pp}=-2(4C^2+289C-291)/(2C+255)$ with $C=nv$: X312's formula for $p'$,
@@ -349,12 +360,14 @@ not at item 1, and it is only local: second order, near one circle, in the direc
   coefficients are in circlelift_return.txt.
 - The null wave at orders $\xi^0,\xi^1$ was computed twice, from the polynomial ansatz of §2.3 (nulllinear.py)
   and from truncated series (circlewave.py): the same remaining equation.
+- circleA.py at $A=1$ repeats the return-wave computation of circlerank.py with its own copy of the
+  second-order code: the same relation and the same gcd $n^{220}(396n^4-36n^2+5)^{25}$.
 
 **Scope.** Forty-one rational values of the polarization $s$, not $s$ as a symbol: with $r,s$ symbolic the
 unit-pivot elimination stops at nine real equations ([circlewave_free.txt](circlewave_free.txt)), which I did not
 solve. So this is not yet the statement for all first-harmonic waves, and $s=-1$ shows that polarizations with a
-different first-order structure exist. The background is the circle with $K=1$, as in returnmode; the circles with
-constant $K\ne1$ (then $Y=-n(K-K^{-1})/2\ne0$) were not treated. Spatial closure of the first variation was not
+different first-order structure exist. The background is the circle with $K=1$, as in returnmode, and six
+cases on circles with constant $K\ne1$; $K$ as a symbol was not treated. Spatial closure of the first variation was not
 examined for $s\ne0$. Like returnmode, this is a statement about formal deformations of a circle, not about
 equilibria far from one.
 
@@ -471,7 +484,8 @@ the first-order relation is void. No sign and no positivity is used anywhere in 
 - No proof of item 1 or item 2, and no partial theorem.
 - Class A is a negative with controls. Class B is weaker: "I found no use", not "no use exists".
 - §2.3 is exact but concerns one ansatz. §2.4 is exact but concerns 41 sampled polarizations of first-order
-  waves on the $K=1$ circle, and its second-order obstruction is not specific to the pair. §2.5 is by hand; the
+  waves on the $K=1$ circle and six cases on elongated circles, and its second-order obstruction is not specific
+  to the pair. §2.5 is by hand; the
   whole-solid identity was derived twice by hand and checked at first order on the axis, nothing more.
 - A wrong reading that I made and corrected during the work: the three minors of circlelift.py have common real
   zeros at isolated irrational $n$, and for a while I took these for second-order lifts with a first pair. They
@@ -506,7 +520,7 @@ the first-order relation is void. No sign and no positivity is used anywhere in 
    circle; one run of circlerank.py takes 15 s, so the limit is the symbol $s$, not time. What remains there:
    $s$ as a symbol (pivots like $1+s$ are no longer units; localize at them, and watch for further values like
    $s=-1$ where the elimination changes), the isolated solutions with $r\ne0$, waves in higher harmonics, and
-   the circles with constant $K\ne1$. If no wave lifts, the circle is isolated to second order among P5 plateau
+   the constant $K$ of the circle as a symbol. If no wave lifts, the circle is isolated to second order among P5 plateau
    germs: a perturbative
    form of "the axis is a circle" that uses no place analysis and no pair. It would still not be item 1, and it
    says nothing far from circles. To see the pair itself one needs a background on which the obstruction

@@ -1,0 +1,102 @@
+
+==== circleA, mode return | A0 = 2 | K = A = 4 | engine 6 s
+solved constants: ['b11', 'c21', 'r3', 'e31', 'e13', 'b20', 'b02', 'c30', 'c12', 'I4', 's3', 'e40', 'e22', 'e04', 'pp2']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = -1140852510*n**8 - 553913808*n**6*v + 938776107*n**6 - 187004364*n**4*pp - 11948032*n**4*v**2 + 65825152*n**4*v - 68757720*n**4 - 21108224*n**2*pp*v + 40599744*n**2*pp - 4617600*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (20, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^480 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 4 | 17 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^480 | 23 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^480
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^20
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 22.7
+---- end of return 2
+
+==== circleA, mode null | A0 = 2 | K = A = 4 | engine 7 s
+solved constants: ['b11', 'c21', 'e31', 'e13', 'r3', 'b20', 'b02', 'c30', 'c12', 'I4', 'e22', 'e40', 'pp2', 'e04', 's3']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = 1658670801150*n**8 - 21352132080*n**6*v - 1320849464135*n**6 + 177958958780*n**4*pp - 2939645952*n**4*v**2 + 25658415232*n**4*v + 15057401272*n**4 - 3987288576*n**2*pp*v + 1132703808*n**2*pp + 79225728*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 2 | 25 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 35 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^24
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 34.9
+---- end of null 2
+
+==== circleA, mode return | A0 = 1/2 | K = A = 1/4 | engine 7 s
+solved constants: ['b11', 'c21', 'r3', 'e31', 'e13', 'b20', 'b02', 'c30', 'c12', 'I4', 's3', 'e40', 'e22', 'e04', 'pp2']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = -1713564135*n**8 - 1960452*n**6*v + 207239448*n**6 - 60656496*n**4*pp + 693152*n**4*v**2 + 21788848*n**4*v + 170097360*n**4 - 5705216*n**2*pp*v - 78892224*n**2*pp + 10636800*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (20, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^480 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 2 | 17 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^480 | 22 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^480
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^20
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 22.3
+---- end of return 1/2
+
+==== circleA, mode null | A0 = 1/2 | K = A = 1/4 | engine 7 s
+solved constants: ['b11', 'c21', 'e31', 'e13', 'r3', 'b20', 'b02', 'c30', 'c12', 'I4', 'e22', 'e40', 'pp2', 'e04', 's3']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = -195947765175*n**8 - 151994160*n**6*v + 24111362680*n**6 - 6857458240*n**4*pp + 74509824*n**4*v**2 + 2341473536*n**4*v + 18256638976*n**4 - 628420608*n**2*pp*v - 8686534656*n**2*pp + 1206288384*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 2 | 24 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 33 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^24
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 33.1
+---- end of null 1/2
+
+==== circleA, mode return | A0 = 3/2 | K = A = 9/4 | engine 6 s
+solved constants: ['b11', 'c21', 'r3', 'e31', 'e13', 'b20', 'b02', 'c30', 'c12', 'I4', 's3', 'e40', 'e22', 'e04', 'pp2']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = -14885278525845*n**8 - 8817876617004*n**6*v + 18638892727816*n**6 - 8197507641168*n**4*pp + 560610261216*n**4*v**2 - 1183735336176*n**4*v + 870491080560*n**4 - 886863002112*n**2*pp*v + 1923407681472*n**2*pp - 550767859200*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (20, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^480 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 2 | 28 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^480 | 39 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^480
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^20
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 39.5
+---- end of return 3/2
+
+==== circleA, mode x1=0,1/2 | A0 = 2 | K = A = 4 | engine 7 s
+solved constants: ['b11', 'c21', 'e31', 'e13', 'r3', 'b20', 'b02', 'c30', 'c12', 'I4', 'e22', 'e40', 'pp2', 'e04', 's3']
+relations left at orders 0, 1 (with I2 = n (A + 1/A)/2): 1
+C32: coefficient of ga = 1/2*j
+L = 140601241710*n**8 - 39272156112*n**6*v - 118107509205*n**6 + 7332390708*n**4*pp - 2775470080*n**4*v**2 + 12190529920*n**4*v + 6585318440*n**4 - 2378094080*n**2*pp*v + 2330282176*n**2*pp - 123594112*pp**2
+1/v occurs in L or in a minor: False
+L degrees (n, v, pp): (8, 2, 2) | nonzero parts of the ten minors: 10 | of the three old minors: 3 | 10 s
+gcd of all R_i = Res_pp(h_i, L): degrees (n, v) (24, 0)
+STAGE 1 (three old minors, 3 parts): gcd = n^576 times irreducible factors of (degree, multiplicity) [(28, 1)]; real zeros other than 0: 2 | 24 s
+   with parts (Q2/Q3/C43 re) and (Q2/C43/C42 re): gcd = constant * n^576 | 33 s
+STAGE 2 (all ten minors; 1 further pairs used): gcd = constant * n^576
+RESULT: no second-order lift for this wave at any n != 0 (complex n, v, pp)
+SLICE v = 0: L degrees (n, pp) (8, 2) | parts vanishing identically at v = 0: 0 of 10 | gcd over the parts of Res_pp(h_i, L) at v = 0: constant * n^24
+RESULT v = 0: the wave without a first pair has no second-order lift at any real n != 0
+seconds 33.3
+---- end of x1=0,1/2 2
