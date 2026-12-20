@@ -190,10 +190,17 @@ for j in types:
     polys.append('vN*zn-1' if Nn in vs else 'vnu*zn-1')
     script = singular.ring(0, sv, 'dp') + '\nideal I = ' + ',\n'.join(polys) + ';\noption(redSB);\nideal G = std(I);\n'
     script += singular.emit('dim', 'dim(G)') + singular.emit('G', 'G')
+    if 'elim' in sys.argv:
+        others = '*'.join(v for v in sv if v not in ('vN', 'vnu'))
+        script += 'if (dim(G) == 0) { ideal E = eliminate(G, %s*vnu); ' % others
+        script += 'list Fa = factorize(E[1]); ' + singular.emit('EN', 'E') + singular.emit('factors', 'Fa[1]')
+        script += singular.emit('mult', 'Fa[2]') + ' }\n'
     run = singular.run(script, timeout=timeout, max_rss_gb=2.5)
     if not run.ok:
         print('partner', j, ': NO ANSWER', run.summary(), flush=True)
         continue
     G = run.values['G']
+    if 'factors' in run.values:
+        print('partner', j, ': eliminant in N, factors:', run.values['factors'][:3000], '| multiplicities', run.values['mult'], flush=True)
     print('partner', j, ': variables', sv, '| equations', list(allq), '| dim', run.values['dim'], '|',
           'UNIT' if G.strip() == '1' else 'BASIS ' + G[:2500], '| %.0f s' % (time.time() - t1), flush=True)

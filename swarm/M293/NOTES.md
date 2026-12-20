@@ -1,4 +1,4 @@
-STATUS 13:02 | now: fast partner beside bounded r=-3/4 poles (bounded side through h^5, partner34.py 5 f); quadratic-field slices over Q | since last: both linear-tilt partners EXCLUDED (unit ideal, bounded through h^4); fast partner dim 0 at h^4; result.md drafted | next: fast partner, finish result.md
+STATUS 13:49 | now: g=-1/6 order 7 over Q (batch2.py, out/batch_m16_q7.txt, timeout 1500 s); result.md final apart from that | since last: fast partner at bounded h^5 UNIT over Q in two engines (all three ordinary partners excluded beside bounded r=-3/4); non-real g: 17 slices UNIT over Q at order 6 (H=1/4 forced by reality), family not symbolic; quadratic fields, g=-1/6 UNIT mod primes | next: end
 
 # M293 notes
 
@@ -84,4 +84,40 @@ delta = V - X + 1. A = DN/n, B = -2Jn[(V+2)(b1 E1 - 3 b3 E3) + (V-2)(b1'/E1 - 3 
 - Quadratic field 2g^2+21g+2 (order 6): UNIT mod 32003 (2 s); over Q running.
 - result.md drafted (PENDING marks to fill).
 
-## Running / next
+- 13:35-13:47 (Opus):
+  - Fast partner, bounded side through h^5 (C0 M0 M3 Q6 M6 M9 M12 M15) + pc30 pC3 pC4: UNIT over Q, partner34.py
+    (232 s, out/partner34_5f.txt) and partner34b.py (1332 s, out/partner34b_5_f.txt); UNIT mod 32003, 65521.
+  - 6g^2+115g+10, 2g^2+61g+5: UNIT mod 32003, 65521, 49157; over Q no answer in 900 s (out/batch_quad.txt,
+    out/batch_modp.txt). g=-1/6: UNIT mod 65521, 49157 (order 6), mod 32003, 65521 (order 7).
+  - Non-real g: cplx.py (loc2 complex mode; slice (g-a)^2+b^2=0; conj S->-S, g->2a-g, P<->Pb; reality at orders 0,1:
+    b11=-3S(g-a), c03 from c30 real, P,Pb,W from d,H,b20 real). Every slice: H=1/4 (P=(18g+13)/68 at 1/3+i/2,
+    P=(g+10)/13 at -2+i; d=-9a-1/2 at both; out/cplx_diag.txt). Order 6 (M4 M5 B5 M6 N6 B6): UNIT mod 32003, 65521 at
+    7 slices (out/cplx_6.txt), over Q at 1/3+i/2 and the others (out/cplx_6_q.txt). Order 5 (M4 M5 B5) suffices at
+    1/3+i/2. Ten more slices with Re g at special values (-1/2, 1/2, -1/4, -1/6, -1, 0, -1/7) and 5+7i: UNIT over Q
+    and mod 32003 (out/cplx_6_special.txt). Scope: generic (a,b) only; special curves not excluded.
+  - 13:48: g=-1/6 at order 7 over Q started (out/batch_m16_q7.txt; mod 32003 UNIT again).
+  - 13:50: reality.py (sympy, g = a+ib symbolic, both S = +-i; input out/order1_complex.txt from place.py complex
+    mode): b11 = +-3b, c03 = c21 -+ (58ab+4b)/3, P = g/(2g+1), H = 1/4, d = -(18a+1)/2, W, b20 explicit; det of the
+    reality system b^2 |2g+1|^2/4 (out/reality.txt). Proof by hand: t = P(2g+1) - g is real by d, 4H = t(2g-1)+1,
+    so H real forces t = 0.
+  - 13:53: order 5 (M4 M5 B5 only) UNIT over Q at -2+i, 1+2i, 5+7i, -1/6+i/2, i (out/cplx_5.txt) and 1/3+i/2.
+  - Corollary: H = j2/n is a global constant, so non-real places need j2 = n/4 exactly (and Re g = -(2d+1)/18).
+    For any other shear only real g occurs.
+
+## Running / next (13:32)
+
+- out/partner34b_5_f.txt: fast partner, bounded side through h^5 (M15), eliminant to N if dim 0.
+- out/batch_modp.txt: quadratic fields mod 65521, 49157; g=-1/6 mod primes at orders 6 and 7.
+- out/batch_quad.txt: 2g^2+61g+5 over Q.
+- Cluster: gb_real_p (33844568, 33844570), unit_msolve (33844572, 33844573), gb_real_q (33844849). Read the
+  RESULT lines; [1] confirms Sec. 2.1 of result.md for all real g off Lambda.
+
+## For a successor (what to do next, in order)
+
+1. Non-real g with (a,b) symbolic (result.md Sec. 2.4, Sec. 7): reality.py proves P = g/(2g+1), H = 1/4,
+   d = -9 Re g - 1/2, W explicit (denominator |2g+1|^2), b11 = 3S(gb-g)/2, c03 = c21 -+ (58ab+4b)/3; nonsingular
+   for b != 0. Then place.py real=False with g, gb symbolic (inverse symbols also for 2gb+1), substitute, Groebner
+   with pivot guards. Slices GB < 1 s. Expect [1] off finitely many curves.
+2. Cluster results gb_real_p / gb_real_q / unit_msolve (real g symbolic).
+3. Over Q: g=-1/6 (order 7), 6g^2+115g+10, 2g^2+61g+5 (all UNIT mod primes).
+4. Rerun X158 Theorem A checks with j2 asserted symbolic.

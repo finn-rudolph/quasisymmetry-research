@@ -1,0 +1,9 @@
+rho = 12, lam1 = -48/125 , N = 13
+ell = 1: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+ell = 2: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+ell = 3: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+ell = 4: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+ell = 5: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+ell = 6: free low-order parameters for b = O(x^1..x^6): [1, 1, 1, 0, 0, 0]  single exponent 3: True
+FINAL: single admissible exponent n = 3 for ell = 1..6: True
+exit 0

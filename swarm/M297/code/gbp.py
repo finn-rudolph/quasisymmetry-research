@@ -15,6 +15,8 @@ from fractions import Fraction
 
 P = 65537
 JV = 256
+import os
+NVAL = int(os.environ.get("NVAL", "1"))
 N = int(sys.argv[1])
 kind = sys.argv[2]
 num, den = map(int, sys.argv[3].split("/"))
@@ -78,6 +80,7 @@ for jv, u2, e2 in copies:
             e = dict(zip(names, map(int, mono)))
             coef = to_fp(c)
             coef = coef * pow(jv, e["j"], P) % P
+            coef = coef * pow(NVAL, e["n"], P) * pow(pow(NVAL, -1, P), e["h"], P) % P
             if kind == "sym":
                 pass
             elif kind == "g":

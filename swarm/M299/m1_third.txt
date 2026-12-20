@@ -1,0 +1,5 @@
+on q3 = 0 (t = -(xi^2+12 xi+16)):  c3 = 216*(29*xi + 44)    m3 = 24*(1092*xi**2 + 4393*xi + 4156)
+gcd in xi: 24
+resultant (number): 4299816960
+factor of c3|q3: 29*xi + 44  roots: [-1.51724137931034]
+m1_third: Q2, C32, Q3 have no common leading root off F1, F2

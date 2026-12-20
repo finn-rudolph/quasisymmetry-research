@@ -1,0 +1,43 @@
+module
+
+public import QS.Defs.AngularAction
+public import QS.Defs.QuasisymmetricFilling
+public import QS.Defs.RotationMatch
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
+
+namespace QS
+
+structure IsFamilyTranslation (V : Set E3) (B : E3 → E3) (s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) : Prop where
+  family : IsJointFamily V B s I X
+  coprime : Nat.Coprime M.natAbs N.natAbs
+  action : IsFreeCircleAction V Φ Z
+  orbit : ∀ t ∈ I, HasAngularOrbit Φ Z (X t) M N 1
+
+noncomputable def translationSigma (B Z : E3 → E3) (x : E3) : ℝ :=
+  fderiv ℝ (fun y => Real.log (strengthSq B y)) x (Z x)
+
+def HasFluxStrengthJet (B : E3 → E3) (X : ℝ → ℝ × ℝ → E3) (t₀ : ℝ) (n : ℕ) : Prop :=
+  ∀ j ≤ n, ∀ u u' : ℝ × ℝ,
+    iteratedDeriv j (fun t => strengthSq B (X t u)) t₀ =
+      iteratedDeriv j (fun t => strengthSq B (X t u')) t₀
+
+structure FrontierSetting (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ) :
+    Prop where
+  band : IsRegularBand V B p s I
+  quasisymmetric : ∀ t ∈ I, IsQuasisymmetricOn (leaf V s t) B s
+  translation : IsFamilyTranslation V B s I X M N Φ Z
+  unit : ‖e‖ = 1
+  mem : t₀ ∈ I
+  known : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e ∨
+    MatchesRotationOn V s (I ∩ Set.Ioi t₀) Z o e
+
+def FrontierSetting.Continues (V : Set E3) (s : E3 → ℝ) (I : Set ℝ) (Z : E3 → E3)
+    (o e : E3) (t₀ : ℝ) : Prop :=
+  ∃ E : Set ℝ, IsBandInterval I E ∧ t₀ ∈ E ∧ MatchesRotationOn V s E Z o e
+
+end QS

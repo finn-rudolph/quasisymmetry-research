@@ -1,13 +1,13 @@
 # M295 result: no closed-form example; which explicit classes are excluded, and what a closed form would need
 
-This file supersedes `result_1.md` (the state at the 12:19 stop). New since then: Theorem K3 (§3), the circle case
-at three harmonics (§3), and finite-harmonic vacuum charts in the harmonic-morphism class (§3).
+This file supersedes `result_1.md` (the state at the 12:19 stop). New since then: Theorems K3 and KC (§3) and
+finite-harmonic vacuum charts in the harmonic-morphism class (§3).
 
 **Outcome.** I found no closed-form field with properties 1–5, analytic or smooth. The lane delivers the brief's
 second option: theorems and exact computations that rule out named explicit classes, each with the point where it
 fails. The main ones: (i) in class $\mathcal K$ with at most two line-time harmonics and any current profile,
-every type-(R) torus is a torus of revolution (K1, K2); (ii) with at most three harmonics, every line of a type-(R)
-torus is a circle (K3), and whether such a torus must be of revolution is decided only beyond first order;
+every type-(R) torus is a torus of revolution (K1, K2); (ii) the same with at most three harmonics (K3), and for any
+number of harmonics when the lines of the torus are circles (KC);
 (iii) in vacuum fields "wire plus entire harmonic function" no line-time chart with finitely many harmonics exists
 except $\nabla\varphi$ (A, A′). No construction that keeps a rotation near $S$ was found or used either (addendum,
 last bullet).
@@ -24,7 +24,8 @@ nothing about exceptional parameter values. Nothing here is refereed.
 | A″ | Entire fields (any current, any pressure): a trigonometric-polynomial line has $|B|$ constant on it | analytic | CLAIM | §2 |
 | K1 | Class $\mathcal K$ (vacuum or force-free, any smooth $\lambda$ on $D$) with one line-time harmonic is $c\nabla\varphi$ or the planar confocal-ellipse field | analytic and smooth | CLAIM, algebra exact | §3, `k1_check.py` |
 | K2 | Class $\mathcal K$ with at most two line-time harmonics, any smooth $\lambda$: every type-(R) torus is a torus of revolution with the lines as parallels | analytic and smooth | CLAIM, jet identities exact | §3, `k2_check.py` |
-| K3 | The same with at most three line-time harmonics | analytic and smooth | CLAIM, classification by hand; ranks, shape derivative and jet identities exact | §3, `k3_lines.py`, `k3_shape.py`, `k3_circle.py`, `k3_circle2.py` |
+| K3 | The same with at most three line-time harmonics | analytic and smooth | CLAIM, classification by hand (numerically cross-checked); ranks, shape derivative and jet identities exact | §3, `k3_lines.py`, `k3_shape.py`, `k3_circle.py`, `k3_circle2.py` |
+| KC | Any number $K$ of line-time harmonics, any smooth $\lambda$: a type-(R) torus whose lines are circles is a torus of revolution | analytic and smooth | CLAIM (induction by hand), exact for $K\le6$ | §3, `circle_general.py` |
 | HM | Harmonic-morphism vacuum fields with polynomial data have finite-harmonic line-time charts; for degree 1 there is no (R) line except $\nabla\varphi$ | analytic vacuum | exact for degree 1, CLAIM beyond | §3, `hm_chart.py` |
 | KK | Class $\mathcal K$ with harmonics $\le K$: either vacuum with $|c_K\cdot c_K|$ constant and no (R) line at all, or the top coefficient is null everywhere; then $p\,(a+iK\beta)\wedge b=0$ | analytic and smooth | CLAIM, identities exact | §3, `k2_check.py` |
 | T | Mirror tower: $1/|B|=w+N_2\tau^2+N_4\tau^4+\dots$ with explicit $N_2,N_4$ | analytic vacuum | exact on 6 random jets + derivation | §4, `tower.py` |
@@ -36,13 +37,16 @@ nothing about exceptional parameter values. Nothing here is refereed.
 Scripts: `tower.py` → `tower.txt` (ALL OK), `exclude.py <family>` → `exclude.txt`, `k1_check.py` → `k1_check.txt`
 (31 lines, all PASS), `k2_check.py` → `k2_check.txt` (22 lines, all PASS), `k3_lines.py <family>` → `k3_lines.txt`
 (rank tables of all six families), `k3_shape.py` → `k3_shape.txt` (ALL OK), `k3_circle.py` → `k3_circle.txt`, `k3_circle2.py`
-→ `k3_circle2.txt` (ALL OK), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
-except `hm_chart.py` runs in under a minute with `swarm/sw run M295 swarm/M295/<script>`.
+→ `k3_circle2.txt` (ALL OK), `circle_general.py K` → `circle_general.txt` ($K=3,\dots,6$, ALL OK),
+`k4_survey.py` → `k4_survey.txt` and `k3_classify_check.py` → `k3_classify_check.txt` (numerical only), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
+except `hm_chart.py` and `k4_survey.py` (about 90 s) runs in under a minute with
+`swarm/sw run M295 swarm/M295/<script>`.
 
 **The addendum's primary target** (type (R) in $\mathcal K$, finitely many line-time harmonics, current allowed) is
 therefore closed for $K\le3$ with any current profile (K1, K2, K3), closed for every $K$ in vacuum fields of the
 form wire + entire (A′) and, by c88d7cfc, in the harmonic-morphism class with rational data (HM), and open for
-$K\ge4$ otherwise, with the constraints of Lemma KK.
+$K\ge4$ otherwise. There the lines of a nonrevolution (R) torus cannot all be circles (KC), and the constraints of
+Lemma KK hold.
 
 ---
 
@@ -121,7 +125,7 @@ one wire, that the complexified lines of $S$ meet. One wire is not enough (Theor
 
 ---
 
-## 3. Finite line-time harmonics in class $\mathcal K$ with current (Theorem K1, Lemma KK)
+## 3. Finite line-time harmonics in class $\mathcal K$ with current (Theorems K1, K2, K3, KC, Lemma KK)
 
 Here nothing is assumed about the ambient field: only (1.1) with $\lambda$ any smooth function on $D$. So the
 statements hold for analytic and for smooth fields.
@@ -214,6 +218,9 @@ $|B|$ constant on each line. Then $S_C$ is a surface of revolution and its lines
    The equations become $B=-\gamma^2/4$, $\gamma D=\mu\gamma^2/2$, $4\bar A+4AB+D^2=0$,
    $2\bar\mu+2\mu\bar A+\gamma\bar D=0$, and the cases $\gamma=0$ or not, $\mu=0$ or not, give exactly six
    one-parameter families F1, F2, F3a, F3b, F3c, F3d (listed in `k3_lines.py`, which checks their constant speed).
+   Numerical cross-check of completeness (`k3_classify_check.py` → `k3_classify_check.txt`): 200 random points of the
+   variety, found by least squares, all lie in one of the six families (60, 42, 43, 25, 11, 19 points), with the
+   kernel dimensions of step 2 (2 for F1, F3a, 1 otherwise).
    For instance F1 is $d_2=0$, $d_1=\tfrac{p^2}4n_++ipe_3$; the curve
    $(\tfrac16\sin3\tau+\tfrac12\sin\tau,\,-\tfrac16\cos3\tau-\tfrac12\cos\tau,\,-\cos\tau)$ of `k2_check.py` part 5 is
    F1 at $p=2$ up to scale and reflection.
@@ -221,8 +228,8 @@ $|B|$ constant on each line. Then $S_C$ is a surface of revolution and its lines
    $X_{s\tau}\cdot X_\tau$ constant in $\tau$, because $\beta_s$ and $|X_\tau|^2$ depend only on $s$ on $C$; and
    $X_s\wedge X_\tau\ne0$ because the chart has rank 3. For F2 and F3b at every $p\ne0$, and for F3c and F3d at
    every $p\in(0,2)$, the solutions of (i), (ii) are the multiples of $X_\tau$ (20 × 20 minors $-2^{24}p$ and
-   $2^{19}p(p^2+2)$; for F3c, F3d two 20 × 20 minors without a common zero on the parameter curve
-   $m^2p^2=16-p^4$). So such lines cannot lie on $C$. For F1 and F3a at every $p>0$ the solutions form
+   $2^{19}p(p^2+2)$; for F3c, F3d each of two 20 × 20 minors has no zero on the parameter curve
+   $m^2p^2=16-p^4$, $0<p<2$, for either sign of $m$; $p=2$ is F3b). So such lines cannot lie on $C$. For F1 and F3a at every $p>0$ the solutions form
    $\operatorname{span}(X_\tau,W_2)$ (19 × 19 minors $-64i\,p^9(p^2+4)^2$ and $-p^9(p^2+4)^6/512$).
 3. *Shape monotonicity.* $I=|d_3|^2/|d_1|^2$ is invariant under similarities and shifts of $\tau$, smooth along
    $C$, and zero exactly on circles. Where a line of $C$ is F1 or F3a, $X_s=\alpha W_2+cX_\tau$ with $\alpha\ne0$, so
@@ -253,9 +260,39 @@ $|B|$ constant on each line. Then $S_C$ is a surface of revolution and its lines
 No analyticity is used, and $\lambda$ is arbitrary. Everything is local along $C$ except the maximum in step 3,
 which uses that $C$ is closed. The same steps 4–6 with $\varepsilon_2=0$ forced by nullity reprove K2.
 
+**Theorem KC (CLAIM: induction by hand; every step exact for $K=3,\dots,6$ in `circle_general.py`).** Let $X$ be
+a class-$\mathcal K$ chart with at most $K$ line-time harmonics, $\lambda$ any smooth function, and $C$ a closed
+curve of lines that are circles run uniformly. Then $S_C$ is a surface of revolution and its lines are the
+parallels.
+
+*Proof.* Notation of K3 steps 4–5, with $b_k=x_kn_++y_kn_-+z_ke_3$ for $1\le k\le K$ and
+$b_0=\tfrac12B_0n_++\tfrac12\bar B_0n_-+b_3^{\,0}e_3$. The tangential equations at $C$ (harmonics $1,\dots,K+1$ of
+$X_n\cdot X_\tau$) say $y_{m-1}=x_{m+1}$, with $y_0:=\bar B_0/2$ and $x_j=0$ for $j>K$; nullity of $c_K$
+gives $z_K=0$. On $U_1=\{\gamma_s\ne0\}$, by descending induction on $k=K,\dots,2$, with $b_j=0$ for $j>k$ and
+$z_k=0$ already known on $U_1$:
+- the volume equation, harmonic $k$, is $2\gamma_sx_k=0$, so $x_k=0$ and $b_k=0$ on $U_1$ (for $k=2$ this is
+  $B_0=0$);
+- for $k\ge3$, the tangential equation in the direction $s$ at order $n$, harmonic $k$, is
+  $(k-2)\,i\gamma_sz_{k-1}=0$, using $\partial_sb_j=0$ for $j\ge k$ and the $s$-derivative of $c_1\cdot b_{k-1}=0$.
+  So $z_{k-1}=0$.
+
+At the end $b_j=0$ for $j\ge2$ and $B_0=0$ on $U_1$; harmonic 1 of the order-$n$ tangential equation is
+$i(\ell z_1-\gamma_sb_3^{\,0})=0$, and $\ell\cdot(\text{volume harmonic 1})+aR\,(\ell z_1-\gamma_sb_3^{\,0})$ is the
+identity $\gamma_s\cdot\mu R=0$. So $U_1=\emptyset$, and step 6 of K3 concludes. ∎
+
+The script prints each step: for $K=6$, volume harmonics $2\gamma_sx_k$ ($k=6,\dots,2$) and tangential harmonics
+$4i\gamma_sz_5$, $3i\gamma_sz_4$, $2i\gamma_sz_3$, $i\gamma_sz_2$. By hand the general step is the same
+computation: only $b_{k-2},\dots,b_{k+2}$ enter harmonic $k$, and the coefficients are $2$ and $(k-2)i$ for every
+$k$.
+
+So for every $K$ the only way to a nonrevolution type-(R) torus with finitely many line-time harmonics is through
+non-circular lines of constant speed whose shape varies along $C$ in a way the conditions (i), (ii) of K3 allow. For
+$K=3$ such variations exist (F1, F3a) but change a shape invariant monotonically, which a closed $C$ forbids.
+
 **Which fields have finite-harmonic charts.**
 - *Planar fields:* $x+iy=g(re^{i\tau})$, $g$ a polynomial of degree $K$ (`k2_check.py` part 4 for
-  $g=t+\epsilon t^2$). They have no (R) line (planar rigidity, §4).
+  $g=t+\epsilon t^2$). Here $|X_\tau|^2=r^2|g'(re^{i\tau})|^2$, which is constant on a line only if $g'$ is a
+  monomial (compare the extreme harmonics), i.e. for the wire field: no (R) line otherwise.
 - *Harmonic morphisms (vacuum).* Let $t(x)$ solve $\zeta-t^2\bar\zeta+2tz=t\,h(t)$, $\zeta=x+iy$, and
   $\Phi=\arg t$. With $t=re^{i\tau}$ the lines are $\zeta=t(u+i\eta)$, $z=\tfrac12(\operatorname{Re}h-(1-r^2)u)$,
   $\eta=\operatorname{Im}h/(1+r^2)$, $u_\tau=[4r^2\operatorname{Im}h/(1+r^2)+(1-r^2)(\operatorname{Re}h)_\tau]/(1+r^2)^2$,
@@ -349,8 +386,9 @@ $$B=\nabla\psi\times x,\qquad \psi=\frac{\operatorname{Re}\big(e^{-i\Theta(\rho)
 $G$ holomorphic, $\Theta$ arbitrary: $\operatorname{div}B=0$, $\operatorname{curl}B=\lambda B$ with
 $\lambda=\pm\Theta'(\rho)$. This is an explicit nonsymmetric force-free family with nonconstant $\lambda$ and a free
 (possibly flat) profile. It gives no example (CLAIM): lines are the level curves of $\operatorname{Re}(e^{-i\Theta(\rho)}G)$ on the spheres;
-an invariant torus consists of closed regular level curves for an interval of $\rho$; such a curve encloses
-logarithmic singular rays of $G$ with total residue $\kappa\ne0$ and needs
+an invariant torus consists of closed regular level curves for an interval of $\rho$; such a curve has
+nonzero flux of $\nabla\operatorname{Re}(\cdot)$ through it (the normal derivative has one sign), so it encloses
+logarithmic singular rays of $G$ with total residue $\kappa\ne0$, and single-valuedness along it needs
 $\operatorname{Im}(e^{-i\Theta(\rho)}\kappa)=0$. So $\Theta$ is constant on that interval, and there the field is the
 homogeneous vacuum field of H.
 
@@ -371,15 +409,15 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
    "an infinite line-time spectrum of $F$" to: an infinite spectrum of the *positions*, even on (R) lines where
    $F$ has one harmonic.
 2. **With current, three harmonics are never enough, and more harmonics need a circular top harmonic.** K1, K2,
-   K3 and KK hold for every smooth $\lambda$ on $D$, so the free function of two variables that the addendum points
+   K3, KC and KK hold for every smooth $\lambda$ on $D$, so the free function of two variables that the addendum points
    to does not help for $K\le3$. The mechanism is the same each time: constant speed on an (R) line leaves only a
    few rigid line shapes; along the candidate curve the shape cannot move (K3 step 3), so the lines are circles; and
    the tangential and volume equations at the curve, to first order in the normal direction, stop the planes of the
-   circles from turning. For $K\ge4$ the problem is open with the constraints $c_K\cdot c_K=0$ and
-   $p\,(a+iK\beta)\wedge b=0$. A closed-form (R) example in $\mathcal K$ with finitely many harmonics therefore
-   needs at least four, and lines of constant speed whose shape varies along $C$ in a way the conditions (i), (ii)
-   of K3 allow; at three harmonics only the shape-changing variations of F1 and F3a exist, and they change the
-   shape monotonically.
+   circles from turning; this last part works for every $K$ (KC). For $K\ge4$ the problem is open with the
+   constraints $c_K\cdot c_K=0$ and $p\,(a+iK\beta)\wedge b=0$. A closed-form (R) example in $\mathcal K$ with
+   finitely many harmonics therefore needs at least four, and non-circular lines of constant speed whose shape
+   varies along $C$ in a way the conditions (i), (ii) of K3 allow, and returns to itself around $C$. At three
+   harmonics only the shape-changing variations of F1 and F3a exist, and they change the shape monotonically.
 3. **In the reflection class the (R) problem is overdetermined curve by curve.** A closed form needs a common
    component of infinitely many explicit curves $Z_1,Z_2,\dots$; for polynomial and rational data the first two
    already have no common component in every family tried, at every amplitude where the computation is complete.
@@ -396,8 +434,8 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
 - **Analytic class.** All of §§2, 4, 5 are statements about analytic fields. §3 applies as well.
 - **Smooth class.** I found no smooth closed-form example. Which obstruction would a free profile remove? None of
   those found:
-  - K1, K2, K3 and KK hold for arbitrary smooth $\lambda$ on $D$ (they never use $d\beta=\lambda\omega$ except to
-    read off $\lambda$), and the proofs of K2 and K3 use no analyticity.
+  - K1, K2, K3, KC and KK hold for arbitrary smooth $\lambda$ on $D$ (they never use $d\beta=\lambda\omega$ except
+    to read off $\lambda$), and the proofs of K2, K3 and KC use no analyticity.
   - The obstructions of §§2 and 4 are local at $S$ in a vacuum region. A flat $\lambda$ or $p$ that is active only
     away from $S$ leaves the field analytic and vacuum near $S$, and the shape problem of §1a near $S$ is unchanged;
     only the continuation to the axis becomes free. That would help if a closed-form *local* nonsymmetric (R) or (T)
@@ -423,8 +461,8 @@ harmonics $\{0,2\}$ and $\sqrt F$ has $\{0,1\}$ along a line: no solution (CLAIM
 - The transverse windows of X170 ($J=1$ form (2) of rational.md; $J>1$ static top harmonic) and transcendental
   generators: not attempted. In the reflection class (T) is already closed by Lemma C2 and X149.
 - Dead ends, each with its reason: $B=B_{\rm sym}+$ a correction vanishing on $S$ (unique continuation in vacuum and
-  constant-$\lambda$ classes); congruences of circles (the torus is a normal-circle surface, no handle on the
-  filling); Kelvin transforms and complex shifts of the wire (harmonic morphism class or loss of reality);
+  constant-$\lambda$ classes); congruences of circles (the torus is a normal-circle surface; with finitely many
+  harmonics KC makes it a torus of revolution, in general I have no handle on the filling); Kelvin transforms and complex shifts of the wire (harmonic morphism class or loss of reality);
   coplanar straight wires that are parallel (planar) or concurrent (class H); $B'=g(y)B_0$ in $\mathcal K$ (forces
   $g$ constant); conformal circle fields (§5).
 
@@ -435,12 +473,21 @@ No run is in progress. One run ended without its answer: the degree-2 case of `h
 
 ## 10. Not pursued; what to try next
 
-1. $K=4$ in $\mathcal K$, type (R), by the K3 route: classify the closed constant-speed curves with top harmonic 4
-   (harmonics $8,\dots,1$ of $|X_\tau|^2$; more families, some with two or more parameters), compute the solutions of
-   (i), (ii) of K3 step 2, and find a shape invariant that is monotone along the surviving variations. With two
-   shape parameters the maximum argument of step 3 needs a Lyapunov-type invariant, which may fail. The circle case
-   for general $K$ (steps 4–6) is the other half: steps 4, 5 used only harmonics up to 3 of the order-$n$
-   tangential equation, and for $K\ge4$ the term $3i\ell\,e_3\cdot b_3$ enters harmonic 3.
+1. $K=4$ in $\mathcal K$, type (R), by the K3 route. The circle case is done for every $K$ (KC). What is left is the
+   line shapes: classify the closed constant-speed curves with top harmonic 4 (a three-parameter family of shapes
+   by the count 18 − 14 − 1), find the subvariety where (i), (ii) of K3 step 2 have solutions besides $X_\tau$, and
+   look for a shape invariant that is monotone along those variations. If there is a closed loop of shapes along
+   which the variations are allowed, it is a candidate for a nonrevolution (R) torus, and the next test is the
+   order-$n$ system of KC at non-circular lines. A first numerical look (`k4_survey.py` → `k4_survey.txt`,
+   floating point, numerical evidence only): at 20 random points of the constant-speed variety with top harmonic 4
+   the solutions of (i), (ii) are the multiples of $X_\tau$ (second-smallest singular value 0.013 to 0.35); 1 of 10
+   minimisations of the second-smallest singular value over the variety reached a curve with a second variation
+   ($|d_1|,\dots,|d_4|\approx0.514,\,0.094,\,0.0027,\,1.414$, singular value $9\cdot10^{-11}$). So, as at $K=3$,
+   the lines that can sit on an (R) curve form a thin special set, and finding it exactly is the next step.
+   Coordinates for the shape variety at any $K$ (idea, not carried out): the unit tangent $X_\tau/R$ of a
+   constant-speed trigonometric-polynomial curve is a trigonometric polynomial on $S^2$ with mean zero, and its
+   spinor (Hopf) lift is a Laurent-polynomial vector of unit length on $|t|=1$, which factors into elementary
+   degree-one unitary factors. X170 `rational.md` uses the same lift ($v_*$) for generator orbits.
 2. A theorem for all polynomial $h$ from Lemma B: count the places at infinity of $A_c$ against the linear growth
    of $h$.
 3. All-parameter elimination for the general cubic and the three-wire family (the slice computations take
