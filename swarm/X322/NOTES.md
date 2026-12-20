@@ -1,4 +1,4 @@
-STATUS 16:53 | now: remove inherited row model | since last: body and fixedModes build 5fa1827 except shared FrontierRows.exists_model | next: direct fixed constraint and 2 derivatives
+STATUS 17:15 | now: end checks | since last: (25) and fixedModes proved without sorryAx at 3066df4, merged X321 through 741c754 | next: check affected roots at a6fbe35
 
 # X322 · fixed nonzero modes
 
@@ -115,3 +115,22 @@ The three O.4 samples applied to t Z have limiting row equal to the old
 one times a nonzero factor. After dividing by μ⁴ and using O.3 this
 gives b_r²|σ| ≤ C (K/ψ+b_r|σ|), so absorb when b_r is large. This
 would replace the use of R without duplicating any high-frequency proof.
+
+**17:15.** INBOX read. No GAP. Finished the direct proof above. The
+fixed row and O.4 no longer depend on FrontierRows.exists_model, even
+transitively. At 3066df4 both body and fixedModes and all 19 selected
+helpers passed #print axioms with propext, Classical.choice, Quot.sound
+only. Merged X321 through 741c754 to include the new Shell.pressure_ne
+and extracted principal symbol. The new FlatFrontierFixedSlope imports
+the principal symbol directly. X321's shared O.3, the triangular transfer,
+remains in use, including the phase unit and constant modulus. The old
+FixedSix has been removed. No X321 target uses it. No change to
+BodyEstimate or any frozen file. In FlatFrontier.lean only the status
+of E2b in the overview has changed. Check this line on the X321 merge.
+
+The proof map is at the head of FlatFrontierFixed.lean. Relevant
+commits dbfcc7d (constraint), 4cc8b32 (active remainder jets), 5aad0c4
+(differentiated constraint) and 3066df4 (normalization and absorption).
+The allowance is b³(K/b+|σ|) where this time K already includes ψ⁻¹.
+End checks on a6fbe35 are in progress. The old time limit is 20:43,
+but no named obligation remains in this lane.
