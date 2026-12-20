@@ -1,4 +1,4 @@
-STATUS 16:09 | now: kappa_rotation_jet (D(Zκ)=0 on join) attempt | since last: A.4–A.5 proved (IsodynamicJoinShearKappa: kappa_normal_const_of_jets); open: kappa_force_jet (A.1–A.2), kappa_rotation_jet | next: rotation jet or final checks + result.md by 17:45
+STATUS 16:21 | now: kappa_force_jet (A.1–A.2, D(Bκ)=0 on join) | since last: kappa_rotation_jet PROVED; merged origin/swarm; INBOX read (work until ~18:04) | next: A.1 vertical force balance on known side + Cl + L0
 
 # M322 notes
 
@@ -23,3 +23,9 @@ STATUS 16:09 | now: kappa_rotation_jet (D(Zκ)=0 on join) attempt | since last: 
 * OPEN `kappa_force_jet` (A.1–A.2): ∃ Q C² at t₀, Q t₀ = P, D(Bκ) = 0 on S₀.
 * OPEN `kappa_rotation_jet`: ∀ Q C² at t₀, D(Zκ) = 0 on S₀ (Z = R and s R-invariant on the known side, Cl).
 * `kappa_normal_const` (Profile) now proved from these.
+
+## 16:21 kappa_rotation_jet proved
+* On U₋ = V ∩ {s < t₀}: Z = R (hknown), Df(Z) = 0 (`fderiv_flux_Z_eq_zero`: G = w(s)∇s ⇒ DG symmetric;
+  ⟨G,Z⟩ ≡ 0 differentiated along r⊥, DZ r⊥ = e × r⊥ = R = Z; ⟨Z, e⟩ = 0), Dx(Z) = 2⟨r⊥, R⟩ = 0, Ds(Z) = 0.
+  So Zκ = 0 on O ∩ U₋, D(Zκ) = 0 there; D(Zκ) continuous at y; limit along t ↦ X t u, t ↑ t₀.
+* Only open lemma now: `kappa_force_jet` (A.1–A.2).

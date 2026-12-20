@@ -6,6 +6,7 @@ public import QS.Proofs.IsodynamicJoinShearFlux
 import QS.Proofs.FamilyTranslation
 import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinGeometryLeaf
+import QS.Proofs.ZeroMomentBracketCross
 import QS.Lib.Vector3
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -13,6 +14,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -26,8 +29,10 @@ import Mathlib.Tactic.Linarith
 
 * `kappa_force_jet` (A.1–A.2, **open**): a force profile `Q` (`Q(t₀) = P`, `C²`) with `D(Bκ) = 0`
   on the join.
-* `kappa_rotation_jet` (**open**): `D(Zκ) = 0` on the join (rotation invariance on the known side,
-  closure transfer; M286 A.5, first half).
+* `kappa_rotation_jet` (proved): `D(Zκ) = 0` on the join. On the known side `Z = R`, and
+  `Zκ = 0` there (`Df(Z) = 0` from `B × Z = w(s) ∇s`, `⟨B × Z, Z⟩ = 0` and `DZ r⊥ = R = Z`;
+  `Zx = 0`; `Zs = 0`). `D(Zκ)` is continuous and the join is a limit of the known side (M286 A.5,
+  first half, and Cl).
 * `kappa_normal_const_of_jets` (A.4–A.5, proved): with `m = ∇s/|∇s|²` and `ψ = Dκ m`,
   `Dψ(W) = D(Wκ)(m) + Dκ(Dm W - DW m)` for `W = B, Z` (symmetric `D²κ`), and
   `Ds(Dm W) = Ds(DW m)` because `Ds m = 1` and `Ds W = 0` (symmetric `D²s`). On the join
@@ -100,17 +105,6 @@ theorem kappa_force_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set
     ∃ Q : ℝ → ℝ, ContDiffAt ℝ 2 Q t₀ ∧ Q t₀ = P ∧ ∀ y ∈ leaf V s t₀,
       fderiv ℝ (fun y => fderiv ℝ (kappa B Z s o e Q) y (B y)) y = 0 := sorry
 
-/-- **Rotation invariance** (M286 A.5, first half): **open**. For every `C²` profile `Q`,
-`D(Zκ) = 0` on the join. Source: on the known side `Z = R` and `s` is `R`-invariant, so `Zκ = 0`
-there (`f/x = w(s) ⟨∇s, r⊥⟩ / x` and `x` are `R`-invariant); closure transfer (Cl). -/
-theorem kappa_rotation_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
-    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
-    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
-    (hρ : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖)
-    (Q : ℝ → ℝ) (hQ : ContDiffAt ℝ 2 Q t₀) :
-    ∀ y ∈ leaf V s t₀, fderiv ℝ (fun y => fderiv ℝ (kappa B Z s o e Q) y (Z y)) y = 0 := sorry
-
 /-! ### Regularity -/
 
 theorem contDiff_rot' (o e : E3) : ContDiff ℝ ∞ (rotationField o e) := by
@@ -121,6 +115,59 @@ theorem contDiff_rot' (o e : E3) : ContDiff ℝ ∞ (rotationField o e) := by
 theorem contDiff_rperp (o e : E3) : ContDiff ℝ ∞ (rperp o e) := by
   have h1 : ContDiff ℝ ∞ (fun y : E3 => y - o) := contDiff_id.sub contDiff_const
   exact h1.sub ((h1.inner ℝ contDiff_const).smul contDiff_const)
+
+theorem hasFDerivAt_rperp (o e y : E3) :
+    HasFDerivAt (rperp o e)
+      (ContinuousLinearMap.id ℝ E3 - (innerSL ℝ e).smulRight e) y := by
+  have h1 : HasFDerivAt (fun y : E3 => y - o) (ContinuousLinearMap.id ℝ E3) y :=
+    (hasFDerivAt_id y).sub_const o
+  have h2 : HasFDerivAt (fun y : E3 => inner ℝ e (y - o) • e) ((innerSL ℝ e).smulRight e) y := by
+    have h3 : HasFDerivAt (fun y : E3 => innerSL ℝ e (y - o)) ((innerSL ℝ e).comp
+        (ContinuousLinearMap.id ℝ E3)) y := (innerSL ℝ e).hasFDerivAt.comp y h1
+    have h4 := h3.smul_const e
+    simpa using h4
+  have h5 := h1.sub h2
+  have hfun : rperp o e = fun y => (y - o) - inner ℝ e (y - o) • e := by
+    funext y; rw [rperp, real_inner_comm]
+  rw [hfun]
+  exact h5
+
+theorem fderiv_rperp_apply (o e y ξ : E3) :
+    fderiv ℝ (rperp o e) y ξ = ξ - inner ℝ ξ e • e := by
+  rw [(hasFDerivAt_rperp o e y).fderiv]
+  simp [real_inner_comm]
+
+/-- `D(W(s) ∇s)` is symmetric for a `C²` label `s` (its Hessian is symmetric). -/
+theorem inner_fderiv_smul_gradient_comm {W : ℝ → ℝ} {s : E3 → ℝ} {y : E3}
+    (hW : DifferentiableAt ℝ W (s y)) (hs : ContDiffAt ℝ 2 s y) (u v : E3) :
+    inner ℝ (fderiv ℝ (fun y => W (s y) • gradient s y) y u) v =
+      inner ℝ (fderiv ℝ (fun y => W (s y) • gradient s y) y v) u := by
+  have hD : ContDiffAt ℝ 1 (fderiv ℝ s) y := hs.fderiv_right (by norm_num)
+  have hdD : DifferentiableAt ℝ (fderiv ℝ s) y := hD.differentiableAt (by norm_num)
+  have hsd : DifferentiableAt ℝ s y := hs.differentiableAt (by norm_num)
+  have hsymm := hs.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
+  let T : (E3 →L[ℝ] ℝ) →L[ℝ] E3 :=
+    (InnerProductSpace.toDual ℝ E3).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hg : gradient s = fun y => T (fderiv ℝ s y) := rfl
+  have hgr : HasFDerivAt (gradient s) (T.comp (fderiv ℝ (fderiv ℝ s) y)) y := by
+    rw [hg]; exact T.hasFDerivAt.comp y hdD.hasFDerivAt
+  have hWs : HasFDerivAt (fun y => W (s y)) ((fderiv ℝ W (s y)).comp (fderiv ℝ s y)) y :=
+    hW.hasFDerivAt.comp y hsd.hasFDerivAt
+  have hprod : HasFDerivAt (fun y => W (s y) • gradient s y)
+      (W (s y) • T.comp (fderiv ℝ (fderiv ℝ s) y) +
+        ((fderiv ℝ W (s y)).comp (fderiv ℝ s y)).smulRight (gradient s y)) y := hWs.smul hgr
+  have hT : ∀ (φ : E3 →L[ℝ] ℝ) (v : E3), inner ℝ (T φ) v = φ v := fun φ v => by
+    simp [T, InnerProductSpace.toDual_symm_apply]
+  have hL : ∀ c : ℝ, fderiv ℝ W (s y) c = c * fderiv ℝ W (s y) 1 := fun c => by
+    rw [← smul_eq_mul, ← (fderiv ℝ W (s y)).map_smul, smul_eq_mul, mul_one]
+  rw [hprod.fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply, inner_add_left,
+    real_inner_smul_left, hT]
+  rw [hsymm u v, hL (fderiv ℝ s y u), hL (fderiv ℝ s y v), fderiv_eq_inner_gradient s y u,
+    fderiv_eq_inner_gradient s y v]
+  ring
+
 
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
   {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
@@ -322,5 +369,159 @@ theorem kappa_normal_const_of_jets (hset : FrontierSetting V B p s I X M N Φ Z 
   rw [← fderiv_eq_inner_gradient, hG _ hy, map_smul, smul_eq_mul, norm_smul, mul_pow,
     Real.norm_eq_abs, sq_abs, ← hψv, hconst u 0, div_mul_eq_mul_div, eq_div_iff hw]
   ring
+
+/-! ### Rotation invariance on the known side -/
+
+theorem inner_cross_right_self (u v : E3) : inner ℝ (cross u v) v = 0 := by
+  simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+
+theorem inner_rot_axis (o e y : E3) : inner ℝ (rotationField o e y) e = 0 := by
+  simp only [rotationField, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+
+theorem cross_rperp (o e y : E3) : cross e (rperp o e y) = rotationField o e y := by
+  apply E3.ext3 <;>
+    simp only [rperp, rotationField, cross_apply_zero, cross_apply_one, cross_apply_two,
+      PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul] <;> ring
+
+/-- Where `Z = R` near `y'`: `Df(Z) = 0` for `f = ⟨B × Z, r⊥⟩`. Uses `B × Z = w(s) ∇s` on `V`
+(symmetric `D(B × Z)`), `⟨B × Z, Z⟩ = 0`, `DZ r⊥ = e × r⊥ = R = Z` and `⟨Z, e⟩ = 0`. -/
+theorem fderiv_flux_Z_eq_zero (hset : FrontierSetting V B p s I X M N Φ Z o e t₀) {y : E3}
+    (hy : y ∈ V) (hZR : Z =ᶠ[𝓝 y] rotationField o e) :
+    fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y (Z y) = 0 := by
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hBs : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  obtain ⟨-, Af, wf, -, hwsm, hAw, -⟩ :=
+    (FamilyTranslation.proof V B p s I hset.band X hset.translation.family M N
+      hset.translation.coprime).2 Φ Z hset.translation
+  have hBd : DifferentiableAt ℝ B y := diffAt_of_smooth hV hBs hy
+  have hZd : DifferentiableAt ℝ Z y := diffAt_of_smooth hV hZs hy
+  have hGd : DifferentiableAt ℝ (fun y => cross (B y) (Z y)) y :=
+    ZeroMoment.differentiableAt_cross hBd hZd
+  have hrd : DifferentiableAt ℝ (rperp o e) y := (hasFDerivAt_rperp o e y).differentiableAt
+  have hZy : Z y = rotationField o e y := hZR.eq_of_nhds
+  have hDZ : fderiv ℝ Z y = fderiv ℝ (rotationField o e) y := hZR.fderiv_eq
+  -- symmetry of `D(B × Z)`
+  have hsy : s y ∈ I := by rw [← hset.band.label.image_eq]; exact ⟨y, hy, rfl⟩
+  have hWd : DifferentiableAt ℝ wf (s y) :=
+    (hwsm.contDiffAt (hI.mem_nhds hsy)).differentiableAt (by simp)
+  have hs2 : ContDiffAt ℝ 2 s y := (hs.contDiffAt (hV.mem_nhds hy)).of_le (by simp)
+  have hGeq : (fun y => cross (B y) (Z y)) =ᶠ[𝓝 y] fun y => wf (s y) • gradient s y :=
+    Filter.eventually_of_mem (hV.mem_nhds hy) fun x hx => (hAw x hx).2
+  have hsymm : ∀ u v : E3, inner ℝ (fderiv ℝ (fun y => cross (B y) (Z y)) y u) v =
+      inner ℝ (fderiv ℝ (fun y => cross (B y) (Z y)) y v) u := by
+    intro u v
+    rw [hGeq.fderiv_eq]
+    exact inner_fderiv_smul_gradient_comm hWd hs2 u v
+  -- `⟨B × Z, Z⟩ = 0`, differentiated along `r⊥`
+  have hGZ : fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) (Z y)) y (rperp o e y) = 0 := by
+    have h : (fun y => inner ℝ (cross (B y) (Z y)) (Z y)) = fun _ => (0 : ℝ) :=
+      funext fun y => inner_cross_right_self _ _
+    rw [h, fderiv_const_apply]; rfl
+  rw [fderiv_inner_apply ℝ hGd hZd, hDZ, fderiv_rot_apply, cross_rperp, ← hZy,
+    inner_cross_right_self, zero_add] at hGZ
+  rw [fderiv_inner_apply ℝ hGd hrd, fderiv_rperp_apply, inner_sub_right, inner_cross_right_self,
+    real_inner_smul_right, hZy, inner_rot_axis, ← hZy, hsymm, hGZ]
+  ring
+
+/-- `Dκ(v) = 0` when `Df(v) = 0`, `Dx(v) = 0` and `Ds(v) = 0`. -/
+theorem fderiv_kappa_eq_zero_of {Q : ℝ → ℝ} {y : E3} (hx0 : ‖rotationField o e y‖ ^ 2 ≠ 0)
+    (hfd : DifferentiableAt ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y)
+    (hsd : DifferentiableAt ℝ s y) (hQd : DifferentiableAt ℝ Q (s y)) {v : E3}
+    (h1 : fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y v = 0)
+    (h2 : fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y v = 0) (h3 : fderiv ℝ s y v = 0) :
+    fderiv ℝ (kappa B Z s o e Q) y v = 0 := by
+  have hQs : HasFDerivAt (fun y => Q (s y)) (deriv Q (s y) • fderiv ℝ s y) y :=
+    hQd.hasDerivAt.comp_hasFDerivAt y hsd.hasFDerivAt
+  have hxd : HasFDerivAt (fun y => ‖rotationField o e y‖ ^ 2)
+      (fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y) y :=
+    (differentiableAt_x o e y).hasFDerivAt
+  have hinv := (hasFDerivAt_inv hx0).comp y hxd
+  have hκ := ((hfd.hasFDerivAt.mul hinv).add ((hQs.mul hxd).mul_const ((2 : ℝ)⁻¹))).congr_of_eventuallyEq
+    (f₁ := kappa B Z s o e Q) (Filter.Eventually.of_forall fun y' => by
+      simp only [kappa, div_eq_mul_inv, Pi.add_apply, Pi.mul_apply, Function.comp_apply])
+  rw [hκ.fderiv]
+  simp [h1, h2, h3]
+
+/-- **Rotation invariance** (M286 A.5, first half). For every `C²` profile `Q`, `D(Zκ) = 0` on
+the join: on the known side `Z = R` and `Zκ = 0` (`fderiv_flux_Z_eq_zero`, `Zx = 0`, `Zs = 0`);
+`D(Zκ)` is continuous, and the join is a limit of the known side along the family. -/
+theorem kappa_rotation_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hρ : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖)
+    (Q : ℝ → ℝ) (hQ : ContDiffAt ℝ 2 Q t₀) :
+    ∀ y ∈ leaf V s t₀, fderiv ℝ (fun y => fderiv ℝ (kappa B Z s o e Q) y (Z y)) y = 0 := by
+  intro y hy
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hI : IsOpen I := hset.band.label.interval_open
+  have he : ‖e‖ = 1 := hset.unit
+  have hfam := hset.translation.family
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  obtain ⟨hZt0, -⟩ := (FamilyTranslation.proof V B p s I hset.band X hfam M N
+    hset.translation.coprime).2 Φ Z hset.translation
+  have hZt : ∀ x ∈ V, fderiv ℝ s x (Z x) = 0 := fun x hx => (hZt0 x hx 0).2.1
+  obtain ⟨u, rfl⟩ := chart_surj (hfam.chart t₀ hset.mem) hy
+  set g := fun y => fderiv ℝ (kappa B Z s o e Q) y (Z y) with hg
+  -- the known side `U₋ = V ∩ {s < t₀}`, where `Z = R`
+  have hUo : IsOpen (V ∩ s ⁻¹' Iio t₀) := hs.continuousOn.isOpen_inter_preimage hV isOpen_Iio
+  have hZR : ∀ y' ∈ V ∩ s ⁻¹' Iio t₀, Z y' = rotationField o e y' := fun y' hy' => by
+    have hsI : s y' ∈ I := by rw [← hset.band.label.image_eq]; exact ⟨y', hy'.1, rfl⟩
+    exact hknown (s y') ⟨hsI, hy'.2⟩ ⟨hy'.1, rfl⟩
+  -- a neighbourhood of `y` where `κ` is differentiable
+  have hev : ∀ᶠ y' in 𝓝 (X t₀ u), y' ∈ V ∧ ‖rotationField o e y'‖ ^ 2 ≠ 0 ∧
+      DifferentiableAt ℝ Q (s y') := by
+    have h1 : ∀ᶠ y' in 𝓝 (X t₀ u), y' ∈ V := hV.mem_nhds hy.1
+    have h2 : ∀ᶠ y' in 𝓝 (X t₀ u), ‖rotationField o e y'‖ ^ 2 ≠ 0 :=
+      (differentiableAt_x o e _).continuousAt.eventually_ne (by have := hρ _ hy; positivity)
+    have h3 : ∀ᶠ y' in 𝓝 (X t₀ u), DifferentiableAt ℝ Q (s y') := by
+      have hQe : ∀ᶠ t in 𝓝 (s (X t₀ u)), DifferentiableAt ℝ Q t := by
+        rw [hy.2]
+        exact (hQ.eventually (by simp)).mono fun t ht => ht.differentiableAt (by norm_num)
+      exact (diffAt_of_smooth hV hs hy.1).continuousAt.tendsto.eventually hQe
+    exact h1.and (h2.and h3)
+  obtain ⟨O, hOP, hOo, hyO⟩ := eventually_nhds_iff.1 hev
+  -- `Zκ = 0` on `O ∩ U₋`
+  have hg0 : ∀ y' ∈ O ∩ (V ∩ s ⁻¹' Iio t₀), g y' = 0 := by
+    intro y' hy'
+    obtain ⟨hV', hx', hQd⟩ := hOP y' hy'.1
+    have hZev : Z =ᶠ[𝓝 y'] rotationField o e := Filter.eventually_of_mem (hUo.mem_nhds hy'.2) hZR
+    have hfd : DifferentiableAt ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y' :=
+      (contDiffOn_flux hset).differentiableOn (by simp) y' hV' |>.differentiableAt
+        (hV.mem_nhds hV')
+    have hx2 : fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y' (Z y') = 0 := by
+      rw [fderiv_x_apply he, hZev.eq_of_nhds, inner_rperp_rot, mul_zero]
+    exact fderiv_kappa_eq_zero_of hx' hfd (diffAt_of_smooth hV hs hV') hQd
+      (fderiv_flux_Z_eq_zero hset hV' hZev) hx2 (hZt y' hV')
+  have hdg0 : ∀ y' ∈ O ∩ (V ∩ s ⁻¹' Iio t₀), fderiv ℝ g y' = 0 := by
+    intro y' hy'
+    have h : g =ᶠ[𝓝 y'] fun _ => (0 : ℝ) :=
+      Filter.eventually_of_mem ((hOo.inter hUo).mem_nhds hy') hg0
+    rw [h.fderiv_eq, fderiv_const_apply]
+  -- `D(Zκ)` is continuous at `y`
+  have hκ2 := contDiffAt_kappa hset hQ hy (hρ _ hy)
+  have hgC1 : ContDiffAt ℝ 1 g (X t₀ u) :=
+    (hκ2.fderiv_right (m := 1) (by norm_num)).clm_apply
+      ((hZs.contDiffAt (hV.mem_nhds hy.1)).of_le (by simp))
+  have hgc : ContinuousAt (fderiv ℝ g) (X t₀ u) :=
+    (hgC1.fderiv_right (m := 0) (by norm_num)).continuousAt
+  -- the limit along `t ↦ X t u`, `t ↑ t₀`
+  have hγ : ContinuousAt (fun t => X t u) t₀ :=
+    ((hfam.smooth.comp (contDiffOn_id.prodMk contDiffOn_const)
+      (fun t ht => ⟨ht, mem_univ _⟩)).continuousOn).continuousAt (hI.mem_nhds hset.mem)
+  have hlim : Tendsto (fun t => fderiv ℝ g (X t u)) (𝓝[<] t₀) (𝓝 (fderiv ℝ g (X t₀ u))) :=
+    (hgc.tendsto.comp hγ.tendsto).mono_left nhdsWithin_le_nhds
+  have hev0 : ∀ᶠ t in 𝓝[<] t₀, fderiv ℝ g (X t u) = 0 := by
+    have hO' : ∀ᶠ t in 𝓝 t₀, X t u ∈ O := hγ.preimage_mem_nhds (hOo.mem_nhds hyO)
+    have hI' : ∀ᶠ t in 𝓝 t₀, t ∈ I := hI.mem_nhds hset.mem
+    filter_upwards [nhdsWithin_le_nhds hO', nhdsWithin_le_nhds hI', self_mem_nhdsWithin]
+      with t h1 h2 h3
+    have hm := chart_mem (hfam.chart t h2) u
+    exact hdg0 _ ⟨h1, hm.1, by simp only [mem_preimage, hm.2]; exact h3⟩
+  exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev0.mono fun t ht => ht.symm))
 
 end QS.JoinShear

@@ -32,8 +32,8 @@ Notation at a point `y` of the join `S₀`: `G = B × Z` (`= w ∇s`, and `∇Ψ
 * `first_integral_jet` (M286 L0 and Step A, A.1–A.6): the first integral to first order,
   `f = x (K + K₁ Ψ - (P + P₁ Ψ) x / 2)` up to a zero 1-jet on `S₀` (`DΨ = G` there). L0 is proved
   (`IsodynamicJoinShearFlux`). Step A: A.3–A.6 are proved (`first_integral_jet_of_flat`,
-  `kappa_normal_const`, `IsodynamicJoinShearKappa`); open are `kappa_force_jet` (A.1–A.2,
-  `D(Bκ) = 0` on the join) and `kappa_rotation_jet` (`D(Zκ) = 0` on the join).
+  `kappa_normal_const`, `IsodynamicJoinShearKappa`, with `kappa_rotation_jet`); the **open** named
+  lemma is `kappa_force_jet` (A.1–A.2, `D(Bκ) = 0` on the join).
 * `profile_pointwise` (B.1–B.2, proved): Lagrange's identity `|Z|² F = ⟨B, Z⟩² + |G|²`,
   differentiated along `r⊥`; `⟨G, DG r⊥⟩ = ⟨DG G, r⊥⟩` (`G = w(s) ∇s`, a symmetric Hessian);
   `first_integral_jet` along `G`. Divided by `x`, this is `𝓑(x) = 0`.
@@ -52,58 +52,6 @@ theorem norm_sq_mul_norm_sq_eq (u v : E3) :
   simp only [norm_sq_eq_sum3, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]
   ring
 
-theorem hasFDerivAt_rperp (o e y : E3) :
-    HasFDerivAt (rperp o e)
-      (ContinuousLinearMap.id ℝ E3 - (innerSL ℝ e).smulRight e) y := by
-  have h1 : HasFDerivAt (fun y : E3 => y - o) (ContinuousLinearMap.id ℝ E3) y :=
-    (hasFDerivAt_id y).sub_const o
-  have h2 : HasFDerivAt (fun y : E3 => inner ℝ e (y - o) • e) ((innerSL ℝ e).smulRight e) y := by
-    have h3 : HasFDerivAt (fun y : E3 => innerSL ℝ e (y - o)) ((innerSL ℝ e).comp
-        (ContinuousLinearMap.id ℝ E3)) y := (innerSL ℝ e).hasFDerivAt.comp y h1
-    have h4 := h3.smul_const e
-    simpa using h4
-  have h5 := h1.sub h2
-  have hfun : rperp o e = fun y => (y - o) - inner ℝ e (y - o) • e := by
-    funext y; rw [rperp, real_inner_comm]
-  rw [hfun]
-  exact h5
-
-theorem fderiv_rperp_apply (o e y ξ : E3) :
-    fderiv ℝ (rperp o e) y ξ = ξ - inner ℝ ξ e • e := by
-  rw [(hasFDerivAt_rperp o e y).fderiv]
-  simp [real_inner_comm]
-
-/-- `D(W(s) ∇s)` is symmetric for a `C²` label `s` (its Hessian is symmetric). -/
-theorem inner_fderiv_smul_gradient_comm {W : ℝ → ℝ} {s : E3 → ℝ} {y : E3}
-    (hW : DifferentiableAt ℝ W (s y)) (hs : ContDiffAt ℝ 2 s y) (u v : E3) :
-    inner ℝ (fderiv ℝ (fun y => W (s y) • gradient s y) y u) v =
-      inner ℝ (fderiv ℝ (fun y => W (s y) • gradient s y) y v) u := by
-  have hD : ContDiffAt ℝ 1 (fderiv ℝ s) y := hs.fderiv_right (by norm_num)
-  have hdD : DifferentiableAt ℝ (fderiv ℝ s) y := hD.differentiableAt (by norm_num)
-  have hsd : DifferentiableAt ℝ s y := hs.differentiableAt (by norm_num)
-  have hsymm := hs.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
-  let T : (E3 →L[ℝ] ℝ) →L[ℝ] E3 :=
-    (InnerProductSpace.toDual ℝ E3).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  have hg : gradient s = fun y => T (fderiv ℝ s y) := rfl
-  have hgr : HasFDerivAt (gradient s) (T.comp (fderiv ℝ (fderiv ℝ s) y)) y := by
-    rw [hg]; exact T.hasFDerivAt.comp y hdD.hasFDerivAt
-  have hWs : HasFDerivAt (fun y => W (s y)) ((fderiv ℝ W (s y)).comp (fderiv ℝ s y)) y :=
-    hW.hasFDerivAt.comp y hsd.hasFDerivAt
-  have hprod : HasFDerivAt (fun y => W (s y) • gradient s y)
-      (W (s y) • T.comp (fderiv ℝ (fderiv ℝ s) y) +
-        ((fderiv ℝ W (s y)).comp (fderiv ℝ s y)).smulRight (gradient s y)) y := hWs.smul hgr
-  have hT : ∀ (φ : E3 →L[ℝ] ℝ) (v : E3), inner ℝ (T φ) v = φ v := fun φ v => by
-    simp [T, InnerProductSpace.toDual_symm_apply]
-  have hL : ∀ c : ℝ, fderiv ℝ W (s y) c = c * fderiv ℝ W (s y) 1 := fun c => by
-    rw [← smul_eq_mul, ← (fderiv ℝ W (s y)).map_smul, smul_eq_mul, mul_one]
-  rw [hprod.fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply, inner_add_left,
-    real_inner_smul_left, hT]
-  rw [hsymm u v, hL (fderiv ℝ s y u), hL (fderiv ℝ s y v), fderiv_eq_inner_gradient s y u,
-    fderiv_eq_inner_gradient s y v]
-  ring
-
 /-- The profile polynomial `𝓑(r) = q₀ + q₁ r + q₂ r²` of M286 §3 B.2, with `a₀ = A²` and
 `a₁ = 2AA₁`. -/
 noncomputable def profilePoly (F₀ Φ₁ K P A K₁ P₁ A₁ r : ℝ) : ℝ :=
@@ -113,7 +61,7 @@ noncomputable def profilePoly (F₀ Φ₁ K P A K₁ P₁ A₁ r : ℝ) : ℝ :=
 /-- **Step A, A.1–A.5** (M286 §2), given L0 (`hflat`). There is a force profile `Q` (M286's
 `P(Ψ) = p'(Ψ) + Φ'(Ψ)/2` in the label, so `Q(t₀) = P`) such that `Xκ = ⟨∇κ, ∇Ψ⟩ / |∇Ψ|²` is one
 constant `K₁` on the join (A.5), with `∇Ψ = B × Z`. Proved from `kappa_force_jet` (A.1–A.2, open),
-`kappa_rotation_jet` (open) and `kappa_normal_const_of_jets` (A.4–A.5, proved). -/
+`kappa_rotation_jet` and `kappa_normal_const_of_jets` (A.4–A.5). -/
 theorem kappa_normal_const (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -258,7 +206,7 @@ theorem first_integral_jet_of_flat (V : Set E3) (B : E3 → E3) (p s : E3 → �
 With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
 `Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
 `P₁ = p''(0) + Φ₂/2`. L0 is proved (`IsodynamicJoinShearFlux`); Step A is
-`first_integral_jet_of_flat` (open parts: `kappa_force_jet`, `kappa_rotation_jet`). -/
+`first_integral_jet_of_flat` (open part: `kappa_force_jet`). -/
 theorem first_integral_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
