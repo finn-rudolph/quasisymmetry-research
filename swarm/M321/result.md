@@ -76,14 +76,12 @@ None.
   needed (`coeff_sig`, `coeff_pull`, `bound_congr'`, `bound_lin`, `bound_along`). They can be
   reused by whoever proves the rows R.
 * `flat_integration` and the `FlatFixedCases` lemmas do not depend on the collar.
-* Small linter warnings remain: unused section variables in `strip_lt` and `bound_mul`
-  (FlatFrontierFixedFlat). They are harmless.
 
-## Checks (revision 7435b60, all cached builds through `swarm/sw lean-pressure M321`)
+## Checks (revision of the commit that adds this line, all cached builds through `swarm/sw lean-pressure M321`)
 
 * `lake build QS.Proofs.FlatFrontier QS.Proofs.IsodynamicContinuation
   QS.Proofs.IsodynamicContinuation_of_witness QS.Proofs.FlatFrontierFixedCases`: success (7329
-  jobs). The `sorry` warnings are FlatFrontierFixed:65 (`body`, new) plus the inherited ones
+  jobs). The new files have no other warnings. The `sorry` warnings are FlatFrontierFixed:65 (`body`, new) plus the inherited ones
   above: FlatFrontierCollar:75, IsodynamicJoinShear:5, FiniteOrderFrontier:5 and
   FlatFrontier:92.
 * `check.forbidden` (lean-pressure/check.py) on the six touched files is clean.

@@ -58,9 +58,11 @@ variable (hv : d.Valid) {ε₁ : ℝ} (hε₁ : ε₁ ∈ Ioc 0 d.ε)
   (hcol : ∀ y : ℝ × ℝ × ℝ, |y.1| < ε₁ → d.χ y ∈ collar d)
 include hv hε₁ hcol
 
+omit hv hcol in
 private theorem box_of (y : ℝ × ℝ × ℝ) (hy : |y.1| < ε₁) : y ∈ d.box :=
   d.mem_box_of_abs_lt (hy.trans_le hε₁.2)
 
+omit hv hcol in
 private theorem strip_lt : ∀ y ∈ strip (ε₁ / 2), |y.1| < ε₁ := fun y hy => by
   rw [abs_of_nonneg hy.1.1]; linarith [hy.1.2, hε₁.1]
 
@@ -72,25 +74,25 @@ theorem coeff_sig {c : E3 → ℝ} (hc : ContDiffOn ℝ ∞ c (collar d)) :
     have h1 : ContDiffAt ℝ ∞ c (d.χ y) :=
       hc.contDiffAt ((collar_isOpen hv).mem_nhds (hcol y hy))
     exact Complex.ofRealCLM.contDiff.contDiffAt.comp y
-      (h1.comp y (hv.chart y (box_of hv hε₁ hcol y hy)).1)
-  refine ⟨fun y hy => hs y (strip_lt hv hε₁ hcol y hy),
+      (h1.comp y (hv.chart y (box_of hε₁ y hy)).1)
+  refine ⟨fun y hy => hs y (strip_lt hε₁ y hy),
     fun j => periodic_bound hε₁.1 hv.length hs (fun y hy => ?_) (fun y hy => ?_) j⟩
   · simp only [sig]
-    rw [chart_add_L d hv (box_of hv hε₁ hcol y hy)]
+    rw [chart_add_L d hv (box_of hε₁ y hy)]
   · simp only [sig]
-    rw [chart_add_two_pi d hv (box_of hv hε₁ hcol y hy)]
+    rw [chart_add_two_pi d hv (box_of hε₁ y hy)]
 
 /-- The pulled-back coefficients of a field smooth on the regular collar are good. -/
 theorem coeff_pull (π : (ℝ × ℝ × ℝ) →L[ℝ] ℝ) {ξ : E3 → E3}
     (hξ : ContDiffOn ℝ ∞ ξ (collar d)) : GoodCoeff (ε₁ / 2) (pullCoeff d π ξ) := by
   have hs : ∀ y : ℝ × ℝ × ℝ, |y.1| < ε₁ → ContDiffAt ℝ ∞ (pullCoeff d π ξ) y := by
     intro y hy
-    have hb := box_of hv hε₁ hcol y hy
+    have hb := box_of hε₁ y hy
     have hξy : ContDiffAt ℝ ∞ (fun z => ξ (d.χ z)) y :=
       (hξ.contDiffAt ((collar_isOpen hv).mem_nhds (hcol y hy))).comp y (hv.chart y hb).1
     have h1 := (chartInv_smooth d hv hb).clm_apply hξy
     exact Complex.ofRealCLM.contDiff.contDiffAt.comp y (π.contDiff.contDiffAt.comp y h1)
-  refine ⟨fun y hy => hs y (strip_lt hv hε₁ hcol y hy),
+  refine ⟨fun y hy => hs y (strip_lt hε₁ y hy),
     fun j => periodic_bound hε₁.1 hv.length hs (fun y hy => ?_) (fun y hy => ?_) j⟩
   · have hy' : |y.1| < d.ε := hy.trans_le hε₁.2
     simp only [pullCoeff]
@@ -101,6 +103,7 @@ theorem coeff_pull (π : (ℝ × ℝ × ℝ) →L[ℝ] ℝ) {ξ : E3 → E3}
     rw [fderiv_chart_periodic d _ (fun z hz => chart_add_two_pi d hv (d.mem_box_of_abs_lt hz))
       hy', chart_add_two_pi d hv (d.mem_box_of_abs_lt hy')]
 
+omit hv hcol in
 /-- Rule 1 with a good coefficient. -/
 theorem bound_mul {k : ℝ} {b f : Signal} (hb : GoodCoeff (ε₁ / 2) b) (hf : d.Bound k {f}) :
     d.Bound k {b * f} := by
@@ -165,7 +168,7 @@ theorem bound_lin (hdep : d.VectorBound 1 d.departure) {c : Fin 3 → E3 → ℝ
       c 2 x * d.departure x 2) :
     d.Bound 1 {sig d g} := by
   have t : ∀ k : Fin 3, d.Bound 1 {sig d (c k) * sig d (fun x => d.departure x k)} :=
-    fun k => bound_mul hv hε₁ hcol (coeff_sig hv hε₁ hcol (hc k)) (hdep k)
+    fun k => bound_mul hε₁ (coeff_sig hv hε₁ hcol (hc k)) (hdep k)
   have hsum := bound_add₁ d (bound_add₁ d (t 0) (t 1)) (t 2)
   refine bound_congr d (fun y _ => ?_) hsum
   simp only [sig, Pi.add_apply, Pi.mul_apply, hg]
@@ -181,7 +184,7 @@ theorem bound_along {g : E3 → ℝ} (hg : ContDiffOn ℝ ∞ g (collar d)) {ξ 
     intro π w
     have h1 := bound_diff d 1 {sig d g} hb w
     rw [Set.image_singleton] at h1
-    exact bound_mul hv hε₁ hcol (coeff_pull hv hε₁ hcol π hξ) h1
+    exact bound_mul hε₁ (coeff_pull hv hε₁ hcol π hξ) h1
   set π₁ : (ℝ × ℝ × ℝ) →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)
   set π₂ : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
     (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
@@ -190,7 +193,7 @@ theorem bound_along {g : E3 → ℝ} (hg : ContDiffOn ℝ ∞ g (collar d)) {ξ 
   have hsum := bound_add₁ d (bound_add₁ d (term π₁ (1, 0, 0)) (term π₂ (0, 1, 0)))
     (term π₃ (0, 0, 1))
   refine bound_congr' hε₁ (fun y hy => ?_) hsum
-  have hb' := box_of hv hε₁ hcol y hy
+  have hb' := box_of hε₁ y hy
   have hcy := hcol y hy
   obtain ⟨e, he⟩ := chart_equiv d hv hb'
   have hgd : DifferentiableAt ℝ g (d.χ y) :=

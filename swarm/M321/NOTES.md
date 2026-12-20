@@ -1,4 +1,4 @@
-STATUS 15:41 | now: result.md written (no GAP; E2b proved except `FlatFixed.body` = (25)) | since last: cases lemmas committed (7435b60), checks green | next: tidy linter warnings; stay within E2b
+STATUS 15:58 | now: done; result.md written (no GAP; E2b proved except `FlatFixed.body` = (25)) | since last: unused-variable warnings removed (FlatFrontierFixedFlat); rebuild of FlatFrontier + importers OK (7329 jobs); axioms unchanged | next: return
 
 # M321 notes (B4.5 E2b, `QS.FlatFrontierProof.flat_fixedModes`)
 
