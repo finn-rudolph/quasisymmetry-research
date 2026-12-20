@@ -1,4 +1,4 @@
-STATUS 13:42 | now: final result.md pass | since last: resonant shape-flow pair explained exactly (+-i omega0, closure map intertwines L with -omega0 J; NOTES 4); single-torus linear volume test (numerical probe): no closed mode passes at regular base data, small residuals only near a singular h_s; varying shape still open | next: proof.md read-through, final sync, return
+STATUS 13:48 | now: done, returning | since last: resonant shape-flow pair explained exactly (+-i omega0; NOTES 4); single-torus linear volume test (numerical probe, rough beyond the lowest mode): no closed mode passes at regular base data; proof.md 3.2 smoothness of the collinear case added; varying shape still open | next: none (lane finished)
 
 # M302 notes
 
@@ -251,7 +251,10 @@ Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau
   is a necessary test on a larger family. The relative residual is invariant under scaling the base data.
   * Random base data (6 trials): closed-mode residuals are at least 0.57 (b = 0.8) and 0.77 (b = 0.6).
   * Gauss-Newton with l1_0 bounded away from 0 (max|a.Y| < |a0|, 40 starts; shapevol2.txt): 0.41 to 0.97. These are
-    local minima. The residual at the minimizer is the same at N = 128 and 224 to 1e-2 for the resolved modes.
+    local minima. Resolution (same base data, mode recomputed at N = 128 and 224): only the lowest closed mode
+    (b = 0.8, nu = 2.2269) is well resolved (|dnu| ~ 1e-5, residual changes by 1e-3). The others move by
+    |dnu| ~ 3e-3 to 1e-2, and their residuals change by up to 8e-2. So all statements below are rough beyond the
+    lowest mode.
   * Nelder-Mead with guard min|l1_0| >= g max|l1_0| (shapevol.txt, shapevol3.txt): for g = 1e-3 the best residuals
     are 1.3e-3 to 0.24, and **every minimizer sits on the guard** (min|l1_0|/max|l1_0| = g exactly). For g = 0.1 the
     two lowest modes give 3.4e-2 (b = 0.8) and 1.8e-2 (b = 0.6). So small residuals appear only as l1_0 gets a zero
@@ -265,6 +268,10 @@ Compatibility d_sig Y_tau = d_tau Y_sig (T and n components): h_sig = beta h_tau
     The searches are not exhaustive (local optimizers, a 6-parameter base family, two ellipses, one torus, linear
     order), so **varying shape is not excluded**. The next step is to replace the free base data with an actual
     congruent band (from the planar case B of section 2) and to add MC.
+  * Heuristic remark, not checked: at one torus the free base family may already be the realizable one. In the
+    original gauge the base condition of section 2 reads nu l^eta - mu l^mu0 = Om h, with l^eta and l^mu0 affine
+    and free. Any normal velocity nu of the s-family of curves is realizable, with p(s) free. The open points are
+    the dictionary between nu and h_s in the co-rotating gauge, and whether the tau-period may vary with s.
   * Runs stopped by limits: shapevol3 (900 s) stopped before its last mode (b = 0.6, nu ~ 3.53). That mode is not
     resolved in N anyway: its frequency moves by ~0.2 between N = 128, 160 and 224 (shapevol2.txt). Earlier, larger
     versions of shapevol3 (1200 s) and shapevol4 (580 s) were stopped with no output; I reran them smaller (noted in

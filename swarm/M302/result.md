@@ -122,7 +122,9 @@ reran them smaller. No cluster requests.
    Optimizing over the base data brings the residual down only as the line {l1_0 = 0} approaches tangency to the
    profile, where h_s becomes singular: every Nelder-Mead minimizer sits on the guard against that. With
    l1_0 >= 0.1 max|l1_0| the best is 1.8e-2. With l1_0 crossing zero and h_s kept smooth the best is 0.13. So no
-   mode passed at regular base data. The searches are local and coarse, so this does **not** exclude varying shape.
+   mode passed at regular base data. The searches are local and coarse, and only the lowest closed mode is well
+   resolved in N (the others move by 3e-3 to 1e-2 in frequency between N = 128 and 224). So this does **not**
+   exclude varying shape.
    The next task is to use an actual congruent base band with its s-dependence, and then add Maurer-Cartan.
 2. **Sliding lines** (same shape, speed profile sliding along it; outside the brief's ansatz). For planar shapes,
    the beta_sig identity alone reduces this to circles, in case B for turning number +-1 and always in case A (CLAIM,
