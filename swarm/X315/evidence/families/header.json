@@ -1,0 +1,33 @@
+{
+  "cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "host": "node1332",
+  "job": "33815018",
+  "name": "header",
+  "ok": true,
+  "path": "QS/Data/TransverseInvRawTangent.lean",
+  "profile": {
+    ".olean serialization": 0.00722,
+    "C code generation": 0.000313,
+    "declTypeLinter": 0.000171,
+    "elaboration": 0.00135,
+    "import": 63.6,
+    "initialization": 0.038200000000000005,
+    "interpretation": 0.566,
+    "linting": 0.00272,
+    "module linting": 2.29e-05,
+    "parsing": 2.58e-06,
+    "tacticAnalysis": 0.000165
+  },
+  "rc": 0,
+  "rss_KiB": 1259832,
+  "sha256": "62baabc6c48a8db6c7afc41a1a41fec2f12a600223ffe00917f2ec575361a9e9",
+  "small": false,
+  "sys": 1.32,
+  "user": 0.86,
+  "wall": 68.38
+}

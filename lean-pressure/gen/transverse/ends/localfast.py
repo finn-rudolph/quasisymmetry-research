@@ -57,7 +57,7 @@ def name(n):
     if n.startswith('f') and n[1:].isdigit():return '(z.D^['+n[1:]+'] z.force)'
     return src(n)
 def expr(p,fn=name):
-    return poly(q,p,fn) if p else '0'
+    return poly(q,p,fn,'F') if p else '0'
 dsimp=','.join([n if n!='h.dr' else 'h.forceR' for n in dd]+['h.forceRule','h.forceB',"Function.iterate_succ_apply'",'Function.iterate_zero_apply'])
 def newjets():
     out=''
@@ -82,12 +82,14 @@ def wvar(n,pre=False):
 
 def weight(m,c,pre=False):
     a=[]
-    real='('+str(c)+')'
+    # wC takes the real coefficient before mapping it into F. These
+    # expressions also occur inside the long sums of weight proofs.
+    real=f'({c} : ℝ)'
     for n,e in zip(q.names,m):
         if not e:continue
         v=wvar(n,pre)
         if v:a.append(v if e==1 else '('+v+'.pow '+str(e)+')')
-        else:real+=' * (z.c.'+con(n)+')^'+str(e)
+        else:real+=f' * (z.c.{con(n)})^({e} : ℕ)'
     p='(f.wC ('+real+'))'
     for v in a:p='('+p+'.mul '+v+')'
     return p

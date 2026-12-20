@@ -1,0 +1,55 @@
+== bench_33812014.txt
+  header                       wall    70.45 cpu     2.24 tc     None imp  64.8 rss   1.20 GiB host node1293 cpus [0, 1, 2, 3] json==log True
+  vW40-orig                    wall  1450.98 cpu  1424.95 tc   1320.0 imp  16.1 rss   6.18 GiB host node1293 cpus [26, 27, 28, 29] json==log True
+  vW40-typed                   wall    12.50 cpu     6.11 tc    0.875 imp   7.7 rss   1.41 GiB host node1293 cpus [26, 27, 28, 29] json==log True
+  vW40-exp                     wall    49.71 cpu    44.28 tc     37.8 imp  6.39 rss   1.42 GiB host node1293 cpus [26, 27, 28, 29] json==log True
+  mid-orig                     wall  2364.88 cpu  2457.58 tc   2130.0 imp  16.1 rss   6.57 GiB host node1293 cpus [9, 20, 24, 25] json==log True
+  mid-typed                    wall    98.83 cpu   178.44 tc     8.36 imp  8.45 rss   5.68 GiB host node1293 cpus [9, 20, 24, 25] json==log True
+  defs-orig                    wall  5013.22 cpu  4970.81 tc   4600.0 imp  16.0 rss   6.18 GiB host node1293 cpus [4, 5, 6, 7] json==log True
+  defs-typed                   wall    28.13 cpu    29.46 tc     5.24 imp  7.97 rss   1.75 GiB host node1293 cpus [4, 5, 6, 7] json==log True
+  whole-orig                   wall  5087.83 cpu  5201.19 tc   4640.0 imp  16.0 rss   7.90 GiB host node1293 cpus [0, 1, 2, 3] json==log True
+  whole-typed                  wall   114.10 cpu   214.75 tc     6.69 imp   6.8 rss   6.96 GiB host node1293 cpus [0, 1, 2, 3] json==log True
+  pair vW40                     same host+cpus True  wall ratio  116.1  cpu ratio  233.2
+  pair mid                      same host+cpus True  wall ratio   23.9  cpu ratio   13.8
+  pair defs                     same host+cpus True  wall ratio  178.2  cpu ratio  168.7
+  pair whole                    same host+cpus True  wall ratio   44.6  cpu ratio   24.2
+== families_33815018.txt
+  header                       wall    68.38 cpu     2.18 tc     None imp  63.6 rss   1.20 GiB host node1332 cpus [0, 1, 2, 3] json==log True
+  InvScaledJets-typed          wall    65.56 cpu    60.20 tc     2.53 imp  27.1 rss   3.42 GiB host node1332 cpus [4, 5, 6, 7] json==log True
+  EndForceElimination-typed    wall   305.74 cpu   727.99 tc    671.0 imp  27.1 rss   5.56 GiB host node1332 cpus [12, 13, 14, 15] json==log True
+  InvDegreeFour-orig           wall   539.86 cpu   763.19 tc    503.0 imp  11.5 rss   3.40 GiB host node1332 cpus [0, 1, 2, 3] json==log True
+  InvDegreeFour-typed          wall    92.00 cpu   293.02 tc    136.0 imp  7.13 rss   3.27 GiB host node1332 cpus [0, 1, 2, 3] json==log True
+  EndSlowRules-typed           wall    29.82 cpu    39.02 tc      2.8 imp  8.57 rss   2.70 GiB host node1332 cpus [0, 1, 2, 3] json==log True
+  EndSliceFour-orig            wall  1496.39 cpu  1906.37 tc   1320.0 imp  27.0 rss  12.36 GiB host node1332 cpus [8, 9, 10, 11] json==log True
+  EndForceElimination-orig     wall  1232.91 cpu  1854.40 tc   1600.0 imp  8.12 rss   6.10 GiB host node1332 cpus [12, 13, 14, 15] json==log True
+  EndSlowRules-orig            wall   971.92 cpu   977.57 tc    869.0 imp  6.64 rss   4.90 GiB host node1332 cpus [0, 1, 2, 3] json==log True
+  EndSliceFour-typed           wall   212.70 cpu   572.32 tc    135.0 imp  8.52 rss  12.81 GiB host node1332 cpus [8, 9, 10, 11] json==log True
+  InvScaledJets-orig           wall  2383.13 cpu  2383.12 tc   2170.0 imp  8.42 rss   7.61 GiB host node1332 cpus [4, 5, 6, 7] json==log True
+  InvPoleLimits-orig           wall  1057.19 cpu  1057.04 tc    970.0 imp  6.22 rss   5.03 GiB host node1332 cpus [12, 13, 14, 15] json==log True
+  InvPoleLimits-typed          wall    21.58 cpu    24.84 tc     3.87 imp  6.56 rss   2.00 GiB host node1332 cpus [12, 13, 14, 15] json==log True
+  pair InvDegreeFour            same host+cpus True  wall ratio    5.9  cpu ratio    2.6
+  pair EndSliceFour             same host+cpus True  wall ratio    7.0  cpu ratio    3.3
+  pair EndForceElimination      same host+cpus True  wall ratio    4.0  cpu ratio    2.5
+  pair EndSlowRules             same host+cpus True  wall ratio   32.6  cpu ratio   25.1
+  pair InvScaledJets            same host+cpus True  wall ratio   36.4  cpu ratio   39.6
+  pair InvPoleLimits            same host+cpus True  wall ratio   49.0  cpu ratio   42.6
+== weights_33835183.txt
+  header                       wall    10.95 cpu     1.56 tc     None imp  10.1 rss   1.68 GiB host node1928 cpus [0, 1, 2, 16] json==log True
+  EndForceElimination-typed    wall    45.77 cpu    98.28 tc     11.3 imp  12.5 rss   4.57 GiB host node1928 cpus [28, 32, 33, 34] json==log True
+  EndForceC-orig               wall    45.80 cpu    37.29 tc     27.4 imp  12.5 rss   2.10 GiB host node1928 cpus [46, 47, 48, 53] json==log True
+  EndForceC-typed              wall    11.65 cpu     8.53 tc    0.632 imp  7.52 rss   2.02 GiB host node1928 cpus [46, 47, 48, 53] json==log True
+  EndForceN-typed              wall    66.70 cpu    84.43 tc     4.23 imp  12.6 rss   4.73 GiB host node1928 cpus [0, 1, 2, 16] json==log True
+  EndForceDerivatives-typed    wall    13.28 cpu    15.71 tc     1.84 imp  7.17 rss   2.17 GiB host node1928 cpus [46, 47, 48, 53] json==log True
+  EndForceDerivatives-orig     wall    29.96 cpu    34.33 tc     19.9 imp  6.84 rss   2.25 GiB host node1928 cpus [46, 47, 48, 53] json==log True
+  EndForceElimination-orig     wall   213.12 cpu   560.85 tc    525.0 imp   7.5 rss   5.69 GiB host node1928 cpus [28, 32, 33, 34] json==log True
+  EndForceM-orig               wall   277.90 cpu   276.17 tc    226.0 imp  12.5 rss   3.22 GiB host node1928 cpus [17, 18, 26, 27] json==log True
+  EndForceM-typed              wall    24.87 cpu    28.29 tc      1.7 imp  8.66 rss   2.63 GiB host node1928 cpus [17, 18, 26, 27] json==log True
+  EndForceQ-typed              wall     7.83 cpu     3.72 tc    0.347 imp  6.54 rss   1.81 GiB host node1928 cpus [17, 18, 26, 27] json==log True
+  EndForceQ-orig               wall     8.29 cpu     4.29 tc    0.808 imp  6.59 rss   1.80 GiB host node1928 cpus [17, 18, 26, 27] json==log True
+  EndForceN-orig               wall  1993.97 cpu  2020.60 tc   1750.0 imp  6.91 rss   9.94 GiB host node1928 cpus [0, 1, 2, 16] json==log True
+  pair EndForceC                same host+cpus True  wall ratio    3.9  cpu ratio    4.4
+  pair EndForceDerivatives      same host+cpus True  wall ratio    2.3  cpu ratio    2.2
+  pair EndForceElimination      same host+cpus True  wall ratio    4.7  cpu ratio    5.7
+  pair EndForceM                same host+cpus True  wall ratio   11.2  cpu ratio    9.8
+  pair EndForceQ                same host+cpus True  wall ratio    1.1  cpu ratio    1.2
+  pair EndForceN                same host+cpus True  wall ratio   29.9  cpu ratio   23.9

@@ -1,0 +1,17 @@
+Full check.import_graph agrees with the header scan for 4320 modules.
+Verified project at 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f
+build edits 49 affected 443
+early 121 newly covered affected modules QS.Proofs.ParticularAlgebraicity QS.Tests.ParticularInterfaces
+rows 3 newly covered affected modules QS.Data.TransverseInvRawTangent QS.Data.TransverseInvMid
+raw 6 newly covered affected modules QS.Proofs.TransverseInvCorrect
+poles 10 newly covered affected modules QS.Proofs.TransverseInvConstant
+local 290 newly covered affected modules QS.Proofs.TransverseInvTests QS.Proofs.TransverseEndFastGlobal
+consumers 13 newly covered affected modules QS.Proofs.TransverseKernelRigidity QS.Proofs.PressureRigidity QS.Proofs.TransverseKernelRigidity_witness QS.Proofs.ParticularAlgebraicity_witness QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness
+affected tests QS.Tests.OneCircleWitness
+affected outside 44 QS.Proofs.TransverseEndFastGlobal QS.Tests.OneCircleWitness
+weights edits 6 affected 19
+weights 11 newly covered affected modules QS.Proofs.TransverseEndFastGlobal QS.Proofs.TransverseInvTests
+consumers 8 newly covered affected modules QS.Proofs.TransverseKernelRigidity QS.Proofs.PressureRigidity QS.Proofs.TransverseKernelRigidity_witness QS.Proofs.ParticularAlgebraicity_witness QS.Tests.RankOneInterfaces QS.Tests.RankSliceInterfaces QS.Tests.OneCircleWitness QS.Tests.ParticularInterfaces
+affected tests QS.Tests.OneCircleWitness
+affected outside 44 QS.Tests.OneCircleWitness
+affected weight modules QS.Data.TransverseEndForceC QS.Data.TransverseEndForceDerivatives QS.Data.TransverseEndForceElimination QS.Data.TransverseEndForceM QS.Data.TransverseEndForceN QS.Data.TransverseEndForceQ QS.Data.TransverseEndForceResidues QS.Proofs.AngularRigidity QS.Proofs.ForceFreeProfile QS.Proofs.PressureRigidity QS.Proofs.RankOneCircle QS.Proofs.RankTransverseOpen QS.Proofs.TransverseEndFastLocal QS.Proofs.TransverseEndForceBound QS.Proofs.TransverseEndForceFinal QS.Proofs.TransverseInvMoving QS.Proofs.TransverseInvTests QS.Proofs.TransverseKernelRigidity QS.Tests.OneCircleWitness
