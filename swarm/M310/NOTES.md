@@ -1,4 +1,4 @@
-STATUS 13:48 | now: Lemma G (step) or more chart pieces | since last: join invariant without B4.1c, collar W, slab maxima proved (chart lemma narrowed, SymmetryOfMatch dropped); FlatFrontierRowsDet (null vector, slow factor, E1b Steps 2-4, K5 q) | next: final build, axioms, result.md
+STATUS 14:05 | now: result.md written; final checks done | since last: FlatFrontierMean (ψ̄ smooth, invariant, zero and dψ̄ = dΨ on the join, ∇ψ̄ equivariant), subcollar with dψ̄ ≠ 0; final build (4 roots) and axioms pass | next: commit, sync; optional small additions
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 
@@ -21,3 +21,8 @@ Log:
 - 13:44-13:47: FlatFrontierRowsDet: Δ, `null_ker`, `L_null`, `slow` (306-term identity), `det_forms`, `vecMul_Mf`,
   `vecMul_Mf_sq`, `det_N2`, `q_eq`, `det_orbitRows` (4×4, by `det_succ_row_zero`), `q_concrete` (K5).
   Module-system note: defs of FlatFrontierRows are not exposed; K5_q lives there.
+- 13:50-14:00: FlatFrontierMean (M250's orbit-mean lemmas without ZeroJoinSetting, on a collar W), `exists_subcollar`
+  (dψ̄ ≠ 0), `gradient_mean_equivariant`; all passed to `exists_productChart` as hypotheses.
+- 14:00-14:05: final cached build of FlatFrontier, FlatFrontierRowsDet, IsodynamicContinuation,
+  IsodynamicContinuation_of_witness: pass. Axioms (30 declarations): sorryAx only via the three open lemmas.
+  check.forbidden: no hits. AngularRigidity not in the import closure. result.md written.
