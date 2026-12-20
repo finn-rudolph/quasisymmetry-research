@@ -233,6 +233,7 @@ T4 = "2026-12-20 08:37 EST"
 T5 = "2026-12-20 08:50 EST"
 T6 = "2026-12-20 09:07 EST"
 T7 = "2026-12-20 09:44 EST"
+T8 = "2026-12-20 09:49 EST"
 COMMON["conventions"]["pair_conventions"] = {
     "literal": "only the rows Q2, C32, Q3 (they read b through degree 3 and beta through degree 2); pairs and the shear "
                "j2 are independent unknowns. Exact fact: no monomial of the three rows contains both j2 and a pair "
@@ -339,7 +340,9 @@ E.append(dict(
     label="x31_m1_pair", time=T3, history=[T3 + ": first version (S- of pairs.md)",
                                                T4 + ": 'closed' changed from 'not computed' to the numerical closed "
                                                "members of closed_pairs.txt",
-                                               T7 + ": field 'closed_certified' added; no other field changed"],
+                                               T7 + ": field 'closed_certified' added; no other field changed",
+                                               T8 + ": 'closed_certified' extended (embedding of three more members); "
+                                               "nothing removed"],
     closed_certified="interval arithmetic with this lane's generalisation of X31's tail bound (not reviewed; "
                      "swarm/M277/closed_certify2_sm.txt, closed_certified2_sm.json): six closed geometries with n = -om, "
                      "H = 0 and pp != 0 (certified nonzero): p/q = 1/4 (A = 1.1606758585961574006, "
@@ -353,7 +356,10 @@ E.append(dict(
                      "J = -0.120979721299649195709, pp = 0.417151837083), 4/5 (A = 1.5837692478730478752, "
                      "om = 0.28373233810051166094, J = 0.46002743104412581695, pp = -0.000808838911061). Embedding of the "
                      "four not marked EMBEDDED: test failed or undecided (proves nothing). All six pass X162's rows with a "
-                     "second pair at 40 digits (closed_check_rows2.txt)",
+                     "second pair at 40 digits (closed_check_rows2.txt). Added " + T8 + " (swarm/M277/embed_thin.txt: "
+                     "midpoint curve plus a perturbation bound of this lane, not reviewed): 3/4 and both 4/5 members are "
+                     "EMBEDDED as well; the first 4/5 member (J = -0.1209...) is unknotted numerically (four-crossing "
+                     "projection, determinant 1). Only the second 1/5 member remains undecided",
     convention="literal; also radial where pp != 0. Plateau slice: the curve of conics H = F = 0 below, pair still free",
     branch="transported: second pair (index 2), both phases free, with the shear of x31; needs 2 w in Z on a closed axis",
     stratum="G = 4 n^2 (A^2 - 1) constant, moving curvature: the members om = -n of x31",
@@ -465,7 +471,7 @@ E.append(dict(
     check=PCHECK.format("2 1"),
     fourth_order="fails P5 (X152 axis.md 4.1: Q4[4,0] = 6 V1 n^3/5)",
 ))
-out = dict(lane="M277", updated=T7, **COMMON, components=E)
+out = dict(lane="M277", updated=T8, **COMMON, components=E)
 json.dump(out, open("swarm/M277/components.json", "w"), indent=1)
 
 # ---- the same for a human reader

@@ -1,4 +1,4 @@
-STATUS 09:45 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final checks and sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 18 with embedding: ten force-free members of x31 (the two-cell one certified unknotted), six plateau members with a first pair at om = n/2, six members with a second pair and shear at om = -n (two embedded, both knotted numerically); 13 of the 22 use this lane's generalisation of X31's tail bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:44 | next: final sync
+STATUS 09:49 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 21 with embedding: ten force-free members of x31 (the two-cell one certified unknotted), six plateau members with a first pair at om = n/2, six members with a second pair and shear at om = -n (five embedded); 13 of the 22 use this lane's generalisation of X31's tail bound and three a perturbation bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:49 | next: return
 
 # M277 notes
 
@@ -115,6 +115,14 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   Evidence: interval arithmetic, internally checked, with an unreviewed tail bound; shapes numerical.
   Not run: t_first (fm) members; the other 26 force-free members; seven more S- geometries.
 - **components (09:44):** x31.closed_force_free, first_pair_p2.closed extended; x31_m1_pair.closed_certified added.
+- **tail_check.txt (09:46):** the generalised integrator against X31's mpmath integrator (60 digits, 24 steps, order
+  90) at four parameter points outside X31's range (a up to 5.9, rho up to 1.6): agreement 4e-61. A check, not a proof.
+- **embed_thin.txt (09:48):** embedding of the three S- members whose box enclosure was too wide: midpoint curve with
+  thin balls + |x_th - x_th0|(t) <= delta (t^2/2 + amax t^3/6) (frame equation is an isometry; eps < 1e-15): 3/4 and
+  both 4/5 CERTIFIED EMBEDDED; the second 1/5 member has cell centres closer than the cell width at M = 640 (least
+  ratio 0.19): undecided, stopped there. Exit 0. So S-: five of six embedded; the first 4/5 member is unknotted
+  numerically (knot_type2.txt: four-crossing projection with determinant 1).
+- **components (09:49):** x31_m1_pair.closed_certified extended.
 
 ## Observations (structure)
 

@@ -210,17 +210,21 @@ $\mathrm{pp}$ certified nonzero, so admissible in the radial convention
 | $p/q$ | $A$ | $\omega$ | $J$ | $\mathrm{pp}$ | $j_2$ | $2w$ | embedding; shape (numerical) |
 |---|---|---|---|---|---|---|---|
 | 1/4 | 1.1606758585961574006 | 0.43536977294679077854 | 0.52033964809432054990 | −0.224535948584 | −0.0771706287293 | −4 | **certified embedded**; winding 5: closed 5-braid, 16 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
-| 3/4 | 1.6296212633009390827 | 0.33979480296536830837 | 0.32424525913582318669 | 0.227495748904 | −0.00209498752814 | −4 | not certified; shape not determined |
+| 3/4 | 1.6296212633009390827 | 0.33979480296536830837 | 0.32424525913582318669 | 0.227495748904 | −0.00209498752814 | −4 | **certified embedded** (midpoint curve + perturbation bound); winding 3, shape not determined (the determinants of the projections disagree) |
 | 1/5 | 1.0252207697879635587 | 0.62534141842971708677 | 0.61088727818245407351 | −0.770996248015 | −3.35000551802 | −5 | **certified embedded**; winding −4: closed 4-braid, 15 crossings of one sign, determinant 5 (as the torus knot (4,5)) |
 | 1/5 | 1.1335620215860339584 | 0.45110014511640973868 | 0.54420867697384542240 | −0.284452532582 | −0.184431763418 | −5 | undecided: passes within 0.001 of its symmetry axis |
-| 4/5 | 1.6184047075343060769 | 0.33622832297134575537 | −0.120979721299649195709 | 0.417151837083 | −0.420222405057 | −5 | not certified; winding −1, determinant 1 |
-| 4/5 | 1.5837692478730478752 | 0.28373233810051166094 | 0.46002743104412581695 | −0.000808838911061 | 0.605311390997 | −5 | not certified; winding −1, determinant 1 |
+| 4/5 | 1.6184047075343060769 | 0.33622832297134575537 | −0.120979721299649195709 | 0.417151837083 | −0.420222405057 | −5 | **certified embedded** (midpoint curve + perturbation bound); winding −1, **unknotted** (numerical: a projection with four crossings and determinant 1) |
+| 4/5 | 1.5837692478730478752 | 0.28373233810051166094 | 0.46002743104412581695 | −0.000808838911061 | 0.605311390997 | −5 | **certified embedded** (midpoint curve + perturbation bound); winding −1, determinant 1, knot type not determined |
 
-Where embedding is "not certified" the enclosure of the long curve became too wide for the test (the parameters are
-balls of radius $10^{-20}$ and $a>5$); this proves nothing either way. So **closed third-order solutions with a
-second pair and nonzero shear at $\mathrm{pp}\ne0$ exist off M23's conic** (certified closure), but the two whose
-embedding is certified are knotted axes (numerical: a closed braid on four or five strands with all crossings of
-one sign is not the unknot). All ten members of this proposition pass X162's rows with the
+For the rows marked "midpoint curve + perturbation bound" the enclosure of the long curve with parameter balls
+became too wide in `closed_certify2.py` ($a>5$); [embed_thin.py](embed_thin.py) → [embed_thin.txt](embed_thin.txt)
+runs the same test on the curve with the midpoint parameters and transfers it to the box by
+$|x_\theta-x_{\theta_0}|(t)\le\delta\,(t^2/2+a_{\max}t^3/6)$ (the frame equation is an isometry; derivation in the
+file header; here the bound is below $10^{-15}$). So **closed, embedded third-order solutions with a second pair and
+nonzero shear at $\mathrm{pp}\ne0$ exist off M23's conic**: five are certified, and one of them (the first $4/5$
+row) is unknotted (numerical). The generalised tail bound agrees with X31's independent mpmath integrator to
+$4\cdot10^{-61}$ at four parameter points outside X31's range ([tail_check.txt](tail_check.txt); a check, not a proof).
+All ten members of this proposition pass X162's rows with the
 kernels at 40 digits ($\le10^{-30}$, [closed_check_rows2.txt](closed_check_rows2.txt); S− with the pair values
 $a_{2C}=0.37$, $c_{30}=-0.21$). Shapes: [knot_type2.txt](knot_type2.txt).
 

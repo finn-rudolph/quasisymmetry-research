@@ -310,7 +310,8 @@ The proof relies on X31's integrator, tail bound, formulas for $H$ and $\mathrm{
 $|\rho|\ge\tfrac12$, $a\ge3$ or $b\ge1$ are outside the range for which X31 proved its tail bound.
 [closed_certify2.py](closed_certify2.py) repeats X31's Cauchy argument with constants computed from the actual
 parameters (disk radius $\tfrac14$, matrix norm $\le(2\max(|a|,|b|)+2)\,e^{(|\rho|+1)/4}$, 32 steps; the derivation
-is in the file header; on the first member of the table above it reproduces X31's enclosure). With it three more
+is in the file header; on the first member of the table above it reproduces X31's enclosure, and outside X31's
+range it agrees with X31's independent mpmath integrator to $4\cdot10^{-61}$, [tail_check.txt](tail_check.txt)). With it three more
 closed, embedded, force-free members are certified ([closed_certify2_ff.txt](closed_certify2_ff.txt)):
 
 | $p/q$ | $A$ | $\omega$ | $J$ | $n$ | $w=ng$ | length | shape |
