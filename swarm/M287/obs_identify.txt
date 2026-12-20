@@ -14,4 +14,7 @@
 (C4) bracket = (3 (D'u)^2 - 2 u D'D'u)/B2^4 with pi = D(B2)/B2, u = B2 G, D' = B2 D: PASS
 (C7) Wronskian in tau of (1, u, F + tau u), u = dF/dtau, equals 3 u'^2 - 2 u u'': PASS
 (C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau): PASS
+(C9a) rescale(adv0(l)) = Row.advance E (i/W) (E F) (rescale l) for a general row l, E = W D: PASS
+(C9b) pivot(rescaled rows) = W * pivot(rows): PASS
+(C9c) pivot of the layer rows = (i/W)^3 (q.u)^4 (3 (E G~)^2 - 2 G~ E E G~) / W, G~ = E F  (34's pivot_calc with E): PASS
 ALL CHECKS PASSED

@@ -78,5 +78,6 @@ even at a zero of its value (`Directions.nonflat`).
 ## 3. Why Proposition A in 34's form is the cheaper route anyway
 
 Order one needs it. The step list ([proof.md](proof.md)) is uniform in the order $j$; orders
-$j\ge2$ cost only the tower lemma G5 (300–450 Lean lines) on top of order one, and the whole of
-Proposition A is about 2,000–3,000 new lines over 34's existing files, not 3,000–6,000.
+$j\ge2$ cost only the tower lemma G5 (250–400 Lean lines) on top of order one, and the whole of
+Proposition A is about 1,300–2,100 new lines over 34's existing files (estimate, no build), not
+3,000–6,000.

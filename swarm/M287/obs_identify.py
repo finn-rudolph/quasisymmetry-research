@@ -18,6 +18,8 @@ Checks
       (a + F b)/Delta = pu - A m F with F = H/J: 34's slow system is M181's system (20).
  (C7) the Wronskian in tau of (1, u, F + tau*u), u = dF/dtau, is 3 u'^2 - 2 u u'' (three-point elimination).
  (C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau): the bracket vanishes iff F is a Moebius function of tau.
+ (C9) multiplying the entries s, w of the layer rows by W (pi = D(W)/W) gives 34's Row.advance for the
+      derivation E = W*D, with i/W and G~ = E F; the pivot is multiplied by W. So Row.wronskian is reused as it is.
 Exit status 0 iff all checks pass."""
 import random, sys
 from fractions import Fraction as Fr
@@ -207,6 +209,34 @@ report("(C7) Wronskian in tau of (1, u, F + tau u), u = dF/dtau, equals 3 u'^2 -
 schw = sp.diff(Ff, tau, 3)/uu - sp.Rational(3, 2)*(sp.diff(Ff, tau, 2)/uu)**2
 report("(C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau)",
        sp.simplify(3*sp.diff(uu, tau)**2 - 2*uu*sp.diff(uu, tau, 2) + 2*uu**2*schw) == 0)
+
+# ---------- (C9): rescaling (s, w) by W = B2 turns the modified advance into 34's Row.advance ----------
+# 34's advance: s' = i(Es), w' = i(Ew + G s), u' = i(Eu + s), r' = i(Er + w + G u)   (ZeroJoinHighWronskian.lean)
+Wt, Fq = sp.Function('W')(x), sp.Function('F')(x)
+piW = D(Wt)/Wt
+Gq = D(Fq)
+def adv0(l):      # the order-j layer at nonzero pairing, pi = D(W)/W, G = D F
+    s, w, u, r = l
+    return (i*(D(s) + piW*s), i*(D(w) + piW*w + Gq*s), i*(D(u) + s), i*(D(r) + w + Gq*u))
+E = lambda e: Wt*D(e)
+def adv34(l):     # Row.advance E (i/W) (E F)
+    s, w, u, r = l
+    it, Gt = i/Wt, E(Fq)
+    return (it*E(s), it*(E(w) + Gt*s), it*(E(u) + s), it*(E(r) + w + Gt*u))
+resc = lambda l: (Wt*l[0], Wt*l[1], l[2], l[3])
+gen = tuple(sp.Function(n)(x) for n in ['s0', 'w0', 'u0', 'r0'])
+report('(C9a) rescale(adv0(l)) = Row.advance E (i/W) (E F) (rescale l) for a general row l, E = W D',
+       all(sp.simplify(a - b) == 0 for a, b in zip(resc(adv0(gen)), adv34(resc(gen)))))
+def piv(q, l, k):
+    return (q[2]*l[1] - l[2]*q[1])*(q[2]*k[3] - k[2]*q[3]) - (q[2]*l[3] - l[2]*q[3])*(q[2]*k[1] - k[2]*q[1])
+gen2 = tuple(sp.Function(n)(x) for n in ['s1', 'w1', 'u1', 'r1'])
+gen3 = tuple(sp.Function(n)(x) for n in ['s2', 'w2', 'u2', 'r2'])
+report('(C9b) pivot(rescaled rows) = W * pivot(rows)',
+       sp.expand(piv(resc(gen), resc(gen2), resc(gen3)) - Wt*piv(gen, gen2, gen3)) == 0)
+q0 = adv0((jj, 0, 0, 0)); l0 = adv0(q0); k0 = adv0(l0)
+Gt = E(Fq)
+report("(C9c) pivot of the layer rows = (i/W)^3 (q.u)^4 (3 (E G~)^2 - 2 G~ E E G~) / W, G~ = E F  (34's pivot_calc with E)",
+       sp.simplify(piv(q0, l0, k0) - (i/Wt)**3*q0[2]**4*(3*E(Gt)**2 - 2*Gt*E(E(Gt)))/Wt) == 0)
 
 print('ALL CHECKS PASSED' if ok else 'SOME CHECK FAILED')
 sys.exit(0 if ok else 1)
