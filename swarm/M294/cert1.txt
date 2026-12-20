@@ -1,0 +1,9 @@
+c32 + M1: 19 terms before reduction (not an identity by itself)
+c32 + M1: (2x)^3 F mod (E', E'', E''') eliminating P3,P2,P1: remainder 0
+c32 + M1: (2y)^3 F mod (E', E'', E''') eliminating T3,T2,T1: remainder 0
+c32 + M1: = 0 on x = y = 0 (all derivatives)
+c31 + 2 M2: 58 terms before reduction (not an identity by itself)
+c31 + 2 M2: (2x)^4 F mod (E', E'', E''') eliminating P3,P2,P1: remainder 0
+c31 + 2 M2: (2y)^4 F mod (E', E'', E''') eliminating T3,T2,T1: remainder 0
+c31 + 2 M2: = 0 on x = y = 0 (all derivatives)
+PASS cert1: theorem1's identities hold modulo E', E'', E''' (pseudo-division certificates, exact)

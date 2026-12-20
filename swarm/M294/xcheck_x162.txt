@@ -1,0 +1,15 @@
+X162 recurrence replayed; f_2, f_3, f_4 solved by X162 (terms): {2: 22, 3: 621, 4: 8489}
+my rows read P up to 6 and T up to 6
+f_2: derivatives up to order 5 occur
+f_3: derivatives up to order 3 occur
+f_4: derivatives up to order 1 occur
+c_0^(2): mine mapped 46 terms, X162 46 terms: AGREE
+c_1^(2): mine mapped 0 terms, X162 0 terms: AGREE
+c_0^(3): mine mapped 1232 terms, X162 1232 terms: AGREE
+c_1^(3): mine mapped 0 terms, X162 0 terms: AGREE
+c_2^(3): mine mapped 384 terms, X162 384 terms: AGREE
+c_0^(4): mine mapped 15791 terms, X162 15791 terms: AGREE
+c_1^(4): mine mapped 0 terms, X162 0 terms: AGREE
+c_2^(4): mine mapped 7118 terms, X162 7118 terms: AGREE
+c_3^(4): mine mapped 3396 terms, X162 3396 terms: AGREE
+PASS: my free-axis engine (symbolic n) = X162's cartesian.py for all nine terminal coefficients, m = 2, 3, 4

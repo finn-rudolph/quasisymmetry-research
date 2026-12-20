@@ -1,0 +1,12 @@
+T1 J - S: zero through degree 3
+T2 |B|^2 - b^2: zero through degree 3
+T3 B.X_l - G: zero through degree 3
+T4 B.X_theta - I: zero through degree 4
+T5 beta_1 = [B.(u X_u + v X_v)]_3 / q = 0
+   beta_2: B2c = -j2*k**2*sg ; B2d = j2*(k**4*sg**2 - k**4 + 1)/(2*k**2) ; mean B2m = 0
+   minus M278's B2c, B2d: [0, 0]
+T6 div B: zero through degree 2
+T6 [(curl B) x B]_x: zero through degree 2
+T6 [(curl B) x B]_y: zero through degree 2
+T6 [(curl B) x B]_z: zero through degree 2
+PASS amb0

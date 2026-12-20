@@ -1,0 +1,10 @@
+c20 25 terms: EQUAL
+c21 5 terms: EQUAL
+c30 221 terms: EQUAL
+c31 145 terms: EQUAL
+c32 97 terms: EQUAL
+c40 1427 terms: EQUAL
+c41 1268 terms: EQUAL
+c42 1100 terms: EQUAL
+c43 535 terms: EQUAL
+PASS n0_restrict: the n = 0 rows are the n = 0 specialisation of the X162-validated rows
