@@ -8,7 +8,7 @@
 **proved except for named `sorry` lemmas**. The proof is `QS.IsodynamicJoinShear.proof` in
 `QS/Proofs/IsodynamicJoinShear.lean`.
 
-It uses one inherited obligation and four new ones.
+It uses one inherited obligation and three new ones, all geometric. Claim D is fully proved.
 
 **Inherited.** `QS.IsodynamicJoinGeometry.proof` (J1, lane M305). The brief says to take it as given.
 
@@ -28,12 +28,11 @@ It uses one inherited obligation and four new ones.
    (Step C, Lemma FV, transfer 7.1–7.5, C.4 in `t`). *Open because* it is the geometric
    derivation of the shear from the rotation matching on the actual field. The generic tools are
    ready in `QS/Lib`: the azimuth lift, Lemma Cl and Chebyshev.
-4. `QS.JoinShear.exists_shapePath` (`IsodynamicJoinShearClaimD.lean`) is M286 6.1: the shape map
-   (V) is a local diffeomorphism, so the line `θ₀ + sθ₁` of first jets lifts to a C¹ path
-   `(m, e, v)(s)`. *Open because* of time. The route is in the observations below.
 
-**Proved.** Step C′ (unit strength), the orientation lemma, and all of Claim D except
-`exists_shapePath`:
+**Proved.** Step C′ (unit strength), the orientation lemma, and all of Claim D:
+* 6.1: `exists_shapePath`, by the inverse function theorem. Vieta gives (V) at the roots
+  (`unitJoin_shape`), the kernel of `D𝒱` is trivial with `det = 16 e m² (1+v-e)(1+v+e)`
+  (`shape_kernel`), and Mathlib's `ContDiffAt.localInverse` on `ℝ × ℝ × ℝ` lifts the line;
 * D0: Chebyshev, in `QS/Lib`;
 * D1: `closureShape_deriv_v_pos`;
 * D2/D3: `returnShape_eq_angle`, the D3.1–D3.3 lemmas and `shape_jacobian_pos`;
@@ -46,16 +45,16 @@ It uses one inherited obligation and four new ones.
 ## Proof checks (lean-pressure README)
 
 * Target: `swarm/sw lean-pressure M306 lake build QS.Proofs.IsodynamicJoinShear`, a cached
-  build. It completed successfully (5747 jobs) at revision `d56ebe2` plus a documentation-only
-  commit after it.
+  build. It completed successfully (5751 jobs) at revision `ba55e0b`.
 * `#print axioms` (run from a scratch file that imports the module):
   * `QS.IsodynamicJoinShear.proof`: `[propext, sorryAx, Classical.choice, Quot.sound]`.
-  * `QS.JoinShear.claimD`: the same. Its `sorryAx` comes only from `exists_shapePath`.
-  * `lemmaT_shear`, `lemmaT_closure`, `shape_jacobian_pos` and `closureShape_deriv_v_pos`:
-    `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`.
+    Its `sorryAx` comes only from J1 and the three geometric lemmas.
+  * `QS.JoinShear.claimD`, `exists_shapePath`, `lemmaT_shear`, `lemmaT_closure`,
+    `shape_jacobian_pos` and `closureShape_deriv_v_pos`: `[propext, Classical.choice, Quot.sound]`,
+    with no `sorryAx`.
 * Remaining `sorry` warnings:
-  * `IsodynamicJoinShearClaimD.lean:109` (`exists_shapePath`);
   * `IsodynamicJoinShearGeometry.lean:25, 63, 119` (the three geometric lemmas);
+  * none in `IsodynamicJoinShearClaimD.lean`;
   * the inherited `IsodynamicJoinGeometry.lean:5` (J1).
 * Other checks:
   * No frozen file was changed. This lane changed only `QS/Proofs/IsodynamicJoinShear*.lean`,
@@ -128,13 +127,11 @@ None.
   * The unit rows (B′) determine `θ₁` uniquely, since the determinant `2A(2K - A²P)` is nonzero.
     So `(m₁, e₁, v₁)` are explicit; for example `e₁ = 8e(v+2)/(P m²(v² - 4e²))`.
   * On the J1 data, `v < 2e` is equivalent to `2K > A²P`, which follows from `A² < a < 2K/P`.
-* **Route for `exists_shapePath`.**
-  1. Vieta: the three distinct roots give `cubic = -(P²/4)(x-x₀)(x-a)(x-b)`, hence the three
-     relations of `shape_poly` at `(m₀, e₀, v₀)`, hence `θ₀ = 𝒱(m₀, e₀, v₀)`.
-  2. `D𝒱` is injective. The kernel equations are those of `shapePath_lin` with the jets set to
-     zero; their determinant is the `det` of `shape_lin` without the rows.
-  3. Apply `HasStrictFDerivAt.to_localInverse`, `ContDiffAt.to_localInverse` and
-     `eventually_right_inverse` on `ℝ × ℝ × ℝ`, then compose with `s ↦ θ₀ + sθ₁`.
+* **`exists_shapePath`.** The Vieta relations `4K = Pσ₁`, `4K² - 4 = P²σ₂`, `4A² = -P²σ₃` come
+  from the three root equations by Lagrange interpolation, with multipliers checked by
+  `linear_combination` after cancelling the Vandermonde factor. `D𝒱` is shown injective along the
+  path `p₀ + t w` with the same linearization (`shape_lin_core`) that gives Lemma T; the
+  `LinearEquiv.ofInjectiveEndo` of `fderiv` then supplies the `≃L` that the IFT needs.
 * **Reusable lemmas.**
   * `QS/Lib/ChebyshevIntegral.lean`: the Chebyshev covariance inequality, in plain, strict,
     weighted and interval-integral forms.
@@ -160,6 +157,8 @@ None.
 * `shear_pointwise_cert.py`, `shear_pointwise_goal.txt` (`6c62c49a…37a3`) and
   `shear_pointwise_cert.txt` (`1b0812cc…dd6`): the cofactor of the last step of
   `shear_pointwise`, with exact division and remainder 0.
+* `ift_cert.py` / `ift_cert.txt` (`63160b7f…32e9`): the Vieta multipliers (expanded, `True`)
+  and the determinant and adjugate cofactors of the kernel of `D𝒱` used in `shape_kernel`.
 * `lt_poly.py`: the cofactors of `shape_lin` and `shape_lin_e`.
 * `lt_shape.py`, `lt_lin.py`, `lt_shear*.py`: the search for the relations and the boundary
   terms.

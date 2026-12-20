@@ -1,4 +1,4 @@
-STATUS 14:05 | now: result.md written; trying exists_shapePath (IFT) | since last: lemmaT_closure, lemmaT_shear, shear_pointwise proved (Claim D open only at exists_shapePath) | next: IFT if time, final sync
+STATUS 14:27 | now: done; result.md final | since last: exists_shapePath proved (Vieta, trivial kernel of D(V), Mathlib localInverse): Claim D sorry-free, build OK (5751 jobs) | next: none (open: J1 inherited; meridian_closure, profile_row_middle, shear_formula)
 
 # M306 notes
 
@@ -19,3 +19,10 @@ W = sqrt(v+U) (check/lt_shear.py); needs also R2: P m^2 (v^2-4e^2) e1 = 8e(v+2).
 14:05 lemmaT_shear proved: half-angle substitution (integral_halfAngle), shear_pointwise (parametrize
 m = sm^2, v = sv^2, U = W^2 - v, cos via U; polynomial modulo hS2, cofactor check/shear_pointwise_cert.py),
 explicit boundary term. Axioms: lemmaT_* sorry-free; claimD only via exists_shapePath.
+
+## 14:27 exists_shapePath
+
+- `unitJoin_shape`: Vieta via Lagrange multipliers (check/ift_cert.py), Vandermonde cancelled; L = P(a+b)/4 from P²((b-a)²-2x₀(a+b)+x₀²) = 16.
+- `shape_lin_core`: linearization of (V) for any differentiable path; `shape_kernel`: adjugate cofactors, det 16em²(1+v-e)(1+v+e).
+- IFT: F on ℝ×ℝ×ℝ, Φ = (ofInjectiveEndo (fderiv F p₀)).toContinuousLinearEquiv, `ContDiffAt.localInverse`, `to_localInverse`, `localInverse_apply_image`, `eventually_right_inverse`.
+- Axioms of claimD and exists_shapePath: no sorryAx.
