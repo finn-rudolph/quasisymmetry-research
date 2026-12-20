@@ -1,11 +1,12 @@
-STATUS 10:52 | now: final sync | since last: proof.md (step list, parts 1-4), audit.py/audit.txt (mechanical audit), check C9 (rescaled rows reuse 34's Row.advance), result.md | next: nothing running; a Lean lane should build scratch/M287.lean and start with Layer₀ and O0-O3
+STATUS 11:00 | now: final sync, then return | since last: appendix proof.md §5 (the four tests at zero pairing, B4.4b; Lemma 3 by a monotone function), lemma1_check.py (frame formulas of Lemma 1 at general A, exact), A3 paper proof; INBOX 10:54 read (M298 runs beside; its NOTES.md does not exist yet) | next: nothing running; a Lean lane should build scratch/M287.lean and start with Layer₀ and O0-O3
 
 # M287 · Proposition A at nonzero pairing as the four tests of 34
 
 Files: [proof.md](proof.md) (the step list, parts 1–4 of the brief), [result.md](result.md),
 [inbox_test.md](inbox_test.md) (the referee's two ideas), [obs_identify.py](obs_identify.py) /
 [.txt](obs_identify.txt), [obs_order_j.py](obs_order_j.py) / [.txt](obs_order_j.txt) (exact checks),
-[audit.py](audit.py) / [audit.txt](audit.txt) (mechanical audit of the 63 high-mode files).
+[audit.py](audit.py) / [audit.txt](audit.txt) (mechanical audit of the 63 high-mode files),
+[lemma1_check.py](lemma1_check.py) / [.txt](lemma1_check.txt) (frame formulas, exact).
 
 ## Done (all internally checked; nothing independent, nothing built in Lean)
 
@@ -22,7 +23,8 @@ Files: [proof.md](proof.md) (the step list, parts 1–4 of the brief), [result.m
    Schwarzian of F in the clock τ = ∫ b^-2 dI (C4, C8). New analytic input: `Ratio.no_pos`
    (a ratio of traces cannot have a positive tracked derivative).
 4. **First factor**: `Cyclic.formula`/`degenerate` are ring-level for every A; on an isodynamic join
-   the shear is 2ℓ(1+η)²t and `turns` finishes. By hand, from M181's first factor.
+   the shear is 2ℓ(1+η)²t and `turns` finishes. Frame formulas of Lemma 1 at general A (G1–G3) and
+   the shear: exact check [lemma1_check.py](lemma1_check.py) / [.txt](lemma1_check.txt).
 5. **Setting** (proof.md §1): structure `IsoJoin`; keep/drop/replace table against `Join` and
    `ZeroJoinSetting`. Two inputs that B4.4c lacks: the orbit of the action in the chart of the join
    (`IsFamilyTranslation.orbit t₀`), and a(t₀) ≠ 0 (regular join, M181 §1).
@@ -35,6 +37,9 @@ Files: [proof.md](proof.md) (the step list, parts 1–4 of the brief), [result.m
    treats r_h = A·Xh as small; corrected, it has three unknown constants and is nondegenerate iff
    the same Schwarzian bracket is nonzero. The bad-arc idea has a gap Λ^-2/3 ≪ d ≪ Λ^-1/2 between
    free propagation and the six-row inverse.
+9. **Appendix, zero pairing (B4.4b)** (proof.md §5; by hand, F6 exact): `J`, `Δ`, `quad` of 34 hold
+   verbatim on an isodynamic join; `obs` needs `constants` (verbatim), c = 0, Lemma 2 at order one
+   and Lemma 3, for which there is a monotone-function proof (no area integral). 200–300 lines.
 
 ## Points found while writing that a successor should know
 
@@ -43,7 +48,7 @@ Files: [proof.md](proof.md) (the step list, parts 1–4 of the brief), [result.m
   pressure is not rotation invariant on U (T4′ in proof.md handles it through `prT`).
 - A2 (a(t₀) ≠ 0) must not use `turns`: its proof uses paths, which use A2. Lagrange multipliers.
 - A3 (order transfer from `HasFluxStrengthJet` to X-derivatives of |B|² along the reference
-  normal) is stated, not proved.
+  normal) has a paper proof in proof.md §1.3 (triangular induction); no Lean design.
 
 ## Dead ends and limits
 

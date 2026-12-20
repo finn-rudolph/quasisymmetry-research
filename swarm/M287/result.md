@@ -18,6 +18,8 @@ join. Nothing was built in Lean: the toolchain is not reachable from this lane.
 | 2 | At an isodynamic join of order $j$ with $A(t_0)\ne0$: $X^i\,\texttt{obs}\vert_S=0$ for $i<2j$ and $X^{2j}\texttt{obs}\vert_S=\binom{2j}{j}I^7J^6\Delta^7\,(3(DG)^2-2G\,D^2G-(2D\pi+\pi^2)G^2)$. This is M181 (A1). So 34's `obs` is the right coefficient; no replacement is needed | exact for $j=1,2$ on series in two variables with $[X,T]\ne0$ (with a negative control), and for one formal order parameter with $A_0=3/2$ and $A_0=0$; internally checked | [obs_order_j.py](obs_order_j.py), obs_identify.py C2 |
 | 3 | Flux order and leading coefficient in the jet domain: ideals $Z_n$, maps $Y_n=p\circ X^n$, lemmas O0–O3 | proved on paper (short inductions), internally checked; consistent with the exact check 2 | [proof.md §2.2](proof.md) |
 | 4 | Multiplying the row entries $s,w$ by $W=b^2$ turns the order-$j$ layer into 34's `Row.advance E (i/W) (E F)`, $E=W\,D$; the bracket is $-2u^2W^{-4}$ times the Schwarzian of $F$ in $\tau=\int b^{-2}dI$ | exact (sympy), internally checked | obs_identify.py C3, C4, C8, C9 |
+| 4b | Frame formulas of Lemma 1 at general pairing in 34's conventions: $(\nabla\times B\times B)\cdot T=-\tfrac{A}{\rho^2}TA$, $(\nabla\times B\times B)\cdot N=b(kb-Nb)-\tfrac{A}{\rho^2}NA$, $N p+\tfrac12N\lvert B\rvert^2=b^2(k-\eta n)$, $T\lvert B\rvert^2=2b^2(g-\eta t)$; shear $=2\ell(1+\eta)^2t$ on an isodynamic join | exact (sympy, arbitrary axisymmetric $b,\theta,A$; negative control), internally checked | [lemma1_check.py](lemma1_check.py) |
+| 4c | **Zero pairing (B4.4b), outside the brief:** on an isodynamic join the tests `J`, `Δ`, `quad` of 34 hold verbatim (they never read strength variation); `obs` needs `View.constants` (verbatim), then $c=0$, Lemma 2 at order one, and M181 Lemma 3. Lemma 3 has a proof by a monotone function along the meridian ($w=T\rho+c_0\bar\rho\,\zeta$), without the area integral. About 200–300 new Lean lines | CLAIM (by hand against the source; identities F6 exact), internally checked | [proof.md §5](proof.md) |
 | 5 | Step list for the four tests: setting `IsoJoin`; paths and traces P1–P10; facts V1–V7; geometry G1–G6 (Lemma 1, the tower, Lemma 2 by extrema); `Layer₀`; N1–N4 | CLAIM (M181's accepted proof rewritten against the Lean objects; statements of 34 read in the source, not built) | [proof.md §1–2](proof.md) |
 | 6 | Audit: 33 of 63 `ZeroJoinHigh*` files (4,148 of 7,208 lines) do not import `ZeroJoinHighJoin` and mention none of the setting; `Uniform`, `Inputs`, `Sample`, `Rows`, `Reduction` and the source equations hold for every $A$; list of all readers of zero pairing and of strength variation | mechanical (import graph, search) plus reading; not a build | [audit.txt](audit.txt), [proof.md §3](proof.md) |
 | 7 | Cost: 800–1,300 new Lean lines for order one, 250–400 more for all finite orders, 250–400 for the assembly; total about 1,300–2,100 against M280's 3,000–6,000 | heuristic (estimate per lemma from the sizes of 34's analogues) | [proof.md §4](proof.md) |
@@ -32,7 +34,18 @@ join. Nothing was built in Lean: the toolchain is not reachable from this lane.
 2. **$a(t_0)\ne0$ is a lemma at nonzero pairing** (M181 §1), needed wherever 34 uses
    `speed_ne_zero`; its proof must not go through `turns` (circular), see proof.md A2.
 3. **The order hypothesis must be transferred** from `HasFluxStrengthJet` (family time) to
-   $X$-derivatives of $|B|^2$ along the reference normal (proof.md A3). Stated, not proved here.
+   $X$-derivatives of $|B|^2$ along the reference normal (proof.md A3: a short paper proof by a
+   triangular induction; its Lean form is not designed).
+
+## For M298 (running beside this lane; INBOX 10:54)
+
+* The candidate idea in M298's brief (two points, from M280 B4.4 §6) is the one tested in
+  [inbox_test.md §1](inbox_test.md): at **nonzero** pairing it drops $r_h=A\,Xh$, and the corrected
+  relation has three unknown constants with Proposition A's bracket as its Wronskian. I did not
+  test it at zero pairing, where $A$ is small on the slab.
+* The costs its item 3 compares against are lower by my estimates: the coefficient tests of B4.4c
+  about 1,300–2,100 lines (not 3,000–6,000), the high-mode tests of B4.4b about 200–300 lines
+  ([proof.md §5](proof.md)); both estimates, no build.
 
 ## What this says about the structure (heuristic)
 
@@ -61,8 +74,8 @@ join. Nothing was built in Lean: the toolchain is not reachable from this lane.
 * **Bad arcs at zeros of $J$** ([inbox_test.md §2](inbox_test.md)): a scaling count, not a proof of
   impossibility. Shown: E1b's two tools leave the range $\Lambda^{-2/3}\ll d\ll\Lambda^{-1/2}$
   uncovered at a simple zero. A turning-point analysis of the fast block might close it.
-* A3 (order transfer) and the proofs of G1, G2, G4 at the level of the frame lemmas were not
-  expanded to Lean-ready detail.
+* A3 (order transfer) has a paper proof only, and the proofs of G1, G2, G4 were not expanded to the
+  level of 34's frame lemmas (their formulas are checked exactly, lemma1_check.py).
 
 ## Unfinished runs, cluster
 
@@ -72,9 +85,8 @@ None. No cluster request.
 
 * Build check of the scratch file and of `Layer₀` + O0–O3 (ring-level, self-contained): half a day
   for a Lean lane; it would turn results 3–4 into proved statements.
-* A3 written out (one page of mathematics, 150–300 Lean lines).
-* The same step list for B4.4b (zero pairing, isodynamic, order one by M181 Lemma 3): most of §2
-  applies with $A_0=0$ ($W$ is still $b^2$; `Path`, `Trace` as in 34); check C2 already covers
-  $A_0=0$. One or two hours of mathematics.
+* A3 as a Lean step list (the pull-back of `f.X` to the family's variables; 150–300 Lean lines).
+* B4.4b beyond the appendix proof.md §5: the fixed modes of M181 Theorem 1, and a referee for the
+  monotone-function proof of Lemma 3 (Z6).
 * An independent referee for proof.md §2.3 (G4–G6) and §2.6; these carry the new arguments
   (extremum form of Lemma 2, the tower with explicit functions, the rescaled layer).

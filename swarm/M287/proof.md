@@ -11,6 +11,9 @@ objects. The rewriting is mine and **internally checked** only:
 * the ring identities that are new (§2.2, §2.6) are **exact** computer algebra:
   [obs_identify.py](obs_identify.py) (C1–C9), [obs_order_j.py](obs_order_j.py), outputs in the `.txt`
   files next to them;
+* the frame formulas of G1–G3, the shear of §2.5 and the identities of §5 Z6 are **exact** for an arbitrary axisymmetric
+  field $b\,T+(A/\rho^2)R$ in cylindrical coordinates, with 34's conventions for $k,t,n,g,\eta$:
+  [lemma1_check.py](lemma1_check.py) (F0–F6, with a negative control);
 * every statement of 34 quoted here was read in the source; **nothing was built**: the Lean
   toolchain is not reachable from this lane's sandbox (see [NOTES](NOTES.md)). Names and line
   numbers are those of the working tree of 20 Dec 2026;
@@ -123,8 +126,21 @@ read `pair`/`field` (§3.2, class "core") on `Join₀`.
   to `order`, `exact` with $j=n$. Both say that the transverse Taylor coefficients of $|B|^2$ at $S$
   of order $<j$ are constant on $S$ and the $j$-th is not; they differ by the change of transverse
   parameter (family time $t$ against $\psi$ along $N$), which is triangular with constant diagonal
-  because lower coefficients are constant, and by $B$ against `f.star` (`jets`). New, 150–300 lines
-  (Faà di Bruno by induction on $j$); **not written out here**.
+  because lower coefficients are constant, and by $B$ against `f.star` (`jets`). New, 150–300 lines.
+  **Proof (paper, not expanded to Lean detail).** Put $F=|B|^2$ and work in the variables $(t,u)$ of the family,
+  $\tilde F(t,u)=F(X_tu)$, so $s=t$. Let $\mathcal O_m$ be the smooth functions vanishing to order
+  $m$ at $t=t_0$. By hypothesis $\partial_u\partial_t^i\tilde F\in\mathcal O_{j-i}$ for $i\le j$.
+  (i) Let $Y=\partial_t+z(t,u)\cdot\partial_u$ be any field with $Ys=1$. Then
+  $Y^i\tilde F-\partial_t^i\tilde F\in\mathcal O_{j-i+1}$ for $i\le j$, by induction:
+  $Y^{i+1}\tilde F-\partial_t^{i+1}\tilde F=Y(Y^i\tilde F-\partial_t^i\tilde F)+z\cdot\partial_u\partial_t^i\tilde F$
+  and $Y$ lowers the order of vanishing by at most one. So $Y^i\tilde F=\partial_t^i\tilde F$ on $S$
+  for $i\le j$. (ii) The reference field has $X\psi=1$ and $\psi$ agrees to all orders on $S$ with
+  $\Psi=\hat\Psi(s)$, $\hat\Psi'=a$ (`HasRadialPrimitive`, `jets`), so to all orders on $S$,
+  $X=a(s)^{-1}Y$ with $Ys=1$. Since $Y$ maps functions of $s$ to functions of $s$,
+  $X^i=a(s)^{-i}Y^i+\sum_{m<i}c_{i,m}(s)\,Y^m$. On $S$: $X^iF$ is constant for $i<j$, and
+  $X^jF=a(t_0)^{-j}\,\partial_t^j\tilde F+\text{const}$ is not constant. (iii) $X^i\Lambda=X^iF$ on $S$
+  by `jets`. The Lean work is the pull-back of `f.X` to the $(t,u)$ domain, which needs the family to
+  be a local diffeomorphism in $(t,u)$.
 * **A4.** The inputs of `Uniform` other than `tests` (`meridian_inputs`, `divergence_departure`,
   the slab) are M280's "common first step" and outside Proposition A; §3.3 lists their readers of
   zero pairing.
@@ -234,8 +250,9 @@ real pressure is not rotation invariant on $U$, hence the weaker form.)
 * T2. $u\in\mathcal T_n$, $u\ne0$ on $U$ $\Rightarrow$ $1/u\in\mathcal T_n$ ($X(1/u)=-Xu/u^2$).
 * T3. $\ell k\in\mathcal T_{n-1}$, $u\in\mathcal T_n$ $\Rightarrow$ $Tu\in\mathcal T_n$
   ($X(Tu)=T(Xu)+\ell k\,Tu$, induction on $n$; base `Trace.T` and P8).
-* T4. `f.A` $\in\mathcal T_n$ for all $n$: $T(X^mA)=0$ in `Q` by `TA`, `T_const` (`Real:96`), so the
-  invariant function $X^mA$ is constant on $S$ (paths, P4).
+* T4. `f.A` $\in\mathcal T_n$ for all $n$: `f.A` $=\alpha\circ\psi$ and $X\psi=1$, so
+  $X^mA=\alpha^{(m)}\circ\psi$ is constant on $S$. (Or: $T(X^mA)=0$ by `TA`, `T_const` (`Real:96`), and
+  paths, P4.)
 * T4′. $p\in\mathcal T_n$ for all $n$, with constants $w_m$. In `Q`: $T(X^m\,\texttt{pressure})=0$
   (G1, `T_const`); and `prT` (`Pressure:22`: `T pressure + pitch * ofFun Rpressure = 0`, any $A$)
   with G1 gives `ofFun Rpressure = 0`, because `pitch` $=A\,I'\ne0$ in the domain `Q` at nonzero
@@ -251,8 +268,8 @@ real pressure is not rotation invariant on $U$, hence the weaker form.)
   in $\mathcal T_{n+1}$.
 
 The explicit functions matter: `Analytic x` (`Track:88`) only says that *some* trace represents
-$x$ at the base point $z$, which does not give a statement on all of $S$. G6 and V2 need the
-function $(X^j\Lambda)|_S$ itself.
+$x$ at the base point $z$, which does not give a statement on all of $S$. G6 needs the function
+$(X^j\Lambda)|_S$ itself: its extrema, and `exact`. (V2 does not need the tower: `on_zero` uses only P8.)
 
 **G6, proof.** Suppose `F = v.num r`. By V7, V5 and G2
 ($2\,p(X\,\texttt{pressure})+p(X\,\texttt{Lam})=2\,p(\texttt{ell})\,W\,p(\beta)=:\varpi$, `inv_e`):
@@ -489,14 +506,59 @@ lines (estimates, no build).
 Not included: the generalization of `ZeroJoinSetting` and of the constructor of `Inputs` (A4), and
 Proposition B (fixed modes).
 
-## 5. What was not done
+## 5. Appendix: the same four tests at zero pairing (B4.4b)
+
+Outside the brief; added because the result is short. Setting: 34's `Join` (with `ha : α c = 0`),
+the field `setting.leaves` replaced by `chart` as in §1.1 (A1 applies; `speed_ne_zero` holds as in
+34), and a new field `iso : ∀ x ∈ S, ∀ y ∈ S, f.b x = f.b y`. No order hypothesis: M181 Lemma 3.
+Evidence: by hand against the source, internally checked; identities F6 of lemma1_check.py.
+
+1. **`J`, `Δ`, `quad` hold verbatim.** `Basic` and `First` (with `Shear`, `Cyclic`, `Quartic`,
+   `Force`, `Radial`) never read `varying` ([audit.txt](audit.txt), column "varying": only `Curve`,
+   `Max`, `Second`). They need `path` (P1, P2), `curved`, `turns`.
+2. **`obs`.** `View.constants` (`Constants:91`) holds verbatim and gives $c,d$ with `v.F = v.num c`,
+   `v.F₁ c = v.num d`. Replace the rest of `View.exclude` (`Second:45`), which uses `varies` and
+   `Inflection`, by:
+   * Z1. $c=0$: `iso` gives $g=Tb/b=0$ on $S$, so `v.p b.g = 0` (`on_zero`), `v.F = 0` (`View.H`,
+     `Block:33`).
+   * Z2. $p(XH)=p(r)\,T\lambda/(2W)$ with $\lambda=p(X\,\texttt{Lam})$: G3 and `View.xt` (`View:89`);
+     this is V7 for $j=1$. (`Lam` $=$ `speed^2*(1+eta)`; `Xeta` $=0$.)
+   * Z3. $(Xp)|_S$ is a constant $P_1$: `pressure_TX` (`Pressure:60`) at every base point gives
+     $T(Xp)=0$ on $S$; `Point.force` (`Force:61`) evaluated on $S$ shows that $(Xp)|_S$ is the
+     restriction of a rotation-invariant function; paths.
+   * Z4. $X\Lambda=2(bk/\rho-P_1)$ on $S$ (`pressure_force`, `Pressure:69`, evaluated), so
+     `along f.X Λ` is a `Trace` (`Trace.congr`) and tracks $\lambda$. No tower.
+   * Z5. G6 for $j=1$ with $\eta=0$, $\beta=k$: `v.F₁ 0 = v.num d` gives
+     $T\lambda=d\,b\,(2P_1+\lambda)$ on $S$; at a maximum and a minimum point of $X\Lambda$ on $S$,
+     $d\,(2P_1+X\Lambda)=0$; in both cases ($d\ne0$, $d=0$) $X\Lambda$ is constant on $S$. By Z4,
+     $k=c_0\rho$ on $S$ with a real $c_0$, and $c_0\ne0$ by `curved`.
+   * Z6. **Lemma 3 without the area integral.** Let $k=c_0\rho$ on $S$, $c_0\ne0$. With
+     $\zeta=\langle e,x\rangle$: $T(T\zeta)=k\,T\rho$ and $T(T\rho)=-k\,T\zeta$ (in 34's variables
+     $T\zeta=-n\rho$, $T\rho=t\rho$; `Tn`, `Tt`, `Radial:57,72`, `Slope:50`). So $T(T\zeta-c_0\rho^2/2)=0$ and
+     $T\zeta=c_1+c_0\rho^2/2$ on $S$. At a highest point of $S$, $T\zeta=0$ (`max_point`); let
+     $\bar\rho$ be its radius: $T\zeta=\tfrac{c_0}{2}(\rho^2-\bar\rho^2)$. Put
+     $w=T\rho+c_0\bar\rho\,\zeta$, rotation invariant. Then
+     $$Tw=-c_0(\rho-\bar\rho)\,T\zeta=-\tfrac{c_0^2}{2}(\rho-\bar\rho)^2(\rho+\bar\rho)\le0 .$$
+     Along a path that returns to a rotated copy of its start (`path hx hx`, $t\ne0$), $w$ is
+     monotone and takes the same value at both ends, so $Tw=0$ on the arc, $\rho=\bar\rho$ on the arc,
+     $t=T\rho/\rho=0$ on the arc, hence on $S$ (`Trace.propagate`, `trace_t`), against `turns`. ∎
+
+   M181 ends Lemma 3 with $\oint kN\,d\ell=0$ against the enclosed area; the monotone function $w$
+   needs no Green formula and has the shape of `Ratio.no_one`.
+3. **Cost.** P1, P2: 15 lines. Z1–Z5: 100–140. Z6: 80–130 (as `Inflection` + `Inflection.impossible`,
+   which it replaces). Not used any more: `Max`, `Inflection`, `Straight`, `Curve.varying`. So the
+   high-mode tests of B4.4b cost about 200–300 new lines. The fixed modes (M181 Theorem 1, second
+   bullet) are not covered here.
+
+## 6. What was not done
 
 * No Lean build. The scratch file `lean-pressure/scratch/M287.lean` (copy:
   [scratch_M287.lean.txt](scratch_M287.lean.txt)) prints the reused statements and contains drafts
   of the ring lemmas in M181's form (with the $\pi$ terms; superseded by §2.6 Step 1, which needs
   none of them). Run it, then start with `Layer₀` and O0–O3, which need nothing from the geometry.
-* A3 is stated, not proved.
-* G1, G2, G4 are written as computations with the frame lemmas of 34; the two inner products
-  $\langle D\,\texttt{star}[R],\cdot\rangle$ need `equiv` lemmas that I located
-  (`ZeroJoinMeridianEquiv:69`, `ZeroJoinMeridianCalculus:57,80`) but did not check line by line.
+* A3 has a paper proof (§1.3) only; its Lean form (pull-back of `f.X` to the family's variables) is not designed.
+* G1, G2, G4 are written as computations with the frame lemmas of 34; the formulas are checked
+  (lemma1_check.py), but the two inner products $\langle D\,\texttt{star}[R],\cdot\rangle$ need
+  `equiv` lemmas that I located (`ZeroJoinMeridianEquiv:69`, `ZeroJoinMeridianCalculus:57,80`) and
+  did not check line by line.
 * P5–P7 were checked by hand only.
