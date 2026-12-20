@@ -145,6 +145,10 @@ subagent: no SendMessage and no completion notice from the Agent tool.
     </dev/null >>swarm/.state/M178.launcher.log 2>&1 &
   ```
   The queued referee keeps waiting across a cluster pause. Check its log if the wait approaches six hours.
+- **Never edit a script in `swarm/ORCH/` in place while a copy of it runs** (a launcher or a queued referee):
+  bash reads a script as it goes, so a running copy executes shifted fragments of the new text. On 20 Dec this
+  killed two waiting referee scripts (X313 before its start, M273 after its review). Write the new version to a
+  temporary file and `mv` it over the old one: running copies keep reading the old file.
 - Usage for `LANES.md` comes from Claude's `result` events (summarized in the launcher log) or Codex's
   `turn.completed` events in the JSONL log.
 

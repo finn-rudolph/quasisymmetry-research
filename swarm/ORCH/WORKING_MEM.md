@@ -20,7 +20,8 @@ are frozen from the opening of R25.
    definitions, objects; not lines). ENDED 16:01; review ACCEPTED (7d22e23).
 4. **X313** (route 19→30, X312 review next step 2; repository, Astra xhigh, 8-11, 2 GB, 5 h) and
    **M276** (fresh proof of 30 on the closed-line plateau, next step 1; repository, Fable 5.2 xhigh,
-   12-15, 2 GB, 4 h): brief writers started 12-20 03:35. X313 LAUNCHED 03:47, M276 LAUNCHED 03:52 (referees queued). M276's writer: the X312 referee's start
+   12-15, 2 GB, 4 h): brief writers started 12-20 03:35. X313 ENDED 04:19 (31 min); its referee restarted by hand 04:22 (the queued one died: script edited
+   in place, see HOWTO). M276 LAUNCHED 03:52 (referee queued). M276's writer: the X312 referee's start
    (second variation of the signed area) cannot work alone; the P5 rows must enter nonlinearly. The user, 20 Dec: launch each when its
    brief is ready (no further go needed). Both writers are pointed to the user's remark that there
    are counterexamples in R^{2,1} (positive definiteness, not flatness, matters); each decides whether
@@ -30,7 +31,7 @@ are frozen from the opening of R25.
 5. **X314** (outside the R25 aim, the user wants it, 20 Dec): analytic fields, QS on two flux surfaces ⇒
    axisymmetry, or a counterexample (OPEN_QUESTIONS 2.b, analytic case; tried before without success).
    Repository, Astra persistent, cores 4-7, 2 GB, 6 h. Brief writer started 12-20 03:58; launch when the
-   brief is ready with `LAUNCH_LONG_OK=X314 swarm/ORCH/launch_research.sh X314` (the user's go for 6 h). With X313, M276 and M273 that makes 4 lanes, the maximum.
+   LAUNCHED 04:23 with `LAUNCH_LONG_OK=X314` (the user's go for 6 h); referee queued.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
