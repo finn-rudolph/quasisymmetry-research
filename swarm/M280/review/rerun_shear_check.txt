@@ -1,0 +1,18 @@
+e=0.10 v=0.004989 K=8.145866 P=16.332474 a=0.329384 x-=0.9000 x+=1.1000 closure=3.6e-32
+   Theta'(0): finite difference -5.470513210846  formula -5.470513210846  diff 3.4e-13  dI/dpsi 2.0e-15
+   A' on the shell +0.186248   A' with zero shear +9.586427
+e=0.25 v=0.030833 K=3.218709 P=6.538215 a=0.308924 x-=0.7500 x+=1.2500 closure=9.6e-32
+   Theta'(0): finite difference -5.630567940941  formula -5.630567940941  diff 6.8e-14  dI/dpsi 5.2e-15
+   A' on the shell +0.474511   A' with zero shear +4.176937
+e=0.50 v=0.118789 K=1.541527 P=3.277734 a=0.239290 x-=0.5000 x+=1.5000 closure=1.1e-31
+   Theta'(0): finite difference -6.327991626954  formula -6.327991626954  diff 2.5e-14  dI/dpsi 1.2e-14
+   A' on the shell +1.032384   A' with zero shear +2.785779
+e=0.75 v=0.252919 K=0.958021 P=2.193421 a=0.133090 x-=0.2500 x+=1.7500 closure=1.9e-31
+   Theta'(0): finite difference -8.346129652663  formula -8.346129652663  diff 1.3e-14  dI/dpsi 2.0e-14
+   A' on the shell +1.949751   A' with zero shear +3.014342
+e=0.90 v=0.350399 K=0.755746 P=1.832555 a=0.055895 x-=0.1000 x+=1.9000 closure=-3.6e-31
+   Theta'(0): finite difference -12.726939134540  formula -12.726939134540  diff 1.0e-13  dI/dpsi 2.5e-14
+   A' on the shell +3.456904   A' with zero shear +4.267318
+largest discrepancy 3.4e-13
+OK: explicit formula agrees with the derivative along the profile equations; shear nonzero at all samples
+shear_check 0.93 s

@@ -1,0 +1,5 @@
+det F = -beta**2*(A**2*chi**2 + beta**2*eta*rho**2 + beta**2*rho**2)*(eta*r_d**2*rho**2 + r_d**2*rho**2 + r_u**2)**2/rho**10
+ok: det F = +-(-B0) q(r) q(r N2), q(r) = beta((1+eta) r_d^2 + r_u^2/rho^2), det N2 = -B0 Delta
+ok: U_flat is in ker M_1 for every s and h
+D3.2 substitution: largest difference 5.2e-26
+ALL OK
