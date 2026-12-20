@@ -13,6 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -374,7 +375,128 @@ theorem exists_arclength {c c' : ℝ → ℝ × ℝ} {p : ℝ} (hp : 0 < p) (hpe
     ∃ (L : ℝ) (γ : ℝ → ℝ × ℝ) (T : ℝ → ℝ), 0 < L ∧ Function.Periodic γ L ∧
       (∀ s, AnalyticAt ℝ γ s) ∧ (∀ s r, γ s = γ r → ∃ k : ℤ, s - r = (k : ℝ) * L) ∧
       (∀ s, lengthSq (deriv γ s) = 1) ∧ Continuous T ∧ (∀ s, γ s = c (T s)) ∧
-      Function.Surjective T := sorry
+      Function.Surjective T := by
+  have hc'eq : ∀ t, deriv c t = c' t := fun t => (hd t).deriv
+  have hc'an : ∀ t, AnalyticAt ℝ c' t := fun t =>
+    (han t).deriv.congr (Eventually.of_forall hc'eq)
+  have hc'per : Function.Periodic c' p := fun t => by
+    have h1 : HasDerivAt (fun s => c (s + p)) (c' (t + p)) t := by
+      have := HasDerivAt.scomp t (hd (t + p)) ((hasDerivAt_id t).add_const p)
+      simpa [Function.comp_def] using this
+    have h2 : (fun s => c (s + p)) = c := funext hper
+    rw [h2] at h1
+    exact h1.unique (hd t)
+  obtain ⟨σ, hσ⟩ : ∃ σ : ℝ → ℝ, σ = fun t => Real.sqrt (lengthSq (c' t)) := ⟨_, rfl⟩
+  have hσan : ∀ t, AnalyticAt ℝ σ t := fun t => by
+    have h1 : AnalyticAt ℝ (fun t => lengthSq (c' t)) t := by
+      simp only [lengthSq]
+      have := hc'an t
+      exact ((analyticAt_fst.comp this).fun_pow 2).fun_add ((analyticAt_snd.comp this).fun_pow 2)
+    rw [hσ]
+    exact (h1.contDiffAt.sqrt (hreg t).ne').analyticAt
+  have hσpos : ∀ t, 0 < σ t := fun t => by rw [hσ]; exact Real.sqrt_pos.mpr (hreg t)
+  have hσc : Continuous σ := continuous_iff_continuousAt.mpr fun t => (hσan t).continuousAt
+  have hσper : Function.Periodic σ p := fun t => by rw [hσ]; simp only [hc'per t]
+  obtain ⟨S, hS⟩ : ∃ S : ℝ → ℝ, S = fun t => ∫ τ in (0 : ℝ)..t, σ τ := ⟨_, rfl⟩
+  have hSd : ∀ t, HasDerivAt S (σ t) t := fun t => by
+    rw [hS]
+    exact intervalIntegral.integral_hasDerivAt_right (hσc.intervalIntegrable 0 t)
+      hσc.aestronglyMeasurable.stronglyMeasurableAtFilter hσc.continuousAt
+  have hSan : ∀ t, AnalyticAt ℝ S t := fun t => by
+    rw [hS]; exact AnalyticODE.analyticAt_primitive hσan 0 t
+  have hSmono : StrictMono S :=
+    strictMono_of_deriv_pos fun t => by rw [(hSd t).deriv]; exact hσpos t
+  have hS0 : S 0 = 0 := by rw [hS]; exact intervalIntegral.integral_same
+  have hLpos : 0 < S p := by have := hSmono hp; rwa [hS0] at this
+  have hSadd : ∀ t, S (t + p) = S t + S p := fun t => by
+    rw [hS]
+    show ∫ τ in (0 : ℝ)..t + p, σ τ = (∫ τ in (0 : ℝ)..t, σ τ) + ∫ τ in (0 : ℝ)..p, σ τ
+    rw [← intervalIntegral.integral_add_adjacent_intervals (hσc.intervalIntegrable 0 t)
+      (hσc.intervalIntegrable t (t + p)), hσper.intervalIntegral_add_eq t 0, zero_add]
+  have hSint : ∀ (k : ℤ) t, S (t + k * p) = S t + k * S p := by
+    have hD : Function.Periodic (fun t => S t - S p / p * t) p := fun t => by
+      simp only
+      rw [hSadd]
+      field_simp
+      ring
+    intro k t
+    have h1 : S (t + k * p) - S p / p * (t + k * p) = S t - S p / p * t := hD.int_mul k t
+    have e : S p / p * (t + k * p) - S p / p * t = k * S p := by field_simp; ring
+    linarith
+  have hScont : Continuous S := continuous_iff_continuousAt.mpr fun t => (hSd t).continuousAt
+  have hSsurj : Function.Surjective S := fun y => by
+    obtain ⟨n, hn⟩ := exists_nat_gt (|y| / S p)
+    have hn' : |y| < n * S p := (div_lt_iff₀ hLpos).mp hn
+    have hA : S (-(n : ℝ) * p) = -(n : ℝ) * S p := by
+      have := hSint (-(n : ℤ)) 0
+      rw [zero_add, hS0, zero_add] at this
+      push_cast at this
+      exact this
+    have hB : S ((n : ℝ) * p) = (n : ℝ) * S p := by
+      have := hSint (n : ℤ) 0
+      rw [zero_add, hS0, zero_add] at this
+      push_cast at this
+      exact this
+    have hy := abs_lt.mp hn'
+    have hle : -(n : ℝ) * p ≤ (n : ℝ) * p := by
+      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      nlinarith
+    have hmem : y ∈ Icc (S (-(n : ℝ) * p)) (S ((n : ℝ) * p)) :=
+      ⟨by rw [hA]; linarith [hy.1], by rw [hB]; linarith [hy.2]⟩
+    obtain ⟨x, -, hx⟩ := intermediate_value_Icc hle hScont.continuousOn hmem
+    exact ⟨x, hx⟩
+  obtain ⟨e, he⟩ : ∃ e : ℝ ≃o ℝ, e = StrictMono.orderIsoOfSurjective S hSmono hSsurj :=
+    ⟨_, rfl⟩
+  have heS : (e : ℝ → ℝ) = S := by rw [he]; rfl
+  have hST : ∀ s, S (e.symm s) = s := fun s => by
+    rw [← heS]; exact e.apply_symm_apply s
+  have hTS : ∀ t, e.symm (S t) = t := fun t => by
+    rw [← heS]; exact e.symm_apply_apply t
+  have hTc : Continuous e.symm := e.symm.continuous
+  have hTan : ∀ s, AnalyticAt ℝ e.symm s := by
+    have hd' : ∀ x, HasDerivAt (e.toHomeomorph : ℝ → ℝ) (σ x) x := fun x => by
+      rw [OrderIso.coe_toHomeomorph, heS]; exact hSd x
+    have hcd : ContDiff ℝ ω (e.toHomeomorph : ℝ → ℝ) := by
+      rw [OrderIso.coe_toHomeomorph, heS]
+      exact AnalyticOnNhd.contDiff fun x _ => hSan x
+    have := Homeomorph.contDiff_symm_deriv (f := e.toHomeomorph) (f' := σ)
+      (fun x => (hσpos x).ne') hd' hcd
+    rw [OrderIso.coe_toHomeomorph_symm] at this
+    intro s
+    exact (this.contDiffAt (x := s)).analyticAt
+  have hTd : ∀ s, HasDerivAt e.symm (σ (e.symm s))⁻¹ s := fun s =>
+    HasDerivAt.of_local_left_inverse hTc.continuousAt (hSd (e.symm s)) (hσpos _).ne'
+      (Eventually.of_forall hST)
+  refine ⟨S p, fun s => c (e.symm s), e.symm, hLpos, ?_, ?_, ?_, ?_, hTc, fun s => rfl,
+    e.symm.surjective⟩
+  · intro s
+    have h1 : e.symm (s + S p) = e.symm s + p := by
+      have := hTS (e.symm s + p)
+      rw [hSadd, hST] at this
+      exact this
+    show c (e.symm (s + S p)) = c (e.symm s)
+    rw [h1, hper]
+  · intro s
+    exact (han (e.symm s)).comp (hTan s)
+  · intro s r h
+    have h' : c (e.symm s) = c (e.symm r) := h
+    obtain ⟨k, hk⟩ := hinj _ _ h'
+    refine ⟨k, ?_⟩
+    have h1 : e.symm s = e.symm r + k * p := by linarith
+    have := congrArg S h1
+    rw [hST, hSint, hST] at this
+    linarith
+  · intro s
+    have hγd : HasDerivAt (fun s => c (e.symm s)) ((σ (e.symm s))⁻¹ • c' (e.symm s)) s :=
+      HasDerivAt.scomp s (hd (e.symm s)) (hTd s)
+    rw [hγd.deriv]
+    have hσs : σ (e.symm s) ^ 2 = lengthSq (c' (e.symm s)) := by
+      rw [hσ]; exact Real.sq_sqrt (hreg _).le
+    simp only [lengthSq] at hσs ⊢
+    simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    have hne := (hσpos (e.symm s)).ne'
+    field_simp
+    linarith [hσs]
 
 /-- M186's closed meridian by arclength. -/
 theorem arclength {v : ℝ} (hv : v ∈ Ioo (0 : ℝ) 1) (hc : closing v = 0) :
