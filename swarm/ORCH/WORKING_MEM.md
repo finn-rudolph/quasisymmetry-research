@@ -53,7 +53,8 @@ was already running and continues.
 9. **X316** (bridge statements to `QS.Rigidity`; Lean statement lane, worktree ~/Code/mhd_wt/X316, Astra xhigh,
    cores 12-15, 4 GB, 4 h; the user, 20 Dec: start without waiting for P1): LAUNCHED 06:53. When it ends: a fresh
    **Opus careful reviewer** (Agent tool, opus; rules/lean/STATEMENT_REFEREE_CAREFUL.md), then the user freezes.
-   Forward P1's split section to its INBOX when it arrives.
+   ENDED 07:10 with B1-B5 at ef144ed; Opus careful review via pressure_review.sh (now Opus by default,
+   REVIEW_MODEL) started 07:11. Then the user freezes.
 10. **M279** (prototype of X313's ending; Lean proof lane, worktree ~/Code/mhd_wt/M279, **Opus xhigh** (the user),
    cores 0-1, 3 GB, 4 h): LAUNCHED 07:00 with PRESSURE_ALLOW_CLAUDE=1. X315 (paused on 0-3) resumes on 2-3 or on
    the first free block. P1's plan done (rounds/R25/rigidity_formalization/plan.md): 41 + bridges B1-B6; B4

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fresh Fable review after a statement writer exits. Run from the main checkout.
+# Fresh careful review (Opus by default) after a statement writer exits. Run from the main checkout.
 set -euo pipefail
 umask 077
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -30,7 +30,10 @@ packet=$lane/review/blind
 translation=$lane/review/back_translation.md
 [[ ! -e $packet && ! -e $translation ]] || fail 'previous review files'
 export SW_MEM_GB="$mem" SW_CORES="$cores"
-log "blind review $sha, Fable 5.2 xhigh, cores $cores, ${mem}G"
+# Opus by default (the user, 20 Dec: referees run on Opus); REVIEW_MODEL=claude-fable-5-2 for the older Fable review.
+model=${REVIEW_MODEL:-claude-opus-5-5}
+[[ $model == claude-opus-5-5 || $model == claude-fable-5-2 ]] || fail "unknown REVIEW_MODEL"
+log "blind review $sha, $model xhigh, cores $cores, ${mem}G"
 swarm/sw lean-pressure "$id" check.sh blind "${targets[@]}" -o "$packet" >>"$base.log" 2>&1
 for name in ${!CLAUDE@}; do unset "$name"; done
 uuidgen >"$base.thread"
@@ -42,7 +45,7 @@ run_phase() {
   (( SECONDS < stop )) || fail "out of review time"
   systemd-run --user --scope --quiet --slice=swarm.slice -p "MemoryMax=${mem}G" -p MemorySwapMax=0 -p OOMPolicy=continue \
     taskset -c "$cores" timeout -k 60 "$((stop - SECONDS))" claude -p "$prompt" --safe-mode \
-    --model claude-fable-5-2 --effort xhigh "$mode" "$session" --output-format stream-json --verbose \
+    --model "$model" --effort xhigh "$mode" "$session" --output-format stream-json --verbose \
     --strict-mcp-config --settings "$cfg" --permission-mode dontAsk --tools "$tools" --allowedTools "$allow" \
     8>&- </dev/null >>"$base.jsonl" 2>>"$base.err"
   tail -1 "$base.jsonl" | jq -e '.type=="result" and .is_error==false' >/dev/null
