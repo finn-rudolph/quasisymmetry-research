@@ -1,0 +1,15 @@
+m=5 rows on the fibre read, of b_5: ['G50_1', 'G51_1', 'G52_1', 'G53_1', 'G54_1', 'G55_1']
+   D40_0 = [QS value] + sum of G5j': {'G50_1': -5, 'G52_1': -1, 'G54_1': -1}
+        QS value: D44_0 - 6*F3_0*j2 - 6*c03*j2
+   D41_0 = [QS value] + sum of G5j': {'G51_1': -1/8, 'G53_1': -9/16, 'G55_1': -15/8}
+        QS value: -j2*(56*b20**2 - 44*b20 - 4*c12 - 36*c30 + 23)/2
+   D42_0 = [QS value] + sum of G5j': {'G52_1': -1, 'G54_1': -2}
+        QS value: 2*D44_0 - 3*F3_0*j2 - 9*c03*j2 + 6*c21*j2
+   D43_0 = [QS value] + sum of G5j': {'G51_1': 9/8, 'G53_1': 1/16, 'G55_1': -25/8}
+        QS value: -j2*(8*b20**2 + 20*b20 - 12*c12 - 12*c30 - 7)/2
+   I6 = [QS value] + sum of G5j': {'G51_1': -3/16, 'G53_1': -3/32, 'G55_1': -5/16}
+        QS value: (8*b20**2*j2 - 12*b20*j2 + 7*j2 + 4*j4)/4
+I6 constant and beta_4 constant (degree-4 radial equation) force these combinations of b_5' to vanish;
+their l-means vanish anyway (periodic b_5), so beta_4 = beta_4^QS and the l-mean of (R6) is the QS (R6)_0.
+=> a strict P5 jet with b_3 off the P6 relations of solve.txt has no strict P6 extension, even with non-QS b_5.  (It has a literal P6 extension, QS or not: the m = 5 rows are always solvable, rank 5.)
+PASS oq3

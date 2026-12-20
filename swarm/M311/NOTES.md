@@ -1,4 +1,4 @@
-STATUS 14:21 | now: regenerating default-gauge eps^12 output; then (E_4) canonical | since last: canonical gauge: b_p = O(x^{p+2}), N-independent to eps^12, geometric growth ~90/order; P10 growth numbers withdrawn (gauge-dependent); MHS rational leading-order count | next: finalize result.md, sync, return
+STATUS 14:37 | now: final pass | since last: canonical (E_4) = series in eps x^2; level-structure check (formal solvability sketch, exact l<=4, n<=10); early outputs regenerated with current script | next: sync, return
 
 # M311 notes
 
@@ -88,3 +88,12 @@ The key steps, from my own derivation (to be written out in proof.md):
 - 14:05 Rational MHS, case 2, k >= 2, leading order (proof.md §9 end). After the Newcomb condition
   (oint dl/B const), two free line functions (Y_k, Gamma) remain against (B3) and (C1); the curl equation is an
   identity at that order. Undecided at leading order.
+- 14:29 `helical_order.py 8 21 -16/45 4 growth canon`: (E_4) canonical gives b_p = O(x^{2p+2}), dL_{2q} = O(x^{4q+1}),
+  a series in eps x^2. In general eps x^{k-2}, which explains k = 2 obstructed vs k >= 3 free. Nontrivial to eps^7
+  (b_8 starts at x^18, beyond the truncation).
+- 14:31 regenerated helical_order_P4/P6/rho20/rho6.txt with the current script (same results; headers had changed).
+- 14:33 `level_check.py` (exact): level-n unknowns (b_r[n+1], b_t[n], b_z[n]) enter only rows of level >= n, the
+  level block is M(n), the minor is (l f2/i)(lam1 Bz0 (1+kap^2) - n(n+1) f2) (zero only at n = 3), and the row
+  dependency theta + kap z + (n/il) r = 0 holds; l = 1..4, n = 1..10. Its dependency is the divergence row, so
+  compatibility is automatic (B~.grad lambda~ = 0). Formal solvability at all orders for l != 0: CLAIM (sketch) in
+  proof.md 7.1.
