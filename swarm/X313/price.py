@@ -51,7 +51,7 @@ def skip(n,m):
         return 'ClockBounded' in m or 'ClockDiskInputFive' in m
     return False
 
-def closure(seeds,cut=False):
+def closure(seeds,cut=False,omit_spin=False):
     seen=set()
     todo=list(seeds)
     while todo:
@@ -59,7 +59,9 @@ def closure(seeds,cut=False):
         if n in seen:
             continue
         seen.add(n)
-        todo.extend(m for m in read(n) if not cut or not skip(n,m))
+        todo.extend(m for m in read(n) if (not cut or not skip(n,m)) and not
+                    (omit_spin and n=='QS.Proofs.ClockCurveExclusionSpin' and
+                     (m.endswith('ClockSpinCommon') or m.endswith('ClockSpinEstimates'))))
     return seen
 
 def main():
@@ -94,6 +96,12 @@ def main():
         if ('ClockDiskInput' in n or 'ClockHarmonic' in n or 'ClockBounded' in n or
             'ClockProfile' in n or 'QuarticRigidity' in n) and cost(rows[n])>100:
             print(n,rows[n]['meas_status'],cost(rows[n]))
+    top=closure(['QS.Proofs.PressureRigidity'],True)
+    print('30 drops still imported into 44',sorted(drop&top))
+    print('possible extra if replacing just two NoEarly spin imports (not credited)')
+    diff=after-closure(['QS.Proofs.DefiniteCircle'],True,True)
+    print(group(diff))
+    print(' '.join(sorted(diff)))
     print('PASS. Static import comparison only.')
 
 if __name__=='__main__':

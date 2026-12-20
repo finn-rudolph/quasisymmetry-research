@@ -134,4 +134,8 @@ QS.Lib.ClockDiskInputLong ok 116.5
 QS.Proofs.ClockProfileCached ok 161.658
 QS.Proofs.ClockProfileIdentity error 10621.0
 QS.Proofs.ClockProfileSteps timeout 7203.51
+30 drops still imported into 44 []
+possible extra if replacing just two NoEarly spin imports (not credited)
+  32 modules  elapsed     907.8  own     136.4  brief     907.8  incomplete 0
+QS.Lib.ClockSpinAffine QS.Lib.ClockSpinBase QS.Lib.ClockSpinBounds QS.Lib.ClockSpinCode QS.Lib.ClockSpinCommon QS.Lib.ClockSpinDefect QS.Lib.ClockSpinDerivative QS.Lib.ClockSpinDifference QS.Lib.ClockSpinEstimates QS.Lib.ClockSpinFirst QS.Lib.ClockSpinFull QS.Lib.ClockSpinFullCheck QS.Lib.ClockSpinHigh QS.Lib.ClockSpinHighCheck QS.Lib.ClockSpinHighData QS.Lib.ClockSpinHighEnd QS.Lib.ClockSpinHighKill QS.Lib.ClockSpinHighRow QS.Lib.ClockSpinInput QS.Lib.ClockSpinIntegral QS.Lib.ClockSpinJet QS.Lib.ClockSpinLeading QS.Lib.ClockSpinReality QS.Lib.ClockSpinRecover QS.Lib.ClockSpinRules QS.Lib.ClockSpinSecond QS.Lib.ClockSpinSlowCheck QS.Lib.ClockSpinSlowRules QS.Lib.ClockSpinTilt QS.Lib.ClockSpinTriple QS.Lib.ClockSpinVariation QS.Lib.ClockSpinVariationRows
 PASS. Static import comparison only.
