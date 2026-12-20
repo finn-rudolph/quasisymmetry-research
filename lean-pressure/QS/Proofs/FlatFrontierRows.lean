@@ -341,6 +341,97 @@ theorem Pw : p.P z.w =
 
 end Rows
 
+
+/-! ### R.6: the weight-five part of `P` of the constraint
+
+M288 `rows_identities.md` §4 and `rows_check.py` lines 947–959 (the identities of the abstract layer
+with `J := c⁻¹ β f`, `M := c⁻¹ (-m - j_u B)`, `C_E := M c - U₁ - m`, `S₁ := f C_d c⁻¹ + C_Y`). The
+weight-five part is `L = L_f(d, u) + c_s s + J I h + c_w w + H I r` with
+`L_f = S₁ (β d + γ u) - 4 m (γ B d + J u)`. -/
+
+noncomputable section
+
+namespace Data
+
+variable (g : Data R)
+
+/-- `γ = A H c`. -/
+def ga : R := g.A * g.H * g.c
+/-- `J = c⁻¹ β f`. -/
+def J : R := g.ci * g.β * g.f
+/-- `M = c⁻¹ (-m - j_u B)`. -/
+def M : R := g.ci * (-g.m - g.ju * g.B)
+/-- `U₁ = f p_d + m`. -/
+def U1 : R := g.f * g.pd + g.m
+/-- `V₁ = B j_u + p_d f - m`. -/
+def V1 : R := g.B * g.ju + g.pd * g.f - g.m
+/-- `C_E = M c - U₁ - m`. -/
+def CE : R := g.M * g.c - g.U1 - g.m
+
+end Data
+
+namespace Frame
+
+variable (p : Frame g)
+
+/-- `U₂ = T f + f p_u`. -/
+def U2 : R := p.T g.f + g.f * g.pu
+/-- `C_d = B j_d - T(c B) + p_u c B`. -/
+def Cd : R := g.B * g.jd - p.T (g.c * g.B) + g.pu * g.c * g.B
+/-- `C_Y = -T(f B) - U₂ B`. -/
+def CY : R := -p.T (g.f * g.B) - p.U2 * g.B
+/-- `S₁ = f C_d c⁻¹ + C_Y`. -/
+def S1 : R := g.f * p.Cd * g.ci + p.CY
+/-- The coefficient of `d` in the weight-five part, raw form. -/
+def Ld : R := g.J * p.Cd + g.H * g.A * g.V1 * g.c * g.B + p.CY * g.β + g.CE * g.ga * g.B
+/-- The coefficient of `u` in the weight-five part, raw form. -/
+def Lu : R := g.J * g.V1 + g.H * g.A * p.Cd * g.f + p.CY * g.ga + g.CE * g.J
+/-- The coefficient of `s` in the weight-five part, raw form. -/
+def Ls : R := p.T g.J + g.J * g.pu + g.H * g.A * (g.V1 - g.m) + g.CE * g.A * g.H
+
+include p in
+/-- (F2) `V₁ + C_E = -4 m`. -/
+theorem F2 : g.V1 + g.CE = -4 * g.m := by
+  simp only [Data.V1, Data.CE, Data.M, Data.U1]
+  linear_combination (-g.m - g.B * g.ju) * p.inv
+
+/-- (F1) `S₁ = 2 f B j_d c⁻¹ - 2 T(f B)`. -/
+theorem F1 : p.S1 = 2 * g.f * g.B * g.jd * g.ci - 2 * p.T (g.f * g.B) := by
+  simp only [S1, Cd, CY, U2, p.Tmul, p.jd]
+  linear_combination (-(p.T g.B) * g.f + g.B * g.f * g.pu) * p.inv
+
+/-- The coefficient of `d` in `L_f`: `S₁ β - 4 m γ B`. -/
+theorem L_d : p.Ld = p.S1 * g.β - 4 * g.m * g.ga * g.B := by
+  simp only [Ld, S1, Cd, CY, U2, Data.J, Data.V1, Data.CE, Data.M, Data.U1, Data.ga, p.Tmul,
+    p.jd]
+  linear_combination (-g.A * g.B * g.H * g.c * g.m - g.A * g.B ^ 2 * g.H * g.c * g.ju) * p.inv
+
+/-- The coefficient of `u` in `L_f`: `S₁ γ - 4 m J`. -/
+theorem L_u : p.Lu = p.S1 * g.ga - 4 * g.m * g.J := by
+  simp only [Lu, S1, Cd, CY, U2, Data.J, Data.V1, Data.CE, Data.M, Data.U1, Data.ga, p.Tmul,
+    p.jd]
+  linear_combination (-g.β * g.ci * g.f * g.m + g.A * g.H * (p.T g.B) * g.c * g.f -
+    g.B * g.β * g.ci * g.f * g.ju - 2 * g.A * g.B * g.H * g.f * g.jd -
+    g.A * g.B * g.H * g.c * g.f * g.pu) * p.inv
+
+/-- The coefficient of `s`: `c_s = T J + p_u J - 5 m A H`. -/
+theorem c_s : p.Ls = p.T g.J + g.pu * g.J - 5 * g.m * g.A * g.H := by
+  simp only [Ls, Data.V1, Data.CE, Data.M, Data.U1]
+  linear_combination (-g.A * g.H * g.m - g.A * g.B * g.H * g.ju) * p.inv
+
+/-- `L_f` on the null direction: `L_d γ - L_u β = 4 m (β J - γ² B) = 4 m Δ`. -/
+theorem null : p.Ld * g.ga - p.Lu * g.β = 4 * g.m * (g.β * g.J - g.ga ^ 2 * g.B) := by
+  simp only [Ld, Lu, Cd, CY, U2, Data.J, Data.V1, Data.CE, Data.M, Data.U1, Data.ga, p.Tmul,
+    p.jd]
+  linear_combination (g.β ^ 2 * g.ci * g.f * g.m + g.B * g.β ^ 2 * g.ci * g.f * g.ju -
+    g.A ^ 2 * g.B * g.H ^ 2 * g.c ^ 2 * g.m - g.A ^ 2 * g.B ^ 2 * g.H ^ 2 * g.c ^ 2 * g.ju -
+    g.A * g.H * (p.T g.B) * g.β * g.c * g.f + 2 * g.A * g.B * g.H * g.β * g.f * g.jd +
+    g.A * g.B * g.H * g.β * g.c * g.f * g.pu) * p.inv
+
+end Frame
+
+end
+
 end QS.FlatRows
 
 end
