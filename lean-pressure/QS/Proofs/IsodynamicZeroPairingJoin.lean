@@ -6,6 +6,7 @@ import QS.Proofs.IsodynamicJoinInputs
 import QS.Proofs.IsodynamicZeroJoinModes
 import QS.Proofs.IsodynamicZeroJoinMean
 import QS.Proofs.IsodynamicZeroJoinTests
+import QS.Proofs.IsodynamicCentralOrbit
 import QS.Proofs.ZeroJoinLocal
 import QS.Proofs.ZeroJoinLeaves
 import Mathlib.Order.Interval.Set.OrdConnected
@@ -17,7 +18,8 @@ import Mathlib.Topology.MetricSpace.Pseudo.Real
 A4 (`IsodynamicJoinInputs.proof`) gives one adapted profile and the inputs on both sides at a
 radius `r₀`. On each side the zero mode (`IsoZeroJoin.mean_mode`), the fixed nonzero modes
 (`IsoZeroJoin.fixed_mode`, 34's `Family`) and the high modes (`IsoZeroJoin.high_modes`, 34's
-`Uniform`, with the tests `IsoZeroJoin.zero_tests`) feed 34's summation
+`Uniform`, with the tests `IsoZeroJoin.zero_tests` and the central orbit
+`IsoZeroJoin.central_orbit`) feed 34's summation
 `eq_zero_on_slab_of_modes`; `exists_open_of_slabs` gives `K = R` on an open set around the
 joining leaf, and leaf continuity gives the collar inside `D`. No order hypothesis: at zero
 pairing the tests need none (M287 §5). -/
@@ -58,7 +60,7 @@ theorem local_eq (ok : d.Valid) (hA : d.A d.t₀ = 0) :
   have hc : d.Center (ψr d.t₀) := fun x hx => by rw [hψr x hx.1, hx.2]
   obtain ⟨α, U, hα, ha, r₀, hr₀, hin⟩ := IsodynamicJoinInputs.proof d ok _ hc
   have hα0 : α (ψr d.t₀) = 0 := hα.trans hA
-  have vis := zero_tests core (central_orbit ok hA) ok.leaves.constant hA hc hα0 ha
+  have vis := zero_tests core (central_orbit ok) ok.leaves.constant hA hc hα0 ha
   have hr : r₀ ∈ Ioc 0 r₀ := ⟨hr₀, le_rfl⟩
   have hrV : cthickening r₀ d.S ⊆ d.V :=
     (hin r₀ hr 1 (Or.inl rfl)).slabs.inside.trans ha.subset
