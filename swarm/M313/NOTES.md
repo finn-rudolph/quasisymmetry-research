@@ -1,6 +1,18 @@
-STATUS 13:52 | now: interface at b29c4f6 (internal; INBOX 13:30: I apply M312's CK theorem myself); building the geometric part | since last: start | next: map G, local inverse, label, field, equilibrium; merge M312's CK statement when it lands
+STATUS 14:25 | now: proving strength_deriv_join, then exists_collar | since last: merged origin/swarm (X320); exists_circularVacuumSolution PROVED from QS.CauchyKovalevskaya (potential route, no normalCoordinates); collar assembled (5821047): equilibrium, label, charts, QS, translation, unit strength proved | next: the two named lemmas in QS/Proofs/CircularVacuumJoin.lean; X318 circularVacuum
 
 # M313 notes (`circularVacuumCollar`, whole proof)
+
+## Since 13:58 (new plan, X320 merged)
+
+- `QS.exists_circularVacuumSolution` (QS/Proofs/CircularVacuumExistence.lean) is PROVED from
+  `QS.CauchyKovalevskaya` alone: potential `u` with `ρ²/2 = 9/4 + uₛ`, `z = uₜ`, equation
+  `uₜₜ = -uₛₛ/(2(9/4+uₛ))`, data `g = 2 sin θ + sin 2θ / 8`, `h = sin θ`. No flux-coordinate
+  recovery from ψ is needed, and `QS.CK.normalCoordinates` is not used.
+- Modules: CircularVacuumMap (G, dG, dual covectors H, E, A), CircularVacuumField (collar,
+  preimage, label, field, IFT local inverse, curl/div, IsEquilibrium, IsRegularLabel),
+  CircularVacuumJoin (join facts, the two open lemmas), CircularVacuumCollar (assembly).
+- Open (named, `sorry`): `exists_collar` (thin collar: |∂θY|>0 and injectivity mod 2π for small
+  |t|, compactness) and `strength_deriv_join` (d|B|² = -2/ρ d lab on t = 0).
 
 ## Internal interface
 
