@@ -1,0 +1,36 @@
+orders 0..1: 18 real equations
+solved b11 from Q2 xi^1 im | value terms 0 | nonzero equations left 17
+solved c21 from C32 xi^1 im | value terms 0 | nonzero equations left 15
+solved e31 from C43 xi^0 re | value terms 1 | nonzero equations left 14
+solved e13 from C43 xi^1 re | value terms 1 | nonzero equations left 13
+solved r3 from C42 xi^1 im | value terms 0 | nonzero equations left 11
+solved b20 from Q2 xi^0 re | value terms 6 | nonzero equations left 10
+solved b02 from Q2 xi^1 re | value terms 6 | nonzero equations left 9
+solved c30 from C32 xi^0 re | value terms 19 | nonzero equations left 8
+solved I4 from Q3 xi^0 re | value terms 9 | nonzero equations left 7
+solved c12 from C32 xi^1 re | value terms 19 | nonzero equations left 6
+solved e40 from Q4 xi^0 re | value terms 47 | nonzero equations left 5
+solved e22 from C42 xi^0 re | value terms 48 | nonzero equations left 4
+solved e04 from C43 xi^1 im | value terms 62 | nonzero equations left 3
+solved pp2 from C42 xi^1 re | value terms 59 | nonzero equations left 2
+solved s3 from Q4 xi^1 re | value terms 57 | nonzero equations left 1
+
+VALUE b11 (from Q2 xi^1 im) = 0
+VALUE c21 (from C32 xi^1 im) = 0
+VALUE e31 (from C43 xi^0 re) = 0
+VALUE e13 (from C43 xi^1 re) = 0
+VALUE r3 (from C42 xi^1 im) = 0
+VALUE b20 (from Q2 xi^0 re) = -1/4*ni^2*pp + 1/2*ni*I2 + 1/12*v - 1/2*I2^2 - 1/2*pp + 5/8
+VALUE b02 (from Q2 xi^1 re) = -3/4*ni^2*pp + 3/2*ni*I2 - 1/12*v - 1/2*I2^2 - 1/2*pp - 1/8
+VALUE c30 (from C32 xi^0 re) = 1/8*n^2*v + 9/8*n^2 - 1/12*n*v*I2 - 29/16*n*I2 + 3/32*ni^4*pp^2 - 3/8*ni^3*I2*pp - 13/96*ni^2*v*pp + 5/16*ni^2*I2^2*pp + 3/8*ni^2*I2^2 - 5/96*ni^2*pp + 13/48*ni*v*I2 - 5/8*ni*I2^3 - 5/8*ni*I2*pp + 29/48*ni*I2 + 1/144*v^2 - 7/192*v + 43/96*I2^2 + 7/8*pp + 85/384
+VALUE I4 (from Q3 xi^0 re) = 1/24*n*v^2 + 5/32*n + 1/8*ni^3*pp^2 - ni^2*I2*pp + 3/2*ni*I2^2 + 5/8*ni*pp - 1/2*I2^3 - 1/4*I2*pp - 3/4*I2
+VALUE c12 (from C32 xi^1 re) = -3/8*n^2*v - 23/8*n^2 + 1/4*n*v*I2 + 71/16*n*I2 - 9/32*ni^4*pp^2 + 9/8*ni^3*I2*pp - 17/96*ni^2*v*pp + 1/16*ni^2*I2^2*pp - 9/8*ni^2*I2^2 - 23/32*ni^2*pp + 17/48*ni*v*I2 - 1/8*ni*I2^3 - 1/8*ni*I2*pp + 31/16*ni*I2 + 1/144*v^2 - 9/64*v - 27/32*I2^2 - 9/8*pp - 13/128
+VALUE e40 (from Q4 xi^0 re) = -63/4*n^6*v - 189/2*n^6 + 15*n^5*v*I2 + 873/4*n^5*I2 + 9/16*n^4*v^2 - 35/4*n^4*v*I2^2 + 1033/160*n^4*v - 1041/8*n^4*I2^2 - 63*n^4*pp - 131/64*n^4 - 3/8*n^3*v^2*I2 + 5/2*n^3*v*I2^3 - 5421/320*n^3*v*I2 + 171/4*n^3*I2^3 + 93/2*n^3*I2*pp - 33/20*n^3*I2 + 1/8*n^2*v^2*I2^2 + 73/640*n^2*v^2 - 1/2*n^2*v*I2^4 + 7789/960*n^2*v*I2^2 + 267/32*n^2*v*pp + 13961/3840*n^2*v - 21/4*n^2*I2^4 - 77/4*n^2*I2^2*pp - 10421/1920*n^2*I2^2 + 497/80*n^2*pp + 8737/960*n^2 - 9/80*n*v^2*I2 - 11/5*n*v*I2^3 - 179/32*n*v*I2*pp - 243/80*n*v*I2 + n*I2^5 + 5/2*n*I2^3*pp + 2587/320*n*I2^3 - 221/32*n*I2*pp - 22483/1280*n*I2 + 89/1 ...[86 terms]
+VALUE e22 (from C42 xi^0 re) = -63/2*n^6*v - 189*n^6 + 30*n^5*v*I2 + 873/2*n^5*I2 + 9/8*n^4*v^2 - 35/2*n^4*v*I2^2 + 601/80*n^4*v - 1041/4*n^4*I2^2 - 126*n^4*pp - 3843/32*n^4 - 3/4*n^3*v^2*I2 + 5*n^3*v*I2^3 - 5037/160*n^3*v*I2 + 171/2*n^3*I2^3 + 93*n^3*I2*pp + 2749/10*n^3*I2 + 1/4*n^2*v^2*I2^2 + 481/320*n^2*v^2 - n^2*v*I2^4 + 7453/480*n^2*v*I2^2 + 267/16*n^2*v*pp + 41777/1920*n^2*v - 21/2*n^2*I2^4 - 77/2*n^2*I2^2*pp - 56999/320*n^2*I2^2 - 2831/40*n^2*pp + 8043/160*n^2 - 43/40*n*v^2*I2 - 67/15*n*v*I2^3 - 179/16*n*v*I2*pp - 9101/240*n*v*I2 + 2*n*I2^5 + 5*n*I2^3*pp + 10859/160*n*I2^3 + 771/16*n*I2*pp - 77711/640*n*I2 + 373/640* ...[85 terms]
+VALUE e04 (from C43 xi^1 im) = -63/4*n^6*v - 189/2*n^6 + 15*n^5*v*I2 + 873/4*n^5*I2 + 9/16*n^4*v^2 - 35/4*n^4*v*I2^2 - 2327/160*n^4*v - 1041/8*n^4*I2^2 - 63*n^4*pp - 8195/64*n^4 - 3/8*n^3*v^2*I2 + 5/2*n^3*v*I2^3 + 979/320*n^3*v*I2 + 171/4*n^3*I2^3 + 93/2*n^3*I2*pp + 5787/20*n^3*I2 + 1/8*n^2*v^2*I2^2 + 793/640*n^2*v^2 - 1/2*n^2*v*I2^4 - 1137/320*n^2*v*I2^2 + 267/32*n^2*v*pp + 90361/3840*n^2*v - 21/4*n^2*I2^4 - 77/4*n^2*I2^2*pp - 343541/1920*n^2*I2^2 - 6223/80*n^2*pp + 49477/960*n^2 - 69/80*n*v^2*I2 + 17/15*n*v*I2^3 - 179/32*n*v*I2*pp - 27997/720*n*v*I2 + n*I2^5 + 5/2*n*I2^3*pp + 20827/320*n*I2^3 + 1763/32*n*I2*pp - 497969/38 ...[86 terms]
+VALUE pp2 (from C42 xi^1 re) = 63*n^6*v + 378*n^6 - 60*n^5*v*I2 - 873*n^5*I2 - 9/4*n^4*v^2 + 35*n^4*v*I2^2 - 437/8*n^4*v + 1041/2*n^4*I2^2 + 252*n^4*pp - 1965/16*n^4 + 3/2*n^3*v^2*I2 - 10*n^3*v*I2^3 + 1545/16*n^3*v*I2 - 171*n^3*I2^3 - 186*n^3*I2*pp + 304*n^3*I2 - 1/2*n^2*v^2*I2^2 + 27/32*n^2*v^2 + 2*n^2*v*I2^4 - 2381/48*n^2*v*I2^2 - 267/8*n^2*v*pp + 1343/192*n^2*v + 21*n^2*I2^4 + 77*n^2*I2^2*pp - 4957/32*n^2*I2^2 - 437/4*n^2*pp + 7*n^2 - 5/12*n*v^2*I2 + 83/6*n*v*I2^3 + 179/8*n*v*I2*pp - 671/32*n*v*I2 - 4*n*I2^5 - 10*n*I2^3*pp + 437/16*n*I2^3 + 717/8*n*I2*pp - 1431/64*n*I2 - 51/32*ni^4*pp^3 + 153/16*ni^3*I2*pp^2 + 89/32*ni^2 ...[57 terms]
+VALUE s3 (from Q4 xi^1 re) = 81*n^5*v + 216*n^5 - 108*n^4*v*I2 - 963/2*n^4*I2 - 9/8*n^3*v^2 + 72*n^3*v*I2^2 - 105/2*n^3*v + 1371/4*n^3*I2^2 + 108*n^3*pp - 1485/16*n^3 + 3/4*n^2*v^2*I2 - 24*n^2*v*I2^3 + 631/8*n^2*v*I2 - 297/2*n^2*I2^3 - 99*n^2*I2*pp + 3375/16*n^2*I2 + 5/144*n*v^3 - 1/4*n*v^2*I2^2 + 89/192*n*v^2 + 4*n*v*I2^4 - 3725/96*n*v*I2^2 - 47/2*n*v*pp + 2327/384*n*v + 67/2*n*I2^4 + 111/2*n*I2^2*pp - 1873/16*n*I2^2 - 243/4*n*pp + 785/128*n - 33/32*ni^5*pp^3 + 99/16*ni^4*I2*pp^2 + 13/8*ni^3*v*pp^2 - 15/16*ni^3*I2^2*pp^2 - 99/8*ni^3*I2^2*pp - 145/32*ni^3*pp^2 - 13/2*ni^2*v*I2*pp + 15/4*ni^2*I2^3*pp + 33/4*ni^2*I2^3 + 89/ ...[57 terms]
+
+REMAINING 1 equations; unknowns still present: ['I2', 'n', 'ni', 'pp', 'v']
+not solved (free or constrained by the remaining equations): ['I2', 'pp', 'g2r', 'g2i']
+LEFT Q3 xi^1 re terms 19 :: -27/2*n^4*v - 24*n^4 + 9*n^3*v*I2 + 75/2*n^3*I2 - 3*n^2*v*I2^2 + 33/16*n^2*v - 55/8*n^2*I2^2 - 12*n^2*pp + 91/32*n^2 - 9/4*n*v*I2 + 5/2*n*I2^3 + 3*n*I2*pp - 9/2*n*I2 - 3/8*ni^2*pp^2 + 3/2*ni*I2*pp + 9/8*v*pp - 5/4*I2^2*pp - 3/2*I2^2 - 3/4*pp

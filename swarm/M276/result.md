@@ -15,7 +15,11 @@ What this file contains instead:
 3. one new exact computation, the complex null conic (§2.3). It was meant as a possible complex control for the
    P5 first-pair exclusion. It is not one: the first pair dies there by exactly X165's three residues. Two linear
    combinations of the top coefficients of two P5 rows each equal the pair amplitude times a unit;
-4. what I would try next (§7).
+4. a second new exact computation (§2.4): the brief's linear control at $n=2$ (returnmode) exists for every $n$
+   and for a one-parameter family of polarizations, and none of the eight polarizations tested has a second-order
+   lift, for $n=1,\dots,12$. At $n=2$ my series reproduce X312's formula for $p'$ and its three numerators of
+   degree eleven;
+5. what I would try next (§7).
 
 Evidence words: **exact** = exact computer algebra with script and output in this directory, internally checked
 only; **hand** = derived by hand here, not machine-checked; **heuristic** = a reading, no proof. Nothing below was
@@ -207,7 +211,76 @@ pole in the present proof ($Y/p_d\to j$, $X_*=s_0-jn/K$ in
 inside the place analysis; it is not a step toward replacing it. What it adds is that on this model the three
 numbers are exact, need no limit, and do not depend on reality.
 
-### 2.4 Elementary identities on the physical filling (hand)
+### 2.4 First-harmonic waves on a circle: linear modes for every $n$, no second-order lift (exact)
+
+Scripts [circlewave.py](circlewave.py), [circlelift.py](circlelift.py), [nulllinear.py](nulllinear.py); outputs
+[circlewave_return.txt](circlewave_return.txt), [circlewave_null.txt](circlewave_null.txt),
+[circlelift_return.txt](circlelift_return.txt), [circlelift_null.txt](circlelift_null.txt),
+[circlelift_directions.txt](circlelift_directions.txt), [circlelift_oblique.txt](circlelift_oblique.txt),
+[nulllinear_1.txt](nulllinear_1.txt).
+
+**Setup**, as in [X312 returnmode](../X312/returnmode.md) but with $n$ free. Background: $K=1$,
+$x=p=Y=0$, real constants; it is a circle when $I_2=n$. One-sided series in $\xi$, $D\xi=jn\xi$:
+$$
+ K=1+\xi+U\xi^2,\quad x=x_1\xi+S\xi^2,\quad (a,b)=jnv\,\xi(1,-j),\quad (a_3,b_3)=\mathrm{al}_3\xi(1,-j),\quad
+ (c,d)=\mathrm{ga}\,\xi^2(1,-j),
+$$
+with $p$ from $p=D\log k+x$ and $Y$ from Riccati. The real part of the first-order terms is a real first variation
+with the real rotating pair $nv(-\sin nl,\cos nl)$. Two waves:
+
+- **return**: $x_1=0$ (no variation of $\sigma$ and $\tau$; X312's wave, there with $n=2$);
+- **null**: $x_1=jn$ (the first-order part of the null conic; $\delta Y=j\,\delta p$, $\delta\tau=-\tfrac n2\xi$).
+
+**Orders $\xi^0,\xi^1$** (18 real equations, real unknowns). All constants are solved with unit pivots and one
+real equation remains. With $I_2=n$:
+
+- return: $\displaystyle \mathrm{pp}=-\frac{n^2\,(156n^2v-84n^2+16v^2-46v+45)}{2\,(66n^2+4v-9)}$;
+- null: $\displaystyle v=\frac{292n^6-328n^4\mathrm{pp}-101n^4+24n^2\mathrm{pp}-12\,\mathrm{pp}^2}{6n^2\,(40n^4+n^2-6\,\mathrm{pp})}$.
+
+So **the linearized P5 equations on a circle admit a first pair for every $n$**, in both polarizations, with
+nonzero pressure slope. Where the denominator vanishes there is no solution: the numerator there is
+$-\tfrac92n^2(396n^4-36n^2+5)$, respectively $-\tfrac43n^4(2040n^4-278n^2+73)$, and neither has a real zero.
+
+**Order $\xi^2$** (the second harmonic at second order in the amplitude). The six rows are linear in the complex
+unknowns $U,S,\mathrm{ga}$; no constant is left free. $C_{32}$ contains $\mathrm{ga}$ with the coefficient $j/2$
+and gives it. For each P5 row the $3\times3$ determinant with $Q_2,Q_3$ must vanish. After the linear relation is
+used, the three determinants are, up to units, real polynomials of degree 11 in $v$ (return) or in $\mathrm{pp}$
+(null), of degree 28 or 48 in $n$.
+
+- Their gcd in $\mathbb Q[n,\cdot]$ is a constant times $n^{10}$, also pairwise. So for generic $n$ any two P5 rows
+  already obstruct the lift.
+- For each $n=1,\dots,12$ the gcd of the three univariate polynomials is a constant. **For these $n$ neither wave
+  has a second-order lift, for any value of the remaining parameter.**
+- Each determinant alone has odd degree 11, hence a real zero for every real $n$: with only one P5 row imposed at
+  second order, a real lift is not excluded by this test (I did not check the solvability of $U,S$ there).
+
+**Other directions** $x_1=n(r+js)$ with rational $r,s$.
+
+- $r=0$, $s\in\{\tfrac12,2,-\tfrac12,-2,3,\tfrac13\}$ (circlelift_directions.txt): again one real relation between
+  $n,\mathrm{pp},v$ at first order, so a linear first-pair mode exists for every $n$. Again no second-order lift
+  for $n=1,\dots,12$. For five of these values the relation is quadratic in $\mathrm{pp}$ and the test is by
+  resultants in $\mathrm{pp}$, whose gcd is a constant for each $n$. So the return wave ($s=0$) and the null wave
+  ($s=1$) are two members of a one-parameter family of polarizations.
+- $r\ne0$, three samples (circlelift_oblique.txt): three real relations between $n,\mathrm{pp},v$ remain at
+  first order, with no common factor. For given $n$ that is three equations for $\mathrm{pp},v$, so a linear
+  first-pair mode exists at most for isolated values. I did not look for those.
+
+**Cross-checks (internal).**
+
+- At $n=2$ the return relation is $\mathrm{pp}=-2(4C^2+289C-291)/(2C+255)$ with $C=nv$: X312's formula for $p'$,
+  from a different row engine (X312 used Meridian and metric flatness; here X162's `cartesian.py`).
+- At $n=2$ the three numerators have degree eleven in $C$ and gcd one, as stated in returnmode.md. Their
+  coefficients are in circlelift_return.txt.
+- The null wave at orders $\xi^0,\xi^1$ was computed twice, from the polynomial ansatz of §2.3 (nulllinear.py)
+  and from truncated series (circlewave.py): the same remaining equation.
+
+**Scope.** Eight values of the polarization $s$, not $s$ as a symbol: with $r,s$ symbolic the unit-pivot
+elimination stops at nine real equations ([circlewave_free.txt](circlewave_free.txt)), which I did not solve. So
+this is not yet the statement for all first-harmonic waves. For $n>12$ only the generic statement is available,
+and only for $s\in\{0,1,-2\}$. Spatial closure of the first variation was not examined for $s\ne0$. Like
+returnmode, this is a statement about formal deformations of a circle, not about equilibria far from one.
+
+### 2.5 Elementary identities on the physical filling (hand)
 
 None of these is used for a proof. They are the dictionary I worked with.
 
@@ -238,7 +311,7 @@ satisfy every P4 statement.
 
 | Identity | Why it gives nothing | Satisfied by |
 |---|---|---|
-| Action and period, $dc=-T\,dp$, and its variations in the label | $\tilde\lambda$ never enters (§2.4) | §5 controls; this is "circulation alone" of [returnarea (2)](../X312/returnarea.md) |
+| Action and period, $dc=-T\,dp$, and its variations in the label | $\tilde\lambda$ never enters (§2.5) | §5 controls; this is "circulation alone" of [returnarea (2)](../X312/returnarea.md) |
 | Return of the linearized flow written as holonomy plus area on the strain half-plane | Same data as the signed-area identity of X312 | §5 controls |
 | Field-period map $l\mapsto l+2\pi/n$ and the half-turn symmetry | They preserve a first pair | X165 P4 first-pair family (even Frenet data) |
 | Weighted solvability of the $Q$ rows: $D(\mu c_1)=-(m-1)n\mu c_0$, $\mu=e^{-2\int p}$ | At $m=2$ it is $Q_2$ itself; it defines the pair (§2.1) | X165 P4 first-pair family |
@@ -264,8 +337,10 @@ $C_{43}$ (X165, $v=36/37$), over $\mathbb C$ for each of the three (§2.3). So a
 beside P4 fails on X165's real member. One that uses only $C_{42}$, or only $Q_4$, fails if it does not use
 reality; I know no real control for those two. Otherwise two of the three rows must be used together.
 
-**New control?** None that is stronger than the known ones. The null conic at P4 is a complex P4 solution with a
-first pair and $G=0$; X165's real families already cover P4.
+**New controls.** At the linear level, yes (§2.4): the $n=2$ control of the brief exists for every $n$ and for
+a one-parameter family of polarizations. An argument that is linear in the wave fails at every $n$, not only at $n=2$. Beyond the
+linear level, none: the null conic at P4 is a complex P4 solution with a first pair and $G=0$, and X165's real
+families already cover P4.
 
 ## 4. What this says about the structure
 
@@ -281,6 +356,11 @@ first pair and $G=0$; X165's real families already cover P4.
   finite-dimensional space. On the null conic the part outside the space is the coefficient of $k^4$: the
   functions that carry the new constants only reach $k^2$, and the one sinusoid that reaches further, $\xi^3$, is
   removed by the coefficient of $k^6$.
+- **Near a circle the exclusion is a second-order effect** (exact for the eight waves of §2.4, $n\le12$). The
+  linear problem always has first-pair solutions. The obstruction is the second harmonic at second order in the
+  amplitude, and generically any two of the three P5 rows carry it. This is the same pattern as on the conics
+  (the coefficient of $k^4\sim\xi^2$) and agrees with the brief's remark that the degree-four equations must enter
+  nonlinearly in the wave.
 - **The pairs are first integrals** (a reading of §2.1). Each row says that the residual of the particular
   equation is itself transported: $Q_2^0$, $C_{32}^0$, $C_{43}^0$ are sinusoids of the allowed speeds with constant
   amplitudes. So the pairs are first integrals of the pair-free equations for the axis data, and item 1 says that
@@ -304,7 +384,7 @@ excluded at P5 as well. On this one family definiteness is not what kills the fi
 
 - No proof of item 1 or item 2, and no partial theorem.
 - Class A is a negative with controls. Class B is weaker: "I found no use", not "no use exists".
-- §2.3 is exact but concerns one ansatz. §2.4 is by hand; the whole-solid identity was derived twice by hand and
+- §2.3 is exact but concerns one ansatz, §2.4 two directions of first-order waves. §2.5 is by hand; the whole-solid identity was derived twice by hand and
   checked at first order on the axis, nothing more.
 - Runs stopped by a limit (unfinished, no result taken from them):
   - [nullsolve.py](nullsolve.py), a general Gröbner basis of the 43 null-conic equations in Singular: stopped by
@@ -313,20 +393,24 @@ excluded at P5 as well. On this one family definiteness is not what kills the fi
   - the first version of nullcheck.py hung in a symbolic gcd over algebraic numbers and was stopped by the run
     limit. The version in this directory uses resultants only and finished.
 - Pending cluster requests: none. The cluster was not used.
-- Tooling: one compound shell command (write a script, create `scratch/`, edit in place, run) was denied by the
-  permission mode. I did not retry it; scripts were written directly into `swarm/M276/` and run with plain
-  `swarm/sw run M276 <script>`. Because of that the runs used the default memory cap of `swarm/sw run`, not an
-  explicit 2 GB setting; the largest run stayed under 0.4 GB.
+- Tooling: three shell commands were denied by the permission mode.
+  - In the first hour: one compound command (write a script, create `scratch/`, edit in place, run). I did not
+    retry it; scripts were written directly into `swarm/M276/` and run with plain `swarm/sw run M276 <script>`.
+    Because of that the runs used the default memory cap of `swarm/sw run`, not an explicit 2 GB setting; the
+    largest run stayed under 0.4 GB.
+  - Near the end: two commands that ran circlelift.py and piped its output through a `sed` range filter. The
+    same runs with `tail` in place of that filter were accepted, so the filter was the cause. I dropped it. The
+    denied commands did not run anything.
 
 ## 7. Not pursued, and what I would try next
 
-1. **A row identity for the amplitude** (1–2 days, workstation). Expand the six rows to second order in the
-   amplitude of a general first-harmonic deformation of a circle with a first pair, with all free constants
-   kept, and look for the two combinations of §2.3 in the second harmonic. X312's
-   [returnmode](../X312/returnmode.md) found that its $n=2$ variation has no second-order lift, by three minors
-   with gcd one. The combinations of §2.3 may be the reason, and would say which combination of the three rows to
-   study in general. If such a combination exists off the conics, it is the pointwise input for a periodic
-   integral argument.
+1. **The general first-harmonic wave on a circle** (a day, workstation). §2.4 samples eight polarizations.
+   Do the same with $s$ as a symbol (pivots like $1+s$ are no longer units; localize at them), and settle the
+   isolated solutions with $r\ne0$. If no wave lifts, the first pair is excluded to second order around every
+   circle, for every $n$: a perturbative form of item 1 that uses no place analysis.
+   Then look in the three determinants for the combinations of §2.3 ($3j\,C_{43}+C_{42}$, $Q_4+2n\,C_{42}$); a
+   combination that isolates $v$ for all waves would be the pointwise input for a periodic integral argument.
+   Also: a proof for all integer $n$ of what §2.4 checks for $n\le12$ (resultants in $n$; minutes to hours).
 2. **The whole branch $G=0$** (cluster; size unknown, I would start at 64 GB). By §2.2 it is a polynomial vector
    field on $(k,x,p,a,b)$ with the rows as constraints. A differential elimination there decides whether any
    complex P5 germ with $G=0$ carries a first pair. Expected: none. "None" removes the use of definiteness at

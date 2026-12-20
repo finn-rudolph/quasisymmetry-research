@@ -1,0 +1,39 @@
+REMAINING 3 real equations at orders 0, 1; unknowns present: ['I2', 'n', 'ni', 'pp', 'v']
+not solved: ['I2', 'pp']
+==== circlelift, mode x1=1/2,1/3 with I2 = n
+linear constraints: 3
+L = -5917/876*n^4*v + 56453/10512*n^4 - 7309/31974*n^2*v^2 + 96971/95922*n^2*v - 4115/584*n^2*pp - 864785/383688*n^2 + 703/95922*ni^2*pp^2 + 48053/95922*v*pp + 112693/191844*pp
+L = 439/584*n^4*v - 34097/7008*n^4 - 2717/21316*n^2*v^2 + 24211/63948*n^2*v + 5769/1168*n^2*pp + 236837/255792*n^2 + 20465/63948*ni^2*pp^2 - 24989/63948*v*pp - 81445/127896*pp
+L = 88055/219*n^6*v - 2698493/8760*n^6 + 15365047/639480*n^4*v^2 - 6823238201/23021280*n^4*v + 5867081/13140*n^4*pp + 20897174087/46042560*n^4 + 10977463/7780340*n^2*v^3 + 215218633/140046120*n^2*v^2 + 137892685/2302128*n^2*v*pp - 5653704683/840276720*n^2*v - 3891416267/7673760*n^2*pp - 30469546439/336110688*n^2 + 534440456/52517295*ni^4*pp^3 - 809346779/105034590*ni^2*v*pp^2 - 14817926363/420138360*ni^2*pp^2 - 58473
+more than one linear constraint in (n, pp, v): numerators and their gcd
+   constraint degrees (n, v, pp): (6, 2, 2) terms 9
+   constraint degrees (n, v, pp): (6, 2, 2) terms 9
+   constraint degrees (n, v, pp): (10, 3, 3) terms 19
+   gcd of the constraints: 1
+STOP: no second-order test for this direction
+REMAINING 3 real equations at orders 0, 1; unknowns present: ['I2', 'n', 'ni', 'pp', 'v']
+not solved: ['I2', 'pp']
+==== circlelift, mode x1=1,0 with I2 = n
+linear constraints: 3
+L = -5/8*n^3 + 1/24*n*v^2 - 1/12*n*v + 3/4*n*pp + 1/32*n + 1/24*ni*v*pp - 1/16*ni*pp
+L = -13/2*n^4*v + 7/2*n^4 - 1/3*n^2*v^2 + 15/8*n^2*v - 11/2*n^2*pp - 31/16*n^2 + 7/8*pp
+L = -306/5*n^6*v - 1004/15*n^6 - 439/90*n^4*v^2 + 2773/90*n^4*v + 652/15*n^4*pp + 8017/180*n^4 - 233/180*n^2*v^3 + 773/360*n^2*v^2 - 124/45*n^2*v*pp + 251/60*n^2*v - 2779/45*n^2*pp - 209/60*n^2 + 32/15*ni^2*v*pp^2 - 17/5*ni^2*pp^2 - 59/60*v^2*pp - 211/30*v*pp + 1264/45*pp^2 + 17/3*pp
+more than one linear constraint in (n, pp, v): numerators and their gcd
+   constraint degrees (n, v, pp): (4, 2, 1) terms 7
+   constraint degrees (n, v, pp): (4, 2, 1) terms 7
+   constraint degrees (n, v, pp): (8, 3, 2) terms 18
+   gcd of the constraints: 1
+STOP: no second-order test for this direction
+REMAINING 3 real equations at orders 0, 1; unknowns present: ['I2', 'n', 'ni', 'pp', 'v']
+not solved: ['I2', 'pp']
+==== circlelift, mode x1=-1/3,2 with I2 = n
+linear constraints: 3
+L = -739/82*n^4*v + 6511/369*n^4 + 929/10086*n^2*v^2 - 11917/10086*n^2*v - 4595/246*n^2*pp - 195625/40344*n^2 - 5993/5043*ni^2*pp^2 + 15839/10086*v*pp + 36149/20172*pp
+L = -233/492*n^4*v + 11483/4428*n^4 + 829/30258*n^2*v^2 - 1949/5043*n^2*v - 923/369*n^2*pp - 64853/121032*n^2 - 15685/60516*ni^2*pp^2 + 3169/20172*v*pp + 34445/121032*pp
+L = 97196/6519*n^6*v - 850474/293355*n^6 - 1490167/8018370*n^4*v^2 - 895215047/144330660*n^4*v + 237028/32595*n^4*pp + 1131910927/144330660*n^4 - 5902391/1972519020*n^2*v^3 + 786481691/3945038040*n^2*v^2 - 1413176/801837*n^2*v*pp - 905767631/657506340*n^2*v - 152526617/24055110*n^2*pp - 1076015921/394503804*n^2 + 52004353/164376585*ni^4*pp^3 - 5928647/54792195*ni^2*v*pp^2 - 1699519141/1972519020*ni^2*pp^2 - 11249399/
+more than one linear constraint in (n, pp, v): numerators and their gcd
+   constraint degrees (n, v, pp): (6, 2, 2) terms 9
+   constraint degrees (n, v, pp): (6, 2, 2) terms 9
+   constraint degrees (n, v, pp): (10, 3, 3) terms 19
+   gcd of the constraints: 1
+STOP: no second-order test for this direction

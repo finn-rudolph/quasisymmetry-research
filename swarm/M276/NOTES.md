@@ -1,4 +1,4 @@
-STATUS 05:22 | now: final pass on result.md | since last: scope lemma for the null conic (one-sided pairs are forced), P5 constants enter through the entries of M (p5profiles.py), result.md extended | next: final sync and return; no runs are going
+STATUS 05:33 | now: writing the circle-wave results into result.md and checking it | since last: linear first-pair modes on a circle for every n (circlewave.py; reproduces X312 returnmode at n=2), no second-order lift for 8 polarizations and n<=12 (circlelift.py) | next: final read of result.md, sync, return; no runs are going
 
 # M276 notes
 
@@ -37,6 +37,16 @@ Start 03:52 EST 20 Dec; deadline 07:52.
   Q4[4] + 2n C42[4] = -9j n^3 al; X165's constants at A = 1 lie on the P4 curve; each single P5 row is compatible
   with a first pair over C.
 
+- **Waves on a circle** (`circlewave.py`, `circlelift.py`, `nulllinear.py`; exact). Background K=1, I2=n.
+  One-sided series through xi^2 with K = 1 + xi + U xi^2, x = x1 xi + S xi^2, pair j n v xi (1,-j).
+  x1 = j n s: one real relation between (n, pp, v) at orders 0, 1, so a linear first-pair mode for every n
+  (s=0 is X312's returnmode: at n=2 pp = -2(4C^2+289C-291)/(2C+255), C = n v, reproduced). At order xi^2 the three
+  P5 determinants have no common zero for n = 1..12 (s in {0, 1, 1/2, 2, -1/2, -2, 3, 1/3}); for s in {0, 1, -2}
+  also gcd = const * n^k in Q[n, .]. With a real part of x1 three relations remain at first order (no generic
+  linear mode).
+- Denied calls near the end: two commands with a `sed` range filter containing `====`; the same runs with `tail`
+  were accepted. Outputs are read with tail/grep/Read.
+
 ## Dead ends (with the reason)
 
 - Killing momenta `B.xi` on closed lines: `oint xi.grad P dt = 0` is `oint d(B.xi) = 0`; true for every field with
@@ -69,8 +79,9 @@ not repeat it: scripts are written with the Write tool into `swarm/M276/` only, 
 
 ## Next steps (if the lane were continued)
 
-1. Second-order expansion around a circle with a general first-harmonic deformation and a first pair; look for
-   the combinations 3j C43 + C42 and Q4 + 2n C42 of the null conic in the second harmonic (1-2 days, workstation).
+1. The circle-wave test with the polarization s as a symbol, and the isolated solutions with Re x1 != 0; then the
+   statement for all integer n (resultants in n). Look for the combinations 3j C43 + C42 and Q4 + 2n C42 of the
+   null conic in the three determinants.
 2. Differential elimination on the whole branch G = 0 (polynomial vector field on (k, x, p, a, b) by `nullbranch.py`);
    cluster, size unknown.
 3. Off-shell monodromy of the Newton flow along the closed lines (idea only).

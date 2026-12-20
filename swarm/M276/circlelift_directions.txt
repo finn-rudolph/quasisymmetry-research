@@ -1,0 +1,137 @@
+==== circlelift, mode x1=0,1/2 with I2 = n
+linear constraints: 1
+L = -55/8*n^4*v + 95/16*n^4 - 17/108*n^2*v^2 + 121/216*n^2*v - 59/8*n^2*pp - 65/27*n^2 - 5/108*ni^2*pp^2 + 77/108*v*pp + 25/54*pp
+DELTA terms 16
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+L has degree 2 in pp: test by resultants in pp, one n at a time
+nonzero real parts of the numerators: 3
+n = 1: 3 resultants, degrees in v [12, 12, 12] | gcd: 26121388032 | no lift
+n = 2: 3 resultants, degrees in v [12, 12, 12] | gcd: 56095253661782900736 | no lift
+n = 3: 3 resultants, degrees in v [12, 12, 12] | gcd: 7377451514118100795392 | no lift
+n = 4: 3 resultants, degrees in v [12, 12, 12] | gcd: 941122187258522670754430976 | no lift
+n = 5: 3 resultants, degrees in v [12, 12, 12] | gcd: 1556956054687500000000000000 | no lift
+n = 6: 3 resultants, degrees in v [12, 12, 12] | gcd: 15842956490481462598920113750016 | no lift
+n = 7: 3 resultants, degrees in v [12, 12, 12] | gcd: 5004367684540150374515433848832 | no lift
+n = 8: 3 resultants, degrees in v [12, 12, 12] | gcd: 15789410218028682688143971441442816 | no lift
+n = 9: 3 resultants, degrees in v [12, 12, 12] | gcd: 2083610211543426835134599980695552 | no lift
+n = 10: 3 resultants, degrees in v [12, 12, 12] | gcd: 3343537668096000000000000000000000000 | no lift
+n = 11: 3 resultants, degrees in v [12, 12, 12] | gcd: 257288689236240268383916301986086912 | no lift
+n = 12: 3 resultants, degrees in v [12, 12, 12] | gcd: 265800703119409442018004115128588435456 | no lift
+==== circlelift, mode x1=0,2 with I2 = n
+linear constraints: 1
+L = -9*n^4*v + 35/2*n^4 + 5/54*n^2*v^2 - 65/54*n^2*v - 37/2*n^2*pp - 1045/216*n^2 - 32/27*ni^2*pp^2 + 85/54*v*pp + 191/108*pp
+DELTA terms 16
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+L has degree 2 in pp: test by resultants in pp, one n at a time
+nonzero real parts of the numerators: 3
+n = 1: 3 resultants, degrees in v [12, 12, 12] | gcd: 208971104256 | no lift
+n = 2: 3 resultants, degrees in v [12, 12, 12] | gcd: 7011906707722862592 | no lift
+n = 3: 3 resultants, degrees in v [12, 12, 12] | gcd: 59019612112944806363136 | no lift
+n = 4: 3 resultants, degrees in v [12, 12, 12] | gcd: 117640273407315333844303872 | no lift
+n = 5: 3 resultants, degrees in v [12, 12, 12] | gcd: 12455648437500000000000000000 | no lift
+n = 6: 3 resultants, degrees in v [12, 12, 12] | gcd: 1980369561310182824865014218752 | no lift
+n = 7: 3 resultants, degrees in v [12, 12, 12] | gcd: 40034941476321202996123470790656 | no lift
+n = 8: 3 resultants, degrees in v [12, 12, 12] | gcd: 1973676277253585336017996430180352 | no lift
+n = 9: 3 resultants, degrees in v [12, 12, 12] | gcd: 16668881692347414681076799845564416 | no lift
+n = 10: 3 resultants, degrees in v [12, 12, 12] | gcd: 417942208512000000000000000000000000 | no lift
+n = 11: 3 resultants, degrees in v [12, 12, 12] | gcd: 2058309513889922147071330415888695296 | no lift
+n = 12: 3 resultants, degrees in v [12, 12, 12] | gcd: 33225087889926180252250514391073554432 | no lift
+==== circlelift, mode x1=0,-1/2 with I2 = n
+linear constraints: 1
+L = -57/8*n^3*v + 35/16*n^3 - 15/4*n*v^2 + 55/8*n*v - 43/8*n*pp - 5/2*n - 9/4*ni^3*pp^2 - 25/4*ni*v*pp + 9/2*ni*pp
+DELTA terms 16
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+L has degree 2 in pp: test by resultants in pp, one n at a time
+nonzero real parts of the numerators: 3
+n = 1: 3 resultants, degrees in v [12, 12, 12] | gcd: 186624 | no lift
+n = 2: 3 resultants, degrees in v [12, 12, 12] | gcd: 400771988324352 | no lift
+n = 3: 3 resultants, degrees in v [12, 12, 12] | gcd: 52708129816230144 | no lift
+n = 4: 3 resultants, degrees in v [12, 12, 12] | gcd: 6723838214867131564032 | no lift
+n = 5: 3 resultants, degrees in v [12, 12, 12] | gcd: 11123657226562500000000 | no lift
+n = 6: 3 resultants, degrees in v [12, 12, 12] | gcd: 113189846897015479244685312 | no lift
+n = 7: 3 resultants, degrees in v [12, 12, 12] | gcd: 35753655725166826521172224 | no lift
+n = 8: 3 resultants, degrees in v [12, 12, 12] | gcd: 112807286079880277550182694912 | no lift
+n = 9: 3 resultants, degrees in v [12, 12, 12] | gcd: 14886332672778255280739883264 | no lift
+n = 10: 3 resultants, degrees in v [12, 12, 12] | gcd: 23887872000000000000000000000000 | no lift
+n = 11: 3 resultants, degrees in v [12, 12, 12] | gcd: 1838196510889919612939502614784 | no lift
+n = 12: 3 resultants, degrees in v [12, 12, 12] | gcd: 1899010510398158450631602331451392 | no lift
+==== circlelift, mode x1=0,-2 with I2 = n
+linear constraints: 1
+L = -5/2*n^4 - 3/2*n^2*v^2 + n^2*v - 1/2*n^2*pp + 25/8*n^2 - 7/2*v*pp - 15/4*pp
+DELTA terms 15
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+eliminate pp = -n**2*(20*n**2 + 12*v**2 - 8*v - 25)/(2*(2*n**2 + 14*v + 15))
+L1 = 0 at v = -(2*n**2 + 15)/14 | L0 there = -2*n**2*(6*n**4 + 608*n**2 - 65)/49
+PART C43 re degree in (n, v) = (32, 12), terms 88
+PART C43 im zero
+PART C42 re zero
+PART C42 im degree in (n, v) = (32, 12), terms 88
+PART Q4 re zero
+PART Q4 im degree in (n, v) = (32, 12), terms 88
+DELTA after elimination: re terms 1 im terms 18
+gcd of the 3 nonzero parts in Q[n, v]: 128*n**12
+gcd of nonzero parts 0 and 1 : 128*n**12
+gcd of nonzero parts 0 and 2 : 128*n**12
+gcd of nonzero parts 1 and 2 : 128*n**12
+n = 1: degrees in v [12, 12, 12] | gcd: 128
+n = 2: degrees in v [12, 12, 12] | gcd: 524288
+n = 3: degrees in v [12, 12, 12] | gcd: 68024448
+n = 4: degrees in v [12, 12, 12] | gcd: 2147483648
+n = 5: degrees in v [12, 12, 12] | gcd: 31250000000
+n = 6: degrees in v [12, 12, 12] | gcd: 278628139008
+n = 7: degrees in v [12, 12, 12] | gcd: 1771684761728
+n = 8: degrees in v [12, 12, 12] | gcd: 8796093022208
+n = 9: degrees in v [12, 12, 12] | gcd: 36150980669568
+n = 10: degrees in v [12, 12, 12] | gcd: 128000000000000
+n = 11: degrees in v [12, 12, 12] | gcd: 401718832220288
+n = 12: degrees in v [12, 12, 12] | gcd: 1141260857376768
+==== circlelift, mode x1=0,3 with I2 = n
+linear constraints: 1
+L = -85/8*n^4*v + 455/16*n^4 + 11/96*n^2*v^2 - 97/48*n^2*v - 239/8*n^2*pp - 845/128*n^2 - 65/32*ni^2*pp^2 + 23/12*v*pp + 95/32*pp
+DELTA terms 16
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+L has degree 2 in pp: test by resultants in pp, one n at a time
+nonzero real parts of the numerators: 3
+n = 1: 3 resultants, degrees in v [12, 12, 12] | gcd: 115964116992 | no lift
+n = 2: 3 resultants, degrees in v [12, 12, 12] | gcd: 1945555039024054272 | no lift
+n = 3: 3 resultants, degrees in v [12, 12, 12] | gcd: 32751691810479015985152 | no lift
+n = 4: 3 resultants, degrees in v [12, 12, 12] | gcd: 32640997129594987717066752 | no lift
+n = 5: 3 resultants, degrees in v [12, 12, 12] | gcd: 6912000000000000000000000000 | no lift
+n = 6: 3 resultants, degrees in v [12, 12, 12] | gcd: 549482207869837514650347896832 | no lift
+n = 7: 3 resultants, degrees in v [12, 12, 12] | gcd: 22216548329287425354823517601792 | no lift
+n = 8: 3 resultants, degrees in v [12, 12, 12] | gcd: 547625059298595101446575784722432 | no lift
+n = 9: 3 resultants, degrees in v [12, 12, 12] | gcd: 9250045137002152183263468938330112 | no lift
+n = 10: 3 resultants, degrees in v [12, 12, 12] | gcd: 115964116992000000000000000000000000 | no lift
+n = 11: 3 resultants, degrees in v [12, 12, 12] | gcd: 1142215552357279021071201122251702272 | no lift
+n = 12: 3 resultants, degrees in v [12, 12, 12] | gcd: 9218781689589163868192051140296179712 | no lift
+==== circlelift, mode x1=0,1/3 with I2 = n
+linear constraints: 1
+L = -161/24*n^4*v + 725/144*n^4 - 25/96*n^2*v^2 + 65/72*n^2*v - 53/8*n^2*pp - 2525/1152*n^2 + 7/288*ni^2*pp^2 + 35/72*v*pp + 131/288*pp
+DELTA terms 16
+NUM C43 terms 80 degrees {'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM C42 terms 80 degrees {'j': 1, 'n': 12, 'ni': 8, 'v': 6, 'pp': 6}
+NUM Q4 terms 80 degrees {'j': 1, 'n': 13, 'ni': 7, 'v': 6, 'pp': 6}
+L has degree 2 in pp: test by resultants in pp, one n at a time
+nonzero real parts of the numerators: 3
+n = 1: 3 resultants, degrees in v [12, 12, 12] | gcd: 38654705664 | no lift
+n = 2: 3 resultants, degrees in v [12, 12, 12] | gcd: 648518346341351424 | no lift
+n = 3: 3 resultants, degrees in v [12, 12, 12] | gcd: 98255075431437047955456 | no lift
+n = 4: 3 resultants, degrees in v [12, 12, 12] | gcd: 10880332376531662572355584 | no lift
+n = 5: 3 resultants, degrees in v [12, 12, 12] | gcd: 2304000000000000000000000000 | no lift
+n = 6: 3 resultants, degrees in v [12, 12, 12] | gcd: 1648446623609512543951043690496 | no lift
+n = 7: 3 resultants, degrees in v [12, 12, 12] | gcd: 7405516109762475118274505867264 | no lift
+n = 8: 3 resultants, degrees in v [12, 12, 12] | gcd: 182541686432865033815525261574144 | no lift
+n = 9: 3 resultants, degrees in v [12, 12, 12] | gcd: 27750135411006456549790406814990336 | no lift
+n = 10: 3 resultants, degrees in v [12, 12, 12] | gcd: 38654705664000000000000000000000000 | no lift
+n = 11: 3 resultants, degrees in v [12, 12, 12] | gcd: 380738517452426340357067040750567424 | no lift
+n = 12: 3 resultants, degrees in v [12, 12, 12] | gcd: 27656345068767491604576153420888539136 | no lift
