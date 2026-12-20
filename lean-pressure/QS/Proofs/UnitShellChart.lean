@@ -3,6 +3,7 @@ module
 public import QS.Proofs.UnitShellField
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! Lane M314. The leaves, the label and the reference chart of a `UnitShell` in space. -/
 
@@ -251,8 +252,78 @@ theorem Valid.flow_χ (hS : S.Valid) {u : ℝ × ℝ × ℝ} (hu : u.1 ∈ S.J) 
   · field_simp
   · field_simp
 
+/-- The level curves are orthogonal to the flux gradient. -/
+theorem Valid.orth (hS : S.Valid) {r m : ℝ} (hr : r ∈ S.J) :
+    dρ S.ψ (S.Y (r, m)) * (fderiv ℝ S.Y (r, m) (0, 1)).1 +
+      dz S.ψ (S.Y (r, m)) * (fderiv ℝ S.Y (r, m) (0, 1)).2 = 0 := by
+  have cY : HasDerivAt (fun t : ℝ => ((r, t) : ℝ × ℝ)) (0, 1) m :=
+    (hasDerivAt_const m r).prodMk (hasDerivAt_id m)
+  have hYm := (hS.hasFDerivAt_Y (m := m) hr).comp_hasDerivAt m cY
+  have hψ := (hS.differentiableAt_ψ (hS.Y_mem (m := m) hr)).hasFDerivAt
+  have h := hψ.comp_hasDerivAt m hYm
+  have h' : HasDerivAt (fun t => S.ψ (S.Y (r, t))) 0 m := by
+    have e : (fun t => S.ψ (S.Y (r, t))) = fun _ => r := funext fun t => hS.level r hr t
+    rw [e]
+    exact hasDerivAt_const m r
+  have e := h.unique h'
+  rw [pair_apply] at e
+  simp only [dρ, dz]
+  linarith
+
 theorem Valid.bijective_χ (hS : S.Valid) {u : ℝ × ℝ × ℝ} (hu : u.1 ∈ S.J) :
-    Function.Bijective (fderiv ℝ S.χ u) := sorry
+    Function.Bijective (fderiv ℝ S.χ u) := by
+  set T := fderiv ℝ S.χ u with hT
+  have hinj : Function.Injective T := by
+    rw [injective_iff_map_eq_zero]
+    rintro ⟨a, b, c⟩ hw
+    have hw' : a • T (1, 0, 0) + b • T (0, 1, 0) + c • T (0, 0, 1) = 0 := by
+      rw [← map_smul, ← map_smul, ← map_smul, ← map_add, ← map_add, ← hw]
+      congr 1
+      ext <;> simp
+    obtain ⟨h1, h2, h3⟩ := hS.partials_χ hu
+    rw [h1, h2, h3] at hw'
+    have horth := hS.orth (m := u.2.1) hu
+    have hflow := hS.flow _ hu u.2.1
+    have hreg := hS.regular _ (hS.Y_mem (m := u.2.1) hu)
+    have himm := hS.immersed _ hu u.2.1
+    have hρ := hS.radius _ (hS.Y_mem (m := u.2.1) hu)
+    set R := fderiv ℝ S.Y (u.1, u.2.1) (1, 0) with hR
+    set Mv := fderiv ℝ S.Y (u.1, u.2.1) (0, 1) with hMv
+    set ρ := (S.Y (u.1, u.2.1)).1
+    set φ := u.2.2
+    have e0 := congrArg (fun x : E3 => x 0) hw'
+    have e1 := congrArg (fun x : E3 => x 1) hw'
+    have e2 := congrArg (fun x : E3 => x 2) hw'
+    simp only [lift, PiLp.add_apply, PiLp.smul_apply, PiLp.zero_apply, vec3_apply0, vec3_apply1,
+      vec3_apply2, fin3_apply0, fin3_apply1, fin3_apply2, smul_eq_mul] at e0 e1 e2
+    have hsc := Real.sin_sq_add_cos_sq φ
+    have hc : c * ρ = 0 := by linear_combination (-Real.sin φ) * e0 + Real.cos φ * e1 - c * ρ * hsc
+    have hc0 : c = 0 := (mul_eq_zero.mp hc).resolve_right hρ.ne'
+    have hab : a * R.1 + b * Mv.1 = 0 := by
+      linear_combination Real.cos φ * e0 + Real.sin φ * e1 - (a * R.1 + b * Mv.1) * hsc
+    set g := S.gradSq (S.Y (u.1, u.2.1)) with hg
+    have hR1 : R.1 = g⁻¹ * dρ S.ψ (S.Y (u.1, u.2.1)) := by rw [hflow]; rfl
+    have hR2 : R.2 = g⁻¹ * dz S.ψ (S.Y (u.1, u.2.1)) := by rw [hflow]; rfl
+    have hdot : dρ S.ψ (S.Y (u.1, u.2.1)) * R.1 + dz S.ψ (S.Y (u.1, u.2.1)) * R.2 = 1 := by
+      have hg' : g = dρ S.ψ (S.Y (u.1, u.2.1)) ^ 2 + dz S.ψ (S.Y (u.1, u.2.1)) ^ 2 := rfl
+      rw [hR1, hR2]
+      field_simp
+      rw [hg']
+    have ha0 : a = 0 := by
+      linear_combination dρ S.ψ (S.Y (u.1, u.2.1)) * hab + dz S.ψ (S.Y (u.1, u.2.1)) * e2 -
+        b * horth - a * hdot
+    subst ha0
+    have hb : b * Mv.1 = 0 := by linear_combination hab
+    have hb2 : b * Mv.2 = 0 := by linear_combination e2
+    have hb0 : b = 0 := by
+      by_contra hne
+      apply himm
+      ext
+      · exact (mul_eq_zero.mp hb).resolve_left hne
+      · exact (mul_eq_zero.mp hb2).resolve_left hne
+    simp [hb0, hc0]
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := (T : (ℝ × ℝ × ℝ) →ₗ[ℝ] E3)) (by simp)).mp hinj⟩
 
 theorem χ_rotation (r m φ : ℝ) : S.χ (r, m, φ) = rotatePoint 0 north φ (S.χ (r, m, 0)) := by
   simp only [χ]
