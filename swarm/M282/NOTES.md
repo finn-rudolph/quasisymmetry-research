@@ -1,0 +1,1 @@
+STATUS 08:50 | now: B5 (refactor of 42 per-leaf lemmas to a hypothesis bundle) | since last: Rigidity_of assembly + B6 (of_charts) built, std axioms; final Rigidity.lean written (cluster only) | next: B5 proof
