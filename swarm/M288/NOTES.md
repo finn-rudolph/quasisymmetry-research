@@ -1,4 +1,4 @@
-STATUS 10:42 | now: optional run `--deep=4` (Lemma G by brute force on rows 3, 4); everything else is finished | since last: rows_identities.md complete, rows_check.py passes 199 exact checks (transcript rows_check.txt), result.md written; no mismatch with B4.5, no GAP; Lean draft generated but NOT compiled (no toolchain in the sandbox) | next: record the deep run, final sync
+STATUS 11:04 | now: waiting for the `--deep=4` run to hit its 45 min limit (row 4 too large: row 3 took 13 min, 24,142 terms), then final transcript with `--deep=3` | since last: Lemma G confirmed by brute force also on row 3; deliverables written and synced (522e188); no mismatch, no GAP | next: final transcript, final sync, return
 
 # M288 notes
 
