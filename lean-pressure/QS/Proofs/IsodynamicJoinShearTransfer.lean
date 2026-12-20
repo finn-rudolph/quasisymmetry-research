@@ -14,6 +14,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
+import QS.Lib.AzimuthLift
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Data.Int.GCD
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -370,6 +374,145 @@ theorem meridian_same_orbit (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I :
   have hij' : (i : ℝ) * M - j * N = 1 := by exact_mod_cast hij
   push_cast
   linear_combination (-ϑ₁) * hij' + (M : ℝ) * hm₁ - (N : ℝ) * hm₂
+
+/-! ### The advance on a known leaf (M286 7.3) -/
+
+/-- Frame identities for the winding about a unit axis `e`, with `p ⊥ e` and `q = e × p`:
+`⟨d, p⟩⟨d', q⟩ - ⟨d, q⟩⟨d', p⟩ = |p|² ⟨d', e × d⟩` and `⟨d, p⟩² + ⟨d, q⟩² = |p|² |e × d|²`. -/
+theorem winding_frame (d d' p e : E3) (he : ‖e‖ = 1) (hpe : inner ℝ p e = 0) :
+    inner ℝ d p * inner ℝ d' (cross e p) - inner ℝ d (cross e p) * inner ℝ d' p =
+        ‖p‖ ^ 2 * inner ℝ d' (cross e d) ∧
+      inner ℝ d p ^ 2 + inner ℝ d (cross e p) ^ 2 = ‖p‖ ^ 2 * ‖cross e d‖ ^ 2 := by
+  constructor
+  · have k1 : inner ℝ d p * inner ℝ d' (cross e p) - inner ℝ d (cross e p) * inner ℝ d' p -
+        ‖p‖ ^ 2 * inner ℝ d' (cross e d) = -(inner ℝ (cross d d') p) * inner ℝ p e := by
+      simp only [inner_eq_sum3, norm_sq_eq_sum3, cross_apply_zero, cross_apply_one,
+        cross_apply_two]
+      ring
+    rw [hpe, mul_zero] at k1
+    linarith
+  · have k2 : inner ℝ d p ^ 2 + inner ℝ d (cross e p) ^ 2 - ‖p‖ ^ 2 * ‖cross e d‖ ^ 2 =
+        -(inner ℝ d p) ^ 2 * (‖e‖ ^ 2 - 1) +
+          (2 * inner ℝ d e * inner ℝ d p - ‖d‖ ^ 2 * inner ℝ p e) * inner ℝ p e := by
+      simp only [inner_eq_sum3, norm_sq_eq_sum3, cross_apply_zero, cross_apply_one,
+        cross_apply_two]
+      ring
+    rw [hpe, he] at k2
+    norm_num at k2
+    linarith
+
+/-- **The winding about the axis.** A closed `C¹` loop off the axis has
+`∫₀^{2π} ⟨γ', R(γ)⟩/|R(γ)|² ∈ 2πℤ` (azimuth lift of its projection to the plane `⊥ e`). -/
+theorem winding_integral {γ : ℝ → E3} {o e : E3} (he : ‖e‖ = 1) (hγ : ContDiff ℝ 1 γ)
+    (hR : ∀ ϑ, rotationField o e (γ ϑ) ≠ 0) (hper : γ (2 * Real.pi) = γ 0) :
+    ∃ n : ℤ, ∫ ϑ in (0 : ℝ)..(2 * Real.pi),
+      inner ℝ (deriv γ ϑ) (rotationField o e (γ ϑ)) / ‖rotationField o e (γ ϑ)‖ ^ 2 =
+        2 * Real.pi * n := by
+  obtain ⟨f1, -, -, -, -, f6, -⟩ := axis_frame (γ 0 - o) e he
+  obtain ⟨p, hp⟩ : ∃ p : E3, p = γ 0 - o - inner ℝ (γ 0 - o) e • e := ⟨_, rfl⟩
+  rw [← hp] at f1 f6
+  have hp0 : 0 < ‖p‖ ^ 2 := by rw [f6]; exact pow_pos (norm_pos_iff.2 (hR 0)) 2
+  have hγd : ∀ ϑ, HasDerivAt γ (deriv γ ϑ) ϑ := fun ϑ =>
+    ((hγ.differentiable one_ne_zero) ϑ).hasDerivAt
+  obtain ⟨Γ, hΓ⟩ : ∃ Γ : ℝ → ℂ, Γ = fun ϑ => ((inner ℝ (γ ϑ - o) p : ℝ) : ℂ) +
+      ((inner ℝ (γ ϑ - o) (cross e p) : ℝ) : ℂ) * Complex.I := ⟨_, rfl⟩
+  have hX1 : ∀ (w : E3) ϑ, HasDerivAt (fun ϑ => inner ℝ (γ ϑ - o) w) (inner ℝ (deriv γ ϑ) w) ϑ :=
+    fun w ϑ => by simpa using ((hγd ϑ).sub_const o).inner ℝ (hasDerivAt_const ϑ w)
+  have hΓd : ∀ ϑ, HasDerivAt Γ (((inner ℝ (deriv γ ϑ) p : ℝ) : ℂ) +
+      ((inner ℝ (deriv γ ϑ) (cross e p) : ℝ) : ℂ) * Complex.I) ϑ := by
+    intro ϑ; rw [hΓ]
+    exact ((hX1 p ϑ).ofReal_comp).add (((hX1 (cross e p) ϑ).ofReal_comp).mul_const Complex.I)
+  have hX1c : ∀ w : E3, ContDiff ℝ 1 (fun ϑ => inner ℝ (γ ϑ - o) w) := fun w =>
+    (hγ.sub contDiff_const).inner ℝ contDiff_const
+  have hΓc : ContDiff ℝ 1 Γ := by
+    rw [hΓ]
+    exact (Complex.ofRealCLM.contDiff.comp (hX1c p)).add
+      ((Complex.ofRealCLM.contDiff.comp (hX1c (cross e p))).mul contDiff_const)
+  have hnorm : ∀ ϑ, inner ℝ (γ ϑ - o) p ^ 2 + inner ℝ (γ ϑ - o) (cross e p) ^ 2 =
+      ‖p‖ ^ 2 * ‖rotationField o e (γ ϑ)‖ ^ 2 := fun ϑ =>
+    (winding_frame (γ ϑ - o) 0 p e he f1).2
+  have hRpos : ∀ ϑ, 0 < ‖rotationField o e (γ ϑ)‖ ^ 2 := fun ϑ =>
+    pow_pos (norm_pos_iff.2 (hR ϑ)) 2
+  have hΓ0 : ∀ ϑ, Γ ϑ ≠ 0 := by
+    intro ϑ h
+    have hre := congrArg Complex.re h
+    have him := congrArg Complex.im h
+    simp only [hΓ, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero,
+      add_zero, zero_add, Complex.zero_re, Complex.zero_im] at hre him
+    have h2 := hnorm ϑ
+    rw [hre, him] at h2
+    have := mul_pos hp0 (hRpos ϑ)
+    nlinarith
+  obtain ⟨φ, hφΓ, hφ'⟩ := QS.exists_azimuth_lift hΓc hΓ0
+  have hφ'' : ∀ ϑ, HasDerivAt φ
+      (inner ℝ (deriv γ ϑ) (rotationField o e (γ ϑ)) / ‖rotationField o e (γ ϑ)‖ ^ 2) ϑ := by
+    intro ϑ
+    convert hφ' ϑ using 1
+    rw [(hΓd ϑ).deriv, Complex.div_im, Complex.normSq_apply]
+    simp only [hΓ, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero,
+      add_zero, zero_add]
+    have h1 := (winding_frame (γ ϑ - o) (deriv γ ϑ) p e he f1).1
+    have h2 := hnorm ϑ
+    have hden : inner ℝ (γ ϑ - o) p * inner ℝ (γ ϑ - o) p +
+        inner ℝ (γ ϑ - o) (cross e p) * inner ℝ (γ ϑ - o) (cross e p) =
+          ‖p‖ ^ 2 * ‖rotationField o e (γ ϑ)‖ ^ 2 := by rw [← h2]; ring
+    rw [div_sub_div_same, hden]
+    have hnum : inner ℝ (deriv γ ϑ) (cross e p) * inner ℝ (γ ϑ - o) p -
+        inner ℝ (deriv γ ϑ) p * inner ℝ (γ ϑ - o) (cross e p) =
+          ‖p‖ ^ 2 * inner ℝ (deriv γ ϑ) (rotationField o e (γ ϑ)) := by
+      rw [show rotationField o e (γ ϑ) = cross e (γ ϑ - o) from rfl, ← h1]; ring
+    rw [hnum, mul_div_mul_left _ _ hp0.ne']
+  have hRc : Continuous (fun ϑ => rotationField o e (γ ϑ)) :=
+    (continuous_iff_continuousAt.2 fun y =>
+      (QS.IsodynamicJoin.hasFDerivAt_rot o e y).continuousAt).comp hγ.continuous
+  have hcont : Continuous (fun ϑ =>
+      inner ℝ (deriv γ ϑ) (rotationField o e (γ ϑ)) / ‖rotationField o e (γ ϑ)‖ ^ 2) :=
+    ((hγ.continuous_deriv le_rfl).inner hRc).div (hRc.norm.pow 2) fun ϑ => (hRpos ϑ).ne'
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hφ'' x)
+    (hcont.intervalIntegrable _ _)]
+  have hΓper : Γ (2 * Real.pi) = Γ 0 := by rw [hΓ]; simp only [hper]
+  have hexp : Complex.exp ((φ (2 * Real.pi) : ℂ) * Complex.I) =
+      Complex.exp ((φ 0 : ℂ) * Complex.I) := by
+    have h2 : ((‖Γ 0‖ : ℝ) : ℂ) * Complex.exp ((φ (2 * Real.pi) : ℂ) * Complex.I) =
+        ((‖Γ 0‖ : ℝ) : ℂ) * Complex.exp ((φ 0 : ℂ) * Complex.I) := by
+      rw [← hφΓ 0, ← hΓper, ← hφΓ (2 * Real.pi)]
+    exact mul_left_cancel₀ (by exact_mod_cast norm_ne_zero_iff.2 (hΓ0 0)) h2
+  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 hexp
+  have him := congrArg Complex.im hn
+  simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+    Complex.add_im, Complex.intCast_re, Complex.intCast_im, Complex.mul_re, mul_zero, mul_one,
+    zero_mul, add_zero, sub_zero, zero_add, Complex.re_ofNat, Complex.im_ofNat] at him
+  exact ⟨n, by linarith⟩
+
+/-- A tangent vector on which the second form vanishes is parallel to `B`. -/
+theorem eq_smul_of_cross {Bv v n : E3} (hn : n ≠ 0) (hB : Bv ≠ 0) (hBn : inner ℝ Bv n = 0)
+    (hvn : inner ℝ n v = 0) (hc : inner ℝ n (cross Bv v) = 0) :
+    v = (inner ℝ Bv v / ‖Bv‖ ^ 2) • Bv := by
+  have hL : ‖cross Bv v‖ ^ 2 * ‖n‖ ^ 2 =
+      inner ℝ (cross Bv v) n ^ 2 + ‖cross (cross Bv v) n‖ ^ 2 := by
+    simp only [norm_sq_eq_sum3, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]
+    ring
+  have hX : cross (cross Bv v) n = inner ℝ Bv n • v - inner ℝ v n • Bv := by
+    apply E3.ext3 <;>
+      simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, smul_eq_mul, inner_eq_sum3] <;> ring
+  have hvn' : inner ℝ v n = 0 := by rw [real_inner_comm]; exact hvn
+  have hc' : inner ℝ (cross Bv v) n = 0 := by rw [real_inner_comm]; exact hc
+  rw [hX, hBn, hvn', zero_smul, zero_smul, sub_zero, norm_zero, hc'] at hL
+  have hn2 : 0 < ‖n‖ ^ 2 := pow_pos (norm_pos_iff.2 hn) 2
+  have hcr : cross Bv v = 0 := by
+    have : ‖cross Bv v‖ ^ 2 = 0 := by nlinarith
+    simpa using this
+  have hBB : cross Bv (cross Bv v) = inner ℝ Bv v • Bv - ‖Bv‖ ^ 2 • v := by
+    apply E3.ext3 <;>
+      simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, smul_eq_mul, inner_eq_sum3, norm_sq_eq_sum3] <;> ring
+  rw [hcr, cross_zero_right] at hBB
+  have hB2 : ‖Bv‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hB)
+  have h3 : ‖Bv‖ ^ 2 • v = inner ℝ Bv v • Bv := (sub_eq_zero.1 hBB.symm).symm
+  rw [div_eq_inv_mul, mul_smul, ← h3, smul_smul, inv_mul_cancel₀ hB2, one_smul]
 
 /-- `⟨R, e × (μB + νR)⟩ = μ ⟨B × R, e⟩`. -/
 theorem inner_rot_cross_decomp (e R B : E3) (μ ν : ℝ) :
