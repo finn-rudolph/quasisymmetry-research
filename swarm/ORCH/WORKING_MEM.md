@@ -31,10 +31,10 @@ are frozen from the opening of R25.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure is clear.
 
-**Cluster cleanup** (redundant now; `cluster_rm.sh`, a NOTE row each): run-33701935-0
-(pool, 21 GB, superseded by run-33707756-0, the verified build to keep), X261 stage-2
-run-33677465-0 and the donor builds of the joint audit. Keep ORCH/checkX190 33126660-0:
-`pressure_merged.sh` checks it at every start. Keep `run-33707756-0` (M273 measures from it). The local worktree `join261` can go.
+**Cluster cleanup** (redundant now; `cluster_rm.sh`, a NOTE row each): the projects of run-33701935-0 and stage-2
+run-33677465-0 removed 20 Dec, and the local worktree `join261` removed (branch kept). Left: the donor builds of the joint
+audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merged.sh` checks it at every start) and
+`run-33707756-0` (M273 measures from it; M273/giants would too).
 
 ## After every compaction or restart
 
