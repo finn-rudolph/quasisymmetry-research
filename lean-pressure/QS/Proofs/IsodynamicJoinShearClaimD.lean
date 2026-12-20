@@ -20,6 +20,10 @@ import QS.Lib.ChebyshevIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 /-! Claim D of J2 (M286 `J2_leanready.md` §6; M280 `B4.5_shear.md` Step D) in shape coordinates.
 
@@ -29,7 +33,9 @@ At unit strength with `P > 0`, `A > 0`, the roots `x₀ < 0 < a < b` of the cubi
 The claim follows from five analytic facts about two functions of `(e, v)`:
 the closure function `Ĉ = W · 𝒞` of D1 and the family return angle `Θ̃` of D2.
 
-* `exists_shapePath` (6.1, inverse function theorem) — the one open named lemma here;
+* `exists_shapePath` (6.1, inverse function theorem): Vieta gives (V) at the roots
+  (`unitJoin_shape`) and `D𝒱` has trivial kernel, `det = 16 e m² (1 + v - e)(1 + v + e)`
+  (`shape_kernel`), so Mathlib's `ContDiffAt.localInverse` lifts the line;
 * `lemmaT_shear` (Lemma T, D4(ii), D2): the shear integral is `P/2 · DΘ̃ (e₁, v₁)`;
 * `lemmaT_closure` (Lemma T, D4(i), D1): `DĈ (e₁, v₁) = 0` on the closure locus;
 * `closureShape_deriv_v_pos` (D1, from D0): `∂_v Ĉ > 0` on the locus;
@@ -102,12 +108,6 @@ structure IsShapePath (K P A K₁ P₁ A₁ x₀ a b : ℝ) (m e v : ℝ → ℝ
 
 variable {K P A K₁ P₁ A₁ x₀ a b : ℝ} {m e v : ℝ → ℝ}
 
-/-! ### The inverse function theorem step (named, open) -/
-
-/-- **6.1.** Shape coordinates by the inverse function theorem: `(V)` is a local diffeomorphism
-at the shape of the roots (`det D𝒱 ≠ 0`), so the line `θ₀ + s θ₁` lifts to a shape path. -/
-theorem exists_shapePath (h : UnitJoin K P A x₀ a b) (K₁ P₁ A₁ : ℝ) :
-    ∃ m e v : ℝ → ℝ, IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v := sorry
 
 theorem shape_q_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (t : ℝ) :
     v < 1 + v + e * Real.cos t := by
@@ -1599,6 +1599,253 @@ theorem lemmaT_shear (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P 
     intervalIntegral.integral_mul_const, intervalIntegral.integral_mul_const,
     deriv_returnShape_e he0 he0' hv0, deriv_returnShape_v he0 he0' hv0]
   simp [shearBoundary]
+
+/-! ### Shape coordinates by the inverse function theorem (6.1) -/
+
+/-- The linearization of (V) along any differentiable path, in polynomial form. -/
+theorem shape_lin_core {m e v : ℝ → ℝ} {m₁ e₁ v₁ K₁ P₁ a₁ : ℝ}
+    (hmd : HasDerivAt m m₁ 0) (hed : HasDerivAt e e₁ 0) (hvd : HasDerivAt v v₁ 0)
+    (hm0 : 0 < m 0) (hX0 : 0 < e 0 ^ 2 + v 0 + v 0 ^ 2 / 4)
+    (hK : HasDerivAt (fun s => shapeK (e s) (v s)) K₁ 0)
+    (hP : HasDerivAt (fun s => shapeP (m s) (e s) (v s)) P₁ 0)
+    (hA : HasDerivAt (fun s => shapeA2 (m s) (e s) (v s)) a₁ 0) :
+    4 * K₁ = (P₁ * m 0 + shapeP (m 0) (e 0) (v 0) * m₁) * (2 - v 0) -
+        shapeP (m 0) (e 0) (v 0) * m 0 * v₁ ∧
+      2 * shapeP (m 0) (e 0) (v 0) * P₁ * m 0 ^ 2 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        2 * shapeP (m 0) (e 0) (v 0) ^ 2 * m 0 * m₁ * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        shapeP (m 0) (e 0) (v 0) ^ 2 * m 0 ^ 2 * (2 * v 0 * v₁ + 4 * v₁ + 8 * e 0 * e₁) = 0 ∧
+      4 * a₁ = 2 * shapeP (m 0) (e 0) (v 0) * P₁ * m 0 ^ 3 * v 0 * (1 - e 0 ^ 2) +
+        3 * shapeP (m 0) (e 0) (v 0) ^ 2 * m 0 ^ 2 * m₁ * v 0 * (1 - e 0 ^ 2) +
+        shapeP (m 0) (e 0) (v 0) ^ 2 * m 0 ^ 3 * v₁ * (1 - e 0 ^ 2) -
+        2 * shapeP (m 0) (e 0) (v 0) ^ 2 * m 0 ^ 3 * v 0 * e 0 * e₁ := by
+  have hmpos : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < m s :=
+    continuousAt_const.eventually_lt hmd.continuousAt hm0
+  have hXc : ContinuousAt (fun s => e s ^ 2 + v s + v s ^ 2 / 4) 0 :=
+    ((hed.continuousAt.pow 2).add hvd.continuousAt).add ((hvd.continuousAt.pow 2).div_const 4)
+  have hXpos : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < e s ^ 2 + v s + v s ^ 2 / 4 :=
+    continuousAt_const.eventually_lt hXc hX0
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), _ := (hmpos.and hXpos).mono fun s hs => shape_poly hs.1 hs.2
+  set P := shapeP (m 0) (e 0) (v 0)
+  have g1 : HasDerivAt (fun s => shapeP (m s) (e s) (v s) * m s * (2 - v s))
+      ((P₁ * m 0 + P * m₁) * (2 - v 0) - P * m 0 * v₁) 0 :=
+    ((hP.fun_mul hmd).fun_mul (hvd.const_sub 2)).congr_deriv (by ring)
+  have g2 : HasDerivAt (fun s => shapeP (m s) (e s) (v s) ^ 2 * m s ^ 2 *
+      (v s ^ 2 + 4 * v s + 4 * e s ^ 2))
+      (2 * P * P₁ * m 0 ^ 2 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        2 * P ^ 2 * m 0 * m₁ * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        P ^ 2 * m 0 ^ 2 * (2 * v 0 * v₁ + 4 * v₁ + 8 * e 0 * e₁)) 0 :=
+    (((hasDerivAt_sq' hP).fun_mul (hasDerivAt_sq' hmd)).fun_mul
+      (((hasDerivAt_sq' hvd).fun_add (hvd.const_mul 4)).fun_add
+        ((hasDerivAt_sq' hed).const_mul 4))).congr_deriv (by ring)
+  have g3 : HasDerivAt (fun s => shapeP (m s) (e s) (v s) ^ 2 * m s ^ 3 * v s * (1 - e s ^ 2))
+      (2 * P * P₁ * m 0 ^ 3 * v 0 * (1 - e 0 ^ 2) +
+        3 * P ^ 2 * m 0 ^ 2 * m₁ * v 0 * (1 - e 0 ^ 2) +
+        P ^ 2 * m 0 ^ 3 * v₁ * (1 - e 0 ^ 2) -
+        2 * P ^ 2 * m 0 ^ 3 * v 0 * e 0 * e₁) 0 :=
+    ((((hasDerivAt_sq' hP).fun_mul (hasDerivAt_cube' hmd)).fun_mul hvd).fun_mul
+      ((hasDerivAt_sq' hed).const_sub 1)).congr_deriv (by ring)
+  refine ⟨(hK.const_mul 4).unique (g1.congr_of_eventuallyEq (hev.mono fun s hs => hs.1)),
+    ((hasDerivAt_const (0 : ℝ) (16 : ℝ)).unique
+      (g2.congr_of_eventuallyEq (hev.mono fun s hs => hs.2.1.symm))).symm,
+    (hA.const_mul 4).unique (g3.congr_of_eventuallyEq (hev.mono fun s hs => hs.2.2))⟩
+
+/-- The kernel of `D𝒱` is trivial: `det = 16 e m² (1 + v - e)(1 + v + e)`. -/
+theorem shape_kernel {P m e v m₁ e₁ v₁ : ℝ} (hP : P ≠ 0) (hm : m ≠ 0) (he : e ≠ 0)
+    (h1 : 1 + v - e ≠ 0) (h2 : 1 + v + e ≠ 0)
+    (hD1 : 4 * 0 = (0 * m + P * m₁) * (2 - v) - P * m * v₁)
+    (hD2 : 2 * P * 0 * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      2 * P ^ 2 * m * m₁ * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      P ^ 2 * m ^ 2 * (2 * v * v₁ + 4 * v₁ + 8 * e * e₁) = 0)
+    (hD3 : 4 * 0 = 2 * P * 0 * m ^ 3 * v * (1 - e ^ 2) +
+      3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) + P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) -
+      2 * P ^ 2 * m ^ 3 * v * e * e₁) :
+    m₁ = 0 ∧ e₁ = 0 ∧ v₁ = 0 := by
+  have r1 : (2 - v) * m₁ - m * v₁ = 0 := by
+    have : P * ((2 - v) * m₁ - m * v₁) = 0 := by linear_combination -hD1
+    exact (mul_eq_zero.mp this).resolve_left hP
+  have r2 : 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) * m₁ + m * (2 * v + 4) * v₁ + 8 * m * e * e₁ = 0 := by
+    have : (P ^ 2 * m) * (2 * (v ^ 2 + 4 * v + 4 * e ^ 2) * m₁ + m * (2 * v + 4) * v₁ +
+        8 * m * e * e₁) = 0 := by linear_combination hD2
+    exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero (pow_ne_zero 2 hP) hm)
+  have r3 : 3 * v * (1 - e ^ 2) * m₁ + m * (1 - e ^ 2) * v₁ - 2 * m * v * e * e₁ = 0 := by
+    have : (P ^ 2 * m ^ 2) * (3 * v * (1 - e ^ 2) * m₁ + m * (1 - e ^ 2) * v₁ -
+        2 * m * v * e * e₁) = 0 := by linear_combination -hD3
+    exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero (pow_ne_zero 2 hP) (pow_ne_zero 2 hm))
+  have hdet : 16 * e * m ^ 2 * (-e + v + 1) * (e + v + 1) ≠ 0 := by
+    have h1' : -e + v + 1 ≠ 0 := by intro h; exact h1 (by linarith)
+    have h2' : e + v + 1 ≠ 0 := by intro h; exact h2 (by linarith)
+    have := pow_ne_zero 2 hm
+    simp only [ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, not_or]
+    tauto
+  refine ⟨(mul_eq_zero.mp ?_).resolve_left hdet, (mul_eq_zero.mp ?_).resolve_left hdet,
+    (mul_eq_zero.mp ?_).resolve_left hdet⟩
+  · linear_combination (4*e*m^2*(-2*e^2 + v^2 + 2*v + 2)) * r1 + (2*e*m^2*v) * r2 + (8*e*m^2) * r3
+  · linear_combination (-4*m*(e - 1)*(e + 1)*(-2*e^2 + v^2 + v)) * r1 +
+      (-2*m*(e - 1)*(e + 1)*(v + 1)) * r2 + (-8*m*(e^2 + v + 1)) * r3
+  · linear_combination (-4*e*m*v*(-2*e^2 + v^2 + 4*v + 6)) * r1 + (-2*e*m*v*(v - 2)) * r2 +
+      (-8*e*m*(v - 2)) * r3
+
+/-- (V) at the shape of the roots (Vieta, by Lagrange interpolation on the three roots). -/
+theorem unitJoin_shape (h : UnitJoin K P A x₀ a b) :
+    shapeK ((b - a) / (b + a)) (-2 * x₀ / (a + b)) = K ∧
+      shapeP ((a + b) / 2) ((b - a) / (b + a)) (-2 * x₀ / (a + b)) = P ∧
+      shapeA2 ((a + b) / 2) ((b - a) / (b + a)) (-2 * x₀ / (a + b)) = A ^ 2 := by
+  have hP := h.P_pos
+  have ha := h.a_pos
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have hx := h.x₀_neg
+  have c0 := (h.roots x₀).mpr (Or.inl rfl)
+  have ca := (h.roots a).mpr (Or.inr (Or.inl rfl))
+  have cb := (h.roots b).mpr (Or.inr (Or.inr rfl))
+  unfold cubic at c0 ca cb
+  have hV : (a - x₀) * (b - x₀) * (b - a) ≠ 0 := by
+    have : 0 < (a - x₀) * (b - x₀) * (b - a) := by
+      have := mul_pos (mul_pos (by linarith : 0 < a - x₀) (by linarith : 0 < b - x₀))
+        (by linarith : 0 < b - a)
+      exact this
+    exact this.ne'
+  have T1 : 4 * K - P * (x₀ + a + b) = 0 := by
+    have : P * ((a - x₀) * (b - x₀) * (b - a)) * (4 * K - P * (x₀ + a + b)) = 0 := by
+      linear_combination 4 * (b - a) * c0 - 4 * (b - x₀) * ca + 4 * (a - x₀) * cb
+    exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero hP.ne' hV)
+  have T2 : 4 * K ^ 2 - 4 - P ^ 2 * (x₀ * a + x₀ * b + a * b) = 0 := by
+    have : ((a - x₀) * (b - x₀) * (b - a)) * (4 * K ^ 2 - 4 - P ^ 2 * (x₀ * a + x₀ * b + a * b)) = 0 := by
+      linear_combination 4 * (a + b) * (b - a) * c0 - 4 * (x₀ + b) * (b - x₀) * ca +
+        4 * (x₀ + a) * (a - x₀) * cb
+    exact (mul_eq_zero.mp this).resolve_left hV
+  have T3 : 4 * A ^ 2 + P ^ 2 * (x₀ * a * b) = 0 := by
+    have : ((a - x₀) * (b - x₀) * (b - a)) * (4 * A ^ 2 + P ^ 2 * (x₀ * a * b)) = 0 := by
+      linear_combination -4 * a * b * (b - a) * c0 + 4 * x₀ * b * (b - x₀) * ca -
+        4 * x₀ * a * (a - x₀) * cb
+    exact (mul_eq_zero.mp this).resolve_left hV
+  have hab0 : a + b ≠ 0 := by linarith
+  have hq : 0 < 4 / (P * (a + b)) := div_pos (by norm_num) (mul_pos hP (by linarith))
+  have hpoly : P ^ 2 * ((b - a) ^ 2 - 2 * x₀ * (a + b) + x₀ ^ 2) = 16 := by
+    linear_combination 4 * T2 - (4 * K + P * (x₀ + a + b)) * T1
+  have hX : ((b - a) / (b + a)) ^ 2 + -2 * x₀ / (a + b) + (-2 * x₀ / (a + b)) ^ 2 / 4 =
+      (4 / (P * (a + b))) ^ 2 := by
+    have e1 : ((b - a) / (b + a)) ^ 2 + -2 * x₀ / (a + b) + (-2 * x₀ / (a + b)) ^ 2 / 4 =
+        ((b - a) ^ 2 - 2 * x₀ * (a + b) + x₀ ^ 2) / (a + b) ^ 2 := by
+      rw [add_comm b a]
+      field_simp
+      ring
+    have e2 : (4 / (P * (a + b))) ^ 2 = 16 / (P ^ 2 * (a + b) ^ 2) := by
+      rw [div_pow, mul_pow]
+      norm_num
+    rw [e1, e2, ← hpoly, mul_div_mul_left _ _ (pow_ne_zero 2 hP.ne')]
+  have hL : shapeL ((b - a) / (b + a)) (-2 * x₀ / (a + b)) = P * (a + b) / 4 := by
+    unfold shapeL
+    rw [hX, Real.sqrt_sq hq.le, inv_div]
+  unfold shapeK shapeP shapeA2
+  rw [hL]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [show P * (a + b) / 4 * (1 - -2 * x₀ / (a + b) / 2) = P * (x₀ + a + b) / 4 by
+      field_simp
+      ring]
+    linarith
+  · field_simp
+    norm_num
+  · rw [show (a + b) / 2 * (P * (a + b) / 4) ^ 2 * (-2 * x₀ / (a + b)) *
+        (1 - ((b - a) / (b + a)) ^ 2) = -(P ^ 2 * (x₀ * a * b)) / 4 by
+      rw [add_comm b a]
+      field_simp
+      ring]
+    linarith
+
+/-- **6.1.** Shape coordinates by the inverse function theorem: `(V)` is a local diffeomorphism
+at the shape of the roots (its derivative has trivial kernel, `shape_kernel`), so the line
+`θ₀ + s θ₁` lifts to a shape path. -/
+theorem exists_shapePath (h : UnitJoin K P A x₀ a b) (K₁ P₁ A₁ : ℝ) :
+    ∃ m e v : ℝ → ℝ, IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v := by
+  have hP := h.P_pos
+  have ha := h.a_pos
+  have hab : a < b := h.a_lt.trans h.lt_b
+  have hx := h.x₀_neg
+  obtain ⟨hK0, hP0, hA0⟩ := unitJoin_shape h
+  have hm₀ : 0 < (a + b) / 2 := by linarith
+  have he₀ : 0 < (b - a) / (b + a) := div_pos (by linarith) (by linarith)
+  have he₀' : (b - a) / (b + a) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
+  have hv₀ : 0 < -2 * x₀ / (a + b) := div_pos (by linarith) (by linarith)
+  set m₀ := (a + b) / 2
+  set e₀ := (b - a) / (b + a)
+  set v₀ := -2 * x₀ / (a + b)
+  let F : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ := fun p =>
+    (shapeK p.2.1 p.2.2, shapeP p.1 p.2.1 p.2.2, shapeA2 p.1 p.2.1 p.2.2)
+  let p₀ : ℝ × ℝ × ℝ := (m₀, e₀, v₀)
+  have hX0 : 0 < e₀ ^ 2 + v₀ + v₀ ^ 2 / 4 := by positivity
+  have hFc : ContDiffAt ℝ 1 F p₀ := by
+    have hX : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => p.2.1 ^ 2 + p.2.2 + p.2.2 ^ 2 / 4) p₀ := by
+      fun_prop
+    have hS : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => Real.sqrt (p.2.1 ^ 2 + p.2.2 + p.2.2 ^ 2 / 4))
+        p₀ := hX.sqrt hX0.ne'
+    have hL : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => shapeL p.2.1 p.2.2) p₀ :=
+      hS.inv (Real.sqrt_pos.mpr hX0).ne'
+    have hm : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => p.1) p₀ := contDiffAt_fst
+    have hv : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => p.2.2) p₀ := by fun_prop
+    have he : ContDiffAt ℝ 1 (fun p : ℝ × ℝ × ℝ => p.2.1) p₀ := by fun_prop
+    refine ContDiffAt.prodMk ?_ (ContDiffAt.prodMk ?_ ?_)
+    · exact hL.mul (contDiffAt_const.sub (hv.div_const 2))
+    · exact (contDiffAt_const.mul hL).div hm hm₀.ne'
+    · exact ((hm.mul (hL.pow 2)).mul hv).mul (contDiffAt_const.sub (he.pow 2))
+  have hFd : HasFDerivAt F (fderiv ℝ F p₀) p₀ := (hFc.differentiableAt one_ne_zero).hasFDerivAt
+  have hinj : Function.Injective (fderiv ℝ F p₀ : (ℝ × ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ × ℝ)) := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro w hw
+    have hw' : fderiv ℝ F p₀ w = 0 := hw
+    have hγ : HasDerivAt (fun t : ℝ => p₀ + t • w) w 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add p₀
+    have hFγ : HasDerivAt (fun t : ℝ => F (p₀ + t • w)) (fderiv ℝ F p₀ w) 0 :=
+      hFd.comp_hasDerivAt_of_eq (x := (0 : ℝ)) hγ (by simp)
+    rw [hw'] at hFγ
+    have d1 := (ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hFγ
+    have d23 := (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hFγ
+    have d2 := (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) d23
+    have d3 := (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) d23
+    have dm := (ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ
+    have dev := (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ
+    have de := (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) dev
+    have dv := (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) dev
+    simp only [Function.comp_def, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+      Prod.fst_zero, Prod.snd_zero] at d1 d2 d3 dm de dv
+    have key := shape_lin_core (m := fun t => (p₀ + t • w).1) (e := fun t => (p₀ + t • w).2.1)
+      (v := fun t => (p₀ + t • w).2.2) dm de dv (by simpa [p₀] using hm₀)
+      (by simpa [p₀] using hX0) d1 d2 d3
+    simp only [zero_smul, add_zero, p₀] at key
+    rw [hP0] at key
+    obtain ⟨k1, k2, k3⟩ := key
+    obtain ⟨w1, w2, w3⟩ := shape_kernel hP.ne' hm₀.ne' he₀.ne' (by linarith) (by linarith) k1 k2 k3
+    exact Prod.ext w1 (Prod.ext w2 w3)
+  let Φ : (ℝ × ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ × ℝ) :=
+    (LinearEquiv.ofInjectiveEndo _ hinj).toContinuousLinearEquiv
+  have hΦ : HasFDerivAt F (Φ : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ × ℝ)) p₀ := by
+    have : (Φ : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ × ℝ)) = fderiv ℝ F p₀ :=
+      ContinuousLinearMap.ext fun x => rfl
+    rw [this]; exact hFd
+  have hn : (1 : WithTop ℕ∞) ≠ 0 := one_ne_zero
+  set G := hFc.localInverse hΦ hn
+  have hG : ContDiffAt ℝ 1 G (F p₀) := hFc.to_localInverse hΦ hn
+  have hGF : G (F p₀) = p₀ := hFc.localInverse_apply_image hΦ hn
+  have hright : ∀ᶠ y in 𝓝 (F p₀), F (G y) = y :=
+    (hFc.hasStrictFDerivAt hΦ hn).eventually_right_inverse
+  have hFp₀ : F p₀ = (K, P, A ^ 2) := by
+    simp only [F, p₀]
+    rw [hK0, hP0, hA0]
+  let θ : ℝ → ℝ × ℝ × ℝ := fun s => (K + s * K₁, P + s * P₁, A ^ 2 + s * (2 * A * A₁))
+  have hθc : ContDiff ℝ 1 θ := by fun_prop
+  have hθ0 : θ 0 = F p₀ := by rw [hFp₀]; simp [θ]
+  have hGθ : ContDiffAt ℝ 1 (fun s => G (θ s)) 0 := by
+    have hG' := hG
+    rw [← hθ0] at hG'
+    exact hG'.comp 0 hθc.contDiffAt
+  refine ⟨fun s => (G (θ s)).1, fun s => (G (θ s)).2.1, fun s => (G (θ s)).2.2,
+    ⟨hGθ.fst, hGθ.snd.fst, hGθ.snd.snd, ?_, ?_, ?_, ?_⟩⟩
+  · simp only [hθ0, hGF, p₀, m₀]
+  · simp only [hθ0, hGF, p₀, e₀]
+  · simp only [hθ0, hGF, p₀, v₀]
+  · have ht : Filter.Tendsto θ (𝓝 0) (𝓝 (F p₀)) := by
+      rw [← hθ0]; exact hθc.continuous.tendsto 0
+    filter_upwards [ht.eventually hright] with s hs
+    exact ⟨congrArg Prod.fst hs, congrArg (fun p => p.2.1) hs, congrArg (fun p => p.2.2) hs⟩
 
 /-- **Claim D** of M286 §6 at unit strength with `P > 0`, `A > 0` (M280 B4.5_shear Step D):
 on the closure locus, and for first jets on the unit rows (B′), the shear integral is nonzero.
