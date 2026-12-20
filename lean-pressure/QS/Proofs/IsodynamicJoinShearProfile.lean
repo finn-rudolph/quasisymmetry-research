@@ -14,6 +14,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.LinearCombination
@@ -29,7 +30,8 @@ Notation at a point `y` of the join `S₀`: `G = B × Z` (`= w ∇s`, and `∇Ψ
 
 * `first_integral_jet` (M286 L0 and Step A, A.1–A.6): the first integral to first order,
   `f = x (K + K₁ Ψ - (P + P₁ Ψ) x / 2)` up to a zero 1-jet on `S₀` (`DΨ = G` there). L0 is proved
-  (`IsodynamicJoinShearFlux`); Step A is the **open** named lemma `first_integral_jet_of_flat`.
+  (`IsodynamicJoinShearFlux`). Step A: A.3 and A.6 are proved (`first_integral_jet_of_flat`);
+  A.1–A.5 (`Xκ` is one constant on the join) is the **open** named lemma `kappa_normal_const`.
 * `profile_pointwise` (B.1–B.2, proved): Lagrange's identity `|Z|² F = ⟨B, Z⟩² + |G|²`,
   differentiated along `r⊥`; `⟨G, DG r⊥⟩ = ⟨DG G, r⊥⟩` (`G = w(s) ∇s`, a symmetric Hessian);
   `first_integral_jet` along `G`. Divided by `x`, this is `𝓑(x) = 0`.
@@ -105,13 +107,58 @@ noncomputable def profilePoly (F₀ Φ₁ K P A K₁ P₁ A₁ r : ℝ) : ℝ :=
   2 * (K - P * r / 2) * (K - 3 / 2 * P * r) + 2 * (K₁ - P₁ * r / 2) * (r * F₀ - A ^ 2) -
     2 * F₀ - (r * Φ₁ - 2 * A * A₁) * (K - P * r / 2)
 
-/-- **Step A** (M286 §2, A.1–A.6), given L0: the first integral to first order on the join.
-With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
-`Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
-`P₁ = p''(0) + Φ₂/2`. L0 is the hypothesis `hflat` (proved: `fderiv_fluxRemainder`,
-`fderiv_fderiv_fluxRemainder`). Open: the vertical force balance (A.1), `Bκ` and `D(Bκ)` zero on
-the join (A.2), and `Xκ` constant on the join via the commutator `[X, B]` and the rotation
-(A.4–A.5), for `κ = f/x + Q(s) x/2` with the force profile `Q`. -/
+/-- `κ = f / x + Q(s) x / 2`: M286 §2's `κ = Ψ_ρ/ρ + P(Ψ) x/2`, with `f = ⟨B × Z, r⊥⟩ = ρ Ψ_ρ`
+(`B × Z = ∇Ψ` on `V`) and the force profile `P(Ψ) = Q(s)` written in the label. -/
+noncomputable def kappa (B Z : E3 → E3) (s : E3 → ℝ) (o e : E3) (Q : ℝ → ℝ) (y : E3) : ℝ :=
+  inner ℝ (cross (B y) (Z y)) (rperp o e y) / ‖rotationField o e y‖ ^ 2 +
+    Q (s y) * ‖rotationField o e y‖ ^ 2 / 2
+
+/-- `⟨G, r⊥⟩ = ρ ⟨G, ∇ρ⟩`, so J1's `⟨G, ∇ρ⟩ = ρ U` gives `f = x U`. -/
+theorem inner_rperp_eq_of_rho {o e : E3} (he : ‖e‖ = 1) {y G : E3} {K P : ℝ}
+    (hρ : 0 < ‖rotationField o e y‖)
+    (hK : inner ℝ G (gradient (fun y => ‖rotationField o e y‖) y) =
+      ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2)) :
+    inner ℝ G (rperp o e y) =
+      ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+  have hRne : rotationField o e y ≠ 0 := norm_pos_iff.1 hρ
+  have h1 : inner ℝ (rperp o e y) G / ‖rotationField o e y‖ =
+      ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) := by
+    rw [← fderiv_rho_apply he hRne, fderiv_eq_inner_gradient, real_inner_comm]; exact hK
+  rw [div_eq_iff hρ.ne'] at h1
+  rw [real_inner_comm, h1]; ring
+
+/-- **Step A, A.1–A.5** (M286 §2), given L0 (`hflat`): **open**. There is a force profile `Q`
+(M286's `P(Ψ) = p'(Ψ) + Φ'(Ψ)/2` in the label, so `Q(t₀) = P`) such that `Xκ = ⟨∇κ, ∇Ψ⟩ / |∇Ψ|²`
+is one constant `K₁` on the join (A.5), with `∇Ψ = B × Z`. The source's route: the vertical force
+balance `Bκ = -∂_z r / 2` on the known side (A.1), so `Bκ = 0` and `D(Bκ) = 0` on the join by L0
+(A.2); then `B(Xκ) = X(Bκ) - μ Bκ` from `[X, B] Ψ = 0` (A.4) and `R(Xκ) = 0` (rotation invariance
+on the known side), so `Xκ` is constant along the join (A.5). -/
+theorem kappa_normal_const (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 2)
+    (hflat : ∀ y ∈ leaf V s t₀, fderiv ℝ (fluxRemainder B s X t₀) y = 0 ∧
+      fderiv ℝ (fderiv ℝ (fluxRemainder B s X t₀)) y = 0)
+    (w P A F₀ K : ℝ) (hw : w ≠ 0) (hP : P ≠ 0) (hA : A ≠ 0) (hF₀ : 0 < F₀)
+    (hS : ∀ y ∈ leaf V s t₀, 0 < ‖rotationField o e y‖ ∧
+      cross (B y) (Z y) = w • gradient s y ∧
+      gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) ∧
+      angularPairing B Z y = A ∧ strengthSq B y = F₀ ∧
+      inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖) y) =
+        ‖rotationField o e y‖ * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ∧
+      inner ℝ (cross (B y) (Z y)) e ^ 2 =
+        ‖rotationField o e y‖ ^ 2 * F₀ - A ^ 2 -
+          ‖rotationField o e y‖ ^ 2 * (K - P * ‖rotationField o e y‖ ^ 2 / 2) ^ 2) :
+    ∃ Q : ℝ → ℝ, Q t₀ = P ∧ DifferentiableAt ℝ Q t₀ ∧ ∃ K₁ : ℝ, ∀ y ∈ leaf V s t₀,
+      inner ℝ (gradient (kappa B Z s o e Q) y) (cross (B y) (Z y)) =
+        K₁ * ‖cross (B y) (Z y)‖ ^ 2 := sorry
+
+/-- **Step A, A.3 and A.6** (M286 §2), from A.1–A.5 (`kappa_normal_const`): the first integral to
+first order on the join. With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has
+zero 1-jet) says `Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with `K₁ = Xκ` and
+`P₁ = Q'(t₀) / w` (`= p''(0) + Φ₂/2`). A.3: `κ = K` on the join, from J1's `⟨G, ∇ρ⟩ = ρ U`; so
+`∇κ = K₁ w ∇s` there. A.6: differentiate `x κ = f + Q(s) x² / 2`. -/
 theorem first_integral_jet_of_flat (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
@@ -134,12 +181,96 @@ theorem first_integral_jet_of_flat (V : Set E3) (B : E3 → E3) (p s : E3 → �
         fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2 *
           (K - P * ‖rotationField o e y‖ ^ 2 / 2)) y ξ +
         ‖rotationField o e y‖ ^ 2 * (K₁ - P₁ * ‖rotationField o e y‖ ^ 2 / 2) *
-          inner ℝ (cross (B y) (Z y)) ξ := sorry
+          inner ℝ (cross (B y) (Z y)) ξ := by
+  obtain ⟨Q, hQ0, hQd, K₁, hK₁⟩ := kappa_normal_const V B p s I X M N Φ Z o e t₀ hset hknown
+    hjet hflat w P A F₀ K hw hP hA hF₀ hS
+  refine ⟨K₁, deriv Q t₀ / w, fun y hy ξ => ?_⟩
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := hset.band.label.regular
+  have he : ‖e‖ = 1 := hset.unit
+  have hB : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  have hX := hset.translation.family.chart t₀ hset.mem
+  set κ := kappa B Z s o e Q with hκdef
+  -- A.3: `κ = K` on the join
+  have hκK : ∀ y' ∈ leaf V s t₀, κ y' = K := by
+    intro y' hy'
+    obtain ⟨hρ', -, -, -, -, hK', -⟩ := hS y' hy'
+    have hx' : ‖rotationField o e y'‖ ^ 2 ≠ 0 := by positivity
+    simp only [hκdef, kappa, hy'.2, hQ0, inner_rperp_eq_of_rho he hρ' hK']
+    field_simp
+    ring
+  obtain ⟨hρ, hG, -, -, -, -, -⟩ := hS y hy
+  have hx0 : ‖rotationField o e y‖ ^ 2 ≠ 0 := by positivity
+  have hfd : DifferentiableAt ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y)) y :=
+    (ZeroMoment.differentiableAt_cross (diffAt_of_smooth hV hB hy.1)
+      (diffAt_of_smooth hV hZs hy.1)).inner ℝ (hasFDerivAt_rperp o e y).differentiableAt
+  have hsd : DifferentiableAt ℝ s y := diffAt_of_smooth hV hs hy.1
+  have hQd' : HasDerivAt Q (deriv Q t₀) (s y) := by rw [hy.2]; exact hQd.hasDerivAt
+  have hQs : HasFDerivAt (fun y => Q (s y)) (deriv Q t₀ • fderiv ℝ s y) y :=
+    hQd'.comp_hasFDerivAt y hsd.hasFDerivAt
+  have hxd : HasFDerivAt (fun y => ‖rotationField o e y‖ ^ 2)
+      (fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y) y :=
+    (differentiableAt_x o e y).hasFDerivAt
+  have hκd : DifferentiableAt ℝ κ y := by
+    have h1 : DifferentiableAt ℝ (fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y) *
+        (‖rotationField o e y‖ ^ 2)⁻¹) y :=
+      hfd.mul ((differentiableAt_x o e y).fun_inv hx0)
+    have h2 : DifferentiableAt ℝ (fun y => Q (s y) * ‖rotationField o e y‖ ^ 2 * (2 : ℝ)⁻¹) y :=
+      (hQs.differentiableAt.mul (differentiableAt_x o e y)).mul_const _
+    have hκe : κ = fun y => inner ℝ (cross (B y) (Z y)) (rperp o e y) *
+        (‖rotationField o e y‖ ^ 2)⁻¹ + Q (s y) * ‖rotationField o e y‖ ^ 2 * (2 : ℝ)⁻¹ := by
+      funext y; simp only [hκdef, kappa, div_eq_mul_inv]
+    rw [hκe]; exact h1.add h2
+  -- `∇κ = K₁ w ∇s` at `y`
+  have hgκ := gradient_eq_smul_of_const hV hs hreg hX hy hκd
+    (fun y' hy' => by rw [hκK y' hy', hκK y hy])
+  have hgs : ‖gradient s y‖ ^ 2 ≠ 0 := by have := hreg y hy.1; positivity
+  have hcoef : inner ℝ (gradient κ y) (gradient s y) / ‖gradient s y‖ ^ 2 = K₁ * w := by
+    have h := hK₁ y hy
+    rw [hG, real_inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] at h
+    rw [div_eq_iff hgs]
+    apply mul_left_cancel₀ hw
+    linear_combination h
+  have hκξ : fderiv ℝ κ y ξ = K₁ * w * fderiv ℝ s y ξ := by
+    rw [fderiv_eq_inner_gradient, hgκ, hcoef, real_inner_smul_left, fderiv_eq_inner_gradient]
+  -- A.6: `x κ = f + Q(s) x² / 2` near `y`, differentiated
+  have hev : (fun y' => ‖rotationField o e y'‖ ^ 2 * κ y') =ᶠ[𝓝 y]
+      fun y' => inner ℝ (cross (B y') (Z y')) (rperp o e y') +
+        (1 / 2 : ℝ) * (Q (s y') * (‖rotationField o e y'‖ ^ 2 * ‖rotationField o e y'‖ ^ 2)) := by
+    have key : ∀ a b c : ℝ, b ≠ 0 → b * (a / b + c * b / 2) = a + 1 / 2 * (c * (b * b)) := by
+      intro a b c hb; field_simp
+    filter_upwards [(differentiableAt_x o e y).continuousAt.eventually_ne hx0] with y' hy'
+    exact key _ _ _ hy'
+  have hL : HasFDerivAt (fun y' => ‖rotationField o e y'‖ ^ 2 * κ y')
+      (‖rotationField o e y‖ ^ 2 • fderiv ℝ κ y +
+        κ y • fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y) y :=
+    hxd.mul hκd.hasFDerivAt
+  have hR := (hfd.hasFDerivAt.add ((hQs.mul (hxd.mul hxd)).const_mul (1 / 2 : ℝ)))
+  have e1 := congrArg (fun L : E3 →L[ℝ] ℝ => L ξ) (hL.unique (hR.congr_of_eventuallyEq hev))
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+    Pi.mul_apply] at e1
+  rw [hκK y hy, hκξ, hy.2, hQ0] at e1
+  have hU : HasFDerivAt (fun y => ‖rotationField o e y‖ ^ 2 *
+      (K - P * ‖rotationField o e y‖ ^ 2 / 2))
+      (K • fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y -
+        (P / 2) • (‖rotationField o e y‖ ^ 2 • fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y +
+          ‖rotationField o e y‖ ^ 2 • fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y)) y :=
+    ((hxd.mul_const K).sub ((hxd.mul hxd).const_mul (P / 2))).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun y' => by simp only [Pi.mul_apply, Pi.sub_apply]; ring)
+  rw [hU.fderiv, hG, real_inner_smul_left, ← fderiv_eq_inner_gradient]
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply, smul_eq_mul]
+  have hw2 : deriv Q t₀ / w * w = deriv Q t₀ := div_mul_cancel₀ _ hw
+  linear_combination (-1 : ℝ) * e1 +
+    ‖rotationField o e y‖ ^ 2 * ‖rotationField o e y‖ ^ 2 * fderiv ℝ s y ξ / 2 * hw2
 
 /-- **L0 and Step A** (M286 §§1–2, A.1–A.6): the first integral to first order on the join.
 With `f = ⟨G, r⊥⟩ = ρ Ψ_ρ`, `DΨ = G` and `Ψ = 0` on `S₀`, M286 A.6 (`Ξ` has zero 1-jet) says
 `Df = D[x (K - P x / 2)] + x (K₁ - P₁ x / 2) ⟨G, ·⟩` on `S₀`, with constants `K₁ = Xκ` and
-`P₁ = p''(0) + Φ₂/2`. L0 is proved (`IsodynamicJoinShearFlux`); Step A is `first_integral_jet_of_flat`. -/
+`P₁ = p''(0) + Φ₂/2`. L0 is proved (`IsodynamicJoinShearFlux`); Step A is `first_integral_jet_of_flat`
+(open part: `kappa_normal_const`). -/
 theorem first_integral_jet (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
     (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
