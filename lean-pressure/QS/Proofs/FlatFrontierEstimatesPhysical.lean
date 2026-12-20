@@ -3,6 +3,8 @@ module
 public import QS.Statements.FlatFrontierEstimates
 public import QS.Statements.TranslationDefect
 import QS.Proofs.TranslationDefect
+import QS.Lib.Vector3
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import QS.Proofs.FlatFrontierEstimatesRules
 import QS.Proofs.FlatFrontierEstimatesChart
 import QS.Proofs.FlatFrontierEstimatesInterpolate
@@ -212,6 +214,82 @@ public theorem sigma_bound_of_valid (d : FlatCollar) (hd : d.Valid) :
   simp only [Pi.smul_apply, Pi.add_apply, fderiv_departure_component d hd _ hx]
   rw [hσ', divergence, Fin.sum_univ_three]
   simp [partialDeriv]
+  ring
+
+/-! ### C.3, the fourth item -/
+
+/-- Rule 1 with a coefficient smooth on the band, read in the chart. -/
+public theorem bound_coeff_physical (d : FlatCollar) (hd : d.Valid) {k : ℝ} {c : E3 → ℂ}
+    (hc : ContDiffOn ℝ ∞ c d.V) {h : Signal} (hb : d.Bound k {h}) :
+    d.Bound k {(fun y => c (d.χ y)) * h} := by
+  have hε := hd.width
+  have hε2 : d.ε / 2 ∈ Ioc 0 d.ε := ⟨by linarith, by linarith⟩
+  have hV := hd.frontier.band.label.isOpen
+  have h2 := bound_coeff_on d k _ hb hε2 (fun y => c (d.χ y))
+    (fun y hy => contDiffAt_comp_chart d hd hV hd.sub hc (mem_box_of_strip d hd (by linarith) hy))
+    (fun j => chart_bound d hd hV hd.sub hc j)
+  rwa [Set.image_singleton] at h2
+
+/-- The coefficient of the magnetic form from the strain identity of B4.1d at `ξ = ∇s`. -/
+theorem source_eq (d : FlatCollar) (hd : d.Valid) {x : E3} (hx : x ∈ d.V) :
+    d.source x = -(inner ℝ (fderiv ℝ d.departure x (d.B x)) (gradient d.s x) +
+        inner ℝ (d.B x) (fderiv ℝ d.departure x (gradient d.s x))) /
+      (‖gradient d.s x‖ ^ 2 * d.w (d.s x)) := by
+  have hTD := QS.TranslationDefect.proof d.V d.B d.p d.s d.I
+    hd.frontier.band d.X d.M d.N d.Φ d.Z hd.frontier.translation
+  dsimp only at hTD
+  obtain ⟨_, l, _, hform, _, _, hv⟩ := hTD
+  have hstrain := ((hv d.o d.e x hx).2 (gradient d.s x))
+  have hdep : d.departure = d.Z - rotationField d.o d.e := rfl
+  rw [← hdep] at hstrain
+  have hg0 : gradient d.s x ≠ 0 := hd.frontier.band.label.regular x hx
+  have hn : ‖gradient d.s x‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hg0)
+  have hl : l x = d.l x := by
+    have h1 := hform x hx (gradient d.s x)
+    rw [hd.form x hx (gradient d.s x), real_inner_self_eq_norm_sq] at h1
+    exact (mul_right_cancel₀ hn h1).symm
+  have htan : inner ℝ (d.B x) (gradient d.s x) = 0 := hd.frontier.band.label.tangent x hx
+  rw [htan, mul_zero, sub_zero, hl, real_inner_self_eq_norm_sq] at hstrain
+  have hsI : d.s x ∈ d.I := hd.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
+  have hw : d.w (d.s x) ≠ 0 := (hd.positive _ hsI).ne'
+  rw [source, hstrain]
+  field_simp
+
+/-- C.3, fourth item: the source `h_a = -λ / w`. -/
+public theorem source_bound_of_valid (d : FlatCollar) (hd : d.Valid) :
+    d.ScalarBound 1 d.source := by
+  have hV := hd.frontier.band.label.isOpen
+  have hB : ContDiffOn ℝ ∞ d.B d.V := hd.frontier.band.equilibrium.field_smooth
+  have hs := hd.frontier.band.label.smooth
+  have hg : ContDiffOn ℝ ∞ (gradient d.s) d.V := contDiffOn_gradient hs hV
+  have hsI : ∀ x ∈ d.V, d.s x ∈ d.I := fun x hx =>
+    hd.frontier.band.label.image_eq ▸ Set.mem_image_of_mem d.s hx
+  have hws : ContDiffOn ℝ ∞ (fun x => d.w (d.s x)) d.V := hd.speed.comp hs hsI
+  set D : E3 → ℝ := fun x => ‖gradient d.s x‖ ^ 2 * d.w (d.s x) with hDdef
+  have hD : ContDiffOn ℝ ∞ D d.V := ((contDiff_norm_sq ℝ).comp_contDiffOn hg).mul hws
+  have hD0 : ∀ x ∈ d.V, D x ≠ 0 := fun x hx =>
+    mul_ne_zero (pow_ne_zero _ (norm_ne_zero_iff.mpr (hd.frontier.band.label.regular x hx)))
+      (hd.positive _ (hsI x hx)).ne'
+  have coef : ∀ (u : E3 → E3), ContDiffOn ℝ ∞ u d.V → ∀ i : Fin 3,
+      ContDiffOn ℝ ∞ (fun x => ((-(u x i) / D x : ℝ) : ℂ)) d.V := fun u hu i =>
+    Complex.ofRealCLM.contDiff.comp_contDiffOn
+      (((EuclideanSpace.proj i : E3 →L[ℝ] ℝ).contDiff.comp_contDiffOn hu).neg.div hD hD0)
+  have term : ∀ (u ξ : E3 → E3), ContDiffOn ℝ ∞ u d.V → ContDiffOn ℝ ∞ ξ d.V → ∀ i : Fin 3,
+      d.Bound 1 {((fun y => ((-(u (d.χ y) i) / D (d.χ y) : ℝ) : ℂ)) * fun y =>
+        fderiv ℝ (fun x => ((d.departure x i : ℝ) : ℂ)) (d.χ y) (ξ (d.χ y)))} :=
+    fun u ξ hu hξ i => bound_coeff_physical d hd (coef u hu i)
+      (bound_physical_deriv d hd (departure_component_smooth d hd i) hξ
+        (departure_bound_of_valid d hd i))
+  have hsum := bound_add₁ d (bound_add₁ d (bound_add₁ d (bound_add₁ d (bound_add₁ d
+    (term (gradient d.s) d.B hg hB 0) (term (gradient d.s) d.B hg hB 1))
+    (term (gradient d.s) d.B hg hB 2)) (term d.B (gradient d.s) hB hg 0))
+    (term d.B (gradient d.s) hB hg 1)) (term d.B (gradient d.s) hB hg 2)
+  refine bound_congr d (fun y hy => ?_) hsum
+  have hx : d.χ y ∈ d.V := hd.sub (hd.chart y (d.mem_box_of_abs_lt hy)).2.2.1
+  simp only [Pi.add_apply, Pi.mul_apply, fderiv_departure_component d hd _ hx]
+  rw [source_eq d hd hx]
+  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, hDdef]
+  push_cast
   ring
 
 end QS.FlatCollar

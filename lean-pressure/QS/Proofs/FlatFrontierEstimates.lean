@@ -9,7 +9,7 @@ import QS.Proofs.FlatFrontierEstimatesPhysical
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
 The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, the chart facts
 and C.1 in `FlatFrontierEstimatesChart`, C.2 in `FlatFrontierEstimatesInterpolate`,
-the σ item of C.3 in `FlatFrontierEstimatesPhysical`.
+the σ and h items of C.3 in `FlatFrontierEstimatesPhysical`.
 None of the parts reads the flux jets: they use only `FlatCollar.Valid`. -/
 
 namespace QS.FlatCollar
@@ -25,10 +25,6 @@ public theorem mean_bound (d : FlatCollar) (hd : d.Valid) :
 /-- C.3, second item: the field minus the reference field. -/
 public theorem star_bound (d : FlatCollar) (hd : d.Valid) :
     d.VectorBound 1 (d.B - d.star) := sorry
-
-/-- C.3, fourth item: the source `h_a = -λ / w`. -/
-public theorem source_bound (d : FlatCollar) (hd : d.Valid) :
-    d.ScalarBound 1 d.source := sorry
 
 /-- C.5. The rotating mean is quadratic: B4.5 §3.3, "Proof of C.5". -/
 public theorem rotatingMean_bound (d : FlatCollar) (hd : d.Valid) :
@@ -87,4 +83,4 @@ open QS.FlatCollar in
 public theorem QS.FlatFrontierEstimates.proof : QS.FlatFrontierEstimates := by
   intro d hd _
   exact ⟨departure_flat_of_valid d hd, departure_bound_of_valid d hd, mean_bound d hd, star_bound d hd,
-    sigma_bound_of_valid d hd, source_bound d hd, closureRules_of d hd, rotatingMean_bound d hd⟩
+    sigma_bound_of_valid d hd, source_bound_of_valid d hd, closureRules_of d hd, rotatingMean_bound d hd⟩
