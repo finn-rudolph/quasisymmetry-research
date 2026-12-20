@@ -17,6 +17,8 @@ Proposition A). The band tori are S_s = {s = const}. Assume:
 2. **QS.** Every S_s is a T-type QS torus (M183 (1.1)), and |B| is nonconstant on it (the brief's property 2).
 
 Then there are an open set U' in the band and a nonzero Euclidean Killing field zeta with [zeta, B] = 0 on U'.
+U' can be taken to be a subshell, the union of the S_s over an s-interval, and zeta is a rotation: its time-2pi flow
+maps every line into itself.
 
 No analyticity is assumed. The helicity is arbitrary, and the vacuum case is included. In the brief's terms, the
 class fails property 3, and the failing condition is named in §7.
@@ -53,7 +55,7 @@ hence B = X_tau/|X_tau|^2 to B. []
 
 **Localization.** We may shrink to an open s-interval on which each of the following is constant: dim ker L (upper
 semicontinuous), planarity, the type of the kernel generator (screw or rotation; nonzero pitch is an open
-condition), and the collinear/non-collinear alternative of §3.3. A symmetry on an open subset is all that is needed.
+condition), and the collinear/non-collinear alternative of §3.2. A symmetry on an open subset is all that is needed.
 
 ## 1. Kernel lemma
 
