@@ -6,19 +6,19 @@
    2.883002   0.440984   +0.62147   5.2735   0.36187   0.344274787    0.655725213   -0.635631   2   +1.4e-12
    4.776298   0.565102   +0.45868   5.4084   0.21251   0.404980158    0.595019842   -0.430886   2   +3.1e-13
    range of r0: [-0.9421, +0.3115];  range of c0: [-0.6356, +2.8109]
-/home/d92/Code/mhd/swarm/M292/p3.py:34: RuntimeWarning: overflow encountered in sinh
+~/Code/mhd/swarm/M292/p3.py:34: RuntimeWarning: overflow encountered in sinh
   return [-2*y[1], 0.5*np.exp(2*s)*np.sinh(y[0])]
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
   err5 = np.dot(K.T, self.E5) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
   err5 = np.dot(K.T, self.E5) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
   err3 = np.dot(K.T, self.E3) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
   err3 = np.dot(K.T, self.E3) / scale
-/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
   return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
-/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
   return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
 == Gamma_1: 39 recorded meetings (showing up to 400)
    A          omega      r          x        U         theta/pi(src)  (1+r0)/2      c0          m   J(x)

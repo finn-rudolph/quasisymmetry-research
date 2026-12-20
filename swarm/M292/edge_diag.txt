@@ -18,11 +18,11 @@
      -3.3218   +0.99868 +0.011309 +0.011308 5.6e-07
      -2.1825   +0.88251 +0.005619 +0.005619 2.6e-07
      -1.0431   -1.97012 -0.003832 -0.003832 8.7e-08
-/home/d92/Code/mhd/swarm/M292/edge.py:45: RuntimeWarning: overflow encountered in exp
+~/Code/mhd/swarm/M292/edge.py:45: RuntimeWarning: overflow encountered in exp
   e1, e2 = np.exp(2*P), np.exp(2*Q)
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
   err5 = np.dot(K.T, self.E5) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
   err3 = np.dot(K.T, self.E3) / scale
 == Gamma_1 A=1.032594 r=-4.68865: 1-|r0| = 4.618143e-05, sign -, m = 3, J(x) = +2.5e-10, Jscale = 2.5e-05, start s1 = -21.568, J(s1) = +0.000941, meeting at s = 0.2945
    zeros of J on (s1, meeting), dense grid: 2 at s = -3.6895, -0.6786
