@@ -29,7 +29,7 @@ variable {f g : E3 → F} {x : E3}
 
 theorem Flat.value (h : Flat f x) : f x = 0 := by
   have := congrArg (fun L => L (Fin.elim0 : Fin 0 → E3)) (h 0)
-  simpa only [iteratedFDeriv_zero_apply, ContinuousMultilinearMap.zero_apply] using this
+  simpa only [iteratedFDeriv_zero_apply, zero_apply] using this
 
 theorem Flat.congr (h : Flat f x) (hfg : f =ᶠ[𝓝 x] g) : Flat g x := fun n => by
   rw [← (hfg.iteratedFDeriv ℝ n).eq_of_nhds]; exact h n

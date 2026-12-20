@@ -157,7 +157,7 @@ theorem flux_phi (ok : d.Valid) (ha : d.Adapted α U) {y : E3} (hy : y ∈ U) :
   have hm : DifferentiableAt ℝ d.mean y :=
     (ha.smooth.contDiffAt (ha.isOpen.mem_nhds hy)).differentiableAt (by simp)
   have h1 : fderiv ℝ d.mean y (d.X y) = 1 := reg.X_flux hy
-  rw [phi, fderiv_sub hΨ hm, ContinuousLinearMap.sub_apply, h1]
+  rw [phi, fderiv_sub hΨ hm, sub_apply, h1]
   ring
 
 /-- `X Ψ = a(s) X s` on the band. -/
@@ -168,8 +168,8 @@ theorem flux_speed (ok : d.Valid) {y : E3} (hy : y ∈ d.V) (v : E3) :
 
 /-! ## The family variables -/
 
-/-- The coefficients of the reference normal in the family frame, `X ∘ Y = DY (coeff)`. -/
-noncomputable def coeff (d : IsoJoin) (X : ℝ → ℝ × ℝ → E3) (q : ℝ × (ℝ × ℝ)) :
+/-- The coefficients of the reference normal in the family frame, `X ∘ Y = DY (frameCoeff)`. -/
+noncomputable def frameCoeff (d : IsoJoin) (X : ℝ → ℝ × ℝ → E3) (q : ℝ × (ℝ × ℝ)) :
     ℝ × (ℝ × ℝ) :=
   (fderiv ℝ (uncurry X) q).inverse (d.X (uncurry X q))
 
@@ -203,9 +203,9 @@ theorem curve_at (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X) (u : ℝ
     ContDiffAt ℝ ∞ (fun t => X t u) d.t₀ :=
   (family_at ok fam ⟨ok.mem, trivial⟩).comp d.t₀ ((contDiff_id.prodMk contDiff_const).contDiffAt)
 
-theorem coeff_smooth (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
+theorem frameCoeff_smooth (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     (ha : d.Adapted α U) {q : ℝ × (ℝ × ℝ)} (hq : q ∈ dom d X U) :
-    ContDiffAt ℝ ∞ (coeff d X) q := by
+    ContDiffAt ℝ ∞ (frameCoeff d X) q := by
   have reg := (adapted_ref ok.toCore ha).regular
   obtain ⟨t, u⟩ := q
   have hXY : ContDiffAt ℝ ∞ (fun q => d.X (uncurry X q)) (t, u) :=
@@ -216,28 +216,28 @@ theorem coeff_smooth (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
 /-- `κ · a(t) = 1 + φ ∘ Y`. -/
 theorem kappa_speed (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     (ha : d.Adapted α U) {t : ℝ} {u : ℝ × ℝ} (hq : (t, u) ∈ dom d X U) :
-    (coeff d X (t, u)).1 * d.a t = 1 + d.phi (X t u) := by
+    (frameCoeff d X (t, u)).1 * d.a t = 1 + d.phi (X t u) := by
   have hF := frameHyp_of_band ok.band
   have hI := ok.band.label.interval_open
-  have h1 := family_label hF hI fam hq.1.1 u (coeff d X (t, u))
-  rw [coeff, family_inverse_apply hF hI fam hq.1.1 u] at h1
+  have h1 := family_label hF hI fam hq.1.1 u (frameCoeff d X (t, u))
+  rw [frameCoeff, family_inverse_apply hF hI fam hq.1.1 u] at h1
   have hmem := chart_mem (fam.chart t hq.1.1) u
   have h2 := flux_speed ok hmem.1 (d.X (X t u))
   have h3 := flux_phi ok ha hq.2
   simp only [uncurry_apply_pair] at h1
   rw [hmem.2, h1] at h2
-  rw [coeff] at *
+  rw [frameCoeff] at *
   simp only [uncurry_apply_pair] at *
   rw [← h3, h2, mul_comm]
 
 /-- The `t`-jets of `κ` at `t₀` do not depend on the lifted angles. -/
 theorem kappa_jets (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     (ha : d.Adapted α U) (jets : d.Jets α) (m : ℕ) (u u' : ℝ × ℝ) :
-    jet d.t₀ (fun q => (coeff d X q).1) m u = jet d.t₀ (fun q => (coeff d X q).1) m u' := by
+    jet d.t₀ (fun q => (frameCoeff d X q).1) m u = jet d.t₀ (fun q => (frameCoeff d X q).1) m u' := by
   have hO := dom_open ok fam ha
-  have hκ : ContDiffOn ℝ ∞ (fun q => (coeff d X q).1) (dom d X U) :=
-    fun q hq => (coeff_smooth ok fam ha hq).fst.contDiffWithinAt
-  have hκl : ∀ u, ContDiffAt ℝ ∞ (fun t => (coeff d X (t, u)).1) d.t₀ :=
+  have hκ : ContDiffOn ℝ ∞ (fun q => (frameCoeff d X q).1) (dom d X U) :=
+    fun q hq => (frameCoeff_smooth ok fam ha hq).fst.contDiffWithinAt
+  have hκl : ∀ u, ContDiffAt ℝ ∞ (fun t => (frameCoeff d X (t, u)).1) d.t₀ :=
     fun u => line_contDiffAt hO hκ (dom_line ok fam ha u)
   have hP : ∀ u, ContDiffAt ℝ ∞ (fun t => d.phi (X t u)) d.t₀ ∧
       ∀ i, iteratedDeriv i (fun t => d.phi (X t u)) d.t₀ = 0 := by
@@ -247,20 +247,20 @@ theorem kappa_jets (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     exact ⟨hc,
       fun i => comp_curve (curve_at ok fam u) i ℝ d.phi hφ.2 hφ.1 i le_rfl⟩
   have hprod : ∀ u v, iteratedDeriv m
-      (fun t => d.phi (X t u) * (coeff d X (t, v)).1) d.t₀ = 0 := by
+      (fun t => d.phi (X t u) * (frameCoeff d X (t, v)).1) d.t₀ = 0 := by
     intro u v
     have := bilinear_line (ContinuousLinearMap.mul ℝ ℝ) (hP u).1 (hκl v) m
       (fun i _ => (hP u).2 i)
     simpa using this
-  have hev : ((fun t => (coeff d X (t, u)).1) - fun t => (coeff d X (t, u')).1) =ᶠ[𝓝 d.t₀]
-      ((fun t => d.phi (X t u) * (coeff d X (t, u')).1) -
-        fun t => d.phi (X t u') * (coeff d X (t, u)).1) := by
+  have hev : ((fun t => (frameCoeff d X (t, u)).1) - fun t => (frameCoeff d X (t, u')).1) =ᶠ[𝓝 d.t₀]
+      ((fun t => d.phi (X t u) * (frameCoeff d X (t, u')).1) -
+        fun t => d.phi (X t u') * (frameCoeff d X (t, u)).1) := by
     filter_upwards [line_mem hO (dom_line ok fam ha u), line_mem hO (dom_line ok fam ha u')]
       with t h1 h2
     have e1 := kappa_speed ok fam ha h1
     have e2 := kappa_speed ok fam ha h2
     simp only [Pi.sub_apply]
-    linear_combination (coeff d X (t, u')).1 * e1 - (coeff d X (t, u)).1 * e2
+    linear_combination (frameCoeff d X (t, u')).1 * e1 - (frameCoeff d X (t, u)).1 * e2
   have h := hev.iteratedDeriv_eq m
   rw [iteratedDeriv_sub ((hκl u).of_le (by simp)) ((hκl u').of_le (by simp)),
     iteratedDeriv_sub (((hP u).1.mul (hκl u')).of_le (by simp))
@@ -269,7 +269,7 @@ theorem kappa_jets (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
 
 theorem kappa_value (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     (ha : d.Adapted α U) (jets : d.Jets α) (u : ℝ × ℝ) :
-    (coeff d X (d.t₀, u)).1 = (d.a d.t₀)⁻¹ := by
+    (frameCoeff d X (d.t₀, u)).1 = (d.a d.t₀)⁻¹ := by
   have e := kappa_speed ok fam ha (dom_line ok fam ha u)
   rw [(phi_flat ok ha jets (chart_mem (fam.chart _ ok.mem) u)).1.value, add_zero] at e
   exact eq_inv_of_mul_eq_one_left e
@@ -302,9 +302,9 @@ theorem lambda_jets (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
 theorem pulled_step (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
     (ha : d.Adapted α U) (i : ℕ) :
     EqOn (pulled d α X (i + 1))
-      ((fun q => (coeff d X q).1) * dt (pulled d α X i) +
-        (fun q => (coeff d X q).2.1) * du (1, 0) (pulled d α X i) +
-        (fun q => (coeff d X q).2.2) * du (0, 1) (pulled d α X i)) (dom d X U) := by
+      ((fun q => (frameCoeff d X q).1) * dt (pulled d α X i) +
+        (fun q => (frameCoeff d X q).2.1) * du (1, 0) (pulled d α X i) +
+        (fun q => (frameCoeff d X q).2.2) * du (0, 1) (pulled d α X i)) (dom d X U) := by
   have reg := (adapted_ref ok.toCore ha).regular
   have hF := frameHyp_of_band ok.band
   have hI := ok.band.label.interval_open
@@ -315,8 +315,8 @@ theorem pulled_step (ok : d.Valid) (fam : IsJointFamily d.V d.B d.s d.I X)
   have hhd : DifferentiableAt ℝ ((along d.X)^[i] (d.Λ α)) (uncurry X (t, u)) :=
     ((hiter i).contDiffAt (ha.isOpen.mem_nhds hq.2)).differentiableAt (by simp)
   have e1 : pulled d α X (i + 1) (t, u) = fderiv ℝ ((along d.X)^[i] (d.Λ α)) (uncurry X (t, u))
-      (fderiv ℝ (uncurry X) (t, u) (coeff d X (t, u))) := by
-    rw [coeff, family_inverse_apply hF hI fam hq.1.1 u]
+      (fderiv ℝ (uncurry X) (t, u) (frameCoeff d X (t, u))) := by
+    rw [frameCoeff, family_inverse_apply hF hI fam hq.1.1 u]
     show (along d.X)^[i + 1] (d.Λ α) (uncurry X (t, u)) = _
     rw [iterate_succ_apply']
     rfl
@@ -361,9 +361,9 @@ theorem exactOrder_of_family {d : IsoJoin} (ok : d.Valid) {X : ℝ → ℝ × �
     intro m hm u u'
     rw [hJ, hJ]
     exact hlt m hm m le_rfl u u'
-  have L := leading hO hline (fun q hq => (coeff_smooth ok fam ha hq).fst.contDiffWithinAt)
-    (fun q hq => (coeff_smooth ok fam ha hq).snd.fst.contDiffWithinAt)
-    (fun q hq => (coeff_smooth ok fam ha hq).snd.snd.contDiffWithinAt)
+  have L := leading hO hline (fun q hq => (frameCoeff_smooth ok fam ha hq).fst.contDiffWithinAt)
+    (fun q hq => (frameCoeff_smooth ok fam ha hq).snd.fst.contDiffWithinAt)
+    (fun q hq => (frameCoeff_smooth ok fam ha hq).snd.snd.contDiffWithinAt)
     (kappa_jets ok fam ha jets) (a₀ := (d.a d.t₀)⁻¹) (kappa_value ok fam ha jets)
     (pulled_smooth ok fam ha) (pulled_step ok fam ha) hG
   have hval : ∀ i u, jet d.t₀ (pulled d α X i) 0 u = (along d.X)^[i] (d.Λ α) (X d.t₀ u) := by
