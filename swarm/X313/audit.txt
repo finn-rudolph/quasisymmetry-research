@@ -1,0 +1,2 @@
+Local links 307 distinct files 127
+PASS. Local file targets, line ranges, heading slugs and table widths.
