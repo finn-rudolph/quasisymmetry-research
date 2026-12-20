@@ -127,14 +127,29 @@ overdetermined from $j=2$.
 **Criterion (proved, trivially).** The Taylor coefficients of a solution are a kernel vector of $\mathcal J^j$. If
 $\mathcal J^2_{\psi}$ has trivial kernel for $\psi$ in a dense subset of the shell, $(R_n)$ has only the zero solution.
 
-Numerics (`jetk.py`, `jet_scan.py`, `jet_scan.txt`): Taylor coefficients by Chebyshev fits, Fourier $|m|\le M$.
-- $j=1$: a **one-dimensional kernel** for $n=2,3,\dots$ on every torus tested (smallest value
-  $\sim10^{-4}$ at $M=32$, $\sim10^{-8}$ at $M=48$, spectral), two (the rigid motions) for $n=1$.
-- $j=2$: **no kernel** for $n\ge2$ (smallest value stable or growing with $M$); for $n=1$ exactly the two rigid motions.
+Numerics (`jetk.py`; `jet_scan.txt`, `jet_highn.txt`, `jet1_plateau.txt`, `jet2_param.txt`, resonant torus
+`jet_resonant.py`): Taylor coefficients by Chebyshev fits in $\psi$ (16–24 nodes), Fourier $|m|\le M$, collocation with
+2× oversampling, plain SVD. The rigid motions ($n=1$) give singular values $10^{-13}$–$10^{-14}$ at every $M$: this is
+the floor of an exact kernel in this normalization.
+- $j=2$: **no kernel** for $n\ge2$. Smallest value $8.7\cdot10^{-3}$–$0.57$, stable or growing with $M$ (32, 48, 80),
+  on every case run: Solov'ev $(E,F_0)=(1.3,1.8),(1.0,1.0),(1.8,2.6)$ at $\psi_0=0.01,0.03,0.06$, $n=2,3,4,6$
+  (44 of the 45 planned lines; the last, $n=6$ at $(1.8,2.6,0.06)$, was not reached); $n=10,16$ at
+  $(1.3,1.8,0.03)$; the resonant torus $\iota=2/3$ for $n=2$; the up-down asymmetric $\delta=0.3$, $0.6$; and along
+  $F_0\in[0.6,4]$ ($\iota$ from 3.0 to 0.44) at $E=1.0$ and $F_0\in[0.6,2]$ at $E=1.6$, with no dip. For $n=1$:
+  exactly the two rigid motions.
+- $j=1$: **injective but nearly singular** for small $\iota/n$. At $(1.3,1.8,0.03)$, $n=2$ the smallest value
+  is $3.0$–$4.5\cdot10^{-8}$, unchanged from $M=64$ to $96$, scaling with the oversampling as a true residual
+  (`jet1_plateau.txt`), six orders above the rigid-motion floor. Along $F_0$ at $E=1$ it falls smoothly from $0.34$
+  ($\iota=3$) to $3\cdot10^{-9}$ ($\iota=0.74$) and then rises with an avoided crossing near $\iota\approx0.49$. Where
+  it is $O(10^{-2})$ (e.g. $(1.0,1.0)$, $\iota\approx1.5$–$1.9$) the obstruction is already at first normal order.
 
-So the local count of the brief is made exact for first variations: on one torus the first-order QA deformations form
-a space of one free function (order 0); requiring the equations to first normal order leaves exactly one solution per
-mode; at **second normal order** it is gone. Unlike the screw pinch, the toroidal kernel at $j=1$ exists on every
-torus (no profile condition), and the obstruction at $j=2$ is not a single number per torus: it is the failure of the
-one-dimensional kernel to propagate, a condition on a whole function of $\theta$, which one profile function cannot
-meet.
+**Reading.** On one torus, the first-order QA deformations of a mode form a space of one free function (order 0,
+Plunk's single-surface problem). At first normal order one *approximate* solution survives, with a residual that is
+exponentially small in $n/\iota$ in the range tested. At **second normal order** nothing survives, with an $O(10^{-1})$
+gap. The obstruction is torus by torus and uses neither shear nor irrationality (it holds on the resonant torus
+tested). Evidence: numerical (float64, spectral convergence checked; CLAIM).
+
+Heuristic, not shown: unlike the screw pinch, where the obstruction is one number per surface and a profile can
+remove it, the $j=2$ condition on the approximate $j=1$ solution is a whole function of $\theta$ (four equation
+functions for three unknown ones). So one profile function should not be able to remove it; the parameter lines
+above, with no dip, agree.

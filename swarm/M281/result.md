@@ -1,0 +1,100 @@
+# M281 result · Useful QS shells near axisymmetry
+
+**Headline.** Near a tokamak there is no useful QS shell, to first order in the departure from axisymmetry: on concrete
+Solov'ev shells with pressure, every first-order QA deformation that keeps QA on a shell is a rigid motion
+(numerical, CLAIM). The obstruction is local, **torus by torus, at second normal order**. The reduction behind it is
+exact and proved. For the brief this means a useful shell (U1)–(U3), if it exists, is far from axisymmetric. The
+existence question at finite amplitude is untouched.
+
+Full derivations: [linear.md](linear.md). Brief: (U1) QS, (U2) no Killing symmetry on the shell, (U3) $dp\ne0$.
+
+## Results
+
+1. **Transport principle** (proved; linear.md §1). A volume-preserving embedding $\Phi$ with
+   $(\Phi^*g)(B,\cdot)=g(B,\cdot)$ maps an MHS equilibrium to an MHS equilibrium with the same Boozer data, so QS goes
+   to QS. Two QS equilibria with the same data differ by such a $\Phi$. QS with given data is therefore the problem of
+   *$B$-isometric, volume-preserving deformations* of Euclidean space.
+2. **Linearization** (proved; linear.md §2, Proposition 2). Take a $C^1$ family of QS equilibria on a shell with
+   $C^1$ periodic QS generators (automatic for $dp\ne0$ and a $C^1$ profile $C(p)$), whose $\varepsilon=0$ member is
+   invariant under a Killing field $K_0$. Every nonzero $K_0$-Fourier mode $W_n$ of the generator-conjugating field
+   satisfies
+   $$\operatorname{div}W_n=0,\qquad \sigma(W_n)B_0=0\quad\big(\iff 2\nabla_bW_n+b\times\operatorname{curl}W_n=0\big),$$
+   and $\dot B_n=[B_0,W_n]$. Conversely every solution is a first-order QS deformation. No small divisors arise and
+   no Boozer coordinates of the perturbed field are used. Only the direction $b$ of $B_0$ enters; the pressure enters
+   only through the background. If the linear problem is rigid for all $n\ne0$, every $C^\infty$ branch has
+   axisymmetric Taylor jets after rigid motions, and an analytic branch is axisymmetric (proved, as in C7).
+3. **Sheared slab** (proved; §3). Rigid for every mode with shear. The tangential equations are algebraic with
+   determinant $2k_\parallel^2$.
+4. **Screw pinch** (proved by hand; 40-digit check `cylinder_check.py`; §3). Mode $(m,k)$ has a non-rigid solution
+   on an interval iff $(m+\rho)^4=(m+2\rho)^2+(kr)^2$ there, with $\rho=kr\cot a=nq$. Such exceptional pitch
+   profiles exist; the explicit solutions have residuals $<10^{-39}$. So the operator alone is not rigid: in the
+   symmetric model the obstruction is one real number per surface per mode, and a profile can remove it. (The screw
+   pinch is isodynamic, so it is a model of the operator only.)
+5. **Toroidal shells, full 2D problem** (numerical, CLAIM; `linqa.py`, `linqa2.py`, `linqa3.py`; §4). On Solov'ev
+   shells ($p'\ne0$, $\iota$ 0.6–1.4, with and without resonant surfaces) exactly the rigid motions appear for
+   $n=0,1$, converging spectrally to 0. For $n=2,3$ the smallest values are converged at 0.06–0.13. For $n=4,7$ they
+   still drift at the largest resolution, $K=M=24$ (0.065, 0.062).
+6. **Per-torus criterion and the local obstruction** (criterion proved; numerics CLAIM; `jetk.py`, §5). The Taylor
+   coefficients in $\psi$ of a solution at one torus lie in the kernel of the $j$-jet system $\mathcal J^j$. If
+   $\mathcal J^2$ is injective on a dense set of tori, the mode is rigid.
+   - The count is $3(j+1)$ unknowns against $4j+2$ equations, all functions of $\theta$. Order 0 is underdetermined
+     (Plunk's single-surface problem); order 1 is square; order 2 is overdetermined.
+   - Numerically $\mathcal J^2$ is injective, with smallest value $\ge 8.7\cdot10^{-3}$, in every case run:
+     - three Solov'ev families, three tori each, $n=2,3,4,6$;
+     - $n=10,16$;
+     - a resonant torus;
+     - up-down asymmetric shapes;
+     - two parameter lines with $\iota$ from 3 to 0.44, with no dip;
+     - the whole-shell scan `jet2_psi.txt`, see Unfinished.
+
+     The rigid motions ($n=1$) sit at $10^{-14}$.
+   - $\mathcal J^1$ is injective too, but nearly singular for small $\iota/n$: $3\cdot10^{-8}$, stable in $M$, at
+     $n=2$, $\iota=0.76$. One approximate solution survives the first normal order; the second removes it with an
+     $O(10^{-1})$ gap.
+   - The obstruction needs neither shear nor an irrational transform. It is the brief's "exact local obstruction"
+     for first variations: **normal order 2** (order 1 where $\iota/n$ is large).
+
+## What this says about the structure (graded)
+
+- (proved) The small-amplitude problem is a clean linear overdetermined system: 4 equations, 3 unknowns, only $b$
+  enters. The brief's count ("one more function of two angles per torus") is exactly its overdetermination.
+- (numerical) In toroidal geometry the system is rigid already per torus, with no profile genericity and no shear.
+  The screw pinch shows that rigidity is not a property of the operator in general. Toroidal coupling of the poloidal
+  harmonics turns the one-number condition per surface into a whole function of $\theta$ at order 2.
+- (heuristic) So profile tuning cannot produce first-order QA deformations on a toroidal shell, unlike the cylinder.
+  A useful shell must be far from axisymmetry: the QA error of a weakly non-axisymmetric equilibrium on any shell is
+  at least $c\,\varepsilon\|W\|$ on the shells tested, with $c$ the gap above. This is consistent with Plunk (2020), who gets first-order
+  QA on one surface only.
+- Where a useful shell could still live: at finite amplitude (nothing here applies); on shells with constant rational
+  transform where the tangential operator degenerates on every torus (not tested; one resonant torus was tested and
+  was rigid); near non-axisymmetric QS backgrounds (none known).
+
+## What failed, with scope
+
+- No construction; no analytic-shell theorem (not attempted).
+- The rigidity is numerical: float64, finite Fourier truncation, sampled tori and modes. Not shown: all $n$ (large $n$
+  needs asymptotics), all profiles, a rigorous bound on the high-harmonic tail.
+- `cylinder.py` (sympy simplification) hit the 10-minute limit; replaced by the hand derivation and the 40-digit check.
+- The full 2D test for $n\ge4$ is not converged at $K=M=24$; $K=28$ ran out of memory in `linqa2.py` (dense SVD).
+  `linqa3.py` (chunked Gram) fits $K=M=32$ but was not run there. The jet test supersedes it.
+- `scan.py` (thin-shell 2D scan along $F_0$): no dips; its values scale with the thickness, so it is uninformative;
+  superseded by the jet test.
+- `jet_scan.py` was stopped by the background time limit after 44 of 45 lines.
+
+## Unfinished runs, cluster
+
+- None running at the end (see NOTES.md for the last runs). No cluster requests.
+
+## Next steps (with cost)
+
+1. **Certificate for one torus** (1–2 days). $\mathcal J^2$ is a linear periodic ODE system in $\theta$. Reduce it to
+   the extra order-2 condition evaluated on the $\mathcal J^1$ solution space, bound the high harmonics from the
+   principal symbol, and certify with interval arithmetic. This would make "no first-order QA deformation of mode
+   $n$ on this shell" a theorem. Sengupta et al.'s and Plunk's single-surface solutions are natural cross-checks.
+2. **All $n$** (days). A WKB/ballooning analysis of $\mathcal J^1$, $\mathcal J^2$ for $n\to\infty$. The
+   exponentially small $\mathcal J^1$ value suggests a localized quasi-mode; identify it.
+3. **Nonlinear local rigidity near tokamaks** (weeks). The per-torus gap gives an a priori estimate. With tame
+   estimates it should give: every QA equilibrium on a shell close to a tokamak shell in $C^k$ is axisymmetric.
+4. **Constant rational transform bands** (hours). Rerun `jetk.py` on a background with constant rational $\iota$ (not
+   Solov'ev; needs a GS solve). This is the remaining near-symmetric class.
+5. Referee checks: Lemma 1, Proposition 2 (circle-action averaging), screw-pinch condition $(\ast)$.

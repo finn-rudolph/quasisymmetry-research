@@ -1,4 +1,4 @@
-STATUS 10:45 | now: jet-2 parameter scans; writing result.md | since last: per-torus jet criterion: 1-jet kernel 1-dim (n>=2) on every torus tested, 2-jet kernel trivial => linear QA rigid at normal order 2 (numerical); linear.md written | next: F0/delta scans of jet-2, result.md
+STATUS 11:30 | now: whole-shell jet-2 scan, delta=0.3 parameter line | since last: 1-jet is injective but nearly singular (3e-8, true residual), 2-jet gap >= 8.7e-3 on all cases incl. resonant torus, n=10,16, F0 lines; result.md drafted | next: finish scans, final result.md
 
 # M281 notes
 
