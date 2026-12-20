@@ -113,14 +113,6 @@ theorem lemmaT_shear (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P 
       P / 2 * (deriv (fun e' => returnShape e' (v 0)) (e 0) * deriv e 0 +
         deriv (fun v' => returnShape (e 0) v') (v 0) * deriv v 0) := sorry
 
-/-- **Lemma T (6.4) with D4(i) and D1.** On the unit rows (B′) the closure integral
-`I = -(√m/2) Ĉ(e, v)` is stationary along the shape path; with `Ĉ(e₀, v₀) = 0` this is
-`DĈ(e₀, v₀)(e₁, v₁) = 0`. -/
-theorem lemmaT_closure (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
-    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) (hcl : closureShape (e 0) (v 0) = 0) :
-    deriv (fun e' => closureShape e' (v 0)) (e 0) * deriv e 0 +
-      deriv (fun v' => closureShape (e 0) v') (v 0) * deriv v 0 = 0 := sorry
-
 theorem shape_q_pos {e v : ℝ} (he : 0 < e) (he1 : e < 1) (t : ℝ) :
     v < 1 + v + e * Real.cos t := by
   have := Real.neg_one_le_cos t
@@ -842,6 +834,268 @@ theorem closureShape_zero (h : UnitJoin K P A x₀ a b)
     rw [neg_div] at h0
     linarith
   · exact h0
+
+/-! ### Lemma T for the closure function (D4(i)) -/
+/-- (V) in polynomial form: `4K = P m (2 - v)`, `P² m² (v² + 4v + 4e²) = 16`,
+`4A² = P² m³ v (1 - e²)`. -/
+theorem shape_poly {m e v : ℝ} (hm : 0 < m) (hX : 0 < e ^ 2 + v + v ^ 2 / 4) :
+    4 * shapeK e v = shapeP m e v * m * (2 - v) ∧
+    shapeP m e v ^ 2 * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) = 16 ∧
+    4 * shapeA2 m e v = shapeP m e v ^ 2 * m ^ 3 * v * (1 - e ^ 2) := by
+  have hs := Real.sq_sqrt hX.le
+  have hs0 := (Real.sqrt_pos.mpr hX).ne'
+  unfold shapeK shapeP shapeA2 shapeL
+  set s := Real.sqrt (e ^ 2 + v + v ^ 2 / 4)
+  have h4 : v ^ 2 + 4 * v + 4 * e ^ 2 = 4 * s ^ 2 := by rw [hs]; ring
+  refine ⟨by field_simp; ring, ?_, by field_simp; ring⟩
+  rw [h4]
+  field_simp
+  ring
+
+theorem hasDerivAt_sq' {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+    HasDerivAt (fun s => f s ^ 2) (2 * f x * f') x :=
+  ((hf.fun_mul hf).congr_of_eventuallyEq (Eventually.of_forall fun s => sq (f s))).congr_deriv
+    (by ring)
+
+theorem hasDerivAt_cube' {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+    HasDerivAt (fun s => f s ^ 3) (3 * f x ^ 2 * f') x :=
+  (((hasDerivAt_sq' hf).fun_mul hf).congr_of_eventuallyEq
+    (Eventually.of_forall fun s => pow_succ (f s) 2)).congr_deriv (by ring)
+
+/-- The linear algebra of 6.1 with the unit rows (B′): the linearized (V) and the rows give
+two linear relations on `(m₁, e₁, v₁)` (coefficients by computer algebra, checked by `ring`). -/
+theorem shape_lin {P m e v K A2 K₁ P₁ a₁ m₁ e₁ v₁ : ℝ}
+    (hS1 : 4 * K = P * m * (2 - v)) (hS2 : P ^ 2 * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) = 16)
+    (hS3 : 4 * A2 = P ^ 2 * m ^ 3 * v * (1 - e ^ 2))
+    (hD1 : 4 * K₁ = (P₁ * m + P * m₁) * (2 - v) - P * m * v₁)
+    (hD2 : 2 * P * P₁ * m ^ 2 * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      2 * P ^ 2 * m * m₁ * (v ^ 2 + 4 * v + 4 * e ^ 2) +
+      P ^ 2 * m ^ 2 * (2 * v * v₁ + 4 * v₁ + 8 * e * e₁) = 0)
+    (hD3 : 4 * a₁ = 2 * P * P₁ * m ^ 3 * v * (1 - e ^ 2) + 3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) +
+      P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) - 2 * P ^ 2 * m ^ 3 * v * e * e₁)
+    (r1 : P₁ = 3 / 2 * P ^ 2) (r2 : -4 * K * P + 2 * K₁ + P₁ * A2 - a₁ / 2 * P = 0)
+    (r3 : 2 * K ^ 2 - 2 * A2 * K₁ - 2 + K * a₁ = 0)
+    (hP : P ≠ 0) (hm : m ≠ 0) (he : e ≠ 0) (h1 : 1 + v - e ≠ 0) (h2 : 1 + v + e ≠ 0)
+    (h3 : P ^ 2 * e ^ 2 * m ^ 2 * v - P ^ 2 * m ^ 2 * v - 2 * v + 4 ≠ 0) :
+    m * v * e₁ + e * (2 + v) * m₁ = 0 ∧
+      m * v₁ * (2 + v) + m₁ * v * (1 + v) - 2 * m * e * e₁ - 2 * e ^ 2 * m₁ = 0 := by
+  subst r1
+  obtain rfl : K = P * m * (2 - v) / 4 := by linarith
+  obtain rfl : A2 = P ^ 2 * m ^ 3 * v * (1 - e ^ 2) / 4 := by linarith
+  obtain rfl : K₁ = ((3 / 2 * P ^ 2 * m + P * m₁) * (2 - v) - P * m * v₁) / 4 := by linarith
+  obtain rfl : a₁ = (2 * P * (3 / 2 * P ^ 2) * m ^ 3 * v * (1 - e ^ 2) +
+      3 * P ^ 2 * m ^ 2 * m₁ * v * (1 - e ^ 2) + P ^ 2 * m ^ 3 * v₁ * (1 - e ^ 2) -
+      2 * P ^ 2 * m ^ 3 * v * e * e₁) / 4 := by linarith
+  have hdet : -P^6*e*m^6*(-e + v + 1)*(e + v + 1)*(P^2*e^2*m^2*v - P^2*m^2*v - 2*v + 4)/4 ≠ 0 := by
+    have h1' : -e + v + 1 ≠ 0 := by intro h; exact h1 (by linarith)
+    have h2' : e + v + 1 ≠ 0 := by intro h; exact h2 (by linarith)
+    have := pow_ne_zero 6 hP
+    have := pow_ne_zero 6 hm
+    simp only [ne_eq, div_eq_zero_iff, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero,
+      or_false, not_or]
+    tauto
+  constructor
+  · refine (mul_eq_zero.mp ?_).resolve_left hdet
+    linear_combination (-P^4*m^5*v*(e^2 + v + 1)*(P^2*e^2*m^2*v - P^2*m^2*v - 2*v + 4)/32) * hD2 + (P^5*m^6*(-2*e + v)*(2*e + v)*(v + 2)*(-e^2 + v + 1)/4) * r2 + (-P^3*m^3*(-4*P^2*e^4*m^2 + 3*P^2*e^2*m^2*v^2 + 4*P^2*e^2*m^2*v + 4*P^2*e^2*m^2 + P^2*m^2*v^3 + P^2*m^2*v^2 + 16*e^2 - 8*v^2 - 8*v)/2) * r3 - (-P^3*m^3*(3*P^4*e^4*m^4*v^2 + 3*P^4*e^2*m^4*v^3 - 3*P^4*m^4*v^3 - 3*P^4*m^4*v^2 + 2*P^2*e^2*m^2*v^2 + 20*P^2*e^2*m^2*v - 6*P^2*m^2*v^3 - 2*P^2*m^2*v^2 + 4*P^2*m^2*v + 32*e^2 - 16*v^2 - 16*v)/32) * hS2
+  · refine (mul_eq_zero.mp ?_).resolve_left hdet
+    linear_combination (-P^4*e*m^5*(2*e^2 + v^2 + 2*v - 2)*(P^2*e^2*m^2*v - P^2*m^2*v - 2*v + 4)/32) * hD2 + (-3*P^5*e*m^6*v*(-2*e + v)*(2*e + v)*(v + 2)/4) * r2 + (3*P^3*e*m^3*(v + 2)*(P^2*m^2*v^2 + 2*P^2*m^2*v - 8)/2) * r3 - (-3*P^3*e*m^3*(2*P^4*e^4*m^4*v + P^4*e^2*m^4*v^3 + 2*P^4*e^2*m^4*v^2 - 4*P^4*e^2*m^4*v - P^4*m^4*v^3 - 2*P^4*m^4*v^2 + 2*P^4*m^4*v + 4*P^2*e^2*m^2*v + 8*P^2*e^2*m^2 - 2*P^2*m^2*v^3 + 4*P^2*m^2*v - 8*P^2*m^2 + 16*v + 32)/32) * hS2
+
+
+/-- The linearization of (V) along a shape path, in polynomial form. -/
+theorem shapePath_lin (h : UnitJoin K P A x₀ a b) (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    4 * K = P * m 0 * (2 - v 0) ∧ P ^ 2 * m 0 ^ 2 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) = 16 ∧
+    4 * A ^ 2 = P ^ 2 * m 0 ^ 3 * v 0 * (1 - e 0 ^ 2) ∧
+    4 * K₁ = (P₁ * m 0 + P * deriv m 0) * (2 - v 0) - P * m 0 * deriv v 0 ∧
+    2 * P * P₁ * m 0 ^ 2 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+      2 * P ^ 2 * m 0 * deriv m 0 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+      P ^ 2 * m 0 ^ 2 * (2 * v 0 * deriv v 0 + 4 * deriv v 0 + 8 * e 0 * deriv e 0) = 0 ∧
+    4 * (2 * A * A₁) = 2 * P * P₁ * m 0 ^ 3 * v 0 * (1 - e 0 ^ 2) +
+      3 * P ^ 2 * m 0 ^ 2 * deriv m 0 * v 0 * (1 - e 0 ^ 2) +
+      P ^ 2 * m 0 ^ 3 * deriv v 0 * (1 - e 0 ^ 2) -
+      2 * P ^ 2 * m 0 ^ 3 * v 0 * e 0 * deriv e 0 := by
+  obtain ⟨he0, -, hv0, hm0⟩ := shape_zero_mem h hpath
+  have hmd := (hpath.m_smooth.differentiableAt one_ne_zero).hasDerivAt
+  have hed := (hpath.e_smooth.differentiableAt one_ne_zero).hasDerivAt
+  have hvd := (hpath.v_smooth.differentiableAt one_ne_zero).hasDerivAt
+  have hmpos : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < m s :=
+    continuousAt_const.eventually_lt hpath.m_smooth.continuousAt hm0
+  have hXc : ContinuousAt (fun s => e s ^ 2 + v s + v s ^ 2 / 4) 0 :=
+    ((hed.continuousAt.pow 2).add hvd.continuousAt).add ((hvd.continuousAt.pow 2).div_const 4)
+  have hXpos : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < e s ^ 2 + v s + v s ^ 2 / 4 :=
+    continuousAt_const.eventually_lt hXc (by positivity)
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), 4 * (K + s * K₁) = (P + s * P₁) * m s * (2 - v s) ∧
+      (P + s * P₁) ^ 2 * m s ^ 2 * (v s ^ 2 + 4 * v s + 4 * e s ^ 2) = 16 ∧
+      4 * (A ^ 2 + s * (2 * A * A₁)) = (P + s * P₁) ^ 2 * m s ^ 3 * v s * (1 - e s ^ 2) := by
+    filter_upwards [hpath.shape, hmpos, hXpos] with s hs hm hX
+    obtain ⟨hs1, hs2, hs3⟩ := hs
+    rw [← hs1, ← hs2, ← hs3]
+    exact shape_poly hm hX
+  obtain ⟨h1, h2, h3⟩ := hev.self_of_nhds
+  simp only [zero_mul, add_zero] at h1 h2 h3
+  have hPl : HasDerivAt (fun s : ℝ => P + s * P₁) P₁ 0 := (hasDerivAt_mul_const P₁).const_add P
+  have d1 : HasDerivAt (fun s : ℝ => 4 * (K + s * K₁)) (4 * K₁) 0 :=
+    ((hasDerivAt_mul_const K₁).const_add K).const_mul 4
+  have g1 : HasDerivAt (fun s => (P + s * P₁) * m s * (2 - v s))
+      ((P₁ * m 0 + P * deriv m 0) * (2 - v 0) - P * m 0 * deriv v 0) 0 :=
+    ((hPl.fun_mul hmd).fun_mul (hvd.const_sub 2)).congr_deriv (by ring)
+  have g2 : HasDerivAt (fun s => (P + s * P₁) ^ 2 * m s ^ 2 * (v s ^ 2 + 4 * v s + 4 * e s ^ 2))
+      (2 * P * P₁ * m 0 ^ 2 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        2 * P ^ 2 * m 0 * deriv m 0 * (v 0 ^ 2 + 4 * v 0 + 4 * e 0 ^ 2) +
+        P ^ 2 * m 0 ^ 2 * (2 * v 0 * deriv v 0 + 4 * deriv v 0 + 8 * e 0 * deriv e 0)) 0 :=
+    (((hasDerivAt_sq' hPl).fun_mul (hasDerivAt_sq' hmd)).fun_mul
+      (((hasDerivAt_sq' hvd).fun_add (hvd.const_mul 4)).fun_add
+        ((hasDerivAt_sq' hed).const_mul 4))).congr_deriv
+      (by ring)
+  have d3 : HasDerivAt (fun s : ℝ => 4 * (A ^ 2 + s * (2 * A * A₁))) (4 * (2 * A * A₁)) 0 :=
+    ((hasDerivAt_mul_const (2 * A * A₁)).const_add (A ^ 2)).const_mul 4
+  have g3 : HasDerivAt (fun s => (P + s * P₁) ^ 2 * m s ^ 3 * v s * (1 - e s ^ 2))
+      (2 * P * P₁ * m 0 ^ 3 * v 0 * (1 - e 0 ^ 2) +
+        3 * P ^ 2 * m 0 ^ 2 * deriv m 0 * v 0 * (1 - e 0 ^ 2) +
+        P ^ 2 * m 0 ^ 3 * deriv v 0 * (1 - e 0 ^ 2) -
+        2 * P ^ 2 * m 0 ^ 3 * v 0 * e 0 * deriv e 0) 0 :=
+    ((((hasDerivAt_sq' hPl).fun_mul (hasDerivAt_cube' hmd)).fun_mul hvd).fun_mul
+      ((hasDerivAt_sq' hed).const_sub 1)).congr_deriv (by ring)
+  refine ⟨h1, h2, h3, d1.unique (g1.congr_of_eventuallyEq (hev.mono fun s hs => hs.1)),
+    ((hasDerivAt_const (0 : ℝ) (16 : ℝ)).unique
+      (g2.congr_of_eventuallyEq (hev.mono fun s hs => hs.2.1.symm))).symm,
+    d3.unique (g3.congr_of_eventuallyEq (hev.mono fun s hs => hs.2.2))⟩
+
+/-- The two linear relations on `(m₁, e₁, v₁)` from (V) and the unit rows (B′). -/
+theorem shapePath_relations (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) :
+    m 0 * v 0 * deriv e 0 + e 0 * (2 + v 0) * deriv m 0 = 0 ∧
+      m 0 * deriv v 0 * (2 + v 0) + deriv m 0 * v 0 * (1 + v 0) - 2 * m 0 * e 0 * deriv e 0 -
+        2 * e 0 ^ 2 * deriv m 0 = 0 := by
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  obtain ⟨hS1, hS2, hS3, hD1, hD2, hD3⟩ := shapePath_lin h hpath
+  obtain ⟨r1, r2, r3⟩ := hrows
+  have hP := h.P_pos
+  have hgap : A ^ 2 * P < 2 * K := by
+    have h1 := h.gap
+    have h2 := h.a_lt
+    have : a * P < 2 * K := by rwa [lt_div_iff₀ hP] at h2
+    nlinarith
+  have h3 : P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4 ≠ 0 := by
+    intro h0
+    have : P * m 0 * (P ^ 2 * e 0 ^ 2 * m 0 ^ 2 * v 0 - P ^ 2 * m 0 ^ 2 * v 0 - 2 * v 0 + 4) =
+        4 * (2 * K - A ^ 2 * P) := by linear_combination -2 * hS1 + P * hS3
+    rw [h0, mul_zero] at this
+    linarith
+  exact shape_lin (A2 := A ^ 2) (a₁ := 2 * A * A₁) hS1 hS2 hS3 hD1 hD2 hD3 (by linarith)
+    (by linear_combination r2) (by linear_combination r3) hP.ne' hm0.ne' he0.ne' (by linarith)
+    (by linarith) h3
+
+/-- The boundary term of Lemma T for the closure function. -/
+noncomputable def closureBoundary (e v r t : ℝ) : ℝ :=
+  r * Real.sin t / Real.sqrt (1 + v + e * Real.cos t)
+
+/-- The `t`-derivative of `closureBoundary`. -/
+noncomputable def closureBoundaryD (e v r t : ℝ) : ℝ :=
+  r * (Real.cos t / Real.sqrt (1 + v + e * Real.cos t) +
+    e * Real.sin t ^ 2 / (2 * (1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t)))
+
+theorem hasDerivAt_closureBoundary {e v r t : ℝ} (hq : 0 < 1 + v + e * Real.cos t) :
+    HasDerivAt (closureBoundary e v r) (closureBoundaryD e v r t) t := by
+  have hs0 := (Real.sqrt_pos.mpr hq).ne'
+  have hs := Real.sq_sqrt hq.le
+  have h1 : HasDerivAt (fun t => 1 + v + e * Real.cos t) (e * -Real.sin t) t :=
+    ((Real.hasDerivAt_cos t).const_mul e).const_add (1 + v)
+  have h2 := ((Real.hasDerivAt_sin t).const_mul r).div (h1.sqrt hq.ne') hs0
+  refine h2.congr_deriv ?_
+  unfold closureBoundaryD
+  set s := Real.sqrt (1 + v + e * Real.cos t)
+  rw [← hs]
+  field_simp
+  ring
+
+theorem continuous_closureBoundaryD {e v r : ℝ} (hq : ∀ t, 0 < 1 + v + e * Real.cos t) :
+    Continuous (closureBoundaryD e v r) := by
+  have c1 : Continuous fun t => Real.cos t / Real.sqrt (1 + v + e * Real.cos t) :=
+    Continuous.div (by fun_prop) (by fun_prop) fun t => (Real.sqrt_pos.mpr (hq t)).ne'
+  have c2 : Continuous fun t => e * Real.sin t ^ 2 /
+      (2 * (1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t)) :=
+    by
+      have hn : Continuous fun t => e * Real.sin t ^ 2 := by fun_prop
+      have hdc : Continuous fun t =>
+          2 * (1 + v + e * Real.cos t) * Real.sqrt (1 + v + e * Real.cos t) := by fun_prop
+      exact hn.div hdc
+        fun t => (mul_pos (mul_pos two_pos (hq t)) (Real.sqrt_pos.mpr (hq t))).ne'
+  exact continuous_const.fun_mul (c1.fun_add c2)
+
+/-- The pointwise identity of Lemma T for `Ĉ`, with the explicit boundary term. -/
+theorem closure_pointwise {e v e₁ v₁ μ : ℝ} (hq : ∀ t, 0 < 1 + v + e * Real.cos t)
+    (R1 : v * e₁ + e * (2 + v) * μ = 0)
+    (R0 : v₁ * (2 + v) + μ * v * (1 + v) - 2 * e * e₁ - 2 * e ^ 2 * μ = 0) (t : ℝ) :
+    closureShapeDe e v t * e₁ + closureShapeDv e v t * v₁ =
+      closureBoundaryD e v (2 * e₁ + 2 * e * μ) t -
+        μ / 2 * ((v + 2 * e * Real.cos t) / Real.sqrt (1 + v + e * Real.cos t)) := by
+  have hq' := hq t
+  have hs0 := (Real.sqrt_pos.mpr hq').ne'
+  have hs := Real.sq_sqrt hq'.le
+  have hsc := Real.sin_sq_add_cos_sq t
+  unfold closureShapeDe closureShapeDv closureBoundaryD
+  set s := Real.sqrt (1 + v + e * Real.cos t)
+  set c := Real.cos t
+  set r := 2 * e₁ + 2 * e * μ
+  have key : e₁ * (4 * c * s ^ 2 - (v + 2 * e * c) * c) + v₁ * (2 * s ^ 2 - v - 2 * e * c) +
+      μ * s ^ 2 * (v + 2 * e * c) - r * (2 * c * s ^ 2 + e * Real.sin t ^ 2) = 0 := by
+    linear_combination R0 - c * R1 - r * e * hsc +
+      (4 * c * e₁ + μ * (v + 2 * e * c) - 2 * r * c + 2 * v₁) * hs
+  rw [← hs]
+  have hfin : (2 * c / s - (v + 2 * e * c) * c / (2 * s ^ 2 * s)) * e₁ +
+      (1 / s - (v + 2 * e * c) / (2 * s ^ 2 * s)) * v₁ -
+      (r * (c / s + e * Real.sin t ^ 2 / (2 * s ^ 2 * s)) - μ / 2 * ((v + 2 * e * c) / s)) =
+      (e₁ * (4 * c * s ^ 2 - (v + 2 * e * c) * c) + v₁ * (2 * s ^ 2 - v - 2 * e * c) +
+        μ * s ^ 2 * (v + 2 * e * c) - r * (2 * c * s ^ 2 + e * Real.sin t ^ 2)) / (2 * s ^ 3) := by
+    field_simp
+    ring
+  linear_combination hfin + key / (2 * s ^ 3)
+
+/-- **Lemma T (6.4) with D4(i) and D1**, in shape coordinates. On the unit rows (B′), the
+closure function is stationary along the shape path: `DĈ(e₀, v₀)(e₁, v₁) = -(m₁/2m) Ĉ(e₀, v₀) = 0`.
+Proof: pointwise, `∂_e(integrand) e₁ + ∂_v(integrand) v₁ + (m₁/2m)(integrand) = Q'(t)` with the
+explicit boundary term `Q = r sin t / √(1 + v + e cos t)` (`closure_pointwise`, from the two
+relations of `shapePath_relations`); `Q` vanishes at `0` and `π`. -/
+theorem lemmaT_closure (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
+    (hpath : IsShapePath K P A K₁ P₁ A₁ x₀ a b m e v) (hcl : closureShape (e 0) (v 0) = 0) :
+    deriv (fun e' => closureShape e' (v 0)) (e 0) * deriv e 0 +
+      deriv (fun v' => closureShape (e 0) v') (v 0) * deriv v 0 = 0 := by
+  obtain ⟨he0, he0', hv0, hm0⟩ := shape_zero_mem h hpath
+  obtain ⟨hR1, hR0⟩ := shapePath_relations h hrows hpath
+  set μ := deriv m 0 / m 0 with hμ
+  have hmμ : m 0 * μ = deriv m 0 := mul_div_cancel₀ _ hm0.ne'
+  have R1 : v 0 * deriv e 0 + e 0 * (2 + v 0) * μ = 0 := by
+    have : m 0 * (v 0 * deriv e 0 + e 0 * (2 + v 0) * μ) = 0 := by
+      linear_combination hR1 + e 0 * (2 + v 0) * hmμ
+    exact (mul_eq_zero.mp this).resolve_left hm0.ne'
+  have R0 : deriv v 0 * (2 + v 0) + μ * v 0 * (1 + v 0) - 2 * e 0 * deriv e 0 -
+      2 * e 0 ^ 2 * μ = 0 := by
+    have : m 0 * (deriv v 0 * (2 + v 0) + μ * v 0 * (1 + v 0) - 2 * e 0 * deriv e 0 -
+        2 * e 0 ^ 2 * μ) = 0 := by
+      linear_combination hR0 + (v 0 * (1 + v 0) - 2 * e 0 ^ 2) * hmμ
+    exact (mul_eq_zero.mp this).resolve_left hm0.ne'
+  have hq : ∀ t, 0 < 1 + v 0 + e 0 * Real.cos t := fun t => (shape_q_pos he0 he0' t).trans' hv0
+  rw [(hasDerivAt_closureShape_e he0 he0' hv0).deriv, (hasDerivAt_closureShape_v he0 he0' hv0).deriv]
+  have hint : ∀ {f : ℝ → ℝ}, Continuous f → IntervalIntegrable f volume 0 Real.pi :=
+    fun hf => hf.intervalIntegrable _ _
+  have i1 : IntervalIntegrable (fun t => closureShapeDe (e 0) (v 0) t * deriv e 0) volume 0
+      Real.pi := hint ((continuous_closureShapeDe hq).fun_mul continuous_const)
+  have i2 : IntervalIntegrable (fun t => closureShapeDv (e 0) (v 0) t * deriv v 0) volume 0
+      Real.pi := hint ((continuous_closureShapeDv hq).fun_mul continuous_const)
+  have i3 : IntervalIntegrable (fun t => closureBoundaryD (e 0) (v 0)
+      (2 * deriv e 0 + 2 * e 0 * μ) t) volume 0 Real.pi := hint (continuous_closureBoundaryD hq)
+  have i4 : IntervalIntegrable (fun t => μ / 2 * ((v 0 + 2 * e 0 * Real.cos t) /
+      Real.sqrt (1 + v 0 + e 0 * Real.cos t))) volume 0 Real.pi :=
+    hint (continuous_const.fun_mul (continuous_closureShape_integrand hq))
+  rw [← intervalIntegral.integral_mul_const, ← intervalIntegral.integral_mul_const,
+    ← intervalIntegral.integral_add i1 i2,
+    intervalIntegral.integral_congr (fun t _ => closure_pointwise hq R1 R0 t),
+    intervalIntegral.integral_sub i3 i4, intervalIntegral.integral_const_mul]
+  have hcl' : ∫ t in (0 : ℝ)..Real.pi,
+      (v 0 + 2 * e 0 * Real.cos t) / Real.sqrt (1 + v 0 + e 0 * Real.cos t) = 0 := hcl
+  rw [hcl', mul_zero, sub_zero, intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hasDerivAt_closureBoundary (hq t)) (hint (continuous_closureBoundaryD hq))]
+  simp [closureBoundary]
 
 /-- **D5.** The shape parameter `e` moves along the line of first jets: `e₁ ≠ 0`. -/
 theorem deriv_e_ne_zero (h : UnitJoin K P A x₀ a b) (hrows : ProfileRows 1 0 K P A K₁ P₁ A₁)
