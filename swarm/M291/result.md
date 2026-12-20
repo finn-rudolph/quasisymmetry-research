@@ -31,8 +31,10 @@ on cores 12-13. Float64 numbers are evidence only. Evidence levels: proved / exa
      circle. So C1 can degenerate only where the axis tends to a circle.
    - (b) Exact, from 365e972e: C1 must vanish as w0 -> 0 only on the N = 0 (QA) branch. For N != 0 a degree-3 gap
      survives at w0 = 0, so C1 stays positive.
-   - (c) Heuristic, built on exact ingredients: near the circle, Gamma ~ |w0|^(1/2), and the obstruction drops to
-     degree <= 3.
+   - (c) Exact at first order in the non-circularity: near the circle, perturbations that are QS through degree 2
+     carry no O(delta^2) transform. Transform needs a breathing part that breaks QS at degree 2 together with a
+     vertical wobble that breaks it at degree 3. Heuristic consequences: Gamma_min = 0.79 sqrt|w0| (R = 1, flat
+     circles), so C1 ~ |w0|^(1/2), and at a fixed radius E ~ sqrt|w0| a^(5/2).
    - (d) Exact reasoning: in vacuum the trace exclusions -1 and -2 (iota0 = +-1/3, 1/2), and +2 at
      iota0 in Z \ {0}, are artefacts of the method for the true constant. Only the onset radius a0 can shrink there.
 5. **What moves the floor (numerical, from one basin).**
@@ -236,15 +238,35 @@ w0 -> 0 unless the degree-1 residual grows.
   leaves only the vertical wobble y - n^2 xy. For n = 1 only the rigid motions survive. For n = 0 only the constant
   and y survive, and y opens the axis.
 - Standard: in vacuum the first-order averaged linear generator about the circle is a symmetric, traceless Hessian,
-  so it is hyperbolic. The on-axis transform is therefore O(delta^2) in the non-circularity delta, and it needs
-  degree <= 2 content (shaping, or the wobble, which acts through torsion).
-- Consequence (heuristic, perturbative): near the circle every transform-carrying perturbation breaks symmetry at
-  degree <= 3. Shaping and ellipse content break at degree 0-2, the wobble at degree 3. So
-  Gamma >= c delta >= c' |w0|^(1/2). Explicit rotating-ellipse families give Gamma <~ |w0|^(1/2).
-- Hence the sampling constant behaves as C1(w0) ~ |w0|^(1/2) on the QA branch. In this limit the obstruction moves
-  to degree <= 3.
+  so it is hyperbolic. The on-axis transform is therefore O(delta^2) in the non-circularity delta.
+- Exact, sympy (`omega3.py` -> `omega3.txt`, n = 1..6): the O(delta^2) on-axis transform of
+  B = grad(phi + delta Re[c e^(i n phi)]).
+  - It includes the O(delta^2) n = 0 field, delta^2 (alpha ln R + beta Z), that closes the axis against the mean
+    drift. Without it the trace of the monodromy generator is not zero; that is how `omega2.py` failed.
+  - After the symmetric part is cancelled by a free O(delta^2) n = 0 Hessian, 2 pi |iota0| = delta^2 |omega|.
+  - omega = a^T H conj(a) is a Hermitian form in the degree <= 2 jets only. It couples the up-down-even data
+    (c00, c10, c20) with the odd data (c01, c11): H is block off-diagonal.
+  - Checks: the trace vanishes after closure; omega = 0 on the n = 1 rigid motions; the rotating ellipse (x +- iy)^2
+    gives |iota0| = 4 delta^2/n, the classical value.
+- Exact: omega vanishes on the vertical wobble, which is the only low content that is QS through degree 2 at first
+  order. It also vanishes on the breathing mode 1 - n^2 x + n^2(n^2+1)/2 x^2 on its own (`omega3.txt`, n = 2..6).
+  Transform needs the two in quadrature (cross term nonzero). So **near the circle, no first-order perturbation that
+  is QS through degree 2 carries O(delta^2) transform.** The cheapest transform-carrying perturbations break QS at
+  degree 2 (the breathing part) and at degree 3 (the wobble).
+- Numerical: with flat circular surfaces and degrees 0-3 only (`omega4.txt`), inf Gamma_<=3 / sqrt|w0| (R = 1) is
+  0.81 for n = 1 (rigid kernel removed), 0.79 for n = 2, 1.66 for n = 3, 2.45 for n = 4, 2.99 for n = 5 and 3.39 for
+  n = 6. Mixing modes cannot do better, because omega and Gamma^2 are sums over n. So Gamma_min = 0.79 sqrt|w0|.
+- Heuristic consequences:
+  - The sampling constant behaves as C1(w0) = c_samp Gamma_min, i.e. about (0.03-0.08) x 0.79 sqrt|w0| R^-4, on the
+    QA branch. This is the sqrt|w0| law.
+  - At a fixed small radius a, balancing the degree-2 and degree-3 costs gives inf E(a) ~ sqrt|w0| a^(5/2) over
+    near-circle fields. Near the circle the true obstruction is therefore much stronger than a^4.
+  - Explicit families (any choice of the optimal low content) give Gamma <~ |w0|^(1/2). So the rate is sharp within
+    the perturbative regime.
 
 Caveats:
+- The Gamma_min numbers ignore surface-shape corrections above the lowest nonzero degree and elliptical surfaces
+  (S != 0). They are not a rigorous bound.
 - Fields that are QS through degree 3 with w0 != 0 do not exist perturbatively near grad(phi). So the a0 -> 0 constant
   (inf ||U_4|| at QS through degree 3) is NOT governed by this regime. Its w0 dependence is open.
 - The ingredients are exact. Two steps are heuristic: extending the kernel to all circular limit fields, and the claim
@@ -303,8 +325,10 @@ through `m13_E.txt`, not through the bare coefficient.
   is a hypothesis for a w0- and T*-scan of M13-type floors.
 
 ## 6. What failed, and its scope
-- The near-circle prefactor c* in Gamma ~ c* |w0|^(1/2) was not computed. It needs second-order averaging on top of
-  the circle.py jets.
+- The near-circle prefactor is only crude (0.79). Surface-shape corrections and elliptical surfaces are not
+  included. `omega.py` and `omega2.py` lacked the axis-closure term: their trace was nonzero and their omega is
+  wrong. They are superseded by `omega3.py`/`omega4.py`. The truncated jets of `omega2.py` reproduce the full-jet H
+  of `omega.py`, so the truncation itself is fine.
 - Q1 (quantitative P5 stability) was not attempted beyond isolating it.
 - No near-axis minimisation of the true constant (section 4).
 - `torsion.py` and `elong.py` used the cylindrical measure. They are superseded by `identity.py`. Their 2-10%
@@ -319,8 +343,9 @@ None. Every script listed below finished, and its output file is complete.
 ## 8. Open problems and ideas not pursued
 1. **Q1, the stability of the vacuum P5 classification.** Linearise the degree-2..4 rows about the
    constant-geometry solutions and combine the result with T3 and T2. This is the only missing step for an explicit C1.
-2. **The near-circle prefactor c* = min_n c_n*.** Use second-order averaging for the antisymmetric part of the
-   monodromy generator, together with the circle.py residual map. This would turn 3(c) into a computed asymptotic.
+2. **An exact near-circle prefactor.** Extend `omega4.py` with the O(delta^0) surface shapes, i.e. the level sets
+   of the averaged O(delta^2) field-line Hamiltonian to degree 4, and with elliptical surfaces (S != 0). Include
+   degree 4 in Gamma. This would turn 3(c) into a computed asymptotic lower bound on the near-circle subclass.
 3. **A w0-scan of M13-type QA floors** (iota0 = 0.2, 0.3, 0.42, 0.6), also recording T*. It would test C1 ~ |w0|^(1/2)
    against a dependence on T*.
 4. **M13-type outward continuation to rho_max = 0.5-0.6.** It would test the eps_B^4 law where designs live.
@@ -334,6 +359,8 @@ None. Every script listed below finished, and its output file is complete.
 - `design.py`/`design.txt` and `table.py`/`table.txt`: design table.
 - `vander.py`/`vander.txt`: sampling constants.
 - `circle.py`/`circle.txt`: near-circle kernel.
+- `omega3.py`/`omega3.txt` and `omega4.py`/`omega4.txt`: near-circle O(delta^2) transform form and its cost. They
+  supersede `omega.py`/`omega.txt` and `omega2.py`/`omega2.txt`.
 - `sigma_sym.py`/`sigma_sym.txt`: identity (T), exact.
 - `identity.py`/`identity.txt`: (T) on design axes. It supersedes `torsion.py`/`torsion.txt` and
   `elong.py`/`elong.txt`.

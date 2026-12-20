@@ -1,4 +1,4 @@
-STATUS 11:27 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6) has a units slip: M13's rho is in units of Delta = 0.087 R, the floor is ~1e-4 in E at the edge, within 2-8x of precise QA/QH there | now: writing result.md | since last: design table (design.txt, table.txt), near-circle first-order kernel (circle.txt, exact), explicit sampling constants (vander.txt), transform-torsion identity checked symbolically (sigma_sym.txt) and on six design axes (torsion.txt) | next: result.md, sync, return
+STATUS 12:08 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6) has a units slip: M13's rho is in units of Delta = 0.087 R, the floor is ~1e-4 in E at the edge, within 2-8x of precise QA/QH there | now: result.md written; polishing | since last: identity (T) in the Boozer measure matches VMEC iota0 to <= 0.5% on precise vacuum designs (identity.txt); near-circle O(delta^2) transform form with axis closure (omega3/4.txt): QS through degree 2 at first order carries no transform, Gamma_min ~ 0.79 sqrt|w0| (crude) | next: final check of result.md, sync, return
 
 # M291 notes (started 10:36 EST 20 Dec, deadline 14:36)
 
@@ -40,5 +40,18 @@ STATUS 11:27 | URGENT: BRIEF_NOTES' design reading (M13 floor ~1e-8 at aspect 6)
   E = o(r^3) forces a circle AND N = 0. So the constant must vanish as w0 -> 0 only on the N = 0 (QA) branch;
   for N != 0 a degree-3 gap survives at w0 = 0. cb049dac's trace hypothesis (compact in (-2,2) minus {-1}) mixes
   w0 -> 0 (genuine, QA only) with iota0 in Z \ {0}, 1/2, +-1/3 (artefacts for the true constant).
+- 11:27-11:40 identity.py/identity.txt: torsion.py and elong.py had integrated in the CYLINDRICAL angle (errors
+  2-10%). In the Boozer measure, dphi_B = (B0/G0) dl, (T) with the measured normal-plane elongation reproduces
+  -iota0_VMEC - N' to 0.1% (QA), 0.0-0.5% (QH reactor), 0.0% (LS54), 3% (HSX, chi' dropped), 15% (NCSX, finite
+  beta). |w0|/T* = 0.51 (QA), 0.65 (QH), 0.66 (HSX), 0.62 (LS54); for single-signed torsion it equals
+  2/<e+1/e>_w as (T) requires.
+- 11:40 result.md written and synced (f460e10).
+- 11:46-12:02 omega.py -> omega4.py: near-circle O(delta^2) on-axis transform for chi = Re[c e^{in phi}].
+  omega/omega2 lacked the O(delta^2) n = 0 field (alpha ln R + beta Z) that closes the axis against the mean drift;
+  their trace of G was nonzero (a giveaway). omega3 adds it: trace 0 for n = 1..6, omega = 0 on rigid motions,
+  rotating ellipse gives |iota0| = 4 delta^2/n (classical). omega = Hermitian form of degree <= 2 jets, couples
+  even (c00, c10, c20) with odd (c01, c11) data. omega = 0 on the wobble (only QS-through-degree-2 low content)
+  and on breathing alone; the quadrature cross term is nonzero. Crude Gamma_<=3/sqrt|w0| = 0.81 (n=1), 0.79 (2),
+  1.66 (3), 2.45 (4), 2.99 (5), 3.39 (6) (omega4.txt).
 - Not feasible here: an M13-type outward continuation (rho_max .45-.6) to test the rho^4 extrapolation to the edge
   (M13 used 4 cores, 6 GB and 2-4 h per stall); recorded as next step.

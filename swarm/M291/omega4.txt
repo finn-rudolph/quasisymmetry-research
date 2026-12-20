@@ -1,0 +1,24 @@
+## n = 1: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [-0. -0.]; omega eigenvalues [-0.  0.]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 0.8111; kernel dim 2, omega on kernel 1.3e-16
+## n = 2: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [0.         0.15384615]; omega eigenvalues [-1.4793  1.4793]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 0.7855; kernel dim 0, omega on kernel 0.0e+00
+## n = 3: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [-0.          0.30754627]; omega eigenvalues [-1.5418  1.5418]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 1.6590; kernel dim 0, omega on kernel 0.0e+00
+## n = 4: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [-0.          0.38393857]; omega eigenvalues [-1.3309  1.3309]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 2.4456; kernel dim 0, omega on kernel 0.0e+00
+## n = 5: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [-0.          0.42352543]; omega eigenvalues [-1.1325  1.1325]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 2.9925; kernel dim 0, omega on kernel 0.0e+00
+## n = 6: |d(g0,g1)/d(higher data)| = 0.0e+00
+   low content with residual O(rho^2): dim 2
+   degree-2 route: P singular [0.         0.44610242]; omega eigenvalues [-0.975  0.975]
+   crude Gamma_<=3 (flat circles): inf / sqrt(|w0|) = 3.3909; kernel dim 0, omega on kernel 0.0e+00
