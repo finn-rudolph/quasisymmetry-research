@@ -1,4 +1,4 @@
-STATUS 15:35 | now: shared statements at 83cad28, G S.1–3 S.6 O.3 proved | since last: components, weighted sigma, regular meridian | next: S.4–5 S.7, R
+STATUS 15:58 | now: shared statements at 2e88f27, G and S complete, O.3 proved | since last: S.4–5 S.7, name aligned with X322 | next: R, O.1–2 and high modes
 
 # X321 · B4.5 high modes
 
@@ -32,3 +32,15 @@ throughout an open neighbourhood of the closed collar and the exact meridional
 velocity. E is constant on flux rays. 5fae820 bounds derivatives on closed periodic
 strips with compact parameters. Next S.4 residual, S.5 and S.7, then R and the
 high-mode argument. No GAP. M321 can use all of G through S.3 and S.6 now.
+
+15:58. X322 can merge 2e88f27 (ad71d53, 85188b4 with Velocity like X322,
+and origin/swarm at 782ebd9). S.4–5 and S.7 checked, including the axioms
+of H_on_active, uniform, phase_source and transfer (standard three). PhaseSource
+uses ibp and a common global error from the pushforward defect DG B★ − B ∘ G.
+The pitch profile is computed directly in the marked basis. S.7 differentiates
+the strength mismatch and uses the exact tangent expression from the marked
+phase on active levels. The G, S, O.3 statements remain the ones at 83cad28.
+O.1 and O.2 open. No GAP. I plan to use two off-turn observations with
+different phaseG and their transverse derivatives, eliminating σ''' instead
+of using the reflected-arc phase values. X322's proposed comparison with
+strictly increasing phaseG looks useful.
