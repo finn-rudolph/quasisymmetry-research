@@ -69,7 +69,7 @@ theorem T_linear (d : FlatCollar) {θ γ : Plane → ℝ} (r : ℝ) {y : Plane}
   rw [dm_eq hp,dm_eq ht,dm_eq hg]
   unfold phase
   rw [fderiv_fun_sub (ht.const_mul r) hg, fderiv_const_mul ht r,
-    ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    sub_apply,smul_apply,smul_eq_mul]
   ring
 
 omit hv hε hle in
@@ -80,7 +80,7 @@ theorem X_linear {θ γ : Plane → ℝ} (r : ℝ) {y : Plane}
   rw [chartX_eq hp,chartX_eq ht,chartX_eq hg]
   unfold phase
   rw [fderiv_fun_sub (ht.const_mul r) hg,fderiv_const_mul ht r,
-    ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    sub_apply,smul_apply,smul_eq_mul]
 
 omit hv hle in
 theorem J_linear {θ γ : Plane → ℝ} {L : ℝ} (ht : Lift ε L θ) (hg : Lift ε L γ)
