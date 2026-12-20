@@ -1,4 +1,4 @@
-STATUS 13:33 | now: generic order-by-order helical check to eps^4-5 | since last: helical_formal.py: (E_3) mode persists formally to eps^3, exact, admissible | next: helical_order.py, then result.md
+STATUS 13:42 | now: self-review of proof.md | since last: helical family exact to eps^6 (k=3), eps^4 (k=4); control rho=6 obstructed; indicial l=1..6; sheared cylinder no modes; result.md drafted | next: review proof, finalize
 
 # M311 notes
 
@@ -58,3 +58,11 @@ The key steps, from my own derivation (to be written out in proof.md):
   persists formally through eps^3. The eps^3 forcing starts at x^3, one order above the resonant forcing order x^2.
   Bugs fixed on the way: a float 1/a[0] in inv (first run found nothing); unsubstituted chi2_0 in the eps^3 forcing
   (second run reported a false inconsistency at eps^3, l = 1).
+- 13:37 `helical_order.py` (generic: Taylor inversion of chi_h at every order, full flux functional for the profile,
+  independent of helical_formal's hand formulas). k = 3: eps^4 (N = 15) and eps^6 (N = 17), all checks pass,
+  residual zero through x^12, every x_p = O(x^2). k = 4 (lam1 = -16/45): eps^4, all pass, x_p = O(x^3), forcing
+  from x^5 = x^{2k-3}. Control rho = 6 (k = j = 2): eps^2, l = 2 system inconsistent (forcing from x^1 = resonant
+  order k-1): the predicted obstruction. Agreement with helical_formal on dL_2, n0, x1.
+- 13:38 `indicial_ell.py`: at rho = 12 the only exponent in 1..6 is 3, for every harmonic l = 1..6.
+- 13:40 `cyl_shear.py`: sheared resonant cylinder (lam0 = 7/10): no modes at all, 4 lam1 x 2 harmonics x b = O(x^1..4).
+- 13:41 result.md drafted; proof.md §7.1 (Proposition 5, formal persistence, heuristic for all orders).

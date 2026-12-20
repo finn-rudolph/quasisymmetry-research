@@ -1,7 +1,9 @@
 # Force-free uniqueness from $|\mathbf B|$ on one torus and the transform profile
 
-**Evidence.** CLAIM: complete internal proof, not refereed. The case-3 leading-order equations are checked
-exactly on two models of a different kind ([slab_xi.py](slab_xi.py), [cyl_kernel.py](cyl_kernel.py); §7).
+**Evidence.** Theorems 1–3, Corollary 4: CLAIM, a complete internal proof, not refereed. The case-3
+leading-order equations are checked exactly on two models of a different kind ([slab_xi.py](slab_xi.py),
+[cyl_kernel.py](cyl_kernel.py); §7). Proposition 5 (§7.1) is exact computation to finite order, plus a heuristic
+for all orders.
 
 ## 0. Statements
 
@@ -352,8 +354,70 @@ $j_0\ge1$ never resonate in the slab: its "case 3 mode" is the excluded $j_0=0$.
     nonlinear leading-order equation is $-(1-W)^2(W+2)=0$, which forces $W\equiv1$. **The linear mode is
     obstructed at second order in its amplitude.**
   - $\rho=12,20$ ($k=3,4$): (E$_3$), (E$_4$) hold, the leading-order equations are linear, and a zero-mean
-    $\mu(\alpha)$ is free at that order. Whether it persists to all orders is not decided here (§8 of
-    [result.md](result.md)).
+    $\mu(\alpha)$ is free at that order. It persists formally: §7.1.
+
+### 7.1 Nonlinear persistence at (E$_3$), (E$_4$): a helical family
+
+**Proposition 5 (formal, exact to the orders stated).** In the cylinder above, at $\rho=12$ ($k=3$) and at $\rho=20$
+($k=4$), there is a formal series $\tilde{\mathbf B}(\varepsilon)=\mathbf B+\sum_{p\ge1}\varepsilon^p\mathbf b_p$.
+Each $\mathbf b_p$ is helically symmetric (harmonics $e^{i\ell u}$, $u=\theta+\kappa z$, $\ell\equiv p\bmod 2$,
+$|\ell|\le p$) and $\mathbf b_1\ne0$ is the (E$_k$) mode at $\ell=\pm1$. Through the order computed, it satisfies
+(H1)–(H6) as formal identities in $\varepsilon$, with Taylor coefficients in $x$ exact through $x^6$ (in fact through
+$x^{10}$). The orders are $\varepsilon^6$ for $k=3$ and $\varepsilon^4$ for $k=4$. In detail:
+- $\operatorname{curl}\tilde{\mathbf B}=\tilde\lambda\tilde{\mathbf B}$ and $\operatorname{div}\tilde{\mathbf B}=0$;
+- $\tilde\lambda=\tilde\Lambda(\tilde x)$ with $\tilde x=\chi_h^{-1}(\tilde\chi_h)$, $\tilde\chi_h$ the helical flux of
+  $\tilde{\mathbf B}$ and $\tilde\Lambda=\Lambda+\varepsilon^2\delta\Lambda_2+\varepsilon^4\delta\Lambda_4+\dots$;
+- $\tilde{\mathbf B}=\mathbf B$ on $S$ (so (H4), (H5));
+- every $x_p=O(x^{k-1})$, so $S=\{\tilde x=0\}$ is a regular level of $\tilde{\mathbf B}$'s collar, with tilt order
+  $j_0=k-1$ as in Lemma B;
+- the profile $\tilde\psi(\tilde S_c)=\psi(c)$, which together with $\tilde\chi_h(\tilde S_c)=\chi_h(c)$ is (H6).
+
+The construction is not unique: at every order the (E$_k$) mode of every harmonic can be added. $\tilde{\mathbf B}\ne\mathbf B$,
+and it is not an isometric image of $\mathbf B$: it breaks the rotational symmetry of $\mathbf B$ and keeps only the
+helical one.
+
+*Evidence.*
+- [helical_formal.py](helical_formal.py) → [helical_formal.txt](helical_formal.txt): $k=3$ to $\varepsilon^3$, with
+  hand-derived inversion terms and profile formula.
+- [helical_order.py](helical_order.py) is an independent generic implementation. At every order it does the Taylor
+  inversion of $\chi_h$, expands $\tilde\Lambda(\tilde x)$, and evaluates the full flux functional
+  $\tilde\psi(c)=\langle\int_0^{\tilde X(c,u)}(1+x)\tilde B_z\,dx\rangle_u$. Outputs:
+  [helical_order_P4.txt](helical_order_P4.txt) ($k=3$, $\varepsilon^4$), [helical_order_P6.txt](helical_order_P6.txt)
+  ($k=3$, $\varepsilon^6$, $N=17$) and [helical_order_rho20.txt](helical_order_rho20.txt) ($k=4$, $\varepsilon^4$).
+- The two implementations agree where they overlap ($\delta\Lambda_2$, $\nu_2$, $x_1$).
+- *Negative control* ([helical_order_rho6.txt](helical_order_rho6.txt)): at $\rho=6$ ($k=j=2$) the same code finds
+  the $\varepsilon^2$ system at $\ell=2$ inconsistent. This is the obstruction predicted in §7 from
+  $-(1-W)^2(W+2)=0$.
+
+*Why it persists (HEURISTIC, all orders).* The linearised operator at a harmonic $\ell\ne0$ is of Euler type when
+$b_r$ is given weight one more than $b_\theta,b_z$. In the admissible range it has the single indicial exponent
+$k$, the (E$_k$) resonance. This is the linearisation of §6: a linear perturbation of order $n$ at a harmonic
+$\ell\ne0$ needs $\rho=n(n+1)$ ($n\ge2$), and $n=1$ never occurs. The argument is local in $\alpha$, so it does not
+depend on $\ell$. [indicial_ell.py](indicial_ell.py) → [indicial_ell.txt](indicial_ell.txt) confirms exactly, at
+$\rho=12$, that the only exponent in $1\le n\le6$ is $n=3$, for each $\ell=1,\dots,6$. Suppose inductively that
+$\mathbf b_q=O(x^k)$, $x_q=O(x^{k-1})$ and $\delta\Lambda_q=O(x^{2k-3})$ for $q<p$. Then the order-$p$ forcing is
+$O(x^{2k-3})$:
+- the inversion terms $\chi_h^{(n)}[\delta^n]_p/\chi_h'$ are $O(x^{1+n(k-2)})$ with $n\ge2$;
+- the products $\nu_a\mathbf b_{p-a}$ are $O(x^{2k-1})$;
+- the $\delta\Lambda$ terms are $O(x^{3k-5})$.
+
+Resonance would need forcing at $x^{k-1}$, and $2k-3>k-1$ exactly when $k>2$. The runs show the forcing starting at
+$x^{2k-3}$ (at $x^3$ for $k=3$, $x^5$ for $k=4$, $x^1$ for the control $k=2$). Two further facts close each order:
+- The $\ell=0$ radial constraint $\langle\nu\,b_r\rangle_u=0$ holds identically, because
+  $\tilde\lambda\tilde B_r=-r^{-1}\partial_u\mathcal F(\tilde\chi_h)$ with $\mathcal F'=\tilde\Lambda\circ\chi_h^{-1}$.
+- The mean $\delta\Lambda_p$ (a free function at $\ell=0$) is then fixed by the profile at even $p$. At odd $p$ the
+  profile holds by parity.
+
+What is missing for a proof:
+- the weighted indicial polynomial for every $\ell$;
+- solvability of the profile equation at every even order;
+- convergence. In $x$ at each order, a regular-singular system should give it. In $\varepsilon$ it is open: the
+  helical Grad–Shafranov problem is Fuchsian at $S$, because $\tilde\lambda$ is not a smooth function of
+  $\tilde\chi_h\sim x^3$, so Cauchy–Kovalevskaya does not apply and a Baouendi–Goulaouic-type theorem would be
+  needed.
+
+If the series converges, the exceptions (E$_k$), $k\ge3$, of Theorem 2 are realised: two distinct analytic force-free
+fields (in a periodic cylinder) share $S$, $|\mathbf B|_S$, $\iota(S)$ and the profile.
 
 ## 8. Smooth regularity
 
