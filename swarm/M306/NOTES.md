@@ -1,4 +1,4 @@
-STATUS 12:21 | now: Claim D (D3 next) | since last: J2 assembly compiles from J1 + 7 named lemmas; C', orientation, D5, D1 proved; QS/Lib Chebyshev (plain, strict, weighted) and Lemma Cl | next: D3 split, azimuth lift, result.md
+STATUS 12:36 | now: numerical check of the Lemma T statements | since last: D1, D3 (all of D3.1-D3.3), D5 proved; QS/Lib azimuth lift; transfer split | next: result.md, final checks
 
 # M306 notes
 
