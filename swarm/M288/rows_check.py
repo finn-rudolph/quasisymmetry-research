@@ -612,9 +612,13 @@ Shat_times = (q - t) * (1 + eta) + eta * q  # (1+eta) * hat S
 zero(spec(S1) * (1 + eta) + 4 * VAL[f] * VAL[B] * Shat_times, "K S1 = -4 f B0 hat S")
 zero(2 * Shat_times * VAL[c] * VAL[f] * VAL[B] - (1 + eta) * KA.T(VAL[c] * VAL[f] * VAL[B]), "K hat S = T log(c f B0)/2")
 zero(VAL[c] * VAL[f] * VAL[B] + (1 + eta) / (b**2 * rho**4), "K c f B0")
+zero(Shat_times - (2 * q * (1 + eta) + VAL[H] / rho), "K hat S = 2 q + H/(rho (1+eta))")
+zero(VAL[H] + rho * (q + (1 + eta) * t), "K H = -rho (q + (1+eta) t)")
+zero(spec(Lw) - (KA.T(VAL[H]) + VAL[pu] * VAL[H]), "K c_w")
 print("identities: T c + jd = 0;  al de - T de = c H;  pu = A bar;  T A = 0;  jy + kap = 0;  de = c rho;")
 print("  ga = A chi;  J = (1+eta) be;  I = 1/(b rho^2);  Delta = (1+eta) be^2 + A^2 chi^2/rho^2;")
 print("  S1 = -4 f B0 hat S with hat S = q - t + eta q/(1+eta) = (1/2) T log(c f B0),  c f B0 = -(1+eta)/(b^2 rho^4)")
+print("  hat S = 2 q + H/(rho (1+eta));  H = -rho (q + (1+eta) t)")
 print("concrete values of the derived coefficients:")
 for name, ex in (("J", J), ("M", M), ("I", I), ("U1", U1), ("U2", U2), ("V1", V1), ("Cd", Cd), ("CY", CY),
                  ("CE", CE), ("Ys", Ys), ("eps_y", eps_y), ("eps_d", eps_d), ("eps_u", eps_u),
@@ -658,7 +662,7 @@ print("source (16) in (6): (Q/c)(X^2 sigma + g_c D^2 sigma) + o_1 X sigma + (o_0
 print("  o_1 free of D, C, TC, XC; o_01, o_00 of total degree <= 1 in (C, TC, XC)")
 print("  o_1  = %s" % lean_factored(sp.factor(rest.coeff(xs_))))
 print("  o_01 = %s" % lean_factored(sp.factor(dpoly(csig, D)[1])))
-print("  o_00 has %d terms over the denominator rho^7 b^8 (printed by --long)" % len(sp.Add.make_args(sp.expand(dpoly(csig, D)[0]))))
+print("  o_00 = %s" % lean_factored(sp.factor(dpoly(csig, D)[0])))
 print("source in P w: orders", {v.name for v in Sw_k.free_symbols if "sigma" in v.name})
 
 # =====================================================================================
@@ -689,6 +693,9 @@ M4i = M4.inv().applyfunc(sp.factor)
 for i, v in enumerate(unk):
     # (unknown - target) = sum_j M4i[i,j] eq_j
     zero(sum(M4i[i, j] * eqs[j] for j in range(4)) - (v - target[v]), "F chart row %s" % v)
+print("the four strain equations in the chart (each = 0):")
+for i, q_ in enumerate(eqs):
+    print("   E%d = %s" % (i + 1, lean(q_)))
 print("route 1 (chart): with E1,E2,E3 the m, phi, psi components of (E + sigma G0) P + (h/b) dpsi and E4 = tr(G0^-1 E)/2 + sigma:")
 for i, name in enumerate(("T y - [..]", "T u - [..]", "X y - [..]", "X d - [..]")):
     print("   %-11s = %s" % (name, " + ".join("(%s)*E%d" % (lean_factored(M4i[i, j]), j + 1) for j in range(4) if M4i[i, j] != 0)))
@@ -764,6 +771,118 @@ rand_eval([(conc(R0), G["row"], "constraint"), (conc(Pw).xreplace(SRC0), G["Pw"]
            (conc(Lrow), G["row1"], "row1"), (conc(Pe), G["Pe"], "Pe"), (conc(Ps), G["Ps"], "Ps"),
            (conc(Xe), G["Xe"], "Xe")])
 print("   random rational points (3 each, exact): constraint, Pw, row1, Pe, Ps, Xe agree")
+
+# =====================================================================================
+# Layer L: certificates for `linear_combination`
+# =====================================================================================
+section("LAYER L. Certificates: each row as one `linear_combination` of the bracket instance and the hypotheses")
+print("Model of the Lean proof: `have h := comm x; rw [rows] at h; simp only [map_add, Leibniz rules] at h;")
+print("linear_combination e*h + sum mu_i*hyp_i (+ Q*inv)`. Atoms X y, P y, ... are NOT substituted here; ci is an")
+print("independent symbol with c*ci = 1 (inv), X ci = -ci^2 X c, T ci = ci^2 jd. Each line below was checked as a")
+print("polynomial identity:  goal.lhs - goal.rhs = sum (multiplier)*(hyp.lhs - hyp.rhs).")
+ci = sp.Symbol("ci")
+BASE_NAMES.add("ci")
+
+
+def red(ex):
+    """the representative written in Lean: c^-n becomes ci^n, monomials never hold both"""
+    ex = sp.expand(ex)
+    out = ex.replace(lambda v: v.is_Pow and v.base == c and v.exp.is_negative, lambda v: ci**(-v.exp))
+    for term in sp.Add.make_args(sp.expand(out)):
+        pw = term.as_powers_dict()
+        assert pw.get(c, 0) >= 0 and (pw.get(c, 0) == 0 or pw.get(ci, 0) == 0)
+    return sp.expand(out)
+
+
+RAW = Alg({c: -jd, de: al * de - c * H, A: 0, D: 0, ci: ci**2 * jd}, {D: 0, ci: -ci**2 * sp.Symbol("Xc")}, [])
+RAW.modes = set(AA.modes)
+
+
+def at(name):
+    v = sp.Symbol(name)
+    RAW.modes.add(v)
+    return v
+
+
+def divide_inv(E):
+    """E = Q*(c*ci - 1) + rem, rem without monomials holding both c and ci"""
+    Q, rem = 0, 0
+    for term in sp.Add.make_args(sp.expand(E)):
+        pw = term.as_powers_dict()
+        n = min(pw.get(c, 0), pw.get(ci, 0))
+        base = term / (c * ci)**n
+        rem += base
+        Q += base * sum((c * ci)**i for i in range(n))
+    return sp.expand(Q), sp.expand(rem)
+
+
+CERTS = {}
+
+
+def certify(name, G, hyps, use_inv=False):
+    """hyps: list of (label, H = lhs - rhs, pivot atom). Returns the multipliers."""
+    E = sp.expand(G)
+    used = []
+    for label, Hh, piv in hyps:
+        Hh = sp.expand(Hh)
+        if isinstance(piv, tuple):  # a fixed multiplier
+            mu = piv[0]
+        else:
+            den = Hh.coeff(piv)
+            assert den in (1, -1), (name, label, den)
+            mu = sp.expand(E.coeff(piv) / den)
+        if mu == 0:
+            continue
+        E = sp.expand(E - mu * Hh)
+        assert isinstance(piv, tuple) or piv not in E.free_symbols, (name, label)
+        used.append((label, mu))
+    if use_inv:
+        Q, E = divide_inv(E)
+        if Q != 0:
+            used.append(("p.inv", Q))
+    zero(E, "certificate " + name)
+    # independent re-check of the stated combination
+    tot = sp.expand(G - sum(mu * (c * ci - 1 if label == "p.inv" else dict((l_, h_) for l_, h_, _ in hyps)[label])
+                            for label, mu in used))
+    zero(tot, "certificate re-check " + name)
+    CERTS[name] = used
+    print("  %-10s linear_combination  %s" % (name, " + ".join("(%s)*%s" % (lean(mu), label) for label, mu in used)
+                                               if sum(len(str(mu)) for _, mu in used) < 900 else
+                                               "[%d multipliers, %d terms in all; see the generated Lean file]"
+                                               % (len(used), sum(len(sp.Add.make_args(mu)) for _, mu in used))))
+    return used
+
+
+aXy, aXd, aXu, aXe, aXs, aXh = [at(n_) for n_ in ("Xy", "Xd", "Xu", "Xe", "Xs", "Xh")]
+aPy, aPd, aPu, aPe, aPs, aPh, aPw, aPr = [at(n_) for n_ in ("Py", "Pd", "Pu", "Pe", "Ps", "Ph", "Pw", "Pr")]
+aPXh, aPXs, aXphh = at("PXh"), at("PXs"), sp.Symbol("Xphh")
+ROWH = [("q.Xy", aXy - Xy, aXy), ("q.Xd", aXd - Xd, aXd), ("q.Xu", aXu - Xu, aXu),
+        ("q.Py", aPy - Py, aPy), ("q.Pu", aPu - Pu, aPu), ("q.Pd", aPd - e, aPd), ("q.Ph", aPh - phh, aPh)]
+# A1: h := comm y, after rw [Py, Xy] and Leibniz
+h1 = RAW.X(Py) - (RAW.P(Xy) + kap * Py + m * D * y)
+certify("cPe", c * aPe - cPe, [("h", h1, (sp.Integer(-1),))] + ROWH)
+Pe_red = red(Pe)
+certify("Pe", aPe - Pe_red, [("cPe", c * aPe - cPe, (ci,))], use_inv=True)
+# A2: h := comm d, after rw [Pd, Xd]
+h2 = aXe - (RAW.P(Xd) + kap * e + m * D * d)
+certify("Xe", aXe - Xe, [("h", h2, aXe)] + ROWH)
+# A3: h := comm u, after rw [Pu, Xu]
+h3 = RAW.X(Pu) - (RAW.P(Xu) + kap * Pu + m * D * u)
+certify("Ps", aPs - Ps, [("h", h3, aPs)] + ROWH)
+# A4: h := comm e, after rw [Pe, Xe]
+h4 = RAW.X(Pe_red) - (RAW.P(Xe) + kap * Pe_red + m * D * e)
+R0_red = red(R0)
+THM = [("Pe", aPe - Pe_red, aPe), ("Xe", aXe - Xe, aXe), ("Ps", aPs - Ps, aPs)]
+WR = [("q.w", w - aXh - A * aXs, w), ("q.r", r - A * aXh, r)]
+certify("constraint", R0_red, [("h", h4, (sp.Integer(1),))] + THM[:2] + ROWH + WR[:1], use_inv=True)
+# A5: P r and P w.  hh := comm h (after rw [Ph]); hs := comm s (after rw [Ps]);
+#     hPr : P r = A * P (X h)   and   hPw : P w = P (X h) + A * P (X s)   (from q.r, q.w, Pmul, ta)
+hh = aXphh - (aPXh + kap * phh + m * D * h)
+hs = RAW.X(Ps) - (aPXs + kap * Ps + m * D * s)
+certify("Pr", aPr - Pr, [("hPr", aPr - A * aPXh, aPr), ("hh", hh, aPXh)])
+certify("Pw", aPw - Pw, [("hPw", aPw - aPXh - A * aPXs, aPw), ("hh", hh, aPXh), ("hs", hs, aPXs)]
+        + THM[:2] + ROWH + WR + [("p.bar", pu - A * bar, pu)])
+print("  (in `Pw` the last multiplier is on p.bar : pu = A*bar)")
 
 print()
 print("ALL CHECKS PASSED: %d exact checks, %.1f s" % (NCHECK[0], time.time() - T0))

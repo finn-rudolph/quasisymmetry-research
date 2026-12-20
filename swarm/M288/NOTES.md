@@ -1,4 +1,4 @@
-STATUS 10:05 | now: reading done; designing two-layer identities (abstract coefficients as in 34's Lean `Data`, then concrete values) and the independent checker | since last: start | next: rows_check.py (abstract rows with forcing, specialization, cross-check against rows.py objects)
+STATUS 10:27 | now: writing rows_identities.md (setting, step lists) | since last: rows_check.py passes 150+ exact checks: abstract rows with forcing (A1-A5), weights R.1-R.5, R.6 structural, concrete values, (4) by chart and by frame, exact agreement with every object of rows.py, linear_combination certificates | next: Lean draft file (no Lean toolchain reachable in the sandbox: uncompiled), result.md
 
 # M288 notes
 
