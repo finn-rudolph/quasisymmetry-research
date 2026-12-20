@@ -46,6 +46,10 @@ was already running and continues.
    formalizing `QS.Rigidity` and how X313 feeds in, in rounds/R25/rigidity_formalization/plan.md (statements to
    write, proof-writer lanes). No brief writer, no referee. The user runs no programs today: slice reserve 3 GB
    (cap 12 GB) via swarm/.state/slice_reserve_gb, also in X315's worktree (its swarm/sw updated, uncommitted).
+9. **X316** (bridge statements to `QS.Rigidity`; Lean statement lane, worktree ~/Code/mhd_wt/X316, Astra xhigh,
+   cores 12-15, 4 GB, 4 h; the user, 20 Dec: start without waiting for P1): LAUNCHED 06:53. When it ends: a fresh
+   **Opus careful reviewer** (Agent tool, opus; rules/lean/STATEMENT_REFEREE_CAREFUL.md), then the user freezes.
+   Forward P1's split section to its INBOX when it arrives.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
