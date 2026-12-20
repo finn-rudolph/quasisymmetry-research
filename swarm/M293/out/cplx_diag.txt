@@ -1,0 +1,28 @@
+DIAG d vars ['P', 'g'] | value (2*P*g + P - g - 7)/2
+DIAG Im d (6*P*g + 3*P + 6*g*y0 - 6*g - 7*y0 + 2)/6
+DIAG H vars ['P', 'g'] | value (48*P*g - 44*P - 6*g + 31)/72
+DIAG Im H (12*P*g - 11*P + 12*g*y0 - 3*g + 3*y0 + 1)/18
+DIAG b20 vars ['P', 'W', 'g'] | value -(7884*P*g - 1998*P + 2592*W*g + 2592*W - 48*g - 1789)/2592
+DIAG Im b20 -(3942*P*g - 999*P + 2592*W*g - 864*W + 3942*g*y0 - 48*g - 1629*y0 + 16)/1296
+DIAG solved P = (18*g + 13)/68
+DIAG solved y0 = -(18*g - 25)/68
+DIAG solved W = -3289/3672
+DIAG at solution d = -7/2 | minus conj: 0
+DIAG at solution H = 1/4 | minus conj: 0
+DIAG at solution b20 = 44593/22032 | minus conj: 0
+slice g = 1/3 + 1/2 i: reality solved P, Pb, W; H = 1/4
+slice g = 1/3 + 1/2 i, L 2, char 32003: NOT UNIT zh-4,vg^2+10667*vg+11557,vnu*vni-1,Si^2+1 | 0 s
+DIAG d vars ['P', 'g'] | value (2*P*g + P - g + 35)/2
+DIAG Im d (2*P*g + P + 2*g*y0 - 2*g + 7*y0 - 4)/2
+DIAG H vars ['P', 'g'] | value -(16*P*g + 21*P - 9*g - 11)/4
+DIAG Im H -(16*P*g + 21*P + 16*g*y0 - 18*g + 43*y0 - 36)/4
+DIAG b20 vars ['P', 'W', 'g'] | value (537*P*g + 807*P - 72*W*g - 72*W - 274*g - 476)/72
+DIAG Im b20 (537*P*g + 807*P - 144*W*g - 288*W + 537*g*y0 - 548*g + 1341*y0 - 1096)/72
+DIAG solved P = (g + 10)/13
+DIAG solved y0 = -(g - 6)/13
+DIAG solved W = 467/936
+DIAG at solution d = 35/2 | minus conj: 0
+DIAG at solution H = 1/4 | minus conj: 0
+DIAG at solution b20 = -635/468 | minus conj: 0
+slice g = -2 + 1 i: reality solved P, Pb, W; H = 1/4
+slice g = -2 + 1 i, L 2, char 32003: NOT UNIT zh-4,vg^2+4*vg+5,vnu*vni-1,Si^2+1 | 0 s

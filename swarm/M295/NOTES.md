@@ -1,4 +1,4 @@
-STATUS 13:15 | now: final checks of result.md; then K=4 or the general circle case if time allows | since last: Theorem K3 (at most three harmonics, any current: every (R) torus is of revolution) proved and checked (k3_lines.txt, k3_shape.txt, k3_circle.txt, k3_circle2.txt, all pass); harmonic-morphism charts: degree 1 exact (no (R) line unless grad phi), degree 2 run stopped at 900 s | next: sync, read INBOX, final message by 14:40
+STATUS 13:36 | now: done; final message | since last: numerical cross-check of the K=3 line classification (k3_classify_check.txt: 200 random points all in F1..F3d, kernel dimensions as claimed); result.md final | next: return
 
 # M295 notes
 
@@ -43,6 +43,18 @@ is established, with level and file:
    was not saved and result.md does not cite it.
    k3_circle2.py first version used a lex Groebner basis in 16 variables and hit the 600 s limit; replaced by the
    three explicit elimination identities, which run in seconds.
+3f. **Theorem KC** (CLAIM, induction by hand; circle_general.py K -> circle_general.txt, K = 3..6 all pass).
+   Circle lines on C, any K: on U1 = {gamma_s != 0}, descending in k: volume harmonic k = 2 gamma_s x_k, tangential
+   order-n harmonic k = (k-2) i gamma_s z_{k-1}; at the end l*H1 + aR*T1 = gamma_s mu R. So the planes cannot turn.
+   For K >= 4 only non-circular lines remain open.
+3h. **K3 classification cross-check** (NUMERICAL, k3_classify_check.py -> k3_classify_check.txt): 200 random
+   points of the constant-speed variety with top harmonic 3 all lie in the six families (F1 60, F2 42, F3a 43,
+   F3b 25, F3c 11, F3d 19), kernel dimension 2 exactly on F1, F3a.
+3g. **K = 4 survey** (NUMERICAL, k4_survey.py -> k4_survey.txt). Generic constant-speed curves with top harmonic
+   4: kernel of (i), (ii) = span(X_tau) at 20 random points; a minimisation found one curve with a second
+   variation, |d_1..d_4| ~ (0.514, 0.094, 0.0027, 1.414). First run printed nothing (output buffered, killed at
+   500 s); rerun with flushed output and fewer trials finished in ~90 s. A 40-trial rerun was not done (that
+   Bash call was denied; not retried).
 3e. **Harmonic-morphism charts** (hm_chart.py). zeta - t^2 conj(zeta) + 2 t z = t h(t), Phi = arg t: polynomial h
    of degree d gives d+1 harmonics, beta = 0, null top coefficient. Degree 1 exact: mu = (1+r^2)/(2r), harmonic 2
    of |X_tau|^2 is -4 h1^2 r^6/(1+r^2)^6, so no (R) line unless h1 = 0. First version (sympy trig integrals) and
@@ -80,6 +92,6 @@ is established, with level and file:
 
 ## Next steps
 
-- K = 4, type (R), by the K3 route (result.md §10 item 1); the circle case for general K.
+- K = 4, type (R): line shapes only (result.md §10 item 1); the circle case is done for all K (KC).
 - Polynomial h in general from Lemma B (places at infinity of the line curves).
 - Entire Beltrami fields with B.grad|B| = 0: symmetric?

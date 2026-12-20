@@ -1,0 +1,24 @@
+ellipse 1.00 x 0.80, T0 = 6.44026, modes (Im/(2pi/T0)): 1.0250 2.2825 3.8589 5.7751
+   trial 0 (base residual 1.3e-15): mode 1.025: rel.res 3.95e-01, closure defect 6.6e-02; mode 2.283: rel.res 8.25e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.55e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.98e-01, closure defect 2.4e-16
+   trial 1 (base residual 6.2e-16): mode 1.025: rel.res 4.38e-01, closure defect 6.6e-02; mode 2.283: rel.res 5.65e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.48e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.93e-01, closure defect 2.4e-16
+   trial 2 (base residual 3.1e-16): mode 1.025: rel.res 4.31e-01, closure defect 6.6e-02; mode 2.283: rel.res 8.62e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.58e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.98e-01, closure defect 2.4e-16
+   trial 3 (base residual 7.7e-16): mode 1.025: rel.res 4.32e-01, closure defect 6.6e-02; mode 2.283: rel.res 8.12e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.57e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.98e-01, closure defect 2.4e-16
+   trial 4 (base residual 2.8e-16): mode 1.025: rel.res 4.33e-01, closure defect 6.6e-02; mode 2.283: rel.res 8.91e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.58e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.98e-01, closure defect 2.4e-16
+   trial 5 (base residual 2.5e-16): mode 1.025: rel.res 4.32e-01, closure defect 6.6e-02; mode 2.283: rel.res 8.75e-01, closure defect 9.1e-16; mode 3.859: rel.res 9.58e-01, closure defect 5.0e-11; mode 5.775: rel.res 9.99e-01, closure defect 2.4e-16
+   smallest relative residual over modes and trials: 3.953e-01
+ellipse 1.00 x 0.60, T0 = 7.12094, modes (Im/(2pi/T0)): 1.1333 3.2214 4.0041
+   trial 0 (base residual 1.1e-16): mode 1.133: rel.res 9.99e-01, closure defect 4.3e-02; mode 3.221: rel.res 9.41e-01, closure defect 2.7e-15; mode 4.004: rel.res 1.00e+00, closure defect 1.0e-10
+   trial 1 (base residual 2.2e-16): mode 1.133: rel.res 9.97e-01, closure defect 4.3e-02; mode 3.221: rel.res 7.69e-01, closure defect 2.7e-15; mode 4.004: rel.res 9.99e-01, closure defect 1.0e-10
+   trial 2 (base residual 1.7e-16): mode 1.133: rel.res 9.99e-01, closure defect 4.3e-02; mode 3.221: rel.res 9.82e-01, closure defect 2.7e-15; mode 4.004: rel.res 9.99e-01, closure defect 1.0e-10
+   trial 3 (base residual 2.2e-16): mode 1.133: rel.res 9.99e-01, closure defect 4.3e-02; mode 3.221: rel.res 9.83e-01, closure defect 2.7e-15; mode 4.004: rel.res 9.99e-01, closure defect 1.0e-10
+   trial 4 (base residual 4.4e-16): mode 1.133: rel.res 9.99e-01, closure defect 4.3e-02; mode 3.221: rel.res 9.74e-01, closure defect 2.7e-15; mode 4.004: rel.res 9.99e-01, closure defect 1.0e-10
+   trial 5 (base residual 1.2e-15): mode 1.133: rel.res 9.99e-01, closure defect 4.3e-02; mode 3.221: rel.res 9.83e-01, closure defect 2.7e-15; mode 4.004: rel.res 9.99e-01, closure defect 1.0e-10
+   smallest relative residual over modes and trials: 7.686e-01
+minimization over base data (closed modes only; 12 random starts, Nelder-Mead):
+   ellipse 1.00 x 0.80 mode 1.0250: skipped (does not close: defect 6.6e-02)
+   ellipse 1.00 x 0.80 mode 2.2825: min relative residual over base data = 1.628e-03
+   ellipse 1.00 x 0.80 mode 3.8589: min relative residual over base data = 5.613e-03
+   ellipse 1.00 x 0.80 mode 5.7751: min relative residual over base data = 1.155e-02
+   ellipse 1.00 x 0.60 mode 1.1333: skipped (does not close: defect 4.3e-02)
+   ellipse 1.00 x 0.60 mode 3.2214: min relative residual over base data = 9.508e-04
+   ellipse 1.00 x 0.60 mode 4.0041: min relative residual over base data = 4.841e-02

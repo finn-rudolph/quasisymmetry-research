@@ -92,8 +92,12 @@ along each torus while their |B| profile stays the same up to a phase shift. Cir
 
 ## Unfinished runs, cluster requests
 
-None. Every run finished: circles.py exit 0, congruent.py exit 0, shapeflow.py (numerical probe) completed. No
-cluster requests.
+The evidence runs all finished: circles.py exit 0 (ALL PASS) and congruent.py exit 0 (ALL PASS). The numerical
+probes shapeflow.py, shapevol.py, shapevol2.py and shapevol4.py also completed.
+One probe is partly unfinished. shapevol3.py was stopped by its 900 s limit before its last mode (ellipse
+1 x 0.6, nu ~ 3.53). That mode is not resolved in N (its frequency moves by ~0.2 between N = 128, 160 and 224), so
+I did not rerun it. Earlier, larger versions of shapevol3 and shapevol4 were stopped by limits with no output; I
+reran them smaller. No cluster requests.
 
 ## Ideas not pursued, next steps
 
@@ -107,9 +111,21 @@ cluster requests.
    **Numerical probe** (`code/shapeflow.py`, output `code/shapeflow.txt`; float64, rigidity residual ~1e-5; a probe,
    not a result): I linearized the shape flow about rigid ellipse profiles. Its low spectrum is purely imaginary
    (the flow is reversible), so the shape flow alone allows sigma-periodic non-rigid shape changes. The first
-   frequency is (a^2 + b^2)/(2ab) (2 pi/T0) to 8 digits, which looks exact but is unexplained. Whether the volume
-   condition and Maurer-Cartan leave anything is the real test. It needs a base congruent band with its
-   s-dependence, which I did not construct; that is the first task for this item.
+   frequency, (a^2 + b^2)/(2ab) (2 pi/T0), is exactly omega0 (hand derivation, `NOTES.md` §4; checked in
+   `code/shapevol2.txt`). The closure map C_n(phi) = int h n phi intertwines the linearized flow with -omega0 J, so
+   +-i omega0 is always in the spectrum. Its eigenvectors do not close the line, and every other mode closes
+   automatically. For the ellipse, T0 = pi (a^2 + b^2)/(ab).
+   Whether the volume condition and Maurer-Cartan leave anything is the real test.
+   **Single-torus linear volume test** (`code/shapevol*.py`, outputs `.txt`; numerical probe, not a result). The
+   base data (l1_0, m_0 affine, Om) were left free rather than taken from an actual congruent band, so this is a
+   necessary test on a larger family. Random base data give relative residuals of 0.57 to 1 for every closed mode.
+   Optimizing over the base data brings the residual down only as the line {l1_0 = 0} approaches tangency to the
+   profile, where h_s becomes singular: every Nelder-Mead minimizer sits on the guard against that. With
+   l1_0 >= 0.1 max|l1_0| the best is 1.8e-2. With l1_0 crossing zero and h_s kept smooth the best is 0.13. So no
+   mode passed at regular base data. The searches are local and coarse, and only the lowest closed mode is well
+   resolved in N (the others move by 3e-3 to 1e-2 in frequency between N = 128 and 224). So this does **not**
+   exclude varying shape.
+   The next task is to use an actual congruent base band with its s-dependence, and then add Maurer-Cartan.
 2. **Sliding lines** (same shape, speed profile sliding along it; outside the brief's ansatz). For planar shapes,
    the beta_sig identity alone reduces this to circles, in case B for turning number +-1 and always in case A (CLAIM,
    sketch, `NOTES.md` §4). Next: the turning-number-0 planar case and non-planar shapes, where
