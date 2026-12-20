@@ -9,6 +9,7 @@ public import QS.Statements.IsodynamicJoinShear
 public import QS.Statements.FlatFrontierEstimates
 public import QS.Proofs.FlatFrontierSum
 import QS.Proofs.FlatFrontierReverse
+import QS.Proofs.FlatFrontierCollar
 import QS.Proofs.FlatFrontierReduce
 import QS.Proofs.FrontierBand
 import QS.Proofs.FamilyTranslation
@@ -25,8 +26,9 @@ import QS.Proofs.RegularActionReverse
 The route of M280 proofs/B4.5 §2, "Σ":
 1. Label reversal (normalization (i)): `FlatReverse`, proved.
 2. The sign of the speed (normalization (ii)), from J1: `exists_flatCollar`, proved from
-   `FlatReverse.frontierSetting_flip` and the open collar `exists_flatCollar_pos` (normalization
-   (iii), the objects and the product chart of §1; choice 1 of §4).
+   `FlatReverse.frontierSetting_flip` and `FlatFrontierCollar.exists_flatCollar_pos`
+   (normalization (iii), the primitive and the profile, proved; the product chart of §1,
+   `FlatFrontierCollar.exists_productChart`, open).
 3. C (`QS.FlatFrontierEstimates`, frozen): C.1 and the mean C.5.
 4. E1 with E2a: `flat_highModes`, open. E2b: `flat_fixedModes`, open. They carry R, S, O, G.
 5. Σ: `FlatCollar.exists_departure_eq_zero` (FlatFrontierSum), proved.
@@ -38,22 +40,6 @@ public section
 namespace QS.FlatFrontierProof
 
 open Set
-
-/-- **The collar** (M280 proofs/B4.5 §1 and §4, choice 1). With the known side below and the
-speed `B × Z = w ∇s` positive on the join, there is a normalized rotational collar on a band
-interval around `t₀`: positive speed, primitive vanishing on the join, and the product chart `χ`
-with `ψ ∘ χ = ψ`, `X = ∂_ψ`, `R = ∂_φ` on `[-ε, ε] × ℝ²`. Uses B4.1a (the primitive and the
-speed), B4.1c (the join is rotation invariant) and B4.1d (the form `l`). -/
-theorem exists_flatCollar_pos (_h41a : FamilyTranslation) (_h41c : SymmetryOfMatch)
-    (_h41d : TranslationDefect)
-    {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {X : ℝ → ℝ × ℝ → E3} {M N : ℤ}
-    {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
-    (_h : FrontierSetting V B p s I X M N Φ Z o e t₀)
-    (_hbelow : MatchesRotationOn V s (I ∩ Iio t₀) Z o e)
-    (_hjet : ∀ n, HasFluxStrengthJet B X t₀ n)
-    (_hpos : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) (Z x)) (gradient s x)) :
-    ∃ d : FlatCollar, d.Valid ∧ IsBandInterval I d.I ∧ d.V = {x ∈ V | s x ∈ d.I} ∧
-      d.B = B ∧ d.s = s ∧ d.X = X ∧ d.o = o ∧ d.t₀ = t₀ ∧ d.Z = Z ∧ d.e = e := sorry
 
 /-- The collar after the sign normalization (ii): J1 gives `w(t₀) ≠ 0`, and if `w(t₀) < 0` the
 data `(-M, -N, Φ_{-v}, -Z, -e)` have positive speed. -/
@@ -87,7 +73,7 @@ theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
       simp only [conj_trivial]
       nlinarith
     obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
-      exists_flatCollar_pos h41a h41c h41d (FlatReverse.frontierSetting_flip h)
+      FlatFrontierCollar.exists_flatCollar_pos h41a h41c h41d (FlatReverse.frontierSetting_flip h)
         (FlatReverse.matches_flip_iff.2 hbelow) hjet hp
     exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inr ⟨hZ, he⟩⟩
   · have hp : ∃ x ∈ leaf V s t₀, 0 < inner ℝ (cross (B x) (Z x)) (gradient s x) := by
@@ -96,7 +82,7 @@ theorem exists_flatCollar (h41a : FamilyTranslation) (h41c : SymmetryOfMatch)
       simp only [conj_trivial]
       positivity
     obtain ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, hZ, he⟩ :=
-      exists_flatCollar_pos h41a h41c h41d h hbelow hjet hp
+      FlatFrontierCollar.exists_flatCollar_pos h41a h41c h41d h hbelow hjet hp
     exact ⟨d, hv, hI, hV, hB, hs, hX, ho, ht, Or.inl ⟨hZ, he⟩⟩
 
 /-- **E1 with E2a** (M280 proofs/B4.5 §2; B4.5_E1b, B4.5_O4, B4.5_expansions; the rows R of

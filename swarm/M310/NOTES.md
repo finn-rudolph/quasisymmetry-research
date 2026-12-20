@@ -1,4 +1,4 @@
-STATUS 12:45 | now: reducing the open collar lemma (restriction, primitive, profile) | since last: B4.5.0 and sign normalization proved; M288 rows moved in as QS/Proofs/FlatFrontierRows.lean (clean) | next: collar pieces, result.md
+STATUS 12:56 | now: deciding next reduction (product chart or E-side) | since last: collar reduced to the product chart (FlatFrontierCollar: band shrink, primitive, profile proved) | next: product-chart pieces or rows R.6, then result.md
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 
