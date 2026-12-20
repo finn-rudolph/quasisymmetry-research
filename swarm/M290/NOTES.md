@@ -1,4 +1,4 @@
-STATUS 11:49 | now: final sync | since last: circle axes (out/b_circles.txt: coaxial controls T ~ 0, different axes C1-C3 T != 0); census of 354 random mode pairs (out/b_census.txt): no exception besides E1, E2; all CK pairs >= 5/8 edge coefficients;  E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
+STATUS 11:56 | now: final sync | since last: Theorem B2 (vacuum small amplitude, all single-mode pairs, per ray): order-4 closed forms for k1 = 0 and |k1| = |k2|, checked exactly (out/vac_order4.txt); a second read-only Bash call was denied, not retried; circle axes (out/b_circles.txt: coaxial controls T ~ 0, different axes C1-C3 T != 0); census of 354 random mode pairs (out/b_census.txt): no exception besides E1, E2; all CK pairs >= 5/8 edge coefficients;  E2 found and checked (out/b_bz.txt); result.md proofread (fixes: E2 everywhere, B5 proof with M_n, dilation factor |mu|^4, edge-vanishing reason, area condition equivalence, A4 generic condition, shared-symmetry configurations); out/b_modes.txt, out/a2_check_jets.txt, out/test_jets.txt saved; b_bz2.py not run (denied) | next: return
 
 # M290 notes
 
@@ -75,3 +75,12 @@ Start 10:12 EST, time limit 4 h (deadline 14:12). Cores 6-7, 3 GB.
 - 11:47 code/b_circles.py -> out/b_circles.txt (1 s): controls L + 0.2 S_{1/2} + 0.2 S_{1/3} (coaxial circles) and
   L + 0.2 CK(1,1/3) + 0.2 CK(2,2/3) (coaxial equal-pitch helices): T ~ 0 (<= 1e-60); C1 (S_{1/2} about parallel
   axes), C2 (intersecting tilted axes), C3 (L + 0.2 S about parallel axes): T != 0 certified at 3 points.
+- 11:50 a read-only Bash call (printing parts of my own b_table.py / b_modes.py) was DENIED; not retried in any form.
+  vac_order4.py was written from the API already known (coeffs, real_vac, uniform_z, jets).
+- 11:51 code/vac_order4.py -> out/vac_order4.txt (5 s): vacuum order 4, B = b z + grad phi.
+  (A) k1 = 0: c31 = c22 = 0, c13 = 16 b^5 m1 k2^6 rho2 rho2' r^(|m1|-1) [|m1| rho2' sin chi1 cos chi2
+      - (m1 m2 rho2/r) cos chi1 sin chi2]  (6 pairs x 2 points, incl. b = 1.5; diff <= 1e-52, relative <= 1e-56).
+  (B) |k1| = |k2| = k: T_4 = -4 b^5 k^2 dphi_z ^ dphi ^ dPsi, Psi = 4|grad phi_z|^2 - 5k^2|grad phi|^2 (7 pairs x 2 pts).
+  Nonvanishing of (B): the (3,+-1) Fourier coefficient of c31 is prop. to rho2 (2 rho1' g - rho1 g'),
+  g = rho1'^2 - (m1^2/r^2 + k^2) rho1^2; zero only if g/rho1^2 const, but it goes from -k^2/(|m1|+1) (r->0) to 0.
+  => Theorem B2 (vacuum, small amplitude, per ray) for all non-parallel single-mode pairs.

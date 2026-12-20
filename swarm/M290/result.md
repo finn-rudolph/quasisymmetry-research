@@ -41,8 +41,11 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
 4. **(B) positive results.**
    - **Theorem B1 (proof).** Beltrami fields on the Lundquist background, at small amplitude, for all screw-invariant
      summands: $T\not\equiv0$ unless a summand is an infinitesimal translation of $B_0$.
-   - **Vacuum, order 3 (proof of the closed form, exact check).** $c_{21}\propto k_1^3k_2(k_1^2-k_2^2)(m_1k_2-m_2k_1)$.
-     So equal $|k|$ or a $z$-independent mode needs order 4, which is certified for every such pair in the table.
+   - **Theorem B2 (vacuum, small amplitude; proof, closed forms checked exactly).** On $B_0=b\hat z$, for all
+     non-parallel single-mode pairs, $T\not\equiv0$ along every ray of small amplitudes. The closed forms are:
+     - order 3: $c_{21}\propto k_1^3k_2(k_1^2-k_2^2)(m_1k_2-m_2k_1)$;
+     - order 4 when $k_1=0$: an explicit $c_{13}$;
+     - order 4 when $|k_1|=|k_2|$: $T_4=-4b^5k^2\,d\varphi_z\wedge d\varphi\wedge d(4|\nabla\varphi_z|^2-5k^2|\nabla\varphi|^2)$.
    - **Edge principle (proof).** For finite mode sums the top Fourier coefficients of $T$ do not involve $B_0$ or the
      amplitudes. Certified nonzero for 385 Beltrami pairs, 378 vacuum pairs and 86 of 91 pairs with a $\gamma=0$
      mode $M_n$, so for each of them $T\not\equiv0$ for every amplitude pair and every
@@ -293,8 +296,29 @@ $2b^2\varphi_{zz}$ and $2b^3\varphi_{zzz}$, so the cubic part of $T$ is $8b^6\,d
 it with $d\rho\wedge$ terms gives the formula: the $\epsilon_1^2\epsilon_2$ part is $(k_1^5k_2-k_1^3k_2^3)\rho_1\rho_1'\rho_2\cos\chi_2\,dr\wedge d\chi_1\wedge d\chi_2$.
 - *Checks:* [out/vac_order3.txt](out/vac_order3.txt), residual $\le3\cdot10^{-55}$. In [out/b_table.txt](out/b_table.txt),
   order 3 is certified iff $k_1k_2(k_1^2-k_2^2)\ne0$, in 378 of 378 pairs.
-- *When order 3 vanishes* ($k_i=0$ or $|k_1|=|k_2|$, as in the example of Question 4): order 4 ($c_{31},c_{22},c_{13}$) is
-  certified for every such pair in the table. A closed form at order 4 was not derived.
+- *When order 3 vanishes* ($k_i=0$ or $|k_1|=|k_2|$, as in the example of Question 4), there are closed forms at order 4
+  (proof, by the same bookkeeping). The quadratic parts are $F_2=|\nabla\varphi|^2$, $G_2=4b\nabla\varphi\cdot\nabla\varphi_z$ and
+  $H_2=4b^2|\nabla\varphi_z|^2+6b^2\nabla\varphi\cdot\nabla\varphi_{zz}$.
+  - **(A) $k_1=0$.** The linear parts involve only $\varphi_2$, and $d\varphi_{2z}\wedge d\varphi_{2zzz}=0$. So $c_{31}=c_{22}=0$ and
+    $$c_{13}=16b^5m_1k_2^6\rho_2\rho_2'\,r^{|m_1|-1}\big[|m_1|\rho_2'\sin\chi_1\cos\chi_2-(m_1m_2\rho_2/r)\cos\chi_1\sin\chi_2\big]\not\equiv0 .$$
+  - **(B) $|k_1|=|k_2|=k$.** Here $\varphi_{zz}=-k^2\varphi$, so $H_1=-b^2k^2F_1$ and
+    $$T_4=-4b^5k^2\,d\varphi_z\wedge d\varphi\wedge d\Psi,\qquad \Psi=4|\nabla\varphi_z|^2-5k^2|\nabla\varphi|^2 .$$
+    The $(3,\pm1)$ Fourier coefficient of $c_{31}$ comes only from three factors $\beta_1=\rho_1e^{i\chi_1}$ (the edge
+    argument at order 4). It is proportional to $(m_1k_2-m_2k_1)\,\rho_2\,(2\rho_1'g-\rho_1g')$, with
+    $g=\rho_1'^2-(m_1^2/r^2+k^2)\rho_1^2$. Use the $+$ edge if $k_2=-k_1$, and the $-$ edge if $k_2=k_1$. This vanishes
+    identically only if $g/\rho_1^2=(\rho_1'/\rho_1)^2-m_1^2/r^2-k^2$ is constant. But for $\rho_1=I_{m_1}(kr)$ it tends to
+    $-k^2/(|m_1|+1)$ as $r\to0$ and to $0$ as $r\to\infty$. So $c_{31}\not\equiv0$.
+  - Check: [code/vac_order4.py](code/vac_order4.py), [out/vac_order4.txt](out/vac_order4.txt). (A) matches $c_{13}$ for 6
+    pairs × 2 points, including $b=1.5$, with $c_{31},c_{22}$ in balls containing 0. (B) matches $c_{31},c_{22},c_{13}$
+    for 7 pairs × 2 points. All differences are $\le10^{-52}$ (relative $\le10^{-56}$).
+- **Theorem B2 (vacuum, small amplitude; proof).** Take $B_0=b\hat z$ with $b\ne0$, and two non-parallel single vacuum
+  modes. Then along every ray $(\epsilon_1,\epsilon_2)=t(e_1,e_2)$ with $e_1e_2\ne0$, $T\not\equiv0$ for $0<t<t_*(e)$. The
+  lowest order is 3 if $k_1k_2(k_1^2-k_2^2)\ne0$, and 4 otherwise.
+  - *Proof:* the lowest-order part $P(e)$ is $\not\equiv0$ for every such $e$. At order 3, $c_{21}\propto\cos\chi_2$ and
+    $c_{12}\propto\cos\chi_1$ are independent. At order 4, in case (A) only $c_{13}$ is present, and in case (B) the
+    $(3,\pm1)$ mode occurs only in $c_{31}$.
+  - Unlike B1, this is a statement per ray. Zero curves of $T$ tangent to an axis are not excluded at this order.
+    For the table pairs, the edge certificates exclude them.
 - *Exact amplitudes:* the vacuum mean field of Question 4 has certified $T\ne0$ ([code/test_jets.py](code/test_jets.py),
   [out/test_jets.txt](out/test_jets.txt)).
 
@@ -545,7 +569,8 @@ directions differ?").
   $T(\mathrm{Re}\,M_n+t\,\mathrm{Re}\,N_j)/t$ at two points, where the phases are removed by a rotation and a $z$-shift.
 - **E2 was missed by the first census.** The B1 proof, the tables and B5 originally treated only $N_j$ among the
   $\gamma=0$ modes. All three were corrected in the write-up (§5.2 step 6, §5.4, §5.6).
-- **Vacuum order 4 in closed form: not derived.** It is certified per pair only.
+- **Vacuum small amplitude, uniform in direction: not proved.** B2 holds per ray. Zero curves tangent to the axes are
+  excluded only for the table pairs (edge certificates).
 - **(A) strata S1, S2 without the sum hypothesis: open** (pointwise only).
 - **Non-generic Grad–Shafranov branch** ($|\nabla\psi|^2$ affine in $k,k\tau$ on surfaces): not classified.
 - **Dead end.** A symbolic sympy check of the force identity A3 ([code/a2_check.py](code/a2_check.py)) did not finish in 15 min because of
@@ -559,7 +584,8 @@ directions differ?").
   $c_8$ ($=\{F_1,G_1\}\,\mathbf K_1(\Phi)$ at the complex mode, Lemma B7) symbolically in $(k_1,k_2)$ for fixed
   $(m_1,m_2)$. Use the exact formula $\beta\cdot\beta=\gamma^4e^{2i\chi}(J_m^2-J_{m-1}J_{m+1})$ to see past the null
   cancellation.
-- **Next 2 (about 1 h).** Vacuum order 4 in closed form for $|k_1|=|k_2|$, by the same bookkeeping as 5.3.
+- **Next 2 (done).** Vacuum order 4 (§5.3, Theorem B2). The same top-mode argument might give the Beltrami edge
+  coefficients in general (Next 1).
 - **Next 3 (done in part).** The census of §5.4 (354 pairs) ran in 10 s. A larger census, with more random $k$,
   $|m|\le15$ and more points for the flagged pairs, costs minutes.
 - **Next 4 (open-ended).** Decide S1 and S2 of (A). A transverse partner there would be a non-Killing $\mathbf u$ with two
@@ -574,11 +600,11 @@ directions differ?").
   [code/b_table.py](code/b_table.py), [code/b_null.py](code/b_null.py), [code/b_subedge.py](code/b_subedge.py),
   [code/b_axes.py](code/b_axes.py), [code/g_leading.py](code/g_leading.py), [code/vac_order3.py](code/vac_order3.py),
   [code/b_bz.py](code/b_bz.py) ($M_n$ modes, E2), [code/b_census.py](code/b_census.py) (random census),
-  [code/b_circles.py](code/b_circles.py) (circle axes);
+  [code/b_circles.py](code/b_circles.py) (circle axes), [code/vac_order4.py](code/vac_order4.py) (vacuum order 4);
   [code/b_bz2.py](code/b_bz2.py) (not run).
 - Outputs: [out/](out/), one `.txt` per script (`out/test_jets.txt`, `out/a2_check_jets.txt`, `out/b_modes.txt`,
   `out/b_table.txt`, `out/b_null.txt`, `out/b_subedge.txt`, `out/b_axes.txt`, `out/g_leading.txt`,
-  `out/vac_order3.txt`, `out/b_bz.txt`, `out/b_census.txt`, `out/b_circles.txt`).
+  `out/vac_order3.txt`, `out/vac_order4.txt`, `out/b_bz.txt`, `out/b_census.txt`, `out/b_circles.txt`).
   Run any script from the repository root with
   `swarm/sw run M290 swarm/M290/code/<script>.py > swarm/M290/out/<script>.txt`. Each ran within the default 15 min
   limit of `sw run` (most in seconds). `b_bz2.py` imports `b_bz.py`, which reruns its own tests first.
