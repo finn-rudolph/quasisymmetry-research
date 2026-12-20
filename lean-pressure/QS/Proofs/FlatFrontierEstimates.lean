@@ -9,6 +9,7 @@ import QS.Proofs.FlatFrontierEstimatesMean
 import QS.Proofs.FlatFrontierEstimatesRotating
 import QS.Proofs.FlatFrontierEstimatesStar
 import QS.Proofs.FlatFrontierEstimatesSubstitution
+import QS.Proofs.FlatFrontierEstimatesDisplaced
 
 /-! C, M280 proofs/B4.5 §§1–3. The assembly of the five parts.
 The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, rule 3 in
@@ -16,14 +17,14 @@ The generic closure rules 1, 2 and 5 are in `FlatFrontierEstimatesRules`, rule 3
 and C.1 in `FlatFrontierEstimatesChart`, C.2 in `FlatFrontierEstimatesInterpolate`,
 the σ and h items of C.3 in `FlatFrontierEstimatesPhysical`, its Ψ - ψ item in
 `FlatFrontierEstimatesMean`, its B - B_* item in `FlatFrontierEstimatesStar`, C.5 in
-`FlatFrontierEstimatesRotating`.
+`FlatFrontierEstimatesRotating`, rule 6 in `FlatFrontierEstimatesDisplaced`.
 None of the parts reads the flux jets: they use only `FlatCollar.Valid`. -/
 
 namespace QS.FlatCollar
 
 open Set
 
-/-! ### Open parts, each with its exact statement -/
+/-! ### Open part, with its exact statement -/
 
 /-- Rule 4, azimuthal Fourier coefficients. Generic: no condition on `F`. -/
 public theorem modes_of (d : FlatCollar) :
@@ -31,11 +32,6 @@ public theorem modes_of (d : FlatCollar) :
     (∀ f ∈ S, ∀ r ∈ Icc 0 d.ε, ∀ m : ℝ,
       Function.Periodic (fun φ => f (r, m, φ)) (2 * Real.pi)) →
     d.ModeBound k (modesOf '' S) := sorry
-
-/-- Rule 6, displaced evaluation. It reads the chart (compactness of the slab, bounded inverse
-of its differential), so it is stated for a valid collar. -/
-public theorem displacedEvaluation_of (d : FlatCollar) (hd : d.Valid) :
-    d.DisplacedEvaluation := sorry
 
 /-! ### Assembly -/
 
@@ -64,7 +60,7 @@ public theorem closureRules_of (d : FlatCollar) (hd : d.Valid) : d.ClosureRules 
   smooth := smoothSubstitution_of_valid d hd
   modes := modes_of d
   polynomial k _ := modeBound_polynomial d k
-  displace := displacedEvaluation_of d hd
+  displace := displacedEvaluation_of_valid d hd
 
 end QS.FlatCollar
 

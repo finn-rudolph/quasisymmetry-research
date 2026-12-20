@@ -43,7 +43,7 @@ theorem norm_iteratedFDeriv_comp_le_at' {E F G : Type*} [NormedAddCommGroup E]
   rwa [iteratedFDerivWithin_of_isOpen n hso hxs] at key
 
 /-- Uniform constants for finitely many indices. -/
-theorem fin_uniform {ι : Type*} [Fintype ι] {ε : ℝ} (hε : 0 < ε) (P : ι → ℝ → ℝ → Prop)
+public theorem fin_uniform {ι : Type*} [Fintype ι] {ε : ℝ} (hε : 0 < ε) (P : ι → ℝ → ℝ → Prop)
     (hmono : ∀ a C C' η η', C ≤ C' → 0 < η' → η' ≤ η → η ≤ ε → P a C η → P a C' η')
     (h : ∀ a, ∃ C > 0, ∃ η ∈ Ioc 0 ε, P a C η) : ∃ C > 0, ∃ η ∈ Ioc 0 ε, ∀ a, P a C η := by
   rcases isEmpty_or_nonempty ι with hι | hι
