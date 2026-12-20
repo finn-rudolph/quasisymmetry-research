@@ -1,0 +1,15 @@
+single (1,1/2)
+    T=0e-65 cert_nonzero=False |curl-lam B|<=4.6e-63 |div|<=3.9e-63
+    T=0e-65 cert_nonzero=False |curl-lam B|<=1.9e-63 |div|<=1.4e-63
+    T=0e-65 cert_nonzero=False |curl-lam B|<=5.0e-63 |div|<=5.2e-63
+sum (1,1/2)+(1,-1/2)
+    T=2.3382e-5 cert_nonzero=True |curl-lam B|<=7.9e-63 |div|<=7.1e-63
+    T=-7.1261e-5 cert_nonzero=True |curl-lam B|<=3.4e-63 |div|<=3.5e-63
+    T=2.6867e-5 cert_nonzero=True |curl-lam B|<=8.2e-63 |div|<=8.8e-63
+sum (1,1/2)+(2,1/3)
+    T=-4.4735e-6 cert_nonzero=True |curl-lam B|<=5.5e-63 |div|<=5.1e-63
+    T=-4.6671e-5 cert_nonzero=True |curl-lam B|<=3.0e-63 |div|<=2.4e-63
+    T=-5.6143e-7 cert_nonzero=True |curl-lam B|<=6.8e-63 |div|<=6.9e-63
+vacuum example of OPEN_QUESTIONS 4 (mean field), and B_+ alone
+   pt (0.3, 0.7, 0.4) T(mean)= -2.5414e-9 True | T(B_+)= [+/- 2.08e-69] div 3.511699016676493e-64 curl 4.80535594690248e-64
+   pt (0.5, 1.9, -1.1) T(mean)= 2.8834e-7 True | T(B_+)= [+/- 1.21e-67] div 7.169136000794043e-64 curl 8.998086499350818e-64
