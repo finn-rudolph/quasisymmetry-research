@@ -1,4 +1,4 @@
-STATUS 12:46 | now: amplitude test of the 2/3 island (scans at eps 0.002); final result.md written, placeholders for that test | since last: island at 2/3 robust under normal order 12 and band limit (32, 6); kam.md and result.md updated; X314 constraints added | next: fill the amplitude test, final sync by 14:05
+STATUS 13:01 | now: locking test of the 2/3 island, 17 lines for 2000 turns (lock_eps005.txt, background, until about 13:22); final result.md has its slot | since last: amplitude 0.002 scans done (resonance present, island not resolved at 400 turns, test inconclusive); two identical scans ran concurrently by my mistake (NOTES 12:46-13:00) | next: locking result into result.md and kam.md, final sync by 14:05
 
 # M289 notes
 
@@ -146,6 +146,25 @@ a boundary case. No later message (checked 10:55).
 - A `swarm/sw run M289 -c "..."` call to compare the three scan files was denied by the permission mode. Per
   LANE.md I did not retry it in another form. The comparison was read off the printed tables instead.
 - result.md written from result_1.md, with the scans, the X314 constraints and a rules remark.
+
+## 12:46–13:00
+- My mistake: at 12:48 `ps` showed no python process, so I took the background scans to have died. Processes
+  of other sandboxed commands are not visible to `ps` here. I started scan_eps002_b.txt in the foreground at
+  12:49. The queued background copy of the same scan started at the same time. Two identical processes ran on
+  cores 10–11 from 12:49 to 12:58, next to the third background scan until about 12:49. That broke "one heavy
+  process at a time" within my own cores. Both copies wrote the same deterministic output to the same file,
+  which therefore ends with two "exit 0" lines.
+- scan_eps002.txt (control, rho0 in [0.0116, 0.0124]): iota rises monotonically from 0.65946 to 0.66247 and the
+  half-half differences are at most 3.5e-7. No low-order rational in range; quasi-periodic lines.
+- scan_eps002_b.txt (rho0 in [0.0130, 0.0140], 41 lines): 2/3 is crossed at rho0 = 0.01351. iota is monotone at
+  400 turns, but its step falls from 9.5e-5 to 5.9e-5 near 2/3. The half-half differences rise from 1e-6 to
+  1.8e-4 on [0.01335, 0.0137]. The resonance is present. Whether there is an island is not resolved: an island
+  of width proportional to eps would have a libration period of about 2500 turns. Amplitude test inconclusive.
+- At eps 0.005 the 400-turn scan starts inside the resonant region (half-half 1.1e-3 at 0.0116), so the width
+  "5e-4" is a lower bound of order of magnitude only.
+- 13:00: lock_eps005.txt started, 17 lines rho0 in [0.01155, 0.01235], 2000 turns (about two libration
+  periods), as a locking test. Inside an island the averaged transform should approach 2/3 much more closely
+  than the 3.3e-4 of the 400-turn scan.
 
 ## Not done
 - No numerical search. No cluster request. No run pending.

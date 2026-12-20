@@ -143,7 +143,14 @@ Robustness:
 - A band limit of the trace of (32, 6) instead of (24, 4) changes it by up to $2\cdot10^{-5}$ and moves the
   extreme deviations from $\pm3.3\cdot10^{-4}$ to $\pm3.46\cdot10^{-4}$. The interval stays at
   $[0.011625,0.0121]$ ([scan_eps005_b32.txt](scan_eps005_b32.txt)).
-- AMPLKAM
+- Amplitude, inconclusive. At $\epsilon=0.002$ the 2/3 surface is at $\rho_0\approx0.01351$
+  ([scan_eps002_b.txt](scan_eps002_b.txt), 41 lines in $[0.0130,0.0140]$). On an interval of width about
+  $3.5\cdot10^{-4}$ the half-run differences rise to $1.8\cdot10^{-4}$, against $10^{-6}$ outside, and the
+  slope of the transform drops by 38%. But the transform stays monotone at 400 turns. An island of width
+  proportional to $\epsilon$ would have a libration period of about 2500 turns, beyond the run. Control:
+  [scan_eps002.txt](scan_eps002.txt), with $\rho_0\in[0.0116,0.0124]$ and no low-order rational, is monotone,
+  with half-run differences at most $3.5\cdot10^{-7}$.
+- Locking ($\epsilon=0.005$, 17 lines, 2000 turns, [lock_eps005.txt](lock_eps005.txt)): LOCKKAM
 
 The comparison of the three files was read off the printed tables. A short script for it was not run (see
 NOTES.md, 12:45).
