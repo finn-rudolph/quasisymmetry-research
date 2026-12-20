@@ -193,12 +193,69 @@ $Q_3$ (msolve 0.11.0, `-l 44`). This was the first sign; (4.1) is the reason.
 | V2 | (4.1) and its $Q_3$ analogue on the **raw** rows | `check_pole_modp.py`: its own Laurent arithmetic mod $p=1000033$, $\xi$ from its ODE, $k=\sqrt K$ as a series, $p=x+D\log k$, $Y$ from Riccati, jets by differentiation; nothing from `rows.py`/`pole.py`; 4 random points | $Q_2=O(1)$, $[l^{-5}]C_{32}=12iA(A^2-1)$, $[l^{-6}]Q_3=72A(A^2-1)$ |
 | T3 | Lemma 2.1 exactly; one full resultant at a rational point | `algebraic.py` (flint exact; sympy resultant) | degrees 13 and 16, top coefficients as stated |
 | T1 | (1.1); resonance polynomial | `q2form.py` (sympy exact) | PASS |
-| V3 | vacuum, M126's hierarchy (equations independent of X162) | `m126_pole.py`, [m126_pole.txt](m126_pole.txt) | see result.md |
+| V3 | vacuum, M126's hierarchy (equations independent of X162): the stratum's Laurent series with $I_2=0$ | `m126_pole.py`, [m126_pole.txt](m126_pole.txt), mod 1000033, 3 random points | after C3 is solved, $[l^{-5}]w_{11}=96iA(A^2-1)$; level-4 constants enter $w_{11}$ from $l^{-2}$ |
+| V4 | Proposition G (§6) on raw rows and in M126's hierarchy | `check_genpole_modp.py` | (6.1) holds; $[l^{-5}]w_{11}=-96y(1+y^2)$ |
 
 What is by hand: the case distinction of §3 (orders of the terms of (1.1), three leading coefficients) and Lemma 2.2.
 What a referee should re-derive: (1.1) from the rows; the three leading balances; (4.1) in an engine of their own.
 
-## 6. Why it works, and what it says beyond the stratum
+## 6. Proposition G: the obstruction without the stratum (two free functions)
+
+Step T2 does not use the stratum. For **general** particular-branch data the first-order functions are $K$ and $x$,
+and Riccati gives $p=x+K'/(2K)$, $Y=\tfrac{K}{2n}\big(x'-x^2-n^2(1-K^{-2})\big)$.
+
+**Proposition G (exact; `genpole.py`, `genpole3.py`, [genpole3.txt](genpole3.txt); `genpole_x1.py`).** Let $K,x$ be
+Laurent series in $\lambda$ with
+$$K=\lambda^{-2}(\kappa_0+\kappa_1\lambda+\cdots),\ \kappa_0\ne0,\qquad x=x_0+x_1\lambda+x_2\lambda^2+\cdots,$$
+(a simple pole of the curvature, $x$ regular), $n\ne0$, and let $Q_2=0$ and $C_{32}=0$ hold for some constants. Then
+1. $Y$ has at most a simple pole: $[\lambda^{-6}]Q_2=16\,Y_{-2}^2$, so $x_1=x_0^2+n^2$. Write $Y=y/\lambda+\cdots$.
+2. $\kappa_0=-4(1+y^2)$: $[\lambda^{-4}]Q_2=\tfrac23\big(\kappa_0+4(1+y^2)\big)$, and on this balance
+   $[\lambda^{-3}]Q_2=[\lambda^{-8}]C_{32}=[\lambda^{-7}]C_{32}=0$,
+   $[\lambda^{-6}]C_{32}=-\tfrac{3(1+y^2)}{n}[\lambda^{-2}]Q_2$.
+3. On this balance, identically in all Laurent coefficients and constants,
+$$\boxed{\;[\lambda^{-5}]C_{32}=-\frac{1+y^2}{n}\,[\lambda^{-1}]Q_2+\frac{3\kappa_1+4x_0(1+y^2)}{4n}\,[\lambda^{-2}]Q_2-12\,y\,(1+y^2)\;}\tag{6.1}$$
+   Hence $y(1+y^2)=0$, and $1+y^2=-\kappa_0/4\ne0$: **$y=0$**.
+
+So at a simple pole of the curvature of any solution of Riccati, $Q_2$, $C_{32}$ on the particular branch:
+$$K=-\frac{4}{(l-l_0)^2}+\cdots,\qquad Y\ \text{regular},\qquad p=-\frac1{l-l_0}+\cdots .$$
+The multipliers in (6.1) are polynomial, so there is no exceptional branch (the coefficient of $x_3$ in
+$[\lambda^{-2}]Q_2$ is $-4y(14x_0(1+y^2)-\kappa_1)/n$ and may vanish; (6.1) does not divide by it).
+With $Q_3$ in place of $C_{32}$:
+$[\lambda^{-6}]Q_3=-\tfrac{6x_0(1+y^2)}{n^2}[\lambda^{-1}]Q_2+\mu'[\lambda^{-2}]Q_2-\tfrac{72}{n}x_0\,y\,(1+y^2)$.
+
+*The stratum is the case $y=iA$, $x_0=-in$:* (6.1) becomes (4.1), term by term
+($-12y(1+y^2)=12iA(A^2-1)$, $-(1+y^2)/n=e^2/n$). On the stratum $y=iA\ne0$ is forced by T1, which is why no pole can
+exist there. `genpole.py` works on the raw rows with a general ansatz and shares no code with `rows.py`/`pole.py`, so
+(6.1) is also a second derivation of (4.1).
+
+*Checks (V4, `check_genpole_modp.py`, [check_genpole_modp.txt](check_genpole_modp.txt), mod 1000033, 4 random points):*
+(A) (6.1) and its $Q_3$ analogue on X162's raw rows with an independent Laurent engine ($k=\sqrt K$ as a series);
+(B) in M126's vacuum hierarchy, after C3 is solved at its two lowest orders, $[\lambda^{-5}]w_{11}=-96\,y\,(1+y^2)$.
+
+**Proposition G′ (the other simple pole; exact in one engine, `genpole_alpha.py`,
+[genpole_alpha.txt](genpole_alpha.txt); not cross-checked).** Let $K=K_0+K_1\lambda+\cdots$ with $K_0\ne0$ and let $x$
+have a pole. Riccati forces $x=-1/\lambda+x_0+x_1\lambda+\cdots$; then $p=-1/\lambda+\cdots$ and $Y=y/\lambda+\cdots$,
+$y=K_0x_0/n$. The leading coefficients $[\lambda^{-4}]Q_2$, $[\lambda^{-6}]C_{32}$, $[\lambda^{-8}]Q_3$ vanish
+identically, and
+$$[\lambda^{-5}]C_{32}=\frac{5K_0}{4n}[\lambda^{-3}]Q_2-9\,y\,(1+y^2),\qquad
+ [\lambda^{-7}]Q_3=-\frac{3K_0}{n^2}[\lambda^{-3}]Q_2+\frac{54}{n}\,y\,(1+y^2).$$
+So $y\in\{0,\,i,\,-i\}$. For $y=0$: $x_0=0$ and then $[\lambda^{-3}]Q_2=16K_1/(3K_0)$, so $K_1=0$ (the pole of
+M277's `helical` family, $x=\sqrt C\tan\sqrt C\,l$ with $K,Y$ constant, is of this kind).
+
+**Reading of G and G′.** At both kinds of simple pole $p$ has residue $-1$ and the third-order rows leave the same
+factor $y(1+y^2)$, where $y$ is the residue of $Y$. In terms of the complex strain $p\pm iY$ (M126's
+$\tilde Q=-(p+iY)/2$ and its conjugate): **the residues of $(p+iY,\;p-iY)$ are $(-1,-1)$, $(-2,0)$ or $(0,-2)$.**
+On the stratum they would be $(-1-A,\,-1+A)$ with $A>1$, which is not in the list.
+
+*What G and G′ do not cover:* other kinds of places (both $K$ and $x$ singular; a zero of $K$; non-integer
+exponents; the essential ends of the conics), and what happens on the surviving branches at higher orders. On $y=0$ the
+coefficients through relative order 5 are printed by `genpole_y0.py` ([genpole_y0.txt](genpole_y0.txt)): $Q_2$ brings
+one equation and two new Laurent coefficients per order, and from relative order 4 on $C_{32}$ and $Q_3$ are two
+equations per order on coefficients two orders back. By relative order 5 there are six $c$-free equations on the six
+pole data $(x_0,\kappa_1,\kappa_2,x_3,\kappa_3,x_4)$ for given $(n,I_2,b_{20},b_{11},b_{02},\mathrm{pp})$. Not
+solved here.
+
+## 7. Why it works, and what it says beyond the stratum
 
 - On the stratum the strain $(p,Y)$ has size $|w|e$ and the ellipse turns at the rate $u=2(w+n)$, so "the strain
   blows up" and "the ellipse spins infinitely fast" are the same event. $Q_2$ allows this only in one way, a simple
@@ -208,4 +265,7 @@ What a referee should re-derive: (1.1) from the rows; the three leading balances
   meets the pole. The theorem says the conics are separated from everything else on the stratum by this pole.
 - The method is not an invariant-curve elimination with thirteen parameters; the resultant is used only through
   its top coefficient. The decisive step is a local expansion at a singular place, where the jets are confined to a
-  two-parameter family and the constants drop out. See result.md for what this suggests for two unknown functions.
+  two-parameter family and the constants drop out.
+- For two unknown functions the local step survives unchanged (Proposition G). The global step (a non-trivial
+  solution has such a place) is what is missing there: it needs algebraicity, which on the stratum came from the
+  three-dimensional phase space.
