@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.FiniteOrderFrontier_witness
+public import QS.Statements.FiniteOrderCommonLine_witness
 import QS.Proofs.JointBoozerFamily
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -14,17 +15,18 @@ private theorem circularVacuumCollar :
     ∃ (V : Set E3) (B : E3 → E3) (s : E3 → ℝ) (I : Set ℝ)
       (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3),
       FrontierSetting V B (fun _ => 0) s I X M N Φ Z o e 0 ∧
+      MatchesRotationOn V s (I ∩ Set.Iio 0) Z o e ∧
       (∀ x ∈ V, angularPairing B Z x = 0) ∧ (∀ x ∈ leaf V s 0, strengthSq B x = 1) ∧
       ∃ r : E3 → ℝ, (∀ x ∈ leaf V s 0, fderiv ℝ (strengthSq B) x = r x • fderiv ℝ s x) ∧
         ∃ x ∈ leaf V s 0, ∃ y ∈ leaf V s 0, r x ≠ r y := sorry
 
-public theorem FiniteOrderFrontier_witness.proof : FiniteOrderFrontier_witness := by
-  obtain ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, pairing, unit, r, df, x, hx, y, hy, ne⟩ :=
+public theorem FiniteOrderFrontier_witness.below : FiniteOrderCommonLine_witness := by
+  obtain ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, below, pairing, unit, r, df, x, hx, y, hy, ne⟩ :=
     circularVacuumCollar
   have lab := h.band.label
   have fam := h.translation.family
   have chart := fam.chart 0 h.mem
-  refine ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, pairing, unit, ?_, ?_⟩
+  refine ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, below, pairing, unit, ?_, ?_⟩
   · intro j hj u w
     have hj0 := Nat.eq_zero_of_le_zero hj
     rw [hj0, iteratedDeriv_zero, iteratedDeriv_zero,
@@ -55,5 +57,9 @@ public theorem FiniteOrderFrontier_witness.proof : FiniteOrderFrontier_witness :
     have eq := jet 1 le_rfl u w
     rw [iteratedDeriv_one, iteratedDeriv_one, dr u, dr w] at eq
     exact ne eq
+
+public theorem FiniteOrderFrontier_witness.proof : FiniteOrderFrontier_witness := by
+  obtain ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, _, rest⟩ := FiniteOrderFrontier_witness.below
+  exact ⟨V, B, s, I, X, M, N, Φ, Z, o, e, h, rest⟩
 
 end QS
