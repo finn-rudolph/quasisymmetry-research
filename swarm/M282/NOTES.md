@@ -1,1 +1,41 @@
-STATUS 08:50 | now: B5 (refactor of 42 per-leaf lemmas to a hypothesis bundle) | since last: Rigidity_of assembly + B6 (of_charts) built, std axioms; final Rigidity.lean written (cluster only) | next: B5 proof
+STATUS 08:20 | now: waiting for cluster request build (final module of 45, 43, 44) | since last: B5 proved from B1 (QuasisymmetricMarking_of, std axioms); Rigidity_of + B6 proved; 42 refactored, still std axioms; partial check PASS | next: result.md; read cluster answer
+
+# M282 notes (45 assembly, B6, union; B5)
+
+## Done (all in `lean-pressure/`, branch M282)
+
+- `QS/Proofs/RigidityAssembly.lean` (new): `QS.Rigidity_of : AngularRigidity → FillingBand → InnerVariation →
+  InnerFilling → IsodynamicContinuation → QuasisymmetricMarking → Rigidity`. Pattern of X316's fit.lean, with the
+  steps as named lemmas (`Rigidity_band_eq`, `Rigidity_start`, `Rigidity_cover`, `Rigidity_union`) and B6 as
+  `ProfileForceFree.of_charts`. Imports statements and `ProfileForceFreeAssembly` only. Axioms: the three standard.
+- `QS/Proofs/ProfileForceFreeAssembly.lean`: new `of_charts` (equilibrium on U, regular label on U \ Γ, one joint
+  chart per level, rotation about a unit axis), the old body; `of_rotation` now its corollary. Std axioms.
+- `QS/Proofs/Rigidity.lean`: `QS.Rigidity.proof := Rigidity_of QS.AngularRigidity.proof QS.FillingBand.proof …`.
+  Imports 41's proof: **cluster build only** (request `build`, `swarm/M282/cluster/README.md`). A local stand-in
+  with 41 as a hypothesis (`lean-pressure/scratch/M282_final.lean`, not in git) compiles; axioms std + sorryAx
+  (from the B1–B4 stubs).
+- B5: `QS/Proofs/QuasisymmetricMarking.lean`: `QS.QuasisymmetricMarking_of : FillingBand → QuasisymmetricMarking`
+  (std axioms) and `QS.QuasisymmetricMarking.proof := QuasisymmetricMarking_of QS.FillingBand.proof` (sorryAx from
+  B1's stub only).
+- 42 refactor (`QS/Proofs/PreferredHelicity.lean`, `QS/Proofs/PreferredAtlas.lean`): the per-leaf lemmas take
+  `PreferredSetting U Γ B p s I` (U open, B ≠ 0 on U, magnetic axis, `IsRegularLabel (U \ Γ) …`,
+  `HasJointAtlas (U \ Γ) …`) instead of `IsAngularFilling`; `PreferredSetting.of_angular` for 42. New
+  `PreferredChart_main` (chart only, no phase), `PreferredInt_det`, `PreferredChart_marked`,
+  `PreferredChart_exists`; `PreferredAtlas.move_of` (atlas + label) with `move` as corollary; `atlas` public.
+  `QS.PreferredHelicity.proof` still std axioms; its statement and the witness are unchanged.
+
+## Checks (local, 4 GB, cached Lake)
+- Built: PreferredAtlas, PreferredHelicity, ProfileForceFreeAssembly, RigidityAssembly, QuasisymmetricMarking,
+  QuasisymmetricMarking_witness (and its stale witness deps), the B1–B4 stubs. Not built locally (import 41's stale
+  local olean): ForceFreeProfile, PressureRigidity, Rigidity → cluster.
+- `swarm/M274/partial_check.py`: steps 1–2 PASS (360 rows, 149 frozen, 0 forbidden hits).
+- `bash swarm/M282/cluster/build.sh --small` passed (the cluster driver's local part).
+
+## Pitfalls met
+- A `Bash` call with a `timeout`/`SW_TIMEOUT=` prefix was denied; the plain documented form
+  `swarm/sw lean-pressure M282 lake build …` works.
+- An early command hung on a stray `cat >` without input (my error); its background task was killed later; the
+  rebuild and axiom print were redone.
+
+## Next
+- Read the cluster answer (`swarm/sw jobs M282`). On pass: done. On failure: fix and re-request.
