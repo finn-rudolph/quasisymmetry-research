@@ -46,6 +46,11 @@ def solve_flow():
         eqs += [sp.expand(e) for e in Mx]
     unk = list(u) + [at, bt, rt]
     sol = sp.linsolve(eqs, unk)
+    # the solution satisfies every equation identically (exact check)
+    (s0,) = tuple(sol)
+    d0 = dict(zip(unk, s0))
+    assert all(sp.simplify(e.subs(d0)) == 0 for e in eqs), 'zero-curvature residual'
+    print('zero-curvature equations: all', len(eqs), 'residuals vanish identically after substitution')
     return sol, unk
 
 

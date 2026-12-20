@@ -63,8 +63,8 @@ def main():
             x, U = to_xU(a, b)
             try:
                 r0, c0 = monodromy(a, b, r)
-                if abs(r0) > 0.9999:
-                    print(f"   {A:<10.6f} {w:<10.6f} {r:<+10.5f} {x:<8.4f} {U:<9.5f} {th:<14.9f} |r0| within 1e-4 of 1: not resolved in float64")
+                if abs(r0) > 0.999999:
+                    print(f"   {A:<10.6f} {w:<10.6f} {r:<+10.5f} {x:<8.4f} {U:<9.5f} {th:<14.9f} |r0| within 1e-6 of 1: not resolved in float64")
                     continue
                 sol = forward(r0, c0, x)
                 Js = sol.y[2]

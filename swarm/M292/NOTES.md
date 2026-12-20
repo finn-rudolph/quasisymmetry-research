@@ -1,4 +1,4 @@
-STATUS 11:10 | now: testing how Gamma_j sits relative to the Painleve III structure (exact invariance test, transversality) | since last: four structure results verified numerically (Sym pitch, isomonodromic flow, exponent formula, Jacobi field) | next: write result.md with proofs; caustic picture; classification of closed conics
+STATUS 11:25 | now: writing structure.md (done) and result.md; 30-digit check of the exponent formula | since last: Jacobi-field pitch, classification of closed conics, contact/envelope structure, connection formula (numerical), exact non-invariance of the QS surfaces | next: result.md, literature pointer for the connection formula
 
 # M292 notes
 

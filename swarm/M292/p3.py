@@ -9,7 +9,7 @@ Functions: monodromy(a,b,r) -> (r0, c0);  jacobi(a,b,r) -> (J at the point, numb
 import numpy as np
 from scipy.integrate import solve_ivp
 
-S0 = np.log(1e-6)
+S0 = np.log(1e-40)      # deep start: the tail terms are x^{2-2|r0|}, slow for |r0| near 1
 
 
 def to_xU(a, b):
