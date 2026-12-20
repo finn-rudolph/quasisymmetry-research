@@ -1,0 +1,17 @@
+conic, chart k = 1, 40 digits, rows xi_2..xi_24
+  max |xi_2m| at the point: 3.41e-20   (the conic point is given to about 19 digits, P* exactly)
+  column 0 done (2 s)
+  column 1 done (3 s)
+  column 2 done (3 s)
+  column 3 done (4 s)
+  column 4 done (4 s)
+  column 5 done (5 s)
+  column 6 done (6 s)
+  column 7 done (6 s)
+  row norms of the Jacobian (d xi_2m / d log w): ['0.808', '0.201', '0.173', '0.0279', '0.00642', '0.00094', '0.000136', '1.57e-5', '1.94e-6', '1.83e-7', '2.03e-8', '1.64e-9']
+  singular values, rows xi_2..xi_16 (row-scaled, relative columns): ['2.6', '1.11', '0.0742', '0.00498', '0.000276', '5.41e-5', '1.35e-7', '5.67e-9']
+  singular values, rows xi_2..xi_20 (row-scaled, relative columns): ['2.96', '1.12', '0.0755', '0.00539', '0.000469', '6.02e-5', '2.03e-7', '1.77e-8']
+  singular values, rows xi_2..xi_24 (row-scaled, relative columns): ['3.28', '1.12', '0.0767', '0.00582', '0.000656', '6.41e-5', '2.36e-7', '2.75e-8']
+  softest direction (d log w): ['0.3438', '0.227', '-0.4729', '0.06364', '0.07758', '-0.01383', '0.02552', '0.7718']
+  second softest: ['0.3974', '0.1094', '-0.2275', '0.5385', '0.5374', '-0.0008988', '-0.006161', '-0.4468']
+time 6 s

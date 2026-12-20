@@ -1,0 +1,16 @@
+order zero passed
+order one passed
+u = M*t - M + N + N/(2*t) - N/(2*t**2) - 1/2 + 1/(2*t)
+order two passed
+order two exceptional t=-1 passed
+M = (-4*N*t**3 + 3*N*t**2 + N*t - N + 10*t**3 - 4*t**2 + t)/(2*t**2*(t + 1))
+order three at t=-1,N=3 passed
+order 3 degree in N 2 denominator 6*t + 6
+order 4 degree in N 2 denominator 24*t**2 + 48*t + 24
+order 5 degree in N 3 denominator 240*t**3 + 720*t**2 + 720*t + 240
+monic gcd of resultants = t**6*(t - 3)*(t + 1)**3
+common t roots passed
+monic gcd at t=3 = N - 3
+common N roots at t=3 passed
+M at t=N=3 passed
+No common jet with t*m nonzero. All identities passed over Q.

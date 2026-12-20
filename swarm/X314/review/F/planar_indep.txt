@@ -1,0 +1,30 @@
+ok   V.q = 1 and V.q' = 0
+ok   V' = mu T
+ok   support p_*^2 = r^4/R
+ok   V = nu/p
+ok   Z = p/v_* = r/r'
+ok   pencil: (K/H)' = r^2/H^2 (det(grad H, grad K) - [H,K].V)
+ok   pencil (7) with k_i = 0
+ok   pencil (7) general k_i
+ok   pencil (8): Y'/Y = 2U/(xU-1)
+ok   rank Section 3: 1+Z^2 = 4 dlogz dlogw/(dlogz+dlogw)^2
+ok   V.q dtheta = dtheta (consistency)
+ok   rank Section 3: (b.V) dtheta formula
+ok   planar Section 3: x = -b/alpha + O(z^2)
+ok   planar Section 3: y has order 3
+ok   planar Section 3: Z has order 1, leading -al/bs
+ok   planar Section 3: dtheta/dz has order >= 2
+ok   planar Section 3: h Phi + G has zero z^1 coefficient
+ok   planar (3) second equation
+ok   planar (4): x formula
+ok   planar (4): y formula
+ok   planar (4): y^2 formula
+ok   planar (4): y Z = -2 s^2/b
+ok   jet (3): Z H = A K^2 + B K H + C H^2
+ok   jet (3): a^2 b0 = chi [K,H] (with a h)
+ok   jet Section 3: particular solution of the first equation
+ok   jet Section 3: residual = (4AC - B^2)/2 / A
+ok   pencil (6) solves (4)
+ok   pencil (5)
+ok   pencil (1): h Phi + G = Z
+All planar checks passed.

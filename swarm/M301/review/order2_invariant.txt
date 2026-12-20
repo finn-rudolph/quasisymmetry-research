@@ -1,0 +1,4 @@
+X_t.(R X): degree 0 = 1/nu ; degree 1 depends on second-order coefficients: none
+d Q1[xi] / d f_B = 2*ecN(t)/(nu*(eB(t)**2*ecN(t)**2 - 2*eB(t)*eN(t)*ecB(t)*ecN(t) + eN(t)**2*ecB(t)**2))  (nonzero: ecN != 0 at first order)
+So at fixed first-order data the linear part of C moves with f_B, h_B, which enter no other equation of order <= 2 (order2.py): (E) is not forced through second order, now for the gauge-invariant quantity.
+ALL OK

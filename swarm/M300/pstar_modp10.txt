@@ -1,0 +1,26 @@
+P* (M132 exact_point.json), chart k = 1; xi_2m for m = 1..10, Jacobian in w = (gam, bet, rho, hF, hFF, omF, lFF, lGG)
+p = 41, sqrt(D) = 11, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [11, 25, 10, 10, 40, 33, 20, 32]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 8, det = 32 mod p;  ranks with xi_2..xi_2m, m = 8..10: [8, 8, 8]   (7 s)
+   control, random F_p point: xi_2..xi_8 mod p = [37, 25, 18, 29]
+p = 47, sqrt(D) = 39, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [12, 11, 44, 32, 45, 23, 0, 24]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 8, det = 39 mod p;  ranks with xi_2..xi_2m, m = 8..10: [8, 8, 8]   (5 s)
+   control, random F_p point: xi_2..xi_8 mod p = [22, 11, 32, 25]
+p = 53, sqrt(D) = 28, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [12, 22, 9, 22, 41, 18, 28, 19]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 8, det = 25 mod p;  ranks with xi_2..xi_2m, m = 8..10: [8, 8, 8]   (6 s)
+   control, random F_p point: xi_2..xi_8 mod p = [38, 47, 0, 31]
+p = 67, sqrt(D) = 47, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [21, 56, 18, 62, 39, 52, 16, 23]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 7, det = 0 mod p;  ranks with xi_2..xi_2m, m = 8..10: [7, 8, 8]   (6 s)
+   control, random F_p point: xi_2..xi_8 mod p = [44, 32, 10, 17]
+p = 73, sqrt(D) = 7, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [18, 44, 48, 37, 72, 2, 62, 39]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 8, det = 69 mod p;  ranks with xi_2..xi_2m, m = 8..10: [8, 8, 8]   (4 s)
+   control, random F_p point: xi_2..xi_8 mod p = [11, 25, 29, 68]
+p = 79, sqrt(D) = 76, (gam, bet, rho, hF, hFF, omF, lFF, lGG) = [25, 77, 40, 50, 58, 19, 34, 73]
+   xi_2m mod p, m = 1..10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   (all zero: True)
+   Jacobian of xi_2..xi_16: rank 8, det = 13 mod p;  ranks with xi_2..xi_2m, m = 8..10: [8, 8, 8]   (6 s)
+   control, random F_p point: xi_2..xi_8 mod p = [60, 42, 40, 65]
+time 65 s

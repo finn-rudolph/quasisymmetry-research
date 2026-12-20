@@ -1,0 +1,7 @@
+box B seed 32 batch 1: starts 48, dead 0, candidates 1, histogram of -log10(res): [0, 13, 8, 12, 7, 7, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]  (56 s)
+box B seed 32 batch 2: starts 96, dead 0, candidates 2, histogram of -log10(res): [1, 26, 16, 23, 19, 9, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]  (113 s)
+box B seed 32 batch 3: starts 144, dead 0, candidates 7, histogram of -log10(res): [3, 40, 26, 29, 25, 14, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0]  (204 s)
+box B seed 32 batch 4: starts 192, dead 0, candidates 7, histogram of -log10(res): [4, 54, 38, 36, 34, 19, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0]  (303 s)
+box B seed 32 batch 5: starts 240, dead 0, candidates 8, histogram of -log10(res): [5, 64, 51, 47, 45, 20, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0]  (393 s)
+box B seed 32 batch 6: starts 288, dead 0, candidates 11, histogram of -log10(res): [8, 77, 62, 52, 55, 23, 6, 4, 0, 1, 0, 0, 0, 0, 0, 0]  (486 s)
+box B seed 32 batch 7: starts 336, dead 0, candidates 16, histogram of -log10(res): [10, 89, 73, 59, 62, 27, 8, 5, 2, 1, 0, 0, 0, 0, 0, 0]  (565 s)

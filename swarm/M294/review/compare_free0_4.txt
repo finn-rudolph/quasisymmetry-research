@@ -1,0 +1,10 @@
+c20: referee (X87 geometry) 25 terms, M294 free0 25 terms: AGREE
+c21: referee (X87 geometry) 5 terms, M294 free0 5 terms: AGREE
+c30: referee (X87 geometry) 221 terms, M294 free0 221 terms: AGREE
+c31: referee (X87 geometry) 146 terms, M294 free0 146 terms: AGREE
+c32: referee (X87 geometry) 97 terms, M294 free0 97 terms: AGREE
+c40: referee (X87 geometry) 1427 terms, M294 free0 1427 terms: AGREE
+c41: referee (X87 geometry) 1269 terms, M294 free0 1269 terms: AGREE
+c42: referee (X87 geometry) 1100 terms, M294 free0 1100 terms: AGREE
+c43: referee (X87 geometry) 535 terms, M294 free0 535 terms: AGREE
+PASS: free0 rows = referee's X87-geometry rows, as polynomials in all free data 

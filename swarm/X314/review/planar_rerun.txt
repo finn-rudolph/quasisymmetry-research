@@ -1,0 +1,5 @@
+Rank-one coefficients, comparison and discriminant agree.
+Pencil-center coefficient agrees.
+Dependent support parameter and fractional-order terms agree.
+Force Wronskian agrees.
+All exact checks completed.

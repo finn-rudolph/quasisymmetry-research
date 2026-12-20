@@ -1,0 +1,20 @@
+/home/d92/Code/mhd/swarm/M300/code/shoot.py:265: RuntimeWarning: overflow encountered in square
+  cost = np.sum((r * D_)**2, axis=1)
+basin of the conic, relative perturbation 0.03 of all 9 unknowns, deflation True: 16 starts; end points with scaled residual < 1e-8 within 1e-2 of the conic: 0; other end points with scaled residual < 1e-06: 3; dead 8   (345 s)
+   res 4.78e-08  |KC| 0.138  max relative distance to the conic 1.19e-01  T 4.0494
+   res 2.02e-07  |KC| 0.156  max relative distance to the conic 1.86e-01  T 3.8021
+   res 2.03e-07  |KC| 0.172  max relative distance to the conic 1.29e-01  T 3.6020
+   res 4.19e-06  |KC| 0.162  max relative distance to the conic 5.71e-01  T 3.6484
+   res 4.37e-06  |KC| 0.159  max relative distance to the conic 5.50e-01  T 3.6842
+   res 6.14e-06  |KC| 0.152  max relative distance to the conic 4.90e-01  T 3.7855
+   res 4.60e-05  |KC| 0.158  max relative distance to the conic 7.70e-01  T 3.9204
+   res 4.69e-05  |KC| 0.177  max relative distance to the conic 8.29e-01  T 3.7231
+   res inf  |KC| 0.155  max relative distance to the conic 6.47e-02  T 3.7633
+   res inf  |KC| 0.161  max relative distance to the conic 7.48e-02  T 3.7225
+   res inf  |KC| 0.155  max relative distance to the conic 4.22e-02  T 3.9004
+   res inf  |KC| 0.153  max relative distance to the conic 8.48e-02  T 3.8364
+   res inf  |KC| 0.149  max relative distance to the conic 3.01e-02  T 3.9105
+   res inf  |KC| 0.159  max relative distance to the conic 5.15e-02  T 4.0268
+   res inf  |KC| 0.153  max relative distance to the conic 2.45e-02  T 3.8959
+   res inf  |KC| 0.156  max relative distance to the conic 5.28e-02  T 4.0065
+[sw] 60 min since your last sync: update the status line of swarm/M300/NOTES.md, read swarm/M300/INBOX.md, then run  swarm/sw sync M300

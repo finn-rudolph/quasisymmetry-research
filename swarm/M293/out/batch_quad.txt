@@ -1,0 +1,11 @@
+alg=2*g**2+21*g+2 | L 6 | H = -(42*P*g + 5*P - 22*g - 3)/4 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 4)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y'] | equations: ['M3', 'C4', 'M4', 'M5', 'B5', 'M6', 'N6', 'B6'] | series 25 s
+   char 32003 : UNIT | 2 s
+   char 0 : UNIT | 876 s
+alg=6*g**2+115*g+10 | L 6 | H = -(230*P*g + 23*P - 118*g - 13)/12 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 5)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'D'] | equations: ['M3', 'M4', 'C5', 'B5', 'M6', 'N6', 'B6'] | series 46 s
+   char 32003 : UNIT | 1 s
+Singular NOT OK: FAILED (timeout after 900 s (killed)); script sha256 d19f5c9e76a8f2d2; Singular 4.4.1 /usr/bin/Singular; 900.1 s; peak 0.13 GB
+   char 0 : NO ANSWER | 901 s
+alg=2*g**2+61*g+5 | L 6 | H = -(122*P*g + 11*P - 62*g - 6)/4 | free: [('A', 'X', 2), ('R', 'U', 3), ('D', 'U', 6)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'pp2', 'Y', 'D'] | equations: ['M3', 'M4', 'M5', 'B5', 'C6', 'N6', 'B6'] | series 44 s
+   char 32003 : UNIT | 1 s
+Singular NOT OK: FAILED (timeout after 900 s (killed)); script sha256 56c24b1c073e60e6; Singular 4.4.1 /usr/bin/Singular; 900.0 s; peak 0.14 GB
+   char 0 : NO ANSWER | 900 s

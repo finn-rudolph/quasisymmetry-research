@@ -3,7 +3,7 @@
 Lane M288. Expands the algebra of sub-companion R of [B4.5.md](../M280/proofs/B4.5.md#2-the-sub-companions)
 and the table R.1–R.6 of [B4.5_E1b.md §0](../M280/proofs/B4.5_E1b.md#0-inputs). The mathematics is
 ACCEPTED (X186). The step lists are mine. Every displayed identity is **exact**, checked by
-[rows_check.py](rows_check.py) ([transcript](rows_check.txt), 199 checks, 45–80 s with `--deep`, 10–20 s without), and agrees term by
+[rows_check.py](rows_check.py) ([transcript](rows_check.txt), 205 checks; 19 min with `--deep=3`, about 1 min with `--deep`, 10–20 s without), and agrees term by
 term with the objects of the referee's [rows.py](../X186/review/rows.py). Evidence level: exact,
 internally checked; not refereed, not compiled in Lean (no toolchain was reachable, §9).
 
@@ -279,8 +279,10 @@ multipliers $Q$ of the transcript (lines `F2`, `F1`, `L_d`, `L_u`, `c_s`, `null`
 **E1b Steps 2–3.** $\det(\varphi_1,\varphi_2)=\beta J-\gamma^2B=\Delta$. For $\mathbf r=(0,r_d,r_u,0)$ and
 $M_f$ the block of $M_1$ on $(y,d,u,e)$: $\mathbf rM_f=(Br_u,0,0,r_d)$,
 $\mathbf rM_f^2=(0,\mathbf rN_2,0)$, $N_2=\begin{pmatrix}\gamma B&J\\B\beta&\gamma B\end{pmatrix}$,
-$\det N_2=-B\Delta$, $\det(\mathbf r,\mathbf rN_2)=Jr_d^2-B\beta r_u^2$. With K5:
-$=\beta\big((1+\eta)r_d^2+\rho^{-2}r_u^2\big)$. Each is one `ring`.
+$\det N_2=-B\Delta$, $q(\mathbf r):=\det(\mathbf r,\mathbf rN_2)=Jr_d^2-B\beta r_u^2$. With K5:
+$=\beta\big((1+\eta)r_d^2+\rho^{-2}r_u^2\big)$. Step 4: the $4\times4$ matrix with rows
+$\mathbf rM_f^i$, $1\le i\le4$, has determinant $B\,q(\mathbf r)\,q(\mathbf rN_2)$ (the block on $(y,e)$
+is $-B\,q(\mathbf r)$, the block on $(d,u)$ is $q(\mathbf rN_2)$). Each is one `ring`.
 
 ## 5. Layer K: the concrete coefficients
 
@@ -371,9 +373,12 @@ Not in scope (brief): the analytic passage from B4.1d.5 to these equations with 
 * **The reduced rows of sub-companion O.** Dropping $Hw$ from (6) before iterating leaves rows on the
   six variables $U$ with $A_0=\lambda^5(J\mathbf e_s+\lambda^{-1}C_4+\dots)$. Lemma G with the $6\times6$
   matrices of R.1 gives the orders $(5,5,6,7,8,9,10)$ for $A_0,\dots,A_6$, because $\mathbf e_sM_1=0$.
-* **Lemma G, checked on an example.** With `--deep` the program forms $\mathsf R_1=P(6)$ (1,353 terms)
-  and $\mathsf R_2=P\mathsf R_1$ (5,447 terms) in layer A and checks: $\mathsf R_2$ has weight $\le6$ and
-  $\mathsf R_2^{[6]}=L\circ M_1$.
+* **Lemma G, checked by brute force on rows 1–3.** With `--deep=3` the program forms
+  $\mathsf R_1=P(6)$ (1,353 terms), $\mathsf R_2=P\mathsf R_1$ (5,447 terms) and
+  $\mathsf R_3=P\mathsf R_2$ (24,142 terms) in layer A, in full, and checks: $\mathsf R_2$ has weight
+  $\le6$ and $\mathsf R_2^{[6]}=L\circ M_1$; $\mathsf R_3$ has weight $\le7$ and
+  $\mathsf R_3^{[7]}=L\circ M_1^2$. Row 4 was not reached in 45 minutes (row 3 takes 13–17 min);
+  rows 4–6 rest on the two-line proof of Lemma G.
 * **The count $j_1$.** Orders of derivatives of the forcings (number of $T,X,P$ applied; program):
   $Pe$: 1; $Xe$: 1; $Ps$: 1; (6): 2; $Pw$: 2; $Pr$: 1. Each $P$ adds at most one. So $\mathsf R_i$
   contains derivatives of $\sigma_n$ of order $\le2+i$: **order $\le7$ in rows $0$–$5$**
@@ -416,8 +421,8 @@ the instance of `Data` at the values of §5.
 
 ## 9. Program and evidence
 
-`swarm/sw run M288 swarm/M288/rows_check.py --deep --lean swarm/M288/lean/FlatRows.lean` →
-[rows_check.txt](rows_check.txt). Layer A derives
+`SW_TIMEOUT=2400 swarm/sw run M288 swarm/M288/rows_check.py --deep=3 --lean swarm/M288/lean/FlatRows.lean`
+→ [rows_check.txt](rows_check.txt) (205 checks, 1,131 s, of which 1,106 s are rows 2–3 of Lemma G). Layer A derives
 each row by the bracket in a free differential setting and compares with the hand formulas of §2;
 the weights of §3 and all of §4 are asserted there. Layer K asserts K1–K8 and the source forms.
 Layer F does both routes of §6. Layer C runs rows.py unchanged and checks that the specialization

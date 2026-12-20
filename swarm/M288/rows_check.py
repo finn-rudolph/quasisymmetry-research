@@ -545,6 +545,13 @@ zero(r2[2] - rp[1], "Step 3")
 zero(N2.det() + B * Delta, "det N2 = -B Delta")
 zero(rd * rp[1] - ru * rp[0] - (J * rd**2 - B * be * ru**2), "q(r)")
 zero(sp.Matrix([[be, ga], [ga * B, J]]).det() - Delta, "det(phi1, phi2) = Delta")
+# E1b Step 4: the 4x4 block with rows r Mf^i, i = 1..4
+qf = lambda v: sp.expand(v[0] * (v * N2)[1] - v[1] * (v * N2)[0])
+rv = sp.Matrix([[rd, ru]])
+Fm = sp.Matrix.vstack(*[r0 * Mf**i for i in range(1, 5)])
+zero(sp.Matrix([[B * ru, rd], [B * rp[1], rp[0]]]).det() + B * qf(rv), "Step 4: block on (y, e) = -B q(r)")
+zero(Fm.det() - B * qf(rv) * qf(rv * N2), "Step 4: det F = B q(r) q(r N2)")
+print("E1b Step 4: det of the rows r Mf^i (i=1..4) on (y,d,u,e) = B q(r) q(r N2), q(r) = det(r, r N2)")
 print("E1b Steps 2-3: det(phi1,phi2) = Delta; r Mf = (B ru,0,0,rd); r Mf^2 = (0, r N2, 0); det N2 = -B Delta;")
 print("  det(r, r N2) = J rd^2 - B be ru^2")
 # transverse degrees (E1a step 4): X y, X d, X e, X(P e) with P e kept as a datum

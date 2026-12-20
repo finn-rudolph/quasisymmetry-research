@@ -1,10 +1,10 @@
-/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in sinh
   return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
-/home/d92/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
+~/Code/mhd/swarm/M292/p3.py:52: RuntimeWarning: overflow encountered in cosh
   return [-2*y[1], e*np.sinh(y[0]), -2*y[3], e*np.cosh(y[0])*y[2]]
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
   err5 = np.dot(K.T, self.E5) / scale
-/home/d92/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+~/Code/mhd/swarm/.state/claude-python/venv/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
   err3 = np.dot(K.T, self.E3) / scale
 a=1.70000 b=0.60000 r=+0.47000: r0=-0.177207211 c0=+1.212320227 pitch/pi=+0.276143873 J=+0.276143873 zeros=0 roundtrip=(4.1e-14,2.3e-14) diff=4.6e-13
 a=3.10000 b=0.25000 r=-0.80000: r0=+0.202686598 c0=-1.047089721 pitch/pi=-0.418514225 J=-0.418514225 zeros=1 roundtrip=(-2.3e-14,-1.2e-13) diff=5.4e-13

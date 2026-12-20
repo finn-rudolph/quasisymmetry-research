@@ -18,7 +18,7 @@ lane and an agent under its ID on different cores at the same time: resume a pau
 cores its file names.
 
 Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less a reserve: 6 GB, so 9 GB, or the
-number in `swarm/.state/slice_reserve_gb`; 3 from 20 Dec, when the user stopped running programs: 12 GB; a worktree
+number in `swarm/.state/slice_reserve_gb`; 3 from 20 Dec, when the user stopped running programs: 12 GB; 4 from 13:30 on 20 Dec (the user): 11 GB; a worktree
 needs the file in its own `swarm/.state` and the current `swarm/sw`), independent lanes'
 scopes included. When agents run side by side, give each a memory share in its prompt, sized by what is actually
 free (`free -m`, available, less a margin for the desktop), not by a fixed 9 GB (the user, 10 Dec); the slice's cap

@@ -158,6 +158,14 @@ second factor of X155 (21), M181 (A1) and M287 (the Schwarzian of $F_j$ in $K$) 
 Wronskian at one point of the three functions in step 3. Lemma 1 needs it nonzero at one point of
 one arc.
 
+**Numerical evidence for Lemma 1** ([arc_numeric.py](arc_numeric.py), float64). Model meridians
+carry arbitrary smooth periodic values of the free coefficients (valid instances of the
+free-algebra rows). The script builds the exact scaled generator and rows, slaves $U$, and
+integrates the slow pair. The constant $c_{\rm obs}$ is stable in $N$ from $N\approx10^3$ and
+uniform in $\xi$ after division by $\xi$, in (Z), (I$_1$) and (I$_j$). It does not move as
+$nA\oint I'/2\pi$ crosses integers. It equals the leading model to 3 digits. On an arc where
+$F_1$ is made Möbius in $\tau$ it collapses by a factor of more than 100 (negative control).
+
 ## 4. Transport around the meridian (HM2)
 
 **Lemma 2.** At every level $\xi\le\epsilon_0$ and $N\ge N_0$, the bounds of Lemma 1 hold on the

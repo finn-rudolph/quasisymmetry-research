@@ -1,0 +1,10 @@
+
+ALL CHECKS PASSED: 141 exact checks  [0 s]
+FlatRows.cPe        statement = the independently derived row (37 terms)
+FlatRows.Pe         statement = the independently derived row (37 terms)
+FlatRows.Xe         statement = the independently derived row (23 terms)
+FlatRows.Ps         statement = the independently derived row (31 terms)
+FlatRows.constraint statement = the independently derived row (280 terms)
+FlatRows.Pr         statement = the independently derived row (4 terms)
+FlatRows.Pw         statement = the independently derived row (163 terms)
+ALL LEAN STATEMENTS AGREE

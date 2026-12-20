@@ -1,0 +1,59 @@
+# step check: SECOND_HEXP=9 (finite-difference step 1e-9 instead of 1e-12), definite sample 1 then sample 2
+definite, K0=4, nu=1, N=0.7386399959
+   checks: max|row at base| 7.15e-37, max|first-order coefficient| 6.71e-15, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.37425', '1.71839', '0.157785']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.30288', '1.60656']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.20357828
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.03135367
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=1.0967783962
+   checks: max|row at base| 6.25e-36, max|first-order coefficient| 2.82e-14, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.46331', '1.62895', '0.525335']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.35582', '1.47533']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.53799254
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -0.33349992
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=1.5571508460
+   checks: max|row at base| 4.01e-35, max|first-order coefficient| 2.11e-12, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.68576', '1.13108', '0.893855']
+   singular values of the 6x2 matrix [a_U a_S]: ['1.68773', '0.920213']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.7390652
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.18836411
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=4, nu=1, N=8.8383253816
+   checks: max|row at base| 4.74e-36, max|first-order coefficient| 1.95e-10, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.46526', '0.0121455', '0.000374131']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45477', '0.011514']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.001743634
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -2.789155e-6
+   => second-order obstruction at harmonic 2: YES (rank 3)
+done
+definite, K0=9/4, nu=1, N=1.3867745691
+   checks: max|row at base| 3.12e-38, max|first-order coefficient| 4.91e-15, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.53259', '1.19009', '0.863077']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.25904', '0.923337']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.77055949
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.16677646
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=1.6213675926
+   checks: max|row at base| 1.48e-37, max|first-order coefficient| 6.97e-15, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.41201', '1.30336', '1.22298']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.33812', '1.249']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.93435273
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.27780974
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=2.7471176163
+   checks: max|row at base| 3.86e-35, max|first-order coefficient| 2.1e-12, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.25306', '1.38944', '0.371274']
+   singular values of the 6x2 matrix [a_U a_S]: ['1.39458', '0.446536']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.83464741
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): 0.16280255
+   => second-order obstruction at harmonic 2: YES (rank 3)
+definite, K0=9/4, nu=1, N=10.918193291
+   checks: max|row at base| 5.3e-37, max|first-order coefficient| 1.26e-10, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.47138', '0.0432105', '0.000636925']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45424', '0.0420236']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.0022685657
+   determinant of rows ['Q2', 'C32', 'Q3'] (row-scaled): -1.561893e-5
+   => second-order obstruction at harmonic 2: YES (rank 3)
+done

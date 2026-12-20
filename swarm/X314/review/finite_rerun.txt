@@ -1,0 +1,5 @@
+All strength coefficients, variation rows 1--4, and rigid-motion rows 1--3 agree.
+Planar determinant and null-vector test agree.
+Oscillator divergence, first integrals, Newton equations and total pressure agree.
+Tangential first integrals and normal first integral agree.
+All exact checks completed.

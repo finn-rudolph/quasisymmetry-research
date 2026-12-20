@@ -1,0 +1,6 @@
+n=1: ubar(phi) = -2 Psi' V_y / n : True    ubar(b)/b_t = ubar(phi) : True
+n=2: ubar(phi) = -2 Psi' V_y / n : True    ubar(b)/b_t = ubar(phi) : True
+n=3: ubar(phi) = -2 Psi' V_y / n : True    ubar(b)/b_t = ubar(phi) : True
+n=1: u^t = 2*(a*x + 3*y**2);  at (+w,0): 2*a*w + O(w^2);  at (-w,0): -2*a*w + O(w^2)
+n=3: u^t = 2*(a*x + 3*y**2)/3;  at (+w,0): 2*a*w/3 + O(w^2);  at (-w,0): -2*a*w/3 + O(w^2)
+ALL OK

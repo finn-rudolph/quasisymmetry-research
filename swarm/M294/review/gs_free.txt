@@ -1,0 +1,15 @@
+degrees 0-3: {P0: 0, P1: 0, f0: 0, f1: 0}
+degree 4 (round psi_2): [{f2: -P2 - i1**2}]
+degree 5: 6 equations in the 4 coefficients of psi_3: rank 4
+   psi_3 = -a*(-8*P2 + i1**2)*(a**2 + c**2)/(16*i1**2)
+   coefficients odd in c (up-down asymmetric): [0, 0]
+degree 6: 7 equations in the 5 coefficients of psi_4: rank 5
+   psi_4 = -(a**2 + c**2)*(192*P2**2*a**2 + 192*P2**2*c**2 + 2224*P2*a**2*i1**2 - 16*P2*c**2*i1**2 + 1536*P3*a**2*i1**2 + 1536*P3*c**2*i1**2 + 1536*a**2*f3*i1**2 + 343*a**2*i1**4 + 1920*a**2*i1**3*i2 + 1536*c**2*f3*i1**2 - 49*c**2*i1**4 + 1920*c**2*i1**3*i2)/(10752*i1**4)
+   coefficients odd in c (up-down asymmetric): [0, 0]
+degree 7: 8 equations in the 6 coefficients of psi_5: rank 6
+   psi_5 = a*(a**2 + c**2)*(6144*P2**3*a**2 + 6144*P2**3*c**2 + 7552*P2**2*a**2*i1**2 + 7552*P2**2*c**2*i1**2 - 36864*P2*P3*a**2*i1**2 - 36864*P2*P3*c**2*i1**2 - 36864*P2*a**2*f3*i1**2 - 7112*P2*a**2*i1**4 - 153600*P2*a**2*i1**3*i2 - 36864*P2*c**2*f3*i1**2 + 728*P2*c**2*i1**4 - 153600*P2*c**2*i1**3*i2 + 96768*P3*a**2*i1**4 + 96768*P3*c**2*i1**4 + 10752*a**2*f3*i1**4 - 8085*a**2*i1**6 + 16128*a**2*i1**5*i2 + 10752*c**2*f3*i1**4 + 2695*c**2*i1**6 + 16128*c**2*i1**5*i2)/(430080*i1**6)
+   coefficients odd in c (up-down asymmetric): [0, 0, 0]
+j=3: (j^2-m^2)/4 + j - 1 for m = j, j-2, ...: [2, 4]
+j=4: (j^2-m^2)/4 + j - 1 for m = j, j-2, ...: [3, 6, 7]
+j=5: (j^2-m^2)/4 + j - 1 for m = j, j-2, ...: [4, 8, 10]
+PASS gs_free: psi_3, psi_4, psi_5 are determined by the profiles (no free shape data)

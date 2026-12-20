@@ -1,0 +1,13 @@
+2x2: XM+MX = tr(X)M + tr(XM)I for traceless M passed
+j=1: -(A-M)M - MA = -{A-M/2,M} passed
+tr((S+S~)calM) = -2(cd - c~d~) passed
+det calM = (c-c~)(d-d~) passed
+det calM = -(c-c~)^2 d/c~ when cd=c~d~ passed
+tr(S calM) = d l1 - c l2 passed
+N = S'+S^2 = (a^2-cd)I + diag(a',-a') passed
+v1'' = (a^2-cd+a') v1 passed
+Liouville: v'' = (K/b^2 - b'^2/4b^2 + b''/2b) v passed
+magnetic normalization S = (A + bdot/(2b))/b passed
+T §1: Wy = delta/(c_i c_j) Wx passed
+T §1: Wr(x'-ax, y) of Z_i+Z_j = (c_j - c_i) Wr(y_i,y_j) passed
+ALL PASSED

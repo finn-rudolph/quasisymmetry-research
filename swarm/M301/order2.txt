@@ -1,0 +1,9 @@
+(I) degree 0: depends on binormal second-order terms: none
+(I) degree 1: depends on binormal second-order terms: none
+(I) degree 2: depends on binormal second-order terms: none
+(II) degree 0: depends on binormal second-order terms: none
+(II) degree 1: depends on binormal second-order terms: none
+(III) degree 0: depends on binormal second-order terms: none
+(III) degree 1, coefficient of xi: d/d f_B = -2*ecN(t)   d/d h_B = eN(t)
+(III) degree 1, coefficient of xic: d/d fc_B = 2*eN(t)   d/d h_B = -ecN(t)
+ALL OK

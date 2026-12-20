@@ -1,0 +1,37 @@
+Q2: monomial valuation -4, first non-zero coefficient at l^-4, known up to l^-1  (1.7 s)
+C32: monomial valuation -8, first non-zero coefficient at l^-8, known up to l^-5  (1.8 s)
+Q3: monomial valuation -9, first non-zero coefficient at l^-9, known up to l^-6  (2.1 s)
+residue of Y in the new parameters: y (should be y)
+relative order 0: {'Q2': 0, 'C32': 0, 'Q3': 0}
+relative order 1: {'Q2': 0, 'C32': 0, 'Q3': 0}
+
+relative order 2: new unknowns present: [kap2, x3]
+   linear in them: True
+   rank of the coefficient matrix (generic): 1 | size (3, 2)
+   3x3 determinant of the augmented system (the constraint), factored:
+      0
+   minor rows 0,1: 0
+   minor rows 0,2: 0
+   minor rows 1,2: 0
+   solved from Q2, C32: {'x3': (64*b02*n**3*y**6 + 192*b02*n**3*y**4 + 192*b02*n**3*y**2 + 64*b02*n**3 - 32*b02*n*x0**2*y**6 - 96*b02*n*x0**2*y**4 - 96*b02*n*x0**2*y**2 - 32*b02*n*x0**2 - 96*b11*n**2*x0*y**6 - 288*b11*n**2*x0*y**4 - 288*b11*n**2*x0*y**2 - 96*b11*n**2*x0 - 32*b20*n**3*y**6 - 96*b20*n**3*y**4 - 96*b20*n**3*y**2 - 32*b20*n**3 + 64*b20*n*x0**2*y**6 + 192*b20*n*x0**2*y**4 + 192*b20*n*x0**2*y**2 + 64*b20*n*x0**2 + kap1**2*n*y**2 - 2*kap1**2*n - 16*kap1*n**4*y**5 - 32*kap1*n**4*y**3 - 16*kap1*n**4*y - 64*kap1*n**2*x0**2*y**5 - 128*kap1*n**2*x0**2*y**3 - 64*kap1*n**2*x0**2*y - 6*kap1*n*x0*y**4 + 30*kap1*n*x0*y**2 + 36*kap1*n*x0 - 48*kap1*x0**4*y**5 - 96*kap1*x0**4*y**3 - 48*kap1*x0**4*y + 224*n**4*x0*y**7 + 672*n**4*x0*y**5 + 672*n**4*x0*y**3 + 224*n**4*x0*y + 16*n**3*pp*y**6 + 48*n**3*pp*y**4 + 48*n**3*pp*y**2 + 16*n**3*pp - 8*n**3*y**6 - 24*n**3*y**4 - 24*n**3*y**2 - 8*n**3 + 896*n**2*x0**3*y**7 + 2688*n**2*x0**3*y**5 + 2688*n**2*x0**3*y**3 + 896*n**2*x0**3*y + 16*n*pp*x0**2*y**6 + 48*n*pp*x0**2*y**4 + 48*n*pp*x0**2*y**2 + 16*n*pp*x0**2 - 96*n*x0**2*y**6 - 288*n*x0**2*y**4 - 288*n*x0**2*y**2 - 96*n*x0**2 + 672*x0**5*y**7 + 2016*x0**5*y**5 + 2016*x0**5*y**3 + 672*x0**5*y)/(48*y*(y**2 + 1)**2*(-kap1 + 14*x0*y**2 + 14*x0))}
+
+relative order 3: new unknowns present: [kap3, x4, x5]
+   linear in them: True
+   rank of the coefficient matrix (generic): 1 | size (3, 3)
+   determinant of the 3x3 coefficient matrix, factored:
+      0
+   minor rows 0,1 cols (0, 1): 0
+   minor rows 0,1 cols (0, 2): 0
+   minor rows 0,1 cols (1, 2): 0
+   minor rows 0,2 cols (0, 1): 0
+   minor rows 0,2 cols (0, 2): 0
+   minor rows 0,2 cols (1, 2): 0
+   minor rows 1,2 cols (0, 1): 0
+   minor rows 1,2 cols (0, 2): 0
+   minor rows 1,2 cols (1, 2): 0
+   left-kernel vector: [y**2 + 1, 1, 0]
+   constraint (kernel . rhs), factored:
+      -1728*n**3*y**3*(y**2 + 1)**7*(-kap1 + 14*x0*y**2 + 14*x0)**2
+   left-kernel vector: [x0*(y**2 + 1), 0, 1]
+   constraint (kernel . rhs), factored:
+      -1728*n**3*x0*y**3*(y**2 + 1)**7*(-kap1 + 14*x0*y**2 + 14*x0)**2

@@ -1,0 +1,13 @@
+ok   Delta u = W/R
+ok   L_2n(H+p h^2) = -4 det Hess u
+ok   P_2(H+p h^2) = 2(p+1)H + 2R^2 grad h . grad W on W=0 
+ok   Delta W formula
+ok   u_R = W - k h
+ok   det Hess u divergence form
+ok   weighted integral identity (2), flux vanishes with W
+ok   a=1+2n divergence identity
+ok   form(a=1+2n) = squares + (2n-1) W(kj+(n+1)W)
+det of a=0 form in (j,W): kk**2*(4*kk - 1)/4 (positive for k>=3)
+ok   L_2n R^2n = 0
+ok   R L_2n q = div(R grad q) - 4p q/R
+All double.md identities verified.

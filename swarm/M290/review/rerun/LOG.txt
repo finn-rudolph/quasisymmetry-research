@@ -1,0 +1,13 @@
+test_jets exit=0 time=0s
+b_modes exit=0 time=1s
+b_subedge exit=0 time=6s
+b_bz exit=0 time=3s
+b_census exit=0 time=8s
+b_null exit=0 time=4s
+b_axes exit=0 time=0s
+b_circles exit=0 time=1s
+vac_order3 exit=0 time=1s
+vac_order4 exit=0 time=3s
+a2_check_jets exit=0 time=0s
+g_leading exit=0 time=11s
+b_table exit=0 time=114s

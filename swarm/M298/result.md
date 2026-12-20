@@ -38,6 +38,8 @@ B4.4c, and a cost statement.
 | 6 | **Arc estimate (HM1), Lemma 1.** Let $\Gamma_0$ be a join arc with $\lvert\beta\rvert,\lvert L_f\rvert\ge2c$. Then for $N\ge N_0$ and every level $\xi\le\epsilon_0$: $\lvert h\rvert\le CN^a\mathcal E$ and $\lvert W\rvert+\lvert R\rvert\le CN^a\xi^{-j}\mathcal E$ on $\Gamma(\xi)$, with constants independent of $\xi,n$ and of $nA$. The leading observability problem is the independence of $1,F_j',(KF_j)'$ in the clock $K$ ($K=\tau$ at zero pairing, $K\propto\int b^{-2}d\tau$ at nonzero pairing, which is M287's clock). Lemma M excludes Möbius $F_j$ on an arc by analyticity and periodicity | CLAIM: proof written by hand from 1–4, E1b Steps 2–5, 11–12 and analyticity along the join (31); not refereed | [arc.md §3](arc.md) |
 | 7 | **HM2 and HM3.** The bounds on $h,R$ extend to the whole meridian (Lemma 2). Pointwise six rows on $(Y,s,W)$ with $h,R$ as sources and the node lemma (Lemma 3). This gives X155 continuation (11) for B4.4b and B4.4c ($j\ge1$, zeros of $J$ allowed), and for 34 outside two gaps (item 8) | CLAIM, by hand; not refereed | [arc.md §§4–6](arc.md) |
 | 8 | **Gaps (34 only).** (a) $A'(t_0)=0$ with $b\rho^2$ constant on the joining meridian: $L_f\equiv0$ on the join, and moderate modes are not covered. It does not occur in 34's witness, where $b\rho^2\approx2\sqrt t\,(4\cos^2a+\sin^2a)^{1/2}$ near the circle, by hand. (b) $F_0\equiv C_0\ne0$ (X155's $j=1$ branch): the $O(\Lambda^{-1})$ part of $\sigma_R$ lies in no ideal of $\xi$. Neither occurs in B4.4b or B4.4c | analysis by hand | [arc.md §6](arc.md) |
+| 8b | **Numerical test of Lemma 1** on model meridians: arbitrary smooth periodic specialisations of the free coefficients, the exact scaled generator and rows $C_0$–$C_5$ (recursion by FFT), slaving, the slow pair and $c_{\rm obs}$ on an arc. (Z): $c_{\rm obs}=0.5204$ for $N\ge10^3$ (leading model 0.5209). (I$_1$), zero pairing: $c_{\rm obs}(\sigma/\xi)=0.668,\ 0.686,\ 0.697$ for $\xi=0.1,\ 0.03,\ 0.01$, equal to the leading model. (I$_j$), $A=0.8$: $0.547,\ 0.532,\ 0.532$ (leading model $0.555,\ 0.534,\ 0.533$). **Uniform in $\xi$ after scaling, converged in $N$ from $N\approx10^3$; $c_{\rm obs}=0.68645$ at $nA\oint I'/2\pi=40,\ 40.25,\dots,201$, so no resonance.** $Ph$ row exactly 0. *Negative control:* with $F_1$ made Möbius in $\tau$ on the arc, $c_{\rm obs}$ drops to $0.0023$, against $0.29$ on the same arc for generic data, matching the leading model's $0.0023$ | numerical (float64, spectral grid 512; not exact) | [arc_numeric.py](arc_numeric.py), [arc_numeric.txt](arc_numeric.txt) |
+| 8c | **Lemma 3's input at finite $N$:** $\sup_{\rm good}\lvert\det_{(Y,s,W)}/\det_{(Y,s,h)}-\mathcal G\rvert/\xi^j$ is about $3.7,\ 0.37,\ 0.037,\ 0.0037$ at $N=10^2,\dots,10^5$ in (Z), and the same within 1% for $\xi=0.03$ and $0.003$ in (I$_1$) and (I$_j$). So the convergence is $O(1/N)$, uniform in $\xi$ after scaling ($\sup\lvert\mathcal G\rvert/\xi^j\approx11$–14) | numerical (float64) | arc_numeric.txt |
 | 9 | **B4.4c at $j\ge2$:** Lemmas 1–2 supply Src. Then E1b Steps 1–12 apply verbatim, with no shear case, because $H_5$ and $\mathcal G$ both scale like $\xi^j$ | CLAIM, by hand | [arc.md §6](arc.md), Remark |
 
 ## Answers to the brief
@@ -47,7 +49,9 @@ B4.4c, and a cost statement.
    polynomial loss in $N$, uniform in $nA$, exists on one arc (item 6) and extends to the meridian
    for $h,R$ (item 7). For $(Y,s,W)$ on the whole meridian the loss is $F^{-\delta J_0}$ through
    the node lemma: polynomial in $N$ only where $|J|\ge c$ on the whole join (item 9). It gives
-   the high-mode step of B4.4b (item 7).
+   the high-mode step of B4.4b (item 7). The known side is not used: only flatness on
+   $S_{t_0}$ enters, through X155's error calculus (1)–(2). So the route serves the two-sided 34
+   as well as the one-sided form that 41 consumes.
 2. **B4.4c (nonzero pairing, finite order).** Yes, for every $j\ge1$, including $j=1$ with zeros
    of $J$. The route needs **none** of $A(t_0)\ne0$, $|J|\ge c$ on the join, shear or simple
    turns. It needs analyticity along the join, M181 Lemma 2 ($F_j$ nonconstant), first-factor
@@ -103,7 +107,7 @@ B4.4c, and a cost statement.
 
 ## Unfinished runs; cluster requests
 
-None. Both scripts finished, with outputs committed.
+None. All three scripts finished, with outputs committed (rows_r 100 s, check2 ~100 s, arc_numeric ~110 s).
 
 ## Ideas not pursued, and what to try next
 
@@ -113,8 +117,8 @@ None. Both scripts finished, with outputs committed.
   is $O(\xi^j)$, because the $R$ column is in the $H$-ideal at every order of $D$.
 * **Closing gap (b) of 34** (2–3 h): change variable $\alpha=h+C_0R$ and look for an ideal
   containing $\varrho-C_0(\text{$h$ column})$. Not needed for R25.
-* **Numerical end-to-end test** (half a day): build the full scaled eight-state system on a
-  concrete isodynamic join (for example from M287's lemma1_check frames), solve the six rows on an
-  arc, integrate the slow pair, and measure $c_{\rm obs}$ against $\xi$ and $nA$.
+* **Numerical test on real reference data** (2–3 h): item 8b uses free coefficient functions,
+  which is legitimate for the algebra but not a real equilibrium. Repeat it on joining jets of an
+  actual isodynamic join (for example from M287's lemma1_check frames, or the shell of M186).
 * If B4.5's E1 is formalized with an abstract six-row lemma, re-estimate item 3. The analytic
   layer of this route would then be partly free.

@@ -1,0 +1,22 @@
+V, even circle K=2, n=4, e=-17.9804655516
+   checks: max|row at base| 9.85e-36, max|first-order coefficient| 3.35e-16, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.54747', '0.738671', '0.121242']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.48775', '0.708027']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.2159573
+   determinant of rows [(2, 0), (3, 2), (3, 0)] (row-scaled): -0.016004751
+   => second-order obstruction at harmonic 2: YES (rank 3)
+V, even circle K=2, n=5, e=-30.9614166658
+   checks: max|row at base| 6.17e-35, max|first-order coefficient| 2.03e-15, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.49459', '0.274921', '0.0866182']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45466', '0.246297']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.20946452
+   determinant of rows [(2, 0), (3, 2), (3, 0)] (row-scaled): -0.0051742543
+   => second-order obstruction at harmonic 2: YES (rank 3)
+V, even circle K=2, n=6, e=-46.8272748423
+   checks: max|row at base| 7.11e-35, max|first-order coefficient| 8.81e-15, max imaginary part after rotation 0.0
+   singular values of the row-scaled 6x3 augmented matrix [a_U a_S rhs]: ['2.48631', '0.171079', '0.0713672']
+   singular values of the 6x2 matrix [a_U a_S]: ['2.45123', '0.139069']
+   relative least-squares defect |rhs - proj|/|rhs| (row-scaled): 0.20524945
+   determinant of rows [(2, 0), (3, 2), (3, 0)] (row-scaled): -0.0028130213
+   => second-order obstruction at harmonic 2: YES (rank 3)
+done
