@@ -1,4 +1,4 @@
-STATUS 13:35 | now: finishing (result.md final, sync, final message) | since last: K=4 numerical survey (k4_survey.txt: 20 random constant-speed curves with top harmonic 4 have only the trivial variation; 1 of 10 minimisations found a special curve with a second one); result.md reviewed end to end and corrected | next: return
+STATUS 13:36 | now: done; final message | since last: numerical cross-check of the K=3 line classification (k3_classify_check.txt: 200 random points all in F1..F3d, kernel dimensions as claimed); result.md final | next: return
 
 # M295 notes
 
@@ -47,6 +47,9 @@ is established, with level and file:
    Circle lines on C, any K: on U1 = {gamma_s != 0}, descending in k: volume harmonic k = 2 gamma_s x_k, tangential
    order-n harmonic k = (k-2) i gamma_s z_{k-1}; at the end l*H1 + aR*T1 = gamma_s mu R. So the planes cannot turn.
    For K >= 4 only non-circular lines remain open.
+3h. **K3 classification cross-check** (NUMERICAL, k3_classify_check.py -> k3_classify_check.txt): 200 random
+   points of the constant-speed variety with top harmonic 3 all lie in the six families (F1 60, F2 42, F3a 43,
+   F3b 25, F3c 11, F3d 19), kernel dimension 2 exactly on F1, F3a.
 3g. **K = 4 survey** (NUMERICAL, k4_survey.py -> k4_survey.txt). Generic constant-speed curves with top harmonic
    4: kernel of (i), (ii) = span(X_tau) at 20 random points; a minimisation found one curve with a second
    variation, |d_1..d_4| ~ (0.514, 0.094, 0.0027, 1.414). First run printed nothing (output buffered, killed at

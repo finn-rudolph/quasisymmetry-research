@@ -24,7 +24,7 @@ nothing about exceptional parameter values. Nothing here is refereed.
 | A″ | Entire fields (any current, any pressure): a trigonometric-polynomial line has $|B|$ constant on it | analytic | CLAIM | §2 |
 | K1 | Class $\mathcal K$ (vacuum or force-free, any smooth $\lambda$ on $D$) with one line-time harmonic is $c\nabla\varphi$ or the planar confocal-ellipse field | analytic and smooth | CLAIM, algebra exact | §3, `k1_check.py` |
 | K2 | Class $\mathcal K$ with at most two line-time harmonics, any smooth $\lambda$: every type-(R) torus is a torus of revolution with the lines as parallels | analytic and smooth | CLAIM, jet identities exact | §3, `k2_check.py` |
-| K3 | The same with at most three line-time harmonics | analytic and smooth | CLAIM, classification by hand; ranks, shape derivative and jet identities exact | §3, `k3_lines.py`, `k3_shape.py`, `k3_circle.py`, `k3_circle2.py` |
+| K3 | The same with at most three line-time harmonics | analytic and smooth | CLAIM, classification by hand (numerically cross-checked); ranks, shape derivative and jet identities exact | §3, `k3_lines.py`, `k3_shape.py`, `k3_circle.py`, `k3_circle2.py` |
 | KC | Any number $K$ of line-time harmonics, any smooth $\lambda$: a type-(R) torus whose lines are circles is a torus of revolution | analytic and smooth | CLAIM (induction by hand), exact for $K\le6$ | §3, `circle_general.py` |
 | HM | Harmonic-morphism vacuum fields with polynomial data have finite-harmonic line-time charts; for degree 1 there is no (R) line except $\nabla\varphi$ | analytic vacuum | exact for degree 1, CLAIM beyond | §3, `hm_chart.py` |
 | KK | Class $\mathcal K$ with harmonics $\le K$: either vacuum with $|c_K\cdot c_K|$ constant and no (R) line at all, or the top coefficient is null everywhere; then $p\,(a+iK\beta)\wedge b=0$ | analytic and smooth | CLAIM, identities exact | §3, `k2_check.py` |
@@ -38,7 +38,7 @@ Scripts: `tower.py` → `tower.txt` (ALL OK), `exclude.py <family>` → `exclude
 (31 lines, all PASS), `k2_check.py` → `k2_check.txt` (22 lines, all PASS), `k3_lines.py <family>` → `k3_lines.txt`
 (rank tables of all six families), `k3_shape.py` → `k3_shape.txt` (ALL OK), `k3_circle.py` → `k3_circle.txt`, `k3_circle2.py`
 → `k3_circle2.txt` (ALL OK), `circle_general.py K` → `circle_general.txt` ($K=3,\dots,6$, ALL OK),
-`k4_survey.py` → `k4_survey.txt` (numerical only, §10), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
+`k4_survey.py` → `k4_survey.txt` and `k3_classify_check.py` → `k3_classify_check.txt` (numerical only), `hm_chart.py` → `hm_chart.txt` (degree 1 all PASS; degree 2 stopped at 900 s). Each
 except `hm_chart.py` and `k4_survey.py` (about 90 s) runs in under a minute with
 `swarm/sw run M295 swarm/M295/<script>`.
 
@@ -218,6 +218,9 @@ $|B|$ constant on each line. Then $S_C$ is a surface of revolution and its lines
    The equations become $B=-\gamma^2/4$, $\gamma D=\mu\gamma^2/2$, $4\bar A+4AB+D^2=0$,
    $2\bar\mu+2\mu\bar A+\gamma\bar D=0$, and the cases $\gamma=0$ or not, $\mu=0$ or not, give exactly six
    one-parameter families F1, F2, F3a, F3b, F3c, F3d (listed in `k3_lines.py`, which checks their constant speed).
+   Numerical cross-check of completeness (`k3_classify_check.py` → `k3_classify_check.txt`): 200 random points of the
+   variety, found by least squares, all lie in one of the six families (60, 42, 43, 25, 11, 19 points), with the
+   kernel dimensions of step 2 (2 for F1, F3a, 1 otherwise).
    For instance F1 is $d_2=0$, $d_1=\tfrac{p^2}4n_++ipe_3$; the curve
    $(\tfrac16\sin3\tau+\tfrac12\sin\tau,\,-\tfrac16\cos3\tau-\tfrac12\cos\tau,\,-\cos\tau)$ of `k2_check.py` part 5 is
    F1 at $p=2$ up to scale and reflection.
