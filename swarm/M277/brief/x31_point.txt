@@ -1,0 +1,21 @@
+point {'n': 140892, 'om': 596854, 'J': 888599, 'A': 640023}
+X31 component R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  m= 6: rank state 6 (tangent dim at fixed constants 1); rank all 7 (tangent dim with constants 12)
+  m=10: rank state 6 (tangent dim at fixed constants 1); rank all 11 (tangent dim with constants 8)
+  m=14: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=18: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=24: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+point {'n': 905036, 'om': 993870, 'J': 890299, 'A': 897136}
+X31 component R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  m= 6: rank state 6 (tangent dim at fixed constants 1); rank all 7 (tangent dim with constants 12)
+  m=10: rank state 6 (tangent dim at fixed constants 1); rank all 11 (tangent dim with constants 8)
+  m=14: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=18: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=24: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+point {'n': 136759, 'om': 387927, 'J': 960438, 'A': 853808}
+X31 component R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  m= 6: rank state 6 (tangent dim at fixed constants 1); rank all 7 (tangent dim with constants 12)
+  m=10: rank state 6 (tangent dim at fixed constants 1); rank all 11 (tangent dim with constants 8)
+  m=14: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=18: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)
+  m=24: rank state 6 (tangent dim at fixed constants 1); rank all 14 (tangent dim with constants 5)

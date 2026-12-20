@@ -1,0 +1,9 @@
+F_P roots of the degree-21 polynomial: 1
+point z0 196703 n 923139 t 342969 I2 694142
+X151 constant-T arc R_j values (must be 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  m= 6: rank state 6 (tangent dim at fixed constants 1); rank all 7 (tangent dim with constants 12)
+  m=10: rank state 6 (tangent dim at fixed constants 1); rank all 11 (tangent dim with constants 8)
+  m=14: rank state 6 (tangent dim at fixed constants 1); rank all 15 (tangent dim with constants 4)
+  m=18: rank state 6 (tangent dim at fixed constants 1); rank all 17 (tangent dim with constants 2)
+  m=24: rank state 6 (tangent dim at fixed constants 1); rank all 17 (tangent dim with constants 2)
+done
