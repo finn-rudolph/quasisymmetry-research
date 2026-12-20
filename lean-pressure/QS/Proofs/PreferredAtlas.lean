@@ -22,7 +22,7 @@ open Set Real JointBoozer
 variable {U Γ V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
 
 /-- The punctured filling satisfies both hypotheses of 01. -/
-theorem atlas (h : IsAngularFilling U Γ B p s I) : HasJointAtlas (U \ Γ) B s I := by
+public theorem atlas (h : IsAngularFilling U Γ B p s I) : HasJointAtlas (U \ Γ) B s I := by
   have e := h.equilibrium
   have inc : U \ Γ ⊆ U := sdiff_subset
   have band : IsRegularBand (U \ Γ) B p s I :=
@@ -144,16 +144,17 @@ private theorem transport {a b : ℝ} (h : Family V B s a b) :
     exact e
   exact ((chart t t.property).fibers _ _).2 (((chart q q.property).fibers _ _).1 he.symm)
 
-/-- Move a periodic loop in the punctured filling to any prescribed leaf.
+/-- Move a periodic loop in a regular band with a joint atlas to any prescribed leaf.
 Clamping the interpolated label extends the homotopy to the whole parameter
-plane, where the core projection has a continuous argument. -/
-public theorem move (h : IsAngularFilling U Γ B p s I) {t : ℝ} (ht : t ∈ I)
-    {γ : ℝ → E3} (hc : Continuous γ) (hγ : ∀ v, γ v ∈ U \ Γ)
+plane, where the core projection has a continuous argument. Only the atlas,
+continuity of the label, its image and the connectedness of its interval are read. -/
+public theorem move_of (hJ : HasJointAtlas V B s I) (hL : IsRegularLabel V B p s I)
+    {t : ℝ} (ht : t ∈ I) {γ : ℝ → E3} (hc : Continuous γ) (hγ : ∀ v, γ v ∈ V)
     (hp : Function.Periodic γ (2 * π)) :
-    ∃ H : ℝ × ℝ → E3, Continuous H ∧ (∀ z, H z ∈ U \ Γ) ∧
+    ∃ H : ℝ × ℝ → E3, Continuous H ∧ (∀ z, H z ∈ V) ∧
       (∀ τ, Function.Periodic (fun v => H (τ, v)) (2 * π)) ∧
-      (∀ v, H (0, v) = γ v) ∧ ∀ v, H (1, v) ∈ leaf (U \ Γ) s t := by
-  have hs : Continuous (s ∘ γ) := h.label.smooth.continuousOn.comp_continuous hc hγ
+      (∀ v, H (0, v) = γ v) ∧ ∀ v, H (1, v) ∈ leaf V s t := by
+  have hs : Continuous (s ∘ γ) := hL.smooth.continuousOn.comp_continuous hc hγ
   let A := insert t (range (s ∘ γ))
   have hA : IsCompact A := by
     unfold A
@@ -162,17 +163,17 @@ public theorem move (h : IsAngularFilling U Γ B p s I) {t : ℝ} (ht : t ∈ I)
   have inc : A ⊆ I := by
     rintro q (rfl | ⟨v, rfl⟩)
     · exact ht
-    · rw [← h.label.image_eq]
+    · rw [← hL.image_eq]
       exact ⟨γ v, hγ v, rfl⟩
   have htA : t ∈ A := mem_insert _ _
   obtain ⟨a, ha, hlo⟩ := hA.exists_isLeast ⟨t, htA⟩
   obtain ⟨b, hb, hhi⟩ := hA.exists_isGreatest ⟨t, htA⟩
   have hab : a ≤ b := hlo hb
   have sub : A ⊆ Icc a b := fun _ hq => ⟨hlo hq, hhi hq⟩
-  obtain ⟨P, hP, mem, fix⟩ := transport (family (atlas h) hab
-    (h.label.interval_connected.out (inc ha) (inc hb)))
+  obtain ⟨P, hP, mem, fix⟩ := transport (family hJ hab
+    (hL.interval_connected.out (inc ha) (inc hb)))
   have inJ (v : ℝ) : s (γ v) ∈ Icc a b := sub (mem_insert_of_mem _ (mem_range_self v))
-  let g : ℝ → {x : E3 // x ∈ U \ Γ ∧ s x ∈ Icc a b} := fun v => ⟨γ v, hγ v, inJ v⟩
+  let g : ℝ → {x : E3 // x ∈ V ∧ s x ∈ Icc a b} := fun v => ⟨γ v, hγ v, inJ v⟩
   let q : ℝ × ℝ → Icc a b := fun z =>
     projIcc a b hab ((1 - z.1) * s (γ z.2) + z.1 * t)
   have hq : Continuous q := continuous_projIcc.comp
@@ -190,5 +191,14 @@ public theorem move (h : IsAngularFilling U Γ B p s I) {t : ℝ} (ht : t ∈ I)
   · intro v
     simp only [q, sub_self, zero_mul, one_mul, zero_add, projIcc_of_mem _ (sub htA)]
     exact mem ⟨t, sub htA⟩ (g v)
+
+/-- Move a periodic loop in the punctured filling to any prescribed leaf. -/
+public theorem move (h : IsAngularFilling U Γ B p s I) {t : ℝ} (ht : t ∈ I)
+    {γ : ℝ → E3} (hc : Continuous γ) (hγ : ∀ v, γ v ∈ U \ Γ)
+    (hp : Function.Periodic γ (2 * π)) :
+    ∃ H : ℝ × ℝ → E3, Continuous H ∧ (∀ z, H z ∈ U \ Γ) ∧
+      (∀ τ, Function.Periodic (fun v => H (τ, v)) (2 * π)) ∧
+      (∀ v, H (0, v) = γ v) ∧ ∀ v, H (1, v) ∈ leaf (U \ Γ) s t :=
+  move_of (atlas h) h.label ht hc hγ hp
 
 end QS.PreferredAtlas
