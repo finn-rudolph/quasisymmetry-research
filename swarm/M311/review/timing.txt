@@ -1,0 +1,11 @@
+slab_xi_rerun.txt rc=0 2s
+cyl_kernel_rerun.txt rc=0 17s
+cyl_kernel_ell2_rerun.txt rc=0 20s
+indicial_ell_rerun.txt rc=0 45s
+cyl_shear_rerun.txt rc=0 36s
+level_check_rerun.txt rc=0 3s
+helical_formal_rerun.txt rc=0 11s
+helical_order_P4_rerun.txt rc=0 14s
+helical_order_rho6_rerun.txt rc=0 7s
+P8c_N19 rc=0 87s
+P12c_N21 rc=0 446s
