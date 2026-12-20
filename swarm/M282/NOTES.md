@@ -1,4 +1,4 @@
-STATUS 08:20 | now: waiting for cluster request build (final module of 45, 43, 44) | since last: B5 proved from B1 (QuasisymmetricMarking_of, std axioms); Rigidity_of + B6 proved; 42 refactored, still std axioms; partial check PASS | next: result.md; read cluster answer
+STATUS 09:15 | now: PAUSED for cluster request M282/build (its REQ row is on branch M282 only, commit 120debd: not in main JOBS.md, so the watcher has not seen it) | since last: all Lean done and committed (c6a979c); result.md drafted | next: read the build answer, finalize result.md
 
 # M282 notes (45 assembly, B6, union; B5)
 
@@ -37,5 +37,14 @@ STATUS 08:20 | now: waiting for cluster request build (final module of 45, 43, 4
 - An early command hung on a stray `cat >` without input (my error); its background task was killed later; the
   rebuild and axiom print were redone.
 
-## Next
-- Read the cluster answer (`swarm/sw jobs M282`). On pass: done. On failure: fix and re-request.
+## RESUME HERE
+- Waiting for **M282/build** (`swarm/M282/cluster/README.md`): stage `git archive c6a979c lean-pressure` as
+  `../in/ORCH-M282-c6a979c91354583f151735a9d809247683884605.tar`, run `bash swarm/M282/cluster/build.sh`.
+  Its REQ row was written by `swarm/sw ask` into this worktree's `rounds/R25/JOBS.md` (commit 120debd on branch
+  M282), not into the main checkout's, so the orchestrator's watcher did not report it.
+- **Pass** (`M282 build c6a979c… passed.`): replace `CLUSTER_PENDING` in `result.md` by the outcome (times from
+  `logs/times.txt`, the axiom lines), sync, end.
+- **Exit 3** (build error): fix the module named in the log tail; if Lean files change, re-pin `rev` in
+  `cluster/build.sh` and the README, rehearse with `--small`, re-request.
+- **Exit 1** (`FAIL <name>`): compare `logs/axioms.txt` with the expected sets in the README.
+- Nothing else is open in this lane: no `sorry` of its own, no GAP.
