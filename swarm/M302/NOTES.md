@@ -1,0 +1,124 @@
+STATUS 12:15 | now: writing the general congruent-line exclusion; script congruent.py for its identities | since last: circles.py ALL PASS (exact): congruent Möbius circles on a QS band in K are a rotation (I!=0) or vacuum (I=0) | next: congruent.py, then result.md
+
+# M302 notes
+
+Start 11:07 EST, deadline 15:07 EST (20 Dec 2026). Cores 12-13, 3 GB. No INBOX so far (checked 12:00, 12:15).
+
+Deliverable reached: (N) for the brief's suggested class (congruent lines X = Z + R Y in class K). No (A0)/(A1).
+
+## 1. Circles (brief's first test)
+
+### 1.0 Facts used
+- Class K (M183 Prop. A): chart X(s,sig,tau), X_tau = B/F, F = |B|^2 = |X_tau|^-2,
+  omega = F det DX and beta_i = F <X_tau, X_i> independent of tau; lambda = d beta / omega.
+- **On a band (1.1) is a condition on the field** (brief's remark, confirmed): the tori are the s-levels, so the
+  label is psi(s) and the spacing angle is alpha' = omega_{s sig} / <omega_{s sig}>.
+- **Congruent lines force k = const.** X = Z + R Y(s,tau) gives F = F(s,tau). Property 2 (b_s nonconstant) makes
+  F nonconstant in tau, so F(s, tau + k(sig)) = F(s, tau) forces k(sig) into a discrete group: k const. With k = 0,
+  (1.1) reads beta_sig = c(s) alpha', i.e. beta_sig / omega_{s sig} constant on each torus (any helicity; for
+  curves with a discrete symmetry h, g(s,sig+2pi) = g(s,sig) h^-j and the same local statement holds).
+  Case B (I != 0): normalize sigma so that beta_sig = I(s); then omega = Om(s). Case A (I = 0): beta_sig = 0.
+- If F is constant on a torus (uniform speed, e.g. chi = 0 below) property 2 fails there: such tori are not
+  allowed, so nothing more is needed for them.
+
+### 1.1 Congruent circles: excluded — exact check `code/circles.py` -> `code/circles.txt` (ALL PASS, exit 0)
+Y = rho(s)(cos th, sin th, 0), th_tau = d - c sin th (brief). Equal period: d = Lam cosh chi(s), c = Lam sinh chi(s),
+Lam constant. Then th = boost_{chi(s)}(Lam tau) and th_s = chi' cos th (after a section change tau -> tau + k(s)),
+|B| = (cosh chi + sinh chi sin(Lam tau))/(rho Lam): one harmonic in phi_B = Lam tau. [1a-1c]
+On s-intervals with chi != 0 (chi = 0 on an interval violates property 2):
+- (a) beta_sig identity <=> xi^sig = I xi0 + (Om1, Om2, 0; 0, 0, W), xi0 = (0,0,C; rho S, 0, 0),
+  C = Lam cosh chi, S = Lam sinh chi. [2a]   (b) beta_s identity <=> xi^s = beta_s xi0 + (Om1^s, Om2^s, 0; 0, -rho chi', W^s). [2b]
+- (c) volume identity (degree 2 in th): cos2th, sin2th, cos th modes fix (Om1^s, Om2^s, W^s) linearly [3a,3b]; the
+  constant and sin th modes give a 2x2 system for (W, rho Om1) with determinant rho^2 chi'^2 - rho'^2 and right
+  side Om(s) [3c,3d]; the degenerate determinant forces Om = 0 [3e]. So W, Om1 depend on s only; only Om2 is free.
+- MC, w2 row: Om2 (rho' Om1 + chi' W)/(I S) = 0. [4a]
+- Exact identity [4b]: I S (C row_w1 - rho S row_Om3) = -(rho S chi' - C rho')(Om1^2 + Om2^2 + I^2 S^2)
+  - C Om1 (rho' Om1 + chi' W); d_sig beta_s drops out [4b', 4b''].
+- If Om2 != 0 on an open set: w2 row kills the last term, so rho S chi' = C rho' there (I, S != 0); then the w2
+  condition is chi'^2 (nonzero) = 0 [4c], so chi' = rho' = 0 and the sin mode gives Om sinh chi = 0 [4c']:
+  contradiction. Since rho' Om1 + chi' W is a function of s, Om2 = 0 on a dense open set of s, hence everywhere.
+- Om2 = 0: the Om3 row makes d_sig beta_s a function of s, hence 0 by periodicity [4d]; then d_sig xi^s =
+  d_sig xi^sig = 0 [4e] and the spatial generator zeta = Ad_g xi^sig is constant: X_sig = zeta(X), [zeta, B] = 0.
+  Rotation (exp(2 pi zeta) fixes each line).
+- I = 0 branch: degree-2 part of the volume identity is the product of two first harmonics [5a]; both options give
+  beta_s = 0 [5a, 5b], so beta = 0, lambda = 0: vacuum.
+
+## 2. General congruent lines X = g(s,sig) Y(s,tau): every QS band in K is a rotation or vacuum (hand proof)
+
+Notation: g in SE(3), body velocities xi^s, xi^sig = g^-1 dg, xi Y = Om x Y + w. Conditions:
+(a) L(xi^sig) = beta_sig, (b) L(xi^s) = beta_s - q, q = <Y_tau,Y_s>/|Y_tau|^2,
+(c) volume det[xi^s Y + Y_s, xi^sig Y, Y_tau]/|Y_tau|^2 = omega, (MC) d_s xi^sig - d_sig xi^s + [xi^s, xi^sig] = 0,
+with L(xi) = <Y_tau, xi Y>/|Y_tau|^2 : se(3) -> functions of tau. ker L = Killing fields normal to the curve.
+Symmetry criterion: if d_sig xi^sig = d_sig xi^s = 0 then zeta = Ad_g xi^sig is constant
+(d zeta = Ad_g(d_sig xi^sig dsig + d_sig xi^s ds) by MC), X_sig = zeta(X) and [zeta, B] = 0 on the band.
+
+**Lemma K (kernel).** For a closed immersed curve, dim ker L is 0, 1 or 3. dim 3 iff the curve is planar
+(ker L = p, the out-of-plane algebra). dim >= 2 implies planar.
+Proof: xi in ker L gives <Y_tau, xi Y> = 0 and, differentiating, <Y_tautau, xi Y> = 0 (as <Y_tau, Om x Y_tau> = 0), so
+xi Y is binormal where curvature != 0. For a 2-dim V in ker L: where the values of V at Y are independent the
+curvature vanishes (open set U2, straight pieces); elsewhere (closed set Z) some nonzero member of V vanishes at Y,
+i.e. is a pure rotation about an axis through Y. Either the pencil has <= 2 zero-pitch members (Z in two lines,
+curvature 0 on a dense set, the closed curve would be straight: impossible) or all members have zero pitch, which
+puts all their axes in one plane Pi (V in p_Pi), Z in Pi, and each straight piece of U2 has its two endpoints in
+Pi, so lies in Pi: planar. dim 1 non-planar: ker L = R eta1 with eta1 a genuine screw (curve Legendrian for
+r^2 dphi + h dz), or eta1 a pure rotation and the curve lies in a union of meridian half-planes of its axis,
+meeting the axis (smooth, non-analytic curves only).
+
+**Case ker L = 0.** (a): xi^sig = beta_sig xi0(s), L(xi0) = 1 (case A gives X_sig = 0). Normalized: xi^sig = I xi0,
+sig-independent. (b): L(d_sig xi^s) = d_sig beta_s, so d_sig xi^s = (d_sig beta_s) xi0. d_sig(MC):
+-d_sig^2 beta_s xi0 + d_sig beta_s I [xi0, xi0] = 0, so d_sig beta_s is constant in sig, hence 0 by periodicity.
+Symmetric. (Uses neither the volume identity nor omega = Om(s).)
+
+**Planar case** (curves in Pi0 = {x3 = 0} after absorbing an s-dependent motion into g). se(3) = se(2) + p,
+[se2,se2] in se2, [se2,p] in p, [p,p] in se2; L vanishes on p and is injective on se(2) for closed curves. eta in p
+acts on Pi0 by eta x = l^eta(x) e3 with l^eta affine; [eps, eta] for eps, eta in p is the in-plane Killing field
++-(l^eps grad l^eta - l^eta grad l^eps) (sign checked in congruent.py). L(xi0) = 1 with xi0 in se(2) forces xi0 =
+rotation omega0 about a point p with polar angle about p strictly monotone along the curve (a translation would make
+<Y, w> strictly monotone): h = |Y_tau| = omega0 <Y - p, T x e3>-type support function, every line through p meets
+the curve. mu := <xi0 Y, n> = omega0 <Y - p, T> (n = e3 x T) vanishes exactly at critical points of |Y - p| (>= 2;
+mu = 0 identically means a circle about p, F constant on the torus, excluded by property 2).
+(b) with d_sig beta_s != 0 gives xi^s = beta_s xi0 + eps1(s) + eps (eps in p).
+(V) volume: mu (beta_s l^eta - I l^eps) + nu l^eta = omega h along the curve, nu := <eps1 Y + Y_s, n>
+(det[A, B, Y_tau]/|Y_tau| = A_n B_3 - A_3 B_n).
+- **Case A (I = 0)**: xi^sig = eta in p. se(2) part of MC: d_sig xi^s_{se2} = [eps, eta]; applying L:
+  L([eps, eta]) = d_sig beta_s, so [eps, eta] = (d_sig beta_s) xi0. Where d_sig beta_s != 0 the in-plane field
+  l^eps grad l^eta - l^eta grad l^eps is a rotation about p, so l^eta(p) = 0; the line {l^eta = 0} through p meets
+  the curve, and there (V) gives 0 = omega h != 0. So d_sig beta_s = 0 and lambda = (d_s beta_sig - d_sig beta_s)/
+  omega = 0: vacuum.
+- **Case B**: xi^sig = I xi0 + eta. At zeros of mu (V) gives nu l^eta = Om h != 0: the values of l^eta at the
+  critical points of |Y-p| are functions of s. Non-collinear critical points: eta = eta(s); then (V) gives eps =
+  (beta_s eta + mu0(s))/I, so xi^s = (beta_s/I) xi^sig + kappa(s), and MC reads d_s xi^sig - (d_sig beta_s/I) xi^sig
+  + [kappa, xi^sig] = 0: d_sig beta_s is sig-independent, hence 0; symmetric. Collinear (line L_c): eta = eta0 +
+  c eta1, eta1 = rotation about L_c; if c varies, (V) gives eps = (beta_s eta + mu0 + c mu1)/I with l^mu0 =
+  (nu l^eta0 - Om h)/mu, l^mu1 = nu l^eta1/mu affine. se(2) part of MC (E1): d_sig beta_s = quadratic polynomial
+  in c (s-coefficients). p part (E2): coefficient of c_sig is -(beta_s eta1 + mu1)/I.
+  (i) mu1, eta1 independent: a functional killing eta1 gives c_sig = R_s(c), R_s polynomial: periodic solution
+  of an autonomous scalar ODE, so c is constant: contradiction (back to eta = eta(s)).
+  (ii) mu1 = kappa eta1: nu = kappa mu off L_c, hence everywhere; at zeros of mu, nu = 0, contradicting nu l^eta =
+  Om h != 0.  So the planar case is a rotation (B) or vacuum (A).
+
+**Non-planar, dim ker L = 1** (ker L = R eta1).
+- Case A: xi^sig = a eta1, g(s,sig) = g(s,0) exp(A eta1), A = int a. Screw: exp(A(2pi) eta1) must preserve the
+  curve, so A(2pi) = 0 and a vanishes somewhere: X_sig = 0, degenerate. Pure rotation: the curve meets the axis,
+  where X_sig = a eta1 Y = 0: degenerate.
+- Case B: xi^sig = I xi0 + c eta1. If c is sig-independent: d_sig(MC) gives -d_sig^2 beta_s xi0 - d_sig d eta1 +
+  (c d_sig beta_s - d I)[xi0, eta1] = 0 (d_sig xi^s = d_sig beta_s xi0 + d eta1); span(xi0, eta1) is not a
+  non-abelian subalgebra (se(3) has none: ad has no nonzero real eigenvalue), so in both cases d_sig^2 beta_s = 0:
+  symmetric. If c varies: (hand derivation 11:50, CLAIM, not script-checked) the volume identity splits in c, MC puts
+  the c-derivative terms in span(eta1, xi0), and the identity d_s <Y_tau, eta1 Y> = <Y_tau, (eta1' - [rho, eta1]) Y>
+  + mu' |eta1 Y|^2 - kappa d/dtau <Y_tau, eta1 Y> for Y_s = rho Y - kappa Y_tau + mu eta1 Y forces mu' = 0 and a
+  fixed shape; the adapted frame then makes span(xi0, eta1) abelian, I' = d_sig beta_s = 0: vacuum (and the band is
+  rotation-invariant).
+
+**Conclusion (hand proof; circles exact).** In class K, a QS band with congruent lines is a rotation or vacuum
+on an open set. The condition that fails: (1.1) + tau-independence of beta_sig put xi^sig in I xi0 + ker L, and the
+Maurer-Cartan integrability (with the volume identity in the planar/Legendrian cases) forces d_sig beta_s = 0,
+i.e. lambda constant on tori and a constant frame generator.
+
+## 3. Construction attempts / dead ends
+- Counting: a QS band in K is 4 equations (beta_sig, beta_s, omega tau-independent; F|_S = b(tau + k)) for 3
+  unknown functions of 3 variables: overdetermined by one function of 3 variables, so ansatz classes must be chosen
+  so the extra equation is automatic. Congruent lines make QS automatic but then MC kills the asymmetry (above).
+- Self-similar (spiral similarity) fields: orbits of the similarity enter and leave any solid torus, no nested bands.
+- Where a shell could still live: non-congruent lines (shape of the line varying along the torus; K not linewise
+  Killing; K(|K|^2) != 0 needed by fact 6628b8e7), with F depending on sigma and k(sigma) nonconstant.
