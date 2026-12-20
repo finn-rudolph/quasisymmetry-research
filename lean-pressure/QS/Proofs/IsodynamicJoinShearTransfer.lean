@@ -3,6 +3,7 @@ module
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinShearAlgebra
 import QS.Proofs.JointBoozerFamily
+import QS.Proofs.FamilyTranslation
 import QS.Proofs.PropagateFlat
 import QS.Proofs.IsodynamicJoinShearLoop
 import QS.Proofs.IsodynamicJoinGeometryCubic
@@ -420,6 +421,83 @@ theorem integral_deriv_periodic {f f' : ℝ → ℝ} (hf : ∀ ϑ, HasDerivAt f 
     ∫ ϑ in (0 : ℝ)..(2 * Real.pi), f' ϑ = 0 := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun ϑ _ => hf ϑ)
     (hc.intervalIntegrable _ _), hper, sub_self]
+
+/-- **M286 C.2 (F2)**, numerator form: on the join, along `G = B × Z`,
+`⟨G, ∇|G|²⟩ = F₀ ⟨G, ∇x⟩ + x Φ₁ |G|² - 2 A A₁ |G|²` with `Φ₁ = λ_F/w`, `A₁ = λ_A/w`; divided by
+`|G|²` this is `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`. Lagrange `|G|² = F |Z|² - ⟨B, Z⟩²`, `Z = R` and
+`DZ = DR` on the join (Cl, `rot_eq_on_join`), `∇F = λ_F ∇s`, `∇⟨B, Z⟩ = λ_A ∇s` (the flux jet of
+order one and B4.1a). -/
+theorem leaf_XG2 {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (hjet : HasFluxStrengthJet B X t₀ 1) {w A F₀ : ℝ} (hw : w ≠ 0)
+    (hGl : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y)
+    (hAl : ∀ y ∈ leaf V s t₀, angularPairing B Z y = A)
+    (hFl : ∀ y ∈ leaf V s t₀, strengthSq B y = F₀) {y : E3} (hy : y ∈ leaf V s t₀) :
+    inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖cross (B y) (Z y)‖ ^ 2) y) =
+      F₀ * inner ℝ (cross (B y) (Z y)) (gradient (fun y => ‖rotationField o e y‖ ^ 2) y) +
+      ‖rotationField o e y‖ ^ 2 * (deriv (fun t => strengthSq B (X t 0)) t₀ / w) *
+        ‖cross (B y) (Z y)‖ ^ 2 -
+      2 * A * (deriv (fun t => angularPairing B Z (X t 0)) t₀ / w) * ‖cross (B y) (Z y)‖ ^ 2 := by
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hreg : ∀ x ∈ V, gradient s x ≠ 0 := hset.band.label.regular
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hB : ContDiffOn ℝ ∞ B V := hset.band.equilibrium.field_smooth
+  have hZs : ContDiffOn ℝ ∞ Z V := hset.translation.action.generator_smooth
+  have hfam := hset.translation.family
+  have ht₀ := hset.mem
+  have hX := hfam.chart t₀ ht₀
+  obtain ⟨hZR, hDZR⟩ := QS.IsodynamicJoin.rot_eq_on_join hset hknown y hy
+  have hZd : DifferentiableAt ℝ Z y := QS.IsodynamicJoin.diffAt_of_smooth hV hZs hy.1
+  obtain ⟨-, Af, wf, -, hwsm, hAw, -⟩ :=
+    (FamilyTranslation.proof V B p s I hset.band X hfam M N hset.translation.coprime).2 Φ Z
+      hset.translation
+  have hFsm : ContDiffOn ℝ ∞ (strengthSq B) V := by
+    have : strengthSq B = fun y => ‖B y‖ ^ 2 := rfl
+    rw [this]; exact hB.norm_sq ℝ
+  have hgF := QS.IsodynamicJoin.gradient_eq_deriv_smul hV hs hreg hI ht₀ hfam hFsm
+    (fun u u' => by simpa [iteratedDeriv_zero] using hjet 0 (Nat.zero_le 1) u u')
+    (fun u u' => by simpa [iteratedDeriv_one] using hjet 1 le_rfl u u') y hy
+  have hAsm : ContDiffOn ℝ ∞ (angularPairing B Z) V := by
+    have : angularPairing B Z = fun y => inner ℝ (B y) (Z y) := rfl
+    rw [this]; exact hB.inner ℝ hZs
+  have hAev : ∀ u : ℝ × ℝ, (fun t => angularPairing B Z (X t u)) =ᶠ[𝓝 t₀] Af := by
+    intro u
+    filter_upwards [hI.mem_nhds ht₀] with t ht
+    have hm := QS.IsodynamicJoin.chart_mem (hfam.chart t ht) u
+    rw [(hAw _ hm.1).1, hm.2]
+  have hAy' : ∀ u, angularPairing B Z (X t₀ u) = A := fun u => hAl _ (QS.IsodynamicJoin.chart_mem hX u)
+  have hgA := QS.IsodynamicJoin.gradient_eq_deriv_smul hV hs hreg hI ht₀ hfam hAsm
+    (fun u u' => by rw [hAy' u, hAy' u'])
+    (fun u u' => by rw [(hAev u).deriv_eq, (hAev u').deriv_eq]) y hy
+  set lF := deriv (fun t => strengthSq B (X t 0)) t₀ with hlF
+  set lA := deriv (fun t => angularPairing B Z (X t 0)) t₀ with hlA
+  have hlag : (fun y => ‖cross (B y) (Z y)‖ ^ 2) =
+      fun y => strengthSq B y * ‖Z y‖ ^ 2 - angularPairing B Z y ^ 2 := by
+    funext y'; rw [norm_cross_sq_eq]; rfl
+  have hFd := (QS.IsodynamicJoin.diffAt_of_smooth hV hFsm hy.1).hasFDerivAt
+  have hAd := (QS.IsodynamicJoin.diffAt_of_smooth hV hAsm hy.1).hasFDerivAt
+  have hZ2 := hZd.hasFDerivAt.norm_sq
+  have hR2 := (QS.IsodynamicJoin.hasFDerivAt_rot o e y).norm_sq
+  have hall : HasFDerivAt (fun y => strengthSq B y * ‖Z y‖ ^ 2 - angularPairing B Z y ^ 2) _ y :=
+    (hFd.mul hZ2).sub (hAd.pow 2)
+  set G := cross (B y) (Z y) with hGdef
+  rw [real_inner_comm, ← fderiv_eq_inner_gradient, real_inner_comm, ← fderiv_eq_inner_gradient,
+    hlag, hall.fderiv, hR2.fderiv]
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+    smul_eq_mul, fderiv_eq_inner_gradient, hgF, hgA, real_inner_smul_left]
+  rw [hZR, hDZR, (QS.IsodynamicJoin.hasFDerivAt_rot o e y).fderiv, hFl y hy, hAl y hy]
+  simp only [nsmul_eq_mul]
+  push_cast
+  have hsG : inner ℝ (gradient s y) G = w * ‖gradient s y‖ ^ 2 := by
+    rw [hGdef, hGl y hy, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  have hG2 : ‖G‖ ^ 2 = w ^ 2 * ‖gradient s y‖ ^ 2 := by
+    rw [hGdef, hGl y hy, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  rw [hsG, hG2]
+  field_simp
 
 /-- **Lemma FV on the join** (M286 7.4–7.5, Lemma FV, C.1–C.3): the `t`-derivative of the
 integrand of `Θ` at `t₀`, integrated over the loop. Write `Ψ = τ ∘ s` with `τ' = w`,
