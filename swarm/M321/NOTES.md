@@ -1,4 +1,4 @@
-STATUS 15:29 | now: E2b proved except (25) (`FlatFixed.body`); checks green at e4e45d3+cases | since last: FlatFrontierFixedCases (Jordan chord bound, two-point, integrating factor, flat Taylor, absorption) proved; forbidden check clean; cached build of FlatFrontier + importers OK; axioms standard except via body/inherited | next: result.md; then attempt case (i) pieces of body if time
+STATUS 15:41 | now: result.md written (no GAP; E2b proved except `FlatFixed.body` = (25)) | since last: cases lemmas committed (7435b60), checks green | next: tidy linter warnings; stay within E2b
 
 # M321 notes (B4.5 E2b, `QS.FlatFrontierProof.flat_fixedModes`)
 
