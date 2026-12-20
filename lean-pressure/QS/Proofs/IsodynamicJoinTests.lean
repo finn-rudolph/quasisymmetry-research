@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.IsodynamicJoinTests
+import QS.Proofs.IsoTestPivots
 
 /-! Lane M317. Proposition A, `QS.IsodynamicJoinTests` (M287 proof.md §§1–2, M181 §3).
 
@@ -28,11 +29,24 @@ public structure TestSetting (d : IsoJoin) (c : ℝ) (α : ℝ → ℝ) (U : Set
 
 variable {d : IsoJoin} {c : ℝ} {α : ℝ → ℝ} {U : Set E3} {j : ℕ} {x : E3}
 
+/-- The setting as M326's `Meridian.Iso.Join` (no pairing, no order). -/
+private def TestSetting.join (h : d.TestSetting c α U j x) : Meridian.Iso.Join :=
+  ⟨d, c, α, U, h.core, h.orbit, h.speed, h.center, h.adapted, h.jets⟩
+
+/-- `order 0`: the join is isodynamic. -/
+private theorem TestSetting.lam (h : d.TestSetting c α U j x) :
+    ∃ r : ℝ, ∀ y ∈ h.join.S, Meridian.Iso.Join.Lam h.join y = r := by
+  obtain ⟨r, hr⟩ := h.order.2.1 0 h.order.1
+  exact ⟨r, fun y hy => hr y hy⟩
+
 /-- **Test `J`** (M287 §2.4: `J = (1+η)β` on `U`, `β ≢ 0` on `S` by G4, `Join.visible`). -/
-public theorem J_visible (h : d.TestSetting c α U j x) : d.Visible x (d.tests α).J := sorry
+public theorem J_visible (h : d.TestSetting c α U j x) : d.Visible x (d.tests α).J :=
+  Meridian.Iso.Join.J_visible (b := h.join) h.mem
 
 /-- **Test `Δ`** (M287 §2.4: `Δ = (1+η)β²` on `S` since `H = 0` there, G3; then as `J`). -/
-public theorem delta_visible (h : d.TestSetting c α U j x) : d.Visible x (d.tests α).Δ := sorry
+public theorem delta_visible (h : d.TestSetting c α U j x) : d.Visible x (d.tests α).Δ := by
+  obtain ⟨r, hr⟩ := h.lam
+  exact Meridian.Iso.Join.delta_visible (b := h.join) hr h.mem
 
 /-- **Test `quad`**, the fast factor (M287 §2.5: shear `-2c(1+η)²t` on the join,
 `Cyclic.degenerate`, `t ≢ 0` by `turns`). -/
