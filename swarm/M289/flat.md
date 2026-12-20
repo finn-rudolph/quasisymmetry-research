@@ -1,8 +1,10 @@
-# Flat rotation defect on a sheared torus with constant pressure
+# Flat rotation defect on a sheared torus
 
-**CLAIM, internal proof.** Not refereed. It reuses §§1–3 of [X167 continuation.md](../X167/continuation.md)
-(ACCEPTED there for a defect that vanishes on one side) with a singular weight, so that a defect which is only
-**flat** on the torus is enough. The pressure case of that proof (its §§4–6) is not redone here.
+**CLAIM, internal proof.** Not refereed. Theorem F says that the continuation theorem of
+[X167 continuation.md](../X167/continuation.md) (ACCEPTED there, [ff24018c](../../knowledge/graph/ff24018c.md))
+holds when the rotation defect is only **flat** on the torus, with nothing assumed on either side. Two proofs:
+(a) both cases, from X167's proof with a second cutoff; (b) the constant-pressure case again, self-contained, with
+the weight $s^{-\tau}$.
 
 ## Setting
 
@@ -12,16 +14,47 @@ $$b=[R,B],\qquad j=[R,J],\qquad u=Rs .$$
 **Transform shear** at $S_0$: the rotational transform has nonzero derivative at $s=0$ in a finite slope chart.
 **Flat on $S_0$**: the field and all its derivatives vanish at every point of $S_0$.
 
-## Theorem F1
+## Theorem F
 
-Let $b$ be flat on $S_0$, let transform shear hold at $S_0$, and let $p$ be constant for $0\le s<\delta$. Then
-$b=0$ and $u=0$ on $0\le s<\delta'$ for some $\delta'>0$. The same holds on the other side when $p$ is constant
-there.
+Let $b=[R,B]$ be flat on $S_0$. Then $b=0$ and $u=0$ on a one-sided neighbourhood $0\le s<\delta'$ of $S_0$ if
+either
 
-Compare [ff24018c](../../knowledge/graph/ff24018c.md), case 2: there $b=0$ on $s<0$ is assumed. Here nothing is
-assumed on $s<0$ except smoothness; both sides may be non-symmetric a priori.
+1. $\Omega(N,B,[N,B])$ has no zero on $S_0$, $N=\nabla s/|\nabla s|^2$ (local shear condition), with arbitrary
+   $p(s)$, or
+2. transform shear holds at $S_0$ and $p$ is constant for $0\le s<\delta$.
 
-## Proof
+The same holds on the side $s\le0$. Compare ff24018c: there $b=0$ on $s<0$ is assumed. Here nothing is assumed
+on the other side except smoothness; both sides may be non-symmetric a priori. Local shear implies transform shear
+(X167 §1, (2)).
+
+## Proof (a): X167's proof with a second cutoff
+
+**$u$ is flat on $S_0$.** This is Step 1 of proof (b) below; it uses transform shear only.
+
+X167 takes $W=\chi e^{-\tau\Phi}/M_\tau$, $\Phi'=A=e^{-ks}$, with $\chi=1$ near $s=0$, and uses $b=u=0$ on $s<0$
+in one place only: the terms where a derivative falls on the negative-side transition of $\chi$ vanish (its §3,
+"The terms with $\chi'$ times $b$ or $u$ vanish on the negative side"). Every other step is an identity or an
+estimate for the compactly supported $v=Wb$, $h=Wu$, $k_1=Wj$, $r=Wr_0$, $q=Wq_0$: the exact relations (6)–(8)
+contain no derivative of $W$ on $r_0,q_0$ (they come from brackets with the tangent $B,J$), and $r,q$ enter the
+estimates only through $Br,Tr,BQ,TQ$, which (6)–(8) express by $v,h,k_1$.
+
+Replace $\chi$ by $\chi_\sigma\chi$, where $\chi$ now equals one on $0\le s\le d$ and vanishes for $s\ge2d$, and
+$\chi_\sigma(s)=\chi_0(s/\sigma)$ vanishes for $s\le\sigma$ and equals one for $s\ge2\sigma$. Assume $b\ne0$ at
+points with $s>0$ arbitrarily near $S_0$; fix $d$ and a patch in $s\le d'<d$ with $|b|\ge c_0$, so
+$M_{\tau,\sigma}\ge c\,e^{-\tau\Phi(d')}$ for all small $\sigma$. All quantities are supported in
+$\sigma\le s\le2d$. The error terms are now of two kinds:
+
+- upper cutoff: as in X167, $O(e^{-\tau(\Phi(d)-\Phi(d'))})$ with any fixed number of derivatives;
+- lower cutoff: derivatives $\chi_\sigma^{(i)}=O(\sigma^{-i})$, $i\le m+2$ for the fixed order $m$ of X167 §5,
+  times derivatives of $b,u$ on $\sigma\le s\le2\sigma$, which are $O_N(\sigma^N)$ by flatness, times
+  $e^{-\tau\Phi}/M_{\tau,\sigma}\le C(\tau)$. For fixed $\tau$ they tend to zero as $\sigma\to0$.
+
+X167's argument yields a contradiction for one sufficiently large $\tau$, given error terms of the size of its
+upper-cutoff terms at that $\tau$. Fix such a $\tau$, then take $\sigma$ so small that the lower-cutoff terms are
+smaller than the upper ones. The constants in X167's estimates (4), (9)–(20) are those of the fixed collar and do
+not depend on $\sigma$. Contradiction; so $b=0$ on $0\le s<\delta'$, then $Bu=0$ and $u=0$. $\square$
+
+## Proof (b): case 2 with the weight $s^{-\tau}$
 
 **Step 0, coordinates and exact identities (X167 §1).** On the collar there are smooth angles with
 $B=g(s,\theta)D$, $D=\partial_{\theta_2}+\iota(s)\partial_{\theta_1}$, volume $H\,ds\,d\theta_1d\theta_2$, and
@@ -88,32 +121,42 @@ $Bu=0$, so $u$ is constant on the dense irrational tori with zero mean: $u=0$. $
 **What is used.** Killing: (1). Constant pressure on the side: (2). Shear: Steps 1 and 4. Flatness: no boundary
 terms at $S_0$ and finiteness of $M_\tau$. Nothing is assumed about local shear $\Omega(N,B,[N,B])$.
 
-**What is not proved.** The same statement with $p'\ne0$ on the side. X167 §§4–6 would have to be redone with
-$A=1/s$; the scalings in $\tau$ there use a bounded $A$. I expect it to hold under the local shear condition and
-did not check it.
+**What is not proved.** A torus where $\Omega(N,B,[N,B])$ has a zero and $p$ is not constant on the side: this is
+[ae364b1c](../../knowledge/graph/ae364b1c.md), in flat form. Proof (b) is not extended to pressure (X167 §§4–6
+use a bounded $A$ in their powers of $\tau$); proof (a) covers pressure under the local shear condition.
 
-## Corollary F2: sheared QS tori of revolution in constant pressure are rotational (smooth)
+## Corollary F2: sheared QS tori of revolution are rotational (smooth)
 
 Let $(B,p)$ be a smooth filling, $S=S_{s_0}$ an interior regular torus whose underlying set is invariant under the
-rotations about a line, with rotation field $R$, and $\iota'(s_0)\ne0$. Let $p$ be constant on a neighbourhood of
-$S$ (vacuum, or force-free with any smooth $\lambda(s)$). If $S$ is
+rotations about a line, with rotation field $R$, and $\iota'(s_0)\ne0$. Let $S$ be
 
-- transverse QA with finite transform, or
-- resonant QS (any helicity; then necessarily QA with $\iota(s_0)=0$),
+- (T) transverse QA with finite transform, **not** in the exceptional case
+  [rational transform, $dp\ne0$ on $S$, $\mathcal I=k(k+1)$ for an integer $k\ge2$] of
+  [5b9fce30](../../knowledge/graph/5b9fce30.md), or
+- (R) resonant QS (any helicity; then QA with $\iota(s_0)=0$, $dp=0$ on $S$ and $B=G\rho^{-2}\partial_\phi$ on
+  $S$, [8115bb9a](../../knowledge/graph/8115bb9a.md)).
 
-then $[R,B]=0$ and $Rs=0$ on a neighbourhood of $S$.
+Then on each side of $S$ on which either $p$ is constant near $S$ or $\Omega(N,B,[N,B])$ has no zero on $S$,
+$[R,B]=0$ and $Rs=0$ near $S$. In particular:
 
-*Proof.* Transverse QA: by [5b9fce30](../../knowledge/graph/5b9fce30.md)
-([X170 indicial.md](../X170/indicial.md)) at nonzero shear the defect $[R,B]$ is flat on $S$ unless the transform
-is rational, $dp\ne0$ on $S$ and $\mathcal I=k(k+1)$; $dp=0$ excludes the exception. Resonant: by
-[8115bb9a](../../knowledge/graph/8115bb9a.md) the defect is flat on $S$. Apply F1 on both sides. $\square$
+- **(F2a)** $p$ constant near $S$ (vacuum, or force-free with any smooth $\lambda(s)$): $B$ is rotational on a
+  neighbourhood of $S$. The exception in (T) does not occur since $dp=0$.
+- **(F2b)** any smooth pressure, $\Omega(N,B,[N,B])$ without zero on $S$: $B$ is rotational on a neighbourhood
+  of $S$.
 
-If $p$ is constant on one side only (so $dp=0$ on $S$), the field is rotational on that side; the other side
-follows from ff24018c case 1 when $\Omega(N,B,[N,B])$ has no zero on $S$.
+*Proof.* (T): by 5b9fce30 ([X170 indicial.md](../X170/indicial.md)) at nonzero shear the defect $[R,B]$ is flat on
+$S$ outside the exception. (R): by 8115bb9a the defect is flat on $S$. Apply Theorem F on each side. $\square$
 
-Consequence for the brief's (S): with constant pressure near $S$ and $\iota'(s_0)\ne0$, a QS torus of revolution
-(transverse QA or resonant) always has a rotational neighbourhood. In this class neither the strict nor the
-one-sided smooth version has an example, and the smooth answer equals the analytic one.
+What stays open for a QS torus of revolution with shear, smooth field: the exception in (T), where the defect
+has finite order $k\ge2$ on $S$; and a side with nonconstant pressure where $\Omega(N,B,[N,B])$ has a zero on $S$
+(ae364b1c). Helicities other than QA on a transverse torus of revolution are not covered by 8115bb9a: their trace
+need not be rotation-invariant, and they belong to the general case.
+
+Consequence for the brief's (S): the smooth one-sided version (rotation on one side of a sheared QS torus, lost
+on the other) is excluded whenever the far side has constant pressure near $S$ or $\Omega\ne0$ on $S$
+(ff24018c), and Theorem F excludes in the same cases a torus of revolution whose two sides are both
+non-symmetric. The flexibility of smooth fields that produced [5a842a33](../../knowledge/graph/5a842a33.md) is
+not available at such a torus.
 
 ## Theorem V: constant $\lambda$ (no shear hypothesis)
 
@@ -131,8 +174,9 @@ analyticity of $w$ on the connected set finishes. $\square$
 
 With 8115bb9a (a transverse QA torus of revolution, and a resonant QS torus of revolution, have rotation-invariant
 traces) this gives: for constant $\lambda$ near $S$, every such QS torus of revolution has a rotational
-neighbourhood, sheared or not, rational or not, smooth field. In vacuum a rotational neighbourhood with nested
-tori is $c\nabla\phi$, so a **transverse** QA torus of revolution does not exist in a vacuum collar at all.
+neighbourhood, sheared or not, rational or not, smooth field. In a vacuum **filling** a rotational field with nested tori is $c\nabla\phi$, so a transverse QA torus of
+revolution cannot lie in a connected vacuum region that reaches the axis. (In a vacuum collar around a
+current-carrying core it can; the field is then rotational near it.)
 
 On a collar with constant $\lambda$ the field is real analytic, so (S) and (A) differ there only through the
 field elsewhere, and the field near $S$ is determined by the trace $(S,B|_S)$ (same argument with two fields).
