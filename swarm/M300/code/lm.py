@@ -57,6 +57,72 @@ def jac(w, deflate=True, h=1e-25):
     return (r.imag / h).reshape(B, n, -1).transpose(0, 2, 1)
 
 
+def gn(w0, iters=60, deflate=True, verbose=False, delta0=0.2):
+    """Gauss-Newton with a separate cap on every singular direction.  Rows are scaled to norm 1, columns by
+    |w_i| + 0.02 (relative steps).  The step is -sum_i v_i (u_i . r)/s_i with each coefficient capped at delta: the
+    stiff directions take their full Newton step, the soft ones (singular values down to 1e-8) move at most delta
+    per iteration.  Returns w, scaled residual norm, |KC|, alive, final cap."""
+    w = np.array(w0, float)
+    B, n = w.shape
+    r, kn = F(w, deflate)
+    alive = np.all(np.isfinite(r), axis=1)
+    done = ~alive
+    dl = np.full(B, delta0)
+    cost = np.full(B, np.inf)
+    J = np.zeros((B, M, n))
+    D = np.ones((B, M))
+    need = alive.copy()
+    for it in range(iters):
+        ix = np.where(need & ~done)[0]
+        if len(ix):
+            Jn = jac(w[ix], deflate)
+            bad = ~np.all(np.isfinite(Jn.reshape(len(ix), -1)), axis=1)
+            Jn[bad] = 0.0
+            J[ix] = Jn
+            D[ix] = 1 / np.maximum(np.sqrt(np.sum(Jn**2, axis=2)), 1e-300)
+            cost[ix] = np.sum((r[ix] * D[ix])**2, axis=1)
+            done[ix[bad]] = True
+            alive[ix[bad]] = False
+            need[ix] = False
+        act = np.where(~done)[0]
+        if len(act) == 0:
+            break
+        C = np.abs(w[act]) + 0.02
+        Js = J[act] * D[act][:, :, None] * C[:, None, :]
+        rs = r[act] * D[act]
+        U, s, Vt = np.linalg.svd(Js, full_matrices=False)
+        a = -np.einsum('bij,bi->bj', U, rs) / np.maximum(s, 1e-300)
+        a = np.clip(a, -dl[act][:, None], dl[act][:, None])
+        d = np.einsum('bji,bj->bi', Vt, a) * C
+        wt = w[act] + d
+        rt, knt = F(wt, deflate)
+        ct = np.sum((rt * D[act])**2, axis=1)
+        ct = np.where(np.isfinite(ct), ct, np.inf)
+        ok = ct < cost[act]
+        a_ok = act[ok]
+        w[a_ok] = wt[ok]
+        r[a_ok] = rt[ok]
+        kn[a_ok] = knt[ok]
+        need[a_ok] = True
+        dl[a_ok] = np.minimum(dl[a_ok] * 1.5, 0.3)
+        dl[act[~ok]] *= 0.4
+        small = np.max(np.abs(a), axis=1) < 1e-9
+        done[act[(dl[act] < 1e-9) | (small & ok) | (np.sqrt(cost[act]) < 1e-14)]] = True
+        done[act[np.any(np.abs(w[act]) > 80, axis=1)]] = True
+        if verbose:
+            print('  it %2d: active %d, median scaled residual %.2e, min %.2e, median cap %.1e' % (it, len(act), np.sqrt(np.median(cost[act])), np.sqrt(np.min(cost[act])), np.median(dl[act])), flush=True)
+    ix = np.where(alive)[0]
+    res = np.full(B, np.inf)
+    if len(ix):
+        r2, kn2 = F(w[ix], deflate)
+        J2 = jac(w[ix], deflate)
+        D2 = 1 / np.maximum(np.sqrt(np.sum(J2**2, axis=2)), 1e-300)
+        res[ix] = np.sqrt(np.sum((r2 * D2)**2, axis=1))
+        kn[ix] = kn2
+    res = np.where(np.isfinite(res), res, np.inf)
+    return w, res, kn, alive
+
+
 def lm(w0, iters=60, deflate=True, verbose=False):
     """Returns w, scaled residual norm, |KC|, alive mask."""
     w = np.array(w0, float)
@@ -136,7 +202,9 @@ if __name__ == '__main__':
         W = w0[None] + eps * rng.normal(size=(ntry, 8)) * np.maximum(np.abs(w0), 0.05)[None]
         dfl = (sys.argv[6] != '0') if len(sys.argv) > 6 else True
         print('deflation of the Killing family: %s' % dfl)
-        w, res, kn, alive = lm(W, deflate=dfl, verbose=False)
+        solver = gn if (len(sys.argv) > 7 and sys.argv[7] == 'gn') else lm
+        print('solver: %s' % solver.__name__)
+        w, res, kn, alive = solver(W, deflate=dfl, verbose=False)
         dist = np.max(np.abs(w - w0[None]) / np.maximum(np.abs(w0), 0.05)[None], axis=1)
         print('eps = %g (relative, floor 0.05): %d starts, scaled residual < %g: %d;  %.0f s' % (eps, ntry, CAND, np.sum(res < CAND), time.time() - T0))
         for i in np.argsort(res)[:ntry]:

@@ -1,4 +1,4 @@
-STATUS 12:00 | now: engine B (batched shooting with exact derivatives) being validated on the conic; then basin test and scan | since last: engine A (Taylor at Fix) validated on conic and P*; both are isolated in V_sigma (rank 8, mpmath) but extremely soft; float multistart on Taylor conditions has no power (basin of the conic about 1e-3) | next: basin of the conic under shooting, scan, P* orbit, result.md
+STATUS 12:40 | now: classifying scan end points in mpmath; resumed on Opus after the Fable stop (12:19-12:35), deadline 15:25 | since last: scans of box B with engines A (1440 starts) and B (624 starts) stopped at the session break; best end points lie on two degenerate loci (W = gam = 0 with hF = hFF = 0; Q -> 0) | next: polish_mp.py on the non-degenerate candidates, deflated rescan, result.md
 
 # M300 notes
 
