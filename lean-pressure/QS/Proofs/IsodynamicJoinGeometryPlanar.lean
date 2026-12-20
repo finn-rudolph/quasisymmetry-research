@@ -24,8 +24,14 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-! J1.6.2–4 in one variable (M280 `proofs/B4.5_J1.md` §1), lane M305.
 
 The meridian curve of the join satisfies `x' = 2q`, `q' = c'(x)`, `z' = -U(x)` with `q² = c(x)`,
-`U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`, and stays in `a ≤ x ≤ b`. At a turn (`q = 0`) the
-orbit is reflected: uniqueness for the system `(x, q)' = (2q, c'(x))`, Lipschitz on `[a, b] × ℝ`. -/
+`U = K - P x / 2`, `c(r) = r F₀ - A² - r U(r)²`, and stays in `a ≤ x ≤ b`, with bounded `z`.
+* `planar_turn_after`: turns (`q = 0`) occur after every time.
+* `planar_reflect`: at a turn the orbit is reflected (uniqueness for `(x, q)' = (2q, c'(x))`,
+  Lipschitz on `[a, b] × ℝ`).
+* `planar_next_turn`, `planar_arc`: turns are isolated; an arc from `x = a` to `x = b`.
+* `planar_close`: `x` is periodic and bounded `z` forces equal heights at the turns (no improper
+  integral `∫ U/√c`).
+* `planar_graph`, `planar_two_graphs`: the range of `(x, z)` is two graphs `z_c ± h`. -/
 
 public section
 

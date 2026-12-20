@@ -47,7 +47,9 @@ Route (departures from B4.5_J1 in brackets):
 * J1.6.2–4 [reduced to one variable: the Boozer rows give `B = DX(u)β̂`, `R = DX(u)γ` with
   constant `β̂, γ`, so the meridian is the range of `t ↦ (x, z)(X(tβ̂))`, along which `x' = 2q`,
   `q' = c'(x)`, `z' = -U`; `meridian_two_graphs`].
-* The one-variable step `planar_two_graphs` is in `IsodynamicJoinGeometryPlanar`. -/
+* The one-variable step `planar_two_graphs` is in `IsodynamicJoinGeometryPlanar` [turns after every
+  time, reflection at a turn by ODE uniqueness, closing from bounded height; no improper
+  integrals]. -/
 
 namespace QS.IsodynamicJoin
 
