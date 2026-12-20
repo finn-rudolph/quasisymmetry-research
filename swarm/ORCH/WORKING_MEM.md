@@ -99,6 +99,11 @@ overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as
    M290 (the user: OPEN_QUESTIONS Question 4, **Opus max**, with brief writer) brief writer started 10:00.
 17. M289 RUNNING 10:01 (10-11). For the round's close: OPEN_QUESTIONS 2.a/2.b/2.c's smooth "yes"/"no" rest on X167, which is
    axisymmetric on its QS interval: say so (M281's and M289's brief writers).
+18. **10:12** M280 reviewed (Opus): split, B4.1a-d, B4.2, B4.3, B4.4a, J1, J2 (new shear route), C ACCEPTED; forwarded
+   to X317, M286 (narrowed to analysis/conventions), M287 (test the two shortcuts first), M288, M289. For the close:
+   REVIEW proposes extending 0eb11dc3 to finite order >= 3 and a new fact (zero shear at order exactly two). M285 (B3)
+   merged 91a4dd8. X315 PAUSED for X315/weights SUB 33833117. When X317 freezes: Opus proof writers for
+   B4.1a-d, B4.2, B4.3, B4.4a, J1, J2, C.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
