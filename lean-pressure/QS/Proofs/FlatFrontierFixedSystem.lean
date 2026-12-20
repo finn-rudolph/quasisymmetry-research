@@ -40,19 +40,15 @@ theorem allows (hε : 0 < ε) (hL : 0 < L)
 
 theorem allowsM (hε : 0 < ε) (hL : 0 < L)
     (hr : ∀ {f}, Est P f → Est R f) : Accepts ε L P (extend (Basic ε L R) dm) :=
-  ⟨(basic hε hL R).extend md hε,
-    fun hf he => ⟨⟨hf,hr he.val⟩,md.regular hε hf,hr he.m⟩⟩
+  (allows hε hL hr).M hε
 
 theorem allowsMM (hε : 0 < ε) (hL : 0 < L)
     (hr : ∀ {f}, Est P f → Est R f) : Accepts ε L P (extend (extend (Basic ε L R) dm) dm) :=
-  ⟨((basic hε hL R).extend md hε).extend md hε,fun hf he =>
-    ⟨(allowsM hε hL hr).error hf he,⟨md.regular hε hf,hr he.m⟩,
-      md.regular hε (md.regular hε hf),hr he.mm⟩⟩
+  (allowsM hε hL hr).M hε
 
 theorem allowsX (hε : 0 < ε) (hL : 0 < L)
     (hr : ∀ {f}, Est P f → Est R f) : Accepts ε L P (extend (Basic ε L R) chartX) :=
-  ⟨(basic hε hL R).extend xd hε,
-    fun hf he => ⟨⟨hf,hr he.val⟩,xd.regular hε hf,hr he.X⟩⟩
+  (allows hε hL hr).X hε
 
 /-- Fixed frequency fields. Here `p` denotes the amplitude Pe and `s` is the
 pulled-back sigma. The source h is also pulled back. -/
@@ -173,7 +169,7 @@ theorem xs : Basic ε L (loss P) (chartX w.s) :=
   ⟨xd.regular h.width h.s.1, h.xs_active.glue h.inactive.lose⟩
 
 /-- Another circuit inverse after differentiating the u equation. Its two
-powers of loss are harmless in the sixth normalized observation. -/
+powers of loss fit the differentiated constraint when b²ψ ≥ 1. -/
 theorem xu : Est (loss (loss P)) (chartX w.u) := by
   have hu := allowsX h.width h.length (P := P) Est.lose
   obtain ⟨hy,hd,-,-⟩ := h.first
