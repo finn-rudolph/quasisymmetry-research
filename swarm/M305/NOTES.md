@@ -1,4 +1,4 @@
-STATUS 12:36 | now: reassessing J1.3 / J1.6.2-4 | since last: J1.6.1 turn_second_derivative proved pointwise; J1.proof depends on 2 named sorry lemmas (J1.3 pairing_ne_zero_on_join, J1.6.2-4 meridian_two_graphs) + inherited B4.1a/B4.1d stubs | next: try J1.3 or partial J1.6.2-4, result.md by 15:00
+STATUS 13:12 | now: result.md written; done unless time allows more | since last: J1.3 proved without area (max of z + nu q + mu q/x); J1.proof depends only on meridian_two_graphs (J1.6.2-4) + inherited B4.1a/B4.1d stubs; open lemma now takes all join facts | next: commit, sync
 
 # M305 notes (J1 `QS.IsodynamicJoinGeometry`)
 
@@ -15,6 +15,9 @@ Plan (route, departures from B4.5_J1 marked *):
 - J1.4: h = ⟨B,e⟩ - P x/2 has zero derivative along B (force balance) and along R ([Z,B] = σB, σ = 0 on S by
   B4.1d `TranslationDefect.proof`), hence along DX(u)(·); constant on S through the chart.
 - J1.5, J1.7: one-variable cubic lemma (file IsodynamicJoinGeometryCubic).
+- * J1.3: if A = 0, H = z + ν q + μ q/x (q = ⟨G,e⟩) has B·∇H ≠ 0 on S (j13_algebra); fails at max of H.
+- * J1.6.1: pointwise at each turn (⟨DG(B),e⟩ = c'(x), ⟨DG(R),e⟩ = 0).
+- J1.6.2-4 open (meridian_two_graphs); route without improper integrals in result.md §4.
 
 Files (lean-pressure/QS/Proofs/): IsodynamicJoinGeometryCubic (J1.5/J1.7, proved), IsodynamicJoinGeometryLeaf (vector
 algebra, tangent = range DX, Lagrange; proved), IsodynamicJoinGeometryLocal (derivatives of x, ρ; normal derivative along
