@@ -1,4 +1,4 @@
-STATUS 14:11 | now: merged origin/swarm (C, J1 proved); rebuilt and rechecked | since last: result.md final; after merge only J2 inherited | next: commit, sync; idle checks until the deadline
+STATUS 14:13 | now: done; result.md final (efb2cd9) | since last: merged origin/swarm, rebuilt, axioms (only J2 inherited), docstrings | next: none (lane finished)
 
 # M310 notes (B4.5 `QS.FlatFrontier`)
 
