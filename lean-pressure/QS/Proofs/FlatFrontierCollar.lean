@@ -26,13 +26,15 @@ Open: `exists_productChart`, the product chart `χ(ψ, m, φ) = T_φ Fl^X_ψ(γ�
 `X = ∇ψ̄/|∇ψ̄|²`, `ψ̄` the rotation mean of `Ψ`, `γ₀` the meridian of the join by arclength, on
 `[-ε, ε] × ℝ²` inside a given collar `W` (`IsProductChart`).
 
-Proved: `Z = R` on the join by continuity from below, so the join is invariant under every
-rotation (`join_invariant`, by ZeroJoinTorus; this is the use of B4.1c in M280, which is not
-needed); the collar `W`, a thickening of the join (`exists_collar`); the rotation mean `ψ̄` is
-smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there (`FlatFrontierMean`), and
-`dψ̄ ≠ 0` on a smaller collar (`exists_subcollar`), and `∇ψ̄` is equivariant there; the slabs are compact (one
-period of both angles covers them, by the fibers), so the slab maxima `F_τ = max_{D_τ} |Z - R|`
-exist (`IsProductChart.isGreatest_slab`). -/
+Proved:
+* `Z = R` on the join by continuity from below, so the join is invariant under every rotation
+  (`join_invariant`, by ZeroJoinTorus; M280 cites B4.1c here, which is not needed);
+* the collar `W`, a thickening of the join (`exists_collar`);
+* the rotation mean `ψ̄` is smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there
+  (`FlatFrontierMean`), `dψ̄ ≠ 0` on a smaller collar (`exists_subcollar`), and `∇ψ̄` is
+  equivariant there;
+* the slabs are compact (one period of both angles covers them, by the fibers), so the slab
+  maxima `F_τ = max_{D_τ} |Z - R|` exist (`IsProductChart.isGreatest_slab`). -/
 
 public section
 
@@ -64,13 +66,12 @@ structure IsProductChart (d : FlatCollar) : Prop where
     (‖gradient d.mean (d.χ u)‖ ^ 2)⁻¹ • gradient d.mean (d.χ u)
 
 /-- **The product chart** (M280 proofs/B4.5 §1, "Product chart"; §4, choice 1).
-For a frontier setting with the known side below, positive speed, the radial primitive vanishing
-on the join, the pairing profile in flux and the form `l`, with `Z = R` on the rotation-invariant
-join, a rotation-invariant collar `W ⊆ V` of the join off the axis, and the rotation mean
-`ψ̄ = d.mean` smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there and `dψ̄ ≠ 0`
-on `W`, and `∇ψ̄` rotation equivariant on `W`, there are a
-meridian length `L`, a width `ε` and the product chart `χ` into `W`. The slab maxima `F` play
-no part. -/
+Given a frontier setting with the known side below, positive speed, the radial primitive
+vanishing on the join, the pairing profile in flux and the form `l`; `Z = R` on the
+rotation-invariant join; a rotation-invariant collar `W ⊆ V` of the join off the axis; and the
+rotation mean `ψ̄ = d.mean`, smooth on `W`, invariant, zero on the join with `dψ̄ = dΨ` there,
+`dψ̄ ≠ 0` on `W` and `∇ψ̄` equivariant on `W`: there are a meridian length `L`, a width `ε` and
+the product chart `χ` into `W`. The slab maxima `F` play no part. -/
 theorem exists_productChart (d : FlatCollar)
     (_hfront : FrontierSetting d.V d.B d.p d.s d.I d.X d.M d.N d.Φ d.Z d.o d.e d.t₀)
     (_hbelow : MatchesRotationOn d.V d.s (d.I ∩ Iio d.t₀) d.Z d.o d.e)
