@@ -22,8 +22,9 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
    All three are Killing-QS, so none is a non-Killing example. Among Euclidean images of symmetric fields these are
    the only ones whose decomposition about the axis has exactly two symmetry classes (Prop. B5). Vacuum has none. Every
    other sum tested is not weakly QS (exact certificates, §5.4–5.5). These certificates cover all amplitudes, except
-   for a few $\gamma=0$ pairs that are certified only at sample amplitudes (§8). The small-amplitude exception of the
-   proved theorem B1, the infinitesimal translation mode, is exactly the first-order shadow of E3.
+   for a few $\gamma=0$ pairs that are certified only at sample amplitudes (§8). A random census of 354 further pairs,
+   with $m\le8$, rational $k$ and all $N_j,M_n$ for $j,n\le5$, found no other exception. The small-amplitude exception of
+   the proved theorem B1, the infinitesimal translation mode, is exactly the first-order shadow of E3.
 2. **(A1) holds (proof, §2).** If $\mathbf u$ is shared and the sum is weakly QS with the same $\mathbf u$, then
    $h_{\mathbf u}=0$ wherever $\mathbf B_1,\mathbf B_2,\mathbf u$ are independent. A three-dimensional isotropic span is
    impossible. Without the condition $\mathbf B_i\cdot\mathbf u=C_i(\psi_i)$ the statement fails pointwise.
@@ -47,9 +48,10 @@ $H=\mathbf B(G)$, $T=\det(\nabla F,\nabla G,\nabla H)$. $\Sigma$ is a flux surfa
      - order 4 when $k_1=0$: an explicit $c_{13}$;
      - order 4 when $|k_1|=|k_2|$: $T_4=-4b^5k^2\,d\varphi_z\wedge d\varphi\wedge d(4|\nabla\varphi_z|^2-5k^2|\nabla\varphi|^2)$.
    - **Edge principle (proof).** For finite mode sums the top Fourier coefficients of $T$ do not involve $B_0$ or the
-     amplitudes. Certified nonzero for 385 Beltrami pairs, 378 vacuum pairs and 86 of 91 pairs with a $\gamma=0$
-     mode $M_n$, so for each of them $T\not\equiv0$ for every amplitude pair and every
-     $(\partial_z,\partial_\theta)$-invariant background.
+     amplitudes. Certified nonzero for 385 Beltrami pairs, 378 vacuum pairs, 86 of 91 pairs with a $\gamma=0$ mode
+     $M_n$, and 338 of the 354 census pairs. So for each of them $T\not\equiv0$ for every amplitude pair and every
+     $(\partial_z,\partial_\theta)$-invariant background. The pairs not covered are the structural $\gamma=0$ pairs
+     $(N_0,N_j)$, $(N_0,M_n)$ and $(N_j,M_0)$.
 5. **Different axes.**
    - Fields about the same circle or helix share their symmetry, so in a linear class their sums are QS (proof, §5.8).
    - For summands about different axes, the first-order obstruction is $\mathbf K_1(\Phi)\ne0$ (Lemma B7, proof).
@@ -539,7 +541,8 @@ directions differ?").
   $(a,\beta)$. The non-Killing part of $h_{\mathbf u}$ is invisible on the flux surfaces exactly when
   $\mathbf u(|\mathbf u|^2)=0$.
 - **Proof at small amplitude, exact evidence otherwise.** Quasisymmetry of a sum with different symmetries fails
-  already at the first nontrivial order, unless a summand is an infinitesimal Euclidean motion of the background.
+  already at the first nontrivial order (order 2 for Beltrami on $L$, B1; order 3 or 4 in vacuum, B2), unless a summand
+  is an infinitesimal Euclidean motion of the background.
   The obstruction is "symmetric up to a Euclidean motion"; this is the pattern of E1–E3 and Lemma B7.
 - **Heuristic.** QS solutions near a symmetric one carry no linear structure beyond the Euclidean orbit and the
   flux-function freedoms $(a,\beta,f)$. This matches M275 §11 (data-rigid fields have only rigid motions as operations).
