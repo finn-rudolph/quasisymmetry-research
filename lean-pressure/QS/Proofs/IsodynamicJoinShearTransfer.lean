@@ -22,6 +22,7 @@ import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FunProp
 
 /-! The transfer of J2 (`QS.JoinShear.shear_formula`), lane M323: M286 `J2_leanready.md` §7
 (7.1–7.5) and §4 (C.0–C.4).
@@ -392,23 +393,61 @@ theorem meridian_speed_sq (R B : E3) (μ ν : ℝ) (hR : ‖R‖ ≠ 0) :
   simp only [norm_sq_eq_sum3, inner_eq_sum3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 
-/-- **Return of the height** (M286 C.4, M280 transfer Step 3; the 1D half of the first return).
-`(f, g)` solves J1's planar system on the oval `g² = c(f)`, `f ∈ [a, b]`, and `z' = H(f)`. If
-`(f, g)` returns at `ϑ₁ ∈ (0, 2π)` and `(f, g, z)` returns at `2π`, then `z` returns at `ϑ₁`.
-Route: the field `(2μg, μc'(f))` has no zero on the oval (simple roots), so a return makes
-`(f, g)` `ϑ₁`-periodic (uniqueness, locally Lipschitz field); the periods form `Tℤ` with `T > 0`;
-`z(ϑ + T) - z(ϑ)` is a constant `D`, and `z(2π) = z(0)` with `2π ∈ Tℤ` gives `D = 0`. -/
-theorem loop_return_height {F₀ A K P x₀ a b μ : ℝ} (hP : P ≠ 0) (hx₀ : x₀ < a) (hab : a < b)
-    (hμ : μ ≠ 0) (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b)
-    {f g z : ℝ → ℝ} (H : ℝ → ℝ) (hH : Continuous H)
-    (hf : ∀ ϑ, HasDerivAt f (2 * μ * g ϑ) ϑ)
-    (hg : ∀ ϑ, HasDerivAt g
-      (μ * (F₀ - (K - P * f ϑ / 2) ^ 2 + f ϑ * P * (K - P * f ϑ / 2))) ϑ)
-    (hgc : ∀ ϑ, g ϑ ^ 2 = cubic F₀ A K P (f ϑ)) (hfab : ∀ ϑ, f ϑ ∈ Set.Icc a b)
-    (hz : ∀ ϑ, HasDerivAt z (H (f ϑ)) ϑ)
-    (hper : f (2 * Real.pi) = f 0 ∧ g (2 * Real.pi) = g 0 ∧ z (2 * Real.pi) = z 0)
-    {ϑ₁ : ℝ} (hϑ₁ : ϑ₁ ∈ Set.Ioo 0 (2 * Real.pi)) (hret : f ϑ₁ = f 0 ∧ g ϑ₁ = g 0) :
-    z ϑ₁ = z 0 := sorry
+/-- The cubic of J1 with the three roots, factored (the Vandermonde argument of J1.5). -/
+theorem cubic_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
+    cubic F₀ A K P r = P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
+  have hc : ∀ r, cubic F₀ A K P r = r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 := cubic_eq F₀ A K P
+  have hE : ∀ r, cubic F₀ A K P r + P ^ 2 / 4 * ((r - x₀) * (r - a) * (r - b)) =
+      (K * P - P ^ 2 / 4 * (x₀ + a + b)) * r ^ 2 +
+        (F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b)) * r +
+        (-A ^ 2 - P ^ 2 / 4 * (x₀ * a * b)) := by
+    intro r; rw [hc]; ring
+  generalize K * P - P ^ 2 / 4 * (x₀ + a + b) = α at hE
+  generalize F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b) = β at hE
+  generalize -A ^ 2 - P ^ 2 / 4 * (x₀ * a * b) = γ at hE
+  have e0 : α * x₀ ^ 2 + β * x₀ + γ = 0 := by
+    rw [← hE, (hroots x₀).2 (Or.inl rfl)]; ring
+  have ea : α * a ^ 2 + β * a + γ = 0 := by
+    rw [← hE, (hroots a).2 (Or.inr (Or.inl rfl))]; ring
+  have eb : α * b ^ 2 + β * b + γ = 0 := by
+    rw [← hE, (hroots b).2 (Or.inr (Or.inr rfl))]; ring
+  have hx₀a' : x₀ - a ≠ 0 := by linarith
+  have hab' : a - b ≠ 0 := by linarith
+  have hx₀b : x₀ - b ≠ 0 := by linarith
+  have l1 : α * (x₀ + a) + β = 0 := by
+    have : (x₀ - a) * (α * (x₀ + a) + β) = 0 := by linear_combination e0 - ea
+    exact (mul_eq_zero.1 this).resolve_left hx₀a'
+  have l2 : α * (a + b) + β = 0 := by
+    have : (a - b) * (α * (a + b) + β) = 0 := by linear_combination ea - eb
+    exact (mul_eq_zero.1 this).resolve_left hab'
+  have hα0 : α = 0 := by
+    have : (x₀ - b) * α = 0 := by linear_combination l1 - l2
+    exact (mul_eq_zero.1 this).resolve_left hx₀b
+  have hβ0 : β = 0 := by rw [hα0] at l1; linarith
+  have hγ0 : γ = 0 := by rw [hα0, hβ0] at e0; linarith
+  have := hE r
+  rw [hα0, hβ0, hγ0] at this
+  linear_combination this
+
+/-- The derivative of the factored cubic. -/
+theorem cubic_deriv_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
+    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
+    F₀ - (K - P * r / 2) ^ 2 + r * P * (K - P * r / 2) =
+      P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a)) := by
+  have h1 := QS.IsodynamicJoin.hasDerivAt_cubic F₀ A K P r
+  have hfun : (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) =
+      fun r => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
+    funext r; rw [← cubic_eq]; exact cubic_factor hx₀a hab hroots r
+  rw [hfun] at h1
+  have h2 : HasDerivAt (fun r : ℝ => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)))
+      (P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a))) r := by
+    have h := ((((hasDerivAt_id r).sub_const x₀).mul ((hasDerivAt_id r).sub_const a)).mul
+      ((hasDerivAt_const r b).sub (hasDerivAt_id r))).const_mul (P ^ 2 / 4)
+    convert h using 1
+    · funext y; simp only [Pi.mul_apply, Pi.sub_apply, id]
+    · simp only [Pi.mul_apply, Pi.sub_apply, id]; ring
+  exact h1.unique h2
 
 /-- **The meridian loop of the join** (M280 J1.6.2, M286 C.4). Along `γ(ϑ) = X t₀ (u₀ + ϑ k')`,
 `f = x ∘ γ` and `g = ⟨B × Z, e⟩ ∘ γ` solve J1's planar system with a constant time change `μ`. The
@@ -585,7 +624,7 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
       rw [himg] at h
       rw [hfdef]; exact h
     have hzd : ∀ ϑ, HasDerivAt (fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • k') - o) e)
-        (-(μ * (K - P * f ϑ / 2))) ϑ := by
+        (-(K - P * f ϑ / 2) * μ) ϑ := by
       intro ϑ
       have hy := hmem (u₀ + ϑ • k')
       have hBe := (QS.IsodynamicJoin.inner_fderiv_G_B hset hknown hjet P F₀ K
@@ -605,9 +644,11 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
         inner ℝ (X t₀ (u₀ + (0 : ℝ) • k') - o) e := by rw [hper]
     have hzr := loop_return_height (f := f)
       (g := fun ϑ => inner ℝ (cross (B (X t₀ (u₀ + ϑ • k'))) (Z (X t₀ (u₀ + ϑ • k')))) e)
-      (z := fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • k') - o) e) hP (by linarith) hab hμ0 hroots
-      (fun x => -(μ * (K - P * x / 2))) (by fun_prop) hfd hgd hgc hfab hzd
-      ⟨hfper, hgper, hzper⟩ hϑ₁ hc
+      (l := fun _ => μ) (z := fun ϑ => inner ℝ (X t₀ (u₀ + ϑ • k') - o) e) hP (by linarith) hab
+      continuous_const (fun _ => hμ0) hfd
+      (fun ϑ => by rw [← cubic_deriv_factor (by linarith) hab hroots]; exact hgd ϑ)
+      (fun ϑ => (hgc ϑ).trans (cubic_factor (by linarith) hab hroots (f ϑ))) hfab
+      (fun x => -(K - P * x / 2)) (by fun_prop) hzd ⟨hfper, hgper, hzper⟩ hc
     have h0 : u₀ + (0 : ℝ) • k' = u₀ := by simp
     obtain ⟨m, hm⟩ := meridian_same_orbit V B p s I X M N Φ Z o e t₀ hset hknown u₀ i j hij ϑ₁
       (hS _ (hmem u₀)).1 (by have h := hc.1; rw [hfdef, hfdef, h0] at h; exact h)
@@ -632,62 +673,6 @@ theorem meridian_loop (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set �
     have hf0 : 0 < f ϑ := by rw [hfdef]; positivity
     rw [Real.sqrt_div' _ hf0.le, Real.sqrt_mul (sq_nonneg μ), Real.sqrt_sq_eq_abs]
     ring_nf
-
-/-- The cubic of J1 with the three roots, factored (the Vandermonde argument of J1.5). -/
-theorem cubic_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
-    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
-    cubic F₀ A K P r = P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
-  have hc : ∀ r, cubic F₀ A K P r = r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2 := cubic_eq F₀ A K P
-  have hE : ∀ r, cubic F₀ A K P r + P ^ 2 / 4 * ((r - x₀) * (r - a) * (r - b)) =
-      (K * P - P ^ 2 / 4 * (x₀ + a + b)) * r ^ 2 +
-        (F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b)) * r +
-        (-A ^ 2 - P ^ 2 / 4 * (x₀ * a * b)) := by
-    intro r; rw [hc]; ring
-  generalize K * P - P ^ 2 / 4 * (x₀ + a + b) = α at hE
-  generalize F₀ - K ^ 2 + P ^ 2 / 4 * (x₀ * a + x₀ * b + a * b) = β at hE
-  generalize -A ^ 2 - P ^ 2 / 4 * (x₀ * a * b) = γ at hE
-  have e0 : α * x₀ ^ 2 + β * x₀ + γ = 0 := by
-    rw [← hE, (hroots x₀).2 (Or.inl rfl)]; ring
-  have ea : α * a ^ 2 + β * a + γ = 0 := by
-    rw [← hE, (hroots a).2 (Or.inr (Or.inl rfl))]; ring
-  have eb : α * b ^ 2 + β * b + γ = 0 := by
-    rw [← hE, (hroots b).2 (Or.inr (Or.inr rfl))]; ring
-  have hx₀a' : x₀ - a ≠ 0 := by linarith
-  have hab' : a - b ≠ 0 := by linarith
-  have hx₀b : x₀ - b ≠ 0 := by linarith
-  have l1 : α * (x₀ + a) + β = 0 := by
-    have : (x₀ - a) * (α * (x₀ + a) + β) = 0 := by linear_combination e0 - ea
-    exact (mul_eq_zero.1 this).resolve_left hx₀a'
-  have l2 : α * (a + b) + β = 0 := by
-    have : (a - b) * (α * (a + b) + β) = 0 := by linear_combination ea - eb
-    exact (mul_eq_zero.1 this).resolve_left hab'
-  have hα0 : α = 0 := by
-    have : (x₀ - b) * α = 0 := by linear_combination l1 - l2
-    exact (mul_eq_zero.1 this).resolve_left hx₀b
-  have hβ0 : β = 0 := by rw [hα0] at l1; linarith
-  have hγ0 : γ = 0 := by rw [hα0, hβ0] at e0; linarith
-  have := hE r
-  rw [hα0, hβ0, hγ0] at this
-  linear_combination this
-
-/-- The derivative of the factored cubic. -/
-theorem cubic_deriv_factor {F₀ A K P x₀ a b : ℝ} (hx₀a : x₀ < a) (hab : a < b)
-    (hroots : ∀ r, cubic F₀ A K P r = 0 ↔ r = x₀ ∨ r = a ∨ r = b) (r : ℝ) :
-    F₀ - (K - P * r / 2) ^ 2 + r * P * (K - P * r / 2) =
-      P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a)) := by
-  have h1 := QS.IsodynamicJoin.hasDerivAt_cubic F₀ A K P r
-  have hfun : (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2) =
-      fun r => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)) := by
-    funext r; rw [← cubic_eq]; exact cubic_factor hx₀a hab hroots r
-  rw [hfun] at h1
-  have h2 : HasDerivAt (fun r : ℝ => P ^ 2 / 4 * ((r - x₀) * (r - a) * (b - r)))
-      (P ^ 2 / 4 * ((r - a) * (b - r) + (r - x₀) * (b - r) - (r - x₀) * (r - a))) r := by
-    have h := ((((hasDerivAt_id r).sub_const x₀).mul ((hasDerivAt_id r).sub_const a)).mul
-      ((hasDerivAt_const r b).sub (hasDerivAt_id r))).const_mul (P ^ 2 / 4)
-    convert h using 1
-    · funext y; simp only [Pi.mul_apply, Pi.sub_apply, id]
-    · simp only [Pi.mul_apply, Pi.sub_apply, id]; ring
-  exact h1.unique h2
 
 /-- **Integrals over the meridian of the join** (M286 C.4, M280 transfer Step 3), from
 `meridian_loop` and `loop_integral`: `∫ h(x) dl = ∫_a^b h G/(2ρ√c) dx` on each of the two arcs, and

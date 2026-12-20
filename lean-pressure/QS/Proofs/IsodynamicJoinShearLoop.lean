@@ -182,6 +182,84 @@ theorem meridianX_mem {a b : ℝ} (hab : a ≤ b) (t : ℝ) : meridianX a b t �
   have h2 := Real.cos_le_one t
   constructor <;> nlinarith
 
+/-- **Return of the height** (M286 C.4 in one variable, the 1D half of the first return of the
+meridian loop). If `(f, g)` returns at `ϑ₁` and `(f, g, z)` at `2π`, with `z' = H(f) λ`, then `z`
+returns at `ϑ₁`. The angle `φ` of `loop_angle` advances by `2πk₁` and by `2πk₂ ≠ 0` (it is
+strictly monotone); `z = z(0) + ∫_{φ(0)}^{φ} G` with `G = H(meridianX)/(|P| √(meridianX - x₀))`
+`2π`-periodic, so `z(2π) - z(0) = k₂ I = 0` gives `I = 0` and `z(ϑ₁) - z(0) = k₁ I = 0`. -/
+theorem loop_return_height {P x₀ a b : ℝ} (hP : P ≠ 0) (hx₀ : x₀ < a) (hab : a < b)
+    {f g l z : ℝ → ℝ} (hl : Continuous l) (hl0 : ∀ ϑ, l ϑ ≠ 0)
+    (hf : ∀ ϑ, HasDerivAt f (2 * l ϑ * g ϑ) ϑ)
+    (hg : ∀ ϑ, HasDerivAt g (l ϑ * (P ^ 2 / 4 * ((f ϑ - a) * (b - f ϑ) + (f ϑ - x₀) * (b - f ϑ) -
+      (f ϑ - x₀) * (f ϑ - a)))) ϑ)
+    (hgc : ∀ ϑ, g ϑ ^ 2 = P ^ 2 / 4 * ((f ϑ - x₀) * (f ϑ - a) * (b - f ϑ)))
+    (hfab : ∀ ϑ, f ϑ ∈ Icc a b) (H : ℝ → ℝ) (hH : Continuous H)
+    (hz : ∀ ϑ, HasDerivAt z (H (f ϑ) * l ϑ) ϑ)
+    (hper : f (2 * π) = f 0 ∧ g (2 * π) = g 0 ∧ z (2 * π) = z 0)
+    {ϑ₁ : ℝ} (hret : f ϑ₁ = f 0 ∧ g ϑ₁ = g 0) : z ϑ₁ = z 0 := by
+  obtain ⟨φ, hφ', hcos, hsin⟩ := loop_angle hP hx₀ hab hl hf hg hgc hfab
+  have hP' : 0 < |P| := abs_pos.2 hP
+  have hpi := Real.pi_pos
+  have hfx : ∀ ϑ, 0 < f ϑ - x₀ := fun ϑ => by linarith [(hfab ϑ).1]
+  have hfc : Continuous f := continuous_iff_continuousAt.2 fun ϑ => (hf ϑ).continuousAt
+  have hfm : ∀ ϑ, f ϑ = meridianX a b (φ ϑ) := by
+    intro ϑ; unfold meridianX; rw [hcos ϑ]; field_simp; ring
+  -- returns of `(f, g)` are returns of the angle mod `2π`
+  have hang : ∀ ϑ, f ϑ = f 0 → g ϑ = g 0 → ∃ k : ℤ, φ ϑ - φ 0 = 2 * π * k := by
+    intro ϑ h1 h2
+    have hC2 : cos (φ ϑ) = cos (φ 0) := by rw [hcos, hcos, h1]
+    have hS2 : sin (φ ϑ) = sin (φ 0) := by rw [hsin, hsin, h1, h2]
+    exact Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (Real.Angle.cos_sin_inj hC2 hS2)
+  -- the height as an integral over the angle
+  set G : ℝ → ℝ := fun θ => H (meridianX a b θ) / (|P| * √(meridianX a b θ - x₀)) with hG
+  have hmc : Continuous (meridianX a b) := by unfold meridianX; fun_prop
+  have hmx : ∀ θ, 0 < meridianX a b θ - x₀ := fun θ => by
+    linarith [(meridianX_mem hab.le θ).1]
+  have hGc : Continuous G :=
+    (hH.comp hmc).div (continuous_const.mul (Real.continuous_sqrt.comp (hmc.sub continuous_const)))
+      (fun θ => (mul_pos hP' (Real.sqrt_pos.2 (hmx θ))).ne')
+  have hGper : Function.Periodic G (2 * π) := by
+    intro θ; simp only [hG]; unfold meridianX; rw [Real.cos_add_two_pi]
+  have hωc : Continuous (fun ϑ => l ϑ * |P| * √(f ϑ - x₀)) :=
+    (hl.mul continuous_const).mul (Real.continuous_sqrt.comp (hfc.sub continuous_const))
+  have hzφ : ∀ ϑ, z ϑ - z 0 = ∫ θ in φ 0..φ ϑ, G θ := by
+    intro ϑ
+    rw [← intervalIntegral.integral_comp_mul_deriv (fun x _ => hφ' x) hωc.continuousOn hGc,
+      ← intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hz x)
+        (((hH.comp hfc).mul hl).intervalIntegrable _ _)]
+    apply intervalIntegral.integral_congr
+    intro x _
+    simp only [Function.comp, hG]
+    rw [← hfm x]
+    have := Real.sqrt_pos.2 (hfx x)
+    field_simp
+  have hsum : ∀ k : ℤ, ∫ θ in φ 0..φ 0 + 2 * π * k, G θ = k * ∫ θ in φ 0..φ 0 + 2 * π, G θ := by
+    intro k
+    have h := hGper.intervalIntegral_add_zsmul_eq k (φ 0)
+      (fun t₁ t₂ => hGc.intervalIntegrable t₁ t₂)
+    rw [zsmul_eq_mul, zsmul_eq_mul] at h
+    rw [show φ 0 + 2 * π * k = φ 0 + k * (2 * π) by ring, h]
+  -- `φ` is strictly monotone, so the return at `2π` has `k₂ ≠ 0`
+  have hne : φ (2 * π) ≠ φ 0 := by
+    have hω0 : ∀ x, l x * |P| * √(f x - x₀) ≠ 0 := fun x =>
+      mul_ne_zero (mul_ne_zero (hl0 x) hP'.ne') (Real.sqrt_pos.2 (hfx x)).ne'
+    rcases sign_const hωc hω0 with h | h
+    · exact (strictMono_of_deriv_pos (fun x => by rw [(hφ' x).deriv]; exact h x)
+        (show (0 : ℝ) < 2 * π by positivity)).ne'
+    · exact (strictAnti_of_deriv_neg (fun x => by rw [(hφ' x).deriv]; exact h x)
+        (show (0 : ℝ) < 2 * π by positivity)).ne
+  obtain ⟨k₂, hk₂⟩ := hang (2 * π) hper.1 hper.2.1
+  obtain ⟨k₁, hk₁⟩ := hang ϑ₁ hret.1 hret.2
+  have hk₂0 : (k₂ : ℝ) ≠ 0 := by
+    intro h0; rw [h0, mul_zero, sub_eq_zero] at hk₂; exact hne hk₂
+  have hI : ∫ θ in φ 0..φ 0 + 2 * π, G θ = 0 := by
+    have h := hzφ (2 * π)
+    rw [hper.2.2, sub_self, show φ (2 * π) = φ 0 + 2 * π * k₂ by linarith, hsum k₂] at h
+    exact (mul_eq_zero.1 h.symm).resolve_left hk₂0
+  have h := hzφ ϑ₁
+  rw [show φ ϑ₁ = φ 0 + 2 * π * k₁ by linarith, hsum k₁, hI, mul_zero] at h
+  linarith
+
 /-- **The loop integral** (M286 C.4 in one variable): over one period of the planar system, with
 first return at `2π`, `∫₀^{2π} H(x) |λ| = (2/|P|) ∫₀^π H(meridianX a b t)/√(meridianX a b t - x₀)`. -/
 theorem loop_integral {P x₀ a b : ℝ} (hP : P ≠ 0) (hx₀ : x₀ < a) (hab : a < b) {f g l : ℝ → ℝ}
