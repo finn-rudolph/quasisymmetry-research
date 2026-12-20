@@ -78,16 +78,16 @@ theorem contDiffAt_fderiv_apply {f : E → ℂ} {x : E} (w : E) (hf : ContDiffAt
 
 end Local
 
-theorem strip_mono {a b : ℝ} (h : a ≤ b) : strip a ⊆ strip b :=
+public theorem strip_mono {a b : ℝ} (h : a ≤ b) : strip a ⊆ strip b :=
   fun _ hy => ⟨⟨hy.1.1, hy.1.2.trans h⟩, hy.2⟩
 
-theorem min_mem_Ioc {a b ε : ℝ} (ha : a ∈ Ioc 0 ε) (hb : b ∈ Ioc 0 ε) : min a b ∈ Ioc 0 ε :=
+public theorem min_mem_Ioc {a b ε : ℝ} (ha : a ∈ Ioc 0 ε) (hb : b ∈ Ioc 0 ε) : min a b ∈ Ioc 0 ε :=
   ⟨lt_min ha.1 hb.1, (min_le_left _ _).trans ha.2⟩
 
-theorem mem_Ioc_of_min_left {a b τ : ℝ} (h : τ ∈ Ioc 0 (min a b)) : τ ∈ Ioc 0 a :=
+public theorem mem_Ioc_of_min_left {a b τ : ℝ} (h : τ ∈ Ioc 0 (min a b)) : τ ∈ Ioc 0 a :=
   ⟨h.1, h.2.trans (min_le_left _ _)⟩
 
-theorem mem_Ioc_of_min_right {a b τ : ℝ} (h : τ ∈ Ioc 0 (min a b)) : τ ∈ Ioc 0 b :=
+public theorem mem_Ioc_of_min_right {a b τ : ℝ} (h : τ ∈ Ioc 0 (min a b)) : τ ∈ Ioc 0 b :=
   ⟨h.1, h.2.trans (min_le_right _ _)⟩
 
 /-! ### Rule 1 for signals -/
@@ -118,16 +118,21 @@ public theorem bound_add (d : FlatCollar) (k : ℝ) (S T : Set Signal)
       (contDiffAt_infty.mp (s₂ g hg y hy₂) i), add_mul]
     exact (norm_add_le _ _).trans (add_le_add (B₁ τ hτ₁ f hf y hy i hi) (B₂ τ hτ₂ g hg y hy i hi))
 
-/-- Rule 1, smooth coefficients with bounded derivatives on the fixed strip. -/
-public theorem bound_coeff (d : FlatCollar) (k : ℝ) (S : Set Signal) (hS : d.Bound k S)
-    (b : Signal) (hb : ∀ y ∈ strip d.ε, ContDiffAt ℝ ∞ b y)
-    (hbB : ∀ j : ℕ, ∃ C : ℝ, ∀ y ∈ strip d.ε, ‖iteratedFDeriv ℝ j b y‖ ≤ C) :
+/-- Rule 1, smooth coefficients with bounded derivatives on some strip. -/
+public theorem bound_coeff_on (d : FlatCollar) (k : ℝ) (S : Set Signal) (hS : d.Bound k S)
+    {ηb : ℝ} (hηb : ηb ∈ Ioc 0 d.ε)
+    (b : Signal) (hb : ∀ y ∈ strip ηb, ContDiffAt ℝ ∞ b y)
+    (hbB : ∀ j : ℕ, ∃ C : ℝ, ∀ y ∈ strip ηb, ‖iteratedFDeriv ℝ j b y‖ ≤ C) :
     d.Bound k ((fun f => b * f) '' S) := by
-  obtain ⟨⟨η₀, hη₀, s₀⟩, b₀⟩ := hS
+  obtain ⟨⟨η₀', hη₀', s₀'⟩, b₀⟩ := hS
+  set η₀ := min η₀' ηb
+  have hη₀ : η₀ ∈ Ioc 0 d.ε := min_mem_Ioc hη₀' hηb
+  have s₀ : ∀ f ∈ S, ∀ y ∈ strip η₀, ContDiffAt ℝ ∞ f y :=
+    fun f hf y hy => s₀' f hf y (strip_mono (min_le_left _ _) hy)
   choose Cb hCb using hbB
   refine ⟨⟨η₀, hη₀, ?_⟩, ?_⟩
   · rintro _ ⟨f, hf, rfl⟩ y hy
-    exact (hb y (strip_mono hη₀.2 hy)).mul (s₀ f hf y hy)
+    exact (hb y (strip_mono (min_le_right _ _) hy)).mul (s₀ f hf y hy)
   · intro j γ h0 h1 hk
     obtain ⟨C, hC, ε₁, hε₁, B₁⟩ := b₀ j γ h0 h1 hk
     set K : ℝ := ∑ l ∈ Finset.range (j + 1), |Cb l| with hKdef
@@ -137,7 +142,7 @@ public theorem bound_coeff (d : FlatCollar) (k : ℝ) (S : Set Signal) (hS : d.B
     have hτ₀ := mem_Ioc_of_min_left hτ
     have hτ₁ := mem_Ioc_of_min_right hτ
     have hy₀ : y ∈ strip η₀ := strip_mono hτ₀.2 hy
-    have hyε : y ∈ strip d.ε := strip_mono (hτ₀.2.trans hη₀.2) hy
+    have hyε : y ∈ strip ηb := strip_mono (hτ₀.2.trans (min_le_right _ _)) hy
     have hFk : 0 ≤ C * d.F τ ^ (k - γ) :=
       (norm_nonneg _).trans (B₁ τ hτ₁ f hf y hy 0 (Nat.zero_le _))
     have hK : ∀ l ≤ i, ‖iteratedFDeriv ℝ l b y‖ ≤ K + 1 := by
@@ -154,6 +159,13 @@ public theorem bound_coeff (d : FlatCollar) (k : ℝ) (S : Set Signal) (hS : d.B
     calc 2 ^ i * ((K + 1) * (C * d.F τ ^ (k - γ)))
         ≤ 2 ^ j * ((K + 1) * (C * d.F τ ^ (k - γ))) := mul_le_mul_of_nonneg_right h2 this
       _ = 2 ^ j * ((K + 1) * C) * d.F τ ^ (k - γ) := by ring
+
+/-- Rule 1, smooth coefficients with bounded derivatives on the fixed strip. -/
+public theorem bound_coeff (d : FlatCollar) (hε : 0 < d.ε) (k : ℝ) (S : Set Signal)
+    (hS : d.Bound k S) (b : Signal) (hb : ∀ y ∈ strip d.ε, ContDiffAt ℝ ∞ b y)
+    (hbB : ∀ j : ℕ, ∃ C : ℝ, ∀ y ∈ strip d.ε, ‖iteratedFDeriv ℝ j b y‖ ≤ C) :
+    d.Bound k ((fun f => b * f) '' S) :=
+  bound_coeff_on d k S hS ⟨hε, le_rfl⟩ b hb hbB
 
 /-- Rule 1, a fixed directional derivative. -/
 public theorem bound_diff (d : FlatCollar) (k : ℝ) (S : Set Signal) (hS : d.Bound k S)
