@@ -1,0 +1,17 @@
+(c) C43[4] = -j n^3 (36-37v)/30 - (4/15) j n Q3[2]: PASS
+(c) C42[4] = -n^3 (36-7v)/10 - (4/5) n Q3[2]: PASS
+(c) Q4[4] = n^4 (36+38v)/5 + (8/5) n^2 Q3[2]: PASS
+(d) 3 j C43[4] + C42[4] = 3 j n^2 al: PASS
+(d) Q4[4] + 2 n C42[4] = -9 j n^3 al: PASS
+n * C32[0] = -E1(N = n^2, q = pp) at al = j n v: PASS
+Q3[2] = -E2(N = n^2, q = pp): PASS
+(a) X165 at A = 1: N = 56/243  pp = -28/243  v = -81/247
+(a) E1 = 0 there: PASS
+(a) E2 = 0 there: PASS
+(b) C43 alone, v = 36/37: resultant in N = N*(304010496*N**3 - 448371936*N**2 + 217755657*N - 34345472)/1401856 | factor other than N: PASS
+(e) C43: v(A) = 36/37 on X165's family at A^2 = [5308912/2419885]
+(b) C42 alone, v = 36/7: resultant in N = N*(304010496*N**3 - 165403296*N**2 + 42855057*N - 1229312)/50176 | factor other than N: PASS
+(e) C42: v(A) = 36/7 on X165's family at A^2 = [-1202992/1095545]
+(b) Q4 alone, v = -18/19: resultant in N = N*(76002624*N**3 + 64762416*N**2 + 29697633*N - 9056768)/369664 | factor other than N: PASS
+(e) Q4: v(A) = -18/19 on X165's family at A^2 = [2477944/3184345]
+PASS

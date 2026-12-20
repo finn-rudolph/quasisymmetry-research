@@ -1,0 +1,51 @@
+=== P4 + C43
+stage C43 equations 23
+
+
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+=== P4 + C42
+stage C42 equations 24
+
+
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+=== P4 + Q4
+stage Q4 equations 26
+
+
+REMAINING 3 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+=== P4 + C43,C42
+stage C43,C42 equations 32
+
+
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+=== P4 + C43,Q4
+stage C43,Q4 equations 34
+
+
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C43[4] terms 5 :: 1087/60*j*n^5 + 61/15*j*n^3*pp - 74/15*j*n^3 + 7/15*j*n*pp^2 + 37/30*n^2*al
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2
+=== P4 + C42,Q4
+stage C42,Q4 equations 35
+
+
+REMAINING 4 equations; unknowns still present: ['al', 'j', 'n', 'ni', 'pp']
+LEFT C32[0] terms 6 :: 37/16*j*n^2*al + 1/4*j*ni^2*al*pp^2 + 1/4*j*al*pp + 5/8*j*al - 7/8*n - ni*pp
+LEFT Q3[2] terms 4 :: -1087/16*n^4 - 61/4*n^2*pp + 14*n^2 - 7/4*pp^2
+LEFT C42[4] terms 5 :: -7/10*j*n^2*al + 1087/20*n^5 + 61/5*n^3*pp - 74/5*n^3 + 7/5*n*pp^2
+LEFT Q4[4] terms 5 :: -38/5*j*n^3*al - 1087/10*n^6 - 122/5*n^4*pp + 148/5*n^4 - 14/5*n^2*pp^2

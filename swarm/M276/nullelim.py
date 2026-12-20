@@ -1,6 +1,7 @@
 """M276. Triangular elimination of the null-conic system (the equations of nullconic.py), exact.
 
-Run from the repository root:  swarm/sw run M276 swarm/M276/nullelim.py [P4|P5]
+Run from the repository root:  swarm/sw run M276 swarm/M276/nullelim.py [P4|P5|C43|C42|Q4|C43,C42|...]
+(a list of P5 rows means: the three P4 rows and these P5 rows only)
 Ring: Q[j, n, ni, al, ali, profiles, al3, ga, ga3] modulo j^2+1, n*ni-1, al*ali-1 (so n != 0 and al != 0 are built in).
 Step: take an equation that is of degree one in an unknown v with a coefficient that is a rational number times a
 monomial in j, n, ni, al, ali (a unit); solve for v; substitute everywhere.  Repeat while possible.  The solved
@@ -14,7 +15,13 @@ sys.path.insert(0, "swarm/M276")
 import nullconic as N  # noqa: E402
 
 stage = sys.argv[1] if len(sys.argv) > 1 else "P5"
-rows = ("Q2", "C32", "Q3") if stage == "P4" else ("Q2", "C32", "Q3", "C43", "C42", "Q4")
+if stage == "P4":
+    rows = ("Q2", "C32", "Q3")
+elif stage == "P5":
+    rows = ("Q2", "C32", "Q3", "C43", "C42", "Q4")
+else:                       # P4 plus a chosen subset of the P5 rows, e.g. "C43,Q4"
+    rows = ("Q2", "C32", "Q3") + tuple(stage.split(","))
+    assert set(rows) <= {"Q2", "C32", "Q3", "C43", "C42", "Q4"}
 
 units = "j n ni al ali".split()
 solv = N.profiles + ["al3", "ga", "ga3"]

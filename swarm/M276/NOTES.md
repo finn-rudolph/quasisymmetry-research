@@ -1,4 +1,4 @@
-STATUS 04:47 | now: deciding the last experiment (complex/periodic controls for the P5 exclusion) before the write-up | since last: raw-curl structure of the rows (rawcurl.py, PASS); null-conic test done: the first pair dies at P5 there too, by X165's three residues 36-37v, 36-7v, 36+38v (nullelim.py) | next: one more structural probe until about 06:10, then result.md
+STATUS 05:17 | now: first full draft of result.md is in; probing the pair-free form of P5 (cubic pairs eliminated, new constants enter through K, Kx, Kx^2/n+n/K, 1) | since last: null-conic checks (nullcheck.py PASS), G-form of Q2 and cubic-pair elimination (q2form.py PASS), null branch (Q2 first order), result.md draft | next: one more probe until about 06:30, then final pass on result.md and return
 
 # M276 notes
 
@@ -25,6 +25,18 @@ Start 03:52 EST 20 Dec; deadline 07:52.
   In the raw m = 2 coefficients the first pair enters as `c1 = (4/3) G' - a/3 + ...`, `c0 = b/3 + ...`
   (G = p^2 + Y^2).
 
+- **Pairs as residuals; pair-free form of P5** (`q2form.py`, `p5profiles.py`, exact). Q2 = Q2o + (2/3)(nb+pa);
+  C32 = C32o - d/2; Q3 = Q3o + 2pc + 3nd; C43 = C43o - a3/5 + 3c3/5; C42 = C42o + b3/5 - 9d3/5;
+  Q4 = Q4o + (2/5)(p a3 + 2n b3) + (18/5)(p c3 + 2n d3). Hence D C43 - n C42 is free of the cubic pairs, and the
+  three P5 rows are equivalent to D C43o = n C42o, (D^2+n^2)(D^2+9n^2) C43o = 0,
+  Q4o = -p(3 + D^2/n^2) C43o + (5D + D^3/n^2) C43o. The new P5 constants enter C43, C42 only through K, Kx,
+  Kx^2/n + n/K, 1.
+- **G-form of Q2** (`q2form.py`, exact): Q2 = (4/3)G'' - ((8/3)p + (2/3)x)G' + G[...] - (4n/3K)(pY' - Yp') + ... +
+  (2/3)(nb + pa). On the branch G = 0, Y = jp it is first order and gives p' (`nullbranch.py`).
+- **Null conic checks** (`nullcheck.py`, PASS): residues; 3j C43[4] + C42[4] = 3j n^2 al and
+  Q4[4] + 2n C42[4] = -9j n^3 al; X165's constants at A = 1 lie on the P4 curve; each single P5 row is compatible
+  with a first pair over C.
+
 ## Dead ends (with the reason)
 
 - Killing momenta `B.xi` on closed lines: `oint xi.grad P dt = 0` is `oint d(B.xi) = 0`; true for every field with
@@ -46,6 +58,8 @@ Start 03:52 EST 20 Dec; deadline 07:52.
   or signature. The ansatz is restricted (one exponential, one-sided pairs).
 - `nullsolve.py` (general Groebner basis in Singular of the same 43 equations): UNFINISHED, stopped by its 780 s
   limit; replaced by the triangular elimination `nullelim.py` (0.3 s after the rows are built).
+- First version of `nullcheck.py`: UNFINISHED, stopped by the 900 s run limit (a gcd over algebraic numbers);
+  rewritten with resultants, finished, PASS.
 
 ## Tool note
 

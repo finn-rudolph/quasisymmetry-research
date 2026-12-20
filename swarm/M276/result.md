@@ -1,0 +1,315 @@
+# M276 result: the early pairs on a definite closed-line plateau
+
+**Neither item is proved.** I found no new argument that the first pair vanishes (item 1) or that the second
+vanishes after it (item 2). The interface to [29](../../lean-pressure/statements/PressureP6Rigidity.md) and
+[30](../../lean-pressure/statements/DefiniteCircle.md) is unchanged: 30 still needs 24–25 and 27–28 for the two
+early pairs.
+
+What this file contains instead:
+
+1. a negative with its scope: the natural global identities I tried, each with the reason it gives nothing and the
+   control that satisfies it (§3);
+2. exact facts about how the pairs sit in the rows (§2.1–2.2), machine-checked;
+3. one new exact computation, the complex null conic (§2.3). It was meant as a possible complex control for the
+   P5 first-pair exclusion. It is not one: the first pair dies there by exactly X165's three residues. Two linear
+   combinations of the top coefficients of two P5 rows each equal the pair amplitude times a unit;
+4. what I would try next (§7).
+
+Evidence words: **exact** = exact computer algebra with script and output in this directory, internally checked
+only; **hand** = derived by hand here, not machine-checked; **heuristic** = a reading, no proof. Nothing below was
+reviewed by anyone else.
+
+## 1. Setting
+
+Hypotheses of 30, disk of 17, gauges of 18, rows of 19, as in the [brief](BRIEF.md). Engine variables of
+[X162/cartesian.py](../X162/cartesian.py): $K=k^2$, $x=-n\sigma$, $p=D\log k+x$, $Y=\tau-I_2+n/K$,
+$G=p^2+Y^2$; first pair $(a,b)$, second pair $(c,d)$, cubic pairs $(a_3,b_3)$ (speed $n$) and $(c_3,d_3)$
+(speed $3n$); $D(a,b)=n(-b,a)$. The six rows through P5 are rebuilt in 2 s by [rows4.py](rows4.py); their term
+counts 48, 402, 1319, 3576, 7693, 17527 agree with [X162/plateau.txt](../X162/plateau.txt).
+
+## 2. Facts established
+
+### 2.1 The pairs are residuals of the particular rows (exact)
+
+Scripts [pairparts.py](pairparts.py), [rawcurl.py](rawcurl.py), [q2form.py](q2form.py) with output
+[q2form.txt](q2form.txt). The first two items re-derive the increments quoted in the brief from `b29712d1`.
+
+- $Q_2=Q_2^0+\tfrac23(nb+pa)$, with $Q_2^0$ free of every pair.
+- $C_{32}=C_{32}^0-\tfrac12 d$, with $C_{32}^0$ free of $(c,d)$ and of degree one in $(a,b)$.
+- Degrees of the rows in the pair variables:
+
+  | row | $a$ | $b$ | $c$ | $d$ | $a_3$ | $b_3$ | $c_3$ | $d_3$ |
+  |---|---|---|---|---|---|---|---|---|
+  | $Q_2$ | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | $C_{32}$ | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+  | $Q_3$ | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+  | $C_{43}$ | 2 | 1 | 1 | 1 | 1 | 0 | 1 | 0 |
+  | $C_{42}$ | 2 | 2 | 1 | 1 | 0 | 1 | 0 | 1 |
+  | $Q_4$ | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+  So $C_{43}$ sees the cubic pairs only through $a_3,c_3$, and $C_{42}$ only through $b_3,d_3$.
+- The cubic pairs enter the P5 rows through single terms with constant or $p$-linear coefficients
+  ([q2form.txt](q2form.txt)):
+  $$
+   C_{43}=C_{43}^0-\tfrac15a_3+\tfrac35c_3,\qquad C_{42}=C_{42}^0+\tfrac15b_3-\tfrac95d_3,\qquad
+   Q_4=Q_4^0+\tfrac25(pa_3+2nb_3)+\tfrac{18}5(pc_3+2nd_3).
+  $$
+  Likewise $Q_3=Q_3^0+2pc+3nd$.
+- The constants that are new at P5 ($e_{40},e_{31},e_{22},e_{13},e_{04},\mathrm{pp2}$) and $I_4$ enter $C_{43}$
+  and $C_{42}$ only through the four functions $K$, $Kx$, $Kx^2/n+n/K$ and $1$ ([p5profiles.py](p5profiles.py),
+  [p5profiles.txt](p5profiles.txt)):
+  $$
+  \begin{aligned}
+   C_{43}\ni{}&nK\bigl(\tfrac35e_{31}-\tfrac25e_{13}\bigr)
+     +Kx\bigl(\tfrac{16}{15}e_{22}-\tfrac85e_{04}+\tfrac2{15}\mathrm{pp2}+\tfrac4{15}nI_4\bigr)
+     +e_{13}\Bigl(\tfrac{Kx^2}{n}+\tfrac nK\Bigr),\\
+   C_{42}\ni{}&nK\bigl(\tfrac{24}5e_{40}-\tfrac65e_{22}+\tfrac35\mathrm{pp2}+\tfrac65nI_4\bigr)
+     +Kx\bigl(\tfrac{18}5e_{31}-\tfrac{12}5e_{13}\bigr)\\
+     &+\bigl(\tfrac85e_{22}-\tfrac{12}5e_{04}+\tfrac15\mathrm{pp2}+\tfrac25nI_4\bigr)
+       \Bigl(\tfrac{Kx^2}{n}+\tfrac nK\Bigr)-\tfrac{2}{5n}\mathrm{pp2}+2I_4 .
+  \end{aligned}
+  $$
+  $Q_4$ needs in addition $nY$, $np/K$ and $xY$. Note $Kx^2/n+n/K=n(K\sigma^2+K^{-1})$, which is
+  $n(\operatorname{tr}M-K)$ and equals $n(2A-K)$ on the conics.
+- Origin of the rows (rawcurl.py, all checks PASS). At step $m$ the rows $C_{mi}$, $i\ge2$, are the raw curl
+  coefficients and do not contain the free binormal term. The $Q$ rows are the compatibility conditions
+  $Q_m=(m-1)\,n\,c_0+(D-2p)\,c_1$ for $m=2,3,4$, where $c_0,c_1$ are the two lowest raw coefficients. At $m=2$:
+  $c_1=\tfrac43 G'-\tfrac13 a+\dots$, $c_0=\tfrac13 b+\dots$.
+
+Consequences (hand, two lines each).
+
+- $Q_2=0$ and $DQ_2=0$ are the linear system $pa+nb=-\tfrac32Q_2^0$, $(p'+n^2)a-npb=-\tfrac32DQ_2^0$ with
+  determinant $-n(p^2+p'+n^2)$. With $(a,b)=\rho(\cos\varphi,\sin\varphi)$, $\varphi'=n$ and $\tan\vartheta=p/n$,
+  $$
+   Q_2^0=-\tfrac23\,\rho\,\sqrt{p^2+n^2}\,\sin(\varphi+\vartheta),\qquad
+   (\varphi+\vartheta)'=\frac{n\,(p^2+p'+n^2)}{p^2+n^2}.
+  $$
+  **Item 1 is the statement $Q_2^0\equiv0$ on the axis.** If $\rho\ne0$, $Q_2^0$ changes sign at least $2|p_*|$
+  times per axis period.
+- $d=2C_{32}^0$, $c=DC_{32}^0/n$, and the only condition left by the rotation is $(D^2+4n^2)C_{32}^0=0$.
+  **With no first pair, item 2 is the statement $C_{32}^0\equiv0$.**
+- **The cubic pairs can be eliminated from P5 exactly** (q2form.py, last check, PASS). Put
+  $U=-\tfrac15a_3+\tfrac35c_3$. Then $DU=n(\tfrac15b_3-\tfrac95d_3)$, $(D^2+n^2)(D^2+9n^2)U=0$, and the cubic
+  part of $Q_4$ is $-p(3U+D^2U/n^2)+5DU+D^3U/n^2$. Hence the three P5 rows hold for some rotating cubic pairs if
+  and only if
+  $$
+   DC_{43}^0=nC_{42}^0,\qquad (D^2+n^2)(D^2+9n^2)C_{43}^0=0,\qquad
+   Q_4^0=-p\Bigl(3+\frac{D^2}{n^2}\Bigr)C_{43}^0+\Bigl(5D+\frac{D^3}{n^2}\Bigr)C_{43}^0 .
+  $$
+  In particular $DC_{43}-nC_{42}$ and $Q_4+p(3+D^2/n^2)C_{43}-(5D+D^3/n^2)C_{43}$ are free of the cubic pairs
+  identically.
+
+Together: P5 says that three explicit differential polynomials of the P4 data ($C_{43}$, $C_{42}$, $Q_4$ without
+the cubic pairs and without the new constants) lie in a fixed finite-dimensional space of functions, spanned by
+$K$, $Kx$, $Kx^2/n+n/K$, $1$, the two extra functions of $Q_4$ and the sinusoids of speed $n$ and $3n$, with
+linked coefficients: ten free constants against three functions.
+
+### 2.2 $Q_2$ is a linear second-order equation for the strain norm, driven by the first pair (exact)
+
+[q2form.py](q2form.py) checks this regrouping of the 48 terms of $Q_2$ ("Q2 = G-form: PASS"):
+$$
+\begin{aligned}
+Q_2={}&\tfrac43G''-\bigl(\tfrac83p+\tfrac23x\bigr)G'
+ +G\Bigl[\tfrac{8n^2}{3K^2}+\tfrac{2n^2}{3}-\tfrac43xp-\tfrac{4nY}{K}-\tfrac{8nI_2}{3K}\Bigr]
+ -\tfrac{4n}{3K}\,(pY'-Yp')\\
+ &+\tfrac43I_2^2\Bigl(\tfrac{nY}{K}+xp\Bigr)-\tfrac23n^2I_2^2+\tfrac23K\,(p'-3xp)
+ +\mathrm{Prof}+\tfrac23\,(nb+pa).
+\end{aligned}
+$$
+Here $\mathrm{Prof}$ is affine in $(p,Y)$, has no derivative and contains $b_{20},b_{11},b_{02},\mathrm{pp},I_2$;
+it is written out in the script. Note $pY'-Yp'=G\,\theta'$ for $p+iY=\sqrt G e^{i\theta}$.
+
+- On X165's P4 first-pair family $G$ is constant ($9n^2(A^2-1)/4$, [X165 examples](../X165/examples.md)).
+- On the complex branch $G=0$, $Y=jp$, $j^2=-1$, the second-order part drops out and $Q_2$ contains $p'$ with the
+  unit coefficient $\tfrac23K$ ([nullbranch.py](nullbranch.py), [nullbranch.txt](nullbranch.txt): degrees of
+  $Q_2$ in $P_0,P_1,P_2$ are $1,1,0$). So on that branch $Q_2$ gives $p'$ as a polynomial in
+  $(k,k^{-1},x,p,a,b)$, and $(k,x,p,a,b)$ carries a closed polynomial vector field. The other rows are
+  polynomial constraints on its trajectories. I did not carry this elimination out (§7).
+
+### 2.3 The complex null conic (exact)
+
+Scripts [nullconic.py](nullconic.py), [nullelim.py](nullelim.py), [nullcheck.py](nullcheck.py); outputs
+[nullconic_raw.txt](nullconic_raw.txt), [nullelim_P4.txt](nullelim_P4.txt), [nullelim_P5.txt](nullelim_P5.txt),
+[nullelim_subsets.txt](nullelim_subsets.txt).
+
+**Why.** The brief records that the present P5 argument spends definiteness at "$G=0\Rightarrow p=Y=0$". Over
+$\mathbb C$ (and for $G_L=Y_L^2-p^2$ in $\mathbb R^{2,1}$) $G=0$ does not force $p=Y=0$. The simplest such data
+are the member $A=1$ of the complexification of X165's first-pair conic. A first pair surviving P5 there would
+have been a control: a proof of item 1 would then have to use reality or periodicity.
+
+**Ansatz** (constants $n\ne0$, $\mathrm{al}$, $\mathrm{al}_3$, $\mathrm{ga}$, $\mathrm{ga}_3$ and the fifteen
+profiles, all complex):
+$$
+ K=1+\xi,\quad D\xi=jn\xi,\quad x=jn(1-K^{-1}),\quad p=\tfrac32x,\quad Y=jp,
+$$
+$$
+ (a,b)=\mathrm{al}\,\xi\,(1,-j),\quad (c,d)=\mathrm{ga}\,\xi^2(1,-j),\quad
+ (a_3,b_3)=\mathrm{al}_3\,\xi\,(1,-j),\quad (c_3,d_3)=\mathrm{ga}_3\,\xi^3(1,-j).
+$$
+The script asserts $Dk=k(p-x)$, Riccati, $G=0$ and $D\xi=jn\xi$. Each row becomes a Laurent polynomial in $k^2$;
+its coefficients are 43 polynomial equations in 20 constants. Write $v=\mathrm{al}/(jn)$, $N=n^2$.
+
+**Result.**
+
+- **P4** (15 equations). After solving $b_{20},b_{11},b_{02},I_2,c_{30},c_{21}$ and $\mathrm{ga}=0$, two equations
+  remain:
+  $$
+   \tfrac{1087}{16}N^2+\tfrac{61}{4}N\,\mathrm{pp}+\tfrac74\mathrm{pp}^2=14N,\qquad
+   v\Bigl(\tfrac{37}{16}N^2+\tfrac14\mathrm{pp}^2+\tfrac14N\,\mathrm{pp}+\tfrac58N\Bigr)+\tfrac78N+\mathrm{pp}=0 .
+  $$
+  So a curve of complex P4 solutions with a nonzero first pair exists. It contains the constants of X165's
+  family at $A=1$: $N=56/243$, $\mathrm{pp}=-28/243$, $v=-81/247$ (nullcheck.py (a)). On the real family the
+  pair vanishes at $A=1$; here the amplitude of $\xi$ is free because the other exponential is absent.
+- **P5** (43 equations). $\mathrm{ga}_3=0$ and the profiles $e_{31},e_{40},e_{22},e_{13},c_{12},\mathrm{pp2}$ and
+  $\mathrm{al}_3$ are solved with unit pivots. Besides the two P4 equations exactly three remain, the
+  coefficients of $k^4$ in the three P5 rows. Modulo the first P4 equation they are
+  $$
+   C_{43}[4]=-\frac{jn^3}{30}(36-37v),\qquad C_{42}[4]=-\frac{n^3}{10}(36-7v),\qquad Q_4[4]=\frac{n^4}{5}(36+38v).
+  $$
+  These are the three residues of [X165 examples](../X165/examples.md) ($(36-37v)/30$, $-(36-7v)/10$,
+  $(36+38v)/5$), found there on the real family for $A>1$. **No first pair survives P5 on the null conic.**
+- **Two rows suffice, and they isolate the amplitude.** Identically in $n,\mathrm{pp}$, with no use of the two
+  remaining P4 equations (nullcheck.py (d)),
+  $$
+   3j\,C_{43}[4]+C_{42}[4]=3jn^2\,\mathrm{al},\qquad Q_4[4]+2n\,C_{42}[4]=-9jn^3\,\mathrm{al}.
+  $$
+- **One row does not suffice over $\mathbb C$.** The three remaining equations do not depend on which other P5
+  rows are imposed (nullelim_subsets.txt). For each of $v=36/37,\ 36/7,\ -18/19$ the two P4 equations have a common
+  solution with $n\ne0$ (nullcheck.py, resultants). So P4 together with any single one of $C_{43},C_{42},Q_4$
+  admits a first pair on the null conic. On X165's real family only $C_{43}$ can be met ($v=36/37$,
+  $A^2=5308912/2419885$, already in X165); $v=36/7$ needs $A^2<0$ and $v=-18/19$ needs $A^2=2477944/3184345<1$,
+  from X165's formula for $v(A)$.
+- The raw coefficients of $k^4$ and $k^6$ in the three P5 rows contain no P5 unknown except $\mathrm{ga}_3$
+  (nullconic_raw.txt, lines `EQ C43 4`, `EQ C42 4`, `EQ Q4 4` and the three `... 6` lines). The three residues are
+  conditions on P4 data alone.
+
+**Scope.** One family: one exponential, one-sided pairs, $p=\tfrac32x$, $Y=jp$. It is not the whole branch $G=0$
+and not a statement about all complex P5 germs. The null conic is exponential in $l$, not periodic, so it would
+not have been a control for periodic integral arguments in any case.
+
+**Relation to the argument to be replaced.** The null conic is the model of the isotropic alternative at a clock
+pole in the present proof ($Y/p_d\to j$, $X_*=s_0-jn/K$ in
+[X164 REVIEW](../X164/REVIEW.md#why-p5-suffices-for-the-early-transport-tests), item 2). So this computation stays
+inside the place analysis; it is not a step toward replacing it. What it adds is that on this model the three
+numbers are exact, need no limit, and do not depend on reality.
+
+### 2.4 Elementary identities on the physical filling (hand)
+
+None of these is used for a proof. They are the dictionary I worked with.
+
+- **Newton form.** $(B\cdot\nabla)B=\nabla P$ with $P=p+|B|^2/2$. In magnetic time every field line is a Newton
+  orbit in the potential $-P$ with energy $-p$; the closed lines are periodic orbits; $K$ is a periodic Jacobi
+  field on each, $K''=(\nabla\nabla P)K$ (M275 O4.1 has the general statement).
+- **The defect as a current.** With $\tilde\lambda=D_0+h$, $J=-fK-\tilde\lambda B$ and $B\tilde\lambda=0$:
+  $\tilde\lambda$ is a function on the disk of closed lines, and $h$ is its variation along each circle
+  $\Psi=\mathrm{const}$. The first pair is its gradient at the centre, the second pair the trace-free Hessian.
+- **First pair as a Laplacian.** On the axis, in units $|B|=1$:
+  $\Delta B=-(\lambda^2+\Delta p)\,t-(\partial_b\lambda)\,n+(\partial_n\lambda)\,b$ in the Frenet frame, and
+  $\chi=2\kappa\,\partial_b\lambda=-2\nabla P\cdot\Delta B$ for the $\chi$ of `46338eb0`. Item 1 says that
+  $\Delta B$ has no principal-normal component on the axis.
+- **Whole solid.** From $J=-fK-(D_0+h)B$, $\nabla\Psi=B\times K$, $[K,B]=0$ only:
+  $$
+   |B|^2\,K(h)=f\,B(|K|^2)-\nabla\Psi\cdot\Delta B .
+  $$
+  Averaged over a closed line: $K(h)\oint|B|^2dt=-\oint\nabla\Psi\cdot\Delta B\,dt$.
+- **Action and period.** $d\oint B\cdot dX=-T\,dp$ on the family of closed lines, $T$ the magnetic period. The
+  term $\tilde\lambda B$ of $J$ has no flux through a ribbon of field lines, so no variation of the circulation of
+  any order contains $\tilde\lambda$ explicitly.
+
+## 3. The identities tried, and what satisfies each
+
+**Class A: kinematics of the closed-line family, the common return, orbit averages of the force, pointwise force
+through degree three.** The brief's §5 controls satisfy everything in this class, and X165's real P4 families
+satisfy every P4 statement.
+
+| Identity | Why it gives nothing | Satisfied by |
+|---|---|---|
+| Action and period, $dc=-T\,dp$, and its variations in the label | $\tilde\lambda$ never enters (§2.4) | §5 controls; this is "circulation alone" of [returnarea (2)](../X312/returnarea.md) |
+| Return of the linearized flow written as holonomy plus area on the strain half-plane | Same data as the signed-area identity of X312 | §5 controls |
+| Field-period map $l\mapsto l+2\pi/n$ and the half-turn symmetry | They preserve a first pair | X165 P4 first-pair family (even Frenet data) |
+| Weighted solvability of the $Q$ rows: $D(\mu c_1)=-(m-1)n\mu c_0$, $\mu=e^{-2\int p}$ | At $m=2$ it is $Q_2$ itself; it defines the pair (§2.1) | X165 P4 first-pair family |
+| Relabeling $l\mapsto l+\nu$ on the disk | $H$ is invariant | every example |
+| Zero count of $Q_2^0$ (§2.1) | Needs a second, independent count of the zeros of $Q_2^0$; P4 gives none | X165 P4 first-pair family |
+
+**Class B: exact consequences of the pointwise equilibrium that are integrations by parts.** No control is
+needed to see that they give nothing: each is implied by the rows order by order, and I found no form of them in
+which the degree-four information appears with a sign.
+
+| Identity | Why it gives nothing |
+|---|---|
+| Killing momenta: $\oint\xi\cdot\nabla P\,dt=0$ on every closed line, $\xi$ a Euclidean Killing field | It is $\oint d(B\cdot\xi)$. At Taylor order $j+1$ in the label it contains the shape of order $j+2$ linearly, with as many new unknowns as equations |
+| Index form $-\oint|K'|^2=\oint\nabla\nabla P(K,K)$ and pairings of $K$ with Killing Jacobi fields | Integration by parts of the Jacobi equation; both sides come from the same Taylor data |
+| $B\cdot\nabla_B(\nabla_KK)=-|\nabla_BK|^2$ | The same |
+| $K(\Delta\phi)=-\operatorname{div}(h_K\nabla\phi)$ for $K$-invariant $\phi$; $\mathcal L_Bh_K=\mathcal L_Kh_B$ | Need entries of $h_K=\mathcal L_Kg$ other than $h_K(B,\cdot)=-h\,d\Psi$; those are the unknown shape (M275 O6) |
+| $\Delta P=|\nabla B|^2-|J|^2$ type identities ($\operatorname{tr}(\nabla B)^2$) | On the axis they return Riccati and $G$; no pair |
+| Hopf argument on a flux torus with the metric $\lvert B\rvert^2g_T$, for which the lines are geodesics | Returns Gauss–Bonnet |
+| $|B|^2K(h)=fB(|K|^2)-\nabla\Psi\cdot\Delta B$, multiplied by $K(h)$ and integrated | Restates the form of $J$ |
+
+**Class C: local algebra on conics.** Every single P5 row is compatible with a first pair: over $\mathbb R$ for
+$C_{43}$ (X165, $v=36/37$), over $\mathbb C$ for each of the three (§2.3). So an argument that uses only $C_{43}$
+beside P4 fails on X165's real member. One that uses only $C_{42}$, or only $Q_4$, fails if it does not use
+reality; I know no real control for those two. Otherwise two of the three rows must be used together.
+
+**New control?** None that is stronger than the known ones. The null conic at P4 is a complex P4 solution with a
+first pair and $G=0$; X165's real families already cover P4.
+
+## 4. What this says about the structure
+
+- **Where the pointwise information is** (exact on the families where it can be computed, heuristic beyond). On
+  X165's real conics and on the null conic the whole exclusion is two numbers: the coefficients of $k^4$ of two
+  P5 rows, after P4. They involve no P5 unknown, and two fixed combinations of rows return the amplitude itself
+  (§2.3). A replacement proof has to produce the analogue of $3j\,C_{43}+C_{42}$ or $Q_4+2n\,C_{42}$ without the
+  grading by powers of $k$. That grading is the pole order at $K=\infty$, which is what the place analysis uses.
+- **Why global identities fail.** Everything global that I could write down either does not contain
+  $\tilde\lambda=D_0+h$ at all (class A) or is an integrated form of the rows with no sign (class B). The pair is
+  free at P4 as a residual of $Q_2$ and of $C_{32}$ (§2.1). It is killed only by the overdetermination of the three
+  P5 rows, and I found no geometric quantity that reads this overdetermination.
+- **Item 2.** I did not get beyond the reformulation $C_{32}^0\equiv0$ and made no attempt on P6.
+
+## 5. Definiteness and signature
+
+There is no key step, so there is nothing to locate. One data point: on the null conic the exclusion is three
+linear conditions with rational coefficients on $v$, the same as on the real Euclidean conics. If the rows of
+$\mathbb R^{2,1}$ are a real form of the complexified Euclidean rows (I did not verify this; I only read
+[lorentz_frame.txt](../X313/brief/lorentz_frame.txt)), then the real null branch $p=\pm Y_L$ of this shape is
+excluded at P5 as well. On this one family definiteness is not what kills the first pair.
+
+## 6. What failed, and scope
+
+- No proof of item 1 or item 2, and no partial theorem.
+- Class A is a negative with controls. Class B is weaker: "I found no use", not "no use exists".
+- §2.3 is exact but concerns one ansatz. §2.4 is by hand; the whole-solid identity was derived twice by hand and
+  checked at first order on the axis, nothing more.
+- Runs stopped by a limit (unfinished, no result taken from them):
+  - [nullsolve.py](nullsolve.py), a general Gröbner basis of the 43 null-conic equations in Singular: stopped by
+    its 780 s limit ([nullsolve.txt](nullsolve.txt)). Replaced by the triangular elimination nullelim.py, which
+    finishes in under a second after the rows are built.
+  - the first version of nullcheck.py hung in a symbolic gcd over algebraic numbers and was stopped by the run
+    limit. The version in this directory uses resultants only and finished.
+- Pending cluster requests: none. The cluster was not used.
+- Tooling: one compound shell command (write a script, create `scratch/`, edit in place, run) was denied by the
+  permission mode. I did not retry it; scripts were written directly into `swarm/M276/` and run with plain
+  `swarm/sw run M276 <script>`. Because of that the runs used the default memory cap of `swarm/sw run`, not an
+  explicit 2 GB setting; the largest run stayed under 0.4 GB.
+
+## 7. Not pursued, and what I would try next
+
+1. **A row identity for the amplitude** (1–2 days, workstation). Expand the six rows to second order in the
+   amplitude of a general first-harmonic deformation of a circle with a first pair, with all free constants
+   kept, and look for the two combinations of §2.3 in the second harmonic. X312's
+   [returnmode](../X312/returnmode.md) found that its $n=2$ variation has no second-order lift, by three minors
+   with gcd one. The combinations of §2.3 may be the reason, and would say which combination of the three rows to
+   study in general. If such a combination exists off the conics, it is the pointwise input for a periodic
+   integral argument.
+2. **The whole branch $G=0$** (cluster; size unknown, I would start at 64 GB). By §2.2 it is a polynomial vector
+   field on $(k,x,p,a,b)$ with the rows as constraints. A differential elimination there decides whether any
+   complex P5 germ with $G=0$ carries a first pair. Expected: none. "None" removes the use of definiteness at
+   "$G=0\Rightarrow p=Y=0$". A solution would be the complex control that §2.3 did not find.
+3. **Off-shell monodromy** (idea only). The graph of $B$ is an invariant three-manifold of the Newton flow in
+   $T^*\mathbb R^3$, foliated by periodic orbits, and the symplectic form restricts to it as $\iota_J\mathrm{vol}$.
+   The monodromy of each closed line also acts on the three directions off the graph. Symplectic duality ties
+   that action to the one on the graph, where the return is the identity up to shear. I did not work out whether
+   the off-graph block carries $\tilde\lambda$.
+4. **A sign for $Q_2$.** §2.2 has the principal part $\tfrac43e^{2\int p}D(e^{-2\int p}G')$. With $G\ge0$ on the
+   real axis a maximum principle or a weighted integral over the period would constrain $pa+nb$. The zero-order
+   coefficient has no sign that I could use, and P4 alone cannot suffice (X165).

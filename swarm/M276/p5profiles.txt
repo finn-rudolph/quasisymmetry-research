@@ -1,0 +1,25 @@
+row C43 terms with e40 (0): 0
+row C43 terms with e31 (1): 3/5*k^2*nu*e31
+row C43 terms with e22 (1): 16/15*k^2*x*e22
+row C43 terms with e13 (3): -2/5*k^2*nu*e13 + k^2*ni*x^2*e13 + ki^2*nu*e13
+row C43 terms with e04 (1): -8/5*k^2*x*e04
+row C43 terms with pp2 (1): 2/15*k^2*x*pp2
+row C43 terms with I4 (1): 4/15*k^2*nu*x*I4
+
+row C42 terms with e40 (1): 24/5*k^2*nu*e40
+row C42 terms with e31 (1): 18/5*k^2*x*e31
+row C42 terms with e22 (3): -6/5*k^2*nu*e22 + 8/5*k^2*ni*x^2*e22 + 8/5*ki^2*nu*e22
+row C42 terms with e13 (1): -12/5*k^2*x*e13
+row C42 terms with e04 (2): -12/5*k^2*ni*x^2*e04 - 12/5*ki^2*nu*e04
+row C42 terms with pp2 (4): 3/5*k^2*nu*pp2 + 1/5*k^2*ni*x^2*pp2 + 1/5*ki^2*nu*pp2 - 2/5*ni*pp2
+row C42 terms with I4 (4): 6/5*k^2*nu^2*I4 + 2/5*k^2*x^2*I4 + 2/5*ki^2*nu^2*I4 + 2*I4
+
+row Q4 terms with e40 (4): -12/5*k^2*nu^2*e40 - 24/5*k^2*x^2*e40 - 24/5*ki^2*nu^2*e40 + 96/5*nu*T0*e40
+row Q4 terms with e31 (3): 18/5*k^2*nu*x*e31 - 36/5*ki^2*nu*P0*e31 + 36/5*x*T0*e31
+row Q4 terms with e22 (4): -12/5*k^2*nu^2*e22 + 6/5*k^2*x^2*e22 + 6/5*ki^2*nu^2*e22 - 24/5*nu*T0*e22
+row Q4 terms with e13 (3): -12/5*k^2*nu*x*e13 + 24/5*ki^2*nu*P0*e13 - 24/5*x*T0*e13
+row Q4 terms with e04 (0): 0
+row Q4 terms with pp2 (5): -9/5*k^2*nu^2*pp2 - 3/5*k^2*x^2*pp2 - 3/5*ki^2*nu^2*pp2 + 12/5*nu*T0*pp2 - 6/5*pp2
+row Q4 terms with I4 (5): -18/5*k^2*nu^3*I4 - 6/5*k^2*nu*x^2*I4 - 6/5*ki^2*nu^3*I4 + 24/5*nu^2*T0*I4 + 6*nu*I4
+
+derivation available in cartesian.py: ['D']

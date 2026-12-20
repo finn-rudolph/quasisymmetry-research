@@ -1,0 +1,59 @@
+Q2 total 48
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 46
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1
+Q3 total 1319
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1225
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 1, 0, 0, 0, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (1, 0, 0, 0, 0, 0) terms 1
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 30
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 61
+   deg(a,b)= (2, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1
+C32 total 402
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 380
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 1, 0, 0, 0, 0) terms 1
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 9
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 12
+Q4 total 17527
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 15520
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 1) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 1, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 1, 0, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 1, 0, 0, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 1, 0, 0, 0, 0) terms 30
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (1, 0, 0, 0, 0, 0) terms 60
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 652
+   deg(a,b)= (0, 2) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 8
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1190
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (1, 0, 0, 0, 0, 0) terms 1
+   deg(a,b)= (1, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 17
+   deg(a,b)= (2, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 45
+C42 total 7693
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 7002
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 1) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 1, 0, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 1, 0, 0, 0, 0) terms 10
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (1, 0, 0, 0, 0, 0) terms 12
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 225
+   deg(a,b)= (0, 2) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 429
+   deg(a,b)= (1, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 2
+   deg(a,b)= (2, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 10
+C43 total 3576
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 3290
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 1, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 1, 0, 0, 0) terms 1
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (0, 1, 0, 0, 0, 0) terms 2
+   deg(a,b)= (0, 0) others(c,d,a3,b3,c3,d3)= (1, 0, 0, 0, 0, 0) terms 9
+   deg(a,b)= (0, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 85
+   deg(a,b)= (1, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 185
+   deg(a,b)= (1, 1) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 1
+   deg(a,b)= (2, 0) others(c,d,a3,b3,c3,d3)= (0, 0, 0, 0, 0, 0) terms 2
+Q4 coefficient of a^0 b^2: 31/10*ki^4*nu^2 - 14/5*ki^2*nu*T0 - 8/5*ki^2*nu*I2 + 4/15*nu^2 - 1/2*x^2 + 38/15*x*P0 + 32/15*P0^2 - 8/5*P1
+Q4 coefficient of a^1 b^1: -68/5*ki^4*nu*x + 428/15*ki^4*nu*P0 + 34/5*ki^2*x*T0 + 14/5*ki^2*x*I2 - 298/15*ki^2*P0*T0 - 42/5*ki^2*P0*I2 + 27/5*ki^2*T1 - 13/5*ki^2*b11 - 7/15*nu*x - 4/5*nu*P0 + 4/5*ni*x^3 - 4/3*ni*x^2*P0 + 76/15*ni*x*P0^2 - 22/5*ni*x*P1 + 32/15*ni*P0^3 - 32/5*ni*P0*P1 + 8/5*ni*P2
+Q4 coefficient of a^2 b^0: -7/10*ki^8*nu^2 + 3*ki^6*nu*T0 - 2*ki^6*nu*I2 + 97/60*ki^4*nu^2 + 67/5*ki^4*x^2 - 44*ki^4*x*P0 + 161/5*ki^4*P0^2 - 301/30*ki^4*P1 - 2*ki^4*T0^2 + 8/5*ki^4*T0*I2 + 6/5*ki^4*I2^2 + 17/3*ki^2*nu*T0 + 6/5*ki^2*nu*I2 - 21/5*ki^2*ni*x^2*T0 - 6/5*ki^2*ni*x^2*I2 + 56/5*ki^2*ni*x*P0*T0 + 24/5*ki^2*ni*x*P0*I2 - 14/5*ki^2*ni*x*T1 - 8/5*ki^2*ni*x*b11 - 8*ki^2*ni*P0^2*T0 - 4*ki^2*ni*P0^2*I2 + 48/5*ki^2*ni*P0*T1 - 26/5*ki^2*ni*P0*b11 + 136/15*ki^2*ni*P1*T0 + 14/5*ki^2*ni*P1*I2 - 3/5*ki^2*ni*T2 - 12/5*ki^2*b20 + 12/5*ki^2*b02 - 3/2*ki^2 + 2/3*nu^2 - 3/10*ni^2*x^4 + 4/5*ni^2*x^3*P0 - ni^2*x^2*P0^2 - 1/6*ni^2*x^2*P1 + 4/5*ni^2*x*P0^3 - 58/15*ni^2*x*P0*P1 + 17/15*ni^2*x*P2 - 32/15*ni^2*P0^2*P1 + 8/5*ni^2*P0*P2 + 16/15*ni^2*P1^2 - 4/15*ni^2*P3 - 19/60*x^2 - 11/5*x*P0 - 8/5*P0^2 + 16/15*P1
+C42 coefficient of a^0 b^2: -7/30*nu
+C42 coefficient of a^1 b^1: -22/15*x - 22/15*P0
+C42 coefficient of a^2 b^0: -13/10*ki^4*nu + 2/5*ki^2*ni*b02 + 1/5*ki^2*ni*pp + ki^2*T0 + 2/5*ki^2*I2 + 19/60*nu + 3/10*ni*x^2 - 22/15*ni*x*P0 - 7/15*ni*P0^2 + 23/30*ni*P1
+C43 coefficient of a^1 b^1: -1/5*nu
+C43 coefficient of a^2 b^0: -1/5*x - 1/5*P0
