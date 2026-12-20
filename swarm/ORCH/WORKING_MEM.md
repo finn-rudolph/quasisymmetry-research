@@ -83,6 +83,13 @@ two Lean proof lanes may share a core block, never three, never with another kin
    U2 no Killing field on any open part of the shell, U3 dp != 0) before launching on 14-15.
    M278 URGENT 07:46: literal fourth-order jets with a first pair and shear have closed non-circular members;
    forwarded to M277's INBOX (same pitfall at third order).
+14. **09:40-09:55:** watcher was unarmed 07:46-09:39 (my slip): always re-arm right after an ack. B1 (M283) and B2
+   (M284) proved, checked, merged (aedcaee, 4476d03). M282 PAUSED, its build SUB 33831330 (8 c, 64 G, 2 h; archive from
+   bundle, sha ok); resume M282 on 12-13 when it ends. X315's three jobs OUT (bench: RawTangent whole 5,088 s -> 114 s
+   typed); X315 RESUMED 09:45 on 12-13, 250 min, 4 GB. M285 (B3) RUNNING on 0-1 since 09:41. Opus referees of M278
+   (10-11) and M280 (2-3) running since 09:42. M279 PAUSED: X313's ending kernel-checked in ~115 s; its benches
+   bench (8 c, 380 GB, 24 h) and bench-e (4 c, 380 GB, 8 h) need the user's go (size). Next lane: B4 statement lane
+   (Astra xhigh, X317) from M280's split.md after its referee; M280 §9 follow-ups.
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
