@@ -29,15 +29,20 @@ At unit strength with `P > 0`, `A > 0`, the roots `x₀ < 0 < a < b` of the cubi
 The claim follows from five analytic facts about two functions of `(e, v)`:
 the closure function `Ĉ = W · 𝒞` of D1 and the family return angle `Θ̃` of D2.
 
-* `exists_shapePath` (6.1, inverse function theorem);
-* `lemmaT_shear` (Lemma T in t-form, D4(ii), D2): the shear integral is `P/2 · DΘ̃ (e₁, v₁)`;
+* `exists_shapePath` (6.1, inverse function theorem) — the one open named lemma here;
+* `lemmaT_shear` (Lemma T, D4(ii), D2): the shear integral is `P/2 · DΘ̃ (e₁, v₁)`;
 * `lemmaT_closure` (Lemma T, D4(i), D1): `DĈ (e₁, v₁) = 0` on the closure locus;
 * `closureShape_deriv_v_pos` (D1, from D0): `∂_v Ĉ > 0` on the locus;
 * `shape_jacobian_pos` (D3, from D0): `∂_e Θ̃ ∂_v Ĉ - ∂_v Θ̃ ∂_e Ĉ > 0` on the locus
   (the derivative of `Θ̃` along the locus, times `∂_v Ĉ`).
 
-Proved here: D5 (`deriv_e_ne_zero`), the closure in shape coordinates (`closureShape_zero`), and
-the assembly `claimD_core`. -/
+Lemma T is proved here in shape coordinates rather than through M286's transport operator: (V)
+in polynomial form is differentiated along the shape path (`shapePath_lin`), the rows (B′) then
+give three relations on `(m₁, e₁, v₁)` (`shape_lin`, `shape_lin_e`), and each integrand
+derivative equals a multiple of the integrand plus the derivative of an explicit boundary term
+vanishing at `0` and `π` (`closure_pointwise` in `t`; `shear_pointwise` in the half-angle
+variable `θ`). Also proved: D5 (`deriv_e_ne_zero`), the closure in shape coordinates
+(`closureShape_zero`), and the assembly `claimD_core`. -/
 
 @[expose] public section
 
@@ -97,7 +102,7 @@ structure IsShapePath (K P A K₁ P₁ A₁ x₀ a b : ℝ) (m e v : ℝ → ℝ
 
 variable {K P A K₁ P₁ A₁ x₀ a b : ℝ} {m e v : ℝ → ℝ}
 
-/-! ### The five analytic inputs (named, open) -/
+/-! ### The inverse function theorem step (named, open) -/
 
 /-- **6.1.** Shape coordinates by the inverse function theorem: `(V)` is a local diffeomorphism
 at the shape of the roots (`det D𝒱 ≠ 0`), so the line `θ₀ + s θ₁` lifts to a shape path. -/
