@@ -656,6 +656,42 @@ theorem leaf_Xomega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ
   field_simp
   ring
 
+/-- **The normal component in Lemma FV** (M286 §7, `α = λ'/G` with `λ = τ`): along
+`t ↦ X t u`, `∂_t γ` has `⟨G, ∂_t γ⟩ = w` at `t₀` (`s(X t u) = t`, `G = w ∇s` on the join), so
+`α = ⟨∂_t γ, N⟩ = w/|G|`. -/
+theorem leaf_alpha {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : ℝ → E3 → E3} {Z : E3 → E3} {o e : E3} {t₀ : ℝ}
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀) {w : ℝ}
+    (hGl : ∀ y ∈ leaf V s t₀, cross (B y) (Z y) = w • gradient s y) (u : ℝ × ℝ) :
+    HasDerivAt (fun t => X t u) (fderiv ℝ (Function.uncurry X) (t₀, u) (1, 0)) t₀ ∧
+      inner ℝ (cross (B (X t₀ u)) (Z (X t₀ u))) (fderiv ℝ (Function.uncurry X) (t₀, u) (1, 0)) =
+        w := by
+  have hV : IsOpen V := hset.band.label.isOpen
+  have hs : ContDiffOn ℝ ∞ s V := hset.band.label.smooth
+  have hI : IsOpen I := hset.band.label.interval_open
+  have hfam := hset.translation.family
+  have ht₀ := hset.mem
+  have hy := QS.IsodynamicJoin.chart_mem (hfam.chart t₀ ht₀) u
+  have hU : DifferentiableAt ℝ (Function.uncurry X) (t₀, u) :=
+    (hfam.smooth.contDiffAt (prod_mem_nhds (hI.mem_nhds ht₀) Filter.univ_mem)).differentiableAt
+      (by simp)
+  have hpair : HasDerivAt (fun t : ℝ => (t, u)) ((1 : ℝ), (0 : ℝ × ℝ)) t₀ :=
+    (hasDerivAt_id t₀).prodMk (hasDerivAt_const t₀ u)
+  have hγ0 := hU.hasFDerivAt.comp_hasDerivAt t₀ hpair
+  have hγ : HasDerivAt (fun t => X t u) (fderiv ℝ (Function.uncurry X) (t₀, u) (1, 0)) t₀ :=
+    hγ0
+  refine ⟨hγ, ?_⟩
+  have hsd : DifferentiableAt ℝ s (X t₀ u) := QS.IsodynamicJoin.diffAt_of_smooth hV hs hy.1
+  have hs' := hsd.hasFDerivAt.comp_hasDerivAt t₀ hγ
+  have hs1 : HasDerivAt (fun t => s (X t u)) 1 t₀ := by
+    have hev : (fun t => s (X t u)) =ᶠ[𝓝 t₀] id := by
+      filter_upwards [hI.mem_nhds ht₀] with t ht
+      exact (QS.IsodynamicJoin.chart_mem (hfam.chart t ht) u).2
+    exact (hasDerivAt_id t₀).congr_of_eventuallyEq hev
+  have hone : inner ℝ (gradient s (X t₀ u)) (fderiv ℝ (Function.uncurry X) (t₀, u) (1, 0)) = 1 := by
+    rw [← fderiv_eq_inner_gradient]; exact hs'.unique hs1
+  rw [hGl _ hy, real_inner_smul_left, hone, mul_one]
+
 /-- **The `E`-term of Lemma FV on the join** (M286 §7, route departure: `Γ` is not in a
 half-plane): `R ω = 0` on `S₀`. `R` is tangent to the leaf (`⟨G, Z⟩ = 0`, `Z = R`), so
 `R⟨B, Z⟩ = 0` and `RF = 0` (`∇F, ∇⟨B, Z⟩ ∥ ∇s`); `Rρ = 0` and `R|G|² = 0` (Lagrange, `DZ = DR`,
@@ -758,7 +794,7 @@ theorem leaf_Romega {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ
 `w ∫₀^{2π} (Xω - ℓk ω)(γ_{t₀}) |π_⊥ γ_{t₀}'| dϑ` with `X = G/|G|²`, `G = B × Z` (`= ∇Ψ` on the
 join) and `ℓk = P x/G² + A² U/G⁴`, `U = K - P x/2`, `G² = x F₀ - A²`, `x = ρ²` (F3). Write
 `N = G/|G|`, `T = E × N`, `k = ⟨D_T T, N⟩` (M286 0.3). Lemma FV (with `λ = τ`;
-`∂_t γ = αN + βT + εE`, `α = w/G`, the `β`-term a `ϑ`-derivative of a periodic function
+`∂_t γ = αN + βT + εE`, `α = w/G` (`leaf_alpha`), the `β`-term a `ϑ`-derivative of a periodic function
 (`integral_deriv_periodic`), the `E`-term `0` since `R ω = 0` on the join (`leaf_Romega`)) gives
 the integral with `ℓk`; (F3) comes from (N): `∇_B B = P G N_⊥` on `S₀` (M286 C.2 remark). The other
 C.2 facts and C.3 are proved (`leaf_Xomega`). -/
