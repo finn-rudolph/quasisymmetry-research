@@ -1,0 +1,16 @@
+q: degree 20, content 1, flint factorisation: 1 factor(s), degrees [(20, 1)]
+q(A) = r(A^2), r of degree 10, r irreducible: True
+Res_s(h, g) factors: [(1, 2), (1, 2), (1, 2), (2, 1), (20, 1)]
+q divides Res_s(h, g): True
+
+p = 1000537 (= 1 mod 4): roots of q mod p [(245101, 1), (262715, 1), (737822, 1), (755436, 1)]; q(A) = 0, q'(A) = 414608 (simple: True)
+   deg h(A, .) = 5, deg g(A, .) = 5 mod p (true degree in s: 5, 5); gcd degree 1, gcd = x + 668251
+   s = 332286; denominators of N nonzero: True; N = 240670; Legendre(N) = 1, Legendre(A^2-1) = 1, Legendre(-1) = 1
+   e = 10692: Legendre(A+e) = 1, Legendre(A-e) = 1, (A+e)(A-e) = 1
+   4s - 5 = 328602, s - 1 = 332285 (om != n), n^2 != 0: True
+
+p = 1000721 (= 1 mod 4): roots of q mod p [(91430, 1), (909291, 1)]; q(A) = 0, q'(A) = 447699 (simple: True)
+   deg h(A, .) = 5, deg g(A, .) = 5 mod p (true degree in s: 5, 5); gcd degree 1, gcd = x + 584445
+   s = 416276; denominators of N nonzero: True; N = 761545; Legendre(N) = 1, Legendre(A^2-1) = 1, Legendre(-1) = 1
+   e = 269213: Legendre(A+e) = 1, Legendre(A-e) = 1, (A+e)(A-e) = 1
+   4s - 5 = 664378, s - 1 = 416275 (om != n), n^2 != 0: True

@@ -1,0 +1,24 @@
+file swarm/M289/out/trace_eps0_M24_N1.npz: eps = 0, iota = 0.618033988749895, kappa = 0.064608485209, grid 301 x 61 (offset, not the lane's)
+(T): max|E1| = 1.54e-15, max|E2| = 1.73e-14
+beta_theta - kappa: 1.53e-16, beta_phi - 1: 4.44e-16
+|B| in [0.776720, 1.481147], max phi-variation at fixed theta 1.11e-15
+min Jacobian of the angle map 1.0000; tangency check of b, e in the S frame 5.6e-16
+a1 = 11.7775768977, a2 = -6.6055448671, lambda_* = 2 a2/a1 = -1.1217154300, T(0) = -2(G+iota I) a2 = 13.73861172
+file swarm/M289/out/trace_eps0.002_M48_N6.npz: eps = 0.002, iota = 0.618033988749895, kappa = 0.064618655904, grid 301 x 61 (offset, not the lane's)
+(T): max|E1| = 1.25e-09, max|E2| = 4.28e-10
+beta_theta - kappa: 6.25e-11, beta_phi - 1: 3.87e-11
+|B| in [0.776777, 1.481148], max phi-variation at fixed theta 3.02e-11
+min Jacobian of the angle map 0.9083; tangency check of b, e in the S frame 5.6e-16
+a1 = 11.8044893565, a2 = -6.6111131503, lambda_* = 2 a2/a1 = -1.1201015056, T(0) = -2(G+iota I) a2 = 13.75027608
+file swarm/M289/out/trace_eps0.005_M48_N8.npz: eps = 0.005, iota = 0.618033988749895, kappa = 0.064673205656, grid 301 x 61 (offset, not the lane's)
+(T): max|E1| = 1.21e-07, max|E2| = 4.19e-08
+beta_theta - kappa: 6.08e-09, beta_phi - 1: 3.76e-09
+|B| in [0.777082, 1.481157], max phi-variation at fixed theta 2.15e-09
+min Jacobian of the angle map 0.7775; tangency check of b, e in the S frame 5.6e-16
+a1 = 11.9530981131, a2 = -6.6417659776, lambda_* = 2 a2/a1 = -1.1113045195, T(0) = -2(G+iota I) a2 = 13.81447791
+file swarm/M289/out/trace_eps0.005_M64_N8.npz: eps = 0.005, iota = 0.618033988749895, kappa = 0.064673205656, grid 301 x 61 (offset, not the lane's)
+(T): max|E1| = 2.39e-09, max|E2| = 1.31e-09
+beta_theta - kappa: 1.24e-10, beta_phi - 1: 7.68e-11
+|B| in [0.777082, 1.481157], max phi-variation at fixed theta 2.91e-11
+min Jacobian of the angle map 0.7775; tangency check of b, e in the S frame 5.6e-16
+a1 = 11.9530981132, a2 = -6.6417659777, lambda_* = 2 a2/a1 = -1.1113045195, T(0) = -2(G+iota I) a2 = 13.81447791

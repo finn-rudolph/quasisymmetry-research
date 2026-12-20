@@ -1,0 +1,13 @@
+lowest: exit 0, 4 s, identical
+algebraic: exit 0, 1 s, identical
+q2form: exit 0, 1 s, identical
+genpole3: exit 0, 8 s, identical
+genpole_mixed_m: exit 0, 5 s, identical
+check_pole_modp: exit 0, 2 s, identical
+m126_pole: exit 0, 3 s, identical
+genpole_y0c: exit 0, 5 s, identical
+check_genpole_modp: exit 0, 2 s, identical
+check_alpha_modp: exit 0, 2 s, identical
+genpole_zero_m: exit 0, 4 s, identical
+genpole_xreg_m: exit 0, 3 s, identical
+check_mixed_modp: exit 0, 4 s, identical

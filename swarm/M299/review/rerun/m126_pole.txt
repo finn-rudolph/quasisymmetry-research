@@ -1,0 +1,25 @@
+trial 0: C3 monomial valuation -14; first non-zero coefficient at l^-4; first order touched by: {'hFF': -4, 'omF': -4, 'omG': -4, 'a0': -4, 'a1': -3, 'a2': -3, 'a3': -2}
+   solved hFF at l^-4 and a2 at l^-3: C3 now zero up to l^-3: True; bar(C3) zero up to l^-3: True
+       w11: monomial valuation -15; first non-zero coefficient at l^-5 = 615207; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 615207: equal
+   bar w11: monomial valuation -15; first non-zero coefficient at l^-5 = 615207; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 615207: equal
+       e03: monomial valuation -17; first non-zero coefficient at l^-5 = 809118; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e03: monomial valuation -17; first non-zero coefficient at l^-5 = 283460; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+       e12: monomial valuation -17; first non-zero coefficient at l^-5 = 136374; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e12: monomial valuation -17; first non-zero coefficient at l^-5 = 251768; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+trial 1: C3 monomial valuation -14; first non-zero coefficient at l^-4; first order touched by: {'hFF': -4, 'omF': -4, 'omG': -4, 'a0': -4, 'a1': -3, 'a2': -3, 'a3': -2}
+   solved hFF at l^-4 and a2 at l^-3: C3 now zero up to l^-3: True; bar(C3) zero up to l^-3: True
+       w11: monomial valuation -15; first non-zero coefficient at l^-5 = 621773; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 621773: equal
+   bar w11: monomial valuation -15; first non-zero coefficient at l^-5 = 621773; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 621773: equal
+       e03: monomial valuation -17; first non-zero coefficient at l^-5 = 150334; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e03: monomial valuation -17; first non-zero coefficient at l^-5 = 505638; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+       e12: monomial valuation -17; first non-zero coefficient at l^-5 = 254944; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e12: monomial valuation -17; first non-zero coefficient at l^-5 = 584339; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+trial 2: C3 monomial valuation -14; first non-zero coefficient at l^-4; first order touched by: {'hFF': -4, 'omF': -4, 'omG': -4, 'a0': -4, 'a1': -3, 'a2': -3, 'a3': -2}
+   solved hFF at l^-4 and a2 at l^-3: C3 now zero up to l^-3: True; bar(C3) zero up to l^-3: True
+       w11: monomial valuation -15; first non-zero coefficient at l^-5 = 350663; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 350663: equal
+   bar w11: monomial valuation -15; first non-zero coefficient at l^-5 = 350663; constants first enter at {'hFFF': None, 'lFF': -2, 'lFG': -2, 'lGG': -2, 'omF': -2, 'omG': -2}; 96 i A (A^2-1) = 350663: equal
+       e03: monomial valuation -17; first non-zero coefficient at l^-5 = 939921; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e03: monomial valuation -17; first non-zero coefficient at l^-5 = 794203; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+       e12: monomial valuation -17; first non-zero coefficient at l^-5 = 98353; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+   bar e12: monomial valuation -17; first non-zero coefficient at l^-5 = 912682; constants first enter at {'hFFF': -3, 'lFF': -3, 'lFG': -3, 'lGG': -3, 'omF': -3, 'omG': -3}
+V3 (p = 1000033): PASS: in M126's vacuum hierarchy [l^-5] w11 = 96 i A (A^2-1) after C3 is solved; no level-4 constant enters w11 before l^-2
