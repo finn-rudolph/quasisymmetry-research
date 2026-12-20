@@ -1,4 +1,4 @@
-STATUS 08:10 | now: QS.FillingBand PROVED (standard axioms only), writing result.md | since last: whole proof in lean-pressure/QS/Proofs/FillingBand.lean, no sorry, no GAP | next: result.md, commit, sync, return
+STATUS 08:10 | now: DONE, QS.FillingBand PROVED (standard axioms only), result.md written | since last: whole proof in lean-pressure/QS/Proofs/FillingBand.lean, no sorry, no GAP | next: none (orchestrator: combined check.sh)
 
 ## State
 
