@@ -14,7 +14,7 @@ are frozen from the opening of R25.
    origin (the user). No cluster check for this merge (the user, 19 Dec). Proof lane later.
 1b. **M275** (definitions lane): independent, Fable 5.2 xhigh, cores 4-7, 3 GB, 5 h, started 2026-12-19 15:08. pyenv copied from M163.
 2. **M273** (cost map) ENDED 12-20 03:45 (57 min, 41.05 USD); measured map in swarm/M273/cost_map.md; Astra referee
-   started 03:45 on cores 0-3. It recommends not running M273/giants: ask the user (held "until the map is in").
+   started 03:45 on cores 0-3. M273/giants DROPPED by the user (20 Dec), as M273 recommended.
 3. **X312** (mathematical cost map; the user, 19 Dec: separate lane, Astra persistent): ranks the
    written proof by mathematical cost (case distinctions, explicit calculations vs principles,
    definitions, objects; not lines). ENDED 16:01; review ACCEPTED (7d22e23).
@@ -36,7 +36,7 @@ a build-speed lane (Opus) and a proof lane for `QS.Rigidity` once the structure 
 **Cluster cleanup** (redundant now; `cluster_rm.sh`, a NOTE row each): the projects of run-33701935-0 and stage-2
 run-33677465-0 removed 20 Dec, and the local worktree `join261` removed (branch kept). Left: the donor builds of the joint
 audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merged.sh` checks it at every start) and
-`run-33707756-0` (M273 measures from it; M273/giants would too).
+`run-33707756-0` (the verified build).
 
 ## After every compaction or restart
 
