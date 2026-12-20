@@ -1,4 +1,4 @@
-STATUS 08:00 | now: expanding the items of expansions §9 (E1b, E2b body) | since last: J2 shear: explicit formula, numerical check (3e-13), B4.5_shear.md; result.md updated | next: E1b, E2b body, then final sync
+STATUS 08:18 | now: O.4 (formulas (22), facts 1-2), then B4.4c outline | since last: E1b and E2b body expanded; J2 proved in full by a transport lemma (no Cauchy-Kovalevskaya), symbolic check passes | next: final result.md and sync
 
 # M280 notes
 
@@ -35,7 +35,15 @@ Started 07:21. Deadline 11:21. INBOX read 07:23 (drafts copied to `x316_drafts/`
 - `proofs/B4.5_expansions.md`: G, R, E1a, E1c, S, O/E2a, final integration, summation, compactness table, what remains (§9), library gaps (§10).
 - `proofs/B4.5_shear.md`: J2. Profile equations pointwise on S_0, formula for Theta'(0), reduction to (★★).
 - `shear_check.py`, `shear_check.txt`: the formula against a finite difference, five samples, PASS.
+- `proofs/B4.5_E1b.md`: rotation §3 as 12 steps; the leading inverse has an explicit determinant, so no compactness; j_1 = 7.
+- `proofs/B4.5_E2b.md`: (25)-(29) in three cases with the exact phase; O.1 recursion.
+- `shear_algebra.py`, `.txt`: 20 exact identities of the shear proof (sympy), PASS.
 - `result.md`.
+
+- J2: the accepted proof needs an analytic model shell (Cauchy–Kovalevskaya). Lemma T of
+  `proofs/B4.5_shear.md` (transport of integrals over the cubic along xi0 = f/G^2) gives both
+  integral identities by one-variable calculus. A direct proof of the final one-parameter inequality
+  (★★) was tried by Cauchy–Schwarz and Jensen: works only when K0 - a0 P0/2 > 1 (fails at e = 0.75, 0.9).
 
 ## Dead ends
 

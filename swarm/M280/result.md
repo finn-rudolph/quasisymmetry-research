@@ -15,7 +15,12 @@
    [B4.4 §1](proofs/B4.4.md#1-verdict-on-part-3).
 3. **No gap found** in X186, M181 or M186 at the depth of this expansion. Not every step was
    expanded; the list is in [expansions §9](proofs/B4.5_expansions.md#9-what-a-follow-up-mathematics-lane-must-still-expand).
-4. **B4 needs no global joint family and no Fourier series outside B4.5.** The local assertion is
+4. **A shorter route for the shear input (J2), new and not refereed.** The accepted proof passes
+   through an analytic model shell built with Cauchy–Kovalevskaya, which Mathlib does not have.
+   [B4.5_shear.md](proofs/B4.5_shear.md) proves J2 by pointwise algebra on the frontier surface plus
+   one-variable calculus on $[0,\pi]$: an explicit shear formula and a transport lemma for integrals
+   over the cubic. It should be refereed before a Lean lane relies on it.
+5. **B4 needs no global joint family and no Fourier series outside B4.5.** The local assertion is
    stated in one family, which 01 supplies around the frontier surface, and flatness is a statement
    about $t$-derivatives of $|B|^2$ in that family.
 
@@ -30,7 +35,9 @@
 | B4.4a: common line at finite order by Taylor expansion, no Fourier coefficient; B4.4 from B4.4a–c | internally checked | [proofs/B4.4.md §§3–4](proofs/B4.4.md#3-proof-of-b44a) |
 | Verdict on part 3, with the table of joining inputs against the transverse order | reading of accepted proofs, internally checked; the failure of shear at order 2 is a CLAIM (explicit formula below, existence of the order-two equilibrium by Cauchy–Kovalevskaya, not checked) | [proofs/B4.4.md §1](proofs/B4.4.md#1-verdict-on-part-3) |
 | Shear formula at the join in unit strength, $\Theta'(0)=A'(0)I_1+A_0(a_0P_0-2K_0)I_2$, with the profile equations derived pointwise on $S_0$ | derivation internally checked; numerical (to 3e-13) at five members of the cubic family, 30 digits | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_check.py](shear_check.py), [shear_check.txt](shear_check.txt) |
-| J2 reduced to one inequality (★★) on the one-parameter cubic family | reduction internally checked; (★★) holds at the five samples (numerical); its proof quotes the M186 shell check, whose two integral identities are not re-derived | [proofs/B4.5_shear.md Step D](proofs/B4.5_shear.md) |
+| J2 (shear) in full: Steps A–C′, Lemma T (transport of integrals over the cubic), D0–D5, transfer from the rows | CLAIM: complete natural-language proof, internally checked, not refereed; its twenty polynomial identities exact (sympy); its two integral identities also numerical (to 3e-13) | [proofs/B4.5_shear.md](proofs/B4.5_shear.md), [shear_algebra.py](shear_algebra.py), [shear_algebra.txt](shear_algebra.txt) |
+| E1b: the six rows, an explicit inverse of the leading matrix (no compactness), (9), (10), (11), propagation, $j_1=7$ | ACCEPTED mathematics; step list internally checked against rows.py's assertions | [proofs/B4.5_E1b.md](proofs/B4.5_E1b.md) |
+| E2b body (25)–(29) in three cases with the exact phase, and the recursion (19) (O.1) | ACCEPTED mathematics; step list internally checked | [proofs/B4.5_E2b.md](proofs/B4.5_E2b.md) |
 | B4.5: twelve sub-companions with exact statements; the error classes $\mathfrak L,\mathfrak Q,\mathfrak E^\kappa$ with closure rules; interpolation I1–I3; the table of all choices in order | ACCEPTED mathematics; classes and orders internally checked | [proofs/B4.5.md](proofs/B4.5.md) |
 | Expansions: level map, rows, transverse estimate, last torus with circle interpolation, components without Fourier series, observations at chosen points (ten steps), final integration, summation, table of compactness uses | internally checked | [proofs/B4.5_expansions.md](proofs/B4.5_expansions.md) |
 
@@ -78,22 +85,23 @@
 
 ## Unfinished and pending
 
-No run is going and no cluster request is pending. The lane's only program is `shear_check.py`
-(mpmath, 30 digits, seconds).
+No run is going and no cluster request is pending. The lane's programs are `shear_check.py`
+(mpmath, 30 digits, seconds) and `shear_algebra.py` (sympy, seconds); both exit 0 and their
+transcripts are in git. Three expected forms in `shear_algebra.py` were wrong in sign or scale on
+the first run and were corrected (the test expressions, not the formulas of the proof); the final
+transcript is the corrected run.
 
 ## Not expanded, and what I would do next
 
 A follow-up mathematics lane (about one lane each, no cluster) should expand, in this order:
 
-1. **J2, shear, the remaining part.** Steps A–C of [B4.5_shear.md](proofs/B4.5_shear.md) are
-   written. Still open: the two integral identities D4, the covariance inequalities D1 and D3 as
-   step lists, the reduction to unit strength, the transfer from the rows $c_i$ to the return angle.
-   J2 blocks S, E1c, E2a and E2b.
-2. **E1b**, the meridian estimates (8)–(11) of rotation.md §3, against rows.py.
-3. **E2b body**, (25)–(29) of sources.md §5.
-4. **O.1, O.4**: the recursion for the observation rows in $C^{18}$ and the formulas (22).
-5. **Proposition A of M181 at nonzero pairing**, written against the Lean route of `ZeroJoinHigh`
+1. **A referee for [B4.5_shear.md](proofs/B4.5_shear.md)** (Lemma T, D4, Step C′). J2 blocks S, E1c,
+   E2a and E2b.
+2. **O.4**: the formulas (22) and facts 1–2 of sources §3.
+3. **Proposition A of M181 at nonzero pairing**, written against the Lean route of `ZeroJoinHigh`
    (failure sequences), which does not build the degree-21 polynomial.
+4. The two quoted jet identities ($j_u$ of X155 (22); $\widehat C_r$ on the join) as step lists.
+5. The rows R.1–R.6 as Lean identities (they are assertions of rows.py; no step list exists).
 6. A program check that an equilibrium of order exactly two with zero shear exists (a
    Cauchy–Kovalevskaya series for Grad–Shafranov near a cubic-family curve with $A'(0)$ set to the
    zero-shear value of `shear_check.txt`; minutes of sympy). It does not affect the route.
