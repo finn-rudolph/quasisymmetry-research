@@ -142,6 +142,8 @@ Robustness:
 
 - Normal order 12 instead of 10 changes the transform at the 33 points by at most $2\cdot10^{-7}$
   ([scan_eps005_K12.txt](scan_eps005_K12.txt)).
+- 256 RK4 steps per turn instead of 128 (option `steps=256`) change it by at most $1.3\cdot10^{-6}$
+  ([scan_eps005_h256.txt](scan_eps005_h256.txt)).
 - A band limit of the trace of (32, 6) instead of (24, 4) changes it by up to $2\cdot10^{-5}$ and moves the
   extreme deviations from $\pm3.3\cdot10^{-4}$ to $\pm3.46\cdot10^{-4}$. The interval stays at
   $[0.011625,0.0121]$ ([scan_eps005_b32.txt](scan_eps005_b32.txt)).

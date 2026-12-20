@@ -1,4 +1,4 @@
-STATUS 13:24 | now: final checks of result.md, final sync | since last: locking test done (lock_eps005.txt): 12 lines with rho0 in [0.0116, 0.01215] locked to 2/3 within 3e-5 over 2000 turns, neighbours quasi-periodic 1e-3 away: island chain at 2/3 in the harmonic extension of the eps 0.005 trace; result.md and kam.md filled; flat.md wording fixed | next: return
+STATUS 13:42 | now: returning | since last: RK4 step doubling (scan_eps005_h256.txt) leaves the 2/3 plateau unchanged (differences at most 1.3e-6); result.md, kam.md complete; no run pending | next: none (lane ends)
 
 # M289 notes
 
@@ -180,6 +180,12 @@ a boundary case. No later message (checked 10:55).
   closed. result.md: the same, and the Theorem Q remark corrected (13:06).
 - Heuristic labels added where the Jordan-block reading of trace_probe.py was stated as fact (kam.md,
   result.md).
+
+## 13:24–13:42
+- extend.py got an option steps=N (RK4 steps per turn, default 128, printed in the output). scan_eps005_h256.txt
+  (256 steps, same 33 lines, 400 turns, 13:28 to 13:40): differences to scan_eps005.txt at most 1.3e-6 (read off
+  the tables), plateau extremes +3.310e-4 / -3.301e-4. The run passed the 10-minute foreground limit and
+  finished in the background; no second copy was started.
 
 ## Not done
 - No cluster request. No run pending (all background tasks have reported completion).

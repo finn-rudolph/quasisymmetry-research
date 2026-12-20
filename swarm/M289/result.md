@@ -172,6 +172,8 @@ order 10, from Laplace's equation in normal coordinates of $S$, and field lines 
 - **Robustness of the resonance.**
   - Normal order 12 instead of 10 changes the transform at the 33 points by at most $2\cdot10^{-7}$
     ([scan_eps005_K12.txt](scan_eps005_K12.txt)).
+  - 256 RK4 steps per turn instead of 128 change it by at most $1.3\cdot10^{-6}$. The extremes stay at
+    $+3.31/-3.30\cdot10^{-4}$ ([scan_eps005_h256.txt](scan_eps005_h256.txt)).
   - A band limit of the trace of (32, 6) instead of (24, 4) changes it by up to $2\cdot10^{-5}$. The extreme
     deviations from $2/3$ inside the interval go from $+3.31/-3.30\cdot10^{-4}$ to $+3.46/-3.46\cdot10^{-4}$,
     and the interval stays where it is ([scan_eps005_b32.txt](scan_eps005_b32.txt)). The trace band-limited to
@@ -312,7 +314,7 @@ All local, cores 10–11, through `swarm/sw run M289 swarm/M289/<script>`:
 | trace_base.py | twist evaluation on tori of revolution | trace_base.txt | PASS |
 | trace_verify.py (two saved traces) | second evaluation of (T) | trace_verify.txt | PASS |
 | extend.py (three saved traces) | N2, twist | extend_eps0.txt, extend_eps002.txt, extend_eps005.txt | PASS (twist within $1.4\cdot10^{-7}$ of the formula) |
-| extend.py ... scan, 400 turns (five runs) | N2, the $2/3$ resonance | scan_eps005.txt, scan_eps005_K12.txt, scan_eps005_b32.txt, scan_eps002.txt, scan_eps002_b.txt | plateau at $2/3$ for $\epsilon=0.005$, stable under order and band limit; at $\epsilon=0.002$ resonance seen, island not resolved; control clean |
+| extend.py ... scan, 400 turns (six runs) | N2, the $2/3$ resonance | scan_eps005.txt, scan_eps005_K12.txt, scan_eps005_b32.txt, scan_eps005_h256.txt, scan_eps002.txt, scan_eps002_b.txt | plateau at $2/3$ for $\epsilon=0.005$, stable under normal order, band limit and step size; at $\epsilon=0.002$ resonance seen, island not resolved; control clean |
 | extend.py ... 2000 scan=0.01155,0.01235,17 | N2, locking test | lock_eps005.txt | 12 lines locked to $2/3$ within $3\cdot10^{-5}$: island chain |
 | trace_probe.py 0.005 10 | which modes carry the residual | (screen, in NOTES) | diagnostic |
 
