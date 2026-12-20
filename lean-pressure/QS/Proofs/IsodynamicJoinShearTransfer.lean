@@ -10,6 +10,8 @@ import QS.Proofs.IsodynamicJoinGeometry
 import QS.Proofs.IsodynamicJoinGeometryLocal
 import QS.Proofs.ZeroMomentBracketCross
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import QS.Lib.Vector3
 import QS.Lib.FrenetCross
 import Mathlib.Data.Int.GCD
@@ -217,6 +219,190 @@ theorem meridian_first_return (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I
             (Z (X t₀ (u₀ + ϑ • ((i : ℝ), (j : ℝ)))))) e =
           inner ℝ (cross (B (X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ)))))
             (Z (X t₀ (u₀ + (0 : ℝ) • ((i : ℝ), (j : ℝ)))))) e) := sorry
+
+/-- The frame `(d_⊥, e × d, e)` of a unit axis. -/
+theorem axis_frame (d e : E3) (he : ‖e‖ = 1) :
+    inner ℝ (d - inner ℝ d e • e) e = 0 ∧ inner ℝ (cross e d) e = 0 ∧
+      inner ℝ (d - inner ℝ d e • e) (cross e d) = 0 ∧
+      cross e (d - inner ℝ d e • e) = cross e d ∧
+      cross e (cross e d) = -(d - inner ℝ d e • e) ∧
+      ‖d - inner ℝ d e • e‖ ^ 2 = ‖cross e d‖ ^ 2 ∧ cross e e = 0 := by
+  have he2 : e 0 ^ 2 + e 1 ^ 2 + e 2 ^ 2 = 1 := by rw [← norm_sq_eq_sum3, he]; norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp only [inner_eq_sum3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+    linear_combination (-(d 0 * e 0 + d 1 * e 1 + d 2 * e 2)) * he2
+  · simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+  · simp only [inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two,
+      PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+  · apply E3.ext3 <;>
+      simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, smul_eq_mul, inner_eq_sum3] <;> ring
+  · apply E3.ext3
+    · simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, inner_eq_sum3]
+      linear_combination (-d 0) * he2
+    · simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, inner_eq_sum3]
+      linear_combination (-d 1) * he2
+    · simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, inner_eq_sum3]
+      linear_combination (-d 2) * he2
+  · simp only [norm_sq_eq_sum3, inner_eq_sum3, cross_apply_zero, cross_apply_one,
+      cross_apply_two, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+    linear_combination ((d 0 * e 0 + d 1 * e 1 + d 2 * e 2) ^ 2 - (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2)) * he2
+  · exact cross_self_eq_zero e
+
+/-- A vector orthogonal to `e`, `d_⊥` and `e × d` vanishes when `e × d ≠ 0`. -/
+theorem eq_zero_of_frame {W d e : E3} (he : ‖e‖ = 1) (hq : cross e d ≠ 0)
+    (h1 : inner ℝ W e = 0) (h2 : inner ℝ W (d - inner ℝ d e • e) = 0)
+    (h3 : inner ℝ W (cross e d) = 0) : W = 0 := by
+  have hL : ‖W‖ ^ 2 * ‖cross e d‖ ^ 2 = inner ℝ W (cross e d) ^ 2 + ‖cross W (cross e d)‖ ^ 2 := by
+    simp only [norm_sq_eq_sum3, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two]
+    ring
+  have hX : cross W (cross e d) = inner ℝ W d • e - inner ℝ W e • d := by
+    apply E3.ext3 <;>
+      simp only [cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply,
+        PiLp.smul_apply, smul_eq_mul, inner_eq_sum3] <;> ring
+  have h2' : inner ℝ W d = 0 := by
+    rw [inner_sub_right, real_inner_smul_right, h1, mul_zero, sub_zero] at h2; exact h2
+  rw [hX, h1, h2', h3, zero_smul, zero_smul, sub_zero, norm_zero] at hL
+  have hq2 : 0 < ‖cross e d‖ ^ 2 := by positivity
+  have : ‖W‖ ^ 2 = 0 := by nlinarith
+  simpa using this
+
+/-- The rotation orbit in Rodrigues form: a curve with `ζ' = R(ζ)` and `ζ(0) = y` is
+`o + cos v d_⊥ + sin v (e × d) + ⟨d, e⟩ e`, `d = y - o`. -/
+theorem rot_orbit_eq {ζ : ℝ → E3} {o e y : E3} (he : ‖e‖ = 1)
+    (hvel : ∀ v, HasDerivAt ζ (rotationField o e (ζ v)) v) (h0 : ζ 0 = y) (v : ℝ) :
+    ζ v = o + (Real.cos v • (y - o - inner ℝ (y - o) e • e) + Real.sin v • cross e (y - o) +
+      inner ℝ (y - o) e • e) := by
+  obtain ⟨-, -, -, h4, h5, -, h7⟩ := axis_frame (y - o) e he
+  have hρ : ∀ v, HasDerivAt (fun v => o + (Real.cos v • (y - o - inner ℝ (y - o) e • e) +
+      Real.sin v • cross e (y - o) + inner ℝ (y - o) e • e))
+      (rotationField o e (o + (Real.cos v • (y - o - inner ℝ (y - o) e • e) +
+      Real.sin v • cross e (y - o) + inner ℝ (y - o) e • e))) v := by
+    intro v
+    have h := ((((Real.hasDerivAt_cos v).smul_const (y - o - inner ℝ (y - o) e • e)).add
+      ((Real.hasDerivAt_sin v).smul_const (cross e (y - o)))).add_const
+      (inner ℝ (y - o) e • e)).const_add o
+    convert h using 1
+    simp only [rotationField, add_sub_cancel_left, cross_add_right', cross_smul_right, h4, h5, h7,
+      smul_zero, add_zero, neg_smul, smul_neg]
+    abel
+  have hE : ∀ v, HasDerivAt (fun v => ‖ζ v - (o + (Real.cos v • (y - o - inner ℝ (y - o) e • e) +
+      Real.sin v • cross e (y - o) + inner ℝ (y - o) e • e))‖ ^ 2) 0 v := by
+    intro v
+    have h := ((hvel v).sub (hρ v)).norm_sq
+    convert h using 1
+    simp only [Pi.sub_apply]
+    generalize ζ v = a
+    generalize o + (Real.cos v • (y - o - inner ℝ (y - o) e • e) +
+      Real.sin v • cross e (y - o) + inner ℝ (y - o) e • e) = b
+    simp only [rotationField, inner_eq_sum3, cross_apply_zero, cross_apply_one, cross_apply_two,
+      PiLp.sub_apply]
+    ring
+  have hc := is_const_of_deriv_eq_zero (fun v => (hE v).differentiableAt) (fun v => (hE v).deriv)
+    v 0
+  simp only [Real.cos_zero, Real.sin_zero, one_smul, zero_smul, add_zero, h0] at hc
+  have h00 : y - (o + (y - o - inner ℝ (y - o) e • e + inner ℝ (y - o) e • e)) = 0 := by abel
+  rw [h00, norm_zero, zero_pow two_ne_zero] at hc
+  exact sub_eq_zero.1 (norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hc))
+
+/-- `‖αa + βb‖² = α²‖a‖² + 2αβ⟨a, b⟩ + β²‖b‖²`. -/
+theorem norm_sq_comb (a b : E3) (α β : ℝ) :
+    ‖α • a + β • b‖ ^ 2 = α ^ 2 * ‖a‖ ^ 2 + 2 * α * β * inner ℝ a b + β ^ 2 * ‖b‖ ^ 2 := by
+  simp only [norm_sq_eq_sum3, inner_eq_sum3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- A point `(c, s)` of the unit circle is `(cos θ, sin θ)`. -/
+theorem exists_angle {α β : ℝ} (h : α ^ 2 + β ^ 2 = 1) :
+    ∃ θ : ℝ, Real.cos θ = α ∧ Real.sin θ = β := by
+  have h1 : -1 ≤ α := by nlinarith [sq_nonneg β, sq_nonneg (α + 1)]
+  have h2 : α ≤ 1 := by nlinarith [sq_nonneg β, sq_nonneg (α - 1)]
+  have h3 : 1 - α ^ 2 = β ^ 2 := by linarith
+  rcases le_or_gt 0 β with hβ | hβ
+  · refine ⟨Real.arccos α, Real.cos_arccos h1 h2, ?_⟩
+    rw [Real.sin_arccos, h3, Real.sqrt_sq hβ]
+  · refine ⟨-Real.arccos α, by rw [Real.cos_neg, Real.cos_arccos h1 h2], ?_⟩
+    rw [Real.sin_neg, Real.sin_arccos, h3, Real.sqrt_sq_eq_abs, abs_of_neg hβ, neg_neg]
+
+/-- **One orbit for equal `(ρ, z)`** (the 3D half of `meridian_first_return`). If
+`γ(ϑ₁) = X t₀ (u₀ + ϑ₁ k')` and `γ(0)` have the same distance to the axis and the same height,
+then `γ(ϑ₁) = Φ_θ γ(0) = X t₀ (u₀ + θ k)` for an angle `θ` (the `Z`-orbit is the `R`-orbit,
+`rot_orbit_eq`), and `det(k', k) = 1` with the fibres of `X t₀` gives `ϑ₁ ∈ 2πℤ`. -/
+theorem meridian_same_orbit (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+    (X : ℝ → ℝ × ℝ → E3) (M N : ℤ) (Φ : ℝ → E3 → E3) (Z : E3 → E3) (o e : E3) (t₀ : ℝ)
+    (hset : FrontierSetting V B p s I X M N Φ Z o e t₀)
+    (hknown : MatchesRotationOn V s (I ∩ Set.Iio t₀) Z o e)
+    (u₀ : ℝ × ℝ) (i j : ℤ) (hij : i * M - j * N = 1) (ϑ₁ : ℝ)
+    (hr : 0 < ‖rotationField o e (X t₀ u₀)‖)
+    (hx : ‖rotationField o e (X t₀ (u₀ + ϑ₁ • ((i : ℝ), (j : ℝ))))‖ ^ 2 =
+      ‖rotationField o e (X t₀ u₀)‖ ^ 2)
+    (hz : inner ℝ (X t₀ (u₀ + ϑ₁ • ((i : ℝ), (j : ℝ))) - o) e = inner ℝ (X t₀ u₀ - o) e) :
+    ∃ m : ℤ, ϑ₁ = m * (2 * Real.pi) := by
+  have ht₀ := hset.mem
+  have hch := hset.translation.family.chart t₀ ht₀
+  have hmem : ∀ u, X t₀ u ∈ leaf V s t₀ := JointBoozer.chart_mem hch
+  have hZR := QS.IsodynamicJoin.rot_eq_on_join hset hknown
+  have he : ‖e‖ = 1 := hset.unit
+  have horb := hset.translation.orbit t₀ ht₀
+  have hact := hset.translation.action
+  set y := X t₀ u₀ with hy
+  set y' := X t₀ (u₀ + ϑ₁ • ((i : ℝ), (j : ℝ))) with hy'
+  have hyV : y ∈ V := (hmem u₀).1
+  have hΦ : ∀ v, Φ v y = X t₀ (u₀ + v • ((N : ℝ), (M : ℝ))) := by
+    intro v; have h := (horb u₀).2 v; simpa using h
+  -- the orbit of `y` is the rotation orbit
+  have hvel : ∀ v, HasDerivAt (fun w => Φ w y) (rotationField o e (Φ v y)) v := by
+    intro v
+    have h := hact.velocity y hyV v
+    rwa [(hZR _ (by rw [hΦ v]; exact hmem _)).1] at h
+  have hrod := rot_orbit_eq he hvel (hact.zero y hyV)
+  obtain ⟨f1, f2, f3, -, -, f6, -⟩ := axis_frame (y - o) e he
+  obtain ⟨g1, -, -, -, -, g6, -⟩ := axis_frame (y' - o) e he
+  set c := inner ℝ (y - o) e with hc
+  set pp := y - o - c • e with hpp
+  set q := cross e (y - o) with hq
+  have hqR : q = rotationField o e y := rfl
+  have hq0 : q ≠ 0 := by rw [hqR]; exact norm_pos_iff.1 hr
+  have hq2 : 0 < ‖q‖ ^ 2 := by rw [hqR]; positivity
+  set pp' := y' - o - c • e with hpp'
+  have hpp'e : inner ℝ pp' e = 0 := by rw [hpp', ← hz]; exact g1
+  have hpp'n : ‖pp'‖ ^ 2 = ‖q‖ ^ 2 := by
+    rw [hpp', ← hz, g6, hqR]; exact hx
+  set α := inner ℝ pp' pp / ‖q‖ ^ 2 with hα
+  set β := inner ℝ pp' q / ‖q‖ ^ 2 with hβ
+  have hppn : ‖pp‖ ^ 2 = ‖q‖ ^ 2 := f6
+  have hW : pp' - (α • pp + β • q) = 0 := by
+    apply eq_zero_of_frame he hq0
+    · change inner ℝ (pp' - (α • pp + β • q)) e = 0
+      rw [inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, hpp'e,
+        f1, f2]; ring
+    · change inner ℝ (pp' - (α • pp + β • q)) pp = 0
+      rw [inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_self_eq_norm_sq, real_inner_comm pp q, f3, hppn, hα]
+      field_simp; ring
+    · change inner ℝ (pp' - (α • pp + β • q)) q = 0
+      rw [inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_self_eq_norm_sq, f3, hβ]
+      field_simp; ring
+  have hpp'eq : pp' = α • pp + β • q := sub_eq_zero.1 hW
+  have hαβ : α ^ 2 + β ^ 2 = 1 := by
+    have h := norm_sq_comb pp q α β
+    rw [← hpp'eq, f3, hpp'n, hppn] at h
+    have : ‖q‖ ^ 2 * (α ^ 2 + β ^ 2 - 1) = 0 := by linear_combination -h
+    have := (mul_eq_zero.1 this).resolve_left hq2.ne'
+    linarith
+  obtain ⟨θ, hcos, hsin⟩ := exists_angle hαβ
+  have hyy : y' = X t₀ (u₀ + θ • ((N : ℝ), (M : ℝ))) := by
+    rw [← hΦ θ, hrod θ, hcos, hsin, ← hpp'eq, hpp']; abel
+  rw [hy', hch.fibers] at hyy
+  obtain ⟨⟨m₁, hm₁⟩, ⟨m₂, hm₂⟩⟩ := hyy
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at hm₁ hm₂
+  refine ⟨m₁ * M - m₂ * N, ?_⟩
+  have hij' : (i : ℝ) * M - j * N = 1 := by exact_mod_cast hij
+  push_cast
+  linear_combination (-ϑ₁) * hij' + (M : ℝ) * hm₁ - (N : ℝ) * hm₂
 
 /-- `⟨R, e × (μB + νR)⟩ = μ ⟨B × R, e⟩`. -/
 theorem inner_rot_cross_decomp (e R B : E3) (μ ν : ℝ) :
