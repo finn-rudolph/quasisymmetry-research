@@ -425,7 +425,11 @@ The older `pressure_replay.sh` tests named proofs only.
 For the pressure builds deferred during maintenance, archive the
 full revision specified below with `git archive <rev> lean-pressure` plus
 any named inputs. Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
-the job output directory. Submit the shell job from the cluster checkout
+the job output directory.
+Uploads to the cluster run at about 230 kB/s, so a 250 MB archive does not fit a 60 s ssh. Instead send a
+bundle of the lane branch (`git bundle create <f> <ID> ^<base>`, under 1 MB), fetch it on the cluster into
+`refs/lanes/<ID>` of the checkout (`git fetch -q ../in/<f> <ID>:refs/lanes/<ID>`) and run `git archive` there;
+compare its sha256 with the workstation's (20 Dec, X315). Submit the shell job from the cluster checkout
 with `swarm/ORCH/cluster/pressure_merged.sh <ID> <rev> targets`.
 Each job gets a private copy of the last verified pressure build.
 [The target commands](cluster/pressure_targets.sh) report per-build
