@@ -111,16 +111,120 @@ theorem eval_conv [CompleteSpace F] [CompleteSpace G] [CompleteSpace H] {z : ℝ
         ((ContinuousLinearMap.apply ℝ H (∑' m₂ : ℕ × ℕ, b m₂)).map_tsum (β.summable hsf)).symm
     _ = β (∑' m₁ : ℕ × ℕ, a m₁) (∑' m₂ : ℕ × ℕ, b m₂) := by rw [β.map_tsum hsf]
 
+theorem enorm_curryLeft_le {n : ℕ} (φ : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => F) G)
+    (y : F) : ‖φ.curryLeft y‖ₑ ≤ ‖φ‖ₑ * ‖y‖ₑ := by
+  refine (φ.curryLeft.le_opENorm y).trans ?_
+  gcongr
+  rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, ENNReal.coe_le_coe, ← NNReal.coe_le_coe,
+    coe_nnNorm, coe_nnNorm, ContinuousMultilinearMap.curryLeft_norm]
+
+theorem mpow_zero_left (n : ℕ) (x : ℕ × ℕ → F) :
+    mpow n (0 : ContinuousMultilinearMap ℝ (fun _ : Fin n => F) G) x = 0 := by
+  induction n with
+  | zero => funext m; simp [mpow]
+  | succ n ih =>
+    funext m
+    simp only [mpow, Pi.zero_apply]
+    refine Finset.sum_eq_zero fun p _ => ?_
+    have e : (0 : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => F) G).curryLeft (x p.1) =
+        0 := by
+      ext v
+      simp [ContinuousMultilinearMap.curryLeft_apply]
+    rw [e, ih]
+    rfl
+
+/-- Without a constant term, the n-th Cauchy power starts in total degree n. -/
+theorem mpow_eq_zero_of_lt {x : ℕ × ℕ → F} (hx0 : x 0 = 0) (n : ℕ)
+    (φ : ContinuousMultilinearMap ℝ (fun _ : Fin n => F) G) {m : ℕ × ℕ}
+    (hm : m.1 + m.2 < n) : mpow n φ x m = 0 := by
+  induction n generalizing m with
+  | zero => omega
+  | succ n ih =>
+    simp only [mpow]
+    refine Finset.sum_eq_zero fun p hp => ?_
+    have h := mem_antidiagonal.1 hp
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    simp only [Prod.fst_add, Prod.snd_add] at h1 h2
+    by_cases hp1 : p.1 = 0
+    · rw [hp1, hx0, map_zero, mpow_zero_left]
+      rfl
+    · have : p.1.1 + p.1.2 ≠ 0 := by
+        intro h0
+        exact hp1 (Prod.ext (by simp only [Prod.fst_zero]; omega) (by simp only [Prod.snd_zero]; omega))
+      exact ih _ (by omega)
+
 /-- The sum of a Cauchy power is the multilinear map at the sum. -/
 theorem eval_mpow [CompleteSpace F] [CompleteSpace G] {z : ℝ × ℝ} {x : ℕ × ℕ → F}
     (hx : wnorm (zw z) x < ∞) (n : ℕ) (φ : ContinuousMultilinearMap ℝ (fun _ : Fin n => F) G) :
-    eval (mpow n φ x) z = φ (fun _ => eval x z) := sorry
-
-/-- The sum of a formal substitution, for a series without constant term. -/
-theorem eval_subst [CompleteSpace F] [CompleteSpace G] {z : ℝ × ℝ} {x : ℕ × ℕ → F}
-    (hx0 : x 0 = 0) (hx : wnorm (zw z) x < ∞) {p : FormalMultilinearSeries ℝ F G}
-    (hp : ∑' n, ‖p n‖ₑ * wnorm (zw z) x ^ n < ∞) :
-    HasSum (fun n => p n (fun _ => eval x z)) (eval (subst p x) z) := sorry
+    eval (mpow n φ x) z = φ (fun _ => eval x z) := by
+  induction n with
+  | zero =>
+    unfold eval
+    rw [tsum_eq_single 0 (fun m hm => by simp [mpow, hm])]
+    simp only [mpow, ↓reduceIte, Prod.fst_zero, Prod.snd_zero, pow_zero, mul_one, one_smul]
+    congr 1
+    funext i
+    exact i.elim0
+  | succ n ih =>
+    have hsx := summable_eval hx
+    set N := wnorm (zw z) x with hN
+    -- the inner series
+    have hin : ∀ m₁, wnorm (zw z) (mpow n (φ.curryLeft (x m₁)) x) ≤ ‖φ‖ₑ * ‖x m₁‖ₑ * N ^ n :=
+      fun m₁ => (wnorm_mpow_le (zw_mul z) (zw_zero z) n _ x).trans
+        (by gcongr; exact enorm_curryLeft_le φ (x m₁))
+    have hinf : ∀ m₁, wnorm (zw z) (mpow n (φ.curryLeft (x m₁)) x) < ∞ := fun m₁ =>
+      (hin m₁).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top eNorm_lt_top)
+        (ENNReal.pow_lt_top hx))
+    set Φ : ℕ × ℕ → ℕ × ℕ → G := fun m₁ m₂ => (z.1 ^ m₁.1 * z.2 ^ m₁.2) •
+      ((z.1 ^ m₂.1 * z.2 ^ m₂.2) • mpow n (φ.curryLeft (x m₁)) x m₂) with hΦ
+    have key : ∀ m : ℕ × ℕ, (z.1 ^ m.1 * z.2 ^ m.2) • mpow (n + 1) φ x m =
+        ∑ p ∈ antidiagonal m, Φ p.1 p.2 := by
+      intro m
+      simp only [mpow]
+      rw [Finset.smul_sum]
+      refine Finset.sum_congr rfl fun p hp => ?_
+      have hm : p.1 + p.2 = m := mem_antidiagonal.1 hp
+      simp only [hΦ, smul_smul]
+      congr 1
+      rw [← hm]
+      simp only [Prod.fst_add, Prod.snd_add, pow_add]
+      ring
+    have hfin : ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖Φ m₁ m₂‖ₑ < ∞ := by
+      calc ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, ‖Φ m₁ m₂‖ₑ
+          = ∑' m₁ : ℕ × ℕ, zw z m₁ * wnorm (zw z) (mpow n (φ.curryLeft (x m₁)) x) := by
+            refine tsum_congr fun m₁ => ?_
+            simp only [hΦ, wnorm]
+            rw [← ENNReal.tsum_mul_left]
+            refine tsum_congr fun m₂ => ?_
+            rw [eNorm_smul, enorm_term]
+            simp only [zw, eNorm_mul, eNorm_pow]
+        _ ≤ ∑' m₁ : ℕ × ℕ, (‖φ‖ₑ * N ^ n) * (zw z m₁ * ‖x m₁‖ₑ) := by
+            refine tsum_le_tsum fun m₁ => ?_
+            calc zw z m₁ * wnorm (zw z) (mpow n (φ.curryLeft (x m₁)) x)
+                ≤ zw z m₁ * (‖φ‖ₑ * ‖x m₁‖ₑ * N ^ n) := mul_le_mul_right (hin m₁) _
+              _ = _ := by ring
+        _ = ‖φ‖ₑ * N ^ n * N := by rw [ENNReal.tsum_mul_left]; rfl
+        _ < ∞ := ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top (ENNReal.pow_lt_top hx)) hx
+    set L : F →L[ℝ] G := (ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => F) G
+      (fun _ => eval x z)).comp φ.curryLeft with hL
+    unfold eval
+    rw [tsum_congr key, tsum_antidiagonal_eq Φ hfin]
+    calc ∑' m₁ : ℕ × ℕ, ∑' m₂ : ℕ × ℕ, Φ m₁ m₂
+        = ∑' m₁ : ℕ × ℕ, L ((z.1 ^ m₁.1 * z.2 ^ m₁.2) • x m₁) := by
+          refine tsum_congr fun m₁ => ?_
+          simp only [hΦ]
+          rw [(summable_eval (hinf m₁)).tsum_const_smul]
+          have := ih (φ.curryLeft (x m₁))
+          unfold eval at this
+          rw [this, map_smul]
+          rfl
+      _ = L (∑' m₁ : ℕ × ℕ, (z.1 ^ m₁.1 * z.2 ^ m₁.2) • x m₁) := (L.map_tsum hsx).symm
+      _ = φ (fun _ => ∑' m : ℕ × ℕ, (z.1 ^ m.1 * z.2 ^ m.2) • x m) := by
+          simp only [hL, ContinuousLinearMap.coe_comp, Function.comp_apply,
+            ContinuousMultilinearMap.apply_apply, ContinuousMultilinearMap.curryLeft_apply]
+          congr 1
+          exact Fin.cons_self_tail (fun _ : Fin (n + 1) => eval x z)
 
 theorem zw_le_rw' {z : ℝ × ℝ} {ρ : ℝ≥0} (ht : ‖z.1‖ₑ ≤ ρ) (hs : ‖z.2‖ₑ ≤ ρ) (m : ℕ × ℕ) :
     zw z m ≤ rw' ρ m := by
