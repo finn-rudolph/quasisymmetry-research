@@ -14,6 +14,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Algebra.Order.ToIntervalMod
+import Mathlib.Topology.Connected.Basic
 
 /-! Lane M313. The band, label and field of the circular vacuum collar.
 
@@ -220,7 +222,7 @@ theorem fderiv_inverse (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y
   have inj := dG_injective h (slab_mono C.le h1) (C.n2_pos _ h1)
   apply inj
   have := congrArg (fun L : E3 →L[ℝ] E3 => L (dG Y (σ y) w)) e
-  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.coe_id',
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.coe_id',
     id_eq] at this
   rw [this, fderiv_G_eq h (slab_mono C.le h1)]
 
@@ -264,6 +266,234 @@ theorem local_label (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {
   apply gradient_eq_of_dual h C h1
   intro w
   rw [hd, inner_E_dG h (slab_mono C.le h1) (C.n2_pos _ h1)]
+
+/-- The angle of the local inverse has gradient `H`. -/
+theorem local_angle (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {N : Set E3}
+    (hN : IsOpen N) {σ : E3 → Q}
+    (hσ : ∀ y ∈ N, σ y ∈ slab ε ∧ G Y (σ y) = y ∧ ContDiffAt ℝ ∞ σ y) {y : E3} (hy : y ∈ N) :
+    ContDiffAt ℝ ∞ (fun z => (σ z).2.1) y ∧ gradient (fun z => (σ z).2.1) y = H Y (σ y) := by
+  obtain ⟨h1, -, h3⟩ := hσ y hy
+  let pr : Q →L[ℝ] ℝ := (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
+  have hπ : (fun z => (σ z).2.1) = pr ∘ σ := rfl
+  have hσd : HasFDerivAt σ (fderiv ℝ σ y) y := (h3.differentiableAt (by simp)).hasFDerivAt
+  have hd : HasFDerivAt (fun z => (σ z).2.1) (pr.comp (fderiv ℝ σ y)) y := by
+    rw [hπ]; exact pr.hasFDerivAt.comp y hσd
+  refine ⟨by rw [hπ]; exact pr.contDiff.contDiffAt.comp y h3, ?_⟩
+  apply gradient_eq_of_dual h C h1
+  intro w
+  rw [hd.fderiv, inner_H_dG h (slab_mono C.le h1) (C.n2_pos _ h1)]
+  simp [pr, fderiv_inverse h C hN hσ hy w]
+
+theorem curl_congr {X Z : E3 → E3} {x : E3} (h : X =ᶠ[𝓝 x] Z) : curl X x = curl Z x := by
+  simp [curl, partialDeriv, h.fderiv_eq]
+
+theorem V_open (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) : IsOpen (V Y ε) := by
+  rw [isOpen_iff_forall_mem_open]
+  intro x hx
+  obtain ⟨N, hN, hxN, σ, hσ⟩ := exists_local_inverse h C hx
+  exact ⟨N, fun z hz => ⟨σ z, (hσ z hz).1, (hσ z hz).2.1⟩, hN, hxN⟩
+
+theorem lab_contDiffAt (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {y : E3}
+    (hy : y ∈ V Y ε) : ContDiffAt ℝ ∞ (lab Y ε) y := by
+  obtain ⟨N, hN, hyN, σ, hσ⟩ := exists_local_inverse h C hy
+  exact (local_label h C hN hσ hyN).2.1
+
+theorem lab_smooth (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) :
+    ContDiffOn ℝ ∞ (lab Y ε) (V Y ε) := fun y hy => (lab_contDiffAt h C hy).contDiffWithinAt
+
+/-- The field is locally a gradient. -/
+theorem field_local_gradient (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {y : E3}
+    (hy : y ∈ V Y ε) : ∃ θ : E3 → ℝ, ContDiffAt ℝ ∞ θ y ∧ field Y ε =ᶠ[𝓝 y] gradient θ := by
+  obtain ⟨N, hN, hyN, σ, hσ⟩ := exists_local_inverse h C hy
+  refine ⟨fun z => (σ z).2.1, (local_angle h C hN hσ hyN).1, ?_⟩
+  filter_upwards [hN.mem_nhds hyN] with z hz
+  rw [(local_angle h C hN hσ hz).2]
+  exact field_eq_H h C (hσ z hz).1 (hσ z hz).2.1
+
+theorem curl_field (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {y : E3}
+    (hy : y ∈ V Y ε) : curl (field Y ε) y = 0 := by
+  obtain ⟨θ, hθ, hev⟩ := field_local_gradient h C hy
+  rw [curl_congr hev]
+  exact curl_gradient_eq_zero (hθ.of_le (WithTop.coe_le_coe.2 le_top))
+
+theorem field_smooth (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) :
+    ContDiffOn ℝ ∞ (field Y ε) (V Y ε) := by
+  intro y hy
+  obtain ⟨θ, hθ, hev⟩ := field_local_gradient h C hy
+  apply ContDiffAt.contDiffWithinAt
+  apply ContDiffAt.congr_of_eventuallyEq _ hev
+  let D : (E3 →L[ℝ] ℝ) →L[ℝ] E3 :=
+    (InnerProductSpace.toDual ℝ E3).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hg : gradient θ = fun z => D (fderiv ℝ θ z) := rfl
+  rw [hg]
+  exact D.contDiff.contDiffAt.comp y (hθ.fderiv_right (by simp))
+
+/-- The field from the label: `field = q⁻¹ (∇lab × e_z × x)`, at a chart point. -/
+theorem H_formula (h : IsCircularVacuumSolution δ Y) {m : Q} (hm : m ∈ slab δ)
+    (hn : 0 < n2 Y m) :
+    H Y m = (FillingExample.q (G Y m))⁻¹ • cross (E Y m) (cross north (G Y m)) := by
+  have hr := (rad_pos h hm).ne'
+  simp only [G, H, E, cross_north_frame, cross_frame, q_frame, frame_smul]
+  simp only [rad] at hr
+  have hn' := hn.ne'
+  simp only [n2, rad] at hn' ⊢
+  congr 1 <;> field_simp <;> ring
+
+theorem curl_cross_north_apply (x : E3) :
+    curl (cross north) x = !₂[0, 0, 2] := by
+  apply ext3 <;>
+    simp [curl, partialDeriv, fderiv_cross_north, cross_north_apply] <;> norm_num
+
+theorem divergence_field (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {y : E3}
+    (hy : y ∈ V Y ε) : divergence (field Y ε) y = 0 := by
+  have hV := V_open h C
+  obtain ⟨N, hN, hyN, σ, hσ⟩ := exists_local_inverse h C hy
+  have hev : field Y ε =ᶠ[𝓝 y]
+      fun z => (FillingExample.q z)⁻¹ • cross (gradient (lab Y ε) z) (cross north z) := by
+    filter_upwards [hN.mem_nhds hyN] with z hz
+    obtain ⟨h1, h2, -⟩ := hσ z hz
+    rw [field_eq_H h C h1 h2, (local_label h C hN hσ hz).2.2.1,
+      H_formula h (slab_mono C.le h1) (C.n2_pos _ h1), h2]
+  rw [divergence_congr hev]
+  have hgr : ContDiffOn ℝ ∞ (gradient (lab Y ε)) (V Y ε) := contDiffOn_gradient (lab_smooth h C) hV
+  have hgd : DifferentiableAt ℝ (gradient (lab Y ε)) y :=
+    (hgr.contDiffAt (hV.mem_nhds hy)).differentiableAt (by simp)
+  have hZd : DifferentiableAt ℝ (cross north) y := contDiff_cross_north.differentiable (by simp) y
+  have hXd : DifferentiableAt ℝ (fun z => cross (gradient (lab Y ε) z) (cross north z)) y :=
+    ((contDiffOn_cross hgr contDiff_cross_north.contDiffOn).contDiffAt
+      (hV.mem_nhds hy)).differentiableAt (by simp)
+  obtain ⟨m, hm, rfl⟩ := hy
+  have hq0 : FillingExample.q (G Y m) ≠ 0 := by
+    simp only [G, q_frame]; have := rad_pos h (slab_mono C.le hm); simp only [rad] at this
+    positivity
+  have hqd : HasFDerivAt FillingExample.q
+      (lin3 (2 * (G Y m) 0) (2 * (G Y m) 1) 0) (G Y m) :=
+    d3_congr (d3_add (d3_sq (hasFDerivAt_coord0 (G Y m))) (d3_sq (hasFDerivAt_coord1 (G Y m))))
+      (by ring) (by ring) (by ring)
+  have hinv := d3_inv hqd hq0
+  rw [divergence_smul hinv.differentiableAt hXd, divergence_cross hgd hZd,
+    curl_gradient_eq_zero ((lab_contDiffAt h C ⟨m, hm, rfl⟩).of_le (WithTop.coe_le_coe.2 le_top)),
+    curl_cross_north_apply, hinv.fderiv, lin3_apply]
+  simp only [inner_zero_right, zero_sub, inner_eq3, cross_apply0, cross_apply1, cross_apply2,
+    cross_north_apply, fin3_apply0, fin3_apply1, fin3_apply2]
+  unfold FillingExample.q at hq0 ⊢
+  field_simp
+  ring
+
+theorem field_ne_zero (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {y : E3}
+    (hy : y ∈ V Y ε) : field Y ε y ≠ 0 := by
+  obtain ⟨m, hm, rfl⟩ := hy
+  rw [field_G h C hm, H]
+  apply frame_ne_zero
+  have hn := C.n2_pos m hm
+  simp only [n2] at hn ⊢
+  have : ((P Y m).1 / ((P Y m).1 ^ 2 + (P Y m).2 ^ 2)) ^ 2 + 0 ^ 2 +
+      ((P Y m).2 / ((P Y m).1 ^ 2 + (P Y m).2 ^ 2)) ^ 2 = ((P Y m).1 ^ 2 + (P Y m).2 ^ 2)⁻¹ := by
+    field_simp; ring
+  rw [this]
+  exact inv_ne_zero hn.ne'
+
+theorem equilibrium (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) :
+    IsEquilibrium (V Y ε) (field Y ε) (fun _ => 0) where
+  isOpen := V_open h C
+  field_smooth := field_smooth h C
+  pressure_smooth := contDiffOn_const
+  nonzero _ hy := field_ne_zero h C hy
+  solenoidal _ hy := divergence_field h C hy
+  balance y hy := by
+    rw [curl_field h C hy, gradient_fun_const]
+    simp [cross]
+
+/-! ### The label -/
+
+theorem gradient_lab_G (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {m : Q}
+    (hm : m ∈ slab ε) : gradient (lab Y ε) (G Y m) = E Y m ∧
+      ∀ w, fderiv ℝ (lab Y ε) (G Y m) (dG Y m w) = w.1 := by
+  obtain ⟨N, hN, hyN, σ, hσ⟩ := exists_local_inverse h C ⟨m, hm, rfl⟩
+  obtain ⟨h1, h2, -⟩ := hσ _ hyN
+  obtain ⟨-, -, hg, -⟩ := local_label h C hN hσ hyN
+  have c := G_inj h C h1 hm h2
+  have hE : E Y (σ (G Y m)) = E Y m := E_congr h (slab_mono C.le h1) c
+  refine ⟨hg.trans hE, fun w => ?_⟩
+  rw [fderiv_eq_inner_gradient, hg, hE, inner_E_dG h (slab_mono C.le hm) (C.n2_pos _ hm)]
+
+theorem leaf_eq (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {t : ℝ}
+    (ht : t ∈ Set.Ioo (-ε) ε) : leaf (V Y ε) (lab Y ε) t = Set.range fun u => G Y (t, u) := by
+  ext x
+  constructor
+  · rintro ⟨hx, hl⟩
+    obtain ⟨hm, e⟩ := preim_spec hx
+    refine ⟨(preim Y ε x).2, ?_⟩
+    rw [← hl]
+    exact e
+  · rintro ⟨u, rfl⟩
+    have hm : ((t, u) : Q) ∈ slab ε := mem_slab.2 ht
+    exact ⟨⟨_, hm, rfl⟩, lab_G h C hm⟩
+
+theorem sameAngle_toIcoMod (b : ℝ) : SameAngle (toIcoMod two_pi_pos 0 b) b :=
+  ⟨-toIcoDiv two_pi_pos 0 b, by rw [toIcoMod, zsmul_eq_mul]; push_cast; ring⟩
+
+theorem continuous_slice (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {t : ℝ}
+    (ht : t ∈ Set.Ioo (-ε) ε) : ContDiff ℝ ∞ fun u : ℝ × ℝ => G Y (t, u) := by
+  rw [contDiff_iff_contDiffAt]
+  intro u
+  have hm : ((t, u) : Q) ∈ slab ε := mem_slab.2 ht
+  exact (contDiffAt_G h (slab_mono C.le hm)).comp u
+    ((contDiff_const.prodMk contDiff_id).contDiffAt)
+
+theorem range_slice (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) {t : ℝ}
+    (ht : t ∈ Set.Ioo (-ε) ε) : (Set.range fun u => G Y (t, u)) =
+      (fun u => G Y (t, u)) '' (Set.Icc 0 (2 * π) ×ˢ Set.Icc 0 (2 * π)) := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨u, rfl⟩
+    have h1 := toIcoMod_mem_Ico two_pi_pos 0 u.1
+    have h2 := toIcoMod_mem_Ico two_pi_pos 0 u.2
+    refine ⟨(toIcoMod two_pi_pos 0 u.1, toIcoMod two_pi_pos 0 u.2),
+      ⟨⟨h1.1, by linarith [h1.2]⟩, ⟨h2.1, by linarith [h2.2]⟩⟩, ?_⟩
+    apply G_congr h (mem_slab.2 ⟨by linarith [ht.1, C.le], by linarith [ht.2, C.le]⟩)
+    exact ⟨rfl, sameAngle_toIcoMod _, sameAngle_toIcoMod _⟩
+  · rintro _ ⟨u, -, rfl⟩
+    exact ⟨u, rfl⟩
+
+theorem regularLabel (h : IsCircularVacuumSolution δ Y) (C : IsCollar δ ε Y) :
+    IsRegularLabel (V Y ε) (field Y ε) (fun _ => 0) (lab Y ε) (Set.Ioo (-ε) ε) where
+  isOpen := V_open h C
+  interval_open := isOpen_Ioo
+  interval_connected := Set.ordConnected_Ioo
+  interval_nonempty := ⟨0, neg_lt_zero.2 C.pos, C.pos⟩
+  image_eq := by
+    ext t
+    constructor
+    · rintro ⟨_, ⟨m, hm, rfl⟩, rfl⟩
+      rw [lab_G h C hm]; exact mem_slab.1 hm
+    · intro ht
+      have hm : ((t, (0, 0)) : Q) ∈ slab ε := mem_slab.2 ht
+      exact ⟨_, ⟨_, hm, rfl⟩, lab_G h C hm⟩
+  smooth := lab_smooth h C
+  regular := by
+    rintro _ ⟨m, hm, rfl⟩
+    rw [(gradient_lab_G h C hm).1, E]
+    apply frame_ne_zero
+    have hn := C.n2_pos m hm
+    have hr := rad_pos h (slab_mono C.le hm)
+    simp only [n2] at hn ⊢
+    have : (rad Y m * (P Y m).2 / ((P Y m).1 ^ 2 + (P Y m).2 ^ 2)) ^ 2 + 0 ^ 2 +
+        (-(rad Y m * (P Y m).1) / ((P Y m).1 ^ 2 + (P Y m).2 ^ 2)) ^ 2 =
+        rad Y m ^ 2 / ((P Y m).1 ^ 2 + (P Y m).2 ^ 2) := by
+      field_simp; ring
+    rw [this]
+    positivity
+  tangent := by
+    rintro _ ⟨m, hm, rfl⟩
+    rw [(gradient_lab_G h C hm).1, field_G h C hm, H, E, inner_frame]
+    ring
+  compact t ht := by
+    rw [leaf_eq h C ht, range_slice h C ht]
+    exact (isCompact_Icc.prod isCompact_Icc).image (continuous_slice h C ht).continuous
+  connected t ht := by
+    rw [leaf_eq h C ht]
+    exact isConnected_range (continuous_slice h C ht).continuous
+  pressure _ _ _ _ _ _ := rfl
 
 end
 
