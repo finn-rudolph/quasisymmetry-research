@@ -1,20 +1,20 @@
 module
 
 public import QS.Proofs.UnitShell
-import QS.Lib.CauchyKovalevskayaCurve
-import Mathlib.Analysis.Analytic.ChangeOrigin
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+public import QS.Lib.CauchyKovalevskayaCurve
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-! Lane M314 (formerly M315's part). Existence of a valid `UnitShell`: M186's closed meridian
 and profiles (fact [0eb11dc3], M186 `review/shell.md` lines 22–30 and §"Closure and shear"), the
@@ -22,6 +22,8 @@ Grad–Shafranov Cauchy problem along it solved by X320's `QS.CauchyKovalevskaya
 `QS.CK.normalCoordinates` (application `unitStrength`, from `swarm/X320/fit.lean`), unit strength
 extended from M186's integrable arc solution by analytic continuation, and the normal-flow flux
 coordinates of the solution. -/
+
+@[expose] public section
 
 namespace QS.UnitShell.Existence
 
@@ -250,6 +252,8 @@ theorem assemble {L : ℝ} {γ ν : ℝ → ℝ × ℝ} {P a : ℝ → ℝ} {U :
 end
 
 end QS.UnitShell.Existence
+
+end
 
 namespace QS
 
