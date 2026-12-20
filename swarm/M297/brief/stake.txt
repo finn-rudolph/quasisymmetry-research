@@ -1,0 +1,6 @@
+PlaceSpin|ParticularPlaceSpin|PlaceMixtureSpin                                             modules   52  seconds      3916  (unmeasured, record used: 0)
+ClockDivergent|ClockSpin|ClockCurveBranch|ClockFullEnd|Sinusoid|ClockRegular|ClockException modules   75  seconds      3699  (unmeasured, record used: 0)
+ClockMixed                                                                                 modules   34  seconds       950  (unmeasured, record used: 0)
+ClockOrdinaryPole                                                                          modules   54  seconds      9954  (unmeasured, record used: 1)
+ClockProfile                                                                               modules   26  seconds      9836  (unmeasured, record used: 0)
+IndependentClock                                                                           modules  272  seconds      7405  (unmeasured, record used: 0)
