@@ -1,0 +1,95 @@
+projection
+5.12s 85532 KiB
+MATCH
+certificates
+2.13s 86296 KiB
+MATCH
+certificates --json
+1.92s 86828 KiB
+736e4158f3aee1a1e3af0d1e01af3bd4f9d200b5833a2840c60352e07a3d5f9d  -
+independent reconstruction
+speed n/omega 1
+  unit pivots b11 c21 b02 b20 j2 c12 pp I4 c30 U
+  checked original Q 4 principal part, b/K residue length 12
+  unit pivots e13 e31 e04 e22 e40 pp2
+  checked original Q 5 principal part, b/K residue length 28
+  reduced lengths [('H', 0), ('L', 82)]
+  full-0 all inputs and target match 12 25 11 61
+  full-1 all inputs and target match 12 25 11 61
+speed n/omega 2
+  unit pivots b11 c21 b02 j2 c12 b20 pp c30 I4
+  unit pivots e13 e31 e04 e22 e40 pp2 U
+  reduced lengths [('B', 6)]
+  half all inputs and target match 11 19 21
+speed n/omega 4/3
+  unit pivots b11 c21 b02 b20 c12 pp I4 c30
+  unit pivots U V e13 e31 e04 pp2 e22 e40
+  third all inputs and target match 11 17 23
+PASS independent Frenet derivation, poles, inputs and identities.
+0.80s 36300 KiB
+replay
+0.03s 17196 KiB
+MATCH
+price
+1.17s 25140 KiB
+MATCH
+brief/level_split
+0.95s 24252 KiB
+MATCH
+brief/lorentz_frame
+0.85s 69084 KiB
+MATCH
+audit
+0.09s 15836 KiB
+MATCH
+referee adjoint
+raw 1 [('H', 388), ('L', 496)]
+H raw polynomial and all 42 weights match
+L raw polynomial and all 79 weights match
+raw 2 [('B', 90)]
+B raw polynomial and all 74 weights match
+  Euler weights -22*om^2 69/5*om^2 -36/5*om^2
+  Euler weights 88/5*om^2 -52/5*om^2 4*om^2
+5.52s 74344 KiB
+referee single
+  unit pivots b11 c21 b02 b20 j2 c12 pp I4 c30 U
+  checked original Q 4 principal part, b/K residue length 12
+  unit pivots e13 e31 e04 e22 e40 pp2
+  checked original Q 5 principal part, b/K residue length 28
+  reduced lengths [('H', 0), ('L', 82)]
+all P5 rows checked, original H,L lengths 28 83
+  matched P5 rows, pp, residues and H,L to scalar engine with fourth pole restored
+branch 0 keep H
+  center A,omega,I 153168121072547639/62500000000000000 244145335138821883/500000000000000000 72820090181063283/250000000000000000 radius 1/10000000000
+  sup norm and contraction < 1/1000, signs (omitted test, pp, 1-2AI^2) - + +
+branch 0 keep L
+  center A,omega,I 48377207875459611/20000000000000000 157669260461837/320000000000000 292782671697679403/1000000000000000000 radius 1/10000000000
+  sup norm and contraction < 1/1000, signs (omitted test, pp, 1-2AI^2) - + +
+branch 1 keep H
+  center A,omega,I 426299870193722309/125000000000000000 205167129821871801/1000000000000000000 189757630626210987/1000000000000000000 radius 1/10000000000
+  sup norm and contraction < 1/1000, signs (omitted test, pp, 1-2AI^2) + + +
+branch 1 keep L
+  center A,omega,I 1046692920309253317/1000000000000000000 -656799397171820207/1000000000000000000 403348215409089847/200000000000000000 radius 1/10000000000
+  sup norm and contraction < 1/1000, signs (omitted test, pp, 1-2AI^2) + - -
+PASS. Each deletion fails on each full-speed branch.
+0.84s 35112 KiB
+referee audit
+original sources and evidence 150 untracked []
+rho 1 Delta,C -1/2 1/6 ordinary 1/20 8/81 5666416/1019667 22764901/173712 spin g,difference 0 0
+rho 1/2 Delta,C 0 1/12 ordinary -13/15 131/324 14148617/4078668 2607211/21714 spin g,difference -1/6 7/54
+rho 3/4 Delta,C -1/4 1/16 ordinary -13/48 245/1296 24202965/5438224 14533625/115808 spin g,difference -1/12 13/216
+DefiniteCircle 2776 before, 2675 after
+101 elapsed, brief, own 60564.515 34467.719 59050.8 incomplete 3
+completed only
+98 elapsed, brief, own 18792.515 18792.515 17278.8 incomplete 0
+restore Q4
+98 elapsed, brief, own 58655.979 32559.183 57169.7 incomplete 3
+restore Q4 and moving
+48 elapsed, brief, own 49712.295 23615.499 48944.6 incomplete 3
+additional spin
+32 elapsed, brief, own 907.814 907.814 136.4 incomplete 0
+PressureRigidity 3991 before, 3890 after
+101 elapsed, brief, own 60564.515 34467.719 59050.8 incomplete 3
+PASS source tracking, profile comparisons and static cut.
+0.43s 32948 KiB
+PASS total 20s
