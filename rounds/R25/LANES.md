@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M286 (Claude), X317 (Codex); M281 is being briefed, M285 (proof of B3) waits for cores. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M286 (Claude), X317 (Codex); M285 (proof of B3) waits for cores. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -64,4 +64,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M282 | proof of 45 `QS.Rigidity` (assembly, B6, union) and of B5 `QS.QuasisymmetricMarking` ([brief](../../swarm/M282/BRIEF.md)) | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-20 07:49, 4 h | RUNNING. |
 | M283 | proof of B1 `QS.FillingBand` ([brief](../../swarm/M283/BRIEF.md)) | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-20 07:49, 4 h | RUNNING. |
 | M284 | proof of B2 `QS.InnerVariation` ([brief](../../swarm/M284/BRIEF.md)) | worktree, Opus xhigh, 0-1, 4 GB | 2026-12-20 07:49, 4 h | RUNNING. |
+| M281 | smooth equilibria QS on a shell that are practically useful (U1 one helicity on every torus, U2 no symmetry on any open part, U3 dp ≠ 0; the user's reading 07:58) ([brief](../../swarm/M281/BRIEF.md)) | repository, Opus xhigh, 14-15, 3 GB, cluster | 2026-12-20 09:38, 4 h | RUNNING. |
 | M278 | classify all fourth-order quasisymmetric jets with a closed axis: the strata no fact covers, then the whole classification as one theorem ([brief](../../swarm/M278/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 2 GB, cluster | 2026-12-20 06:56, 4 h | RUNNING. |
