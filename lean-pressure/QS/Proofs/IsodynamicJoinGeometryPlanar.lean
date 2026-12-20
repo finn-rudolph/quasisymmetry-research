@@ -10,6 +10,11 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! J1.6.2–4 in one variable (M280 `proofs/B4.5_J1.md` §1), lane M305.
 
@@ -115,5 +120,125 @@ theorem planar_reflect {F₀ A K P a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
   have := is_const_of_deriv_eq_zero (fun σ => (hzs σ).differentiableAt) (fun σ => (hzs σ).deriv) s 0
   simp only [add_zero, sub_zero] at this
   linarith
+
+/-- Two-sided mean value bounds. -/
+theorem le_of_deriv_ge {φ φ' : ℝ → ℝ} {k s t : ℝ} (hst : s ≤ t) (hφ : ∀ u, HasDerivAt φ (φ' u) u)
+    (hk : ∀ u, s ≤ u → u ≤ t → k ≤ φ' u) : φ s + k * (t - s) ≤ φ t := by
+  rcases eq_or_lt_of_le hst with rfl | hlt
+  · simp
+  have hc : ContinuousOn φ (Icc s t) := fun u _ => (hφ u).continuousAt.continuousWithinAt
+  obtain ⟨ξ, hξ, hslope⟩ := exists_hasDerivAt_eq_slope φ φ' hlt hc (fun u _ => hφ u)
+  have h1 := hk ξ hξ.1.le hξ.2.le
+  rw [hslope, le_div_iff₀ (by linarith)] at h1
+  linarith
+
+theorem le_of_deriv_le {φ φ' : ℝ → ℝ} {k s t : ℝ} (hst : s ≤ t) (hφ : ∀ u, HasDerivAt φ (φ' u) u)
+    (hk : ∀ u, s ≤ u → u ≤ t → φ' u ≤ k) : φ t ≤ φ s + k * (t - s) := by
+  have := le_of_deriv_ge (φ := fun u => -φ u) (φ' := fun u => -φ' u) (k := -k) hst
+    (fun u => (hφ u).neg) (fun u h1 h2 => by have := hk u h1 h2; linarith)
+  linarith
+
+/-- No orbit keeps `g > 0` forever: either `f` comes close to `β`, where `g' = h(f) < h(β)/2 < 0`
+drives `g` negative, or `f` stays in a compact part of `(α, β)`, where `g ≥ √m > 0` drives `f`
+past `β`. -/
+theorem turn_generic {f g h C : ℝ → ℝ} {α β : ℝ} (hαβ : α < β) (hh : Continuous h)
+    (hC : Continuous C) (hCpos : ∀ r, α < r → r < β → 0 < C r) (hCα : C α ≤ 0) (hhb : h β < 0)
+    (hf : ∀ t, HasDerivAt f (2 * g t) t) (hg : ∀ t, HasDerivAt g (h (f t)) t)
+    (hE : ∀ t, g t ^ 2 = C (f t)) (hfab : ∀ t, α ≤ f t ∧ f t ≤ β) {t₀ : ℝ}
+    (hpos : ∀ t, t₀ ≤ t → 0 < g t) : False := by
+  have hmono : ∀ s t, t₀ ≤ s → s ≤ t → f s ≤ f t := by
+    intro s t hs hst
+    have := le_of_deriv_ge (φ' := fun u => 2 * g u) (k := 0) hst hf
+      (fun u hu _ => by have := hpos u (by linarith); linarith)
+    linarith
+  have hev : ∀ᶠ r in nhds β, h r < h β / 2 :=
+    hh.continuousAt.eventually_lt continuousAt_const (by linarith)
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  by_cases hA : ∃ t₁, t₀ ≤ t₁ ∧ β - δ < f t₁
+  · obtain ⟨t₁, ht₁, hft₁⟩ := hA
+    have hg' : ∀ u, t₁ ≤ u → h (f u) ≤ h β / 2 := by
+      intro u hu
+      have h1 := hmono t₁ u ht₁ hu
+      have h2 := (hfab u).2
+      have : dist (f u) β < δ := by
+        rw [Real.dist_eq, abs_lt]; constructor <;> linarith
+      exact (hball this).le
+    have hT : t₁ ≤ t₁ + (2 * g t₁ / (-h β) + 1) := by
+      have := hpos t₁ ht₁
+      have : 0 ≤ 2 * g t₁ / (-h β) := div_nonneg (by linarith) (by linarith)
+      linarith
+    have key := le_of_deriv_le (φ' := fun u => h (f u)) (k := h β / 2) hT hg
+      (fun u hu _ => hg' u hu)
+    have e : h β / 2 * (t₁ + (2 * g t₁ / (-h β) + 1) - t₁) = -g t₁ + h β / 2 := by
+      have : h β ≠ 0 := hhb.ne
+      field_simp
+      ring
+    rw [e] at key
+    have := hpos _ (by linarith : t₀ ≤ t₁ + (2 * g t₁ / (-h β) + 1))
+    linarith
+  · push_neg at hA
+    have hα₀ : α < f t₀ := by
+      rcases eq_or_lt_of_le (hfab t₀).1 with he | hlt
+      · have := hE t₀
+        rw [← he] at this
+        have := hpos t₀ le_rfl
+        nlinarith
+      · exact hlt
+    have hβ₀ := hA t₀ le_rfl
+    obtain ⟨r₀, hr₀, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hβ₀) hC.continuousOn
+    have hm : 0 < C r₀ := hCpos r₀ (by linarith [hr₀.1]) (by linarith [hr₀.2])
+    have hgm : ∀ t, t₀ ≤ t → Real.sqrt (C r₀) ≤ g t := by
+      intro t ht
+      have h1 : C r₀ ≤ g t ^ 2 := by
+        rw [hE t]; exact hmin ⟨hmono t₀ t le_rfl ht, hA t ht⟩
+      have h2 := Real.sqrt_le_sqrt h1
+      rwa [Real.sqrt_sq (hpos t ht).le] at h2
+    have hsm : 0 < Real.sqrt (C r₀) := Real.sqrt_pos.2 hm
+    set T := t₀ + ((β - α) / (2 * Real.sqrt (C r₀)) + 1) with hTdef
+    have hT : t₀ ≤ T := by
+      have : 0 ≤ (β - α) / (2 * Real.sqrt (C r₀)) := div_nonneg (by linarith) (by positivity)
+      linarith
+    have key := le_of_deriv_ge (φ' := fun u => 2 * g u) (k := 2 * Real.sqrt (C r₀)) hT hf
+      (fun u hu _ => by have := hgm u hu; linarith)
+    have e : 2 * Real.sqrt (C r₀) * (T - t₀) = (β - α) + 2 * Real.sqrt (C r₀) := by
+      rw [hTdef]; field_simp; ring
+    rw [e] at key
+    have := (hfab T).2
+    linarith
+
+/-- Turns exist after every time. -/
+theorem planar_turn_after {c c' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hcc : Continuous c)
+    (hcc' : Continuous c') (hca : c a = 0) (hcb : c b = 0)
+    (hpos : ∀ r, a < r → r < b → 0 < c r) (hda : 0 < c' a) (hdb : c' b < 0)
+    {xf qf : ℝ → ℝ} (hx : ∀ t, HasDerivAt xf (2 * qf t) t) (hq : ∀ t, HasDerivAt qf (c' (xf t)) t)
+    (hE : ∀ t, qf t ^ 2 = c (xf t)) (hxab : ∀ t, a ≤ xf t ∧ xf t ≤ b) (t₀ : ℝ) :
+    ∃ t, t₀ ≤ t ∧ qf t = 0 := by
+  by_contra hne
+  push_neg at hne
+  have hqc : Continuous qf := continuous_iff_continuousAt.2 fun t => (hq t).continuousAt
+  rcases lt_or_gt_of_ne (hne t₀ le_rfl) with hneg | hpos0
+  · have hall : ∀ t, t₀ ≤ t → 0 < -qf t := by
+      intro t ht
+      by_contra hc
+      push_neg at hc
+      have hc' : 0 < qf t := lt_of_le_of_ne (by linarith) (hne t ht).symm
+      obtain ⟨ξ, hξ, hξ0⟩ := intermediate_value_Icc ht hqc.continuousOn ⟨hneg.le, hc'.le⟩
+      exact hne ξ hξ.1 hξ0
+    exact turn_generic (f := fun t => -xf t) (g := fun t => -qf t) (h := fun r => -c' (-r))
+      (C := fun r => c (-r)) (α := -b) (β := -a) (by linarith) (by fun_prop) (by fun_prop)
+      (fun r h1 h2 => hpos (-r) (by linarith) (by linarith)) (by simp [hcb])
+      (by simp only [neg_neg]; linarith)
+      (fun t => by convert (hx t).neg using 1; ring)
+      (fun t => by convert (hq t).neg using 1; simp)
+      (fun t => by simp only [neg_neg, neg_sq]; exact hE t)
+      (fun t => ⟨by linarith [(hxab t).2], by linarith [(hxab t).1]⟩) hall
+  · have hall : ∀ t, t₀ ≤ t → 0 < qf t := by
+      intro t ht
+      by_contra hc
+      push_neg at hc
+      have hc' : qf t < 0 := lt_of_le_of_ne hc (hne t ht)
+      obtain ⟨ξ, hξ, hξ0⟩ := intermediate_value_Icc' ht hqc.continuousOn ⟨hc'.le, hpos0.le⟩
+      exact hne ξ hξ.1 hξ0
+    exact turn_generic (h := c') (C := c) hab hcc' hcc hpos hca.le hdb hx hq hE hxab hall
 
 end QS.IsodynamicJoin
