@@ -428,7 +428,8 @@ The older `pressure_replay.sh` tests named proofs only.
 
 For the pressure builds deferred during maintenance, archive the
 full revision specified below with `git archive <rev> lean-pressure` plus
-any named inputs. Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
+any named inputs. For a `check.sh` audit add `lean/check.py lean/check.sh lean/check_tests`: lean-pressure's
+`check.*` are symlinks into `lean/` (33881820 failed on this, 20 Dec). Stage it as `../in/ORCH-<ID>-<rev>.tar` and create
 the job output directory.
 Uploads to the cluster run at about 230 kB/s, so a 250 MB archive does not fit a 60 s ssh. Instead send a
 bundle of the lane branch (`git bundle create <f> <ID> ^<base>`, under 1 MB), fetch it on the cluster into
