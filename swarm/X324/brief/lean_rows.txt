@@ -1,0 +1,22 @@
+a = 1: Lean recursion 10.5s, referee 1.0s
+  rows depending on b03: ['Q3', 'C32', 'Q4', 'C42', 'C43', 'Q5', 'C52', 'C53', 'C54']
+  tests depending on b03: ['H', 'L']
+  1. all ten rows equal the referee's: ['C32', 'C42', 'C43', 'C52', 'C53', 'C54', 'Q2', 'Q3', 'Q4', 'Q5']
+  2. Lean shape m = (x/k, k y, t) for m = 1..5
+  3. rows have only even powers of k; shape N has odd: True
+  4. H: 388 terms, variables ['A', 'om', 'I2', 'I4', 'pp', 'pp2', 'j2', 'U', 'V', 'b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'e40', 'e31', 'e22', 'e13']
+  4. L: 496 terms, variables ['A', 'om', 'omi', 'I2', 'I4', 'pp', 'pp2', 'j2', 'U', 'V', 'b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'e40', 'e31', 'e22', 'e13', 'e04']
+  6. Q5: K powers -8..4, 3388 terms
+  6. C52: K powers -6..4, 2536 terms
+  6. C53: K powers -5..4, 1487 terms
+a = 2: Lean recursion 19.0s, referee 1.9s
+  rows depending on b03: ['Q3', 'C32', 'Q4', 'C42', 'C43', 'Q5', 'C52', 'C53', 'C54']
+  tests depending on b03: ['B']
+  1. all ten rows equal the referee's: ['C32', 'C42', 'C43', 'C52', 'C53', 'C54', 'Q2', 'Q3', 'Q4', 'Q5']
+  2. Lean shape m = (x/k, k y, t) for m = 1..5
+  3. rows have only even powers of k; shape N has odd: True
+  4. B: 90 terms, variables ['A', 'om', 'I2', 'I4', 'pp', 'pp2', 'j2', 'V', 'b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'e40', 'e22']
+  6. Q5: K powers -10..4, 3885 terms
+  6. C52: K powers -8..4, 3034 terms
+  6. C53: K powers -7..4, 1894 terms
+PASS. Lean's literal recursion gives the referee's rows; X313's tests in Lean's normalization.

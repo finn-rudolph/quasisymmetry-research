@@ -1,0 +1,46 @@
+type 1
+  Q2[0,1] -> b11 slope -2*om^2
+  C32[0,1] -> c21 slope -3/2*om
+  Q2[1,0] -> b02 slope -2*om^2
+  Q3[-1,0] -> b20 slope -4*om^2
+  C32[1,0] -> j2 slope -1/2
+  Q3[1,0] -> c12 slope -12*om^2
+  Q2[0,0] -> pp slope -2/3
+  C32[0,0] -> I4 slope -1
+  Q3[0,0] -> c30 slope -8*A*om^2
+  Q3[0,1] -> U slope -4*om
+  C43[0,0] -> e13 slope 2*A*om
+  C42[0,1] -> e31 slope -18/5*om
+  C43[0,1] -> e04 slope 8/5*om
+  C42[1,0] -> e22 slope -6/5*om
+  Q4[1,0] -> e40 slope -12*om^2
+  Q4[0,0] -> pp2 slope -6/5
+  6 * tested = FullConvert.rawF + q * F; terms 12 -> 12; q has 0 terms
+  30 * tested = FullConvert.rawD + q * F; terms 24 -> 40; q has 5 terms
+  12 * tested = FullConvert.rawJ + q * F; terms 23 -> 28; q has 3 terms
+  9 * tested = FullPole.Hreg + q * F; terms 47 -> 28; q has 7 terms
+  360 * tested = FullPole.L83 + q * F; terms 69 -> 83; q has 18 terms
+  FullPole.H_rel and L_rel match with r4 retained, arbitrary V.
+type 2
+  Q2[0,1] -> b11 slope -8*om^2
+  C32[0,1] -> c21 slope -3*om
+  Q2[1,0] -> b02 slope -8*om^2
+  C32[1,0] -> j2 slope -1/2
+  Q3[1,0] -> c12 slope -48*om^2
+  Q2[-1,0] -> b20 slope 16/3*om^2
+  Q2[0,0] -> pp slope -2/3
+  Q3[-1,0] -> c30 slope 16*om^2
+  C32[0,0] -> I4 slope -1
+  C43[0,0] -> e13 slope 4*A*om
+  C42[0,1] -> e31 slope -36/5*om
+  C43[0,1] -> e04 slope 16/5*om
+  C42[1,0] -> e22 slope -12/5*om
+  Q4[1,0] -> e40 slope -48*om^2
+  Q4[0,0] -> pp2 slope -6/5
+  C43[1,0] -> U slope -2/15
+  1 * tested = HalfConvert.rawQ + q * F; terms 25 -> 25; q has 0 terms
+  10 * tested = HalfConvert.rawM + q * F; terms 55 -> 55; q has 0 terms
+  5 * tested = HalfConvert.rawP + q * F; terms 87 -> 87; q has 0 terms
+  1440 * tested = HalfEval.Breg + q * F; terms 6 -> 6; q has 0 terms
+  Half speed q and c slopes in V: -8/5*om -16/15*A
+PASS. Unstripped 19 to M279 in both speeds over Q, without specializing V or dividing by I.

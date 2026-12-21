@@ -1,0 +1,51 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Statements/ConicCubicFrequency.lean
+  QS/Statements/ConicFifthSlots.lean
+  QS/Statements/CubicFirstConic.lean
+  QS/Statements/CubicPairConic.lean
+  QS/Statements/EarlyPairConic.lean
+  QS/Statements/FullSpeedTest.lean
+  QS/Statements/HalfSpeedTest.lean
+  QS/Statements/PressureP5Rigidity.lean
+  QS/Statements/ThirdSpeedExclusion.lean
+Project files (all):
+  QS/Defs/ConicFifthValues.lean
+  QS/Defs/DiskPolynomial.lean
+  QS/Defs/PressureArc.lean
+  QS/Defs/PressureClock.lean
+  QS/Defs/PressureConic.lean
+  QS/Defs/PressureFifthSlots.lean
+  QS/Defs/PressureGerms.lean
+  QS/Defs/PressureProfiles.lean
+  QS/Defs/PressureRows.lean
+  QS/Defs/PressureShape.lean
+  QS/Defs/PressureSources.lean
+  QS/Defs/TransportPairs.lean
+  QS/Statements/ConicCubicFrequency.lean
+  QS/Statements/ConicFifthSlots.lean
+  QS/Statements/CubicFirstConic.lean
+  QS/Statements/CubicPairConic.lean
+  QS/Statements/EarlyPairConic.lean
+  QS/Statements/FullSpeedTest.lean
+  QS/Statements/HalfSpeedTest.lean
+  QS/Statements/PressureP5Rigidity.lean
+  QS/Statements/ThirdSpeedExclusion.lean
+Mathlib modules imported:
+  Mathlib.Algebra.BigOperators.Group.Finset.Basic
+  Mathlib.Algebra.BigOperators.Group.List.Basic
+  Mathlib.Algebra.MvPolynomial.PDeriv
+  Mathlib.Algebra.Polynomial.Eval.Defs
+  Mathlib.Algebra.Ring.Periodic
+  Mathlib.Analysis.Analytic.Basic
+  Mathlib.Analysis.Calculus.ContDiff.Defs
+  Mathlib.Analysis.Calculus.Deriv.Basic
+  Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+  Mathlib.Analysis.Complex.Exponential
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+  Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+  Mathlib.LinearAlgebra.FiniteDimensional.Defs
+  Mathlib.RingTheory.Algebraic.Defs
+  Mathlib.RingTheory.LaurentSeries
+  Mathlib.RingTheory.MvPolynomial.Homogeneous

@@ -1,0 +1,89 @@
+module	cut	line	declaration	field	kind	edit	source
+Lib.ClockBoundedRows	CUT	63	c43	rows	L4	rows.2 4 (by decide) u.four_le	((corrected_same u.hr u.hs u.rows).C_eq 4 3)
+Lib.ClockBoundedRows	CUT	64	c43	rows	L4	rows.2 4 (by decide) u.four_le	((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+Lib.ClockCurveExclusionCurve		128	Dx	rows	gen	none (lemma implicit in r)	exact D_x u.hr u.hs u.rows
+Lib.ClockCurveExclusionDomain		34	state	finite	gen	none (E and the six state series do not depend on the level)	obtain ⟨hk, hs, ht, hx, hp, hy, _⟩ := u.finite.2 0
+Lib.ClockCurveExclusionFourth		24	fourth_input	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have hp := pilot_of_active u.hc u.hs le_rfl u.active
+Lib.ClockCurveExclusionFourth		29	fourth_input	rows	L4	rows.2 4 (by decide) u.four_le	have h₄ := u.rows.2 4 (by decide) (by decide)
+Lib.ClockCurveExclusionFourth		30	fourth_input	rows	gen	none (lemma implicit in r)	rw [corrected_vars u.hr u.hs u.rows, eval_jetVars h' u.hs, taylor_congr hev,
+Lib.ClockCurveExclusionFourth		31	fourth_input	rows	gen	none (lemma implicit in r)	taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 4 3).eq,
+Lib.ClockCurveExclusionFourth		35	four_rows	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	have hr := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs
+Lib.ClockCurveExclusionFourth		36	four_rows	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	(pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows)
+Lib.ClockCurveExclusionFourth		36	four_rows	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows)
+Lib.ClockCurveExclusionFourth		38	four_rows	rows	gen	none (lemma implicit in r)	have hh := row_N_model _ _ (jet_model u.hr u.hs u.rows)
+Lib.ClockCurveExclusionFrameDelta		50	delta_mem	rows	bound	hypothesis n+1 ≤ u.lvl (was n+1 ≤ 4); callers pass the active degree	have h0 := (u.rows.2 (n+2) hm (by omega)).2 i hi hi'
+Lib.ClockCurveExclusionFrameStep		30	zero_column	rows	bound	hypothesis m ≤ u.lvl + 1 (was m ≤ 5)	have h := (u.rows.2 m hm (by omega)).1
+Lib.ClockCurveExclusionLow		58	pilot	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionLow		59	pilot	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionModes		77	clock_alg	active	deg	obtain gives hj : j ≤ u.lvl; pass hj (k_pole/not_unit) or hj.trans u.le_four (phase laws)	obtain ⟨j, m, hj, hm, ha⟩ := u.active
+Lib.ClockCurveExclusionModes		94	algebraic	finite	gen	none (E and the six state series do not depend on the level)	exact finite_alg u.finite.1 hy
+Lib.ClockCurveExclusionPullMap		90	equations	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	have he := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs
+Lib.ClockCurveExclusionPullMap		91	equations	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	(pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows)
+Lib.ClockCurveExclusionPullMap		91	equations	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows)
+Lib.ClockCurveExclusionScale		49	impact_at	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionScale		50	impact_at	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionShiftEquation		38	pilots	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionShiftEquation		39	pilots	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionShiftEquation		40	pilots	rows	gen	none (lemma implicit in r)	have hm := jet_model u.hr u.hs u.rows
+Lib.ClockCurveExclusionUnit		25	early_strict	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionUnit		26	early_strict	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionUnit		71	state_regular	rows	gen	none (lemma implicit in r)	have he := riccati u.hr u.hs u.rows
+Lib.ClockCurveExclusionUnit		106	not_unit	rows	gen	recover_late … u.rows u.two_le u.le_four (was (by decide) le_rfl)	have hd := recover_late u.hr u.hs hi u.rows (by decide) le_rfl (v.disk hv)
+Lib.ClockCurveExclusionUnit		107	not_unit	active	deg	obtain gives hj : j ≤ u.lvl; pass hj (k_pole/not_unit) or hj.trans u.le_four (phase laws)	obtain ⟨j, m, hj, hm, ha⟩ := u.active
+Lib.ClockDiskInputBase		68	change_omitted	rows	gen	none (lemma implicit in r)	tauChange (DiskRows.regular_without u.hr j) u.hs (corrected_same u.hr u.hs u.rows).same
+Lib.ClockDiskInputCurve		49	fixed_Y	rows	gen	none (lemma implicit in r)	exact ((corrected_same u.hr u.hs u.rows).same.sub (SameJet.const _)).add (SameJet.of_smooth hn)
+Lib.ClockDiskInputCurve		53	diskVars_corrected	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have hp := pilot_of_active u.hc u.hs le_rfl u.active
+Lib.ClockDiskInputCurve		54	diskVars_corrected	rows	gen	none (lemma implicit in r)	have hv := corrected_vars u.hr u.hs u.rows
+Lib.ClockDiskInputCurve		90	c42_input_of_checks	rows	L4	rows.2 4 (by decide) u.four_le	((corrected_same u.hr u.hs u.rows).C_eq 4 2)
+Lib.ClockDiskInputCurve		91	c42_input_of_checks	rows	L4	rows.2 4 (by decide) u.four_le	((u.rows.2 4 (by decide) (by decide)).2 2 le_rfl (by decide))
+Lib.ClockDiskInputFiveCurve	CUT	75	disk_transfer5	rows	L5	old route only: needs h6 : u.lvl = 4 (u.rows_six h6).2 5 …	taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 5 i).eq,
+Lib.ClockDiskInputFiveCurve	CUT	76	disk_transfer5	rows	L5	old route only: needs h6 : u.lvl = 4 (u.rows_six h6).2 5 …	(u.rows.2 5 (by decide) le_rfl).2 i hi hi5, mul_zero]
+Lib.ClockDiskInputIncrements		47	baseC_eq	rows	bound	hypothesis hm' : m ≤ u.lvl + 1 (was m ≤ 5); base_four_* pass u.four_le, base_five_* need h6	((u.rows.2 m hm hm').2 i hi hi') a he
+Lib.ClockDiskInputIncrements		54	baseQ_eq	rows	bound	hypothesis hm' : m ≤ u.lvl + 1 (was m ≤ 5); base_four_* pass u.four_le, base_five_* need h6	(u.rows.2 m hm hm').1 a he
+Lib.ClockDiskInputQ4Curve		53	q4_input_of_checks	rows	L4	rows.2 4 (by decide) u.four_le	taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).Q_eq 4).eq,
+Lib.ClockDiskInputQ4Curve		54	q4_input_of_checks	rows	L4	rows.2 4 (by decide) u.four_le	(u.rows.2 4 (by decide) (by decide)).1, mul_zero]
+Lib.ClockDivergentRows		22	pilots	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows
+Lib.ClockDivergentRows		22	pilots	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows
+Lib.ClockEndBalanceBoundaryRows		86	end_value	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations v.u.hr v.u.hs (pilot_of_active v.u.hc v.u.hs le_rfl v.u.active)
+Lib.ClockEndBalanceBoundaryRows		87	end_value	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) v.u.rows
+Lib.ClockEndBalanceSteepEnd		91	large_strict	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockEndBalanceSteepEnd		92	large_strict	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockHarmonicFifth	CUT	89	source	rows	L5	old route only: needs h6 : u.lvl = 4 (u.rows_six h6).2 5 …	((corrected_same u.hr u.hs u.rows).C_eq 5 0)
+Lib.ClockHarmonicFifth	CUT	90	source	rows	L5	old route only: needs h6 : u.lvl = 4 (u.rows_six h6).2 5 …	have hz := (u.rows.2 5 (by decide) le_rfl).1
+Lib.ClockHarmonicReduced	CUT	69	reduced_rep	rows	gen	none (lemma implicit in r)	have ht := corrected_same u.hr u.hs u.rows
+Lib.ClockHarmonicReduced	CUT	93	by_rep	rows	L5	old route only: needs h6 : u.lvl = 4 (u.rows_six h6).2 5 …	have hz := (u.rows.2 5 (by decide) le_rfl).1
+Lib.ClockHarmonicRows	CUT	46	c43_zero	rows	L4	rows.2 4 (by decide) u.four_le	((corrected_same u.hr u.hs u.rows).C_eq 4 3)
+Lib.ClockHarmonicRows	CUT	47	c43_zero	rows	L4	rows.2 4 (by decide) u.four_le	((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+Lib.ClockHarmonicRows	CUT	132	low	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockHarmonicRows	CUT	133	low	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockLeadingMatchInput		82	model	rows	gen	none (lemma implicit in r)	have h := jet_model u.hr u.hs u.rows
+Lib.ClockPhaseSubstitution		86	signed_rows	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have hp := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockPhaseSubstitution		87	signed_rows	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockPhaseSubstitution		88	signed_rows	rows	gen	none (lemma implicit in r)	have he := reduced u.hr u.hs u.rows hp
+Lib.ClockZeroPlaceSlowInput		189	pilots	active	gen	pilot_of_active … u.le_four u.active (was le_rfl)	have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockZeroPlaceSlowInput		190	pilots	rows	gen	pilot_equations … u.two_le u.rows (was (by decide : 2 ≤ 4))	(by decide : 2 ≤ 4) u.rows
+Lib.ClockZeroPlaceSlowInput		191	pilots	rows	gen	none (lemma implicit in r)	have hm := jet_model u.hr u.hs u.rows
+Proofs.ClockCurveExclusionLocal		67	k_pole	active	deg	obtain gives hj : j ≤ u.lvl; pass hj (k_pole/not_unit) or hj.trans u.le_four (phase laws)	obtain ⟨l,m,hl,hm,hp⟩ := u.active
+Lib.ClockCurveExclusionFrameDelta		45	delta_mem	(family)	bound	n+1 ≤ u.lvl	theorem delta_mem (b : ThroughModes u.d w.ring u.s n) (hn : n+1 ≤ 4)
+Lib.ClockCurveExclusionFrameEnd		90	regular_modes	(family)	deg	l ≤ u.lvl (was l ≤ 4)	theorem regular_modes (ha : ¬ u.present 1 1) : ThroughModes u.d w.ring u.s 4 :=
+Lib.ClockCurveExclusionFrameFree		22	raw_free	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	theorem raw_free (u : Curve) (hm : 2 ≤ m) (h5 : m ≤ 5) :
+Lib.ClockCurveExclusionFrameStep		28	zero_column	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	theorem zero_column (u : Curve) (hm : 2 ≤ m) (h5 : m ≤ 5) :
+Lib.ClockCurveExclusionFrameStep		42	regular_slot	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	theorem regular_slot (hm : 2 ≤ m) (h5 : m ≤ 5) (b : ThroughModes u.d w.ring u.s n)
+Lib.ClockCurveExclusionFrameStep		65	advance	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	theorem advance (hm : 2 ≤ m) (h5 : m ≤ 5) (b : ThroughModes u.d w.ring u.s n)
+Lib.ClockCurveExclusionFrameStep		80	shape_mem	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	theorem shape_mem (b : ThroughModes u.d w.ring u.s n) (hb : m ≤ n+1) (h5 : m ≤ 5) :
+Lib.ClockDiskInputBaseFive	CUT	46	base_five	(family)	L5	old route only (h6); new route: absent (Bounded split, NL2b §3)	theorem base_five
+Lib.ClockDiskInputBaseFive	CUT	63	base_five_combinations	(family)	L5	old route only (h6); new route: absent (Bounded split, NL2b §3)	theorem base_five_combinations
+Lib.ClockDiskInputIncrements		42	baseC_eq	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	private theorem baseC_eq {m i : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5) (hi : 2 ≤ i) (hi' : i < m)
+Lib.ClockDiskInputIncrements		49	baseQ_eq	(family)	bound	replace h5 : m ≤ 5 by m ≤ u.lvl + 1 where rows are read; ambient membership keeps m ≤ 5	private theorem baseQ_eq {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5)
+Lib.ClockDiskInputIncrements		100	base_five_columns	(family)	L5	old route only (h6); new route: absent (Bounded split, NL2b §3)	theorem base_five_columns :
+Lib.ClockDiskInputIncrements		119	base_five_cancel	(family)	L5	old route only (h6); new route: absent (Bounded split, NL2b §3)	theorem base_five_cancel :
+Lib.ClockDiskInputIncrements		125	base_five_unit	(family)	L5	old route only (h6); new route: absent (Bounded split, NL2b §3)	theorem base_five_unit :
+Lib.ClockEndBalanceBounded		77	half_four_raw	(family)	L5	old route only: Bounded *_raw lemmas move to BoundedSix (NL2b §3)	(u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
+Lib.ClockEndBalanceBounded		87	half_two_raw	(family)	L5	old route only: Bounded *_raw lemmas move to BoundedSix (NL2b §3)	(u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hh hv
+Lib.ClockEndBalanceBounded		115	three_quarters_raw	(family)	L5	old route only: Bounded *_raw lemmas move to BoundedSix (NL2b §3)	(u.base_five PressurePlace.Quintic.five_identity) f hr hp hm hn.1 hj
+Lib.ClockEndBalanceBounded		123	full_four_raw	(family)	L5	old route only: Bounded *_raw lemmas move to BoundedSix (NL2b §3)	(u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
+Proofs.ClockCurveExclusionFilters		38	Half.filter	(family)	L5	old route only: Half/Matched filters stay in Filters (NL2b §3)	exact (Harmonic.half_end hs hp PressurePlace.Quintic.checked_five
+Proofs.ClockCurveExclusionFilters		49	Matched.filter	(family)	L5	old route only: Half/Matched filters stay in Filters (NL2b §3)	exact (Harmonic.matched_end hs hp PressurePlace.Quintic.checked_five
+Proofs.ClockCurveExclusionLocal		55	frame_zero	(family)	deg	l ≤ u.lvl (was l ≤ 4)	theorem frame_zero (hi : HasIncrementsOn u.d u.J) (hv : 0 < v.o u.k)
+Proofs.ClockDiskInputFive	CUT	24	five_identity	(family)	L5	old route only: Half/Matched filters stay in Filters (NL2b §3)	five_of_checks checked_long checked_jac checked_support checked_five h hr hl
+Proofs.ClockDiskInputFive	CUT	33	five_input	(family)	L5	old route only: Half/Matched filters stay in Filters (NL2b §3)	u.five_input_of_checks checked_long checked_jac checked_support checked_five

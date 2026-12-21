@@ -1,0 +1,18 @@
+Type 1
+  homogeneous increments N,L,t; W; pre-curl; two free choices; post Q,C2,C3,C4 passed
+  E min K by v index: -8 -7 -6 -5 -4 -3
+  G min K by v index: -8 -8 -7 -6 -5 -4
+  J min K by v index: -7 -7 -6 -5 -4
+  C min K by v index: -8 -8 -7 -6 -5
+  H matches direct / statement 388 terms; 42 used weighted slots, 6761 terms across these slots
+  L matches direct / statement 496 terms; 74 used weighted slots, 10909 terms across these slots
+  rational cases 12 branches ['V0', 'j0', 'generic'] turns and both signs; sha256 a0de4f43f9f81d190caee933ba559a30b839bcf1930472531b97226aca53eef9
+Type 2
+  homogeneous increments N,L,t; W; pre-curl; two free choices; post Q,C2,C3,C4 passed
+  E min K by v index: -8 -7 -6 -5 -4 -3
+  G min K by v index: -8 -7 -7 -6 -5 -4
+  J min K by v index: -7 -7 -6 -5 -4
+  C min K by v index: -8 -8 -7 -6 -5
+  B matches direct / statement 90 terms; 45 used weighted slots, 5489 terms across these slots
+  rational cases 12 branches ['V0', 'active', 'generic'] turns and both signs; sha256 73b14c8c38d959ffcf92b769a611756b95087d3201a40bc2d5b52f35dc30aa8f
+PASS. Raw orthonormal contraction, actual pre- and post-free solves and rational specializations.

@@ -1,0 +1,33 @@
+Type 1 weighted slots 106 factor polynomials 983 summands 6519 ordinary products 260502 largest slot (20391, 7)
+FifthCatalog1.lean bytes 1527081 sha256 40af2942b700b90ea054dc8633f90cb0e17d0f8ae331cf0e737761f876dbeeb3
+  C0 2 slots, 246 summands, 24913 term products
+FifthBlock1C0.lean bytes 11025 sha256 0363b71fc99c78be7b818e74fe52dd9d7126c84b64f1b777f1529da2376a130b
+  C1 5 slots, 551 summands, 48148 term products
+FifthBlock1C1.lean bytes 24458 sha256 762da93f48409d273d77648531dc9f18691467f450be3c12d825824e01a7e23f
+  C23 4 slots, 630 summands, 44035 term products
+FifthBlock1C23.lean bytes 27409 sha256 8c64f15e4ab336b9ca142b8df08d1b99b6f0132fe49a1f2c9f73aef944f404c4
+  E 42 slots, 998 summands, 26986 term products
+FifthBlock1E.lean bytes 58161 sha256 d7139d03f43823038ce411955ae33bd25f00824db59da89ac8080bcaf0743ecc
+  G 29 slots, 1209 summands, 48142 term products
+FifthBlock1G.lean bytes 60765 sha256 a8391e9f3c5ee3c2837a24e2731ef48554fd4b62242e9784133be9e39115de0e
+  J01 11 slots, 1229 summands, 33813 term products
+FifthBlock1J01.lean bytes 64253 sha256 8a6e719ee804f593f71ae7cc7a151584870f3f54a8887dbda6d55e9a4eb77ae3
+  J2 7 slots, 1180 summands, 24721 term products
+FifthBlock1J2.lean bytes 60083 sha256 dce0f246f079a843cfbd2d144e80af7cbfda613d49d43ab54768969daff8be31
+  J34 6 slots, 476 summands, 9744 term products
+FifthBlock1J34.lean bytes 26237 sha256 195a65f034149094f12133039ad7102ae018a509420f813fd3289c1db51c60db
+FifthBank1.lean bytes 4941 sha256 fb9ffc0cf1bc545f22ebff384dd0964c94edc3ef963215522daeb6a22e795777
+Type 2 weighted slots 74 factor polynomials 474 summands 3113 ordinary products 178374 largest slot (23791, 64)
+FifthCatalog2.lean bytes 846930 sha256 3241f8d9e0042a655245ef653b22e4074335d9bcab7f37bd7432152db1dff822
+  C 2 slots, 153 summands, 12008 term products
+FifthBlock2C.lean bytes 7267 sha256 9e644e7129964128b182cbf8a319758a82241d44a1c0647075e9ab6a1a4cc08d
+  E 33 slots, 487 summands, 23873 term products
+FifthBlock2E.lean bytes 34013 sha256 913f1053c55e15b12bd3bb0c1b979bda5df838005d3750ec06045e13eca74249
+  G 22 slots, 643 summands, 54997 term products
+FifthBlock2G.lean bytes 35378 sha256 b90d80102a8a7f68d872830284cb798b7a94302f064eeba0ea5a525cbc3677be
+  J01 7 slots, 659 summands, 36408 term products
+FifthBlock2J01.lean bytes 35146 sha256 142a8efbd44edbcb34a95f5d172fb9aea635e0bab0717b7005d5e23cad2581cb
+  J23 10 slots, 1171 summands, 51088 term products
+FifthBlock2J23.lean bytes 60388 sha256 c480663b9cee465d60a0923778bbd88a2ea071b139389574ad72eca31918a0b1
+FifthBank2.lean bytes 3599 sha256 0c572f68b6cee789febb82b54a89360a17bdca02304349b36e54d8d32886c85c
+PASS. Source names, keys, all signed summands and integer clearing verified.

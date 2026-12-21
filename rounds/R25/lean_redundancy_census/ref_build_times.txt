@@ -1,0 +1,923 @@
+Replayed QS.Proofs.MomentFieldDependenceEquations
+Replayed QS.Lib.RankDiskOrder
+Replayed QS.Lib.MomentFieldCoefSeries
+Replayed QS.Lib.MomentFieldCoefData
+Replayed QS.Lib.RankDiskChange
+Replayed QS.Lib.RankDiskJet
+Replayed QS.Lib.RankDiskSources
+Replayed QS.Lib.RankDiskRecenter
+Replayed QS.Lib.RankDiskRiccati
+Replayed QS.Lib.RankRowsJet3
+Replayed QS.Lib.RankRowsTwo
+Replayed QS.Lib.RankRowsShape3
+Replayed QS.Lib.PressureInputPilot
+Replayed QS.Data.TransverseInvPolar
+Replayed QS.Proofs.TransverseInvOrbit
+Replayed QS.Proofs.TransverseInvBounds
+Replayed QS.Proofs.TransverseInvCompact
+Replayed QS.Proofs.TransverseInvLinear
+Replayed QS.Proofs.TransverseInvFlat
+Replayed QS.Proofs.TransverseInvFlatQ
+Replayed QS.Proofs.TransverseInvEnds
+Replayed QS.Data.RankRowsSources
+Replayed QS.Proofs.TransverseInvScale
+Replayed QS.Data.TransverseInvLow
+Replayed QS.Lib.RankDiskReconstructStep
+Replayed QS.Lib.RankDiskSelect
+Replayed QS.Lib.RankDiskReconstructInduction
+Replayed QS.Proofs.MomentFieldDependenceChart
+Replayed QS.Proofs.TransverseInvCurve
+Replayed QS.Lib.PressureQuarticKeyLemmas
+Replayed QS.Proofs.TransverseInvPlaceData
+Replayed QS.Proofs.TransverseInvFalling
+Replayed QS.Proofs.TransverseInvDominant
+Replayed QS.Proofs.MixedArcField
+Replayed QS.Proofs.MixedArcAffine
+Replayed QS.Proofs.MixedArcPole
+Replayed QS.Proofs.MixedArcFree
+Replayed QS.Proofs.TransverseInvConic
+Replayed QS.Proofs.TransverseAlgForced
+Replayed QS.Proofs.TransverseAlgResultant
+Replayed QS.Lib.RankDiskReconstructJet
+Replayed QS.Data.RankMixedQuartic
+Replayed QS.Proofs.TransverseAlgHead
+Replayed QS.Proofs.MomentFieldDependence
+Replayed QS.Lib.PressureQuarticKeySound
+Replayed QS.Proofs.TransverseInvSigned
+Replayed QS.Proofs.TransverseInvFrame
+Replayed QS.Proofs.TransverseInvDrift
+Replayed QS.Data.MixedArcPullback
+Replayed QS.Data.MixedArcCurveRows
+Replayed QS.Data.MixedArcFace
+Replayed QS.Proofs.MixedArcOrbit
+Replayed QS.Data.MixedArcWeights
+Replayed QS.Proofs.MixedArcRoots
+Replayed QS.Proofs.TransverseAlgBalance
+Replayed QS.Lib.RankDiskReconstructShear
+Replayed QS.Data.MixedArcOrders
+Replayed QS.Proofs.TransverseInvReduction
+Replayed QS.Proofs.TransverseEndAngular
+Replayed QS.Proofs.TransverseEndChart
+Replayed QS.Proofs.MixedArcRadial
+Replayed QS.Proofs.MixedArcReduction
+Replayed QS.Proofs.MixedArcPull
+Replayed QS.Proofs.MixedArcRotation
+Replayed QS.Proofs.MixedArcMomentum
+Replayed QS.Proofs.MixedArcPair
+Replayed QS.Lib.RankDiskReconstructComp
+Replayed QS.Lib.RankDiskReconstructPotential
+Replayed QS.Lib.RankDiskReconstructSource
+Replayed QS.Lib.RankDiskReconstructForce
+Replayed QS.Proofs.QuarticRigidityArc
+Replayed QS.Proofs.TransverseAlgFrame
+Replayed QS.Proofs.TransverseAlgWindow
+Replayed QS.Proofs.TransverseAlgStart
+Replayed QS.Proofs.TransverseAlgTape
+Replayed QS.Proofs.TransverseAlgQuadratic
+Replayed QS.Data.TransverseAlgSignedHeads
+Replayed QS.Proofs.TransverseInvResonant
+Replayed QS.Proofs.TransverseEndChoose
+Replayed QS.Data.TransverseEndPartsC
+Replayed QS.Proofs.MixedArcPullRate
+Replayed QS.Data.MixedArcCompatibility
+Replayed QS.Proofs.TransverseEndSeries
+Replayed QS.Proofs.TransverseEndScaled
+Replayed QS.Data.TransverseEndPartsQ
+Replayed QS.Data.TransverseEndPartsM
+Replayed QS.Data.TransverseEndPartsN
+Replayed QS.Data.TransverseEndPartsR
+Replayed QS.Proofs.MixedArcCeiling
+Replayed QS.Proofs.MixedArcCoordinates
+Replayed QS.Proofs.MixedArcCone
+Replayed QS.Proofs.MixedArcResidue
+Replayed QS.Proofs.MixedArcSpecialize
+Replayed QS.Data.TransverseAlgCoefficients
+Replayed QS.Data.TransverseAlgTaylor
+Replayed QS.Proofs.TransverseAlgStages
+Replayed QS.Proofs.TransverseAlgResonance
+Replayed QS.Proofs.TransverseInvWeighted
+Replayed QS.Data.TransverseEndPartsShiftC
+Replayed QS.Proofs.TransverseEndEuler
+Replayed QS.Proofs.TransverseEndCube
+Replayed QS.Proofs.TransverseEndLarge
+Replayed QS.Proofs.MixedArcConeField
+Replayed QS.Proofs.TransverseEndShort
+Replayed QS.Proofs.TransverseAlgFiber
+Replayed QS.Proofs.TransverseAlgCubic
+Replayed QS.Data.TransverseEndPartsSM
+Replayed QS.Proofs.TransverseEndSlowDefs
+Replayed QS.Data.TransverseEndPartsSQ
+Replayed QS.Data.TransverseEndPartsSC
+Replayed QS.Data.TransverseEndPartsShiftQ
+Replayed QS.Proofs.TransverseAlgThin
+Replayed QS.Lib.RankDiskReconstructPairing
+Replayed QS.Data.TransverseAlgTaylorSolve
+Replayed QS.Data.TransverseAlgTaylorJets
+Replayed QS.Data.TransverseAlgTaylorRows
+Replayed QS.Proofs.RankSlicePhysical
+Replayed QS.Proofs.ResonantBandFrame
+Replayed QS.Lib.MagneticTimeFormal
+Replayed QS.Proofs.MagneticTimeRecurrence
+Replayed QS.Proofs.TransverseEndCScaled
+Replayed QS.Proofs.TransverseEndSub
+Replayed QS.Proofs.TransverseEndBudget
+Replayed QS.Data.TransverseEndSliceTwo
+Replayed QS.Proofs.MixedArcHighField
+Replayed QS.Proofs.MixedArcPoint
+Replayed QS.Proofs.MixedArcLocal
+Replayed QS.Data.MixedArcAngularJets
+Replayed QS.Proofs.TransverseEndTrial
+Replayed QS.Data.TransverseEndSlowRules
+Replayed QS.Data.TransverseEndSlowCubic
+Replayed QS.Proofs.TransverseAlgImage
+Replayed QS.Proofs.TransverseAlgAxis
+Replayed QS.Proofs.TransverseAlgProjective
+Replayed QS.Data.TransverseEndSlowQuartic
+Replayed QS.Proofs.TransverseAlgTransfer
+Replayed QS.Proofs.TransverseAlgTower
+Replayed QS.Data.TransverseEndMinor
+Replayed QS.Proofs.TransverseAlgSlice
+Replayed QS.Proofs.ResonantBandCommute
+Replayed QS.Lib.MagneticTimeEmbedding
+Replayed QS.Lib.MagneticTimeSobolev
+Replayed QS.Proofs.TransverseEndRoots
+Replayed QS.Proofs.TransverseEndMix
+Replayed QS.Data.TransverseEndMixJets
+Replayed QS.Data.TransverseEndMixFirst
+Replayed QS.Data.MixedArcObstruction0
+Replayed QS.Data.TransverseEndJets4
+Replayed QS.Data.TransverseEndSecond
+Replayed QS.Data.TransverseEndSeries
+Replayed QS.Proofs.TransverseAlgHighest
+Replayed QS.Data.TransverseAlgQuartic
+Replayed QS.Proofs.TransverseEndDefect
+Replayed QS.Data.TransverseEndFastDefect
+Replayed QS.Data.TransverseEndFastSpinRows
+Replayed QS.Proofs.TransverseEndIndicial
+Replayed QS.Data.TransverseAlgEdges
+Replayed QS.Data.MixedArcObstruction1
+Replayed QS.Data.TransverseEndSliceThree
+Replayed QS.Data.TransverseEndSliceFour
+Replayed QS.Data.TransverseEndMeetingRaw
+Replayed QS.Data.TransverseEndMixHigher
+Replayed QS.Proofs.TransverseEndRegular
+Replayed QS.Proofs.TransverseEndTie
+Replayed QS.Data.MixedArcObstruction2
+Replayed QS.Data.TransverseAlgLifted
+Replayed QS.Proofs.ResonantBandFrenet
+Replayed QS.Proofs.ResonantBandReturn
+Replayed QS.Proofs.TransverseEndForce
+Replayed QS.Data.TransverseEndForceN
+Replayed QS.Data.TransverseEndForceM
+Replayed QS.Data.TransverseEndForceQ
+Replayed QS.Data.TransverseEndForceC
+Replayed QS.Data.TransverseEndForceDerivatives
+Replayed QS.Data.TransverseEndForceElimination
+Replayed QS.Proofs.ResonantBandConstants
+Replayed QS.Proofs.NonzeroJoinCarleman
+Replayed QS.Proofs.SingularDefectCircle
+Replayed QS.Lib.RankDiskTilt
+Replayed QS.Lib.RankDiskReconstructLinks
+Replayed QS.Proofs.TransverseInvCorrect
+Replayed QS.Proofs.TransverseInvLift
+Replayed QS.Proofs.TransverseAlgRestriction
+Replayed QS.Lib.ClockProfileApplication
+Replayed QS.Proofs.SingularDefectProjection
+Replayed QS.Proofs.SingularDefectNilpotent
+Replayed QS.Proofs.SingularDefectLift
+Replayed QS.Proofs.SingularDefectJet
+Replayed QS.Proofs.TransverseInvLocal
+Replayed QS.Proofs.TransverseInvConstant
+Replayed QS.Proofs.TransverseAlgEmbedding
+Replayed QS.Proofs.TransverseAlgBranch
+Replayed QS.Proofs.TransverseAlgLocation
+Replayed QS.Proofs.TransverseAlgSmallP
+Replayed QS.Proofs.TransverseAlgMotion
+Replayed QS.Proofs.TransverseGradingLift
+Replayed QS.Proofs.TransverseInvRoot
+Replayed QS.Proofs.TransverseAlgBlowup
+Replayed QS.Proofs.TransverseAlgTangent
+Replayed QS.Proofs.TransverseAlgInfinitesimal
+Replayed QS.Proofs.TransverseAlgDifferentiate
+Replayed QS.Proofs.TransverseAlgPrimitive
+Replayed QS.Proofs.TransverseAlgNoLog
+Replayed QS.Proofs.TransverseAlgModes
+Replayed QS.Proofs.TransverseAlgCoeff
+Replayed QS.Proofs.TransverseAlgTilt
+Replayed QS.Proofs.TransverseAlgComponents
+Replayed QS.Proofs.TransverseAlgCurve
+Replayed QS.Proofs.TransverseAlgBasePole
+Replayed QS.Proofs.TransverseAlgSample
+Replayed QS.Proofs.TransverseAlgInterface
+Replayed QS.Proofs.TransverseAlgStationary
+Replayed QS.Proofs.TransverseAlgDominant
+Replayed QS.Proofs.TransverseAlgJoint
+Replayed QS.Proofs.TransverseAlgScale
+Replayed QS.Proofs.TransverseAlgCompare
+Replayed QS.Proofs.TransverseAlgSign
+Replayed QS.Proofs.TransverseAlgPoint
+Replayed QS.Proofs.TransverseAlgVelocity
+Replayed QS.Proofs.TransverseAlgSurface
+Replayed QS.Proofs.TransverseAlgDivisor
+Replayed QS.Proofs.TransverseAlgView
+Replayed QS.Proofs.TransverseAlgPick
+Replayed QS.Proofs.TransverseAlgFinite
+Replayed QS.Proofs.TransverseAlgDerivatives
+Replayed QS.Proofs.AlgFastBranchSaddle
+Replayed QS.Lib.AngularHOneDiff
+Replayed QS.Lib.AlgLargeTiltInitial
+Replayed QS.Lib.AlgLargeTiltNormal
+Replayed QS.Proofs.TransverseInvTiltLift
+Replayed QS.Proofs.TransverseInvSmall
+Replayed QS.Proofs.TransverseInvDouble
+Replayed QS.Proofs.TransverseInvDecay
+Replayed QS.Proofs.TransverseEndAtZero
+Replayed QS.Proofs.TransverseEndConvert
+Replayed QS.Proofs.TransverseAlgCancelRate
+Replayed QS.Proofs.TransverseAlgSpecial
+Replayed QS.Proofs.TransverseAlgEnd
+Replayed QS.Proofs.TransverseAlgRapid
+Replayed QS.Proofs.TransverseAlgEqualQ
+Replayed QS.Proofs.TransverseCenterMap
+Replayed QS.Lib.AlgLargeTiltIdeals
+Replayed QS.Lib.AlgLargeTiltWaves
+Replayed QS.Proofs.TransverseInvSingle
+Replayed QS.Proofs.TransverseEndDet
+Replayed QS.Proofs.TransverseEndMinorAlg
+Replayed QS.Proofs.TransverseEndTransport
+Replayed QS.Proofs.MixedArcFrame
+Replayed QS.Proofs.MixedArcFrameRate
+Replayed QS.Proofs.MixedArcLog
+Replayed QS.Proofs.MixedArcGeneric
+Replayed QS.Proofs.MixedArcDiscrete
+Replayed QS.Proofs.MixedArcImage
+Replayed QS.Proofs.MixedArcTransfer
+Replayed QS.Proofs.CoreVariationKit
+Replayed QS.Lib.AlgLargeTiltLog
+Replayed QS.Proofs.AlgLargeTiltFlat
+Replayed QS.Proofs.AlgLargeTiltFilter
+Replayed QS.Proofs.TransverseInvTerminal
+Replayed QS.Proofs.TransverseEndBilinear
+Replayed QS.Proofs.TransverseEndLinear
+Replayed QS.Proofs.TransverseEndPure
+Replayed QS.Proofs.MixedArcMediumRows
+Replayed QS.Proofs.MixedArcLine
+Replayed QS.Proofs.MixedArcLinePlace
+Replayed QS.Proofs.TransverseEndLift
+Replayed QS.Proofs.CoreExampleAxisym
+Replayed QS.Proofs.ZeroMomentExampleField
+Replayed QS.Proofs.ZeroMomentFrame
+Replayed QS.Lib.AlgLargeTiltEuler
+Replayed QS.Proofs.TransverseEndZeroCases
+Replayed QS.Proofs.MixedArcMediumEnd
+Replayed QS.Proofs.ZeroMomentTraceCalculus
+Replayed QS.Proofs.ZeroMomentExampleBalance
+Replayed QS.Proofs.CoreExampleStar
+Replayed QS.Proofs.CoreExampleControls
+Replayed QS.Proofs.ZeroMomentExampleFilling
+Replayed QS.Proofs.CoreVariation
+Built QS.Proofs.FlatFrontierAsymptotic (34s)
+Replayed QS.Proofs.CoreExampleBoozer
+Built QS.Proofs.FlatFrontierFiniteJet (34s)
+Built QS.Proofs.FlatFrontierDynamics (34s)
+Replayed QS.Proofs.MixedArcSweep
+Replayed QS.Proofs.CoreVariationSecond
+Built QS.Defs.QuasisymmetricFilling (35s)
+Built QS.Defs.CircularVacuum (35s)
+Built QS.Lib.CauchyKovalevskayaDefs (35s)
+Built QS.Proofs.FlatFrontierFixedIntegrate (36s)
+Built QS.Proofs.FlatFrontierFixedCases (36s)
+Replayed QS.Proofs.ZeroMomentBracket
+Replayed QS.Proofs.ZeroMomentJetTransport
+Replayed QS.Proofs.MomentTransverseJets
+Built QS.Lib.SmoothFlowCompact (37s)
+Replayed QS.Proofs.QuarticRigidityPole
+Built QS.Proofs.FlatFrontierPropagate (37s)
+Replayed QS.Proofs.MixedArcWindow
+Replayed QS.Proofs.MixedArcRough
+Built QS.Proofs.IsodynamicJoinGeometryLeaf (37s)
+Built QS.Lib.SmoothFlowBand (37s)
+Built QS.Proofs.FlatFrontierMean (38s)
+Built QS.Proofs.JoinInputsSetting (40s)
+Built QS.Proofs.FlatFrontierRows (41s)
+Replayed QS.Proofs.MixedArcChoice
+Replayed QS.Proofs.CoreTraceFlat
+Replayed QS.Proofs.CoreVariationMod
+Built QS.Proofs.IsodynamicJoinGeometryCubic (55s)
+Built QS.Lib.DoubleSeries (26s)
+Built QS.Proofs.IsodynamicJoinShearAlgebra (30s)
+Built QS.Proofs.FlatFrontierLinearTest (30s)
+Built QS.Proofs.FlatFrontierSeqJet (30s)
+Built QS.Proofs.FlatFrontierQuotient (30s)
+Built QS.Lib.CauchyKovalevskayaUnique (30s)
+Built QS.Proofs.ProfileForceFreeAssembly (33s)
+Built QS.Proofs.FlatFrontierDominance (32s)
+Built QS.Proofs.FlatFrontierFactored (27s)
+Replayed QS.Proofs.MeridianLabelPlanar
+Replayed QS.Proofs.ZeroMomentExampleQuartic
+Replayed QS.Proofs.ZeroMomentExampleCurrent
+Replayed QS.Proofs.ZeroMomentTraceCurrent
+Replayed QS.Lib.ClockEndBalanceIntegerDomain
+Built QS.Statements.InnerFilling (34s)
+Built QS.Defs.FamilyTranslation (35s)
+Built QS.Statements.FillingBand (35s)
+Replayed QS.Lib.ClockMixedPoleProjection
+Built QS.Proofs.CircularVacuumMap (36s)
+Built QS.Proofs.RigidityScope (38s)
+Built QS.Proofs.InnerFillingSolid (46s)
+Built QS.Proofs.IsodynamicJoinLabelJet (37s)
+Built QS.Proofs.IsodynamicJoinLayer (32s)
+Built QS.Proofs.IsodynamicJoinFlat (39s)
+Built QS.Statements.Rigidity (36s)
+Built QS.Statements.InnerVariation (35s)
+Replayed QS.Proofs.MomentTransverseOmega
+Built QS.Proofs.JoinInputsMeridian (38s)
+Replayed QS.Proofs.MeridianLabelSeries
+Built QS.Statements.IsodynamicContinuation (35s)
+Built QS.Statements.QuasisymmetricMarking (34s)
+Built QS.Proofs.FillingBandExamples (34s)
+Built QS.Proofs.IsodynamicJoinMean (39s)
+Built QS.Proofs.IsodynamicJoinShearFV (35s)
+Built QS.Lib.AzimuthLift (34s)
+Built QS.Lib.DoubleSeriesEval (35s)
+Built QS.Proofs.IsodynamicJoinGeometryPlanar (37s)
+Built QS.Proofs.IsodynamicJoinShearLoop (43s)
+Built QS.Proofs.FlatFrontierTransportTest (32s)
+Built QS.Proofs.FlatFrontierCompatibility (24s)
+Built QS.Proofs.FlatFrontierSeqSlice (32s)
+Built QS.Proofs.FlatFrontierQuotientBounds (30s)
+Built QS.Proofs.UnitShell (29s)
+Built QS.Statements.FlatFrontier_witness (29s)
+Built QS.Statements.IsodynamicJoinGeometry_witness (30s)
+Built QS.Lib.ChebyshevIntegral (31s)
+Built QS.Statements.VaryingFrontier (30s)
+Built QS.Statements.FiniteOrderFrontier (30s)
+Replayed QS.Proofs.MomentTransverseSecond
+Replayed QS.Proofs.MeridianLabelCalculus
+Built QS.Defs.IsodynamicJoin (30s)
+Built QS.Statements.FiniteOrderFrontier_witness (30s)
+Built QS.Statements.FiniteOrderCommonLine_witness (30s)
+Built QS.Proofs.IsodynamicJoinGeometryLocal (31s)
+Built QS.Statements.IsodynamicJoinGeometry (36s)
+Built QS.Statements.SymmetryOfMatch (32s)
+Replayed QS.Proofs.MomentTransverseNormal
+Replayed QS.Proofs.MeridianLabelExists
+Replayed QS.Lib.ClockEndBalanceParity
+Built QS.Statements.FiniteOrderCommonLine (33s)
+Built QS.Statements.IsodynamicJoinShear (31s)
+Built QS.Proofs.FamilyTranslationBasic (34s)
+Built QS.Proofs.FrontierBand (32s)
+Replayed QS.Proofs.TransverseAlgFamilies
+Built QS.Proofs.FlatFrontierDegrees (26s)
+Built QS.Statements.TranslationDefect (31s)
+Built QS.Statements.FamilyTranslation (31s)
+Built QS.Defs.FlatCollar (32s)
+Built QS.Proofs.RigidityAssembly (31s)
+Built QS.Proofs.FillingBand (32s)
+Replayed QS.Lib.ClockEndBalanceRatesScale
+Built QS.Proofs.CircularVacuumField (32s)
+Built QS.Lib.CauchyKovalevskayaKernel (31s)
+Built QS.Proofs.FlatFrontierShearLimit (30s)
+Built QS.Proofs.IsodynamicJoinShearClosure (39s)
+Built QS.Statements.IsodynamicNonzeroPairingJoin (30s)
+Built QS.Statements.IsodynamicZeroPairingJoin (29s)
+Built QS.Defs.IsodynamicReference (30s)
+Built QS.Proofs.IsodynamicJoinShearFlux (31s)
+Built QS.Defs.CircularVacuumOne (29s)
+Built QS.Proofs.PreferredAtlas (28s)
+Built QS.Statements.Rigidity_witness (28s)
+Built QS.Proofs.FlatFrontierReverse (29s)
+Built QS.Statements.FamilyTranslation_witness (29s)
+Built QS.Statements.TranslationDefect_witness (30s)
+Built QS.Proofs.TranslationDefectCalc (30s)
+Built QS.Proofs.SymmetryOfMatch (31s)
+Built QS.Proofs.RotationIsTranslationLeaf (31s)
+Built QS.Statements.RotationIsTranslation (30s)
+Built QS.Proofs.IsodynamicJoinShearClaimD (58s)
+Built QS.Statements.FlatFrontier (33s)
+Built QS.Proofs.InnerVariation (32s)
+Replayed QS.Proofs.TransverseAlgTerms
+Replayed QS.Proofs.AlgFastBranchPoint
+Replayed QS.Proofs.MomentTransverseRows
+Replayed QS.Proofs.ZeroMomentExampleStar
+Built QS.Proofs.RigidityZeros (32s)
+Built QS.Statements.IsodynamicContinuation_witness (32s)
+Built QS.Proofs.FlatFrontierRowsDet (27s)
+Built QS.Statements.FillingBand_witness (30s)
+Built QS.Statements.IsodynamicZeroPairingJoin_witness (30s)
+Built QS.Proofs.CircularVacuumOneReparam (31s)
+Built QS.Statements.RotationIsTranslation_witness (31s)
+Replayed QS.Lib.ClockEndBalanceMiddleSingular
+Replayed QS.Lib.ClockOrdinaryPoleVariation
+Built QS.Statements.SymmetryOfMatch_witness (29s)
+Built QS.Statements.InnerFilling_witness (30s)
+Built QS.Statements.InnerVariation_witness (30s)
+Built QS.Statements.QuasisymmetricMarking_witness (30s)
+Built QS.Statements.IsodynamicJoinShear_witness (30s)
+Built QS.Statements.VaryingFrontier_witness (34s)
+Built QS.Statements.IsodynamicNonzeroPairingJoin_witness (34s)
+Built QS.Lib.ClosureTransfer (31s)
+Built QS.Proofs.FamilyTranslation (31s)
+Built QS.Proofs.FlatFrontierReduce (33s)
+Built QS.Proofs.UnitShellField (33s)
+Built QS.Defs.FrontierErrors (32s)
+Built QS.Statements.FlatFrontierEstimates_witness (34s)
+Built QS.Proofs.FlatFrontierProductChart (34s)
+Built QS.Proofs.InnerFilling (33s)
+Built QS.Proofs.CircularVacuumJoin (33s)
+Built QS.Proofs.FlatFrontierRotationTest (31s)
+Built QS.Lib.CauchyKovalevskayaLocal (34s)
+Replayed QS.Proofs.TransverseAlgWeights
+Replayed QS.Proofs.AlgFastBranchDirection
+Replayed QS.Proofs.AlgFastBranchConormal
+Replayed QS.Proofs.AlgFastBranchLinear
+Built QS.Statements.FiniteOrderFrontier_of (32s)
+Built QS.Statements.IsodynamicJoinTests_witness (33s)
+Built QS.Statements.IsodynamicJoinFixedModes_witness (34s)
+Replayed QS.Lib.ClockEndBalanceRatesRead
+Replayed QS.Lib.ClockEndBalanceMiddleRows
+Built QS.Statements.IsodynamicJoinInputs_witness (36s)
+Built QS.Proofs.IsodynamicCentralOrbit (35s)
+Built QS.Defs.IsodynamicModes (35s)
+Built QS.Defs.IsodynamicSlabs (34s)
+Built QS.Defs.IsodynamicTests (35s)
+Built QS.Proofs.CircularVacuumOneCoef (35s)
+Built QS.Proofs.TranslationDefect (33s)
+Built QS.Proofs.FiniteOrderCommonLine (32s)
+Replayed QS.Proofs.MixedArcFinish
+Built QS.Proofs.Rigidity_witness (34s)
+Replayed QS.Proofs.TransverseAlgCompact
+Replayed QS.Proofs.ZeroMomentPhysics
+Built QS.Proofs.PreferredHelicity (34s)
+Built QS.Statements.IsodynamicContinuation_of (30s)
+Built QS.Proofs.RotationIsTranslation (32s)
+Built QS.Proofs.FillingBand_witness (31s)
+Built QS.Proofs.RotationIsTranslation_witness (31s)
+Built QS.Proofs.FamilyTranslation_witness (31s)
+Built QS.Proofs.UnitShellChart (33s)
+Built QS.Proofs.UnitShellEquilibrium (34s)
+Replayed QS.Proofs.AlgFastBranchVertical
+Replayed QS.Proofs.ZeroMomentExampleLeaf
+Built QS.Proofs.FlatFrontierPoincare (31s)
+Built QS.Proofs.FlatFrontierSum (36s)
+Built QS.Statements.FlatFrontierEstimates (33s)
+Built QS.Proofs.FlatFrontierMeridian (35s)
+Replayed QS.Lib.ClockEndBalanceRemainder
+Built QS.Lib.CauchyKovalevskayaGlue (30s)
+Built QS.Lib.AnalyticODE (31s)
+Built QS.Proofs.CircularVacuumCollar (33s)
+Built QS.Statements.FiniteOrderFrontier_of_witness (31s)
+Replayed QS.Proofs.TransverseLargeTiltRows
+Built QS.Statements.IsodynamicJoinFixedModes (32s)
+Built QS.Statements.IsodynamicJoinInputs (33s)
+Built QS.Statements.IsodynamicJoinTests (32s)
+Replayed QS.Lib.ClockEndBalanceReverse
+Built QS.Proofs.CircularVacuumOneMap (34s)
+Built QS.Proofs.TranslationAction (33s)
+Replayed QS.Proofs.AlgFastBranchSites
+Replayed QS.Proofs.ZeroMomentTransport
+Built QS.Proofs.IsodynamicContinuation_witness (31s)
+Replayed QS.Lib.ClockEndBalanceSlowLinearInput
+Built QS.Proofs.IsodynamicJoinGeometry (43s)
+Replayed QS.Proofs.TransverseGradingDimension
+Replayed QS.Proofs.TransverseCenterChart
+Replayed QS.Proofs.TransverseIsolated
+Built QS.Proofs.QuasisymmetricMarking_witness (33s)
+Built QS.Proofs.QuasisymmetricMarking (30s)
+Replayed QS.Lib.ClockEndBalanceStationaryEnd
+Built QS.Statements.IsodynamicContinuation_of_witness (31s)
+Built QS.Proofs.IsodynamicContinuation_of (33s)
+Built QS.Proofs.InnerVariation_witness (30s)
+Built QS.Proofs.TranslationDefect_witness (30s)
+Replayed QS.Proofs.TransverseGradingCurve
+Replayed QS.Proofs.TransverseCenterAxis
+Replayed QS.Proofs.TransverseCenterScale
+Built QS.Proofs.InnerFilling_witness (31s)
+Replayed QS.Proofs.TransverseGradingCenter
+Replayed QS.Proofs.TransverseGradingParameter
+Replayed QS.Proofs.AlgFastBranchPaths
+Replayed QS.Proofs.TransverseCenterWeight
+Replayed QS.Proofs.TransverseCenterRows
+Replayed QS.Proofs.TransverseGradingEmbedding
+Replayed QS.Proofs.TransverseGrading
+Replayed QS.Lib.ClockEndBalanceCalmRules
+Built QS.Proofs.UnitShellBoozer (32s)
+Replayed QS.Lib.ParticularPlaceSpeedValue
+Built QS.Lib.CauchyKovalevskaya (28s)
+Replayed QS.Proofs.TransverseCenterCore
+Built QS.Proofs.FlatFrontierEstimatesRules (30s)
+Built QS.Proofs.FlatFrontierCollar (31s)
+Built QS.Proofs.FlatFrontierEstimatesChart (34s)
+Built QS.Proofs.IsoFixedData (33s)
+Replayed QS.Proofs.TransverseCenterFlow
+Replayed QS.Lib.ClockEndBalanceCalmSecond
+Built QS.Proofs.CircularVacuumOneField (31s)
+Built QS.Proofs.IsodynamicJoinInputs (37s)
+Built QS.Proofs.FiniteOrderFrontier_of (33s)
+Built QS.Proofs.SymmetryOfMatch_witness (33s)
+Built QS.Proofs.VaryingFrontier_witness (34s)
+Built QS.Proofs.IsodynamicJoinShearKappa (34s)
+Replayed QS.Proofs.TransverseCenterSites
+Built QS.Proofs.IsodynamicJoinShearTransfer (39s)
+Replayed QS.Lib.ClockEndBalanceEdge
+Built QS.Proofs.ZeroJoinHighJoin (32s)
+Replayed QS.Proofs.TransverseCenterLines
+Built QS.Lib.CauchyKovalevskayaWitness (31s)
+Built QS.Lib.CauchyKovalevskayaTube (31s)
+Replayed QS.Proofs.AlgFastBranchMSpecial
+Built QS.Proofs.CircularVacuumOneExistence (33s)
+Replayed QS.Proofs.AngularHOneFrame
+Replayed QS.Proofs.TransverseCenterM
+Replayed QS.Lib.ClockEndBalanceInnerInput
+Replayed QS.Proofs.AngularHOneRows
+Replayed QS.Proofs.AlgLargeTiltOverlap
+Replayed QS.Proofs.TransverseCenterReduce
+Replayed QS.Proofs.AngularHOneInterpret
+Built QS.Proofs.UnitShellFamily (33s)
+Replayed QS.Proofs.TransverseCenterJets
+Replayed QS.Proofs.AngularHOneIdeals
+Replayed QS.Proofs.TransverseCenterMiddle
+Replayed QS.Proofs.ParticularAlgRadial
+Replayed QS.Proofs.TransverseCenterPole
+Replayed QS.Proofs.AngularHOneFibre
+Built QS.Proofs.CircularVacuumExistence (31s)
+Replayed QS.Proofs.AngularHOneNormal
+Built QS.Proofs.FlatFrontierFixedRegular (31s)
+Replayed QS.Lib.ClockEndBalanceBounded
+Replayed QS.Lib.ClockEndBalanceDivergent
+Replayed QS.Proofs.ClockCurveExclusionLocal
+Replayed QS.Proofs.ClockCurveExclusionBranch
+Replayed QS.Proofs.ClockCurveExclusionFilters
+Replayed QS.Proofs.TransverseCenterRightVariation
+Replayed QS.Proofs.PlaceSpinLiftSpinHigh
+Replayed QS.Proofs.AlgLargeTiltArc
+Replayed QS.Proofs.AlgLargeTiltPoint
+Built QS.Proofs.FlatFrontierProjection (30s)
+Replayed QS.Proofs.PlaceMixtureFastStep
+Replayed QS.Proofs.PlaceMixtureFastUse
+Replayed QS.Proofs.PlaceMixtureBoundRow
+Replayed QS.Proofs.TransverseCenterPlane
+Replayed QS.Proofs.AlgLargeTiltModes
+Replayed QS.Proofs.AlgLargeTiltRadial
+Replayed QS.Proofs.PlaceMixtureBoundData
+Replayed QS.Proofs.TransverseCenterSectionRows
+Replayed QS.Proofs.AngularHOneVBand
+Replayed QS.Proofs.AngularHOneVCoeff
+Replayed QS.Proofs.AngularHOneVChart
+Replayed QS.Proofs.AlgLargeTiltTop
+Replayed QS.Proofs.AlgLargeTiltSide
+Replayed QS.Proofs.TransverseCenterMiddleCubic
+Replayed QS.Proofs.TransverseCenterMiddleHigh
+Replayed QS.Proofs.TransverseCenterNJets
+Replayed QS.Proofs.PlaceMixtureBoundSeries
+Replayed QS.Proofs.AngularHOneVScale
+Replayed QS.Proofs.AngularHOneVProof
+Replayed QS.Proofs.AlgLargeTiltCubicModes
+Replayed QS.Proofs.TransverseSeventhJets
+Replayed QS.Proofs.PlaceMixturePolar
+Replayed QS.Proofs.TransverseIsotropicSystem
+Replayed QS.Proofs.TransverseIsotropicLimit
+Replayed QS.Proofs.TransverseFixedVertical
+Replayed QS.Proofs.TransverseLargeTilt
+Replayed QS.Proofs.TransverseLargeTiltEnd
+Replayed QS.Proofs.TransverseCenterProjection
+Replayed QS.Proofs.TransverseSeventhProject
+Replayed QS.Proofs.TransverseSeventhLower
+Replayed QS.Proofs.TransverseSeventh
+Replayed QS.Proofs.ParticularPlaceTilts
+Replayed QS.Proofs.TransverseCenterBand
+Replayed QS.Proofs.TransverseCenterResidual
+Replayed QS.Proofs.TransverseCenterProducts
+Replayed QS.Proofs.TransverseCenterRightInput
+Replayed QS.Proofs.TransverseCenterRightOutputs
+Replayed QS.Proofs.PlaceMixtureLift
+Replayed QS.Proofs.PlaceMixtureThird
+Replayed QS.Proofs.PlaceMixtureCompare
+Replayed QS.Proofs.PlaceMixtureUniform
+Replayed QS.Proofs.PlaceMixtureSlopes
+Replayed QS.Proofs.TransverseCenterPressure
+Replayed QS.Proofs.TransverseInvPath
+Replayed QS.Proofs.TransverseInvTests
+Replayed QS.Proofs.TransverseInvMoving
+Replayed QS.Proofs.PlaceMixtureDerivative
+Replayed QS.Proofs.PlaceMixtureQuadratic
+Replayed QS.Proofs.PlaceMixtureParity
+Replayed QS.Proofs.PlaceMixtureSinusoid
+Replayed QS.Proofs.PlaceMixturePull
+Replayed QS.Proofs.TransverseEndFastGlobal
+Replayed QS.Proofs.PlaceMixtureSubstFit
+Replayed QS.Proofs.PlaceMixtureHalfChart
+Replayed QS.Proofs.IndependentClockExclusionProjection
+Built QS.Proofs.IsodynamicJoinGlue (44s)
+Built QS.Proofs.IsodynamicZeroJoinModes (44s)
+Built QS.Proofs.FlatFrontierEstimatesInterpolate (32s)
+Built QS.Proofs.FlatFrontierJets (30s)
+Built QS.Proofs.IsoFixedLimits (29s)
+Built QS.Proofs.CircularVacuumOneBoozer (31s)
+Built QS.Proofs.CircularVacuumOneJoin (28s)
+Built QS.Proofs.ZeroJoinHighPoint (29s)
+Built QS.Proofs.ZeroJoinHighPath (28s)
+Built QS.Proofs.IsodynamicJoinShearProfile (31s)
+Built QS.Lib.CauchyKovalevskayaCurve (27s)
+Built QS.Proofs.UnitShellCollar (27s)
+Built QS.Proofs.FiniteOrderFrontier_witness (27s)
+Built QS.Proofs.CircularVacuumIsoJoin (32s)
+Built QS.Proofs.IsodynamicJoinOrder (28s)
+Built QS.Proofs.FlatFrontierEstimatesPhysical (27s)
+Built QS.Proofs.IsodynamicZeroJoinMean (29s)
+Built QS.Proofs.FlatFrontierShearFlow (26s)
+Built QS.Proofs.FlatFrontierEstimatesSubstitution (29s)
+Built QS.Proofs.IsoFixedErrors (31s)
+Built QS.Proofs.ZeroJoinHighReal (25s)
+Built QS.Proofs.ZeroJoinHighTrace (25s)
+Built QS.Proofs.FiniteOrderCommonLine_witness (25s)
+Built QS.Proofs.IsodynamicJoinShearGeometry (26s)
+Built QS.Proofs.UnitShellMeridianCurve (27s)
+Built QS.Proofs.CircularVacuumOneIsoJoin (25s)
+Built QS.Proofs.UnitShellFlow (32s)
+Built QS.Proofs.FlatFrontierStrips (22s)
+Built QS.Proofs.FlatFrontierDescent (24s)
+Built QS.Proofs.FlatFrontierShearJet (23s)
+Built QS.Proofs.FlatFrontierEstimatesMean (25s)
+Built QS.Proofs.FlatFrontierFixedFlat (29s)
+Built QS.Proofs.IsoFixedBarrier (24s)
+Built QS.Proofs.ZeroJoinHighScalar (22s)
+Built QS.Proofs.ZeroJoinHighFlat (22s)
+Built QS.Proofs.IsodynamicJoinShear (21s)
+Built QS.Proofs.ZeroJoinHighCurve (22s)
+Built QS.Proofs.IsodynamicJoinInputs_witness (19s)
+Built QS.Proofs.UnitShellMeridianHodograph (26s)
+Built QS.Proofs.FlatFrontierOrbit (20s)
+Built QS.Proofs.FlatFrontierParam (20s)
+Built QS.Proofs.FlatFrontierEstimatesModes (21s)
+Built QS.Proofs.FlatFrontierEstimatesRotating (25s)
+Built QS.Proofs.IsoFixedRows (22s)
+Built QS.Proofs.ZeroJoinHighMax (21s)
+Built QS.Proofs.ZeroJoinHighBasic (22s)
+Built QS.Proofs.IsoTestJoin (22s)
+Built QS.Proofs.IsodynamicNonzeroPairingJoin_witness (21s)
+Built QS.Proofs.IsodynamicJoinFixedModes_witness (22s)
+Built QS.Proofs.IsodynamicZeroPairingJoin_witness (23s)
+Built QS.Proofs.UnitShellMeridianLocal (21s)
+Built QS.Proofs.FlatFrontierDisplace (22s)
+Built QS.Proofs.IsoFixedCommute (18s)
+Built QS.Proofs.FlatFrontierEstimatesDisplaced (24s)
+Built QS.Proofs.ZeroJoinHighPhysical (19s)
+Built QS.Proofs.IsoTestPivots (19s)
+Built QS.Proofs.IsoTestPressure (19s)
+Built QS.Proofs.IsodynamicJoinTests_witness (17s)
+Built QS.Proofs.IsoTestPoint (21s)
+Built QS.Proofs.UnitShellExistence (17s)
+Built QS.Proofs.FlatFrontierDiffeo (15s)
+Built QS.Proofs.FlatFrontierEstimatesStar (36s)
+Built QS.Proofs.IsoFixedPivot (17s)
+Built QS.Proofs.ZeroJoinHighRadial (15s)
+Built QS.Proofs.ZeroJoinHighCurvature (16s)
+Built QS.Proofs.ZeroJoinHighShear (16s)
+Built QS.Proofs.IsoTestLemma2 (15s)
+Built QS.Proofs.FlatFrontierEstimates_witness (14s)
+Built QS.Proofs.IsoTestFast (15s)
+Built QS.Proofs.FlatFrontierEstimates (14s)
+Built QS.Proofs.IsoFixedTransport (13s)
+Built QS.Proofs.ZeroJoinHighForce (12s)
+Built QS.Proofs.FlatFrontier_witness (11s)
+Built QS.Proofs.IsoTestTower (14s)
+Built QS.Proofs.IsoTestView (13s)
+Built QS.Proofs.FlatFrontierNear (14s)
+Built QS.Proofs.IsoFixedSelect (13s)
+Built QS.Proofs.IsodynamicJoinGeometry_witness (11s)
+Built QS.Proofs.IsodynamicJoinShear_witness (11s)
+Built QS.Proofs.ZeroJoinHighFirst (13s)
+Built QS.Proofs.IsoTestSlow (12s)
+Built QS.Proofs.FlatFrontierLevel (9.2s)
+Built QS.Proofs.IsoFixedCurved (8.6s)
+Built QS.Proofs.ZeroJoinHighView (10s)
+Built QS.Proofs.FlatFrontierLifting (9.7s)
+Built QS.Proofs.FlatFrontierSmall (9.7s)
+Built QS.Proofs.IsoFixedTouch (8.3s)
+Built QS.Proofs.ZeroJoinHighTrack (7.0s)
+Built QS.Proofs.IsodynamicJoinTests (19s)
+Built QS.Proofs.FlatFrontierSmallDerivative (10s)
+Built QS.Proofs.IsoFixedPeriod (9.5s)
+Built QS.Proofs.FlatFrontierDirections (13s)
+Built QS.Proofs.ZeroJoinHighBlock (11s)
+Built QS.Proofs.ZeroJoinHighPeriodic (11s)
+Built QS.Proofs.ZeroJoinHighPressure (17s)
+Built QS.Proofs.IsoFixedNormalize (16s)
+Built QS.Proofs.FlatFrontierTorus (15s)
+Built QS.Proofs.FlatFrontierFrame (16s)
+Built QS.Proofs.FlatFrontierActive (17s)
+Built QS.Proofs.FlatFrontierModeLocal (17s)
+Built QS.Proofs.FlatFrontierTrace (18s)
+Built QS.Proofs.ZeroJoinHighRatio (17s)
+Built QS.Proofs.ZeroJoinHighOrders (24s)
+Built QS.Proofs.FlatFrontierMagnetic (16s)
+Built QS.Proofs.FlatFrontierVelocity (16s)
+Built QS.Proofs.FlatFrontierSmallField (16s)
+Built QS.Proofs.FlatFrontierLine (16s)
+Built QS.Proofs.FlatFrontierTransport (16s)
+Built QS.Proofs.FlatFrontierMarked (16s)
+Built QS.Proofs.IsodynamicFixedModesCore (23s)
+Built QS.Proofs.ZeroJoinHighSlope (15s)
+Built QS.Proofs.FlatFrontierAnglePeriod (12s)
+Built QS.Proofs.FlatFrontierLineOpen (12s)
+Built QS.Proofs.FlatFrontierSlopeProfile (12s)
+Built QS.Proofs.FlatFrontierSignal (13s)
+Built QS.Proofs.IsodynamicJoinFixedModes (16s)
+Built QS.Proofs.ZeroJoinHighConstants (16s)
+Built QS.Proofs.FlatFrontierDual (15s)
+Built QS.Proofs.FlatFrontierFixedBound (16s)
+Built QS.Proofs.FlatFrontierPeriodicBounds (16s)
+Built QS.Proofs.FlatFrontierShearSource (16s)
+Built QS.Proofs.FlatFrontierFixedStrain (16s)
+Built QS.Proofs.FlatFrontierWeight (15s)
+Built QS.Proofs.FlatFrontierPhaseGeometry (20s)
+Built QS.Proofs.ZeroJoinHighInflection (9.4s)
+Built QS.Proofs.FlatFrontierFixedCircuit (8.6s)
+Built QS.Proofs.FlatFrontierFixedStrainRows (12s)
+Built QS.Proofs.FlatFrontierPush (11s)
+Built QS.Proofs.FlatFrontierMixed (11s)
+Built QS.Proofs.FlatFrontierSlopeFamily (12s)
+Built QS.Proofs.ZeroJoinHighStraight (11s)
+Built QS.Proofs.FlatFrontierFixedCalculus (14s)
+Built QS.Proofs.FlatFrontierFixedStrength (15s)
+Built QS.Proofs.FlatFrontierPressure (15s)
+Built QS.Proofs.FlatFrontierGoodArcs (15s)
+Built QS.Proofs.FlatFrontierPitch (15s)
+Built QS.Proofs.FlatFrontierActiveH (15s)
+Built QS.Proofs.FlatFrontierLocalBound (16s)
+Built QS.Proofs.ZeroJoinHighSecond (15s)
+Built QS.Proofs.FlatFrontierFixedSystem (15s)
+Built QS.Proofs.FlatFrontierPhaseSource (10s)
+Built QS.Proofs.FlatFrontierFixedPitch (10s)
+Built QS.Proofs.ZeroJoinHighGeometry (9.2s)
+Built QS.Proofs.IsodynamicZeroJoinSlow (13s)
+Built QS.Proofs.FlatFrontierComponents (9.8s)
+Built QS.Proofs.ZeroJoinHigh (9.1s)
+Built QS.Proofs.FlatFrontierFixedAdvance (10s)
+Built QS.Proofs.FlatFrontierFixedAxis (12s)
+Built QS.Proofs.IsodynamicZeroJoinTests (12s)
+Built QS.Proofs.FlatFrontierObservationData (12s)
+Built QS.Proofs.ForceFreeProfile (12s)
+Built QS.Proofs.VaryingFrontier (12s)
+Built QS.Proofs.IsodynamicNonzeroPairingJoin (15s)
+Built QS.Proofs.FlatFrontierFixedCommutation (14s)
+Built QS.Proofs.FlatFrontierFixedShell (17s)
+Built QS.Proofs.IsodynamicZeroPairingJoin (15s)
+Built QS.Proofs.FlatFrontierFrequency (13s)
+Built QS.Proofs.FlatFrontierFixedErrors (14s)
+Built QS.Proofs.FlatFrontierSample (14s)
+Built QS.Proofs.PressureRigidity (17s)
+Built QS.Proofs.FlatFrontierFixedShape (15s)
+Built QS.Proofs.FiniteOrderFrontier (12s)
+Built QS.Proofs.FiniteOrderFrontier_of_witness (13s)
+Built QS.Proofs.FlatFrontierRowModel (14s)
+Built QS.Proofs.FlatFrontierFixedRemainder (14s)
+Built QS.Proofs.FlatFrontierSeqMode (14s)
+Built QS.Proofs.FlatFrontierFixedProjection (20s)
+Built QS.Proofs.FlatFrontierFastJoin (14s)
+Built QS.Proofs.FlatFrontierFixedReflect (18s)
+Built QS.Proofs.FlatFrontierFixedWord (16s)
+Built QS.Proofs.FlatFrontierPrincipal (18s)
+Built QS.Proofs.FlatFrontierActiveSeq (17s)
+Built QS.Proofs.FlatFrontierGain (17s)
+Built QS.Proofs.FlatFrontierRowBounds (18s)
+Built QS.Proofs.FlatFrontierFixedSharp (19s)
+Built QS.Proofs.FlatFrontierFixedPulled (16s)
+Built QS.Proofs.FlatFrontierCentralBlock (20s)
+Built QS.Proofs.FlatFrontierFixedLocal (16s)
+Built QS.Proofs.FlatFrontierFixedSlope (17s)
+Built QS.Proofs.FlatFrontierJoinShell (17s)
+Built QS.Proofs.FlatFrontierRate (17s)
+Built QS.Proofs.FlatFrontierRowMatrix (17s)
+Built QS.Proofs.FlatFrontierPitchDerivative (18s)
+Built QS.Proofs.FlatFrontierFixedConstraint (18s)
+Built QS.Proofs.FlatFrontierFixedInactive (20s)
+Built QS.Proofs.FlatFrontierUniformInverse (17s)
+Built QS.Proofs.FlatFrontierFixedDegree (16s)
+Built QS.Proofs.FlatFrontierFixedPrimitive (16s)
+Built QS.Proofs.FlatFrontierFixedGap (16s)
+Built QS.Proofs.FlatFrontierHighSum (16s)
+Built QS.Proofs.FlatFrontierSeqDetect (16s)
+Built QS.Proofs.FlatFrontierRowElim (19s)
+Built QS.Proofs.FlatFrontierFixedPressure (14s)
+Built QS.Proofs.FlatFrontierBlock (12s)
+Built QS.Proofs.FlatFrontierFixedSize (11s)
+Built QS.Proofs.FlatFrontierFixedRate (11s)
+Built QS.Proofs.FlatFrontierPair (12s)
+Built QS.Proofs.FlatFrontierRowApply (11s)
+Built QS.Proofs.FlatFrontierFixedTerms (9.8s)
+Built QS.Proofs.FlatFrontierRaw (11s)
+Built QS.Proofs.FlatFrontierFixedPolynomial (10s)
+Built QS.Proofs.FlatFrontierPairDet (9.6s)
+Built QS.Proofs.FlatFrontierRowResidual (7.9s)
+Built QS.Proofs.FlatFrontierFixedNormal (10s)
+Built QS.Proofs.FlatFrontierFixedTurns (7.2s)
+Built QS.Proofs.FlatFrontierSeqElim (9.7s)
+Built QS.Proofs.FlatFrontierFixedTangent (7.0s)
+Built QS.Proofs.FlatFrontierFixedActive (8.5s)
+Built QS.Proofs.FlatFrontierFixedRank (8.0s)
+Built QS.Proofs.FlatFrontierSlopeValue (6.7s)
+Built QS.Proofs.FlatFrontierFixedFeed (8.7s)
+Built QS.Proofs.FlatFrontierShearBound (6.0s)
+Built QS.Proofs.FlatFrontierSeparation (8.0s)
+Built QS.Proofs.FlatFrontierFixedDerive (6.5s)
+Built QS.Proofs.FlatFrontierTrajectory (7.2s)
+Built QS.Proofs.FlatFrontierFixedAngular (7.5s)
+Built QS.Proofs.FlatFrontierPeak (6.2s)
+Built QS.Proofs.FlatFrontierState (9.5s)
+Built QS.Proofs.FlatFrontierRotation (6.7s)
+Built QS.Proofs.FlatFrontierPeakError (7.6s)
+Built QS.Proofs.FlatFrontierStateBound (7.3s)
+Built QS.Proofs.FlatFrontierPrepare (7.0s)
+Built QS.Proofs.FlatFrontierFull (6.8s)
+Built QS.Proofs.FlatFrontierSymbolBound (5.4s)
+Built QS.Proofs.FlatFrontierFullDerivative (7.7s)
+Built QS.Proofs.FlatFrontierFullUniform (7.1s)
+Built QS.Proofs.FlatFrontierForceBound (7.3s)
+Built QS.Proofs.FlatFrontierKernel (9.7s)
+Built QS.Proofs.FlatFrontierFullTests (6.1s)
+Built QS.Proofs.FlatFrontierSymbol (7.2s)
+Built QS.Proofs.FlatFrontierKernelSmooth (7.3s)
+Built QS.Proofs.FlatFrontierInput (5.4s)
+Built QS.Proofs.FlatFrontierKernelShape (7.4s)
+Built QS.Proofs.FlatFrontierPrincipalSmooth (5.8s)
+Built QS.Proofs.FlatFrontierKernelBlock (7.2s)
+Built QS.Proofs.FlatFrontierKernelPivot (6.7s)
+Built QS.Proofs.FlatFrontierInputSmooth (6.8s)
+Built QS.Proofs.FlatFrontierPDerivative (7.5s)
+Built QS.Proofs.FlatFrontierKernelStep (7.8s)
+Built QS.Proofs.FlatFrontierInputStep (6.8s)
+Built QS.Proofs.FlatFrontierResidual (6.8s)
+Built QS.Proofs.FlatFrontierReducedStep (6.8s)
+Built QS.Proofs.FlatFrontierLocalError (6.8s)
+Built QS.Proofs.FlatFrontierErrTrace (5.8s)
+Built QS.Proofs.FlatFrontierErrScale (8.1s)
+Built QS.Proofs.FlatFrontierErrP (6.8s)
+Built QS.Proofs.FlatFrontierTrack (6.0s)
+Built QS.Proofs.FlatFrontierExactPhase (8.1s)
+Built QS.Proofs.FlatFrontierTrackBundle (8.3s)
+Built QS.Proofs.FlatFrontierWeights (10s)
+Built QS.Proofs.FlatFrontierPole (7.7s)
+Built QS.Proofs.FlatFrontierErrGain (7.1s)
+Built QS.Proofs.FlatFrontierErrProduct (8.9s)
+Built QS.Proofs.FlatFrontierVTransport (7.1s)
+Built QS.Proofs.FlatFrontierErrSlow (6.0s)
+Built QS.Proofs.FlatFrontierStripRing (6.8s)
+Built QS.Proofs.FlatFrontierStripDeriv (7.5s)
+Built QS.Proofs.FlatFrontierStripSpeed (7.7s)
+Built QS.Proofs.FlatFrontierStripFields (7.5s)
+Built QS.Proofs.FlatFrontierConcrete (8.5s)
+Built QS.Proofs.FlatFrontierMatrices (7.1s)
+Built QS.Proofs.FlatFrontierMatrixSmooth (5.3s)
+Built QS.Proofs.FlatFrontierActual (8.4s)
+Built QS.Proofs.FlatFrontierLeadingPair (7.5s)
+Built QS.Proofs.FlatFrontierStripError (6.3s)
+Built QS.Proofs.FlatFrontierLeading (5.9s)
+Built QS.Proofs.FlatFrontierUnscaled (19s)
+Built QS.Proofs.FlatFrontierReadU (7.3s)
+Built QS.Proofs.FlatFrontierScaleFast (8.7s)
+Built QS.Proofs.FlatFrontierScaleConstraint (8.1s)
+Built QS.Proofs.FlatFrontierForces (20s)
+Built QS.Proofs.FlatFrontierSmallSrc (6.0s)
+Built QS.Proofs.FlatFrontierDriving (7.0s)
+Built QS.Proofs.FlatFrontierDriveFull (6.9s)
+Built QS.Proofs.FlatFrontierHarmonic (7.4s)
+Built QS.Proofs.FlatFrontierPure (9.9s)
+Built QS.Proofs.FlatFrontierInputMatrix (7.1s)
+Built QS.Proofs.FlatFrontierReadSigma (5.2s)
+Built QS.Proofs.FlatFrontierPrincipalTerms (7.8s)
+Built QS.Proofs.FlatFrontierDriveFast (8.0s)
+Built QS.Proofs.FlatFrontierDriveConstraint (7.0s)
+Built QS.Proofs.FlatFrontierStrainTerms (9.2s)
+Built QS.Proofs.FlatFrontierDriveReduced (6.0s)
+Built QS.Proofs.FlatFrontierStrainRows (7.8s)
+Built QS.Proofs.FlatFrontierPhysical (7.2s)
+Built QS.Proofs.FlatFrontierPrimitive (6.7s)
+Built QS.Proofs.FlatFrontierFullInput (4.0s)
+Built QS.Proofs.FlatFrontierRowInput (6.8s)
+Built QS.Proofs.FlatFrontierObservations (6.9s)
+Built QS.Proofs.FlatFrontierDephase (7.3s)
+Built QS.Proofs.FlatFrontierSeqPair (6.7s)
+Built QS.Proofs.FlatFrontierFixedWave (6.9s)
+Built QS.Proofs.FlatFrontierSourceTest (7.1s)
+Built QS.Proofs.FlatFrontierPairLimit (10s)
+Built QS.Proofs.FlatFrontierFixedDifferentiate (6.2s)
+Built QS.Proofs.FlatFrontierFixedProfile (7.0s)
+Built QS.Proofs.FlatFrontierSigmaGain (7.2s)
+Built QS.Proofs.FlatFrontierFixedPrincipal (6.6s)
+Built QS.Proofs.FlatFrontierFixedMatrix (6.8s)
+Built QS.Proofs.FlatFrontierSourceGain (7.2s)
+Built QS.Proofs.FlatFrontierFixedStable (6.5s)
+Built QS.Proofs.FlatFrontierHigh (6.4s)
+Built QS.Proofs.FlatFrontierFixedEnds (6.9s)
+Built QS.Proofs.FlatFrontierFixedRecover (7.5s)
+Built QS.Proofs.FlatFrontierFixedLarge (7.8s)
+Built QS.Proofs.FlatFrontierFixedLevel (6.9s)
+Built QS.Proofs.FlatFrontierFixedDatum (6.9s)
+Built QS.Proofs.FlatFrontierFixedAzimuth (6.8s)
+Built QS.Proofs.FlatFrontierFixed (8.2s)
+Built QS.Proofs.FlatFrontier (6.9s)
+Built QS.Proofs.IsodynamicContinuation_of_witness (4.0s)
+Built QS.Proofs.IsodynamicContinuation (6.8s)
+Built QS.Proofs.Rigidity (6.5s)

@@ -1,0 +1,48 @@
+type 1 seed 2 wave True uppers True: A=6/5 om=-1/4 n=-1/4 I2=-4/3 j2=-1 U=7/2 V=2
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows 492788695418803/125971200000 | FifthValues 492788695418803/125971200000 | EQUAL
+    L: rows -39539323146021427/1119744000000 | FifthValues -39539323146021427/1119744000000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 2 wave True uppers True: A=6/5 om=-1/4 n=-1/2 I2=-4/3 j2=-1 U=7/2 V=2
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows -224308841429/103680000 | FifthValues -224308841429/103680000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 1 seed 3 wave True uppers True: A=9/5 om=-3/5 n=-3/5 I2=9 j2=6/5 U=-2/3 V=-3
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows -13300106959323924/244140625 | FifthValues -13300106959323924/244140625 | EQUAL
+    L: rows 1169991885648066773/439453125000 | FifthValues 1169991885648066773/439453125000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 3 wave True uppers True: A=9/5 om=-3/5 n=-6/5 I2=9 j2=6/5 U=-2/3 V=-3
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows 1123024070897631/9765625000 | FifthValues 1123024070897631/9765625000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 1 seed 101 wave False uppers True: A=3 om=-5/4 n=-5/4 I2=5 j2=1/4 U=0 V=0
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows -6224849794496807/26542080 | FifthValues -6224849794496807/26542080 | EQUAL
+    L: rows 3389676395963687/199065600 | FifthValues 3389676395963687/199065600 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 102 wave False uppers True: A=8/5 om=2/3 n=4/3 I2=1 j2=7/2 U=0 V=0
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows -4884770970841/49207500 | FifthValues -4884770970841/49207500 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+increment of C43 by the cubic pairs equals (3 a33 - a31)/5: True
+ALL EQUAL
+EXIT 0

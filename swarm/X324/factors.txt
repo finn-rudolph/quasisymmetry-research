@@ -1,0 +1,7 @@
+L FullEval scale 172800 slots 47 {'visited': 1633, 'summands': 1557, 'kept': 1306}
+  lower residuals, weights, scaled slots, products in order, total match; 41 nonzero slots
+  264 factors 409 distinct named slots, 3829 uses, 82 with aliases
+B HalfEval scale 1440 slots 58 {'visited': 3392, 'summands': 2864, 'kept': 2287}
+  lower residuals, weights, scaled slots, products in order, total match; 44 nonzero slots
+  348 factors 541 distinct named slots, 7379 uses, 94 with aliases
+PASS. M279 factors traced to 19 through degree four, exact arithmetic throughout.

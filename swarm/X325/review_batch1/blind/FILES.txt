@@ -1,0 +1,21 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Statements/ThirdSpeedExclusion.lean
+Project files (all):
+  QS/Defs/DiskPolynomial.lean
+  QS/Defs/PressureArc.lean
+  QS/Defs/PressureConic.lean
+  QS/Defs/PressureProfiles.lean
+  QS/Defs/PressureRows.lean
+  QS/Defs/PressureShape.lean
+  QS/Defs/PressureSources.lean
+  QS/Defs/TransportPairs.lean
+  QS/Statements/ThirdSpeedExclusion.lean
+Mathlib modules imported:
+  Mathlib.Algebra.MvPolynomial.PDeriv
+  Mathlib.Algebra.Ring.Periodic
+  Mathlib.Analysis.Calculus.ContDiff.Defs
+  Mathlib.Analysis.Calculus.Deriv.Basic
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+  Mathlib.RingTheory.MvPolynomial.Homogeneous

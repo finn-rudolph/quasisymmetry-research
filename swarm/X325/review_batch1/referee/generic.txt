@@ -1,0 +1,46 @@
+$ python t_generic.py 1 14
+m = 2 deg(shape) = 2
+  pivot C d 2 1                      len=14 zero=True  ['0', '0', '0']
+m = 3 deg(shape) = 3
+  pivot C d 3 1                      len=14 zero=True  ['0', '0', '0']
+m = 4 deg(shape) = 4
+  pivot C d 4 1                      len=14 zero=True  ['0', '0', '0']
+m = 5 deg(shape) = 5
+  pivot C d 5 1                      len=14 zero=True  ['0', '0', '0']
+time shape 1.638197660446167
+  linear: dQ2 - claim                len=10 zero=True  ['0', '0', '0']
+  quadratic: dQ3 - claim             len= 7 zero=True  ['0', '0', '0']
+  quadratic: dC32 - claim            len= 8 zero=True  ['0', '0', '0']
+  cubic: dQ4 - claim                 len= 4 zero=True  ['0', '0', '0']
+  cubic: dC42 - claim                len= 5 zero=True  ['0', '0', '0']
+  cubic: dC43 - claim                len= 6 zero=True  ['0', '0', '0']
+  quartic: dQ5 - claim               len= 1 zero=True  ['0']
+  quartic: dC52 - claim              len= 2 zero=True  ['0', '0']
+  quartic: dC53 - claim              len= 3 zero=True  ['0', '0', '0']
+  quartic: dC54 - claim              len= 3 zero=True  ['0', '0', '0']
+total time 12.198373317718506
+direct field holds for m=2..5, all i<m: True
+
+$ python t_generic.py 5 14
+m = 2 deg(shape) = 2
+  pivot C d 2 1                      len=14 zero=True  ['0', '0', '0']
+m = 3 deg(shape) = 3
+  pivot C d 3 1                      len=14 zero=True  ['0', '0', '0']
+m = 4 deg(shape) = 4
+  pivot C d 4 1                      len=14 zero=True  ['0', '0', '0']
+m = 5 deg(shape) = 5
+  pivot C d 5 1                      len=14 zero=True  ['0', '0', '0']
+time shape 1.5114123821258545
+  linear: dQ2 - claim                len=10 zero=True  ['0', '0', '0']
+  quadratic: dQ3 - claim             len= 7 zero=True  ['0', '0', '0']
+  quadratic: dC32 - claim            len= 8 zero=True  ['0', '0', '0']
+  cubic: dQ4 - claim                 len= 4 zero=True  ['0', '0', '0']
+  cubic: dC42 - claim                len= 5 zero=True  ['0', '0', '0']
+  cubic: dC43 - claim                len= 6 zero=True  ['0', '0', '0']
+  quartic: dQ5 - claim               len= 1 zero=True  ['0']
+  quartic: dC52 - claim              len= 2 zero=True  ['0', '0']
+  quartic: dC53 - claim              len= 3 zero=True  ['0', '0', '0']
+  quartic: dC54 - claim              len= 3 zero=True  ['0', '0', '0']
+total time 11.680086135864258
+direct field holds for m=2..5, all i<m: True
+

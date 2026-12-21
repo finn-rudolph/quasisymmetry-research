@@ -1,0 +1,33 @@
+type 1 seed 1 wave True uppers True: A=8/5 om=-3/2 n=-3/2 I2=3/2 j2=3/4 U=6/5 V=3/5
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows -844224250224411/8000000 | FifthValues -844224250224411/8000000 | EQUAL
+    L: rows 69847879284923/800000 | FifthValues 69847879284923/800000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 1 wave True uppers True: A=8/5 om=-3/2 n=-3 I2=3/2 j2=3/4 U=6/5 V=3/5
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows -252438872949/20000 | FifthValues -252438872949/20000 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 1 seed 101 wave False uppers True: A=3 om=-5/4 n=-5/4 I2=5 j2=1/4 U=0 V=0
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows -6224849794496807/26542080 | FifthValues -6224849794496807/26542080 | EQUAL
+    L: rows 3389676395963687/199065600 | FifthValues 3389676395963687/199065600 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 102 wave False uppers True: A=8/5 om=2/3 n=4/3 I2=1 j2=7/2 U=0 V=0
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows -4884770970841/49207500 | FifthValues -4884770970841/49207500 | EQUAL
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+increment of C43 by the cubic pairs equals (3 a33 - a31)/5: True
+ALL EQUAL
+EXIT 0

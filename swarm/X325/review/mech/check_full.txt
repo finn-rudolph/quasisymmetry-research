@@ -1,0 +1,13 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p444633-i21096657.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X325/lean-pressure
+
+== 1. register and hashes
+  419 rows, 193 frozen; 4794 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+
+UNFINISHED: lake build ended by a signal or a limit (exit -9); its log: ~/Code/mhd_wt/X325/lean-pressure/.lake/check/build.log
+EXIT 3

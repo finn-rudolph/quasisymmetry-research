@@ -1,0 +1,15 @@
+$ python t_p5uv.py 4/3 2 1 24
+a=4/3 t=2 A=17/8 om=1 N=24: monomials 20 rank 14
+   0 = 1*U
+   0 = -4/243 + 1*V
+
+$ python t_p5uv.py 4/3 3/2 2 24
+a=4/3 t=3/2 A=97/72 om=2 N=24: monomials 20 rank 14
+   0 = 1*U
+   0 = -32/243 + 1*V
+
+$ python t_p5uv.py 4/3 3 1/2 24
+a=4/3 t=3 A=41/9 om=1/2 N=24: monomials 20 rank 14
+   0 = 1*U
+   0 = -1/486 + 1*V
+

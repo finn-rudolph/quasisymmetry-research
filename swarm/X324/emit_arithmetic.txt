@@ -1,0 +1,12 @@
+FifthCheck.lean bytes 4259 sha256 d45d0370ec9a6092b084b8ef3dc93641d9fb0f9c9d353a6017e72d9021861049
+Type 1 weighted slots 106 factor polynomials 983 summands 6519 ordinary products 260502 largest slot (20391, 7)
+FifthSlots1.lean bytes 1000892 sha256 338af3e9e909da674244676ad22833d198ceaad83835056c3d4fffb69a74bff7
+  H D 540 target multiplier 2 maximum code in weights 4295032833
+FifthSumH.lean bytes 6203 sha256 7a4a33866f4c99a205fd9087ae0011c133a0bb8e558fb8474d65613430faa398
+  L D 3240 target multiplier 6 maximum code in weights 4295032834
+FifthSumL.lean bytes 10272 sha256 440916b8a5f37d56d0125bd56ea84897f16cedfa1eac8c52a8d4f56648cad303
+Type 2 weighted slots 74 factor polynomials 474 summands 3113 ordinary products 178374 largest slot (23791, 64)
+FifthSlots2.lean bytes 361980 sha256 8a1023aac5d609b966ed5591e5aabc6df99f44f534f4d5daa9e156757b035b44
+  B D 1440 target multiplier 24 maximum code in weights 4294967298
+FifthSumB.lean bytes 9425 sha256 50bee341cf8472246d991494709984949a35e87fa9e6c0a28fe451d218025d0f
+PASS. Slot products, integer scalings and weighted tests agree with the statement.

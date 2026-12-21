@@ -19,23 +19,51 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - ORCH/checkX190 33126660-0: `pressure_merged.sh` checks it at every start.
   - Run 33884030-0.
   - `run-33707756-0` and X315's weights project, until a build from 33884030 has worked; they are redundant after that.
-- **Running: agents, not lanes** (the user). They write only to their own directory and make no commits. When one
-  reports: commit its directory, then relay to the user.
-  - The redundancy census: Opus xhigh, cores 0-3, `rounds/R25/lean_redundancy_census/`, jobs `ORCH/census` in JOBS.
-    It reads the verified cache only.
-- **X313's shorter ending:** the planner finished 05:07 ([plan](../../rounds/R25/X313_ending/plan.md), committed). Four
-  waves of lanes; wave 1 is NL1, NL2 and S1. Waiting for the user's go and for decisions 1, 2, 4–7 of its §8.
+- **The redundancy census** (agent) reported 05:30: [README](../../rounds/R25/lean_redundancy_census/README.md), not
+  refereed. A cleanup saves no time or memory for an outsider (unused material about 260 s; every heavy module is fully
+  used); it is worth doing for readability. Ranked cleanups: one join library (34's `ZeroJoin*` rebuilt this round),
+  one home for the geometric helpers, dead text, older parallel families, tables generated once. Outsiders should build
+  the six top targets (saves 10 h CPU, not wall time). Its raw TSVs are on the cluster in `out/ORCH/census/main3`.
+- **X313's shorter ending** ([plan](../../rounds/R25/X313_ending/plan.md)). The user, 05:15: decisions 1–6 of my summary
+  accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
+  English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
+  - **X325** (statements) ENDED 06:11: all ten drafted at 10d83f5. Batch 1 (D1, D2, 26C) FAITHFUL (Fable xhigh Agent)
+    and **frozen**, merged 06:37 from branch `X325-b1` (cut at 29e70de in `~/Code/mhd_wt/X325-rev1`). The whole lane:
+    `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9). On merging X325 later, keep the frozen
+    rows of PressureConic and ThirdSpeedExclusion in STATEMENTS.md. Freeze the rest on FAITHFUL; then the proof
+    writers of 19π, 23F, 23H, 29′, 25E, 25F, 25C, 26′ (Astra xhigh) and the assembly A.
+  - **X328** (T1: 26C proof, Astra xhigh, 12-13, 5 h; M331 was stopped at launch for it, the user) since 06:40.
+    It writes `WAIT M330` when it needs M330's chain: then merge M330 and merge `swarm` into X328's branch.
+  - **M330 ended → `PRESSURE_REVIEW_FOCUS="..." swarm/ORCH/pressure_proof_review.sh M330`** (Astra xhigh; the user,
+    06:40): the focus asks also for missed simplifications, redundancies and a better conceptual organization.
+  - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
+    **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
+  - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
+  - **Cleanups:** X326 (one join library, Astra xhigh, 0-1, 5 h) since 05:58; X327 (dead text, 2-3, 4 h) since 05:59.
+  - **The user, 06:21:** 19π keeps P5, as drafted; its generated constants go in `QS/Defs/ConicFifthValues.lean`
+    (one Defs register row). No redraft of 19π for this.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
 - **Open with the user:**
   - An M301 lane on (W\*). It is off-aim, and its referee says the decisive computation must first be posed
     gauge-invariantly.
   - M328's exact certificate. I recommended skipping it.
-  - A clean full build, for an outsider's time and peak. The user wants the cleanup first (the census).
+  - A clean full build, for an outsider's time and peak (after the cleanup, the user).
 - **M279** is set aside (the user, 21 Dec): route (a) is not ported. Branch M279 is kept unmerged, and its local
   worktree remains.
 
 ## For the round's close (in no REVIEW on `swarm`)
+
+**Remind the user (the user, 21 Dec 06:24): remove `QS.PressureRigidity` (44) once the Lean work has settled.**
+The user does it, later, not now. `QS.Rigidity` implies it mathematically (M274's referee, after relabeling the
+label and the chart regularity argument) and does not use it. Removing 44 removes its own two modules. 43 with its
+example and the witnesses of 41 and 43 (13 more modules outside `QS.Rigidity`'s closure) are register rows of their
+own: ask whether they go too. Update the pressure guide's section on checking the two top theorems at the same time.
+At the same time, update `knowledge/graph/9bf982ee.md` ("Formalization in round 24"), which names 44 as its Lean
+target: say that it follows from `QS.Rigidity` on paper and is not checked in Lean. The alternative, offered: keep
+44's statement and prove it as a short Lean corollary of `QS.Rigidity` (the relabeling and smooth Boozer angles,
+from X_i = (b_i B + c_i ∇s×B)/|B|²), retiring 44's own proof.
 
 The close reads every changed `REVIEW.md` on `swarm` ([GRAPH_MERGE](../../rules/close/GRAPH_MERGE.md)). Add these
 too:
@@ -55,8 +83,8 @@ too:
 **Lanes and agents**
 - Referees run on Opus by default (Agent tool, opus).
 - Freeze a statement on a FAITHFUL careful review without asking. Reopening a frozen row needs the user's go.
-- Start Opus xhigh Lean proof writers without asking: M numbers, `PRESSURE_ALLOW_CLAUDE=1 pressure_lane.sh`. Hard
-  analytic cores go on Astra persistent (M320 → X321).
+- **Proof writers go on Astra xhigh** (the user, 21 Dec 06:35), started without asking: X numbers, `pressure_lane.sh`
+  without `PRESSURE_ALLOW_CLAUDE`. M331 (26C) is the last Opus one. Hard analytic cores go on Astra persistent.
 - `rules/lean/PROOF_LANE.md` (the user's edit, 20 Dec): a step becomes a named lemma after about 1 h, and the lane
   works until about 20 min before its limit. A lane that ends early with lemmas left is resumed in its own thread, not
   replaced.
@@ -85,6 +113,12 @@ too:
   `pre-squash-swarm` or M197's private history. Edit shared scripts atomically.
 
 ## Gotchas
+- `.git/config.lock` (empty, read-only, 06:18 on 21 Dec) is from no script of ours: probably a lane sandbox's guard. It
+  blocks git config writes only (branch deletion leaves its config section). Leave it unless it gets in the way.
+
+- **Harvests and ports (the user, 21 Dec):** whoever brings code in checks that it is clean and efficient.
+- **The user, 21 Dec: I underestimate what agents can do.** A few 10k lines of Lean in about 12 h are doable. Plan
+  boldly, but with no deadline: take the time the work needs.
 
 - Run `date` before writing a time into a note or a row.
 - A Lean merge also runs `check.forbidden` on the lane's changed files: an uncommented `maxHeartbeats` fails step 2 of

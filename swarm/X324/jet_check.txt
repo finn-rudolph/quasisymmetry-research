@@ -1,0 +1,9 @@
+K range [-10,8], 38 Taylor coefficients to solve, 6 more to cross-check
+type 1 case 0 omega 2/3 I -3 U 0 V 0 j2 -149/24 bases 4 precision 51 {'H': -313115360417/660960, 'L': -221622603077057/95178240}
+type 1 case 1 omega -1/2 I 2 U 0 V 2 j2 0 bases 4 precision 51 {'H': -73257927/5440, 'L': -5271667781/97920}
+type 1 case 2 omega 1 I 0 U 4/3 V 1 j2 0 bases 4 precision 52 {'H': 39348190667/414720, 'L': -381232334609/2488320}
+type 2 case 0 omega 2/3 I 2/3 U 0 V 0 j2 2209/3456 bases 4 precision 50 {'B': -18977/5832}
+type 2 case 1 omega -1/2 I 1 U 0 V 4/3 j2 0 bases 4 precision 50 {'B': -4429643/12288}
+type 2 case 2 omega 1 I 0 U 1/2 V 4/3 j2 0 bases 4 precision 50 {'B': 47921/48}
+Taylor tables sha256 e1a04921ecbfe525697710fa4fe8992248e0c54c7bbee3553481da9ffff66068
+PASS. 24 direct rational jets, two turns and both regular sheets, all lower slots and tests.

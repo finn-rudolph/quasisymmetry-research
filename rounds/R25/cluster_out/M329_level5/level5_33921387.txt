@@ -1,0 +1,20 @@
+cluster_out.py copy of job 33921387 (request M329/level5), 12-21 06:04 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33921387|M329-level5|mit_normal|FAILED|1:0|00:01:37|01:00:00|2026-12-21T05:58:46|2026-12-21T06:00:23|0|node3305|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M329/level5/slurm-%j.out
+33921387.batch|batch||FAILED|1:0|00:01:37||2026-12-21T05:58:46|2026-12-21T06:00:23||node3305|4||6285676K||
+33921387.extern|extern||COMPLETED|0:0|00:01:37||2026-12-21T05:58:46|2026-12-21T06:00:23||node3305|4||||
+
+== Slurm log slurm-33921387.out (729 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M329/level5/slurm-33921387.out
+host node3305 job 33921387 restart 0 start 2026-12-21T05:58:49-05:00 checkout 146e51dd3: bash swarm/M329/cluster/run_level5.sh ../out/M329/level5
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3305: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+../out/M329/level5/Level5.lean: 50 roots, 5 controls, 14 named, 101 cut modules
+Level5.lean:30:0: error: no such file or directory (error code: 2)
+  file: ../out/M329/level5/level5.txt
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.62
+	Maximum resident set size (kbytes): 5006704
+	Exit status: 1
+rc=1 end 2026-12-21T06:00:23-05:00
+

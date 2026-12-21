@@ -1,0 +1,30 @@
+cluster_out.py copy of job 33917256 (request ORCH/census), 12-21 05:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33917256|ORCH-census|mit_normal|COMPLETED|0:0|00:13:25|01:30:00|2026-12-21T04:56:21|2026-12-21T05:09:46|0|node2510|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/census/main3/slurm-%j.out
+33917256.batch|batch||COMPLETED|0:0|00:13:25||2026-12-21T04:56:21|2026-12-21T05:09:46||node2510|4||15182976K||
+33917256.extern|extern||COMPLETED|0:0|00:13:25||2026-12-21T04:56:21|2026-12-21T05:09:46||node2510|4||||
+
+== Slurm log slurm-33917256.out (1269 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/census/main3/slurm-33917256.out
+host node2510 job 33917256 restart 0 start 2026-12-21T04:56:24-05:00 checkout 87d407136: bash ../in/census/run_census.sh $PWD/../out/ORCH/census/main3
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2510: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+sources: 9c3641c671a7398f (4771 files)
+~ 4771 imports, 6 roots
+census: 145201 project constants in 4771 modules, graph 192526 ms
+census: reach top 107793, statements 107335 (68 roots), witnesses 19973 (68 roots), tests 881; 194660 ms
+census: 146373 rows; 281150 ms
+census sizes: 107470 ms
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:08.81
+	Maximum resident set size (kbytes): 13469840
+	Exit status: 0
+total 27664
+drwxrwxr-x 2 <user> <user>      101 Dec 21 05:07 .
+drwxrwxr-x 3 <user> <user>      123 Dec 21 04:56 ..
+-rw-rw-r-- 1 <user> <user> 16784467 Dec 21 05:07 consts.tsv
+-rw-rw-r-- 1 <user> <user>   664348 Dec 21 05:03 imports.tsv
+-rw-rw-r-- 1 <user> <user>  7985290 Dec 21 05:09 sizes.tsv
+-rw-rw-r-- 1 <user> <user>  2884133 Dec 21 05:06 use_edges.tsv
+rc=0 end 2026-12-21T05:09:45-05:00
+

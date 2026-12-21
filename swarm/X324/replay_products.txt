@@ -1,0 +1,37 @@
+FifthProducts
+'QS.Fifth.Arithmetic.slot_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthCatalog2
+FifthBlock2C
+'QS.Fifth.Arithmetic.Speed2.SumsC.slot_eq0' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock2E
+'QS.Fifth.Arithmetic.Speed2.SumsE.slot_eq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock2G
+'QS.Fifth.Arithmetic.Speed2.SumsG.slot_eq35' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock2J01
+'QS.Fifth.Arithmetic.Speed2.SumsJ01.slot_eq57' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock2J23
+'QS.Fifth.Arithmetic.Speed2.SumsJ23.slot_eq64' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBank2
+'QS.Fifth.Arithmetic.Speed2.Sums.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthCatalog1
+FifthBlock1C0
+'QS.Fifth.Arithmetic.Speed1.SumsC0.slot_eq0' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1C1
+'QS.Fifth.Arithmetic.Speed1.SumsC1.slot_eq2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1C23
+'QS.Fifth.Arithmetic.Speed1.SumsC23.slot_eq7' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1E
+'QS.Fifth.Arithmetic.Speed1.SumsE.slot_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1G
+'QS.Fifth.Arithmetic.Speed1.SumsG.slot_eq53' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1J01
+'QS.Fifth.Arithmetic.Speed1.SumsJ01.slot_eq82' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1J2
+'QS.Fifth.Arithmetic.Speed1.SumsJ2.slot_eq93' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBlock1J34
+'QS.Fifth.Arithmetic.Speed1.SumsJ34.slot_eq100' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBank1
+'QS.Fifth.Arithmetic.Speed1.Sums.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthAssembly
+'QS.Fifth.of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested arithmetic modules elaborated.

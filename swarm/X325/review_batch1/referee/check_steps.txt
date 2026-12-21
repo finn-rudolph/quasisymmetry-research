@@ -1,0 +1,23 @@
+$ python run_check_steps.py ~/Code/mhd_wt/X325-rev1/lean-pressure
+step 1: 409 rows, 193 frozen, 4776 project files, 0 failures
+step 2: 0 forbidden hits in 4776 files
+batch files:
+   QS/Defs/PressureConic.lean                   class Defs       row: state draft, review careful (D1, D2)  sha256 5fe1fd680ab537dc
+      forbidden hits: []
+   QS/Statements/ThirdSpeedExclusion.lean       class Statements row: state draft, review careful (26C)  sha256 b373230db6302085
+      forbidden hits: []
+   QS/Lib/ConicType.lean                        class Lib        row: none (not required)  sha256 e3bce1d047fde298
+      forbidden hits: []
+   QS/Proofs/ThirdSpeedExclusion.lean           class Proofs     row: none (not required)  sha256 851bf36f8f4bd2d1
+      forbidden hits: []
+project modules in the import closure of the statement: ['QS.Defs.DiskPolynomial', 'QS.Defs.PressureArc', 'QS.Defs.PressureConic', 'QS.Defs.PressureProfiles', 'QS.Defs.PressureRows', 'QS.Defs.PressureShape', 'QS.Defs.PressureSources', 'QS.Defs.TransportPairs', 'QS.Statements.ThirdSpeedExclusion']
+   QS/Defs/DiskPolynomial.lean          frozen sha ok
+   QS/Defs/PressureArc.lean             frozen sha ok
+   QS/Defs/PressureConic.lean           draft
+   QS/Defs/PressureProfiles.lean        frozen sha ok
+   QS/Defs/PressureRows.lean            frozen sha ok
+   QS/Defs/PressureShape.lean           frozen sha ok
+   QS/Defs/PressureSources.lean         frozen sha ok
+   QS/Defs/TransportPairs.lean          frozen sha ok
+   QS/Statements/ThirdSpeedExclusion.lean draft
+

@@ -1,0 +1,96 @@
+level5: 65210 project constants loaded; 101 cut modules, 51 of them in the environment
+ROOT QS.ClockCurve.Curve.EndPlace.k_pole [QS.Proofs.ClockCurveExclusionLocal]: reached 2727, hits 0
+ROOT QS.ClockCurve.Curve.EndPlace.divergent_pole [QS.Proofs.ClockCurveExclusionLocal]: reached 8115, hits 1
+    hit QS.Pressure.P6 [QS.Defs.PressureRows] via 11 steps: QS.Pressure.P6 ← QS.BoozerDisk.HasPressureRows ← QS.ClockCurve.Curve.base_four_columns ← QS.ClockCurve.Curve.c43_charts ← QS.ClockCurve.Curve.Divergent.Frame.paired ← QS.ClockCurve.Curve.Divergent.Frame.rows ← QS.ClockCurve.Curve.Divergent.seven_of_test ← QS.ClockCurve.Curve.Rates.Fast.seven_raw ← QS.ClockCurve.Curve.Rates.Fast.classify ← QS.ClockCurve.Curve.EndPlace.divergent_table ← QS.ClockCurve.Curve.EndPlace.divergent_rates ← QS.ClockCurve.Curve.EndPlace.divergent_pole
+ROOT QS.ClockCurve.Curve.EndPlace.divergent_rates [QS.Proofs.ClockCurveExclusionLocal]: reached 7513, hits 1
+    hit QS.Pressure.P6 [QS.Defs.PressureRows] via 10 steps: QS.Pressure.P6 ← QS.BoozerDisk.HasPressureRows ← QS.ClockCurve.Curve.base_four_columns ← QS.ClockCurve.Curve.c43_charts ← QS.ClockCurve.Curve.Divergent.Frame.paired ← QS.ClockCurve.Curve.Divergent.Frame.rows ← QS.ClockCurve.Curve.Divergent.seven_of_test ← QS.ClockCurve.Curve.Rates.Fast.seven_raw ← QS.ClockCurve.Curve.Rates.Fast.classify ← QS.ClockCurve.Curve.EndPlace.divergent_table ← QS.ClockCurve.Curve.EndPlace.divergent_rates
+ROOT QS.ClockCurve.Curve.EndPlace.frame_zero [QS.Proofs.ClockCurveExclusionLocal]: reached 1006, hits 0
+ROOT QS.ClockCurve.Curve.EndPlace.three_fifths [QS.Proofs.ClockCurveExclusionLocal]: reached 3628, hits 0
+ROOT QS.ClockCurve.Curve.finite_bounds [QS.Proofs.ClockCurveExclusionLocal]: reached 5813, hits 0
+ROOT QS.ClockCurve.Curve.ordinary_table [QS.Proofs.ClockCurveExclusionLocal]: reached 4202, hits 0
+ROOT QS.ClockCurve.Curve.small_regular [QS.Proofs.ClockCurveExclusionLocal]: reached 4210, hits 0
+ROOT QS.ClockCurve.Curve.no_second_regular [QS.Proofs.ClockCurveExclusionLocal]: reached 4268, hits 0
+ROOT QS.ClockCurve.Curve.ordinary_partner [QS.Proofs.ClockCurveExclusionLocal]: reached 4495, hits 0
+ROOT QS.ClockCurve.Curve.Full.exclude [QS.Proofs.ClockCurveExclusionFilters]: reached 12115, hits 0
+ROOT QS.ClockCurve.Curve.Full.filter [QS.Proofs.ClockCurveExclusionSpin]: reached 8200, hits 0
+ROOT QS.ClockCurve.Curve.Slow.filter [QS.Proofs.ClockCurveExclusionSpin]: reached 6736, hits 0
+ROOT QS.ClockCurve.Curve.bounded_conic [QS.Lib.ClockCurveExclusionCases]: reached 395, hits 0
+ROOT QS.ClockCurve.Curve.Full.common [QS.Lib.ClockCurveExclusionCases]: reached 340, hits 0
+ROOT QS.ClockCurve.Curve.conic [QS.Lib.ClockCurveExclusionConic]: reached 290, hits 0
+ROOT QS.ClockCurve.Curve.Conic.rotation [QS.Lib.ClockCurveExclusionConic]: reached 226, hits 0
+ROOT QS.ClockCurve.Curve.Conic.wave [QS.Lib.ClockCurveExclusionSinusoid]: reached 333, hits 0
+ROOT QS.ClockCurve.Curve.Conic.positive [QS.Lib.ClockCurveExclusionSinusoid]: reached 225, hits 0
+ROOT QS.ClockCurve.Curve.Conic.mean [QS.Lib.ClockCurveExclusionSinusoid]: reached 184, hits 0
+ROOT QS.ClockCurve.Curve.SmallType.no_ordinary [QS.Lib.ClockCurveExclusionProfiles]: reached 154, hits 0
+ROOT QS.ClockCurve.Curve.SmallType.no_full [QS.Lib.ClockCurveExclusionProfiles]: reached 159, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.speeds [QS.Lib.ClockEndBalanceStationaryEnd]: reached 4266, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.signature [QS.Lib.ClockEndBalanceStationaryEnd]: reached 3499, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.half_absent [QS.Lib.ClockEndBalanceStationaryEnd]: reached 393, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.half_profile [QS.Lib.ClockEndBalanceBounded]: reached 3500, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.full_profile [QS.Lib.ClockEndBalanceBounded]: reached 3500, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.three_quarters_profile [QS.Lib.ClockEndBalanceBounded]: reached 3500, hits 0
+ROOT QS.ClockCurve.Curve.Rates.Stationary.spin_value [QS.Lib.ClockEndBalanceBounded]: reached 211, hits 0
+ROOT QS.ClockCurve.Curve.Signed.full_zero [QS.Lib.ClockEndBalanceBounded]: reached 505, hits 0
+ROOT QS.ClockCurve.Curve.Full.Pole.first_missing [QS.Lib.ClockEndBalanceFullEnd]: reached 3462, hits 0
+ROOT QS.ClockCurve.Curve.Full.Pole.third_missing [QS.Lib.ClockEndBalanceFullEnd]: reached 3465, hits 0
+ROOT QS.ClockCurve.Curve.Full.Pole.precision [QS.Lib.ClockEndBalanceFullEnd]: reached 3461, hits 0
+ROOT QS.ClockCurve.Curve.Calm.data [QS.Lib.ClockEndBalanceCalmBounds]: reached 3511, hits 0
+ROOT QS.ClockCurve.Curve.Calm.Data.first_missing [QS.Lib.ClockEndBalanceCalmFirst]: reached 3477, hits 0
+ROOT QS.ClockCurve.Curve.Calm.Data.second_gone [QS.Lib.ClockEndBalanceCalmBounds]: reached 355, hits 0
+ROOT QS.ClockCurve.Curve.EndPlace.bounded_at [QS.Lib.ClockCurveExclusionTiltPole]: reached 494, hits 0
+ROOT QS.ClockCurve.Curve.bounded_at: NOT FOUND
+ROOT QS.ClockCurve.Curve.Full.of_stationary [QS.Lib.ClockEndBalanceFullBounds]: reached 636, hits 0
+ROOT QS.ClockCurve.Curve.Full.Pole.of_stationary: NOT FOUND
+ROOT QS.ClockCurve.Curve.EndPlace.sign_exists [QS.Lib.ClockEndBalanceEnvelopeEnd]: reached 2284, hits 0
+ROOT QS.ClockCurve.Curve.EndPlace.stationary: NOT FOUND
+ROOT QS.ClockCurve.Curve.stationary: NOT FOUND
+ROOT QS.PressureData.LowerAlgebraicAt.curvature_algebraic [QS.Proofs.CubicFirstExclusionTaylor]: reached 405, hits 0
+ROOT QS.Pressure.P5.cubic_trig [QS.Proofs.CubicFirstExclusionArc]: reached 124, hits 0
+ROOT QS.Pressure.P5.cubic_residual [QS.Proofs.CubicFirstExclusionArc]: reached 109, hits 0
+ROOT QS.PressureData.particularThrough_of_inactive [QS.Proofs.CubicFirstExclusionArc]: reached 31, hits 0
+ROOT QS.ActiveClockField.proof [QS.Proofs.ActiveClockField]: reached 4839, hits 2
+    hit QS.Pressure.P6 [QS.Defs.PressureRows] via 2 steps: QS.Pressure.P6 ← QS.BoozerDisk.HasPressureRows ← QS.ActiveClockField.proof
+    hit QS.ActiveClock.jetVars.eq_1 [QS.Lib.ClockHarmonicInput] via 5 steps: QS.ActiveClock.jetVars.eq_1 ← QS.ActiveClock.Torsion.jet_conj ← QS.ActiveClock.Torsion.resonant_end ← QS.ActiveClock.Torsion.projection ← QS.ActiveClockField.of_increments ← QS.ActiveClockField.proof
+ROOT QS.ParticularAlgebraicity.proof [QS.Proofs.ParticularAlgebraicity]: reached 15888, hits 0
+ROOT QS.IndependentClockExclusion.proof [QS.Proofs.IndependentClockExclusion]: reached 12707, hits 0
+CONTROL QS.ClockCurve.Curve.EndPlace.local_type [QS.Proofs.ClockCurveExclusionLocal]: reached 8584, hits 2
+    hit QS.ClockCurve.Curve.EndPlace.stationary_parameters [QS.Lib.ClockEndBalanceBounded] via 3 steps: QS.ClockCurve.Curve.EndPlace.stationary_parameters ← QS.ClockCurve.Curve.EndPlace.bounded_parameters ← QS.ClockCurve.Curve.EndPlace.bounded_pole ← QS.ClockCurve.Curve.EndPlace.local_type
+    hit QS.Pressure.P6 [QS.Defs.PressureRows] via 12 steps: QS.Pressure.P6 ← QS.BoozerDisk.HasPressureRows ← QS.ClockCurve.Curve.base_four_columns ← QS.ClockCurve.Curve.c43_charts ← QS.ClockCurve.Curve.Divergent.Frame.paired ← QS.ClockCurve.Curve.Divergent.Frame.rows ← QS.ClockCurve.Curve.Divergent.seven_of_test ← QS.ClockCurve.Curve.Rates.Fast.seven_raw ← QS.ClockCurve.Curve.Rates.Fast.classify ← QS.ClockCurve.Curve.EndPlace.divergent_table ← QS.ClockCurve.Curve.EndPlace.divergent_rates ← QS.ClockCurve.Curve.EndPlace.divergent_pole ← QS.ClockCurve.Curve.EndPlace.local_type
+CONTROL QS.ClockCurve.Curve.Rates.Stationary.classify [QS.Lib.ClockEndBalanceBounded]: reached 4539, hits 3
+    hit QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw [QS.Lib.ClockEndBalanceBounded] via 1 steps: QS.ClockCurve.Curve.Rates.Stationary.three_quarters_raw ← QS.ClockCurve.Curve.Rates.Stationary.classify
+    hit QS.ClockCurve.Curve.Rates.Stationary.half_quartics [QS.Lib.ClockEndBalanceBounded] via 1 steps: QS.ClockCurve.Curve.Rates.Stationary.half_quartics ← QS.ClockCurve.Curve.Rates.Stationary.classify
+    hit QS.ClockCurve.Curve.Rates.Stationary.full_quartic [QS.Lib.ClockEndBalanceBounded] via 1 steps: QS.ClockCurve.Curve.Rates.Stationary.full_quartic ← QS.ClockCurve.Curve.Rates.Stationary.classify
+CONTROL QS.ClockCurve.Curve.exclude [QS.Proofs.ClockCurveExclusionFilters]: reached 17060, hits 17
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC43 [QS.Data.ClockHarmonicMatchedFour] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC43 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.PressurePlace.Quintic.checked_five [QS.Lib.ClockDiskInputFiveCompare] via 3 steps: QS.PressurePlace.Quintic.checked_five ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC42 [QS.Data.ClockHarmonicMatchedFour] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC42 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup [QS.Lib.ClockHarmonicInput] via 3 steps: QS.ClockCurve.Curve.Harmonic.Setup ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.matched_end [QS.Lib.ClockHarmonicFinish] via 3 steps: QS.ClockCurve.Curve.Harmonic.matched_end ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC54 [QS.Data.ClockHarmonicMatchedFive] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC54 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup.mk [QS.Lib.ClockHarmonicInput] via 3 steps: QS.ClockCurve.Curve.Harmonic.Setup.mk ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 [QS.Data.ClockHarmonicMatchedLast] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC52 [QS.Data.ClockHarmonicMatchedFive] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC52 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 [QS.Data.ClockHarmonicMatchedFour] via 3 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkC52 [QS.Data.ClockHarmonicHalfFive] via 3 steps: QS.ClockCurve.Curve.Harmonic.Half.checkC52 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude ← QS.ClockCurve.Curve.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkC42 [QS.Data.ClockHarmonicHalfFour] via 3 steps: QS.ClockCurve.Curve.Harmonic.Half.checkC42 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude ← QS.ClockCurve.Curve.exclude
+CONTROL QS.ClockCurve.Curve.Half.exclude [QS.Proofs.ClockCurveExclusionFilters]: reached 6765, hits 8
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkC52 [QS.Data.ClockHarmonicHalfFive] via 2 steps: QS.ClockCurve.Curve.Harmonic.Half.checkC52 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.PressurePlace.Quintic.checked_five [QS.Lib.ClockDiskInputFiveCompare] via 2 steps: QS.PressurePlace.Quintic.checked_five ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup [QS.Lib.ClockHarmonicInput] via 2 steps: QS.ClockCurve.Curve.Harmonic.Setup ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkC42 [QS.Data.ClockHarmonicHalfFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Half.checkC42 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.half_end [QS.Lib.ClockHarmonicFinish] via 2 steps: QS.ClockCurve.Curve.Harmonic.half_end ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkC43 [QS.Data.ClockHarmonicHalfFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Half.checkC43 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup.mk [QS.Lib.ClockHarmonicInput] via 2 steps: QS.ClockCurve.Curve.Harmonic.Setup.mk ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Half.checkQ4 [QS.Data.ClockHarmonicHalfFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Half.checkQ4 ← QS.ClockCurve.Curve.Half.filter ← QS.ClockCurve.Curve.Half.exclude
+CONTROL QS.ClockCurve.Curve.Matched.exclude [QS.Proofs.ClockCurveExclusionFilters]: reached 6768, hits 10
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC43 [QS.Data.ClockHarmonicMatchedFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC43 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.PressurePlace.Quintic.checked_five [QS.Lib.ClockDiskInputFiveCompare] via 2 steps: QS.PressurePlace.Quintic.checked_five ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC42 [QS.Data.ClockHarmonicMatchedFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC42 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup [QS.Lib.ClockHarmonicInput] via 2 steps: QS.ClockCurve.Curve.Harmonic.Setup ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.matched_end [QS.Lib.ClockHarmonicFinish] via 2 steps: QS.ClockCurve.Curve.Harmonic.matched_end ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC54 [QS.Data.ClockHarmonicMatchedFive] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC54 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Setup.mk [QS.Lib.ClockHarmonicInput] via 2 steps: QS.ClockCurve.Curve.Harmonic.Setup.mk ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 [QS.Data.ClockHarmonicMatchedLast] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC52 [QS.Data.ClockHarmonicMatchedFive] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC52 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 [QS.Data.ClockHarmonicMatchedFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+level5: done

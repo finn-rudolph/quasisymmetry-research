@@ -1,0 +1,10 @@
+a = 1 (3.4s)
+  euler5: 4728 terms, 108 slots
+  long5: 8078 terms, 118 slots
+  jac4: 7876 terms, 93 slots
+  curl4: 15286 terms, 103 slots
+a = 2 (5.4s)
+  euler5: 6350 terms, 102 slots
+  long5: 11359 terms, 116 slots
+  jac4: 11825 terms, 92 slots
+  curl4: 21029 terms, 113 slots
