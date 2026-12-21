@@ -40,3 +40,6 @@ The cluster login was down 07:45–08:17, so status read from the cluster in tha
 
 ## ORCH 08:27
 Your jets job is back on mit_preemptable (on mit_normal Slurm estimated a start on Dec 25). Same job ID; the proof stage still waits on it.
+
+## ORCH 08:58
+Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X328/jets 33932242, then X328/proof 33932243 (afterok), both in scratch as before.
