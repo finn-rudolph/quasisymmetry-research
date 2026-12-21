@@ -412,19 +412,7 @@ def sum0 : List (CPoly × CPoly) :=
 theorem check0 : checkSum sum0 = true := by
   decide +kernel
 
-def in1F : CPoly := [
-    (Int.negSucc (nat_lit 7), nat_lit 0),
-    (Int.ofNat (nat_lit 3), nat_lit 257),
-    (Int.ofNat (nat_lit 8), nat_lit 65792),
-    (Int.negSucc (nat_lit 7), nat_lit 65793),
-    (Int.negSucc (nat_lit 1), nat_lit 66305),
-    (Int.ofNat (nat_lit 2), nat_lit 66306),
-    (Int.ofNat (nat_lit 12), nat_lit 131328),
-    (Int.negSucc (nat_lit 11), nat_lit 131329),
-    (Int.negSucc (nat_lit 7), nat_lit 131584),
-    (Int.ofNat (nat_lit 8), nat_lit 131585),
-    (Int.ofNat (nat_lit 4), nat_lit 131841),
-    (Int.negSucc (nat_lit 3), nat_lit 131842)]
+def in1F : CPoly := in0F
 
 def in1D : CPoly := [
     (Int.negSucc (nat_lit 167), nat_lit 0),

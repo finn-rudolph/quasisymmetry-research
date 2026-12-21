@@ -1,5 +1,3 @@
-# M330, 21 Dec 06:52, after the cost changes and the shared lemmas: `swarm/sw lean-pressure M330 lake lean scratch/M330Axioms.lean` (the file is M330Axioms.lean here),
-# after a cached build of the 15 harvested modules.
 'QS.FullSpeed.regular_tests_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.FullSpeed.regular_L_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.FullSpeed.H_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,3 +18,9 @@
 'QS.Products.checkProducts_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Products.mono_lt_256' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Products.mono_eq_prod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.RowLift.mono_eq_prod_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.mono_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.eval_liftP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.eval_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.unitPoint_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.unitPoint_units' depends on axioms: [propext, Classical.choice, Quot.sound]

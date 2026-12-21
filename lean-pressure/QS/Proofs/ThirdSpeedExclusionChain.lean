@@ -4,7 +4,6 @@ public import QS.Data.ThirdSpeedExclusionConvert
 public import Mathlib.Basic.Real.Basic
 import QS.Lib.CertSum
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -61,25 +60,11 @@ theorem no_zeroT (x : ℕ → ℝ) (hA : 1 < x 0) (hQ : eval x inTQ = 0) (hR : e
 
 end Cert
 
-/-- The point of the raw inputs: A, A⁻¹, ω, ω⁻¹, I. -/
-@[expose] noncomputable def pt1 (A ω I : ℝ) : ℕ → ℝ
-  | 0 => A
-  | 1 => A⁻¹
-  | 2 => ω
-  | 3 => ω⁻¹
-  | 4 => I
-  | _ => 0
+/-- The point of the raw inputs: A, A⁻¹, ω, ω⁻¹, I (`QS.Products.unitPoint`, V = 0). -/
+@[expose] noncomputable def pt1 (A ω I : ℝ) : ℕ → ℝ := unitPoint A ω I []
 
 /-- The point of the conversion: A, A⁻¹, ω, ω⁻¹, I, A, r = I/ω - A/3. -/
-private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
-  | 0 => A
-  | 1 => A⁻¹
-  | 2 => ω
-  | 3 => ω⁻¹
-  | 4 => I
-  | 5 => A
-  | 6 => I / ω - A / 3
-  | _ => 0
+private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ := unitPoint A ω I [A, I / ω - A / 3]
 
 private theorem eA (A ω I : ℝ) : eval (pt2 A ω I) relA = 0 := by
   simp [relA, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
@@ -101,9 +86,8 @@ private theorem eB (A ω I : ℝ) (hω : ω ≠ 0) (hQ2 : eval (pt1 A ω I) rawQ
   · exact h
   · exact absurd h (by positivity)
 
-private theorem agree (A ω I : ℝ) : ∀ i < 5, pt1 A ω I i = pt2 A ω I i := by
-  intro i hi
-  interval_cases i <;> rfl
+private theorem agree (A ω I : ℝ) : ∀ i < 5, pt1 A ω I i = pt2 A ω I i :=
+  unitPoint_agree A ω I _ _
 
 /-- **26C exclusion, arithmetic part.** For A > 1, ω ≠ 0 X313's `Third` inputs Q₂[-1], Q₃[-1],
 Q₄[-1], Q₄[0] cannot all vanish. -/
@@ -111,8 +95,8 @@ theorem third_excluded (A ω I : ℝ) (hA : 1 < A) (hω : ω ≠ 0) (hQ2 : eval 
     (hQ : eval (pt1 A ω I) rawQ = 0) (hR : eval (pt1 A ω I) rawR = 0)
     (hS : eval (pt1 A ω I) rawS = 0) : False := by
   have hA0 : A ≠ 0 := by positivity
-  have u01 : pt2 A ω I 0 * pt2 A ω I 1 = 1 := mul_inv_cancel₀ hA0
-  have u23 : pt2 A ω I 2 * pt2 A ω I 3 = 1 := mul_inv_cancel₀ hω
+  obtain ⟨u01, u23⟩ : pt2 A ω I 0 * pt2 A ω I 1 = 1 ∧ pt2 A ω I 2 * pt2 A ω I 3 = 1 :=
+    unitPoint_units I _ hA0 hω
   have h1 := eA A ω I
   have h2 := er A ω I hω
   have h3 := eB A ω I hω hQ2

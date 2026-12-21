@@ -1,4 +1,4 @@
-STATUS 06:57 | now: done | since last: shared lemmas in CertStep, B03 answer, result.md final, eval_merge.txt; all committed | next: none (lane ends; result.md written)
+STATUS 07:58 | now: done | since last: session 2 committed (72af271): REVIEW_1 items 2, 4, 5, 6 and the CALCULATIONS note; replay at the commit ok, roots built together, axioms and static check ok; result.md written | next: none (lane ends)
 
 # M330 notes
 
@@ -53,3 +53,28 @@ Harvest of M279's route-independent arithmetic into `lean-pressure/`, renamed af
   Names kept.
 - Reviewer will look for redundancy: moved the chains' duplicated `mono8` (3 copies) and `conv` (2) into CertStep
   as `mono_eq_prod8` and `Step.sound_below`; inlined `sq_pos'` (2). Rebuilt (06:49), combined build ok, axioms ok.
+
+## Session 2 (07:20-, REVIEW_1.md items 2, 4, 5, 6)
+
+INBOX read at 07:51: nothing new since 06:43; the new request is the session prompt (items 2, 4, 5,
+6, the CALCULATIONS note; leave 1 and 3; keep the chain theorems and the `raw*` lists).
+
+- Item 2: `gen/projected_bivar.py` holds the 23H/26C elimination with N = A^-a ω^-b (λω⁻²)^m one monomial, q_r = -Nh/e,
+  q_B as in the review; asserts N·raw + q_r relr + q_B relB = Σ c_i λ^i S^(m-i), no strip factor, proportionality to
+  X313's input and to the certificate input, then the A-copy. Integer literals 2,081 → 713 and 996 → 396 (the
+  review's trial numbers exactly; `step_terms.py`). The `raw*`, `Breg`, `rawQ2`, `rel*` lines and `raw*_below` are
+  byte-identical (diffed).
+- Item 4: F involves no V: one step `cF` (raw := rawF, `rawF_below`) before the split; `in1F := in0F` written by the
+  cert generator; the D, J, L V quotients are equal across branches (affine in V) and written once as `hV{X}`;
+  13 steps. Comment fixed to `s·raw - rawXbV + hV·relVb = 0`; `rawF_I0` docstring says rawF = 6·r₃.
+  `I_ne_zero`, `convF` shared by `regular_L_excluded` and `regular_tests_excluded`.
+- Item 5: `QS/Lib/CertLayout.lean` (imports `RowLiftSound` only): `liftP`, `below`, `mono_eq_prod8`, `mono_lt_256`,
+  `mono_split`, `eval_liftP`, `eval_below`, `unitPoint`; `export QS.RowLift (mono_eq_prod_lt)` keeps
+  `QS.Products.mono_eq_prod_lt` for X329/X330's `ConicFifth`. The chains use `RowLift.eval_const`.
+- Item 6: `unitPoint A ω I y` (A, A⁻¹, ω, ω⁻¹, I, then y): all six `pt1`/`pt2` are one-line definitions through it,
+  with `unitPoint_agree`, `unitPoint_units`. X329's `FullSpeedTest` does `simp [..., pt1] at hv`, so `unitPoint` is
+  `@[simp]` (checked: `scratch/LaneUses.lean` replays the lanes' patterns; X330's real `Lib/ConicFifth` built against
+  the new tree with its Lib/Defs files copied in and removed; X328's 26C proof could not be built here, its own
+  `ThirdSpeedLowerJets` exceeds 4 GB). Generators: `projected_common.py` (algebra, codes, literals, parsing,
+  X313 `lower`/`project`); `projected_eval.py` selects its test inside `main`.
+- Measurements in `build_times.txt` (07:23-07:50).

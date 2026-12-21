@@ -417,11 +417,11 @@ Replay from the repository root in a disposable copy with
 
 ## X313's ending: the final arithmetic of 23F, 23H and 26C, and the 19π evaluators
 
-These calculations serve the shorter ending of X313 ([plan](../rounds/R25/X313_ending/plan.md)). Their
-statements (23F `FullSpeedTest`, 23H `HalfSpeedTest`, 26C `ThirdSpeedExclusion`, 19π
-`ConicFifthSlots`) are not frozen yet, so each entry starts at the theorem a proof writer applies.
-M279 built and measured them (ACCEPTED, `swarm/M279/REVIEW.md` item 8, on branch `M279`); M330
-harvested them. Every polynomial is a `CPoly` in packed codes, and every identity is a
+These calculations serve the shorter ending of X313 ([plan](../rounds/R25/X313_ending/plan.md)). The
+names of their four statements are frozen: 23F `FullSpeedTest`, 23H `HalfSpeedTest`, 26C
+`ThirdSpeedExclusion` and 19π `ConicFifthSlots`. Each entry starts at the theorem a proof writer
+applies. M279 built and measured them (ACCEPTED, `swarm/M279/REVIEW.md` item 8, on branch `M279`).
+M330 harvested them (ACCEPTED, `swarm/M330/REVIEW_1.md`) and then applied that review's items 2 and 4–6. Every polynomial is a `CPoly` in packed codes, and every identity is a
 `decide +kernel` check of a sum of products, modulo A·A⁻¹ = ω·ω⁻¹ = 1 where those variables occur.
 
 - **23F, full speed.** [`FullSpeed.regular_tests_excluded`](QS/Proofs/FullSpeedTestChain.lean): for
@@ -429,20 +429,23 @@ harvested them. Every polynomial is a `CPoly` in packed codes, and every identit
   fifth-level tests with the fourth pole restored, H and L₈₃, cannot all vanish.
   - The [pole step](gen/projected_pole.py) (`FullSpeedTestPole`) checks H = −8ω²I²J/3 and
     L₈₃ = L + q·J, so H = 0 gives J = 0 and then L = 0, in X313's order of deletions.
-  - The [conversion](gen/projected_convert.py) (`FullSpeedTestConvert`, X312 eliminate.py) substitutes
-    the branch of V and maps F, D, J and `Lreg` = 172800·L to R = A², v = ω/(AI), u = AI², eight
-    `Step`s per branch ([`Step.sound`](QS/Lib/CertStep.lean)).
+  - The [conversion](gen/projected_convert.py) (`FullSpeedTestConvert`, X312 eliminate.py) maps F,
+    D, J and `Lreg` = 172800·L to R = A², v = ω/(AI), u = AI² ([`Step.sound`](QS/Lib/CertStep.lean)).
+    F involves no V, so a single step `cF` converts it before the split on V. On each branch D, J
+    and `Lreg` then take a V step (sharing their V quotients `hV{X}`) and a conversion: 13 `Step`s.
   - X313's [certificates](gen/projected_cert.py) full-0 and full-1 (`FullSpeedTestCert`, 4,787 products
     each) give a nonzero constant.
 - **23H, half speed.** [`HalfSpeed.half_B_excluded`](QS/Proofs/HalfSpeedTestChain.lean): for A > 1,
   ω ≠ 0, the regular test `Breg` = 1440·B and X313's inputs Q₃[0], 3ωC₄₂[0] − 2AQ₄[−1] and
   j₂Q₄[−1]\|_{V=0} cannot all vanish. One [conversion](gen/projected_half_convert.py) `Step` per input
   (r = I/ω − A, ω²S = 2), then the certificate half (`HalfSpeedTestCert`, target
-  A²(A²−1)²(36A²+25)).
+  A²(A²−1)²(36A²+25)). Its elimination, [shared with 26C](gen/projected_bivar.py), multiplies the raw
+  input by a single monomial N = A^{−a}ω^{−b}(λω^{−2})^m in place of the expanded S^m.
 - **26C.** [`ThirdSpeed.third_excluded`](QS/Proofs/ThirdSpeedExclusionChain.lean): for A > 1, ω ≠ 0,
   X313's `Third` inputs Q₂[−1], Q₃[−1], Q₄[−1], Q₄[0] cannot all vanish. Q₂[−1] = 0 is
   ω²(9Ar² + A − 18r) = 27/4 with r = I/ω − A/3. One [conversion](gen/projected_third_convert.py)
-  `Step` per input, then the certificate third (`ThirdSpeedExclusionCert`, target A⁷(A²−1)²).
+  `Step` per input (the same elimination as 23H), then the certificate third
+  (`ThirdSpeedExclusionCert`, target A⁷(A²−1)²).
 - **19π evaluators.** [`ConicFifthSlots.Full.Lreg_eq_contraction` and
   `Half.Breg_eq_contraction`](QS/Proofs/ConicFifthSlotsEval.lean): the tests `Lreg` and `Breg` of the
   conversions are the weighted sums of 47 and 58 slot values. In
@@ -457,8 +460,11 @@ asserts equality with their outputs; the register gives the sha256 of each outpu
 `swarm/sw run M330 -u swarm/X313/certificates.py --json > scratch/M330/certificates.json`
 (sha256 `736e4158…d5f9d`, asserted by the generators), then `gen/projected_cert.py`,
 `projected_convert.py`, `projected_half_convert.py` and `projected_third_convert.py` with that JSON as
-argument, then `projected_pole.py`, `projected_eval.py L` and `projected_eval.py B`. The generators write
-into `QS/Data/` directly, so replay in a disposable copy and compare.
+argument, then `projected_pole.py`, `projected_eval.py L` and `projected_eval.py B`. They share
+[`projected_common.py`](gen/projected_common.py) (Laurent polynomials, codes, Lean literals, X313's
+`lower` and `project`), and the 23H and 26C conversions share [`projected_bivar.py`](gen/projected_bivar.py).
+The generators write into `QS/Data/` directly, so replay in a disposable copy and compare
+(`swarm/M330/replay.sh` does this and checks the register).
 
 **Cost** (workstation, cached Lake build of one module at a time, M330, `swarm/M330/build_times.txt`):
 the 23F chain 15.3 s (certificate 5.8 s, conversion 4.0 s, pole 1.2 s, proofs 4.3 s), the 23H chain
@@ -467,7 +473,11 @@ evaluators 21 s (1.8 GB) and 47 s (2.3 GB). The chains do not import the evaluat
 changes cut these costs. `prodO` puts the shorter operand outer, and the generated files set
 `linter.all false` (the linters check nothing in generated tables). Measured in CPU time by alternating
 builds (`swarm/M330/ab_runs.txt`), they make the evaluators 18 % cheaper (23 s and 48 s of CPU) and the
-conversions about 10–20 %.
+conversions about 10–20 %. The review's items then cut the integer literals of the conversions from
+2,081 to 713 (23H), 996 to 396 (26C) and 2,740 to 2,647 (23F). Measured in CPU time with `lake lean`
+against the same imports, the conversions took 2.5 s instead of 5.4 s (23H, peak 1.30 GB instead of
+1.53 GB), 1.8 s instead of 2.8 s (26C) and 4.3 s instead of 5.3 s (23F). The layout lemmas moved to
+[`CertLayout`](QS/Lib/CertLayout.lean), which does not import `CertProducts`.
 
 ## Examples for the companion statements
 

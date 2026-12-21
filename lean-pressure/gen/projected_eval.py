@@ -25,15 +25,12 @@ from pathlib import Path
 import hashlib
 import itertools
 import math
-import re
 import sys
 import traceback
 from collections import defaultdict
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'swarm/X313'))
-sys.path.insert(0, str(ROOT / 'swarm/X312'))
-from projection import Project, Regular, io, redirect_stdout  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from projected_common import DATA, Project, lower, project, lean_poly, parse_cpoly  # noqa: E402
 
 FIRST = ['A', 'Ai', 'om', 'omi']   # variables 0..3: the two unit pairs reduced by redP
 # test name, speed a, output module, namespace, target name
@@ -42,33 +39,20 @@ SPECS = {'L': ('L', 1, 'ConicFifthSlotsFull', 'ConicFifthSlots.Full', 'Lreg', 'F
                'regular full-speed L'),
          'B': ('B', 2, 'ConicFifthSlotsHalf', 'ConicFifthSlots.Half', 'Breg', 'HalfSpeedTestConvert', 'HalfSpeed',
                'half-speed B')}
-TEST, SPEED, MODULE, NS, TARGET, TMOD, TNS, TITLE = SPECS[sys.argv[1] if len(sys.argv) > 1 else 'L']
-OUT = ROOT / f'lean-pressure/QS/Data/{MODULE}.lean'
-TFILE = ROOT / f'lean-pressure/QS/Data/{TMOD}.lean'
-
-
-def lower():
-    p = Regular(SPEED)
-    for k in p.source:
-        if k.startswith('g') or k in ('I6', 'j4', 'a2', 'b2', 'a4', 'b4'):
-            p.source[k] = p.O
-    with redirect_stdout(io.StringIO()):
-        p.complete3()
-        p.complete4()
-    return p
 
 
 class Record(Project):
-    """Project, recording each product that reaches an L slot."""
-    def __init__(self, p):
+    """Project, recording each product that reaches a slot of `test`."""
+    def __init__(self, p, test):
         super().__init__(p)
+        self.test = test
         self.rec = []                    # (slot, c, factors): c · ∏ factors enters the slot
         self.grouped = 0
 
     def product(self, h, factors, sign=1):
         p = self.p
         one = p.one
-        WL = self.weights[TEST]
+        WL = self.weights[self.test]
         for entries in itertools.product(*(self.split(f) for f in factors)):
             i, k, e = map(sum, zip(*(t[0] for t in entries)))
             assert e <= 3
@@ -84,24 +68,15 @@ class Record(Project):
         super().product(h, factors, sign)  # the reference contraction, unchanged
 
 
-def reference():
-    p = lower()
+def collect(test, speed):
+    p = lower(speed)
     p.forward(4)
-    t = Project(p)
+    t = Record(p, test)
     t.sources(False)
     t.shapes(False)
-    return t.contract()[TEST]
-
-
-def collect():
-    p = lower()
-    p.forward(4)
-    t = Record(p)
-    t.sources(False)
-    t.shapes(False)
-    L = t.contract()[TEST]
-    assert L == reference()
-    WL = t.weights[TEST]
+    L = t.contract()[test]
+    assert L == project(lower(speed))[test]       # X313 certificates.py `project`
+    WL = t.weights[test]
     slots = defaultdict(list)
     for key, c, xs in t.rec:
         slots[key].append((c, xs))
@@ -119,8 +94,11 @@ def collect():
     return p, t, WL, slots, value, L
 
 
-def main():
-    p, t, WL, slots, value, L = collect()
+def main(which):
+    TEST, SPEED, MODULE, NS, TARGET, TMOD, TNS, TITLE = SPECS[which]
+    OUT = DATA / f'{MODULE}.lean'
+    TFILE = DATA / f'{TMOD}.lean'
+    p, t, WL, slots, value, L = collect(TEST, SPEED)
     names = list(p.names)
     used = set()
 
@@ -194,16 +172,8 @@ def main():
           'D bits', D.bit_length())
     print('variables', order)
 
-    def lit(c):
-        return f'Int.ofNat (nat_lit {c})' if c >= 0 else f'Int.negSucc (nat_lit {-c - 1})'
-
-    def lean_poly(terms):
-        return '[' + ', '.join(f'({lit(c)}, nat_lit {m})' for m, c in terms) + ']'
-
     # The target is the conversion's `Lreg` (`Breg`), written by its own generator.
-    m = re.search(rf'^def {TARGET} : CPoly := (\[.*\])$', TFILE.read_text(), re.M)
-    have = sorted((int(code), int(c) if s == 'ofNat' else -int(c) - 1)
-                  for s, c, code in re.findall(r'\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)', m.group(1)))
+    have = sorted(parse_cpoly(TFILE.read_text(), TARGET))
     assert have == target, f'{TARGET} of {TMOD} is not D · {TEST}'
     print(f'target = {TNS}.{TARGET} of {TMOD}')
     out = ['module', '', 'public import QS.Lib.CertProducts', f'public import QS.Data.{TMOD}', '',
@@ -243,7 +213,7 @@ if __name__ == '__main__':
     try:
         if not __debug__:
             raise RuntimeError('Run with assertions enabled')
-        main()
+        main(sys.argv[1] if len(sys.argv) > 1 else 'L')
     except Exception:
         traceback.print_exc()
         raise SystemExit(3)

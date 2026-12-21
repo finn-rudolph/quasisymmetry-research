@@ -102,9 +102,8 @@ def main():
     # The 19π evaluators (gen/projected_eval.py): slot values and recorded factors with c₀₃ generic.
     import projected_eval as pe
     for test, speed in (('L', 1), ('B', 2)):
-        pe.TEST, pe.SPEED = test, speed
-        pe.lower = lambda: lower(pe.SPEED, True)
-        p, t, WL, slots, value, L = pe.collect()
+        pe.lower = lambda a: lower(a, True)
+        p, t, WL, slots, value, L = pe.collect(test, speed)
         vals = sorted(f'{k[0]}{int(k[1])}{int(k[2]):+d}{int(k[3])}' for k, v in value.items() if has(p, v, 'c03'))
         nfac = sum(1 for items in slots.values() for _, xs in items for x in xs if has(p, x, 'c03'))
         print(f'19π {test}: slot values with c03 {vals or "none"}; recorded factors with c03: {nfac}', flush=True)

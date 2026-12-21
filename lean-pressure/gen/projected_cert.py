@@ -11,7 +11,8 @@ From the repository root:
 Writes lean-pressure/QS/Data/FullSpeedTestCert.lean (families full-0, full-1; variables R = x 0, v = x 1,
 u = x 2, code a + 256 b + 65536 c for R^a v^b u^c), HalfSpeedTestCert.lean (family half) and
 ThirdSpeedExclusionCert.lean (family third; both with variables A = x 0, r = x 1, code a + 256 b). Each
-family gives the list [(h₁,f₁),…,(hₙ,fₙ),(-T,1)] whose products sum to zero, T the target d·P.
+family gives the list [(h₁,f₁),…,(hₙ,fₙ),(-T,1)] whose products sum to zero, T the target d·P. An
+input equal to the same input of an earlier family (full-1's F is full-0's) is written as that name.
 """
 from pathlib import Path
 import hashlib
@@ -19,8 +20,8 @@ import json
 import sys
 import traceback
 
-SHA = '736e4158f3aee1a1e3af0d1e01af3bd4f9d200b5833a2840c60352e07a3d5f9d'
-DATA = Path(__file__).resolve().parents[1] / 'QS/Data'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from projected_common import SHA, DATA, lean_lit as lit  # noqa: E402
 FULL = ['F', 'D', 'J', 'L']   # r₃ residue, C₄₂[0], r₄ residue, regular L, in X313's order
 HALF = ['Q', 'M', 'P']        # Q₃[0], 3ωC₄₂[0] − 2A Q₄[-1], j₂ Q₄[-1]|_{V=0}
 THIRD = ['Q', 'R', 'S']       # Q₃[-1], Q₄[-1], Q₄[0]
@@ -50,10 +51,6 @@ def cpoly(rows):
     terms = sorted((code(r[:-1]), int(r[-1])) for r in rows)
     assert len({m for m, _ in terms}) == len(terms) and all(c for _, c in terms)
     return terms
-
-
-def lit(c):
-    return f'Int.ofNat (nat_lit {c})' if c >= 0 else f'Int.negSucc (nat_lit {-c - 1})'
 
 
 def lean_poly(terms):
@@ -92,6 +89,7 @@ def main():
                '', '@[expose] public section', '', f'namespace QS.{ns}', '', 'open QS.Cert', '',
                '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '']
         total = 0
+        seen = {}
         for fam, b, names in fams:
             d = data[fam]
             fs = [cpoly(r) for r in d['inputs']]
@@ -101,7 +99,11 @@ def main():
             lint(fs + hs + [target])
             total += check(fs, hs, target)
             for name, f in zip(names, fs):
-                out += [f'def in{b}{name} : CPoly := {lean_poly(f)}', '']
+                if (name, tuple(f)) in seen:
+                    out += [f'def in{b}{name} : CPoly := {seen[name, tuple(f)]}', '']
+                else:
+                    seen[name, tuple(f)] = f'in{b}{name}'
+                    out += [f'def in{b}{name} : CPoly := {lean_poly(f)}', '']
             for name, h in zip(names, hs):
                 out += [f'def mul{b}{name} : CPoly := {lean_poly(h)}', '']
             # The target with plain small codes, so that its value unfolds in the soundness proofs.
