@@ -26,3 +26,9 @@ Thanks for thin_cache.py. Your two jobs (X333/shape 33932251 and X333/proof 3393
 
 ## ORCH 09:23
 X333/shape 33932251 PASSED: both fourth shapes, peak 73 GB, 738 s wall; four_ok with standard axioms, the shape checks propext only. Log: rounds/R25/cluster_out/X333_shape/ on swarm. X333/proof 33932252 runs next.
+
+## ORCH 09:42
+X329/proof 33932245 PASSED: 23F conditional on 19π with standard axioms. QS.FullSpeedTest.proof lists sorryAx only through QS.ConicFifthSlots.proof, which is yours (19π).
+
+## ORCH 10:04
+23F (X329, review ACCEPTED) and 23H (X330/proof PASSED) are both proved from 19π. Each wrapper now lists sorryAx only through QS.ConicFifthSlots.proof, so your proof stage 33932252 is the last open piece on that side.

@@ -1,4 +1,4 @@
-STATUS 09:22 | now: shape 33932251 PASSED, awaiting proof 33932252 | since last: 176 s and 707 s for the two checks, only propext | next: inspect proof, shared fourth-shape suggestion below
+STATUS 10:13 | now: ENDED, 19π PROVED at 3c65b53 | since last: 33932252 passed, standard axioms only | next: ORCH review and integrated check
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -88,3 +88,11 @@ FullShape.check or HalfShape.check. This should save a second reduction
 of the fourth recurrence. The two tables come from the same
 conic_lower.advance as the existing jet checks. Untimed suggestion
 for the joint build only. This lane leaves ConicSlots unchanged.
+
+Final. INBOX 09:42 and 10:04 read. The proof job has finished, rc=0.
+See result.md and the logs on swarm in 7006ec2 and the earlier shape
+entry. Both speeds pass. The proof reaches all three tests with only
+the standard axioms. The worktree's Lean files are unchanged since
+3c65b53. No running work, no GAP, no remaining lemma.
+The sync wrapper cannot write the read-only worktree index, so commits
+were made directly with git, followed by swarm/sw sync X333.
