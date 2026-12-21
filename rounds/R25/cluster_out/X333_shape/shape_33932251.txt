@@ -1,0 +1,30 @@
+cluster_out.py copy of job 33932251 (request X333/shape), 12-21 09:21 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932251|X333-shape|mit_preemptable|COMPLETED|0:0|00:20:26|03:00:00|2026-12-21T08:57:49|2026-12-21T09:18:15|0|node1302|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X333/shape/slurm-%j.out
+33932251.batch|batch||COMPLETED|0:0|00:20:26||2026-12-21T08:57:49|2026-12-21T09:18:15||node1302|2||118752788K||
+33932251.extern|extern||COMPLETED|0:0|00:20:27||2026-12-21T08:57:49|2026-12-21T09:18:16||node1302|2||||
+
+== Slurm log slurm-33932251.out (1190 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X333/shape/slurm-33932251.out
+host node1302 job 33932251 restart 0 start 2026-12-21T08:57:51-05:00 checkout 1ff253894: bash ../in/ORCH-X333-build-de4a00aaaa6611915270560f4f8eeb2d5f844288-pool.sh de4a00aaaa6611915270560f4f8eeb2d5f844288 shape
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+✔ [5750/5753] Built QS.Lib.ConicWaves (6.8s)
+✔ [5752/5753] Built QS.Lib.ConicRecurrence (6.7s)
+Build completed successfully (5753 jobs).
+wall 65.76 user 12.85 sys 3.80 peak KiB 1365044
+Build completed successfully (5685 jobs).
+wall 29.00 user 1.35 sys 1.86 peak KiB 879868
+✔ [5756/5757] Built QS.Data.FifthShapeFull (176s)
+Build completed successfully (5757 jobs).
+wall 205.72 user 169.91 sys 4.57 peak KiB 20546316
+✔ [5756/5757] Built QS.Data.FifthShapeHalf (707s)
+Build completed successfully (5757 jobs).
+wall 738.50 user 675.41 sys 31.79 peak KiB 73103240
+'QS.Conic.four_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic.FullShape.check' depends on axioms: [propext]
+'QS.Conic.HalfShape.check' depends on axioms: [propext]
+wall 36.89 user 2.19 sys 2.30 peak KiB 1259520
+X333 shape de4a00aaaa6611915270560f4f8eeb2d5f844288 passed
+rc=0 end 2026-12-21T09:18:14-05:00
+
