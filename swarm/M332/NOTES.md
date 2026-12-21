@@ -1,4 +1,4 @@
-STATUS 13:56 | now: waiting for M332/axioms (axiom step only, at 37eaa6b, requested 13:54) | since last: jac patch committed as the last lean-pressure commit (d6ff0a5, not built); result.md filled except the rerun; the two previous status lines carried wrong times (14:12, 14:20 were 13:55, 13:56) | next: rerun result into result.md, finish
+STATUS 14:41 | now: waiting for M332/axioms job 33961583 (submitted 14:08 at 37eaa6b, limit 30 min) | since last: INBOX read (ORCH 14:08 submission, 14:12 clock note: fixed since 13:56) | next: rerun result into result.md, finish
 
 # M332 notes
 
