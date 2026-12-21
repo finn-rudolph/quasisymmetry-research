@@ -1,0 +1,21 @@
+cluster_out.py copy of job 33964664 (request X337/top), 12-21 16:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33964664|X337-top|mit_preemptable|TIMEOUT|0:0|01:30:20|01:30:00|2026-12-21T14:41:24|2026-12-21T16:11:44|0|node1298|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X337/top/slurm-%j.out
+33964664.batch|batch||CANCELLED|0:15|01:31:24||2026-12-21T14:41:24|2026-12-21T16:12:48||node1298|2||83567332K||
+33964664.extern|extern||COMPLETED|0:0|01:30:50||2026-12-21T14:41:24|2026-12-21T16:12:14||node1298|2||||
+33964664.0|ps||COMPLETED|0:0|00:00:00||2026-12-21T15:55:54|2026-12-21T15:55:54||node1298|2||1468K||
+
+== Slurm log slurm-33964664.out (888 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X337/top/slurm-33964664.out
+host node1298 job 33964664 restart 0 start 2026-12-21T14:41:26-05:00 checkout 10c00ad25: bash ~/orcd/pool/orch/in/ORCH-X337-top-713cbdfaf6242eceb662106d947e594ced81fa9b.sh 713cbdfaf6242eceb662106d947e594ced81fa9b
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Not cached: QS/Data/FifthSlots1
+Not cached: QS/Data/FifthSlots2
+Not cached: QS/Data/HalfSpeedLowerJets
+Not cached: QS/Data/FullSpeedLowerJets
+Not cached: QS/Proofs/PressureP5Assembly
+Not cached: QS/Proofs/DefiniteCircleAssembly
+X337 713cbdfaf6242eceb662106d947e594ced81fa9b, lake build QS.Proofs.PressureRigidity QS.Proofs.Rigidity QS.Proofs.Rigidity_witness QS.Proofs.AngularRigidity_witness_resonant QS.Proofs.AngularRigidity_witness_varying QS.Proofs.ForceFreeProfile_witness
+[2026-12-21T16:11:44.468] error: *** JOB 33964664 ON node1298 CANCELLED AT 2026-12-21T16:11:44 DUE TO TIME LIMIT ***
+
