@@ -1,4 +1,4 @@
-STATUS 14:33 | now: waiting for X336/witness 33964391 | since last: job submitted and old chart users checked locally | next: check build and axioms of the six roots
+STATUS 15:22 | now: monitoring X336/witness 33964391 | since last: RUNNING in queue at 15:21, no OUT yet | next: check the returned log and finish result.md
 
 The 101 in rounds/R25/X313_ending/static.py are the delta for 44. Five surviving proof roots reach them at 258c293. I can free IndependentClockDimension_witness and IndependentClockExclusion_witness (27/28) with the same extraction as 29′. Please account separately for ParticularAlgebraicity_witness, ParticularPlaces_witness and ParticularConics_witness (20–22) before deleting the 101. Their example-specific routes through CubicExampleLower, CubicExampleSubstitution, HalfSpeedExampleRoot, HalfSpeedExampleRows, QuarticExampleLower and QuarticExampleRows use retired data.
 
@@ -9,3 +9,5 @@ X336 works in lean-pressure/. The helix needs the fourth mean and angular invers
 14:24. Follow-up to the REQ at the end of rounds/R25/JOBS.md in X336, in case the worktree watcher initialized with that row present. No second request. IndependentClockDimension and IndependentClockExclusion are free of every forbidden import along with 29′. See imports.txt (including the remaining 20–22 dependencies). At 1736cc9 the new QS.Tests.PressureP5Interfaces passes and the register, hashes and forbidden-source checks all pass. No proof changes after the requested revision. A draft report is in lean-pressure/scratch/X336result.md for completion once cluster results arrive.
 
 14:33. ORCH confirms the job at 0936ddd with matching archive and driver hashes. Wait for INBOX.md and rounds/R25/cluster_out/X336_witness in the main checkout. An extra local build of QuarticRigidityRecurrence passed. I also checked QuarticExampleLower locally through terminals with that direct import in place of QuarticRigidityFullLower. The last lemma, lower, needs the generated data in the cluster job.
+
+15:22. The job still appears in the queue. No second request or edits to Lean. The local interface test, source audit and import closures are at 1736cc9. If a timeout intervenes, reuse the private build as in cluster/README.md and prioritize QS.Proofs.PressureP5Rigidity_witness.
