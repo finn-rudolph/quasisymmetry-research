@@ -9,6 +9,23 @@ application still depends on open lemmas. See the
 For 23 use the scratch replay below. For other calculations run generators
 in a disposable copy of the repository. Some write directly into the source tree.
 
+## 19π. [Fifth-row tests on a conic](statements/ConicFifthSlots.md)
+
+The [three fixed polynomials](QS/Defs/ConicFifthValues.lean) specify the
+right sides of [19π](QS/Statements/ConicFifthSlots.lean) before the lower
+equations are used for elimination. They contain 388, 496 and 90 terms for
+$H,L,B$, with respective integer denominators $270,540,60$. In each list,
+the base-256 digit at position $i$ is the exponent of input $i$ in
+`FifthValues.point`. The polynomial for $L$ uses $\omega^{-1}$.
+
+Run `swarm/sw run X325 lean-pressure/gen/conic_fifth.py` from the repository
+root. The [generator](gen/conic_fifth.py) applies
+[X313's three linear functionals](../swarm/X313/projection.py) to the lower
+shapes, then decodes and checks every coefficient against the
+[scaled Frenet calculation](../swarm/X313/review/disk.py) with the full
+fifth solve. Both allow the upper inputs. The identification with 19's
+actual rows is the separate proof obligation in 19π.
+
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
 [`QuarticRigidity_of`](QS/Proofs/QuarticRigidity.lean) applies 22 to the

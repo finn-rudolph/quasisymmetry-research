@@ -420,3 +420,11 @@ revision, verdict and file digest at each freeze.
 | `QS/Data/TransverseInvWeights.lean` | `QS.RankTransverse.V.weightQ2` … `Jet.weightN1_eq` | `swarm/sw run X315 lean-pressure/gen/transverse.py --out lean-pressure/QS` | none (generated for 13) | draft X315 | 776eb8fd42ea3cc17e21ce15e2996e56653ebfda5b140c58665ef5ecc8d535ed |
 | `QS/Defs/PressureConic.lean` | `QS.PressureData.HasConicTypeOn`, `HasLowerWaveOn` | X313 ProjectedPressureRows, [26C](statements/ThirdSpeedExclusion.md) | careful (D1, D2) | draft X325 | |
 | `QS/Statements/ThirdSpeedExclusion.lean` | `QS.ThirdSpeedExclusion` | [ad58b373], X158 C, [X313 26C](statements/ThirdSpeedExclusion.md) | careful (26C) | draft X325 | |
+| `QS/Defs/PressureFifthSlots.lean` | `QS.Pressure.ConicExpansion`, `FifthSlots`, `FifthSlots.H`, `FifthSlots.L`, `FifthSlots.B`, `Pi` | X324 NL1a §§1–2, [19π](statements/ConicFifthSlots.md) | careful (D3, D4) | draft X325 | |
+| `QS/Statements/FullSpeedTest.lean` | `QS.FullSpeedTest` | [b2332274, e775be49], [X313 23F](statements/FullSpeedTest.md) | careful (23F) | draft X325 | |
+| `QS/Statements/HalfSpeedTest.lean` | `QS.HalfSpeedTest` | [b2332274, dca0c785], [X313 23H](statements/HalfSpeedTest.md) | careful (23H) | draft X325 | |
+| `QS/Statements/PressureP5Rigidity.lean` | `QS.PressureP5Rigidity` | [X313 29′](statements/PressureP5Rigidity.md), X324 NL1a §4 | careful (29′) | draft X325 | |
+| `QS/Statements/CubicPairConic.lean` | `QS.CubicPairConic` | [ad58b373], [X313 25C](statements/CubicPairConic.md), M329 NL2a §3 | careful (25C) | draft X325 | |
+| `QS/Statements/CubicFirstConic.lean` | `QS.CubicFirstConic` | [ad58b373], [X313 26′](statements/CubicFirstConic.md), M329 NL2a §4 | careful (26′) | draft X325 | |
+| `QS/Defs/ConicFifthValues.lean` | `QS.Pressure.FifthValues` definitions of H, L, B and their coefficients | `swarm/sw run X325 lean-pressure/gen/conic_fifth.py` | careful (19π) | draft X325 | 6fee86a1dcda86188a545dfac95ad6e9b18a17f9fef98ddabf53b1a7272380d1 |
+| `QS/Statements/ConicFifthSlots.lean` | `QS.ConicFifthSlots` | [b29712d1], [X313 19π](statements/ConicFifthSlots.md), X324 NL1a | careful (19π) | draft X325 | |
