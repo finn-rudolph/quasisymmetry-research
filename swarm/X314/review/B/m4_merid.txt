@@ -1,0 +1,42 @@
+--- random rational point, seed 0
+constraints solved for [w1, w2, c30, c40]
+Gram t^0, t^1 coefficients vanish identically (with J0+b+e=0)
+t^2 coefficient of Gram is proportional to (4) first equation: passed
+  ratio (first component) = 1
+(4) second equation lies in span of Gram t^2, t^3 coefficients: passed
+Gram t^2, t^3 coefficients independent: True
+(3) g = -H N/(X L0): passed
+--- random rational point, seed 1
+constraints solved for [w1, w2, c30, c40]
+Gram t^0, t^1 coefficients vanish identically (with J0+b+e=0)
+t^2 coefficient of Gram is proportional to (4) first equation: passed
+  ratio (first component) = 1
+(4) second equation lies in span of Gram t^2, t^3 coefficients: passed
+Gram t^2, t^3 coefficients independent: True
+(3) g = -H N/(X L0): passed
+--- random rational point, seed 2
+constraints solved for [w1, w2, c30, c40]
+Gram t^0, t^1 coefficients vanish identically (with J0+b+e=0)
+t^2 coefficient of Gram is proportional to (4) first equation: passed
+  ratio (first component) = 1
+(4) second equation lies in span of Gram t^2, t^3 coefficients: passed
+Gram t^2, t^3 coefficients independent: True
+(3) g = -H N/(X L0): passed
+--- random rational point, seed 3
+constraints solved for [w1, w2, c30, c40]
+Gram t^0, t^1 coefficients vanish identically (with J0+b+e=0)
+t^2 coefficient of Gram is proportional to (4) first equation: passed
+  ratio (first component) = 1
+(4) second equation lies in span of Gram t^2, t^3 coefficients: passed
+Gram t^2, t^3 coefficients independent: True
+(3) g = -H N/(X L0): passed
+--- random rational point, seed 4
+constraints solved for [w1, w2, c30, c40]
+Gram t^0, t^1 coefficients vanish identically (with J0+b+e=0)
+t^2 coefficient of Gram is proportional to (4) first equation: passed
+  ratio (first component) = 1
+(4) second equation lies in span of Gram t^2, t^3 coefficients: passed
+Gram t^2, t^3 coefficients independent: True
+(3) g = -H N/(X L0): passed
+All checks passed in exact arithmetic at 5 random rational points (pr != 0).
+exit 0

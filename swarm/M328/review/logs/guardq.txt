@@ -1,0 +1,12 @@
+elimination 1.5s; residual 9 eqs in ['n', 'h', 'I2', 'V2r', 'V2i']: ['N3r', 'M4r', 'M4i', 'N4r', 'N4i', 'M5r', 'M5i', 'N5r', 'N5i']
+Singular ok True  G = 1
+real	0m3.750s
+elimination 1.5s; residual 9 eqs in ['n', 'h', 'I2', 'V2r', 'V2i']: ['N3r', 'M4r', 'M4i', 'N4r', 'N4i', 'M5r', 'M5i', 'N5r', 'N5i']
+Singular ok True  G = 1
+real	0m3.697s
+elimination 1.5s; residual 5 eqs in ['n', 'h', 'b02', 'c30']: ['N3r', 'M4r', 'N4i', 'M5i', 'N5r']
+Singular ok True  G = 1
+real	0m3.757s
+elimination 1.5s; residual 5 eqs in ['n', 'h', 'b02', 'c30']: ['N3r', 'M4r', 'N4i', 'M5i', 'N5r']
+Singular ok True  G = 1
+real	0m3.813s

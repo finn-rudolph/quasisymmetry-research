@@ -1,0 +1,20 @@
+variables used by the six rows: ['I2', 'I4', 'P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'b02', 'b11', 'b20', 'c03', 'c12', 'c21', 'c30', 'e04', 'e13', 'e22', 'e31', 'e40', 'j2', 'k', 'ki', 'ni', 'nu', 'pp', 'pp2', 'x']
+constant-state values computed (13s); numbers of terms: {'Q2': 34, 'C32': 146, 'Q3': 207, 'C42': 756, 'C43': 401, 'Q4': 965}
+which constants each constant-state row contains:
+   Q2 ['b20', 'b11', 'b02', 'I2', 'pp']
+   C32 ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'I4', 'pp']
+   Q3 ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'I4', 'pp']
+   C42 ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'e40', 'e31', 'e22', 'e13', 'e04', 'j2', 'I2', 'I4', 'pp', 'pp2']
+   C43 ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'e31', 'e22', 'e13', 'e04', 'j2', 'I2', 'I4', 'pp', 'pp2']
+   Q4 ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'e40', 'e31', 'e22', 'e13', 'j2', 'I2', 'I4', 'pp', 'pp2']
+on even constant states (x0=b11=c21=c03=e31=e13=0): {'Q2': 'nonzero', 'C32': 'nonzero', 'Q3': 'nonzero', 'C42': 'nonzero', 'C43': '0', 'Q4': 'nonzero'}
+a nonvanishing 6x6 minor (at a random rational point with c03=0) uses constants: ['b20', 'b11', 'b02', 'c30', 'c21', 'c12']
+  minor matrix zero pattern:
+    Q2 ['*', '*', '*', '0', '0', '0']
+    C32 ['*', '*', '*', '*', '*', '*']
+    Q3 ['*', '*', '*', '*', '*', '*']
+    C42 ['*', '*', '*', '*', '*', '*']
+    C43 ['*', '*', '*', '*', '*', '*']
+    Q4 ['*', '*', '*', '*', '*', '*']
+  diagonal entries: [-2*(3*k0**4*nu**2 + 6*k0**4*x0**2 - 2*nu**2)/(3*k0**2), (6*I2*k0**6*nu**3*x0 - 6*I2*k0**6*nu*x0**3 - 6*I2*k0**2*nu**3*x0 + 12*b02*k0**6*nu**2*x0 - 6*b02*k0**6*x0**3 - 6*b02*k0**2*nu**2*x0 + 10*b11*k0**6*nu**3 - 2*b11*k0**6*nu*x0**2 - 2*b11*k0**2*nu**3 - 6*b20*k0**6*nu**2*x0 - 3*k0**8*nu**4*x0 + 8*k0**8*nu**2*x0**3 + 11*k0**8*x0**5 + 3*k0**6*nu**2*pp*x0 - 3*k0**6*nu**2*x0 - 3*k
+part 1 done (39s)

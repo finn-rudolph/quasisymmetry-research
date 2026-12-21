@@ -1,0 +1,12 @@
+(F0) |B|^2 = b^2 (1 + eta): PASS
+(F1) force.T = -(A/rho^2) T(A): PASS
+(F2) force.N = b (k b - N b) - (A/rho^2) N(A): PASS
+(F3) force.N + N(Lam)/2 = b^2 (k - eta n): PASS
+(F4) T(Lam) = 2 b^2 (g - eta t) + 2 (A/rho^2) T(A): PASS
+(F5) shear bracket on an isodynamic join = -2 (1+eta)^2 t: PASS
+(F6a) T(T rho) = -k T(z): PASS
+(F6b) T(T z) = k T(rho): PASS
+(F6c) N(rho) = -T(z): PASS
+(F6d) T w = -(c0^2/2)(rho - rb)^2 (rho + rb): PASS
+(control) force.N = b (k b - N b) without the A term: fails, as it should
+ALL CHECKS PASSED

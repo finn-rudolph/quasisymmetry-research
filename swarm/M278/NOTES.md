@@ -1,4 +1,4 @@
-STATUS 07:46 | URGENT: 'j2=0 is forced' for a first pair of degree j uses the radial force equation at degree j+2; the P5 rows read beta only through 3, so for the LITERAL fourth-order jet quadratic-first transport WITH shear is not excluded: on the matched conic it is a 2-parameter surface Sigma (contains Gamma_0 at V=0 and Gamma_1 at j2=0) and it has closed embedded non-circular members (example checked with X162's engine at 50 digits; closes after 3 periods). Same pitfall one order down for M277: first pair + shear at literal third order. | now: closure roots on Gamma_3 at moderate A, then result.md | since last: Sigma found, closed example, second-engine checks of Gamma_3 and Sigma | next: theorem in both conventions
+STATUS 08:38 | URGENT (stands; M277 has answered it): literal P5 does not contain the degree-4 radial equation; without it quadratic-first transport with shear is a surface Sigma with closed embedded non-circular members | now: finished; result.md is final; no runs in progress | since last: closure_scan2 rerun identical to the recorded output; every command of result.md Sec. 4 reproduced | next: nothing (open: hypothesis (K), see result.md Sec. 3.5 and 7)
 
 # M278 notes
 
@@ -57,3 +57,39 @@ Started 2026-12-20 06:56 EST. Deadline 10:56 EST.
   w_0 = 3/2. Min distance between non-neighbouring points 0.153 (diameter 2.43, min curvature radius 0.530): embedded.
   `cross_check_sigma.py` -> `cross_check_sigma.txt`: X162's six raw rows vanish there to 50 digits; b11 = c21 = e31 = e13 = 0.
   The degree-4 radial equation has resonant source amplitude 2 j2 |V| sqrt(A^2-1) = 1.885 != 0: no beta_4.
+- 07:57 `closure_scan2.py` -> `closure_scan2.txt/.json` (A <= 14, 16000 RK4 steps): component alpha 12 meetings, beta 175
+  (11 on its first half, the rest on the small-W half, lower accuracy). On beta: j2 = 0 at (2.05147, 1.17004, 0.22313)
+  = X158's point; bC = 0 at (1.10478, 0.46401, 0.15037) = X31's a=2 point (A = 1.1047775..., J/omega = 0.4640089...,
+  omega^2 = 0.0226128...). pp = 0 on alpha at A ~ 1.610 and on beta at A ~ 1.1074.
+- 08:05 `result.md` written: Theorem 1 (strict jets, hypothesis (K) open), Proposition 2 (literal jets, Sigma).
+
+## Open, in order
+1. Sinusoid ansatz (X151 spin.md (J4)) with shear and cubic pairs: the only case X158 L does not exclude with shear.
+2. (K) itself. 3. Interval certificate of the closed example on Sigma. See result.md Sec. 7.
+- 08:06-08:14 sinusoid. `sinusoid.py` (ring T, Z, k, Di; K = (T^2-T-M)/(Mc)); levels 2,3,4 in 5 s (154 equations).
+  `sinusoid_solve.py ... 3`: monomial pivots; 2 + 4 constraints in (c, M, n, I2). `sinusoid_p4.py`, `sinusoid_p4_gcd.py`:
+  no common zero except c in {0, +-1}, c^2 in {-3, -9/7}; none has a real moving arc (K real quadratic in real f forces
+  alpha = (1-c^2)/(cM) and c + 1/c real). `cross_check_sinusoid.py`: PASS (Q2 = 0 to 1e-47, C32/Q3 agree to 1e-44).
+  Meaning: the candidate left open by the ratio -1 audit is empty already at P4, independent of cubic pairs. (K) still
+  needs: 3/2 exponent exclusion with third harmonic in N, single-type argument with H, X158 L Sec. 5 with H.
+- 08:17 `cross_check_43.py`: both lambda = 4/3 points polished to 50 digits; all 9 remaining engine-1 equations < 1e-45;
+  X162 rows relative < 1e-49. b3C = 0.2936, 0.000392.
+- 08:18 `x31_match.py`: Q3[-2,0] = (W/(3A)) H(2W, W, A, Wv) and = (2W/(15A)) H(4W/3, W, A, Wv), H = X31's third-order
+  hypersurface (1c5c866f, M277 components x31). So Gamma_3 = {H = 0 at om = n/2} cut by G_s = 0.
+- 08:20 `circle_pairs.py`: on constant data with free shear, 3(Q2 - Q2_0) = 2(xa + nb), C32 = C32_0 - d/2,
+  5(C43 - C43_0) = 3c3 - a3, 5(C42 - C42_0) = b3 - 9 d3 (exact, X162 engine). Q2 has no shear.
+- 08:21 read M277 components/classification: its list (killing, m23, x31, helical, arc, t_second, t_first) agrees with
+  my strata; M277 uses plateau rows (j2 = 0) for pairs. M277's open (*) (periodic P4 particular moving => conic)
+  implies my (K) for closed axes. X151 spin.md local equations: C_1 gives 4H = (2g+1)(2Pg-P-g+1), N_1 gives 0 = same on
+  the particular branch -> with shear a ratio -1 divergent-spin place needs the third harmonic.
+- 08:22-08:27 reproduction pass of every command in result.md Sec. 4: all rc = 0, PASS lines present.
+- 08:31 `sigma_closed_hp.py` (mpmath Taylor integrator, 40 digits): Newton quadratic, residual 2e-41, closure defect
+  1.6e-40, det J = -0.6156, singular values 6.27, 0.098. A = 1.920607394135041561166478321688787,
+  v = 0.4720172312968257813072123537077473, n = 0.8135776925337082721107413930689633.
+- 08:33 `audit_lift2.py`: at ratio -1 divergent spin with H: C_1 = 0 <=> 4H = (2g+1)(2Pg-P-g+1); then
+  N_1 = -(2i/5) H n^3, A'_1 = -3 J N_1, so (A'+3JN)_1 = 0 identically. The test that kills ratio -3/4 gives nothing here.
+- 08:35 `quad_shear_m1.py`: second pair + shear on the omega = -n conic: third order leaves X31's H (pair free, as
+  M277 S-); level 4 top coefficients C42[4,0] = 48 om^3/5, C43[3,1] = -16 om^2/5, Q4[4,0] = 48 om^4/5: impossible.
+  M277 pairs.md Theorem F: pairs of degree <= 2 on conics at literal P4 only at lambda = 1, -1 (second), -2, 2 (first).
+- 08:37 closure_scan2 rerun finished (exit 0), output identical to closure_scan2.txt (225 lines, 187 MEET lines).
+  All runs finished. Final sync.

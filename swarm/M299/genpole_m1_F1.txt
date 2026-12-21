@@ -1,0 +1,25 @@
+family F1: xi = w - 0, kap0 = -i n / w;  p = ((2*w + 1)/2)/l + ...,  Y = (I*(2*w + 1)/2) l^-1 + ...
+Q2: series from l^-4, known to l^0  (4.8 s)
+C32: series from l^-5, known to l^-1  (5.3 s)
+Q3: series from l^-7, known to l^-3  (7.0 s)
+  Q2[l^-4] = 0
+  Q2[l^-3] = 0
+  Q2[l^-2] = 0
+  Q2[l^-1]: 72 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  Q2[l^0]: 136 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'kap4', 'n', 'pp', 'w', 'x0', 'x1', 'x2', 'x3']
+      = (not factored)
+  C32[l^-5] = 0
+  C32[l^-4] = 0
+  C32[l^-3] = 0
+  C32[l^-2]: 98 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  C32[l^-1]: 328 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  Q3[l^-7] = 0
+  Q3[l^-6] = 0
+  Q3[l^-5] = 0
+  Q3[l^-4]: 98 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)
+  Q3[l^-3]: 246 terms; variables ['I2', 'b02', 'b11', 'b20', 'kap1', 'kap2', 'kap3', 'n', 'pp', 'w', 'x0', 'x1', 'x2']
+      = (not factored)

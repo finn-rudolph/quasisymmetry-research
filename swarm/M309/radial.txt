@@ -1,0 +1,14 @@
+G from the mean condition: {G2: -pp/2}
+residual built (52.9 s)
+closed forms of degrees 1..7 CHECKED:
+  6: D beta_6 + q [j2 R beta_4 + j4 q R beta_2] = pp (S_6-<S_6>) + pp2 q (S_4-<S_4>) + pp4 q^2 (S_2-<S_2>)
+  7: D beta_7 + q [j2 R beta_5 + j4 q R beta_3 + j6 q^2 R beta_1] = pp S_7 + pp2 q S_5 + pp4 q^2 S_3 + pp6 q^3 S_1
+  S_1 = -2u; so at degree 1 pp = 0, and degree 3 forces j2 R beta_1 + 2 pp2 u = 0 (M294).
+on the fibre: S_2 - <S_2> = (4*b20 - 1)*(u - v)*(u + v)/2
+              S_3 = -2*c03*v**3 - 2*c21*u**2*v + u**3*(6*b20 - 2*c30 - 4) + u*(18*b20*v**2 - 2*c12*v**2 - 12*v**2)
+(R6)_0 at P6 [beta_4 jet data; D beta_6 = const must vanish]:  j2 R beta_4 = pp4 q (S_2 - <S_2>)
+(R7)_0 [beta_5 read only by the m = 6 rows]:  j2 R beta_5 = pp4 q S_3 + pp6 q^2 S_1 - j4 q R beta_3
+R on degree-5 forms: det = 225  (invertible: (R7) vacuous at P6 for j2 != 0)
+R on degree-4 forms: rank = 4  kernel q^2; image = zero-mean forms
+R6/q = u**4*(-2*b20*pp4 + d31*j2 + pp4/2) + u**3*(2*d22*j2*v - 4*d40*j2*v) + u**2*(3*d13*j2*v**2 - 3*d31*j2*v**2) + u*(4*d04*j2*v**3 - 2*d22*j2*v**3) + v**4*(2*b20*pp4 - d13*j2 - pp4/2)
+written scratch/M309/radial_fibre.json (69.8 s)

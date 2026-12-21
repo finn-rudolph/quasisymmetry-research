@@ -1,0 +1,7 @@
+circle: p = 0  Y = 1/4  G = 1/16  F = 1/2
+coefficient of G at the circle: -1/6  so the G-operator is 4/3 (D^2 - ( 1/8 )), characteristic polynomial lam^2 - 1/8
+first harmonic of the G-operator part: -I*(8*I*B*w**2 + I*B + 32*Cx*w**3 + 10*Cx*w)/48
+first harmonic of the source part    : -(48*I*B*b11*w + 32*B*b20 + 36*B*w**2 - 31*B + 48*Cx*b11 - 256*I*Cx*b20*w + 118*I*Cx*w)/48
+first harmonics: G1 = I*(I*B + 4*Cx*w)/8   F1 = -B/2
+G-operator part equals 4/3(-w^2 - 1/8) G1 + (variation of the G coefficient) G0: True
+characteristic polynomial at lam = i w: -w**2 - 1/8  (never zero for real w)

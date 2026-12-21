@@ -1,0 +1,86 @@
+  Q0r: b20 pivot 2 *    [4 terms]
+  Q0i: b11 pivot 1 *    [1 terms]
+  C0r: 0
+  C0i: 0
+  M0r: c30 pivot 6 *    [5 terms]
+  M0i: c21 pivot 1 *    [1 terms]
+  N0r: 0
+  N0i: 0
+  R1r: X1r pivot -1 *    [2 terms]
+  R1i: X1i pivot -1 *    [1 terms]
+  Q1r: U1r pivot -1 * (n) * (4*T^2 + 1)   [7 terms]
+  Q1i: U1i pivot -1 * (4*T^2 + 1)   [3 terms]
+  C1r: V1r pivot 6 * (n) * (2*T^2 + 1) * (T)^2   [11 terms]
+  C1i: V1i pivot 1 *    [1 terms]
+  M1r: I2 pivot -36 * (n) * (T^2 + 1) * (2*T^2 + 1) * (T)^2   [15 terms]
+  M1i: 0
+  N1r: 0
+  N1i: pp pivot -1 * (2*T^2 - 1)   [6 terms]
+  R2r: 0
+  R2i: 0
+  Q2r: U2r pivot 324 * (4*T^2 + 1) * (n)^2 * (T^2 + 1)^2 * (2*T^2 - 1)^2   [31 terms]
+  Q2i: U2i pivot -1 * (2*T^2 - 1) * (4*T^2 + 1)   [7 terms]
+  C2r: V2r pivot 216 * (6*T^2 + 1) * (n)^2 * (2*T^2 - 1)^2 * (T^2 + 1)^3   [37 terms]
+  C2i: V2i pivot 1 * (T^2 + 1) * (2*T^2 - 1) * (6*T^2 + 1)   [7 terms]
+  M2r: c12 pivot -432 * (14*T^2 + 1) * (T)^2 * (T^2 + 1)^2 * (2*T^2 - 1)^2   [38 terms]
+  M2i: X2i pivot 1 *    [1 terms]
+  N2r: e31 pivot -3 *    [2 terms]
+  N2i: e22 pivot 864 * (14*T^2 + 1) * (T)^2 * (T^2 + 1)^2 * (2*T^2 - 1)^2   [56 terms]
+  R3r: X3r pivot -81 * (T) * (14*T^2 + 1) * (2*T^2 - 1)^2 * (n)^3 * (T^2 + 1)^3   [40 terms]
+  R3i: X3i pivot 1 *    [1 terms]
+  Q3r: X2r pivot 324 * (2*T^2 - 1) * (28*T^4 - 21*T^2 - 8) * (n)^2 * (T^2 + 1)^2 * (T)^4   [32 terms]
+  Q3i: 0
+  C3r: V3r pivot 314928 * (7*T^2 + 1) * (28*T^4 - 21*T^2 - 8)^2 * (n)^3 * (2*T^2 - 1)^3 * (T^2 + 1)^4 * (T)^6   [156 terms]
+  C3i: V3i pivot -3 * (7*T^2 + 1)   [4 terms]
+  M3r: U3r pivot 52488 * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^2 * (n)^3 * (2*T^2 - 1)^3 * (T^2 + 1)^4 * (T)^5   [166 terms]
+  M3i: U3i pivot 1 *    [1 terms]
+  N3r: e13 pivot 1 *    [1 terms]
+  N3i: RESIDUAL 170 terms vars=['T', 'n', 'b02', 'I4']
+  R4r: X4r pivot -629856 * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^2 * (2*T^2 - 1)^3 * (n)^4 * (T^2 + 1)^4 * (T)^8   [185 terms]
+  R4i: X4i pivot 1 *    [1 terms]
+  Q4r: U4r pivot 1259712 * (4*T^2 + 1) * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^2 * (n)^4 * (2*T^2 - 1)^4 * (T)^6 * (T^2 + 1)^6   [239 terms]
+  Q4i: U4i pivot 1 * (4*T^2 + 1)   [3 terms]
+  C4r: V4r pivot -22674816 * (2*T^4 + 21*T^2 + 2) * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^2 * (n)^4 * (2*T^2 - 1)^4 * (T^2 + 1)^6 * (T)^7   [348 terms]
+  C4i: V4i pivot 1 *    [1 terms]
+  M4r: RESIDUAL 180 terms vars=['T', 'n', 'b02', 'I4']
+  M4i: 0
+  N4r: 0
+  N4i: RESIDUAL 318 terms vars=['T', 'n', 'b02', 'I4']
+  R5r: X5r pivot -17006112 * (2*T^4 + 21*T^2 + 2) * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^2 * (2*T^2 - 1)^4 * (n)^5 * (T^2 + 1)^6 * (T)^7   [348 terms]
+  R5i: X5i pivot 1 *    [1 terms]
+  Q5r: U5r pivot 102036672 * (4*T^2 + 1) * (2*T^4 + 21*T^2 + 2) * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^3 * (n)^5 * (2*T^2 - 1)^5 * (T^2 + 1)^7 * (T)^9   [561 terms]
+  Q5i: U5i pivot -1 * (4*T^2 + 1)   [3 terms]
+  C5r: V5r pivot 204073344 * (2*T^4 + 21*T^2 + 2) * (6*T^4 + 115*T^2 + 10) * (362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3) * (28*T^4 - 21*T^2 - 8)^3 * (n)^5 * (2*T^2 - 1)^5 * (T^2 + 1)^7 * (T)^10   [720 terms]
+  C5i: V5i pivot 1 *    [1 terms]
+  M5r: RESIDUAL 726 terms vars=['T', 'n', 'b02', 'I4']
+  M5i: 0
+  N5r: 0
+  N5i: RESIDUAL 726 terms vars=['T', 'n', 'b02', 'I4']
+elimination 46.2s
+guards:
+    T    from content C0r
+    4*T^2 + 1    from Q1r->U1r
+    2*T^2 + 1    from content C1i
+    6*T^4 + 5*T^2 + 2    from content M1i
+    2*T^4 + 5*T^2 + 4    from content N1r
+    T^2 + 1    from M1r->I2
+    2*T^2 - 1    from N1i->pp
+    6*T^2 + 1    from C2r->V2r
+    88*T^4 - 74*T^2 - 13    from content M2i
+    14*T^2 + 1    from M2r->c12
+    28*T^4 - 21*T^2 - 8    from Q3r->X2r
+    7*T^2 + 1    from C3r->V3r
+    362*T^8 - 15*T^6 + 33*T^4 - 25*T^2 - 3    from content M3i
+    2*T^4 + 21*T^2 + 2    from content C4i
+    6*T^4 + 115*T^2 + 10    from content C5i
+    46*T^4 - 279*T^2 - 28    from content M5i
+    38*T^4 - 1593*T^2 - 146    from content N5r
+residual N3i 170 terms {'T': 42, 'n': 4, 'b02': 4, 'I4': 2} max digits 15
+residual M4r 180 terms {'T': 44, 'n': 4, 'b02': 4, 'I4': 2} max digits 15
+residual N4i 318 terms {'T': 50, 'n': 5, 'b02': 5, 'I4': 2} max digits 18
+residual M5r 726 terms {'T': 70, 'n': 8, 'b02': 6, 'I4': 3} max digits 25
+residual N5i 726 terms {'T': 70, 'n': 8, 'b02': 6, 'I4': 3} max digits 26
+
+real	0m48.993s
+user	0m48.544s
+sys	0m0.269s

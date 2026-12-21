@@ -1,0 +1,61 @@
+embedded rows: {(2, 0): 32, (3, 0): 669, (3, 2): 218, (4, 0): 8025, (4, 2): 3266, (4, 3): 1619} (2.4s)
+  row (2, 0) uses ['K', 'r', 'X', 'I', 'P', 'e', 'j']
+  row (3, 2) uses ['K', 'r', 'X', 'I', 'P', 'P1', 'A1', 'd', 'e', 'j', 'H22', 'H13', 'H04']
+  row (3, 0) uses ['K', 'r', 'X', 'I', 'P', 'P1', 'A1', 'd', 'e', 'j', 'H40', 'H22', 'H13', 'H04']
+  row (4, 3) uses ['K', 'r', 'X', 'I', 'P', 'P1', 'A1', 'd', 'e', 'j', 'H40', 'H22', 'H13', 'H04', 'H23', 'H14', 'H05']
+  row (4, 2) uses ['K', 'r', 'X', 'I', 'P', 'P1', 'A1', 'd', 'e', 'j', 'H40', 'H31', 'H22', 'H13', 'H04', 'H32', 'H23', 'H14', 'H05']
+  row (4, 0) uses ['K', 'r', 'X', 'I', 'P', 'P1', 'A1', 'd', 'e', 'j', 'H40', 'H31', 'H22', 'H13', 'H04', 'H50', 'H32', 'H23', 'H14', 'H05']
+Jacobian (embedded rows 20,32,30,43,42,40) in (P,A1,H40,H23,H32,H50):
+   (2, 0) diag -2 ; upper zero: True
+   (3, 2) diag 1/2 ; upper zero: True
+   (3, 0) diag 12*K0 ; upper zero: True
+   (4, 3) diag 2*K0 ; upper zero: True
+   (4, 2) diag 6*K0 ; upper zero: True
+   (4, 0) diag 20*K0 ; upper zero: True
+det = -2880*K0**4
+n^2=4 e=-0.676405367544933 H40=0.22821288
+   row (2, 0) base value 1.000e-40  first harmonic 1.178e-36
+   row (3, 2) base value 1.685e-38  first harmonic 2.510e-36
+   row (3, 0) base value 3.333e-40  first harmonic 1.232e-35
+   row (4, 3) base value 0.000e+00  first harmonic 1.365e-36
+   row (4, 2) base value 5.238e-38  first harmonic 4.889e-35
+   row (4, 0) base value 4.219e-39  first harmonic 7.627e-35
+   kernel scale 2.136e+02 ; first harmonic of dF, dG, D^2(KX): {'dF': 106.822485881, 'dG': 73.3528107351, 'dD2KX': 527.75270164*I}  (2s)
+   control (c scaled by 1.01): max first harmonic 1.521e+03
+n^2=9 e=-7.88529243218738 H40=1.2002668
+   row (2, 0) base value 5.000e-40  first harmonic 1.172e-35
+   row (3, 2) base value 2.714e-37  first harmonic 5.947e-35
+   row (3, 0) base value 3.333e-39  first harmonic 4.537e-34
+   row (4, 3) base value 0.000e+00  first harmonic 1.234e-33
+   row (4, 2) base value 2.997e-36  first harmonic 4.771e-33
+   row (4, 0) base value 4.199e-38  first harmonic 7.966e-33
+   kernel scale 1.360e+03 ; first harmonic of dF, dG, D^2(KX): {'dF': 679.870527559, 'dG': 399.983815945, 'dD2KX': 3903.50408467*I}  (2s)
+   control (c scaled by 1.01): max first harmonic 2.009e+05
+n^2=16 e=-17.9804655516112 H40=3.6865591
+   row (2, 0) base value 1.000e-39  first harmonic 4.283e-35
+   row (3, 2) base value 1.107e-37  first harmonic 1.177e-33
+   row (3, 0) base value 5.667e-39  first harmonic 2.433e-33
+   row (4, 3) base value 0.000e+00  first harmonic 1.254e-32
+   row (4, 2) base value 9.916e-36  first harmonic 4.386e-32
+   row (4, 0) base value 2.547e-37  first harmonic 8.085e-32
+   kernel scale 4.605e+03 ; first harmonic of dF, dG, D^2(KX): {'dF': 2302.74979530, 'dG': 1295.84372441, 'dD2KX': 16295.2763514*I}  (2s)
+   control (c scaled by 1.01): max first harmonic 4.573e+06
+n^2=25 e=-30.9614166658557 H40=8.8200132
+   row (2, 0) base value 2.000e-39  first harmonic 2.801e-34
+   row (3, 2) base value 1.634e-36  first harmonic 3.238e-33
+   row (3, 0) base value 1.333e-39  first harmonic 2.811e-32
+   row (4, 3) base value 0.000e+00  first harmonic 2.929e-32
+   row (4, 2) base value 6.253e-35  first harmonic 6.888e-31
+   row (4, 0) base value 1.033e-36  first harmonic 1.556e-30
+   kernel scale 1.159e+04 ; first harmonic of dF, dG, D^2(KX): {'dF': 5796.14166659, 'dG': 3199.51770832, 'dD2KX': 49511.1159517*I}  (2s)
+   control (c scaled by 1.01): max first harmonic 4.749e+07
+n^2=36 e=-46.8272748423111 H40=18.054338
+   row (2, 0) base value 5.000e-39  first harmonic 1.233e-33
+   row (3, 2) base value 1.609e-36  first harmonic 4.058e-33
+   row (3, 0) base value 6.667e-39  first harmonic 1.655e-31
+   row (4, 3) base value 0.000e+00  first harmonic 1.068e-31
+   row (4, 2) base value 7.180e-35  first harmonic 6.334e-30
+   row (4, 0) base value 8.007e-37  first harmonic 1.524e-29
+   kernel scale 2.443e+04 ; first harmonic of dF, dG, D^2(KX): {'dF': 12215.1275773, 'dG': 6674.89094716, 'dD2KX': 122904.516801*I}  (2s)
+   control (c scaled by 1.01): max first harmonic 3.115e+08
+done (25s)

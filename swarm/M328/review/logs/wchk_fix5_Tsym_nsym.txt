@@ -1,0 +1,10 @@
+built 1.2s; 58 parts
+odd parts not vanishing on Fix: []
+equations 29
+linear elimination: solved 9, residual 19, 0.3s
+[wchk N=5 T=sym sign=+ n=sym p=65537 mode=fix rows=QCMN] vars 18 msolve 290.9s NO ANSWER (killed by signal 15 (SIGTERM)); input sha256 a6b56a43092cda88; msolve 0.11.0 /usr/bin/msolve; 288.3 s; peak 2.39 GB
+VERDICT NO ANSWER
+
+real	4m51.253s
+user	4m49.026s
+sys	0m1.909s

@@ -1,0 +1,96 @@
+import QS.Statements.FiniteOrderFrontier_of
+import QS.Proofs.FiniteOrderCommonLine
+import QS.Proofs.TranslationAction
+import QS.Proofs.FrontierBand
+import QS.Proofs.JointBoozerChange
+
+/-! M308 fit test of X318's draft `FiniteOrderFrontier_of` (M280 B4.4 §4).
+Not part of `QS/`: the drafts are not frozen. -/
+
+namespace QS.M308Fit
+
+open Set FrontierBand CommonLine JointBoozer
+
+theorem norm_eq_of_sq {B : E3 → E3} {x y : E3} (h : strengthSq B x = strengthSq B y) :
+    ‖B x‖ = ‖B y‖ :=
+  (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h
+
+theorem assemble : FiniteOrderFrontier_of := by
+  rintro ⟨ha, hb, hc⟩ V B p s I X M N Φ Z o e t₀ h hjet
+  -- B4.4a on the known side, below by the companion, above by its mirror
+  have hA : ∃ δ : ℝ, 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ I ∧
+      (∀ t : ℝ, 0 < |t - t₀| → |t - t₀| < δ → ¬ HasConstantStrength (leaf V s t) B) ∧
+      (∀ x ∈ V, |s x - t₀| < δ → ∀ v : ℝ, strengthSq B (Φ v x) = strengthSq B x) ∧
+      MatchesRotationToAllOrders (leaf V s t₀) Z o e := by
+    rcases h.known with hk | hk
+    · exact ha V B p s I X M N Φ Z o e t₀ h hk hjet
+    · exact above h hk hjet
+  obtain ⟨δ, hδ, hsub, hvary, hinv, hflat⟩ := hA
+  have hE : IsBandInterval I (Ioo (t₀ - δ) (t₀ + δ)) :=
+    ⟨hsub, isOpen_Ioo, ordConnected_Ioo, ⟨t₀, by constructor <;> linarith⟩⟩
+  have ht₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) := ⟨by linarith, by linarith⟩
+  have habs : ∀ {t : ℝ}, t ∈ Ioo (t₀ - δ) (t₀ + δ) → |t - t₀| < δ := fun ht =>
+    abs_sub_lt_iff.2 ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  have hinvE : ∀ x ∈ V, s x ∈ Ioo (t₀ - δ) (t₀ + δ) → ∀ v : ℝ,
+      strengthSq B (Φ v x) = strengthSq B x := fun x hx hxE v => hinv x hx (habs hxE) v
+  -- §4 Step 3: the regular angular action on the collar
+  obtain ⟨Ψ, A, w, act⟩ := TranslationAction.regularAngularAction h.band h.translation hE hinvE
+  let d : IsoJoin := ⟨{x ∈ V | s x ∈ Ioo (t₀ - δ) (t₀ + δ)}, B, p, s, Ioo (t₀ - δ) (t₀ + δ),
+    Φ, Z, Ψ, A, w, o, e, t₀⟩
+  have hS : d.S = leaf V s t₀ := leaf_sep ht₀
+  have core : d.Core := ⟨regularBand_sep h.band hE, act, h.unit, ht₀, hS ▸ hflat⟩
+  have hfam := h.translation.family
+  have hF := frameHyp_of_band h.band
+  have leaves : HasIsodynamicJoin d.V d.B d.s d.I d.t₀ := by
+    refine ⟨fun t ht hne => ?_, ⟨X t₀, ?_⟩, ?_⟩
+    · have htI := hsub ht
+      have hY := hfam.chart t htI
+      have hnc := hvary t (abs_pos.2 (sub_ne_zero.2 hne)) (habs ht)
+      unfold HasConstantStrength at hnc
+      push Not at hnc
+      obtain ⟨x, hx, y, hy, hxy⟩ := hnc
+      rw [← hY.range_eq] at hx hy
+      obtain ⟨u₁, rfl⟩ := hx
+      obtain ⟨u₂, rfl⟩ := hy
+      have hvar : strengthSq B (X t u₁) ≠ strengthSq B (X t u₂) := fun heq =>
+        hxy (norm_eq_of_sq heq)
+      obtain ⟨M', N', b, hph⟩ :=
+        leaf_phase hF (h.band.label.compact t htI) hY (h.quasisymmetric t htI) hvar
+      refine ⟨X t, M', N', b, ?_, hph⟩
+      change IsJointChart (leaf {x ∈ V | s x ∈ Ioo (t₀ - δ) (t₀ + δ)} s t) B s (X t)
+      rw [leaf_sep ht]
+      exact hY
+    · change IsJointChart (leaf {x ∈ V | s x ∈ Ioo (t₀ - δ) (t₀ + δ)} s t₀) B s (X t₀)
+      rw [leaf_sep ht₀]
+      exact hfam.chart t₀ h.mem
+    · change HasConstantStrength (leaf {x ∈ V | s x ∈ Ioo (t₀ - δ) (t₀ + δ)} s t₀) B
+      rw [leaf_sep ht₀]
+      have hY := hfam.chart t₀ h.mem
+      intro x hx y hy
+      rw [← hY.range_eq] at hx hy
+      obtain ⟨u, rfl⟩ := hx
+      obtain ⟨u', rfl⟩ := hy
+      have h0 := hjet.1 0 le_rfl u u'
+      simp only [iteratedDeriv_zero] at h0
+      exact norm_eq_of_sq h0
+  have valid : d.Valid := ⟨core, leaves⟩
+  -- the pairing split, with the whole collar as D
+  have hcol : d.Collar (Ioo (t₀ - δ) (t₀ + δ)) := by
+    rcases eq_or_ne (d.A d.t₀) 0 with hz | hn
+    · exact hb d valid hz _ (isBandInterval_self hE) ht₀
+    · refine hc d valid hn X M N ?_ hjet.2 _ (isBandInterval_self hE) ht₀
+      exact ⟨jointFamily_sep hfam hsub subset_rfl, h.translation.coprime, act.action,
+        fun t ht => h.translation.orbit t (hsub ht)⟩
+  obtain ⟨E', hE', ht', hm⟩ := hcol
+  refine ⟨E', isBandInterval_trans hE hE', ht', fun t ht => ?_⟩
+  have h1 := hm t ht
+  change Set.EqOn Z (rotationField o e) (leaf {x ∈ V | s x ∈ Ioo (t₀ - δ) (t₀ + δ)} s t) at h1
+  rwa [leaf_sep (hE'.1 ht)] at h1
+
+end QS.M308Fit
+
+#print axioms QS.M308Fit.assemble
+
+#print axioms QS.FiniteOrderCommonLine.proof
+#print axioms QS.CommonLine.above
+#print axioms QS.TranslationAction.regularAngularAction

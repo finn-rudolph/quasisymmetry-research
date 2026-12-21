@@ -83,3 +83,17 @@ $$
                     =-b f_2(1+b^2)^2(10b^2-3)/12                  \tag{4}
 $$
 must vanish because $L_j=\theta_y H_j$ on an arc. This is impossible. No division by $H_2$ or genericity of a parameter is used. This proves Lemma 2.
+
+## 4. Constant momentum just on the selection
+
+**CLAIM. Extension of Lemma 2.** It suffices that $L$ be constant and nonzero on $S$. Also a collapsed arc with varying launch angle and $D\ne0$ is impossible even without the full collapsed circle. On an arc rescale $y$ by the constant $\beta$ so $\phi=y$ there, changing $h,A$ correspondingly. In §1 one now has $dL=L_1(y)ds$ on $S$ since both forms are invariant under $B$. Thus $d$ and $a$ of (2) may depend on $y$. Equations (1)–(3) are still valid pointwise. The leading comparison for $m\ge4$ and the third-order constraint $b^2=3/4$ at $m=2$ are unchanged.
+
+At $m=2$ use coefficients through degree six instead of (4). In (2) the function
+$$
+                     \dot U-(F r^2-b^2)
+$$
+is a linear combination of $F C,F G,G$ with coefficients allowed to depend arbitrarily on the orbit. Put these four functions in the indicated order as columns, Taylor coefficients of orders $2,4,5,6$ as rows. Divide the second column by $b$ and the third row by $v=\cos\theta$ on an arc with $v\ne0$. All entries then use only even powers of $v,b$ together with $w=\sin\theta$. Substituting $v^2=1-w^2$ and $b^2=3/4$, the coefficient of $w^5$ in the determinant is
+$$
+                         \frac{16807}{81920}\,f_2^3\ne0 .
+$$
+This contradicts dependence on a varying angle arc. The same recurrence as in §3, now through $j=6$, verifies this in [fold_check.py](fold_check.py); the [exact output](fold_check.txt) includes this coefficient. In particular $U$ is formed through degree seven before differentiating.

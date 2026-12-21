@@ -9,4 +9,5 @@ H3 = 0
 12L4 = 10*b**4*c**2*f2 + 5*b**4*f2 + 6*b**2*c**2*f2 - 7*b**2*f2 - 12*b*d*f2*s - b*f2*p*s - 16*c**2*f2 - 4*f2**2 + 24*f4
 12H4 = f2*(b**3*s + 13*b*s + 12*d + 4*p)
 cubic coefficient = -b*f2*(b**2 + 1)**2*(10*b**2 - 3)/12
+variable-coefficient determinant, fifth power = 16807*f2**3/81920
 All identities passed over Q.

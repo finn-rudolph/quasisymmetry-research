@@ -1,0 +1,6 @@
+Y from l^-2: [l^-1]Y = yy
+Q2 from l^-6 (< l^3), C32 from l^-9 (< l^0)  (1.3 s)
+[l^-6] Q2 = 0
+[l^-5] Q2 = 0
+[l^-4] Q2 = 16/3*yy^2 + 4/3
+[l^-3] Q2 = -8/3*ni*kap0*yy*x0^3 + 16/3*kap0i*yy^2*kap1 - 8/3*kap0*n*yy*x0 + 8/3*ni*kap0*yy*x2 + 2*yy^2*x0 + 1/3*kap0 + 1/2*x0

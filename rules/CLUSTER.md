@@ -10,7 +10,7 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
   s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
 - Delete on the cluster only with `swarm/ORCH/cluster_rm.sh`. Without asking: images of ended runs, partial images,
   redundant copies, regenerable scratch of ended lanes, unused worktrees. Ask the user first for anything else, above
-  all results or certificates outside git that a fact cites. A `NOTE` row in `JOBS.md` for each deletion.
+  all results or certificates outside git that a fact cites.
 
 ## Access and places
 

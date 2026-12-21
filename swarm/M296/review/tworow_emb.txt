@@ -1,0 +1,49 @@
+truncation M=16, grid NG=128, derivative cutoff 32
+frequency^2 = 2N, N = 4 ; R20 kernel B=1, Cx = 7*sqrt(2)*I/96 ; R32 condition 4*H22 + 2475/16 = 0
+constants: {'I': '1/4', 'e': '-3', 'H04': '0', 'P1': '0', 'P': '-5/4', 'A1': '4785/16', 'H22': '-2475/64'}  (P is re-solved with the orbit)
+a1=0.004: Newton iterations 2; max Galerkin residual 4.79e-11; on the fine grid max|R20| 5.89e-13 max|R32| 1.87e-09
+   period 2.221454081151 (linear 2.221441469079)  P -1.249997116038  tail |a_M| 1.7e-17 |b_M| 8.6e-19
+   K in [1.996000,2.004000]  max|X| 0.000206  F in [0.499002,0.501002]  G in [0.061962,0.063046]
+   (R30-12 K H40)/K: min -19.073780 max -18.850627 spread 2.232e-01   (0s)
+   scalar test: mean(4G/F^2)-1 = 6.672158e-05   mean((D xi)^2+(D eta)^2) = 6.672158e-05   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 9.5e-16
+a1=0.008: Newton iterations 1; max Galerkin residual 1.90e-11; on the fine grid max|R20| 6.51e-13 max|R32| 1.60e-09
+   period 2.221491914474 (linear 2.221441469079)  P -1.249988463910  tail |a_M| 1.5e-17 |b_M| 2.0e-19
+   K in [1.992001,2.008001]  max|X| 0.000413  F in [0.498008,0.502008]  G in [0.061433,0.063600]
+   (R30-12 K H40)/K: min -19.189144 max -18.742858 spread 4.463e-01   (0s)
+   scalar test: mean(4G/F^2)-1 = 2.668785e-04   mean((D xi)^2+(D eta)^2) = 2.668785e-04   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 1.1e-15
+a1=0.016: Newton iterations 2; max Galerkin residual 3.26e-11; on the fine grid max|R20| 1.00e-12 max|R32| 2.52e-09
+   period 2.221643204427 (linear 2.221441469079)  P -1.249953851767  tail |a_M| 5.4e-17 |b_M| 5.5e-20
+   K in [1.984005,2.016006]  max|X| 0.000826  F in [0.496030,0.504031]  G in [0.060398,0.064732]
+   (R30-12 K H40)/K: min -19.427398 max -18.534983 spread 8.924e-01   (0s)
+   scalar test: mean(4G/F^2)-1 = 1.067390e-03   mean((D xi)^2+(D eta)^2) = 1.067390e-03   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 1.5e-15
+a1=0.03: Newton iterations 2; max Galerkin residual 6.26e-11; on the fine grid max|R20| 4.01e-12 max|R32| 1.02e-08
+   period 2.222150150741 (linear 2.221441469079)  P -1.249837714256  tail |a_M| 8.3e-17 |b_M| 2.6e-19
+   K in [1.970018,2.030022]  max|X| 0.001551  F in [0.492606,0.507609]  G in [0.058665,0.066795]
+   (R30-12 K H40)/K: min -19.868278 max -18.195986 spread 1.672e+00   (0s)
+   scalar test: mean(4G/F^2)-1 = 3.751083e-03   mean((D xi)^2+(D eta)^2) = 3.751083e-03   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 3.2e-15
+a1=0.05: Newton iterations 2; max Galerkin residual 7.65e-11; on the fine grid max|R20| 2.06e-12 max|R32| 4.16e-09
+   period 2.223406292202 (linear 2.221441469079)  P -1.249548886497  tail |a_M| 1.3e-17 |b_M| 6.5e-19
+   K in [1.950048,2.050064]  max|X| 0.002596  F in [0.487790,0.512808]  G in [0.056355,0.069921]
+   (R30-12 K H40)/K: min -20.550205 max -17.767113 spread 2.783e+00   (0s)
+   scalar test: mean(4G/F^2)-1 = 1.040964e-02   mean((D xi)^2+(D eta)^2) = 1.040964e-02   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 2.7e-15
+a1=0.08: Newton iterations 3; max Galerkin residual 5.63e-11; on the fine grid max|R20| 1.16e-11 max|R32| 2.23e-08
+   period 2.226448375037 (linear 2.221441469079)  P -1.248843105080  tail |a_M| 7.8e-18 |b_M| 7.3e-19
+   K in [1.920114,2.080178]  max|X| 0.004195  F in [0.480728,0.520802]  G in [0.053246,0.075013]
+   (R30-12 K H40)/K: min -21.685514 max -17.248172 spread 4.437e+00   (1s)
+   scalar test: mean(4G/F^2)-1 = 2.658673e-02   mean((D xi)^2+(D eta)^2) = 2.658673e-02   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 6.5e-15
+a1=0.12: Newton iterations 2; max Galerkin residual 1.06e-10; on the fine grid max|R20| 1.28e-11 max|R32| 2.44e-08
+   period 2.232603350144 (linear 2.221441469079)  P -1.247387081217  tail |a_M| 6.1e-17 |b_M| 5.4e-18
+   K in [1.880233,2.120448]  max|X| 0.006411  F in [0.471599,0.531849]  G in [0.049735,0.082572]
+   (R30-12 K H40)/K: min -23.402788 max -16.577058 spread 6.826e+00   (0s)
+   scalar test: mean(4G/F^2)-1 = 5.954070e-02   mean((D xi)^2+(D eta)^2) = 5.954070e-02   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 1.1e-14
+a1=0.16: Newton iterations 2; max Galerkin residual 1.79e-10; on the fine grid max|R20| 2.89e-11 max|R32| 3.39e-08
+   period 2.241037038506 (linear 2.221441469079)  P -1.245328395305  tail |a_M| 2.5e-15 |b_M| 3.2e-16
+   K in [1.840381,2.160883]  max|X| 0.008744  F in [0.462774,0.543366]  G in [0.046900,0.091023]
+   (R30-12 K H40)/K: min -25.344629 max -15.646638 spread 9.698e+00   (0s)
+   scalar test: mean(4G/F^2)-1 = 1.051792e-01   mean((D xi)^2+(D eta)^2) = 1.051792e-01   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 2.5e-14
+a1=0.2: Newton iterations 2; max Galerkin residual 3.77e-10; on the fine grid max|R20| 1.08e-09 max|R32| 7.98e-07
+   period 2.251587121041 (linear 2.221441469079)  P -1.242643259123  tail |a_M| 7.9e-14 |b_M| 8.2e-15
+   K in [1.800558,2.201522]  max|X| 0.011205  F in [0.454231,0.555383]  G in [0.044689,0.100378]
+   (R30-12 K H40)/K: min -27.503709 max -14.459645 spread 1.304e+01   (0s)
+   scalar test: mean(4G/F^2)-1 = 1.630556e-01   mean((D xi)^2+(D eta)^2) = 1.630556e-01   max|4G/F^2-(1+D xi)^2-(D eta)^2| = 2.1e-14
+done

@@ -1,0 +1,70 @@
+file | lines | imports Join | Setting | pairing_zero | AngLeaves | RegAction | Join | pair/ha | field/strength | varying | leaves
+(ZeroJoinHigh) | 63 | yes | 1 | . | . | . | 6 | . | . | . | .
+Basic | 49 | yes | . | . | . | . | 5 | 2 | . | . | .
+Block | 88 | yes | . | . | . | . | . | 11 | . | . | .
+Bounds | 147 | no | . | . | . | . | . | . | . | . | .
+Closure | 100 | no | . | . | . | . | . | . | . | . | .
+Coeff | 123 | no | . | . | . | . | . | . | . | . | .
+Commute | 116 | no | . | . | . | . | . | . | . | . | .
+Constants | 99 | yes | . | . | . | . | 1 | . | . | . | .
+Constraint | 111 | no | . | . | . | . | . | . | . | . | .
+Core | 203 | no | . | . | . | . | . | . | . | . | .
+Curvature | 50 | yes | . | . | . | . | . | . | . | . | .
+Curve | 144 | yes | . | . | . | . | 3 | . | 2 | 1 | 2
+Cyclic | 87 | no | . | . | . | . | . | . | . | . | .
+Fast | 92 | no | . | . | . | . | . | . | . | . | .
+Fibre | 123 | no | . | . | . | . | . | . | . | . | .
+First | 62 | yes | . | . | . | . | 1 | . | . | . | .
+Flat | 120 | yes | . | . | . | . | 5 | . | . | . | .
+Force | 107 | yes | . | . | . | . | 5 | . | . | . | .
+Fraction | 69 | no | . | . | . | . | . | . | . | . | .
+Frame | 117 | no | . | . | . | . | . | . | . | . | .
+Geometry | 14 | yes | . | . | . | . | 3 | . | . | . | .
+Inflection | 103 | yes | . | . | . | . | 3 | . | . | . | .
+Join | 76 | yes | 1 | . | . | . | 4 | 2 | 3 | . | .
+Layer | 162 | no | . | . | . | . | 1 | . | . | . | .
+Lift | 162 | no | . | . | . | . | . | . | . | . | .
+Link | 132 | no | . | . | . | . | 1 | . | . | . | .
+Max | 73 | yes | . | . | . | . | 4 | . | . | 3 | 2
+Modes | 155 | no | . | . | . | . | . | . | . | . | .
+Orders | 137 | yes | . | . | . | . | . | . | . | . | .
+Parameter | 85 | no | . | . | . | . | . | . | . | . | .
+Path | 193 | yes | . | . | 1 | 1 | 4 | . | . | . | 2
+Periodic | 114 | yes | . | . | . | . | 7 | . | . | . | 2
+Physical | 127 | yes | . | . | . | . | 2 | . | . | . | .
+Plane | 163 | no | . | . | . | . | 1 | . | . | . | .
+Point | 173 | yes | . | . | . | . | 6 | . | . | . | .
+Pressure | 76 | yes | . | . | . | . | 7 | 3 | . | . | .
+Quartic | 115 | no | . | . | . | . | . | . | . | . | .
+Quotient | 182 | no | . | . | . | . | . | . | . | . | .
+Radial | 112 | yes | . | . | . | . | 1 | . | . | . | .
+Ratio | 54 | yes | . | . | . | . | . | . | . | . | .
+Real | 112 | yes | . | . | . | . | . | . | . | . | .
+Reduction | 159 | no | . | . | . | . | . | . | . | . | .
+Removable | 58 | no | . | . | . | . | . | . | . | . | .
+Rep | 131 | no | . | . | . | . | . | . | . | . | .
+Rescale | 64 | no | . | . | . | . | . | . | . | . | .
+Scalar | 147 | yes | . | . | . | . | . | . | . | . | .
+Scale | 83 | no | . | . | . | . | . | . | . | . | .
+Second | 72 | yes | . | . | . | . | 5 | . | . | 3 | .
+Shear | 79 | yes | . | . | . | . | 3 | 1 | . | . | .
+Slope | 88 | yes | . | . | . | . | . | 2 | . | . | .
+Slow | 157 | no | . | . | . | . | . | . | . | . | .
+Span | 144 | no | . | . | . | . | . | . | . | . | .
+Straight | 97 | yes | . | . | . | . | 4 | . | . | . | .
+System | 229 | no | . | . | . | . | . | . | . | . | .
+Tail | 107 | no | . | . | . | . | . | . | . | . | .
+Terms | 145 | no | . | . | . | . | . | . | . | . | .
+Trace | 165 | yes | . | . | . | . | 4 | . | 3 | . | 2
+Track | 136 | yes | . | . | . | . | 16 | . | . | . | .
+Transport | 90 | no | . | . | . | . | . | . | . | . | .
+Uniform | 143 | no | . | . | . | . | . | . | . | . | .
+Values | 131 | no | . | . | . | . | . | . | . | . | .
+View | 130 | yes | . | . | . | . | 1 | 3 | . | . | .
+Wronskian | 63 | no | . | . | . | . | . | . | . | . | .
+
+files: 63, lines: 7208
+not importing ZeroJoinHighJoin: 33 files, 4148 lines
+importing ZeroJoinHighJoin:     30 files, 3060 lines
+hits of Setting / pairing_zero / AngLeaves / RegAction / Join in the files not importing Join: [('Layer', 'Join'), ('Link', 'Join'), ('Plane', 'Join')]
+names: Bounds Closure Coeff Commute Constraint Core Cyclic Fast Fibre Fraction Frame Layer Lift Link Modes Parameter Plane Quartic Quotient Reduction Removable Rep Rescale Scale Slow Span System Tail Terms Transport Uniform Values Wronskian

@@ -1,0 +1,4 @@
+residual / (rho th_tau) = O3*rho - beta_s*rho*g(theta) - w1*sin(theta) + w2*cos(theta)
+w3, O1, O2 appear: []
+residual with speed law = 0
+PASS

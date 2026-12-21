@@ -68,13 +68,68 @@ proof writers (M numbers, `PRESSURE_ALLOW_CLAUDE=1 swarm/ORCH/pressure_lane.sh`)
 QS.Rigidity: after X316's freeze, P0 (assembly) and proof lanes for B1, B2, B3, B5; B4's lanes after M280 (split)
 and its statements. **Memory (the user, 07:25):** don't ration it; proof writers share the mmapped Mathlib
 oleans, so per-lane allocations may sum past 15 GB (the 12 GiB slice cap still protects the machine). The binding
-limits are cores and the lane count. check_lane_slot (the user's go, 07:30): at most 10 active lanes (LANE_LIMIT);
-two Lean proof lanes may share a core block, never three, never with another kind of lane.
+limit is the lane count: **cores do not restrict which lanes start (the user, 10:00)**; check_lane_slot allows any
+overlap, range 0-15, at most 16 active lanes (LANE_LIMIT). Start queued lanes as soon as their briefs are ready.
 12. **M281** (the user, 07:45: "Are there smooth equilibria that are QS on a shell and practically useful?";
    repository, Opus xhigh, cores 14-15 once X316's review frees them, 3 GB, 4 h): brief writer started 07:46; it
    makes "practically useful" precise; check its reading with the user. Opus referee when it ends.
    Core plan after X316's freeze: proof writers P0+B1 share 12-13, B2 shares 0-1 with M279, B3 and B5 on 4-7 when
    X314 ends (about 10:25) or as the 10-lane limit allows.
+13. **X316 ENDED, FAITHFUL, frozen and merged (c6102f5)**; my cached rerun at ef144ed: build, axioms, fit ok.
+   Proof lanes (Opus xhigh, 4 GB, 4 h): M282 (45 assembly + B5) and M283 (B1) on 12-13, M284 (B2) on 0-1 with M279,
+   launched 07:51-07:53. M285 (B3) brief written (cores placeholder), waits for a core block. Final module of 45
+   imports 41's proof: cluster build only. B3's solid-torus argument needs a proof referee.
+   M281's brief is ready: show the user its reading of "practically useful" (U1 QS one helicity on every torus,
+   U2 no Killing field on any open part of the shell, U3 dp != 0) before launching on 14-15.
+   M278 URGENT 07:46: literal fourth-order jets with a first pair and shear have closed non-circular members;
+   forwarded to M277's INBOX (same pitfall at third order).
+14. **09:40-09:55:** watcher was unarmed 07:46-09:39 (my slip): always re-arm right after an ack. B1 (M283) and B2
+   (M284) proved, checked, merged (aedcaee, 4476d03). M282 PAUSED, its build SUB 33831330 (8 c, 64 G, 2 h; archive from
+   bundle, sha ok); resume M282 on 12-13 when it ends. X315's three jobs OUT (bench: RawTangent whole 5,088 s -> 114 s
+   typed); X315 RESUMED 09:45 on 12-13, 250 min, 4 GB. M285 (B3) RUNNING on 0-1 since 09:41. Opus referees of M278
+   (10-11) and M280 (2-3) running since 09:42. M279 PAUSED: X313's ending kernel-checked in ~115 s; its benches
+   bench (8 c, 380 GB, 24 h) and bench-e (4 c, 380 GB, 8 h) need the user's go (size). Next lane: B4 statement lane
+   (Astra xhigh, X317) from M280's split.md after its referee; M280 §9 follow-ups.
+15. **09:55, the user's go:** M279 benches submitted (33831723, 33831724; cluster worktree ../mhd-M279). Lanes queued for
+   cores: X317 (B4 statements, Astra xhigh, 2-3 after M280's referee; brief committed), M286 (check of B4.5_shear,
+   Opus, 4-5), M287 (M181 Prop A for B4.4, Fable, 6-7), M288 (rows R.1-R.6, Fable, 8-9 after M277), M289 (the
+   user 09:56: shear iota' at a single QS surface, smooth vs analytic; Fable, 10-11 after M278's referee).
+   Brief writers for M286-M289 running.
+16. **10:00:** X317 RUNNING (09:56), M288 RUNNING (09:56), M286 RUNNING (09:58). M277 ENDED 09:57, Opus referee on 8-9.
+   M290 (the user: OPEN_QUESTIONS Question 4, **Opus max**, with brief writer) brief writer started 10:00.
+17. M289 RUNNING 10:01 (10-11). For the round's close: OPEN_QUESTIONS 2.a/2.b/2.c's smooth "yes"/"no" rest on X167, which is
+   axisymmetric on its QS interval: say so (M281's and M289's brief writers).
+18. **10:12** M280 reviewed (Opus): split, B4.1a-d, B4.2, B4.3, B4.4a, J1, J2 (new shear route), C ACCEPTED; forwarded
+   to X317, M286 (narrowed to analysis/conventions), M287 (test the two shortcuts first), M288, M289. For the close:
+   REVIEW proposes extending 0eb11dc3 to finite order >= 3 and a new fact (zero shear at order exactly two). M285 (B3)
+   merged 91a4dd8. X315 PAUSED for X315/weights SUB 33833117. When X317 freezes: Opus proof writers for
+   B4.1a-d, B4.2, B4.3, B4.4a, J1, J2, C.
+19. **10:15** M291 (the user: make explicit the unknown constant of a quantitative QS barrier, design implications; Opus
+   max): brief writer started; it identifies which statement the user means; check with the user before launch.
+20. **The user, 10:25: "fourth-order QS" means M278's STRICT definition** (the degree-4 radial force equation has a
+   periodic beta_4); literal-order counting gets a note in the graph at the close. M292 (closure on Gamma_0/1/3 at
+   rational meeting angles, b99627ae; Fable xhigh) brief writer started 10:26. M291: waiting for the user to confirm
+   candidate 1 (cb049dac). Cluster: all four jobs FAILED 10:10 with Disk quota exceeded = file count (scratch out/ has
+   890k files); clean redundant project copies of ended lanes, then resubmit M282/build, M279/bench(-e), X315/weights.
+21. **The user, 10:32: no NOTE rows for cluster deletions in JOBS.md** (cluster_rm.sh's own log suffices). Removed today's 21.
+22. **Run `date` before writing a time** into an inbox note or a row (10:50: three notes carried guessed times 10-20 min ahead; corrected). Brief writers must run tests through `swarm/sw run` (M296's ran plain taskset because no cores file existed: write `swarm/.state/<ID>.cores` when starting the brief writer).
+23. **The user, 10:54: until the weekly reset at 13:00 the round's aim does not restrict which lanes run** (use up the weekly limit). Started at 10:54: an Opus xhigh referee addendum to M275 review next step 1 (`swarm/M275/REVIEW_addendum.md`, cores 14-15).
+24. **12:19: Fable usage limit hit** (resets 13:00): M292 and M299 ended rc 1. Every other Fable lane (M289, M293, M295, M300) will stop at its next call. After 13:00, resume each with its remaining time (rename result.md to result_<n>.md first, and record the session in its row). M299 is PAUSED, M292 has gone to its referee. Opus lanes are unaffected.
+25. **The user, 12:24: no need to ask before long cluster jobs** (there was no such line in `rules/`; my own habit, from R16's strategy). M293's 48 h `gb_real_q` submitted. Brief writers M311 (Theorem Q without closed lines, Opus xhigh, 4-5, 4 h) and X319 (continuation from one resonant torus, Astra persistent, 6-7, 6 h) started 12:25, from X314's referee's recommendations: launch when in. X319 NOT launched (12:31): its brief writer finds it ill-posed (no jet condition from a second torus at finite distance; the symmetric base is c∇φ, done by X142); alternative: settle d975806e (X142 second order, doubled frequency). The user, 12:36: no d975806e lane.
+26. **12:35, the user: Fable lanes continue on Opus max.** Stopped M293, M300 (stop file, kill by PID); resumed M289 (100 min), M293 (133), M295 (135), M299 (161), M300 (170) on `CLAUDE_MODEL=opus CLAUDE_EFFORT=max` in their own sessions (result.md of M289, M295, M299 moved to result_1.md). M292 not resumed (finished; with its referee).
+27. **13:30, the user: the agents' shared memory cap is 11 GB** (`slice_reserve_gb` 4 in main, the 222 worktrees and ../mhd-M279; swarm.slice set to 11G). Witness lanes M312–M315 paused 13:31 (the user: step back, what do the witnesses need?).
+28. **16:10, the user edited rules/lean/PROOF_LANE.md** (committed): a step becomes a named lemma after about 1 h, and lanes return to
+   their named lemmas until about 20 min before the limit. When a proof lane still ends early with lemmas left, resume that lane
+   (its thread) rather than starting a new one. Hard analytic cores on Astra persistent (the user, M320 → X321; X322 likewise).
+29. **Merge checks:** also run `check.forbidden` of lean-pressure/check.py on the lane's files (an uncommented `maxHeartbeats` fails
+   check.sh step 2: M306's ClaimD:1399, fix asked of M322). **Donor cache:** after X315's merge (16:55) the verified cache
+   33707756 is stale for X315's 443 modules; cluster builds in 13's cone or above use X315's project
+   `../out/X315/weights/run-8ba1846b9b0d9fc16695928aaf64f0a3793fc61f/project/lean-pressure` (M282 first). Suggested: one full
+   check.sh of swarm on the cluster from it, as the new verified base, once ClaimD is fixed.
+30. **16:50:** `QS.CauchyKovalevskaya` sorry-free (M312, M315, M324); the witnesses of B4.4, A4, B4.4b, B4.4c, Propositions A, B too.
+   Open for witnesses: `unitStrengthCollar` (M327, meridianArc). Running: M318 (Prop B core), M322, M323 (J2), M327, X321, X322
+   (B4.5 cores), M279 (resumed 16:39), M328 brief writer. M327 restarted 16:38 in a fresh session after a false-positive safety flag.
+31. **17:10, the user: power-save mode, withdrawn at 17:08** (the laptop stays in normal mode; M279 and M328 told both times).
 Later, to agree with the user: independent Fable lanes on new proofs of the costliest parts,
 and a proof lane for `QS.Rigidity` once the structure is clear.
 
@@ -118,3 +173,5 @@ audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merg
   larger peaks without a simple fix. Avoid elaborate tuning.
 - Preserve numbered questions. Never commit PDFs or issue new certificates via M152 or M155.
   Never push `pre-squash-swarm` or M197’s private history. Edit shared scripts atomically.
+
+32. **20:07, graph items for the round's close (added since entry 30):** M279 REVIEW (b₀₃ = 0 gap; optional fact: 23's lower tests ↔ X313's F, D); M328 REVIEW (proposed open fact: the local short form of 21's divergent end, an alternative proof of 8760daf8's divergent part; add the pivot 88g²−74g−13 to the exceptional list first).

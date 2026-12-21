@@ -1,0 +1,41 @@
+frozen hashes, transverse data hashes and register coverage OK 139 frozen
+49 edited / new modules, no forbidden hits
+possible rebuild 443 modules
+including tests ['QS.Tests.OneCircleWitness']
+previous CPU>300s or peak>20GiB or incomplete measurements (no predictions)
+QS.Data.TransverseAlgTaylorRows ok 318.4 4.11 203.0
+QS.Data.TransverseEndForceElimination ok 1994.3 5.71 -
+QS.Data.TransverseEndForceM ok 673.4 3.69 -
+QS.Data.TransverseEndForceN - - - 4778.0
+QS.Data.TransverseEndSliceFour ok 1745.2 12.32 -
+QS.Data.TransverseEndSlowCubic ok 401.5 3.65 -
+QS.Data.TransverseEndSlowQuartic - - - 3420.0
+QS.Data.TransverseEndSlowRules ok 957.1 4.88 -
+QS.Data.TransverseInvCorrections ok 1797.2 10.02 -
+QS.Data.TransverseInvDegreeFour ok 807.0 3.17 -
+QS.Data.TransverseInvIsotropic - - - 8497.0
+QS.Data.TransverseInvMid ok 2306.3 6.23 -
+QS.Data.TransverseInvN - - - 2549.0
+QS.Data.TransverseInvOrigin - - - 2709.0
+QS.Data.TransverseInvPole - - - 13182.0
+QS.Data.TransverseInvPoleLimits ok 833.5 4.13 855.0
+QS.Data.TransverseInvRawArea - - - 9012.0
+QS.Data.TransverseInvRawNormal - - - 45354.0
+QS.Data.TransverseInvRawR43 - - - 11310.0
+QS.Data.TransverseInvRawTangent ok 2802.8 7.72 -
+QS.Data.TransverseInvScaledJets ok 1453.0 7.63 -
+QS.Data.TransverseInvScaledRows - - - 10058.0
+QS.Data.TransverseInvSignedForms - - - 13963.0
+QS.Data.TransverseInvWeights - - - 5068.0
+TransverseKernelRigidity 1230 -> 1232 removed 0 added 2 late 9 early 2 possibly affected 416
+ParticularAlgebraicity 1224 -> 1217 removed 9 added 2 late 0 early 2 possibly affected 121
+gone from 20 ['QS.Data.TransverseInvCorrections', 'QS.Data.TransverseInvLow', 'QS.Data.TransverseInvMid', 'QS.Data.TransverseInvN', 'QS.Data.TransverseInvRawArea', 'QS.Data.TransverseInvRawNormal', 'QS.Data.TransverseInvRawR43', 'QS.Data.TransverseInvRawTangent', 'QS.Proofs.TransverseInvCorrect']
+added to 20 ['QS.Data.TransverseInvEquations', 'QS.Proofs.TransverseInvConditions']
+ParticularConics 1601 -> 1594 removed 9 added 2 late 0 early 2 possibly affected 122
+QuarticRigidity 1694 -> 1687 removed 9 added 2 late 0 early 2 possibly affected 123
+CubicFirstExclusion 1960 -> 1953 removed 9 added 2 late 0 early 2 possibly affected 122
+PressureP6Rigidity 2709 -> 2702 removed 9 added 2 late 0 early 2 possibly affected 125
+DefiniteCircle 2776 -> 2769 removed 9 added 2 late 0 early 2 possibly affected 126
+RankOneCircle 1483 -> 1485 removed 0 added 2 late 9 early 2 possibly affected 417
+AngularRigidity 3980 -> 3982 removed 0 added 2 late 9 early 2 possibly affected 439
+PressureRigidity 3991 -> 3993 removed 0 added 2 late 9 early 2 possibly affected 441

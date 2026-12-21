@@ -22,8 +22,10 @@ Proofs: [B4.1](proofs/B4.1.md), [B4.2](proofs/B4.2.md), [B4.3](proofs/B4.3.md),
    $j$ at which this fails ($0$, finite $\ge1$, none), which is pure logic. The persistence
    arguments of X186 §1 ("a nonzero Fourier coefficient persists") become Taylor expansions of this
    function of $(t,u)$. No Fourier series enters B4.1–B4.4.
-3. **The rotation is identified with $Z$ once**, in B4.1b, for every family on the known interval.
-   B4.3 uses it to match 02's generator $K$ with $\pm Z$. The plan had this inside B4.3.
+3. **The rotation is identified with a translation once**, in B4.1b, and only the assembly B4.2
+   uses it. The local companions start from the translation $Z$ and its agreement with the rotation
+   field on the known side. B4.3 matches 02's generator $K$ with $\pm Z$ by the invariance of the
+   strength (B4.1c). The plan had the identification inside B4.3.
 
 ## 2. New definitions
 
@@ -148,14 +150,15 @@ the phases agree. The known side can itself contain isodynamic surfaces.
 ## 4. Dependency graph
 
 ```
-01 JointBoozerAtlas ─────────────┐
-                                 ▼
-B4.1a ──► B4.1b ──┬──────────► B4.2 ──► B4 = QS.IsodynamicContinuation
-   │      B4.1c ──┤              ▲
-   │              ├─► B4.3 ──────┤      (B4.3 also uses 01, 02, 35)
-   ▼              ├─► B4.4 ──────┤      (B4.4 also uses 01, 31, B4.1d; reuses the proof of 34)
-B4.1d ────────────┴─► B4.5 ──────┘      (B4.5 uses B4.1d; no proved companion beyond B4.1)
+01 JointBoozerAtlas ──────────────────────┐
+                                          ▼
+B4.1a ──► B4.1b ───────────────────────► B4.2 ──► B4 = QS.IsodynamicContinuation
+   │                                      ▲
+   ├────► B4.1c ──┬─► B4.3 ───────────────┤   (B4.3 also uses 01, 02, 35)
+   │              ├─► B4.4 ───────────────┤   (B4.4 also uses 01, 31; reuses the proof of 34)
+   └────► B4.1d ──┴─► B4.5 ───────────────┘   (B4.5 uses no proved companion beyond B4.1 and 01)
 ```
+B4.2 also uses B4.1a and B4.1c directly. B4.4 and B4.5 use both B4.1c and B4.1d.
 
 | Companion | Uses (proved statements) | Size (Lean lines, my estimate) | Can start |
 |---|---|---|---|
@@ -164,9 +167,9 @@ B4.1d ────────────┴─► B4.5 ──────┘  
 | B4.1c | B4.1a.2 | 200–400 | now |
 | B4.1d | B4.1a; pattern of 03 (`AngularDefect*`) | 600–1,200 | now |
 | B4.2 | all statements | 300–600 | when B4.1–B4.5 are frozen |
-| B4.3 | 01, 02, 35, B4.1b, B4.1c | 400–800 | now |
-| B4.4 | 01, 31, B4.1b–d; see [B4.4](proofs/B4.4.md) | 6,000–12,000, of which a large part adapts 34 | after its sub-statements are frozen |
-| B4.5 | B4.1b–d; see [B4.5](proofs/B4.5.md) | 20,000–35,000 in about twelve sub-companions | sub-companions J1, J2, C, G now |
+| B4.3 | 01, 02, 35, B4.1c | 400–800 | now |
+| B4.4 | 01, 31, B4.1a, c, d; see [B4.4](proofs/B4.4.md) | 6,000–12,000, of which a large part adapts 34 | after its sub-statements are frozen |
+| B4.5 | 01, B4.1c, d; see [B4.5](proofs/B4.5.md) | 20,000–35,000 in about twelve sub-companions | sub-companions J1, J2, C, G now |
 
 The proof lanes of B4.1a–d, B4.3 can run in parallel at once: each needs only the statements of the
 others. B4.4 and B4.5 are independent of each other and of B4.3.
@@ -180,3 +183,17 @@ Theorem 2: Propositions A and B).
 B4.5 splits in twelve ([B4.5](proofs/B4.5.md) §2): **J1** join geometry, **J2** shear, **C** error
 calculus, **G** level map, **R** rows, **E1a–c** rotation estimate, **S** components and exact
 phase, **O** observations, **E2a** high-mode sources, **E2b** fixed frequencies, **Σ** summation.
+
+Where each proof is written:
+
+| Sub-companion | File | State |
+|---|---|---|
+| B4.4a | [B4.4 §3](proofs/B4.4.md#3-proof-of-b44a) | complete step list |
+| B4.4b, B4.4c | [B4.4 §5](proofs/B4.4.md#5-outline-of-b44b-and-b44c-with-the-reuse-of-34) | statements, outline against M181, reuse map of 34; not expanded |
+| J1 | [B4.5_J1.md](proofs/B4.5_J1.md) | complete step lists, with the jet facts quoted by other files |
+| J2 | [B4.5_shear.md](proofs/B4.5_shear.md) | complete; a new route, needs a referee |
+| C | [B4.5 §3](proofs/B4.5.md#3-the-error-calculus-c) | complete |
+| G, R, E1a, E1c, S, O.2–O.3, E2a, Σ | [B4.5_expansions.md](proofs/B4.5_expansions.md) | step lists; R's identities are those of rows.py |
+| E1b | [B4.5_E1b.md](proofs/B4.5_E1b.md) | complete given R.1–R.6 |
+| O.1, E2b | [B4.5_E2b.md](proofs/B4.5_E2b.md) | complete given R, S, O.3, O.4 |
+| O.4 | [B4.5_O4.md](proofs/B4.5_O4.md) | complete given J1 and the three facts of the shear file |

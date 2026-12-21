@@ -1,0 +1,19 @@
+m = 0, trial 0, random xi: (A) X162 Q2 lead at l^-6 = formula: True (value 889355), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-6, w11 first non-zero at l^-8
+m = 0, trial 0, xi root of q_m: (A) X162 Q2 lead at l^-6 = formula: True (value 0), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-5, w11 first non-zero at l^-8
+m = 0, trial 1, random xi: (A) X162 Q2 lead at l^-6 = formula: True (value 857814), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-6, w11 first non-zero at l^-8
+m = 0, trial 1, xi root of q_m: (A) X162 Q2 lead at l^-6 = formula: True (value 0), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-5, w11 first non-zero at l^-8
+m = 0, trial 2, random xi: (A) X162 Q2 lead at l^-6 = formula: True (value 732911), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-6, w11 first non-zero at l^-8
+m = 0, trial 2, xi root of q_m: (A) X162 Q2 lead at l^-6 = formula: True (value 0), C32 lead at l^-8 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-5, w11 first non-zero at l^-8
+m = -2, trial 0, random xi: (A) X162 Q2 lead at l^-10 = formula: True (value 295575), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-12, w11 first non-zero at l^-14
+m = -2, trial 0, xi root of q_m: (A) X162 Q2 lead at l^-10 = formula: True (value 0), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-11, w11 first non-zero at l^-14
+m = -2, trial 1, random xi: (A) X162 Q2 lead at l^-10 = formula: True (value 422692), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-12, w11 first non-zero at l^-14
+m = -2, trial 1, xi root of q_m: (A) X162 Q2 lead at l^-10 = formula: True (value 0), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-11, w11 first non-zero at l^-14
+m = -2, trial 2, random xi: (A) X162 Q2 lead at l^-10 = formula: True (value 195301), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-12, w11 first non-zero at l^-14
+m = -2, trial 2, xi root of q_m: (A) X162 Q2 lead at l^-10 = formula: True (value 0), C32 lead at l^-14 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^-11, w11 first non-zero at l^-14
+m = -4, trial 0, random xi: (A) X162 Q2 lead at l^-14 = formula: True (value 895385), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+m = -4, trial 0, xi root of q_m: (A) X162 Q2 lead at l^-14 = formula: True (value 0), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+m = -4, trial 1, random xi: (A) X162 Q2 lead at l^-14 = formula: True (value 122123), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+m = -4, trial 1, xi root of q_m: (A) X162 Q2 lead at l^-14 = formula: True (value 0), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+m = -4, trial 2, random xi: (A) X162 Q2 lead at l^-14 = formula: True (value 914131), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+m = -4, trial 2, xi root of q_m: (A) X162 Q2 lead at l^-14 = formula: True (value 0), C32 lead at l^-20 = formula: True, lower orders zero: True  |  (B) M126: C3 first non-zero at l^None, w11 first non-zero at l^None
+V6 (p = 1000033): (A) PASS

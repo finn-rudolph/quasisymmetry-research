@@ -1,0 +1,7 @@
+('Q4', 0, 0) factors: [('y', 1), ('960*A**4*v**6*y**3 + 11072*A**4*v**4*y**3 + 31552*A**4*v**2*y**3 + 21440*A**4*y*', 1)]
+('Q3', 0, 0) factors: [('y', 1), ('36*A**3*v**4*y**2 + 168*A**3*v**2*y**2 + 132*A**3*y**2 - 24*A**2*v**3*y**2 + 20*', 1)]
+F (mine) / F_s (lane): 1
+mine: Res_y factors (deg): [(1, 0, 2), (1, 0, 2), (0, 2, 1), (7, 13, 1)]
+lane: Res_y factors (deg): [(1, 0, 2), (1, 0, 2), (1, 0, 2), (0, 2, 1), (7, 13, 1)]
+big factors equal up to constant: [True]
+remainders mod F_s proportional (a1 b2 - a2 b1 == 0): True

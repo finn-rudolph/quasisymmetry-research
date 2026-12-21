@@ -1,0 +1,13 @@
+Newton 0: |residual| = 2.931e-14  |step| = 9.7671e-14
+Newton 1: |residual| = 1.4612e-27  |step| = 3.1694e-27
+Newton 2: |residual| = 1.2391e-41  |step| = 1.2386e-40
+A = 1.920607394135041561166478321688787
+v = 0.4720172312968257813072123537077473
+W = n = 0.8135776925337082721107413930689633
+residuals (z, angle/pi - 2/3) = -2.26e-41 0.0
+Jacobian d(z, angle/pi)/d(A, v) = [['-0.719504031807', '-6.10081165236'], ['0.0445210282403', '1.23314932239']]  determinant -0.615641501417  singular values ['6.2650277', '0.098266366']
+moved from the float64 solution by 9.74e-14 6.73e-15
+after 3 periods: |gamma(L) - gamma(0)| = 1.5586e-40
+   T = ['1.0', '1.130584e-40', '5.4471248e-47']  U = ['1.1305842e-40', '-1.0', '2.0470075e-42']  V = ['-5.6909752e-47', '-2.0469057e-42', '-1.0']
+   frame defect from diag(1, +-1, +-1): 1.5991e-40  length L = 3 pi/W = 11.584361330530078307707867807
+PASS: nondegenerate solution of the two closure equations to 30 digits; the axis closes after three periods

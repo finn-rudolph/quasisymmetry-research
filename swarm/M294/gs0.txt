@@ -1,0 +1,24 @@
+GS degrees 0, 1: [{ff0: 0, pp: 0}]
+GS degrees 2, 3: [{ff1: 0, pp2: 0}]
+GS degree 4 (5 coefficients):
+    A20*(2*A02*A20*i1**2 + A11**2*i1**2 + 6*A20**2*i1**2 + 4*A20*P4 + 4*A20*ff2)
+    A11*(8*A02*A20*i1**2 + A11**2*i1**2 + 12*A20**2*i1**2 + 8*A20*P4 + 8*A20*ff2)
+    8*A02**2*A20*i1**2 + 7*A02*A11**2*i1**2 + 8*A02*A20**2*i1**2 + 8*A02*A20*P4 + 8*A02*A20*ff2 + 7*A11**2*A20*i1**2 + 4*A11**2*P4 + 4*A11**2*ff2
+    A11*(12*A02**2*i1**2 + 8*A02*A20*i1**2 + 8*A02*P4 + 8*A02*ff2 + A11**2*i1**2)
+    A02*(6*A02**2*i1**2 + 2*A02*A20*i1**2 + 4*A02*P4 + 4*A02*ff2 + A11**2*i1**2)
+   identity: [GS]_4 = i1^2 psi_2 (|grad psi_2|^2 - mu psi_2), mu = -(4(P4+ff2)/i1^2 + Delta psi_2)  CHECKED
+   so |grad psi_2|^2 = mu psi_2, i.e. 4 M^2 = mu M for the Hessian matrix M of psi_2; M definite => M = (mu/4) I:
+   psi_2 ROUND.  Toroidal flux normalisation (B_phi(0) = 1): psi_2 = (a^2 + c^2)/2; then P4 + ff2 = -i1^2.
+GS degree 5: [{A03: 0, A12: (8*P4 - i1**2)/(16*i1**2), A21: 0, A30: (8*P4 - i1**2)/(16*i1**2)}]
+   => psi_3 = C rho^2 a, C = P4/(2*i1**2) - 1/16   (=P4/(2 i1^2) - 1/16: True )
+Boozer disk, quadratic part: [{al0: C, al1: 0, al2: 3*C - 1, ga0: 0, ga1: 1 - 2*C, ga2: 0}]
+a(U,V) = -C*U**2 - 3*C*V**2 + U + V**2 ;  c(U,V) = 2*C*U*V - U*V + V
+b = 1 + U + ...: linear coefficient 1 => k = 1/R0 = 1 in these units; X_1 = (U, V) => sigma = 0
+b20 = 1 - C   b11 = 0   b02 = 1 - 3*C   f_2 (U^2 coefficient of the binormal c) = 0
+   k = 1: True
+   b11 = 0: True
+   f_2 = 0: True
+   3 b20 - b02 = 2: True
+   pp4 of the strict fibre = P4 of GS: True
+I at leading order = i1*rho**4/2 ; = j2 q^2 (q = rho^2): True ; M278 at k = 1, sigma = 0 gives 2 I4 = 2 j2
+PASS gs0

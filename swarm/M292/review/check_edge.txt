@@ -1,0 +1,16 @@
+(a) recorded meetings with 1.015 < A < 1.06 (M185 scans): 1-|r0| by the exact tail vs the Frenet angle
+         A     omega          r |  1-|r0| tail     kappa | 2*fold/pi Frenet   |pitch| |  1-|r0| dr
+  1.017886  0.399918   -8.67594 | 7.670734e-10  0.000000 |     5.195901e-08   1.8e-02 | pi*J/w=-1.5e-04 (status 1, s_end=-33)
+  1.023188  1.824577   -0.92246 | 5.787032e-02  0.057870 |     5.787032e-02   2.3e-12 | pi*J/w=+9.6e-10 (status 1, s_end=-24)
+  1.023221  0.452261   -6.67994 | 2.356705e-07  0.000000 |     2.401758e-07   2.1e-05 | pi*J/w=+1.8e-05 (status 1, s_end=-30)
+  1.032594  0.534454   -4.68865 | 4.618143e-05  0.000046 |     4.618145e-05   3.2e-08 | pi*J/w=+0.0e+00 (status 1, s_end=-27)
+  1.051002  0.699440   -2.71570 | 4.568907e-03  0.004569 |     4.568907e-03   2.6e-10 | pi*J/w=+0.0e+00 (status 1, s_end=-25)
+  1.055345  1.489658   -0.88026 | 1.083285e-01  0.108329 |     1.083285e-01   1.6e-12 | pi*J/w=+0.0e+00 (status 1, s_end=-24)
+
+(b) sawtooth at the face: q = 1e-6, kappa = sqrt((1-r)^2+p^2); r0 vs (-1)^n (1+2n-kappa), n = floor(kappa/2)
+  p=0.3 r=+0.20 kappa=0.854400: r0 = +0.14559963, sawtooth +0.14559963, diff 4.2e-13 (status 1)
+  p=0.9 r=-0.40 kappa=1.664332: r0 = -0.66433170, sawtooth -0.66433170, diff 1.3e-12 (status 1)
+  p=2.0 r=-1.30 kappa=3.047950: r0 = +0.04795013, sawtooth +0.04795013, diff 3.1e-13 (status 1)
+  p=1.2 r=-4.10 kappa=5.239275: r0 = -0.23927476, sawtooth -0.23927476, diff 5.5e-14 (status 1)
+  p=6.0 r=+0.00 kappa=6.082763: r0 = -0.91723747, sawtooth -0.91723747, diff 1.1e-13 (status 1)
+  p=0.5 r=+0.90 kappa=0.509902: r0 = +0.49009805, sawtooth +0.49009805, diff 9.6e-14 (status 1)

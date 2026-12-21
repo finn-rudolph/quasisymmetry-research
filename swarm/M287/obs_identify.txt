@@ -1,0 +1,20 @@
+(C1) seed 1: obs = -J^2 I Delta det[q0..q3]: PASS
+(C5a) seed 1: J(a-t) + H(b-m) = 0: PASS
+(C5b) seed 1: J a + H b = Delta (J pu - A m H): PASS
+(C1) seed 2: obs = -J^2 I Delta det[q0..q3]: PASS
+(C5a) seed 2: J(a-t) + H(b-m) = 0: PASS
+(C5b) seed 2: J a + H b = Delta (J pu - A m H): PASS
+(C2) A0=3/2 seed 1: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C2) A0=3/2 seed 2: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C2) A0=3/2 seed 3: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C2) A0=0 seed 1: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C2) A0=0 seed 2: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C2) A0=0 seed 3: eps^0, eps^1 vanish: True; [eps^2]obs = I^7 J^6 Delta^7 * bracket(A1): True; nonzero: True: PASS
+(C3) pivot = i^3 q.u^4 * (3(DG)^2 - 2 G D^2G - (2 D pi + pi^2) G^2): PASS
+(C4) bracket = (3 (D'u)^2 - 2 u D'D'u)/B2^4 with pi = D(B2)/B2, u = B2 G, D' = B2 D: PASS
+(C7) Wronskian in tau of (1, u, F + tau u), u = dF/dtau, equals 3 u'^2 - 2 u u'': PASS
+(C8) 3 u'^2 - 2 u u'' = -2 u^2 * Schwarzian(F; tau): PASS
+(C9a) rescale(adv0(l)) = Row.advance E (i/W) (E F) (rescale l) for a general row l, E = W D: PASS
+(C9b) pivot(rescaled rows) = W * pivot(rows): PASS
+(C9c) pivot of the layer rows = (i/W)^3 (q.u)^4 (3 (E G~)^2 - 2 G~ E E G~) / W, G~ = E F  (34's pivot_calc with E): PASS
+ALL CHECKS PASSED

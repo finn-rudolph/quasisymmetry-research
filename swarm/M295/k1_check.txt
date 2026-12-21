@@ -1,0 +1,32 @@
+PASS  K1: |X_tau|^2 = A + C cos 2tau + S sin 2tau
+PASS  K1: first harmonics of X_i.X_tau are b.x0_i and -a.x0_i
+PASS  K1: mean gives beta_i = (b.a_i - a.b_i)/(2A)
+PASS  K1: cos 2tau coefficient is -d_i S/2 - beta_i C
+PASS  K1: sin 2tau coefficient is  d_i C/2 - beta_i S
+PASS  K1: no third harmonic in X_i.X_tau
+PASS  K1: d_i(C^2+S^2) = 0 when d_i S = -2 beta_i C and d_i C = 2 beta_i S
+PASS  K1: third harmonics of the volume are -(ka Dc - kb Ds)/2 and -(ka Ds + kb Dc)/2
+PASS  K1: they vanish together iff (ka^2 + kb^2)(Dc^2 + Ds^2) = 0
+PASS  K1: with Dc = Ds = 0 the first harmonics are -ka D0, -kb D0
+PASS  K1: det2(w_u, w_tau) has harmonics 0 and 2 only
+PASS  sphere family, G = xi^2, rho0 = 1: div B = 0 for all jets of Theta
+PASS  sphere family, G = xi^2, rho0 = 1: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = xi^2, rho0 = 1: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  sphere family, G = xi^2, rho0 = 2: div B = 0 for all jets of Theta
+PASS  sphere family, G = xi^2, rho0 = 2: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = xi^2, rho0 = 2: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  sphere family, G = log xi + xi/3, rho0 = 1: div B = 0 for all jets of Theta
+PASS  sphere family, G = log xi + xi/3, rho0 = 1: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = log xi + xi/3, rho0 = 1: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  sphere family, G = log xi + xi/3, rho0 = 2: div B = 0 for all jets of Theta
+PASS  sphere family, G = log xi + xi/3, rho0 = 2: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = log xi + xi/3, rho0 = 2: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  sphere family, G = 1/(xi-2), rho0 = 1: div B = 0 for all jets of Theta
+PASS  sphere family, G = 1/(xi-2), rho0 = 1: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = 1/(xi-2), rho0 = 1: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  sphere family, G = 1/(xi-2), rho0 = 2: div B = 0 for all jets of Theta
+PASS  sphere family, G = 1/(xi-2), rho0 = 2: curl B x B = 0 for all jets of Theta
+PASS  sphere family, G = 1/(xi-2), rho0 = 2: |curl B|^2/|B|^2 = Theta'(rho0)^2
+PASS  conformal Killing field: (curl B) x B = 0 for B = xi_c/|xi_c|^2 (rational test point, all 10 parameters)
+PASS  conformal Killing field: div B = (div xi_c/3)/|xi_c|^2 identically
+ALL OK

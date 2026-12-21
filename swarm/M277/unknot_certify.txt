@@ -1,0 +1,93 @@
+H/n terms 50 | Phi terms 117 | leading coefficient of C32[0,0] in pp: -1
+ff p/q = 1/3 (forcefree_certify.txt, X31 embedding_arb.step)
+   M = 768: cells with G > 0: 768, G < 0: 0, undecided: 0; least lower bound of |G| = [0.41927 +/- 2.19e-6]; angle increment per cell < [0.015459 +/- 4e-11]; winding = [1.00000000000 +/- 1.83e-13] (5 s)
+   -> CERTIFIED UNKNOTTED (winds once, monotonically, about the line)
+ff p/q = 1/4 (closed_certified.json, X31 embedding_arb.step)
+   M = 1024: cells with G > 0: 1024, G < 0: 0, undecided: 0; least lower bound of |G| = [0.58576 +/- 1.34e-6]; angle increment per cell < [0.010239 +/- 3.33e-7]; winding = [1.000000000 +/- 3.70e-11] (12 s)
+   -> CERTIFIED UNKNOTTED (winds once, monotonically, about the line)
+ff p/q = 1/4 (closed_certified.json, X31 embedding_arb.step)
+   M = 1024: cells with G > 0: 672, G < 0: 136, undecided: 216; least lower bound of |G| = [-0.028332 +/- 4.56e-7] (18 s)
+   -> not certified
+ff p/q = 2/5 (closed_certified.json, X31 embedding_arb.step)
+   M = 1280: cells with G > 0: 1280, G < 0: 0, undecided: 0; least lower bound of |G| = [0.24766 +/- 3.37e-6]; angle increment per cell < [0.025424 +/- 3.50e-7]; winding = [2.00000000 +/- 6.58e-9] (26 s)
+   -> monotone, closed braid on [2.00000 +/- 6.8e-9] strands: not an unknot certificate
+ff p/q = 2/7 (closed_certified.json, X31 embedding_arb.step)
+   M = 1792: cells with G > 0: 1792, G < 0: 0, undecided: 0; least lower bound of |G| = [0.53357 +/- 8.56e-7]; angle increment per cell < [0.011956 +/- 3.41e-7]; winding = [2.0000 +/- 9.89e-6] (38 s)
+   -> monotone, closed braid on [2.0000 +/- 9.89e-6] strands: not an unknot certificate
+ff p/q = 2/7 (closed_certified.json, X31 embedding_arb.step)
+   M = 1792: cells with G > 0: 553, G < 0: 1082, undecided: 157; least lower bound of |G| = [-0.015821 +/- 4.42e-7] (49 s)
+   -> not certified
+ff p/q = 3/7 (closed_certified.json, X31 embedding_arb.step)
+   M = 1792: cells with G > 0: 1792, G < 0: 0, undecided: 0; least lower bound of |G| = [0.17752 +/- 3.38e-6]; angle increment per cell < [0.035046 +/- 3.34e-7]; winding = [3.000 +/- 1.30e-4] (60 s)
+   -> monotone, closed braid on [3.000 +/- 1.30e-4] strands: not an unknot certificate
+fp p/q = 1/3 (closed_certified.json, X31 embedding_arb.step)
+   M = 768: cells with G > 0: 768, G < 0: 0, undecided: 0; least lower bound of |G| = [0.44322 +/- 7.89e-7]; angle increment per cell < [0.014930 +/- 2.27e-7]; winding = [1.00000000000 +/- 2.68e-13] (66 s)
+   -> CERTIFIED UNKNOTTED (winds once, monotonically, about the line)
+fp p/q = 1/4 (closed_certified.json, X31 embedding_arb.step)
+   M = 1024: cells with G > 0: 1024, G < 0: 0, undecided: 0; least lower bound of |G| = [0.84593 +/- 2.52e-6]; angle increment per cell < [0.0085969 +/- 1.94e-8]; winding = [1.0000000000 +/- 6.01e-12] (72 s)
+   -> CERTIFIED UNKNOTTED (winds once, monotonically, about the line)
+ff p/q = 1/2 (closed_certified2_ff.json, closed_certify2.step12)
+   M = 512: cells with G > 0: 0, G < 0: 512, undecided: 0; least lower bound of |G| = [0.76090 +/- 2.72e-6]; angle increment per cell < [0.015036 +/- 2.65e-7]; winding = [-1.00000000000 +/- 1.02e-15] (76 s)
+   -> CERTIFIED UNKNOTTED (winds once, monotonically, about the line)
+ff p/q = 1/3 (closed_certified2_ff.json, closed_certify2.step12)
+   M = 768: cells with G > 0: 0, G < 0: 768, undecided: 0; least lower bound of |G| = [0.32072 +/- 3.05e-6]; angle increment per cell < [0.029468 +/- 3.18e-7]; winding = [-2.00000000000 +/- 5.29e-13] (81 s)
+   -> monotone, closed braid on [-2.00000 +/- 3e-10] strands: not an unknot certificate
+ff p/q = 2/3 (closed_certified2_ff.json, closed_certify2.step12)
+   M = 768: cells with G > 0: 69, G < 0: 661, undecided: 38; least lower bound of |G| = [-0.029814 +/- 2.53e-8] (86 s)
+   -> not certified
+fp p/q = 1/3 (closed_certified2_fp.json, closed_certify2.step12)
+   M = 768: cells with G > 0: 0, G < 0: 768, undecided: 0; least lower bound of |G| = [0.36789 +/- 1.91e-6]; angle increment per cell < [0.027059 +/- 2.92e-9]; winding = [-2.00000000000 +/- 7.32e-13] (90 s)
+   -> monotone, closed braid on [-2.00000 +/- 3e-10] strands: not an unknot certificate
+fp p/q = 2/3 (closed_certified2_fp.json, closed_certify2.step12)
+   M = 768: cells with G > 0: 73, G < 0: 662, undecided: 33; least lower bound of |G| = [-0.029232 +/- 1.17e-7] (96 s)
+   -> not certified
+fp p/q = 1/4 (closed_certified2_fp.json, closed_certify2.step12)
+   M = 1024: cells with G > 0: 0, G < 0: 1024, undecided: 0; least lower bound of |G| = [0.24860 +/- 3.63e-6]; angle increment per cell < [0.037438 +/- 2.98e-7]; winding = [-3.000000000 +/- 1.96e-10] (102 s)
+   -> monotone, closed braid on [-3.00000 +/- 4e-10] strands: not an unknot certificate
+fp p/q = 3/4 (closed_certified2_fp.json, closed_certify2.step12)
+   M = 1024: cells with G > 0: 72, G < 0: 896, undecided: 56; least lower bound of |G| = [-0.036642 +/- 9.66e-8] (109 s)
+   -> not certified
+sm p/q = 1/4 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1024: cells with G > 0: 1024, G < 0: 0, undecided: 0; least lower bound of |G| = [0.026789 +/- 1.52e-7]; angle increment per cell < [0.45213 +/- 1.73e-6]; winding = [5.0000 +/- 2.01e-5] (116 s)
+   -> monotone, closed braid on [5.0000 +/- 2.01e-5] strands: not an unknot certificate
+sm p/q = 3/4 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1024: cells with G > 0: 892, G < 0: 84, undecided: 53; least lower bound of |G| = [-0.068583 +/- 2.44e-7] (122 s)
+   -> not certified
+sm p/q = 1/5 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1280: cells with G > 0: 0, G < 0: 1280, undecided: 0; least lower bound of |G| = [0.46158 +/- 2.04e-6]; angle increment per cell < [0.025906 +/- 2.90e-7]; winding = [-4.0000000 +/- 8.20e-8] (130 s)
+   -> monotone, closed braid on [-4.00000 +/- 8.21e-8] strands: not an unknot certificate
+sm p/q = 1/5 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1280: cells with G > 0: 1208, G < 0: 0, undecided: 92; least lower bound of |G| = [-0.0067808 +/- 1.02e-8] (139 s)
+sm p/q = 1/5 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 5120: cells with G > 0: 4968, G < 0: 0, undecided: 172; least lower bound of |G| = [-0.0016551 +/- 1.45e-8] (170 s)
+   -> not certified
+sm p/q = 4/5 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1280: cells with G > 0: 5, G < 0: 883, undecided: 610; least lower bound of |G| = [-6.0775e+7 +/- 1.52e+2] (178 s)
+   -> not certified
+sm p/q = 4/5 (closed_certified2_sm.json, closed_certify2.step12)
+   M = 1280: cells with G > 0: 198, G < 0: 589, undecided: 896; least lower bound of |G| = [-6.6247e+16 +/- 3.60e+11] (186 s)
+   -> not certified
+
+summary:
+   ff p/q = 1/3 (forcefree_certify.txt): CERTIFIED UNKNOTTED
+   ff p/q = 1/4 (closed_certified.json): CERTIFIED UNKNOTTED
+   ff p/q = 1/4 (closed_certified.json): no certificate
+   ff p/q = 2/5 (closed_certified.json): monotone, winding [2.00000000 +/- 6.58e-9]
+   ff p/q = 2/7 (closed_certified.json): monotone, winding [2.0000 +/- 9.89e-6]
+   ff p/q = 2/7 (closed_certified.json): no certificate
+   ff p/q = 3/7 (closed_certified.json): monotone, winding [3.000 +/- 1.30e-4]
+   fp p/q = 1/3 (closed_certified.json): CERTIFIED UNKNOTTED
+   fp p/q = 1/4 (closed_certified.json): CERTIFIED UNKNOTTED
+   ff p/q = 1/2 (closed_certified2_ff.json): CERTIFIED UNKNOTTED
+   ff p/q = 1/3 (closed_certified2_ff.json): monotone, winding [-2.00000000000 +/- 5.29e-13]
+   ff p/q = 2/3 (closed_certified2_ff.json): no certificate
+   fp p/q = 1/3 (closed_certified2_fp.json): monotone, winding [-2.00000000000 +/- 7.32e-13]
+   fp p/q = 2/3 (closed_certified2_fp.json): no certificate
+   fp p/q = 1/4 (closed_certified2_fp.json): monotone, winding [-3.000000000 +/- 1.96e-10]
+   fp p/q = 3/4 (closed_certified2_fp.json): no certificate
+   sm p/q = 1/4 (closed_certified2_sm.json): monotone, winding [5.0000 +/- 2.01e-5]
+   sm p/q = 3/4 (closed_certified2_sm.json): no certificate
+   sm p/q = 1/5 (closed_certified2_sm.json): monotone, winding [-4.0000000 +/- 8.20e-8]
+   sm p/q = 1/5 (closed_certified2_sm.json): no certificate
+   sm p/q = 4/5 (closed_certified2_sm.json): no certificate
+   sm p/q = 4/5 (closed_certified2_sm.json): no certificate

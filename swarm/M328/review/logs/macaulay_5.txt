@@ -1,0 +1,8 @@
+D=4: 9 rows x 35 monomials, rank 9, 1 in span: False  (0.0s)
+D=5: 26 rows x 56 monomials, rank 26, 1 in span: False  (0.0s)
+D=6: 58 rows x 84 monomials, rank 57, 1 in span: False  (0.0s)
+D=7: 110 rows x 120 monomials, rank 95, 1 in span: True  (0.0s)
+
+real	0m0.189s
+user	0m0.103s
+sys	0m0.052s

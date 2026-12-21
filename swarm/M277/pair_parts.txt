@@ -1,0 +1,21 @@
+== Q2: 48 terms
+   terms containing a: 1 :: 2/3*P0*a
+   terms containing b: 1 :: 2/3*nu*b
+   terms containing c: 0
+   terms containing d: 0
+   terms with j2: 0; of these with a pair variable: 0
+   terms of degree >= 2 in the pair variables: 0 []
+== C32: 406 terms
+   terms containing a: 12 :: 1/12*k^2*nu*x*a - 1/2*k^2*nu*P0*a - 5/12*k^2*ni*x^2*P0*a + 1/12*k^2*ni*x*P1*a + 1/12*k^2*ni*P2*a - 17/12*ki^2*nu*P0*a + 1/2*ni*P0*a*b02 + 1/4*ni*P0*a*pp + P0*T0*a + 1/2*P0*a*I2 - 3/4*T1*a + 1/4*a*b11
+   terms containing b: 9 :: -1/2*k^2*nu^2*b - 5/12*k^2*x^2*b - 1/12*k^2*x*P0*b - 1/6*k^2*P1*b - 5/12*ki^2*nu^2*b + 5/4*nu*T0*b + 3/4*nu*b*I2 + 1/4*b*b02 + 1/8*b*pp
+   terms containing c: 0
+   terms containing d: 1 :: -1/2*d
+   terms with j2: 3; of these with a pair variable: 0
+   terms of degree >= 2 in the pair variables: 0 []
+== Q3: 1326 terms
+   terms containing a: 62 :: -1/3*k^2*nu^2*x*a + 1/2*k^2*nu^2*P0*a + 2/3*k^2*ni^2*x^2*P2*a - 1/6*k^2*ni^2*x*P3*a + 1/6*k^2*x^2*P0*a + 1/3*k^2*P2*a + 3*ki^6*nu^2*P0*a - 4*ki^4*nu*x*T0*a - 5*ki^4*nu*P0*T0*a - 7*ki^4*nu*P0*a*I2 - 7/2*ki^4*nu*T1*a - 9/2*ki^4*nu*a*b11 + 11/6*ki^2*nu^2*P0*a + 7*ki^2*x^2*P0*a - 23*ki^2*x*P0^2*a + 4*ki^2*x*P1*a + 3*ki^2*x*T0^2*a + 4*ki^2*x*T0*a*I2 + ki^2*x*a*I2^2 + 15*ki^2*P0^3*a - 76/3*ki^2*P0*P1*a + 5*ki^2*P0*T0^2*a + 6*ki^2*P0*T0*a*I2 + ki^2*P0*a*I2^2 + 13/6*ki^2*P2*a - 5*ki^2*T0*T1*a + 3*ki^2*T0*a*b11 + ki^2*T1*a*I2 + 1/2*ki^2*a^2 + 10/3*nu*x*T0*a + 3*nu*P0*T0*a + 2*nu*P0*a*I2 - 5/2*nu*T1*a + 5/4*nu*a*b11 + ni*x^2*P0*T0*a + ni*x^2*P0*a*I2 + 1/2*ni*x^2*T1*a - 3/2*ni*x^2*a*b11 + 2*ni*x*P0^2*T0*a + 2*ni*x*P0^2*a*I2 + 2*ni*x*P0*T1*a - 3*ni*x*P0*a*b11 + 13/3*ni*x*P1*T0*a + ni*x*P1*a*I2 + 1/2*ni*x*T2*a + 4*ni*P0^2*T1*a - ni*P0^2*a*b11 + 4*ni*P0*P1*T0*a + 2*ni*P0*P1*a*I2 - 2*ni*P0*T2*a - 4*ni*P1*T1*a + 1/2*ni*P1*a*b11 - 7/3*ni*P2*T0*a - ni*P2*a*I2 - 4*x*a*b20 + 2*x*a*b02 - x*a*pp + 3/2*x*a - 4*P0*a*b20 + 3*P0*a*b02 - 1/2*P0*a*pp - 13/6*P0*a
+   terms containing b: 30 :: 1/2*k^2*nu^3*b + 1/6*k^2*nu*x^2*b + 1/3*k^2*nu*x*P0*b - 2/3*k^2*nu*P1*b - 4/3*k^2*ni*x^2*P1*b + 1/2*k^2*ni*x*P2*b - 3*ki^4*nu^2*T0*b + 1/6*ki^2*nu^3*b - 7*ki^2*nu*x*P0*b + 83/6*ki^2*nu*P0^2*b - 35/6*ki^2*nu*P1*b + 7/2*ki^2*nu*T0^2*b + 3*ki^2*nu*T0*b*I2 - 1/2*ki^2*nu*b*I2^2 - nu^2*T0*b - 2*nu*b*b20 + 3/2*nu*b*b02 - 1/4*nu*b*pp - 7/6*nu*b - 7/3*x*P0*T0*b + x*P0*b*I2 + 1/2*x*T1*b - 3/2*x*b*b11 - 4*P0^2*T0*b - 2*P0^2*b*I2 + 6*P0*T1*b - P0*b*b11 + 14/3*P1*T0*b + 2*P1*b*I2 - T2*b
+   terms containing c: 1 :: 2*P0*c
+   terms containing d: 1 :: 3*nu*d
+   terms with j2: 4; of these with a pair variable: 0
+   terms of degree >= 2 in the pair variables: 1 [(2, 0, 0, 0)]

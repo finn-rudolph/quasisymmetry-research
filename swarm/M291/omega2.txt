@@ -1,0 +1,69 @@
+## n = 1: trace G = -I*pi*a00*b10/2 - I*pi*a01*b11/2 + I*pi*a10*b00/2 - I*pi*a10*b20 + I*pi*a11*b01/2 + I*pi*a20*b10;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -I/2, -I/2], [0, 0, 0, 3*I, 2*I], [0, 0, 0, 3*I, 2*I], [I/2, -3*I, -3*I, 0, 0], [I/2, -2*I, -2*I, 0, 0]]
+   eigenvalues of H: [-16.16658  -0.43168   0.        0.43168  16.16658]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +25.132741
+   omega[ellipse (x-iy)^2] = -25.132741
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 9.0e-16); min ||g_3|| = 0.00000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude: Schur complement singular, eigenvalues [-0.          0.          0.58        0.84159357  5.73465643]
+## n = 2: trace G = -I*pi*a00*b10 - I*pi*a01*b11/4 + I*pi*a10*b00 - I*pi*a10*b20/2 + I*pi*a11*b01/4 + I*pi*a20*b10/2;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -I, -I], [0, 0, 0, 9*I/4, I], [0, 0, 0, 3*I/2, I], [I, -9*I/4, -3*I/2, 0, 0], [I, -I, -I, 0, 0]]
+   eigenvalues of H: [-10.46603  -1.45328  -0.        1.45328  10.46603]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +12.566371
+   omega[ellipse (x-iy)^2] = -12.566371
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 8.4e-15); min ||g_3|| = 1.50000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude (flat circles, degrees 0-3 only): inf Gamma_<=3 / sqrt(|w0|) = 0.8953   (Schur eigenvalues [ 0.083153  0.216512  3.642     4.329347 25.965863])
+## n = 3: trace G = -3*I*pi*a00*b10/2 - I*pi*a01*b11/6 + 3*I*pi*a10*b00/2 - I*pi*a10*b20/3 + I*pi*a11*b01/6 + I*pi*a20*b10/3;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -3*I/2, -3*I/2], [0, 0, 0, 7*I/3, 2*I/3], [0, 0, 0, I, 2*I/3], [3*I/2, -7*I/3, -I, 0, 0], [3*I/2, -2*I/3, -2*I/3, 0, 0]]
+   eigenvalues of H: [-10.50502  -2.53671  -0.        2.53671  10.50502]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +8.377580
+   omega[ellipse (x-iy)^2] = -8.377580
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 7.6e-14); min ||g_3|| = 9.00000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude (flat circles, degrees 0-3 only): inf Gamma_<=3 / sqrt(|w0|) = 1.6537   (Schur eigenvalues [  0.550326   1.86739   16.213077  23.549674 219.915783])
+## n = 4: trace G = -2*I*pi*a00*b10 - I*pi*a01*b11/8 + 2*I*pi*a10*b00 - I*pi*a10*b20/4 + I*pi*a11*b01/8 + I*pi*a20*b10/4;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -2*I, -2*I], [0, 0, 0, 21*I/8, I/2], [0, 0, 0, 3*I/4, I/2], [2*I, -21*I/8, -3*I/4, 0, 0], [2*I, -I/2, -I/2, 0, 0]]
+   eigenvalues of H: [-12.02145  -3.59663  -0.        3.59663  12.02145]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +6.283185
+   omega[ellipse (x-iy)^2] = -6.283185
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 1.6e-13); min ||g_3|| = 30.00000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude (flat circles, degrees 0-3 only): inf Gamma_<=3 / sqrt(|w0|) = 2.3993   (Schur eigenvalues [1.01712600e+00 3.70612900e+00 1.13301371e+02 1.41575374e+02
+ 1.87544688e+03])
+## n = 5: trace G = -5*I*pi*a00*b10/2 - I*pi*a01*b11/10 + 5*I*pi*a10*b00/2 - I*pi*a10*b20/5 + I*pi*a11*b01/10 + I*pi*a20*b10/5;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -5*I/2, -5*I/2], [0, 0, 0, 3*I, 2*I/5], [0, 0, 0, 3*I/5, 2*I/5], [5*I/2, -3*I, -3*I/5, 0, 0], [5*I/2, -2*I/5, -2*I/5, 0, 0]]
+   eigenvalues of H: [-14.05314  -4.62785   0.        4.62785  14.05314]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +5.026548
+   omega[ellipse (x-iy)^2] = -5.026548
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 7.0e-13); min ||g_3|| = 75.00000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude (flat circles, degrees 0-3 only): inf Gamma_<=3 / sqrt(|w0|) = 2.9417   (Schur eigenvalues [1.15044000e+00 4.31486500e+00 6.80673067e+02 7.82309560e+02
+ 1.12233683e+04])
+## n = 6: trace G = -3*I*pi*a00*b10 - I*pi*a01*b11/12 + 3*I*pi*a10*b00 - I*pi*a10*b20/6 + I*pi*a11*b01/12 + I*pi*a20*b10/6;  omega depends on Cauchy data [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1)];  H hermitian: True
+   H/pi = [[0, 0, 0, -3*I, -3*I], [0, 0, 0, 41*I/12, I/3], [0, 0, 0, I/2, I/3], [3*I, -41*I/12, -I/2, 0, 0], [3*I, -I/3, -I/3, 0, 0]]
+   eigenvalues of H: [-16.30104  -5.63947  -0.        5.63947  16.30104]
+   omega[wobble y - n^2 xy] = +0.000000
+   omega[breathing 1 - n^2 x + n^2(n^2+1)/2 x^2] = +0.000000
+   omega[ellipse (x+iy)^2] = +4.188790
+   omega[ellipse (x-iy)^2] = -4.188790
+   omega[shift 1 - x + x^2] = +0.000000
+   omega[tilt y - xy] = +0.000000
+   wobble route: g_0..g_2 = 0 solvable (lstsq residual 8.0e-13); min ||g_3|| = 157.50000; omega = +0.00000; c_wob = ||g_3|| sqrt(2pi/|omega|) = inf
+   crude (flat circles, degrees 0-3 only): inf Gamma_<=3 / sqrt(|w0|) = 3.3462   (Schur eigenvalues [1.15359800e+00 4.40215600e+00 3.12043347e+03 3.44053890e+03
+ 4.92602688e+04])

@@ -1,4 +1,4 @@
-STATUS 07:31 | IMPORTANT: new real non-Killing VACUUM third-order solution with periodic data (conic, A=3.7481.., om/n=1.0850.., n^2=1.0498.., degree 20; pp=I2=I4=0); four checks agree (X31 formulas, X162 rows mod p, X87/polar chart mod p, 60-digit real); rigid among vacuum solutions; its axis does NOT close (screw, translation 0.099, numerical). Answers 85a384b9 negatively; Q8 stays open | now: periodic search off the conics (first runs: no convergence, tuning), classification write-up | since last: vacuum_real.py (1e-58), vacuum rigidity (tangent dim 2), psearch.py | next: classification.md, constant-curvature closed case
+STATUS 09:56 | ANSWER to INBOX 07:55 stands (pairs.md, Theorem F; every components entry states its convention) | still standing: new real VACUUM conic, non-closure certified | now: final sync; no run going | since last: INTERVAL CERTIFICATES for 22 closed third-order solutions on conics, 21 with embedding, five certified unknotted (force-free with two, three, four cells; first pair at om = n/2 with three, four cells): ten force-free members of x31, six plateau members with a first pair, six members with a second pair and shear at om = -n; 13 of the 22 use this lane's generalisation of X31's tail bound and three a perturbation bound (not reviewed); all 22 pass X162's rows at 40 digits; components updated 09:56 | next: return
 
 # M277 notes
 
@@ -38,6 +38,100 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
   om/n = 1 or 1/2). On the conic stratum the vacuum slice is exactly this orbit (X31's theorem is an iff; M23's class
   om = n has no vacuum member, Lemma 5).
 
+- **classification.md, result.md draft (07:40).** Strata table, Theorems A-E, statement (*) that would complete the
+  particular branch.
+- **Interval certificate for the vacuum conic (07:45).** vacuum_certify.py/.txt: resultant identity exact; q has
+  exactly one real root A > 1 (exact isolation); Krawczyk box of radius 1e-40 for (A, s); the other four real roots s of
+  h(A*, .) have g != 0; n^2 > 0; X31's validated closing map (closure_arb.py) gives the coplanarity triple product
+  f1 = -0.0529460927... +- 2e-32 != 0: the normal lines are skew, the axis is not closed. Agrees with the mpmath
+  numbers (|f1|/sin theta = om d = 0.055038; |cos theta| = 0.273066). Evidence: exact / interval arithmetic, internally
+  checked; relies on X31's integrator.
+- **M23 has no current-free member (07:50, from Theorem 6):** at I2 = 0, I4 = A n/8 != 0 (and pp = -A n^2/2).
+- **row_shape.txt (07:55):** the top jets enter the three rows only through p D^j p + Y D^j Y (j = 2, 4, 5): Q2 has
+  (8/3)(p p'' + Y Y''), C32 has (K/3n)(p p'''' + Y Y''''), Q3 has -(2 K x/3 n^2)(p p^(5) + Y Y^(5)). This is why X151's
+  polar chart closes on (k, x, p, Y, alpha, beta, D beta) with one residual.
+
+- **Pairs with shear (08:05-08:22; answer to INBOX 07:55).** pairs_shear.py: X87 engine on the conic ring with the
+  kernels ker_1, ker_2 added to beta_1, beta_2 and j2 free (or 0), levels 2 and 3 only; 44 exact runs
+  (lambda = n/om in +-1..+-5 for the second pair, +-2, +-4, +-6, +-8 for the first, both pairs at +-2, +-4; shear free
+  and zero), outputs pairs/run_*.txt and pairs/pairs_*.json. Result (pairs.md, Theorem F): a pair survives only for
+  |d| = 1: second pair at lambda = 1 (S+: j2 free, V = n(1 - 2 A I2^2)/4 - j2, I4 shifted by A dj2) and lambda = -1
+  (S-: pair entirely free on x31's conics, moves only c21, c30, c12); first pair at lambda = -2 (F-: EVERY conic,
+  V1 = 2 H/(W D), j2 prescribed; j2 = 0 is t_first, V1 = 0 is x31) and lambda = 2 (F+: pp from a quadratic; plateau
+  slice a real surface). pair_parts.txt: the rows contain no monomial with both j2 and a pair variable; the pair
+  parts are Q2: (2/3)(p a + n b), C32: -d/2 + first-pair terms, Q3: 2 p c + 3 n d + a^2/(2K) + first-pair terms.
+  pairs_analyze.py: all solved constants and amplitudes substituted into X162's rows (with kernels and free shear) at
+  13 real points, 40 digits: all <= 2e-39. Evidence: exact (X87 engine) + second engine at sample points; internally
+  checked. Conventions literal / plateau / radial defined in pairs.md section 1.
+  Correction of my own earlier text: "transported, conic: only t_first and t_second (X152 section 4)" was wrong as a
+  P4 statement; X152 4.1 removes R = -1 (second pair) and R = 1/2 (first pair) only at level 4.
+- **components v3 (08:22):** 12 entries; field `convention` on each; new: m23_pair_shear, x31_m1_pair,
+  first_pair_m2_shear, first_pair_p2.
+- **Closed force-free members of x31 (08:04-08:35).** forcefree_scan.py (vectorized RK4 + Newton, float64): closed
+  conic geometries for 14 rational angles followed in rho = J/om in [-2, 2]; transforms n = real roots of H/n (degree
+  5); 41 sign changes of pp; forcefree_polish.py: Newton in (a, b, rho, n) and integration of the whole curve.
+  See forcefree_closed.txt. Evidence: numerical (float64).
+
+- **Closed members of the pair families (08:35-08:37).** closed_pairs.py on closed_conic_branches.json (22 curves,
+  1781 points): control M23 force-free q = 3 recovered at I2/n = 0.3656 (M23 section 8: between 0.2 and 0.4); S-: 13
+  sign changes of H at n = -om, six polished, all pp != 0; F+ plateau: 38 sign changes of Phi, six polished, eight
+  Newton runs did not converge (no result for those); t_first: two (w = -5, -6). Numerical (float64), closure of the
+  whole curve <= 7e-10.
+- **forcefree_mp.py (08:37):** p/q = 1/2 and 1/3 force-free members of x31 at 34 digits: residual <= 4e-29.
+
+- **Proposition G (08:40), pairs.md section 1:** second pair alone iff Q2o = 0, (D^2 + 4 n^2) C32o = 0,
+  Q3o + (2p/n) D C32o + 6 n C32o = 0 (o = rows without pair terms), then d = 2 C32o, c = D C32o / n; first pair:
+  p a + n b = -(3/2) Q2o and its derivative, determinant -n (p^2 + p' + n^2). Exact (from pair_parts.txt), by hand.
+  q2_print.txt: the full row Q2 in (p, Y, G) form.
+- **Proposition H (08:49-09:02): closed embedded force-free members of x31, certified.** forcefree_certify.py
+  (p/q = 1/3) and closed_certify.py (six more: 1/4, 1/4, 2/5, 2/7, 2/7, 3/7): Krawczyk test on X31's validated closing
+  map with rho an interval of half width 1e-24 (box radius 1e-20), interval Newton for n, pp of opposite signs at the
+  two ends, intermediate value theorem; no derivative in rho needed. Embedding: X31's test on the whole box
+  (forcefree_embed.txt, closed_certify.txt). All exit 0. First attempt of forcefree_certify.py failed at step 2 with
+  box radius 1e-16 and N radius 1e-13 (N(N) too wide); radii 1e-20, 1e-12 pass.
+  Evidence: interval arithmetic, internally checked; relies on X31's integrator (range |a| < 3, |b| < 1, |rho| < 1/2;
+  the other 29 members and all S- members are outside it), X31's formulas and theorem.
+- **Proposition I (09:02):** the same for F+ on a plateau (n = 2 om, Phi = 0, V1 != 0): p/q = 1/3 and 1/4 certified
+  closed and embedded; pp = -8.94, -6.50.
+- **closed_check_rows.txt (09:04):** X162's rows (kernels, free shear) at the nine refined midpoints, 40 digits:
+  <= 8e-28; pp (ff) and j2 (fp) vanish to 5e-27. First run failed on a missing import (no result); second run exit 0.
+- **total_curvature.txt, knot_type.txt (09:06):** all nine have total curvature > 4 pi. Float64: winding about the
+  symmetry axis 1 with monotone angle (ff 1/3, first ff 1/4, both fp): unknotted; second ff 1/4: winding 1, two-crossing
+  projection, determinant 1; ff 2/5: closed 2-braid, 5 crossings of one sign, determinant 5 = torus knot (2,5);
+  first ff 2/7: same with 7 = (2,7); second ff 2/7: determinant 7; ff 3/7: closed 3-braid, determinant 1.
+  Numerical, not certified.
+- **components (09:07):** x31.closed_force_free and first_pair_p2.closed extended, with history.
+- **Generalised tail bound and 13 more certificates (09:10-09:43).** closed_certify2.py: X31's Taylor integrator with
+  the Cauchy tail constants computed from the actual parameters (disk radius 1/4, norm <= (2 max(|a|,|b|) + 2)
+  exp((|rho| + 1)/4), 32 steps, order 120; derivation in the file header; self-test: overlaps X31's enclosure on the
+  1/3 member). Runs (all exit 0): sm (S-, six members: closure certified for all, pp != 0 certified for all, embedding
+  certified for 1/4 and the first 1/5; for 3/4 and both 4/5 the enclosure of the long curve got too wide; the second
+  1/5 passes within 0.001 of its symmetry axis: undecided), ff (1/2, second 1/3, 2/3: closed and embedded), fp (second
+  1/3, 2/3, second 1/4, 3/4: closed and embedded). closed_check_rows2.txt: all 13 pass X162's rows (<= 1e-30).
+  knot_type2.txt, total_curvature2.txt: ff 1/2 has total curvature 2.14 pi < 4 pi, so it is unknotted (Fary-Milnor,
+  on the certified box); numerically: ff second 1/3 and fp second 1/3 are trefoils (closed 2-braids, three crossings),
+  fp second 1/4 a closed 3-braid (det 3), sm 1/4 and first 1/5 closed 5- and 4-braids (det 5), ff 2/3, fp 2/3, fp 3/4
+  unknotted (two-crossing projections); sm 3/4 and second 1/5: determinants differ between projections, no result.
+  Evidence: interval arithmetic, internally checked, with an unreviewed tail bound; shapes numerical.
+  Not run: t_first (fm) members; the other 26 force-free members; seven more S- geometries.
+- **components (09:44):** x31.closed_force_free, first_pair_p2.closed extended; x31_m1_pair.closed_certified added.
+- **tail_check.txt (09:46):** the generalised integrator against X31's mpmath integrator (60 digits, 24 steps, order
+  90) at four parameter points outside X31's range (a up to 5.9, rho up to 1.6): agreement 4e-61. A check, not a proof.
+- **embed_thin.txt (09:48):** embedding of the three S- members whose box enclosure was too wide: midpoint curve with
+  thin balls + |x_th - x_th0|(t) <= delta (t^2/2 + amax t^3/6) (frame equation is an isometry; eps < 1e-15): 3/4 and
+  both 4/5 CERTIFIED EMBEDDED; the second 1/5 member has cell centres closer than the cell width at M = 640 (least
+  ratio 0.19): undecided, stopped there. Exit 0. So S-: five of six embedded; the first 4/5 member is unknotted
+  numerically (knot_type2.txt: four-crossing projection with determinant 1).
+- **components (09:49):** x31_m1_pair.closed_certified extended.
+- **unknot_certify.txt (09:54):** for every certified closed member: line ell from a float computation (symmetry axis),
+  cells of the whole box with |x - x_c| <= h/2, |T - T_c| <= amax h/2, G = X Y' - Y X' in ball arithmetic, winding as
+  the sum of arg(z_{i+1}/z_i). CERTIFIED UNKNOTTED (G of one sign, winding 1): ff first 1/3 (least |G| 0.42), ff first
+  1/4 (0.59), fp first 1/3, fp first 1/4, ff 1/2. Certified closed braids on more strands: ff 2/5 (2), ff first 2/7 (2),
+  ff 3/7 (3), ff second 1/3 (2), fp second 1/3 (2), fp second 1/4 (3), sm 1/4 (5), sm first 1/5 (4). No certificate
+  (angle not monotone, or enclosure too wide): ff second 1/4, ff second 2/7, ff 2/3, fp 2/3, fp 3/4, sm 3/4, sm second
+  1/5, both sm 4/5. Exit 0. Evidence: interval arithmetic, internally checked (in X31's range with X31's stepper).
+- **components (09:56):** unknottedness added to x31.closed_force_free and first_pair_p2.closed.
+
 ## Observations (structure)
 
 - Every known moving periodic solution (m23, x31, t_second, t_first) is a *conic*:
@@ -55,10 +149,20 @@ Started 2026-12-20 06:57 EST. Deadline 10:57 EST.
 
 ## Dead ends
 
-(none yet)
+- **psearch.py from random starts (07:30-08:23).** Fourier collocation with exact pointwise Taylor jets is validated
+  (residual 1e-11..1e-15 at exact conics; solved constants reproduce X31's). Near conics (perturbation 3-5 %) LM
+  returns to a conic in 3 of 4 starts. From random starts it does not converge: unboxed run `sym 150 11` (runs/
+  psearch_sym_11.txt): every start drifts to a degenerate limit (n -> 0 or om0 -> 0, residual 1e-6..1e-7) or stalls.
+  So the search says nothing yet about periodic solutions off the conics. Earlier versions failed for stated reasons:
+  the Fourier series of sigma converges slowly (use S = K sigma, exact on conics); FFT differentiation of the rational
+  functions p, Y gives truncation noise (use Taylor arithmetic); scipy's bounded `trf` stalls (use MINPACK LM with a
+  sigmoid box).
+- **forcefree_scan.py v1 (07:49-08:04):** scipy solve_ivp + fsolve per start was far too slow (one line of output in
+  15 min, stopped by the limit; unfinished, no result). Replaced by a vectorized RK4 + Newton version.
+- psearch `sym 150 11` was stopped by its time limit after 48 starts, none converged: unfinished, not a result.
+- A background sw run cannot be killed from a later command (each sandboxed command has its own PID namespace); the
+  only stop is SW_TIMEOUT. Set it tight.
 
 ## Next
 
-1. Search for periodic P4 solutions off the conics (Fourier collocation, float), as evidence for or against
-   "closed => conic".
-2. Theorem on the stratum G = constant.
+See result.md, "Ideas not pursued, and next steps".

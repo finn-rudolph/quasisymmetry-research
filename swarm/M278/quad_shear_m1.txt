@@ -1,0 +1,26 @@
+family -1 level 2 raw terms [('Q2', 23)]
+family -1 level 3 raw terms [('C32', 111), ('Q3', 199)]
+--- levels 2, 3 (third order), before pivots: equations 27
+pivot ('Q2', 1, 1) b11 -2*om terms 0
+pivot ('C32', 1, 1) c21 3/2 terms 2
+pivot ('Q2', 2, 0) b02 -2*om^2 terms 2
+pivot ('Q2', -2, 0) b20 16/3*om^2 terms 7
+pivot ('Q2', 0, 0) pp -2/3 terms 8
+pivot ('C32', 2, 0) j2 -1/2 terms 9
+pivot ('Q3', 2, 0) c12 -12*om^2 terms 3
+pivot ('Q3', -2, 0) c30 16*om^2 terms 21
+pivot ('C32', 0, 0) I4 -1 terms 26
+unsolved []
+constraint ('Q3', 0, 0) 25 ['I2'] 288*A^7*om^6 + 576*A^6*om^5*I2 + 312*A^5*om^6 + 432*A^5*om^4*I2^2 - 24*A^4*om^5*I2 + 32*A^4*om^4 + 144*A^4*om^3*I2^3 - 288*A^3*om^6 - 330*A^3*om^4*I2^2 + 32*A^3*om^3*I2 + 18*A^3*om^2*I2^4 - 600*A^2*om^5*I2 - 135*A^2*om^4 - 156*A^2*om^3*I2^3 + 8*A^2*om^2*I2^2 - 312*A*om^6 - 102*A*om^4*I2^2 - 32*A*om^
+family -1 level 4 raw terms [('C42', 722), ('C43', 393), ('Q4', 1052)]
+--- level 4: coefficients of highest weight
+EQ ('C42', 4, 0) terms 1 ['om'] :: 48/5*om^3
+EQ ('C42', 1, 1) terms 9 ['omi', 'A', 'om', 'c03', 'e31', 'e13', 'I2', 'a2C'] :: 6/5*omi*A*I2^2*a2C - 3/5*omi*a2C + 24/5*A^3*om*a2C + 24/5*A^2*I2*a2C - 16/5*A*om*a2C + 18/5*c03 + 18/5*e31 - 12/5*e13 - 4*I2*a2C
+EQ ('C42', 2, 0) terms 63 ['A', 'om', 'e40', 'e22', 'e04', 'I2', 'pp2', 'b2C'] :: -80*A^8*om^9 - 160*A^7*om^8*I2 + 352/5*A^7*om^7 - 120*A^6*om^7*I2^2 + 704/5*A^6*om^6*I2 - 24*A^6*om^5 + 160*A^5*om^8*I2 + 728/5*A^5*om^7 - 40*A^5*om^6*I2^3 + 528/5*A^5*om^5*I2^2 - 48*A^5*om^4*I2 + 160
+EQ ('C43', 3, 1) terms 1 ['om'] :: -16/5*om^2
+EQ ('C43', 1, 1) terms 62 ['omi', 'A', 'om', 'e22', 'e04', 'I2', 'pp2', 'b2C'] :: -2/15*omi*A*I2^2*b2C + 7/15*omi*b2C + 80/3*A^8*om^8 + 160/3*A^7*om^7*I2 - 496/15*A^7*om^6 + 40*A^6*om^6*I2^2 - 992/15*A^6*om^5*I2 + 16/5*A^6*om^4 - 160/3*A^5*om^7*I2 - 884/15*A^5*om^6 + 40/3*A^5*om^5*
+EQ ('C43', 2, 0) terms 9 ['A', 'om', 'c03', 'e31', 'e13', 'I2', 'a2C'] :: 8/15*A^3*om^2*a2C + 8/15*A^2*om*I2*a2C + 16/5*A*om^2*a2C + 2/15*A*I2^2*a2C + 12/5*om*c03 - 3/5*om*e31 + 7/5*om*e13 + 4/3*om*I2*a2C - 4/15*a2C
+EQ ('Q4', 4, 0) terms 1 ['om'] :: 48/5*om^4
+EQ ('Q4', 1, 1) terms 9 ['A', 'om', 'c03', 'e31', 'e13', 'I2', 'a2C'] :: -24/5*A^3*om^2*a2C - 24/5*A^2*om*I2*a2C + 16/5*A*om^2*a2C - 6/5*A*I2^2*a2C - 18/5*om*c03 - 18/5*om*e31 + 12/5*om*e13 + 4*om*I2*a2C + 3/5*a2C
+EQ ('Q4', 2, 0) terms 62 ['A', 'om', 'e40', 'e22', 'I2', 'pp2', 'b2C'] :: -240*A^8*om^10 - 480*A^7*om^9*I2 + 96*A^7*om^8 - 360*A^6*om^8*I2^2 + 192*A^6*om^7*I2 - 648/5*A^6*om^6 + 480*A^5*om^9*I2 + 312*A^5*om^8 - 120*A^5*om^7*I2^3 + 144*A^5*om^6*I2^2 - 1296/5*A^5*om^5*I2 + 48
+PASS: a level-4 coefficient is a nonzero monomial in om, A: no literal fourth-order jet on the omega = -n conic

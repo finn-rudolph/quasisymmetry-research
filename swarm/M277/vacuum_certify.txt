@@ -1,0 +1,20 @@
+0. Res_s(h, g) = c A^2 (A^2 - 1)^2 (A^2 + 1) q(A): True
+   leading coefficients in s: 44*A**4 - 64*A**2 + 84 | 4*A**4 + 96*A**2 + 28 (no common real zero: gcd = 4 )
+2. real roots of q (isolating intervals, exact): [(-3.74812430525, 1), (-0.641078483996, 1), (0.641078483996, 1), (3.74812430525, 1)]
+   exactly one real root with A > 1: True
+1. Krawczyk: |K(box) - center| <= ['[3.8456e-50 +/- 2.55e-55]', '[7.4414e-48 +/- 4.66e-53]'] < radius 1e-40: True
+   => exactly one real zero of (h, g) in the box; the root of q with A > 1 lies in the A-interval: True
+   approximate real roots s of h(A*, s): [np.float64(1.024008474), np.float64(1.085022768), np.float64(1.119393101), np.float64(1.371440342), np.float64(2.403880794)] (all roots: [2.403881 1.37144  1.119393 1.085023 1.024008] )
+   sign changes at the approximate real roots: [True, True, True, True, True]
+   h(A*, s) != 0 on the real line outside the certified intervals (|s| <= 26.99 ): True ; outside that range the leading term dominates (Cauchy bound)
+   g(A*, s) != 0 at every other real root of h(A*, .): [True, True, True, True]
+3. n^2 = [1.04976825022013519823140513554785883954 +/- 4.64e-39] > 0: True
+   n = [1.02458198804201862576059631581042872638 +/- 4.67e-39]
+   om = [1.11169478491584171110931906654767632229 +/- 6.65e-39]
+   J = [0.3265095912609853531189223783539402343 +/- 5.70e-38]
+   Bishop parameters of X31's closing map: a = [2.44042087983084657421495324745 +/- 2.59e-30]  b = [0.331561527096201486036543179203 +/- 1.17e-32]  rho = [0.293704347354389189144232572845 +/- 2.52e-31]
+4. X31's validated closing map at the vacuum conic:
+   f1 (coplanarity triple product of the two normal lines) = [-0.0529460927228381581462886129393 +/- 1.76e-32]
+   f2 = cos(angle) - 1/2 = [-0.226934453666645223858264938935 +/- 4.39e-31]   tail bound [1.0276e-78 +/- 6.58e-84]
+   f1 != 0 (the normal lines are skew: the cell motion is a screw with nonzero translation): True
+CERTIFIED: one real vacuum conic with A > 1; its axis does not close

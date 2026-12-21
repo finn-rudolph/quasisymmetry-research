@@ -1,0 +1,16 @@
+N3i deg_mu 1 ; d/dmu depends only on g: True ; d/dmu = (1458, [(7*g + 1, 1), (938*g^3 + 358*g^2 + 257*g + 27, 1), (2*g - 1, 4), (g + 1, 5)])
+M4r deg_mu 1 ; d/dmu depends only on g: True ; d/dmu = (486, [(7*g + 1, 1), (5776*g^7 + 5680*g^6 - 2194*g^5 - 903*g^4 - 851*g^3 + 119*g^2 + 233*g + 12, 1), (2*g - 1, 2), (g + 1, 4)])
+K M4r 216 (29, 0, 3, 2)
+K N4i 435 (33, 0, 5, 3)
+K M5r 1034 (52, 0, 6, 4)
+K N5i 1034 (52, 0, 6, 4)
+R1 1618 (147, 0, 11, 0) R2 2951 (212, 0, 14, 0) 0.1s
+gcd(R1,R2): terms 86 degrees (g,mu,b,J) (87, 0, 0, 0)
+factors of the gcd: [('g', 2), ('938*g^3 + 358*g^2 + 257*g + 27', 2), ('362*g^4 - 15*g^3 + 33*g^2 - 25*g - 3', 5), ('7*g + 1', 7), ('2*g - 1', 20), ('g + 1', 32)]
+cofactors b-degrees 11 14 ; gcd of cofactors terms 1
+gcd(R1, Res_J(K_M4,K_N5)): degrees (87, 0, 0, 0)
+total 0.2s
+
+real	0m0.366s
+user	0m0.278s
+sys	0m0.053s

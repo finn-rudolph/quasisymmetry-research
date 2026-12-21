@@ -1,0 +1,5 @@
+base values of the six rows at this point (10-digit constants): [-5.555556015224283e-10, 3.334633902341011e-09, -2.7646819944493473e-08, 2.268825767259841e-07, 0.0, 1.1774250197049696e-07]
+singular values of the 6x16 Jacobian in the free constants (c03 excluded): [2.55311834e+03 9.43906381e+01 2.55903804e+01 9.62952189e+00
+ 5.49849425e+00 2.40449195e+00]
+rank 6: True
+row C43: derivatives in the odd constants (b11,c21,e31,e13): [25.26132713023931, -3.024965814133333, 2.4, -1.35]

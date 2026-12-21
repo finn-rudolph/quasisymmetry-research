@@ -1,0 +1,10 @@
+Solov'ev: div B = 0 ; J x B - grad(-10 psi) = [0, 0, 0]
+screw Killing field, helix: rank d(B^i b) = 1, rank d(Y^i F) = 1, rank of both = 1; annihilate B: True True
+   kappa=3/4 tau=3/4 B0=sqrt(2) W_nb=-3*sqrt(2)/4 W_nn=0 W_nb + B0 tau = 0
+B = F e_phi/R, circle: rank d(B^i b) = 1, rank d(Y^i F) = 1, rank of both = 1; annihilate B: True True
+   kappa=1 tau=0 B0=3 W_nb=0 W_nn=0 W_nb + B0 tau = 0
+Solov'ev, psi=(R^2-1)^2+R^2 z^2, F=3: rank d(B^i b) = 2, rank d(Y^i F) = 2, rank of both = 2; annihilate B: True True
+   kappa=1 tau=0 B0=3 W_nb=2 W_nn=0 W_nb + B0 tau = 2
+Solov'ev normal block W (Frenet n,b) = [[0.0, 2.0], [-8.0, 0.0]]
+transport: max |(v_n,v_b) - exp(W t)(0,1)| over 7 times = 1.08e-12  (rotating Frenet frame, tau=0)
+return matrix trace = -1.000000000000, predicted 2 cos(4 T) = -1.000000000000

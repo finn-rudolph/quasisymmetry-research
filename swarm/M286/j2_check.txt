@@ -1,0 +1,119 @@
+== Part A: exact identities
+OK   (A1): B.grad kappa = -d_z r/2 - E_z identically
+OK   [X,B]psi = 0
+OK   Step B: Upsilon_rho has no odd power of psi_z left
+OK   Step B: Upsilon_rho/rho is a polynomial in x
+OK   Step B coefficient x^0 = +-M280 (B)  sign +
+OK   Step B coefficient x^1 = +-M280 (B)  sign +
+OK   Step B coefficient x^2 = +-M280 (B)  sign +
+OK   Step B polynomial = M280's displayed polynomial
+OK   unit (B) x^0 is a constant multiple of the M181 ODE  factor -2
+OK   unit (B) x^1 is a constant multiple of the M181 ODE  factor 1
+OK   unit (B) x^2 is a constant multiple of the M181 ODE  factor -1
+OK   (B') = M280's (B')
+OK   Step C: (X log omega - l k) A/x = M280's (C_Phi) integrand
+OK   (C) unit: integrand = A' /(x-a) + A(aP-2K)/(x-a)^2
+OK   C'(a) x^0: Phi0 * unit(tilde) = general
+OK   C'(a) x^1: Phi0 * unit(tilde) = general
+OK   C'(a) x^2: Phi0 * unit(tilde) = general
+OK   C'(b) c~ = lambda0^2 c
+OK   C'(c) tilde A' = (tilde a1)/(2 tilde A0) when a1 = 2 A0 A'
+OK   C'(c) (C_Phi) dx/sqrt c = lambda0 (C)[tilde] dx/sqrt c~
+OK   Lemma T (*) = rho/2 * unit polynomial of Step B
+OK   Lemma T step 1: d_psi c + xi0 d_rho c = -a1 c/G^2 on (B)
+OK   D4(i) integrand identity on (B)
+OK   D4(ii) integrand identity (no (B) needed)
+OK   D5: K1=0, (aP)_1=0 and unit (B) have no real solution with P0 != 0  []
+== Parts B, C: GS jets on the family meridian; direct return angle on level curves
+-- e=0.3 m=1.0 Phi0=1.7 Phi1=0.6: v=0.0441454103678 K0=3.475008637 P0=7.106885462 a0=0.5072541301  a1*=0.998806437421
+   [a1*] GS n^0 residual 1.84e-40, |N_rho - rho U0/G| 8.04e-41, F-Phi0 0.0, max|XF-Phi1| 1.12e-39, spread of (F2-Phi1 psi2)/psi1^2 3.49e-16
+OK   B1 e=0.3 [a1*] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.3 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  3.49e-16
+FAIL B2 e=0.3 [a1*] p''+Phi2/2 = P1 of (B)  45.8198806494175 vs 45.8198806494175
+FAIL B2 e=0.3 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)  spread 3.0e-17, 23.8758342437563 vs 23.8758342437563
+   [a1*] direct dTheta/dpsi = -4.386761684956134  (C_Phi) = -4.386761684956134  rel 2.64e-25  (cubic term changed: 5.86e-24)
+OK   C e=0.3 [a1*] direct Theta'(0) = (C_Phi)
+   [a1*] lambda0 * D Theta_fam . theta1~ = -4.386761684956133  rel 9.45e-17;  Theta'(0) != 0: -4.3867617
+FAIL C e=0.3 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~
+OK   C e=0.3 shear nonzero at a1*
+   [a1* (other p,a)] GS n^0 residual 1.84e-40, |N_rho - rho U0/G| 8.04e-41, F-Phi0 0.0, max|XF-Phi1| 1.12e-39, spread of (F2-Phi1 psi2)/psi1^2 3.49e-16
+OK   B1 e=0.3 [a1* (other p,a)] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.3 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  3.49e-16
+FAIL B2 e=0.3 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)  45.8198806494175 vs 45.8198806494175
+FAIL B2 e=0.3 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)  spread 3.0e-17, 23.8758342437563 vs 23.8758342437563
+   [a1* (other p,a)] direct dTheta/dpsi = -4.386761684956134  (C_Phi) = -4.386761684956134  rel 2.75e-25  (cubic term changed: 5.93e-24)
+OK   C e=0.3 [a1* (other p,a)] direct Theta'(0) = (C_Phi)
+   [a1*+0.25] GS n^0 residual 1.84e-40, |N_rho - rho U0/G| 8.04e-41, F-Phi0 0.0, max|XF-Phi1| 1.14e-39, spread of (F2-Phi1 psi2)/psi1^2 1.84
+OK   B1 e=0.3 [a1*+0.25] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.3 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  1.84
+FAIL B2 e=0.3 [a1*+0.25] p''+Phi2/2 = P1 of (B)  45.4659018970402 vs 45.8198806494175
+FAIL B2 e=0.3 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)  spread 0.158, 23.7297643291682 vs 23.8758342437563
+   [a1*+0.25] direct dTheta/dpsi = -4.135212826884053  (C_Phi) = -4.135212826884053  rel 2.73e-25  (cubic term changed: 5.58e-24)
+OK   C e=0.3 [a1*+0.25] direct Theta'(0) = (C_Phi)
+   [a1=0] GS n^0 residual 1.84e-40, |N_rho - rho U0/G| 8.04e-41, F-Phi0 0.0, max|XF-Phi1| 1.14e-39, spread of (F2-Phi1 psi2)/psi1^2 7.35
+OK   B1 e=0.3 [a1=0] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+OK   B2 e=0.3 [a1=0] off (B'): order-3 condition fails  7.3478
+   [a1=0] direct dTheta/dpsi = -5.391756160029533  (C_Phi) = -5.391756160029533  rel 1.66e-25  (cubic term changed: 6.61e-24)
+OK   C e=0.3 [a1=0] direct Theta'(0) = (C_Phi)
+-- e=0.5 m=2.5 Phi0=0.8 Phi1=-1.3: v=0.118788983468 K0=1.378784077 P0=1.172677867 a0=0.478580414  a1*=0.125704335737
+   [a1*] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 1.84e-40, spread of (F2-Phi1 psi2)/psi1^2 2.18e-17
+OK   B1 e=0.5 [a1*] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.5 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  2.18e-17
+FAIL B2 e=0.5 [a1*] p''+Phi2/2 = P1 of (B)  1.62564932128489 vs 1.62564932128489
+FAIL B2 e=0.5 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)  spread 4.69e-18, 2.48172525245988 vs 2.48172525245988
+   [a1*] direct dTheta/dpsi = -2.829963887783516  (C_Phi) = -2.829963887783516  rel 8.75e-27  (cubic term changed: 2.54e-24)
+OK   C e=0.5 [a1*] direct Theta'(0) = (C_Phi)
+   [a1*] lambda0 * D Theta_fam . theta1~ = -2.829963887783516  rel 3.4e-17;  Theta'(0) != 0: -2.8299639
+FAIL C e=0.5 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~
+OK   C e=0.5 shear nonzero at a1*
+   [a1* (other p,a)] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 1.84e-40, spread of (F2-Phi1 psi2)/psi1^2 2.18e-17
+OK   B1 e=0.5 [a1* (other p,a)] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.5 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  2.18e-17
+FAIL B2 e=0.5 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)  1.62564932128489 vs 1.62564932128489
+FAIL B2 e=0.5 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)  spread 4.69e-18, 2.48172525245988 vs 2.48172525245988
+   [a1* (other p,a)] direct dTheta/dpsi = -2.829963887783516  (C_Phi) = -2.829963887783516  rel 1.04e-27  (cubic term changed: 2.84e-24)
+OK   C e=0.5 [a1* (other p,a)] direct Theta'(0) = (C_Phi)
+   [a1*+0.25] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 1.84e-40, spread of (F2-Phi1 psi2)/psi1^2 0.716
+OK   B1 e=0.5 [a1*+0.25] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.5 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  0.716
+FAIL B2 e=0.5 [a1*+0.25] p''+Phi2/2 = P1 of (B)  1.59330702014591 vs 1.62564932128489
+FAIL B2 e=0.5 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)  spread 0.154, 2.46173449259865 vs 2.48172525245988
+   [a1*+0.25] direct dTheta/dpsi = -2.368854613156088  (C_Phi) = -2.368854613156088  rel 9.1e-27  (cubic term changed: 2.04e-24)
+OK   C e=0.5 [a1*+0.25] direct Theta'(0) = (C_Phi)
+   [a1=0] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 1.84e-40, spread of (F2-Phi1 psi2)/psi1^2 0.36
+OK   B1 e=0.5 [a1=0] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+OK   B2 e=0.5 [a1=0] off (B'): order-3 condition fails  0.36024
+   [a1=0] direct dTheta/dpsi = -3.061817628060347  (C_Phi) = -3.061817628060347  rel 8.08e-27  (cubic term changed: 2.8e-24)
+OK   C e=0.5 [a1=0] direct Theta'(0) = (C_Phi)
+-- e=0.85 m=1.2 Phi0=1.0 Phi1=0.0: v=0.316706282597 K0=0.815833526 P0=1.615549953 a0=0.09909327801  a1*=1.5667759435
+   [a1*] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 6.27e-40, spread of (F2-Phi1 psi2)/psi1^2 1.14e-14
+OK   B1 e=0.85 [a1*] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.85 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  1.14e-14
+FAIL B2 e=0.85 [a1*] p''+Phi2/2 = P1 of (B)  3.9150024775754 vs 3.9150024775754
+FAIL B2 e=0.85 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)  spread 4.4e-16, 3.0748656157857 vs 3.0748656157857
+   [a1*] direct dTheta/dpsi = -8.761315464699386  (C_Phi) = -8.761315464699386  rel 8.55e-24  (cubic term changed: 6.12e-21)
+OK   C e=0.85 [a1*] direct Theta'(0) = (C_Phi)
+   [a1*] lambda0 * D Theta_fam . theta1~ = -8.761315464699384  rel 2.44e-16;  Theta'(0) != 0: -8.7613155
+FAIL C e=0.85 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~
+OK   C e=0.85 shear nonzero at a1*
+   [a1* (other p,a)] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 6.27e-40, spread of (F2-Phi1 psi2)/psi1^2 1.14e-14
+OK   B1 e=0.85 [a1* (other p,a)] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.85 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  1.14e-14
+FAIL B2 e=0.85 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)  3.9150024775754 vs 3.9150024775754
+FAIL B2 e=0.85 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)  spread 4.4e-16, 3.0748656157857 vs 3.0748656157857
+   [a1* (other p,a)] direct dTheta/dpsi = -8.761315464699386  (C_Phi) = -8.761315464699386  rel 1.4e-23  (cubic term changed: 5.95e-21)
+OK   C e=0.85 [a1* (other p,a)] direct Theta'(0) = (C_Phi)
+   [a1*+0.25] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 3.33e-40, spread of (F2-Phi1 psi2)/psi1^2 26.3
+OK   B1 e=0.85 [a1*+0.25] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+FAIL B2 e=0.85 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant  26.3
+FAIL B2 e=0.85 [a1*+0.25] p''+Phi2/2 = P1 of (B)  3.8741060719826 vs 3.9150024775754
+FAIL B2 e=0.85 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)  spread 1.02, 3.08707727170917 vs 3.0748656157857
+   [a1*+0.25] direct dTheta/dpsi = -4.474630175285628  (C_Phi) = -4.474630175285628  rel 1.65e-23  (cubic term changed: 5.82e-21)
+OK   C e=0.85 [a1*+0.25] direct Theta'(0) = (C_Phi)
+   [a1=0] GS n^0 residual 9.18e-41, |N_rho - rho U0/G| 3.44e-41, F-Phi0 0.0, max|XF-Phi1| 6.27e-40, spread of (F2-Phi1 psi2)/psi1^2 165.0
+OK   B1 e=0.85 [a1=0] GS 2-jet: F=Phi0 and XF=Phi1 on S0
+OK   B2 e=0.85 [a1=0] off (B'): order-3 condition fails  164.92
+   [a1=0] direct dTheta/dpsi = -35.62641701993864  (C_Phi) = -35.62641701993864  rel 9.21e-23  (cubic term changed: 4.63e-21)
+OK   C e=0.85 [a1=0] direct Theta'(0) = (C_Phi)
+largest relative difference direct vs (C_Phi): 9.21e-23
+FAILED: ['B2 e=0.3 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.3 [a1*] p''+Phi2/2 = P1 of (B)", 'B2 e=0.3 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)', "C e=0.3 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~", 'B2 e=0.3 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.3 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)", 'B2 e=0.3 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)', 'B2 e=0.3 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.3 [a1*+0.25] p''+Phi2/2 = P1 of (B)", 'B2 e=0.3 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)', 'B2 e=0.5 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.5 [a1*] p''+Phi2/2 = P1 of (B)", 'B2 e=0.5 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)', "C e=0.5 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~", 'B2 e=0.5 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.5 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)", 'B2 e=0.5 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)', 'B2 e=0.5 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.5 [a1*+0.25] p''+Phi2/2 = P1 of (B)", 'B2 e=0.5 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)', 'B2 e=0.85 [a1*] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.85 [a1*] p''+Phi2/2 = P1 of (B)", 'B2 e=0.85 [a1*] X kappa constant on S0 and = K1 of (B) (Step A)', "C e=0.85 D4(ii)+C'(c): direct Theta'(0) = lambda0 D Theta_fam theta1~", 'B2 e=0.85 [a1* (other p,a)] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.85 [a1* (other p,a)] p''+Phi2/2 = P1 of (B)", 'B2 e=0.85 [a1* (other p,a)] X kappa constant on S0 and = K1 of (B) (Step A)', 'B2 e=0.85 [a1*+0.25] order 3 at a1*: (F2-Phi1psi2)/psi1^2 constant', "B2 e=0.85 [a1*+0.25] p''+Phi2/2 = P1 of (B)", 'B2 e=0.85 [a1*+0.25] X kappa constant on S0 and = K1 of (B) (Step A)']

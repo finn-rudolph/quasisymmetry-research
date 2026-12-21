@@ -1,0 +1,28 @@
+iteration 0: residual 6.32e-11
+iteration 1: residual 0.031
+iteration 2: residual 0.00208
+iteration 3: residual 0.00136
+iteration 4: residual 3.67e-5
+iteration 5: residual 1.11e-5
+iteration 6: residual 1.21e-6
+iteration 7: residual 4.67e-7
+iteration 8: residual 4.09e-7
+iteration 9: residual 3.0e-7
+iteration 10: residual 2.12e-7
+iteration 11: residual 1.47e-7
+iteration 12: residual 1.13e-7
+iteration 13: residual 6.18e-8
+iteration 14: residual 5.75e-8
+iteration 15: residual 7.29e-10
+iteration 16: residual 7.71e-9
+iteration 17: residual 2.52e-9
+iteration 18: residual 6.76e-10
+iteration 19: residual 2.75e-10
+iteration 20: residual 1.31e-10
+iteration 21: residual 7.51e-11
+iteration 22: residual 4.79e-11
+iteration 23: residual 3.29e-11
+iteration 24: residual 2.39e-11
+final residual 1.8e-11
+harmonics 1..8 of |W|^2: 1.03e-10, 6.2e-12, 3.15e-14, 2.31e-12, 3.95e-15, 1.7e-18, 1.74e-24, 1.67e-23
+|d_1..d_4| = 0.299242, 0.0316604, 5.39522e-5, 1.41421

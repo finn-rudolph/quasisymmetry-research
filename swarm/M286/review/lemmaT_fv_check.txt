@@ -1,0 +1,43 @@
+== Part 1: Lemma T in t-form with the explicit boundary term
+-- closure locus: m=1.3 e=0.45 v=0.097104055273  K0=1.731447639 P0=2.799696542 a0=0.3333957401  theta1=(8.378115197, 11.75745109, 0.9186728764)
+OK   [closure locus] theta1 solves unit (B)
+OK   [closure locus] shape map inverts V at s=0
+OK   [closure locus] L = P m/2
+OK   [closure locus] g=f: pointwise d_s[g w] = (T g) w - Q_g'  3.09e-32
+OK   [closure locus] g=f: explicit Q_g = (xi - xi0) g c^-1/2  1.1e-31
+OK   [closure locus] g=f: I_g'(0) = int (T g) w  -8.13147312990008e-33 vs -1.32680548925496e-40
+OK   [closure locus] D4(i): DI . theta1 = 2 I_f'(0) = 0  -1.63e-32
+OK   [closure locus] g=sqrt(a)/rho: pointwise d_s[g w] = (T g) w - Q_g'  6.11e-33
+OK   [closure locus] g=sqrt(a)/rho: explicit Q_g = (xi - xi0) g c^-1/2  3.73e-32
+OK   [closure locus] g=sqrt(a)/rho: I_g'(0) = int (T g) w  -2.35729798723351 vs -2.35729798723351
+OK   [closure locus] D4(ii): D Theta_fam . theta1 = A' I1 + A0 (a0 P0 - 2 K0) I2  -4.71459597446703 vs -4.71459597446703
+OK   [closure locus] shear (C) nonzero  -4.714595974
+OK   [closure locus] g=generic: pointwise d_s[g w] = (T g) w - Q_g'  1.71e-32
+OK   [closure locus] g=generic: explicit Q_g = (xi - xi0) g c^-1/2  3.51e-31
+OK   [closure locus] g=generic: I_g'(0) = int (T g) w  -6.37732090326803 vs -6.37732090326803
+-- off closure: m=0.8 e=0.6 v=0.25  K0=1.106244197 P0=3.160697706 a0=0.2045954046  theta1=(7.263307372, 14.98501499, 2.282069529)
+OK   [off closure] theta1 solves unit (B)
+OK   [off closure] shape map inverts V at s=0
+OK   [off closure] L = P m/2
+OK   [off closure] g=f: pointwise d_s[g w] = (T g) w - Q_g'  3.32e-32
+OK   [off closure] g=f: explicit Q_g = (xi - xi0) g c^-1/2  1.07e-31
+OK   [off closure] g=f: I_g'(0) = int (T g) w  -3.75473252520954e-32 vs 4.32675993891025e-40
+OK   [off closure] D4(i): DI . theta1 = 2 I_f'(0) = 0  -7.51e-32
+OK   [off closure] g=sqrt(a)/rho: pointwise d_s[g w] = (T g) w - Q_g'  2.8e-32
+OK   [off closure] g=sqrt(a)/rho: explicit Q_g = (xi - xi0) g c^-1/2  4.14e-32
+OK   [off closure] g=sqrt(a)/rho: I_g'(0) = int (T g) w  -3.92576727200012 vs -3.92576727200012
+OK   [off closure] D4(ii): D Theta_fam . theta1 = A' I1 + A0 (a0 P0 - 2 K0) I2  -7.85153454400024 vs -7.85153454400024
+OK   [off closure] g=generic: pointwise d_s[g w] = (T g) w - Q_g'  3.98e-32
+OK   [off closure] g=generic: explicit Q_g = (xi - xi0) g c^-1/2  2.67e-31
+OK   [off closure] g=generic: I_g'(0) = int (T g) w  -5.78999888683628 vs -5.78999888683628
+== Part 2: Lemma FV on a generic planar family
+   omega=A(psi)/(rho G): d/dt int = 0.579257839805943, lam' int (X om - l k om) dl = 0.579257839805943, max |beta| = 0.1349
+OK   FV omega=A(psi)/(rho G): first variation formula  rel 5.6e-25
+OK   FV omega=A(psi)/(rho G): control with +l k fails
+   omega=generic: d/dt int = 4.54041663597422, lam' int (X om - l k om) dl = 4.54041663597422, max |beta| = 0.1349
+OK   FV omega=generic: first variation formula  rel 1.06e-24
+OK   FV omega=generic: control with +l k fails
+== Part 3: Jacobian of the shape map
+OK   det DV = (-P^6/128)(-2m^2) * (+-Vandermonde)  ratio 1
+OK   c(.;V) vanishes at the three roots
+ALL OK

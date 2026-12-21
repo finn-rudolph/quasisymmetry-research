@@ -1,0 +1,22 @@
+1. radial equation at n = 0: residual_d = [(D + omega R) beta - p_psi (S - <S>)]_d
+   degree 1: D beta_1 = -2 pp u  => pp = 0, beta_1 constant
+   degree 2 (pp = 0): D beta_2 = 0
+   degree 3: D beta_3 + q (j2 R beta_1 + 2 pp2 u) = 0  => j2 B10 = 0, j2 B01 = -2 pp2, beta_3 constant
+   degree 4: D beta_4 + q [j2 R beta_2 - pp2 (S_2 - <S_2>)] = 0           => (R4)_0 of M294 §1
+   degree 5: D beta_5 + q [j2 R beta_3 + j4 q R beta_1 - pp2 S_3 + 2 pp4 q u] = 0 => (R5_0)_0 of M294 §1
+2. m=2: c_0 = (2k/3) f_2' + rest, rest reads only []: f_2' = const = 0
+2. m=3: c_0 = (3k/4) f_3' + rest, rest reads only []: f_3' = const = 0
+2. m=4: c_0 = (4k/5) f_4' + rest, rest reads only ['F2_0']: f_4' = const = 0
+3. m=2: {B01: 0, B10: 0}  (then j2 B01 = -2 pp2 gives pp2 = 0)
+   m=3: {I4: j2*(k**4*s**2 + k**4 + 1)/(2*k**2), a11: j2*(k**4*s**2 - k**4 + 1)/k**2, a20: a02 - 2*j2*k**2*s}
+   = M278: B2c = -j2 k^2 sigma, B2d = j2 (k^4 sigma^2 - k^4 + 1)/(2k^2), 2 I4 = j2 (k^-2 + k^2 (1 + sigma^2))
+   m=4: beta_3 matrix [[0, 1/5, 0, 0], [-3/5, 0, 2/5, 0], [0, -2/5, 0, 3/5], [0, 0, -1/5, 0]] det 9/625
+      a03 = j2*(-20*F2_0*k**3*s + 14*b02*k**4*s**2 + 14*b02 - 20*b11*k**4*s + 26*b20*k**4 - 20*b20 - 10*k**4*s**2 - 33*k**4 + 10)/(3*k**2)
+      a12 = j2*(-2*F2_0*k**3 + 4*b02*k**4*s + 7*b11*k**4*s**2 - 2*b11*k**4 + 7*b11 - 14*b20*k**4*s + 5*k**4*s)/k**2
+      a21 = j2*(-4*F2_0*k**3*s + 2*b02*k**4*s**2 + 2*b02 - 8*b11*k**4*s + 14*b20*k**4 - 4*b20 - 2*k**4*s**2 - 15*k**4 + 2)/k**2
+      a30 = j2*(-14*F2_0*k**3 + 20*b02*k**4*s + 13*b11*k**4*s**2 - 10*b11*k**4 + 13*b11 - 26*b20*k**4*s - k**4*s)/(3*k**2)
+4. (R4)_0 on the fibre (pp2 = 0): j2 R beta_2 = 0 <=> j2 B2c = j2 B2d = 0
+   j2 != 0, k > 0 real: [{k: 1, s: 0}]
+   (R5_0)_0 at k = 1, sigma = 0, j2 != 0 (beta_1 = pp2 = 0): j2 R beta_3 = -2 pp4 q u <=> [{F2_0: 0, b02: 3*b20 - 2, b11: 0, pp4: -8*b20*j2**2 + 17*j2**2/2}]
+   GS values (gs0.txt) b20 = 1-C, b02 = 1-3C, b11 = f2 = 0 satisfy it: [0, 0, 0, 0]
+PASS circle_mine

@@ -169,7 +169,7 @@ def prove(k):
     for j,y in ps[k].items():
         if len(y)>150:s+='set_option maxRecDepth 16384 in\n'
         if len(y)>64:s+=beat(32 if k in ('R40','R42') else 3,'elaborate the projected polynomial with its scalar coefficients')
-        s+=f"""def {name(k,j)} (z : Jet F) : F := {poly(r,y,smooth)}
+        s+=f"""def {name(k,j)} (z : Jet F) : F := {poly(r,y,smooth,'F')}
 
 """
     def tag(j):return 'terms'+k+'_'+indexcap(j)
@@ -181,7 +181,7 @@ def prove(k):
         t=name(k,j)
         names=sorted(ns[j])+[n]+([t] if f else [])
         sz=len(inp[j])+len(f or [])+len(co or [])
-        eq='linear_combination ('+poly(r,co,smooth)+')*d.data.flow.unit' if co else 'all_goals ring'
+        eq='linear_combination ('+poly(r,co,smooth,'F')+')*d.data.flow.unit' if co else 'all_goals ring'
         if len(inp[j])>150:s+='set_option maxRecDepth 16384 in\n'
         if len(inp[j])>64:s+=beat(2,'elaborate the sum of recurrence products')
         s+=f"""def {n} (z : Jet F) : F := {ssum(inp[j])}

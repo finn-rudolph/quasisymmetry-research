@@ -1,0 +1,108 @@
+## n = 0
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0
+        free low combination: 1*x^0y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  12; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0
+        free low combination: 1*x^0y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)  10; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0
+        free low combination: 1*x^0y^1
+   residual = O(rho^5)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0
+        free low combination: 1*x^0y^1
+## n = 1
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -1*x^1y^0 + 1*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -1*x^1y^0 + 1*x^2y^0
+        free low combination: 1*x^0y^1 + -1*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  12; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -1*x^1y^0 + 1*x^2y^0
+        free low combination: 1*x^0y^1 + -1*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)  10; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -1*x^1y^0 + 1*x^2y^0
+        free low combination: 1*x^0y^1 + -1*x^1y^1
+   residual = O(rho^5)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -1*x^1y^0 + 1*x^2y^0
+        free low combination: 1*x^0y^1 + -1*x^1y^1
+## n = 2
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -4*x^1y^0 + 4*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -4*x^1y^0 + -6*x^0y^2 + 10*x^2y^0
+        free low combination: 1*x^0y^1 + -4*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  11; low-degree (<=2) content dim 1 of 6
+        free low combination: 1*x^0y^1 + -4*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 0 of 6
+   residual = O(rho^5)      kernel dim (jets <= 8)   6; low-degree (<=2) content dim 0 of 6
+## n = 3
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -9*x^1y^0 + 9*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -9*x^1y^0 + -36*x^0y^2 + 45*x^2y^0
+        free low combination: 1*x^0y^1 + -9*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  11; low-degree (<=2) content dim 1 of 6
+        free low combination: 1*x^0y^1 + -9*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 0 of 6
+   residual = O(rho^5)      kernel dim (jets <= 8)   6; low-degree (<=2) content dim 0 of 6
+## n = 4
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -16*x^1y^0 + 16*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -16*x^1y^0 + -120*x^0y^2 + 136*x^2y^0
+        free low combination: 1*x^0y^1 + -16*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  11; low-degree (<=2) content dim 1 of 6
+        free low combination: 1*x^0y^1 + -16*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 0 of 6
+   residual = O(rho^5)      kernel dim (jets <= 8)   6; low-degree (<=2) content dim 0 of 6
+## n = 5
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -25*x^1y^0 + 25*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -25*x^1y^0 + -300*x^0y^2 + 325*x^2y^0
+        free low combination: 1*x^0y^1 + -25*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  11; low-degree (<=2) content dim 1 of 6
+        free low combination: 1*x^0y^1 + -25*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 0 of 6
+   residual = O(rho^5)      kernel dim (jets <= 8)   6; low-degree (<=2) content dim 0 of 6
+## n = 6
+   residual not imposed     kernel dim (jets <= 8)  17; low-degree (<=2) content dim 5 of 6
+   residual = O(rho^1)      kernel dim (jets <= 8)  16; low-degree (<=2) content dim 4 of 6
+        free low combination: 1*x^0y^0 + -36*x^1y^0 + 36*x^2y^0
+        free low combination: 1*x^0y^1
+        free low combination: 1*x^0y^2 + -1*x^2y^0
+        free low combination: 1*x^1y^1
+   residual = O(rho^2)      kernel dim (jets <= 8)  14; low-degree (<=2) content dim 2 of 6
+        free low combination: 1*x^0y^0 + -36*x^1y^0 + -630*x^0y^2 + 666*x^2y^0
+        free low combination: 1*x^0y^1 + -36*x^1y^1
+   residual = O(rho^3)      kernel dim (jets <= 8)  11; low-degree (<=2) content dim 1 of 6
+        free low combination: 1*x^0y^1 + -36*x^1y^1
+   residual = O(rho^4)      kernel dim (jets <= 8)   8; low-degree (<=2) content dim 0 of 6
+   residual = O(rho^5)      kernel dim (jets <= 8)   6; low-degree (<=2) content dim 0 of 6

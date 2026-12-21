@@ -1,0 +1,41 @@
+module
+import QS.Data.TransverseEndForceElimination
+import QS.Proofs.TransverseKernelRigidity
+import QS.Proofs.ParticularAlgebraicity
+import QS.Proofs.RankOneCircle
+import QS.Proofs.ParticularConics
+import QS.Proofs.QuarticRigidity
+import QS.Proofs.CubicFirstExclusion
+import QS.Proofs.PressureP6Rigidity
+import QS.Proofs.DefiniteCircle
+import QS.Proofs.AngularRigidity
+import QS.Proofs.ForceFreeProfile
+import QS.Proofs.PressureRigidity
+import QS.Proofs.TransverseKernelRigidity_witness
+import QS.Proofs.ParticularAlgebraicity_witness
+import QS.Proofs.TransverseInvCorrect
+import QS.Proofs.TransverseEndFastGlobal
+import QS.Proofs.TransverseInvConstant
+#print axioms QS.TransverseKernelRigidity.proof
+#print axioms QS.ParticularAlgebraicity.proof
+#print axioms QS.RankOneCircle.proof
+#print axioms QS.ParticularConics.proof
+#print axioms QS.QuarticRigidity.proof
+#print axioms QS.CubicFirstExclusion.proof
+#print axioms QS.PressureP6Rigidity.proof
+#print axioms QS.DefiniteCircle.proof
+#print axioms QS.AngularRigidity.proof
+#print axioms QS.ForceFreeProfile.proof
+#print axioms QS.PressureRigidity.proof
+#print axioms QS.TransverseKernelRigidity_witness.proof
+#print axioms QS.ParticularAlgebraicity_witness.proof
+#print axioms QS.RankTransverse.V.Flow.correct
+#print axioms QS.RankTransverse.V.Germ.correct
+#print axioms QS.RankTransverse.V.Path.fastCoefficient
+#print axioms QS.RankTransverse.V.Correct.constant
+#print axioms QS.RankTransverse.V.FastSpin.wforceLowQ
+#print axioms QS.RankTransverse.V.FastSpin.wforceLowC
+#print axioms QS.RankTransverse.V.FastSpin.wforceLowM
+#print axioms QS.RankTransverse.V.FastSpin.wforceLowN
+#print axioms QS.RankTransverse.V.FastSpin.wstripQone
+#print axioms QS.RankTransverse.V.FastSpin.wstripFinish

@@ -1,0 +1,10 @@
+c20 terms 2 agree
+c21 terms 1 agree
+c30 terms 11 agree
+c31 terms 5 agree
+c32 terms 7 agree
+c40 terms 30 agree
+c41 terms 25 agree
+c42 terms 26 agree
+c43 terms 12 agree
+PASS: free-axis engine on the circle = circle0.py (constant beta, I2 = 0)

@@ -1,0 +1,40 @@
+Phi (F+ plateau): terms 117
+closed conic branches: 22 | points: 1781
+
+== control M23 force-free: 26 sign changes on the closed conic geometries
+   p/q = 1/3: A = 2.514196235, om = 1.170533133, J = -0.672428238 (rho = -0.574463); n = om, I2/n = rho = -0.57446322, pp = 0; |x(L) - x(0)| = 7.2e-13, diameter 2.347, least distance of non-neighbours 0.3322 (embedded on this grid)
+   p/q = 1/3: A = 1.965108366, om = 0.810896282, J = 0.296425642 (rho = 0.365553); n = om, I2/n = rho = 0.36555309, pp = 0; |x(L) - x(0)| = 2.3e-12, diameter 2.498, least distance of non-neighbours 0.0196 (self-intersecting or nearly)
+   p/q = 2/3: A = 3.854210227, om = 0.559771130, J = -0.523549011 (rho = -0.935291); n = om, I2/n = rho = -0.93529120, pp = 0; |x(L) - x(0)| = 1.1e-10, diameter 3.309, least distance of non-neighbours 0.4866 (embedded on this grid)
+   p/q = 2/3: A = 2.780815712, om = 0.429350210, J = 0.225189552 (rho = 0.524489); n = om, I2/n = rho = 0.52448921, pp = 0; |x(L) - x(0)| = 1.6e-10, diameter 2.932, least distance of non-neighbours 0.1721 (embedded on this grid)
+   p/q = 1/4: A = 1.933013736, om = 1.277931727, J = -0.945459665 (rho = -0.739836); n = om, I2/n = rho = -0.73983582, pp = 0; |x(L) - x(0)| = 3.3e-13, diameter 3.134, least distance of non-neighbours 0.3070 (embedded on this grid)
+   p/q = 1/4: A = 1.411147527, om = 0.664651832, J = 0.218720186 (rho = 0.329075); n = om, I2/n = rho = 0.32907483, pp = 0; |x(L) - x(0)| = 4.3e-12, diameter 3.852, least distance of non-neighbours 0.4358 (embedded on this grid)
+
+== S- (x31_m1_pair): 13 sign changes on the closed conic geometries
+   p/q = 1/4: A = 1.160675859, om = 0.435369773, J = 0.520339648 (rho = 1.195167); n = -0.43536977, I2 = -0.49030672, pp = -0.224536, j2 = -0.077171, I4 = -2.057891, w = -2.000; |x(L) - x(0)| = 3.8e-12, diameter 3.427, least distance of non-neighbours 0.1075 (embedded on this grid)
+   p/q = 3/4: A = 1.629621263, om = 0.339794803, J = 0.324245259 (rho = 0.954238); n = -0.33979480, I2 = -0.78322841, pp = 0.227496, j2 = -0.002095, I4 = -3.016728, w = -2.000; |x(L) - x(0)| = 1.1e-10, diameter 3.236, least distance of non-neighbours 0.1811 (embedded on this grid)
+   p/q = 1/5: A = 1.025220770, om = 0.625341418, J = 0.610887278 (rho = 0.976886); n = -0.62534142, I2 = -0.67133874, pp = -0.770996, j2 = -3.350006, I4 = -5.567998, w = -2.500; |x(L) - x(0)| = 2.0e-12, diameter 2.360, least distance of non-neighbours 0.2311 (embedded on this grid)
+   p/q = 1/5: A = 1.133562022, om = 0.451100145, J = 0.544208677 (rho = 1.206403); n = -0.45110015, I2 = -0.47849131, pp = -0.284453, j2 = -0.184432, I4 = -2.120505, w = -2.500; |x(L) - x(0)| = 4.7e-12, diameter 3.637, least distance of non-neighbours 0.0022 (self-intersecting or nearly)
+   p/q = 4/5: A = 1.618404708, om = 0.336228323, J = -0.120979721 (rho = -0.359814); n = -0.33622832, I2 = -1.20928672, pp = 0.417152, j2 = -0.420222, I4 = -3.899289, w = -2.500; |x(L) - x(0)| = 5.3e-10, diameter 7.013, least distance of non-neighbours 0.5339 (embedded on this grid)
+   p/q = 4/5: A = 1.583769248, om = 0.283732338, J = 0.460027431 (rho = 1.621343); n = -0.28373234, I2 = -0.43870567, pp = -0.000809, j2 = 0.605311, I4 = -1.125102, w = -2.500; |x(L) - x(0)| = 6.4e-10, diameter 5.237, least distance of non-neighbours 0.2177 (embedded on this grid)
+
+== F+ plateau (first_pair_p2): 38 sign changes on the closed conic geometries
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/2: Newton did not converge; no result
+   p/q = 1/3: A = 2.081924010, om = 0.933741968, J = -0.322949969 (rho = -0.345866); n = 1.86748394, I2 = 1.62102985, pp = -8.943926, V1 = 6.895809, j2 = 0, w = 3.000; |x(L) - x(0)| = 1.5e-12, diameter 2.736, least distance of non-neighbours 0.4138 (embedded on this grid)
+   p/q = 1/3: A = 1.379673812, om = 0.787471305, J = 0.663502231 (rho = 0.842573); n = 1.57494261, I2 = 1.74995577, pp = -4.759657, V1 = 4.552038, j2 = 0, w = 3.000; |x(L) - x(0)| = 9.3e-13, diameter 2.291, least distance of non-neighbours 0.4930 (embedded on this grid)
+   p/q = 2/3: Newton did not converge; no result
+   p/q = 2/3: A = 3.243433250, om = 0.493570404, J = -0.352226081 (rho = -0.713629); n = 0.98714081, I2 = 1.24863658, pp = -1.089023, V1 = 1.759957, j2 = 0, w = 3.000; |x(L) - x(0)| = 1.5e-10, diameter 3.571, least distance of non-neighbours 0.4314 (embedded on this grid)
+   p/q = 1/4: A = 1.497426067, om = 0.868711988, J = -0.409760422 (rho = -0.471687); n = 1.73742398, I2 = 0.89107155, pp = -6.504596, V1 = 3.743719, j2 = 0, w = 4.000; |x(L) - x(0)| = 1.6e-12, diameter 4.242, least distance of non-neighbours 0.4478 (embedded on this grid)
+   p/q = 1/4: A = 1.218312027, om = 0.675286108, J = 0.563228205 (rho = 0.834059); n = 1.35057222, I2 = 1.38593739, pp = -2.315762, V1 = 2.486956, j2 = 0, w = 4.000; |x(L) - x(0)| = 1.9e-12, diameter 2.799, least distance of non-neighbours 0.3926 (embedded on this grid)
+   p/q = 3/4: A = 2.181968986, om = 0.420821704, J = -0.379835410 (rho = -0.902604); n = 0.84164341, I2 = 0.53838450, pp = -0.415662, V1 = 0.389781, j2 = 0, w = 4.000; |x(L) - x(0)| = 2.5e-10, diameter 5.807, least distance of non-neighbours 0.7129 (embedded on this grid)
+
+== F- plateau (t_first): 2 sign changes on the closed conic geometries
+   p/q = 4/5: A = 1.176182511, om = 0.244426155, J = 0.282963578 (rho = 1.157665); n = -0.48885231, I2 = -0.57950573, j2 = 0, w = -5.000; |x(L) - x(0)| = 3.4e-10, diameter 3.421, least distance of non-neighbours 0.0326 (self-intersecting or nearly)
+   p/q = 5/6: A = 1.158211483, om = 0.246693385, J = 0.283853813 (rho = 1.150634); n = -0.49338677, I2 = -0.57331552, j2 = 0, w = -6.000; |x(L) - x(0)| = 3.8e-10, diameter 3.546, least distance of non-neighbours 0.0997 (embedded on this grid)
+
+summary: {'control M23 force-free': 6, 'S- (x31_m1_pair)': 6, 'F+ plateau (first_pair_p2)': 6, 'F- plateau (t_first)': 2}

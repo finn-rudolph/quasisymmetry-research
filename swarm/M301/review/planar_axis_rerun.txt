@@ -1,0 +1,4 @@
+n=3 alpha=2.5 gamma=2.000: closure gap=5.97e-15, sign changes of k_s=6, beta min=0.500, embedded=True
+n=4 alpha=2.5 gamma=2.000: closure gap=2.42e-16, sign changes of k_s=8, beta min=0.500, embedded=True
+n=6 alpha=3.0 gamma=2.000: closure gap=6.18e-16, sign changes of k_s=12, beta min=1.000, embedded=True
+planar_axis 1.69 s

@@ -1,0 +1,2 @@
+A=1.9206 w=0.8136 alpha=0.384: max|bishop - two-exponential| = 8.52e-31, max|trace(MM^T)-2A| = 1.18e-30
+A=5.3 w=0.2 alpha=-0.7: max|bishop - two-exponential| = 8.82e-31, max|trace(MM^T)-2A| = 3.16e-30

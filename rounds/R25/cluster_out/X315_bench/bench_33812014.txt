@@ -1,0 +1,25 @@
+cluster_out.py copy of job 33812014 (request X315/bench), 12-20 09:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33812014|X315-bench|mit_preemptable|COMPLETED|0:0|01:27:59|03:00:00|2026-12-20T07:11:38|2026-12-20T08:39:37|0|node1293|16|80G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X315/bench/slurm-%j.out
+33812014.batch|batch||COMPLETED|0:0|01:27:59||2026-12-20T07:11:38|2026-12-20T08:39:37||node1293|16||23631796K||
+33812014.extern|extern||COMPLETED|0:0|01:28:00||2026-12-20T07:11:38|2026-12-20T08:39:38||node1293|16||||
+
+== Slurm log slurm-33812014.out (2086 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X315/bench/slurm-33812014.out
+host node1293 job 33812014 restart 0 start 2026-12-20T07:11:40-05:00 checkout c6bfe6ac6: bash swarm/X315/cluster/bench.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+header 62baabc6c48a8db6c7afc41a1a41fec2f12a600223ffe00917f2ec575361a9e9 rc 0 wall user sys KiB 70.45 0.85 1.39 1256552 import 64.8 tc None kernel None
+vW40-orig 799c7802b4655836a8b9247fe5714617f6f2fb9595705bbee1d634fde5c2ec7d rc 0 wall user sys KiB 1450.98 1412.00 12.95 6475856 import 16.1 tc 1320.0 kernel 0.0246
+vW40-typed 0b909272a9027f8e015324c3c37e0fffbe70819775381672b6b3ed89b2aebbb8 rc 0 wall user sys KiB 12.50 5.48 0.63 1475644 import 7.7 tc 0.875 kernel 0.0208
+vW40-exp b4cd1d5fb67e4d8836145d015573743b988adfa6cae9ec3a4ccd5605f1eb0394 rc 0 wall user sys KiB 49.71 43.72 0.56 1488704 import 6.39 tc 37.8 kernel 0.020300000000000002
+mid-orig d0128e052ce51f823690acaf740063d52fc3c9a922ce65283eb864136312cdd3 rc 0 wall user sys KiB 2364.88 2431.03 26.55 6889728 import 16.1 tc 2130.0 kernel 19.4
+mid-typed 0cf1a997372a94fe7a8339b7a2d8ad0d43d8a8449593d2367ea532e45b08cd40 rc 0 wall user sys KiB 98.83 174.12 4.32 5954512 import 8.45 tc 8.36 kernel 20.9
+defs-orig bf109bf034e46cc9e21a555ae32e1f1cb7c8fd7223113d2bf61803ea67457f8c rc 0 wall user sys KiB 5013.22 4933.95 36.86 6480636 import 16.0 tc 4600.0 kernel 0.08270000000000001
+defs-typed 4877c68e6795aee0bc7536af91f88a92d3e52fd85eddd815e6af7694053d764d rc 0 wall user sys KiB 28.13 28.76 0.70 1833648 import 7.97 tc 5.24 kernel 0.0828
+whole-orig 8aad6190278268fbbb392b00c19538fda59a901aede927bd8f2fa1fde2a29ba7 rc 0 wall user sys KiB 5087.83 5155.23 45.96 8281460 import 16.0 tc 4640.0 kernel 25.4
+whole-typed 0486803bb6877359c9819adcc6189d67f86339a1a9e2478926d41d6c34391602 rc 0 wall user sys KiB 114.10 210.84 3.91 7296532 import 6.8 tc 6.69 kernel 24.2
+471c052b305c54b36613e84d6094aade9f237e9f528e0d527d1640426cecb6fc  ~
+rc=0 end 2026-12-20T08:39:36-05:00
+

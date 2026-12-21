@@ -1,0 +1,7 @@
+Singular ok True 37.2s 
+size : 1
+G : 1
+
+real	0m37.391s
+user	0m36.927s
+sys	0m0.366s

@@ -1,0 +1,29 @@
+ok  F(2): K log I = 2(c+delta Y), K Y = 2 delta Y(1-Y), group law
+    [f_eq2 0.4s]
+ok  F(3),(4): A_t, d(u o phi_t), y o phi_t, U' invariance, cocycle
+    [f_eq34 1.0s]
+ok  F(5),(6): y=1 forces d=0; (5) forces c=delta alpha/beta, rho=delta/beta, Y=y
+    [f_eq56 0.2s]
+ok  F(7): linear coefficient (g du + delta y dg)^dz
+    [f_eq7 0.5s]
+ok  F§4: C = mean w^2 = vertical energy; (9) periodic solution has only {0,2 omega}
+    [f_sec4 1.3s]
+ok  F(11): relative amplitude |1+r(H/Z-1)|^2, leading coeff |H/Z-1|^2, root sum 1 <=> |H|=1
+    [f_eq11 0.1s]
+ok  midpoint lemma: f1'/f2' strictly monotone in x^2 unless s0=1/2 (exact)
+ok  NUMERIC midpoint strictly monotone in the level, 200 random (|d|,|c|); min step 6.97e-9
+    [midpoint_lemma 18.3s]
+ok  F§6: (13); eikonal+homogeneity -> Q_h quadratic (isotropic or rank one) [alt. ending]
+    [f_sec6 0.2s]
+ok  G§2: [S,W] = (sigma-tau)(v e3^T + e3 v^T); commuting N has N v = n33 v; H''(0)
+    [g_sec2 0.1s]
+ok  G§4 basis pairs independent at P/4 (not both even); G§5 Ks = d(s-c0)
+    [g_sec45 0.2s]
+ok  conformal §2: generator, invariant form, null row, (1); NUMERIC phi^*g=P^-2 g err 6.2e-11
+    [conformal 0.8s]
+ok  affine §3 mixed/anisotropy forms, force-free relation; tangent §2 closedness identities
+    [affine_tangent 0.3s]
+ok  NUMERIC dS = -T dp on Solov'ev closed lines: rel err 2.5e-08
+    [action_identity 6.0s]
+all review C checks passed
+exit=0

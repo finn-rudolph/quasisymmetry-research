@@ -1,0 +1,6 @@
+divB               max |value| over 5 points: 1.49e-25
+force              max |value| over 5 points: 1.38e-24
+dxdz_total         max |value| over 5 points: 1.25e-28
+dydz_total         max |value| over 5 points: 8.35e-29
+dz_total (scale)   max |value| over 5 points: 0.266
+force balance and separated total pressure at sample points (numerical, tol 1e-15): True

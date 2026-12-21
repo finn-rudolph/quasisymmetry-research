@@ -1,0 +1,11 @@
+rows parsed 0.6s
+end '' expanded 5.9s
+end 'c' expanded 11.2s
+variables 69 equations 96
+linear elimination: solved 57, residual 19 equations, 12.4s
+[two_s N=6 rows=QCMNAB T=2/7 sign=+ pairs=1 n=sym p=65537] msolve 26.7s UNIT (g2, 1 elements); input sha256 6ca8f0a4d44b2118; msolve 0.11.0 /usr/bin/msolve; 2.9 s; peak 0.13 GB
+VERDICT UNIT (inconsistent) pairs 1234 nz []
+
+real	0m26.909s
+user	0m26.602s
+sys	0m0.202s

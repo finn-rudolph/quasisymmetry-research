@@ -1,0 +1,95 @@
+rows (4) solved (0s)
+ok C3a: Pe, Xe, Ps have no w, rh
+ok C1 constraint has no 1/A (2s)
+ok C1 Pw has no 1/A (2s)
+ok C4 constraint w column = H (all orders in D) (3s)
+ok C4 constraint rh column = 0 (3s)
+ok C2 Pw w column = p_u (3s)
+   Pw rh column = D/(b*rho**2)
+ok C2 identity (trivial) (3s)
+ok C2 Pw rh column: coefficient of D is I' (3s)
+   Pw rh column, D^0 part = 0 (smooth in A)
+ok C3 Prh has no w (3s)
+ok C3 Prh has no rh (3s)
+ok C2 scaled: (P - p_u)W has I' R at weight 0 (R.3 needs R) (4s)
+ok C2 scaled: W coefficient p_u (4s)
+ok C2 scaled: no lam^1 part in PW (4s)
+ok C3 scaled: P R = -A m h (4s)
+ok constraint lead J s + H W (4s)
+ok R.5 lead kills image of M1 (4s)
+ok C5 row 1: rh coefficient H I' (4s)
+ok row 1: h pivot J I' (R.6) (4s)
+ok C5 row 1 on kernel = J I'(h + F_* R + G W) (69s)
+ok C6 A=0 limit (72s)
+ok C6 G = T(H/J)/I' at A=0 (72s)
+ALL CHECKS PASSED (72s)
+symbolic part done: 32 free symbols (1s)
+case   xi      N        c_obs   lead   arc s_min  |sigma/scale|max  h-row(Ph) max
+Z    None         30    0.5356  0.5209  4.41e-02     5.270   0.0e+00
+Z    None        100    0.5196  0.5209  5.11e-02     4.897   0.0e+00
+Z    None       1000    0.5204  0.5209  6.87e-02     4.888   0.0e+00
+Z    None      10000    0.5204  0.5209  6.94e-02     4.888   0.0e+00
+Z    None     100000    0.5204  0.5209  6.95e-02     4.888   0.0e+00
+Z    None    1000000    0.5204  0.5209  6.95e-02     4.888   0.0e+00
+I0   0.1          30    0.7156  0.6678  3.43e-02     7.954   0.0e+00
+I0   0.1         100    0.6720  0.6678  4.28e-02     7.534   0.0e+00
+I0   0.1        1000    0.6681  0.6678  5.22e-02     7.600   0.0e+00
+I0   0.1       10000    0.6680  0.6678  5.45e-02     7.601   0.0e+00
+I0   0.1      100000    0.6680  0.6678  5.48e-02     7.601   0.0e+00
+I0   0.1     1000000    0.6680  0.6678  5.48e-02     7.601   0.0e+00
+I0   0.03         30    0.7440  0.6864  3.56e-02     8.149   0.0e+00
+I0   0.03        100    0.6909  0.6864  4.32e-02     7.797   0.0e+00
+I0   0.03       1000    0.6865  0.6864  5.24e-02     7.869   0.0e+00
+I0   0.03      10000    0.6864  0.6864  5.45e-02     7.870   0.0e+00
+I0   0.03     100000    0.6864  0.6864  5.47e-02     7.870   0.0e+00
+I0   0.03    1000000    0.6864  0.6864  5.48e-02     7.870   0.0e+00
+I0   0.01         30    0.7573  0.6971  3.58e-02     8.229   0.0e+00
+I0   0.01        100    0.7020  0.6971  4.32e-02     7.873   0.0e+00
+I0   0.01       1000    0.6971  0.6971  5.23e-02     7.947   0.0e+00
+I0   0.01      10000    0.6971  0.6971  5.43e-02     7.948   0.0e+00
+I0   0.01     100000    0.6971  0.6971  5.45e-02     7.948   0.0e+00
+I0   0.01    1000000    0.6971  0.6971  5.45e-02     7.948   0.0e+00
+IA   0.1          30    0.7759  0.5545  3.73e-02     5.031   0.0e+00
+IA   0.1         100    0.5912  0.5545  4.39e-02     4.092   0.0e+00
+IA   0.1        1000    0.5474  0.5545  3.27e-02     3.755   0.0e+00
+IA   0.1       10000    0.5470  0.5545  5.04e-02     3.751   0.0e+00
+IA   0.1      100000    0.5470  0.5545  5.05e-02     3.751   0.0e+00
+IA   0.1     1000000    0.5470  0.5545  5.05e-02     3.751   0.0e+00
+IA   0.03         30    0.7545  0.5344  3.72e-02     4.996   0.0e+00
+IA   0.03        100    0.5727  0.5344  4.39e-02     4.043   0.0e+00
+IA   0.03       1000    0.5324  0.5344  3.34e-02     3.710   0.0e+00
+IA   0.03      10000    0.5321  0.5344  5.05e-02     3.707   0.0e+00
+IA   0.03     100000    0.5321  0.5344  5.07e-02     3.707   0.0e+00
+IA   0.03    1000000    0.5321  0.5344  5.07e-02     3.707   0.0e+00
+IA   0.01         30    0.7534  0.5327  3.72e-02     5.009   0.0e+00
+IA   0.01        100    0.5713  0.5327  4.39e-02     4.034   0.0e+00
+IA   0.01       1000    0.5322  0.5327  3.36e-02     3.698   0.0e+00
+IA   0.01      10000    0.5319  0.5327  5.05e-02     3.695   0.0e+00
+IA   0.01     100000    0.5319  0.5327  5.06e-02     3.695   0.0e+00
+IA   0.01    1000000    0.5319  0.5327  5.06e-02     3.695   0.0e+00
+(4s)
+resonance scan (I0, xi=0.03): n, n A oint I'/(2pi), c_obs
+  n=      9079.8  nAI/2pi=  40.000  c_obs=0.68645
+  n=      9136.5  nAI/2pi=  40.250  c_obs=0.68645
+  n=      9193.3  nAI/2pi=  40.500  c_obs=0.68645
+  n=      9250.0  nAI/2pi=  40.750  c_obs=0.68645
+  n=      9306.8  nAI/2pi=  41.000  c_obs=0.68645
+  n=     45398.9  nAI/2pi= 200.000  c_obs=0.68645
+  n=     45512.4  nAI/2pi= 200.500  c_obs=0.68645
+  n=     45625.9  nAI/2pi= 201.000  c_obs=0.68645
+ARC_NUMERIC DONE (4s)
+negative control (I0, Moebius F_1 on the arc [3.3, 4.3]):
+  xi= 0.030 Moebius  c_obs(N=1e3)=0.00510 c_obs(N=1e5)=0.00227 lead=0.00227 arc s_min=3.64e-02
+  xi= 0.030 generic  c_obs(N=1e3)=0.28946 c_obs(N=1e5)=0.28977 lead=0.28976 arc s_min=4.61e-02
+  xi= 0.010 Moebius  c_obs(N=1e3)=0.00508 c_obs(N=1e5)=0.00241 lead=0.00241 arc s_min=3.66e-02
+  xi= 0.010 generic  c_obs(N=1e3)=0.28933 c_obs(N=1e5)=0.28961 lead=0.28961 arc s_min=4.61e-02
+  xi= 0.003 Moebius  c_obs(N=1e3)=0.00508 c_obs(N=1e5)=0.00246 lead=0.00246 arc s_min=3.66e-02
+  xi= 0.003 generic  c_obs(N=1e3)=0.28928 c_obs(N=1e5)=0.28956 lead=0.28956 arc s_min=4.61e-02
+NEGATIVE CONTROL DONE (4s)
+Lemma 3 input: sup_good |det_W/det_h - G|/xi^j  and  sup |G|/xi^j
+  Z   xi=None   err(N=1e2..1e5) = 4.40e+00 3.68e-01 3.68e-02 3.68e-03   sup|G|/xi^j = 13.850
+  I0  xi=0.03   err(N=1e2..1e5) = 3.43e+00 2.97e-01 2.96e-02 2.96e-03   sup|G|/xi^j = 10.855
+  I0  xi=0.003  err(N=1e2..1e5) = 3.34e+00 2.90e-01 2.89e-02 2.89e-03   sup|G|/xi^j = 10.788
+  IA  xi=0.03   err(N=1e2..1e5) = 5.08e+00 5.23e-01 5.22e-02 5.22e-03   sup|G|/xi^j = 12.443
+  IA  xi=0.003  err(N=1e2..1e5) = 5.09e+00 5.16e-01 5.15e-02 5.15e-03   sup|G|/xi^j = 12.352
+LEMMA3 CHECK DONE (5s)

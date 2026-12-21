@@ -1,0 +1,23 @@
+# M13 floors in mirror units: E and eps_B = |b_(1,N)|/B00 on the SAME line, the outermost line inside rho_max
+# (version 1 took E as the max over lines and eps_B = slope*rho_max; for QH H1 the outermost line is rho = 0.45
+#  < rho_max = 0.5, review Error 2).  Amplitudes as stored by swarm/M13/spec3.py (review Error 1).
+  spec_B2b.jsonl       block=1 rho_max=0.3     edge_rho=0.3000 eps_B=0.0344 E_edge=9.236e-07 (max_in 9.236e-07) E/eps^4=0.659 E/eps^3=0.0227
+  spec_B2b.jsonl       block=2 rho_max=0.3     edge_rho=0.1750 eps_B=0.0205 E_edge=3.703e-07 (max_in 5.098e-07) E/eps^4=2.114 E/eps^3=0.0433
+  spec_W15b.jsonl      block=1 rho_max=0.15    edge_rho=0.1500 eps_B=0.0176 E_edge=6.942e-08 (max_in 6.942e-08) E/eps^4=0.722 E/eps^3=0.0127
+  spec_W075end.jsonl   block=1 rho_max=0.075   edge_rho=0.0750 eps_B=0.0089 E_edge=5.234e-09 (max_in 5.234e-09) E/eps^4=0.833 E/eps^3=0.0074
+  spec_W0375end.jsonl  block=1 rho_max=0.0375  edge_rho=0.0375 eps_B=0.0045 E_edge=3.657e-10 (max_in 3.657e-10) E/eps^4=0.910 E/eps^3=0.0041
+  spec_QH_H1.jsonl     block=1 rho_max=0.5     edge_rho=0.4500 eps_B=0.0702 E_edge=1.324e-04 (max_in 1.324e-04) E/eps^4=5.452 E/eps^3=0.3827
+  spec_QW125.jsonl     block=1 rho_max=0.125   edge_rho=0.1250 eps_B=0.0200 E_edge=2.786e-06 (max_in 2.786e-06) E/eps^4=17.283 E/eps^3=0.3463
+
+| config | field | nfp | N | iota0 | w0 | A | eps_B(edge) | E axis | E min (s) | E edge | E_edge/eps_B^4 | E_edge/eps_B^3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LPQA | vacuum | 2 | +0 | -0.420 | -0.420 | 6.0 | 0.106 | 2.4e-04 | 2.1e-05 (0.39) | 5.7e-04 | 4.5 | 0.47 |
+| QAlp | vacuum | 2 | +0 | +0.423 | +0.423 | 6.0 | 0.111 | 1.2e-04 | 1.2e-04 (0.01) | 3.6e-04 | 2.4 | 0.26 |
+| QAreac | vacuum | 2 | +0 | +0.423 | +0.423 | 6.0 | 0.111 | 1.7e-04 | 1.7e-04 (0.01) | 1.2e-03 | 8.2 | 0.91 |
+| QHreac | vacuum | 4 | -4 | -1.238 | +2.763 | 8.0 | 0.166 | 1.0e-03 | 1.0e-03 (0.01) | 2.3e-03 | 3 | 0.51 |
+| QHb5 | beta 5% | 4 | -4 | -1.316 | +2.684 | 6.5 | 0.166 | 4.8e-03 | 4.7e-03 (0.50) | 8.1e-03 | 11 | 1.8 |
+| HSX | vacuum | 4 | +4 | +1.028 | -2.972 | 9.9 | 0.136 | 4.6e-02 | 4.6e-02 (0.01) | 1.8e-01 | 5.2e+02 | 71 |
+| NCSX | finite beta | 3 | +0 | +0.399 | +0.399 | 4.4 | 0.129 | 4.1e-03 | 4.1e-03 (0.01) | 1.5e-01 | 5.5e+02 | 71 |
+| LSP53 | vacuum (near-axis) | 3 | +0 | -0.299 | -0.299 | 9.9 | 0.108 | 3.0e-02 | 2.7e-02 (0.05) | 9.3e-02 | 6.9e+02 | 74 |
+| QAasym | vacuum | 3 | +0 | -0.128 | -0.128 | 19.9 | 0.055 | 9.8e-03 | 7.5e-03 (0.28) | 2.7e-02 | 2.8e+03 | 1.6e+02 |
+| LS54 | vacuum (near-axis, B2) | 4 | +4 | +1.144 | -2.856 | 73.1 | 0.020 | 1.4e-03 | 1.4e-03 (0.02) | 1.4e-03 | 9.8e+03 | 1.9e+02 |

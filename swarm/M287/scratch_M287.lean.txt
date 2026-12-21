@@ -1,0 +1,81 @@
+import QS.Proofs.ZeroJoinHighGeometry
+import QS.Proofs.ZeroJoinHighLink
+import QS.Proofs.ZeroJoinHighUniform
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+/-! M287 scratch: signatures of what the step list reuses, and a build test of the two new
+ring-level lemmas of the order-j layer. Not part of QS/. -/
+
+open QS QS.Meridian QS.Meridian.High
+
+-- 1. What the abstract route reads.
+#print QS.Meridian.High.Uniform
+#print QS.Meridian.Inputs
+#print QS.Meridian.High.Tests
+#check @QS.Meridian.High.Uniform.cartesian
+#check @QS.Meridian.High.Uniform.power
+#check @QS.Meridian.High.Sample.vanishing
+#check @QS.Meridian.High.Plane.Pair.detect
+#print QS.Meridian.High.Data.Detect
+#print QS.Meridian.High.Data.Identities
+#print QS.Meridian.High.Rows
+#print axioms QS.Meridian.High.Uniform.cartesian
+
+-- 2. Reused lemmas of the four tests.
+#check @QS.Meridian.High.Data.Cyclic.formula
+#check @QS.Meridian.High.Point.cyclic
+#check @QS.Meridian.High.Layer.obstruction
+#check @QS.Meridian.High.Row.wronskian
+#check @QS.Meridian.High.Join.visible
+#check @QS.Meridian.High.Point.Rel.visible
+#check @QS.Meridian.High.Point.View.on_zero
+#check @QS.Meridian.High.Point.View.Ratio.no_one
+#check @QS.Meridian.High.Point.View.Ratio.constant
+#check @QS.Meridian.High.Point.View.Ratio.wronskian
+#check @QS.Meridian.High.Point.comm
+#check @QS.Meridian.High.Join.max_point
+#check @QS.Meridian.High.Data.block_relation
+#print QS.Meridian.High.Point.View
+#print QS.Meridian.High.Join
+
+-- 3. Build test: the advance of the order-j layer (a term π in the s and w entries) and its pivot.
+namespace M287
+variable {K : Type} [Field K]
+
+def advance (D : K →+ K) (i G π : K) (l : Row K) : Row K where
+  s := i*(D l.s + π*l.s)
+  w := i*(D l.w + π*l.w + G*l.s)
+  u := i*(D l.u + l.s)
+  r := i*(D l.r + l.w + G*l.u)
+
+theorem pivot_calc (D : K →+ K) (hd : ∀ a b, D (a*b) = D a*b+a*D b) (i G π : K)
+    (q l k : Row K) (hq : q.w = G*q.u) (hr : q.r = 0)
+    (hl : l.w = G*l.u + i*((D G + π*G)*q.u)) (hl' : l.r = i*(G*q.u+G*q.u))
+    (hk : k = advance D i G π l) :
+    Row.pivot q l k = i^3 * q.u^4 * (3*(D G)^2 - 2*G*D (D G) - (2*D π + π^2)*G^2) := by
+  rw [hk,Row.pivot,hq,hr,hl,hl']
+  simp only [advance,hl,hl',map_add,hd]
+  ring
+
+theorem column_w (D : K →+ K) (hd : ∀ a b, D (a*b) = D a*b+a*D b) (i G π : K)
+    (q : Row K) (h : q.w = G*q.u) :
+    (advance D i G π q).w = G*(advance D i G π q).u + i*((D G + π*G)*q.u) := by
+  simp only [advance,h,hd]
+  ring
+
+theorem column_r (D : K →+ K) (i G π : K) (q : Row K) (h : q.w = G*q.u) (hr : q.r = 0) :
+    (advance D i G π q).r = i*(G*q.u+G*q.u) := by
+  simp only [advance,h,hr,map_zero,zero_add]
+
+/-- The bracket of M181 (A1) in the variable u = β₂ G and the derivation D' = β₂ D. -/
+theorem bracket (D : K →+ K) (hd : ∀ a b, D (a*b) = D a*b+a*D b) (G π β₂ : K) (hβ : β₂ ≠ 0)
+    (hπ : D β₂ = π*β₂) :
+    β₂^4 * (3*(D G)^2 - 2*G*D (D G) - (2*D π + π^2)*G^2) =
+      3*(β₂*D (β₂*G))^2 - 2*(β₂*G)*(β₂*D (β₂*D (β₂*G))) := by
+  have h₂ : D (D β₂) = D π*β₂ + π*(π*β₂) := by rw [hπ,hd,hπ]
+  simp only [hd,map_add,hπ,h₂]
+  ring
+
+end M287

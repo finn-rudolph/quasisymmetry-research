@@ -1,0 +1,26 @@
+ok: commutator identity E = 2*(star)
+ok: x^2 coefficient is (B), first line
+ok: x^1 coefficient is (B), second line
+ok: x^0 coefficient is (B), third line
+ok: (B')
+ok: c_psi + xi0 c_rho = -a' c/G^2 modulo (star)
+ok: D4(i): bracket(f) = sqrt(c) d/drho(-sqrt(c)/G^2) + (star)/G^2
+ok: D4(ii): bracket(A/rho) = A' rho/G^2 + A rho (aP-2K)/G^4, no (star) needed
+ok: D5: first line with P1 = 3 P0^2/2
+ok: D5: (aP)' = 0
+ok: D5: a0 P0 = 16 K0/9
+ok: D5: third line becomes -(2 K0^2/3 + 2) = 0, impossible over the reals
+ok: Phi0 * unit (B) line 1 in scaled variables = general (B) line 1
+ok: Phi0 * unit (B) line 2 in scaled variables = general (B) line 2
+ok: Phi0 * unit (B) line 3 in scaled variables = general (B) line 3
+ok: general-Phi form of (C) = unit (C) in scaled variables
+ok: (star star): coefficient of J1
+ok: (star star): coefficient of J2
+ok: cubic has roots -mv, m(1-e), m(1+e)
+ok: (22): rho G0^5/x * J_c
+ok: (22): g_c
+ok: X log(rho G0) + ell k
+ok: (22) in general strength: rho G^5/x * J_c
+ok: (22) in general strength: g_c
+ok: j_u/L = (x/G^2)(A' F/A + p'), b^2 = G^2/x
+ALL OK

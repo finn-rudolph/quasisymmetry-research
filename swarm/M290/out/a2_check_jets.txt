@@ -1,0 +1,18 @@
+point (0.3, -0.4, 0.4)
+  checks: u(|u|^2)=4.3e-64 u(|B|^2)=8.1e-63 divB=1.4e-62 divu=1.1e-64 |Bxu-gradPsi|=5.3e-63
+  (1) |J - lam B - mu u| <= 2.0e-61
+  (2) |curl w - eps B - kap u| <= 1.1e-61 ; |eta - e gradPsi| <= 1.6e-62 ; |eps - e/|u|^2| <= 5.6e-62 ; e = [0.55886280 +/- 3.20e-9]
+  (3) |J'xB' - Pi gradPsi| <= 4.7e-61 ; Pi = [-12.89286534 +/- 3.44e-9] ; |Pi_formula - Pi| <= 8.9e-61
+  (4) |curl(K/k) - tau K| <= 7.9e-63 ; |lam_K + I'| <= 2.0e-62 ; |mu_K - GS formula| <= 1.5e-61 ; |BxK - grad psi| <= 3.7e-63
+point (0.37, 1.3, -1.2)
+  checks: u(|u|^2)=6.2e-64 u(|B|^2)=8.8e-63 divB=1.2e-62 divu=1.7e-64 |Bxu-gradPsi|=5.4e-63
+  (1) |J - lam B - mu u| <= 1.8e-61
+  (2) |curl w - eps B - kap u| <= 9.7e-62 ; |eta - e gradPsi| <= 1.9e-62 ; |eps - e/|u|^2| <= 5.3e-62 ; e = [0.58497585 +/- 6.85e-10]
+  (3) |J'xB' - Pi gradPsi| <= 5.0e-61 ; Pi = [-12.58033221 +/- 2.06e-9] ; |Pi_formula - Pi| <= 8.0e-61
+  (4) |curl(K/k) - tau K| <= 7.1e-63 ; |lam_K + I'| <= 2.0e-62 ; |mu_K - GS formula| <= 1.3e-61 ; |BxK - grad psi| <= 3.6e-63
+point (0.2, 2.2, 2.3)
+  checks: u(|u|^2)=1.9e-64 u(|B|^2)=3.9e-63 divB=1.6e-62 divu=6.0e-65 |Bxu-gradPsi|=3.7e-63
+  (1) |J - lam B - mu u| <= 2.3e-61
+  (2) |curl w - eps B - kap u| <= 1.1e-61 ; |eta - e gradPsi| <= 1.1e-62 ; |eps - e/|u|^2| <= 5.9e-62 ; e = [0.52590512 +/- 9.64e-10]
+  (3) |J'xB' - Pi gradPsi| <= 3.4e-61 ; Pi = [-13.24398905 +/- 6.72e-11] ; |Pi_formula - Pi| <= 9.9e-61
+  (4) |curl(K/k) - tau K| <= 8.2e-63 ; |lam_K + I'| <= 2.3e-62 ; |mu_K - GS formula| <= 1.7e-61 ; |BxK - grad psi| <= 2.7e-63

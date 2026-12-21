@@ -1,0 +1,305 @@
+conic, M = 16
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+SUMMARY (label: L2, series = dictionary, projected kernel dim, rank of flow/rot/scal, combined, Jacobian residues, nonzero rows)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: True True (5, 3, 5, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: True True (5, 3, 5, [0, 0, 0], 0)
+conic, M = 18
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 93 rows, 50 unknowns; rows nonzero at the base point: 0 []
+SUMMARY (label: L2, series = dictionary, projected kernel dim, rank of flow/rot/scal, combined, Jacobian residues, nonzero rows)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+conic, M = 19
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 99 rows, 52 unknowns; rows nonzero at the base point: 0 []
+SUMMARY (label: L2, series = dictionary, projected kernel dim, rank of flow/rot/scal, combined, Jacobian residues, nonzero rows)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: True True (4, 3, 4, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: True True (4, 3, 4, [0, 0, 0], 0)
+conic, M = 20
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+  p = 1000537: 105 rows, 54 unknowns; rows nonzero at the base point: 0 []
+SUMMARY (label: L2, series = dictionary, projected kernel dim, rank of flow/rot/scal, combined, Jacobian residues, nonzero rows)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+C3: real (cj = itself), 35 terms
+w11: real (cj = itself), 126 terms
+e03: not real; rows of e03 and of its conjugate, 363 terms each
+e12: not real; rows of e12 and of its conjugate, 331 terms each
+highest derivative of Q in each polynomial: {'C3': 2, 'w11': 3, 'e03': 4, 'e03b': 4, 'e12': 4, 'e12b': 4}
+conic, M = 26
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 759867, 'hFF': 700229, 'omF': 547517, 'omG': 0, 'hFFF': 788283, 'lFF': 350473, 'lFG': 0, 'lGG': 317227}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000537: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 398111
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 602610
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 498660
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 502061
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 398111
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 602610
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 498660
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 502061
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 398111
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 602610
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 498660
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 502061
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 398111
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 602610
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 498660
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (1 s)
+p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 502061
+  (L2) on the dictionary series: True; C3: 25 rows, rank 3; level 4: 116 rows, rank 4; constants {'hF': 239176, 'hFF': 597072, 'omF': 415405, 'omG': 0, 'hFFF': 14030, 'lFF': 588265, 'lFG': 0, 'lGG': 28128}; omG = lFG = 0: True; series from the initial data = dictionary series: True; minors units: True
+  p = 1000721: 141 rows, 66 unknowns; rows nonzero at the base point: 0 []
+    rank 63, kernel dimension 3; kernel projected to the initial data: dimension 3; flow, rotation, scaling: Jacobian residues [0, 0, 0], their rank 3, rank with the projected kernel 3  (0 s)
+
+SUMMARY (label: L2, series = dictionary, projected kernel dim, rank of flow/rot/scal, combined, Jacobian residues, nonzero rows)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 282613, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 210154, n = 717924, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 282613, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 110740: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 10692, k = 889797: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 313813: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000537, A = 755436, s = 332286, i = 790383, n = 717924, e = 989845, k = 686724: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 398111: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 269213, k = 602610: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 498660: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 224261, e = 731508, k = 502061: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 398111: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 269213, k = 602610: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 498660: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 80291, n = 776460, e = 731508, k = 502061: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 398111: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 269213, k = 602610: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 498660: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 224261, e = 731508, k = 502061: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 398111: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 269213, k = 602610: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 498660: True True (3, 3, 3, [0, 0, 0], 0)
+  p = 1000721, A = 909291, s = 416276, i = 920430, n = 776460, e = 731508, k = 502061: True True (3, 3, 3, [0, 0, 0], 0)
+time 88 s

@@ -1,0 +1,4 @@
+ellipse 1 x 0.8 mode nu = 2.226851: 55 chords; best residual 1.315e-01 (chord 65-78, Om -2.58, t 0.1888), median 7.012e-01; max|h_s|/max|h_tau| = 1.14e+03, Fourier tail of h_s 9.4e-08
+ellipse 1 x 0.8 mode nu = 3.764779: 55 chords; best residual 6.994e-01 (chord 117-130, Om 3.132, t 2.081), median 8.541e-01; max|h_s|/max|h_tau| = 1.42e+03, Fourier tail of h_s 7.7e-08
+ellipse 1 x 0.8 mode nu = 5.634249: 55 chords; best residual 8.931e-01 (chord 117-130, Om 0.2309, t 0.2094), median 9.888e-01; max|h_s|/max|h_tau| = 105, Fourier tail of h_s 7.7e-08
+ellipse 1 x 0.6 mode nu = 2.842435: 45 chords; best residual 4.231e-01 (chord 78-91, Om -0.1681, t -0.2681), median 9.195e-01; max|h_s|/max|h_tau| = 35.2, Fourier tail of h_s 5.6e-05

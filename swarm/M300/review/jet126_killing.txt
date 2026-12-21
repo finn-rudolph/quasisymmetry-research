@@ -1,0 +1,48 @@
+killing, M = 16 (q_j for j <= 16), primes [41, 53, 1000537]
+p = 41, i = 9, X64 Killing point
+  hFFF solved from e03 (13 rows, rank 1): 39
+  series solved to order 16; 2x2 minors all units: True
+  p = 41: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 53, i = 23, X64 Killing point
+  hFFF solved from e03 (13 rows, rank 1): 45
+  series solved to order 16; 2x2 minors all units: True
+  p = 53: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 1000537, i = 210154, X64 Killing point
+  hFFF solved from e03 (13 rows, rank 1): 330391
+  series solved to order 16; 2x2 minors all units: True
+  p = 1000537: 81 rows, 46 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 1000537: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+killing, M = 22 (q_j for j <= 22), primes [41, 53, 1000537]
+p = 41, i = 9, X64 Killing point
+  hFFF solved from e03 (19 rows, rank 1): 39
+  series solved to order 22; 2x2 minors all units: True
+  p = 41: 117 rows, 58 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 53, i = 23, X64 Killing point
+  hFFF solved from e03 (19 rows, rank 1): 45
+  series solved to order 22; 2x2 minors all units: True
+  p = 53: 117 rows, 58 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 1000537, i = 210154, X64 Killing point
+  hFFF solved from e03 (19 rows, rank 1): 330391
+  series solved to order 22; 2x2 minors all units: True
+  p = 1000537: 117 rows, 58 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 1000537: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+killing, M = 30 (q_j for j <= 30), primes [41, 53, 1000537]
+p = 41, i = 9, X64 Killing point
+  hFFF solved from e03 (27 rows, rank 1): 39
+  series solved to order 30; 2x2 minors all units: True
+  p = 41: 165 rows, 74 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 41: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 53, i = 23, X64 Killing point
+  hFFF solved from e03 (27 rows, rank 1): 45
+  series solved to order 30; 2x2 minors all units: True
+  p = 53: 165 rows, 74 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 53: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0
+p = 1000537, i = 210154, X64 Killing point
+  hFFF solved from e03 (27 rows, rank 1): 330391
+  series solved to order 30; 2x2 minors all units: True
+  p = 1000537: 165 rows, 74 unknowns; rows nonzero at the base point: 0 []
+  RESULT p = 1000537: projected kernel dimension 9 (flow/rotation/scaling rank 2, combined 9), rows nonzero 0

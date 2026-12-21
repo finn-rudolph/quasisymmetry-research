@@ -1,0 +1,11 @@
+H/n terms 50 | Phi terms 117 | leading coefficient of C32[0,0] in pp: -1
+sm p/q = 3/4: a = [5.02577375415 +/- 1.73e-12], b = [1.72331076753 +/- 1.68e-12], rho = [0.954238429506 +/- 4.44e-13]; delta = [1.69e-19 +/- 2.07e-22], eps = [2.95e-16 +/- 3.87e-19]
+   M = 512: pairs failing 0; least |c_i - c_j|^2 / (h + 2 eps)^2 = [3.979759245 +/- 4.96e-10]; 2 amax h = [0.246702 +/- 9.23e-8]; radius of the last centre [1.05e-44 +/- 4.95e-47]; CERTIFIED EMBEDDED (4 s)
+sm p/q = 1/5: a = [2.86249328321 +/- 4.33e-12], b = [1.71676001697 +/- 1.40e-12], rho = [1.20640324076 +/- 4.21e-12]; delta = [1.30e-19 +/- 2.10e-22], eps = [2.57e-16 +/- 1.71e-19]
+   M = 640: pairs failing 40; least |c_i - c_j|^2 / (h + 2 eps)^2 = [0.1877071311 +/- 4.80e-11]; 2 amax h = [0.140512 +/- 3.11e-7]; radius of the last centre [1.62e-48 +/- 2.98e-51]; not certified at this M (8 s)
+sm p/q = 4/5: a = [5.05687165263 +/- 6.00e-13], b = [1.74924032319 +/- 9.21e-13], rho = [-0.359814188854 +/- 7.83e-14]; delta = [1.94e-19 +/- 1.90e-22], eps = [6.57e-16 +/- 2.29e-21]
+   M = 640: pairs failing 0; least |c_i - c_j|^2 / (h + 2 eps)^2 = [3.979508692 +/- 5.25e-11]; 2 amax h = [0.248229 +/- 3.94e-7]; radius of the last centre [3.14e-40 +/- 2.41e-43]; CERTIFIED EMBEDDED (12 s)
+sm p/q = 4/5: a = [5.91005774462 +/- 1.74e-12], b = [2.10179619769 +/- 1.74e-12], rho = [1.62134296754 +/- 4.16e-12]; delta = [1.37e-19 +/- 4.11e-22], eps = [5.42e-16 +/- 4.57e-19]
+   M = 640: pairs failing 0; least |c_i - c_j|^2 / (h + 2 eps)^2 = [3.972034323 +/- 2.19e-10]; 2 amax h = [0.290109 +/- 2.82e-7]; radius of the last centre [8.19e-35 +/- 3.99e-38]; CERTIFIED EMBEDDED (17 s)
+
+summary: [('sm', '3/4', True), ('sm', '1/5', False), ('sm', '4/5', True), ('sm', '4/5', True)]

@@ -18,7 +18,7 @@ lane and an agent under its ID on different cores at the same time: resume a pau
 cores its file names.
 
 Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less a reserve: 6 GB, so 9 GB, or the
-number in `swarm/.state/slice_reserve_gb`; 3 from 20 Dec, when the user stopped running programs: 12 GB; a worktree
+number in `swarm/.state/slice_reserve_gb`; 3 from 20 Dec, when the user stopped running programs: 12 GB; 4 from 13:30 on 20 Dec (the user): 11 GB; a worktree
 needs the file in its own `swarm/.state` and the current `swarm/sw`), independent lanes'
 scopes included. When agents run side by side, give each a memory share in its prompt, sized by what is actually
 free (`free -m`, available, less a margin for the desktop), not by a fixed 9 GB (the user, 10 Dec); the slice's cap
@@ -458,6 +458,7 @@ with the appropriate ID. The fresh Astra xhigh referee works on the
 completed revision without a commit. Check the verdict, evidence and
 `swarm/.state/codex_referee_<ID>.log` before integrating.
 
-**Lane slots** (`check_lane_slot.sh`, 20 Dec). At most 10 active lanes (`LANE_LIMIT`). Two Lean proof lanes (brief
-heading `# Lean proof lane`) may share a core block; never three, and never a proof lane with another kind of lane.
-Memory may be oversubscribed: Lean lanes share the mmapped Mathlib files, and the slice cap protects the machine.
+**Lane slots** (`check_lane_slot.sh`, the user, 20 Dec). Cores do not restrict which lanes start: lanes may share
+cores, since most of them leave the CPU idle. The check keeps the range 0-15 (ORCH keeps 16-19) and at most 16 active
+lanes (`LANE_LIMIT`). Memory may be oversubscribed: the slice cap protects the machine. Spread lanes over the cores
+anyway, and give a lane that times local builds a block of its own.

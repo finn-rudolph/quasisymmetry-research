@@ -1,0 +1,9 @@
+trial 0 (A) X162: leading orders zero True; [l^-5]C32 = 756781 vs identity 756781; [l^-6]Q3 = 784103 vs identity 784103: equal
+        (B) M126: C3 solved at l^-4 (hFF) and l^-3 (x5); first non-zero coefficient of w11 at l^-5 = 456658; -96 y (1+y^2) = 456658: equal
+trial 1 (A) X162: leading orders zero True; [l^-5]C32 = 481261 vs identity 481261; [l^-6]Q3 = 817980 vs identity 817980: equal
+        (B) M126: C3 solved at l^-4 (hFF) and l^-3 (x5); first non-zero coefficient of w11 at l^-5 = 523459; -96 y (1+y^2) = 523459: equal
+trial 2 (A) X162: leading orders zero True; [l^-5]C32 = 568665 vs identity 568665; [l^-6]Q3 = 126586 vs identity 126586: equal
+        (B) M126: C3 solved at l^-4 (hFF) and l^-3 (x5); first non-zero coefficient of w11 at l^-5 = 340232; -96 y (1+y^2) = 340232: equal
+trial 3 (A) X162: leading orders zero True; [l^-5]C32 = 490637 vs identity 490637; [l^-6]Q3 = 186010 vs identity 186010: equal
+        (B) M126: C3 solved at l^-4 (hFF) and l^-3 (x5); first non-zero coefficient of w11 at l^-5 = 743195; -96 y (1+y^2) = 743195: equal
+V4 (p = 1000033): PASS

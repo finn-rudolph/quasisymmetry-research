@@ -1,0 +1,15 @@
+boozmn_128_surfs_precise_QA_sims_booz_25.nc                  boozmn vars with geometry: ['aspect_b', 'rmax_b', 'rmin_b', 'rmnc_b', 'zmns_b'] nfp=2
+    R(th=0,ph=0) first/last surface: 1.2482 1.3288  R00 first/last 1.0451 1.0521
+boozmn_50_surfs_QA_asym_sims_booz_20.nc                      boozmn vars with geometry: ['aspect_b', 'rmax_b', 'rmin_b', 'rmnc_b', 'zmns_b'] nfp=3
+    R(th=0,ph=0) first/last surface: 1.0480 1.0888  R00 first/last 1.0012 1.0008
+boozmn_LandremanSenguptaPlunk_section5p3.nc                  boozmn vars with geometry: ['aspect_b', 'rmax_b', 'rmin_b', 'rmnc_b', 'zmns_b'] nfp=3
+    R(th=0,ph=0) first/last surface: 1.0269 0.9490  R00 first/last 0.9939 1.0031
+boozmn_li383_1.4m_manySurfs.nc                               boozmn vars with geometry: ['aspect_b', 'rmax_b', 'rmin_b', 'rmnc_b', 'zmns_b'] nfp=3
+    R(th=0,ph=0) first/last surface: 1.5919 1.7214  R00 first/last 1.4761 1.3615
+wout_20220102-01-053-003_QH_nfp4_aspect6p5_beta0p05_iterated nfp=4 Rmaj=11.0818 amin=1.7049 A=6.50 Rax(0)=13.5357 Delta_out=0.7087 Delta_in=0.6781 halfZ=3.5416 iota0=-1.3429 iota1=-1.0610 Delta/R=0.0640 amin/R=0.1538
+wout_LandremanPaul2021_QA_lowres.nc                          nfp=2 Rmaj=1.0099 amin=0.1683 A=6.00 Rax(0)=1.2126 Delta_out=0.0879 Delta_in=0.0656 halfZ=0.3540 iota0=+0.4232 iota1=+0.4158 Delta/R=0.0870 amin/R=0.1667
+wout_LandremanPaul2021_QA_reactorScale_lowres_reference.nc   nfp=2 Rmaj=10.2266 amin=1.7044 A=6.00 Rax(0)=12.2794 Delta_out=0.8895 Delta_in=0.6650 halfZ=3.5848 iota0=+0.4230 iota1=+0.4158 Delta/R=0.0870 amin/R=0.1667
+wout_LandremanPaul2021_QH_reactorScale_lowres_reference.nc   nfp=4 Rmaj=13.6354 amin=1.7044 A=8.00 Rax(0)=16.9552 Delta_out=0.8711 Delta_in=0.7302 halfZ=3.3407 iota0=-1.2375 iota1=-1.2450 Delta/R=0.0639 amin/R=0.1250
+wout_LandremanSengupta2019_section5.4_B2_A80_reference.nc    nfp=4 Rmaj=1.0012 amin=0.0137 A=73.13 Rax(0)=1.1895 Delta_out=0.0077 Delta_in=0.0075 halfZ=0.0247 iota0=+1.1439 iota1=+1.1445 Delta/R=0.0077 amin/R=0.0137
+wout_hsx.nc                                                  nfp=4 Rmaj=1.2114 amin=0.1221 A=9.92 Rax(0)=1.4461 Delta_out=0.0647 Delta_in=0.0625 halfZ=0.2259 iota0=+1.0293 iota1=+1.0985 Delta/R=0.0534 amin/R=0.1008
+wout_ncsx.nc                                                 nfp=3 Rmaj=1.4418 amin=0.3226 A=4.47 Rax(0)=1.6079 Delta_out=0.1496 Delta_in=0.1192 halfZ=0.6306 iota0=+0.3463 iota1=+0.6542 Delta/R=0.1038 amin/R=0.2238

@@ -1,0 +1,24 @@
+P = 4  N = 15  lam1 = -16/45  mode b = O(x^4)  trusted orders x^0..x^6  gauge: free symbols = 0
+eps^1: mode amplitude symbol zm_11 ; b1_r leading (x^KM, x^KM+1) [0, 1609052445000000000*I/100853603961256241]
+eps^2: l=2: forcing from x^5; system consistent: True
+eps^2: l=0 radial constraint (must vanish): [0, 0, 0, 0, 0, 0, 0]
+eps^2: l=0 system consistent: True
+eps^2: profile solvable (orders c^0..c^10): True
+  dL_2 (x^0..x^6): [0, 0, 0, 0, 0, -20132451017433477122400000000000000000000/10171449431973920546186206861450081, -110057398895303008269120000000000000000000/10171449431973920546186206861450081]
+eps^3: l=3: forcing from x^5; system consistent: True
+eps^3: l=1: forcing from x^5; system consistent: True
+eps^4: l=4: forcing from x^5; system consistent: True
+eps^4: l=2: forcing from x^5; system consistent: True
+eps^4: l=0 radial constraint (must vanish): [0, 0, 0, 0, 0, 0, 0]
+eps^4: l=0 system consistent: True
+eps^4: profile solvable (orders c^0..c^8): True
+  dL_4 (x^0..x^6): [0, 0, 0, 0, 0, -1164781967527684312553844444792937059961664389536982647413140563881028614321995143750000000000000000000000000000000000000000000/2202857869810536304548612243513028780262208208067040835489579591315306893766757432701695189273030104248965135449, -6367474755818007575294349631534722594457098662802171805858501749216289758293573452500000000000000000000000000000000000000000000/2202857869810536304548612243513028780262208208067040835489579591315306893766757432701695189273030104248965135449]
+---- checks ----
+eps^1: lowest nonzero residual order 11; profile residual from x^None; min order of x_p 3; harmonics [-1, 1]; ok True
+eps^2: lowest nonzero residual order 11; profile residual from x^11; min order of x_p 3; harmonics [-2, 0, 2]; ok True
+eps^3: lowest nonzero residual order 11; profile residual from x^None; min order of x_p 3; harmonics [-3, -1, 1, 3]; ok True
+eps^4: lowest nonzero residual order 11; profile residual from x^9; min order of x_p 3; harmonics [-4, -2, 0, 2, 4]; ok True
+compare helical_formal.txt: n0 at eps^2 = [0, 0, 0, 0, 0]
+compare helical_formal.txt: x1 leading = [0, 0, 0, 72407360025000000000/100853603961256241]
+FINAL: all forced systems consistent and all checks pass to eps^4: True
+exit 0

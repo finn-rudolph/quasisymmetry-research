@@ -1,0 +1,6 @@
+H/n terms 50 | Phi terms 117 | leading coefficient of C32[0,0] in pp: -1
+sm 1/4: a = 3.038411, b = 1.736348, rho = 1.195167: max |Arb midpoint - mpmath| over 12 state variables = 3.89e-61; largest Arb radius (36 components) = [8.71e-82 +/- 8.64e-86]; tail sum = [3.87e-83 +/- 4.09e-86]; PASS
+sm 4/5 (largest a, rho): a = 5.910057, b = 2.101796, rho = 1.621342: max |Arb midpoint - mpmath| over 12 state variables = 2.14e-61; largest Arb radius (36 components) = [2.07e-79 +/- 3.93e-82]; tail sum = [9.11e-82 +/- 4.02e-85]; PASS
+ff 1/2: a = 1.474898, b = 0.561468, rho = 0.927894: max |Arb midpoint - mpmath| over 12 state variables = 1.56e-61; largest Arb radius (36 components) = [4.11e-83 +/- 7.47e-87]; tail sum = [9.24e-84 +/- 3.58e-87]; PASS
+ff 2/3: a = 5.159508, b = 0.852205, rho = -0.62229: max |Arb midpoint - mpmath| over 12 state variables = 2.33e-61; largest Arb radius (36 components) = [8.29e-81 +/- 4.66e-84]; tail sum = [1.19e-82 +/- 2.79e-85]; PASS
+ALL PASS

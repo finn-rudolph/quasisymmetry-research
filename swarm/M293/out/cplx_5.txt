@@ -1,0 +1,10 @@
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2)] | series 8 s
+slice g = -2 + 1 i, L 5, char 0: UNIT | 0 s
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2)] | series 7 s
+slice g = 1 + 2 i, L 5, char 0: UNIT | 0 s
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2)] | series 10 s
+slice g = 5 + 7 i, L 5, char 0: UNIT | 0 s
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'Y', 'e13', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2)] | series 7 s
+slice g = -1/6 + 1/2 i, L 5, char 0: UNIT | 1 s
+free: [('A', 'U', 2), ('R', 'U', 3)] | eliminated: ['c12', 'I4', 'c21', 'e40', 'e31', 'L', 'e22', 'e04', 'Y', 'R'] | equations: [('M4', 8), ('M5', 16), ('B5', 2)] | series 8 s
+slice g = 0 + 1 i, L 5, char 0: UNIT | 1 s

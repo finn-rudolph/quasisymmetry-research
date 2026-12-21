@@ -1,0 +1,21 @@
+constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 5), ('C42', 0), ('C43', 5), ('Q4', 0)]
+c30 (6*c12 + 58*g**2 + 8*g + 1)/6
+order one, nonzero rows: {'C43': 'I*(6*P - 5)/(1280*nu)'}
+solve M V U/2
+variation at 3/2: V 1/2 U 1 X 0
+solve Ric X -2
+solve Q U -(3*P + 2)/2
+solve C V -(67*P - 48*W - 59)/12
+H(P) = -3/16*P + 5/32
+N_1 = I*(6*P - 5)/(1280*nu)
+M_{5/2} = 3*(118*P - 96*W - 59)/256
+N_{5/2} without pair = -I*(166*P + 288*W + 277)/(15360*nu)
+N_{5/2} + 2 delta_{3/2} N_1 = -I*(94*P + 288*W + 337)/(15360*nu)
+M factored: 3*(118*P - 96*W - 59)/256
+N factored: -I*(94*P + 288*W + 337)/(15360*nu)
+solutions (W,P): [{P: -5/14, W: -59/56}]
+  H = 25/112
+
+real	0m2.553s
+user	0m2.379s
+sys	0m0.141s

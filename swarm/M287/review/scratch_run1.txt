@@ -1,0 +1,369 @@
+⚠ [6464/6648] Replayed QS.Lib.MagneticTimeFormal
+warning: QS/Lib/MagneticTimeFormal.lean:141:13: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+warning: QS/Lib/MagneticTimeFormal.lean:141:61: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeFormal.lean:142:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeFormal.lean:371:13: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+warning: QS/Lib/MagneticTimeFormal.lean:371:61: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeFormal.lean:372:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeFormal.lean:409:55: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/MagneticTimeFormal.lean:409:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Lib/MagneticTimeFormal.lean:493:14: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [6466/6648] Replayed QS.Proofs.MagneticTimeRecurrence
+warning: QS/Proofs/MagneticTimeRecurrence.lean:122:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MagneticTimeRecurrence.lean:123:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MagneticTimeRecurrence.lean:191:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MagneticTimeRecurrence.lean:191:44: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+warning: QS/Proofs/MagneticTimeRecurrence.lean:192:4: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Proofs/MagneticTimeRecurrence.lean:250:40: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+⚠ [6508/6648] Replayed QS.Lib.MagneticTimeEmbedding
+warning: QS/Lib/MagneticTimeEmbedding.lean:137:34: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+warning: QS/Lib/MagneticTimeEmbedding.lean:138:6: `ContinuousLinearMap.coe_smul'` has been deprecated: Use `FunLike.coe_smul` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_smul'` to `FunLike.coe_smul x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵m̵u̵l̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲m̲u̲l̲
+⚠ [6520/6648] Replayed QS.Lib.MagneticTimeSobolev
+warning: QS/Lib/MagneticTimeSobolev.lean:316:15: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeSobolev.lean:431:4: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Lib/MagneticTimeSobolev.lean:443:61: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+warning: QS/Lib/MagneticTimeSobolev.lean:444:22: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Lib/MagneticTimeSobolev.lean:460:61: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeSobolev.lean:461:4: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+warning: QS/Lib/MagneticTimeSobolev.lean:652:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeSobolev.lean:652:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/MagneticTimeSobolev.lean:694:17: This simp argument is unused:
+  mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6648/6648] Ran prepare lean scratch/M287R.lean
+warning: scratch/M287R.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: scratch/M287R.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+structure QS.Meridian.High.Uniform (f : Meridian) (S C U : Set E3) (D : ℝ → Set E3) (v B : E3 → E3) (Ψ H : E3 → ℝ) :
+  Prop
+number of parameters: 9
+fields:
+  QS.Meridian.High.Uniform.data : f.Inputs S C U D v B Ψ H
+  QS.Meridian.High.Uniform.inv : ∀ (ε : ℝ), ∀ x ∈ D ε, ∀ (φ : ℝ), rotatePoint f.o f.e φ x ∈ D ε
+  QS.Meridian.High.Uniform.div : ∀ z ∈ U, divergence v z = 0
+  QS.Meridian.High.Uniform.compact : IsCompact S
+  QS.Meridian.High.Uniform.inside : S ⊆ U
+  QS.Meridian.High.Uniform.tests : ∀ z ∈ S, Tests f z
+constructor:
+  QS.Meridian.High.Uniform.mk {f : Meridian} {S C U : Set E3} {D : ℝ → Set E3} {v B : E3 → E3} {Ψ H : E3 → ℝ}
+    (data : f.Inputs S C U D v B Ψ H) (inv : ∀ (ε : ℝ), ∀ x ∈ D ε, ∀ (φ : ℝ), rotatePoint f.o f.e φ x ∈ D ε)
+    (div : ∀ z ∈ U, divergence v z = 0) (compact : IsCompact S) (inside : S ⊆ U) (tests : ∀ z ∈ S, Tests f z) :
+    Uniform f S C U D v B Ψ H
+structure QS.Meridian.Inputs (f : Meridian) (S C U : Set E3) (D : ℝ → Set E3) (v B : E3 → E3) (Ψ H : E3 → ℝ) : Prop
+number of parameters: 9
+fields:
+  QS.Meridian.Inputs.regular : f.Regular U
+  QS.Meridian.Inputs.slabs : Slabs S C U D
+  QS.Meridian.Inputs.smooth_v : ContDiffOn ℝ (↑⊤) v U
+  QS.Meridian.Inputs.smooth_H : ContDiffOn ℝ (↑⊤) H U
+  QS.Meridian.Inputs.estimates : f.Estimates D (amplitude D v) v B Ψ H
+  QS.Meridian.Inputs.forcing : f.Forcing U D (amplitude D v) v H
+  QS.Meridian.Inputs.unknowns : f.Variables U D (amplitude D v) v H
+  QS.Meridian.Inputs.jets : ∀ x ∈ S,
+      ∀ (j : ℕ),
+        iteratedFDeriv ℝ j Ψ x = iteratedFDeriv ℝ j f.ψ x ∧
+          iteratedFDeriv ℝ j B x = iteratedFDeriv ℝ j f.star x ∧ iteratedFDeriv ℝ j H x = 0
+constructor:
+  QS.Meridian.Inputs.mk {f : Meridian} {S C U : Set E3} {D : ℝ → Set E3} {v B : E3 → E3} {Ψ H : E3 → ℝ}
+    (regular : f.Regular U) (slabs : Slabs S C U D) (smooth_v : ContDiffOn ℝ (↑⊤) v U)
+    (smooth_H : ContDiffOn ℝ (↑⊤) H U) (estimates : f.Estimates D (amplitude D v) v B Ψ H)
+    (forcing : f.Forcing U D (amplitude D v) v H) (unknowns : f.Variables U D (amplitude D v) v H)
+    (jets :
+      ∀ x ∈ S,
+        ∀ (j : ℕ),
+          iteratedFDeriv ℝ j Ψ x = iteratedFDeriv ℝ j f.ψ x ∧
+            iteratedFDeriv ℝ j B x = iteratedFDeriv ℝ j f.star x ∧ iteratedFDeriv ℝ j H x = 0) :
+    f.Inputs S C U D v B Ψ H
+structure QS.Meridian.High.Tests (f : Meridian) (x : E3) : Prop
+number of parameters: 2
+fields:
+  QS.Meridian.High.Tests.J : Visible f x (terms f).J
+  QS.Meridian.High.Tests.Δ : Visible f x (terms f).Δ
+  QS.Meridian.High.Tests.quad : Visible f x ((terms f).quad (along f.T))
+  QS.Meridian.High.Tests.obs : Visible f x ((terms f).obs (along f.T))
+constructor:
+  QS.Meridian.High.Tests.mk {f : Meridian} {x : E3} (J : Visible f x (terms f).J) (Δ : Visible f x (terms f).Δ)
+    (quad : Visible f x ((terms f).quad (along f.T))) (obs : Visible f x ((terms f).obs (along f.T))) : Tests f x
+@Uniform.cartesian : ∀ {S C U : Set E3} {f : Meridian} {D : ℝ → Set E3} {v B : E3 → E3} {Ψ H : E3 → ℝ},
+  Uniform f S C U D v B Ψ H →
+    ∃ k,
+      ∀ η > 0,
+        ∃ ε₀ > 0,
+          ∀ ε ∈ Set.Ioc 0 ε₀,
+            ∀ (M : ℝ),
+              (∀ y ∈ D ε, ∀ (i : Fin 3), |(v y).ofLp i| ≤ M) →
+                ∀ x ∈ D ε, ∀ (i : Fin 3) (n : ℤ), n ≠ 0 → ↑k ≤ |n| → ‖azimuthalMode f.o f.e v x i n‖ ≤ η * M / ↑n ^ 2
+@Uniform.power : ∀ {S C U : Set E3} {f : Meridian} {D : ℝ → Set E3} {v B : E3 → E3} {Ψ H : E3 → ℝ},
+  Uniform f S C U D v B Ψ H →
+    ∃ k,
+      ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ x ∈ D ε, ∀ (n : ℤ), n ≠ 0 → ↑k ≤ |n| → Passed f v (amplitude D v ε) x k n
+Sample.vanishing : ∀ (s : Sample) (m : Modes s.b),
+  (∀ z ∈ s.b.U, divergence s.v z = 0) →
+    Tests s.b.f s.b.z →
+      s.b.b.Tiny (s.values m.n (s.b.f.y s.v)) ∧
+        s.b.b.Tiny (s.values m.n (s.b.f.d s.v)) ∧ s.b.b.Tiny (s.values m.n (s.b.f.u s.v))
+@Plane.Pair.detect : ∀ {b : Plane} {g : Data b.Q},
+  b.Pair g (terms b.f) → ∀ (t : b.meter.Parameter), Tests b.f b.z → g.Detect t.scale ⇑b.T
+structure QS.Meridian.High.Data.Detect {R : Type} [CommRing R] (g : Data R) (a : Scale R) (T : R → R) : Prop
+number of parameters: 5
+fields:
+  QS.Meridian.High.Data.Detect.B : a.good g.B
+  QS.Meridian.High.Data.Detect.Δ : a.good g.Δ
+  QS.Meridian.High.Data.Detect.J : a.good g.J
+  QS.Meridian.High.Data.Detect.I : a.good g.I
+  QS.Meridian.High.Data.Detect.quad : a.good (g.quad T)
+  QS.Meridian.High.Data.Detect.obs : a.good (g.obs T)
+constructor:
+  QS.Meridian.High.Data.Detect.mk {R : Type} [CommRing R] {g : Data R} {a : Scale R} {T : R → R} (B : a.good g.B)
+    (Δ : a.good g.Δ) (J : a.good g.J) (I : a.good g.I) (quad : a.good (g.quad T)) (obs : a.good (g.obs T)) :
+    g.Detect a T
+structure QS.Meridian.High.Data.Identities {R : Type} [CommRing R] (g : Data R) (T : R → R) : Prop
+number of parameters: 4
+fields:
+  QS.Meridian.High.Data.Identities.inv : g.c * g.ci = 1
+  QS.Meridian.High.Data.Identities.jd : T g.c + g.jd = 0
+  QS.Meridian.High.Data.Identities.defect : g.α * g.δ - T g.δ = g.c * g.H
+  QS.Meridian.High.Data.Identities.bar : g.pu = g.A * g.bar
+constructor:
+  QS.Meridian.High.Data.Identities.mk {R : Type} [CommRing R] {g : Data R} {T : R → R} (inv : g.c * g.ci = 1)
+    (jd : T g.c + g.jd = 0) (defect : g.α * g.δ - T g.δ = g.c * g.H) (bar : g.pu = g.A * g.bar) : g.Identities T
+structure QS.Meridian.High.Rows {R : Type} [CommRing R] {a : Scale R} {g : Data R} (p : Frame a g) (z : State R) : Prop
+number of parameters: 6
+fields:
+  QS.Meridian.High.Rows.Dy : p.D z.y = g.β * z.d + g.γ * z.u + a.h * (g.α * z.y)
+  QS.Meridian.High.Rows.Dd : p.D z.d = z.e
+  QS.Meridian.High.Rows.Du : p.D z.u = g.B * z.y + a.h * z.q g a.h
+  QS.Meridian.High.Rows.Vd : p.V z.d = g.f * z.u + a.h * (a.h * z.l g a.h)
+  QS.Meridian.High.Rows.Vy : p.V z.y = g.c * z.e + a.h * z.j g a.h
+  QS.Meridian.High.Rows.Vu : p.V z.u = z.s + g.c * g.B * z.d
+  QS.Meridian.High.Rows.DH : p.D z.H = 0
+  QS.Meridian.High.Rows.w : z.w = a.h * (a.h * p.V z.H) + g.A * p.V z.s
+  QS.Meridian.High.Rows.r : z.r = g.A * p.V z.H
+  QS.Meridian.High.Rows.ta : p.T g.A = 0
+constructor:
+  QS.Meridian.High.Rows.mk {R : Type} [CommRing R] {a : Scale R} {g : Data R} {p : Frame a g} {z : State R}
+    (Dy : p.D z.y = g.β * z.d + g.γ * z.u + a.h * (g.α * z.y)) (Dd : p.D z.d = z.e)
+    (Du : p.D z.u = g.B * z.y + a.h * z.q g a.h) (Vd : p.V z.d = g.f * z.u + a.h * (a.h * z.l g a.h))
+    (Vy : p.V z.y = g.c * z.e + a.h * z.j g a.h) (Vu : p.V z.u = z.s + g.c * g.B * z.d) (DH : p.D z.H = 0)
+    (w : z.w = a.h * (a.h * p.V z.H) + g.A * p.V z.s) (r : z.r = g.A * p.V z.H) (ta : p.T g.A = 0) : Rows p z
+'QS.Meridian.High.Uniform.cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Data.Cyclic.formula : ∀ {R : Type} [inst : CommRing R] {g : Data R} {T : R → R} {q t η : R},
+  g.Cyclic T q t η →
+    ∀ {r s : R},
+      g.B = -r ^ 2 → s ^ 2 = 1 + η → g.quad T = 16 * g.Δ * g.B * -g.β * ((g.shear q t η * r) ^ 2 + (s * g.m) ^ 2)
+Point.cyclic : ∀ (b : Point), b.data.Cyclic (⇑b.T) b.q b.t b.eta
+@Layer.obstruction : ∀ {R K : Type} [inst : CommRing R] [inst_1 : Field K] {h : Layer R K} {M : K},
+  h.L = h.p h.g.i * M →
+    h.p h.g.i ≠ 0 →
+      h.p h.J ≠ 0 →
+        Row.obstruction (⇑h.T) h.g h.J h.H = 0 →
+          3 * h.D (h.D h.F + M) ^ 2 - 2 * (h.D h.F + M) * h.D (h.D (h.D h.F + M)) = 0
+@Row.wronskian : ∀ {K : Type} [inst : Field K] (D : K →+ K),
+  (∀ (a b : K), D (a * b) = D a * b + a * D b) →
+    ∀ (i G : K) {j : K},
+      i ≠ 0 →
+        j ≠ 0 →
+          ∀ (q l k : Row K),
+            q = Row.advance D i G (Row.initial j 0) →
+              l = Row.advance D i G q → k = Row.advance D i G l → q.pivot l k = 0 → 3 * D G ^ 2 - 2 * G * D (D G) = 0
+@Join.visible : ∀ {b : Join} {x : E3} {u : E3 → ℝ}, b.Trace u → x ∈ b.S → ¬Set.EqOn u 0 b.S → Visible b.f x u
+@Point.Rel.visible : ∀ {b : Point} {u : E3 → ℝ} {a : b.Q}, b.Rel a u → (a ≠ 0 ↔ Visible b.f b.z u)
+@Point.View.on_zero : ∀ {b : Point} {K : Type} [inst : Field K] (v : b.View K) {a : b.Q} {u : E3 → ℝ},
+  b.Rel a u → Set.EqOn u 0 b.join.S → v.p a = 0
+@Point.View.Ratio.no_one : ∀ {b : Point} {K : Type} [inst : Field K] {v : b.View K} {x : K}, v.Ratio x → v.dot x ≠ 1
+@Point.View.Ratio.constant : ∀ {b : Point} {K : Type} [inst : Field K] {v : b.View K} {x : K},
+  v.Ratio x → v.dot x = 0 → ∃ r, x = v.num r
+@Point.View.Ratio.wronskian : ∀ {b : Point} {K : Type} [inst : Field K] {v : b.View K} {x : K},
+  v.Ratio x → 3 * v.dot x ^ 2 - 2 * x * v.dot (v.dot x) = 0 → v.dot x = 0
+Point.comm : ∀ (b : Point) (v : b.Q), b.X (b.T v) = b.T (b.X v) + b.ofFun ⋯ * b.ofFun ⋯ * b.T v
+Join.max_point : ∀ (b : Join) {x : E3} {u : E3 → ℝ},
+  ContDiffOn ℝ (↑⊤) u b.U → x ∈ b.S → IsMaxOn u b.S x → along b.f.T u x = 0
+@Data.block_relation : ∀ {R : Type} [inst : CommRing R] (g : Data R) (T : R → R),
+  g.c * g.ci = 1 → g.J * ((g.block T).a - (g.block T).t) + g.H * ((g.block T).b - (g.block T).m) = 0
+structure QS.Meridian.High.Point.View (b : Point) (K : Type) [Field K] : Type
+number of parameters: 3
+fields:
+  QS.Meridian.High.Point.View.p : b.Q →+* K
+  QS.Meridian.High.Point.View.T : K →+ K
+  QS.Meridian.High.Point.View.prod : ∀ (u v : K), self.T (u * v) = self.T u * v + u * self.T v
+  QS.Meridian.High.Point.View.map : ∀ (a : b.Q), self.T (self.p a) = self.p (b.T a)
+  QS.Meridian.High.Point.View.zero : ∀ (a : b.Q), self.p a = 0 ↔ ∀ (n : ℕ), b.j.ev ((⇑b.T)^[n] a) = 0
+constructor:
+  QS.Meridian.High.Point.View.mk {b : Point} {K : Type} [Field K] (p : b.Q →+* K) (T : K →+ K)
+    (prod : ∀ (u v : K), T (u * v) = T u * v + u * T v) (map : ∀ (a : b.Q), T (p a) = p (b.T a))
+    (zero : ∀ (a : b.Q), p a = 0 ↔ ∀ (n : ℕ), b.j.ev ((⇑b.T)^[n] a) = 0) : b.View K
+structure QS.Meridian.High.Join : Type
+number of parameters: 0
+fields:
+  QS.Meridian.High.Join.V : Set E3
+  QS.Meridian.High.Join.B : E3 → E3
+  QS.Meridian.High.Join.p : E3 → ℝ
+  QS.Meridian.High.Join.s : E3 → ℝ
+  QS.Meridian.High.Join.I : Set ℝ
+  QS.Meridian.High.Join.Φ : ℝ → E3 → E3
+  QS.Meridian.High.Join.K : E3 → E3
+  QS.Meridian.High.Join.Ψ : E3 → ℝ
+  QS.Meridian.High.Join.A : ℝ → ℝ
+  QS.Meridian.High.Join.a : ℝ → ℝ
+  QS.Meridian.High.Join.o : E3
+  QS.Meridian.High.Join.e : E3
+  QS.Meridian.High.Join.t : ℝ
+  QS.Meridian.High.Join.c : ℝ
+  QS.Meridian.High.Join.α : ℝ → ℝ
+  QS.Meridian.High.Join.U : Set E3
+  QS.Meridian.High.Join.setting : ZeroJoinSetting self.V self.B self.p self.s self.I self.Φ self.K self.Ψ self.A self.a
+      self.o self.e self.t
+  QS.Meridian.High.Join.hc : ∀ x ∈ leaf self.V self.s self.t, self.Ψ x = self.c
+  QS.Meridian.High.Join.ha : self.α self.c = 0
+  QS.Meridian.High.Join.adapted : (reference self.o self.e self.Ψ self.α).Adapted self.U self.V self.Ψ self.s self.A
+  QS.Meridian.High.Join.inside : leaf self.V self.s self.t ⊆ self.U
+  QS.Meridian.High.Join.jets : ∀ x ∈ leaf self.V self.s self.t,
+      ∀ (i : ℕ),
+        iteratedFDeriv ℝ i self.Ψ x = iteratedFDeriv ℝ i (orbitMean self.o self.e self.Ψ) x ∧
+          iteratedFDeriv ℝ i self.B x = iteratedFDeriv ℝ i (reference self.o self.e self.Ψ self.α).star x
+constructor:
+  QS.Meridian.High.Join.mk (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ) (Φ : ℝ → E3 → E3) (K : E3 → E3)
+    (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (o e : E3) (t c : ℝ) (α : ℝ → ℝ) (U : Set E3)
+    (setting : ZeroJoinSetting V B p s I Φ K Ψ A a o e t) (hc : ∀ x ∈ leaf V s t, Ψ x = c) (ha : α c = 0)
+    (adapted : (reference o e Ψ α).Adapted U V Ψ s A) (inside : leaf V s t ⊆ U)
+    (jets :
+      ∀ x ∈ leaf V s t,
+        ∀ (i : ℕ),
+          iteratedFDeriv ℝ i Ψ x = iteratedFDeriv ℝ i (orbitMean o e Ψ) x ∧
+            iteratedFDeriv ℝ i B x = iteratedFDeriv ℝ i (reference o e Ψ α).star x) :
+    Join
+~/Code/mhd/lean-pressure/scratch/M287R.lean:73:79: warning: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+~/Code/mhd/lean-pressure/scratch/M287R.lean:78:27: warning: This simp argument is unused:
+  h₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hd, map_add, hπ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+real	2m16.357s
+user	0m6.042s
+sys	0m35.765s

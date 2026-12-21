@@ -1,0 +1,12 @@
+pt r=0.80  |c1/c0| = 1/2  phase 1.0 | T = 0e-62 | |T| <= 4.6e-63 | ball contains 0: True
+pt r=0.80  |c1/c0| = 1/2  phase 0.60 0.80i | T = 0e-60 | |T| <= 3.4e-61 | ball contains 0: True
+pt r=0.80  |c1/c0| = 0.49 phase 1.0 | T = -0.00137 | |T| <= 1.4e-03 | ball contains 0: False
+pt r=0.80  |c1/c0| = 0.51 phase 0.60 0.80i | T = 0.0381 | |T| <= 3.8e-02 | ball contains 0: False
+pt r=0.55  |c1/c0| = 1/2  phase 1.0 | T = 0e-60 | |T| <= 4.4e-61 | ball contains 0: True
+pt r=0.55  |c1/c0| = 1/2  phase 0.60 0.80i | T = 0e-60 | |T| <= 6.6e-61 | ball contains 0: True
+pt r=0.55  |c1/c0| = 0.49 phase 1.0 | T = 0.0164 | |T| <= 1.6e-02 | ball contains 0: False
+pt r=0.55  |c1/c0| = 0.51 phase 0.60 0.80i | T = -0.0190 | |T| <= 1.9e-02 | ball contains 0: False
+pt r=0.30  |c1/c0| = 1/2  phase 1.0 | T = 0e-64 | |T| <= 8.1e-65 | ball contains 0: True
+pt r=0.30  |c1/c0| = 1/2  phase 0.60 0.80i | T = 0e-62 | |T| <= 5.0e-63 | ball contains 0: True
+pt r=0.30  |c1/c0| = 0.49 phase 1.0 | T = -4.79e-5 | |T| <= 4.8e-05 | ball contains 0: False
+pt r=0.30  |c1/c0| = 0.51 phase 0.60 0.80i | T = 0.000940 | |T| <= 9.4e-04 | ball contains 0: False
