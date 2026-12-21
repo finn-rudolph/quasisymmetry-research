@@ -69,3 +69,7 @@ theorem post_Q (h : d.RegularOn J) (hm : 2 ≤ m) (hl : l ∈ J) :
 end
 
 end QS.Fifth
+
+#print axioms QS.Fifth.raw_eq
+#print axioms QS.Fifth.post_Q
+#print axioms QS.Fifth.post_C

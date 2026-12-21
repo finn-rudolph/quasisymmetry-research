@@ -1,0 +1,43 @@
+raw second normal in first-column coordinates b*u*v*I2^2 - 1/2*k^2*u^2*I2^2 + 1/2*k^2*v^2*I2^2 + A*u^2*I2^2 + 1/2*u^2*pp + u^2*b20 - u^2 + u*v*b11 + 1/2*v^2*pp + v^2*b02
+after first ten pivots b*u*v*I2^2 - 1/2*k^2*u^2*I2^2 + 1/2*k^2*v^2*I2^2 + 1/2*A*u^2*I2^2 - 1/2*A*v^2*I2^2 - 1/4*u^2 + 1/4*v^2
+full response before pivots {'H': -8/3*om^2*I2^2, 'L': -16*A*om^3*I2 - 8*A*om^2*pp - 160/3*A*om^2*b20 + 112/3*A*om^2*b02 + 352/15*A*om^2 + 20/3*om^4}
+H live slots 11 [3, 4, 1, 3]
+  C[0,-2,0] -4/3*om*I2^2
+  C[1,-2,1] -4/3*A*om*I2^2 + 2/3*om
+  C[1,-1,1] 4/3*A*I2^3 + 4/3*om*I2^2 - 2/3*I2
+  E[0,-2,1] 2*om
+  E[0,-1,1] 3*I2
+  E[1,-1,0] 5*om
+  G[0,-2,0] 4*om*I2
+  G[1,-2,1] 2*om^2
+  G[1,-1,1] -7*om*I2
+  G[2,-1,0] 4*om^2
+  J[1,-1,1] 4*A*I2^2 - 2
+L live slots 23 [7, 7, 5, 4]
+  C[0,0,0] 8/3*A^2*om*I2^2 - 4/3*A*om - 8/3*A*I2^3
+  C[1,0,1] -4/3*I2^3
+  C[2,0,0] 4*A^2*om*I2^2 - 2*A*om
+  C[2,1,0] -2*A*om*I2^2 + om
+  E[0,-2,1] 2*om
+  E[0,-1,1] 3*I2
+  E[0,0,1] -om
+  E[1,-1,0] 5*om
+  E[1,0,0] -8*A*om
+  E[1,1,0] 3*om
+  E[2,0,1] -4*om
+  G[0,-1,0] -4*A*om*I2 - om^2 - 2*I2^2
+  G[0,1,0] om^2 - 2*I2^2
+  G[1,-2,1] 2*om^2
+  G[1,-1,1] -7*om*I2
+  G[1,0,1] 3*om^2 + 2*I2^2
+  G[2,-1,0] 4*om^2
+  G[2,1,0] 4*om^2
+  J[0,-1,0] 4*I2^2
+  J[0,0,0] -8*A*I2^2
+  J[0,1,0] 4*I2^2
+  J[1,-1,1] 4*A*I2^2 - 2
+  J[1,0,1] -4*I2^2
+response after first ten pivots {'H': -8/3*om^2*I2^2, 'L': 8*A^2*om^2*I2^2 - 16*A*om^3*I2 - 36/5*A*om^2 + 20/3*om^4}
+H regular / restored / response terms 0 28 1
+L regular / restored / response terms 82 83 4
+PASS. All changed coefficients, including the restored H and L83 for arbitrary V.
