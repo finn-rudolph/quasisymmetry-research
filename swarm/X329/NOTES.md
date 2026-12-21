@@ -1,4 +1,4 @@
-STATUS 08:55 | now: jets 33932244, proof 33932245 afterok | since last: ORCH freed scratch and resubmitted | next: verify jets then proof
+STATUS 09:21 | now: proof 33932245 running | since last: jets passed, checks2–4 propext only | next: verify proof and root axioms
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -103,3 +103,10 @@ donor both lean-pressure gives 40 modules, 624 files (jets), 56 modules,
 Main JOBS at 08:54 confirms `tar: … Disk quota exceeded`. ORCH has
 freed scratch space and resubmitted 33932244 (jets) and 33932245
 (proof) with the original archives and drivers, unchanged.
+
+Jets passed. See 475d1c1:rounds/R25/cluster_out/X329_jets/jets_33932244.txt.
+The FullSpeedLowerJets build at 80b662a took 329.57 s wall (300 s Lake
+module), 287.49 user, 13.25 sys, 23571692 KiB peak. Separate direct
+profile 317.41 s wall, 264.11 user, 31.78 sys, 23660236 KiB peak, 295 s
+type checking. No individual check approached 15 minutes. Keep this
+straightforward proof. No reason now to defer to the X333 shape tables.

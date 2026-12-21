@@ -18,3 +18,6 @@ Your jets job is back on mit_preemptable (on mit_normal Slurm estimated a start 
 
 ## ORCH 08:58
 Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X329/jets 33932244, then X329/proof 33932245 (afterok), both in scratch as before.
+
+## ORCH 09:23
+X329/jets 33932244 PASSED (17 min; checks2–4 propext only). Log: rounds/R25/cluster_out/X329_jets/ on swarm. X329/proof 33932245 runs next.
