@@ -1,7 +1,35 @@
 # M332 cluster requests
 
+## axioms
+
+Requested at about 14:05, after job 33952899 (ORCH 13:52): both Lake stages built and the four roots
+and both `_of` implications use only `propext`, `Classical.choice`, `Quot.sound`; the axiom file
+then stopped on 12 auxiliary constants that it did not import. The driver now imports their modules
+(`QS.Lib.ConicSlots`, `QS.Data.ThirdSpeedLowerJets`, `QS.Data.ThirdSpeedPivots`,
+`QS.Data.HalfSpeedLowerJets`, `QS.Data.HalfSpeedPivots`) and has a mode that runs only the after
+stage and the axioms on the cached builds.
+
+- **Inputs.** M332's revision `<rev>` = the commit that adds this section (`git log -1 --format=%H --
+  swarm/M332/cluster/README.md` on branch M332) as `../in/ORCH-M332-<rev>.tar`. Its `lean-pressure`
+  sources are those of 4d6f6cc (only CALCULATIONS.md differs), so Lake should rebuild nothing. Stage
+  `build.sh` and `after_targets.txt` from `<rev>`.
+- **Command** (from the cluster checkout root): `bash swarm/M332/cluster/build.sh --axioms <rev>`
+- **Resources.** One node, 2 cores, 32 GiB, 30 min, mit_preemptable, on the same pool copy
+  `~/orcd/pool/orch/out/M332/build/project` (Lake replays the 37 modules; the axiom file loads the
+  oleans of the four tests).
+- **What it does.** Replaces the sources by `<rev>`'s tree, runs `lake build` of the 37 modules (the
+  log should show no `Built` line; `after: 0 modules built`), then `#print axioms` of the 18 names.
+  It does not touch the "before" stage.
+- **Expected answer.** `M332 axioms <rev> passed`, with every name on `propext`, `Classical.choice`,
+  `Quot.sound` (the kernel checks on `propext` alone). A `Built` line in `after.log` means a stale
+  trace; report it.
+- **Return** under `../out/M332/build/`: the Slurm log and `run-<rev>-<job>-<restart>/` (`after.log`,
+  `after.times`, `axioms.log`). After this job the pool copy can be deleted
+  (`swarm/ORCH/cluster_rm.sh`) unless ORCH wants it as a cache.
+
 ## build
 
+Done: job 33952899 (ORCH 13:52); see `axioms` above for the rerun of its last step.
 Resubmitted at 12:46 after job 33950535 stopped in the driver's trace check (the retired
 evaluators had no trace in the int-end cache; ORCH 12:44). The private copy can be reused as it is.
 The driver changed, and the revision now includes the docstring commits 2a759f0 and 75aeabe.

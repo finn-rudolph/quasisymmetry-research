@@ -3,6 +3,7 @@
 # A private copy of ORCH's int-end build; the int-end project is only read. From the cluster checkout root:
 #   bash swarm/M332/cluster/build.sh <rev>   M332's revision, archived as ../in/ORCH-M332-<rev>.tar
 #   bash swarm/M332/cluster/build.sh --dry   workstation rehearsal of the file handling (lake replaced by echo)
+#   bash swarm/M332/cluster/build.sh --axioms <rev>|--dry   only the after tree and the axioms, on the cached builds
 # Before: int-end's tree (../in/ORCH-int-end-<base>.tar, the lean-pressure tree of M332's base 4f6e39f), with
 # the traces of the modules that M332 changes, retires or rebuilds removed, so Lake rebuilds exactly these.
 # After: M332's tree on the same cache. One Lean thread: Lake builds one module at a time.
@@ -18,9 +19,12 @@ ROOTS=(QS.ThirdSpeedExclusion.proof QS.FullSpeedTest.proof QS.HalfSpeedTest.proo
        QS.ThirdSpeed.checks4 QS.ThirdSpeed.rawR_check QS.ThirdSpeed.rawS_check
        QS.HalfSpeed.checks2 QS.HalfSpeed.checks3 QS.HalfSpeed.checks4 QS.HalfSpeed.rawQ_check
        QS.HalfSpeed.rawM_check QS.HalfSpeed.rawP_check QS.HalfSpeed.Breg_check)
+mode=full
+if [[ $1 == --axioms ]]; then mode=axioms; shift; fi
 if [[ $1 == --dry ]]; then
     rev=$(git rev-parse HEAD)
     out=$(mktemp -d)
+    trap 'rm -rf "$out"' EXIT  # two archives and a tree, about 0.8 GB
     git archive --format=tar "$rev" lean-pressure >"$out/new.tar"
     git archive --format=tar 4f6e39f lean-pressure >"$out/old.tar"
     new=$out/new.tar old=$out/old.tar donor=$PWD/lean-pressure
@@ -46,13 +50,13 @@ mkdir -p "$proj/.lake" "$log" "$out/tmp"
 export TMPDIR=$out/tmp
 exec 9>"$out/lock"
 flock -n 9 || { echo "M332 project busy"; exit 3; }
-echo "M332 build $rev on ${SLURM_JOB_NODELIST:-$(hostname)}, ${SLURM_CPUS_PER_TASK:-?} cores"
+echo "M332 $mode $rev on ${SLURM_JOB_NODELIST:-$(hostname)}, ${SLURM_CPUS_PER_TASK:-?} cores"
 
 tree() {  # replace the sources, keep .lake and scratch
     find "$proj" -mindepth 1 -maxdepth 1 ! -name .lake ! -name scratch -exec rm -rf {} +
     tar -xf "$1" -C "$out/project"
 }
-tree "$old"
+if [[ $mode == full ]]; then tree "$old"; else tree "$new"; fi
 for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$donor/$f" "$proj/$f"; done
 if [[ ! -d $proj/.lake/build ]]; then
     rm -rf "$proj/.lake/incoming"
@@ -79,14 +83,16 @@ built() {  # module and Lake's seconds for every Built line
 # Before: rebuild exactly the affected modules of int-end's tree. The retired evaluators were never
 # built there (no target imports them), so they have no trace and build from scratch. A restart finds
 # the traces already removed.
-for m in "${BEFORE[@]}"; do
-    rm -f ".lake/build/lib/lean/$(echo "$m" | tr . /).trace"
-done
-timed before lake build "${BEFORE[@]}"
-built before
+if [[ $mode == full ]]; then
+    for m in "${BEFORE[@]}"; do
+        rm -f ".lake/build/lib/lean/$(echo "$m" | tr . /).trace"
+    done
+    timed before lake build "${BEFORE[@]}"
+    built before
+    tree "$new"
+fi
 
-# After: M332's tree on the same cache.
-tree "$new"
+# After: M332's tree on the same cache (in --axioms mode Lake should only replay it).
 timed after lake build "${AFTER[@]}"
 built after
 {
@@ -98,9 +104,10 @@ built after
     printf '#print axioms %s\n' "${ROOTS[@]}"
 } >scratch/M332Axioms.lean
 timed axioms lake lean scratch/M332Axioms.lean
-if [[ $1 == --dry ]]; then cat scratch/M332Axioms.lean; echo "dry run in $out"; exit 0; fi
+if [[ $1 == --dry ]]; then cat scratch/M332Axioms.lean; ls "$log"; echo "dry run passed (removed $out)"; exit 0; fi
 for r in "${ROOTS[@]}"; do grep -F "'$r' depends on axioms" "$log/axioms.log"; done
 if grep -q sorryAx "$log/axioms.log"; then echo "M332 $rev: sorryAx"; exit 1; fi
+if [[ $mode == axioms ]]; then echo "M332 axioms $rev passed"; exit 0; fi
 # Every affected module was rebuilt after, and nothing else.
 diff <(cut -d' ' -f1 "$log/after.times" | sort) <(printf '%s\n' "${AFTER[@]}" | sort) || echo "NOTE: rebuilt set differs"
 join -a1 -a2 -e - -o 0,1.2,2.2 <(sort "$log/before.times") <(sort "$log/after.times") >"$log/compare.txt"
