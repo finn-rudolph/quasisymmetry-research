@@ -1,4 +1,4 @@
-STATUS 08:43 | now: URGENT: need 33925534 failure log, retry jets and proof if infrastructure | since last: watcher reports FAILED 10s X328–332, proof cancelled | next: diagnose and recheck
+STATUS 08:49 | now: URGENT: REQ X328/combined in worktree JOBS instead of retrying separate jobs, unless already resubmitted | since last: verified conditional proof | next: inspect logs
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
@@ -8,6 +8,8 @@ X328/jets (33925534) at ba5dd32 and X328/proof (33926360, 09e82f3) both absent f
 
 
 Replayed generators on the merged branch. 418,101 and 98,889 bytes, exact registered hashes. No forbidden hits, no register problems across 4,799 Lean files. X329 and X330 started from the interface at ea4a2f8.
+
+Watcher 08:34 reported 33925534 FAILED in 10 s and 33926360 CANCELLED. No log yet. New single-cache alternative at 48cbafe runs the combined stage using the original proof archive at 09e82f3. It builds and prints axioms before profiling both checks, uses a fresh directory, and moves the copied cache into place only on success. Its small rehearsal passed. Workstation test cluster/conditional.sh passed with exactly the two large checks as explicit hypotheses. See cluster/conditional.txt.
 
 ## Interface for T2 and T3
 
