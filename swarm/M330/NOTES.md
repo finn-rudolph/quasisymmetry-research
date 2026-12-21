@@ -1,4 +1,4 @@
-STATUS 06:54 | now: commit, sync | since last: prodO shorter operand outer (-10 % CPU), data headers linter.all false (-12 %), shared lemmas mono_eq_prod8 and Step.sound_below in CertStep, INBOX 06:43 (26C frozen; B03 answer in result.md), all rebuilt, axioms, static check, replay ok | next: final review of result.md
+STATUS 06:57 | now: done | since last: shared lemmas in CertStep, B03 answer, result.md final, eval_merge.txt; all committed | next: none (lane ends; result.md written)
 
 # M330 notes
 
