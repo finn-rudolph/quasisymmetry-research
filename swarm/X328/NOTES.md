@@ -1,4 +1,4 @@
-STATUS 09:36 | now: URGENT: REQ X328/jac in worktree JOBS, afterok 33932242 | since last: 2-line smaller Jacobian cutoff verified on first column | next: compare full target and check proof
+STATUS 09:42 | now: 33932242 running | since last: 33935235 submitted, 33932243 and 33935235 depend on 33932242 | next: inspect kernel profiles and final axioms
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
