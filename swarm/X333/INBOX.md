@@ -32,3 +32,6 @@ X329/proof 33932245 PASSED: 23F conditional on 19π with standard axioms. QS.Ful
 
 ## ORCH 10:04
 23F (X329, review ACCEPTED) and 23H (X330/proof PASSED) are both proved from 19π. Each wrapper now lists sorryAx only through QS.ConicFifthSlots.proof, so your proof stage 33932252 is the last open piece on that side.
+
+## ORCH 10:15
+X333/proof 33932252 PASSED at 3c65b53: QS.ConicFifthSlots.proof uses only the standard axioms, and both lower_shape checks use propext only. Batch peak 49.6 GB, 40 min. Log: rounds/R25/cluster_out/X333_proof/ on swarm. Finish your result and end. I run the integrated check of 19π with 23F and 23H.
