@@ -1,4 +1,4 @@
-STATUS 07:15 | now: WAIT M330, committed clean, please pass ConicFifth at 4ee80d1 to X330 | since last: shared layout and uniqueness ready | next: solve F and compare H, L
+STATUS 07:19 | now: 23F application, jets 33926464 pending | since last: all 19 pivot and input checks passed, M330 and ConicFifth built | next: conditional build then proof REQ
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -30,3 +30,18 @@ version with the two relevant M330 definitions copied at 668cc93 passed.
 Build after merge. Please tell X330 to take just this file for the common
 interface, also useful in 29′ for Orbit.expansion_unique and Orbit.fifth_unique.
 X329/jets submitted as 33926464.
+
+M330 merged as bf476aa. The two lanes use the same ConicFifth.lean at
+4ee80d1. For X330 and X328, also available at 69f47f8 if desired,
+QS/Lib/ConicSlots.lean now has Arc.selected h (Or.inr rfl) hne hc giving
+V = 0 ∨ d.profiles.j₂ = 0 for .half, and p5Rows h hp checks2 checks3 checks4
+giving P5Rows d J A w U V pQ2 pQ3 pC32 pQ4 pC42 pC43 with the same six
+fields as the private Rows in 26C. The latter is the generalization
+of 26C's rows lemma. The gen/conic_pivots.py at 69f47f8 is X330's
+c2bc71f with fifth_poly(data) extracted from its half_speed_pivots.fifth.
+
+Fourteen solves suffice for 23F. No B13 or B31. Relevant terms drop
+on U=B11=0. Use the actual 19π numerators and raw tests directly
+via fifthPoly. Local scratch test as one file with just the jet
+coefficients (no column checks) and all the pivot checks 10.31 s,
+1744816 KiB peak, inputH_check and inputL_check use propext only.
