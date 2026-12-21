@@ -17,6 +17,9 @@ T="QS.Data.ClockSylvesterTests QS.Lib.ClockDivergentCheck"
 echo "== before the edit (expect exit 0: the copy is up to date)"
 rc=0; lake build --no-build $T > "$OUT/before.log" 2>&1 || rc=$?; echo "no-build exit $rc"; tail -3 "$OUT/before.log"
 F=QS/Lib/ClockCurveExclusionCurve.lean
+# Guard (orchestrator, 21 Dec): the verified packages are linked, so stop if the copy is stale before the edit
+# (a build could then write into them). After a requeue the probe is already in F, and the build goes on.
+if [ "$rc" -ne 0 ] && ! grep -q m4Probe "$F"; then echo "copy not up to date before the edit: stop"; exit 3; fi
 grep -q m4Probe $F || printf '\ndef QS.ClockCurve.Curve.m4Probe (_u : QS.ClockCurve.Curve) : Nat := 0\n' >> $F
 echo "== after the edit: no-build report, then the build"
 rc=0; lake build --no-build $T > "$OUT/nobuild.log" 2>&1 || rc=$?; echo "no-build exit $rc"; tail -3 "$OUT/nobuild.log"
