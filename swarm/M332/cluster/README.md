@@ -2,6 +2,9 @@
 
 ## axioms
 
+Done: job 33966991 passed at 37eaa6b (ORCH 15:11; 33961583 hung on node1330 first). The pool copy
+`~/orcd/pool/orch/out/M332/build` is no longer needed by M332.
+
 Requested at 13:54, after job 33952899 (ORCH 13:52): both Lake stages built and the four roots
 and both `_of` implications use only `propext`, `Classical.choice`, `Quot.sound`; the axiom file
 then stopped on 12 auxiliary constants that it did not import. The driver now imports their modules

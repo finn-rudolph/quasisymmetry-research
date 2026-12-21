@@ -5,18 +5,24 @@ All four proofs keep their statements and end in the same arithmetic chains (M33
 
 **Revisions.** Base 4f6e39f (its `lean-pressure` tree is int-end's fb9f5b2). Commits: add8982 (items
 1–4), 1a2dc51 (item 5), 2a759f0 and 75aeabe (docstrings, generator naming; no data change),
-2f21949 (the cluster times in CALCULATIONS.md), d6ff0a5 (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here).
+2f21949 (the cluster times in CALCULATIONS.md), d6ff0a5 (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here). Later commits touch only `swarm/M332/`.
 
 **Checks.**
-- Cluster M332/build, job 33952899 at 4d6f6cc (its `lean-pressure` sources are those of 75aeabe and
-  2f21949): both Lake stages built on a private copy of int-end's cache. **The four roots
+- Cluster M332/build, job 33952899 at 4d6f6cc (its Lean sources are those of 75aeabe through 2f21949;
+  d6ff0a5 is the only later change): both Lake stages built on a private copy of int-end's cache. **The four roots
   (`ThirdSpeedExclusion.proof`, `FullSpeedTest.proof`, `HalfSpeedTest.proof`,
   `ConicFifthSlots.proof`) and both `_of` implications use only `propext`, `Classical.choice`,
   `Quot.sound`.** The driver's axiom file then stopped on 12 auxiliary names (`p5Rows`,
   `eval_unitPoint`, the new pivot checks, `HalfSpeed.checks2`–`4`) because it imported only the
   four proof modules, which import their data privately; the roots' lists already cover them, since
-  `#print axioms` follows every constant a proof uses. AXIOMS_RERUN
-  The first submission (job 33950535 at 1a2dc51) stopped in the driver: it tested for a trace of
+  `#print axioms` follows every constant a proof uses. The driver now imports those modules
+  and has an `--axioms` mode; **M332/axioms, job 33966991 at 37eaa6b (the same `lean-pressure`
+  sources as 4d6f6cc, only CALCULATIONS.md differs), passed in 157 s with 0 modules rebuilt: all 18
+  names use only `propext`, `Classical.choice`, `Quot.sound`, and the ten kernel checks
+  (`ThirdSpeed.checks4`, `rawR_check`, `rawS_check`, `HalfSpeed.checks2`–`4`, `rawQ_check`,
+  `rawM_check`, `rawP_check`, `Breg_check`) use `propext` alone.** (Its first submission, 33961583,
+  timed out on node1330 before Lake printed anything; ORCH put it down to a file-system hang.)
+  M332/build's first submission (job 33950535 at 1a2dc51) stopped in the driver: it tested for a trace of
   the retired evaluators, which int-end never built (fixed in 4d6f6cc).
 - Locally (cores 8–9, 4 GB): Lake build of the 27 affected 19π modules that avoid the shapes and
   jets (676 s, peak 3.5 GB); 26C, 23H and 23F as single scratch modules with every pivot and input
@@ -35,9 +41,9 @@ All four proofs keep their statements and end in the same arithmetic chains (M33
 | Statement | State | Change |
 |---|---|---|
 | 26C `ThirdSpeedExclusion` | proved (standard axioms, cluster) | shared `p5Rows … (four_ok h) …`; seven pivots and two slot combinations in one lemma `inputs` (150 → 93 lines; pivot data 99 → 57 KB, 15 → 11 checks, 1,164 → 651 literal pairs) |
-| 23H `HalfSpeedTest` | proved | seven solves and four combinations in one lemma `inputs` (154 → 120 lines; 144 → 79 KB, 16 → 11 checks, 1,928 → 946 pairs); degree-four rows from `HalfShape.displacement` via `repT_eqv (env h).guards (four_ok h) HalfShape.check` |
-| 23F `FullSpeedTest` | proved | `p5Rows … (four_ok h) …`, `eval_unitPoint` for `rawF`; explicit solves kept |
-| 19π `ConicFifthSlots` | proved | regular evaluators retired; shared numerators (FifthInputs 2.44/3.55 → 1.71/2.46 MB); `Recode.Chart.pos`, `Affine.Tag.A` dropped; `FifthArithmetic` imports `CertLayout` and `CertProducts` instead of `CertStep` |
+| 23H `HalfSpeedTest` | proved (standard axioms, cluster) | seven solves and four combinations in one lemma `inputs` (154 → 120 lines; 144 → 79 KB, 16 → 11 checks, 1,928 → 946 pairs); degree-four rows from `HalfShape.displacement` via `repT_eqv (env h).guards (four_ok h) HalfShape.check` |
+| 23F `FullSpeedTest` | proved (standard axioms, cluster) | `p5Rows … (four_ok h) …`, `eval_unitPoint` for `rawF`; explicit solves kept |
+| 19π `ConicFifthSlots` | proved (standard axioms, cluster) | regular evaluators retired; shared numerators (FifthInputs 2.44/3.55 → 1.71/2.46 MB); `Recode.Chart.pos`, `Affine.Tag.A` dropped; `FifthArithmetic` imports `CertLayout` and `CertProducts` instead of `CertStep` |
 
 ## What was done, item by item
 
