@@ -27,7 +27,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 - **X313's shorter ending** ([plan](../../rounds/R25/X313_ending/plan.md)). The user, 05:15: decisions 1–6 of my summary
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
   English now; before retiring, a Lean witness for 29′ only (the user, 21 Dec 14:10: "only 29"; X336), the other eight optional later; NB: the 101 leave only 44's closure; the witnesses of 20–22 (17–19 of them) and 27–28 (14) still
-  import them (X336, checked 14:20). Step R deletes only what no surviving root reaches, or frees those witnesses first; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  import them (X336, checked 14:20). Step R deletes only what no surviving root reaches, or frees those witnesses first;
+  X337 (14:40) rewires 29′ and 30: then the top closures lose all 101 (static: 112 leave, 89 enter), no deletion needed
+  for the top check. Keep X334's pool project (X337's cache) until X337 ends. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
