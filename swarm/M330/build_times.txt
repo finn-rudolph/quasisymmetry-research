@@ -1,0 +1,89 @@
+# M330, 21 Dec 2026 05:28-05:44 (first table; later runs below), workstation (cores 10-11, 4 GB cap), cached Lake build of one module at a time in
+# import order (swarm/M330/peak.sh: `swarm/sw lean-pressure M330 lake build <module>`). lake_s is Lake's own time for
+# the module (imports included); peak is the largest VmHWM of the `lean` process, sampled every 0.1 s (a lower bound).
+# The two Lib modules were built before the sampler existed: Lake's time only (M279 measured 1.4 GB for the same code).
+# The three chain proofs were rebuilt after `pt2` became private; earlier runs in parentheses.
+module                               lake_s  peak_MB
+QS.Lib.CertProducts                     1.9        -
+QS.Lib.CertStep                         2.8        -   (1.1 s before mono_lt_256 was added)
+QS.Data.FullSpeedTestCert               5.8      997
+QS.Data.FullSpeedTestConvert            4.0     1450
+QS.Data.FullSpeedTestPole               1.2     1246
+QS.Proofs.FullSpeedTestChain            4.3     1299   (4.5 s, 1307 MB)
+QS.Data.HalfSpeedTestCert               0.9      811
+QS.Data.HalfSpeedTestConvert            6.4     1701
+QS.Proofs.HalfSpeedTestChain            2.8     1276   (3.1-3.2 s, 1268-1286 MB)
+QS.Data.ThirdSpeedExclusionCert         1.0      812
+QS.Data.ThirdSpeedExclusionConvert      3.2     1387
+QS.Proofs.ThirdSpeedExclusionChain      2.9     1275   (3.0-3.2 s, 1278-1285 MB)
+QS.Data.ConicFifthSlotsFull            21.0     1784
+QS.Data.ConicFifthSlotsHalf            47.0     2279
+QS.Proofs.ConicFifthSlotsEval           1.0     1211
+
+# --- 21 Dec 06:20, Lake build after the two cost changes (checker B, linters off in the data headers). peak.sh now
+# also samples CPU time (user + sys, all threads). Lake did not rebuild the proof modules: the data's .olean did not change.
+QS.Lib.CertProducts	rc=0	wall=2.6s		peak=0MB	cpu=0.0s
+QS.Lib.CertStep	rc=0	wall=1.5s		peak=0MB	cpu=0.0s
+QS.Data.FullSpeedTestCert	rc=0	wall=6.4s	QS.Data.FullSpeedTestCert (5.5s)	peak=992MB	cpu=4.1s
+QS.Data.FullSpeedTestConvert	rc=0	wall=7.2s	QS.Data.FullSpeedTestConvert (5.2s)	peak=1386MB	cpu=5.1s
+QS.Data.FullSpeedTestPole	rc=0	wall=3.1s	QS.Data.FullSpeedTestPole (1.5s)	peak=1221MB	cpu=1.0s
+QS.Proofs.FullSpeedTestChain	rc=0	wall=1.5s		peak=0MB	cpu=0.0s
+QS.Data.HalfSpeedTestCert	rc=0	wall=1.7s	QS.Data.HalfSpeedTestCert (867ms)	peak=810MB	cpu=0.8s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=6.7s	QS.Data.HalfSpeedTestConvert (5.2s)	peak=1546MB	cpu=5.8s
+QS.Proofs.HalfSpeedTestChain	rc=0	wall=1.6s		peak=0MB	cpu=0.0s
+QS.Data.ThirdSpeedExclusionCert	rc=0	wall=2.1s	QS.Data.ThirdSpeedExclusionCert (1.1s)	peak=803MB	cpu=0.9s
+QS.Data.ThirdSpeedExclusionConvert	rc=0	wall=4.4s	QS.Data.ThirdSpeedExclusionConvert (2.8s)	peak=1349MB	cpu=3.0s
+QS.Proofs.ThirdSpeedExclusionChain	rc=0	wall=17.7s		peak=0MB	cpu=0.0s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=19.9s	QS.Data.ConicFifthSlotsFull (18s)	peak=1728MB	cpu=23.0s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=43.2s	QS.Data.ConicFifthSlotsHalf (41s)	peak=2178MB	cpu=48.6s
+QS.Proofs.ConicFifthSlotsEval	rc=0	wall=20.4s		peak=0MB	cpu=0.0s
+
+# --- 21 Dec 06:31-06:47, `lake lean FILE` for all 15 modules, two passes (peak.sh with .lean arguments). The
+# machine was under memory pressure (5 GB swap) from about 06:30, so the wall times are not usable; CPU times are.
+## pass 1 06:31:45 load 6.37
+QS/Lib/CertProducts.lean	rc=0	wall=29.7s		peak=1230MB	cpu=1.7s
+QS/Lib/CertStep.lean	rc=0	wall=25.6s		peak=1213MB	cpu=1.9s
+QS/Data/FullSpeedTestCert.lean	rc=0	wall=37.4s		peak=977MB	cpu=3.9s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=10.6s		peak=1310MB	cpu=4.7s
+QS/Data/FullSpeedTestPole.lean	rc=0	wall=3.4s		peak=1211MB	cpu=1.1s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=6.1s		peak=1271MB	cpu=6.7s
+QS/Data/HalfSpeedTestCert.lean	rc=0	wall=1.8s		peak=785MB	cpu=0.8s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=5.9s		peak=1506MB	cpu=5.2s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=4.6s		peak=1255MB	cpu=4.1s
+QS/Data/ThirdSpeedExclusionCert.lean	rc=0	wall=1.6s		peak=787MB	cpu=0.9s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=3.9s		peak=1315MB	cpu=2.7s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=4.5s		peak=1255MB	cpu=3.8s
+QS/Data/ConicFifthSlotsFull.lean	rc=0	wall=18.3s		peak=1698MB	cpu=21.5s
+QS/Data/ConicFifthSlotsHalf.lean	rc=0	wall=48.5s		peak=2161MB	cpu=46.8s
+QS/Proofs/ConicFifthSlotsEval.lean	rc=0	wall=9.2s		peak=1201MB	cpu=0.9s
+## pass 2 06:35:16 load 11.07
+QS/Lib/CertProducts.lean	rc=0	wall=2.7s		peak=1218MB	cpu=1.1s
+QS/Lib/CertStep.lean	rc=0	wall=2.7s		peak=1221MB	cpu=1.2s
+QS/Data/FullSpeedTestCert.lean	rc=0	wall=4.1s		peak=991MB	cpu=3.5s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=4.8s		peak=1346MB	cpu=4.4s
+QS/Data/FullSpeedTestPole.lean	rc=0	wall=6.0s		peak=1197MB	cpu=1.0s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=5.9s		peak=1269MB	cpu=6.4s
+QS/Data/HalfSpeedTestCert.lean	rc=0	wall=259.8s		peak=754MB	cpu=1.7s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=192.4s		peak=1541MB	cpu=5.9s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=25.0s		peak=1257MB	cpu=4.6s
+QS/Data/ThirdSpeedExclusionCert.lean	rc=0	wall=38.0s		peak=795MB	cpu=1.3s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=21.6s		peak=1303MB	cpu=3.0s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=17.2s		peak=1254MB	cpu=4.4s
+QS/Data/ConicFifthSlotsFull.lean	rc=0	wall=50.0s		peak=1708MB	cpu=21.8s
+QS/Data/ConicFifthSlotsHalf.lean	rc=0	wall=68.9s		peak=2122MB	cpu=47.0s
+QS/Proofs/ConicFifthSlotsEval.lean	rc=0	wall=25.0s		peak=1177MB	cpu=1.2s
+
+# --- 21 Dec 06:49, Lake build after mono_eq_prod8 and Step.sound_below moved into CertStep (the chains' copies removed).
+06:49:08
+QS.Lib.CertStep	rc=0	wall=8.4s	QS.Lib.CertStep (4.4s)	peak=1248MB	cpu=2.0s
+QS.Data.FullSpeedTestConvert	rc=0	wall=8.4s	QS.Data.FullSpeedTestConvert (4.5s)	peak=1383MB	cpu=5.1s
+QS.Data.FullSpeedTestPole	rc=0	wall=2.7s	QS.Data.FullSpeedTestPole (1.1s)	peak=1216MB	cpu=0.9s
+QS.Proofs.FullSpeedTestChain	rc=0	wall=7.8s	QS.Proofs.FullSpeedTestChain (4.7s)	peak=1286MB	cpu=6.6s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=10.4s	QS.Data.HalfSpeedTestConvert (5.1s)	peak=1531MB	cpu=5.7s
+QS.Proofs.HalfSpeedTestChain	rc=0	wall=7.5s	QS.Proofs.HalfSpeedTestChain (3.2s)	peak=1251MB	cpu=4.0s
+QS.Data.ThirdSpeedExclusionConvert	rc=0	wall=6.1s	QS.Data.ThirdSpeedExclusionConvert (2.6s)	peak=1319MB	cpu=2.9s
+QS.Proofs.ThirdSpeedExclusionChain	rc=0	wall=9.7s	QS.Proofs.ThirdSpeedExclusionChain (3.7s)	peak=1244MB	cpu=3.9s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=25.4s	QS.Data.ConicFifthSlotsFull (17s)	peak=1709MB	cpu=21.7s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=53.1s	QS.Data.ConicFifthSlotsHalf (42s)	peak=2165MB	cpu=48.9s
+QS.Proofs.ConicFifthSlotsEval	rc=0	wall=16.9s	QS.Proofs.ConicFifthSlotsEval (3.5s)	peak=1189MB	cpu=1.4s
+06:51:45
