@@ -1,11 +1,13 @@
-STATUS 07:08 | now: URGENT: REQ X328/proof 09e82f3 in worktree JOBS, afterok 33925534 | since last: M330 merged, conditional proof passed | next: monitor both builds
+STATUS 07:12 | now: waiting for 33925534 and 33926360 | since last: both submitted, register and forbidden steps passed | next: inspect kernel profiles and final axioms
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
 Exact symbolic check (X158 conic.pivoted with fmpq(4,3)) gives c21=c03, e13=e31=c03/2, aC=0, bC=4ω³/243. Residual polynomials have 6,20,35,29 terms in A, Ai, ω, I. The committed gen/conic_pivots.py checks all sixteen pivots, then repeats with just eleven, deriving M330’s rawQ2, rawQ, rawR, rawS directly. Replays after the merge identical. The proof does not need activity 0 < U²+V².
 
-X328/jets (33925534) at ba5dd32 is pending. X328/proof uses its cache, see cluster/README.md. Driver --small proof with the first column and the axiom audit of the semantic extraction and M330 arithmetic passed. Local conditional check with the three expensive kernel equations as explicit hypotheses passed after the merge, all pivot checks and theorem argument included. The full targeted build and axiom audit remain. The sandbox mounts git index.lock read-only, so git commits are via the approved git prefix, then swarm/sw sync (which reports nothing new).
+X328/jets (33925534) at ba5dd32 is pending. X328/proof (33926360, 09e82f3) uses its cache, see cluster/README.md. Driver --small proof with the first column and the axiom audit of the semantic extraction and M330 arithmetic passed. Local conditional check with the three expensive kernel equations as explicit hypotheses passed after the merge, all pivot checks and theorem argument included. The full targeted build and axiom audit remain. The sandbox mounts git index.lock read-only, so git commits are via the approved git prefix, then swarm/sw sync (which reports nothing new).
 
+
+Replayed generators on the merged branch. 418,101 and 98,889 bytes, exact registered hashes. No forbidden hits, no register problems across 4,799 Lean files. X329 and X330 started from the interface at ea4a2f8.
 
 ## Interface for T2 and T3
 

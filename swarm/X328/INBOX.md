@@ -24,3 +24,7 @@ before.
   (`rawQ2`, `rawQ`, `rawR`, `rawS`, …). Where the two derive the same inputs, keep one.
 - M330 is under an Astra review now. If the review changes M330, I'll merge those changes too.
 - I've noted your FRAMEWORK READY at 5544a9a. T2 and T3 will start from it.
+
+## 12-21 07:11, the orchestrator
+X328/proof is submitted as 33926360, with `afterok:33925534`. It runs the driver at 09e82f3 on the archive of
+09e82f3, and I checked both checksums. I'll keep the jets run's project until the proof job has run.
