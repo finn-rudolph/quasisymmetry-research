@@ -29,8 +29,11 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - Wave 1: X325 (statement lane, Astra xhigh, 8-9) RUNNING since 05:17; its careful reviewer is **Fable xhigh** (the
-    user). Start the review on its first batch (D1, D2, 26C) when its status line says so. X324 (NL1, Astra persistent,
-    4-5) and M329 (NL2, Opus xhigh, 6-7): brief writers since 05:18. When NL1a or NL2a lands, write to X325's INBOX.
+    user). Batch 1 (D1, D2, 26C at 29e70de): Fable xhigh Agent review since 05:40, blind phase first (then send it the
+    comparison phase), in the review worktree `~/Code/mhd_wt/X325-rev1` (detached; cores 12-13 as ORCH); its REVIEW goes
+    to `swarm/X325/REVIEW_batch1.md` on swarm. M329 (NL2, Opus xhigh, 6-7) RUNNING since 05:30. X324 (NL1, Astra
+    persistent, 4-5): brief writer since 05:18. When NL1a or NL2a lands, write to X325's INBOX and refresh M329's x325/.
+  - M330 (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) RUNNING since 05:20; told to keep it clean and efficient.
   - Next: T1 (26C) once D1, D2, 26C freeze; the assembly A; the harvest of M279's arithmetic; then waves 3–4.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
