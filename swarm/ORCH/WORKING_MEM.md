@@ -56,6 +56,10 @@ The user does it, later, not now. `QS.Rigidity` implies it mathematically (M274'
 label and the chart regularity argument) and does not use it. Removing 44 removes its own two modules. 43 with its
 example and the witnesses of 41 and 43 (13 more modules outside `QS.Rigidity`'s closure) are register rows of their
 own: ask whether they go too. Update the pressure guide's section on checking the two top theorems at the same time.
+At the same time, update `knowledge/graph/9bf982ee.md` ("Formalization in round 24"), which names 44 as its Lean
+target: say that it follows from `QS.Rigidity` on paper and is not checked in Lean. The alternative, offered: keep
+44's statement and prove it as a short Lean corollary of `QS.Rigidity` (the relabeling and smooth Boozer angles,
+from X_i = (b_i B + c_i ∇s×B)/|B|²), retiring 44's own proof.
 
 The close reads every changed `REVIEW.md` on `swarm` ([GRAPH_MERGE](../../rules/close/GRAPH_MERGE.md)). Add these
 too:
