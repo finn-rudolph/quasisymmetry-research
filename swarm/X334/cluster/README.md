@@ -54,3 +54,23 @@ still open on this branch. Those two can show sorryAx. Compare the reports
 again at integration. Return the log and X334-P5-*.log and keep the build
 as a donor. If full needs a source fix, use a fresh archive with that fix
 for this job too.
+
+## joint
+
+After successful p5 33934870, run the final joint axiom check requested in
+the 11:50 inbox message. Archive lean-pressure at
+`d6b57eb5d003c0c47903930ee04f36e08d6d8bf2` (X334 merged with swarm 4f6e39f).
+Stage the archive and joint.sh from X334 as for p5.
+
+    bash "../in/ORCH-X334-joint-$rev.sh" "$rev"
+
+2 cores, 160 GiB, 2 h on mit_preemptable, one Lean thread. Exclusive
+access to the same X334/merge1 project in pool. Read-only access to
+ORCH/int-end/project in pool. The eight changed 26C modules are copied
+from that donor after comparing sources. Lake checks freshness. The
+reservation covers a possible cache miss on ThirdSpeedLowerJets (99.8 GB,
+810 s in ORCH/int-end 33938807). On a cache hit expect only the new 26′
+wrapper to build. The local smoke test `bash swarm/X334/cluster/joint.sh --small`
+passed. Exit 0 checks 25E, 25F, 25C, 26C and 26′ for absence of sorryAx.
+Return job output and X334-joint-*.log. If an earlier stage needs a fix,
+combine it with d6b57eb and update this request. Leave the project for ORCH.
