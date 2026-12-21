@@ -1,0 +1,14 @@
+$ python t_dep.py
+drop modes j=4               rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, True, True, True]
+drop modes j=3               rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, False, False, False]
+drop modes j=2               rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, False, False, False, False, False]
+change I6                    rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, True, True, True]
+change j4                    rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, True, True, True]
+change pp4                   rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, True, True, True]
+change pp2                   rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, False, False, False]
+change j2                    rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, False, False, False, False, False]
+change I4                    rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, False, False, False, False, False]
+change b50,b32               rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, True, True, True]
+change b40                   rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, True, True, False, False, True]
+change b30                   rows unchanged [C20 C30 C32 | C40 C42 C43]: [True, False, False, False, False, False]
+

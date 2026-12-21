@@ -1,0 +1,31 @@
+$ SW_MEM_GB=3 swarm/sw lean-pressure ORCH lake build QS.Defs.PressureConic QS.Statements.ThirdSpeedExclusion QS.Lib.ConicType QS.Proofs.ThirdSpeedExclusion
+⚠ [4594/4595] Replayed QS.Proofs.ThirdSpeedExclusion
+warning: QS/Proofs/ThirdSpeedExclusion.lean:9:8: declaration uses `sorry`
+Build completed successfully (4595 jobs).
+exit 0
+
+$ SW_MEM_GB=3 swarm/sw lean-pressure ORCH lake lean scratch/X325rev1.lean      # = referee/axioms.lean
+⚠ [4594/4596] Replayed QS.Proofs.ThirdSpeedExclusion
+warning: QS/Proofs/ThirdSpeedExclusion.lean:9:8: declaration uses `sorry`
+'QS.PressureData.hasConicOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.HasConicTypeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.HasLowerWaveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+@QS.PressureData.hasConicOn_iff : ∀ {d : QS.PressureData} {J : Set ℝ} {a A ω l₀ : ℝ},
+  d.HasConicOn J a A ω l₀ ↔ (a = 1 ∨ a = 2) ∧ d.HasConicTypeOn J a A ω l₀
+QS.PressureData.HasConicTypeOn : QS.PressureData → Set ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+QS.PressureData.HasLowerWaveOn : QS.PressureData → Set ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+def QS.PressureData.HasConicOn : QS.PressureData → Set ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun d J a A ω l₀ =>
+  (a = 1 ∨ a = 2) ∧
+    1 < A ∧
+      ω ≠ 0 ∧
+        d.profiles.n = a * ω ∧
+          ∀ l ∈ J,
+            d.kSq l = A + √(A ^ 2 - 1) * Real.cos (2 * ω * (l - l₀)) ∧
+              d.σ l = deriv d.k l / d.k l / ω ∧ d.τ l = d.profiles.I₂ + (1 - a) * A * ω - ω / d.kSq l
+exit 0
+
+$ SW_MEM_GB=3 swarm/sw lean-pressure ORCH lake lean scratch/X325rev1b.lean     # = referee/readings.lean (four examples, no output expected)
+exit 0

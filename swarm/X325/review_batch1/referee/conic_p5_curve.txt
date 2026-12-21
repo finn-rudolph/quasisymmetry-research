@@ -1,0 +1,10 @@
+$ python3 t_p5curve.py 78/25 1 24      # run in the blind phase, directly (not through swarm/sw)
+closest pair of roots of the two P4 residual quartics: (np.float64(1.0188716686121424e-05), np.float64(1.5552379463393524), np.float64(1.5552277576226663))
+I2 ~ 1.55523285  I4 ~ -0.31814122  b30 ~ 0.77044366
+P5 rows: monomials 20 rank 14
+rows kept 9 ; rows that only fix U, V, b04, b13, b21: 5
+least squares in (b22, b40, pp2): [ 14.54794954   6.78710868 -29.47539958] rank 3
+residual vector: [ 4.02283094e-02 -8.71376232e-02 -8.04008100e-02 -1.68012115e-03
+ -4.70525495e-02  5.99983447e-03 -2.01897887e-02 -5.47949403e-03
+ -9.23705556e-14]
+norm of residual 0.1355   (norm of rhs 59.94)
