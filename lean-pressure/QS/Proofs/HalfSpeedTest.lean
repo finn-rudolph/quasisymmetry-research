@@ -37,11 +37,11 @@ private theorem selected (h : Arc d J .half A w l₀ U V) (hne : J.Nonempty)
   change d.profiles.j₂ * V = 0
   exact mul_eq_zero.mpr (h.selected (.inr rfl) hne hc).symm
 
-/-- Seven pivots through degree three. Write q = Q₄[−1], c = C₄₂[0],
-r = C₄₃[0,1], s = C₄₂[1], t = Q₄[1], u = Q₄[0] and N = 60 B for the
-numerator from 19π. The four inputs are rawQ = Q₃[0] − 4ω C₃₂[0],
+/-- Seven pivots, B₁₁ to B₃₀. Write q = Q₄[−1], c = C₄₂[0], r = C₄₃[0,1],
+s = C₄₂[1], t = Q₄[1], u = Q₄[0] and N = 60 B for the numerator from 19π.
+Modulo the pivots, rawQ = Q₃[0] − 4ω C₃₂[0],
 rawM = 10(3ωc − 2Aq) − 30Aω r + 40Aω s − 5u, rawP = 5j₂(q − 6ω r − 4ω s) + 8ω(j₂V)
-and Breg = 24 N + 480ω(t + 3ω r + 2ω s), up to the pivots. -/
+and Breg = 24 N + 480ω(t + 3ω r + 2ω s); I₄ and the quartic coefficients cancel. -/
 private theorem inputs (h : Arc d J .half A w l₀ U V) (hne : J.Nonempty)
     (hj : IsPreconnected J) (r : P5Rows d J A w U V pQ2 pQ3 pC32 pQ4 pC42 pC43)
     (hs : eval (base d A w U V) shearWave = 0)
@@ -80,8 +80,8 @@ private theorem inputs (h : Arc d J .half A w l₀ U V) (hne : J.Nonempty)
       ⟨hb, q4 11 0 (by decide), c43 10 1 le_rfl, c42 11 0 (by decide),
         b11, b02, j2, b12, b20, trivial⟩⟩
 
-/-- At the common point of the four certificate inputs only A, ω,
-their inverses and I₂ are needed. -/
+/-- The degree-four rows read the shape table that 19π checks. At the common
+point of the four certificate inputs only A, ω, their inverses and I₂ are needed. -/
 private theorem nonzero (h : Arc d J .half A w l₀ U V) (hne : J.Nonempty)
     (hj : IsPreconnected J) (hc : d.CompatibleOn J) (hp : Pressure.P5 d J) :
     Pressure.FifthValues.B d.profiles A w U V ≠ 0 := by

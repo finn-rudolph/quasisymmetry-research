@@ -19,13 +19,14 @@ The lower jets and the pivot identities are checked in
 
 namespace QS.ThirdSpeed
 
-open QS.Cert QS.Conic QS.PressureInput QS.Products
+open QS.Cert QS.Conic QS.Products
 
 variable {d : PressureData} {J : Set ℝ} {A w l₀ U V : ℝ}
 
-/-- The seven P4 pivots, then Q₂[−1] and Q₃[−1]. With Cᵢ = C₄₂[i] and
-r = C₄₃[0,1], rawR and rawS are the multiples of Q₄[−1] − 4Aω C₂ − 2ω r − (4/3)ω C₁
-and Q₄[0] + (20A² + 16/3)ω C₂ + 18Aω r − 4ω C₀ + 4Aω C₁ that leave A, ω and I₂. -/
+/-- Seven P4 pivots, B₁₁ to B₃₀. Modulo these, rawQ2 = 243 Q₂[−1], rawQ = 3645 Q₃[−1],
+and with Cᵢ = C₄₂[i], r = C₄₃[0,1] the quartic coefficients cancel from
+rawR = 7873200 (Q₄[−1] − 4Aω C₂ − 2ω r − (4/3)ω C₁) and
+rawS = 492075 (Q₄[0] + (20A² + 16/3)ω C₂ + 18Aω r − 4ω C₀ + 4Aω C₁). -/
 private theorem inputs (h : Arc d J .third A w l₀ U V) (hne : J.Nonempty)
     (hj : IsPreconnected J) (hj2 : d.profiles.j₂ = 0)
     (r : P5Rows d J A w U V pQ2 pQ3 pC32 pQ4 pC42 pC43) :
