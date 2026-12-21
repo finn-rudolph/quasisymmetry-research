@@ -1,0 +1,99 @@
+closure of 25: 1133 modules; of 25 and 26: 1953
+downstream of Curve inside it: 605; of these in X313's cut list: 39
+modules of the cut list found in the tree: 101
+
+direct uses of Curve fields (module, in cut?, line, field, context):
+Lib.ClockBoundedRows	CUT	63	rows		exact u.disk_transfer (fun _ hl => Quartic.c43_identity h hr hl) ((corrected_same u.hr u.hs u.rows).C_eq 4 3)
+Lib.ClockBoundedRows	CUT	64	rows	rows.2 4	((corrected_same u.hr u.hs u.rows).C_eq 4 3) ((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+Lib.ClockCurveExclusionCurve	   	128	rows		rw [inv_pow, K, ← pow_mul] exact D_x u.hr u.hs u.rows
+Lib.ClockCurveExclusionDomain	   	34	finite		u.x ∈ u.E ∧ u.p ∈ u.E ∧ u.Y ∈ u.E := by obtain ⟨hk, hs, ht, hx, hp, hy, _⟩ := u.finite.2 0
+Lib.ClockCurveExclusionFourth	   	24	active		have hR := ratesOn_of_riccatiOn h' (corrected_riccati u.d u.J) have hp := pilot_of_active u.hc u.hs le_rfl u.active
+Lib.ClockCurveExclusionFourth	   	29	rows	rows.2 4	eventually_of_mem (u.hr.isOpen.mem_nhds u.hs) he have h₄ := u.rows.2 4 (by decide) (by decide)
+Lib.ClockCurveExclusionFourth	   	30	rows	rows.2 4	have h₄ := u.rows.2 4 (by decide) (by decide) rw [corrected_vars u.hr u.hs u.rows, eval_jetVars h' u.hs, taylor_congr hev,
+Lib.ClockCurveExclusionFourth	   	31	rows		rw [corrected_vars u.hr u.hs u.rows, eval_jetVars h' u.hs, taylor_congr hev, taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 4 3).eq,
+Lib.ClockCurveExclusionFourth	   	35	rows		heorem four_rows : Reduced (jetVars u.d u.s) ∧ eval (jetVars u.d u.s) jet_N_0 = 0 := by have hr := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs
+Lib.ClockCurveExclusionFourth	   	36	active		have hr := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows)
+Lib.ClockCurveExclusionFourth	   	36	rows		have hr := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows)
+Lib.ClockCurveExclusionFourth	   	38	rows		refine ⟨hr,?_⟩ have hh := row_N_model _ _ (jet_model u.hr u.hs u.rows)
+Lib.ClockCurveExclusionFrameDelta	   	50	rows		obtain ⟨g,hg⟩ := a.trial_exists b hm le_rfl (a.shape_mem b (by omega) (by omega)) have h0 := (u.rows.2 (n+2) hm (by omega)).2 i hi hi'
+Lib.ClockCurveExclusionFrameStep	   	30	rows		taylorAt (Pressure.C u.d m 0) u.s = 0 := by have h := (u.rows.2 m hm (by omega)).1
+Lib.ClockCurveExclusionLow	   	58	active		eorem pilot (u : Curve) : Form.val (jetVars u.d u.s) compact = 0 := by have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionLow	   	59	rows		have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionModes	   	77	active		theorem clock_alg : IsAlgebraic (adjoin ℂ {u.z}) (u.d.clockAt u.s) := by obtain ⟨j, m, hj, hm, ha⟩ := u.active
+Lib.ClockCurveExclusionModes	   	94	finite		apply algebraic_descend hu exact finite_alg u.finite.1 hy
+Lib.ClockCurveExclusionPullMap	   	90	rows		theorem equations : Equations (params u) τ J := by have he := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs
+Lib.ClockCurveExclusionPullMap	   	91	active		have he := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows)
+Lib.ClockCurveExclusionPullMap	   	91	rows		have he := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows)
+Lib.ClockCurveExclusionScale	   	49	active		have hm := v.weak_bounds hk ht hx' ha' hd' have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionScale	   	50	rows		have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionShiftEquation	   	38	active		Gives (env u j) (full jet_C32_0) 0 := by have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionShiftEquation	   	39	rows		have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionShiftEquation	   	40	rows		(by decide : 2 ≤ 4) u.rows have hm := jet_model u.hr u.hs u.rows
+Lib.ClockCurveExclusionUnit	   	25	active		et _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockCurveExclusionUnit	   	26	rows		have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockCurveExclusionUnit	   	71	rows		exact hm have he := riccati u.hr u.hs u.rows
+Lib.ClockCurveExclusionUnit	   	106	rows		intro hv have hd := recover_late u.hr u.hs hi u.rows (by decide) le_rfl (v.disk hv)
+Lib.ClockCurveExclusionUnit	   	107	active		have hd := recover_late u.hr u.hs hi u.rows (by decide) le_rfl (v.disk hv) obtain ⟨j, m, hj, hm, ha⟩ := u.active
+Lib.ClockDiskInputBase	   	68	rows		ted (j : ℕ) : TauChange (u.d.without j) u.s (corrected u.d) := tauChange (DiskRows.regular_without u.hr j) u.hs (corrected_same u.hr u.hs u.rows).same
+Lib.ClockDiskInputCurve	   	49	rows		 (hk.pow 2) (pow_ne_zero _ (u.hr.positive _ u.hs).ne') exact ((corrected_same u.hr u.hs u.rows).same.sub (SameJet.const _)).add (SameJet.of_smooth hn)
+Lib.ClockDiskInputCurve	   	53	active		u.diskVars = fun i => taylorAt (expanded (replaceTau u.d (corrected u.d)) i) u.s := by have hp := pilot_of_active u.hc u.hs le_rfl u.active
+Lib.ClockDiskInputCurve	   	54	rows		have hp := pilot_of_active u.hc u.hs le_rfl u.active have hv := corrected_vars u.hr u.hs u.rows
+Lib.ClockDiskInputCurve	   	90	rows		exact u.disk_transfer (fun _ hl => c42_of_checks ha hb hc h hr hl) ((corrected_same u.hr u.hs u.rows).C_eq 4 2)
+Lib.ClockDiskInputCurve	   	91	rows	rows.2 4	((corrected_same u.hr u.hs u.rows).C_eq 4 2) ((u.rows.2 4 (by decide) (by decide)).2 2 le_rfl (by decide))
+Lib.ClockDiskInputFiveCurve	CUT	75	rows		kVars10_corrected, ← (PressurePlace.Rows.transfer_eval hs p).2, taylor_congr hev, taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 5 i).eq,
+Lib.ClockDiskInputFiveCurve	CUT	76	rows	rows.2 5	taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 5 i).eq, (u.rows.2 5 (by decide) le_rfl).2 i hi hi5, mul_zero]
+Lib.ClockDiskInputIncrements	   	47	rows		((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs 4).C_mem hm' i).1 ((u.rows.2 m hm hm').2 i hi hi') a he
+Lib.ClockDiskInputIncrements	   	54	rows		((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs 4).Q_mem hm').1 (u.rows.2 m hm hm').1 a he
+Lib.ClockDiskInputQ4Curve	   	53	rows		ars8_corrected, ← (PressurePlace.Rows.transfer_eval hs' rowQ4).2, taylor_congr hev, taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).Q_eq 4).eq,
+Lib.ClockDiskInputQ4Curve	   	54	rows	rows.2 4	taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).Q_eq 4).eq, (u.rows.2 4 (by decide) (by decide)).1, mul_zero]
+Lib.ClockDivergentRows	   	22	active		 jet_C32_0 = 0 ∧ eval (pilot u) jet_Q3_0 = 0 := by have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows
+Lib.ClockDivergentRows	   	22	rows		 jet_C32_0 = 0 ∧ eval (pilot u) jet_Q3_0 = 0 := by have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows
+Lib.ClockEndBalanceBoundaryRows	   	86	active		theorem end_value (h : v.Fits w) : v.t = 0 := by have he := pilot_equations v.u.hr v.u.hs (pilot_of_active v.u.hc v.u.hs le_rfl v.u.active)
+Lib.ClockEndBalanceBoundaryRows	   	87	rows		have he := pilot_equations v.u.hr v.u.hs (pilot_of_active v.u.hc v.u.hs le_rfl v.u.active) (by decide : 2 ≤ 4) v.u.rows
+Lib.ClockEndBalanceSteepEnd	   	91	active		et _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockEndBalanceSteepEnd	   	92	rows		have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockHarmonicFifth	CUT	89	rows		have ht' := u.transfer_omitted (p := lookT T 4 0) (smooth hc) he ((corrected_same u.hr u.hs u.rows).C_eq 5 0)
+Lib.ClockHarmonicFifth	CUT	90	rows	rows.2 5	((corrected_same u.hr u.hs u.rows).C_eq 5 0) have hz := (u.rows.2 5 (by decide) le_rfl).1
+Lib.ClockHarmonicReduced	CUT	69	rows		have hr := corrected_regular u.hr have ht := corrected_same u.hr u.hs u.rows
+Lib.ClockHarmonicReduced	CUT	93	rows	rows.2 5	(smooth hc) he (hg (key 4 0)) have hz := (u.rows.2 5 (by decide) le_rfl).1
+Lib.ClockHarmonicRows	CUT	46	rows		exact u.disk_transfer (fun _ hl => c43_identity h hr hl) ((corrected_same u.hr u.hs u.rows).C_eq 4 3)
+Lib.ClockHarmonicRows	CUT	47	rows	rows.2 4	((corrected_same u.hr u.hs u.rows).C_eq 4 3) ((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+Lib.ClockHarmonicRows	CUT	132	active		Gives (point u U) (packed r 39 jet_Q3_0) 0 := by have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockHarmonicRows	CUT	133	rows		have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockLeadingMatchInput	   	82	rows		private theorem model : Model (entries u) laurentD.intDeriv := by have h := jet_model u.hr u.hs u.rows
+Lib.ClockPhaseSubstitution	   	86	active		eval (data u j) (changed jet_C32_0) = 0 := by have hp := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockPhaseSubstitution	   	87	rows		have hp := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockPhaseSubstitution	   	88	rows		(by decide : 2 ≤ 4) u.rows have he := reduced u.hr u.hs u.rows hp
+Lib.ClockZeroPlaceSlowInput	   	189	active		Gives (env u j) Q₂ 0 ∧ Gives (env u j) R 0 ∧ Gives (env u j) E 0 := by have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
+Lib.ClockZeroPlaceSlowInput	   	190	rows		have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows
+Lib.ClockZeroPlaceSlowInput	   	191	rows		(by decide : 2 ≤ 4) u.rows have hm := jet_model u.hr u.hs u.rows
+Proofs.ClockCurveExclusionLocal	   	67	active		obtain ⟨j,hj,hx,ha⟩ := v.shift_zero h obtain ⟨l,m,hl,hm,hp⟩ := u.active
+
+totals: {'rows': 46, 'finite': 2, 'active': 17} in 27 modules; 5 of them in the cut
+
+modules downstream of Curve that name level-five objects (Q d 5, C d 5, rows.2 5, Quintic, Five...):
+Data.ClockHarmonicHalfFive	CUT	Quintic
+Data.ClockHarmonicHalfFour	CUT	Quintic
+Data.ClockHarmonicHalfLow	CUT	Quintic
+Data.ClockHarmonicMatchedFive	CUT	Quintic
+Data.ClockHarmonicMatchedFour	CUT	Quintic
+Data.ClockHarmonicMatchedLast	CUT	Quintic
+Data.ClockHarmonicMatchedLow	CUT	Quintic
+Lib.ClockBoundedApply	CUT	Five
+Lib.ClockBoundedCode	CUT	Quintic
+Lib.ClockBoundedRows	CUT	Five Quintic
+Lib.ClockDiskInputBaseFive	CUT	C d 5 FiveCurve Quintic
+Lib.ClockDiskInputFiveCurve	CUT	C d 5 Quintic five_input rows.2 5
+Lib.ClockDivergentRead	   	Five
+Lib.ClockEndBalanceBounded	   	Quintic
+Lib.ClockHarmonicEleven	CUT	Quintic
+Lib.ClockHarmonicFifth	CUT	C d 5 Quintic rows.2 5
+Lib.ClockHarmonicFinish	CUT	Quintic
+Lib.ClockHarmonicReduced	CUT	rows.2 5
+Lib.ClockHarmonicRows	CUT	Quintic five_input
+Proofs.ClockCurveExclusionFilters	   	Quintic checked_five
+Proofs.ClockDiskInputFive	CUT	C d 5 FiveCurve Quintic checked_five five_input
+
+local cache: 936 of 1133 modules of 25's closure, 1546 of 1953 of 25 and 26
+downstream of Curve without a local compiled module: 176
+  e.g. Data.ClockHarmonicHalf Data.ClockHarmonicHalfEnd Data.ClockHarmonicHalfFive Data.ClockHarmonicHalfFour Data.ClockHarmonicHalfLow Data.ClockHarmonicMatched Data.ClockHarmonicMatchedEnd Data.ClockHarmonicMatchedFive Data.ClockHarmonicMatchedFour Data.ClockHarmonicMatchedLast Data.ClockHarmonicMatchedLow Data.ClockProfileLeading
