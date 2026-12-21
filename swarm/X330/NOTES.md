@@ -1,4 +1,4 @@
-STATUS 08:40 | now: URGENT: REQ retry X330/jets and proof after 33926466 failed in 10 s | since last: conditional check also passed on M330 b5c18c8 | next: inspect logs and staged commands
+STATUS 08:51 | now: URGENT: REQ retry X330/jets and proof after scratch file quota | since last: X333 thin_cache.py dry runs passed on both | next: check logs on retry
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -50,3 +50,13 @@ If a copy of the build cache failed part way, the driver skips an
 existing .lake/build directory. Use a fresh project or complete the
 copy before the next attempt. The proof check in scratch also passed
 using M330's new modules at b5c18c8 with unchanged jet assumptions.
+
+08:51. The orchestrator reports scratch hit the 1M file quota (X333
+inbox). Same archives for the retry. In fresh output projects, optionally
+use X333's thin_cache.py at 6ace16d as in X329, replacing only the cp -a.
+Set thin to its absolute path on staging. For jets use
+`python3 "$thin" . "$cache" QS.Data.HalfSpeedLowerJets`
+and for proof use `python3 "$thin" . "$cache" QS.Proofs.HalfSpeedTest`.
+Local --dry with source and donor both lean-pressure gives 40 modules,
+624 files for jets and 55 modules, 832 files for proof. The actual
+donors will contain fewer modules. Lake builds any missing dependencies.
