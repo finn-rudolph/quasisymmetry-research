@@ -21,3 +21,25 @@ general implication. The workstation rehearsal
 Expect `X330 <rev> passed` with the standard three axioms. Please return
 the Slurm log and `X330-*.log` under `../out/X330/jets/run-<rev>/`,
 and keep this project to supply the cache for the proof stage.
+
+## proof
+
+After X330/jets succeeds (Slurm `afterok:33926466`), use
+`git archive 3fb3df743aaa34aeab40c74276cbb524cd4dc738 lean-pressure`
+on branch X330 as `../in/ORCH-X330-3fb3df743aaa34aeab40c74276cbb524cd4dc738.tar`.
+Stage the driver from that same revision. From the repository root run
+
+```bash
+bash swarm/X330/cluster/build.sh 3fb3df743aaa34aeab40c74276cbb524cd4dc738 proof
+```
+
+One node, 2 cores, 16 GiB, 30 min, preemptible. A private copy of
+the jets cache supplies the lower-jet module. The new stage builds
+the remaining modules with Lake, profiles the pivot checks, and
+audits the arithmetic, general implications and 23H from 19π.
+
+Expect `X330 <rev> passed`. Only the three standard axioms are
+expected on `QS.HalfSpeedTest_of`. A separate report on
+`QS.HalfSpeedTest.proof` shows the inherited `sorryAx` from
+`QS.ConicFifthSlots.proof`. Please return the Slurm log and
+`X330-*.log` under `../out/X330/proof/run-<rev>/`.

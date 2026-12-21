@@ -1,4 +1,4 @@
-STATUS 07:16 | now: applying the four identities to 19π | since last: M330 merged, X329's ConicFifth adopted, all pivot checks passed locally | next: conditional proof test and proof REQ
+STATUS 07:20 | now: URGENT: REQ X330/proof 3fb3df7 afterok:33926466 | since last: 23H conditional proof passed with X329 shared helpers | next: inspect both cluster checks
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -17,3 +17,12 @@ still passed to 19π and gives j₂ V = 0. Pivot replay 3.36 s peak 32972 KiB.
 Local scratch with all original row polynomial definitions and the actual
 pivot checks passed, 12.45 s peak 1668992 KiB. The status sync helper
 sees a read-only Git index. Commits done directly, then swarm/sw sync X330.
+
+Proof at 3fb3df7. ConicSlots.lean and conic_pivots.py now identical to
+X329 69f47f8. Used Arc.selected, p5Rows and fifth_poly in place of
+lane-specific code. Pivot generator gives unchanged hash. Conditional
+scratch check 18.31 s, peak 1659504 KiB, including the shared modules,
+all pivot identities and application with the three expensive column
+tests as explicit hypotheses. HalfSpeedTest_of has only the three
+standard axioms in this check. HalfSpeedTest.proof also has sorryAx
+through ConicFifthSlots.proof, another lane's task. No other obligations.
