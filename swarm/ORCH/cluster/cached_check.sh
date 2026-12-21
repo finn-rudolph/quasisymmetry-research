@@ -6,6 +6,7 @@
 # or an earlier run), it is reused and Lake revalidates it. Otherwise <cache>/.lake/build is copied in.
 # <cache> is a lean-pressure directory with that toolchain, lakefile and manifest. Fails on a build error,
 # a missing root or sorryAx.
+# Lake builds ORCH_THREADS modules at a time (default 1): size the memory for that.
 set -euo pipefail
 rev=$1 tag=$2 cache=$3
 read -ra targets <<<"$4"
@@ -28,7 +29,7 @@ if [[ ! -d .lake/build ]]; then
     mv .lake/incoming/build .lake/build
 fi
 if [[ ! -L .lake/packages ]]; then ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages; fi
-export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1
+export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=${ORCH_THREADS:-1}
 log=$out/$rev-${SLURM_JOB_ID:-local}-${SLURM_RESTART_COUNT:-0}
 echo "ORCH $tag $rev, ${SLURM_CPUS_PER_TASK:-?} cores"
 /usr/bin/time -f 'wall %e user %U sys %S peak KiB %M' lake build "${targets[@]}" >"$log.build" 2>&1 ||
