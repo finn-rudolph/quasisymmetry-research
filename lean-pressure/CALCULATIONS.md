@@ -586,3 +586,24 @@ resident sizes of the two build commands were 22.5 GiB and 1.63 GiB.
 Separate profiler runs spent 295 s and 5.85 s in type checking.
 See [X329's measurements](../swarm/X329/result.md) for the revisions,
 commands and total times.
+## 23H. [Half-speed test](statements/HalfSpeedTest.md)
+The [lower jets](QS/Data/HalfSpeedLowerJets.lean) check all six P5
+rows with both phases of the (3,1) wave. The [conic recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources. For each column [columnCheck](QS/Lib/ConicColumns.lean)
+checks a positive integer multiple of K¹⁰ times the row in K = k² and
+η = kz, z = −Dk/ω. The [generator](gen/conic_lower.py) supplies the
+quotient by k² + k⁻² + z² − 2A. Generate with
+`swarm/sw run X330 lean-pressure/gen/half_speed_test.py`.
+The [pivots](QS/Data/HalfSpeedPivots.lean) give the four inputs of
+[half_B_excluded](QS/Proofs/HalfSpeedTestChain.lean) by integer linear
+combinations of [slots](QS/Lib/ConicSlots.lean) and earlier equations.
+Eight pivots through degree three give Q₃[0]. Four further pivots
+give the needed B₀₄, B₂₂, B₄₀ and pp₂ relations. With q = Q₄[−1]
+and c = C₄₂[0], the remaining inputs are 10(3ωc − 2Aq),
+5j₂q + 8ω(j₂V) and 24 times the numerator of 19π's B.
+The [application](QS/Proofs/HalfSpeedTest.lean) uses compatibility
+for j₂V = 0 and [ConicFifth](QS/Lib/ConicFifth.lean) for the variable
+order and uniqueness. Neither phase is solved for. Replay the
+[generator](gen/half_speed_pivots.py) with
+`swarm/sw run X330 lean-pressure/gen/half_speed_pivots.py` using the
+committed ConicFifthValues and HalfSpeedTestConvert.
