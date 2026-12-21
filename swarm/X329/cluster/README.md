@@ -49,3 +49,14 @@ inherited `sorryAx` of `QS.ConicFifthSlots.proof` is expected in
 `QS.FullSpeedTest.proof` at this revision. A nonzero exit means the proof
 still needs verification. Return the Slurm log and X329-*.log under
 `../out/X329/proof/run-572441ccb912b8aa1e5139d4c76efc21376a8592/`.
+
+## Local rehearsal at 572441c
+
+Run `bash swarm/X329/cluster/rehearse.sh` from the workstation root in
+X329's pressure worktree. This checks Q₂, the pivot combinations,
+the arithmetic, and the proof with explicit extra hypotheses for
+degrees 3 and 4 in one scratch module. It prints the resulting
+conditional type and axiom lists. See [rehearsal.txt](rehearsal.txt)
+for these and the command's timing with
+`/usr/bin/time -f 'wall %e user %U sys %S peak KiB %M'`. Only the cluster
+builds above can complete the jet checks with this allocation.

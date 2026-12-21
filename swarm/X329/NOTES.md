@@ -1,4 +1,4 @@
-STATUS 07:23 | now: waiting for 33926464 and 33926912 | since last: 572441c replay, hashes, forbidden and closure passed | next: inspect kernel profiles and axiom checks
+STATUS 07:50 | now: waiting for jets and proof, cluster status stale | since last: reproducible rehearsal passed including Q₂ | next: inspect kernel profiles and axiom checks
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -63,3 +63,10 @@ is ConicFifthSlots.proof. No local clean build. Pressure guide supersedes
 the generic end check. This sandbox mounts index.lock read-only, hence
 explicit git add/commit with approved git prefix then swarm/sw sync X329
 (nothing new left to commit).
+
+The last queue snapshot at 07:36 reported both jobs pending. The
+orchestrator reported a cluster login outage. While waiting I added
+swarm/X329/cluster/rehearse.sh. It keeps Q₂ and gives a reproducible
+conditional check with only the degree-three and degree-four equalities
+and 19π as premises. Output in cluster/rehearsal.txt. No changes to
+the Lean tree since 572441c.
