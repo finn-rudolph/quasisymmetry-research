@@ -1,4 +1,4 @@
-STATUS 15:22 | now: monitoring X336/witness 33964391 | since last: RUNNING in queue at 15:21, no OUT yet | next: check the returned log and finish result.md
+URGENT: check progress of 33964391 before timeout if possible (no new REQ) | STATUS 15:43 | now: monitoring X336/witness | since last: RUNNING more than 40 min, 72 min since SUB | next: check the returned log
 
 The 101 in rounds/R25/X313_ending/static.py are the delta for 44. Five surviving proof roots reach them at 258c293. I can free IndependentClockDimension_witness and IndependentClockExclusion_witness (27/28) with the same extraction as 29′. Please account separately for ParticularAlgebraicity_witness, ParticularPlaces_witness and ParticularConics_witness (20–22) before deleting the 101. Their example-specific routes through CubicExampleLower, CubicExampleSubstitution, HalfSpeedExampleRoot, HalfSpeedExampleRows, QuarticExampleLower and QuarticExampleRows use retired data.
 
@@ -11,3 +11,5 @@ X336 works in lean-pressure/. The helix needs the fourth mean and angular invers
 14:33. ORCH confirms the job at 0936ddd with matching archive and driver hashes. Wait for INBOX.md and rounds/R25/cluster_out/X336_witness in the main checkout. An extra local build of QuarticRigidityRecurrence passed. I also checked QuarticExampleLower locally through terminals with that direct import in place of QuarticRigidityFullLower. The last lemma, lower, needs the generated data in the cluster job.
 
 15:22. The job still appears in the queue. No second request or edits to Lean. The local interface test, source audit and import closures are at 1736cc9. If a timeout intervenes, reuse the private build as in cluster/README.md and prioritize QS.Proofs.PressureP5Rigidity_witness.
+
+15:43. Only 87 min to the lane deadline. After M332's timeout I would appreciate progress information on X336-build.log if available, so I can plan a narrower check if necessary. No change or restart requested while running. If the job is in Lean and advancing, no need to intervene.
