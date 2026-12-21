@@ -28,11 +28,13 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
-  - **X325** (statements) ENDED 06:11: all ten drafted at 10d83f5 ([result](../../swarm/X325/result.md) in its worktree).
-    Fable xhigh careful reviews: batch 1 (D1, D2, 26C at 29e70de) by an Agent in `~/Code/mhd_wt/X325-rev1` (comparison
-    phase since 06:06; blind translation sha256 in `swarm/.state/X325_batch1_blind.sha256`; REVIEW to commit as
-    `swarm/X325/REVIEW_batch1.md`); the whole lane by `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9).
-    Freeze on FAITHFUL; then T1 (26C), the assembly A, and T2/T3 once 19π, 23F, 23H freeze.
+  - **X325** (statements) ENDED 06:11: all ten drafted at 10d83f5. Batch 1 (D1, D2, 26C) FAITHFUL (Fable xhigh Agent)
+    and **frozen**, merged 06:37 from branch `X325-b1` (cut at 29e70de in `~/Code/mhd_wt/X325-rev1`). The whole lane:
+    `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9). On merging X325 later, keep the frozen
+    rows of PressureConic and ThirdSpeedExclusion in STATEMENTS.md. Freeze the rest on FAITHFUL; then the proof
+    writers of 19π, 23F, 23H, 29′, 25E, 25F, 25C, 26′ (Astra xhigh) and the assembly A.
+  - **M331** (T1: 26C proof, Opus xhigh, 12-13, 6 h) since 06:3x. It writes `WAIT M330` when it needs M330's chain:
+    then merge M330 and merge `swarm` into M331's branch.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
@@ -79,8 +81,8 @@ too:
 **Lanes and agents**
 - Referees run on Opus by default (Agent tool, opus).
 - Freeze a statement on a FAITHFUL careful review without asking. Reopening a frozen row needs the user's go.
-- Start Opus xhigh Lean proof writers without asking: M numbers, `PRESSURE_ALLOW_CLAUDE=1 pressure_lane.sh`. Hard
-  analytic cores go on Astra persistent (M320 → X321).
+- **Proof writers go on Astra xhigh** (the user, 21 Dec 06:35), started without asking: X numbers, `pressure_lane.sh`
+  without `PRESSURE_ALLOW_CLAUDE`. M331 (26C) is the last Opus one. Hard analytic cores go on Astra persistent.
 - `rules/lean/PROOF_LANE.md` (the user's edit, 20 Dec): a step becomes a named lemma after about 1 h, and the lane
   works until about 20 min before its limit. A lane that ends early with lemmas left is resumed in its own thread, not
   replaced.
