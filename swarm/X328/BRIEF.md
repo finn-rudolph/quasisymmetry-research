@@ -1,7 +1,7 @@
-# Lean proof lane M331 · 26C, the 4/3 conic (T1 of X313's ending)
+# Lean proof lane X328 · 26C, the 4/3 conic (T1 of X313's ending)
 
 **Rules:** `rules/lean/PROOF_LANE.md`, with the paths of `lean-pressure/README.md`: write in `lean-pressure/` and
-`swarm/M331/`.
+`swarm/X328/`.
 
 **Statement:** prove `QS.ThirdSpeedExclusion` (26C) in `QS/Proofs/ThirdSpeedExclusion.lean`. It is frozen, with its
 definitions D1 and D2 (`QS.PressureData.HasConicTypeOn`, `HasLowerWaveOn` in `QS/Defs/PressureConic.lean`); English
@@ -41,5 +41,5 @@ in [statements/ThirdSpeedExclusion.md](../../lean-pressure/statements/ThirdSpeed
 
 **Small proofs:** as the proof needs.
 
-**Setup:** cores 12-13, memory 4 GB, worktree `~/Code/mhd_wt/M331`, time limit 5 h from the start in
+**Setup:** cores 12-13, memory 4 GB, worktree `~/Code/mhd_wt/X328`, time limit 5 h from the start in
 `rounds/R25/LANES.md`.

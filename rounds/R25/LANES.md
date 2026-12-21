@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M332 (Claude), X328 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M332 (Claude), X329 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -122,4 +122,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M330 | harvest of M279's route-independent arithmetic (evaluators, certificates, conversions, pole step, chains) into `swarm` for X313's ending (the user's decision 2, 21 Dec) ([brief](../../swarm/M330/BRIEF.md)) | worktree, Opus xhigh, 10-11, 4 GB | 2026-12-21 05:19, 3 h | RUNNING. |
 | X326 | cleanup 1 of the [redundancy census](lean_redundancy_census/README.md): one join library (34's `ZeroJoin*` and this round's general-setting copies stated once); readability, no slower build (the user, 21 Dec) ([brief](../../swarm/X326/BRIEF.md)) | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-21 05:56, 5 h | RUNNING. |
 | X327 | cleanup 3 of the [redundancy census](lean_redundancy_census/README.md): delete the 10 dead modules and the 409 unreached declarations no live code names (the user, 21 Dec) ([brief](../../swarm/X327/BRIEF.md)) | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-21 05:56, 4 h | RUNNING. |
-| M331 | T1 of X313's ending: prove 26C (`QS.ThirdSpeedExclusion`), the pilot for lower jets on a conic with a wave ([brief](../../swarm/M331/BRIEF.md)) | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-21 06:38, 5 h | RUNNING. |
+| M331 | T1 of X313's ending: prove 26C (`QS.ThirdSpeedExclusion`), the pilot for lower jets on a conic with a wave (brief moved to X328) | worktree, Opus xhigh, 12-13, 4 GB | 2026-12-21 06:38, 5 h | STOPPED at launch (the user, 06:42: a hard proof goes on Astra xhigh); it continues as X328. Worktree and branch removed, unused. |
+| X328 | T1 of X313's ending: prove 26C (`QS.ThirdSpeedExclusion`), the pilot for lower jets on a conic with a wave ([brief](../../swarm/X328/BRIEF.md)) | worktree, Astra xhigh, 12-13, 4 GB | 2026-12-21 06:40, 5 h | RUNNING. |

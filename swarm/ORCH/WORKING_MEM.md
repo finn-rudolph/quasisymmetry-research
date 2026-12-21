@@ -33,8 +33,10 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9). On merging X325 later, keep the frozen
     rows of PressureConic and ThirdSpeedExclusion in STATEMENTS.md. Freeze the rest on FAITHFUL; then the proof
     writers of 19π, 23F, 23H, 29′, 25E, 25F, 25C, 26′ (Astra xhigh) and the assembly A.
-  - **M331** (T1: 26C proof, Opus xhigh, 12-13, 5 h) since 06:38. It writes `WAIT M330` when it needs M330's chain:
-    then merge M330 and merge `swarm` into M331's branch.
+  - **X328** (T1: 26C proof, Astra xhigh, 12-13, 5 h; M331 was stopped at launch for it, the user) since 06:40.
+    It writes `WAIT M330` when it needs M330's chain: then merge M330 and merge `swarm` into X328's branch.
+  - **M330 ended → `PRESSURE_REVIEW_FOCUS="..." swarm/ORCH/pressure_proof_review.sh M330`** (Astra xhigh; the user,
+    06:40): the focus asks also for missed simplifications, redundancies and a better conceptual organization.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
@@ -111,6 +113,8 @@ too:
   `pre-squash-swarm` or M197's private history. Edit shared scripts atomically.
 
 ## Gotchas
+- `.git/config.lock` (empty, read-only, 06:18 on 21 Dec) is from no script of ours: probably a lane sandbox's guard. It
+  blocks git config writes only (branch deletion leaves its config section). Leave it unless it gets in the way.
 
 - **Harvests and ports (the user, 21 Dec):** whoever brings code in checks that it is clean and efficient.
 - **The user, 21 Dec: I underestimate what agents can do.** A few 10k lines of Lean in about 12 h are doable. Plan
