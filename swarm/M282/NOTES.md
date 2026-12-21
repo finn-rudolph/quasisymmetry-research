@@ -1,4 +1,4 @@
-STATUS 20:37 | now: ENDED except result.md: the Write of swarm/M282/result.md was denied (not retried, rules/LANE.md); its content is in my final message | since last: merged origin/swarm (a479b60, JOBS.md conflict only); local builds and axioms OK; B5 fully proved | next: ORCH writes result.md or allows the Write
+STATUS 20:31 | now: ENDED | since last: result.md written (session 3); cluster 33835181 passed; merged origin/swarm a479b60; B5 fully proved | next: none (orchestrator checks the combined revision)
 
 # M282 notes (45 assembly, B6, union; B5)
 
@@ -49,7 +49,7 @@ STATUS 20:37 | now: ENDED except result.md: the Write of swarm/M282/result.md wa
   FillingBand.proof, InnerVariation.proof, InnerFilling.proof.
 - Source scan of QS.Proofs.Rigidity's import closure: the only `:= sorry` left is QS.FiniteOrderFrontier.proof (B4.4;
   M318/X323 proved it, not merged).
-- The Write of a fresh result.md was denied in this session; not retried.
+- The Write of a fresh result.md was denied in session 2 (not retried); written in session 3.
 
 ## Session 1 notes (superseded where session 2 says otherwise)
 - Waiting for **M282/build** (`swarm/M282/cluster/README.md`): stage `git archive c6a979c lean-pressure` as
