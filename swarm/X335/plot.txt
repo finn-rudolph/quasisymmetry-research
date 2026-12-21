@@ -1,0 +1,10 @@
+Selected stable (10, 13, 1.65, 40, 14, 192, 64, 112, 0.7)
+Using data_stable.npz 1e529d18055bb9370d31b5c8545e765ab21b0b6716fbbbec23fc5cfbc70dd71b
+min s_v on grid = 0.855072087; end s = [0.020665173, 0.023442950]
+Sampled 7 flux tori. Rendering at true scale.
+s=0.0060 outboard radius [1.3508813657, 1.3511931331], span 0.000311767
+s=0.0140 outboard radius [1.3718404143, 1.3749063482], span 0.003065934
+s=0.0200 outboard radius [1.3864724953, 1.3925810376], span 0.006108542
+Figure surfaces.png 00a064a5b7d38bf78f54eba047a9beac1d245279cfaf709b5c4aefcf927e08be
+Vector labels and sections surfaces.pdf 4f89348f2076cbcf552944af45ddd0713a8962a311b4957e6e3e806f0b515312
+Completed in 8.0 s

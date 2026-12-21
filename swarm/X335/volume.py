@@ -13,6 +13,7 @@ from numpy.polynomial import chebyshev as cheb
 from scipy import fft
 from scipy.linalg import lu_factor, lu_solve
 from meridian import (Reference, Surface, av, diff, dot, grid, maxabs, rot)
+from eccentric import SpectralGraph
 
 
 class Variation:
@@ -111,10 +112,8 @@ def increments(series, u):
 
 def compact_reference(ref, v):
     states = [ref.get(s) for s in v]
-    collect = lambda key: np.stack([getattr(s, key) for s in states])[:, None, ...]
+    collect = lambda key: np.asarray([getattr(s, key) for s in states], dtype=float)[:, None, ...]
     S = Surface(*(collect(key) for key in ('T', 'U', 'Tt', 'Ut')))
-    S.a, S.b0, S.c0 = dot(S.T, S.T), dot(S.T, S.U), dot(S.U, S.U)
-    S.f, S.g = -2*dot(S.Tt, S.n), -2*dot(S.Ut, S.n)
     S.X, S.Xs, S.Ts, S.Tts = (collect(key) for key in ('X', 'Xs', 'Ts', 'Tts'))
     S.zeta, S.beta = (collect(key) for key in ('zeta', 'beta'))
     S.gamma1, S.gamma2 = S.eta1+S.zeta*S.xi1, S.eta2+S.zeta*S.xi2
@@ -131,7 +130,7 @@ def shift(l, m, o, h, j, beta, zeta):
 
 class Collar:
     def __init__(self, ref, end=.02, periods=2, na=24, ka=7, kt=34,
-                 panels=7, deg=9, ratio=2., profile_degree=14, sweeps=4):
+                 panels=7, deg=9, ratio=2., profile_degree=22, sweeps=4):
         self.ref = ref
         self.rad = rad = Panels(end, panels, deg, ratio)
         self.v = v = rad.s[:, None, None, None]
@@ -143,13 +142,15 @@ class Collar:
         self.S = S = compact_reference(ref, rad.s)
         self.F = F = ref.d*v**3
         self.nu = -3*ref.d*v**2+S.zeta*S.Q*F
-        x = (1+np.cos(grid(64)[:33]))*(end*1.12)/2
+        x = (1+np.cos(np.arange(33)*np.arccos(np.longdouble(-1))/32))*(end*1.12)/2
         if ref.end < x.max()-1.e-14:
             raise ValueError("Reference too short")
         prof = [ref.get(s) for s in x]
         for name in ('zeta', 'Q'):
-            vals = [getattr(s, name).item() for s in prof]
-            fit = cheb.Chebyshev.fit(x, vals, profile_degree)
+            vals = np.array([getattr(s, name).item() for s in prof], dtype=np.longdouble)
+            coeff = fft.dct(vals, type=1)[:profile_degree+1]/32
+            coeff[0] *= .5
+            fit = cheb.Chebyshev(np.array(coeff, dtype=float), domain=(0.,end*1.12))
             setattr(self, 'd'+name, change_series(v, fit))
             print(name, "fit err", f"{maxabs(fit(x)-vals):.2e}")
         self.P = S.zeta*S.A
@@ -294,12 +295,13 @@ def get_args():
     parser.add_argument('--ratio', type=float, default=2.)
     parser.add_argument('--relax', type=float, default=1.)
     parser.add_argument('--linear', action='store_true')
+    parser.add_argument('--direct', action='store_true')
     return parser.parse_args()
 
 
 def build(args):
     print(vars(args), flush=True)
-    ref = Reference(delta=args.delta, a=args.a, c=args.c,
+    ref = (Reference if args.direct else SpectralGraph)(delta=args.delta, a=args.a, c=args.c,
                     n=args.nt, modes=args.mr).solve(args.end*1.12)
     model = Collar(ref, end=args.end, periods=args.periods, na=args.na, ka=args.ka, kt=args.kt,
                    panels=args.panels, deg=args.deg, ratio=args.ratio)

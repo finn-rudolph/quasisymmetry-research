@@ -83,10 +83,12 @@ class Surface:
     def __init__(self, T, U, Tt, Ut):
         self.T, self.U, self.Tt, self.Ut = T, U, Tt, Ut
         a, b, c = dot(T, T), dot(T, U), dot(U, U)
+        self.a, self.b0, self.c0 = a, b, c
         area = self.area = a*c-b*b
         n = self.n = np.cross(T, U)/area
         l, m, o = self.l, self.m, self.o = c/area, -b/area, a/area
         f, g = -2*dot(Tt, n), -2*dot(Ut, n)
+        self.f, self.g = f, g
         k1, k2 = l*f+m*g, m*f+o*g
         self.ra = ra = av(k2)/av(o)
         self.la = la = -av(m)/av(o)

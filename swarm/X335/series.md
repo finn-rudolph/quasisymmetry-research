@@ -33,7 +33,7 @@ $$
  X_K=\mathcal R_\alpha(e+\cos\theta,\sqrt{1-2e^2}\sin\theta,-e\sin\theta),
  \qquad b=1,\qquad p=1
 $$
-with $\mathcal R_\alpha$ the physical rotation. Fix positive constants $a,c$ and take $\delta>0$ sufficiently small. Let $\chi(v)$ be a smooth step from zero to one on $[-1,-1/4]$, for instance $f(1+v)/(f(1+v)+f(-1/4-v))$ with $f(x)=e^{-1/x}$ for $x>0$ and zero otherwise. On $-\delta\le s\le\delta$ set
+with $\mathcal R_\alpha$ the physical rotation. Fix positive constants $a,c$ and take $\delta>0$ sufficiently small. Let $\chi(v)$ be a smooth step from zero to one on $[-1,-1/4]$, for instance $f(1+v)/(f(1+v)+f(-1/4-v))$ with $f(x)=e^{-1/x}$ for $x>0$ and zero otherwise. On $-\delta\le s\le 2\delta$ set
 $$
  d=c\delta^3,\quad
  F(s)=d s^3\chi(s/\delta)-a\delta^2\chi'(s/\delta),\quad
@@ -52,7 +52,7 @@ on this reference, keeping $b,p$ also for the second series. Use $X=X_0$ from $-
 
 ## 3. Second series
 
-Take a sufficiently small endpoint $0<s_+<\delta$. All unmarked surface quantities below are at $X_0(s)$. For $s>0$ define
+Take a sufficiently small endpoint $0<s_+<2\delta$. All unmarked surface quantities below are at $X_0(s)$. For $s>0$ define
 $$
  B_*=G+\zeta A,\quad D_*=D+\zeta Q,\qquad
  L_0=\partial_X B_*,\quad \ell=-\partial_X D_*,

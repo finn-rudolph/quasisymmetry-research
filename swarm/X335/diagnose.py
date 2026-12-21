@@ -36,14 +36,14 @@ def check(model):
     t = S.T+diff(y)
     U = rot(X)+m.alpha(y)
     tt = S.Tt+diff(y, 2)
-    ta = rot(t)+m.alpha(t)
+    ta = rot(t)+m.alpha(diff(y))
     tv = S.Ts+diff(yp)
     det, div, f, force, current = cartesian(X, v, t, U, t, tv+beta*(1+h)*t, tt,
                                           ta+beta*a*t, 1+h, a, zeta)
     rem = dot(tt, U)-dot(t, ta)-(zeta+beta*dot(t, t))*a
     eq = dot(tt, v)-dot(t, tv)-(zeta+beta*dot(t, t))*(1+h)
     rhs, residual, _ = m.forces(h, z)
-    ratio = (m.ref.d*s**3-zeta*(S.Q+0-increments(m.dQ, u)-S.Q))/m.F
+    ratio = (m.ref.d*s**3+zeta*increments(m.dQ, u))/m.F
     print("minimum s_v", np.min(1+h), "max |s-v|", maxabs(u),
           "min proxy", np.min(ratio))
     print("radial/force summary at collocation nodes")
