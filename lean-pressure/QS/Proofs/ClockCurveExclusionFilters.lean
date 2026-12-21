@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.ClockCurveExclusionSpin
+public import QS.Proofs.ClockCurveExclusionFullExclude
+public import QS.Proofs.ClockCurveExclusionLocalSix
 import QS.Lib.ClockHarmonicFinish
 import QS.Lib.ClockDiskInputFiveCompare
 import QS.Data.ClockHarmonicHalfFour
@@ -61,20 +62,6 @@ theorem Matched.exclude (h : u.Matched) (hb : ∀ v : EndPlace u, BoundedAt v 0)
   have hc := u.bounded_conic hb hk u.finite_bounds h.2.1
   obtain ⟨_,hn,hv,hm⟩ := hc.wave (m := 2) (by norm_num)
   nlinarith [h.filter hc hc.positive hn hv hm]
-
-theorem Full.exclude (h : u.Full) : False := by
-  by_cases ha : u.present 1 1 ∨ u.present 2 2
-  · obtain ⟨r',L',hc⟩ := h.shared ha
-    have ht := hc.chart hc.clean
-    by_cases hg : conj u.g = u.g
-    · exact ht.real_filter (u.real_g.mp hg) (hc.coeff.real_C hg)
-    exact ht.nonreal_filter hg
-  obtain ⟨_,_,hc⟩ := h (Classical.choice u.infinity)
-  have h₁ : ¬ u.present 1 1 := fun hh => ha (.inl hh)
-  have h₂ : ¬ u.present 2 2 := fun hh => ha (.inr hh)
-  have ho := h.regular.clean u.finite_bounds fun _ _ he => (h₁ he.1).elim
-  exact h.filter ⟨h₁,h₂,mt hc.toCoeff.paired.mpr h₂⟩ h.regular ho
-    (h.regular.G_ord u.finite_bounds)
 
 theorem exclude (u : Curve) (hi : Pressure.HasIncrementsOn u.d u.J) : False := by
   rcases u.classification (fun v => v.local_type hi) with ⟨h,hb⟩ | ⟨h,hb⟩ | h | h
