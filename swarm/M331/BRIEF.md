@@ -41,5 +41,5 @@ in [statements/ThirdSpeedExclusion.md](../../lean-pressure/statements/ThirdSpeed
 
 **Small proofs:** as the proof needs.
 
-**Setup:** cores 12-13, memory 4 GB, worktree `~/Code/mhd_wt/M331`, time limit 6 h from the start in
+**Setup:** cores 12-13, memory 4 GB, worktree `~/Code/mhd_wt/M331`, time limit 5 h from the start in
 `rounds/R25/LANES.md`.

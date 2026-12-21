@@ -33,7 +33,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9). On merging X325 later, keep the frozen
     rows of PressureConic and ThirdSpeedExclusion in STATEMENTS.md. Freeze the rest on FAITHFUL; then the proof
     writers of 19π, 23F, 23H, 29′, 25E, 25F, 25C, 26′ (Astra xhigh) and the assembly A.
-  - **M331** (T1: 26C proof, Opus xhigh, 12-13, 6 h) since 06:3x. It writes `WAIT M330` when it needs M330's chain:
+  - **M331** (T1: 26C proof, Opus xhigh, 12-13, 5 h) since 06:38. It writes `WAIT M330` when it needs M330's chain:
     then merge M330 and merge `swarm` into M331's branch.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
