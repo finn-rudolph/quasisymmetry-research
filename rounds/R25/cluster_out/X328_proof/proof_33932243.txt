@@ -1,0 +1,51 @@
+cluster_out.py copy of job 33932243 (request X328/proof), 12-21 10:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932243|X328-proof|mit_preemptable|COMPLETED|0:0|00:08:18|00:30:00|2026-12-21T09:51:51|2026-12-21T10:00:09|0|node1297|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X328/proof/slurm-%j.out
+33932243.batch|batch||COMPLETED|0:0|00:08:18||2026-12-21T09:51:51|2026-12-21T10:00:09||node1297|2||16777996K||
+33932243.extern|extern||COMPLETED|0:0|00:08:18||2026-12-21T09:51:51|2026-12-21T10:00:09||node1297|2||||
+
+== Slurm log slurm-33932243.out (2152 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X328/proof/slurm-33932243.out
+host node1297 job 33932243 restart 0 start 2026-12-21T09:51:53-05:00 checkout b54bf9c8e: bash ../in/ORCH-X328-build-09e82f37ca4450252229b9e854b665c5793cf878.sh 09e82f37ca4450252229b9e854b665c5793cf878 proof
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Build completed successfully (5757 jobs).
+wall 32.19 user 2.93 sys 2.13 peak KiB 898788
+Build completed successfully (5759 jobs).
+wall 18.39 user 1.44 sys 1.25 peak KiB 871024
+✔ [5758/5759] Built QS.Lib.ConicSlots (5.6s)
+Build completed successfully (5759 jobs).
+wall 24.15 user 3.20 sys 1.71 peak KiB 1298200
+✔ [1461/1473] Built QS.Data.ThirdSpeedExclusionCert (4.1s)
+✔ [5684/5691] Built QS.Lib.CertProducts (4.9s)
+✔ [5686/5691] Built QS.Lib.CertStep (4.9s)
+✔ [5688/5691] Built QS.Data.ThirdSpeedExclusionConvert (8.4s)
+✔ [5690/5691] Built QS.Proofs.ThirdSpeedExclusionChain (9.3s)
+Build completed successfully (5691 jobs).
+wall 54.38 user 12.60 sys 3.35 peak KiB 1357616
+✔ [5770/5771] Built QS.Data.ThirdSpeedPivots (10s)
+Build completed successfully (5771 jobs).
+wall 31.16 user 7.11 sys 1.72 peak KiB 1405368
+✔ [4593/4621] Built QS.Statements.ThirdSpeedExclusion (4.0s)
+✔ [5776/5777] Built QS.Proofs.ThirdSpeedExclusion (6.9s)
+Build completed successfully (5777 jobs).
+wall 31.95 user 3.83 sys 2.04 peak KiB 1303836
+	parsing 92.3ms
+	process pre-definitions 51.2ms
+	share common exprs 6.66ms
+	tactic execution 4.26ms
+	tacticAnalysis 15.9ms
+	type checking 2.68s
+	typeclass inference 16.5ms
+wall 21.33 user 5.66 sys 0.99 peak KiB 1486872
+'QS.ThirdSpeed.checks2' depends on axioms: [propext]
+'QS.ThirdSpeed.checks3' depends on axioms: [propext]
+'QS.ThirdSpeed.checks4' depends on axioms: [propext]
+'QS.Conic.Row.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeed.third_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeed.rawS_check' depends on axioms: [propext]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 31.47 user 2.36 sys 2.05 peak KiB 1242476
+X328 09e82f37ca4450252229b9e854b665c5793cf878 passed
+rc=0 end 2026-12-21T10:00:09-05:00
+

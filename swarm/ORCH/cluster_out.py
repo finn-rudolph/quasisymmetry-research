@@ -128,7 +128,9 @@ def find_leaks(text: str, user: str) -> list[str]:
             found.append("line %d: a /home/ path" % no)
         if re.search(r"/orcd/scratch/orcd/[0-9]+/(?!<user>)", line):
             found.append("line %d: a scratch path with a user directory" % no)
-        if re.search(r"/orcd/pool/[0-9]+/[A-Za-z0-9]", line) or "_shared/" in line:
+        # Our own result directories (cluster_out/X330_shared/ for request X330/shared) are not group directories.
+        probe = re.sub(r"cluster_out/[A-Za-z0-9]+_[A-Za-z0-9_-]+/", "cluster_out/", line)
+        if re.search(r"/orcd/pool/[0-9]+/[A-Za-z0-9]", line) or "_shared/" in probe:
             found.append("line %d: a pool path with a user or group directory" % no)
         if EMAIL.search(line):
             found.append("line %d: an e-mail address" % no)
