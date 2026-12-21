@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.IsoTestPivots
+public import QS.Proofs.ZeroJoinHighBasic
 public import QS.Proofs.IsoTestPressure
 import QS.Lib.Vector3
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -19,29 +19,22 @@ G2 departs from M287: it is the normal component of the force balance, read with
 
 @[expose] public section
 
-namespace QS.Meridian.Iso
+namespace QS.Meridian.High
+
+variable {A₀ : ℝ}
 
 open Set Filter Topology
-open QS.Meridian.High
 open scoped ContDiff
 noncomputable section
 
 namespace Join
 
-variable {b : Join} {x y : E3} {u v : E3 → ℝ}
-
-theorem inv_T (hu : Inv b.f b.U u) : Inv b.f b.U (along b.f.T u) :=
-  ⟨b.reg.smooth_along b.reg.smooth_T hu.smooth,
-    fun _ hx => b.reg.inv_along hu.smooth hu.eq hx (b.reg.equiv_T hx)⟩
-
-theorem inv_X (hu : Inv b.f b.U u) : Inv b.f b.U (along b.f.X u) :=
-  ⟨b.reg.smooth_along b.reg.smooth_X hu.smooth,
-    fun _ hx => b.reg.inv_along hu.smooth hu.eq hx (b.reg.equiv_X hx)⟩
+variable {b : Join A₀} {x y : E3} {u v : E3 → ℝ}
 
 theorem inv_Xn (hu : Inv b.f b.U u) (n : ℕ) : Inv b.f b.U ((along b.f.X)^[n] u) := by
   induction n with
   | zero => exact hu
-  | succ n ih => rw [Function.iterate_succ_apply']; exact inv_X ih
+  | succ n ih => rw [Function.iterate_succ_apply']; exact ih.along_X b.reg
 
 /-- An invariant function without tangential derivative on the join is constant there. -/
 theorem const_of_T (hu : Inv b.f b.U u) (hT : ∀ y ∈ b.S, along b.f.T u y = 0)
@@ -73,7 +66,7 @@ theorem star_sq (hx : x ∈ b.U) : inner ℝ (b.f.star x) (b.f.star x) = Lam b x
 
 /-- G2 (Lemma 1, M181) on the join: `X p = ℓ b² β - (X Λ) / 2`. -/
 theorem pressure_X (hx : x ∈ b.S) :
-    along b.f.X b.d.p x =
+    along b.f.X b.p x =
       b.f.ℓ x * (b.f.b x ^ 2 * (terms b.f).β x) - along b.f.X (Lam b) x / 2 := by
   have hxU := b.inside hx
   have hDB : fderiv ℝ b.B x = fderiv ℝ b.f.star x := by
@@ -106,7 +99,7 @@ theorem lemma2 {j : ℕ} (hj : 0 < j)
   have hinv : Inv b.f b.U Λj := inv_Xn inv_Lam j
   obtain ⟨P₁, hP⟩ := pressure_X_const b
   -- the law in the form `T Λj = r (1+η) b μ`, `μ = 2 X p + X Λ = 2 ℓ b² β`
-  let μ : E3 → ℝ := fun y => 2 * along b.f.X b.d.p y + along b.f.X (Lam b) y
+  let μ : E3 → ℝ := fun y => 2 * along b.f.X b.p y + along b.f.X (Lam b) y
   have hμ : ∀ y ∈ b.S, μ y = 2 * (b.f.ℓ y * (b.f.b y ^ 2 * (terms b.f).β y)) := by
     intro y hy
     simp only [μ, pressure_X hy]
@@ -117,7 +110,7 @@ theorem lemma2 {j : ℕ} (hj : 0 < j)
     have hρ := (b.reg.rho_pos hyU).ne'
     have hb := (b.reg.b_pos hyU).ne'
     have he := b.reg.ell_mul_b_rho hyU
-    rw [hL y hy, hμ y hy, J_eq hyU, div_eq_iff hρ]
+    rw [hL y hy, hμ y hy, J_factor hyU, div_eq_iff hρ]
     linear_combination (-(2 * r * (1 + b.f.η y) * b.f.b y ^ 2 * (terms b.f).β y)) * he
   have hpos : ∀ y ∈ b.S, 0 < (1 + b.f.η y) * b.f.b y := fun y hy =>
     mul_pos (by linarith [eta_nonneg (b := b) (b.inside hy)]) (b.reg.b_pos (b.inside hy))
@@ -154,7 +147,7 @@ theorem lemma2 {j : ℕ} (hj : 0 < j)
       simp only [Function.iterate_one] at this
       simp only [μ, hP y hy, this]
     exfalso
-    apply curved hx
+    apply beta_ne hx
     intro y hy
     have h1 : μ y = 0 := by rw [hμc y hy, ← hμc yp hyp]; exact hp
     rw [hμ y hy] at h1
@@ -168,4 +161,4 @@ theorem lemma2 {j : ℕ} (hj : 0 < j)
 
 end Join
 end
-end QS.Meridian.Iso
+end QS.Meridian.High

@@ -18,9 +18,9 @@ open scoped ContDiff
 noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] {b : Point}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {b : Point 0}
 
-structure Flat (b : Point) (v : E3 → E) : Prop where
+structure Flat (b : Point 0) (v : E3 → E) : Prop where
   smooth : ContDiffOn ℝ ∞ v b.U
   zero : ∀ n, iteratedFDeriv ℝ n v b.z = 0
 

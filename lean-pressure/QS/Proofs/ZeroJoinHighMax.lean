@@ -27,17 +27,17 @@ private theorem second {f : ℝ → ℝ} {t : ℝ} (hm : IsLocalMax f t)
   simp only [deriv_const',deriv_const] at hn
   exact hp.ne' hn
 
-variable {b : Join} {x : E3}
+variable {b : Join 0} {x : E3}
 
 theorem slope_value (hx : x ∈ b.S) : along b.f.T b.f.b x = b.f.g x*b.f.b x :=
   (div_mul_cancel₀ _ (b.reg.b_pos (b.inside hx)).ne').symm
 
-theorem varies (b : Join) (hl : HasAngularLeaves b.V b.B b.s b.I) : ¬ EqOn b.f.g 0 b.S := by
+theorem varies (b : Join 0) (hl : HasAngularLeaves b.V b.B b.s b.I) : ¬ EqOn b.f.g 0 b.S := by
   intro he
   obtain ⟨x,hx,y,hy,hn⟩ := b.varying hl
   obtain ⟨p,t,w,_,h₀,h₁⟩ := path hx hy
   have hd (r) : HasDerivAt (b.f.b ∘ p.γ) 0 r := by
-    have h := p.scalar b.reg.smooth_b r
+    have h := p.scalar_zero b.reg.smooth_b r
     rw [slope_value (p.stays r),he (p.stays r),Pi.zero_apply,zero_mul,mul_zero] at h
     exact h
   have h := is_const_of_deriv_eq_zero (fun r => (hd r).differentiableAt)
@@ -56,15 +56,15 @@ theorem at_max (hx : x ∈ b.S) (hm : IsMaxOn b.f.b b.S x) :
   have hl : IsLocalMax (b.f.b ∘ p.γ) 0 := Eventually.of_forall fun t => by
     simp only [Function.comp_apply,h₀]
     exact hm (p.stays t)
-  have hb := p.scalar b.reg.smooth_b 0
+  have hb := p.scalar_zero b.reg.smooth_b 0
   have he : deriv (b.f.b ∘ p.γ) = (b.f.b ∘ p.γ)*(b.f.b ∘ p.γ)*(b.f.g ∘ p.γ) := by
     funext t
-    rw [(p.scalar b.reg.smooth_b t).deriv,slope_value (p.stays t)]
+    rw [(p.scalar_zero b.reg.smooth_b t).deriv,slope_value (p.stays t)]
     simp only [Pi.mul_apply,Function.comp_apply]
     ring
   have hd := second hl hb.continuousAt
     (by rw [he,Pi.mul_apply,Function.comp_apply,h₀,hz,mul_zero])
-  have h' := ((hb.mul hb).mul (p.scalar b.reg.smooth_g 0)).deriv
+  have h' := ((hb.mul hb).mul (p.scalar_zero b.reg.smooth_g 0)).deriv
   rw [he,h'] at hd
   simp only [Function.comp_apply,Pi.mul_apply,h₀,hz,mul_zero,zero_add] at hd
   have hp := b.reg.b_pos (b.inside hx)

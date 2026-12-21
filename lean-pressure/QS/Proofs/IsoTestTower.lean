@@ -28,24 +28,25 @@ induction of M287 runs through `X ρ = ℓ z ρ`, `X b` from G2 (up to a flat er
 
 @[expose] public section
 
-namespace QS.Meridian.Iso
+namespace QS.Meridian.High
+
+variable {A₀ : ℝ}
 
 open Set Filter Topology VectorField
-open QS.Meridian.High
 open QS.FlatJet (Flat)
 open scoped ContDiff
 noncomputable section
 
 namespace Join
 
-variable {b : Join} {x y : E3} {u v : E3 → ℝ} {n : ℕ}
+variable {b : Join A₀} {x y : E3} {u v : E3 → ℝ} {n : ℕ}
 
 /-- `u` is smooth on `U` and agrees on the join with a trace. -/
-def Base (b : Join) (u : E3 → ℝ) : Prop :=
+def Base (b : Join A₀) (u : E3 → ℝ) : Prop :=
   ContDiffOn ℝ ∞ u b.U ∧ ∃ w, b.Trace w ∧ EqOn u w b.S
 
 /-- `𝒯ₙ` of M287 G5. -/
-def Tower (b : Join) : ℕ → (E3 → ℝ) → Prop
+def Tower (b : Join A₀) : ℕ → (E3 → ℝ) → Prop
   | 0, u => b.Base u
   | n + 1, u => b.Base u ∧ Tower b n (along b.f.X u)
 
@@ -61,7 +62,7 @@ theorem tangent_eqOn (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v 
   have hz : ∀ z ∈ b.S, (u - v) z = 0 := fun z hz => sub_eq_zero.mpr (he hz)
   have hR : along b.f.R (u - v) y = 0 := by
     have h := rotation_deriv hd (b.inside hy)
-    have h0 : HasDerivAt (fun φ => (u - v) (rotatePoint b.d.o b.d.e φ y)) 0 0 :=
+    have h0 : HasDerivAt (fun φ => (u - v) (rotatePoint b.o b.e φ y)) 0 0 :=
       (hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq
         (Eventually.of_forall fun φ => hz _ (b.rotates y hy φ))
     exact h.unique h0
@@ -76,7 +77,7 @@ theorem tangent_eqOn (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v 
     (mul_eq_zero.mp he0).resolve_left (b.reg.b_pos (b.inside hy)).ne'
   unfold along at hT ⊢
   rw [fderiv_sub (b.reg.diff hu (b.inside hy)) (b.reg.diff hv (b.inside hy)),
-    ContinuousLinearMap.sub_apply, sub_eq_zero] at hT
+    sub_apply, sub_eq_zero] at hT
   exact hT
 
 /-- The bracket `[X, T] = ℓ k T` on functions. -/
@@ -94,7 +95,7 @@ theorem flat_X (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v b.U) (
   have hU := b.reg.isOpen.mem_nhds (b.inside hy)
   refine (hf.along ((hu.sub hv).contDiffAt hU) (b.reg.smooth_X.contDiffAt hU)).congr ?_
   filter_upwards [hU] with z hz
-  rw [fderiv_sub (b.reg.diff hu hz) (b.reg.diff hv hz), ContinuousLinearMap.sub_apply]
+  rw [fderiv_sub (b.reg.diff hu hz) (b.reg.diff hv hz), sub_apply]
   rfl
 
 namespace Base
@@ -190,7 +191,7 @@ theorem along_inv (hu : ContDiffOn ℝ ∞ u b.U) (hz : ∀ x ∈ b.U, u x ≠ 0
   have hd := (hasDerivAt_inv (hz x hx)).comp_hasFDerivAt x (b.reg.diff hu hx).hasFDerivAt
   unfold along
   change fderiv ℝ ((fun y => y⁻¹) ∘ u) x (b.f.X x) = _
-  rw [hd.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rw [hd.fderiv, smul_apply, smul_eq_mul]
   have := hz x hx
   field_simp
 
@@ -267,11 +268,11 @@ theorem X_pair (m : ℕ) (hx : x ∈ b.U) :
       (by simp)).hasDerivAt
     have hc := hd.comp_hasFDerivAt x (b.reg.diff b.reg.smooth hx).hasFDerivAt
     change fderiv ℝ (deriv^[m] b.f.pair ∘ b.f.ψ) x (b.f.X x) = _
-    rw [hc.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul, b.reg.X_flux hx, mul_one,
+    rw [hc.fderiv, smul_apply, smul_eq_mul, b.reg.X_flux hx, mul_one,
       Function.iterate_succ_apply']
 
 /-- T4 of M287: the transverse derivatives of the pairing are constant on the join. -/
-theorem T4 (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.f.A y = r :=
+theorem T4 (b : Join A₀) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.f.A y = r :=
   ⟨deriv^[m] b.f.pair b.c, fun y hy => by rw [X_pair m (b.inside hy), flux hy]⟩
 
 /-- A flat function has vanishing derivatives of every order (M317 keeps `Flat` opaque). -/
@@ -330,22 +331,22 @@ theorem flat_force {F G W : E3 → E3} (hF : ContDiffAt ℝ ∞ F y)
     (hG.of_le (by simp) : ContDiffAt ℝ 1 G y).eventually (by simp)] with z hFz hGz
   have e : fderiv ℝ (F - G) z = fderiv ℝ F z - fderiv ℝ G z :=
     fderiv_sub (hFz.differentiableAt (by simp)) (hGz.differentiableAt (by simp))
-  simp only [forceAlong, Pi.sub_apply, e, ContinuousLinearMap.sub_apply, map_sub,
+  simp only [forceAlong, Pi.sub_apply, e, sub_apply, map_sub,
     inner_sub_left]
   rw [real_inner_comm (fderiv ℝ F z (W z)) (F z), real_inner_comm (fderiv ℝ F z (W z)) (G z)]
   ring
 
 theorem flat_B (hy : y ∈ b.S) : Flat (b.B - b.f.star) y := by
-  have hV := b.core.band.equilibrium.isOpen.mem_nhds hy.1
-  exact QS.FlatJet.flat_sub (b.core.band.equilibrium.field_smooth.contDiffAt hV)
+  have hV := b.setting.band.equilibrium.isOpen.mem_nhds hy.1
+  exact QS.FlatJet.flat_sub (b.setting.band.equilibrium.field_smooth.contDiffAt hV)
     (b.reg.smooth_star.contDiffAt (b.reg.isOpen.mem_nhds (b.inside hy)))
     fun n => (b.jets y hy n).2
 
 /-- The balance to all orders on the join: `W p` is the reference Lorentz form on `W` up to a
 flat error. -/
 theorem flat_along_p {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W b.U) (hy : y ∈ b.S) :
-    Flat (along W b.d.p - forceAlong b.f.star W) y := by
-  have he := b.core.band.equilibrium
+    Flat (along W b.p - forceAlong b.f.star W) y := by
+  have he := b.setting.band.equilibrium
   have hV := he.isOpen.mem_nhds hy.1
   have hU := b.reg.isOpen.mem_nhds (b.inside hy)
   refine (flat_force (he.field_smooth.contDiffAt hV) (b.reg.smooth_star.contDiffAt hU)
@@ -357,15 +358,15 @@ theorem flat_along_p {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W b.U) (hy : y ∈
 
 /-- G2 to all orders: the normal derivative of the pressure is the reference Lorentz form on
 `X` up to a function flat at every point of the join. -/
-theorem G2_flat (hy : y ∈ b.S) : Flat (along b.f.X b.d.p - forceAlong b.f.star b.f.X) y :=
+theorem G2_flat (hy : y ∈ b.S) : Flat (along b.f.X b.p - forceAlong b.f.star b.f.X) y :=
   flat_along_p b.reg.smooth_X hy
 
-theorem flat_Pp (hy : y ∈ b.S) : Flat (along b.f.P b.d.p) y :=
+theorem flat_Pp (hy : y ∈ b.S) : Flat (along b.f.P b.p) y :=
   (flat_along_p b.reg.smooth_P hy).congr (eventually_of_mem
     (b.reg.isOpen.mem_nhds (b.inside hy)) fun z _ => by
       simp only [Pi.sub_apply, force_P z, sub_zero])
 
-theorem flat_Rp (hy : y ∈ b.S) : Flat (along b.f.R b.d.p) y :=
+theorem flat_Rp (hy : y ∈ b.S) : Flat (along b.f.R b.p) y :=
   (flat_along_p b.f.smooth_R.contDiffOn hy).congr (eventually_of_mem
     (b.reg.isOpen.mem_nhds (b.inside hy)) fun z hz => by
       simp only [Pi.sub_apply, force_R hz, sub_zero])
@@ -388,11 +389,11 @@ theorem P_bracket (hu : ContDiffOn ℝ ∞ u b.U) (hx : x ∈ b.U) :
   linarith
 
 theorem flat_R_Xn (m : ℕ) (hy : y ∈ b.S) :
-    Flat (along b.f.R ((along b.f.X)^[m] b.d.p)) y := by
-  have hRp : ContDiffOn ℝ ∞ (along b.f.R b.d.p) b.U :=
+    Flat (along b.f.R ((along b.f.X)^[m] b.p)) y := by
+  have hRp : ContDiffOn ℝ ∞ (along b.f.R b.p) b.U :=
     b.reg.smooth_along b.f.smooth_R.contDiffOn p_smooth
-  have hE : ∀ m : ℕ, EqOn (along b.f.R ((along b.f.X)^[m] b.d.p))
-      ((along b.f.X)^[m] (along b.f.R b.d.p)) b.U := by
+  have hE : ∀ m : ℕ, EqOn (along b.f.R ((along b.f.X)^[m] b.p))
+      ((along b.f.X)^[m] (along b.f.R b.p)) b.U := by
     intro m
     induction m with
     | zero => intro x _; rfl
@@ -404,7 +405,7 @@ theorem flat_R_Xn (m : ℕ) (hy : y ∈ b.S) :
   exact (flat_Xn hRp (flat_Rp hy) hy m).congr (eventually_of_mem
     (b.reg.isOpen.mem_nhds (b.inside hy)) fun x hx => (hE m hx).symm)
 
-theorem flat_P_Xn (hy : y ∈ b.S) : ∀ m : ℕ, Flat (along b.f.P ((along b.f.X)^[m] b.d.p)) y
+theorem flat_P_Xn (hy : y ∈ b.S) : ∀ m : ℕ, Flat (along b.f.P ((along b.f.X)^[m] b.p)) y
   | 0 => flat_Pp hy
   | m + 1 => by
     have hU := b.reg.isOpen.mem_nhds (b.inside hy)
@@ -413,10 +414,10 @@ theorem flat_P_Xn (hy : y ∈ b.S) : ∀ m : ℕ, Flat (along b.f.P ((along b.f.
     have hc := b.reg.smooth_along b.f.smooth_R.contDiffOn hs
     have hlk := b.reg.smooth_ell.mul b.reg.smooth_k
     have f1 := flat_X' ha (flat_P_Xn hy m) hy
-    have f2 : Flat (fun z => along b.f.P ((along b.f.X)^[m] b.d.p) z * (b.f.ℓ z * b.f.k z)) y :=
+    have f2 : Flat (fun z => along b.f.P ((along b.f.X)^[m] b.p) z * (b.f.ℓ z * b.f.k z)) y :=
       (flat_P_Xn hy m).bilinear (ContinuousLinearMap.mul ℝ ℝ) (ha.contDiffAt hU)
         (hlk.contDiffAt hU)
-    have f3 : Flat (fun z => along b.f.R ((along b.f.X)^[m] b.d.p) z * b.f.m z) y :=
+    have f3 : Flat (fun z => along b.f.R ((along b.f.X)^[m] b.p) z * b.f.m z) y :=
       (flat_R_Xn m hy).bilinear (ContinuousLinearMap.mul ℝ ℝ) (hc.contDiffAt hU)
         (b.reg.smooth_m.contDiffAt hU)
     have hall := flat_sub' f1 (flat_add' f2 f3 ((ha.mul hlk).contDiffAt hU)
@@ -434,18 +435,18 @@ theorem const_of_PR (hu : ContDiffOn ℝ ∞ u b.U) (hP : ∀ y ∈ b.S, along b
   rcases b.S.eq_empty_or_nonempty with he | ⟨x, hx⟩
   · exact ⟨0, fun y hy => by simp [he] at hy⟩
   refine ⟨u x, fun y hy => ?_⟩
-  have hd : ∀ φ, HasDerivAt (fun w => u (rotatePoint b.d.o b.d.e w y)) 0 φ := by
+  have hd : ∀ φ, HasDerivAt (fun w => u (rotatePoint b.o b.e w y)) 0 φ := by
     intro φ
     have hφ := b.rotates y hy φ
     have h := rotation_deriv hu (b.inside hφ)
     rw [hR _ hφ] at h
     have h2 : HasDerivAt (fun ψ => u
-        (rotatePoint b.d.o b.d.e ψ (rotatePoint b.d.o b.d.e φ y))) 0 (φ - φ) := by
+        (rotatePoint b.o b.e ψ (rotatePoint b.o b.e φ y))) 0 (φ - φ) := by
       rw [sub_self]; exact h
     refine (h2.comp_sub_const φ φ).congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
     simp only
-    rw [← rotatePoint_add b.core.unit, sub_add_cancel]
-  have hrot : ∀ w, u (rotatePoint b.d.o b.d.e w y) = u y := by
+    rw [← rotatePoint_add b.setting.unit, sub_add_cancel]
+  have hrot : ∀ w, u (rotatePoint b.o b.e w y) = u y := by
     intro w
     have := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
       (fun s => (hd s).deriv) w 0
@@ -463,7 +464,7 @@ theorem const_of_PR (hu : ContDiffOn ℝ ∞ u b.U) (hP : ∀ y ∈ b.S, along b
   exact he
 
 /-- T4′ of M287: the transverse derivatives of the pressure are constant on the join. -/
-theorem T4' (b : Join) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.d.p y = r :=
+theorem T4' (b : Join A₀) (m : ℕ) : ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[m] b.p y = r :=
   const_of_PR (smooth_Xn (p_smooth (b := b)) m) (fun _ hy => (flat_P_Xn hy m).value)
     (fun _ hy => (flat_R_Xn m hy).value)
 
@@ -496,7 +497,7 @@ theorem smooth_force : ContDiffOn ℝ ∞ (forceAlong b.f.star b.f.X) b.U := by
 
 theorem tower_A (n : ℕ) : b.Tower n b.f.A := Tower.of_const b.reg.smooth_A (T4 b)
 
-theorem tower_Xp (n : ℕ) : b.Tower n (along b.f.X b.d.p) :=
+theorem tower_Xp (n : ℕ) : b.Tower n (along b.f.X b.p) :=
   Tower.of_const (b.reg.smooth_along b.reg.smooth_X p_smooth) fun m => by
     obtain ⟨r, hr⟩ := T4' b (m + 1)
     exact ⟨r, fun y hy => by rw [← Function.iterate_succ_apply]; exact hr y hy⟩
@@ -516,10 +517,10 @@ theorem X_zrho (hx : x ∈ b.U) :
     simp only [Pi.mul_apply]
     rw [axis_T b.reg hy, neg_neg]
   rw [along_eqOn he hx, along_X]
-  simp only [along, fderiv_fun_neg, ContinuousLinearMap.neg_apply]
+  simp only [along, fderiv_fun_neg, neg_apply]
   rw [fderiv_inner_apply ℝ (differentiableAt_const _) (b.reg.diff b.reg.smooth_T hx),
     b.reg.dT_N hx, real_inner_smul_right, fderiv_const_apply,
-    ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, axis_N b.reg hx]
+    zero_apply, inner_zero_left, add_zero, axis_N b.reg hx]
   ring
 
 theorem inv_b' : Inv b.f b.U b.f.b := ⟨b.reg.smooth_b, fun _ hx => b.reg.inv_b hx⟩
@@ -531,7 +532,7 @@ theorem tower_ell (hb : b.Tower n b.f.b) (hρ : b.Tower n b.f.ρ) : b.Tower n b.
       (eq_inv_of_mul_eq_one_left (by rw [Pi.mul_apply, ← mul_assoc]; exact b.reg.ell_mul_b_rho hx)).symm
 
 /-- The induction hypothesis `P(n)` of M287 G5. -/
-structure Gen (b : Join) (n : ℕ) : Prop where
+structure Gen (b : Join A₀) (n : ℕ) : Prop where
   hb : b.Tower n b.f.b
   hρ : b.Tower n b.f.ρ
   hk : b.Tower n b.f.k
@@ -544,15 +545,15 @@ theorem gen_zero : Gen b 0 :=
 
 theorem Gen.ρρ (G : Gen b n) :
     b.Tower n (b.f.ρ * b.f.ρ)⁻¹ :=
-  (G.hρ.mul G.hρ).inv (inv_rho'.mul inv_rho') fun x hx =>
+  (G.hρ.mul G.hρ).inv (inv_rho'.mul inv_rho') fun _ hx =>
     mul_ne_zero (b.reg.rho_pos hx).ne' (b.reg.rho_pos hx).ne'
 
 theorem Gen.t (G : Gen b n) : b.Tower n b.f.t :=
-  ((Tower.tangent (G.hℓ.mul G.hk) G.hρ).mul (G.hρ.inv inv_rho' fun x hx =>
+  ((Tower.tangent (G.hℓ.mul G.hk) G.hρ).mul (G.hρ.inv inv_rho' fun _ hx =>
     (b.reg.rho_pos hx).ne')).congr fun _ _ => (div_eq_mul_inv _ _).symm
 
 theorem Gen.g (G : Gen b n) : b.Tower n b.f.g :=
-  ((Tower.tangent (G.hℓ.mul G.hk) G.hb).mul (G.hb.inv inv_b' fun x hx =>
+  ((Tower.tangent (G.hℓ.mul G.hk) G.hb).mul (G.hb.inv inv_b' fun _ hx =>
     (b.reg.b_pos hx).ne')).congr fun _ _ => (div_eq_mul_inv _ _).symm
 
 theorem Gen.q (G : Gen b n) : b.Tower n b.f.q :=
@@ -624,7 +625,7 @@ theorem gen : ∀ n, Gen b n
   | n + 1 => (gen n).succ
 
 /-- G5 of M287 (the tower). -/
-theorem tower (b : Join) (n : ℕ) :
+theorem tower (b : Join A₀) (n : ℕ) :
     b.Trace ((along b.f.X)^[n] (Lam b)) := by
   have G := gen (b := b) n
   have hL : b.Tower n (Lam b) :=
@@ -635,4 +636,4 @@ theorem tower (b : Join) (n : ℕ) :
 
 end Join
 end
-end QS.Meridian.Iso
+end QS.Meridian.High

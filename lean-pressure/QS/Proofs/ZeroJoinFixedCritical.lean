@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ZeroJoinFixedSelect
+public import QS.Proofs.ZeroJoinFixedCommute
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Dual
 
@@ -15,10 +16,51 @@ namespace QS.Meridian.Fixed.Scale.Pick
 open Filter Topology
 open scoped ContDiff
 
-variable {b : Scale} (p q : b.Pick)
+variable {b : Scale .zero} (p q : b.Pick)
 
 private noncomputable def cost (ε : ℝ) (z : E3) :=
   ‖z - p.point‖ ^ 2 + ‖b.m b.w ε z - p.wv‖ ^ 2
+
+theorem av_zero : p.av = 0 :=
+  p.transverse p.a (fun q => ⟨_,q.w⟩) (fun _ hz he => base_zero b.data.unknowns.a hz he)
+
+theorem dv_zero : p.dv = 0 :=
+  p.transverse p.d (fun q => ⟨_,q.Xd⟩) (fun _ hz he => base_zero b.data.unknowns.d hz he)
+
+/-- The three limiting values agree after critical point selection. -/
+structure Matches (q : b.Pick) : Prop where
+  u : q.uv = p.uv
+  h : q.hv = p.hv
+  W : q.Wv = p.Wv
+
+/-- The three quantities transported together at zero pairing. -/
+noncomputable def triple (b : Scale .zero) : Marker b (ℂ × ℂ × ℂ) where
+  value := fun ε z => (b.m (b.f.u b.v) ε z, b.m b.H ε z, b.m b.W ε z)
+  lim := fun p => (p.uv, p.hv, p.Wv)
+  smooth := fun ε => (b.smooth_m b.data.unknowns.u.smooth ε).prodMk
+    ((b.smooth_m b.data.smooth_H ε).prodMk
+      (b.smooth_m (g := b.W) b.data.unknowns.weighted.smooth ε))
+  tends := fun p => p.u.lim.prodMk_nhds (p.h.lim.prodMk_nhds p.weighted.lim)
+  still := by
+    intro q
+    have hu := (q.T_u q.av_zero).Tdir q.u.smooth
+    have hh := q.T_h.Tdir q.h.smooth
+    have hw := (q.T_W q.av_zero q.dv_zero).Tdir q.weighted.smooth
+    refine (hu.prodMk_nhds (hh.prodMk_nhds hw)).congr' ?_
+    filter_upwards [q.loc] with ε hε
+    have du := b.reg.diff (b.smooth_m q.u.smooth ε) hε
+    have dh := b.reg.diff (b.smooth_m q.h.smooth ε) hε
+    have dw := b.reg.diff (b.smooth_m (g := b.W) q.weighted.smooth ε) hε
+    unfold dir
+    rw [(du.hasFDerivAt.prodMk (dh.hasFDerivAt.prodMk dw.hasFDerivAt)).fderiv]
+    rfl
+
+theorem critical_triple {r : ℝ → E3 → ℝ} (hr : ∀ ε, ContDiffOn ℝ ∞ (r ε) b.U) :
+    ∃ q : b.Pick, p.Matches q ∧ ∀ᶠ ε in b.filt,
+      r ε (p.x ε) ≤ r ε (q.x ε) ∧ dir b.f.T (r ε) (q.x ε) = 0 := by
+  obtain ⟨q, -, he, hm⟩ := p.critical (triple b) hr
+  simp only [triple, Prod.mk.injEq] at he
+  exact ⟨q, ⟨he.1,he.2.1,he.2.2⟩, hm⟩
 
 private theorem smooth_cost (ε : ℝ) : ContDiffOn ℝ ∞ (p.cost ε) b.U :=
   ((contDiffOn_id.sub contDiffOn_const).norm_sq ℝ).add
@@ -64,7 +106,7 @@ theorem localize {g : E3 → ℝ} {d : b.Pick → ℂ}
   have hs := (h₀ p).smooth
   have hr : ∀ ε, ContDiffOn ℝ ∞ (r ε) b.U := fun ε =>
     (κ.contDiff.comp_contDiffOn (b.smooth_m hs ε)).sub (p.smooth_cost ε)
-  obtain ⟨y,he,hy⟩ := p.critical hr
+  obtain ⟨y,he,hy⟩ := p.critical_triple hr
   have ht (z : b.Pick) : Tendsto (fun ε => r ε (z.x ε)) b.filt
       (𝓝 (κ 0 - (‖z.point - p.point‖^2 + ‖z.wv - p.wv‖^2))) :=
     ((κ.continuous.tendsto 0).comp (h₀ z).lim).sub (p.lim_cost z)

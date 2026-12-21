@@ -17,7 +17,7 @@ open scoped ContDiff
 noncomputable section
 
 /-- The two identities used at a maximum of the strength. -/
-structure Inflection (j : Join) where
+structure Inflection (j : Join 0) where
   D : E3 → ℝ
   w : E3 → ℝ
   hd : ContDiffOn ℝ ∞ D j.U
@@ -28,7 +28,7 @@ structure Inflection (j : Join) where
 
 namespace Point.View
 
-variable {b : Point} {K : Type} [Field K] (v : b.View K)
+variable {b : Point 0} {K : Type} [Field K] (v : b.View K)
 
 def D (c : ℝ) := v.num c * (v.p b.r)⁻¹
 

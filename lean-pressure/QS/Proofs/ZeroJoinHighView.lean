@@ -12,11 +12,13 @@ The field is abstract throughout the observation calculation. -/
 
 namespace QS.Meridian.High.Point
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable (b : Point)
+variable (b : Point A₀)
 
 def arc : Fibre b.Q where
   D := ⟨fun _ => b.T, fun _ => b.prodT⟩
@@ -29,7 +31,7 @@ theorem arc_word (w) (x : b.Q) : b.arc.D.word w x = b.T^[w.length] x := by
     rw [List.length_cons,Function.iterate_succ_apply]
     exact ih _
 
-structure View (b : Point) (K : Type) [Field K] where
+structure View (b : Point A₀) (K : Type) [Field K] where
   p : b.Q →+* K
   T : K →+ K
   prod : ∀ u v, T (u*v) = T u*v + u*T v
@@ -80,7 +82,6 @@ theorem dprod (x y) : v.dot (x*y) = v.dot x*y + x*v.dot y := by
 
 theorem inv : v.I * v.C = 1 := by
   rw [I,C,← map_mul,b.inv_C,map_one]
-theorem Cne : v.C ≠ 0 := right_ne_zero_of_mul (show v.I*v.C ≠ 0 from v.inv.symm ▸ one_ne_zero)
 theorem Ine : v.I ≠ 0 := left_ne_zero_of_mul (show v.I*v.C ≠ 0 from v.inv.symm ▸ one_ne_zero)
 theorem scale (x) : v.I * v.dot x = v.T x := by rw [dot_eq,← mul_assoc,v.inv,one_mul]
 
@@ -110,6 +111,15 @@ theorem num_of_T {a} (h : v.T (v.p a) = 0) : v.p a = v.num (b.j.ev a) := by
 
 theorem deriv_of_zero {a} (h : v.p a = 0) : v.p (b.T a) = 0 := by
   rw [← v.map,h,map_zero]
+
+theorem scale_d (x) : v.p (b.data.block b.T).d * v.T x = v.p (b.data.block b.T).i * v.dot x := by
+  change v.p b.data.Δ*v.T x = v.p (b.data.I*b.data.Δ)*v.dot x
+  rw [v.p.map_mul,mul_comm (v.p b.data.I),mul_assoc,← v.scale x]
+
+theorem dp (x) : v.p ((b.data.block b.T).d * b.T x) = v.p (b.data.block b.T).i * v.dot (v.p x) := by
+  rw [v.p.map_mul,← v.map,v.scale_d]
+
+variable {b : Point 0} (v : b.View K)
 
 theorem A : v.p b.data.A = 0 := v.zero_of_deriv
   (b.pair.A.val.trans (Join.pair b.mem)) (by rw [b.TA,map_zero])

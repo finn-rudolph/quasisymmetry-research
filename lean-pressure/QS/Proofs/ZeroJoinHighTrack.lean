@@ -10,11 +10,13 @@ joining torus, including at inflections. -/
 @[expose] public section
 namespace QS.Meridian.High.Point.View
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable {b : Point} {K : Type} [Field K] {v : b.View K}
+variable {b : Point A₀} {K : Type} [Field K] {v : b.View K}
     {u w : E3 → ℝ} {x y : K}
 
 structure Track (v : b.View K) (x : K) (u : E3 → ℝ) : Prop where
@@ -23,6 +25,20 @@ structure Track (v : b.View K) (x : K) (u : E3 → ℝ) : Prop where
 
 theorem track (v : b.View K) {a} (h : b.Rel a u) (ht : b.join.Trace u) :
     v.Track (v.p a) u := ⟨ht,_,h,rfl⟩
+
+/-- A smooth representative zero on the torus has zero tangential jet. -/
+theorem on_zero (v : b.View K) {a} {u : E3 → ℝ} (ha : b.Rel a u) (he : EqOn u 0 b.join.S) :
+    v.p a = 0 := by
+  apply (v.zero _).mpr
+  intro n
+  induction n generalizing a u with
+  | zero => exact ha.val.trans (he b.mem)
+  | succ n ih =>
+    rw [Function.iterate_succ_apply]
+    apply ih ha.T
+    have e := Join.eq_tangent (b := b.join) ha.smooth contDiffOn_const he
+    intro z hz
+    exact (e hz).trans (by simp [along])
 
 namespace Track
 
@@ -67,17 +83,7 @@ theorem equal (h : v.Track x u) (k : v.Track y w) (he : x = y) : EqOn u w b.join
 
 theorem is_zero (h : v.Track x u) (he : EqOn u 0 b.join.S) : x = 0 := by
   obtain ⟨a,ha,rfl⟩ := h.rep
-  apply (v.zero _).mpr
-  intro n
-  clear h
-  induction n generalizing a u with
-  | zero => exact ha.val.trans (he b.mem)
-  | succ n ih =>
-    rw [Function.iterate_succ_apply]
-    refine ih (u := along b.f.T u) ?_ _ ha.T
-    have e := Join.eq_tangent (b := b.join) ha.smooth contDiffOn_const he
-    intro z hz
-    exact (e hz).trans (by simp [along])
+  exact v.on_zero ha he
 
 theorem exists_ne (h : v.Track x u) (hn : x ≠ 0) : ∃ z ∈ b.join.S, u z ≠ 0 := by
   by_contra! he
@@ -131,6 +137,25 @@ theorem Itrack : v.Track v.I b.f.Iprime := by
   · exact fun _ hx => mul_ne_zero (b.reg.b_pos hx).ne' (pow_ne_zero _ (b.reg.rho_pos hx).ne')
   · intro x _
     simp [Meridian.Iprime,one_div]
+
+theorem J_ne : v.p b.data.J ≠ 0 :=
+  fun h => Join.J_nonzero b.mem ((v.track b.pair.J b.join.trace_J).vanish h)
+
+theorem i_ne_of_gamma (hγ : EqOn (terms b.f).γ 0 b.join.S) :
+    v.p (b.data.block b.T).i ≠ 0 := by
+  change v.p (b.data.I * b.data.Δ) ≠ 0
+  rw [v.p.map_mul]
+  exact mul_ne_zero v.Ine fun h => Join.delta_nonzero hγ b.mem
+    ((v.track b.pair.Δ (b.join.trace_delta hγ)).vanish h)
+
+theorem inverse_track {x : K} {u : E3 → ℝ} (h : v.Track x u) (hx : x ≠ 0)
+    (hu : ∀ y ∈ b.U, u y ≠ 0) : v.Track x⁻¹ u⁻¹ := by
+  have hs := h.trace.inv hu
+  obtain ⟨a,ha,rfl⟩ := h.rep
+  refine ⟨hs,b.ofFun hs.smooth,b.rel _,?_⟩
+  apply mul_right_cancel₀ hx
+  rw [inv_mul_cancel₀ hx,← v.p.map_mul,← v.p.map_one]
+  exact congrArg v.p (((b.rel hs.smooth).mul ha).same Rel.one fun _ hy => inv_mul_cancel₀ (hu _ hy))
 
 end
 end QS.Meridian.High.Point.View

@@ -10,21 +10,17 @@ coefficient left in this row is the multiple of β f. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale
+namespace QS.Meridian.Fixed.Scale
 
 open Filter Topology
-open Fixed (freq coeff_mul)
 open High (terms Inv)
 open scoped ContDiff
 
-variable {b : Scale} {x : E3}
+variable {b : Scale .nonzero} {x : E3}
 
-noncomputable def w (b : Scale) (z : E3) := b.f.A z * b.s z
+noncomputable def weighted_deriv (b : Scale .nonzero) (z : E3) := b.f.A z * b.s z
 
-theorem speed_inv (b : Scale) : Inv b.f b.U b.f.b :=
-  ⟨b.reg.smooth_b, fun _ hz => b.reg.inv_b hz⟩
-
-theorem g_inv (b : Scale) : Inv b.f b.U b.f.g :=
+theorem g_inv (b : Scale .nonzero) : Inv b.f b.U b.f.g :=
   ⟨b.reg.smooth_g, fun _ hz => b.reg.inv_g hz⟩
 
 theorem eta_nn (_hx : x ∈ b.U) : 0 ≤ b.f.η x := by
@@ -82,12 +78,12 @@ theorem uv_of_touch (hβ : (terms b.f).β p.point ≠ 0)
 /-- The nonuniform term in the period equation has a limit too. In fact
 (pᵤ − 2g) A X u = 2b γ X u, exactly. -/
 theorem weighted_drop (hu : p.uv = 0) :
-    p.Seen (fun z => ((terms b.f).pu z - 2 * b.f.g z) * b.w z) 0 := by
+    p.Seen (fun z => ((terms b.f).pu z - 2 * b.f.g z) * b.weighted_deriv z) 0 := by
   obtain ⟨a,hs⟩ := p.pivot
-  refine (hs.mul (High.Inv.two.mul b.speed_inv)).congr ?_ (by simp [hu])
+  refine (hs.mul (High.Inv.two.mul b.speed)).congr ?_ (by simp [hu])
   intro z hz
   have hb := b.reg.ell_mul_b_rho hz
-  simp only [High.Data.γ, terms, w, Pi.mul_apply, Pi.neg_apply, Pi.sub_apply, Pi.ofNat_apply]
+  simp only [High.Data.γ, terms, weighted_deriv, Pi.mul_apply, Pi.neg_apply, Pi.sub_apply, Pi.ofNat_apply]
   linear_combination (-2 * b.f.A z * (b.f.g z - b.f.η z * b.f.t z) * b.s z) * hb
 
 /-- The P s row after u vanishes, with pᵤ s subtracted. -/
@@ -96,7 +92,7 @@ theorem Ps_rest (hu : p.uv = 0) :
       ((↑((terms b.f).B p.point) * freq b.n + ↑((terms b.f).py p.point)) *
         ↑((terms b.f).δ p.point) * p.hv) := by
   have hx := p.y.row p.Xy
-  have hd := p.d.row p.Xd
+  have hd := p.d.row p.Xd_limit
   have hr := (((hx.XR.Xmul b.invs.B).add ((hd.Xmul b.invs.pd).add (hx.Xmul b.invs.py))).add
     (p.row_error b.reg.smooth_X b.data.forcing.Tu))
   have he := hr.rest (F := along b.f.P (b.f.u b.v)) b.invs.pu (by
@@ -112,14 +108,14 @@ theorem Ps_rest (hu : p.uv = 0) :
     ring
 
 theorem Pw (hu : p.uv = 0) :
-    p.Seen (fun z => along b.f.P b.w z - 2 * b.f.g z * b.w z)
+    p.Seen (fun z => along b.f.P b.weighted_deriv z - 2 * b.f.g z * b.weighted_deriv z)
       (↑(b.f.A p.point) * ((↑((terms b.f).B p.point) * freq b.n + ↑((terms b.f).py p.point)) *
         ↑((terms b.f).δ p.point) * p.hv)) := by
   refine (((p.Ps_rest hu).mul b.invs.A).add (p.weighted_drop hu)).congr ?_ (add_zero _)
   intro z hz
-  unfold w
+  unfold weighted_deriv
   rw [show (terms b.f).A = b.f.A from rfl, diff_mul _ hz (g := b.s) b.data.unknowns.s₀.smooth b.reg.smooth_A, b.reg.PA hz]
   ring
 
 end Pick
-end QS.Meridian.IsoFixed.Scale
+end QS.Meridian.Fixed.Scale

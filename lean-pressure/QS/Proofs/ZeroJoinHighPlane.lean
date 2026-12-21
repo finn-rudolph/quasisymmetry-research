@@ -140,10 +140,6 @@ theorem dir_atPoint (v : b.M) (i) (j) {x} (hx : x ∈ b.U) :
     b.atPoint (b.meter.D.d i v) j x = dir (b.W i) (b.atPoint v j) x :=
   b.deriv_in i v.val j hx
 
-theorem word_out (v : b.M) (i) (j) {x} (hx : x ∉ b.U) :
-    b.atPoint (b.meter.D.d i v) j x = 0 :=
-  b.deriv_out i v.val j hx
-
 theorem d_comm (v : b.M) (j) {x} (hx : x ∈ b.U) :
     b.atPoint (b.meter.D.d true (b.meter.D.d false v)) j x =
       b.atPoint (b.meter.D.d false (b.meter.D.d true v)) j x +

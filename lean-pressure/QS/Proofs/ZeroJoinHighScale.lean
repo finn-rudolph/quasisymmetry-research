@@ -65,8 +65,6 @@ end Parameter
 
 abbrev dq (m : Meter A) := m.D.lift m.tiny
 
-theorem dq_proj (i) (x : A) : m.dq.d i (m.proj x) = m.proj (m.D.d i x) := rfl
-
 theorem closed (t : m.Parameter) (i) {x : m.Q} (hx : x ∈ t.scale.C) :
     m.dq.d i x ∈ t.scale.C := by
   obtain ⟨u,hu,rfl⟩ := hx

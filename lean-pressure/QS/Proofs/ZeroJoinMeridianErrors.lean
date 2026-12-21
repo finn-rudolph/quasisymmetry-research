@@ -87,7 +87,7 @@ structure Estimates (f : Meridian) (D : ℝ → Set E3) (F : ℝ → ℝ)
 
 end QS.Meridian
 
-namespace QS.ZeroJoinSetting
+namespace QS.JoinSetting
 
 open Set Metric Filter Topology Meridian
 open scoped ContDiff
@@ -95,7 +95,7 @@ open scoped ContDiff
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ c r τ : ℝ}
   {U : Set E3} {α : ℝ → ℝ} {D : ℝ → Set E3} {C : Set E3}
-  (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+  (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
   (ha : (Meridian.reference o e Ψ α).Adapted U V Ψ s A)
   (hs : Slabs (leaf V s t₀) C U D)
 
@@ -187,6 +187,7 @@ theorem estimates_of_slabs (hrot : ∀ ε, ∀ x ∈ D ε, ∀ φ, rotatePoint o
       ((Meridian.reference o e Ψ α).transport (currentDefect B Φ)) :=
     (hs.fderiv_order hf hHs hH).quadratic hB hf fun ε _ hx =>
       h.transport_bound (ha.subset (hs.inside (hs.subset ε hx)))
+        (ha.nonzero _ (hs.inside (hs.subset ε hx)))
   exact ⟨hf, fun j => hs.jets hf j hv hv',
     fun j => hs.jets hf j ((h.action.primitive.smooth.mono ha.subset).sub ha.regular.smooth) hp,
     fun j => hs.jets hf j ((h.band.equilibrium.field_smooth.mono ha.subset).sub
@@ -199,7 +200,7 @@ theorem estimates_of_slabs (hrot : ∀ ε, ∀ x ∈ D ε, ∀ φ, rotatePoint o
 omit ha hs in
 /-- X155 (1)–(3) with one profile, one open collar and both sides. -/
 theorem meridian_estimates (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ (α : ℝ → ℝ) (U : Set E3), α c = 0 ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
+    ∃ (α : ℝ → ℝ) (U : Set E3), α c = A t₀ ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
       ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
         let D := joinSlab (leaf V s t₀) o e Ψ c r τ
         Slabs (leaf V s t₀) (cthickening r (leaf V s t₀)) U D ∧
@@ -211,4 +212,4 @@ theorem meridian_estimates (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
   exact ⟨hS, h.estimates_of_slabs had hS fun _ _ hx =>
     rotatePoint_mem_joinSlab h.unit h.leaf_rotates hx⟩
 
-end QS.ZeroJoinSetting
+end QS.JoinSetting

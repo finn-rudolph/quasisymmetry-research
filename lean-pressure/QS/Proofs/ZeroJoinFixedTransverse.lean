@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.ZeroJoinFixedCommute
+public import QS.Proofs.ZeroJoinFixedErrors
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.InnerProductSpace.Dual
@@ -13,10 +13,12 @@ direction back to the join lies in the positive tangent cone. -/
 
 namespace QS.Meridian.Fixed.Scale
 
+variable {k : Branch}
+
 open Set Filter Topology Metric
 open scoped ContDiff
 
-variable {b : Scale}
+variable {b : Scale k}
 
 theorem choose_pick {P : ℝ → E3 → Prop} (h : ∀ᶠ ε in b.filt, ∃ z ∈ b.D ε, P ε z) :
     ∃ p : b.Pick, ∀ᶠ ε in b.filt, P ε (p.x ε) := by
@@ -32,7 +34,7 @@ theorem all_picks {P : ℝ → E3 → Prop} (h : ∀ p : b.Pick, ∀ᶠ ε in b.
     (he.mono fun ε he => by push Not at he; exact he)
   exact (Ultrafilter.eventually_not.mp hp) (h p)
 
-noncomputable def height (b : Scale) (z : E3) := b.τ * (b.f.ψ z - b.c)
+noncomputable def height (b : Scale k) (z : E3) := b.τ * (b.f.ψ z - b.c)
 
 theorem height_mem {ε : ℝ} {z : E3} (hz : z ∈ b.D ε) : b.height z ∈ Icc 0 ε := by
   rw [b.slab] at hz
@@ -68,7 +70,7 @@ private theorem back {ε : ℝ} {z : E3} (hz : z ∈ b.D ε) (hc : z ∈ interio
   exact sub_nonpos.mp <| le_of_lt <|
     neg_of_mul_neg_right h₃ (inv_nonneg.mpr ht.le)
 
-private theorem barrier {ε L : ℝ} (hc : b.D ε ⊆ interior b.C) {g : E3 → ℝ}
+theorem barrier {ε L : ℝ} (hc : b.D ε ⊆ interior b.C) {g : E3 → ℝ}
     (hs : ContDiffOn ℝ ∞ g b.U) (hg : ∀ z ∈ b.D ε, b.height z = 0 → g z = 0)
     (hb : ∀ z ∈ b.D ε, |dir b.f.X g z| < L) (hL : 0 < L) (x : E3) (hx : x ∈ b.D ε) :
     g x ≤ L * ε := by
@@ -145,12 +147,6 @@ theorem transverse {g : E3 → ℝ} {c : ℂ} (hg : p.Seen g c)
     simp [u, m, coeff, mode, hzero, fourierCoeffOn_eq_integral]
   rw [show κ c = inner ℝ c c from rfl, real_inner_self_eq_norm_sq] at hle
   exact norm_eq_zero.mp (by nlinarith [norm_nonneg c])
-
-theorem av_zero : p.av = 0 :=
-  p.transverse p.a (fun q => ⟨_,q.w⟩) (fun z hz he => by simp [Meridian.a, b.base z hz he])
-
-theorem dv_zero : p.dv = 0 :=
-  p.transverse p.d (fun q => ⟨_,q.Xd⟩) (fun z hz he => by simp [Meridian.d, b.base z hz he])
 
 end Pick
 end QS.Meridian.Fixed.Scale

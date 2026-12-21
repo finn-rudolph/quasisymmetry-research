@@ -15,7 +15,7 @@ namespace QS.Meridian.Fixed.Scale.Pick
 open Filter Topology
 open scoped ContDiff
 
-variable {b : Scale} (p : b.Pick)
+variable {b : Scale .zero} (p : b.Pick)
 
 private theorem period {r : ℝ → E3 → ℂ} {c : ℂ}
     (hr : ∀ ε, ContDiffOn ℝ ∞ (r ε) b.U)
@@ -24,7 +24,7 @@ private theorem period {r : ℝ → E3 → ℂ} {c : ℂ}
         (𝓝 ((b.f.Iprime q.point : ℂ) * freq b.n * c))) :
     c = 0 := by
   let κ := InnerProductSpace.toDual ℝ ℂ (freq b.n * c)
-  obtain ⟨q,hq,hm⟩ := p.critical (r := fun ε => κ ∘ r ε)
+  obtain ⟨q,hq,hm⟩ := p.critical_triple (r := fun ε => κ ∘ r ε)
     (fun ε => κ.contDiff.comp_contDiffOn (hr ε))
   have he : κ ((b.f.Iprime q.point : ℂ) * freq b.n * c) = 0 := by
     refine tendsto_nhds_unique ((κ.continuous.tendsto _).comp (ht q hq))

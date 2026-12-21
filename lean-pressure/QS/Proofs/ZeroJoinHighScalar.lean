@@ -8,11 +8,13 @@ public import QS.Proofs.ZeroJoinHighReal
 
 namespace QS.Meridian.High.Point
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-structure Pair (b : Point) (g : Data b.Q) (G : Data (E3 → ℝ)) : Prop where
+structure Pair (b : Point A₀) (g : Data b.Q) (G : Data (E3 → ℝ)) : Prop where
   c : b.Rel g.c G.c
   ci : b.Rel g.ci G.ci
   δ : b.Rel g.δ G.δ
@@ -35,7 +37,7 @@ structure Pair (b : Point) (g : Data b.Q) (G : Data (E3 → ℝ)) : Prop where
   ld : b.Rel g.ld G.ld
   lu : b.Rel g.lu G.lu
 
-def data (b : Point) : Data b.Q :=
+def data (b : Point A₀) : Data b.Q :=
   let h := invariants b.reg
   ⟨b.ofFun h.c.smooth,b.ofFun h.ci.smooth,b.ofFun h.δ.smooth,
     b.ofFun h.B.smooth,b.ofFun h.A.smooth,b.ofFun h.H.smooth,
@@ -45,7 +47,7 @@ def data (b : Point) : Data b.Q :=
     b.ofFun h.jy.smooth,b.ofFun h.jd.smooth,b.ofFun h.ju.smooth,
     b.ofFun h.ly.smooth,b.ofFun h.ld.smooth,b.ofFun h.lu.smooth⟩
 
-theorem pair (b : Point) : b.Pair b.data (terms b.f) :=
+theorem pair (b : Point A₀) : b.Pair b.data (terms b.f) :=
   have h := invariants b.reg
   ⟨b.rel h.c.smooth,b.rel h.ci.smooth,b.rel h.δ.smooth,
     b.rel h.B.smooth,b.rel h.A.smooth,b.rel h.H.smooth,
@@ -55,13 +57,13 @@ theorem pair (b : Point) : b.Pair b.data (terms b.f) :=
     b.rel h.jy.smooth,b.rel h.jd.smooth,b.rel h.ju.smooth,
     b.rel h.ly.smooth,b.rel h.ld.smooth,b.rel h.lu.smooth⟩
 
-structure RowPair (b : Point) (x : Row b.Q) (y : Row (E3 → ℝ)) : Prop where
+structure RowPair (b : Point A₀) (x : Row b.Q) (y : Row (E3 → ℝ)) : Prop where
   s : b.Rel x.s y.s
   w : b.Rel x.w y.w
   u : b.Rel x.u y.u
   r : b.Rel x.r y.r
 
-structure BlockPair (b : Point) (x : Block b.Q) (y : Block (E3 → ℝ)) : Prop where
+structure BlockPair (b : Point A₀) (x : Block b.Q) (y : Block (E3 → ℝ)) : Prop where
   d : b.Rel x.d y.d
   a : b.Rel x.a y.a
   b₀ : b.Rel x.b y.b
@@ -69,7 +71,7 @@ structure BlockPair (b : Point) (x : Block b.Q) (y : Block (E3 → ℝ)) : Prop 
   t : b.Rel x.t y.t
   m : b.Rel x.m y.m
 
-variable {b : Point} {g : Data b.Q} {G : Data (E3 → ℝ)}
+variable {b : Point A₀} {g : Data b.Q} {G : Data (E3 → ℝ)}
 
 namespace Pair
 

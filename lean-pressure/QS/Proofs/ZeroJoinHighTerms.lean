@@ -62,6 +62,17 @@ theorem neg (hu : Inv f U u) : Inv f U (-u) :=
 theorem one : Inv f U 1 := ⟨contDiffOn_const,fun _ _ _ => rfl⟩
 theorem two : Inv f U 2 := ⟨contDiffOn_const,fun _ _ _ => rfl⟩
 
+theorem inv (hu : Inv f U u) (hne : ∀ z ∈ U, u z ≠ 0) : Inv f U u⁻¹ :=
+  ⟨hu.smooth.inv hne, fun z hz φ => congrArg _root_.Inv.inv (hu.eq z hz φ)⟩
+
+theorem along_T (hu : Inv f U u) (h : f.Regular U) : Inv f U (along f.T u) :=
+  ⟨h.smooth_along h.smooth_T hu.smooth,
+    fun _ hx => h.inv_along hu.smooth hu.eq hx (h.equiv_T hx)⟩
+
+theorem along_X (hu : Inv f U u) (h : f.Regular U) : Inv f U (along f.X u) :=
+  ⟨h.smooth_along h.smooth_X hu.smooth,
+    fun _ hx => h.inv_along hu.smooth hu.eq hx (h.equiv_X hx)⟩
+
 end Inv
 
 structure Invariants (f : Meridian) (U : Set E3) (g : Data (E3 → ℝ)) : Prop where
@@ -104,8 +115,7 @@ theorem invariants : Invariants f U (terms f) := by
   have hw : Inv f U f.pitch := ⟨h.smooth_omega,fun _ hx => h.inv_pitch hx⟩
   have hi : Inv f U f.Iprime := ⟨h.smooth_Iprime,fun _ hx => h.inv_Iprime hx⟩
   have hn : Inv f U f.η := hl.mul hw
-  have hd : Inv f U (along f.X f.L) :=
-    ⟨h.smooth_along h.smooth_X hl.smooth,fun _ hx => h.inv_along hl.smooth hl.eq hx (h.equiv_X hx)⟩
+  have hd := hl.along_X h
   have hB : Inv f U (f.ρ^2)⁻¹ :=
     ⟨(h.smooth_rho.pow 2).inv (fun _ hx => pow_ne_zero _ (h.rho_pos hx).ne'),by
       intro x hx φ; simp only [Pi.inv_apply, Pi.pow_apply,h.inv_rho]⟩

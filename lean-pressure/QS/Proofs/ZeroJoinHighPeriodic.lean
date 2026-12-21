@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
-/-! A tangential fraction cannot have dot derivative one. A fraction
+/-! A tangential fraction cannot have strictly positive dot derivative. A fraction
 with zero derivative is a real constant. The same argument treats both
 cases, extending through all inflections before using the return time. -/
 
@@ -16,28 +16,30 @@ cases, extending through all inflections before using the return time. -/
 
 namespace QS.Meridian.High.Point.View
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable {b : Point} {K : Type} [Field K] {v : b.View K}
+variable {b : Point A₀} {K : Type} [Field K] {v : b.View K}
     {x y : K} {n d : E3 → ℝ}
 
 def Ratio (v : b.View K) (x : K) := ∃ s, s ≠ 0 ∧ v.Analytic s ∧ v.Analytic (x*s)
 
-theorem track_ratio {a : ℝ} (hn : v.Track (x*y) n) (hd : v.Track y d)
-    (ha : v.Track (v.dot x) (fun _ => a)) (p : b.join.Path) (h₀ : d (p.γ 0) ≠ 0) :
-    ∃ g : ℝ → ℝ, (∀ t, HasDerivAt g (b.f.b (p.γ t)*(b.f.Iprime (p.γ t)*a)) t) ∧
+theorem track_ratio {a : E3 → ℝ} (hn : v.Track (x*y) n) (hd : v.Track y d)
+    (ha : v.Track (v.dot x) a) (p : b.join.Path) (h₀ : d (p.γ 0) ≠ 0) :
+    ∃ g : ℝ → ℝ, (∀ t, HasDerivAt g (b.f.b (p.γ t)*(b.f.Iprime (p.γ t)*a (p.γ t))) t) ∧
       ∀ t, d (p.γ t) ≠ 0 → g t = n (p.γ t) / d (p.γ t) := by
   have hg := v.speed.mul (v.Itrack.mul ha)
   refine removable (n := n ∘ p.γ) (d := d ∘ p.γ)
-    (a := (b.f.b*(b.f.Iprime*(fun _ => a))) ∘ p.γ)
+    (a := (b.f.b*(b.f.Iprime*a)) ∘ p.γ)
     (hn.trace.an p) (hd.trace.an p) (hg.trace.an p) h₀ ?_
   intro t ht
   have h := (((hn.T.mul hd).sub (hn.mul hd.T))).equal
     (((v.Itrack.mul ha).mul hd).mul hd) (by rw [v.prod,v.scale]; ring) (p.stays t)
   simp only [Pi.mul_apply,Pi.sub_apply] at h
-  rw [((p.scalar hn.trace.smooth t).div (p.scalar hd.trace.smooth t) ht).deriv]
+  rw [((p.scalar hn.trace.toInv t).div (p.scalar hd.trace.toInv t) ht).deriv]
   simp only [Pi.mul_apply,Function.comp_apply]
   apply (div_eq_iff (pow_ne_zero 2 (show d (p.γ t) ≠ 0 from ht))).mpr
   linear_combination b.f.b (p.γ t)*h
@@ -72,18 +74,18 @@ theorem dot (hx : v.Ratio x) : v.Ratio (v.dot x) := by
   rw [show v.dot x*(s*s) = v.C*(v.T (x*s)*s-x*s*v.T s) by rw [dot_eq,v.prod]; ring]
   exact Analytic.mul ⟨_,v.clock⟩ ((h.T.mul hsA).sub (h.mul hsA.T))
 
-theorem no_one (hx : v.Ratio x) : v.dot x ≠ 1 := by
-  intro he
+/-- N2: a ratio whose `dot` is tracked by a positive function does not exist. -/
+theorem no_pos (hx : v.Ratio x) {a : E3 → ℝ} (ha : v.Track (v.dot x) a)
+    (hpos : ∀ y ∈ b.join.S, 0 < a y) : False := by
   obtain ⟨s,hs,⟨d,hd⟩,n,hn⟩ := hx
   obtain ⟨z,hz,h₀⟩ := hd.exists_ne hs
   obtain ⟨p,t,w,ht,hstart,hend⟩ := Join.path hz hz
-  have ha : v.Track (v.dot x) (fun _ => 1) := by rw [he]; exact .one
   obtain ⟨g,hg,hval⟩ := track_ratio hn hd ha p (by rwa [hstart])
   have hm : StrictMono g := strictMono_of_deriv_pos fun u => by
-    rw [(hg u).deriv,mul_one]
+    rw [(hg u).deriv]
     have h₁ := p.pos u
     have h₂ := b.reg.rho_pos (p.onU u)
-    exact mul_pos h₁ (one_div_pos.mpr (mul_pos h₁ (pow_pos h₂ _)))
+    exact mul_pos h₁ (mul_pos (one_div_pos.mpr (mul_pos h₁ (pow_pos h₂ _))) (hpos _ (p.stays u)))
   have en : n (p.γ t) = n z := by rw [hend]; exact hn.trace.eq _ (b.join.inside hz) _
   have ed : d (p.γ t) = d z := by rw [hend]; exact hd.trace.eq _ (b.join.inside hz) _
   exact ht (hm.injective (by rw [hval t (by rwa [ed]),hval 0 (by rwa [hstart]),ed,en,hstart]))

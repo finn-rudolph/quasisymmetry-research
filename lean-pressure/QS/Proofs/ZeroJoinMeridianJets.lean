@@ -26,7 +26,7 @@ theorem Order.eq_zero {E : Type} [NormedAddCommGroup E] {g : E3 → E} {a : ℝ}
     simpa [ContinuousWithinAt] using hc.continuousWithinAt (s := Ioi 0)
   apply norm_le_zero_iff.mp
   refine le_of_tendsto_of_tendsto tendsto_const_nhds ht ?_
-  filter_upwards [hx, hl, hf.mesh hp] with ε hx' h₁ h₂
+  filter_upwards [hx, hl, hf.toInterpolation.mesh hp] with ε hx' h₁ h₂
   exact (h₁ _ hx').trans (mul_le_mul_of_nonneg_left h₂ hL)
 
 theorem Estimates.joining_jets (he : Estimates f D F v B Ψ H) (hr : f.Regular U)
@@ -46,7 +46,7 @@ theorem Estimates.joining_jets (he : Estimates f D F v B Ψ H) (hr : f.Regular U
 
 end QS.Meridian
 
-namespace QS.ZeroJoinSetting
+namespace QS.JoinSetting
 
 open Set Filter Metric Topology Meridian
 
@@ -54,7 +54,7 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ c r τ : ℝ}
   {U : Set E3} {α : ℝ → ℝ}
 
-theorem meridian_jets (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem meridian_jets (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c)
     (ha : (Meridian.reference o e Ψ α).Adapted U V Ψ s A)
     (hs : Slabs (leaf V s t₀) (cthickening r (leaf V s t₀)) U
@@ -72,4 +72,4 @@ theorem meridian_jets (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
   rw [orbitMean_eq_of_const h.leaf_rotates hc hx, sub_self, mul_zero]
   exact ⟨le_rfl, hε.le⟩
 
-end QS.ZeroJoinSetting
+end QS.JoinSetting
