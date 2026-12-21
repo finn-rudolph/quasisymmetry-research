@@ -32,7 +32,13 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   for the top check. Keep X334's pool project (X337's cache) until X337 ends.
   M332 ACCEPTED 15:25: merge it WITHOUT d6ff0a5 (the Jacobian cutoff in PressureInputShape: 2,162 modules rebuild)
   together with X337, one cached check on X334's project. The cutoff after the deletion, refreshing the eight table
-  headers that embed PressureInputShape's SHA (M332 REVIEW, replay issue 1); patch in swarm/X328/cluster/jac.patch. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  headers that embed PressureInputShape's SHA (M332 REVIEW, replay issue 1); patch in swarm/X328/cluster/jac.patch.
+  **Integration int-R** (worktree ~/Code/mhd_wt/ORCH-intR, branch int-R at 8da0830): swarm 6ccd363 + X337 + M332 without
+  d6ff0a5 + X336 (29′ witness frozen there). X337/top PASSED (both top theorems on the ending). Next: when checkX327
+  33932650 passes and X337's review accepts, merge int-X326 into int-R (merge-tree: no conflict), then ONE cached
+  check of all 146 statement proofs + QS.Tests.PressureP5Interfaces on X334's project moved to ORCH/int-R/project
+  (static: ~144+ modules rebuild, peak 237 GB QuarticRigidityFullFifth, no CubicExampleRows), then merge into swarm.
+  Then pool cleanup: int-end project, X336/witness and M332/build projects. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
