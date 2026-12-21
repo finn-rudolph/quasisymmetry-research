@@ -54,3 +54,29 @@ signature and axioms. The [transcript](conditional.txt) records this
 test on the sources of 3fb3df7. A successful local test still leaves
 both large reductions to the jets job and a build with normal module
 boundaries to the proof job.
+
+## shared
+
+Compare the direct profile in X330/jets to the same six column checks
+using X333's checked fourth shape for the last three. The original job
+has run over 40 minutes including two checks, dependencies and setup.
+The benchmark uses the original jets imports and coefficients. It
+includes the literal displacement table in the profile. Its relation to
+the recurrence was checked by X333/shape (33932251, 707 s for half).
+
+Run after X330/jets, 2 cores, 192 GiB, 90 minutes, preemptible.
+Stage only `shared.sh`. Keep X330/jets and the staged X333 archive
+`../in/ORCH-X333-de4a00aaaa6611915270560f4f8eeb2d5f844288.tar` available.
+From the repository root run
+
+```bash
+bash swarm/X330/cluster/shared.sh 5f15a65e5211dc6430936917f55671ed630a6fcf
+```
+
+Read-only use of both inputs. Output in `../out/X330/shared/`.
+Expect `X330 shared <rev> passed`, the times, peak and the three axiom
+lines. `bash swarm/X330/cluster/shared.sh --small` locally checks
+the literal table and the Q₂ column only. The comparison leaves the
+original proof unchanged. A future switch to the new table would
+require supplying `repT_eqv (env h).guards (four_ok h) HalfShape.check`
+to a version of `p5Rows` accepting any certified fourth shape.
