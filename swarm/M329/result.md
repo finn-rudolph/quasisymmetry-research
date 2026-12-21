@@ -8,7 +8,7 @@ Cluster queries: [cluster/README.md](cluster/README.md).
 
 | # | result | evidence |
 |---|---|---|
-| 1 | **Statements** 25E `EarlyPairConic`, 25C `CubicPairConic` (on 20's analytic subarc, not at one Taylor center) and 26′ `CubicFirstConic`, written in terms of the frozen Defs and X325's D1 and D2. Each comes with hypotheses, what it returns, its consumers and its witnesses (NL2a §2–4). | heuristic design; the mathematics is X313's, ACCEPTED in X313's REVIEW; Lean probe not typechecked |
+| 1 | **Statements** 25E `EarlyPairConic`, 25C `CubicPairConic` (on 20's analytic subarc, not at one Taylor center) and 26′ `CubicFirstConic`, written in terms of the frozen Defs and X325's D1 and D2. Each comes with hypotheses, what it returns, its consumers and its witnesses (NL2a §2–4). | heuristic design; the mathematics is X313's, ACCEPTED in X313's REVIEW. X325 adopted all four statements verbatim (10d83f5) and reports that my Lean probe elaborates (X325's check; I could not run Lean) |
 | 2 | **A fourth small statement, 25F `ConicCubicFrequency`, is proposed.** It is the frequency test on intervals, does not depend on `Curve`, and E and 25C's proof both use it. 25E then drops ¬(3,1). The verbatim X313 alternative is noted (NL2a §0, §5). | heuristic |
 | 3 | **No frozen statement looks wrong.** 24 already allows r = 3. Two remarks for X325: state 23F and 23H on any nonempty open preconnected set (NL2a §6). | read from the sources |
 | 4 | **Among kept modules, only three read level five:** Incr (`base_five_*`), Bounded (four `*_raw`) and Filters (Half and Matched filters). The other 70 of the 88 uses are generic in r or read level four (NL2b §1). | static scan, internally checked against the brief's 65 uses and X313's price.txt |

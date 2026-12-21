@@ -54,3 +54,23 @@ tot = sum(map(w, S))
 print(f'\nm4 targets {[t.split(".")[-1] for t in targets]}: {len(S)} modules rebuilt if no cutoff, {tot:.0f} s CPU, '
       f'critical path {max(map(fin2, S)):.0f} s; 32 cores: wall >= {max(max(map(fin2, S)), tot/32)/3600:.2f} h '
       f'(limit 3 h); peak {max(peak.get(x, 0) for x in S):.0f} GB')
+
+# The critical path of merge 1 (old route present), module by module, and for each module whether its source names
+# `Curve`. A decoupling (D0) edge must be cut where the path leaves the modules that name Curve.
+S = users_in(CURVE, c44_now)
+@lru_cache(maxsize=None)
+def fin3(m):
+    return w(m) + max((fin3(d) for d in mods.get(m, ()) if d in S), default=0.0)
+m = max(S, key=fin3)
+path = []
+while True:
+    path.append(m)
+    deps = [d for d in mods.get(m, ()) if d in S]
+    if not deps:
+        break
+    m = max(deps, key=fin3)
+src_all = g['src']
+print('\ncritical path from Curve (first) to the top (last): seconds, names `Curve`?')
+for x in reversed(path):
+    names = bool(__import__('re').search(r'\bCurve\b', src_all.get(x, '')))
+    print(f'  {w(x):7.0f}  {"C" if names else "-"}  {x}')
