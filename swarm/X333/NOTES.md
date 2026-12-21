@@ -1,4 +1,4 @@
-STATUS 08:31 | now: waiting for shape 33930159 and proof 33930635 | since last: all 18 data files reproduced, both literal displacements applied locally with 26 checks as hypotheses | next: inspect kernel results
+STATUS 08:47 | now: URGENT: thin_cache.py available to ORCH, shape needs only 608 build files, see cluster/README.md | since last: quota failure, both jobs await resubmission | next: inspect kernel results
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -54,3 +54,11 @@ a conditional theorem. The 26 hypotheses are exactly the checks in the
 two FifthShape and two FifthBridge files. Only those and the final two
 lines need cluster verification. Waiting for the orchestrator to report
 the outcome. No new obligations.
+
+INBOX update on the quota failure and X324 review read. My proof
+imports none of X324's failed scratch modules. No mathematical GAP.
+ORCH is resubmitting both jobs. The optional helper cluster/thin_cache.py
+matches the check.py closure count and can avoid copying unrelated modules.
+The equivalent dry runs (cluster/README.md) found 40 modules with 608
+cached files for both shapes and 118 with 1808 files for the whole proof.
+No edit to either submitted archive or driver.

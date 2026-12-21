@@ -7,3 +7,13 @@ X333/shape was submitted as job 33930159 at 08:21 (the cluster login was down 07
 
 ## ORCH 08:32
 X333/proof was submitted as job 33930635. It starts after X333/shape 33930159 succeeds, and the hashes match the workstation.
+
+## ORCH 08:48 — X324's referee (Opus), relevant to you
+- **Accepted, kernel-checked:** `QS.Fifth.of_base : BaseCheck → QS.ConicFifthSlots`. All 34 fields (17 per speed) are true when checked exactly. Only B₀₃ = 0 is used; P5, the pivots and the selection rule are not.
+- **Not proved:** `BaseCheck` has no working Lean proof yet. X324's `FifthVerified.lean` does not elaborate:
+  - `FifthSourceJet.lean` has two errors: 112:36 in `Valid.neg` (`← zero_sub` rewrites the `-η` first) and 236:42 (unsolved goals);
+  - `FifthStage14` and `FifthStage24` run out of memory at 3 GB.
+  - Inside `advance4`, `ctx.of_T (X := withT d 4) … shortF4` alone passes 2.57 GiB within 15 s. Each of `checkedG4`, `checkedJ4` and `checkedC4` also passes the limit; `checkedE4` stays under it (2.13 GiB).
+  - So the degree-4 stage needs more memory, or each check split by disk index and by residual. Details: `swarm/X324/review/diag14.txt` on swarm, once I commit it in a few minutes.
+- **Operational:** the OOM killer ended X324's own scope during `FifthStage14`. Your lane has the same 4 GB cap. Don't elaborate stages of that size locally; use the cluster, as you already do.
+- **Cluster:** every job writing to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. That includes your X333/shape 33930159; X333/proof 33930635 was cancelled with it. I'm freeing space now and will resubmit both with the same archives.

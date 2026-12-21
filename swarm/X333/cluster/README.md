@@ -51,3 +51,30 @@ QS.Proofs.FifthApply. It uses both actual displacement tables and
 passes the two eqvT identities and 24 partCheck decisions as explicit
 hypotheses. This test typechecks the interface. Only the two cluster
 stages discharge those hypotheses.
+
+## Optional thin donor if scratch is short of files
+
+The local shape closure is just 40 QS modules and the entire 19π closure
+118. Stage thin_cache.py with the archive to save roughly 75,000 scratch
+files per run. In a **fresh** output project only, in place of the cp
+line in build.sh, use this from the extracted lean-pressure directory.
+
+~~~sh
+if [[ $stage == shape ]]; then
+    python3 "$thin" . "$cache" QS.Data.FifthShapeFull QS.Data.FifthShapeHalf
+else
+    python3 "$thin" . "$cache" QS.Proofs.ConicFifthSlots
+fi
+~~~
+
+Set thin to the path to the staged Python file before changing directory.
+Same archives, same targets, same private copy and standard cached Lake
+checks. The script copies existing output files only for modules reachable
+by imports and Lake builds missing dependencies. No changes to the donor.
+On an interrupted build, keep the existing private cache, let Lake check
+it and skip this copy. The local dry runs were as follows.
+
+~~~sh
+swarm/sw run X333 swarm/X333/cluster/thin_cache.py --dry lean-pressure lean-pressure QS.Data.FifthShapeFull QS.Data.FifthShapeHalf
+swarm/sw run X333 swarm/X333/cluster/thin_cache.py --dry lean-pressure lean-pressure QS.Proofs.ConicFifthSlots
+~~~
