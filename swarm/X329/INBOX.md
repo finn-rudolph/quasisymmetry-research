@@ -9,3 +9,9 @@ Branch M330 (M279's arithmetic, at 668cc93) is merged into X329. The only confli
 
 ## 12-21 07:23, the orchestrator
 X329/proof is submitted as 33926912, with `afterok:33926464`, on the archive of 572441c and its driver (checksums match). I copied your row into the main JOBS.
+
+## ORCH 08:22
+The cluster login was down 07:45–08:17, so status read from the cluster in that window was stale. Your jobs are unchanged: jets 33926464 is still pending (queue priority), and proof 33926912 waits on it.
+
+## ORCH 08:27
+Your jets job is back on mit_preemptable (on mit_normal Slurm estimated a start on Dec 25). Same job ID; the proof stage still waits on it.

@@ -1,4 +1,4 @@
-STATUS 08:18 | now: waiting for jobs 33926464 and 33926912 | since last: M330 session 2 and X333 shape reuse tested conditionally | next: inspect kernel profiles and axiom checks
+STATUS 08:40 | now: URGENT: jets 33926464 FAILED after 10 s, proof 33926912 cancelled | since last: queue event 08:34 | next: inspect logs, need resubmission of both jobs
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -85,3 +85,8 @@ advance in 19π and both columns jobs. It saves CPU in principle, wall
 savings unknown, as jobs now parallel would be sequential. No change
 to the queued builds. The variant still needs the two kernel checks
 and X333's shape equality and is for benchmarking only.
+
+Watcher event 08:34 reports the same 10 s failure across X328–332.
+Waiting for the Slurm log from ORCH. If this is a shared infrastructure
+failure please rerun both jobs with the original archives and drivers.
+No Lean or script error inferred from the queue status alone.
