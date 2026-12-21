@@ -1,17 +1,11 @@
-STATUS 07:02 | now: FRAMEWORK READY at 5544a9a, WAIT M330 | since last: all six library modules compiled | next: conditional application test, cluster jets pending
+STATUS 07:08 | now: URGENT: REQ X328/proof 09e82f3 in worktree JOBS, afterok 33925534 | since last: M330 merged, conditional proof passed | next: monitor both builds
 
-Work from branch X328, see BRIEF. Keep B03 free. M330's third_excluded consumes the four raw post-pivot rows at A, ω, I. The pressure guide supersedes the global end check.
+Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
-Exact symbolic check (X158 conic.pivoted with fmpq(4,3)) gives c21=c03, e13=e31=c03/2, aC=0, bC=4ω³/243. Residual polynomials have 6,20,35,29 terms in A, Ai, ω, I. The committed generator will compare with M330's raw inputs.
-New QS.Lib.ConicOrbit: QS.Conic.orbit, Orbit.infinite (no MovesOn hypothesis), Orbit.independent generalize 23's real conic argument to all types. ConicChart / ConicWaves build against the retained pressure input tables. No use of retired modules. Next step is to write the kernel checks with the four polynomial endpoints in Data.ThirdSpeedExclusionConvert. Need M330 merge for that.
+Exact symbolic check (X158 conic.pivoted with fmpq(4,3)) gives c21=c03, e13=e31=c03/2, aC=0, bC=4ω³/243. Residual polynomials have 6,20,35,29 terms in A, Ai, ω, I. The committed gen/conic_pivots.py checks all sixteen pivots, then repeats with just eleven, deriving M330’s rawQ2, rawQ, rawR, rawS directly. Replays after the merge identical. The proof does not need activity 0 < U²+V².
 
-ConicRecurrence compiled, including the rational free solve and the cubic contribution through radial_ok.
+X328/jets (33925534) at ba5dd32 is pending. X328/proof uses its cache, see cluster/README.md. Driver --small proof with the first column and the axiom audit of the semantic extraction and M330 arithmetic passed. Local conditional check with the three expensive kernel equations as explicit hypotheses passed after the merge, all pivot checks and theorem argument included. The full targeted build and axiom audit remain. The sandbox mounts git index.lock read-only, so git commits are via the approved git prefix, then swarm/sw sync (which reports nothing new).
 
-REQ X328/jets is in this worktree JOBS. First-column test via cluster/build.sh --small passed at 1.63 GB. The sandbox mounts git index.lock read-only, so git commits are via the approved git prefix, then swarm/sw sync (which reports nothing new).
-
-The watcher monitors the main JOBS file only. Please pick up X328/jets (b0bd198) from this branch. No mathematical gap.
-
-M330 at 668cc93 available by git show. Built ConicSlots. Checked the pivot identities in scratch with the same four raw inputs and the same row polynomials, without running the large jet checks here. 15 s, 1.53 GB peak. Lower rows run separately on 33925534. Eleven pivots suffice. The proof application is written, pending build. Ready to merge M330 now.
 
 ## Interface for T2 and T3
 
