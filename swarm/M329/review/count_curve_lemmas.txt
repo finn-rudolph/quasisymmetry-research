@@ -1,0 +1,1 @@
+521 modules name Curve (new route); 5014 theorem/def commands in them; 390 modules declare a Curve/EndPlace-typed variable, with 3291 commands

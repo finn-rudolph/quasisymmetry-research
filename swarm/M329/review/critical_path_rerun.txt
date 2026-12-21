@@ -1,0 +1,90 @@
+now (old route present): 610 modules, 68759 s CPU; critical path 19583 s (5.44 h), 77 modules, ends at PressureRigidity
+   heavy on the path (>= 300 s): [('ClockProfileSteps', 7204), ('ClockProfileIdentity', 10621)]
+   32 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+   64 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+after the cut: 571 modules, 49076 s CPU; critical path 19583 s (5.44 h), 77 modules, ends at PressureRigidity
+   heavy on the path (>= 300 s): [('ClockProfileSteps', 7204), ('ClockProfileIdentity', 10621)]
+   32 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+   64 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+PASS. Static only.
+
+m4 targets ['ClockSylvesterTests', 'ClockDivergentCheck']: 107 modules rebuilt if no cutoff, 6189 s CPU, critical path 3575 s; 32 cores: wall >= 0.99 h (limit 3 h); peak 39 GB
+
+critical path from Curve (first) to the top (last): seconds, names `Curve`?
+       32  C  QS.Lib.ClockCurveExclusionCurve
+       23  C  QS.Lib.ClockCurveExclusionModes
+       29  C  QS.Lib.ClockCurveExclusionDomain
+       26  C  QS.Lib.ClockCurveExclusionFull
+       25  C  QS.Lib.ClockCurveExclusionChart
+       20  C  QS.Lib.ClockCurveExclusionCases
+       22  C  QS.Lib.ClockCurveExclusionHarmonic
+       23  C  QS.Lib.ClockCurveExclusionPrincipal
+       22  C  QS.Lib.ClockCurveExclusionWave
+       19  C  QS.Lib.ClockCurveExclusionTerms
+       14  C  QS.Lib.ClockCurveExclusionAffine
+       12  C  QS.Lib.ClockCurveExclusionRefine
+        9  C  QS.Lib.ClockCurveExclusionTiltPole
+       15  C  QS.Lib.ClockCurveExclusionFirstSpeed
+       13  C  QS.Lib.ClockCurveExclusionFirstTilt
+       14  C  QS.Lib.ClockCurveExclusionJetSeeds
+       11  C  QS.Lib.ClockCurveExclusionJetIter
+       46  C  QS.Lib.ClockCurveExclusionJetModes
+       13  C  QS.Lib.ClockCurveExclusionLiftData
+       40  C  QS.Lib.ClockCurveExclusionLift
+       12  C  QS.Lib.ClockCurveExclusionFractionRows
+       25  C  QS.Lib.ClockCurveExclusionFractionEnd
+       32  C  QS.Lib.ClockMixedPolePolynomial
+       30  C  QS.Lib.ClockMixedPoleGap
+       28  C  QS.Lib.ClockMixedPoleVariation
+       16  C  QS.Lib.ClockMixedPoleRows
+       30  C  QS.Lib.ClockMixedPoleRoot
+       25  C  QS.Lib.ClockMixedPoleLift
+       28  C  QS.Lib.ClockMixedPoleArithmetic
+       21  C  QS.Lib.ClockMixedPolePacked
+       24  C  QS.Lib.ClockMixedPoleChart
+       25  C  QS.Lib.ClockMixedPoleParameters
+       37  C  QS.Lib.ClockMixedPoleSlots
+       18  C  QS.Lib.ClockMixedPoleLiftEnd
+       28  C  QS.Lib.ClockMixedPoleOrder
+       39  C  QS.Lib.ClockMixedJetCode
+       29  C  QS.Lib.ClockMixedJetRows
+       27  C  QS.Lib.ClockMixedJetChange
+       27  C  QS.Lib.ClockMixedJetScale
+       28  C  QS.Lib.ClockMixedJetSystem
+       25  C  QS.Lib.ClockMixedJetMatch
+       31  C  QS.Lib.ClockMixedJetSymbol
+       25  C  QS.Lib.ClockMixedJetResponse
+       25  C  QS.Lib.ClockMixedJetLaurent
+       32  C  QS.Lib.ClockMixedJetPivot
+       23  C  QS.Lib.ClockMixedJetStep
+       26  C  QS.Lib.ClockMixedJetEight
+       29  C  QS.Lib.ClockProfileSeries
+       27  C  QS.Lib.ClockProfileInput
+       26  C  QS.Lib.ClockProfileRows
+       23  C  QS.Lib.ClockProfileSolve
+       30  C  QS.Lib.ClockProfileEight
+       27  C  QS.Lib.ClockProfileReduction
+       24  -  QS.Lib.ClockProfileCells
+       31  C  QS.Lib.ClockProfileMatrix
+       31  -  QS.Lib.ClockProfileBounds
+       11  -  QS.Data.ClockProfileLeading
+       28  C  QS.Lib.ClockProfileCheck
+       23  C  QS.Lib.ClockProfileApplication
+       22  -  QS.Lib.ClockProfileReuse
+       29  C  QS.Lib.ClockProfileStages
+       11  -  QS.Data.ClockProfileSteps
+     7204  -  QS.Proofs.ClockProfileSteps
+    10621  -  QS.Proofs.ClockProfileIdentity
+        7  -  QS.Proofs.ClockProfileDirect
+       29  C  QS.Lib.ClockMixedPoleProjection
+       26  C  QS.Proofs.ClockCurveExclusionMixed
+       14  C  QS.Proofs.ClockCurveExclusionBranch
+       26  C  QS.Proofs.ClockCurveExclusionSpin
+       25  C  QS.Proofs.ClockCurveExclusionFilters
+        8  -  QS.Proofs.ClockCurveExclusion
+       24  -  QS.Proofs.CubicFirstExclusion
+       24  -  QS.Proofs.PressureP6Rigidity
+       25  -  QS.Proofs.DefiniteCircle
+       10  -  QS.Proofs.AngularRigidity
+        8  -  QS.Proofs.ForceFreeProfile
+       18  -  QS.Proofs.PressureRigidity

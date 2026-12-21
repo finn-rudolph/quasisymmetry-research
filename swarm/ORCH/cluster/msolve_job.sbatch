@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016,node2008
 #SBATCH --requeue
 # Orchestrator: run one msolve input on MIT Engaging (exact linear algebra, -l 2 default).
 # Usage, from the root of a checkout of branch swarm:

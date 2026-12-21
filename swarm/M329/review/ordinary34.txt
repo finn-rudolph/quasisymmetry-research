@@ -1,0 +1,8 @@
+entry 1: table C0 = -5/24, minus 1/16 = -13/48, nonzero: True
+entry 2: table C0 = 163/648, minus 1/16 = 245/1296, nonzero: True
+entry 3: table C0 = 12271427/2719112, minus 1/16 = 24202965/5438224, nonzero: True
+entry 4: table C0 = 14540863/115808, minus 1/16 = 14533625/115808, nonzero: True
+control ('0', '1/12') all nonzero: True
+control ('3/2', '7/2') all nonzero: True
+control ('-1/2', '1/6') all nonzero: True
+divergent: g = -1/12 (nonzero True); C0 required 53/432, signature C0 1/16, miss 13/216

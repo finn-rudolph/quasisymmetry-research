@@ -1,0 +1,51 @@
+merge 1 set: 610 modules, 68759 s CPU (lane model)
+
+lane model (ProfileSteps = M273 timeout 7,204 s; Identity 10,621 s):
+  critical path 19583 s = 5.44 h (ends at PressureRigidity)
+    ClockHarmonicMatchedLast               own   12373 s  ASAP start     431 s  finish   12804 s  peak   540 GB
+    ClockProfileIdentity                   own   10621 s  ASAP start    8717 s  finish   19338 s  peak   380 GB
+    ClockOrdinaryPoleDivergentCheck        own    8417 s  ASAP start     761 s  finish    9178 s  peak   130 GB
+    ClockProfileSteps                      own    7204 s  ASAP start    1513 s  finish    8717 s  peak   127 GB
+    ClockBoundedCheck                      own    5003 s  ASAP start     685 s  finish    5687 s  peak   111 GB
+    ClockZeroPlaceSlowChecks               own    2920 s  ASAP start     991 s  finish    3911 s  peak     0 GB
+    ClockSylvesterTests                    own    2185 s  ASAP start    1390 s  finish    3575 s  peak    38 GB
+    ClockDivergentCheck                    own    1556 s  ASAP start     660 s  finish    2216 s  peak    39 GB
+  ASAP concurrent peak 1177 GB at t = 8717 s: [(540.0, 'ClockHarmonicMatchedLast'), (380.0, 'ClockProfileIdentity'), (130.0, 'ClockOrdinaryPoleDivergentCheck'), (127.09, 'ClockProfileSteps')]
+
+max successful of record (Steps 4,439 s; Identity 10,621 s):
+  critical path 16818 s = 4.67 h (ends at PressureRigidity)
+    ClockHarmonicMatchedLast               own   12373 s  ASAP start     431 s  finish   12804 s  peak   540 GB
+    ClockProfileIdentity                   own   10621 s  ASAP start    5952 s  finish   16573 s  peak   380 GB
+    ClockOrdinaryPoleDivergentCheck        own    8417 s  ASAP start     761 s  finish    9178 s  peak   130 GB
+    ClockBoundedCheck                      own    5003 s  ASAP start     685 s  finish    5687 s  peak   111 GB
+    ClockProfileSteps                      own    4439 s  ASAP start    1513 s  finish    5952 s  peak   127 GB
+    ClockZeroPlaceSlowChecks               own    2920 s  ASAP start     991 s  finish    3911 s  peak     0 GB
+    ClockSylvesterTests                    own    2185 s  ASAP start    1390 s  finish    3575 s  peak    38 GB
+    ClockDivergentCheck                    own    1556 s  ASAP start     660 s  finish    2216 s  peak    39 GB
+  ASAP concurrent peak 1088 GB at t = 761 s: [(540.0, 'ClockHarmonicMatchedLast'), (130.0, 'ClockOrdinaryPoleDivergentCheck'), (111.23, 'ClockBoundedCheck'), (93.64, 'ClockHarmonicHalfFive'), (50.41, 'ClockZeroPlaceSmallChecks'), (44.93, 'ClockHarmonicMatchedFive')]
+
+min successful of record (Steps 3,676 s; Identity 7,672 s):
+  critical path 13106 s = 3.64 h (ends at PressureRigidity)
+    ClockHarmonicMatchedLast               own   12373 s  ASAP start     431 s  finish   12804 s  peak   540 GB
+    ClockOrdinaryPoleDivergentCheck        own    8417 s  ASAP start     761 s  finish    9178 s  peak   130 GB
+    ClockProfileIdentity                   own    7672 s  ASAP start    5189 s  finish   12861 s  peak   380 GB
+    ClockBoundedCheck                      own    5003 s  ASAP start     685 s  finish    5687 s  peak   111 GB
+    ClockProfileSteps                      own    3676 s  ASAP start    1513 s  finish    5189 s  peak   127 GB
+    ClockZeroPlaceSlowChecks               own    2920 s  ASAP start     991 s  finish    3911 s  peak     0 GB
+    ClockSylvesterTests                    own    2185 s  ASAP start    1390 s  finish    3575 s  peak    38 GB
+    ClockDivergentCheck                    own    1556 s  ASAP start     660 s  finish    2216 s  peak    39 GB
+  ASAP concurrent peak 1161 GB at t = 5189 s: [(540.0, 'ClockHarmonicMatchedLast'), (380.0, 'ClockProfileIdentity'), (130.0, 'ClockOrdinaryPoleDivergentCheck'), (111.23, 'ClockBoundedCheck')]
+
+lane model, with m4's times for SylvesterTests 3,355 s and DivergentCheck >= 5,339 s:
+  critical path 19583 s = 5.44 h (ends at PressureRigidity)
+    ClockHarmonicMatchedLast               own   12373 s  ASAP start     431 s  finish   12804 s  peak   540 GB
+    ClockProfileIdentity                   own   10621 s  ASAP start    8717 s  finish   19338 s  peak   380 GB
+    ClockOrdinaryPoleDivergentCheck        own    8417 s  ASAP start     761 s  finish    9178 s  peak   130 GB
+    ClockProfileSteps                      own    7204 s  ASAP start    1513 s  finish    8717 s  peak   127 GB
+    ClockDivergentCheck                    own    5339 s  ASAP start     660 s  finish    5999 s  peak    39 GB
+    ClockBoundedCheck                      own    5003 s  ASAP start     685 s  finish    5687 s  peak   111 GB
+    ClockSylvesterTests                    own    3355 s  ASAP start    1390 s  finish    4745 s  peak    38 GB
+    ClockZeroPlaceSlowChecks               own    2920 s  ASAP start     991 s  finish    3911 s  peak     0 GB
+  ASAP concurrent peak 1177 GB at t = 8717 s: [(540.0, 'ClockHarmonicMatchedLast'), (380.0, 'ClockProfileIdentity'), (130.0, 'ClockOrdinaryPoleDivergentCheck'), (127.09, 'ClockProfileSteps')]
+
+Done. Static model; module times differ between nodes (m4 on node2008: DivergentCheck 3.4x the model).

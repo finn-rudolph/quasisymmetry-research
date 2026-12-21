@@ -1,0 +1,56 @@
+edit of one file: users in the closure of 44, old route intact | after the cut. Heavy = >= 1000 s (s, GB).
+  ClockCurveExclusionCurve               now  610 mods    68759 s peak  540 GB | cut  571 mods    49076 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionModes               now  589 mods    67346 s peak  540 GB | cut  550 mods    47664 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionDomain              now  588 mods    67323 s peak  540 GB | cut  549 mods    47640 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionFourth              now  442 mods    50775 s peak  380 GB | cut  431 mods    45509 s
+      heavy now: ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionLow                 now   25 mods      596 s peak    2 GB | cut   25 mods      596 s
+  ClockCurveExclusionPullMap             now   35 mods     1046 s peak   26 GB | cut   35 mods     1046 s
+  ClockCurveExclusionScale               now   15 mods      325 s peak    2 GB | cut   15 mods      325 s
+  ClockCurveExclusionShiftEquation       now   31 mods     3759 s peak   14 GB | cut   31 mods     3759 s
+      heavy now: ClockZeroPlaceSlowChecks 2920/0
+  ClockCurveExclusionUnit                now   18 mods      412 s peak    2 GB | cut   18 mods      412 s
+  ClockCurveExclusionFrameStep           now   15 mods      308 s peak    2 GB | cut   15 mods      308 s
+  ClockCurveExclusionFrameDelta          now   14 mods      281 s peak    2 GB | cut   14 mods      281 s
+  ClockCurveExclusionFrameFree           now   16 mods      337 s peak    2 GB | cut   16 mods      337 s
+  ClockCurveExclusionFrameEnd            now   13 mods      253 s peak    2 GB | cut   13 mods      253 s
+  ClockDiskInputIncrements               now   40 mods    14638 s peak  540 GB | cut   19 mods      400 s
+      heavy now: ClockHarmonicMatchedLast 12373/540
+  ClockDiskInputBase                     now   39 mods    14609 s peak  540 GB | cut   18 mods      371 s
+      heavy now: ClockHarmonicMatchedLast 12373/540
+  ClockDiskInputCurve                    now  113 mods    16495 s peak  540 GB | cut   86 mods     2120 s
+      heavy now: ClockHarmonicMatchedLast 12373/540
+  ClockDiskInputQ4Curve                  now   43 mods    14689 s peak  540 GB | cut   19 mods      395 s
+      heavy now: ClockHarmonicMatchedLast 12373/540
+  ClockDivergentRows                     now   20 mods      424 s peak    2 GB | cut   15 mods      296 s
+  ClockEndBalanceBoundaryRows            now  110 mods     2761 s peak    4 GB | cut  101 mods     2521 s
+  ClockEndBalanceSteepEnd                now  141 mods    10029 s peak  111 GB | cut  130 mods     4762 s
+      heavy now: ClockBoundedCheck 5003/111, ClockDivergentCheck 1556/39
+  ClockLeadingMatchInput                 now   86 mods     2152 s peak    2 GB | cut   77 mods     1913 s
+  ClockPhaseSubstitution                 now   49 mods     1299 s peak   14 GB | cut   49 mods     1299 s
+  ClockZeroPlaceSlowInput                now   18 mods      516 s peak   14 GB | cut   18 mods      516 s
+  ClockCurveExclusionCases               now  531 mods    65943 s peak  540 GB | cut  496 mods    46343 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionProfiles            now  534 mods    66002 s peak  540 GB | cut  499 mods    46402 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionConic               now  533 mods    65983 s peak  540 GB | cut  498 mods    46384 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockCurveExclusionSinusoid            now  532 mods    65966 s peak  540 GB | cut  497 mods    46366 s
+      heavy now: ClockHarmonicMatchedLast 12373/540, ClockProfileIdentity 10621/380, ClockOrdinaryPoleDivergentCheck 8417/130, ClockProfileSteps 7204/127, ClockBoundedCheck 5003/111, ClockZeroPlaceSlowChecks 2920/0, ClockSylvesterTests 2185/38, ClockDivergentCheck 1556/39
+  ClockEndBalanceStationaryEnd           now   82 mods     2040 s peak    2 GB | cut   73 mods     1801 s
+  ClockEndBalanceBounded                 now   13 mods      251 s peak    2 GB | cut   13 mods      251 s
+  ClockEndBalanceFullEnd                 now   14 mods      281 s peak    2 GB | cut   14 mods      281 s
+  ClockEndBalanceCalmFirst               now   17 mods      357 s peak    2 GB | cut   17 mods      357 s
+  ClockEndBalanceCalmBounds              now   21 mods      460 s peak    2 GB | cut   21 mods      460 s
+  ClockCurveExclusionLocal               now   12 mods      227 s peak    2 GB | cut   12 mods      227 s
+  ClockCurveExclusionSpin                now    9 mods      169 s peak    2 GB | cut    9 mods      169 s
+  ClockCurveExclusionFilters             now    8 mods      143 s peak    2 GB | cut    8 mods      143 s
+  ClockCurveExclusion                    now    7 mods      118 s peak    2 GB | cut    7 mods      118 s
+  CubicFirstExclusionTaylor              now    7 mods      137 s peak    2 GB | cut    7 mods      137 s
+  CubicFirstExclusion                    now    6 mods      109 s peak    2 GB | cut    6 mods      109 s
+
+cut modules downstream of Curve: 39, 19683 s; heavy: ClockHarmonicMatchedLast 12373/540, ClockBoundedCheck 5003/111
+PASS. Static only.
