@@ -50,3 +50,36 @@ Expect `X328 <rev> passed`, with only the three standard axioms.
 A nonzero exit leaves the proof unverified. Please return the Slurm log
 and `X328-*.log` under
 `../out/X328/proof/run-09e82f37ca4450252229b9e854b665c5793cf878/`.
+
+## Workstation check
+
+After building `QS.Lib.ConicSlots`, `QS.Statements.ThirdSpeedExclusion`
+and `QS.Proofs.ThirdSpeedExclusionChain` from the workstation cache, run
+`bash swarm/X328/cluster/conditional.sh`. This composes a scratch module
+from the actual sources, preserving the degree-two check and all fifteen
+pivot and residual proofs. It takes the degree-three and degree-four
+checks as explicit hypotheses. See [the signature and axiom output](conditional.txt).
+The two hypotheses still require the cluster build.
+
+## combined
+
+One check of the complete proof at the proof revision, requiring a
+single private build cache. This is an alternative to retrying both
+jets and proof. Use the existing proof archive
+`../in/ORCH-X328-09e82f37ca4450252229b9e854b665c5793cf878.tar`
+and the updated driver with the combined stage. From the repository
+root run
+
+```bash
+bash swarm/X328/cluster/build.sh 09e82f37ca4450252229b9e854b665c5793cf878 combined
+```
+
+One node, 2 cores, 192 GiB, 3 h, preemptible. A retry can reuse the
+same private build cache. The donor 33884030 is read only. The driver
+builds the six targets with Lake, prints their axioms and then profiles
+both data modules. The success marker is `X328 <rev> passed`. Check the
+axiom output for the three standard axioms only. On failure inspect
+the individual logs to see how far the build got. Please return the
+Slurm log and `X328-*.log` under
+`../out/X328/combined/run-09e82f37ca4450252229b9e854b665c5793cf878/`.
+The small rehearsal is `bash swarm/X328/cluster/build.sh --small combined`.
