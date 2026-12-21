@@ -1,4 +1,4 @@
-STATUS 12:19 | now: URGENT: REQ build (swarm/M332/cluster/README.md: before/after Lake times and axioms of 26C, 23F, 23H, 19π at 1a2dc51 on a copy of the int-end cache; 2 cores, 128 GiB, 3 h) | since last: stages 1-2 committed, all generators replay byte for byte, register 450 rows 0 failures | next: jac patch as last commit, result.md
+STATUS 12:23 | now: waiting for M332/build (job 33950535); drafting result.md | since last: docstrings (2a759f0); M330 generators also replay byte for byte; INBOX read (ORCH 12:30: submitted) | next: fill in the cluster times, jac patch as last lean-pressure commit, result.md
 
 # M332 notes
 
