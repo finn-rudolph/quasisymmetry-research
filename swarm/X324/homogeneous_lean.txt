@@ -1,0 +1,4 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p123365-i20899444.scope, whose cap of 3072 MB is the share (SW_MEM_GB does not apply)
+'QS.Fifth.part_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Xl_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Xl_center' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+Type 1
+   W5.N 44 extra atoms
+   W5.L 52 extra atoms
+  common denominator 144
+FifthMove1F.lean bytes 46687 sha256 03ee9fdac6538c5fdbb05e4609f3eea428e4153e2ac6ec6e942c17fda1509805
+FifthMove1W.lean bytes 2423 sha256 ac33c175572e0724b8cecad3e9f6744667c456d8b86a8e1e30b5da137d47ea7e
+FifthMove1U.lean bytes 3122 sha256 3b900240ebf2eb10c95c601a9eee15701be4f0d91bf0dc9fd667d84845f57ec7
+FifthMove1V.lean bytes 3074 sha256 dd0a5291ad38e376290440c674dfd09e1350ee0cb82fcc0754c7a1a9e8ef67eb
+FifthFilled1.lean bytes 13177 sha256 019ffd74f2df24764d4df882468e68c8d0e27ab9d20daa84c5b89c272bc9165b
+Type 2
+   W5.N 50 extra atoms
+   W5.L 54 extra atoms
+  common denominator 144
+FifthMove2F.lean bytes 72642 sha256 a14c60b7bf4c201e2e2d13b437d9397ea7f7de7ba3230ee1a87cba32cabcf8d6
+FifthMove2W.lean bytes 2423 sha256 ad277c22aabfd884033ac214d5c72508130f90b14d241cb3baa8eeca9b950c8c
+FifthMove2U.lean bytes 3122 sha256 2c290d660f36cbec9184edd9189a60651227bfba84fcdba887d2f83fa042c9fc
+FifthMove2V.lean bytes 3074 sha256 1e6d7b3937a02a2a966956aa98e3c6b0fc58674823deaa82c421ac246d3b0ab8
+FifthFilled2.lean bytes 13177 sha256 9689c60388317adc26b5ee5badb35d6802be5182f0f050c0f3810c177d149c03
+PASS. Wrote 75 velocity or derivative checks per chart. 17 lower input fields remain.

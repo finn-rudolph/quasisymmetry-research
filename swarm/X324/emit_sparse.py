@@ -25,7 +25,7 @@ def source(n):
 
 
 def head(t,imports):
-    return header(t.ns,imports)+['open Sparse','']
+    return header(t.ns,imports,'emit_sparse')+['open Sparse','']
 
 
 def bank(t):

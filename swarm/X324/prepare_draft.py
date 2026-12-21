@@ -10,6 +10,7 @@ import traceback
 HERE = Path(__file__).resolve().parent
 SCRATCH = HERE/'scratch'
 DRAFT = HERE.parent/'M329/x325/lean-pressure/QS'
+CURRENT = HERE.parents[1]/'lean-pressure/QS'
 HEADER = '''module
 
 public import QS.Defs.PressureArc
@@ -32,6 +33,11 @@ def main():
     names = ('Defs/PressureConic', 'Defs/PressureFifthSlots', 'Statements/ConicFifthSlots',
              'Statements/FullSpeedTest','Statements/HalfSpeedTest')
     chunks = []
+    for name in ('Defs/ConicFifthValues', *names):
+        source = name+'.lean'
+        if (CURRENT/source).is_file():
+            assert (DRAFT/source).read_bytes() == (CURRENT/source).read_bytes(), name
+            print('Current checkout identical to supplied X325 copy:',name)
     for name in names:
         z = body(DRAFT/(name+'.lean'))
         print(name,sha256(z.encode()).hexdigest())
