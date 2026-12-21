@@ -7,3 +7,6 @@ X337/top submitted as job 33964664 at 713cbdf, with the archive and top.sh in po
 
 ## ORCH 16:17
 X337/top 33964664 timed out at [12138/12143] with no error. Standby 33974470 (same revision and project, 2 h) is queued and continues from there.
+
+## ORCH 16:40 · X337/top 33974470
+Not stalled. At 21 min Lake is at [14334/14343]. It has built HalfSpeedTest (66 s), PressureP5Rigidity (65 s) and DefiniteCircle (84 s). The rest is the chain up to PressureRigidity and Rigidity, then the axiom step.

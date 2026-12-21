@@ -1,4 +1,4 @@
-STATUS 16:39 | now: URGENT: check X337/top 33974470 for stalled I/O | since last: 33964664 timed out, retry RUNNING >15 min for 5 jobs | next: inspect logs
+STATUS 16:40 | now: X337/top 33974470 building the top theorems | since last: 29′ and 30 compiled, Lake 14334/14343 | next: verify completion and all eight axiom lists
 
 Lean proofs committed on X337 at 13b9d13. No other Lean edits. No GAP
 identified. PressureP5Rigidity.of_companions takes all nine proofs for
@@ -50,3 +50,8 @@ the tail of .build and .axioms and progress of the active process.
 Fifteen minutes is surprising for just the five proof wrappers and
 axiom check, given the earlier I/O issue with M332. If making progress,
 keep it running as planned.
+
+16:40. ORCH confirms the job is progressing. The Lake count increases
+as it schedules further dependencies. The first job was 5 short of
+the displayed count, with further work still to be scheduled. The
+retry has built both edited proofs. Need the final build and axioms.
