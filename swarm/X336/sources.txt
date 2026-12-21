@@ -1,0 +1,5 @@
+4875 Lean files, 453 rows, 205 frozen, 0 register/hash problems
+0 forbidden constructs
+
+== result
+  PASS

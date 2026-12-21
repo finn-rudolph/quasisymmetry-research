@@ -9,3 +9,5 @@ wall 1.85 user 1.26 sys 0.73 peak KiB 886952
 wall 2.46 user 1.69 sys 0.90 peak KiB 1464504
 'QS.X336probe' depends on axioms: [propext, Classical.choice, Quot.sound]
 X336 --small passed
+✔ [4596/4597] Built QS.Tests.PressureP5Interfaces (936ms)
+Build completed successfully (4597 jobs).

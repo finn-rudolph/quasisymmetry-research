@@ -1,0 +1,262 @@
+Base 258c29327aab11d1539d7085d245d966472bcb54
+Original cut 101 plus 16 old roots checked separately
+Additional modules in the theorem-only delta to KEEP: QS.Lib.PressureInputFourth QS.Lib.QuarticExampleChart
+All counts include the root itself and count only project modules.
+
+Verified imports of all 312 modules in the six closures against check.py.
+QS.Statements.PressureP5Rigidity_witness 10 blocked []
+QS.Statements.IndependentClockDimension_witness 11 blocked []
+QS.Statements.IndependentClockExclusion_witness 11 blocked []
+QS.Proofs.PressureP5Rigidity_witness 149 blocked []
+QS.Proofs.IndependentClockDimension_witness 64 blocked []
+QS.Proofs.IndependentClockExclusion_witness 70 blocked []
+
+Complete closures. S = statement, P = proof. Columns are 29′ 27 28.
+S   P   module
+... +++ QS.Data.ClockQuadraticExample
+... +.. QS.Data.FifthActual
+... +.. QS.Data.FifthBridgeFull
+... +.. QS.Data.FifthBridgeHalf
+... +.. QS.Data.FifthEntries
+... +.. QS.Data.FifthInputs1
+... +.. QS.Data.FifthInputs2
+... +.. QS.Data.FifthKinematics1
+... +.. QS.Data.FifthKinematics2
+... +.. QS.Data.FifthScalarsFull
+... +.. QS.Data.FifthScalarsHalf
+... +.. QS.Data.FifthShapeFull
+... +.. QS.Data.FifthShapeHalf
+... +.. QS.Data.FifthSlots1
+... +.. QS.Data.FifthSlots2
+... +.. QS.Data.FifthStencil
+... +.. QS.Data.FifthSumB
+... +.. QS.Data.FifthSumH
+... +.. QS.Data.FifthSumL
+... +.. QS.Data.FullSpeedLowerJets
+... +.. QS.Data.FullSpeedPivots
+... +.. QS.Data.FullSpeedTestCert
+... +.. QS.Data.FullSpeedTestConvert
+... +.. QS.Data.FullSpeedTestPole
+... +++ QS.Data.QuarticExample
+... +++ QS.Data.RowLiftBase
+... +.. QS.Defs.ActionAverage
+... +.. QS.Defs.AngularAction
+... +.. QS.Defs.AxialData
+... +++ QS.Defs.BoozerDisk
+... +.. QS.Defs.ConicFifthValues
+... +.. QS.Defs.CoreAction
+... +++ QS.Defs.Curves
+... +++ QS.Defs.DiskGauges
++++ +++ QS.Defs.DiskPolynomial
+... +.. QS.Defs.DiskScaling
+... +++ QS.Defs.DiskTransport
+... +++ QS.Defs.Equilibrium
+... +.. QS.Defs.Filling
+... +++ QS.Defs.Frenet
+.++ .++ QS.Defs.IndependentClock
+... +.. QS.Defs.LeafAngles
+... +++ QS.Defs.PhysicalPressureRows
+... +.. QS.Defs.PhysicalRankOneRows
++++ +++ QS.Defs.PressureArc
+.++ +++ QS.Defs.PressureClock
++.. +.. QS.Defs.PressureConic
++.. +.. QS.Defs.PressureFifthSlots
+.++ +++ QS.Defs.PressureGerms
++++ +++ QS.Defs.PressureProfiles
++++ +++ QS.Defs.PressureRows
++++ +++ QS.Defs.PressureShape
++++ +++ QS.Defs.PressureSources
+... +.. QS.Defs.RankOneDisk
+... +.. QS.Defs.RankOneRows
+... +.. QS.Defs.RankOneSources
+... +.. QS.Defs.RegularBand
+... +++ QS.Defs.Space
++++ +++ QS.Defs.TransportPairs
+... .++ QS.Lib.ActiveClockFieldActivity
+... .++ QS.Lib.ActiveClockFieldDeriv
+... .++ QS.Lib.ActiveClockFieldModes
+... .++ QS.Lib.ActiveClockFieldTaylor
+... +++ QS.Lib.CertCheck
+... +++ QS.Lib.CertDeriv
+... +.. QS.Lib.CertLayout
+... +++ QS.Lib.CertPoly
+... +.. QS.Lib.CertProducts
+... +.. QS.Lib.CertStep
+... +++ QS.Lib.CertSum
+... +++ QS.Lib.CertUnit
+... .++ QS.Lib.ClockLinearExample
+... +++ QS.Lib.ClockQuadraticExample
+... +.. QS.Lib.ConicChart
+... +.. QS.Lib.ConicColumns
+... +.. QS.Lib.ConicFifth
+... +.. QS.Lib.ConicOrbit
+... +.. QS.Lib.ConicRecurrence
+... +.. QS.Lib.ConicSlots
+... +.. QS.Lib.ConicType
+... +.. QS.Lib.ConicWaves
+... .+. QS.Lib.IndependentExample
+... +.. QS.Lib.PressureInputEqv
+... +.. QS.Lib.PressureInputFourth
+... +++ QS.Lib.PressureInputShape
+... +++ QS.Lib.PressureInputSources
+... +++ QS.Lib.PressureInputTable
+... +++ QS.Lib.PressureQuarticSources
+... +++ QS.Lib.PressureRowModel
+... +++ QS.Lib.PressureRowModelRing
+... +++ QS.Lib.PressureRowModelVars
+... +++ QS.Lib.QuarticExampleChart
+... +++ QS.Lib.QuarticExampleSubstitution
+... +.. QS.Lib.QuarticRigidityProject
+... +++ QS.Lib.QuarticRigidityTables
+... +.. QS.Lib.RankDiskChange
+... +.. QS.Lib.RankDiskJet
+... +.. QS.Lib.RankDiskOrder
+... +.. QS.Lib.RankDiskReconstructInduction
+... +.. QS.Lib.RankDiskReconstructJet
+... +.. QS.Lib.RankDiskReconstructStep
+... +.. QS.Lib.RankDiskSelect
+... +.. QS.Lib.RankDiskSources
+... +++ QS.Lib.RowLiftAltLaurent
+... +++ QS.Lib.RowLiftRates
+... +++ QS.Lib.RowLiftSound
+... .++ QS.Lib.TaylorFieldClock
+... .++ QS.Lib.TaylorFieldLaurent
+... .++ QS.Lib.TaylorFieldReal
+... .++ QS.Lib.TaylorFieldSeries
+... .++ QS.Proofs.ClockLinearExample
+... .++ QS.Proofs.ClockLinearExampleChecks
+... .++ QS.Proofs.ClockLinearExampleGeometry
+... .++ QS.Proofs.ClockLinearExampleInputs
+... .++ QS.Proofs.ClockLinearExampleSound
+... ..+ QS.Proofs.ClockQuadraticExample
+... +.+ QS.Proofs.ClockQuadraticExampleChecks
+... ..+ QS.Proofs.ClockQuadraticExampleClocks
+... +.+ QS.Proofs.ClockQuadraticExampleGeometry
+... +.+ QS.Proofs.ClockQuadraticExampleInputs
+... +.+ QS.Proofs.ClockQuadraticExampleRoot
+... +++ QS.Proofs.ClockQuadraticExampleSound
+... +.. QS.Proofs.ConicFifthSlots
+... +.. QS.Proofs.DiskRowsArea
+... +.. QS.Proofs.DiskRowsDelta
+... +.. QS.Proofs.DiskRowsDirect
+... +.. QS.Proofs.DiskRowsFree
+... +.. QS.Proofs.DiskRowsModes
+... +.. QS.Proofs.DiskRowsOrder
+... +.. QS.Proofs.DiskRowsPivot
+... +.. QS.Proofs.DiskRowsSmooth
+... +.. QS.Proofs.DiskRowsStep
+... +.. QS.Proofs.FifthAffine
+... +.. QS.Proofs.FifthApply
+... +.. QS.Proofs.FifthArithmetic
+... +.. QS.Proofs.FifthChart
+... +.. QS.Proofs.FifthClockTerms
+... +.. QS.Proofs.FifthColumns
+... +.. QS.Proofs.FifthDisk
+... +.. QS.Proofs.FifthFree
+... +.. QS.Proofs.FifthFromSparse
+... +.. QS.Proofs.FifthHomogeneous
+... +.. QS.Proofs.FifthLinear
+... +.. QS.Proofs.FifthOscillators
+... +.. QS.Proofs.FifthProducts
+... +.. QS.Proofs.FifthRecode
+... +.. QS.Proofs.FifthResponse
+... +.. QS.Proofs.FifthSources
+... +.. QS.Proofs.FifthSpace
+... +.. QS.Proofs.FifthSparse
+... +.. QS.Proofs.FifthTransfer
+... +.. QS.Proofs.FifthVelocity
+... +.. QS.Proofs.FullSpeedTest
+... +.. QS.Proofs.FullSpeedTestChain
+... .++ QS.Proofs.IndependentClockDimensionClock
+... .+. QS.Proofs.IndependentClockDimension_witness
+... ..+ QS.Proofs.IndependentClockExclusion_witness
+... .+. QS.Proofs.IndependentExample
+... +.. QS.Proofs.PressureP5Rigidity_witness
+... +.. QS.Proofs.PressureP6Pi
+... +++ QS.Proofs.QuarticExampleGeometry
+... +.. QS.Proofs.QuarticExampleHelix
+... +++ QS.Proofs.QuarticExampleInputs
+... +.+ QS.Proofs.QuarticExampleModes
+... +++ QS.Proofs.QuarticExampleRoot
+... +.+ QS.Proofs.QuarticRigidityLower
+... +++ QS.Proofs.QuarticRigidityPhases
+... +.. QS.Statements.ConicFifthSlots
+... +.. QS.Statements.FullSpeedTest
+.+. .+. QS.Statements.IndependentClockDimension_witness
+..+ ..+ QS.Statements.IndependentClockExclusion_witness
++.. +.. QS.Statements.PressureP5Rigidity_witness
+... +.. QS.Statements.PressureRows
+
+Other witnesses and their first edges into the original cut
+QS.Proofs.ParticularAlgebraicity_witness 17 of 101
+  QS.Proofs.CubicExampleLower -> QS.Data.QuarticRigidityHalfBasis
+  QS.Proofs.CubicExampleSubstitution -> QS.Data.QuarticRigidityHalfRaw
+  QS.Proofs.QuarticExampleLower -> QS.Proofs.QuarticRigidityFullLower
+  QS.Proofs.QuarticExampleRows -> QS.Proofs.QuarticRigidityFullLower
+    QS.Data.QuarticRigidityFullBasis
+    QS.Data.QuarticRigidityFullLowerJets
+    QS.Data.QuarticRigidityFullRaw
+    QS.Data.QuarticRigidityHalfBasis
+    QS.Data.QuarticRigidityHalfLowerJets
+    QS.Data.QuarticRigidityHalfRaw
+    QS.Proofs.QuarticRigidityChart
+    QS.Proofs.QuarticRigidityCoefficients
+    QS.Proofs.QuarticRigidityColumns
+    QS.Proofs.QuarticRigidityFifth
+    QS.Proofs.QuarticRigidityFullLower
+    QS.Proofs.QuarticRigidityInputs
+    QS.Proofs.QuarticRigidityRaw
+    QS.Proofs.QuarticRigidityRecode
+    QS.Proofs.QuarticRigidityRecurrence
+    QS.Proofs.QuarticRigidityTests
+    QS.Proofs.QuarticRigidityTop
+QS.Proofs.ParticularPlaces_witness 19 of 101
+  QS.Proofs.CubicExampleLower -> QS.Data.QuarticRigidityHalfBasis
+  QS.Proofs.HalfSpeedExampleRoot -> QS.Data.QuarticRigidityHalfTests
+  QS.Proofs.HalfSpeedExampleRows -> QS.Data.QuarticRigidityHalfTests
+  QS.Proofs.QuarticExampleLower -> QS.Proofs.QuarticRigidityFullLower
+    QS.Data.QuarticRigidityFullBasis
+    QS.Data.QuarticRigidityFullLowerJets
+    QS.Data.QuarticRigidityFullRaw
+    QS.Data.QuarticRigidityHalfBasis
+    QS.Data.QuarticRigidityHalfLowerJets
+    QS.Data.QuarticRigidityHalfPivots
+    QS.Data.QuarticRigidityHalfRaw
+    QS.Data.QuarticRigidityHalfTests
+    QS.Proofs.QuarticRigidityChart
+    QS.Proofs.QuarticRigidityCoefficients
+    QS.Proofs.QuarticRigidityColumns
+    QS.Proofs.QuarticRigidityFifth
+    QS.Proofs.QuarticRigidityFullLower
+    QS.Proofs.QuarticRigidityInputs
+    QS.Proofs.QuarticRigidityRaw
+    QS.Proofs.QuarticRigidityRecode
+    QS.Proofs.QuarticRigidityRecurrence
+    QS.Proofs.QuarticRigidityTests
+    QS.Proofs.QuarticRigidityTop
+QS.Proofs.ParticularConics_witness 19 of 101
+  QS.Proofs.CubicExampleLower -> QS.Data.QuarticRigidityHalfBasis
+  QS.Proofs.HalfSpeedExampleRoot -> QS.Data.QuarticRigidityHalfTests
+  QS.Proofs.HalfSpeedExampleRows -> QS.Data.QuarticRigidityHalfTests
+  QS.Proofs.QuarticExampleLower -> QS.Proofs.QuarticRigidityFullLower
+  QS.Proofs.QuarticExampleRows -> QS.Proofs.QuarticRigidityFullLower
+    QS.Data.QuarticRigidityFullBasis
+    QS.Data.QuarticRigidityFullLowerJets
+    QS.Data.QuarticRigidityFullRaw
+    QS.Data.QuarticRigidityHalfBasis
+    QS.Data.QuarticRigidityHalfLowerJets
+    QS.Data.QuarticRigidityHalfPivots
+    QS.Data.QuarticRigidityHalfRaw
+    QS.Data.QuarticRigidityHalfTests
+    QS.Proofs.QuarticRigidityChart
+    QS.Proofs.QuarticRigidityCoefficients
+    QS.Proofs.QuarticRigidityColumns
+    QS.Proofs.QuarticRigidityFifth
+    QS.Proofs.QuarticRigidityFullLower
+    QS.Proofs.QuarticRigidityInputs
+    QS.Proofs.QuarticRigidityRaw
+    QS.Proofs.QuarticRigidityRecode
+    QS.Proofs.QuarticRigidityRecurrence
+    QS.Proofs.QuarticRigidityTests
+    QS.Proofs.QuarticRigidityTop
+PASS
