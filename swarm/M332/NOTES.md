@@ -1,4 +1,4 @@
-STATUS 12:22 | now: committing stage 2, then cluster request M332/build | since last: 19π cleanup done (evaluators retired, shared numerators, Chart.pos and Tag.A dropped, narrower imports), CALCULATIONS.md joined; local build of the 27 affected 19π modules passed (676 s, 3.5 GB) | next: REQ build, jac patch as last commit, replay.sh
+STATUS 12:25 | now: URGENT: REQ build (swarm/M332/cluster/README.md: before/after Lake times and axioms of 26C, 23F, 23H, 19π at 1a2dc51 on a copy of the int-end cache; 2 cores, 128 GiB, 3 h) | since last: stages 1-2 committed, all generators replay byte for byte, register 450 rows 0 failures | next: jac patch as last commit, result.md
 
 # M332 notes
 
