@@ -19,8 +19,8 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
 - Checkout `~/orcd/scratch/orch/mhd` (branch `swarm`): push, then pull there before every submission; a job runs the
   scripts the checkout holds when it starts. Inputs `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`.
 - Conda env `qs`: python-flint, sympy, numpy, Singular, FLINT headers. msolve builds in `~/opt`, one per CPU type.
-- Scratch and pool (`~/orcd/pool`) have 1 TB per user each; `df` does not show it, a full quota shows only as "Disk
-  quota exceeded" and makes every job writing there fail. Checkpoint images fill it.
+- Scratch and pool (`~/orcd/pool`) have 1 TB per user each and a limit of 1 M files; `df` does not show it, a full
+  quota shows only as "Disk quota exceeded" and makes every job writing there fail.
 
 ## Partitions and limits
 
