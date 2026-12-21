@@ -1,0 +1,61 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p444633-i21096657.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+⚠ [4593/4875] Replayed QS.Proofs.ThirdSpeedExclusion
+warning: QS/Proofs/ThirdSpeedExclusion.lean:9:8: declaration uses `sorry`
+⚠ [4601/4875] Replayed QS.Proofs.ConicFifthSlots
+warning: QS/Proofs/ConicFifthSlots.lean:9:8: declaration uses `sorry`
+⚠ [4605/4875] Replayed QS.Proofs.FullSpeedTest
+warning: QS/Proofs/FullSpeedTest.lean:9:8: declaration uses `sorry`
+⚠ [4609/4875] Replayed QS.Proofs.HalfSpeedTest
+warning: QS/Proofs/HalfSpeedTest.lean:9:8: declaration uses `sorry`
+⚠ [4613/4875] Replayed QS.Proofs.PressureP5Rigidity
+warning: QS/Proofs/PressureP5Rigidity.lean:9:8: declaration uses `sorry`
+⚠ [6016/6030] Replayed QS.Proofs.EarlyPairConic
+warning: QS/Proofs/EarlyPairConic.lean:9:8: declaration uses `sorry`
+⚠ [6020/6030] Replayed QS.Proofs.ConicCubicFrequency
+warning: QS/Proofs/ConicCubicFrequency.lean:9:8: declaration uses `sorry`
+⚠ [6024/6030] Replayed QS.Proofs.CubicPairConic
+warning: QS/Proofs/CubicPairConic.lean:9:8: declaration uses `sorry`
+⚠ [6028/6030] Replayed QS.Proofs.CubicFirstConic
+warning: QS/Proofs/CubicFirstConic.lean:9:8: declaration uses `sorry`
+ThirdSpeedExclusion : Prop
+ConicFifthSlots : Prop
+FullSpeedTest : Prop
+HalfSpeedTest : Prop
+PressureP5Rigidity : Prop
+EarlyPairConic : Prop
+ConicCubicFrequency : Prop
+CubicPairConic : Prop
+CubicFirstConic : Prop
+'QS.ThirdSpeedExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.EarlyPairConic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicCubicFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicPairConic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstConic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.HasConicTypeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.HasLowerWaveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.ConicExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthSlots.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthSlots.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthSlots.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.Pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthValues.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthValues.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.FifthValues.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.hasConicOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.EarlyPairConic.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.ConicCubicFrequency.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.CubicPairConic.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CubicFirstConic : Prop
+CubicPairConic : Prop
+EXIT 0

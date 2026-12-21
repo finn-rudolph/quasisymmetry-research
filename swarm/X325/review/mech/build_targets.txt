@@ -1,0 +1,21 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p444633-i21096657.scope, whose cap of 4096 MB is the share (SW_MEM_GB does not apply)
+⚠ [4593/4859] Replayed QS.Proofs.ThirdSpeedExclusion
+warning: QS/Proofs/ThirdSpeedExclusion.lean:9:8: declaration uses `sorry`
+⚠ [4601/4859] Replayed QS.Proofs.ConicFifthSlots
+warning: QS/Proofs/ConicFifthSlots.lean:9:8: declaration uses `sorry`
+⚠ [4605/4859] Replayed QS.Proofs.FullSpeedTest
+warning: QS/Proofs/FullSpeedTest.lean:9:8: declaration uses `sorry`
+⚠ [4609/4859] Replayed QS.Proofs.HalfSpeedTest
+warning: QS/Proofs/HalfSpeedTest.lean:9:8: declaration uses `sorry`
+⚠ [4613/4859] Replayed QS.Proofs.PressureP5Rigidity
+warning: QS/Proofs/PressureP5Rigidity.lean:9:8: declaration uses `sorry`
+⚠ [6016/6029] Replayed QS.Proofs.EarlyPairConic
+warning: QS/Proofs/EarlyPairConic.lean:9:8: declaration uses `sorry`
+⚠ [6019/6029] Replayed QS.Proofs.ConicCubicFrequency
+warning: QS/Proofs/ConicCubicFrequency.lean:9:8: declaration uses `sorry`
+⚠ [6023/6029] Replayed QS.Proofs.CubicPairConic
+warning: QS/Proofs/CubicPairConic.lean:9:8: declaration uses `sorry`
+⚠ [6027/6029] Replayed QS.Proofs.CubicFirstConic
+warning: QS/Proofs/CubicFirstConic.lean:9:8: declaration uses `sorry`
+Build completed successfully (6029 jobs).
+EXIT 0

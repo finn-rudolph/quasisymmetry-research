@@ -1,0 +1,29 @@
+raw 1 [('H', 388), ('L', 496)]
+type 1 Q5 K powers -8 to 4, b degree 1
+type 1 C52 K powers -6 to 4, b degree 1
+type 1 C53 K powers -5 to 4, b degree 1
+H verified, denominator 270, max low-64 multiplicity 36
+L verified, denominator 540, max low-64 multiplicity 94
+raw 2 [('B', 90)]
+type 2 Q5 K powers -10 to 4, b degree 1
+type 2 C52 K powers -8 to 4, b degree 1
+type 2 C53 K powers -7 to 4, b degree 1
+B verified, denominator 60, max low-64 multiplicity 35
+generated 6fee86a1dcda86188a545dfac95ad6e9b18a17f9fef98ddabf53b1a7272380d1 71186 bytes
+on disk   6fee86a1dcda86188a545dfac95ad6e9b18a17f9fef98ddabf53b1a7272380d1 71186 bytes
+IDENTICAL
+raw 1 [('H', 388), ('L', 496)]
+type 1 Q5 K powers -8 to 4, b degree 1
+type 1 C52 K powers -6 to 4, b degree 1
+type 1 C53 K powers -5 to 4, b degree 1
+H verified, denominator 270, max low-64 multiplicity 36
+H denominator 270 terms 388
+L verified, denominator 540, max low-64 multiplicity 94
+L denominator 540 terms 496
+raw 2 [('B', 90)]
+type 2 Q5 K powers -10 to 4, b degree 1
+type 2 C52 K powers -8 to 4, b degree 1
+type 2 C53 K powers -7 to 4, b degree 1
+B verified, denominator 60, max low-64 multiplicity 35
+B denominator 60 terms 90
+EXIT 0

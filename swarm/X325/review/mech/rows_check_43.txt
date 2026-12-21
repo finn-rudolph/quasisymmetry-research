@@ -1,0 +1,37 @@
+26C witness: type 4/3, U = V = 1, B04 = 0
+    Q2/n     = 0
+    C32      = 0
+    Q3/(2n)  = 0
+    C42      not 0 (5 terms)
+    C43      not 0 (5 terms)
+    Q4/(3n)  not 0 (7 terms)
+    P4 holds and P5 fails: True
+25C/25F witness: type 4/3, U = 0, V = 4 om^3/243, B04 = -3864195/2611456
+    Q2/n     = 0
+    C32      = 0
+    Q3/(2n)  = 0
+    C42      not 0 (2 terms)
+    C43      = 0
+    Q4/(3n)  not 0 (3 terms)
+    constant even coefficient of C42: -2382349/1213515 t^3  (about -31.3124729722)
+    the lane's logged value in the same field: -2382349/1213515 t^3  (about -31.3124729722); equal: True
+    P4 and C43 = 0 with (3,3) active, C42 not 0: True
+19π with B03 = 3/7 instead of 0 (the fixed polynomials do not contain B03):
+type 1 seed 1 wave True uppers True: A=8/5 om=-3/2 n=-3/2 I2=3/2 j2=3/4 U=6/5 V=3/5
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-8, 4), odd (-8, 3)
+    C52  K range even (-6, 4), odd (-6, 3)
+    C53  K range even (-5, 4), odd (-5, 3)
+    H: rows -41364213649844139/392000000 | FifthValues -844224250224411/8000000 | DIFFERENT
+    L: rows 3418733701830827/39200000 | FifthValues 69847879284923/800000 | DIFFERENT
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+type 2 seed 1 wave True uppers True: A=8/5 om=-3/2 n=-3 I2=3/2 j2=3/4 U=6/5 V=3/5
+    unit tests pass: transport of all six pairs, Riccati row, pivot rows C21..C51
+    Q5   K range even (-10, 4), odd (-10, 3)
+    C52  K range even (-8, 4), odd (-8, 3)
+    C53  K range even (-7, 4), odd (-7, 3)
+    B: rows -1767372458643/140000 | FifthValues -252438872949/20000 | DIFFERENT
+    P5 holds at this random point: False (not needed: the identity before P5 is what is tested)
+    identity still holds with B03 not 0: type 1 False, type 2 False
+REFEREE CONTROLS AS EXPECTED
+EXIT 0
