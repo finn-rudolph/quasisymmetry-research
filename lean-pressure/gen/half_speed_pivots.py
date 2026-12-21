@@ -6,7 +6,7 @@ Replay after half_speed_test.py and projected_half_convert.py:
 The ordering is X324 chain_check.txt, type 2, with η = −b. The final
 identities do not require solving for B21, B13, B31 or U. B03 stays free.
 """
-from conic_pivots import Pivots, b, define, digit, index, lower, mon, write
+from conic_pivots import Pivots, b, define, fifth_poly, index, lower, mon, write
 
 
 EARLY = [('Q2', 0, 1, 'B11'), ('Q2', 1, 0, 'B02'), ('C32', 1, 0, 'J2'),
@@ -19,12 +19,7 @@ LATE = [('C43', 0, 1, 'B04'), ('C42', 1, 0, 'B22'),
 def fifth():
     """FifthValues.coeffB (60 B) expressed in the Conic.base variables."""
     inputs = b.lean_defs(b.LP / 'QS/Defs/ConicFifthValues.lean')
-    codes = [0, 1, 2, 3, 4] + list(map(index, [
-        'V', 'U', 'I4', 'PP', 'PP2', 'J2', 'B20', 'B11', 'B02', 'B30', 'B21', 'B12',
-        'B40', 'B31', 'B22', 'B13', 'B04']))
-    data = b.parse_terms(inputs['coeffB'])
-    assert len(set(codes)) == len(codes) and max(data) < 256**len(codes)
-    return {sum(digit(m, i)*mon(j) for i, j in enumerate(codes)): c for m, c in data.items()}
+    return fifth_poly(b.parse_terms(inputs['coeffB']))
 
 
 def half(convert):

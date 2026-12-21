@@ -25,6 +25,15 @@ def index(name):
     return 20 + 6*int(name[1]) + int(name[2])
 
 
+def fifth_poly(data):
+    """Conic.fifthPoly: move a numerator of 19π or a raw test into Conic.base."""
+    codes = [0, 1, 2, 3, 4] + list(map(index, [
+        'V', 'U', 'I4', 'PP', 'PP2', 'J2', 'B20', 'B11', 'B02', 'B30', 'B21', 'B12',
+        'B40', 'B31', 'B22', 'B13', 'B04']))
+    assert len(set(codes)) == len(codes) and max(data) < 256**len(codes)
+    return {sum(digit(m, i)*mon(j) for i, j in enumerate(codes)): c for m, c in data.items()}
+
+
 def divide(p, rules):
     """Successive division by already solved variables and the two guards."""
     qs = []
