@@ -28,15 +28,18 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
-  - **X325** (statements) ENDED 06:11: all ten drafted at 10d83f5. Batch 1 (D1, D2, 26C) FAITHFUL (Fable xhigh Agent)
-    and **frozen**, merged 06:37 from branch `X325-b1` (cut at 29e70de in `~/Code/mhd_wt/X325-rev1`). The whole lane:
-    `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9). On merging X325 later, keep the frozen
-    rows of PressureConic and ThirdSpeedExclusion in STATEMENTS.md. Freeze the rest on FAITHFUL; then the proof
-    writers of 19π, 23F, 23H, 29′, 25E, 25F, 25C, 26′ (Astra xhigh) and the assembly A.
-  - **X328** (T1: 26C proof, Astra xhigh, 12-13, 5 h; M331 was stopped at launch for it, the user) since 06:40.
-    It writes `WAIT M330` when it needs M330's chain: then merge M330 and merge `swarm` into X328's branch.
-  - **M330 ended → `PRESSURE_REVIEW_FOCUS="..." swarm/ORCH/pressure_proof_review.sh M330`** (Astra xhigh; the user,
-    06:40): the focus asks also for missed simplifications, redundancies and a better conceptual organization.
+  - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
+    `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
+    for the user"; split as NL2a recommended). Then freeze them and start A (assembly) and C1, Astra xhigh.
+  - **X328** (T1: 26C, Astra xhigh, 12-13) since 06:42. FRAMEWORK READY at 5544a9a: its six `QS/Lib/Conic*` modules and
+    two generators are on swarm (07:06). M330 merged into X328's branch (0601823). Cluster X328/jets 33925534 (M1).
+  - **X329** (T2: 23F, 8-9) since 07:07 and **X330** (T3: 23H, 14-15) since 07:09, Astra xhigh, on the framework. Each
+    writes `WAIT M330` when it needs M330's chains: merge M330 into its branch (as for X328), or swarm after M330's merge.
+    REQ rows of worktree lanes sit in their own JOBS: they flag `URGENT: REQ` in the status line.
+  - **Next proof writers:** P19π when X324's NL1b is READY (Astra persistent or xhigh); A and C1 after decision 1;
+    C2 after C1 and T1; D0 only if M4 (33921400) shows rebuilds.
+  - **M330** ENDED 06:56 (harvest done, B₀₃-free chains). Astra xhigh review since 06:57 (`codex_referee_M330`; the user's
+    focus: also simplifications, redundancies, organization). Merge into swarm after it.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
