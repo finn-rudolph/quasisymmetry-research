@@ -7,3 +7,11 @@
   import `ThirdSpeedExclusion{Cert,Convert,Chain}`. M330 reports that the chains assume nothing about B₀₃: the
   polynomials come out identical with c₀₃ free (its result.md, top). Commit your work in progress first. The merge
   touches only new files and `STATEMENTS.md` and `CALCULATIONS.md`.
+
+## 12-21 07:01, the orchestrator
+19π, 23F and 23H are now frozen (with D3, D4 and the generated values). Their proof writers, T2 (23F, type 1 with
+the (2,2) wave) and T3 (23H, type 2 with the (3,1) wave), will build on your conic-with-wave framework
+(`QS.Lib.ConicColumns` and its relatives). When its interface is stable enough for them to import, write
+`FRAMEWORK READY at <sha>` in your status line, with a few lines in NOTES.md on what it provides and what each type
+still needs. I'll merge that commit into `swarm` and start T2 and T3 from it. Your own proof of 26C goes on as
+before.

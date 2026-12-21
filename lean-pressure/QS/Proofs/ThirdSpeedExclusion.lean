@@ -39,17 +39,17 @@ private theorem rows (h : Arc d J .third A w l₀ U V) (hp : Pressure.P5 d J) :
     ((three_ok h).mono (by decide)) le_rfl (by decide)
   have t4 := rep_terminal (input_ok h (m := 4) (by decide) (by decide))
     ((four_ok h).mono (by decide)) le_rfl (by decide)
-  have hc3 := Bool.and_eq_true.mp checks3
-  have hc4 := Bool.and_eq_true.mp checks4
-  have hc4' := Bool.and_eq_true.mp hc4.1
+  have hc3 := checks3
+  have hc4 := checks4
+  simp only [Bool.and_eq_true] at hc3 hc4
   exact ⟨column_zero h (by decide) t2 checks2
       (q_zero h (by decide) fun l hl => (hp.1.2 l hl).1),
     column_zero h (by decide) t3 hc3.1
       (q_zero h (by decide) fun l hl => (hp.1.2 l hl).2.2),
     column_zero h (by decide) t3 hc3.2 fun l hl => (hp.1.2 l hl).2.1,
-    column_zero h (by decide) t4 hc4'.1
+    column_zero h (by decide) t4 hc4.1.1
       (q_zero h (by decide) fun l hl => (hp.2 l hl).2.2),
-    column_zero h (by decide) t4 hc4'.2 fun l hl => (hp.2 l hl).1,
+    column_zero h (by decide) t4 hc4.1.2 fun l hl => (hp.2 l hl).1,
     column_zero h (by decide) t4 hc4.2 fun l hl => (hp.2 l hl).2.1⟩
 
 /-- Conditions still needed after the P4 pivots. -/
@@ -65,7 +65,7 @@ private structure Lower (x : ℕ → ℝ) : Prop where
   i4 : eval x solveI4 = 0
   b30 : eval x solveB30 = 0
 
-/-- P4 gives seven pivots and two univariate-in-K coefficients. -/
+/-- P4 gives seven pivots and two K⁻¹ coefficients. -/
 private theorem lower (h : Arc d J .third A w l₀ U V) (hne : J.Nonempty)
     (hj : IsPreconnected J) (hj2 : d.profiles.j₂ = 0) (r : Rows d J A w U V) :
     let x := base d A w U V
