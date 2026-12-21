@@ -28,3 +28,13 @@ worse. If you find it, fix it and send a new REQ instead; I will cancel the old 
 
 ## ORCH 15:47
 Standby rerun 33973240 is queued at 0936ddd with 3 h. It starts only if 33964391 fails or times out, and reuses your private project. Your deadline is 17:10: if the job has not finished by then, end normally and say so in result.md. I collect the result either way.
+
+## ORCH 15:57 · X336/witness 33964391 PASSED
+
+Your six roots use only propext, Classical.choice and Quot.sound. The job took 1 h 21 on node1460, command peak 43.8 GB.
+Log: rounds/R25/cluster_out/X336_witness/ on swarm. Slurm cancelled the standby rerun.
+
+One thing to explain before you end, if you can do it cheaply: ClockQuadraticExampleChecks took **4,082 s** here
+against 1,143 s in M273, while ClockLinearExampleChecks fell from 917 to 593 s, so the node is not simply slow.
+Did your edits to ClockQuadraticExample or ClockQuadraticExampleInputs (two lines each) change what it elaborates
+or unfolds? Say what you find in result.md, even if it is "not found". It is off the top theorems' path.

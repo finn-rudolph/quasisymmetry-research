@@ -259,4 +259,14 @@ QS.Proofs.ParticularConics_witness 19 of 101
     QS.Proofs.QuarticRigidityRecurrence
     QS.Proofs.QuarticRigidityTests
     QS.Proofs.QuarticRigidityTop
+
+Timing diagnostic for the clock reductions
+QS.Proofs.ClockQuadraticExampleChecks 47 unchanged since M273 at lane base, 38 after X336
+  Removed: QS.Lib.QuarticRigidityCheck QS.Lib.QuarticRigidityProject QS.Proofs.QuarticRigidityChart QS.Proofs.QuarticRigidityCoefficients QS.Proofs.QuarticRigidityConstancy QS.Proofs.QuarticRigidityLower QS.Proofs.QuarticRigidityRaw QS.Proofs.QuarticRigidityTests QS.Proofs.QuarticRigidityTop QS.Proofs.QuarticRigidityTransport
+  Added: QS.Lib.QuarticExampleChart
+  Changed in both closures: lean-pressure/QS/Lib/ClockQuadraticExample.lean
+QS.Proofs.ClockLinearExampleChecks 48 unchanged since M273 at lane base, 39 after X336
+  Removed: QS.Lib.QuarticRigidityCheck QS.Lib.QuarticRigidityProject QS.Proofs.QuarticRigidityChart QS.Proofs.QuarticRigidityCoefficients QS.Proofs.QuarticRigidityConstancy QS.Proofs.QuarticRigidityLower QS.Proofs.QuarticRigidityRaw QS.Proofs.QuarticRigidityTests QS.Proofs.QuarticRigidityTop QS.Proofs.QuarticRigidityTransport
+  Added: QS.Lib.QuarticExampleChart
+  Changed in both closures: lean-pressure/QS/Lib/ClockQuadraticExample.lean
 PASS

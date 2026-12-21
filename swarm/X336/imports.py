@@ -101,4 +101,21 @@ for root in others:
         print(" ", m, "->", dep)
     for m in sorted(reachable & removed):
         print("   ", m)
+
+print("\nTiming diagnostic for the clock reductions")
+cache = "621db2e"  # M273's audited input, job 33707756.
+for stem in ["ClockQuadraticExampleChecks", "ClockLinearExampleChecks"]:
+    root = "QS.Proofs." + stem
+    before = check.closure(prior, [root])
+    after = check.closure(graph, [root])
+    files = [str(project / check.file_of(m)) for m in sorted(before)]
+    assert not git("diff", "--name-only", cache, base, "--", *files)
+    common = [str(project / check.file_of(m)) for m in sorted(before & after)]
+    changes = git("diff", "--name-only", base, "--", *common).splitlines()
+    assert changes == ["lean-pressure/QS/Lib/ClockQuadraticExample.lean"]
+    assert "QS.Proofs.ClockQuadraticExampleInputs" not in before | after
+    print(root, len(before), "unchanged since M273 at lane base,", len(after), "after X336")
+    print("  Removed:", *sorted(before - after))
+    print("  Added:", *sorted(after - before))
+    print("  Changed in both closures:", *changes)
 print("PASS")
