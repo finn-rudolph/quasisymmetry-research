@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.PreferredHelicity
+public import QS.Defs.RegularBand
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
@@ -25,14 +26,37 @@ Fix a leaf `S` and a primitive representation `(X, M, N, b)`.
 * With coprime core windings `(k₁, k₂)` (a meridian exists) this forces `(k₁, k₂) = ±(M, -N)`
   and a unimodular winding matrix, so an integral change of basis gives the preferred marking.
 
+The argument reads only `PreferredSetting`: an open domain with nowhere-zero field and a
+magnetic axis, a regular label off the axis and the joint atlas of 01. Angular fillings give it
+(`PreferredSetting.of_angular`), and so do quasisymmetric fillings through B1 (lane M282, B5).
+`PreferredChart_main` and `PreferredChart_marked` need only a joint chart, not a phase; B5
+uses them on leaves of constant strength.
+
 The leaf avoids the rotation line by a half-turn argument (`PreferredLeaf_offAxis`).
-For the meridian, `PreferredAtlas.move` transports a small normal circle through
+For the meridian, `PreferredAtlas.move_of` transports a small normal circle through
 the joint atlas of 01. The winding stays +1 by `PreferredWinding_transfer`.
 The independent planar result is `QS.PlaneMeridian_plane` in `QS.Proofs.PlaneMeridian`. -/
 
 namespace QS
 
 open Real
+
+/-- What the per-leaf argument of 42 reads from a filling: an open domain with nowhere-zero
+field and a magnetic axis, a regular label off the axis and the joint atlas of 01 there.
+Angular fillings (`of_angular`, for 42) and quasisymmetric fillings (through B1, for B5)
+provide it. -/
+public structure PreferredSetting (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ) :
+    Prop where
+  isOpen : IsOpen U
+  nonzero : ∀ x ∈ U, B x ≠ 0
+  axis : IsMagneticAxis U Γ B
+  label : IsRegularLabel (U \ Γ) B p s I
+  atlas : HasJointAtlas (U \ Γ) B s I
+
+/-- An angular filling provides the setting of 42. -/
+public theorem PreferredSetting.of_angular {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
+    {I : Set ℝ} (hF : IsAngularFilling U Γ B p s I) : PreferredSetting U Γ B p s I :=
+  ⟨hF.equilibrium.isOpen, hF.equilibrium.nonzero, hF.axis, hF.label, PreferredAtlas.atlas hF⟩
 
 /-! ### Avoiding the rotation line -/
 
@@ -45,7 +69,7 @@ theorem PreferredHalfTurn_vec (e y : E3) : rotateVector e π y = (2 * inner ℝ 
 /-- A leaf avoids the rotation line. At a point of the line the half-turn fixes the point, so
 `B` and `∇s` are both parallel to the line, contradicting `B · ∇s = 0` with both nonzero. -/
 theorem PreferredLeaf_offAxis : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-    IsAngularFilling U Γ B p s I →
+    PreferredSetting U Γ B p s I →
       ∀ (o e : E3) (r : ℝ), IsAxisCircle Γ o e r → IsRotationSymmetry U Γ B s I o e →
         ∀ t ∈ I, ∀ d : E3, ‖d‖ = 1 → inner ℝ d e = 0 →
           ∀ x ∈ leaf (U \ Γ) s t, azimuthProjection o e d x ≠ 0 := by
@@ -125,7 +149,7 @@ theorem PreferredLeaf_offAxis : ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 �
   have htan := hF.label.tangent x hxU
   rw [hB, hG, real_inner_smul_left, real_inner_smul_right, hee, mul_one] at htan
   rcases mul_eq_zero.1 htan with h0 | h0
-  · exact hF.equilibrium.nonzero x hxU.1 (by rw [hB, h0, zero_smul])
+  · exact hF.nonzero x hxU.1 (by rw [hB, h0, zero_smul])
   · exact hF.label.regular x hxU (by rw [hG, h0, zero_smul])
 
 /-! ### Windings and arguments -/
@@ -590,7 +614,7 @@ theorem PreferredRotation_neg {U Γ : Set E3} {B : E3 → E3} {s : E3 → ℝ} {
 
 /-- On the circle the field is a nonzero multiple of the tangent `e × d`. -/
 theorem PreferredAxis_field {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
-    {r : ℝ} (hF : IsAngularFilling U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) {d : E3}
+    {r : ℝ} (hF : PreferredSetting U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) {d : E3}
     (hd : ‖d‖ = 1) (hde : inner ℝ d e = 0) : inner ℝ (B (o + r • d)) (cross e d) ≠ 0 := by
   obtain ⟨hΓU, γ, L, hγ, hrange, hder⟩ := hF.axis
   obtain ⟨he, hr, hΓeq⟩ := hΓ
@@ -628,11 +652,11 @@ theorem PreferredAxis_field {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {
   intro hzero
   have hframe := eq_frame_sum he hd (by rw [real_inner_comm]; exact hde) (B (o + r • d))
   rw [hzero, hB, h1, h2', zero_smul, zero_smul, zero_smul, add_zero, add_zero] at hframe
-  exact hF.equilibrium.nonzero _ (hΓU hx0) (hB.trans hframe)
+  exact hF.nonzero _ (hΓU hx0) (hB.trans hframe)
 
 /-- A unit vector normal to `e`, taken from the circle. -/
 theorem PreferredAxis_direction {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
-    {r : ℝ} (hF : IsAngularFilling U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) :
+    {r : ℝ} (hF : PreferredSetting U Γ B p s I) (hΓ : IsAxisCircle Γ o e r) :
     ∃ d : E3, ‖d‖ = 1 ∧ inner ℝ d e = 0 := by
   obtain ⟨-, γ, L, -, hrange, -⟩ := hF.axis
   have hx : γ 0 ∈ Γ := hrange ▸ Set.mem_range_self 0
@@ -662,7 +686,7 @@ theorem PreferredMeridian_core {o e d : E3} (he : ‖e‖ = 1) (hd : ‖d‖ = 1
 /-- A small normal circle in the punctured filling, with counterclockwise
 core projection in the plane of (radial displacement, signed height). -/
 theorem PreferredMeridian_small {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r) :
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r) :
     ∃ γ : ℝ → E3, Continuous γ ∧ (∀ v, γ v ∈ U \ Γ) ∧ Function.Periodic γ (2 * π) ∧
       HasWinding (fun v => coreProjection o e r (γ v)) 1 := by
   obtain ⟨d, hd, hde⟩ := PreferredAxis_direction hF hΓ
@@ -675,7 +699,7 @@ theorem PreferredMeridian_small {U Γ : Set E3} {B : E3 → E3} {p s : E3 → �
     · rw [eq, real_inner_smul_left, hde, mul_zero]
     · rw [eq, norm_smul, hd, mul_one, Real.norm_eq_abs, abs_of_pos hΓ.2.1]
   have ho : IsOpen {w : ℝ × ℝ | φ w ∈ U ∧ 0 < r + w.1} :=
-    (hF.equilibrium.isOpen.preimage hφ).inter
+    (hF.isOpen.preimage hφ).inter
       (isOpen_lt continuous_const (continuous_const.add continuous_fst))
   obtain ⟨δ, hδ, hb⟩ := Metric.isOpen_iff.mp ho 0 ⟨hF.axis.1 hbase, by simpa using hΓ.2.1⟩
   obtain ⟨ε, hε, hεδ⟩ := exists_between hδ
@@ -707,12 +731,12 @@ theorem PreferredMeridian_small {U Γ : Set E3} {B : E3 → E3} {p s : E3 → �
 /-- Every leaf carries a loop of core winding +1. No rotation symmetry is
 needed here. The sign of the preferred marking is fixed separately below. -/
 theorem PreferredLeaf_meridian {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
     {t : ℝ} (ht : t ∈ I) :
     ∃ h : ℝ → E3, Continuous h ∧ (∀ v, h v ∈ leaf (U \ Γ) s t) ∧
       Function.Periodic h (2 * π) ∧ HasWinding (fun v => coreProjection o e r (h v)) 1 := by
   obtain ⟨γ, hc, hγ, hp, hw⟩ := PreferredMeridian_small hF hΓ
-  obtain ⟨H, hH, hm, hper, hstart, hend⟩ := PreferredAtlas.move hF ht hc hγ hp
+  obtain ⟨H, hH, hm, hper, hstart, hend⟩ := PreferredAtlas.move_of hF.atlas hF.label ht hc hγ hp
   refine ⟨fun v => H (1, v), hH.comp (continuous_const.prodMk continuous_id), hend, hper 1, ?_⟩
   apply PreferredWinding_transfer ((PreferredCore_continuous o e r).comp hH)
     (fun z => PreferredCore_ne_zero hΓ (hm z).2)
@@ -738,23 +762,37 @@ theorem PreferredInt_main {M N p q k₁ k₂ n₁ n₂ : ℤ} (hMN : IsCoprime M
     · left; linear_combination hZ
     · right; linear_combination -hZ
 
+/-- With coprime core windings, an orbit of zero core winding and azimuth one makes the
+winding matrix unimodular. No phase enters. -/
+theorem PreferredInt_det {p q k₁ k₂ n₁ n₂ : ℤ} (hk : IsCoprime k₁ k₂)
+    (hW : p * k₁ + q * k₂ = 0) (hZ : p * n₁ + q * n₂ = 1) :
+    k₁ * n₂ - k₂ * n₁ = 1 ∨ k₁ * n₂ - k₂ * n₁ = -1 := by
+  have hpq : IsCoprime p q := ⟨n₁, n₂, by linear_combination hZ⟩
+  have core := JointBoozer.pair_of_parallel hpq.symm.neg_right hk (by linear_combination hW)
+  rcases core with ⟨e, f⟩ | ⟨e, f⟩ <;> rw [e, f]
+  · left; linear_combination hZ
+  · right; linear_combination -hZ
+
 /-! ### One representation -/
 
-/-- The circle data for one leaf and one primitive representation. -/
-theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
-    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3} {M N : ℤ}
-    {b : ℝ → ℝ} (hrep : IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b) {d : E3}
+/-- The circle data for one leaf and one joint chart: the windings `(k₁, k₂)` of the core
+projection and `(n₁, n₂)` of the azimuth, and the lattice point `(P, Q)` reached by lifting
+the rotation orbit through `X 0`. The core pair is coprime (a meridian exists), the orbit has
+core winding `0` and azimuth `1`, and every primitive phase `(M, N)` of this chart is
+constant along the orbit, `M P = N Q`. The chart need not carry a nonconstant phase. -/
+theorem PreferredChart_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf (U \ Γ) s t) B s X) {d : E3}
     (hd : ‖d‖ = 1) (hde : inner ℝ d e = 0) :
-    ∃ k₁ k₂ n₁ n₂ : ℤ,
+    ∃ k₁ k₂ n₁ n₂ P Q : ℤ,
       (∀ a c : ℤ, HasWinding (fun τ => coreProjection o e r (X ((a : ℝ) * τ, (c : ℝ) * τ)))
         (a * k₁ + c * k₂)) ∧
       (∀ a c : ℤ, HasWinding (fun τ => azimuthProjection o e d (X ((a : ℝ) * τ, (c : ℝ) * τ)))
         (a * n₁ + c * n₂)) ∧
-      ((k₁ = M ∧ k₂ = -N) ∨ (k₁ = -M ∧ k₂ = N)) ∧
-      (k₁ * n₂ - k₂ * n₁ = 1 ∨ k₁ * n₂ - k₂ * n₁ = -1) := by
+      IsCoprime k₁ k₂ ∧ P * k₁ + Q * k₂ = 0 ∧ P * n₁ + Q * n₂ = 1 ∧
+      ∀ (M N : ℤ) (b : ℝ → ℝ), HasPrimitivePhase B X M N b → M * P - N * Q = 0 := by
   set S := leaf (U \ Γ) s t with hS
-  obtain ⟨hX, hph⟩ := hrep
   have he : ‖e‖ = 1 := hΓ.1
   have hXc : Continuous X := hX.contDiff.continuous
   have hXS : ∀ u, X u ∈ S := fun u => hX.range_eq ▸ Set.mem_range_self u
@@ -804,7 +842,8 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
       simp only [hgZ, hcX v hv, hγ, PreferredRot_azimuth he hde])
     exact this
   -- the waveform along the orbit
-  have hB : M * P - N * Q = 0 := by
+  have hB : ∀ (M N : ℤ) (b : ℝ → ℝ), HasPrimitivePhase B X M N b → M * P - N * Q = 0 := by
+    intro M N b hph
     by_contra hne
     obtain ⟨hcop, hper, ⟨u₁, u₂, hne'⟩, hval⟩ := hph
     set f : ℝ → ℝ := fun v => (M : ℝ) * (c v).1 - (N : ℝ) * (c v).2 with hf
@@ -832,7 +871,6 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
         exact_mod_cast Int.one_le_abs hne
       nlinarith [pi_pos]
     exact hne' (PreferredPhase_const hper (by positivity) hfc hconst hjump u₁ u₂)
-  have hMN := JointBoozer.isCoprime_of_coprime hph.1
   -- a meridian on the leaf makes the core windings coprime
   have hk : IsCoprime k₁ k₂ := by
     obtain ⟨h, hhc, hhS, hp, hwind⟩ := PreferredLeaf_meridian hF hΓ ht
@@ -852,13 +890,31 @@ theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I 
       · beta_reduce
         rw [← hcX' v hv]; exact hAWrep (c' v)
     exact ⟨a, b', (PreferredWinding_unique hwind hloop).symm⟩
-  exact ⟨k₁, k₂, n₁, n₂, hWwind, hZwind, PreferredInt_main hMN hk hB hW hZ⟩
+  exact ⟨k₁, k₂, n₁, n₂, P, Q, hWwind, hZwind, hk, hW, hZ, hB⟩
+
+/-- The circle data for one leaf and one primitive representation. -/
+theorem PreferredRep_main {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3} {M N : ℤ}
+    {b : ℝ → ℝ} (hrep : IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b) {d : E3}
+    (hd : ‖d‖ = 1) (hde : inner ℝ d e = 0) :
+    ∃ k₁ k₂ n₁ n₂ : ℤ,
+      (∀ a c : ℤ, HasWinding (fun τ => coreProjection o e r (X ((a : ℝ) * τ, (c : ℝ) * τ)))
+        (a * k₁ + c * k₂)) ∧
+      (∀ a c : ℤ, HasWinding (fun τ => azimuthProjection o e d (X ((a : ℝ) * τ, (c : ℝ) * τ)))
+        (a * n₁ + c * n₂)) ∧
+      ((k₁ = M ∧ k₂ = -N) ∨ (k₁ = -M ∧ k₂ = N)) ∧
+      (k₁ * n₂ - k₂ * n₁ = 1 ∨ k₁ * n₂ - k₂ * n₁ = -1) := by
+  obtain ⟨k₁, k₂, n₁, n₂, P, Q, hWw, hZw, hk, hW, hZ, hB⟩ :=
+    PreferredChart_main hF hΓ hR ht hrep.1 hd hde
+  exact ⟨k₁, k₂, n₁, n₂, hWw, hZw,
+    PreferredInt_main (JointBoozer.isCoprime_of_coprime hrep.2.1) hk (hB M N b hrep.2) hW hZ⟩
 
 /-! ### One leaf -/
 
 /-- Part 2 for one representation, for either normal. -/
-theorem PreferredRep_windings {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+public theorem PreferredRep_windings {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
     (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3} {M N : ℤ}
     {b : ℝ → ℝ} (hrep : IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b) :
     HasWindingPair (coreProjection o e r) X M (-N) ∨
@@ -871,13 +927,15 @@ theorem PreferredRep_windings {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
   · exact Or.inl h1
   · exact Or.inr h1
 
-/-- Part 1: a primitive representation in the preferred marking. -/
-theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
-    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) :
-    ∃ (X : ℝ × ℝ → E3) (M N : ℤ) (b : ℝ → ℝ),
-      IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b ∧ IsPreferredMarking B o e r X := by
-  obtain ⟨X, M, N, b, hrep⟩ := hF.angular t ht
+/-- Every joint chart on a leaf becomes preferred after an integral unimodular change of
+angles: the inverse winding matrix times diag(-1, 1). No phase enters. -/
+theorem PreferredChart_marked {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf (U \ Γ) s t) B s X) :
+    ∃ a b' c d : ℤ, (a * d - b' * c = 1 ∨ a * d - b' * c = -1) ∧
+      IsPreferredMarking B o e r
+        (fun u => X ((a : ℝ) * u.1 + (b' : ℝ) * u.2, (c : ℝ) * u.1 + (d : ℝ) * u.2)) := by
   obtain ⟨d, hd, hde⟩ := PreferredAxis_direction hF hΓ
   have hfield := PreferredAxis_field hF hΓ hd hde
   -- the normal `f` orienting the circle by `B`
@@ -889,15 +947,14 @@ theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
       · rw [cross_neg_left', inner_neg_right]; linarith
       · rw [inner_neg_right, hde, neg_zero]
     · exact ⟨e, Or.inl rfl, hpos, hΓ, hR, hde⟩
-  obtain ⟨k₁, k₂, n₁, n₂, hW, hZ, -, hdet⟩ := PreferredRep_main hF hΓf hRf ht hrep hd hdf
+  obtain ⟨k₁, k₂, n₁, n₂, P, Q, hW, hZ, hk, hWP, hZP, -⟩ :=
+    PreferredChart_main hF hΓf hRf ht hX hd hdf
+  have hdet := PreferredInt_det hk hWP hZP
   set δ : ℤ := k₁ * n₂ - k₂ * n₁ with hδ
   have hδ2 : δ * δ = 1 := by rcases hdet with h | h <;> rw [h] <;> norm_num
   -- The inverse winding matrix times diag(-1, 1) gives core winding -1
   -- on the first cycle and positive azimuth on the second.
-  refine ⟨fun u => X (((-(δ * n₂) : ℤ) : ℝ) * u.1 + ((-(δ * k₂) : ℤ) : ℝ) * u.2,
-      ((δ * n₁ : ℤ) : ℝ) * u.1 + ((δ * k₁ : ℤ) : ℝ) * u.2),
-    M * (-(δ * n₂)) - N * (δ * n₁), N * (δ * k₁) - M * (-(δ * k₂)), b,
-    PreferredChart_remark hrep _ _ _ _ ?_, f, d, hf, hd, hdf, hfpos, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  refine ⟨-(δ * n₂), -(δ * k₂), δ * n₁, δ * k₁, ?_, f, d, hf, hd, hdf, hfpos, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · rcases hdet with h | h
     · right; linear_combination δ ^ 2 * hδ - (δ ^ 2 + δ + 1) * h
     · left; linear_combination δ ^ 2 * hδ - (δ ^ 2 - δ + 1) * h
@@ -914,9 +971,35 @@ theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} 
     · funext τ; simp
     · linear_combination δ * hδ - hδ2
 
+/-- Part 1: a primitive representation in the preferred marking, from any primitive
+representation on the leaf. -/
+public theorem PreferredLeaf_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3} {M N : ℤ}
+    {b : ℝ → ℝ} (hrep : IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b) :
+    ∃ (X : ℝ × ℝ → E3) (M N : ℤ) (b : ℝ → ℝ),
+      IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b ∧ IsPreferredMarking B o e r X := by
+  obtain ⟨a, b', c, d, hdet, hpref⟩ := PreferredChart_marked hF hΓ hR ht hrep.1
+  exact ⟨_, _, _, b, PreferredChart_remark hrep a b' c d hdet, hpref⟩
+
+/-- Joint charts in the preferred marking, from any joint chart on the leaf. Used by B5 on
+leaves of constant strength. -/
+public theorem PreferredChart_exists {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+    (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3}
+    (hX : IsJointChart (leaf (U \ Γ) s t) B s X) :
+    ∃ Y : ℝ × ℝ → E3, IsJointChart (leaf (U \ Γ) s t) B s Y ∧ IsPreferredMarking B o e r Y := by
+  obtain ⟨a, b', c, d, hdet, hpref⟩ := PreferredChart_marked hF hΓ hR ht hX
+  refine ⟨_, ?_, hpref⟩
+  let L : Matrix (Fin 2) (Fin 2) ℤ := !![a, b'; c, d]
+  have hL : IsUnit L.det := by
+    rw [Matrix.det_fin_two, Int.isUnit_iff]
+    exact hdet
+  simpa [changeAngles, L] using JointBoozer.isJointChart_changeAngles hX hL 0
+
 /-- Part 2 in the preferred marking. -/
-theorem PreferredRep_marked {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (hF : IsAngularFilling U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
+public theorem PreferredRep_marked {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
+    (hF : PreferredSetting U Γ B p s I) {o e : E3} {r : ℝ} (hΓ : IsAxisCircle Γ o e r)
     (hR : IsRotationSymmetry U Γ B s I o e) {t : ℝ} (ht : t ∈ I) {X : ℝ × ℝ → E3} {M N : ℤ}
     {b : ℝ → ℝ} (hrep : IsPrimitiveRepresentation (leaf (U \ Γ) s t) B s X M N b)
     (hpref : IsPreferredMarking B o e r X) : (M = 1 ∨ M = -1) ∧ N = 0 := by
@@ -942,6 +1025,8 @@ end QS
 open QS in
 public theorem QS.PreferredHelicity.proof : QS.PreferredHelicity := by
   intro U Γ B p s I hF o e r hΓ hR t ht
-  refine ⟨PreferredLeaf_exists hF hΓ hR ht, fun X M N b hrep => ⟨?_, fun hpref => ?_⟩⟩
-  · exact PreferredRep_windings hF hΓ hR ht hrep
-  · exact PreferredRep_marked hF hΓ hR ht hrep hpref
+  have hS := PreferredSetting.of_angular hF
+  obtain ⟨X, M, N, b, hrep⟩ := hF.angular t ht
+  refine ⟨PreferredLeaf_exists hS hΓ hR ht hrep, fun X M N b hrep => ⟨?_, fun hpref => ?_⟩⟩
+  · exact PreferredRep_windings hS hΓ hR ht hrep
+  · exact PreferredRep_marked hS hΓ hR ht hrep hpref
