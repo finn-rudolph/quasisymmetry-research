@@ -1,0 +1,35 @@
+101 modules in the cut
+2162 modules rebuilt (including itself), 2130 with census costs, total 159625 module-seconds ; in the cut: 90 (58512 s)
+heavy (≥ 600 s or ≥ 50 GB): seconds, peak GB, module, in the cut
+    29085   47.0  QS.Proofs.CubicExampleRows
+    21591  364.0  QS.Lib.ClockDiskInputFiveShape  CUT
+    12373  540.0  QS.Data.ClockHarmonicMatchedLast  CUT
+    11146  153.0  QS.Proofs.PlaceMixtureJCheck
+    10621  380.0  QS.Proofs.ClockProfileIdentity
+     8417  130.0  QS.Lib.ClockOrdinaryPoleDivergentCheck
+     7808  673.0  QS.Lib.ClockDiskInputFiveCompare  CUT
+     7204  127.1  QS.Proofs.ClockProfileSteps
+     4989  111.2  QS.Lib.ClockBoundedCheck  CUT
+     2986  237.1  QS.Data.QuarticRigidityFullFifth  CUT
+     2927  338.0  QS.Proofs.AlgStarDirect
+     2920    0.0  QS.Lib.ClockZeroPlaceSlowChecks
+     2387  179.8  QS.Proofs.PlaceSpinLiftDropVerify
+     2162   37.9  QS.Data.ClockSylvesterTests
+     1873  194.9  QS.Lib.ClockDiskInputQ4Compare  CUT
+     1656  130.7  QS.Data.QuarticRigidityBoundQ4
+     1545   39.2  QS.Lib.ClockDivergentCheck
+     1519   14.7  QS.Proofs.QuarticExampleRows
+     1143   15.7  QS.Proofs.ClockQuadraticExampleChecks
+      990   91.9  QS.Data.QuarticRigidityHalfY5  CUT
+      958   64.4  QS.Proofs.PlaceMixtureHalfCheck
+      945  109.7  QS.Lib.HorizonSectionCheck
+      934    6.7  QS.Data.QuarticRigidityHalfSplitWind  CUT
+      917   41.2  QS.Proofs.ClockLinearExampleChecks
+      870   88.0  QS.Data.QuarticRigidityHalfLowerJets  CUT
+      733   50.4  QS.Lib.ClockZeroPlaceSmallChecks
+      718  113.8  QS.Proofs.PlaceZeroSignedQuarticCheck
+      653   93.6  QS.Data.ClockHarmonicHalfFive  CUT
+      640   67.5  QS.Lib.ShellCutCheck
+      634    8.0  QS.Data.QuarticRigidityHalfSplitOUTU  CUT
+      602    6.8  QS.Data.QuarticRigidityHalfSplitBinormal  CUT
+without census cost: 32 ['QS.Data.FifthBridgeFull', 'QS.Data.FifthBridgeHalf', 'QS.Data.FifthScalarsFull', 'QS.Data.FifthScalarsHalf', 'QS.Data.FifthShapeFull', 'QS.Data.FifthShapeHalf', 'QS.Data.FullSpeedLowerJets', 'QS.Data.FullSpeedPivots', 'QS.Data.HalfSpeedLowerJets', 'QS.Data.HalfSpeedPivots', 'QS.Data.ThirdSpeedLowerJets', 'QS.Data.ThirdSpeedPivots', 'QS.Lib.ClockEndBalanceBoundedCore', 'QS.Lib.ConicChart', 'QS.Lib.ConicColumns', 'QS.Lib.ConicFifth', 'QS.Lib.ConicRecurrence', 'QS.Lib.ConicSlots', 'QS.Lib.ConicWaves', 'QS.Proofs.ClockCurveExclusionFullExclude', 'QS.Proofs.ClockCurveExclusionLocalSix', 'QS.Proofs.ConicCubicFrequency', 'QS.Proofs.ConicFifthSlots', 'QS.Proofs.FifthApply', 'QS.Proofs.FifthChart', 'QS.Proofs.FifthOscillators', 'QS.Proofs.FifthRecode', 'QS.Proofs.FifthSources', 'QS.Proofs.FullSpeedTest', 'QS.Proofs.HalfSpeedTest']

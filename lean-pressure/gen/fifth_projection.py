@@ -102,7 +102,9 @@ def inputs(a, p, X):
     for field, f in zip('NL', frame(p.W(X), 5, 'orth')):
         polys['W5.' + field] = f
     out = [head + 'open Sparse', '']
-    ids, dens, atoms = {}, [], {}
+    # A factor is keyed by its denominator and numerator. A numerator that
+    # recurs with another denominator refers to its first occurrence.
+    ids, dens, atoms, first = {}, [], {}, {}
     for name, f in polys.items():
         terms = split_one(name, bank.get(name, 5), f, metric=False)
         lines = []
@@ -113,7 +115,11 @@ def inputs(a, p, X):
                 idx = len(ids)
                 ids[key] = idx
                 dens.append(den)
-                out.append(f'def fac{idx} : Factor := ⟨{den},\n   {literal(coeffs)}⟩\n')
+                if key[1] in first:
+                    out.append(f'def fac{idx} : Factor := ⟨{den}, fac{first[key[1]]}.p⟩\n')
+                else:
+                    first[key[1]] = idx
+                    out.append(f'def fac{idx} : Factor := ⟨{den},\n   {literal(coeffs)}⟩\n')
             lines.append(f'⟨{i}, {k}, {e}, fac{ids[key]}⟩')
         atoms[name] = lines
     for name, lines in atoms.items():
@@ -125,7 +131,7 @@ def inputs(a, p, X):
         out.append(f'def list{h} : List Block :=\n  [' + ',\n   '.join(lines) + ']\n')
     out.append('def forms : Forms := ⟨listE, listG, listJ, listC⟩\n')
     write('FifthInputs' + str(a), '\n'.join(out) + footer(ns))
-    print(a, len(ids), 'profile factors, common denominator', lcm(*dens))
+    print(a, len(ids), 'profile factors,', len(first), 'numerators, common denominator', lcm(*dens))
     return bank, groups, lcm(*dens)
 
 

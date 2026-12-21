@@ -1,6 +1,7 @@
 module
 
-public import QS.Lib.CertStep
+public import QS.Lib.CertLayout
+public import QS.Lib.CertProducts
 public import QS.Defs.ConicFifthValues
 import QS.Lib.CertSum
 import Mathlib.Tactic.Ring
