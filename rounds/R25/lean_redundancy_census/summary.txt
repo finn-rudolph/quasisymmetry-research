@@ -1,0 +1,64 @@
+top closure: 4385 modules, 1701152 lines, cost 146137 s; peak 673 GB
+dead modules (no constant reached from the top roots): 10, 1203 lines, cost 24 s, max peak 1.8 GB
+used modules: 4375, 1699949 lines, cost 146114 s, max peak 673.0 GB
+user declarations in used modules: 69136, unreached 867 (+308 structure-generated), unreached lines 5423
+cost of used modules weighted by the unreached share of their term objects: 261 s
+dead modules by cost:
+  QS.Proofs.FlatFrontierRowResidual                                 7.9 s  peak   None  lines     85  
+  QS.Proofs.ParticularAlgResonance                                  3.1 s  peak   1.73  lines    117  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Lib.IndependentClockExpansionOrder                             3.0 s  peak   1.77  lines    139  28 IndependentClockExclusion
+  QS.Proofs.ParticularAlgScaled                                     2.9 s  peak   1.74  lines    146  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Lib.ParticularAlgRational                                      2.7 s  peak   1.62  lines     80  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Lib.ParticularAlgFast                                          1.2 s  peak   1.48  lines    122  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Proofs.RankSliceReference                                      0.9 s  peak   1.51  lines    238  15 BinormalSliceRigidity
+  QS.Lib.ParticularAlgTangent                                       0.8 s  peak   1.63  lines    138  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Lib.ParticularAlgDescent                                       0.5 s  peak   1.62  lines     94  13 TransverseKernelRigidity+20 ParticularAlgebraicity
+  QS.Proofs.TransverseEndFastLead                                   0.5 s  peak   1.76  lines     44  13 TransverseKernelRigidity
+used modules with the largest unreached share x cost:
+  QS.Proofs.FlatFrontierRows                                       41.0 s  unreached objs 0.818  unreached decls 16/141  peak None
+  QS.Proofs.FlatFrontierFixedCases                                 36.0 s  unreached objs 0.575  unreached decls 4/5  peak None
+  QS.Lib.ChebyshevIntegral                                         31.0 s  unreached objs 0.615  unreached decls 3/5  peak None
+  QS.Proofs.FlatFrontierRowBounds                                  18.0 s  unreached objs 0.725  unreached decls 3/6  peak None
+  QS.Proofs.FlatFrontierSlopeFamily                                12.0 s  unreached objs 0.875  unreached decls 6/9  peak None
+  QS.Proofs.FlatFrontierPhaseGeometry                              20.0 s  unreached objs 0.276  unreached decls 2/7  peak None
+  QS.Proofs.JoinInputsSetting                                      40.0 s  unreached objs 0.132  unreached decls 4/34  peak None
+  QS.Proofs.FlatFrontierFixedGap                                   16.0 s  unreached objs 0.302  unreached decls 1/11  peak None
+  QS.Lib.IndependentClockExclusionLossEnd                           6.5 s  unreached objs 0.740  unreached decls 2/14  peak 1.76
+  QS.Proofs.FlatFrontierRowApply                                   11.0 s  unreached objs 0.433  unreached decls 1/5  peak None
+  QS.Proofs.ParticularAlgVariation                                  4.9 s  unreached objs 0.950  unreached decls 6/8  peak 1.75
+  QS.Data.TransverseEndCool                                        26.8 s  unreached objs 0.165  unreached decls 2/21  peak 2.91
+  QS.Proofs.IsoFixedLimits                                         29.0 s  unreached objs 0.151  unreached decls 3/32  peak None
+  QS.Proofs.IsoTestView                                            13.0 s  unreached objs 0.333  unreached decls 19/84  peak None
+  QS.Proofs.FlatFrontierFiniteJet                                  34.0 s  unreached objs 0.103  unreached decls 1/9  peak None
+  QS.Proofs.FlatFrontierObservationData                            12.0 s  unreached objs 0.289  unreached decls 1/18  peak None
+  QS.Proofs.FlatFrontierLevel                                       9.2 s  unreached objs 0.352  unreached decls 1/25  peak None
+  QS.Lib.ParticularAlgSpecialize                                    4.6 s  unreached objs 0.674  unreached decls 9/22  peak 1.64
+  QS.Proofs.ParticularAlgShift                                      3.2 s  unreached objs 0.907  unreached decls 9/20  peak 1.73
+  QS.Lib.ClockHarmonicFifth                                         3.0 s  unreached objs 0.953  unreached decls 9/11  peak 1.84
+  QS.Proofs.FlatFrontierComponents                                  9.8 s  unreached objs 0.266  unreached decls 1/5  peak None
+  QS.Data.TransverseAlgCoefficients                                65.0 s  unreached objs 0.040  unreached decls 3/33  peak 1.87
+  QS.Proofs.AngularAssemblyAxis                                     3.8 s  unreached objs 0.677  unreached decls 5/7  peak 1.52
+  QS.Lib.ClockCurveExclusionWaveRates                               2.5 s  unreached objs 0.977  unreached decls 4/5  peak 1.63
+  QS.Proofs.IsoTestPoint                                           21.0 s  unreached objs 0.115  unreached decls 16/167  peak None
+  QS.Proofs.FlatFrontierFrequency                                  13.0 s  unreached objs 0.173  unreached decls 2/18  peak None
+  QS.Lib.ParticularAlgConstants                                     5.1 s  unreached objs 0.439  unreached decls 2/6  peak 1.73
+  QS.Proofs.FlatFrontierActive                                     17.0 s  unreached objs 0.116  unreached decls 1/14  peak None
+  QS.Data.TransverseEndFace                                        17.2 s  unreached objs 0.111  unreached decls 1/14  peak 2.75
+  QS.Lib.TaylorFieldReal                                            2.9 s  unreached objs 0.656  unreached decls 8/11  peak 1.62
+  QS.Lib.IndependentClockExclusionCross                             2.7 s  unreached objs 0.692  unreached decls 3/8  peak 1.75
+  QS.Proofs.CoreBinormalEstimate                                    2.3 s  unreached objs 0.771  unreached decls 3/5  peak 1.51
+  QS.Proofs.FlatFrontierDirections                                 13.0 s  unreached objs 0.134  unreached decls 3/52  peak None
+  QS.Lib.IndependentClockExclusionLossSource                        5.0 s  unreached objs 0.342  unreached decls 1/3  peak 1.76
+  QS.Proofs.TransverseCenterSectionRows                            13.2 s  unreached objs 0.127  unreached decls 1/15  peak 2.0
+  QS.Lib.ParticularPlaceCFinite                                     4.4 s  unreached objs 0.350  unreached decls 4/12  peak 1.91
+  QS.Proofs.ZeroJoinMeridianCoefficients                            4.4 s  unreached objs 0.340  unreached decls 3/19  peak 1.56
+  QS.Proofs.ZeroJoinDecay                                           3.3 s  unreached objs 0.431  unreached decls 4/6  peak 1.55
+  QS.Lib.ClockEndBalanceFast                                        1.9 s  unreached objs 0.719  unreached decls 3/14  peak 1.76
+  QS.Proofs.FlatFrontierFixedTerms                                  9.8 s  unreached objs 0.129  unreached decls 2/31  peak None
+critical path by imports: 29804 s through 19 modules
+  ClockDiskInputFiveCompare 7808 -> ClockDiskInputFiveShape 21591 -> ClockDiskInputShape 359
+critical path by imports with dead modules free: 29804 s
+  ClockDiskInputFiveCompare 7808 -> ClockDiskInputFiveShape 21591 -> ClockDiskInputShape 359
+use edges: 48309 kept, 455 dropped (target outside the source's import closure, or source outside the top closure)
+critical path by use (module B after A only if a reached constant of B uses one of A): 29804 s
+  ClockDiskInputFiveCompare 7808 -> ClockDiskInputFiveShape 21591 -> ClockDiskInputShape 359

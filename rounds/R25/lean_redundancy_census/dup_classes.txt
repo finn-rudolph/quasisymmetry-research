@@ -1,0 +1,122 @@
+Statement and definition groups with at least two members in the top closure
+level  class          groups  lines of the members beyond one per group
+def    def               230    6416
+k0     alias              38      93
+k0     reproof           282    1951
+k1     alias               4       6
+k1     reproof            45     343
+k2     k2 candidate      174     894
+
+The 30 largest re-proofs and duplicate definitions (term objects beyond the largest member):
+  k2 k2 candidate, 290823 objects:
+      QS.Proofs.AlgSignedLimitRank                   QS.ParticularAlg.ConicEnd.rank1_X                                         64 lines   290823 objs  module 5 s
+      QS.Proofs.AlgSignedLimitRank                   QS.ParticularAlg.ConicEnd.rank1_Y                                         64 lines   293152 objs  module 5 s
+  k2 k2 candidate, 93190 objects:
+      QS.Proofs.AlgSignedLimitRank                   QS.ParticularAlg.ConicEnd.rank0_X                                         13 lines    46213 objs  module 5 s
+      QS.Proofs.AlgSignedLimitRank                   QS.ParticularAlg.ConicEnd.rank0_Y                                         13 lines    47060 objs  module 5 s
+      QS.Proofs.AlgSignedLimitRank                   QS.ParticularAlg.ConicEnd.rank0_Z                                         13 lines    46977 objs  module 5 s
+  k0 reproof, 37515 objects:
+      QS.Proofs.FrontierBand                         QS.FrontierBand.norm_rotateVector                                          4 lines      170 objs  module 32 s
+      QS.Proofs.ZeroJoinTorus                        QS.norm_rotateVector                                                      13 lines    37419 objs  module 1 s
+      QS.Proofs.PreferredHelicity                    _private.QS.Proofs.PreferredHelicity.0.QS.PreferredRot_norm               12 lines    37345 objs  module 34 s
+  k0 reproof, 18018 objects:
+      QS.Proofs.PrimitiveRankProjection              QS.PrimitiveRank.triple_map                                               13 lines    15779 objs  module 2 s
+      QS.Proofs.RegularActionAlgebra                 QS.RegularAction.triple_map                                                8 lines     2239 objs  module 1 s
+      QS.Proofs.SingularDefectProjection             QS.SingularDefect.triple_map                                              13 lines    15779 objs  module 2 s
+  k0 reproof, 16514 objects:
+      QS.Proofs.TransverseMotion                     _private.QS.Proofs.TransverseMotion.0.QS.RankTransverse.V.Fast.Projective.Motion.quartic_eq     6 lines    16514 objs  module 3 s
+      QS.Proofs.TransverseVerticalLine               _private.QS.Proofs.TransverseVerticalLine.0.QS.RankTransverse.V.Fast.Projective.Vertical.quartic_eq     6 lines    16514 objs  module 2 s
+  k2 k2 candidate, 15106 objects:
+      QS.Proofs.JointBoozerFrame                     _private.QS.Proofs.JointBoozerFrame.0.QS.JointBoozer.key0                  8 lines     7542 objs  module 1 s
+      QS.Proofs.JointBoozerFrame                     _private.QS.Proofs.JointBoozerFrame.0.QS.JointBoozer.key1                  8 lines     7594 objs  module 1 s
+      QS.Proofs.JointBoozerFrame                     _private.QS.Proofs.JointBoozerFrame.0.QS.JointBoozer.key2                  8 lines     7564 objs  module 1 s
+  k0 reproof, 12383 objects:
+      QS.Proofs.IsodynamicJoinGeometryLeaf           QS.IsodynamicJoin.span_identity                                            7 lines    12383 objs  module 37 s
+      QS.Proofs.IsodynamicJoinShearKappa             QS.JoinShear.smul_eq_comb_cross                                            7 lines    12383 objs  module 34 s
+  k0 reproof, 10489 objects:
+      QS.Lib.ClockCurveExclusionIndicial             _private.QS.Lib.ClockCurveExclusionIndicial.0.QS.ClockCurve.Curve.no_root    24 lines    10489 objs  module 1 s
+      QS.Lib.ClockMixedPoleRoot                      _private.QS.Lib.ClockMixedPoleRoot.0.QS.ClockCurve.Curve.Mixed.no_root    24 lines    10489 objs  module 1 s
+  k2 k2 candidate, 9801 objects:
+      QS.Proofs.RankTransverseLaw                    QS.RankTransverse.gronwall_left                                           43 lines    10288 objs  module 2 s
+      QS.Proofs.RankTransverseLaw                    QS.RankTransverse.gronwall_right                                          43 lines     9801 objs  module 2 s
+  k0 reproof, 9760 objects:
+      QS.Proofs.NonzeroJoinCauchy                    QS.NonzeroJoin.inner_cross_skew                                            5 lines     2440 objs  module 1 s
+      QS.Proofs.ZeroJoinStrain                       QS.inner_cross_add_inner_cross                                             5 lines     2440 objs  module 1 s
+      QS.Proofs.CoreFormalStart                      _private.QS.Proofs.CoreFormalStart.0.QS.CoreFormal.inner_cross_add_inner_cross     5 lines     2440 objs  module 1 s
+      QS.Proofs.TranslationDefect                    _private.QS.Proofs.TranslationDefect.0.QS.Translation.inner_cross_skew     4 lines     2440 objs  module 33 s
+      QS.Proofs.ZeroJoinFrame                        _private.QS.Proofs.ZeroJoinFrame.0.QS.inner_cross_add_inner_cross'         4 lines     2440 objs  module 1 s
+  k0 reproof, 8487 objects:
+      QS.Proofs.CoreZeroCoords                       QS.CoreZero.norm_coord_le                                                  7 lines     1061 objs  module 2 s
+      QS.Proofs.FlatFrontierEstimatesDisplaced       QS.FlatCollar.norm_le_three_mul_d                                          9 lines     3713 objs  module 24 s
+      QS.Proofs.ZeroJoinCompare                      QS.norm_le_three_mul_of_abs_le                                            10 lines     3713 objs  module 2 s
+      QS.Proofs.FlatFrontierEstimatesRotating        _private.QS.Proofs.FlatFrontierEstimatesRotating.0.QS.FlatCollar.norm_le_three_mul_r     9 lines     3713 objs  module 25 s
+  k0 reproof, 7922 objects:
+      QS.Proofs.AlgFastRowsMatrix                    _private.QS.Proofs.AlgFastRowsMatrix.0.QS.ParticularAlg.Fast.Rows.c_shift     9 lines     7922 objs  module 2 s
+      QS.Proofs.ParticularAlgVariation               _private.QS.Proofs.ParticularAlgVariation.0.QS.ParticularAlg.Fast.c_shift     9 lines     7922 objs  module 5 s
+  k0 reproof, 7843 objects:
+      QS.Proofs.ZeroMomentBracketCubic               QS.ZeroMoment.cubic_fderiv_fderiv                                         82 lines     7843 objs  module 2 s
+      QS.Proofs.ZeroMomentSecondOrder                QS.ZeroMoment.fderiv_fderiv_zero_of_cubic                                 81 lines     7843 objs  module 2 s
+  k0 reproof, 6861 objects:
+      QS.Proofs.PrimitiveRankProjection              QS.PrimitiveRank.hamiltonian_identity                                      7 lines     6861 objs  module 2 s
+      QS.Proofs.SingularDefectProjection             QS.SingularDefect.hamiltonian_identity                                     8 lines     6861 objs  module 2 s
+  k2 k2 candidate, 6641 objects:
+      QS.Lib.MomentFieldPuiseuxPlace                 QS.MomentField.Puiseux.exists_relation'                                   65 lines     6641 objs  module 5 s
+      QS.Lib.MomentFieldPowerPlace                   QS.MomentField.exists_relation                                            66 lines     6641 objs  module 2 s
+  k0 reproof, 6285 objects:
+      QS.Proofs.AlgFastRowsMatrix                    _private.QS.Proofs.AlgFastRowsMatrix.0.QS.ParticularAlg.Fast.Rows.q_shift     9 lines     6285 objs  module 2 s
+      QS.Proofs.ParticularAlgVariation               _private.QS.Proofs.ParticularAlgVariation.0.QS.ParticularAlg.Fast.q_shift     9 lines     6285 objs  module 5 s
+  k0 reproof, 5328 objects:
+      QS.Proofs.IsodynamicZeroPairingJoin            QS.IsoZeroJoin.collar_of_open                                             18 lines     2664 objs  module 15 s
+      QS.Proofs.IsodynamicNonzeroPairingJoin         _private.QS.Proofs.IsodynamicNonzeroPairingJoin.0.QS.collar_of_open       17 lines     2664 objs  module 15 s
+      QS.Proofs.ZeroPairingJoin                      _private.QS.Proofs.ZeroPairingJoin.0.QS.collar_of_open                    18 lines     2664 objs  module 4 s
+  k0 reproof, 4706 objects:
+      QS.Proofs.IsodynamicJoinShearTransfer          QS.JoinShear.exists_angle                                                 11 lines     3305 objs  module 39 s
+      QS.Lib.FrenetPlanar                            QS.exists_cos_sin_eq                                                      17 lines     1668 objs  module 1 s
+      QS.Lib.ParticularConicOscillator               _private.QS.Lib.ParticularConicOscillator.0.QS.ParticularConic.angle       9 lines     3038 objs  module 1 s
+  k2 k2 candidate, 4582 objects:
+      QS.Proofs.CoreActionImplicit                   QS.CoreAction.inner_cross_self_left                                        3 lines     1464 objs  module 2 s
+      QS.Proofs.CoreActionImplicit                   QS.CoreAction.inner_cross_self_right                                       2 lines     1517 objs  module 2 s
+      QS.Proofs.CoreActionRatio                      QS.CoreAction.inner_self_cross                                             3 lines     1464 objs  module 3 s
+      QS.Proofs.CoreVariation                        QS.CoreVariation.inner_cross_same                                          2 lines     1517 objs  module 2 s
+      QS.Lib.FrenetPlanar                            QS.inner_cross_perp_left                                                   3 lines      137 objs  module 1 s
+  k0 reproof, 4546 objects:
+      QS.Proofs.ZeroJoinMean                         QS.hasDerivAt_rotateVector_neg                                            19 lines     4546 objs  module 1 s
+      QS.Proofs.FlatFrontierEstimatesRotating        _private.QS.Proofs.FlatFrontierEstimatesRotating.0.QS.FlatCollar.hasDerivAt_rotateVector_neg_r    18 lines     4546 objs  module 25 s
+  k2 k2 candidate, 4412 objects:
+      QS.Proofs.NonzeroJoinVariation                 QS.NonzeroJoin.inner_cross_cycle                                           5 lines     2227 objs  module 1 s
+      QS.Proofs.ZeroMomentBracketCross               QS.ZeroMoment.inner_cross_cycle                                            3 lines     2227 objs  module 2 s
+      QS.Lib.Vector3                                 QS.inner_cross_eq                                                          2 lines     2185 objs  module 3 s
+  k0 reproof, 4206 objects:
+      QS.Proofs.PlaceMixtureRank                     _private.QS.Proofs.PlaceMixtureRank.0.QS.PressurePlace.LiftJet.Spin.resultantJ     6 lines     4206 objs  module 1 s
+      QS.Proofs.PlaceSpinLiftSpinRoot                _private.QS.Proofs.PlaceSpinLiftSpinRoot.0.QS.PressurePlace.LiftJet.Spin.resultant     6 lines     4206 objs  module 6 s
+  k1 reproof, 4166 objects:
+      QS.Lib.ParticularAlgInputs                     QS.ParticularAlg.Rows.fullP_ok                                            20 lines     4166 objs  module 2 s
+      QS.Lib.ParticularPlaceInputs                   QS.PressurePlace.Rows.fullP_ok                                            20 lines     4166 objs  module 7 s
+  k2 k2 candidate, 4159 objects:
+      QS.Proofs.MomentForcingAlgebra                 QS.MomentForcing.IsSymmFour.forcing_V                                     10 lines     5841 objs  module 4 s
+      QS.Proofs.MomentForcingAlgebra                 QS.MomentForcing.IsSymmFour.forcing_Z                                      9 lines     4159 objs  module 4 s
+  k0 reproof, 4049 objects:
+      QS.Proofs.FlatFrontierFixedPitch               QS.FlatFixed.pitchQ_deriv                                                 31 lines     4119 objs  module 10 s
+      QS.Proofs.FlatFrontierPitchDerivative          QS.FrontierMarked.pitchQ_ne                                               28 lines     4049 objs  module 18 s
+  k0 reproof, 3743 objects:
+      QS.Proofs.CoreActionImplicit                   QS.CoreAction.cross_cross_right                                            6 lines     3743 objs  module 2 s
+      QS.Lib.FrenetCross                             QS.cross_cross_eq                                                          4 lines     3743 objs  module 2 s
+  k0 reproof, 3738 objects:
+      QS.Proofs.FlatFrontierEstimatesInterpolate     _private.QS.Proofs.FlatFrontierEstimatesInterpolate.0.QS.FlatCollar.s_exponent_step     6 lines     3738 objs  module 32 s
+      QS.Proofs.ZeroJoinMeridianInterpolation        _private.QS.Proofs.ZeroJoinMeridianInterpolation.0.QS.Meridian.Slabs.exponent_step     6 lines     3738 objs  module 1 s
+  k2 k2 candidate, 3570 objects:
+      QS.Proofs.ForceFreeExampleField                QS.ForceFreeExample.cross_smul_left                                        3 lines     1785 objs  module 1 s
+      QS.Lib.Vector3                                 QS.cross_smul_left                                                         4 lines     1785 objs  module 3 s
+      QS.Lib.FrenetCross                             QS.cross_smul_left'                                                        2 lines     1785 objs  module 2 s
+  k2 k2 candidate, 3492 objects:
+      QS.Proofs.FillingExampleBoozer                 QS.FillingExample.cross_smul_right                                         3 lines     1746 objs  module 1 s
+      QS.Lib.Vector3                                 QS.cross_smul_right                                                        4 lines     1746 objs  module 3 s
+      QS.Lib.FrenetCross                             QS.cross_smul_right'                                                       2 lines     1746 objs  module 2 s
+  k0 reproof, 3456 objects:
+      QS.Proofs.TransverseCenterNormal               QS.RankTransverse.V.Fast.Angle.Chart.Trace.finite_at                      14 lines     3456 objs  module 2 s
+      QS.Proofs.AlgFastBranchNormal                  _private.QS.Proofs.AlgFastBranchNormal.0.QS.ParticularAlg.Fast.Branch.Signed.finite_at    21 lines     3826 objs  module 6 s
+
+Names of the confirmed re-proofs (k0, k1) that recur most often:
+  zero 5, minSmoothness_two_le_top 4, taylor_eq 4, isOpen_solidCover 4, num 4, one 4, isOpen_orbitDisk 4, contDiff_rotationField 3, inner_cross_add_inner_cross 3, taylor_real 3, isOpen_domain 3, rotatePoint_two_pi 3, taylor_add 3, taylor_inv 3, taylor_sub 3, taylor_pow 3, taylor_mul 3, binormal_eq 3, inner_normal_binormal 3, inside_mono 3, triple_map 3, contDiffOn_strengthSq 3, fderiv_strengthSq_apply 3, rotatePoint_zero 3, collar_of_open 3, exclude 3, curl_congr 2, contDiff_rot 2, hasFDerivAt_rot 2, hasFDerivAt_rotationField 2, inner_cross_skew 2, cross_zero_left 2, sign_ne 2, slot22 2, slot_three_one 2, slot_three_three 2, ext3 2, gradient_apply 2, speed_center 2, inner_cross_self_right 2
+
+Copied file pairs (text_overlap.txt): 136, of which 45 involve a file added from 19 Dec on (this round)
