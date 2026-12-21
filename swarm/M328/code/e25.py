@@ -67,7 +67,7 @@ def conv(f, kill_odd=False):
     return Rp.from_dict({k: v for k, v in dd.items() if v}) % nh
 
 
-N = max(int(l[1:-1]) for l in E)
+N = int(os.environ.get("MAXORD", max(int(l[1:-1]) for l in E)))
 labs = []
 for m in range(N + 1):
     for s in "R" + ROWS:
@@ -76,10 +76,16 @@ for m in range(N + 1):
             if l not in E:
                 continue
             ev = par[l] == 1
-            if mode == "all" or (mode == "even" and (s in "RQC" or ev)) or (mode == "fix" and ev) or \
+            if mode in ("all", "lemma") or (mode == "even" and (s in "RQC" or ev)) or (mode == "fix" and ev) or \
                (mode.startswith("list:") and (s in "RQC" or l in mode[5:].split(","))):
                 labs.append(l)
+drop = set(os.environ.get("DROP", "").split(",")) - {""}
+labs = [l for l in labs if l not in drop]
 eqs = [(l, conv(E[l], mode == "fix")) for l in labs]
+if os.environ.get("NVAL"):   # a slice n = NVAL (CLAIM on a slice only)
+    nv = int(os.environ["NVAL"])
+    eqs = [(l, f.compose(*[Rp.constant(nv) if v == "n" else Rp.constant(pow(nv, -1, P)) if v == "h" else Gp[v]
+                             for v in pv])) for l, f in eqs]
 eqs = [(l, f) for l, f in eqs if f]
 bidx = [pv.index("n"), pv.index("h")]
 
@@ -119,6 +125,20 @@ while pending:
     if not done:
         residual.append((lab, f))
 residual = [(l, q) for l, q in residual if q]
+extra = []
+if mode == "lemma":
+    # V(all) inside Fix?  add L*s - 1 for a random linear form L in the odd variables still present (w.h.p. test)
+    import random
+    random.seed(1)
+    oddv = [v for v in pv if v in ODD and any(q.degrees()[pv.index(v)] for _, q in residual)]
+    print("odd variables left in the residual:", oddv)
+    Rs = nmod_mpoly_ctx.get(pv + ["s_"], modulus=P)
+    Gs = dict(zip(pv + ["s_"], Rs.gens()))
+    L = sum((Rs.constant(random.randrange(1, P)) * Gs[v] for v in oddv), Rs.constant(0))
+    residual = [(l, Rs.from_dict({tuple(m) + (0,): c for m, c in q.to_dict().items()})) for l, q in residual]
+    residual.append(("L", L * Gs["s_"] - 1))
+    pv = pv + ["s_"]
+    nh = Gs["n"] * Gs["h"] - 1
 used = sorted({v for _, q in residual for v, d in zip(pv, q.degrees()) if d} | {"n", "h"}, key=pv.index)
 print(f"mode {mode}: {len(labs)} parts; elimination %.1fs; residual {len(residual)} eqs in {len(used)} vars:" % (time.time() - t0),
       [l for l, _ in residual], flush=True)

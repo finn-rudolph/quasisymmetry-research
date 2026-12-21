@@ -1,4 +1,4 @@
-STATUS 18:24 | now: 25 at g=4/49 order 6 on the fixed locus, which rows are needed | since last: all 11 guards closed at order 5 mod 2 primes; parity verified for both signs; exact E in I over Q unfinished (1800 s); char-p lift unfinished (420 s); 25: all parts UNIT, fix UNIT (8 residual incl. A5r,B5r,B6r) | next: rows test, result.md
+STATUS 19:17 | now: done; result.md written | since last: jet chart (b02, n^2 X2) found: 5 curves 118-533 terms, E=(g+1)^7(362..)(7g+1)^2, Q(g) std 37 s; 25 samples: A,B needed (orders 5-6), Fix forced at order 5, 7 necessary conditions; certificates unfinished (lift, resultant chain ~2000 in g) | next: none (see result.md section 8)
 # M328 notes
 Start 16:55 EST, deadline 19:55 EST. Code in swarm/M328/code/, scratch files scratch/M328_*.
 
@@ -34,3 +34,20 @@ Start 16:55 EST, deadline 19:55 EST. Code in swarm/M328/code/, scratch files scr
    (par25.py: definite parity through order 6). all parts: UNIT (98 s). even half with odd free: msolve timeout
    300 s. fix: UNIT (93 s), residual 8 eqs: M3r N4i M5r A5r B5r M6r N6i B6r. fix with QCMN or QCMNA: msolve
    timeout 240 s (unfinished).
+12. Jet chart (PROTECT=X2r TAG=_x2 elim0.py 5 + fix; conv2.py X2r 2): Q3r solves I4, M3r solves U3; residual in
+   (b02, Y=n^2 X2r): N3i 118, M4r 127, N4i 254, M5r 533, N5i 533 terms; g-degree 15-26; 11-21 digits. Pivots: 10
+   polynomials (no 28g^2-21g-8). ms5: (E'(g)) = (g+1)^7 (362g^4-..)(7g+1)^2 at 65537 and 65521 (0.5 s). sing_qg: {1}
+   over Q(g) in 37 s (EXACT generic). With X2r and U3r both protected: 6 curves in (b02,X2r,U3r), all linear in U3r.
+13. 25 more: T=3/5 fix UNIT (n symbolic, 93 s), same 8 residual labels. n=1 slice T=2/7: QCMNAB fix UNIT; QCMN, QCMNA
+   NOT UNIT (consistent); QCMNB = QCMN (same msolve input). Deletion: M3r redundant; N4i M5r A5r B5r M6r N6i B6r each
+   necessary. Lemma (MAXORD=5, n=1): all parts NOT UNIT (control), + L*s-1 with random odd L: UNIT => Fix forced.
+14. Certificates (all unfinished): sing_lift (jet chart, F_p, 420 s, 1.7 GB); sing_qlift (Q(g), 300 s); reschain.py:
+   Res_mu fast (216-1034 terms), Res_J 1618/2951 terms g-degree 147/212 b-degree 11/14 (content g-degree 87),
+   Res_b unfinished at 350 s (expected g-degree ~2000). scratch/M328_reschain.log.
+
+## Dead ends / scope
+- Exact E in I over Q[b,J,mu,g] (Singular): too slow on the workstation (>1800 s). Use msolve or the cluster.
+- Background runs with '&' inside a Bash call die with the call: use the tool's background mode.
+
+## If continuing
+See result.md section 8: the certificate (cluster), exact guard closure over Q(sqrt), 25 at more g / symbolic.

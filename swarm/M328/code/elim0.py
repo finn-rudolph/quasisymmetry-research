@@ -132,6 +132,11 @@ def psub(q, var, r, c, why):
     return strip(red(out), why)
 
 
+import os
+PROTECT = set(os.environ.get("PROTECT", "").split(",")) - {""}
+TAG = os.environ.get("TAG", "")
+
+
 def cands(lab):
     s, m = lab[0], int(lab[1:-1])
     part = lab[-1]
@@ -140,8 +145,9 @@ def cands(lab):
         p = part
         first = [f"{jet}{m}{p}", f"{jet}{m}r", f"{jet}{m}i"]
         rest = [f"{a}{k}{q}" for k in range(N, 0, -1) for a in "XVU" for q in "ri"]
-        return [v for v in first + rest + PROFPREF if v in names]
-    return [v for v in PROFPREF if v in names] + [f"{a}{k}{q}" for k in range(N, 0, -1) for a in "XVU" for q in "ri"]
+        return [v for v in first + rest + PROFPREF if v in names and v not in PROTECT]
+    return [v for v in [v for v in PROFPREF if v in names] + [f"{a}{k}{q}" for k in range(N, 0, -1) for a in "XVU" for q in "ri"]
+            if v not in PROTECT]
 
 
 def fmt(c):
@@ -190,4 +196,4 @@ for l, q in residual:
     mx = max(max(abs(int(c.p)), int(c.q)) for c in q.to_dict().values())
     print("residual", l, len(q), "terms", degs, "max digits", len(str(mx)))
 pickle.dump({"vars": names, "res": [(l, todict(q)) for l, q in residual], "guards": [str(g) for g, _ in guards],
-             "solves": solves}, open(f"scratch/M328_elim0_N{N}_{sign}_{mode}.pkl", "wb"))
+             "solves": solves}, open(f"scratch/M328_elim0_N{N}_{sign}_{mode}{TAG}.pkl", "wb"))

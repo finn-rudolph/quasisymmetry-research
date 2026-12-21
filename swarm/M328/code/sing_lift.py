@@ -23,7 +23,8 @@ def text(qd):
 polys = [text(qd) for lab, qd in d["res"] if lab in labs]
 script = f"ring r = {P},(b,J,mu,g),dp;\n"
 script += "ideal I = " + ",\n".join(polys) + ";\n"
-script += f"poly E = (g+1)^{k}*(362*g^4-15*g^3+33*g^2-25*g-3)*(28*g^2-21*g-8)^3;\n"
+import os
+script += "poly E = " + os.environ.get("EPOLY", f"(g+1)^{k}*(362*g^4-15*g^3+33*g^2-25*g-3)*(28*g^2-21*g-8)^3") + ";\n"
 script += "ideal G = std(I);\n" + singular.emit("redE", "reduce(E, G)") + "\n"
 script += "matrix L = lift(I, ideal(E));\n"
 script += "int i; string sz = \"\"; for (i = 1; i <= nrows(L); i++) { sz = sz + string(size(L[i,1])) + \"/\" + string(deg(L[i,1])) + \" \"; }\n"
