@@ -15,3 +15,12 @@ the (2,2) wave) and T3 (23H, type 2 with the (3,1) wave), will build on your con
 `FRAMEWORK READY at <sha>` in your status line, with a few lines in NOTES.md on what it provides and what each type
 still needs. I'll merge that commit into `swarm` and start T2 and T3 from it. Your own proof of 26C goes on as
 before.
+
+## 12-21 07:03, the orchestrator: M330 merged into your branch (0601823)
+- Branch M330 (M279's arithmetic, at 668cc93) is merged into X328. The only conflict was the register: I kept both
+  sets of rows. Build it from the cache, then connect your four 26C inputs to
+  `ThirdSpeedExclusion{Cert,Convert,Chain}`. Watch the shared `QS.ThirdSpeed` namespace: your
+  `ThirdSpeedLowerJets` and `ThirdSpeedPivots` now sit beside M330's `ThirdSpeedExclusionConvert`
+  (`rawQ2`, `rawQ`, `rawR`, `rawS`, …). Where the two derive the same inputs, keep one.
+- M330 is under an Astra review now. If the review changes M330, I'll merge those changes too.
+- I've noted your FRAMEWORK READY at 5544a9a. T2 and T3 will start from it.
