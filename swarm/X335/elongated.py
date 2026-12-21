@@ -12,12 +12,17 @@ from meridian import dot, rot, step, maxabs
 
 
 class ShearGraph(SpectralGraph):
-    def __init__(self, *args, elongation=1.5, quadratic=0., **kwargs):
+    def __init__(self, *args, elongation=1.5, quadratic=0., power=3, **kwargs):
         self.elongation = elongation
         self.quadratic = quadratic
         if elongation == 1:
             raise ValueError("This test uses a changed aspect ratio")
         super().__init__(*args, **kwargs)
+        if power not in (3, 4):
+            raise ValueError("Choose cubic or quartic D")
+        self.power = power
+        if power == 4:
+            self.d = self.c*self.delta
         zero = np.zeros(2*self.ntheta+2,dtype=np.longdouble)
         vals = []
         pi = np.arccos(np.longdouble(-1))
@@ -30,16 +35,17 @@ class ShearGraph(SpectralGraph):
         self.HKp = self.HK.deriv()
 
     def pulse(self, s):
+        j = self.power
         if s >= -self.delta/4:
-            return self.d*s**3, 3*self.d*s**2, 0., 0.
+            return self.d*s**j, j*self.d*s**(j-1), 0., 0.
         if s <= -self.delta:
             return 0., 0., 0., 0.
         v = s/self.delta
         C,g,h = step(v)
         Y = -self.a*self.delta**2*g
         Yp = -self.a*self.delta*h
-        return (self.d*s**3*C+Y*(self.HK(s)+self.quadratic*Y),
-                self.d*s**2*(3*C+v*g)+Yp*(self.HK(s)+2*self.quadratic*Y)+Y*self.HKp(s),Y,Yp)
+        return (self.d*s**j*C+Y*(self.HK(s)+self.quadratic*Y),
+                self.d*s**(j-1)*(j*C+v*g)+Yp*(self.HK(s)+2*self.quadratic*Y)+Y*self.HKp(s),Y,Yp)
 
     def profile(self, s):
         return self.pulse(s)[:2]

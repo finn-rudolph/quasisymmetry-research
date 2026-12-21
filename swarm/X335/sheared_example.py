@@ -35,27 +35,31 @@ def reference(nt):
                       n=nt, modes=68, ntheta=256).solve(END*1.12)
 
 
-def make(level='stable', force=False):
-    panels, deg, ratio, na, ka, nt, kt, its, relax = LEVELS[level]
+def generate(level, force, resolve, end, outer, periods, levels, prefix):
+    panels, deg, ratio, na, ka, nt, kt, its, relax = levels[level]
     SCRATCH.mkdir(exist_ok=True)
-    file = SCRATCH/('data_shear_'+level+'.npz')
-    print("Selected", level, LEVELS[level], "terminal v", END, "amplitude", OUTER, flush=True)
+    file = SCRATCH/(prefix+level+'.npz')
+    print("Selected", level, levels[level], "terminal v", end, "amplitude", outer, flush=True)
     if not force and file.exists():
         print("Using", file.name, digest(file), flush=True)
         return file
-    ref = reference(nt)
+    ref = resolve(nt)
     ref.audit(16)
-    model = Collar(ref, end=END, periods=PERIODS, na=na, ka=ka, kt=kt,
+    model = Collar(ref, end=end, periods=periods, na=na, ka=ka, kt=kt,
                    panels=panels, deg=deg, ratio=ratio)
-    model.solve(OUTER, its, relax, verbose=10)
+    model.solve(outer, its, relax, verbose=10)
     check(model)
     if model.last_change > 5.e-9 or np.min(1+model.h) < .6:
         print("Insufficient convergence or failure of monotonicity")
         sys.exit(3)
     np.savez(file, h=model.h[:,:,0,0], rhs=model.rhs,
-             grid=[END, panels, deg, ratio, PERIODS, kt, ka])
+             grid=[end, panels, deg, ratio, periods, kt, ka])
     print("Saved", file.name, digest(file), flush=True)
     return file
+
+
+def make(level='stable', force=False):
+    return generate(level, force, reference, END, OUTER, PERIODS, LEVELS, 'data_shear_')
 
 
 class ShearedExample(Example):

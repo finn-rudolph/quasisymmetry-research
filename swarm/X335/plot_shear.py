@@ -13,9 +13,9 @@ INNER = [-L*8/9, -L*5/9, -L*2/9]
 OUT = [.0075, .015, LAST]
 
 
-def profiles(fig, src):
+def profiles(fig, src, last=LAST):
     ref = src.ref
-    s0 = np.linspace(ref.start, LAST, 500)
+    s0 = np.linspace(ref.start, last, 500)
     p = []
     adv = []
     z = []
@@ -40,8 +40,9 @@ def profiles(fig, src):
             (t, r'$|\iota|$', (.997,1.032), [1.,1.01,1.02,1.03]))):
         ax = fig.add_axes([.685,.783-i*.166,.274,.143])
         ax.set_xlim(0,flux[-1])
-        ax.set_xticks([0.,.25,.5,.75,1,1.25])
-        ax.set_xticklabels(['0','0.25','0.5','0.75','1','1.25'])
+        tick = 1.25 if flux[-1] >= 1.25 else 1.2
+        ax.set_xticks([0.,.25,.5,.75,1,tick])
+        ax.set_xticklabels(['0','0.25','0.5','0.75','1',str(tick)])
         ax.set_ylim(*yl)
         ax.set_yticks(yt)
         ax.set_axisbelow(True)
@@ -84,16 +85,72 @@ def wave(fig, shells):
               columnspacing=1.05,borderaxespad=.12)
 
 
-def draw(level, fresh, dpi, output):
+def signals(fig, shells, data, out):
+    """Use physical outboard crossing angle for both measurements."""
+    from scipy.interpolate import CubicSpline
+    degree = np.linspace(0,360,1441)
+    phi = np.deg2rad(degree)
+    axes = [fig.add_axes([.685,.254-i*.166,.274,.14]) for i in range(2)]
+    for s, color in zip(out, EXT):
+        leaf = data.leaf(s)
+        # Find the point on each closed line at outboard height zero.
+        n = len(leaf.alpha)
+        d = np.arange(-3,4)
+        spline = CubicSpline(d,np.asarray(leaf.X[:,d],float),axis=1)
+        ids = np.arange(n)
+        q = np.zeros(n)
+        for _ in range(4):
+            q -= spline(q)[ids,ids,2]/spline(q,1)[ids,ids,2]
+        x,y,z = spline(q)[ids,ids].T
+        angle = leaf.alpha+np.arctan2(y,x)
+        angle = np.r_[angle,angle[0]+data.src.a_range]
+        if np.max(np.abs(z)) > 1e-10 or np.min(np.diff(angle)) <= 0.:
+            raise ValueError("Surface does not have a regular outboard section")
+        r = shells[s].midplane(phi)
+        W = leaf.b**4*(np.sum(leaf.T**2,axis=-1)**2).mean(axis=-1)
+        W = CubicSpline(angle,np.r_[W,W[0]],bc_type='periodic')(phi)
+        print(f"s={s:.8f} radius span {np.ptp(r):.9f}, "
+              f"line average span {np.ptp(W):.9f}, mean {W[:-1].mean():.9f}")
+        for ax, values in zip(axes, (r,W)):
+            ax.plot(degree,1000*(values-values[:-1].mean()),lw=1.45,color=color,
+                    label=rf'$\psi/\psi_1={1+s/L:.3f}$')
+    for i, ax in enumerate(axes):
+        ax.set_axisbelow(True)
+        ax.grid(color=GRID,linewidth=.7)
+        ax.axhline(0,color=JOIN,lw=.8,ls=(0,(3,2)))
+        ax.set_xlim(0,360)
+        ax.set_xticks(np.arange(0,361,60))
+        ax.spines[['top','right']].set_visible(False)
+        if i:
+            ax.set_ylim(-1.78,1.78)
+            ax.set_yticks([-1.5,0,1.5])
+            ax.set_ylabel(r'$10^3\Delta\mathcal{W}$',labelpad=6)
+            ax.set_xlabel(r'Outboard crossing angle $\phi$  (degrees)',labelpad=3)
+        else:
+            ax.set_ylim(-1.09,1.09)
+            ax.set_yticks([-1,0,1])
+            ax.set_ylabel(r'$10^3\Delta\rho$',labelpad=6)
+            ax.tick_params(bottom=False,labelbottom=False)
+            ax.legend(ncol=3,loc='lower center',fontsize=8.5,bbox_to_anchor=(.50,1.08),
+                      frameon=False, handlelength=1., handletextpad=.3,
+                      columnspacing=1.,borderaxespad=.12)
+
+
+def draw(level, fresh, dpi, output, quartic=False):
     start = time.monotonic()
     style()
-    src = ShearedExample(level, force=fresh)
+    if quartic:
+        from quartic_example import QuarticExample, LAST as last
+        src = QuarticExample(level, force=fresh)
+        out = [.120*L,.180*L,last]
+    else:
+        src = ShearedExample(level, force=fresh)
+        last, out = LAST, OUT
     data = SurfaceSamples(src, 48)
-    labels = INNER+[0.]+OUT
+    labels = INNER+[0.]+out
     shells = {s:Shell(data,s) for s in labels}
-    del data
     print(f"Sampled {len(labels)} flux tori. Rendering at true scale.", flush=True)
-    view = cutaway(shells[LAST],shells[0.],shells[INNER[1]],width=2220 if dpi>120 else 1400)
+    view = cutaway(shells[last],shells[0.],shells[INNER[1]],width=2220 if dpi>120 else 1400)
     fig = plt.figure(figsize=(12.7,8.35))
     header(fig,.041,.952,'a','Nested flux surfaces')
     header(fig,.595,.952,'b','Pressure and rotational transform')
@@ -102,16 +159,20 @@ def draw(level, fresh, dpi, output):
     ax.set_axis_off()
     fig.text(.29,.550,'White curves follow individual field lines.',fontsize=9.4,
              ha='center',color=SOFT)
-    profiles(fig,src)
+    profiles(fig,src,last)
     header(fig,.041,.485,'c','Meridian sections')
-    header(fig,.595,.485,'d','Outboard midplane displacement')
-    wave(fig,shells)
+    if quartic:
+        header(fig,.595,.485,'d','Outboard radius and line average of '+r'$|B|^4$')
+        signals(fig,shells,data,out)
+    else:
+        header(fig,.595,.485,'d','Outboard midplane displacement')
+        wave(fig,shells)
     leg = [Line2D([],[],color=CORE,lw=1.6), Line2D([],[],color=JOIN,lw=1.9),
            Line2D([],[],color=EXT[-1],lw=1.6),Line2D([],[],color=INK,ms=5,marker='o',ls='none')]
     fig.legend(leg,['Rotational core','Join','Exterior','Magnetic axis'],
                bbox_to_anchor=(.295,.448),loc='center',ncol=4,frameon=False,
                handlelength=1.5,handletextpad=.5,columnspacing=1.45,fontsize=9.4)
-    for i,angle in enumerate([0,22.5,45]):
+    for i,angle in enumerate([0,90/src.periods,180/src.periods]):
         ax = fig.add_axes([.079+.165*i,.076,.146,.309])
         ax.set_aspect('equal',adjustable='box')
         ax.set_xlim(.56,1.44)
@@ -126,7 +187,7 @@ def draw(level, fresh, dpi, output):
             elif s==0:
                 color,lw = JOIN,1.45
             else:
-                color,lw = EXT[OUT.index(s)],.92
+                color,lw = EXT[out.index(s)],.92
             ax.plot(*rr.T,color=color,linewidth=lw)
         ax.plot(1,0,'o',color=INK,ms=3.6)
         ax.text(.50,1.056,rf'$\phi={angle:g}^\circ$',transform=ax.transAxes,
@@ -154,6 +215,8 @@ if __name__ == '__main__':
     parser.add_argument('--level',default='stable',choices=LEVELS)
     parser.add_argument('--fresh',action='store_true')
     parser.add_argument('--dpi',type=int,default=200)
-    parser.add_argument('--output',default='shear_surfaces')
+    parser.add_argument('--output')
+    parser.add_argument('--quartic',action='store_true',help="use the single-series example")
     args = parser.parse_args()
-    draw(args.level,args.fresh,args.dpi,args.output)
+    name = 'quartic_surfaces' if args.quartic else 'shear_surfaces'
+    draw(args.level,args.fresh,args.dpi,args.output or name,args.quartic)

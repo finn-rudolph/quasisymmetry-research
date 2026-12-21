@@ -1,0 +1,13 @@
+Quartic D. delta=0.020833333333333332, a=24, c=2400, A_b=64, m=6
+Selected compare (9, 14, 1.56, 32, 11, 192, 64, 120, 0.68) terminal v 0.020833333333333332 amplitude 0.0005787037037037036
+Using data_quartic_compare.npz e49424f3e27f56518ac2184f7c0de021419dd2eb0a962f3ed499d42d25c75700
+min s_v on grid = 0.906655546; end s = [0.020189269, 0.021346677]
+Sampled 7 flux tori. Rendering at true scale.
+Pressure drop 0.0003849094895, maximum transform 1.027623505, largest positive pressure increment 6.88e-21
+Sample extrema of zeta -0.06759738093, 1.151e-18. The flat entrance is below floating point precision.
+s=0.01000000 radius span 0.000050037, line average span 0.000086369, mean 1.275129996
+s=0.01500000 radius span 0.000634943, line average span 0.001138155, mean 1.291723732
+s=0.01875000 radius span 0.001544887, line average span 0.002847318, mean 1.304401803
+Figure quartic_surfaces.png bf922470d47bc7f728c18834a75f34e3500813452dcaca46ce6de86f4bc3ed46
+Vector labels and sections quartic_surfaces.pdf cb2de59dbeef2a6b3e44f7d944d74af34202da6152a7af395d049741fb93a8d2
+Completed in 14.5 s

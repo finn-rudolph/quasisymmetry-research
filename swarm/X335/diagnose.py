@@ -28,7 +28,7 @@ def check(model):
     a = m.alpha(u)
     s = m.v+u
     zeta = S.zeta+increments(m.dzeta, u)
-    beta = -m.ref.d*s**3-zeta*(S.Q+increments(m.dQ, u))
+    beta = -m.ref.d*s**m.power-zeta*(S.Q+increments(m.dQ, u))
     y = z+m.P*u
     yp = m.rhs+m.P*h+m.Pp*u
     X = S.X+y
@@ -43,7 +43,7 @@ def check(model):
     rem = dot(tt, U)-dot(t, ta)-(zeta+beta*dot(t, t))*a
     eq = dot(tt, v)-dot(t, tv)-(zeta+beta*dot(t, t))*(1+h)
     rhs, residual, _ = m.forces(h, z)
-    ratio = (m.ref.d*s**3+zeta*increments(m.dQ, u))/m.F
+    ratio = (m.ref.d*s**m.power+zeta*increments(m.dQ, u))/m.F
     print("minimum s_v", np.min(1+h), "max |s-v|", maxabs(u),
           "min proxy", np.min(ratio))
     print("radial/force summary at collocation nodes")

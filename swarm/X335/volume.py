@@ -140,8 +140,9 @@ class Collar:
         self.nom = grid(na)
         self.end = end
         self.S = S = compact_reference(ref, rad.s)
-        self.F = F = ref.d*v**3
-        self.nu = -3*ref.d*v**2+S.zeta*S.Q*F
+        self.power = power = getattr(ref, 'power', 3)
+        self.F = F = ref.d*v**power
+        self.nu = -power*ref.d*v**(power-1)+S.zeta*S.Q*F
         x = (1+np.cos(np.arange(33)*np.arccos(np.longdouble(-1))/32))*(end*1.12)/2
         if ref.end < x.max()-1.e-14:
             raise ValueError("Reference too short")
@@ -233,7 +234,10 @@ class Collar:
         d = Variation(S, t, rot(y)+self.alpha(y), diff(y,2), rot(t)+self.alpha(t))
         dz = increments(self.dzeta, u)
         dq = increments(self.dQ, u)
-        dF = self.ref.d*u*(3*self.v*(self.v+u)+u*u)
+        if self.power == 4:
+            dF = self.ref.d*u*(2*self.v+u)*(self.v**2+(self.v+u)**2)
+        else:
+            dF = self.ref.d*u*(3*self.v*(self.v+u)+u*u)
         zeta, F = S.zeta+dz, self.F+dF
         beta = -F-zeta*(S.Q+dq)
         dzp = dz+zeta*h

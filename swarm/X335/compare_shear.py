@@ -29,10 +29,10 @@ def geometry(L):
     return np.array([np.sqrt(R).min(),jac.min(),det.min(),es.min()])
 
 
-def run():
-    data = [SurfaceSamples(ShearedExample(level).time_grid(256), 32)
+def run(solver=ShearedExample, samples=SAMPLES, last=LAST):
+    data = [SurfaceSamples(solver(level).time_grid(256), 32)
             for level in ('stable','compare')]
-    labels = sorted(set(SAMPLES+tuple(np.linspace(0.,LAST,15))))
+    labels = sorted(set(samples+tuple(np.linspace(0.,last,15))))
     results = []
     print("Both evaluated at 32 line labels per period and 256 times")
     print("s    min(rho) minJ_ang min_det min_de/ds  max|delta X|  max|delta B|"
