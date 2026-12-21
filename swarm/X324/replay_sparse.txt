@@ -1,0 +1,43 @@
+FifthSparse
+'QS.Fifth.Sparse.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Sparse.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthFromSparse
+'QS.Fifth.Sparse.Forms.Correct.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Sparse.select_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthForms2
+FifthMatch2C
+'QS.Fifth.Arithmetic.Speed2.projectedC' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch2E
+'QS.Fifth.Arithmetic.Speed2.projectedE' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch2G
+'QS.Fifth.Arithmetic.Speed2.projectedG' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch2J01
+'QS.Fifth.Arithmetic.Speed2.projectedJ01' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch2J23
+'QS.Fifth.Arithmetic.Speed2.projectedJ23' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthFilters2
+'QS.Fifth.Arithmetic.Speed2.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed2.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthForms1
+FifthMatch1C0
+'QS.Fifth.Arithmetic.Speed1.projectedC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1C1
+'QS.Fifth.Arithmetic.Speed1.projectedC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1C23
+'QS.Fifth.Arithmetic.Speed1.projectedC23' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1E
+'QS.Fifth.Arithmetic.Speed1.projectedE' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1G
+'QS.Fifth.Arithmetic.Speed1.projectedG' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1J01
+'QS.Fifth.Arithmetic.Speed1.projectedJ01' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1J2
+'QS.Fifth.Arithmetic.Speed1.projectedJ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMatch1J34
+'QS.Fifth.Arithmetic.Speed1.projectedJ34' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthFilters1
+'QS.Fifth.Arithmetic.Speed1.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthArc
+'QS.Fifth.of_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested arithmetic modules elaborated.

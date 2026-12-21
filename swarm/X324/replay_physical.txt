@@ -1,0 +1,12 @@
+FifthHomogeneous
+'QS.Fifth.part_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Xl_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Xl_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthEntries
+'QS.Fifth.part_euler4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.part_long4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.part_jac4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.part_curl4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthActual
+'QS.Fifth.of_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested arithmetic modules elaborated.

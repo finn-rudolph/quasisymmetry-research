@@ -17,7 +17,7 @@ fi
 for module in "$@"; do
   dir="../$lane/scratch"
   case "$module" in
-    FifthArithmetic|FifthCombined|FifthProducts|FifthAssembly|FifthSparse|FifthFromSparse|FifthArc|FifthHomogeneous|FifthAffine|FifthDisk|FifthClockTerms|FifthVelocity|FifthBase) dir="../$lane";;
+    FifthArithmetic|FifthCombined|FifthProducts|FifthAssembly|FifthSparse|FifthFromSparse|FifthArc|FifthHomogeneous|FifthAffine|FifthDisk|FifthClockTerms|FifthVelocity|FifthBase|FifthNull|FifthStep|FifthStart|FifthFromSources|FifthAngles|FifthSourceJet|FifthVerified) dir="../$lane";;
   esac
   name="${module#Fifth}"
   logfile="$lane/${name,,}_lean.txt"

@@ -1,0 +1,20 @@
+FifthCheck
+FifthArithmetic
+'QS.Fifth.Arithmetic.check_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthSlots2
+FifthSumB
+'QS.Fifth.Arithmetic.Speed2.B.arithmetic' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.B.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed2.B.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthSlots1
+FifthSumH
+'QS.Fifth.Arithmetic.Speed1.H.arithmetic' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.H.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.H.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthSumL
+'QS.Fifth.Arithmetic.Speed1.L.arithmetic' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.L.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.L.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthCombined
+'QS.Fifth.of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested arithmetic modules elaborated.

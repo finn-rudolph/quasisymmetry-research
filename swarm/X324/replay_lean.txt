@@ -21,6 +21,10 @@ FifthResponse
 'QS.Fifth.Represents.qExp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Fifth.Represents.c2Exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Fifth.Represents.c3Exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthPhases
+'QS.Fifth.Wave.quartics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Wave.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Wave.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
 FifthTables
 'QS.Fifth.Lower.force_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
 FifthStencilH

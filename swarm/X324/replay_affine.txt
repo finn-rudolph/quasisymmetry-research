@@ -1,0 +1,43 @@
+FifthAffine
+'QS.Fifth.Affine.check_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Affine.agrees_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthDisk
+'QS.Fifth.Affine.part_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Affine.spin_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthClockTerms
+'QS.Fifth.Affine.part_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthVelocity
+'QS.Fifth.Affine.Frame.of_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Affine.Frame.of_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Affine.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMove1F
+'QS.Fifth.Arithmetic.Speed1.check_F1_N' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.check_F4_t' depends on axioms: [propext]
+FifthMove1W
+'QS.Fifth.Arithmetic.Speed1.check_W1_N' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.check_W5_t' depends on axioms: [propext]
+FifthMove1U
+'QS.Fifth.Arithmetic.Speed1.check_du_V1_L' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.check_du_W5_t' depends on axioms: [propext]
+FifthMove1V
+'QS.Fifth.Arithmetic.Speed1.check_dv_V1_t' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed1.check_dv_W5_t' depends on axioms: [propext]
+FifthFilled1
+'QS.Fifth.Arithmetic.Speed1.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthMove2F
+'QS.Fifth.Arithmetic.Speed2.check_F1_N' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.check_F4_t' depends on axioms: [propext]
+FifthMove2W
+'QS.Fifth.Arithmetic.Speed2.check_W1_N' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.check_W5_t' depends on axioms: [propext]
+FifthMove2U
+'QS.Fifth.Arithmetic.Speed2.check_du_V1_L' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.check_du_W5_t' depends on axioms: [propext]
+FifthMove2V
+'QS.Fifth.Arithmetic.Speed2.check_dv_V1_t' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.check_dv_W5_t' depends on axioms: [propext]
+FifthFilled2
+'QS.Fifth.Arithmetic.Speed2.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthBase
+'QS.Fifth.of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested arithmetic modules elaborated.

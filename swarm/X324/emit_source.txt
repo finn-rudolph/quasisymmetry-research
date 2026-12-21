@@ -1,0 +1,37 @@
+Type 1
+   q checks so far 3 terms 2
+   strength checks so far 66 terms 19
+   inv checks so far 82 terms 64
+FifthSrc1Raw.lean bytes 63316 sha256 fbfbd7140d6dab2a8d1c29e83487f268998abbaf40dd88bd7ccb4f581739e085
+   combined checks so far 97 terms 21
+   density checks so far 98 terms 114
+   speed checks so far 103 terms 6
+   angular checks so far 108 terms 6
+   pressureSlope checks so far 113 terms 6
+   longitudinal checks so far 116 terms 26
+FifthSrc1Profiles.lean bytes 37574 sha256 e40e178d28a04858e302cd57e5562469aced5b09f58ea5cbec93fc06aef70009
+   particular checks so far 152 terms 88
+FifthSrc1Particular.lean bytes 103309 sha256 1c96e13836e8413d02e3f886df24cbc885628ed93f1400f08b6565eeb4a296a0
+   radial checks so far 226 terms 139
+FifthSrc1Wave.lean bytes 61710 sha256 1e6c0c85df1d0b4884d009ecd12f5670818f45fa02df523f4518c4b0fd0128eb
+FifthSrc1Finish.lean bytes 114244 sha256 d0a53e42e68513711dcc5b12eccfc7734e52888ca5e35aaadf0cb8f459549e89
+Arithmetic checks 231 + 20 endpoint identifications
+Type 2
+   q checks so far 3 terms 2
+   strength checks so far 66 terms 19
+   inv checks so far 82 terms 64
+FifthSrc2Raw.lean bytes 63316 sha256 4dd25f6b63ccb29fb1d544d5663944bfb0db3b69b02c697ca63f88ced59ddd79
+   combined checks so far 97 terms 21
+   density checks so far 98 terms 114
+   speed checks so far 103 terms 6
+   angular checks so far 108 terms 6
+   pressureSlope checks so far 113 terms 6
+   longitudinal checks so far 116 terms 26
+FifthSrc2Profiles.lean bytes 37577 sha256 b17857ee1271d26eda4249a370b6cd6e2143a3b2abafe230105d75653662ebf7
+   particular checks so far 152 terms 88
+FifthSrc2Particular.lean bytes 103309 sha256 be56f078b9e160631edeb1518b32f995b43324c797d78fe9f3f97021f257f3b1
+   radial checks so far 231 terms 199
+FifthSrc2Wave.lean bytes 103335 sha256 1d384fe2b4e9be33ffcbdbb9da9d2d654e5f67d56ebb3b8e113e0c55d0f4e8f4
+FifthSrc2Finish.lean bytes 134836 sha256 4755b24d846e7cbd63b46579e9393469a7a49382863e673a6109efce987735e8
+Arithmetic checks 236 + 20 endpoint identifications
+PASS. Source certificates generated against all physical input polynomials.

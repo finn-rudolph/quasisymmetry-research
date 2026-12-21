@@ -1,0 +1,31 @@
+emit_values
+PASS. Raw 19 polynomials and the packed literal data agree.
+chain_check
+PASS. Unstripped 19 to M279 in both speeds over Q, without specializing V or dividing by I.
+adjoint
+PASS. Orthogonal-frame adjoint vs metric weights, every input.
+valuation
+PASS. All gates need only nonnegative polynomial shifts. K^10 suffices without tail cancellation.
+raw_contract
+PASS. Shape d 4 suffices for K^-10 and all three raw polynomials.
+factors
+PASS. M279 factors traced to 19 through degree four, exact arithmetic throughout.
+pole
+PASS. All changed coefficients, including the restored H and L83 for arbitrary V.
+direct_check
+PASS. Raw orthonormal contraction, actual pre- and post-free solves and rational specializations.
+jet_check
+PASS. 24 direct rational jets, two turns and both regular sheets, all lower slots and tests.
+lean
+PASS. All requested Lean files elaborated.
+arithmetic
+PASS. All requested arithmetic modules elaborated.
+products
+PASS. All requested arithmetic modules elaborated.
+sparse
+PASS. All requested arithmetic modules elaborated.
+physical
+PASS. All requested arithmetic modules elaborated.
+affine
+PASS. All requested arithmetic modules elaborated.
+PASS. All generic, pivot, rational and scratch Lean checks completed.

@@ -1,0 +1,37 @@
+Type 1
+FifthSeed1.lean bytes 149914 sha256 0feddcc244be18e7cf36dc590d082c77edd190f292c4d9d0298dc00aeea27496
+  E 2 5 blocks 4 raw summands 4 profile products
+  G 2 7 blocks 19 raw summands 28 profile products
+  J 2 10 blocks 15 raw summands 22 profile products
+  C 2 14 blocks 15 raw summands 30 profile products
+FifthStage12.lean bytes 14985 sha256 e7c6dd17c4d73ea015abc6af1ce0ebffd970f2c012627a698083e2cb443163a9
+  E 3 8 blocks 73 raw summands 193 profile products
+  G 3 10 blocks 182 raw summands 607 profile products
+  J 3 24 blocks 121 raw summands 463 profile products
+  C 3 20 blocks 118 raw summands 651 profile products
+FifthStage13.lean bytes 19450 sha256 e39c54b6679d73aad72187925f15ea6de69425527b0ae5510ede484c02f1a204
+  E 4 11 blocks 437 raw summands 3197 profile products
+  G 4 13 blocks 867 raw summands 9026 profile products
+  J 4 44 blocks 844 raw summands 7894 profile products
+  C 4 26 blocks 564 raw summands 9985 profile products
+FifthStage14.lean bytes 24250 sha256 bdfb61775ee43e1af393677753c6632e6503c36828a7ea5f5f10126a20d04db2
+FifthBuild1.lean bytes 1177 sha256 128cc5b559a1cedac5e29933b81cb4789d260fd677d80aa9cfd4db86131912e1
+Type 2
+FifthSeed2.lean bytes 200846 sha256 d29c957a36dd4af536c2466cc8c99339bd5a4df29883fd47735523d3996838c7
+  E 2 5 blocks 13 raw summands 17 profile products
+  G 2 7 blocks 38 raw summands 84 profile products
+  J 2 10 blocks 15 raw summands 46 profile products
+  C 2 14 blocks 24 raw summands 101 profile products
+FifthStage22.lean bytes 14985 sha256 da2bd506fbc8bc34fb1150a6f5bb34a60a9e083e2552a2ae020e8b811112c8df
+  E 3 8 blocks 102 raw summands 525 profile products
+  G 3 10 blocks 237 raw summands 1763 profile products
+  J 3 24 blocks 154 raw summands 1155 profile products
+  C 3 20 blocks 160 raw summands 2171 profile products
+FifthStage23.lean bytes 19450 sha256 6e5796e0f7086056047f542975b5c206e4b203199207e8992a15537eaf817697
+  E 4 11 blocks 567 raw summands 8653 profile products
+  G 4 13 blocks 1085 raw summands 25776 profile products
+  J 4 44 blocks 1175 raw summands 22005 profile products
+  C 4 26 blocks 698 raw summands 30798 profile products
+FifthStage24.lean bytes 24250 sha256 a74b0a06b5c511eedbf556132b160f5d516b5c9e79af8aaeb61bd07e3a8b60f6
+FifthBuild2.lean bytes 1177 sha256 9a71d7b3b85b700491d4387d5a0a66a243ff9f098d929730f527c3a06c200b4b
+PASS. All 24 raw lower-stage equations verified over Q.

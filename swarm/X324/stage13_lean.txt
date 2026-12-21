@@ -1,0 +1,2 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p123365-i20899444.scope, whose cap of 3072 MB is the share (SW_MEM_GB does not apply)
+'QS.Fifth.Arithmetic.Speed1.advance3' depends on axioms: [propext, Classical.choice, Quot.sound]
