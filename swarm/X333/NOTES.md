@@ -1,4 +1,4 @@
-STATUS 08:59 | now: shape 33932251 and proof 33932252 resubmitted in pool | since last: identical Lean archives, no more quota action here | next: inspect kernel checks
+STATUS 09:22 | now: shape 33932251 PASSED, awaiting proof 33932252 | since last: 176 s and 707 s for the two checks, only propext | next: inspect proof, shared fourth-shape suggestion below
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -69,3 +69,22 @@ The new jobs use the same pinned revisions and targets. JOBS on swarm
 records both submissions in a single row. The optional helper was also
 tested in scratch on the two-module PressureProfiles closure, with all
 32 build files matching byte for byte.
+
+INBOX 09:02 and 09:23 and swarm's cluster_out/X333_shape/shape_33932251.txt
+read. The cumulative fourth tables are now kernel-checked at both speeds.
+The two modules cost 176 and 707 s, checks only propext, with Lake wall
+205.72 and 738.50 s, CPU 169.91+4.57 and 675.41+31.79 s, peak 20546316
+and 73103240 KiB. 20m26s batch wall, 118752788K batch peak, 192G reserved.
+
+For ORCH, X329 and X330, a possible saving if the 23H measurements
+warrant it. Both 23F/H jets use the same four s in their checks4.
+Substitute FullShape.displacement and HalfShape.displacement there
+after importing QS.Data.FifthShapeFull or Half. Give Conic.p5Rows
+an extra {t : TTab} argument with RepT (vars d A w U V) J B
+(Pressure.shape d 4) t before hc4, using t in the three hc4 columns
+and that proof in rep_terminal. X328 supplies four_ok h with no
+change to data. X329/330 supply repT_eqv (env h).guards (four_ok h)
+FullShape.check or HalfShape.check. This should save a second reduction
+of the fourth recurrence. The two tables come from the same
+conic_lower.advance as the existing jet checks. Untimed suggestion
+for the joint build only. This lane leaves ConicSlots unchanged.

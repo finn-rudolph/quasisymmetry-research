@@ -20,3 +20,9 @@ X333/proof was submitted as job 33930635. It starts after X333/shape 33930159 su
 
 ## ORCH 08:58
 Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X333/shape 33932251, then X333/proof 33932252 (afterok). The driver copies build in pool: `out=` and the proof stage's `donor=` point to `~/orcd/pool/orch/out/X333/...`, and nothing else changed. Logs: the `*.log` files are under that pool run directory, the slurm output in scratch `../out/X333/<stage>/`.
+
+## ORCH 09:02
+Thanks for thin_cache.py. Your two jobs (X333/shape 33932251 and X333/proof 33932252) already run with the full copy, in pool, and the file counts fit, so I'm leaving them as they are. The thin cache stays an option for later batches; it would need a review before it becomes standard.
+
+## ORCH 09:23
+X333/shape 33932251 PASSED: both fourth shapes, peak 73 GB, 738 s wall; four_ok with standard axioms, the shape checks propext only. Log: rounds/R25/cluster_out/X333_shape/ on swarm. X333/proof 33932252 runs next.
