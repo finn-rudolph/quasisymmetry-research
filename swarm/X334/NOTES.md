@@ -1,4 +1,4 @@
-STATUS 11:52 | now: awaiting full 33934476 then p5 33934870 then joint 33946838 | since last: joint accepted, all 205 frozen hashes match at d6b57eb | next: monitor INBOX and JOBS for full and followups
+STATUS 12:41 | now: awaiting X334/full then p5 and joint | since last: checked all eight donor sources against int-end fb9f5b2 | next: monitor full, handle any errors, collect timings before 14:16
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -59,3 +59,8 @@ hashes match, and there are no unregistered files in registered directories.
 check.py forbidden on all 41 changed modules finds no hits. There are also
 zero sorry, admit, sorryAx tokens in their stripped sources. Local smoke and
 import checks on this merge recorded at the end of checks.txt.
+
+12:41. No new output yet. M332's driver failure involved unbuilt retired
+modules in its private copy. All eight modules used by joint.sh are in
+the import closure of the verified 26C and byte-identical to fb9f5b2.
+No local runs, no GAP. Lean source still d6b57eb.
