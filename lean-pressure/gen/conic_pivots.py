@@ -1,7 +1,7 @@
 """Generate the P5 pivot relations from the kernel input of conic_lower.py.
 
 Replay the high cubic after gen/projected_third_convert.py with
-    swarm/sw run X328 lean-pressure/gen/conic_pivots.py
+    swarm/sw run M332 lean-pressure/gen/conic_pivots.py
 
 The pivot order is X158 C, with z = -Dk/ω and η = kz. We work modulo
 A Ai - 1 and ω ωi - 1. Each row, before *any* substitution, occurs in
@@ -176,9 +176,9 @@ def third(convert):
         assert p.reduce(pscale(var(index(name)), 2)) == c03
     assert p.reduce(var(index('U'))) == {}
     assert p.reduce(pscale(var(index('V')), 243)) == {mon(2, 2, 2): 4}
-    # Repeat only the seven P4 pivots; B21 is not needed. The quartic
-    # coefficients V, B04, pp2, B22, B40, U, B13, B31 cancel from the
-    # combinations below of the X328 review, with C_i = C42[i].
+    # Repeat only the seven P4 pivots; B21 is not needed. Every quartic
+    # coefficient cancels from the two combinations of the X328 review,
+    # with C_i = C42[i], r = C43[0,1] and u = Q4[0].
     print('Seven pivots and four combinations')
     p = Pivots(rows)
     p.assume_zero('J2')
@@ -186,17 +186,18 @@ def third(convert):
         if key[-1] != 'B21':
             p.solve(*key)
     inputs = b.lean_defs(convert)
-    r, s, _, u = (key[:3] for key in LATE)
+    C = [('C42', i, 0) for i in range(3)]
+    r, u = LATE[0][:3], LATE[3][:3]
     one, w, aw = {0: 1}, {mon(2): 1}, {mon(0, 2): 1}
     combinations = {
         'rawQ2': [(('Q2', -1, 0), one)],
         'rawQ': [(('Q3', -1, 0), one)],
         # Q4[-1] - 4Aω C2 - 2ω r - (4/3)ω C1
-        'rawR': [(('Q4', -1, 0), one), (('C42', 2, 0), pscale(aw, -4)), (r, pscale(w, -2)),
-                 (s, pscale(w, F(-4, 3)))],
+        'rawR': [(('Q4', -1, 0), one), (C[2], pscale(aw, -4)), (r, pscale(w, -2)),
+                 (C[1], pscale(w, F(-4, 3)))],
         # u + (20A² + 16/3)ω C2 + 18Aω r - 4ω C0 + 4Aω C1
-        'rawS': [(u, one), (('C42', 2, 0), {mon(0, 0, 2): 20, mon(2): F(16, 3)}),
-                 (r, pscale(aw, 18)), (('C42', 0, 0), pscale(w, -4)), (s, pscale(aw, 4))]}
+        'rawS': [(u, one), (C[2], {mon(0, 0, 2): 20, mon(2): F(16, 3)}),
+                 (r, pscale(aw, 18)), (C[0], pscale(w, -4)), (C[1], pscale(aw, 4))]}
     for name, weights in combinations.items():
         p.finish(name, b.parse_terms(inputs[name]), weights)
     write('ThirdSpeedPivots', ['Lib.ConicSlots', 'Data.ThirdSpeedLowerJets',
