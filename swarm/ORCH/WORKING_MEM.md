@@ -26,7 +26,8 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   the six top targets (saves 10 h CPU, not wall time). Its raw TSVs are on the cluster in `out/ORCH/census/main3`.
 - **X313's shorter ending** ([plan](../../rounds/R25/X313_ending/plan.md)). The user, 05:15: decisions 1–6 of my summary
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
-  English now; before retiring, a Lean witness for 29′ only (the user, 21 Dec 14:10: "only 29"; X336), the other eight optional later; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  English now; before retiring, a Lean witness for 29′ only (the user, 21 Dec 14:10: "only 29"; X336), the other eight optional later; NB: the 101 leave only 44's closure; the witnesses of 20–22 (17–19 of them) and 27–28 (14) still
+  import them (X336, checked 14:20). Step R deletes only what no surviving root reaches, or frees those witnesses first; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
