@@ -22,7 +22,6 @@ open Set Filter Topology Asymptotics
 
 noncomputable section
 
-
 namespace Table.Rows
 
 variable {p : Table} (r : p.Rows)
@@ -112,11 +111,6 @@ theorem cancel (le : 5 ≤ M) : r.Cancel M := by
   · rw [eq_neg_of_add_eq_zero_left f,eq_neg_of_add_eq_zero_left g]
     ring
   · simpa only [sub_zero] using (s.kt.still 0 3 (by decide)).sub (s.ht.still 1 2 (by decide))
-
-include s in
-theorem die (h : r.Limits M) : p.h = 0 ∧ p.Dies M := by
-  have sys := closed h (s.cancel h.enough)
-  exact ⟨sys.base.1,sys.vanish⟩
 
 end Strain
 end Table.Rows

@@ -74,14 +74,6 @@ theorem Given.jets (g : Given c ep) (j : ℕ) (hl : 4 ≤ j) (hh : j < 19) :
   rw [show j = 4 by omega,anchor,ite_eq_left rfl]
   exact he.x
 
-theorem Given.no_cross (g : Given c ep) (hi : 0 < i)
-    (j l : ℕ) (hj : 4 ≤ j) (hj' : j < 19) (hl : 4 ≤ l) (hl' : l < 19) (k : ℕ) :
-    entry ((c.y j-scalar (anchor a ep j))*(c.y l-scalar (anchor a ep l))) i a.b k = 0 :=
-  (Support.column ep.speed a.bp hi).cross (g.jets j hj hj') (g.jets l hl hl') k
-
-theorem Given.tilt_before (g : Given c ep) (i : ℕ) (n : ℤ) (hn : n < a.b) :
-    Vanishes (c.y 4-1) i n := Fits.out g.tilt_unit hn.not_ge
-
 omit [CharZero M] in
 theorem param_read (c : Chart a) (i k : ℕ) :
     entry (c.t*PowerSeries.X^a.e) i a.b k = if i = a.e ∧ k = 0 then 1 else 0 := by

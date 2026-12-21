@@ -119,9 +119,6 @@ theorem force (h : c.JetCost g) : c.Tiny g (D c.b.K c.normalForce) := by
   rw [c.d_eq c.N u hx,show D c.N (fun _ => (0:ℝ)) x = 0 by simp [D],sub_zero] at e
   exact e.symm
 
-theorem drift1 (h : c.JetCost g) : c.Tiny g (D c.b.K c.line₁) :=
-  h.invariantD c.sD₁ c.first_invariant
-
 theorem drift2 (h : c.JetCost g) : c.Tiny g (D c.b.K c.line₂) :=
   h.invariantD c.sD₂ c.second_invariant
 

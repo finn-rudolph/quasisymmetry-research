@@ -82,9 +82,6 @@ theorem steady_force : r.Steady r.frame.normalForce :=
 theorem steady_height : r.Steady r.frame.height :=
   r.steady r.frame.sHeight fun _ ht => (r.cost ht).height.val
 
-theorem steady_line₁ : r.Steady r.frame.line₁ :=
-  r.steady r.frame.sLine₁ fun _ ht => (r.cost ht).drift1.val
-
 theorem steady_line₂ : r.Steady r.frame.line₂ :=
   r.steady r.frame.sLine₂ fun _ ht => (r.cost ht).drift2.val
 

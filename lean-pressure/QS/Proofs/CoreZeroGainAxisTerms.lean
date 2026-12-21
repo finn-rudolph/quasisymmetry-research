@@ -52,11 +52,6 @@ theorem Adjust.sum (p : r.Adjust (act X f) g) (q : r.Adjust (act X h) k)
 theorem Adjust.four (p : r.Adjust f g) : r.Adjust (4*f) (4*g) :=
   p.two.two.shift (by ring) |>.eq (by ring)
 
-theorem xyChange (p : r.Vanish (a-b)) :
-    r.Adjust (fixed a*r.x (r.x r.phi)) (fixed b*r.x (r.x r.phi)) := by
-  rw [Adjust,← sub_mul]
-  exact p.xx
-
 theorem timeProjection (s : r.frame.Smooth X) (t : r.frame.Smooth Y) :
     r.Cong 1 (act X (act Y (r.d r.phi)))
       (-(fixed (r.timePart Y)*(fixed r.c*act X (r.x r.phi))) +

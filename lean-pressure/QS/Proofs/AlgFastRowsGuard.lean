@@ -115,10 +115,6 @@ theorem minus_val (h : Gives y q a) (k : Gives y r b) : Gives y (minus q r) (a-b
   exact h.add k.neg
 
 omit [Algebra ℂ F] in
-theorem add_zero_val (h : Gives y q 0) (k : Gives y r 0) : Gives y (plus q r) 0 := by
-  simpa only [add_zero] using h.add k
-
-omit [Algebra ℂ F] in
 theorem zero_mul_val (h : Gives y q 0) (r : Packed) : Gives y (times q r) 0 := by
   have hr : Gives y r (val y r) := fun _ => rfl
   simpa only [zero_mul] using h.mul hr

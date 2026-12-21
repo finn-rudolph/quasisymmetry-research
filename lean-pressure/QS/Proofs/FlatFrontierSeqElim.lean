@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.FlatFrontierActiveSeq
-public import QS.Proofs.FlatFrontierRowResidual
+public import QS.Proofs.FlatFrontierRowApply
 public import QS.Proofs.FlatFrontierSeqSlice
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 

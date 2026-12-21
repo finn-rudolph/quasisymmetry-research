@@ -111,23 +111,6 @@ theorem n_equation (ht : 1+ψ v.t₀ ≠ 0) :
     p.nSeries_eq] at he
   exact he
 
-/-- The diagonal at the star is n−10 in Path indices. In particular
-the equation does not set the tenth coefficient to zero. -/
-theorem n_before_star (hs : v.Star ψ) (n : ℕ) (hn : n < 10) :
-    PowerSeries.coeff n p.nSeries = 0 := by
-  have he := p.normalized_test (by rw [hs.t]; norm_num)
-  rw [map_add,map_mul,add_eq_zero_iff_eq_neg,← neg_mul,← neg_image] at he
-  rw [← p.nSeries_eq]
-  change p.coeff n (polynomial g) = 0
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-    by_contra hne
-    have hr := p.resonant he (fun i hi => ih i hi (hi.trans hn)) hne
-    have hh : ψ (-(7*v.a₀-5*v.b₀*v.t₀)) = ((10 : ℕ) : ℂ) := by
-      rw [neg_image,sub_image,map_mul,map_mul,map_mul,map_ofNat,map_ofNat,hs.a,hs.b,hs.t]
-      norm_num
-    exact hn.ne (Nat.cast_injective (hr.symm.trans hh))
-
 end Residual
 
 end Path

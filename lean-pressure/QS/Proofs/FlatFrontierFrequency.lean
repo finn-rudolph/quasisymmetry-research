@@ -22,9 +22,6 @@ def disk := Metric.closedBall (0 : ℂ) 1
 def param (r : ℝ) (n : ℤ) := (freq n, direction r)
 def boxP := disk ×ˢ square
 
-theorem compactP : IsCompact boxP :=
-  (isCompact_closedBall _ _).prod (isCompact_Icc.prod isCompact_Icc)
-
 theorem one_le {n : ℤ} (hn : n ≠ 0) : 1 ≤ |(n : ℝ)| := by
   exact_mod_cast Int.one_le_abs hn
 
@@ -60,11 +57,6 @@ theorem freq_disk {n : ℤ} (hn : n ≠ 0) : freq n ∈ disk := by
 
 theorem param_mem (r : ℝ) {n : ℤ} (hn : n ≠ 0) : param r n ∈ boxP :=
   ⟨freq_disk hn,direction_mem r⟩
-
-theorem norm_fac (r : ℝ) (n : ℤ) : ‖freq n * (direction r).2‖ =
-    (Real.sqrt |(n : ℝ)| * slopeNorm r)⁻¹ := by
-  rw [norm_mul,norm_freq,Complex.norm_real,Real.norm_eq_abs]
-  simp [direction,abs_of_pos (slopeNorm_pos r),mul_comm]
 
 theorem small_freq {ε : ℝ} (he : 0 < ε) :
     ∃ N : ℕ, ∀ n : ℤ, (N : ℝ) ≤ |(n : ℝ)| → ‖freq n‖ ≤ ε := by

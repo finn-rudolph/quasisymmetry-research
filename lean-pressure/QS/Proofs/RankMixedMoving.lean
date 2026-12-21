@@ -6,8 +6,8 @@ public import QS.Proofs.RankMixedRows
 
 /-! M232. `NoMovingArc` from the free identities of 12, the two row evaluations `Row32Identity`,
 `ReducedRows` and the algebraic exclusion `MovingArcAlgebra`. On the arc, `R₂₁ = 0` gives `Q = 0`
-(`row21_eq`), hence `DQ = 0`, and `R₃₂ = 0` gives `Da = φ`; the prescriptions and reduced rows come from
-`ReducedRows`. -/
+by `row21_eq_free`, hence `DQ = 0`, and `R₃₂ = 0` gives `Da = φ`. The prescriptions and reduced rows
+come from `ReducedRows`. -/
 
 public section
 
@@ -32,15 +32,7 @@ theorem noMovingArc_of_free (free : FreeRows) (r32 : Row32Identity) (red : Reduc
   obtain ⟨_, h31, h42, h43⟩ := hred l hl
   exact ⟨h31 ▸ (rows.1 l hl).2.2.2.1, h42 ▸ (rows.2 l hl).1, h43 ▸ (rows.2 l hl).2⟩
 
-theorem noMovingArc_of (disk : RankOneDisk) (r32 : Row32Identity) (red : ReducedRows)
-    (alg : MovingArcAlgebra) : NoMovingArc :=
-  noMovingArc_of_free disk.2 r32 red alg
-
 theorem no_moving_arc_free (free : FreeRows) : NoMovingArc :=
   noMovingArc_of_free free row32_identity reduced_rows moving_arc_algebra
-
-/-- Original interface with the full disk theorem as an assumption. -/
-theorem no_moving_arc (disk : RankOneDisk) : NoMovingArc :=
-  no_moving_arc_free disk.2
 
 end QS.RankMixed

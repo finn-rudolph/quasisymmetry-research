@@ -152,18 +152,5 @@ theorem Controlled.uniform (h : T.Controlled g) :
   exact not_tendsto_nhds_of_tendsto_atTop (tendsto_iff_comap.mpr hu2) _
     (Tendsto.abs (h x hx ⟨u, hx'⟩ hu1))
 
-theorem small_top (h : T.Tiny (jetNorm 5 X Y)) : HasSmallTopJet U Γ s I X Y := by
-  intro η hη
-  obtain ⟨v, hv, h0⟩ := h.uniform hη
-  refine ⟨v, hv, ?_⟩
-  intro t ht htv M hM y hy
-  rcases ((jetNorm_nonneg _).trans (hM _ hy)).eq_or_lt with hM0 | hm
-  · rw [← hM0, mul_zero]
-    exact (hM _ hy).trans hM0.ge
-  have h1 := h0 t ht htv M⁻¹ ⟨inv_pos.mpr hm, fun z hz =>
-    (inv_mul_le_iff₀ hm).mpr (by rw [mul_one]; exact hM _ hz)⟩ y hy
-  rw [mul_comm η, ← inv_mul_le_iff₀ hm]
-  exact (le_abs_self _).trans h1
-
 end Tube
 end QS.CoreBinormal

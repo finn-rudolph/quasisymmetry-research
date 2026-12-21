@@ -49,9 +49,6 @@ noncomputable def coordEquiv (e r : ℝ) (he : e ≠ 0) (hr : r ≠ 0) :
       rw [coord_apply, coord_apply, inv_inv, inv_inv, smul_smul, inv_mul_cancel₀ hr, one_smul,
         ← mul_assoc, inv_mul_cancel₀ he, one_mul])
 
-theorem coordEquiv_apply (e r : ℝ) (he : e ≠ 0) (hr : r ≠ 0) (y : ℝ × ℝ × ℝ) :
-    coordEquiv e r he hr y = coord e r y := rfl
-
 theorem psi_smul (c : ℝ) (z : ℝ × ℝ) : ψ (c • z) = c ^ 2 * ψ z := by
   simp only [ψ, q, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring

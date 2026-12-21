@@ -1,6 +1,7 @@
 module
 
-public import QS.Lib.ParticularAlgDescent
+public import QS.Lib.ParticularAlgNil
+public import QS.Lib.ParticularAlgConstants
 import Mathlib.Tactic.Ring
 
 /-! Exclusion of a degree-one or degree-three angular branch on
@@ -9,7 +10,21 @@ homogeneous projection in the graded ring is needed. -/
 
 @[expose] public section
 
-namespace QS.ParticularAlg.Fast
+namespace QS.ParticularAlg
+
+variable {K : Type*} [Field K] [Algebra ℂ K]
+
+/-- Constants of the affine parts are arbitrary. The factor e is Sn
+in the notation of X158. Multiplying the second equation by five exposes
+the integral coefficients supplied by the comparison. -/
+structure FastEquations (R H N : K) (e a b d A B D : ℂ) : Prop where
+  nonzero : e ≠ 0
+  m8 : 36 * algebraMap ℂ K e * R^2 - 12 * R * H +
+    algebraMap ℂ K a * R + algebraMap ℂ K b * H + algebraMap ℂ K d = 0
+  n7 : 5 * N = 544 * algebraMap ℂ K e * R^2 - 192 * R * H +
+    5 * (algebraMap ℂ K A * R + algebraMap ℂ K B * H + algebraMap ℂ K D)
+
+namespace Fast
 
 open HahnSeries LaurentSeries
 
@@ -39,20 +54,9 @@ theorem Angular.excludes (h : Angular O t Z R) (ht : ∃ c : ℂ, algebraMap ℂ
       one_mul, one_mul, single_add]
     rfl
 
-
-/-- A nonzero resonant coefficient in the Riccati equation determines
-t when the logarithmic derivation vanishes. -/
-theorem first_scalar {L : Derivation ℂ F F} (hd : DegreeOne F)
-    (ht : L t = 0) {a b : ℂ} (ha : a ≠ 0)
-    (hr : L R = algebraMap ℂ F a*t + algebraMap ℂ F b) :
-    ∃ c : ℂ, algebraMap ℂ F c = t := by
-  by_cases hn : L R = 0
-  · refine ⟨-b/a, ?_⟩
-    rw [map_div₀, map_neg, div_eq_iff ((map_ne_zero _).mpr ha)]
-    rw [hn] at hr
-    rw [mul_comm]
-    exact (eq_neg_of_add_eq_zero_left hr.symm).symm
-  exact hd.scalar ht hn
+structure Comparison (E : Expansion N F) (X U : F⸨X⸩) : Prop where
+  recurrence : Recurrence E.L X E.V U
+  pair : ∃ e a b d A B D, FastEquations (U.coeff 3) (U.coeff 4) (E.n.coeff 0) e a b d A B D
 
 /-- The outputs of the order comparisons used in X158 §4.
 P is L Z. No restriction on the absolute value of the residual. -/
@@ -64,18 +68,8 @@ structure Tests (E : Expansion N F) (X U : F⸨X⸩) : Prop where
     (∃ a b : ℂ, a ≠ 0 ∧ E.L (U.coeff 3) = algebraMap ℂ F a * U.coeff 1 + algebraMap ℂ F b) ∧
     Comparison E X U
 
-theorem Tests.force (h : Tests E X U) (hg : Generated E.L X E.V U E.n)
-    (hd : DegreeOne F) (ho : Angular O (U.coeff 1) (E.V.coeff 2) (U.coeff 3)) (hp : PoleBound N) :
-    FastPlace N := by
-  by_cases hz : E.L (E.V.coeff 2) = 0
-  · obtain ⟨⟨a,b,ha,hr⟩,hc⟩ := h.resonance hz
-    by_cases ht : IsAlgebraic ℂ (U.coeff 3)
-    · obtain ⟨c,hh⟩ := complex_of_algebraic ht
-      exact (ho.excludes (first_scalar hd h.t ha hr) ⟨0,c,by
-        rw [map_zero, zero_mul, zero_add, hh]⟩).elim
-    exact hc.descend hg hp hd ht
-  exact (ho.excludes (hd.scalar h.t hz) (hd.affine h.zlog hz h.rlog)).elim
-
 end
 
-end QS.ParticularAlg.Fast
+end Fast
+
+end QS.ParticularAlg

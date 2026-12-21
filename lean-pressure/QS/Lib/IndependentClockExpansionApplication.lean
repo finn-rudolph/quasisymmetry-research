@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.IndependentClockExpansionOrder
+public import QS.Lib.IndependentClockExpansionEnd
 public import QS.Lib.IndependentClockExpansionRead
 
 /-! Entry point for the five comparisons in IndependentClockExclusionProjection.
@@ -67,15 +67,6 @@ theorem Begins.read {x : World M} {z : M} (h : Begins x z) {n : ℤ} {k : ℕ}
     rw [ite_eq_right hn.ne]
     rw [PowerSeries.coeff_coe,ite_eq_left hn]
   simp [hk]
-
-theorem speed_error (hp : p.Realizes e) :
-    Begins (c.y 4-c.y 5-PowerSeries.C (number (a.j (p.ι e.speed)))) 0 := by
-  obtain ⟨⟨x,hx,hx₀⟩,⟨v,hv,hv₀⟩,_⟩ := c.limits hp
-  refine ⟨x-v-PowerSeries.C (a.j (p.ι e.speed)),?_,?_⟩
-  · rw [map_sub,map_sub,hx,hv,PowerSeries.constantCoeff_C,map_sub,map_sub,
-      HahnSeries.ofPowerSeries_C,map_sub,map_sub]
-    rfl
-  rw [map_sub,map_sub,hx₀,hv₀,PowerSeries.constantCoeff_C,sub_sub_cancel,sub_self]
 
 theorem differential (R : M) (x : World M) (i : ℕ) (n : ℤ) (k : ℕ) :
     Expansion.entry (c.D x) i n k = (n/(a.b:M)+(R-1)*(i/(a.e:M)))*Expansion.entry x i n k +

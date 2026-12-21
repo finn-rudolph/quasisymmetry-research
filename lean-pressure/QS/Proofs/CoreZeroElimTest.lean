@@ -41,15 +41,6 @@ theorem miss_le (a : Slot) (l : Word) : miss a l ≤ l.length := by
     rw [miss,List.length_cons]
     split <;> omega
 
-theorem miss_mem (h : miss a l < l.length) : a ∈ l := by
-  induction l with
-  | nil => simp at h
-  | cons c l ih =>
-    by_cases e : c = a
-    · exact List.mem_cons.mpr (.inl e.symm)
-    rw [miss,ite_eq_right e,List.length_cons] at h
-    exact List.mem_cons_of_mem _ (ih (by omega))
-
 theorem miss_perm (a : Slot) (p : l.Perm r) : miss a l = miss a r := by
   induction p with
   | nil => rfl

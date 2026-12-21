@@ -33,9 +33,6 @@ theorem I_damp (j) : r.I j =O[sweep] r.damp j :=
 theorem S_damp (j) : (r.S*r.J j) =O[sweep] r.damp j :=
   right (r.pI j) (mul_nonneg r.pS (r.pJ j))
 
-theorem damp_soft (j) : Soft (r.damp j) (r.I j) (r.J j) :=
-  (Soft.of_O (isBigO_refl _ _)).add (Soft.of_o (tiny_times r.tS (isBigO_refl _ _)))
-
 variable {r} {f g : Field} {j m n : ℕ} {a b c : Sig}
 
 theorem Below.scale (h : r.Below a j f) (s : a =O[sweep] b) :

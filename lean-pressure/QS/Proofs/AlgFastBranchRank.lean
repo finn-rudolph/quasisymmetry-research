@@ -21,8 +21,6 @@ structure Row where
   a : ℤ
   b : ℤ
   s : ℤ
-  deriving DecidableEq
-
 def zero : Row := ⟨0,0,0,0,0⟩
 def plus (u v : Row) : Row := ⟨u.x+v.x,u.y+v.y,u.a+v.a,u.b+v.b,u.s+v.s⟩
 def scale (c : ℤ) (u : Row) : Row := ⟨c*u.x,c*u.y,c*u.a,c*u.b,c*u.s⟩

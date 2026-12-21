@@ -23,9 +23,6 @@ theorem mul_close (hp : HighOrder m (P'-P)) (hq : HighOrder m (Q'-Q)) :
     HighOrder m (P'*Q'-P*Q) := by
   convert (hp.mul_right Q').add (hq.mul_left P) using 1; ring
 
-theorem add_close (hp : HighOrder m (P'-P)) (hq : HighOrder m (Q'-Q)) :
-    HighOrder m ((P'+Q')-(P+Q)) := by rw [add_sub_add_comm]; exact hp.add hq
-
 theorem sub_close (hp : HighOrder m (P'-P)) (hq : HighOrder m (Q'-Q)) :
     HighOrder m ((P'-Q')-(P-Q)) := by rw [sub_sub_sub_comm]; exact hp.sub hq
 

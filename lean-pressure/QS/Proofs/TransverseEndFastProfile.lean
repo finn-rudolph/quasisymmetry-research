@@ -2,7 +2,6 @@ module
 
 public import QS.Proofs.TransverseEndFastPole
 public import QS.Data.TransverseEndFastSpinRows
-public import QS.Proofs.TransverseEndFastLead
 public import QS.Proofs.TransverseInvDrift
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination

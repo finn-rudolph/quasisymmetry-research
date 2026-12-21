@@ -19,8 +19,6 @@ Notation: `F = |B|²`, `G = B·∇F = dF(B)`, `Z_F = B × ∇F`.
 * `hasAxialStrength_of_field_strength_eq_zero`: once `G = 0` on `Γ`, all axial strength data hold
   (positive constant strength, constant critical pressure, `∇F = 2F₀ DT·T`, a curved point). This
   is sorry-free and reusable.
-* `field_strength_eq_zero_of_speed_zeros`: if the speed `a` vanishes on arbitrarily small leaves,
-  `G = 0` on the core (`A ≠ 0` there). Not needed for 04 any more; kept as a reusable lemma.
 * `field_strength_eq_zero_of_potential_curved`: under the potential form `G = k(s) Z_F s` (any `k`),
   `G = 0` at every curved point of the core (two-sign maximum principle, no flows).
 * `pairing_eventually_ne_zero`: the pairing is nonzero on all sufficiently small leaves, from
@@ -132,25 +130,6 @@ theorem hasAxialStrength_of_field_strength_eq_zero (h : IsAngularFilling U Γ B 
     mul_assoc, mul_inv_cancel₀ hF₀.ne', mul_one]
 
 /-! ### Strength along the core -/
-
-/-- If the speed vanishes on arbitrarily small leaves, `G = 0` on the core. -/
-theorem field_strength_eq_zero_of_speed_zeros (h : IsAngularFilling U Γ B p s I)
-    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
-    (hK : IsRegularAngularAction (U \ Γ) B s I Φ K Ψ A a)
-    (hz : ∀ t₀ ∈ I, ∃ t ∈ I, t < t₀ ∧ a t = 0) :
-    ∀ x ∈ Γ, fderiv ℝ (strengthSq B) x (B x) = 0 := by
-  intro x hx
-  by_contra hGx
-  have hcont : ContinuousAt (fun y => fderiv ℝ (strengthSq B) y (B y)) x :=
-    (continuousOn_field_strength h).continuousAt (h.equilibrium.isOpen.mem_nhds (h.axis.1 hx))
-  obtain ⟨ε, hε, hεG⟩ := Metric.eventually_nhds_iff.1 (hcont.eventually_ne hGx)
-  obtain ⟨t, ht, hnear⟩ := exists_leaf_near h hx hε
-  obtain ⟨t', ht', htt', ha⟩ := hz t ht
-  obtain ⟨z, hz, hzx⟩ := hnear t' ht' htt'.le
-  have hid := pairing_mul_add_speed_mul hK hz.1
-  rw [hz.2, ha, zero_mul, add_zero] at hid
-  have hA : A t' ≠ 0 := (hK.no_common_zero t' ht').resolve_right (not_not.2 ha)
-  exact hεG hzx ((mul_eq_zero.1 hid).resolve_left hA)
 
 /-- Under the potential form `G = k(s) Z_F s` on all leaves below `t₁` (any function `k`),
 `G = 0` at every curved point of the core.

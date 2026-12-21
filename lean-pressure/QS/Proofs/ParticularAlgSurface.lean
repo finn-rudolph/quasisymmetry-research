@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.ParticularAlgResonance
+public import QS.Proofs.ParticularAlgVariation
 import QS.Proofs.AlgFastBranchFinish
 import QS.Proofs.AlgFastRowsFinish
 

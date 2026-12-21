@@ -31,7 +31,7 @@ analyticity is needed.
 * `movingArcAlgebra_of_formal`: `MovingArcAlgebra` from `FormalMovingArc`.
 * `IsMovingArc.flow` (`SixStateFlow`): in any field with a derivation and `x² + y² ≠ 0`, the six-state flow of
   X157/lproject (1) for `w, m, x, y, T, A = S'`, from the undivided `R₂₁` and `R₃₂`.
-* `IsMovingArc.map`, `movingArc_laurent`, `movingArc_laurent_flow`: the formal system and the flow in the
+* `IsMovingArc.map`, `movingArc_laurent` transport the formal system to the
   Laurent field `ℂ⸨X⸩` (constants `ℂ`, conjugation fixing the data), where X157's projection, surface and
   curve steps are field statements (field library `MomentField*`, M212/M218/M221/M222).
 
@@ -522,21 +522,6 @@ theorem movingArc_laurent {c : Profile} {w iw m f x y : ℝ⟦X⟧}
   exact ⟨h.map realToLaurentAlg (fun a => (derivative_realToLaurent a).symm),
     realToLaurent_ne_zero (ne hw.ne'), realToLaurent_ne_zero (ne hx),
     realToLaurent_sq_add_sq_ne_zero fun h0 => ne hx h0.1⟩
-
-/-- The six-state flow in `ℂ⸨X⸩` at one center of a formal moving arc. -/
-theorem movingArc_laurent_flow {c : Profile} {w iw m f x y : ℝ⟦X⟧}
-    (h : IsMovingArc (d⁄dX : Derivation ℝ ℝ⟦X⟧ ℝ⟦X⟧) c w iw m f x y) (hw : 0 < constantCoeff w)
-    (hx : constantCoeff x ≠ 0) :
-    ∃ T J : LaurentSeries ℂ, SixStateFlow (LaurentSeries.derivative ℂ (V := ℂ)) c (realToLaurent w)
-      (realToLaurent iw) (realToLaurent m) (realToLaurent x) (realToLaurent y) T J := by
-  obtain ⟨hsys, -, -, hG⟩ := movingArc_laurent h hw hx
-  have hK : CharZero (LaurentSeries ℂ) :=
-    charZero_of_injective_algebraMap (algebraMap ℂ (LaurentSeries ℂ)).injective
-  have hc : ∀ r : ℝ, LaurentSeries.derivative ℂ (V := ℂ) (algebraMap ℝ (LaurentSeries ℂ) r) = 0 := by
-    intro r
-    rw [← realToLaurent_algebraMap, derivative_realToLaurent, PowerSeries.algebraMap_eq,
-      PowerSeries.derivative_C, map_zero]
-  exact hsys.flow (fun a b => map_add _ a b) (fun a b => derivative_mul a b) hc hG
 
 end
 

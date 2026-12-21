@@ -37,8 +37,6 @@ def topM := above M 2
 def topB := above B 1
 def V := plus (topM.diff frame consts) (prod [const 6, A, topM])
 
-theorem V_check : V.ok = true ∧ limit V 4 = true := by decide +kernel
-
 end
 
 end QS.ActiveClock.Polar

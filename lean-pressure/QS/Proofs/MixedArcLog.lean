@@ -29,10 +29,6 @@ structure Euler (p : Germ K) (w : K) : Prop where
   dw : p.D w = 2*w
   quiet : ∀ x, p.Reg x → p.Van (p.D x)
 
-theorem rat_order (v : Place K) (hr : r ≠ 0) : v.Exact (r:K) 0 := by
-  have h0 : (r:ℝ) ≠ 0 := by exact_mod_cast hr
-  simpa only [map_ratCast] using v.real_ne h0
-
 theorem logpow {D : K → K} (hd : IsRealDeriv D) (ha : a ≠ 0) (n : ℕ) :
     D (a^n) = n*(D a/a)*a^n := by
   rcases n with _ | n
@@ -86,29 +82,6 @@ theorem value (ha : p.v.Exact a r) (ma : a ∈ p.F) :
     p.Err r (p.D a-2*(r:K)*a) := by
   have h1 := (h.slope ha ma).mul (Germ.Term.mk ma ha.bound)
   rwa [zero_add,sub_mul,div_mul_cancel₀ _ ha.ne] at h1
-
-theorem exact (ha : p.v.Exact a r) (ma : a ∈ p.F) (hr : r ≠ 0) :
-    p.v.Exact (p.D a) r := by
-  have h1 := ((p.v.num 2).mul (rat_order p.v hr)).mul ha
-  rw [zero_add,zero_add] at h1
-  exact h1.of_diff (h.value ha ma).sm
-
-theorem primitive (ma : a ∈ p.F) (ha : p.v.Bound (p.D a) r) (hr : r ≤ 0) :
-    p.Term r a := by
-  rcases p.v.cases_bound a r with hb|⟨q,hq,hlt⟩
-  · exact ⟨ma,hb⟩
-  exact (not_lt_of_ge ((h.exact hq ma (hlt.trans_le hr).ne).le ha) hlt).elim
-
-theorem primitive_exact (ma : a ∈ p.F) (ha : p.v.Exact (p.D a) r) (hr : r ≤ 0) :
-    p.v.Exact a r ∧ r < 0 := by
-  have he := h.primitive ma ha.bound hr
-  have hlt : r < 0 := by
-    rcases hr.eq_or_lt with hh|hh
-    · subst r; exact (ha.absurd (h.quiet _ he).sm).elim
-    · exact hh
-  rcases he.cases with hs|hs
-  · exact (ha.absurd hs.deriv.sm).elim
-  · exact ⟨hs,hlt⟩
 
 end Euler
 

@@ -99,23 +99,5 @@ theorem slopeG_lt {p : Plane} (hp : p ≠ 0) {u v} (h : squareR d u < squareR d 
   · exact add_lt_add_of_le_of_lt (div_le_div_of_nonneg_left (sq_nonneg _) hd he.le)
       (div_lt_div_of_pos_left (sq_pos_of_ne_zero hz) (sq_pos_of_pos hd) hf)
 
-theorem slopeG_gap {u v} (h : squareR d u < squareR d v) :
-    ∃ c : ℝ, 0 < c ∧ ∀ p : Plane, p.1^2+p.2^2 = 1 →
-      c ≤ slopeG d θ γ p (0,u) - slopeG d θ γ p (0,v) := by
-  let S := {p : Plane | p.1^2 + p.2^2 = 1}
-  have hc : IsCompact S := by
-    have hh : S ⊆ square := by
-      intro p hp
-      change p.1^2 + p.2^2 = 1 at hp
-      exact ⟨⟨by nlinarith [sq_nonneg p.2],by nlinarith [sq_nonneg p.2]⟩,
-        ⟨by nlinarith [sq_nonneg p.1],by nlinarith [sq_nonneg p.1]⟩⟩
-    exact (isCompact_Icc.prod isCompact_Icc).of_isClosed_subset
-      (isClosed_eq (by fun_prop) continuous_const) hh
-  let f (p : Plane) := slopeG d θ γ p (0,u) - slopeG d θ γ p (0,v)
-  have hf : Continuous f := by unfold f slopeG slopeT; fun_prop
-  obtain ⟨p,hp,H⟩ := hc.exists_isMinOn ⟨(1,0),by simp [S]⟩ hf.continuousOn
-  have hn : p ≠ 0 := by rintro rfl; simp [S] at hp
-  exact ⟨f p,sub_pos.mpr (s.slopeG_lt hv hG hk hθ hn h),fun _ h => H h⟩
-
 end Shell
 end QS.FlatFixed

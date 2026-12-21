@@ -172,8 +172,6 @@ theorem degreePart_add (P Q : Poly) (m : ℕ) :
 theorem degreePart_sub (P Q : Poly) (m : ℕ) :
     degreePart (P - Q) m = degreePart P m - degreePart Q m := map_sub _ _ _
 
-theorem degreePart_neg (P : Poly) (m : ℕ) : degreePart (-P) m = -degreePart P m := map_neg _ _
-
 theorem degreePart_zero (m : ℕ) : degreePart (0 : Poly) m = 0 := map_zero _
 
 theorem degreePart_zero_of_highOrder {m : ℕ} {P : Poly} (h : HighOrder (m + 1) P) :
@@ -427,11 +425,6 @@ theorem highOrder_aTail : HighOrder 2 (aTail D) := by
   have hH := highOrder_potential D
   have h2 : HighOrder 2 (D.potential ^ 2) := by rw [sq]; exact (hH.mul hH).of_le (by norm_num)
   exact (hH.mul_left _).add (h2.mul_left _)
-
-theorem degreePart_C_of_pos (c : ℝ → ℝ) {m : ℕ} (hm : 1 ≤ m) : degreePart (C c : Poly) m = 0 :=
-  poly_ext fun i j => by
-    rw [cf_degreePart, cf_C, cf_zero]
-    split_ifs <;> first | rfl | omega
 
 theorem lowDeg_C (c : ℝ → ℝ) : LowDeg 0 (C c : Poly) := by
   simpa using lowDeg_C_mul_X_pow c 0 0

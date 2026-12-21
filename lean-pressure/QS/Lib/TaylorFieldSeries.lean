@@ -206,15 +206,6 @@ theorem taylorSeries_ne_zero (h : f s₀ ≠ 0) : taylorSeries f s₀ ≠ 0 := b
   apply h
   rw [← constantCoeff_taylorSeries f s₀, h', map_zero]
 
-theorem isUnit_taylorSeries (h : f s₀ ≠ 0) : IsUnit (taylorSeries f s₀) := by
-  rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_taylorSeries]
-  exact h.isUnit
-
-/-- Nonconstancy: a nonzero derivative at the center gives a nonzero formal derivative. -/
-theorem derivative_taylorSeries_ne_zero (h : deriv f s₀ ≠ 0) : d⁄dX (taylorSeries f s₀) ≠ 0 := by
-  rw [← taylorSeries_deriv]
-  exact taylorSeries_ne_zero h
-
 /-- The value at the center of a function with vanishing formal Taylor series. -/
 theorem eq_zero_of_taylorSeries_eq_zero (h : taylorSeries f s₀ = 0) : f s₀ = 0 := by
   rw [← constantCoeff_taylorSeries f s₀, h, map_zero]
