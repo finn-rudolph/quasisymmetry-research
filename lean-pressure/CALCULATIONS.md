@@ -607,3 +607,35 @@ order and uniqueness. Neither phase is solved for. Replay the
 [generator](gen/half_speed_pivots.py) with
 `swarm/sw run X330 lean-pressure/gen/half_speed_pivots.py` using the
 committed ConicFifthValues and HalfSpeedTestConvert.
+## Fifth slots on the two lower waves (19π)
+The [linear step](QS/Proofs/FifthLinear.lean) isolates the unknown fifth
+homogeneous displacement. [FifthResponse](QS/Proofs/FifthResponse.lean)
+solves this linear step in the signed powers of k and b = −η. Transposing
+on arbitrary arrays gives three weights in
+[FifthStencil](QS/Data/FifthStencil.lean). [FifthTransfer](QS/Proofs/FifthTransfer.lean)
+relates them to H, L and B in the statement, including the sign of the
+odd coefficient.
+1. [conic_shapes.py](gen/conic_shapes.py) produces the two cumulative
+   displacement tables. The checks in FifthShapeFull and FifthShapeHalf
+   compare them to the shared [recurrence](QS/Lib/ConicRecurrence.lean)
+   through order four, with the free coefficients.
+2. [fifth_kinematics.py](gen/fifth_kinematics.py) derives the velocity and
+   disk derivatives from the input factors. The two FifthKinematics files
+   reduce the physical identification to the twelve homogeneous parts of
+   displacement and five scalar sources.
+3. [fifth_projection.py](gen/fifth_projection.py) generates the weights,
+   the common homogeneous identities (FifthEntries and FifthActual), and
+   the two banks of physical factors (FifthInputs). FifthSlots checks all
+   grades and evaluates the slots reached by the weights using
+   [FifthProducts](QS/Proofs/FifthProducts.lean). FifthSumH, FifthSumL and
+   FifthSumB contract these slots against the weights, recovering the three
+   frozen polynomials before the pressure pivots. These checks include the
+   upper coefficients and transported quartic amplitudes as indeterminates.
+4. [fifth_bridge.py](gen/fifth_bridge.py) generates the two FifthScalars
+   and two FifthBridge files. [FifthSources](QS/Proofs/FifthSources.lean)
+   extends the conic scalar sources as far as the fifth response needs.
+   [FifthRecode](QS/Proofs/FifthRecode.lean) checks the change of variables
+   for all seventeen lower fields, using the conic relation and b₀₃ = 0.
+   The quotients are computed in Lean and the original polynomial of each
+   column is checked against the sum of products that they specify.
+   [FifthApply](QS/Proofs/FifthApply.lean) combines the results.
