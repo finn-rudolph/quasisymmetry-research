@@ -1,0 +1,22 @@
+--- a/lean-pressure/QS/Lib/PressureInputShape.lean
++++ b/lean-pressure/QS/Lib/PressureInputShape.lean
+@@ -135,7 +135,8 @@
+   let Y : TTab := ⟨t.N, t.L, subO t.T tt⟩
+   let a := mulR B I.k2i (hcO m (longO n I Y))
+   let Z : TTab := ⟨addO Y.N a, Y.L, Y.T⟩
+-  let b := mulR B I.k (intVO (Nat.factorial m) (hcO (m - 1) (jacO n I Z)))
++  -- Only the degree m − 1 part enters the correction. InsOk requires a positive cutoff.
++  let b := mulR B I.k (intVO (Nat.factorial m) (hcO (m - 1) (jacO (max 1 (m - 1)) I Z)))
+   ⟨Z.N, subO Z.L b, Z.T⟩
+
+ def freeO (I : Ins) (m : ℕ) (term : OTab) : OTab :=
+@@ -282,7 +283,8 @@
+   have hZ := And.intro (rep_add hY.1 (rep_mulR hI.env.guards (hI.k2i B)
+     (rep_hc (n' := B) (rep_long hI (hY.mono (by omega))) hm))) hY.2
+   exact ⟨hZ.1, rep_sub hZ.2.1 (rep_mulR hI.env.guards (hI.k B) (rep_intV (n := 63)
+-    (rep_hc (rep_jac hI (RepT.mono hZ (by omega))) (by omega)))), hZ.2.2⟩
++    (rep_hc (rep_jac (hI.mono (k := max 1 (m - 1)) (by omega) (by omega))
++      (RepT.mono hZ (by omega))) (by omega)))), hZ.2.2⟩
+
+ theorem free_eq (d : PressureData) (m : ℕ) (Y : Pressure.Triple) :
+     Pressure.free d m Y = (fun l => ((m + 1 : ℕ) : ℝ) * ((d.profiles.n)⁻¹ * (d.k l)⁻¹) /

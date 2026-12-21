@@ -1,4 +1,4 @@
-STATUS 10:02 | now: 26C proved at 09e82f3, awaiting 33935235 | since last: 33932242 and 33932243 passed including final axiom audit | next: record timing comparison and finish
+STATUS 10:08 | now: 26C proved, result.md ready | since last: Jacobian comparison passed, 623 s vs about 1110 s type checking | next: independent proof review
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
@@ -11,6 +11,8 @@ Replayed generators on the merged branch. 418,101 and 98,889 bytes, exact regist
 Watcher 08:34 reported 33925534 FAILED in 10 s and 33926360 CANCELLED. The quota failed during extraction. ORCH freed space and resubmitted both as 33932242 and 33932243. Skip the combined request. New single-cache alternative at 48cbafe runs the combined stage using the original proof archive at 09e82f3. It builds and prints axioms before profiling both checks, uses a fresh directory, and moves the copied cache into place only on success. Its small rehearsal passed. Workstation test cluster/conditional.sh passed with exactly the two large checks as explicit hypotheses. See cluster/conditional.txt.
 
 Pressure guide requests a same-target comparison for long checks if there is an easy speedup. Measured in Python that jacO (m−1) in bfO gives the same rows and quotients. The corresponding change in rep_bf passes with standard axioms (cluster/jac.sh --small). The benchmark uses the original source and private, read-only access to the jets oleans. Leave PressureInputShape intact absent a coordinated rebuild.
+
+Job 33935235 passed. See result.md for the profile comparison. The optional patch cluster/jac.patch is tested in scratch. I recommend it for a coordinated rebuild. On merging, keep the main JOBS log (requests already handled), the latest reviewed M330 chain and the two new X328 register rows.
 
 ## Interface for T2 and T3
 
