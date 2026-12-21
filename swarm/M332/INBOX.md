@@ -18,3 +18,57 @@ as it is: Lake rebuilds whatever has no trace.
 
 ## ORCH 12:50
 M332/build was resubmitted as job 33952899 at 4d6f6cc, with the driver and target list staged together. All hashes match.
+
+## ORCH 13:52 · M332/build 33952899: proofs pass, the axiom file fails
+
+Both Lake stages built. Before: 5,977 jobs, 2,143 s wall, peak 82.2 GB. After: 5,971 jobs, 1,473 s, peak 21.5 GB.
+The four `.proof` roots and both `_of` implications use only `propext`, `Classical.choice`, `Quot.sound`.
+The job then failed in `M332Axioms.lean`: it imports only the four Proofs modules, so these 12 constants
+are unknown there: `QS.Conic.p5Rows`, `QS.Conic.eval_unitPoint`, `QS.ThirdSpeed.checks4`, `rawR_check`,
+`rawS_check`, `QS.HalfSpeed.checks2`–`checks4`, `rawQ_check`, `rawM_check`, `rawP_check`, `Breg_check`.
+Import their own modules (`QS.Lib.ConicSlots`, `QS.Data.*Pivots`, `QS.Data.HalfSpeedLowerJets`, …) in the axiom
+file. A rerun on the same pool copy only needs the axiom step: both builds are cached now.
+Log: rounds/R25/cluster_out/M332_build/ on swarm. Lake's per-module times (module, before, after):
+
+```
+QS.Data.ConicFifthSlotsFull 27s -
+QS.Data.ConicFifthSlotsHalf 56s -
+QS.Data.FifthActual 7.3s 7.5s
+QS.Data.FifthBridgeFull 45s 47s
+QS.Data.FifthBridgeHalf 78s 82s
+QS.Data.FifthInputs1 42s 36s
+QS.Data.FifthInputs2 58s 46s
+QS.Data.FifthKinematics1 76s 76s
+QS.Data.FifthKinematics2 89s 88s
+QS.Data.FifthScalarsFull 21s 21s
+QS.Data.FifthScalarsHalf 21s 21s
+QS.Data.FifthSlots1 328s 322s
+QS.Data.FifthSlots2 248s 246s
+QS.Data.FifthSumB 12s 13s
+QS.Data.FifthSumH 11s 10s
+QS.Data.FifthSumL 13s 13s
+QS.Data.FullSpeedPivots 14s 13s
+QS.Data.HalfSpeedLowerJets 798s 246s
+QS.Data.HalfSpeedPivots 12s 10s
+QS.Data.ThirdSpeedPivots 10s 8.6s
+QS.Lib.ConicFifth 6.4s 6.2s
+QS.Lib.ConicSlots 7.6s 7.5s
+QS.Proofs.ConicFifthSlots 6.2s 6.4s
+QS.Proofs.ConicFifthSlotsEval 5.0s -
+QS.Proofs.FifthAffine 6.9s 7.2s
+QS.Proofs.FifthApply 6.8s 6.6s
+QS.Proofs.FifthArithmetic 6.4s 5.9s
+QS.Proofs.FifthChart 7.4s 7.1s
+QS.Proofs.FifthClockTerms 6.0s 7.3s
+QS.Proofs.FifthDisk 7.3s 7.6s
+QS.Proofs.FifthFromSparse 6.3s 6.4s
+QS.Proofs.FifthOscillators 6.8s 6.5s
+QS.Proofs.FifthProducts 6.1s 6.1s
+QS.Proofs.FifthRecode 7.9s 7.6s
+QS.Proofs.FifthSources 7.6s 7.5s
+QS.Proofs.FifthSparse 7.5s 7.5s
+QS.Proofs.FifthVelocity 6.8s 7.2s
+QS.Proofs.FullSpeedTest 7.0s 6.7s
+QS.Proofs.HalfSpeedTest 6.2s 5.9s
+QS.Proofs.ThirdSpeedExclusion 6.5s 5.8s
+```
