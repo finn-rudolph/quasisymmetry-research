@@ -150,16 +150,16 @@ def fields(X):
     return D, Q, G, A
 
 
-def central(e, s, c, r):
-    # This calculation is in the azimuthal frame at a=0, X=(e+c,I*s,-e*s).
-    I = (1-2*e*e).sqrt()
-    F, R = 2/r-1, r*r-s*s*e*e
+def central(e, s, c, r, k=1):
+    # This calculation is in the azimuthal frame at a=0, X=(e+c,I*s,-k*e*s).
+    I = (1-(1+k*k)*e*e).sqrt()
+    F, R = 2/r-1, r*r-s*s*e*e*k*k
     den = F*R-I*I
     S11, S12, S22 = R/den, -I/den, F/den
     lam = -(S12*r).av()/(S22*r).av()
     va = S12+S22*lam
-    T1, T2, T3 = -s/r, c*I/r, -c*e/r
-    G1, G2, G3 = (1-s*T1)/e, -2*s/I-s*T2/e, -s/e-s*T3/e
+    T1, T2, T3 = -s/r, c*I/r, -c*e*k/r
+    G1, G2, G3 = (1-s*T1)/(e*k), -(1+k*k)*s/(k*I)-s*T2/(e*k), -s/e-s*T3/(e*k)
     J1, J2 = T1*G1+T2*G2+T3*G3, -s*I*G1+(c+e)*G2
     xi = S11*J1+S12*J2
     eta = S12*J1+S22*J2

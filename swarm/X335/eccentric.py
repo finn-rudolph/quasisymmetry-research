@@ -14,6 +14,8 @@ from meridian import (Reference, Surface, av, diff, dot, grid, kepler, maxabs,
 
 
 class Eccentric(Reference):
+    elongation = 1.
+
     def __init__(self, *args, ntheta=192, **kwargs):
         super().__init__(*args, **kwargs)
         self.ntheta = ntheta
@@ -30,19 +32,23 @@ class Eccentric(Reference):
         derivatives of q's mean out of the angular transform.
         """
         C, S = self.C, self.S
-        e = np.sqrt(2*f)
+        K = self.elongation
+        scale = np.longdouble(K) if K != 1 else K
+        C0 = scale+1/scale
+        e = np.sqrt(2*f/K)
         g = w+1
         r = 1+e*C
-        R = r*r-2*f*S*S
-        rq = C/e
-        Rq = 2*r*rq-2*S*S
+        R = r*r-2*f*K*S*S
+        rq = C/(K*e)
+        Rq = 2*r*rq-2*K*S*S
         b0 = r/R
         b1 = (rq-b0*Rq)/R
         B = S*(C*C-S*S)
         A = 2*C*S*S
-        a = 2*f*(1+A*e/r)
-        b = e*B/r
-        c = (1-A*e/r)/(2*f)
+        A0 = 1+(scale**-2-1)*S*S
+        a = 2*f*K*(A0+A*e/r)
+        b = K*((scale**-2-1)*C*S+e*B/r)
+        c = K*(1+(scale**-2-1)*C*C-A*e/r)/(2*f)
         j = -b/f
         q = f-f.mean()
         # If supplied separately, take derivatives of the small displacement.
@@ -51,11 +57,11 @@ class Eccentric(Reference):
         m, p, k = self.dt(q), self.dt(q, 2), self.dt(w)
         H = a-2*m*b+c*m*m
         T = g*g*g/H
-        J = -2*w-j*m-c*p
+        J = -C0*w-j*m-c*p
         L = (J*g*g-2*(b-c*m)*g*k)/H
         M = (b0*g).mean()
         den = M**3+(b0*T).mean()
-        J0 = (2*M**3-(b0*L+b1*g*g).mean())/den
+        J0 = (C0*M**3-(b0*L+b1*g*g).mean())/den
         Bt = (r*T).mean()
         J1 = -Bt/den
         V = L+J0*T
@@ -64,49 +70,64 @@ class Eccentric(Reference):
         G = V-D*g
         Az = T*(R+J1)-Q*g
         # Derivative in the G direction: df=g, dg=G.
-        de = g/e
+        de = g/(K*e)
         dr = C*de
         dR = Rq*g
         drq = -rq*g/(2*f)
         dRq = 2*(dr*rq+r*drq)
         db0 = b1*g
         db1 = (drq-db0*Rq-b0*dRq-b1*dR)/R
-        da = 2*g*(1+A*e/r)+2*f*A*de/(r*r)
-        db = B*de/(r*r)
-        dc = (-A*de/(2*r*r)-c*g)/f
+        da = 2*g*K*(A0+A*e/r)+2*f*K*A*de/(r*r)
+        db = K*B*de/(r*r)
+        dc = (-K*A*de/(2*r*r)-c*g)/f
         dj = -(db+j*g)/f
         dm, dp, dk = k, self.dt(w, 2), self.dt(G)
         dH = da-2*m*db-2*dm*(b-c*m)+dc*m*m
         dT = (3*g*g*G-T*dH)/H
-        dJ = -2*G-dj*m-j*dm-dc*p-c*dp
+        dJ = -C0*G-dj*m-j*dm-dc*p-c*dp
         dL = (dJ*g*g+2*J*g*G-2*(db-dc*m-c*dm)*g*k
               -2*(b-c*m)*(G*k+g*dk)-L*dH)/H
         dM = (db0*g+b0*G).mean()
         dden = 3*M*M*dM+(db0*T+b0*dT).mean()
-        dJ0 = (6*M*M*dM-(db0*L+b0*dL+db1*g*g+2*b1*g*G).mean()-J0*dden)/den
+        dJ0 = (3*C0*M*M*dM-(db0*L+b0*dL+db1*g*g+2*b1*g*G).mean()-J0*dden)/den
         dBt = (dr*T+r*dT).mean()
         dJ1 = -(dBt+J1*dden)/den
         dV = dL+dJ0*T+J0*dT
         GD = (dr*V+r*dV+drq*g*g+2*rq*g*G).mean()
         GQ = ((dr*T+r*dT)*(R+J1)+r*T*(dR+dJ1)).mean()
         AD = GQ+D*Q
+        if K != 1:
+            # H_c keeps f fixed and changes only the time density.
+            Theta = den/M**3
+            h = (T-Bt*g)/(2*Theta)
+            dT = 3*g*g*h/H
+            dL = (-C0*h*g*g+2*J*g*h-2*(b-c*m)*(h*k+g*self.dt(h)))/H
+            dM = (b0*h).mean()
+            dden = 3*M*M*dM+(b0*dT).mean()
+            dJ0 = (3*C0*M*M*dM-(b0*dL+2*b1*g*h).mean()-J0*dden)/den
+            HD = (r*(dL+dJ0*T+J0*dT)+2*rq*g*h).mean()
+            self.shear = h, HD, Bt/Theta
         return D, Q, GD, AD, G, Az, r, R, M
 
     def raw(self, s, y):
         f = y[:self.ntheta]
         w = y[self.ntheta:-2]
         self.displacement = f
-        q = f+(1/18+s)
+        q = f+(self.elongation/18+s)
         return self.fields(q, w)
 
-    def rhs(self, s, y):
-        D, Q, GD, AD, G, A, *_ = self.raw(s, y)
+    def velocities(self, s, raw):
+        D, Q, GD, AD, G, A, *_ = raw
         F, Fp = self.profile(s)
         zeta = (Fp-GD)/AD
+        return G+zeta*A, -F-zeta*Q, zeta
+
+    def rhs(self, s, y):
+        gs, beta, zeta = self.velocities(s, self.raw(s, y))
         dy = np.empty_like(y)
         dy[:self.ntheta] = y[self.ntheta:-2]
-        dy[self.ntheta:-2] = self.dt(G+zeta*A, 0, self.modes)
-        dy[-2], dy[-1] = -F-zeta*Q, np.exp(2*y[-2])*zeta
+        dy[self.ntheta:-2] = self.dt(gs, 0, self.modes)
+        dy[-2], dy[-1] = beta, np.exp(2*y[-2])*zeta
         return dy
 
     def solve(self, end, rtol=2.e-12, atol=1.e-16):
@@ -129,16 +150,17 @@ class Eccentric(Reference):
         independently of the surface equations in magnetic time.
         """
         y = self.sol.sol(s)
-        D,Q,GD,AD,G,A,r,R,M = self.raw(s, y)
-        F,Fp = self.profile(s)
-        zeta = (Fp-GD)/AD
+        raw = self.raw(s, y)
+        _,_,GD,AD,_,_,r,R,M = raw
+        Kg = self.elongation
+        gs,beta,zeta = self.velocities(s, raw)
         f = y[:self.ntheta]
         g = 1+y[self.ntheta:-2]
-        gs = self.dt(G+zeta*A, 0, self.modes)
-        e = np.sqrt(1/9+2*s+2*f)
+        gs = self.dt(gs, 0, self.modes)
+        e = np.sqrt(1/9+2*s/Kg+2*f/Kg)
         W = r*g
-        Ws = self.C/e*g*g+r*gs
-        Rs = (2*r*self.C/e-2*self.S**2)*g
+        Ws = self.C/(Kg*e)*g*g+r*gs
+        Rs = (2*r*self.C/(Kg*e)-2*Kg*self.S**2)*g
         Ms = ((Ws-W*Rs/R)/R).mean()
         pt = W/(M*R)
         pst = (Ws-W*(Ms/M+Rs/R))/(M*R)
@@ -168,19 +190,20 @@ class Eccentric(Reference):
         _, ts, phase, ps = np.moveaxis(sine @ coeff_int, -1, 0)
         phase = phase+th
         C,S = np.cos(th), np.sin(th)
-        e = np.sqrt(1/9+2*s+2*f)
-        et, es, ett, est = m/e, g/e, (p-m*m/(e*e))/e, (k-g*m/(e*e))/e
-        r, z = 1+e*C, -e*S
-        rt, zt = et*C-e*S, -et*S-e*C
-        rs, zs = es*C, -es*S
-        rtt, ztt = (ett-e)*C-2*et*S, -(ett-e)*S-2*et*C
-        rst, zst = est*C-es*S, -est*S-es*C
+        e = np.sqrt(1/9+2*s/Kg+2*f/Kg)
+        m, p, k, g0 = m/Kg, p/Kg, k/Kg, g/Kg
+        et, es, ett, est = m/e, g0/e, (p-m*m/(e*e))/e, (k-g0*m/(e*e))/e
+        r, z = 1+e*C, -Kg*e*S
+        rt, zt = et*C-e*S, Kg*(-et*S-e*C)
+        rs, zs = es*C, -Kg*es*S
+        rtt, ztt = (ett-e)*C-2*et*S, Kg*(-(ett-e)*S-2*et*C)
+        rst, zst = est*C-es*S, Kg*(-est*S-es*C)
         R = r*r-z*z
         rho = np.sqrt(R)
         ht, hs = (r*rt-z*zt)/rho, (r*rs-z*zs)/rho
         htt = (rt*rt+r*rtt-zt*zt-z*ztt-ht*ht)/rho
         hst = (rs*rt+r*rst-zs*zt-z*zst-hs*ht)/rho
-        W, Wt, Ws = r*g, rt*g+r*k, rs*g+r*gs
+        W, Wt, Ws = r*g, rt*g+r*k*Kg, rs*g+r*gs
         pt = W/(M*R)
         ptt = (Wt-W*(2*ht/rho))/(M*R)
         pst = (Ws-W*(Ms/M+2*hs/rho))/(M*R)
@@ -201,7 +224,7 @@ class Eccentric(Reference):
         res.X, res.Xs, res.Ts = X, Xs, Ts
         res.Tts = diff(Ts)
         res.GD, res.AD = np.array([[GD]]), np.array([[AD]])
-        res.zeta, res.beta = np.array([[zeta]]), np.array([[-F-zeta*Q]])
+        res.zeta, res.beta = np.array([[zeta]]), np.array([[beta]])
         res.b, res.p = np.exp(y[-2]), 1+y[-1]
         return res
 
