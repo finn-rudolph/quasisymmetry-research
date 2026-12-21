@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # Clean build (orchestrator): build targets from no QS cache at all, as an outside checker would, and time it.
-#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>"
+#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>" ["<more targets>" "<more roots>"]
+# The second list is built after the timed build of the first, in the same project, and checked the same way.
 # Runs from the cluster checkout. The archive is ../in/ORCH-<tag>-<rev>.tar (git archive <rev> lean-pressure).
 # Only Mathlib is prebuilt (its package directory is linked). A fresh project per Slurm job in
 # ~/orcd/pool/orch/out/ORCH/<tag>/project-<job>. A restart after preemption continues in it and says so: its
 # wall time then is not that of one clean build. Lake builds as many modules at a time as the job has cores.
-# Writes <log>.build (Lake), <log>.tsv (every 20 s: pid, module, elapsed s, CPU s, RSS KiB, peak KiB), <log>.axioms.
+# Writes <log>.build (Lake), <log>.tsv (every 20 s: pid, module, elapsed s, CPU s, RSS KiB, peak KiB), <log>.<list>.axioms.
 set -euo pipefail
 rev=$1 tag=$2
 read -ra targets <<<"$3"
 read -ra roots <<<"$4"
+read -ra more <<<"${5:-}"
+read -ra moreroots <<<"${6:-}"
 [[ $rev =~ ^[0-9a-f]{40}$ && $tag =~ ^[A-Za-z0-9_-]+$ && ${#targets[@]} -gt 0 && ${#roots[@]} -gt 0 ]]
 job=${SLURM_JOB_ID:?} restart=${SLURM_RESTART_COUNT:-0}
 archive=$PWD/../in/ORCH-$tag-$rev.tar
@@ -47,14 +50,24 @@ awk -F'\t' '{if($6>p[$2])p[$2]=$6; if($3>t[$2])t[$2]=$3} END{for(m in p) printf 
 if (( rc != 0 )); then grep -A3 -E '^error|✖' "$log.build" | head -60; tail -5 "$log.build"; exit "$rc"; fi
 tail -2 "$log.build"
 echo "$(built) QS modules built"
-{
-    echo module
-    printf 'import %s\n' "${targets[@]}"
-    printf '#print axioms %s\n' "${roots[@]}"
-} >scratch/ORCHAxioms.lean
-lake lean scratch/ORCHAxioms.lean >"$log.axioms" 2>&1 || { tail -60 "$log.axioms"; exit 1; }
-for t in "${roots[@]}"; do
-    grep -Fx "'$t' depends on axioms: [propext, Classical.choice, Quot.sound]" "$log.axioms" ||
-        { echo "Check the axiom report for $t"; grep -F "'$t'" "$log.axioms"; exit 1; }
-done
+axioms() {  # <name> <number of targets> <targets and roots>: standard axioms at every root
+    local name=$1 n=$2; shift 2
+    { echo module; printf 'import %s\n' "${@:1:n}"; printf '#print axioms %s\n' "${@:n+1}"; } >"scratch/ORCH$name.lean"
+    lake lean "scratch/ORCH$name.lean" >"$log.$name.axioms" 2>&1 || { tail -60 "$log.$name.axioms"; exit 1; }
+    local t bad=0
+    for t in "${@:n+1}"; do
+        grep -Fx "'$t' depends on axioms: [propext, Classical.choice, Quot.sound]" "$log.$name.axioms" ||
+            { echo "Check the axiom report for $t"; grep -F "'$t'" "$log.$name.axioms" || true; bad=1; }
+    done
+    return $bad
+}
+axioms top ${#targets[@]} "${targets[@]}" "${roots[@]}"
+echo "ORCH $tag $rev top targets passed"
+if (( ${#more[@]} )); then
+    /usr/bin/time -f 'rest: wall %e user %U sys %S peak KiB %M' lake build "${more[@]}" >"$log.rest.build" 2>&1 ||
+        { grep -A3 -E '^error|✖' "$log.rest.build" | head -60; exit 1; }
+    tail -2 "$log.rest.build"
+    echo "$(built) QS modules built"
+    axioms rest ${#more[@]} "${more[@]}" "${moreroots[@]}"
+fi
 echo "ORCH $tag $rev passed"
