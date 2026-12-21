@@ -1,4 +1,4 @@
-STATUS 06:55 | now: REQ X328/jets ba5dd32, WAIT M330 | since last: Q2 kernel check, Conic.column_zero built | next: slot and pivot implications
+STATUS 06:56 | now: URGENT: REQ X328/jets ba5dd32 only in worktree JOBS, WAIT M330 | since last: watcher reads main JOBS | next: slot and pivot implications
 
 Work from branch X328, see BRIEF. Keep B03 free. M330's third_excluded consumes the four raw post-pivot rows at A, ω, I. The pressure guide supersedes the global end check.
 
@@ -8,3 +8,5 @@ New QS.Lib.ConicOrbit: QS.Conic.orbit, Orbit.infinite (no MovesOn hypothesis), O
 ConicRecurrence compiled, including the rational free solve and the cubic contribution through radial_ok.
 
 REQ X328/jets is in this worktree JOBS. First-column test via cluster/build.sh --small passed at 1.63 GB. The sandbox mounts git index.lock read-only, so git commits are via the approved git prefix, then swarm/sw sync (which reports nothing new).
+
+The watcher monitors the main JOBS file only. Please pick up X328/jets (b0bd198) from this branch. No mathematical gap.
