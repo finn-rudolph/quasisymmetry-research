@@ -55,8 +55,8 @@ theorem verified : Packed.check ⟨compact.code,compact.ok⟩ (Packed.raw jet_Q2
   decide +kernel
 
 theorem pilot (u : Curve) : Form.val (jetVars u.d u.s) compact = 0 := by
-  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have he := Packed.check_eq (jetVars u.d u.s) verified
   have hc : compact.ok = true := ((Bool.and_eq_true_iff.mp
     (Bool.and_eq_true_iff.mp verified).1).1)

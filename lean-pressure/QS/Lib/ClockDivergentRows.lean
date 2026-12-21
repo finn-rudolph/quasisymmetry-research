@@ -19,7 +19,7 @@ variable {u : Curve} {w : EndPlace u} {J : IntegerJet w 1 3} {t b : ℂ}
 
 theorem pilots (u : Curve) : eval (pilot u) jet_Q2_0 = 0 ∧
     eval (pilot u) jet_C32_0 = 0 ∧ eval (pilot u) jet_Q3_0 = 0 := by
-  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active) (by decide) u.rows
+  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active) u.two_le u.rows
   have ha (p : CPoly) (hh : absence 23 p = true) :
       eval (pilot u) p = eval (jetVars u.d u.s) p := by
     apply eval_match

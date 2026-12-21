@@ -9,5 +9,6 @@ import QS.Proofs.ClockCurveExclusionFilters
 supply a moving formal curve. Only the increment clause of 19 is used. -/
 public theorem QS.ClockCurveExclusion.proof : QS.ClockCurveExclusion := by
   intro d J hr hc s hs rows ha hk
-  obtain ⟨u⟩ := QS.ClockCurve.reduce QS.ActiveClockField.proof hr hc hs rows ha hk
-  exact u.exclude (QS.PressureRows.proof.2 u.d u.J u.hr)
+  obtain ⟨u, _, _, _, h6⟩ := QS.ClockCurve.reduce_at QS.ActiveClockField.proof
+    (by decide) le_rfl hr hc hs rows ha hk
+  exact u.exclude h6 (QS.PressureRows.proof.2 u.d u.J u.hr)

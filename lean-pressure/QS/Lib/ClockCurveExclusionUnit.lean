@@ -22,8 +22,8 @@ theorem early_strict (hv : v.o u.k = 0) (ht : t < 0) (hx : OrdGe v.o u.x t)
     Higher v.o u.x t ∧ Higher v.o (jetVars u.d u.s 19) (5 * t) ∧
       Higher v.o (jetVars u.d u.s 22) (9 * t) := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective
-  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   let a := jetVars u.d u.s 19
   have hm := v.pilot_bounds hv ht hx ha hb
   have h1 : Higher v.o (jetVars u.d u.s 22) (9 * t) := by
@@ -103,9 +103,9 @@ at a pole of the signed phase. Later modes are recovered from the actual
 terminal rows with earlier displacements still in the disk. -/
 theorem not_unit (hi : HasIncrementsOn u.d u.J) : v.o u.k ≠ 0 := by
   intro hv
-  have hd := recover_late u.hr u.hs hi u.rows (by decide) le_rfl (v.disk hv)
+  have hd := recover_late u.hr u.hs hi u.rows u.two_le u.le_four (v.disk hv)
   obtain ⟨j, m, hj, hm, ha⟩ := u.active
-  obtain ⟨hma, hmb⟩ := hd.modes j m hj hj hm
-  exact v.pole_mode hj hm ha hma.2.2 hmb.2.2
+  obtain ⟨hma, hmb⟩ := hd.modes j m hj (hj.trans u.le_four) hm
+  exact v.pole_mode (hj.trans u.le_four) hm ha hma.2.2 hmb.2.2
 
 end QS.ClockCurve.Curve.EndPlace

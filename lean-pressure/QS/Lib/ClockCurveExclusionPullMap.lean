@@ -88,7 +88,7 @@ theorem identity {p : CPoly} (hp : allowed p = true) (he : eval (jetVars u.d u.s
 
 theorem equations : Equations (params u) τ J := by
   have he := reduced u.hr u.hs u.rows (pilot_equations u.hr u.hs
-    (pilot_of_active u.hc u.hs le_rfl u.active) (by decide : 2 ≤ 4) u.rows)
+    (pilot_of_active u.hc u.hs u.le_four u.active) u.two_le u.rows)
   exact ⟨e.identity check_QCM.1 he.q,e.identity check_QCM.2.1 he.c,e.identity check_QCM.2.2 he.m⟩
 
 end QS.ClockCurve.Rational.Represents

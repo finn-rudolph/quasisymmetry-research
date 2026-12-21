@@ -80,6 +80,7 @@ def inputs (r : Bool) : ℕ → Packed
 def actual (u : Curve) (r : Bool) := if r then u.diskVars10 else omit4 u.diskVars10
 
 structure Setup (u : Curve) (U : ℂ) (r : Bool) : Prop where
+  six : u.lvl = 4
   conic : u.Conic (slope r)
   nonzero : U ≠ 0
   wave : u.V = c U * u.z ^ (if r then 2 else 1 : ℕ)

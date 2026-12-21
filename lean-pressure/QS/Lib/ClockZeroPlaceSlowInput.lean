@@ -186,8 +186,8 @@ theorem raw_zero (u : Curve) (j : ℂ) {l : CPoly}
 
 theorem pilots (u : Curve) (j : ℂ) :
     Gives (env u j) Q₂ 0 ∧ Gives (env u j) R 0 ∧ Gives (env u j) E 0 := by
-  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have hm := jet_model u.hr u.hs u.rows
   have h₁ := eval_jet_Q2_1 _ _ hm.rates_ok hm.consts_ok
   have h₂ := eval_jet_Q2_2 _ _ hm.rates_ok hm.consts_ok

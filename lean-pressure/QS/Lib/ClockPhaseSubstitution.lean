@@ -83,8 +83,8 @@ theorem change_zero {p : CPoly} (hc : valid p = true) (hj : j^2 = -1)
 theorem signed_rows (u : Curve) (hj : j^2 = -1) :
     eval (data u j) (changed jet_Q2_0) = 0 ∧ eval (data u j) (changed jet_C_0) = 0 ∧
     eval (data u j) (changed jet_C32_0) = 0 := by
-  have hp := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have hp := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have he := reduced u.hr u.hs u.rows hp
   exact ⟨change_zero q_ok hj he.q,change_zero c_ok hj he.c,change_zero c32_ok hj hp.c32⟩
 

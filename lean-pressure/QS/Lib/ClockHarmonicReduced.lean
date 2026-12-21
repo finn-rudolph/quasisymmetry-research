@@ -74,7 +74,7 @@ theorem reduced_rep (hc : u.Conic (slope true)) (h : Fits u U true) :
   exact trim_rep hx hz (ht.terminal_eq hy 5)
     (rep_terminal hi (hr.mono (by decide)) le_rfl (by decide))
 
-private theorem by_rep (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
+private theorem by_rep (h6 : u.lvl = 4) (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
     {g : Poly} (hg : SamePoly u.s (terminal u.d (shape u.d 5) 5) g)
     (ht : Rep (eleven (replaceTau u.d (corrected u.d))) u.J 5 g t) :
     Packed.Gives (point u U) (value t) 0 := by
@@ -90,7 +90,7 @@ private theorem by_rep (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OT
     exact hh.symm
   have ht' := u.transfer_omitted (p := lookT T 4 0) (f := Pressure.C u.d 5 0)
     (smooth hc) he (hg (key 4 0))
-  have hz := (u.rows.2 5 (by decide) le_rfl).1
+  have hz := ((u.rows_six h6).2 5 (by decide) le_rfl).1
   have hq : Q u.d 5 = fun l => (4*u.d.profiles.n) * Pressure.C u.d 5 0 l := by
     funext l; unfold Q; push_cast; ring
   rw [hq,taylor_const_mul,Complex.ofReal_mul,Complex.ofReal_ofNat,map_mul,map_ofNat] at hz
@@ -102,10 +102,10 @@ private theorem by_rep (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OT
     taylorAt (Pressure.C u.d 5 0) u.s = 0 from hz,mul_zero] at ho
   exact ho
 
-theorem reduced_gives (hc : u.Conic (slope true)) (h : Fits u U true) :
+theorem reduced_gives (h6 : u.lvl = 4) (hc : u.Conic (slope true)) (h : Fits u U true) :
     Packed.Gives (point u U) (value reduced) 0 := by
   obtain ⟨g,hg,hr⟩ := reduced_rep hc h
-  exact by_rep hc h hg hr
+  exact by_rep h6 hc h hg hr
 
 end
 end QS.ClockCurve.Curve.Harmonic.Fifth

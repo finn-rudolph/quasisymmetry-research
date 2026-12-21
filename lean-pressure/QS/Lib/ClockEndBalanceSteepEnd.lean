@@ -88,8 +88,8 @@ theorem large_strict (hk : v.o u.k < 0) (ht : t < 0) (hx : OrdGe v.o u.x t)
     (ha : OrdGe v.o (inputs u 19) (5*t)) (hb : OrdGe v.o (inputs u 22) (9*t)) :
     Higher v.o u.x t ∧ Higher v.o (inputs u 19) (5*t) ∧ Higher v.o (inputs u 22) (9*t) := by
   let _ := charZero_of_injective_algebraMap (algebraMap ℂ Ser).injective
-  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have hm := v.large_bounds hx (v.initial_p ht hx).bound (v.normalized_Y hk ht hx).bound ha hb
   have h₁ : Higher v.o (inputs u 22) (9*t) := by
     have hC := Cap.top hk ht (fun i => Initial.refl (hm i)) Cap.c₃ Form.check_column he.c32

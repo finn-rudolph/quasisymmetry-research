@@ -51,7 +51,7 @@ theorem q4_input_of_checks (ha : checkLong = true) (hb : checkJac = true) (hs : 
     eventually_of_mem hn (fun _ hl => q4_of_checks ha hb hs hq h hr hl)
   rw [u.diskVars8_corrected, ← (PressurePlace.Rows.transfer_eval hs' rowQ4).2, taylor_congr hev,
     taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).Q_eq 4).eq,
-    (u.rows.2 4 (by decide) (by decide)).1, mul_zero]
+    (u.rows.2 4 (by decide) u.four_le).1, mul_zero]
 
 end
 

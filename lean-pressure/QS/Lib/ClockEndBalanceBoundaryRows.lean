@@ -83,8 +83,8 @@ theorem checked (h : v.Fits w) {p : Cert.CPoly} {d : ℤ} {i j : ℕ} {x f : For
   simpa [hn] using hh
 
 theorem end_value (h : v.Fits w) : v.t = 0 := by
-  have he := pilot_equations v.u.hr v.u.hs (pilot_of_active v.u.hc v.u.hs le_rfl v.u.active)
-    (by decide : 2 ≤ 4) v.u.rows
+  have he := pilot_equations v.u.hr v.u.hs (pilot_of_active v.u.hc v.u.hs v.u.le_four v.u.active)
+    v.u.two_le v.u.rows
   have hf := v.checked h Q Form.check_second he.q2
   have hg := v.checked h C Form.check_column he.c32
   have hh := v.checked h M Form.check_third he.q3

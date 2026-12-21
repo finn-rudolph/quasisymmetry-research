@@ -61,11 +61,12 @@ theorem c43 (u : Curve) : eval u.diskVars Quartic.row = 0 := by
   have hr := ratesOn_of_riccatiOn h (corrected_riccati u.d u.J)
   exact u.disk_transfer (fun _ hl => Quartic.c43_identity h hr hl)
     ((corrected_same u.hr u.hs u.rows).C_eq 4 3)
-    ((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+    ((u.rows.2 4 (by decide) u.four_le).2 3 (by decide) (by decide))
 
 /-- The two row identities from X257, applied to the data without the
 fourth pair, before using any order bounds. -/
 def Five (u : Curve) : Prop :=
+  u.lvl = 4 ∧
   eval (omit4 u.diskVars10) Quintic.row52 = 4320 * u.baseC 5 2 ∧
   eval (omit4 u.diskVars10) Quintic.row54 = 8640 * u.baseC 5 4
 
@@ -81,9 +82,10 @@ structure Rows (J : IntegerJet w 2 2) (t : ℂ) : Prop where
   diff : Gives (env J t) unitPair (8640*(6*sine J 4 2-sine J 2 2))
 
 theorem Frame.rows (h : Frame J t) (hw : Width) (hb : Five u) : Rows J t := by
+  obtain ⟨h6, hb⟩ := hb
   have ha := fun j hj => projected h.five_fits check52 hw.2.1 (j := j) hj
   have hz := projected h.five_fits check54 hw.2.2 (j := 2) le_rfl
-  have hc := u.base_five_combinations hb
+  have hc := u.base_five_combinations h6 hb
   refine ⟨projected_zero h.pilot_fits Divergent.lower.2.1.1 Divergent.lower.2.1.2
     (Divergent.pilots u).2.1 (by decide : 1 ≤ 2),
     projected_zero h.wide_fits checkQ4 hw.1 u.q4_input le_rfl,
@@ -93,7 +95,7 @@ theorem Frame.rows (h : Frame J t) (hw : Width) (hb : Five u) : Rows J t := by
     have hu := ha j hj
     have he : J.H^(5-1)*eval (omit4 u.diskVars10) Quintic.row52 =
         c 17280*(J.H^4*u.sinMode 4 4) := by
-      rw [hb.1,u.base_five_columns.1,map_ofNat]
+      rw [hb.1,(u.base_five_columns h6).1,map_ofNat]
       ring
     rw [he,J.mul_c] at hu
     exact hu

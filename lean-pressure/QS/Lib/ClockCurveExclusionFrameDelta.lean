@@ -42,10 +42,10 @@ theorem previous (b : ThroughModes u.d w.ring u.s n) {X : Triple}
       (sub_mem (disk_pderiv_low hv 0) (disk_pderiv_low hu 1)) le_rfl)
   exact disk_coeff ht _ _
 
-theorem delta_mem (b : ThroughModes u.d w.ring u.s n) (hn : n+1 ≤ 4)
+theorem delta_mem (b : ThroughModes u.d w.ring u.s n) (hn : n+1 ≤ u.lvl)
     (i : ℕ) (hi : 2 ≤ i) (hi' : i < n+2) : deltaC u.d (n+2) i ∈ germs w.ring u.s := by
   have hm : 2 ≤ n+2 := by omega
-  have h5 : n+2 ≤ 5 := by omega
+  have h5 : n+2 ≤ 5 := Nat.succ_le_succ (hn.trans u.le_four)
   obtain ⟨g,hg⟩ := a.trial_exists b hm le_rfl (a.shape_mem b (by omega) (by omega))
   have h0 := (u.rows.2 (n+2) hm (by omega)).2 i hi hi'
   have hc : Pressure.C u.d (n+2) i ∈ germs w.ring u.s :=

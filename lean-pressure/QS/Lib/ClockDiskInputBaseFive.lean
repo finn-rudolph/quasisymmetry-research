@@ -60,7 +60,7 @@ theorem base_five
       u.transfer_omitted (smooth_jets ho) (fun _ hl => (hi ho hr hl).2) ((u.change_omitted 4).C_eq 5 4)
 
 /-- Tests C2 and C3 use the sum on the first line. C4 uses the difference on the second. -/
-theorem base_five_combinations
+theorem base_five_combinations (h6 : u.lvl = 4)
     (hb : eval (omit4 u.diskVars10) row52 = 4320 * u.baseC 5 2 ∧
       eval (omit4 u.diskVars10) row54 = 8640 * u.baseC 5 4) :
     eval (omit4 u.diskVars10) row52 + 3 * eval (omit4 u.diskVars10) row54 = 8640 * u.sinMode 4 2 ∧
@@ -68,8 +68,8 @@ theorem base_five_combinations
       8640 * (6 * u.sinMode 4 4 - u.sinMode 4 2) := by
   rw [hb.1, hb.2]
   constructor
-  · linear_combination 4320 * u.base_five_cancel
-  · linear_combination 8640 * u.base_five_unit
+  · linear_combination 4320 * u.base_five_cancel h6
+  · linear_combination 8640 * u.base_five_unit h6
 
 end
 
