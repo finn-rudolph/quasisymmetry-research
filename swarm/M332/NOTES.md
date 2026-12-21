@@ -1,4 +1,4 @@
-STATUS 12:23 | now: waiting for M332/build (job 33950535); drafting result.md | since last: docstrings (2a759f0); M330 generators also replay byte for byte; INBOX read (ORCH 12:30: submitted) | next: fill in the cluster times, jac patch as last lean-pressure commit, result.md
+STATUS 12:41 | now: URGENT: REQ build (resubmission at 4d6f6cc: job 33950535 failed in my driver's trace check, fixed) | since last: result.md drafted, jac rebuild list | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
 
 # M332 notes
 

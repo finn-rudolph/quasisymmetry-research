@@ -4,13 +4,13 @@
 
 Resubmitted at 12:46 after job 33950535 stopped in the driver's trace check (the retired
 evaluators had no trace in the int-end cache; ORCH 12:44). The private copy can be reused as it is.
-Only the driver changed; the revision to build is the same.
+The driver changed, and the revision now includes the docstring commits 2a759f0 and 75aeabe.
 
 Lake's per-module times before and after M332's cleanup of 26C, 23F, 23H and 19π, and the axioms
 after. The brief asks for both; they also check the regenerated half-speed jets (X333's half shape
 in the degree-four columns) and the 37 affected modules on the int-end cache.
 
-- **Inputs.** M332's revision `<rev>` = `1a2dc51a1236a0d8fb00c7ee0dcc9d1f6313905e` (branch M332) as `../in/ORCH-M332-<rev>.tar`
+- **Inputs.** M332's revision `<rev>` = `4d6f6cc3cd7e5ad1fa4295cd996d61e7f3c6db50` (branch M332; at 1a2dc51 for the first submission) as `../in/ORCH-M332-<rev>.tar`
   (`git archive <rev> lean-pressure`). The "before" tree is int-end's archive
   `../in/ORCH-int-end-fb9f5b2126563aafe04d87ccfaaea5bb6daecbe7.tar` (ORCH/int-end, 33938807); it
   has the same `lean-pressure` tree as M332's base 4f6e39f. Stage `swarm/M332/cluster/build.sh` and
