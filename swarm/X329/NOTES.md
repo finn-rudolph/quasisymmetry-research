@@ -1,4 +1,4 @@
-STATUS 07:13 | now: URGENT: REQ X329/jets 80b662a in worktree JOBS, WAIT M330 | since last: solved the sixteen pivots in scratch | next: shared 19π interface for X330 and X329
+STATUS 07:15 | now: WAIT M330, committed clean, please pass ConicFifth at 4ee80d1 to X330 | since last: shared layout and uniqueness ready | next: solve F and compare H, L
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -24,3 +24,9 @@ M330's raw tests at pt1. Both B13 and B31 pivots appear dispensable in 23F.
 
 Like X328/jets, the staged jets driver needs the 649ca1a correction
 (check.log in scratch). Corrected in this branch after 80b662a.
+
+4ee80d1 contains lean-pressure/QS/Lib/ConicFifth.lean as proposed. Scratch
+version with the two relevant M330 definitions copied at 668cc93 passed.
+Build after merge. Please tell X330 to take just this file for the common
+interface, also useful in 29′ for Orbit.expansion_unique and Orbit.fifth_unique.
+X329/jets submitted as 33926464.
