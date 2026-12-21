@@ -1,8 +1,10 @@
 # NL1b · Three projections of 19 from the fourth shape
 
 **For P19π, T1, T2 and T3.** Use the [statement and consumers](NL1a.md) with
-the [three fixed right sides](ConicFifthValues.lean). This proof of route (b)
-works **before P5**. Keep the P5 hypothesis on the public statement.
+the [three fixed right sides](ConicFifthValues.lean). This proves the
+[10d83f5 statement with P5](../M329/x325/lean-pressure/QS/Statements/ConicFifthSlots.lean)
+by route (b). The generic identification in §§1–6 already holds before P5.
+Section 7 gives the specialized calculation using P5.
 The crucial simplification is to linearize the three pivots directly in the
 orthonormal frame. Then the only degree-five unknown eliminated by a derivative
 of a pivot equation is the free coefficient itself.
@@ -10,6 +12,17 @@ of a pivot equation is the free coefficient itself.
 * [FifthLinear.lean](FifthLinear.lean) and [FifthFree.lean](FifthFree.lean) give
   actual Lean proofs on the frozen objects, including the general-degree case.
   [FifthSpace.lean](FifthSpace.lean) proves the polynomial calculus and uniqueness.
+  [FifthColumns.lean](FifthColumns.lean) gives each scalar equation, including the
+  conic clock. [FifthResponse.lean](FifthResponse.lean) constructs the three
+  expansions directly from the four lower residual arrays.
+* [FifthTransfer.lean](FifthTransfer.lean) proves `LowerCheck → ConicFifthSlots`,
+  P6 ⇒ P5 ∧ Π and the exclusion of a conic arc from 19π, 23F/H, P5 and Π.
+  It uses [the actual D3/D4](../M329/x325/lean-pressure/QS/Defs/PressureFifthSlots.lean)
+  and X325's supplied statements. [FifthTables.lean](FifthTables.lean)
+  supplies `Lower.force_rep`. Thus `of_tables` reduces 19π to **seven
+  lower tables** and the three projected equalities. This is a conditional
+  reduction. The last arithmetic and instantiation are outside the scratch
+  Lean proof.
 * [weights.txt](weights.txt) is the entire adjoint on Lean's four residuals.
   [factors_L.txt](factors_L.txt) and [factors_B.txt](factors_B.txt) identify every
   factor of the two M279 evaluator files, including all names of shared literals.
@@ -323,6 +336,17 @@ by six. [The comparison](adjoint.txt) agrees on every key and every coefficient
 with X313, including missing keys. The pullback to $L_0$ is identically zero
 before setting it to zero. There is no $G[i,0,0]$ weight.
 
+The [Lean generator](emit_stencil.py) writes the **entire** transposition
+as ring equalities of ordinary polynomial coefficients. See
+[H](FifthStencilH.lean), [L](FifthStencilL.lean) and [B](FifthStencilB.lean).
+The right sides use `read` with the nonnegative grade-relative $K$ index
+$j-s/2$ in place of the absolute $j$ of [weights.txt](weights.txt). The
+proof reduces one layer at a time by the signed lookup formulas of §4.
+No actual lower table values are present. The kernel checks the result for
+arbitrary real $A,ω,I$ and arbitrary pair arrays. The [transfer](FifthTransfer.lean)
+identifies each initial expression with its D3 test, including the division
+by six and the change of sign for the odd part.
+
 ## 6. The actual lower products and the finite equality
 
 Write $V_j=[X]_j$ and $F_j,W_j$ as in §4. In these formulas take the ordinary
@@ -565,26 +589,24 @@ suggestions. The existing scratch statements are literal Lean.
 4. **Structural linearization.** [FifthLinear](FifthLinear.lean) gives
    `pre_linear` and `pre_column` in §§2–3. [FifthFree](FifthFree.lean)
    gives `post_Q` and `post_C`. These prove the polynomial identities with
-   no table reduction. Use `cf_degreePart`, `cf_scalar_mul`, `cf_axial_mul`,
-   `cf_du`, `cf_dv`, `cf_D`, `cf_integralV_succ` and `cf_integralV_zero`
-   to read the displayed single-index equations. Use the open-set clock
-   to specialize the four linear velocity coefficients.
-5. **Representations of the four inputs.** `force_rep` should return
-   $E,G,J,C$ arrays of pairs at the shifts in §4 from the §6 products.
-   Use `cf_mul` or the two-variable finite coefficient convolution and
-   determinant expansion. This proof can leave **unevaluated sums and
-   products of pairs**. No generic fifth row has to be reduced to prove
-   it has an expansion. Use the same approach on the increments of §§2–3
-   to obtain a pair at each displayed shift. Produce the three D3 witnesses.
-6. **Adjoint.** `read_H`, `read_L`, `read_B` state that the D3 tests on
-   these witnesses equal the dot products of [weights.txt](weights.txt)
-   with `force_rep` lookups. Each backward substitution on a demanded
-   coefficient is a ring identity using §5. For Lean one can use one
-   intermediate equality per layer, restricted to the union of the next
-   supports. An extra `checkProducts` certificate for this small stencil
-   is optional. Expose coefficients of unrelated inputs as independent
-   real variables. Thus no test of polynomial equality on sample points
-   enters the statement.
+   no table reduction. [FifthColumns](FifthColumns.lean) reads all the
+   single-index equations, using `cf_degreePart`, `cf_scalar_mul`,
+   `cf_axial_mul`, `cf_du`, `cf_dv`, `cf_D`, `cf_integralV_succ` and
+   `cf_integralV_zero`. Its `Clock` lemmas specialize the four linear
+   velocity coefficients from the conic.
+5. **Representations of the four inputs.** [`Lower.force_rep`](FifthTables.lean)
+   returns $E,G,J,C$ arrays of pairs at the shifts in §4. It uses
+   `RankDisk.cf_mul` and the actual frozen source and residual formulas.
+   The proof leaves **unevaluated sums and products of pairs**. No generic fifth row has to be reduced to prove
+   it has an expansion. The exact type is `Represents d S ω (shape d 4) f`
+   of [FifthResponse](FifthResponse.lean). From it and `Clock`, the file
+   proves each single-index pair formula at its shift and constructs
+   `qExp`, `c2Exp` and `c3Exp`, the three witnesses.
+6. **Adjoint.** `Stencil.transpose_H`, `transpose_L`, `transpose_B` and
+   `Represents.full`, `half` prove that the D3 tests on these witnesses
+   equal the dot products of [weights.txt](weights.txt) with the input
+   lookups. Each layer uses the signed coefficient identities and `ring`.
+   The proof treats the input arrays as independent variables.
 7. **Factor provenance.** `slot_eq` should identify the selected lookups
    in `force_rep` with sums of products of lower lookups. Start from full
    supports and filter only by §6. Prove the filter test by a kernel check
@@ -610,11 +632,49 @@ suggestions. The existing scratch statements are literal Lean.
    statement polynomials at these same pivot solutions against
    $\mathrm{Hreg},\mathrm{L83},\mathrm{Breg}$, with the displayed scales
    and multiples of $F$. This does not depend on either exclusion theorem.
-10. **Assemble.** In each speed case supply the three representations and
-    their tested equalities. Pass P5 through unchanged for the generic
-    version. The chain inputs, both $V$ branches, and the distinct roles
+10. **Assemble.** Supply `LowerCheck` or `TableCheck` in [FifthTransfer](FifthTransfer.lean).
+    Its inputs are representations of lower residuals and the three lower
+    weighted sums, with no reference to a fifth shape. The theorem
+    `of_lower` gives the published conclusion. Pass P5 through unchanged
+    for the generic version. The chain inputs, both $V$ branches, and the distinct roles
     of Π and existence in 29′ are in [NL1a](NL1a.md). Neither 23F nor 23H
     needs to assume any of the internal table or pole identities.
+
+### The concrete table interface
+
+`Layer d S ω γ P` in [FifthTables](FifthTables.lean) is a table
+`tab : ℕ → ℕ → Pair` and a proof that cell $(r,i)$ represents
+$[u^r v^i]P$ with shift $γ-4r-2i$. `Lower` requests just these layers.
+
+| Field | Polynomial | Grade |
+|---|---|---:|
+| N, L, T | the three components of $X=\mathrm{shape}\ d\ 4$ | 3, 3, 4 |
+| den | $S$ | 0 |
+| SB | $Sβ$ | 0 |
+| SJ | $SJ_*$ | 0 |
+| SG | $SG_*-1$ | 2 |
+
+For the shape, all entries of degree above four are zero by `shape_NT`
+and `shape_bounds`. For sources use the finite supports in PressureSources.
+The SG constant vanishes, and every positive disk degree costs at least
+two powers of $k$ under the substitution. One can give entire tables as
+in the scratch proof, or use `of_lower` with a truncated proof at the four
+specific degrees in §6. The latter needs no high source coefficients.
+The velocity construction keeps a separate layer of grade two for each
+tangent minus 1. In the longitudinal equation it multiplies the two
+centered tangents and adds back each one and the constant. In Pu and Pv
+it uses the full tangent of grade zero. Consequently the entire covectors
+have grades zero and two, and their curl has grade $-2$. This gives a
+second direct check on the estimate of §4.
+
+With the seven layers and their three weighted identities, `of_tables`
+already has X325's conclusion. The [Python proof by calculation](raw_contract.py)
+uses the equivalent, shorter homogeneous products in §6. When porting those
+products either rewrite the symbolic layer lookups by §6 before reducing
+them, or prove `LowerCheck` with a second implementation of `force_rep`
+specialized to those homogeneous products. The current Lean code checks
+the whole structural reduction. It does not assert that a Python table
+is by definition the table computed by Lean.
 
 ## 9. Checks, estimates and replay
 
@@ -663,8 +723,15 @@ identity. Neither rational sampling nor a finite Taylor fit establishes it.
 
 Run each line separately at the repository root. See also [NL1a replay](NL1a.md#replay-and-scope).
 The files named by the Python checks have the same basenames with `.txt`.
-For the three Lean commands see [linear](linear_lean.txt), [free](free_lean.txt),
-[space](space_lean.txt), each with an axiom report.
+[replay_lean.sh](replay_lean.sh) generates the three stencil proofs and
+[bundles](prepare_draft.py) the five X325 draft definitions and statements
+without changing their bodies. Imports use the main checkout and scratch
+objects built inside this lane. See [draft hashes](prepare_draft.txt),
+[generated proof hashes](emit_stencil.txt) and the axiom reports for
+[linear](linear_lean.txt), [free](free_lean.txt), [space](space_lean.txt),
+[columns](columns_lean.txt), [response](response_lean.txt), [tables](tables_lean.txt),
+[H](stencilh_lean.txt),
+[L](stencill_lean.txt), [B](stencilb_lean.txt) and [transfer](transfer_lean.txt).
 
 ~~~sh
 swarm/sw run X324 -u swarm/X324/adjoint.py
@@ -674,7 +741,5 @@ swarm/sw run X324 -u swarm/X324/factors.py
 swarm/sw run X324 -u swarm/X324/pole.py
 swarm/sw run X324 -u swarm/X324/direct_check.py
 swarm/sw run X324 -u swarm/X324/jet_check.py
-swarm/sw lean-pressure X324 lake env lean ../swarm/X324/FifthLinear.lean
-swarm/sw lean-pressure X324 lake env lean ../swarm/X324/FifthFree.lean
-swarm/sw lean-pressure X324 lake env lean ../swarm/X324/FifthSpace.lean
+bash swarm/X324/replay_lean.sh
 ~~~

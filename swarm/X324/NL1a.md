@@ -1,6 +1,7 @@
 # NL1a · Statement interface for the three tests of 19
 
-**Ready for X325.** The constants, signs and indices below use the frozen
+**Ready for X325.** Rechecked against the [10d83f5 draft](../M329/x325/lean-pressure/QS/Statements/ConicFifthSlots.lean).
+The constants, signs and indices below use the frozen
 [rows](../../lean-pressure/QS/Defs/PressureRows.lean) and [D1–D2 as supplied](../M329/x325/lean-pressure/QS/Defs/PressureConic.lean).
 The three actual right sides are [ConicFifthValues.lean](ConicFifthValues.lean).
 No hypothesis about the method of evaluating them belongs in any statement.
@@ -99,11 +100,10 @@ a claim about representations of the original functions, including both quartics
 There is no P6, Π, pivot, pole cancellation, shear specialization, $I_2≠0$, active-wave,
 arclength-origin or physical-realizability hypothesis.
 
-* **Decision on P5.** Include it at the published interface as in the plan. T2/T3
-  have it, and this permits the less expensive pivot-substituted fallback. The stronger
-  identification before P5 holds in the exact computation here, and is the proposed
-  internal lemma for route (b). The three right sides use **unsubstituted** constants
-  in either case. The cost estimates for fallback are for one particular branch only.
+* **Decision on P5.** Keep it in the public statement, as confirmed at 06:20.
+  This permits the specialized proof using the lower pivots and both evaluators.
+  The stronger pre-pivot identification remains available as an internal lemma.
+  Either way the three right sides use the original **unsubstituted** constants.
 * Use the full `CompatibleOn` as requested, including $B_{03}=0$, $g>0$ and the
   selection rule in [PressureProfiles](../../lean-pressure/QS/Defs/PressureProfiles.lean).
   $B_{03}=0$ matters already to the raw identity. Keep both quartic oscillators
@@ -120,16 +120,13 @@ arclength-origin or physical-realizability hypothesis.
 
 ## 3. Fixed data for the statement
 
-**Placement decision for X325 / orchestrator.** I recommend a small generated
-`QS/Defs/ConicFifthValues.lean` containing exactly the supplied
-[standalone module](ConicFifthValues.lean), registered as a definition of constants.
-This is a new use of Defs for explicit statement data. It imports only Defs and
-Mathlib. All large checks, pivots, contractions, tables and certificates still belong
-in `QS/Data`. This keeps the statement closed without a Data or Lib import and
-without arbitrary polynomial parameters. If a separate generated Defs file is
-disallowed, the same three literal lists can be the generated bodies in the Defs
-module defining the tests, with the same registration requirement. Merely quantifying
-over three unspecified polynomials would lose the conclusion needed by T2/T3.
+**Approved placement.** Use the generated `QS/Defs/ConicFifthValues.lean`,
+registered as one Defs row and checked against its generator.
+The [X325 copy](../M329/x325/lean-pressure/QS/Defs/ConicFifthValues.lean)
+and this module have identical definitions. Only the header comment differs.
+The supplied [standalone module](ConicFifthValues.lean) imports only Defs and Mathlib.
+Large checks, pivots, contractions, tables and certificates still belong in
+`QS/Data`. This keeps the statement closed without a Data or Lib import.
 
 The exact functions are `QS.Pressure.FifthValues.H`, `.L`, `.B` applied to
 `d.profiles A ω U V`. Their definition is a sum of integer coefficients times monomials,

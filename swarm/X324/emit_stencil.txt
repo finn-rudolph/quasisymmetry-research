@@ -1,0 +1,4 @@
+FifthStencilH.lean bytes 11211 sha256 f0d7f46fc682ef3b6f3311c1f81a3318c1e2116ff45048a8a8c3b2dd6fa0b22d
+FifthStencilL.lean bytes 20469 sha256 776901eff069f2c77734ee18e2d477a13c7d12f1dd85c628aa26868e3e10de83
+FifthStencilB.lean bytes 16208 sha256 79ad07bd67ebe7e53f4ea7e30cdb0c1df3faacbf4e9deb491e651679eb41d1f3
+PASS. Output weights equal adjoint.py after undoing the grade shifts.
