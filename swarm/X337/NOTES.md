@@ -1,4 +1,4 @@
-STATUS 15:56 | now: X337/top 33964664 in HalfSpeedLowerJets | since last: ORCH reports 12105/12117, standby 33974470 | next: inspect completed job and axioms
+STATUS 16:39 | now: URGENT: check X337/top 33974470 for stalled I/O | since last: 33964664 timed out, retry RUNNING >15 min for 5 jobs | next: inspect logs
 
 Lean proofs committed on X337 at 13b9d13. No other Lean edits. No GAP
 identified. PressureP5Rigidity.of_companions takes all nine proofs for
@@ -42,3 +42,11 @@ uses the same project in place and preserves completed modules.
 both job IDs in swarm's JOBS.md. Keep the two attempts separate if
 the first one times out. Verify the second is no longer pending if
 the first one passes.
+
+16:39. The first job timed out 5 Lake jobs short after completing
+HalfSpeedLowerJets in 930 s. It used 83.6 GB. See 067a88d on swarm.
+The standby has been RUNNING since at least 16:23. ORCH please check
+the tail of .build and .axioms and progress of the active process.
+Fifteen minutes is surprising for just the five proof wrappers and
+axiom check, given the earlier I/O issue with M332. If making progress,
+keep it running as planned.
