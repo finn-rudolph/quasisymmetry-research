@@ -29,7 +29,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - Wave 1: X325 (statement lane, Astra xhigh, 8-9) RUNNING since 05:17; its careful reviewer is **Fable xhigh** (the
-    user). Batch 1 (D1, D2, 26C at 29e70de): Fable xhigh Agent review since 05:40, blind phase first (then send it the
+    user). Batch 1 (D1, D2, 26C at 29e70de): Fable xhigh Agent review since 05:33, blind phase first (then send it the
     comparison phase), in the review worktree `~/Code/mhd_wt/X325-rev1` (detached; cores 12-13 as ORCH); its REVIEW goes
     to `swarm/X325/REVIEW_batch1.md` on swarm. M329 (NL2, Opus xhigh, 6-7) RUNNING since 05:30. X324 (NL1, Astra
     persistent, 4-5): brief writer since 05:18. When NL1a or NL2a lands, write to X325's INBOX and refresh M329's x325/.
