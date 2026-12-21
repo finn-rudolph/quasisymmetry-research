@@ -1,4 +1,4 @@
-STATUS 09:33 | URGENT: REQ p5 afterok 33934476 | now: verification | since last: 7dff787 N2–N8 written, no new sorry, local probes pass | next: watch A and B
+STATUS 09:37 | now: monitoring 33934474 → 33934476 → 33934870 | since last: all local checks pass, 205 frozen hashes unchanged | next: address any build failures
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -14,3 +14,12 @@ elaboration, *not* a fresh dependency check (old interfaces bring in sorryAx).
 Static imports.py passes on actual closures including all eight additions or proof completions.
 The only remaining inherited nonstandard axiom expected in the cluster tests is in 26′ via 26C,
 proved separately by X328. No GAP. Activity and 25C's fixed Δ suffice without analytic continuation.
+
+09:37. All three submissions confirmed. X332/splits passed per swarm JOBS.
+Additional targeted builds Low, PullMap, Scale, ShiftEnd, Q4Curve and SteepEnd pass.
+Reproduce local tests with bash swarm/X334/local.sh. k_pole on fresh dependencies and
+the application proofs with explicit hypotheses all report standard axioms only.
+The check.py forbidden scan over 41 changed modules passed, all 205 frozen hashes
+match and every registered directory is covered. No changes expected to 7dff787 Lean
+sources unless a check fails. Git metadata is read-only in the sandbox, so the helper
+sync is followed or preceded by a direct git commit against this worktree.
