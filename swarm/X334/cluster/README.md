@@ -37,3 +37,20 @@ so its last line per PID is a near-final measurement, not an exact peak.
 Use Lake wall times from the build log. A failure from memory pressure
 can be retried by staging MatchedLast separately. Keep the results for the
 orchestrator's integrated audit.
+
+## p5
+
+After successful full 33934476. Use the same private build in pool, staging
+the new Lean sources and the new driver (both at
+7dff787ce2defb5cebe93d7c6238189f02330283 on X334) as for A.
+
+    bash "../in/ORCH-X334-p5-$rev.sh" "$rev"
+
+2 cores, 24 GiB, 45 min. Local smoke test
+`bash swarm/X334/cluster/p5.sh --small` passed. Builds 25E, 25C, 26′ and
+helpers, then reports axioms. Exit 0 requires no sorryAx on 25E, 25C and
+26′'s assembly theorem. The 26′ proof itself depends on 26C (X328),
+still open on this branch. Those two can show sorryAx. Compare the reports
+again at integration. Return the log and X334-P5-*.log and keep the build
+as a donor. If full needs a source fix, use a fresh archive with that fix
+for this job too.
