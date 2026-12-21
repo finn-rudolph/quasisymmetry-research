@@ -1,4 +1,4 @@
-STATUS 06:40 | now: NL2b + result.md written; level5 33921845 DONE (43/46 roots clean, 3 type-only P6 hits via 19's discarded conjunct; controls hit; folded into NL2b §6.1); split_check PASS (§6.2); m4 33921400 pending | since last: NL2b map, stays/replaced/cut/new, rho=3/4 (4 ordinary values rechecked exactly), 25F sizes, migration (lvl in Curve, one 610-module merge; departs from 'beside Curve' wording, flagged §5.4) | next: wait for level5/m4, fold results into NL2b §6, result.md
+STATUS 06:20 (earlier stamps 06:30/06:40 were my estimates, ahead of the clock) | now: NL2b + result.md written; level5 33921845 DONE (43/46 roots clean, 3 type-only P6 hits via 19's discarded conjunct; controls hit; folded into NL2b §6.1); split_check PASS (§6.2); m4 33921400 pending | since last: NL2b map, stays/replaced/cut/new, rho=3/4 (4 ordinary values rechecked exactly), 25F sizes, migration (lvl in Curve, one 610-module merge; departs from 'beside Curve' wording, flagged §5.4) | next: wait for level5/m4, fold results into NL2b §6, result.md
 # M329 notes (NL2: companion 25 at P5 as a Lean change list)
 
 Start 05:30 EST 21 Dec, limit 09:30 (4 h).

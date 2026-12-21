@@ -106,3 +106,10 @@ for m in sorted(x for x in mods if x not in cut and mods[x] & cut):
 RO = 'QS.Lib.ClockEndBalanceRatesOrigin'
 print(f'\n{RO}: in cut {RO in cut}; in closure of BoundedCore {RO in closure(CORE, False)}; '
       f'its closure meets the cut in {len(closure([RO], False) & cut)} modules')
+
+# Which modules of classify5's inputs does BoundedCore already import (else BoundedP5 imports them directly)?
+cc = closure(CORE, False)
+for m in ['QS.Lib.ClockEndBalanceStationaryEnd', 'QS.Lib.ClockEndBalanceFullEnd', 'QS.Lib.ClockEndBalanceFullBounds',
+          'QS.Lib.ClockEndBalanceCalmFirst', 'QS.Lib.ClockEndBalanceCalmBounds', 'QS.Lib.ClockCurveExclusionTiltPole',
+          'QS.Lib.ClockCurveExclusionCases', 'QS.Lib.ClockCurveExclusionProfiles']:
+    print(f'  in BoundedCore closure: {str(m in cc):5s} {m}')

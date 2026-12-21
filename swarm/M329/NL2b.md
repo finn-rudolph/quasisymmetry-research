@@ -10,7 +10,8 @@ M329, 21 Dec. For C1 and C2 (the 25 side), D0 and the orchestrator. It goes with
 - Costs come from the per-module times of the verified build 33884030, under the assumption that Lake rebuilds
   every module downstream of an edit. Job m4 tests that assumption.
 - Sizes are heuristic.
-- No Lean was run: this lane's sandbox hides `~/.elan`. The Lean snippets below are unchecked sketches.
+- No Lean was run locally: this lane's sandbox hides `~/.elan`. The Lean snippets below are unchecked sketches.
+  Only the cluster query level5 ran Lean, as a reader of the verified build.
 - Cluster: the declaration-level query level5 is done (§6.1) and confirms the map. The rebuild measurement m4 is
   pending (§6.3).
 
@@ -24,8 +25,11 @@ M329, 21 Dec. For C1 and C2 (the 25 side), D0 and the orchestrator. It goes with
    The other level-five readers lie in X313's cut. Of the 88 rows of map.tsv, 70 are generic in r or read level
    four, which P5 supplies after a bound edit.
 2. **Only two kept modules on this route import the cut** (X313 price.txt, "direct cut edges"): Bounded (three
-   imports) and Filters (seven). `Proofs.ClockCurveExclusionLocal` imports Bounded. Three splits, each rebuilding at
-   most 13 modules, separate the P5 route from the cut (§3.1).
+   imports) and Filters (seven).
+   - Through `Proofs.ClockCurveExclusionLocal` → Bounded, the chain from Local to Spin inherits 27 cut modules.
+   - Three moves fix this: Local's three old-route declarations go to a new `LocalSix`, Bounded's P5 lines go to a
+     core, and `Full.exclude` leaves Filters. About 13 modules rebuild (§3.1). A static check passes (§6.2).
+   - At the declaration level, job level5 finds no P5 root that uses level five (§6.1).
 3. **The bounded classification needs no new end analysis.** `Stationary.speeds` already returns the three ratios,
    and P5 pieces exist for each one: the signature and the missing pairs. New work: a `classify5` with a third
    alternative `Calm5` at ρ = 3/4, and a `SmallType5` with its ordinary and divergent checks. About 150 lines,
@@ -34,8 +38,9 @@ M329, 21 Dec. For C1 and C2 (the 25 side), D0 and the orchestrator. It goes with
    does not depend on `Curve` and is 500–900 lines (§4, N9).
 5. **Migration: index `Curve` by its level.**
    - Add one field `lvl` with 3 ≤ lvl ≤ 4, and generalize `Curve` in place in one planned merge.
-   - That merge rebuilds 610 modules: 68,759 s, peak 540 GB while the old route is present. If Lake stops at
-     unchanged interfaces (job m4), it rebuilds far fewer.
+   - That merge rebuilds 610 modules: 68,759 s, peak 540 GB while the old route is present. Its wall time is at
+     least 5.4 h for any number of cores, because of the `ClockProfileSteps` → `ClockProfileIdentity` chain (§5.2).
+     If Lake stops at unchanged interfaces (job m4), it rebuilds far fewer.
    - Every other step adds files or rebuilds at most about 20 modules.
    - **This departs from the wording of the decision "a weaker structure beside `Curve`".** §5.4 explains why: the
      only weaker structure that both routes can project to while keeping `k_pole` is indexed by level. It also
@@ -100,8 +105,8 @@ job level5 finds it earlier (§6).
 
 ### 2.1 What stays
 
-- **Unchanged text:** the roughly 495 kept modules downstream of `Curve` that read none of these fields. They
-  recompile in merge 1 (§5) but are not edited.
+- **Unchanged text:** about 540 kept modules downstream of `Curve` in 25's closure that read none of these fields
+  (565 minus the 26 of map.tsv; 495 of them name `Curve`). They recompile in merge 1 (§5) but are not edited.
 - **Bound edits only:** the 26 kept modules of map.tsv.
   - `ClockCurveExclusion*`: Curve, Modes, Domain, Unit, FrameStep, FrameDelta, FrameFree, FrameEnd, Low, PullMap,
     Scale, ShiftEquation and Fourth.
@@ -159,7 +164,8 @@ The split by type that replaces the filters:
 - **39 of the 101 lie downstream of `Curve`** (19,683 s of own time). They include `ClockHarmonicMatchedLast`
   (12,373 s, 540 GB) and `ClockBoundedCheck` (5,003 s, 111 GB). Because of them, a `Curve` edit now costs 610
   modules and 68,759 s, against 571 modules and 49,076 s after the cut ([scan/coexist.txt](scan/coexist.txt)).
-- **Kept modules that import the cut** (X313 price.txt):
+- **Kept modules in the closure of 44 that import the cut** (X313 price.txt; 8 example modules outside it also do,
+  §6.2):
   - Bounded imports `ClockBoundedApply`, `ClockBoundedCheck` and `Proofs.ClockDiskInputFive`;
   - Filters imports `ClockHarmonicHalfFive`, `HalfFour`, `MatchedFive`, `MatchedFour`, `MatchedLast`,
     `ClockDiskInputFiveCompare` and `ClockHarmonicFinish`;
@@ -204,9 +210,10 @@ draft):
 - **Rebuild:** everything lies inside Bounded's 13 downstream modules (251 s); Local's 12 (227 s) and Filters' 8
   (143 s) are subsets. The step therefore costs about 13 modules plus the new files.
 - **What the names show.** In the closure of 44, the only kept modules that import the cut are Bounded, Filters and
-  `QuarticRigidity` (X313 price.txt; 8 example modules outside it, §6.2). The kept declarations that use cut constants or level-five lemmas are the ones listed above. So no P5
-  root reaches the cut except through those declarations, and none names one. This was internally checked by name, and job
-  level5 confirms it at the declaration level (§6.1). The module-level effect of the splits is checked in §6.2.
+  `QuarticRigidity` (X313 price.txt; 8 example modules outside it, §6.2). The kept declarations that use cut
+  constants or level-five lemmas are the ones listed above. So no P5 root reaches the cut except through those
+  declarations, and none names one. This was internally checked by name, and job level5 confirms it at the
+  declaration level (§6.1). The module-level effect of the splits is checked in §6.2.
 - Had level5 shown that a P5 declaration uses an old-route one, that declaration would have stayed behind, with a
   copy for the P5 route. It found none.
 - **Check after the splits:** the import closure of the new P5 modules contains none of the 101. This is a static
@@ -378,7 +385,7 @@ the Curve figure.
 | 0 | X325's statements 25E, 25C, 26′ (and 25F) | new `QS/Statements/*.lean` | the new files only | minutes |
 | 1 | the three splits and the closure check (§3.1) | new BoundedCore, LocalSix and FullExclude; edits to Bounded, Local and Filters | about 13 modules (Bounded's downstream set contains the other two) | about 5 CPU minutes, 2 GB |
 | 2 | 25F's proof (N9), the helpers (N10), `curvature_algebraic` in r | new Lib files; an edit to CubicFirstExclusionTaylor | the new files; 7 modules | about 5 minutes |
-| 3 | **merge 1:** `lvl` (§3.2), `reduce_at`, the 88 map edits, `h6` on the old chain (§2.2) | Curve, 25 more kept and 7 cut modules from map.tsv, `Proofs.ClockCurveExclusion`, the `Harmonic.Setup` module | 610 modules, unless Lake cuts off early (job m4) | 68,759 CPU seconds, peak 540 GB. Wall time is at least the longest chain, and `MatchedLast` alone takes 12,373 s. Resources as for build 33884030 |
+| 3 | **merge 1:** `lvl` (§3.2), `reduce_at`, the 88 map edits, `h6` on the old chain (§2.2) | Curve, 25 more kept and 7 cut modules from map.tsv, `LocalSix` (step 1), `Proofs.ClockCurveExclusion`, the `Harmonic.Setup` module | 610 modules, unless Lake cuts off early (job m4) | 68,759 CPU seconds, peak 540 GB. **Wall time is at least 5.4 h for any number of cores** (critical path below). Resources as for build 33884030 |
 | 4 | the P5 classification (N2–N5) | new CasesP5, BoundedP5, LocalP5 | the new files only | minutes |
 | 5 | the proofs of 25E, 25C and 26′ (N6–N8) | new Proofs files | the new files only | minutes |
 | 6 | A's assembly of 29′ and the integrated check | other lanes | — | — |
@@ -392,8 +399,22 @@ the Curve figure.
 - Merge 1 is the one step that cannot be small. Its diff is mechanical: about 120 changed lines in about 36 files.
 - After merge 1 the old route compiles at `lvl = 4`, and steps 4–5 only add files.
 
+**Merge 1's wall time** ([scan/critical_path.py](scan/critical_path.py), static).
+- Among the 610 rebuilt modules, the longest import chain weighted by module seconds is 19,583 s (5.44 h, 77
+  modules). It runs through `ClockProfileSteps` (7,204 s) and then `ClockProfileIdentity` (10,621 s), which do not
+  name `Curve`. After the cut it is the same.
+- Caveats on the two times:
+  - 7,204 s is one attempt that timed out; the successful stages took 3,676 s and 4,439 s (X313 REVIEW, Errors
+    item 1). With 4,439 s the path is about 16,800 s (4.7 h).
+  - `ClockProfileIdentity` is recorded as `error 10621.0` in X313's retained check (price.txt). Its build time is
+    therefore uncertain too.
+- **So merge 1 needs a cluster job with a limit of at least 6 h,** whatever the core count. 32 cores already cover
+  the 68,759 CPU seconds in 0.6 h.
+- If m4 answers (c), these two do not rebuild and the path shrinks. D0 would shorten it as well.
+
 **D0** (the plan: decouple the heavy checks from `Curve`).
-- It pays off only if more than one merge must touch `Curve`'s upstream. This design has one.
+- It pays off only if more than one merge must touch `Curve`'s upstream, or if merge 1's wall time of at least
+  5.4 h is a problem. This design has one such merge.
 - The plan's D0 figure (a `Curve` edit then rebuilds 564 modules, 15,414 s, 26 GB) assumes the cut is done. With the
   old route present, the 39 cut modules downstream of `Curve` (19,683 s, `MatchedLast` at 540 GB) still rebuild,
   unless D0 also decouples `MatchedLast` and `ClockBoundedCheck`.
@@ -411,8 +432,8 @@ The user's decision reads "a weaker structure beside `Curve`". I recommend gener
 orchestrator or the user should confirm or overrule this.**
 - A lemma stated for `u : Curve` can serve a P5 curve only if it is stated on a type that the P5 curve inhabits.
   About 600 lemmas in the 521 kept modules that name `Curve` are stated for `u : Curve`, and the P5 route needs many
-  of them. `k_pole` alone reaches the analyses of unit, zero and ordinary-pole places; job level5 gives the
-  declaration closure.
+  of them. `k_pole` alone reaches the analyses of unit, zero and ordinary-pole places. In job level5, `k_pole` reaches
+  2,727 project constants, `divergent_pole` 8,115 and `Full.exclude` 12,115, out of 65,210 loaded.
 - §1 shows that a weaker structure which receives both the old curve (rows 4, activity 4) and a P5 curve (3, 3) and
   still supports `k_pole` must tie its activity bound to its rows bound. The brief's (3, 4) structure loses `k_pole`.
   So the weaker structure is a level-indexed one, and there are three ways to place it:
@@ -428,8 +449,8 @@ orchestrator or the user should confirm or overrule this.**
      - It ends where option 1 starts, with `Curve` as a thin wrapper.
   3. **Duplication:** copy the Curve-naming modules that the P5 route needs, for a `Curve3` in a new namespace.
      - No old module rebuilds.
-     - Up to about 500 copied files (the exact number is the declaration closure from level5), and about 27,600 s
-       of build for the copies. The heavy checks that do not name `Curve` are shared.
+     - Up to about 500 copied files, and about 27,600 s of build for the copies. level5 counts constants, not
+       modules, so the exact number of files is not known. The heavy checks that do not name `Curve` are shared.
      - Two copies of the same theory exist until retirement, and every fix must land twice.
      - It is the only literal "beside" without a heavy rebuild, and I do not recommend it.
 - If the decision meant "the old route keeps working, on `swarm`, without a branch", option 1 meets it: the old
@@ -483,6 +504,10 @@ is a named level-five or P6 constant, or has a level-five name fragment. It does
 - Every other P5 root module contains none today: Cases, Conic, Sinusoid, Profiles, StationaryEnd, FullEnd,
   FullBounds, CalmFirst, CalmBounds, TiltPole, EnvelopeEnd, `CubicFirstExclusion*`, and the proofs of 24, 20 and
   28. PASS.
+- `classify5`'s inputs come from StationaryEnd, FullEnd, FullBounds, CalmFirst, CalmBounds, TiltPole, Cases,
+  Profiles and `RatesOrigin` (`Rates.stationary`). All lie in BoundedCore's import closure, so BoundedP5 needs
+  nothing beyond BoundedCore. Closure does not imply visibility: where a name is not re-exported publicly, BoundedP5
+  imports its module directly.
 - **Outside this route:** 8 example modules outside the closure of 44 import cut modules of 23's side directly:
   - `ClockQuadraticExample` (`QuarticRigidityChart`);
   - `CubicExampleLower`, `CubicExampleSubstitution`, `HalfSpeedExampleRoot`, `HalfSpeedExampleRows`
@@ -495,6 +520,10 @@ is a named level-five or P6 constant, or has a level-five name fragment. It does
 ### 6.3 Still pending
 
 - **m4** (job 33921400). It tests whether Lake rebuilds two checks downstream after a public edit of `Curve`.
+  - Its own cost, statically: if nothing is cut off, 107 modules rebuild (6,189 CPU seconds, critical path 3,575 s,
+    peak 39 GB), so about 1 h of wall time, within its 3 h limit
+    ([scan/critical_path.txt](scan/critical_path.txt)).
+  - A timeout would therefore point to the copy step or to a queue delay, not to the build.
   - (a) Neither rebuilds: merge 1 rebuilds only the modules whose interface changes (expected: tens), and D0 is
     unnecessary.
   - (b) Both rebuild: merge 1 costs 610 modules and 68,759 s, once, as in §5.2.

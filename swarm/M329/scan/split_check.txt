@@ -36,3 +36,11 @@ kept importers of the cut: in closure of 44? | cut imports
   QS.Proofs.QuarticRigidity                          True  | ['QS.Proofs.QuarticRigidityMoving']
 
 QS.Lib.ClockEndBalanceRatesOrigin: in cut False; in closure of BoundedCore True; its closure meets the cut in 0 modules
+  in BoundedCore closure: True  QS.Lib.ClockEndBalanceStationaryEnd
+  in BoundedCore closure: True  QS.Lib.ClockEndBalanceFullEnd
+  in BoundedCore closure: True  QS.Lib.ClockEndBalanceFullBounds
+  in BoundedCore closure: True  QS.Lib.ClockEndBalanceCalmFirst
+  in BoundedCore closure: True  QS.Lib.ClockEndBalanceCalmBounds
+  in BoundedCore closure: True  QS.Lib.ClockCurveExclusionTiltPole
+  in BoundedCore closure: True  QS.Lib.ClockCurveExclusionCases
+  in BoundedCore closure: True  QS.Lib.ClockCurveExclusionProfiles

@@ -1,0 +1,11 @@
+now (old route present): 610 modules, 68759 s CPU; critical path 19583 s (5.44 h), 77 modules, ends at PressureRigidity
+   heavy on the path (>= 300 s): [('ClockProfileSteps', 7204), ('ClockProfileIdentity', 10621)]
+   32 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+   64 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+after the cut: 571 modules, 49076 s CPU; critical path 19583 s (5.44 h), 77 modules, ends at PressureRigidity
+   heavy on the path (>= 300 s): [('ClockProfileSteps', 7204), ('ClockProfileIdentity', 10621)]
+   32 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+   64 cores: wall >= max(critical path, CPU/cores) = 5.44 h
+PASS. Static only.
+
+m4 targets ['ClockSylvesterTests', 'ClockDivergentCheck']: 107 modules rebuilt if no cutoff, 6189 s CPU, critical path 3575 s; 32 cores: wall >= 0.99 h (limit 3 h); peak 39 GB
