@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.ClockQuadraticExampleGeometry
 public import QS.Proofs.ClockQuadraticExampleSound
-import QS.Proofs.QuarticExampleLower
+import QS.Proofs.QuarticExampleInputs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.IntervalCases

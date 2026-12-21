@@ -1,7 +1,7 @@
 module
 
 public import QS.Data.ClockQuadraticExample
-public import QS.Proofs.QuarticRigidityChart
+public import QS.Lib.QuarticExampleChart
 
 /-! The six P5 tests of the matched quadratic conic. Specialize the
 strength parity, zero shear and zero first pressure jet at the source.
