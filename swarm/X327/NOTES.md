@@ -1,0 +1,2 @@
+STATUS 06:00 | now: auditing the census and cache | since last: found 23 witness/test uses among 409 no rows | next: filter protected files and verify references in retained proofs
+Worktree X327, base 17997bb. Follow BRIEF.md and the pressure guide for targeted cached builds. Keep the 25 witness/test rows (23 no, one tactic, one yes). The table includes rows from dead modules too. No full local check.
