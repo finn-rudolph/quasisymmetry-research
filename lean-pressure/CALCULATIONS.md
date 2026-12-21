@@ -170,6 +170,9 @@ For moving $K$,
 for each choice of square root of $-1$. At the fast point,
 [`Rows.moments`](QS/Proofs/TransverseAlgTableRows.lean) extracts
 [twenty Laurent coefficients](QS/Data/TransverseAlgTaylorRows.lean).
+The [triangular solve](QS/Data/TransverseAlgTaylorSolve.lean) keeps the
+full input table. At order seven only the angular coefficient enters
+the later solves and residuals.
 [`Fast.pair` and `Fast.exclude`](QS/Proofs/TransverseAlgBranch.lean)
 combine the [higher equations](gen/transverse/curve/fast_higher.py) and
 [elimination](QS/Data/TransverseAlgEliminate.lean) to exclude a graded
@@ -191,6 +194,10 @@ enter the [decay argument](QS/Proofs/TransverseInvDecay.lean).
 For the other five, [the ordinary](QS/Proofs/TransverseEndLayers.lean)
 and [signed](QS/Proofs/TransverseEndSignedLayers.lean) decompositions
 apply the [weight calculations](gen/transverse/ends/rows.py).
+For bounded decay, [the slice generator](gen/transverse/ends/matched.py)
+works backwards from the two raw rows. It retains a weight bound when
+a product estimate or a change of cutoff uses it. The exact coefficient
+identities still cover every retained weight.
 
 | Local lemma | Argument | Checked calculation |
 | --- | --- | --- |

@@ -76,8 +76,11 @@ def epart(k,j):
     n=deriv(k)
     z=name(k[n:],j+n)+' z'
     return ('z.D ('+z+')') if n else z
-def hpart(k,i):
+whole_bounds=set()
+piece_bounds=set()
+def hpart(k,i,*,needed=True):
     n=deriv(k)
+    if needed:piece_bounds.add(name(k[n:],i+n))
     z='d.bound'+name(k[n:],i+n)
     return '('+z+'.diff d)' if n else z
 def source(k):
@@ -103,6 +106,7 @@ def fold(seq,sep):
     return sep(fold(seq[:n],sep),fold(seq[n:],sep))
 def mul(seq):return fold(seq,lambda a,b:'('+a+'.mul '+b+')')
 def wt(k):
+    if k.removeprefix('D') in rs:whole_bounds.add(k.removeprefix('D'))
     return '(d.wC '+k+')' if k.startswith('(') else ('(d.w'+k[1:]+'.diff d)' if deriv(k) else 'd.w'+k)
 def total(k):return 0 if k.startswith('(') else ds[k]
 caps=defaultdict(set)
@@ -147,7 +151,7 @@ def inpDefs(k):
         high=sum(ds[n] for n in tags)
         if high<req[k]:continue
         choices=[[(ds[n],smooth(n),wt(n),None)] if n.removeprefix('D') not in rs else
-            [(a,epart(n,a),hpart(n,a),name(n[deriv(n):],a+deriv(n))) for a in levels(n)
+            [(a,epart(n,a),hpart(n,a,needed=False),name(n[deriv(n):],a+deriv(n))) for a in levels(n)
               if ds[n]-a<=high-req[k]] for n in tags]
         for w in product(*choices):
             g=sum(j for j,*_ in w)
@@ -164,6 +168,11 @@ def leftmul(ts):
 
 def prove(k):
     inp,pr,ns=inpDefs(k)
+    # A full weight estimate needs every piece. Relaxing to a higher
+    # cutoff needs only the pieces discarded by that cut.
+    for j in ps[k]:
+        if k in whole_bounds or any(j<c+deriv(n) for n in used[k] for c in caps[n]):
+            piece_bounds.add(name(k,j))
     cs0=split(cs[k],ds)
     s=pre
     for j,y in ps[k].items():
@@ -193,7 +202,8 @@ set_option maxRecDepth 16384 in
   {eq}
 
 """
-        if f and k[0]!='R':
+        if f and t in piece_bounds:
+            piece_bounds.update(ns[j])
             s+=f"""{beat(max(2,len(pr[j])//12),'propagate bounds for the retained homogeneous products')}theorem bound{t} :
     Weight z s J ({j}) ({t} z) := by
   rw [← d.eq_{n}]
@@ -221,7 +231,8 @@ set_option maxRecDepth 16384 in
 """
     if k[0]=='R':return s+'end Survey\n'
     high=ds[k]
-    s+=f"""theorem w{k} : Weight z s J ({high}) z.{k} :=
+    if k in whole_bounds:
+        s+=f"""theorem w{k} : Weight z s J ({high}) z.{k} :=
   d.main{k}.total {add(['('+hpart(k,j)+'.lift ('+str(high)+') (by decide))' for j in ps[k]])} (by decide)
 
 """
@@ -249,10 +260,11 @@ set_option maxRecDepth 16384 in
     return s+'end Survey\n'
 
 def build():
+    # Propagate demand for product bounds back to earlier disk degrees.
+    texts={k:prove(k) for k in reversed(rs) if k in req}
     prev='Budget'
     for k in rs:
         if k not in req:continue
-        txt=prove(k)
         tag='Slice'+k
-        emit(tag,prev,'Keep exactly the required homogeneous parts of '+k+'.',txt)
+        emit(tag,prev,'Keep exactly the required homogeneous parts of '+k+'.',texts[k])
         prev=tag
