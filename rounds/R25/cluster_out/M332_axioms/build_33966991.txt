@@ -1,0 +1,40 @@
+cluster_out.py copy of job 33966991 (request M332/axioms), 12-21 15:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33966991|M332-axioms|mit_preemptable|COMPLETED|0:0|00:02:37|01:00:00|2026-12-21T15:04:14|2026-12-21T15:06:51|0|node1389|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M332/build/slurm-%j.out
+33966991.batch|batch||COMPLETED|0:0|00:02:37||2026-12-21T15:04:14|2026-12-21T15:06:51||node1389|2||3043684K||
+33966991.extern|extern||COMPLETED|0:0|00:04:08||2026-12-21T15:04:14|2026-12-21T15:08:22||node1389|2||||
+
+== Slurm log slurm-33966991.out (1996 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M332/build/slurm-33966991.out
+host node1389 job 33966991 restart 0 start 2026-12-21T15:04:17-05:00 checkout af85bbc8a: bash ../in/ORCH-M332-driver-37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090/build.sh --axioms 37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M332 axioms 37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090 on node1389, 2 cores
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Build completed successfully (5971 jobs).
+wall 78.49 user 1.95 sys 3.15 peak KiB 849788
+after: 0 modules built
+'QS.HalfSpeed.rawP_check' depends on axioms: [propext]
+'QS.HalfSpeed.Breg_check' depends on axioms: [propext]
+wall 58.17 user 2.62 sys 3.27 peak KiB 1241608
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic.p5Rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic.eval_unitPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeed.checks4' depends on axioms: [propext]
+'QS.ThirdSpeed.rawR_check' depends on axioms: [propext]
+'QS.ThirdSpeed.rawS_check' depends on axioms: [propext]
+'QS.HalfSpeed.checks2' depends on axioms: [propext]
+'QS.HalfSpeed.checks3' depends on axioms: [propext]
+'QS.HalfSpeed.checks4' depends on axioms: [propext]
+'QS.HalfSpeed.rawQ_check' depends on axioms: [propext]
+'QS.HalfSpeed.rawM_check' depends on axioms: [propext]
+'QS.HalfSpeed.rawP_check' depends on axioms: [propext]
+'QS.HalfSpeed.Breg_check' depends on axioms: [propext]
+M332 axioms 37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090 passed
+rc=0 end 2026-12-21T15:06:50-05:00
+
