@@ -1,0 +1,285 @@
+cluster_out.py copy of job 33932650 (request ORCH/checkX327), 12-21 17:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932650|ORCH-checkX327|mit_preemptable|OUT_OF_MEMORY|0:125|08:00:24|12:00:00|2026-12-21T09:05:26|2026-12-21T17:05:50|0|node2514|16|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkX327/slurm-%j.out
+33932650.batch|batch||OUT_OF_MEMORY|0:125|08:00:24||2026-12-21T09:05:26|2026-12-21T17:05:50||node2514|16||402654676K||
+33932650.extern|extern||COMPLETED|0:0|08:00:24||2026-12-21T09:05:26|2026-12-21T17:05:50||node2514|16||||
+33932650.0|ps||COMPLETED|0:0|00:00:00||2026-12-21T14:26:50|2026-12-21T14:26:50||node2514|16||3280K||
+33932650.1|ps||COMPLETED|0:0|00:00:01||2026-12-21T14:26:56|2026-12-21T14:26:57||node2514|16||1612K||
+33932650.2|ps||COMPLETED|0:0|00:00:00||2026-12-21T14:26:58|2026-12-21T14:26:58||node2514|16||1592K||
+33932650.3|ps||COMPLETED|0:0|00:00:00||2026-12-21T17:05:42|2026-12-21T17:05:42||node2514|16||2104K||
+
+== Slurm log slurm-33932650.out (16601 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkX327/slurm-33932650.out
+host node2514 job 33932650 restart 0 start 2026-12-21T09:05:30-05:00 checkout b448c8263: mkdir -p $HOME/orcd/pool/orch/tmp/checkX327 && export TMPDIR=$HOME/orcd/pool/orch/tmp/checkX327 && bash swarm/ORCH/cluster/pressure_merged.sh X327 1358a96882a12f0180b3bb573759b2d5879f8abe audit r25 pool
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH/checkX327 1358a96882a12f0180b3bb573759b2d5879f8abe, attempt run-33932650-0
+Private project in pool/out/ORCH/checkX327/run-33932650-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33884030, 16 threads, address limit (KiB) unlimited
+== lean/check.sh in project/lean-pressure
+
+== 1. register and hashes
+  428 rows, 205 frozen; 4791 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+    ⚠ [6984/8143] Replayed QS.Proofs.MomentFieldDependenceEquations
+    warning: QS/Proofs/MomentFieldDependenceEquations.lean:93:44: Variable name `hDI` is not explicitly referenced.
+    
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _hDI
+    
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    ⚠ [7061/8653] Replayed QS.Lib.DoubleSeries
+    warning: QS/Lib/DoubleSeries.lean:225:0: automatically included section variable(s) unused in theorem `QS.DS.AgreeBelow.add`:
+      [NormedSpace ℝ F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/DoubleSeries.lean:251:0: automatically included section variable(s) unused in theorem `QS.DS.wnorm_le_of_agreeBelow`:
+      [NormedSpace ℝ F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [7103/8835] Replayed QS.Lib.DoubleSeriesEval
+    warning: QS/Lib/DoubleSeriesEval.lean:57:69: Variable name `h` is not explicitly referenced.
+    
+    Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      [apply] _h
+    
+    Note: This linter can be disabled with `set_option linter.unusedVariables false`
+    warning: QS/Lib/DoubleSeriesEval.lean:70:0: automatically included section variable(s) unused in theorem `QS.DS.tsum_antidiagonal_eq`:
+      [NormedSpace ℝ F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/DoubleSeriesEval.lean:289:0: automatically included section variable(s) unused in theorem `QS.DS.wnorm_mono'`:
+      [NormedSpace ℝ F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [7105/8835] Replayed QS.Lib.CauchyKovalevskayaKernel
+    warning: QS/Lib/CauchyKovalevskayaKernel.lean:61:0: automatically included section variable(s) unused in theorem `QS.DS.AgreeBelow.lift`:
+      [NormedAddCommGroup E]
+      [NormedSpace ℝ E]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedAddCommGroup E] [NormedSpace ℝ E] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/CauchyKovalevskayaKernel.lean:107:0: automatically included section variable(s) unused in theorem `QS.CK.wnorm_lift_le'`:
+      [NormedSpace ℝ E]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ E] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/CauchyKovalevskayaKernel.lean:248:0: automatically included section variable(s) unused in theorem `QS.CK.lift_zero`:
+      [NormedSpace ℝ E]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ E] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/CauchyKovalevskayaKernel.lean:313:0: automatically included section variable(s) unused in theorem `QS.CK.wnorm_zw_mul_le`:
+      [NormedSpace ℝ E]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [NormedSpace ℝ E] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [7395/10589] Replayed QS.Proofs.SingularDefectCircle
+    warning: QS/Proofs/SingularDefectCircle.lean:60:23: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+    warning: QS/Proofs/SingularDefectCircle.lean:55:0: automatically included section variable(s) unused in theorem `QS.SingularDefect.pow_apply_le`:
+      [CompleteSpace F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CompleteSpace F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Proofs/SingularDefectCircle.lean:128:23: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+    ⚠ [7434/10589] Replayed QS.Lib.AngularHOneDiff
+    warning: QS/Lib/AngularHOneDiff.lean:59:27: This simp argument is unused:
+      hw
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [val, init, map_add, map_mul, scalar_map, Jet.val_c, Jet.val_add, Jet.val_sc, Jet.val_mul, *]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/AngularHOneDiff.lean:65:60: This simp argument is unused:
+      h
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [val, diff, D.leibniz, smul_eq_mul, hc, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+        zero_add, *]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/AngularHOneDiff.lean:65:62: This simp argument is unused:
+      hc
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+        zero_add, *]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/AngularHOneDiff.lean:66:12: This simp argument is unused:
+      zero_mul
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, hc, map_zero, map_add, map_mul, mul_zero, add_zero, zero_add,
+        *]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    warning: QS/Lib/AngularHOneDiff.lean:66:39: This simp argument is unused:
+      zero_add
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [val, diff, D.leibniz, smul_eq_mul, h, hc, map_zero, map_add, map_mul, zero_mul, mul_zero, add_zero,
+        *]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    ⚠ [7462/10869] Replayed QS.Lib.MagneticTimeEmbedding
+    warning: QS/Lib/MagneticTimeEmbedding.lean:137:34: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+    warning: QS/Lib/MagneticTimeEmbedding.lean:138:6: `ContinuousLinearMap.coe_smul'` has been deprecated: Use `FunLike.coe_smul` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_smul'` to `FunLike.coe_smul x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵m̵u̵l̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲m̲u̲l̲
+    ⚠ [7517/11097] Replayed QS.Lib.MagneticTimeFormal
+    warning: QS/Lib/MagneticTimeFormal.lean:141:13: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+    warning: QS/Lib/MagneticTimeFormal.lean:141:61: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+    warning: QS/Lib/MagneticTimeFormal.lean:142:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+    warning: QS/Lib/MagneticTimeFormal.lean:371:13: `ContinuousLinearMap.coe_sum'` has been deprecated: Use `FunLike.coe_sum` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sum'` to `FunLike.coe_sum x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵e̵_̵s̵u̵m̵'̵F̲u̲n̲L̲i̲k̲e̲.̲c̲o̲e̲_̲s̲u̲m̲
+    warning: QS/Lib/MagneticTimeFormal.lean:371:61: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+    warning: QS/Lib/MagneticTimeFormal.lean:372:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+    warning: QS/Lib/MagneticTimeFormal.lean:409:55: Unused tactic linter: `<;>` can be replaced with `;`.
+    
+    Note: This linter can be disabled with `set_option linter.unusedTactic false`
+    warning: QS/Lib/MagneticTimeFormal.lean:409:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+    
+    Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+    warning: QS/Lib/MagneticTimeFormal.lean:493:14: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+    
+    Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+    
+    Hint: Replace the deprecated name:
+      C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+    ⚠ [7519/11097] Replayed QS.Lib.AlgLargeTiltNormal
+    warning: QS/Lib/AlgLargeTiltNormal.lean:38:0: automatically included section variable(s) unused in theorem `QS.LargeTilt.Normal.into`:
+      [Algebra ℂ A]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [Algebra ℂ A] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/AlgLargeTiltNormal.lean:41:0: automatically included section variable(s) unused in theorem `QS.LargeTilt.Normal.cancel`:
+      [Algebra ℂ A]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [Algebra ℂ A] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Lib/AlgLargeTiltNormal.lean:47:0: automatically included section variable(s) unused in theorem `QS.LargeTilt.Normal.nakayama`:
+    ... (36257 more lines in the log)
+  exit 1; declarations that use sorry: 9
+    QS/Proofs/ConicCubicFrequency.lean:9
+    QS/Proofs/ConicFifthSlots.lean:9
+    QS/Proofs/CubicFirstConic.lean:9
+    QS/Proofs/CubicPairConic.lean:9
+    QS/Proofs/EarlyPairConic.lean:9
+    QS/Proofs/FullSpeedTest.lean:9
+    QS/Proofs/HalfSpeedTest.lean:9
+    QS/Proofs/PressureP5Rigidity.lean:9
+    QS/Proofs/ThirdSpeedExclusion.lean:9
+
+== 4. axioms (every declaration outside QS/Tests/)
+  skipped: the build failed
+
+== status of the statements (X.proof)
+  (no X.proof yet)
+
+== result
+  note: axioms not checked: the build failed
+  FAIL: lake build failed (exit 1); the log: .lake/check/build.log
+  FAIL (1)
+Command exited with non-zero status 1
+check wall 28693.42 s, user 88224.70 s, system 7395.45 s, largest process RSS 366264304 KiB
+✔ [15499/17184] Built QS.Proofs.PlaceZeroSignedQuarticLimit (57s)
+✔ [15500/17184] Built QS.Lib.ClockEndBalanceInner (26s)
+✔ [15501/17184] Built QS.Lib.IndependentClockExpansionRescale (40s)
+--
+error: Lean exited with code 137
+✔ [15881/17184] Built QS.Proofs.AlgStarInitial (92s)
+✔ [15882/17184] Built QS.Proofs.AlgIsotropicArc (88s)
+✔ [15883/17184] Built QS.Proofs.AlgStarImage (88s)
+--
+error: Lean exited with code 137
+✔ [16197/17184] Built QS.Proofs.CoreZeroElimResult (85s)
+✔ [16198/17184] Built QS.Proofs.CoreZeroElimComponents (79s)
+✔ [16199/17184] Built QS.Proofs.FlatFrontierStripSpeed (79s)
+--
+error: Lean exited with code 137
+✔ [16674/17184] Built QS.Proofs.CoreZeroGainExtract (45s)
+✔ [16676/17184] Built QS.Lib.IndependentClockExclusionPulseInput (46s)
+✔ [16678/17184] Built QS.Proofs.FlatFrontierSmallSrc (45s)
+--
+error: Lean exited with code 137
+✔ [17136/17184] Built QS.Lib.ClockZeroPlaceSlowChecks (3636s)
+✔ [17138/17184] Built QS.Lib.ClockZeroPlaceWitness (38s)
+✔ [17142/17184] Built QS.Data.ClockSylvesterTests (3360s)
+--
+error: Lean exited with code 137
+✔ [17178/17184] Built QS.Proofs.CubicExampleRows (26056s)
+✔ [17180/17184] Built QS.Proofs.CubicFirstExclusion_witness (49s)
+✔ [17182/17184] Built QS.Proofs.ParticularAlgebraicity_witness (51s)
+--
+error: build failed
+rc=1 end 2026-12-21T17:05:50-05:00
+[2026-12-21T17:05:50.060] error: Detected 10 oom_kill events in StepId=33932650.batch. Some of the step tasks have been OOM Killed.
+
