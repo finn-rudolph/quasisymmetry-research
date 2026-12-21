@@ -16,8 +16,8 @@ Along the `K`-orbit `x_u = Φ_u x` the rotated-back position `Q_{-u}(x_u - o)` h
 `Q_{-u} v(x_u)`, `v = K - R`. The orbit closes after `2π`, so (exactly)
 `∫₀^{2π} Q_{-u} v(x_u) du = 0`. The zero mode at `x` is the same integral along the rotation
 orbit `T_u x`. Hence the zero mode is bounded by the difference of `v` on the two orbits,
-which is `zeroJoin_orbit_comparison` (proved in `ZeroJoinCompare`). This proves
-`zeroJoin_mean_mode`. -/
+which is `JoinSetting.orbit_comparison` (proved in `ZeroJoinCompare`). This proves
+`JoinSetting.mean_mode`. -/
 
 public section
 
@@ -88,7 +88,7 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
 
 /-- **Zero mode, X155/continuation §1.** Proved from the exact identity and the orbit
 comparison. -/
-theorem zeroJoin_mean_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
+theorem JoinSetting.mean_mode (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
       ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
@@ -102,7 +102,7 @@ theorem zeroJoin_mean_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) 
     h.unit h.action.label_invariant (eqOn_of_matchesRotationToAllOrders h.flat)
   obtain ⟨r₁, hr₁, hr₁V⟩ := hScpt.exists_cthickening_subset_open h.band.label.isOpen
     fun x hx => hx.1
-  obtain ⟨r₂, hr₂, H⟩ := zeroJoin_orbit_comparison h hc
+  obtain ⟨r₂, hr₂, H⟩ := JoinSetting.orbit_comparison h hc
   refine ⟨min r₁ r₂, lt_min hr₁ hr₂, fun r hr τ hτ η hη => ?_⟩
   obtain ⟨ε₀, hε₀, Hε⟩ := H r ⟨hr.1, hr.2.trans (min_le_right _ _)⟩ τ hτ η hη
   refine ⟨ε₀, hε₀, fun ε hε M hM x hx i => ?_⟩

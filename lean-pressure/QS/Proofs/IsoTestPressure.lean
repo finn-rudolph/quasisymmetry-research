@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.IsoTestJoin
+public import QS.Proofs.ZeroJoinHighCurve
 import QS.Proofs.ZeroJoinMeridianCalculus
 import QS.Proofs.ZeroJoinMeridianPitch
 import QS.Proofs.ZeroJoinMeridianEquiv
@@ -24,10 +24,11 @@ derivative there depends only on the 2-jet of the field, which is that of `star`
 
 @[expose] public section
 
-namespace QS.Meridian.Iso
+namespace QS.Meridian.High
+
+variable {A₀ : ℝ}
 
 open Set Filter Topology VectorField
-open QS.Meridian.High
 open scoped ContDiff
 noncomputable section
 
@@ -56,17 +57,17 @@ theorem fderiv_forceAlong {F G W : E3 → E3} {y : E3} (hF : ContDiffAt ℝ 2 F 
 
 namespace Join
 
-variable {b : Join} {x y z : E3}
+variable {b : Join A₀} {x y z : E3}
 
 /-- The balance `∇p = curl B × B` read along `w`, at a point of the band. -/
-theorem balance (hx : x ∈ b.d.V) (w : E3) :
-    fderiv ℝ b.d.p x w =
+theorem balance (hx : x ∈ b.V) (w : E3) :
+    fderiv ℝ b.p x w =
       inner ℝ (fderiv ℝ b.B x (b.B x)) w - inner ℝ (fderiv ℝ b.B x w) (b.B x) := by
-  rw [inner_fderiv_sub_inner_fderiv, b.core.band.equilibrium.balance x hx,
+  rw [inner_fderiv_sub_inner_fderiv, b.setting.band.equilibrium.balance x hx,
     fderiv_eq_inner_gradient]
 
-theorem p_smooth : ContDiffOn ℝ ∞ b.d.p b.U :=
-  b.core.band.equilibrium.pressure_smooth.mono b.adapted.subset
+theorem p_smooth : ContDiffOn ℝ ∞ b.p b.U :=
+  b.setting.band.equilibrium.pressure_smooth.mono b.adapted.subset
 
 theorem B_one (hy : y ∈ b.S) : fderiv ℝ b.B y = fderiv ℝ b.f.star y := by
   ext1 w
@@ -119,19 +120,19 @@ theorem force_R (hz : z ∈ b.U) : forceAlong b.f.star b.f.R z = 0 := by
 
 /-- On the join the derivative of the pressure is the Lorentz form of the reference field. -/
 theorem dp_eq (hy : y ∈ b.S) (w : E3) :
-    fderiv ℝ b.d.p y w = inner ℝ (fderiv ℝ b.f.star y (b.f.star y)) w -
+    fderiv ℝ b.p y w = inner ℝ (fderiv ℝ b.f.star y (b.f.star y)) w -
       inner ℝ (fderiv ℝ b.f.star y w) (b.f.star y) := by
   rw [balance hy.1, B_one hy, field hy]
 
 /-- `X (W p) = 0` on the join for a field `W` on which the reference Lorentz form vanishes. -/
 theorem X_along_p {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W b.U)
     (hL : ∀ z ∈ b.U, forceAlong b.f.star W z = 0) (hy : y ∈ b.S) :
-    along b.f.X (along W b.d.p) y = 0 := by
+    along b.f.X (along W b.p) y = 0 := by
   have hyU := b.inside hy
-  have he := b.core.band.equilibrium
-  have hV : b.d.V ∈ 𝓝 y := he.isOpen.mem_nhds hy.1
+  have he := b.setting.band.equilibrium
+  have hV : b.V ∈ 𝓝 y := he.isOpen.mem_nhds hy.1
   have hU : b.U ∈ 𝓝 y := b.reg.isOpen.mem_nhds hyU
-  have h1 : along W b.d.p =ᶠ[𝓝 y] forceAlong b.B W :=
+  have h1 : along W b.p =ᶠ[𝓝 y] forceAlong b.B W :=
     eventually_of_mem hV fun z hz => balance hz (W z)
   have hBc : ContDiffAt ℝ 2 b.B y := (he.field_smooth.contDiffAt hV).of_le (by simp)
   have hsc : ContDiffAt ℝ 2 b.f.star y := (b.reg.smooth_star.contDiffAt hU).of_le (by simp)
@@ -140,22 +141,22 @@ theorem X_along_p {W : E3 → E3} (hW : ContDiffOn ℝ ∞ W b.U)
     vanishing_deriv b.reg.isOpen hyU hL]
   rfl
 
-theorem P_along_Xp (hy : y ∈ b.S) : along b.f.P (along b.f.X b.d.p) y = 0 := by
+theorem P_along_Xp (hy : y ∈ b.S) : along b.f.P (along b.f.X b.p) y = 0 := by
   have hyU := b.inside hy
-  have hpc : ContDiffAt ℝ ∞ b.d.p y := p_smooth.contDiffAt (b.reg.isOpen.mem_nhds hyU)
+  have hpc : ContDiffAt ℝ ∞ b.p y := p_smooth.contDiffAt (b.reg.isOpen.mem_nhds hyU)
   have hb := fderiv_apply_lieBracket hpc (by simp) (b.reg.diff b.reg.smooth_X hyU)
     (b.reg.diff b.reg.smooth_P hyU)
-  have hP : fderiv ℝ b.d.p y (b.f.P y) = 0 := by rw [dp_eq hy]; exact force_P y
-  have hR : fderiv ℝ b.d.p y (b.f.R y) = 0 := by rw [dp_eq hy]; exact force_R hyU
+  have hP : fderiv ℝ b.p y (b.f.P y) = 0 := by rw [dp_eq hy]; exact force_P y
+  have hR : fderiv ℝ b.p y (b.f.R y) = 0 := by rw [dp_eq hy]; exact force_R hyU
   rw [b.reg.bracket_XP hyU, map_add, map_smul, map_smul, hP, hR, smul_zero, smul_zero,
     add_zero] at hb
   have h0 := X_along_p b.reg.smooth_P (fun z _ => force_P z) hy
   unfold along at h0 ⊢
   linarith
 
-theorem R_along_Xp (hy : y ∈ b.S) : along b.f.R (along b.f.X b.d.p) y = 0 := by
+theorem R_along_Xp (hy : y ∈ b.S) : along b.f.R (along b.f.X b.p) y = 0 := by
   have hyU := b.inside hy
-  have hpc : ContDiffAt ℝ ∞ b.d.p y := p_smooth.contDiffAt (b.reg.isOpen.mem_nhds hyU)
+  have hpc : ContDiffAt ℝ ∞ b.p y := p_smooth.contDiffAt (b.reg.isOpen.mem_nhds hyU)
   have hb := fderiv_apply_lieBracket hpc (by simp) (b.reg.diff b.reg.smooth_X hyU)
     (b.reg.diff b.f.smooth_R.contDiffOn hyU)
   rw [lieBracket_swap, b.reg.commute_RX hyU, neg_zero, map_zero] at hb
@@ -164,32 +165,32 @@ theorem R_along_Xp (hy : y ∈ b.S) : along b.f.R (along b.f.X b.d.p) y = 0 := b
   linarith
 
 /-- T4′ of M287 at `m = 1`: the normal derivative of the pressure is constant on the join. -/
-theorem pressure_X_const (b : Join) : ∃ P₁ : ℝ, ∀ y ∈ b.S, along b.f.X b.d.p y = P₁ := by
+theorem pressure_X_const (b : Join A₀) : ∃ P₁ : ℝ, ∀ y ∈ b.S, along b.f.X b.p y = P₁ := by
   rcases b.S.eq_empty_or_nonempty with he | ⟨x, hx⟩
   · exact ⟨0, fun y hy => by simp [he] at hy⟩
-  refine ⟨along b.f.X b.d.p x, fun y hy => ?_⟩
-  have hu : ContDiffOn ℝ ∞ (along b.f.X b.d.p) b.U :=
+  refine ⟨along b.f.X b.p x, fun y hy => ?_⟩
+  have hu : ContDiffOn ℝ ∞ (along b.f.X b.p) b.U :=
     b.reg.smooth_along b.reg.smooth_X p_smooth
   -- constant along the rotation orbit of `y`
-  have hd : ∀ φ, HasDerivAt (fun w => along b.f.X b.d.p (rotatePoint b.d.o b.d.e w y)) 0 φ := by
+  have hd : ∀ φ, HasDerivAt (fun w => along b.f.X b.p (rotatePoint b.o b.e w y)) 0 φ := by
     intro φ
     have hφ := b.rotates y hy φ
     have h := rotation_deriv hu (b.inside hφ)
     rw [R_along_Xp hφ] at h
-    have h2 : HasDerivAt (fun ψ => along b.f.X b.d.p
-        (rotatePoint b.d.o b.d.e ψ (rotatePoint b.d.o b.d.e φ y))) 0 (φ - φ) := by
+    have h2 : HasDerivAt (fun ψ => along b.f.X b.p
+        (rotatePoint b.o b.e ψ (rotatePoint b.o b.e φ y))) 0 (φ - φ) := by
       rw [sub_self]; exact h
     refine (h2.comp_sub_const φ φ).congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
     simp only
-    rw [← rotatePoint_add b.core.unit, sub_add_cancel]
-  have hrot : ∀ w, along b.f.X b.d.p (rotatePoint b.d.o b.d.e w y) = along b.f.X b.d.p y := by
+    rw [← rotatePoint_add b.setting.unit, sub_add_cancel]
+  have hrot : ∀ w, along b.f.X b.p (rotatePoint b.o b.e w y) = along b.f.X b.p y := by
     intro w
     have := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
       (fun s => (hd s).deriv) w 0
     simpa only [rotatePoint_zero] using this
   -- constant along the field line from `x`
   obtain ⟨p, t, w, -, h₀, h₁⟩ := path hx hy
-  have hp : ∀ s, HasDerivAt ((along b.f.X b.d.p) ∘ p.γ) 0 s := by
+  have hp : ∀ s, HasDerivAt ((along b.f.X b.p) ∘ p.γ) 0 s := by
     intro s
     have h := p.scalar_any hu s
     rw [← along_P, P_along_Xp (p.stays s), mul_zero] at h
@@ -202,4 +203,4 @@ theorem pressure_X_const (b : Join) : ∃ P₁ : ℝ, ∀ y ∈ b.S, along b.f.X
 
 end Join
 end
-end QS.Meridian.Iso
+end QS.Meridian.High

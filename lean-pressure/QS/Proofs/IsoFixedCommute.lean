@@ -8,14 +8,13 @@ X of a row. This applies to γ u in P y and pᵤ u in P u. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale.Pick
+namespace QS.Meridian.Fixed.Scale.Pick
 
 open Set Filter Topology VectorField
-open Fixed (freq)
 open High (terms Inv)
 open scoped ContDiff
 
-variable {b : Scale} {p : b.Pick} {g j : E3 → ℝ} {a c r t : ℂ} {W : E3 → E3}
+variable {b : Scale .nonzero} {p : b.Pick} {g j : E3 → ℝ} {a c r t : ℂ} {W : E3 → E3}
 
 /-- Two consecutive limits, with derivative along W. -/
 structure Row (p : b.Pick) (W : E3 → E3) (g : E3 → ℝ) (a c : ℂ) : Prop where
@@ -38,7 +37,7 @@ theorem Row.Pmul (h : p.Row b.f.P g a c) (hj : Inv b.f b.U j) :
 theorem Row.Xmul (h : p.Row b.f.X g a c) (hj : Inv b.f b.U j) :
     p.Row b.f.X (fun z => j z * g z) (↑(j p.point) * a)
       (↑(along b.f.X j p.point) * a + ↑(j p.point) * c) :=
-  ⟨h.value.mul hj, ((h.value.mul (invX hj)).add (h.diff.mul hj)).congr
+  ⟨h.value.mul hj, ((h.value.mul (inv_along_X hj)).add (h.diff.mul hj)).congr
     (fun _ hx => (diff_mul _ hx h.value.smooth hj.smooth).symm) rfl⟩
 
 theorem Row.XR (h : p.Row b.f.X g a c) :
@@ -59,7 +58,7 @@ theorem Row.rest {F : E3 → ℝ} (h : p.Row b.f.X g a c) (hj : Inv b.f b.U j)
     (he : ∀ z ∈ b.U, F z = j z * b.f.u b.v z + g z)
     (hr : ↑(along b.f.X j p.point) * p.uv + c = r) :
     p.Seen (fun z => along b.f.X F z - j z * b.s z) r := by
-  refine ((p.u.mul (invX hj)).add h.diff).congr ?_ hr
+  refine ((p.u.mul (inv_along_X hj)).add h.diff).congr ?_ hr
   intro x hx
   rw [diff_congr b.f.X he hx, diff_add _ hx (hj.smooth.mul p.u.smooth) h.value.smooth,
     diff_mul _ hx p.u.smooth hj.smooth, s]
@@ -88,7 +87,7 @@ theorem Pu : p.Seen (along b.f.P (b.f.u b.v)) (↑((terms b.f).pu p.point) * p.u
 theorem PH : p.Seen (along b.f.P b.H) 0 :=
   (p.error b.data.forcing.PH).congr (fun _ hx => (b.reg.PH _ hx).symm) rfl
 
-theorem Xd : p.Seen (along b.f.X (b.f.d b.v))
+theorem Xd_limit : p.Seen (along b.f.X (b.f.d b.v))
     (↑((terms b.f).f p.point) * (freq b.n * p.uv) + ↑((terms b.f).lu p.point) * p.uv) := by
   refine (((p.u.R.mul b.invs.f₀).add (((p.d.mul b.invs.ld).add (p.u.mul b.invs.lu)).add
     (p.y.mul b.invs.ly))).add (p.error b.data.forcing.Xd)).congr
@@ -125,7 +124,7 @@ theorem XP_y_rest : p.Seen
         ↑((terms b.f).lu p.point) * p.uv) +
       ↑((terms b.f).α p.point) *
         (↑((terms b.f).δ p.point) * p.hv + ↑((terms b.f).ju p.point) * p.uv)) := by
-  have h := ((((p.d.row p.Xd).Xmul b.invs.β).add ((p.y.row p.Xy).Xmul b.invs.α)).add
+  have h := ((((p.d.row p.Xd_limit).Xmul b.invs.β).add ((p.y.row p.Xy).Xmul b.invs.α)).add
     (p.row_error b.reg.smooth_X b.data.forcing.Py))
   refine h.rest b.invγ ?_ ?_
   · intro z hz
@@ -135,4 +134,4 @@ theorem XP_y_rest : p.Seen
   · rw [p.d_zero, p.y_zero]
     ring
 
-end QS.Meridian.IsoFixed.Scale.Pick
+end QS.Meridian.Fixed.Scale.Pick

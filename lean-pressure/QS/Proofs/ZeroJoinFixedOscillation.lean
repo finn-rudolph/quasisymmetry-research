@@ -11,15 +11,17 @@ This need not identify, orient or parametrize any global closed curve. -/
 
 namespace QS.Meridian.Fixed
 
+variable {k : Branch}
+
 open Set Filter Topology Metric Chart
 open scoped ContDiff
 
-variable {b : Scale}
+variable {b : Scale k}
 
-theorem local_bound {x : E3} (hx : x ∈ interior b.C) :
+theorem local_bound {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : E3} (hx : x ∈ interior b.C) :
     ∃ N ∈ 𝓝 x, IsOpen N ∧ ∀ ε, ∀ y ∈ N, ∀ z ∈ N, y ∈ b.D ε →
       b.f.ψ z = b.f.ψ y → b.f.E z = b.f.E y →
-      ∀ (g : E3 → ℂ), ContDiffOn ℝ ∞ g b.U →
+      ∀ (g : E3 → E), ContDiffOn ℝ ∞ g b.U →
       ∀ L ≥ 0, (∀ w ∈ b.D ε, ‖dir b.f.T g w‖ ≤ L) → ‖g z - g y‖ ≤ 4 * L := by
   have hu := b.data.slabs.inside (interior_subset hx)
   obtain ⟨Y,W,hv,hw,hY,hinv⟩ := inverse b.reg b.data.slabs.inside hx

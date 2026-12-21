@@ -16,28 +16,30 @@ cases, extending through all inflections before using the return time. -/
 
 namespace QS.Meridian.High.Point.View
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable {b : Point} {K : Type} [Field K] {v : b.View K}
+variable {b : Point A₀} {K : Type} [Field K] {v : b.View K}
     {x y : K} {n d : E3 → ℝ}
 
 def Ratio (v : b.View K) (x : K) := ∃ s, s ≠ 0 ∧ v.Analytic s ∧ v.Analytic (x*s)
 
-theorem track_ratio {a : ℝ} (hn : v.Track (x*y) n) (hd : v.Track y d)
-    (ha : v.Track (v.dot x) (fun _ => a)) (p : b.join.Path) (h₀ : d (p.γ 0) ≠ 0) :
-    ∃ g : ℝ → ℝ, (∀ t, HasDerivAt g (b.f.b (p.γ t)*(b.f.Iprime (p.γ t)*a)) t) ∧
+theorem track_ratio {a : E3 → ℝ} (hn : v.Track (x*y) n) (hd : v.Track y d)
+    (ha : v.Track (v.dot x) a) (p : b.join.Path) (h₀ : d (p.γ 0) ≠ 0) :
+    ∃ g : ℝ → ℝ, (∀ t, HasDerivAt g (b.f.b (p.γ t)*(b.f.Iprime (p.γ t)*a (p.γ t))) t) ∧
       ∀ t, d (p.γ t) ≠ 0 → g t = n (p.γ t) / d (p.γ t) := by
   have hg := v.speed.mul (v.Itrack.mul ha)
   refine removable (n := n ∘ p.γ) (d := d ∘ p.γ)
-    (a := (b.f.b*(b.f.Iprime*(fun _ => a))) ∘ p.γ)
+    (a := (b.f.b*(b.f.Iprime*a)) ∘ p.γ)
     (hn.trace.an p) (hd.trace.an p) (hg.trace.an p) h₀ ?_
   intro t ht
   have h := (((hn.T.mul hd).sub (hn.mul hd.T))).equal
     (((v.Itrack.mul ha).mul hd).mul hd) (by rw [v.prod,v.scale]; ring) (p.stays t)
   simp only [Pi.mul_apply,Pi.sub_apply] at h
-  rw [((p.scalar hn.trace.smooth t).div (p.scalar hd.trace.smooth t) ht).deriv]
+  rw [((p.scalar hn.trace.toInv t).div (p.scalar hd.trace.toInv t) ht).deriv]
   simp only [Pi.mul_apply,Function.comp_apply]
   apply (div_eq_iff (pow_ne_zero 2 (show d (p.γ t) ≠ 0 from ht))).mpr
   linear_combination b.f.b (p.γ t)*h

@@ -1,7 +1,7 @@
 module
 
-public import QS.Proofs.IsoTestPivots
-public import QS.Proofs.IsoTestPoint
+public import QS.Proofs.ZeroJoinHighBasic
+public import QS.Proofs.ZeroJoinHighShear
 import QS.Lib.FrenetCross
 import QS.Lib.Vector3
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -16,35 +16,17 @@ against `turns` (G0). -/
 
 @[expose] public section
 
-namespace QS.Meridian.Iso
+namespace QS.Meridian.High
+
+variable {A₀ : ℝ}
 
 open Set Filter Topology
-open QS.Meridian.High
 open scoped ContDiff
 noncomputable section
 
 namespace Join
 
-variable {b : Join} {x y : E3}
-
-/-- G0 `turns` (34's `Curve`, with P9 for paths with a toroidal part). -/
-theorem turns (hx : x ∈ b.S) : ¬ EqOn b.f.t 0 b.S := by
-  intro h
-  let u := fun y => inner ℝ b.d.e y
-  have hu : ContDiffOn ℝ ∞ u b.U := contDiffOn_const.inner ℝ contDiffOn_id
-  obtain ⟨y,hy,hm⟩ := b.compact.exists_isMaxOn ⟨x,hx⟩ (hu.continuousOn.mono b.inside)
-  have he := max_point hu hy hm
-  have ht : b.f.t y = 0 := h hy
-  have hc := b.reg.dR_T (b.inside hy)
-  rw [R_deriv,ht,zero_smul] at hc
-  change cross b.d.e (b.f.T y) = 0 at hc
-  have hn := norm_cross_sq_eq b.d.e (b.f.T y)
-  have ho : inner ℝ b.d.e (b.f.T y) = 0 := by
-    unfold along u at he
-    change fderiv ℝ (fun y => inner ℝ b.d.e (id y)) y (b.f.T y) = 0 at he
-    rw [fderiv_inner_apply ℝ (differentiableAt_const _) differentiableAt_id] at he
-    simpa using he
-  simp [hc,ho,b.core.unit,b.reg.norm_T (b.inside hy)] at hn
+variable {b : Join A₀} {x y : E3}
 
 variable (b)
 
@@ -91,25 +73,25 @@ end Join
 
 namespace Point
 
-variable (b : Point)
+variable (b : Point A₀)
 
 theorem rshear : b.Rel (b.data.shear b.q b.t b.eta) b.join.shearFun :=
   b.pair.c.mul (((Rel.one.add b.reta).mul (b.rq.sub b.rt)).add (b.reta.mul b.rq))
 
-/-- M287 `first'`: the fast factor is not flat at a point of an isodynamic join. -/
-theorem first {r : ℝ} (hΛ : ∀ y ∈ b.join.S, Join.Lam b.join y = r) :
+/-- M287 `fast_of_constant'`: the fast factor is not flat at a point of an isodynamic join. -/
+theorem fast_of_constant {r : ℝ} (hΛ : ∀ y ∈ b.join.S, Join.Lam b.join y = r) :
     b.data.quad b.T ≠ 0 := by
   let hd := b.j.domain
   intro hz
   obtain ⟨s,hs⟩ := b.sqrt_eta
   obtain ⟨h₁,-⟩ := b.cyclic.degenerate (j := b.j) b.B_eq hs
-    (b.pair.Δ.visible.mpr (Join.delta_visible hΛ b.mem))
+    (b.pair.Δ.visible.mpr (Join.delta_visible_of_constant hΛ b.mem))
     (b.pair.J.visible.mpr (Join.J_visible b.mem)) b.ri_ne hz
   have hv : ¬ Visible b.f b.z b.join.shearFun := fun hv => b.rshear.visible.mpr hv h₁
   have h0 : EqOn b.join.shearFun 0 b.join.S := by
     by_contra hn
     exact hv (Join.visible b.join.trace_shear b.mem hn)
-  apply Join.turns b.mem
+  apply b.join.turns b.mem
   intro y hy
   have h := (Join.shear_eq hΛ hy).symm.trans (h0 hy)
   have hc : (terms b.f).c y ≠ 0 := by
@@ -125,10 +107,10 @@ theorem first {r : ℝ} (hΛ : ∀ y ∈ b.join.S, Join.Lam b.join y = r) :
 
 end Point
 
-theorem Join.quad_visible {b : Join} {x : E3} {r : ℝ} (hΛ : ∀ y ∈ b.S, Lam b y = r)
+theorem Join.quad_visible_of_constant {b : Join A₀} {x : E3} {r : ℝ} (hΛ : ∀ y ∈ b.S, Lam b y = r)
     (hx : x ∈ b.S) : Visible b.f x ((terms b.f).quad (along b.f.T)) :=
-  let a : Point := ⟨b,x,hx⟩
-  a.pair.quad.visible.mp (a.first hΛ)
+  let a : Point A₀ := ⟨b,x,hx⟩
+  a.pair.quad.visible.mp (a.fast_of_constant hΛ)
 
 end
-end QS.Meridian.Iso
+end QS.Meridian.High

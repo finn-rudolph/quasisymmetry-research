@@ -35,16 +35,15 @@ namespace QS
 
 open Set Metric
 
-/-- The hypotheses of 34 at one joining leaf `t₀` (the subinterval `D` is not needed). -/
-structure ZeroJoinSetting (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
+/-- The hypotheses of 34 at one joining leaf, with nonzero speed, at any pairing. -/
+structure JoinSetting (V : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (o e : E3) (t₀ : ℝ) :
     Prop where
   band : IsRegularBand V B p s I
-  leaves : HasAngularLeaves V B s I
   action : IsRegularAngularAction V B s I Φ K Ψ A a
   unit : ‖e‖ = 1
   mem : t₀ ∈ I
-  pairing_zero : A t₀ = 0
+  speed : a t₀ ≠ 0
   flat : MatchesRotationToAllOrders (leaf V s t₀) K o e
 
 end QS

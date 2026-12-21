@@ -31,7 +31,6 @@ def op : Directions j.Q := j.D.lift (RingHom.ker j.e)
 def ev : j.Q →+* ℝ := Ideal.Quotient.lift j.flat j.e (fun _ h => Directions.mem h)
 
 theorem ev_proj (a : A) : j.ev (j.proj a) = j.e a := rfl
-theorem d_proj (i) (a : A) : j.op.d i (j.proj a) = j.proj (j.D.d i a) := rfl
 theorem word_proj (w) (a : A) :
     j.op.word w (j.proj a) = j.proj (j.D.word w a) := by
   induction w generalizing a with

@@ -14,12 +14,12 @@ namespace QS.Meridian.Fixed.Scale.Pick
 open Filter Topology
 open scoped ContDiff
 
-variable {b : Scale} (p : b.Pick)
+variable {b : Scale .zero} (p : b.Pick)
 
 theorem curved : ∃ q : b.Pick, p.Matches q ∧ b.f.k q.point ≠ 0 := by
   let g := fun z => inner ℝ z (b.f.T z)
   have hs : ContDiffOn ℝ ∞ g b.U := contDiffOn_id.inner ℝ b.reg.smooth_T
-  obtain ⟨q,hq,hm⟩ := p.critical (r := fun _ => g) (fun _ => hs)
+  obtain ⟨q,hq,hm⟩ := p.critical_triple (r := fun _ => g) (fun _ => hs)
   refine ⟨q,hq,?_⟩
   have he : along b.f.T g q.point = 0 :=
     tendsto_nhds_unique (q.eval (b.reg.smooth_along b.reg.smooth_T hs).continuousOn)

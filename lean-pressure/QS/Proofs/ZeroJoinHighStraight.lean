@@ -19,18 +19,18 @@ noncomputable section
 
 namespace Inflection
 
-variable {j : Join} (h : Inflection j) {u : E3 → ℝ}
+variable {j : Join 0} (h : Inflection j) {u : E3 → ℝ}
 
-def Comb (j : Join) (u : E3 → ℝ) : Prop :=
+def Comb (j : Join 0) (u : E3 → ℝ) : Prop :=
   ∃ a d : E3 → ℝ, ContDiffOn ℝ ∞ a j.U ∧ ContDiffOn ℝ ∞ d j.U ∧
     EqOn u (a*j.f.k+d*j.f.t) j.S
 
-theorem base (j : Join) : Comb j j.f.k :=
+theorem base (j : Join 0) : Comb j j.f.k :=
   ⟨1,0,contDiffOn_const,contDiffOn_const,by simp [EqOn]⟩
 
 theorem t_eq {x} (hx : x ∈ j.S) :
     along j.f.T j.f.t x = j.f.k x*j.f.z x-j.f.t x^2 := by
-  let b : Point := ⟨j,x,hx⟩
+  let b : Point 0 := ⟨j,x,hx⟩
   have he := congrArg b.j.ev b.Tt
   rw [b.j.ev.map_sub,b.j.ev.map_mul,map_pow,b.rt.T.val,b.rk.val,b.rn.val,b.rt.val] at he
   exact he

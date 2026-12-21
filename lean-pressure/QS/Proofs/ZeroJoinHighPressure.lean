@@ -14,7 +14,7 @@ open Set
 open scoped ContDiff
 noncomputable section
 
-variable (b : Point)
+variable (b : Point 0)
 
 theorem Rpressure : ContDiffOn ℝ ∞ (along b.f.R b.join.p) b.U :=
   b.reg.smooth_along b.f.smooth_R.contDiffOn b.smooth_p

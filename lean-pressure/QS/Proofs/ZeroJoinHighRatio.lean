@@ -13,7 +13,9 @@ public section
 
 namespace QS.Meridian.High.Point.View
 
-variable {b : Point} {K : Type} [Field K] {v : b.View K} {x M : K}
+variable {A₀ : ℝ}
+
+variable {b : Point A₀} {K : Type} [Field K] {v : b.View K} {x M : K}
 
 theorem d_one (v : b.View K) : v.dot 1 = 0 := by
   have h := v.dprod 1 1

@@ -24,6 +24,8 @@ NonzeroJoinLines, choosing a lift of the endpoint off the orbit line. -/
 
 namespace QS.Meridian.High
 
+variable {A₀ : ℝ}
+
 open Set Filter Topology NonzeroJoin
 noncomputable section
 
@@ -169,25 +171,14 @@ theorem lines_return_of_orbit {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I
   · rw [hγ1, hΦ]
     simp only [c, hmeet]
 
-theorem lines_return {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (band : IsRegularBand V B p s I) (angles : HasAngularLeaves V B s I)
-    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ}
-    (act : IsRegularAngularAction V B s I Φ K Ψ A a) {t : ℝ} (ht : t ∈ I) (ha : a t ≠ 0)
-    {y z : E3} (hy : y ∈ leaf V s t) (hz : z ∈ leaf V s t) :
-    ∃ (γ : ℝ → E3) (τ₁ w : ℝ), τ₁ ≠ 0 ∧ IsMagneticTrajectory (leaf V s t) B univ γ ∧
-      γ 0 = y ∧ γ τ₁ = Φ w z := by
-  obtain ⟨X, M, N, b, hrep⟩ := angles t ht
-  obtain ⟨ε, -, horb⟩ := act.orbit t ht X M N b hrep
-  exact lines_return_of_orbit band act ht ha hrep.1 horb hy hz
-
 namespace Join
 
-structure Path (b : Join) where
+structure Path (b : Join A₀) where
   γ : ℝ → E3
   stays : ∀ t, γ t ∈ b.S
   velocity : ∀ t, HasDerivAt γ (b.B (γ t)) t
 
-variable {b : Join} {x y : E3}
+variable {b : Join A₀} {x y : E3}
 
 theorem path (hx : x ∈ b.S) (hy : y ∈ b.S) :
     ∃ (p : b.Path) (t w : ℝ), t ≠ 0 ∧ p.γ 0 = x ∧ p.γ t = rotatePoint b.o b.e w y := by

@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.IsoTestView
+public import QS.Proofs.ZeroJoinHighRatio
 public import QS.Proofs.IsoTestLemma2
 public import QS.Proofs.IsoTestTower
 public import QS.Proofs.IsodynamicJoinLayer
@@ -17,26 +17,27 @@ import Mathlib.Tactic.LinearCombination
   versions of 34's `Ratio.wronskian`, `Ratio.affine` (N1–N4) give `dot F = 0`, so `F` is a
   constant `r`; `G3` turns `F = r` into the law `T (X^j Λ) = 2 r b² J / ρ` on the join, which
   Lemma 2 (`Join.lemma2`) excludes.
-* Step 4: `second` and `Join.obs_visible`. -/
+* Step 4: `slow_of_order` and `Join.obs_visible_of_order`. -/
 
 @[expose] public section
 
-namespace QS.Meridian.Iso
+namespace QS.Meridian.High
+
+variable {A₀ : ℝ}
 
 open Set Filter Topology
-open QS.Meridian.High
 open scoped ContDiff
 noncomputable section
 
 /-- The order hypotheses of the slow test (no hypothesis on the pairing is needed). -/
-structure Join.Order (b : Join) (j : ℕ) : Prop where
+structure Join.Order (b : Join A₀) (j : ℕ) : Prop where
   pos : 0 < j
   lower : ∀ i < j, ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[i] (Join.Lam b) y = r
   exact : ¬ ∃ r : ℝ, ∀ y ∈ b.S, (along b.f.X)^[j] (Join.Lam b) y = r
 
 namespace Join.Order
 
-variable {b : Join} {j : ℕ} (o : b.Order j)
+variable {b : Join A₀} {j : ℕ} (o : b.Order j)
 include o
 
 theorem iso : ∀ y ∈ b.S, Lam b y = Classical.choose (o.lower 0 o.pos) :=
@@ -46,7 +47,7 @@ end Join.Order
 
 namespace Point
 
-variable (b : Point)
+variable (b : Point A₀)
 
 def lam := b.ofFun (Join.inv_Lam (b := b.join)).smooth
 theorem rlam : b.Rel b.lam (Join.Lam b.join) := b.rel _
@@ -127,37 +128,6 @@ theorem pu_W (o : b.join.Order j) :
   simp only [map_ofNat]
   ring
 
-theorem J_ne (o : b.join.Order j) : v.p b.data.J ≠ 0 := by
-  intro h
-  have hz := (v.track b.pair.J (Join.trace_J b.join)).vanish h
-  apply Join.curved b.mem
-  intro y hy
-  have h1 := (Join.J_eq (b.join.inside hy)).symm.trans (hz hy)
-  have h2 : 1 + b.f.η y ≠ 0 := by linarith [Join.eta_nonneg (b := b.join) (b.join.inside hy)]
-  exact (mul_eq_zero.mp h1).resolve_left h2
-
-theorem delta_ne (o : b.join.Order j) : v.p b.data.Δ ≠ 0 := by
-  intro h
-  have hz := (v.track b.pair.Δ (Join.trace_delta b.join o.iso)).vanish h
-  apply Join.curved b.mem
-  intro y hy
-  have h1 := (Join.delta_eq o.iso hy).symm.trans (hz hy)
-  have h2 : 1 + b.f.η y ≠ 0 := by linarith [Join.eta_nonneg (b := b.join) (b.join.inside hy)]
-  rw [mul_assoc] at h1
-  exact mul_self_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left h2)
-
-theorem i_ne (o : b.join.Order j) : v.p (b.data.block b.T).i ≠ 0 := by
-  change v.p (b.data.I * b.data.Δ) ≠ 0
-  rw [v.p.map_mul]
-  exact mul_ne_zero v.Ine (v.delta_ne o)
-
-theorem scale_d (x) : v.p (b.data.block b.T).d * v.T x = v.p (b.data.block b.T).i * v.dot x := by
-  change v.p b.data.Δ*v.T x = v.p (b.data.I*b.data.Δ)*v.dot x
-  rw [v.p.map_mul,mul_comm (v.p b.data.I),mul_assoc,← v.scale x]
-
-theorem dp (x) : v.p ((b.data.block b.T).d * b.T x) = v.p (b.data.block b.T).i * v.dot (v.p x) := by
-  rw [v.p.map_mul,← v.map,v.scale_d]
-
 theorem order_T (a : b.Q) (n : ℕ) (h : ∀ i < n, v.T (v.p ((⇑b.X)^[i] a)) = 0) :
     QS.IsoJoin.Zp v.p b.X n (b.T a) ∧
       v.p ((⇑b.X)^[n] (b.T a)) = v.T (v.p ((⇑b.X)^[n] a)) :=
@@ -220,20 +190,11 @@ def layer (o : b.join.Order j) : QS.IsoJoin.Layer₀ b.Q K where
     change QS.IsoJoin.Zp v.p b.X j b.data.H
     rw [b.H_eq_c]
     exact QS.IsoJoin.Zp_mul b.prodX _ (v.order_T b.lam j (v.lower o)).1
-  yH := (div_mul_cancel₀ _ (v.J_ne o)).symm
+  yH := (div_mul_cancel₀ _ v.J_ne).symm
 
 /-! ### Step 3: the clock `E = W · dot` (M287 N1–N4) -/
 
 variable {x : K}
-
-theorem inverse_track {u : E3 → ℝ} (h : v.Track x u) (hx : x ≠ 0)
-    (hu : ∀ y ∈ b.U, u y ≠ 0) : v.Track x⁻¹ u⁻¹ := by
-  have hs := h.trace.inv hu
-  obtain ⟨a,ha,rfl⟩ := h.rep
-  refine ⟨hs,b.ofFun hs.smooth,b.rel _,?_⟩
-  apply mul_right_cancel₀ hx
-  rw [inv_mul_cancel₀ hx,← v.p.map_mul,← v.p.map_one]
-  exact congrArg v.p (((b.rel hs.smooth).mul ha).same Rel.one fun _ hy => inv_mul_cancel₀ (hu _ hy))
 
 section Clock
 
@@ -317,13 +278,13 @@ theorem ratio_F (o : b.join.Order j) :
     v.Ratio (v.p ((⇑b.X)^[j] b.data.H) / v.p b.data.J) := by
   rw [v.yH_eq o]
   exact Ratio.frac ⟨_, (v.track b.rcH b.trace_cfun).mul (v.track_lam o).T⟩
-    ⟨_, v.track b.pair.J (Join.trace_J b.join)⟩ (v.J_ne o)
+    ⟨_, v.track b.pair.J (Join.trace_J b.join)⟩ v.J_ne
 
 include v in
 /-- Steps 3–4: the slow test is not flat at a point of the join. -/
 theorem exclude (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
   intro hz
-  have hw := (v.layer o).obstruction₀ (v.i_ne o) (v.J_ne o) hz
+  have hw := (v.layer o).obstruction₀ (v.i_ne_of_gamma (Join.gamma_zero_of_constant o.iso)) v.J_ne hz
   have hF := v.ratio_F o
   change 3 * (v.E (v.E _))^2 - 2 * v.E _ * v.E (v.E (v.E _)) = 0 at hw
   have h1 := hF.E.wronskianE hw
@@ -333,7 +294,7 @@ theorem exclude (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
   obtain ⟨r, hr⟩ := hF.constant h3
   -- the law on the join
   have hK : v.p b.cH * v.T (v.p ((⇑b.X)^[j] b.lam)) = v.num r * v.p b.data.J := by
-    rw [← v.yH_eq o, ← hr, div_mul_cancel₀ _ (v.J_ne o)]
+    rw [← v.yH_eq o, ← hr, div_mul_cancel₀ _ v.J_ne]
   have heq := ((v.track b.rcH b.trace_cfun).mul (v.track_lam o).T).equal
     ((Track.num r).mul (v.track b.pair.J (Join.trace_J b.join))) hK
   apply o.exact
@@ -348,7 +309,7 @@ theorem exclude (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
 
 end View
 
-theorem second {j : ℕ} (b : Point) (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
+theorem slow_of_order {j : ℕ} (b : Point A₀) (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
   let hd := b.arc.domain
   let hc := b.arc.charZero
   let hk := charZero_of_injective_algebraMap
@@ -358,10 +319,10 @@ theorem second {j : ℕ} (b : Point) (o : b.join.Order j) : b.data.obs b.T ≠ 0
 
 end Point
 
-theorem Join.obs_visible {b : Join} {j : ℕ} (o : b.Order j) {x : E3} (hx : x ∈ b.S) :
+theorem Join.obs_visible_of_order {b : Join A₀} {j : ℕ} (o : b.Order j) {x : E3} (hx : x ∈ b.S) :
     Visible b.f x ((terms b.f).obs (along b.f.T)) :=
-  let a : Point := ⟨b,x,hx⟩
-  a.pair.obs.visible.mp (a.second o)
+  let a : Point A₀ := ⟨b,x,hx⟩
+  a.pair.obs.visible.mp (a.slow_of_order o)
 
 end
-end QS.Meridian.Iso
+end QS.Meridian.High

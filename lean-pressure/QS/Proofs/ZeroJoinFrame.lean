@@ -50,12 +50,6 @@ theorem rotateVector_add (e : E3) (φ : ℝ) (y z : E3) :
 @[expose] def IsEquivariantAlong (o e : E3) (W : E3 → E3) (x : E3) : Prop :=
   ∀ φ, W (rotatePoint o e φ x) = rotateVector e φ (W x)
 
-/-- The rotating pullback of `f W` with `W` equivariant is `f(Rot_φ x) W(x)`. -/
-theorem rotatingPullback_smul_of_equivariant {o e : E3} (he : ‖e‖ = 1) {W : E3 → E3}
-    {x : E3} (hW : IsEquivariantAlong o e W x) (f : E3 → ℝ) (φ : ℝ) :
-    rotatingPullback o e (fun y => f y • W y) x φ = f (rotatePoint o e φ x) • W x := by
-  simp only [rotatingPullback, hW φ, rotateVector_smul, rotateVector_neg_rotateVector he]
-
 /-- Fourier coefficients over `[0, 2π]` are additive on continuous functions. -/
 theorem fourierCoeffOn_add_of_continuous {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g)
     (n : ℤ) :
@@ -213,25 +207,5 @@ theorem IsEquivariantAlong.smul {o e : E3} {W : E3 → E3} {x : E3} {f : E3 → 
     (hW : IsEquivariantAlong o e W x) (hf : ∀ φ, f (rotatePoint o e φ x) = f x) :
     IsEquivariantAlong o e (fun y => f y • W y) x := fun φ => by
   simp only [hW φ, hf φ, rotateVector_smul]
-
-variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
-  {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
-
-/-- **`∇ψ` is equivariant on every collar**, so X155's frame `N = ∇ψ/|∇ψ|`, `E = R/ρ`,
-`T = E × N` (and `b = |∇ψ|/ρ`, `ρ = |R|` invariant) is rotation equivariant there. -/
-theorem ZeroJoinSetting.gradient_orbitMean_equivariant
-    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {r : ℝ}
-    (hr : Metric.cthickening r (leaf V s t₀) ⊆ V) {x : E3}
-    (hx : x ∈ Metric.thickening r (leaf V s t₀)) :
-    IsEquivariantAlong o e (gradient (orbitMean o e Ψ)) x := by
-  have hSinv : ∀ y ∈ leaf V s t₀, ∀ φ, rotatePoint o e φ y ∈ leaf V s t₀ :=
-    rotatePoint_mem_leaf h.action.action h.unit h.action.label_invariant
-      (eqOn_of_matchesRotationToAllOrders h.flat)
-  intro φ
-  have hmem := rotatePoint_mem_thickening h.unit hSinv hx φ
-  have hd : DifferentiableAt ℝ (orbitMean o e Ψ) (rotatePoint o e φ x) :=
-    ((h.contDiffOn_orbitMean_collar hr).contDiffAt
-      (Metric.isOpen_thickening.mem_nhds hmem)).differentiableAt (by simp)
-  exact gradient_equivariant h.unit (fun y => orbitMean_rotatePoint h.unit o Ψ y φ) hd
 
 end QS

@@ -28,7 +28,7 @@ open scoped ContDiff
 
 namespace Join
 
-variable {b : Join} {u : E3 → ℝ}
+variable {b : Join 0} {u : E3 → ℝ}
 
 /-- Constant strength on the leaf: the slope `g = Tb/b` vanishes there. -/
 theorem iso_slope (iso : HasConstantStrength b.S b.B) : EqOn b.f.g 0 b.S := by
@@ -50,7 +50,7 @@ theorem along_zero_of_const (hu : ContDiffOn ℝ ∞ u b.U) {O : Set ℝ} (hO : 
   have he : (u ∘ p.γ) =ᶠ[𝓝 s] fun _ => C :=
     Filter.eventually_of_mem (hO.mem_nhds hs) fun r hr => hc r hr
   have h0 : HasDerivAt (u ∘ p.γ) 0 s := (hasDerivAt_const s C).congr_of_eventuallyEq he
-  have h1 := (p.scalar hu s).unique h0
+  have h1 := (p.scalar_zero hu s).unique h0
   exact (mul_eq_zero.mp h1).resolve_left (p.pos s).ne'
 
 /-- A trace vanishing on an open arc has its whole tangential tower vanishing there. -/
@@ -69,7 +69,7 @@ end Join
 
 namespace Point.View
 
-variable {b : Point} {K : Type} [Field K] (v : b.View K)
+variable {b : Point 0} {K : Type} [Field K] (v : b.View K)
 
 theorem iso_num_mul (r s : ℝ) : v.num (r*s) = v.num r * v.num s :=
   sub_eq_zero.mp (((Track.num (v := v) (r*s)).sub ((Track.num r).mul (Track.num s))).is_zero
@@ -243,7 +243,7 @@ theorem iso_false {c₀ : ℝ} (hk0 : v.p b.k = v.num c₀ * v.p b.r) : False :=
     exact this
   -- along a returning path
   obtain ⟨p, t₁, w, ht, hstart, hend⟩ := Join.path b.mem b.mem
-  have hder (s : ℝ) := p.scalar hWs s
+  have hder (s : ℝ) := p.scalar_zero hWs s
   have hnp (s : ℝ) : along b.f.T Wf (p.γ s) ≤ 0 := by
     have hv := hval _ (p.stays s)
     have hpos : 0 < b.f.ρ (p.γ s) + ρ₀ := by
@@ -294,14 +294,14 @@ theorem iso_false {c₀ : ℝ} (hk0 : v.p b.k = v.num c₀ * v.p b.r) : False :=
 
 end Point.View
 
-theorem Point.View.exclude_iso {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K)
+theorem Point.View.exclude_iso {b : Point 0} {K : Type} [Field K] [CharZero K] (v : b.View K)
     (iso : HasConstantStrength b.join.S b.join.B) : b.data.obs b.T ≠ 0 := by
   intro he
   obtain ⟨c, d, h, h₁⟩ := v.constants he
   obtain ⟨c₀, hk0⟩ := v.iso_k iso h h₁
   exact v.iso_false hk0
 
-theorem Point.second_iso (b : Point) (iso : HasConstantStrength b.join.S b.join.B) :
+theorem Point.second_iso (b : Point 0) (iso : HasConstantStrength b.join.S b.join.B) :
     b.data.obs b.T ≠ 0 := by
   let hd := b.arc.domain
   let hc := b.arc.charZero
@@ -311,9 +311,9 @@ theorem Point.second_iso (b : Point) (iso : HasConstantStrength b.join.S b.join.
   exact v.exclude_iso iso
 
 /-- **The slow test on a join of constant strength** (M287 §5, Z1–Z6). -/
-theorem Join.obs_visible_iso {b : Join} (iso : HasConstantStrength b.S b.B) {x : E3}
+theorem Join.obs_visible_iso {b : Join 0} (iso : HasConstantStrength b.S b.B) {x : E3}
     (hx : x ∈ b.S) : Visible b.f x ((terms b.f).obs (along b.f.T)) :=
-  let a : Point := ⟨b,x,hx⟩
+  let a : Point 0 := ⟨b,x,hx⟩
   a.pair.obs.visible.mp (a.second_iso iso)
 
 end QS.Meridian.High

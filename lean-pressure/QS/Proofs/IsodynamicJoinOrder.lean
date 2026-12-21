@@ -3,6 +3,7 @@ module
 public import QS.Defs.IsodynamicReference
 public import QS.Defs.FamilyTranslation
 public import QS.Proofs.IsodynamicJoinGlue
+import QS.Proofs.IsodynamicJoinInputs
 public import QS.Proofs.IsodynamicJoinLabelJet
 public import QS.Proofs.IsodynamicJoinFlat
 public import QS.Proofs.JointBoozerFamily
@@ -398,7 +399,7 @@ theorem exactOrder_of_family {d : IsoJoin} (ok : d.Valid) {X : ℝ → ℝ × �
     · obtain rfl : j = n₀ := le_antisymm hj hj'
       have h := L j le_rfl 0 (Nat.zero_le _) u u'
       rw [hval, hval, zero_add, hr _ (hmem u), hr _ (hmem u'), hJ, hJ] at h
-      have ha0 : (d.a d.t₀)⁻¹ ^ j ≠ 0 := pow_ne_zero _ (inv_ne_zero (speed_ne_zero ok ha))
+      have ha0 : (d.a d.t₀)⁻¹ ^ j ≠ 0 := pow_ne_zero _ (inv_ne_zero (JoinInputs.speed_ne_zero ok))
       exact mul_left_cancel₀ ha0 (by linarith)
 
 end QS.IsoJoin

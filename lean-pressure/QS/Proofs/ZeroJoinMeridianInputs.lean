@@ -8,7 +8,7 @@ import QS.Proofs.ZeroJoinCompare
 import QS.Proofs.ZeroJoinFacts
 
 /-! Common inputs to the two mode lemmas of companion 34.
-Start with `ZeroJoinSetting.meridian_inputs`. The scalar equations are
+Start with `JoinSetting.meridian_inputs`. The scalar equations are
 `Regular.Ta`, `Tu`, `Xd`, `Xa`, `PH`, `Py`, `Pu`, `Xy`. Apply
 `Controlled.directional` and `Controlled.jets` to the sources. -/
 
@@ -60,7 +60,7 @@ theorem Inputs.transfer (h : Inputs f S C U D v B Ψ H) :
 
 end QS.Meridian
 
-namespace QS.ZeroJoinSetting
+namespace QS.JoinSetting
 
 open Set Metric Meridian
 
@@ -69,9 +69,9 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
 
 /-- Shared reference and estimates in the setting and with the sign quantifiers
 of both mode lemmas. The same profile works for every allowed radius. -/
-theorem meridian_inputs (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem meridian_inputs (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ (α : ℝ → ℝ) (U : Set E3), α c = 0 ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
+    ∃ (α : ℝ → ℝ) (U : Set E3), α c = A t₀ ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
       ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
         Inputs (Meridian.reference o e Ψ α) (leaf V s t₀) (cthickening r (leaf V s t₀)) U
           (joinSlab (leaf V s t₀) o e Ψ c r τ)
@@ -84,4 +84,4 @@ theorem meridian_inputs (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
   exact ⟨ha.regular, hD, hv, hH, he, he.forcing ha.regular hD hv hH,
     he.variables ha.regular hD hv hH, fun _ hx => h.meridian_jets hc ha hD hx⟩
 
-end QS.ZeroJoinSetting
+end QS.JoinSetting
