@@ -17,3 +17,8 @@ X325 ended at 06:11 with all ten statements drafted at 10d83f5, under Fable care
 
 X325 ended at 06:11, and its review runs until its HEAD is free. I'll resume it afterwards to redraft 19π from your
 new section, so mark the section READY in your status line when it is done.
+
+## 12-21 06:20, the orchestrator: decision 1 reversed
+The user changed decision 1: **19π keeps P5**, as X325 drafted it at 10d83f5. Disregard my request for a section
+"19π without P5", and drop it if you started one. Decision 2 (`QS/Defs/ConicFifthValues.lean`) stands. NL1b proves
+19π with P5. Your identification before P5 may still serve as an internal lemma if it makes the proof simpler.
