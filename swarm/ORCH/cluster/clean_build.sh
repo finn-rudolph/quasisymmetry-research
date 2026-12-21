@@ -56,7 +56,10 @@ axioms() {  # <name> <number of targets> <targets and roots>: standard axioms at
     lake lean "scratch/ORCH$name.lean" >"$log.$name.axioms" 2>&1 || { tail -60 "$log.$name.axioms"; exit 1; }
     local t bad=0
     for t in "${@:n+1}"; do
-        grep -Fx "'$t' depends on axioms: [propext, Classical.choice, Quot.sound]" "$log.$name.axioms" ||
+        awk -v q="'$t'" -v std='(propext|Classical[.]choice|Quot[.]sound)' '
+            index($0, q " ") == 1 { r = substr($0, length(q) + 2)
+              if (r == "does not depend on any axioms" || r ~ "^depends on axioms: \\[" std "(, " std ")*\\]$") { print; ok = 1 } }
+            END { exit !ok }' "$log.$name.axioms" ||
             { echo "Check the axiom report for $t"; grep -F "'$t'" "$log.$name.axioms" || true; bad=1; }
     done
     return $bad
