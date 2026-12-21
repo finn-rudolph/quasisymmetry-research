@@ -334,7 +334,6 @@ end Main
 
 /-! ## Main -/
 
-
 /-- **M287 §1.3 A3 (order transfer).** On a valid join with a smooth joint family on the
 whole band, if the label derivatives of `|B|²` at fixed lifted angles fail to be constant at
 some finite order, then for an adapted reference whose spatial jets match on the joining leaf

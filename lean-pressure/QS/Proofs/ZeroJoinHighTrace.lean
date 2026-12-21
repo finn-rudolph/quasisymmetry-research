@@ -29,7 +29,7 @@ noncomputable section
 
 variable {b : Join A₀} {x : E3} {u v : E3 → ℝ}
 
-/-- The derivative along the rotation of an invariant-free smooth function at a point of `U`. -/
+/-- The derivative along the rotation of a smooth function at a point of `U`. -/
 theorem rotation_deriv (hu : ContDiffOn ℝ ∞ u b.U) (hx : x ∈ b.U) :
     HasDerivAt (fun φ => u (rotatePoint b.o b.e φ x)) (along b.f.R u x) 0 := by
   have ht := hasDerivAt_rotatePoint (o := b.o) b.setting.unit x 0
@@ -186,23 +186,31 @@ theorem z_an (t) : AnalyticAt ℝ (b.f.z ∘ p.γ) t := by
 
 end Path
 
-theorem eq_tangent_inv (hu : Inv b.f b.U u) (hv : Inv b.f b.U v)
+/-- The poloidal derivative only depends on the restriction to S. The two
+functions agree along a magnetic path and along the rotation orbit. Subtract
+the common toroidal contribution, even when the pairing is nonzero. -/
+theorem eq_tangent (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v b.U)
     (he : EqOn u v b.S) : EqOn (along b.f.T u) (along b.f.T v) b.S := by
   intro x hx
   obtain ⟨p,_,_,_,h₀,_⟩ := path hx hx
   rw [← h₀]
   have h : u ∘ p.γ = v ∘ p.γ := funext fun t => he (p.stays t)
-  have hd := p.scalar hu 0
+  have hr : (fun φ => u (rotatePoint b.o b.e φ (p.γ 0))) =
+      fun φ => v (rotatePoint b.o b.e φ (p.γ 0)) :=
+    funext fun φ => he (b.rotates _ (p.stays 0) φ)
+  have hd := p.scalar_any hu 0
+  have hdR := rotation_deriv (b := b) hu (p.onU 0)
   rw [h] at hd
-  exact mul_left_cancel₀ (p.pos 0).ne' (hd.unique (p.scalar hv 0))
+  rw [hr] at hdR
+  have eq := mul_left_cancel₀ (p.pos 0).ne' (hd.unique (p.scalar_any hv 0))
+  rw [hdR.unique (rotation_deriv (b := b) hv (p.onU 0))] at eq
+  exact add_right_cancel eq
 
-/-- An invariant function constant on the join has no tangential derivative there. -/
-theorem tangent_const (hu : Inv b.f b.U u) {r : ℝ} (he : ∀ x ∈ b.S, u x = r) :
+/-- A function constant on the join has no tangential derivative there. -/
+theorem tangent_const (hu : ContDiffOn ℝ ∞ u b.U) {r : ℝ} (he : ∀ x ∈ b.S, u x = r) :
     ∀ x ∈ b.S, along b.f.T u x = 0 := by
   intro x hx
-  have h := eq_tangent_inv hu (v := fun _ => r) ⟨contDiffOn_const, fun _ _ _ => rfl⟩
-    (fun y hy => he y hy) hx
-  rw [h]
+  rw [eq_tangent (b := b) hu (v := fun _ => r) contDiffOn_const (fun y hy => he y hy) hx]
   simp [along]
 
 structure Trace (b : Join A₀) (u : E3 → ℝ) : Prop extends Inv b.f b.U u where
@@ -220,14 +228,11 @@ theorem neg (hu : b.Trace u) : b.Trace (-u) :=
   ⟨hu.toInv.neg,fun p t => (hu.an p t).neg⟩
 theorem const (c : ℝ) : b.Trace (fun _ => c) :=
   ⟨⟨contDiffOn_const,fun _ _ _ => rfl⟩,fun _ _ => analyticAt_const⟩
-theorem inv (hu : b.Trace u) (hz : ∀ x ∈ b.U, u x ≠ 0) : b.Trace u⁻¹ := by
-  refine ⟨⟨hu.smooth.inv hz,fun x hx w => congrArg _root_.Inv.inv (hu.eq x hx w)⟩,
-    fun p t => (hu.an p t).inv (hz _ (p.onU t))⟩
+theorem inv (hu : b.Trace u) (hz : ∀ x ∈ b.U, u x ≠ 0) : b.Trace u⁻¹ :=
+  ⟨hu.toInv.inv hz, fun p t => (hu.an p t).inv (hz _ (p.onU t))⟩
 
 theorem T (hu : b.Trace u) : b.Trace (along b.f.T u) :=
-  ⟨⟨b.reg.smooth_along b.reg.smooth_T hu.smooth,
-    fun _ hx => b.reg.inv_along hu.smooth hu.eq hx (b.reg.equiv_T hx)⟩,
-    fun p => p.along_an hu.toInv (hu.an p)⟩
+  ⟨hu.toInv.along_T b.reg, fun p => p.along_an hu.toInv (hu.an p)⟩
 
 theorem congr (hu : b.Trace u) (hv : Inv b.f b.U v) (he : EqOn u v b.S) : b.Trace v := by
   refine ⟨hv, fun p t => ?_⟩
@@ -278,7 +283,7 @@ theorem visible (hu : b.Trace u) (hx : x ∈ b.S) (hn : ¬ EqOn u 0 b.S) :
   by_contra he
   exact hz ⟨List.replicate j false,by rwa [tangent_jet]⟩
 
-/-! Without toroidal motion the tangential derivative works on arbitrary smooth functions. -/
+/-! At zero pairing the toroidal term drops out of every scalar derivative. -/
 
 variable {b : Join 0}
 
@@ -286,16 +291,6 @@ theorem Path.scalar_zero (p : b.Path) (hu : ContDiffOn ℝ ∞ u b.U) (t) :
     HasDerivAt (u ∘ p.γ) (b.f.b (p.γ t) * along b.f.T u (p.γ t)) t := by
   have h := p.scalar_any hu t
   rwa [pitch_eq, pair (p.stays t), zero_mul, zero_mul, add_zero] at h
-
-theorem eq_tangent (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v b.U)
-    (he : EqOn u v b.S) : EqOn (along b.f.T u) (along b.f.T v) b.S := by
-  intro x hx
-  obtain ⟨p,_,_,_,h₀,_⟩ := path hx hx
-  rw [← h₀]
-  have h : u ∘ p.γ = v ∘ p.γ := funext fun t => he (p.stays t)
-  have hd := p.scalar_zero hu 0
-  rw [h] at hd
-  exact mul_left_cancel₀ (p.pos 0).ne' (hd.unique (p.scalar_zero hv 0))
 
 end
 end QS.Meridian.High.Join

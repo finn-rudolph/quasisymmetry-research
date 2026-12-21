@@ -77,7 +77,7 @@ theorem tangent_eqOn (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v 
     (mul_eq_zero.mp he0).resolve_left (b.reg.b_pos (b.inside hy)).ne'
   unfold along at hT ⊢
   rw [fderiv_sub (b.reg.diff hu (b.inside hy)) (b.reg.diff hv (b.inside hy)),
-    ContinuousLinearMap.sub_apply, sub_eq_zero] at hT
+    sub_apply, sub_eq_zero] at hT
   exact hT
 
 /-- The bracket `[X, T] = ℓ k T` on functions. -/
@@ -95,7 +95,7 @@ theorem flat_X (hu : ContDiffOn ℝ ∞ u b.U) (hv : ContDiffOn ℝ ∞ v b.U) (
   have hU := b.reg.isOpen.mem_nhds (b.inside hy)
   refine (hf.along ((hu.sub hv).contDiffAt hU) (b.reg.smooth_X.contDiffAt hU)).congr ?_
   filter_upwards [hU] with z hz
-  rw [fderiv_sub (b.reg.diff hu hz) (b.reg.diff hv hz), ContinuousLinearMap.sub_apply]
+  rw [fderiv_sub (b.reg.diff hu hz) (b.reg.diff hv hz), sub_apply]
   rfl
 
 namespace Base
@@ -191,7 +191,7 @@ theorem along_inv (hu : ContDiffOn ℝ ∞ u b.U) (hz : ∀ x ∈ b.U, u x ≠ 0
   have hd := (hasDerivAt_inv (hz x hx)).comp_hasFDerivAt x (b.reg.diff hu hx).hasFDerivAt
   unfold along
   change fderiv ℝ ((fun y => y⁻¹) ∘ u) x (b.f.X x) = _
-  rw [hd.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rw [hd.fderiv, smul_apply, smul_eq_mul]
   have := hz x hx
   field_simp
 
@@ -268,7 +268,7 @@ theorem X_pair (m : ℕ) (hx : x ∈ b.U) :
       (by simp)).hasDerivAt
     have hc := hd.comp_hasFDerivAt x (b.reg.diff b.reg.smooth hx).hasFDerivAt
     change fderiv ℝ (deriv^[m] b.f.pair ∘ b.f.ψ) x (b.f.X x) = _
-    rw [hc.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul, b.reg.X_flux hx, mul_one,
+    rw [hc.fderiv, smul_apply, smul_eq_mul, b.reg.X_flux hx, mul_one,
       Function.iterate_succ_apply']
 
 /-- T4 of M287: the transverse derivatives of the pairing are constant on the join. -/
@@ -331,7 +331,7 @@ theorem flat_force {F G W : E3 → E3} (hF : ContDiffAt ℝ ∞ F y)
     (hG.of_le (by simp) : ContDiffAt ℝ 1 G y).eventually (by simp)] with z hFz hGz
   have e : fderiv ℝ (F - G) z = fderiv ℝ F z - fderiv ℝ G z :=
     fderiv_sub (hFz.differentiableAt (by simp)) (hGz.differentiableAt (by simp))
-  simp only [forceAlong, Pi.sub_apply, e, ContinuousLinearMap.sub_apply, map_sub,
+  simp only [forceAlong, Pi.sub_apply, e, sub_apply, map_sub,
     inner_sub_left]
   rw [real_inner_comm (fderiv ℝ F z (W z)) (F z), real_inner_comm (fderiv ℝ F z (W z)) (G z)]
   ring
@@ -517,10 +517,10 @@ theorem X_zrho (hx : x ∈ b.U) :
     simp only [Pi.mul_apply]
     rw [axis_T b.reg hy, neg_neg]
   rw [along_eqOn he hx, along_X]
-  simp only [along, fderiv_fun_neg, ContinuousLinearMap.neg_apply]
+  simp only [along, fderiv_fun_neg, neg_apply]
   rw [fderiv_inner_apply ℝ (differentiableAt_const _) (b.reg.diff b.reg.smooth_T hx),
     b.reg.dT_N hx, real_inner_smul_right, fderiv_const_apply,
-    ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, axis_N b.reg hx]
+    zero_apply, inner_zero_left, add_zero, axis_N b.reg hx]
   ring
 
 theorem inv_b' : Inv b.f b.U b.f.b := ⟨b.reg.smooth_b, fun _ hx => b.reg.inv_b hx⟩
@@ -545,15 +545,15 @@ theorem gen_zero : Gen b 0 :=
 
 theorem Gen.ρρ (G : Gen b n) :
     b.Tower n (b.f.ρ * b.f.ρ)⁻¹ :=
-  (G.hρ.mul G.hρ).inv (inv_rho'.mul inv_rho') fun x hx =>
+  (G.hρ.mul G.hρ).inv (inv_rho'.mul inv_rho') fun _ hx =>
     mul_ne_zero (b.reg.rho_pos hx).ne' (b.reg.rho_pos hx).ne'
 
 theorem Gen.t (G : Gen b n) : b.Tower n b.f.t :=
-  ((Tower.tangent (G.hℓ.mul G.hk) G.hρ).mul (G.hρ.inv inv_rho' fun x hx =>
+  ((Tower.tangent (G.hℓ.mul G.hk) G.hρ).mul (G.hρ.inv inv_rho' fun _ hx =>
     (b.reg.rho_pos hx).ne')).congr fun _ _ => (div_eq_mul_inv _ _).symm
 
 theorem Gen.g (G : Gen b n) : b.Tower n b.f.g :=
-  ((Tower.tangent (G.hℓ.mul G.hk) G.hb).mul (G.hb.inv inv_b' fun x hx =>
+  ((Tower.tangent (G.hℓ.mul G.hk) G.hb).mul (G.hb.inv inv_b' fun _ hx =>
     (b.reg.b_pos hx).ne')).congr fun _ _ => (div_eq_mul_inv _ _).symm
 
 theorem Gen.q (G : Gen b n) : b.Tower n b.f.q :=

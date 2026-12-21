@@ -78,8 +78,8 @@ theorem hasFDerivAt_x (o e y : E3) :
 theorem fderiv_x_apply {o e : E3} (he : ‖e‖ = 1) (y ξ : E3) :
     fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y ξ = 2 * inner ℝ (rperp o e y) ξ := by
   rw [(hasFDerivAt_x o e y).fderiv]
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-    crossLeftCLM_apply, smul_eq_mul]
+  simp only [smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+    crossLeftCLM_apply]
   rw [rotationField, inner_cross_cross_unit he, inner_rperp_eq, real_inner_comm ξ e]
   ring
 
@@ -105,7 +105,7 @@ theorem fderiv_rho_apply {o e : E3} (he : ‖e‖ = 1) {y : E3} (hR : rotationFi
   rw [(hasFDerivAt_rho hR).fderiv]
   have h2 := fderiv_x_apply (o := o) he y ξ
   rw [(hasFDerivAt_x o e y).fderiv] at h2
-  rw [ContinuousLinearMap.smul_apply, h2, Real.sqrt_sq (norm_nonneg _), smul_eq_mul]
+  rw [smul_apply, h2, Real.sqrt_sq (norm_nonneg _), smul_eq_mul]
   field_simp
 
 theorem differentiableAt_rho {o e y : E3} (hR : rotationField o e y ≠ 0) :
@@ -239,7 +239,7 @@ theorem accel_eq {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} (hV : IsOpen V)
   rw [e, hH.fderiv]
   have hanti := inner_fderiv_sub_inner_fderiv B y (B y) w
   rw [hbal y hy, ← fderiv_eq_inner_gradient] at hanti
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [add_apply, smul_apply,
     ContinuousLinearMap.comp_apply, innerSL_apply_apply, smul_eq_mul, two_smul]
   rw [real_inner_comm (B y) (fderiv ℝ B y w)] at hanti
   linarith

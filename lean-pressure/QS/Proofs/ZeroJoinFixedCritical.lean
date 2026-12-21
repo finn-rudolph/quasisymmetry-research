@@ -27,7 +27,7 @@ theorem av_zero : p.av = 0 :=
 theorem dv_zero : p.dv = 0 :=
   p.transverse p.d (fun q => ⟨_,q.Xd⟩) (fun _ hz he => base_zero b.data.unknowns.d hz he)
 
-/-- Points from the same level and half-plane, with the same three limiting constants. -/
+/-- The three limiting values agree after critical point selection. -/
 structure Matches (q : b.Pick) : Prop where
   u : q.uv = p.uv
   h : q.hv = p.hv

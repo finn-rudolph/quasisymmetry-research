@@ -3,7 +3,8 @@ module
 public import QS.Proofs.ZeroJoinFixedData
 import Mathlib.Topology.Order.LeftRightNhds
 
-/-! Normalize by the maximum of F and the largest six-component norm.
+/-! Normalize by the maximum of F^(3/2 - loss) and the largest
+six-component norm. The exponent is one at zero pairing.
 A bad slab gives a strictly positive divisor even without assuming F > 0.
 The lower bound at a maximizing point survives this choice of scale. -/
 

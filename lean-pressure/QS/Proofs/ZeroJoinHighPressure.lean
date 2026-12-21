@@ -35,19 +35,6 @@ namespace View
 
 variable {b} {K : Type} [Field K] (v : b.View K)
 
-theorem on_zero {a} {u : E3 → ℝ} (ha : b.Rel a u) (he : EqOn u 0 b.join.S) :
-    v.p a = 0 := by
-  apply (v.zero _).mpr
-  intro n
-  induction n generalizing a u with
-  | zero => exact ha.val.trans (he b.mem)
-  | succ n ih =>
-    rw [Function.iterate_succ_apply]
-    apply ih ha.T
-    have e := Join.eq_tangent (b := b.join) ha.smooth contDiffOn_const he
-    intro z hz
-    exact (e hz).trans (by simp [along])
-
 theorem rp_zero : v.p (b.ofFun b.Rpressure) = 0 := by
   refine v.on_zero (b.rel b.Rpressure) fun x hx => ?_
   exact R_invariant b.reg.unit (b.reg.diff b.smooth_p (b.join.inside hx)) fun φ =>

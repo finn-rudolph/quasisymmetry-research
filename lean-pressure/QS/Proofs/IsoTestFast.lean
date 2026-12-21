@@ -78,7 +78,7 @@ variable (b : Point A₀)
 theorem rshear : b.Rel (b.data.shear b.q b.t b.eta) b.join.shearFun :=
   b.pair.c.mul (((Rel.one.add b.reta).mul (b.rq.sub b.rt)).add (b.reta.mul b.rq))
 
-/-- M287 `fast_of_constant'`: the fast factor is not flat at a point of an isodynamic join. -/
+/-- M287 `first'`: the fast factor is not flat at a point of an isodynamic join. -/
 theorem fast_of_constant {r : ℝ} (hΛ : ∀ y ∈ b.join.S, Join.Lam b.join y = r) :
     b.data.quad b.T ≠ 0 := by
   let hd := b.j.domain

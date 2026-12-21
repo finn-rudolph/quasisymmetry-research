@@ -4,7 +4,7 @@ public import QS.Proofs.ZeroJoinHighUniform
 public import QS.Proofs.ZeroJoinMeridianInputs
 import Mathlib.Topology.MetricSpace.Thickening
 
-/-! # High angular modes at the zero-pairing join
+/-! # High angular modes at a joining leaf
 
 This proof uses the eight scaled variables of X155/determinant (17).
 It works directly along a hypothetical sequence of failures. Thus we

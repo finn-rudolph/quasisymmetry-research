@@ -100,7 +100,6 @@ def rawD : Directions b.raw where
       ring
     · rw [b.deriv_out _ _ hx,b.deriv_out _ _ hx,b.deriv_out _ _ hx,zero_mul,mul_zero,add_zero]
 
-
 def j : Fibre b.raw where
   D := b.rawD
   e := (Pi.evalRingHom _ b.z).comp b.raw.subtype

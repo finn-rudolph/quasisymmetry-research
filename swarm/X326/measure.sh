@@ -20,5 +20,5 @@ for src in "$proofs"/{ZeroJoin*,ZeroPairingJoin,Isodynamic{Zero,Nonzero}PairingJ
 done
 /usr/bin/time -v "${build[@]}" > "$scratch/build.log" 2>&1 || { tail -30 "$scratch/build.log"; exit 1; }
 # GNU time reports the largest process RSS, not the sum over concurrent jobs.
-grep -E 'Built QS[.]Proofs|Build completed|Command being timed|User time|System time|Elapsed \(wall|Maximum resident|Exit status' "$scratch/build.log" > "$scratch/times.txt"
-tail -7 "$scratch/times.txt"
+bash swarm/X326/summarize.sh "$scratch/build.log" > "$scratch/times.txt"
+tail -10 "$scratch/times.txt"

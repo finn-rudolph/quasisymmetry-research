@@ -8,7 +8,6 @@ import QS.Proofs.IsodynamicCentralOrbit
 import QS.Proofs.IsodynamicJoinInputs
 import QS.Proofs.IsodynamicJoinGlue
 import QS.Proofs.ZeroJoinFixed
-import QS.Proofs.NonzeroJoinCauchy
 import Mathlib.Topology.MetricSpace.Thickening
 
 /-! Proposition B for a reference with A4's inputs (M181 §4). The
@@ -102,8 +101,6 @@ theorem core (ok : d.Valid) (hA : d.A d.t₀ ≠ 0) (hc : d.Center c) (ha : d.Ad
   have hp : α c ≠ 0 := by
     rw [← hc _ hx, ha.actual _ (ha.inside hx), hx.2]
     exact hA
-  have div := NonzeroJoin.divergence_sub_rotation ok.band.label.isOpen
-    ok.action.action ok.action.solenoidal d.o d.e
   refine ⟨r₀,hr₀,?_⟩
   intro r hr σ hσ n hn τ hτ
   have input := hall r hr σ hσ
@@ -114,41 +111,19 @@ theorem core (ok : d.Valid) (hA : d.A d.t₀ ≠ 0) (hc : d.Center c) (ha : d.Ad
   let L := ‖d.B (Y 0)‖ ^ 2
   have hL : ∀ y ∈ j.S, Join.Lam j y = L := lam_const j ok.leaves.constant hx
   have hS := IsoJoin.compact ok.toCore
-  have hint : d.S ⊆ interior (cthickening r d.S) :=
-    (self_subset_thickening hr.1 d.S).trans (thickening_subset_interior_cthickening _ _)
   have he : ∀ z ∈ cthickening r d.S, j.f.ψ z = c → z ∈ j.S :=
     fun _ hz h => Meridian.mem_of_level H.slabs.reach hS.isClosed hz h
-  let b : Meridian.Fixed.Family .nonzero := {
-    f := j.f
-    v := d.K - rotationField d.o d.e
-    H := currentDefect d.B d.Φ
-    B := d.B
-    Ψ := d.Ψ
-    S := d.S
-    C := cthickening r d.S
-    U := U
-    D := joinSlab d.S d.o d.e d.Ψ c r σ
-    c := c
-    τ := σ
-    n := n
-    hn := hn
-    side := hσ
-    data := H
-    slab := fun _ => rfl
-    inv := fun _ _ hz => rotatePoint_mem_joinSlab ok.unit (IsoJoin.rotates ok.toCore) hz
-    shrink := Meridian.eventually_subset H.slabs.reach hS isOpen_interior hint
-    div := fun z hz => div z (ha.subset hz)
-    conditions := ({
-      pairing := hp
-      iso := fun z hz h => Join.H_zero hL (he z hz h)
-      G := increment j L D
-      smooth_G := smooth_increment j L D
-      level_G := fun z hz h => by
-        rw [increment, hL z (he z hz h), show j.f.ψ z = j.c from h, sub_self, sub_self,
-          mul_zero, add_zero]
-      normal_G := fun z hz h => normal_increment (he z hz h) L D (hD z (he z hz h))
-      touch := fun _ hz => tangent_increment (j := j) hz L D } :
-      Fixed.Contact j.f (cthickening r d.S) U c) }
+  let contact : Fixed.Contact j.f (cthickening r d.S) U c := {
+    pairing := hp
+    iso := fun z hz h => Join.H_zero hL (he z hz h)
+    G := increment j L D
+    smooth_G := smooth_increment j L D
+    level_G := fun z hz h => by
+      rw [increment, hL z (he z hz h), show j.f.ψ z = j.c from h, sub_self, sub_self,
+        mul_zero, add_zero]
+    normal_G := fun z hz h => normal_increment (he z hz h) L D (hD z (he z hz h))
+    touch := fun _ hz => tangent_increment (j := j) hz L D }
+  let b := j.setting.fixed_family (kind := .nonzero) j.adapted contact H hr.1 hσ n hn
   exact ⟨5, by norm_num, b.five τ hτ⟩
 
 end QS.IsoFixedModes

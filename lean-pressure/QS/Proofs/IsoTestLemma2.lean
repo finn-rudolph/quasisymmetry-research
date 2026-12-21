@@ -31,18 +31,10 @@ namespace Join
 
 variable {b : Join A₀} {x y : E3} {u v : E3 → ℝ}
 
-theorem inv_T (hu : Inv b.f b.U u) : Inv b.f b.U (along b.f.T u) :=
-  ⟨b.reg.smooth_along b.reg.smooth_T hu.smooth,
-    fun _ hx => b.reg.inv_along hu.smooth hu.eq hx (b.reg.equiv_T hx)⟩
-
-theorem inv_X (hu : Inv b.f b.U u) : Inv b.f b.U (along b.f.X u) :=
-  ⟨b.reg.smooth_along b.reg.smooth_X hu.smooth,
-    fun _ hx => b.reg.inv_along hu.smooth hu.eq hx (b.reg.equiv_X hx)⟩
-
 theorem inv_Xn (hu : Inv b.f b.U u) (n : ℕ) : Inv b.f b.U ((along b.f.X)^[n] u) := by
   induction n with
   | zero => exact hu
-  | succ n ih => rw [Function.iterate_succ_apply']; exact inv_X ih
+  | succ n ih => rw [Function.iterate_succ_apply']; exact ih.along_X b.reg
 
 /-- An invariant function without tangential derivative on the join is constant there. -/
 theorem const_of_T (hu : Inv b.f b.U u) (hT : ∀ y ∈ b.S, along b.f.T u y = 0)

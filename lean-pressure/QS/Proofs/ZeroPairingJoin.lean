@@ -12,9 +12,7 @@ public theorem QS.ZeroPairingJoin.proof : QS.ZeroPairingJoin := by
   have speed := (act.no_common_zero t₀ (hD.1 ht₀)).resolve_left fun hn => hn hA
   have h : JoinSetting V B p s I Φ K Ψ A a o e t₀ :=
     ⟨band, act, he, hD.1 ht₀, speed, hflat⟩
-  obtain ⟨ψr, -, -, hψr⟩ := act.radial
-  let c := ψr t₀
-  have hc : ∀ x ∈ leaf V s t₀, Ψ x = c := fun x hx => by rw [hψr x hx.1, hx.2]
+  obtain ⟨c, hc⟩ := h.center
   obtain ⟨α,U,hα,ha,r₀,hr₀,hin⟩ := h.meridian_inputs hc
   have H := hin r₀ ⟨hr₀, le_rfl⟩ 1 (Or.inl rfl)
   obtain ⟨X,M,N,v,hrep⟩ := leaves t₀ h.mem

@@ -17,10 +17,6 @@ open scoped ContDiff
 
 variable {b : Scale .nonzero} {g j : E3 → ℝ} {x : E3}
 
-theorem invT (h : Inv b.f b.U j) : Inv b.f b.U (along b.f.T j) :=
-  ⟨b.reg.smooth_along b.reg.smooth_T h.smooth,
-   fun _ hz => b.reg.inv_along h.smooth h.eq hz (b.reg.equiv_T hz)⟩
-
 theorem Pmul (hx : x ∈ b.U) (hg : ContDiffOn ℝ ∞ g b.U) (hj : Inv b.f b.U j) :
     along b.f.P (fun z => j z * g z) x =
       along b.f.T j x * g x + j x * along b.f.P g x := by
@@ -84,7 +80,7 @@ theorem mul (hg : p.Tracks k g) (hj : Inv b.f b.U j) : p.Tracks k (fun z => j z 
   induction k generalizing g j with
   | zero => obtain ⟨_,h⟩ := hg; exact (h.mul hj).tracks
   | succ k ih =>
-    exact ⟨ih hg.fst hj, ((ih hg.fst (invT hj)).add (ih hg.snd hj)).congr fun _ hx =>
+    exact ⟨ih hg.fst hj, ((ih hg.fst (hj.along_T b.reg)).add (ih hg.snd hj)).congr fun _ hx =>
       (Pmul hx hg.smooth hj).symm⟩
 
 theorem R (hg : p.Tracks k g) : p.Tracks k (along b.f.R g) := by

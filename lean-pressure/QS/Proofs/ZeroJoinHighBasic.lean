@@ -250,7 +250,7 @@ theorem T_Lam (hx : x ∈ b.U) :
 
 /-- `H = 0` on an isodynamic join (V3 as functions). -/
 theorem H_zero {r : ℝ} (hΛ : ∀ y ∈ b.S, Lam b y = r) (hy : y ∈ b.S) : (terms b.f).H y = 0 := by
-  have h := tangent_const inv_Lam hΛ y hy
+  have h := tangent_const (b := b) (inv_Lam (b := b)).smooth hΛ y hy
   rw [T_Lam (b.inside hy)] at h
   have hbp := (b.reg.b_pos (b.inside hy)).ne'
   have h2 : b.f.g y - b.f.η y * b.f.t y = 0 := by

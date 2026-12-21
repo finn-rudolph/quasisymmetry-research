@@ -11,11 +11,11 @@ import QS.Proofs.ZeroJoinTorus
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Order.LeftRightNhds
 
-/-! Lane M317. Glue between X318's isodynamic objects (`QS.Defs.Isodynamic*`) and companion
-34's meridian objects, for B4.4b and B4.4c. The first block is X318's `fit.lean`
-(swarm/X318/fit.lean), made public. Then: the speed at the join (M287 §1.3 A2, from the
-adapted reference), the centre value, and the conversion of the high-mode tests and of
-Proposition B into the Cartesian mode bounds of 34's summation `eq_zero_on_slab_of_modes`. -/
+/-! Relate the frozen isodynamic definitions to the common join library.
+X318's fit lemmas identify the reference, jets and four visibility tests.
+`Core.join` supplies the geometry for the tests and the pressure increment.
+`fixed_modes` converts Proposition B into the Cartesian estimate required
+by the summation in `ZeroJoinLocal`. -/
 
 public section
 
@@ -126,13 +126,6 @@ theorem Core.setting (core : d.Core) (speed : d.a d.t₀ ≠ 0) :
   inside := ha.inside
   jets := fun x hx i => jets x hx i
 
-/-! ## Centre, speed -/
-
-/-- The action primitive is constant on the joining leaf. -/
-theorem center (core : d.Core) : ∃ c, d.Center c := by
-  obtain ⟨ψr, -, -, hψr⟩ := core.action.radial
-  exact ⟨ψr d.t₀, fun x hx => by rw [hψr x hx.1, hx.2]⟩
-
 /-! ## Cartesian mode bounds -/
 
 /-- An elementary power estimate: `C F^(5/4) ≤ w F` once `0 ≤ F ≤ (w/C)^4`. -/
@@ -151,7 +144,7 @@ theorem rpow_five_quarters_le {C w F : ℝ} (hC : 0 < C) (hw : 0 ≤ w) (hF : 0 
   nlinarith
 
 /-- **Fixed modes.** Proposition B on one side (at the loss 1/4) and the inputs give
-each fixed nonzero mode as `o(F)` in Cartesian components, as 34's `zeroJoin_fixed_mode`.
+each fixed nonzero mode as `o(F)` in Cartesian components, as in `JoinSetting.fixed_mode`.
 Uses 34's `Inputs.transfer` on the three scalar modes `y`, `normal`, `u` of `modeSize`. -/
 theorem fixed_modes (core : d.Core) (ha : d.Adapted α U) (h : d.Inputs α U c r σ) {n : ℤ}
     (hB : ∀ τ > (0 : ℝ), ∃ C > (0 : ℝ), ∃ ε₀ > 0, ∀ ε ∈ Set.Ioc 0 ε₀,

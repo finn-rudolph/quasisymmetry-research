@@ -102,7 +102,6 @@ theorem Regular.straight_segments {f : Meridian} {U S : Set E3} (h : f.Regular U
     simpa using ((hasDerivAt_id' t).smul_const (f.X x + w)).const_add x
   exact (h.diff h.smooth (hin hm.1)).hasFDerivAt.comp_hasDerivAt t hline
 
-
 private theorem travel {x v : E3} {ψ : E3 → ℝ} {δ : ℝ} {C : Set E3}
     (h : ∀ t : ℝ, |t| ≤ δ → x + t • v ∈ C ∧
       ∃ d ∈ Ioo (1 / 2 : ℝ) 2, HasDerivAt (fun s : ℝ => ψ (x + s • v)) d t)
@@ -163,7 +162,6 @@ private theorem longer_side {x v : E3} {ψ : E3 → ℝ} {δ ε a b : ℝ} {C : 
     rw [show (θ*t) • (-v + w) = (-(θ*t)) • (v + -w) by module]
     exact ⟨(h _ hw' _ (by rw [abs_neg, abs_of_nonneg h₁]; exact h₃)).1,
       by linarith [hn.1], by linarith [hx.2, hn.2]⟩
-
 
 /-- A single regular collar gives the higher derivative geometry on both sides.
 The two possible intervals in flux are [c,c+ε] and [c-ε,c]. -/

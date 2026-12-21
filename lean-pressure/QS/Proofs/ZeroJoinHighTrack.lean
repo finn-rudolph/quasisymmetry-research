@@ -26,6 +26,20 @@ structure Track (v : b.View K) (x : K) (u : E3 → ℝ) : Prop where
 theorem track (v : b.View K) {a} (h : b.Rel a u) (ht : b.join.Trace u) :
     v.Track (v.p a) u := ⟨ht,_,h,rfl⟩
 
+/-- A smooth representative zero on the torus has zero tangential jet. -/
+theorem on_zero (v : b.View K) {a} {u : E3 → ℝ} (ha : b.Rel a u) (he : EqOn u 0 b.join.S) :
+    v.p a = 0 := by
+  apply (v.zero _).mpr
+  intro n
+  induction n generalizing a u with
+  | zero => exact ha.val.trans (he b.mem)
+  | succ n ih =>
+    rw [Function.iterate_succ_apply]
+    apply ih ha.T
+    have e := Join.eq_tangent (b := b.join) ha.smooth contDiffOn_const he
+    intro z hz
+    exact (e hz).trans (by simp [along])
+
 namespace Track
 
 theorem zero : v.Track 0 0 :=
@@ -69,17 +83,7 @@ theorem equal (h : v.Track x u) (k : v.Track y w) (he : x = y) : EqOn u w b.join
 
 theorem is_zero (h : v.Track x u) (he : EqOn u 0 b.join.S) : x = 0 := by
   obtain ⟨a,ha,rfl⟩ := h.rep
-  have hu := h.trace
-  apply (v.zero _).mpr
-  intro n
-  clear h
-  induction n generalizing a u with
-  | zero => exact ha.val.trans (he b.mem)
-  | succ n ih =>
-    rw [Function.iterate_succ_apply]
-    refine ih (u := along b.f.T u) ?_ _ ha.T hu.T
-    intro z hz
-    exact Join.tangent_const hu.toInv (r := 0) (fun y hy => he hy) z hz
+  exact v.on_zero ha he
 
 theorem exists_ne (h : v.Track x u) (hn : x ≠ 0) : ∃ z ∈ b.join.S, u z ≠ 0 := by
   by_contra! he

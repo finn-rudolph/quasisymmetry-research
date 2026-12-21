@@ -7,7 +7,7 @@ public import QS.Proofs.ZeroJoinMeridianModes
 import QS.Proofs.ZeroJoinCompare
 import QS.Proofs.ZeroJoinFacts
 
-/-! Common inputs to the two mode lemmas of companion 34.
+/-! Common inputs to the mode estimates of 34 and B4.4.
 Start with `JoinSetting.meridian_inputs`. The scalar equations are
 `Regular.Ta`, `Tu`, `Xd`, `Xa`, `PH`, `Py`, `Pu`, `Xy`. Apply
 `Controlled.directional` and `Controlled.jets` to the sources. -/

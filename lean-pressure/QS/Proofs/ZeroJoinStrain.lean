@@ -213,5 +213,4 @@ theorem JoinSetting.field_reconstruction
     angularPairing, real_inner_self_eq_norm_sq, real_inner_comm]
   abel
 
-
 end QS

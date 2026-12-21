@@ -19,7 +19,7 @@ noncomputable def W (z : E3) := b.f.A z * b.s z
 noncomputable def J (z : E3) := (b.f.ρ z * b.f.ρ z)⁻¹
 
 theorem invJ : High.Inv b.f b.U b.J :=
-  inv_of_ne (b.rho.mul b.rho) fun _ hz => mul_ne_zero (b.reg.rho_pos hz).ne' (b.reg.rho_pos hz).ne'
+  (b.rho.mul b.rho).inv fun _ hz => mul_ne_zero (b.reg.rho_pos hz).ne' (b.reg.rho_pos hz).ne'
 
 theorem Td_row {x : E3} (hx : x ∈ b.U) :
     along b.f.T (b.f.d b.v) x =

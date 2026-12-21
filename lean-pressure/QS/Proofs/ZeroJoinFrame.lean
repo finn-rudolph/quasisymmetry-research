@@ -19,9 +19,8 @@ scalar modes of `a, d, u`. If `W(Rot_φ x) = Q_φ W(x)` along the orbit, the rot
 `Σ (f_k)_n W_k(x)` (`azimuthalMode_frame`). Equivariance holds for `R`, for gradients of
 rotation-invariant functions (`gradient_equivariant`), in particular `∇ψ` on every collar, and
 is preserved by invariant scalar factors and by cross products (`Q_φ(a × b) = Q_φa × Q_φb`). So
-X155's frame `E = R/ρ`, `N = ∇ψ/|∇ψ|`, `T = E × N` is equivariant on the collar. This is the
-passage between the frame components and `azimuthalMode` used by both open lemmas; not used by
-the proof of 34. -/
+X155's frame `E = R/ρ`, `N = ∇ψ/|∇ψ|`, `T = E × N` is equivariant on the collar. The transfer to
+`azimuthalMode` is used in both the fixed and high frequency bounds. -/
 
 public section
 

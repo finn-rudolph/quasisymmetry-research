@@ -21,7 +21,7 @@ theorem Seen.xcongr (h : p.Seen (along b.f.X g) r)
 theorem Seen.xmul (hg : p.Seen g r) (hx : p.Seen (along b.f.X g) t) (hj : High.Inv b.f b.U j) :
     p.Seen (along b.f.X (fun z => j z * g z))
       ((along b.f.X j p.point : ℂ) * r + (j p.point : ℂ) * t) := by
-  refine ((hg.mul (inv_along_X hj)).add (hx.mul hj)).congr ?_ rfl
+  refine ((hg.mul (hj.along_X b.reg)).add (hx.mul hj)).congr ?_ rfl
   intro z hz
   exact (diff_mul _ hz hg.smooth hj.smooth).symm
 
@@ -88,7 +88,7 @@ private theorem XpitchQ (ha : p.av = 0) (hd : p.dv = 0) :
     p.Seen (along b.f.X (fun z => b.f.pitch z * b.f.Q b.v z))
       ((b.f.Iprime p.point : ℂ) * freq b.n *
         ((↑(deriv b.f.pair b.c) : ℂ) * p.uv + p.Wv)) := by
-  refine ((p.Q_limit.mul (inv_along_X b.pitch)).add (p.AXQ.mul b.Iprime)).congr ?_ ?_
+  refine ((p.Q_limit.mul (b.pitch.along_X b.reg)).add (p.AXQ.mul b.Iprime)).congr ?_ ?_
   · intro z hz
     rw [diff_mul _ hz p.Q_limit.smooth b.reg.smooth_omega, b.f.pitch_eq z]
     ring

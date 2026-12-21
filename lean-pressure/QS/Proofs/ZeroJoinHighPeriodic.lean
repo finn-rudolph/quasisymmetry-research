@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
-/-! A tangential fraction cannot have dot derivative one. A fraction
+/-! A tangential fraction cannot have strictly positive dot derivative. A fraction
 with zero derivative is a real constant. The same argument treats both
 cases, extending through all inflections before using the return time. -/
 
@@ -74,18 +74,18 @@ theorem dot (hx : v.Ratio x) : v.Ratio (v.dot x) := by
   rw [show v.dot x*(s*s) = v.C*(v.T (x*s)*s-x*s*v.T s) by rw [dot_eq,v.prod]; ring]
   exact Analytic.mul ⟨_,v.clock⟩ ((h.T.mul hsA).sub (h.mul hsA.T))
 
-theorem no_one (hx : v.Ratio x) : v.dot x ≠ 1 := by
-  intro he
+/-- N2: a ratio whose `dot` is tracked by a positive function does not exist. -/
+theorem no_pos (hx : v.Ratio x) {a : E3 → ℝ} (ha : v.Track (v.dot x) a)
+    (hpos : ∀ y ∈ b.join.S, 0 < a y) : False := by
   obtain ⟨s,hs,⟨d,hd⟩,n,hn⟩ := hx
   obtain ⟨z,hz,h₀⟩ := hd.exists_ne hs
   obtain ⟨p,t,w,ht,hstart,hend⟩ := Join.path hz hz
-  have ha : v.Track (v.dot x) (fun _ => 1) := by rw [he]; exact .one
   obtain ⟨g,hg,hval⟩ := track_ratio hn hd ha p (by rwa [hstart])
   have hm : StrictMono g := strictMono_of_deriv_pos fun u => by
-    rw [(hg u).deriv,mul_one]
+    rw [(hg u).deriv]
     have h₁ := p.pos u
     have h₂ := b.reg.rho_pos (p.onU u)
-    exact mul_pos h₁ (one_div_pos.mpr (mul_pos h₁ (pow_pos h₂ _)))
+    exact mul_pos h₁ (mul_pos (one_div_pos.mpr (mul_pos h₁ (pow_pos h₂ _))) (hpos _ (p.stays u)))
   have en : n (p.γ t) = n z := by rw [hend]; exact hn.trace.eq _ (b.join.inside hz) _
   have ed : d (p.γ t) = d z := by rw [hend]; exact hd.trace.eq _ (b.join.inside hz) _
   exact ht (hm.injective (by rw [hval t (by rwa [ed]),hval 0 (by rwa [hstart]),ed,en,hstart]))

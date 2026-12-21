@@ -185,7 +185,7 @@ theorem first_integral (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
     have hx' : (2 • (innerSL ℝ (rotationField o e y)).comp (crossLeftCLM e)) ξ =
         2 * inner ℝ (rperp o e y) ξ := by
       rw [← (hasFDerivAt_x o e y).fderiv]; exact fderiv_x_apply he y ξ
-    rw [(hf y hy).fderiv, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, hx']
+    rw [(hf y hy).fderiv, sub_apply, smul_apply, hx']
     simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, smul_eq_mul]
     ring
   -- tangent directions
@@ -231,7 +231,7 @@ theorem first_integral (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
     intro u
     rw [fderiv_comp u (hf _ (chart_mem hX u).1).differentiableAt (hXd u)]
     refine ContinuousLinearMap.ext fun v => ?_
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply]
+    simp only [ContinuousLinearMap.comp_apply, zero_apply]
     apply htan _ (chart_mem hX u)
     rw [← fderiv_eq_inner_gradient]
     exact fderiv_chart_eq_zero (hXd u) (diffAt_of_smooth hV hs (chart_mem hX u).1)
@@ -312,10 +312,10 @@ theorem turn_second_derivative (h : FrontierSetting V B p s I X M N Φ Z o e t�
   have hgd : DifferentiableAt ℝ (fun y' => inner ℝ (cross (B y') (Z y')) e) y :=
     hGd.inner ℝ (differentiableAt_const e)
   rw [fderiv_fun_mul hnd hgd]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [add_apply, smul_apply, smul_eq_mul]
   rw [show inner ℝ (cross (B y) (Z y)) e = 0 from hGz, zero_mul, add_zero,
     fderiv_inner_apply ℝ hGd (differentiableAt_const e)]
-  simp only [fderiv_const_apply, ContinuousLinearMap.zero_apply, inner_zero_right, zero_add]
+  simp only [fderiv_const_apply, zero_apply, inner_zero_right, zero_add]
   set D := fderiv ℝ (fun y => cross (B y) (Z y)) y with hDdef
   have hDv : ∀ v, D v = cross (fderiv ℝ B y v) (Z y) + cross (B y) (fderiv ℝ Z y v) :=
     ZeroMoment.fderiv_cross_apply hBd hZd
@@ -544,7 +544,7 @@ theorem pairing_ne_zero_of (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
     rw [real_inner_comm]; exact h.band.label.tangent y hy.1
   have h0 := lagrange hV hs hreg hX hy hHF.differentiableAt (Or.inl fun y' hy' => hmax hy') hξ
   rw [hHF.fderiv] at h0
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply,
+  simp only [add_apply, smul_apply, innerSL_apply_apply,
     smul_eq_mul] at h0
   -- the pieces
   obtain ⟨hBe, hDB⟩ := inner_fderiv_G_B h hm hj P F₀ K hH hF hK hy
@@ -552,7 +552,7 @@ theorem pairing_ne_zero_of (h : FrontierSetting V B p s I X M N Φ Z o e t₀)
       P * (xf y * (K - P * xf y / 2)) + (F₀ - (K - P * xf y / 2) ^ 2) := by
     show fderiv ℝ (fun y => inner ℝ (cross (B y) (Z y)) e) y (B y) = _
     rw [fderiv_inner_apply ℝ hGd (differentiableAt_const e)]
-    simp only [fderiv_const_apply, ContinuousLinearMap.zero_apply, inner_zero_right, zero_add]
+    simp only [fderiv_const_apply, zero_apply, inner_zero_right, zero_add]
     exact hDB
   have hqr : q y = inner ℝ (rperp o e y) (B y) := by
     show inner ℝ (cross (B y) (Z y)) e = _
@@ -767,7 +767,7 @@ public theorem meridian_curve (h : FrontierSetting V B p s I X M N Φ Z o e t₀
         deriv (fun r : ℝ => r * F₀ - A ^ 2 - r * (K - P * r / 2) ^ 2)
           (‖rotationField o e (Y t)‖ ^ 2) := by
       rw [fderiv_inner_apply ℝ hGd (differentiableAt_const e)]
-      simp only [fderiv_const_apply, ContinuousLinearMap.zero_apply, inner_zero_right, zero_add]
+      simp only [fderiv_const_apply, zero_apply, inner_zero_right, zero_add]
       rw [(inner_fderiv_G_B h hm hj P F₀ K hH hF hK (hYS t)).2, deriv_cubic]
       ring
     rw [h2] at h1
@@ -941,7 +941,7 @@ theorem main : IsodynamicJoinGeometry := by
       (diffAt_of_smooth hV hp hy).hasFDerivAt.add
         ((diffAt_of_smooth hV hFsm hy).hasFDerivAt.const_mul (1 / 2 : ℝ))
     rw [e1, hH.fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     ring
   have hH : ∀ y ∈ leaf V s t₀,
       gradient (fun a => p a + strengthSq B a / 2) y = P • cross (B y) (Z y) := by

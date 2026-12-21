@@ -31,13 +31,13 @@ theorem Row.add (h : p.Row W g a c) (l : p.Row W j r t) :
 theorem Row.Pmul (h : p.Row b.f.P g a c) (hj : Inv b.f b.U j) :
     p.Row b.f.P (fun z => j z * g z) (↑(j p.point) * a)
       (↑(along b.f.T j p.point) * a + ↑(j p.point) * c) :=
-  ⟨h.value.mul hj, ((h.value.mul (invT hj)).add (h.diff.mul hj)).congr
+  ⟨h.value.mul hj, ((h.value.mul (hj.along_T b.reg)).add (h.diff.mul hj)).congr
     (fun _ hx => (Scale.Pmul hx h.value.smooth hj).symm) rfl⟩
 
 theorem Row.Xmul (h : p.Row b.f.X g a c) (hj : Inv b.f b.U j) :
     p.Row b.f.X (fun z => j z * g z) (↑(j p.point) * a)
       (↑(along b.f.X j p.point) * a + ↑(j p.point) * c) :=
-  ⟨h.value.mul hj, ((h.value.mul (inv_along_X hj)).add (h.diff.mul hj)).congr
+  ⟨h.value.mul hj, ((h.value.mul (hj.along_X b.reg)).add (h.diff.mul hj)).congr
     (fun _ hx => (diff_mul _ hx h.value.smooth hj.smooth).symm) rfl⟩
 
 theorem Row.XR (h : p.Row b.f.X g a c) :
@@ -58,7 +58,7 @@ theorem Row.rest {F : E3 → ℝ} (h : p.Row b.f.X g a c) (hj : Inv b.f b.U j)
     (he : ∀ z ∈ b.U, F z = j z * b.f.u b.v z + g z)
     (hr : ↑(along b.f.X j p.point) * p.uv + c = r) :
     p.Seen (fun z => along b.f.X F z - j z * b.s z) r := by
-  refine ((p.u.mul (inv_along_X hj)).add h.diff).congr ?_ hr
+  refine ((p.u.mul (hj.along_X b.reg)).add h.diff).congr ?_ hr
   intro x hx
   rw [diff_congr b.f.X he hx, diff_add _ hx (hj.smooth.mul p.u.smooth) h.value.smooth,
     diff_mul _ hx p.u.smooth hj.smooth, s]

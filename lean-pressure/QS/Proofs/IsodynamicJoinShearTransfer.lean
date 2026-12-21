@@ -420,14 +420,6 @@ theorem leaf_shear_integrand {B Z : E3 → E3} {o e y : E3} {F₀ Φ₁ K P A A�
   rw [advanceDensity_eq hZ hAy hFy, shear_algebra hx.ne' hA hG.ne' hF1 hF2 hF3,
     shearDensity_eq hx hA hG]
 
-/-- The `β`-term of Lemma FV (M286 §7): the derivative of a `2π`-periodic function has zero
-integral over a period. -/
-theorem integral_deriv_periodic {f f' : ℝ → ℝ} (hf : ∀ ϑ, HasDerivAt f (f' ϑ) ϑ)
-    (hc : Continuous f') (hper : f (2 * Real.pi) = f 0) :
-    ∫ ϑ in (0 : ℝ)..(2 * Real.pi), f' ϑ = 0 := by
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun ϑ _ => hf ϑ)
-    (hc.intervalIntegrable _ _), hper, sub_self]
-
 /-- **M286 C.2 (F2)**, numerator form: on the join, along `G = B × Z`,
 `⟨G, ∇|G|²⟩ = F₀ ⟨G, ∇x⟩ + x Φ₁ |G|² - 2 A A₁ |G|²` with `Φ₁ = λ_F/w`, `A₁ = λ_A/w`; divided by
 `|G|²` this is `X(G²) = F₀ X x + x Φ₁ - 2 A A₁`. Lagrange `|G|² = F |Z|² - ⟨B, Z⟩²`, `Z = R` and

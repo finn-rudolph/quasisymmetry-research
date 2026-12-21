@@ -16,10 +16,10 @@ open QS Meridian.High in
 public theorem QS.IsodynamicZeroPairingJoin.proof : QS.IsodynamicZeroPairingJoin := by
   intro d ok hA D hD ht₀
   have core := ok.toCore
-  obtain ⟨c, hc⟩ := IsoJoin.center core
-  obtain ⟨α,U,hα,ha,r₀,hr₀,hin⟩ := IsodynamicJoinInputs.proof d ok c hc
   have speed := JoinInputs.speed_ne_zero ok
   have h := core.setting speed
+  obtain ⟨c, hc⟩ := h.center
+  obtain ⟨α,U,hα,ha,r₀,hr₀,hin⟩ := IsodynamicJoinInputs.proof d ok c hc
   have jets := (hin r₀ ⟨hr₀, le_rfl⟩ 1 (Or.inl rfl)).jets
   let b := core.join (IsoZeroJoin.central_orbit ok) speed hc ha jets (hα.trans hA)
   have vis : ∀ x ∈ b.S, Tests b.f x := fun _ hx =>

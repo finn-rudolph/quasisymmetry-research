@@ -15,13 +15,6 @@ open scoped ContDiff
 
 variable {b : Scale branch} {g j : E3 → ℝ}
 
-theorem inv_of_ne (hg : High.Inv b.f b.U g) (hne : ∀ z ∈ b.U, g z ≠ 0) : High.Inv b.f b.U (fun z => (g z)⁻¹) :=
-  ⟨hg.smooth.inv hne, fun z hz φ => congrArg (fun u : ℝ => u⁻¹) (hg.eq z hz φ)⟩
-
-theorem inv_along_X (hg : High.Inv b.f b.U g) : High.Inv b.f b.U (along b.f.X g) :=
-  ⟨b.reg.smooth_along b.reg.smooth_X hg.smooth, fun _ hz =>
-    b.reg.inv_along hg.smooth hg.eq hz (b.reg.equiv_X hz)⟩
-
 variable {x : E3}
 
 theorem diff_congr (W : E3 → E3) (he : ∀ z ∈ b.U, g z = j z) (hx : x ∈ b.U) :
