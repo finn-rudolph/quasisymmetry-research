@@ -522,3 +522,30 @@ The [key products](gen/pressure_quartic_keys.py) give the needed entries
 of the vector, longitudinal correction and Jacobian minors.
 [Projected row differences](gen/place_projection.py) feed
 `PressurePlace.Quartic.c43_identity`.
+
+## Fifth slots on the two lower waves (19π)
+
+The [linear step](QS/Proofs/FifthLinear.lean) isolates the unknown fifth
+homogeneous displacement. [FifthResponse](QS/Proofs/FifthResponse.lean)
+solves this linear step in the signed powers of k and b = −η. Transposing
+on arbitrary arrays gives three weights in
+[FifthStencil](QS/Data/FifthStencil.lean). [FifthTransfer](QS/Proofs/FifthTransfer.lean)
+relates them to H, L and B in the statement, including the sign of the
+odd coefficient.
+
+1. [conic_shapes.py](gen/conic_shapes.py) produces the two cumulative
+   displacement tables. The checks in FifthShapeFull and FifthShapeHalf
+   compare them to the shared [recurrence](QS/Lib/ConicRecurrence.lean)
+   through order four, with the free coefficients.
+2. [fifth_kinematics.py](gen/fifth_kinematics.py) derives the velocity and
+   disk derivatives from the input factors. The two FifthKinematics files
+   reduce the physical identification to the twelve homogeneous parts of
+   displacement and five scalar sources.
+3. [fifth_projection.py](gen/fifth_projection.py) generates the weights,
+   the common homogeneous identities (FifthEntries and FifthActual), and
+   the two banks of physical factors (FifthInputs). FifthSlots checks all
+   grades and evaluates the slots reached by the weights using
+   [FifthProducts](QS/Proofs/FifthProducts.lean). FifthSumH, FifthSumL and
+   FifthSumB contract these slots against the weights, recovering the three
+   frozen polynomials before the pressure pivots. These checks include the
+   upper coefficients and transported quartic amplitudes as indeterminates.

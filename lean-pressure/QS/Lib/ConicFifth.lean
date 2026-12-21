@@ -61,7 +61,7 @@ private theorem unit_pow (x : ℕ → ℝ) (j r : ℕ) (hr : r < 256) :
     rw [digit_add _ _ (by intro k; rw [hd, digit_unit]; split <;> omega), hd, digit_unit]
     split <;> simp
 
-private theorem mono_remap (x : ℕ → ℝ) (m : ℕ) (f : ℕ → ℕ) (n : ℕ)
+theorem mono_remap (x : ℕ → ℝ) (m : ℕ) (f : ℕ → ℕ) (n : ℕ)
     (hf : ∀ i < n, ∀ j < n, f i = f j → i = j) :
     mono x (remapCode f m n) = ∏ i ∈ Finset.range n, x (f i) ^ digit m i ∧
     ∀ k, (∀ i < n, k ≠ f i) → digit (remapCode f m n) k = 0 := by

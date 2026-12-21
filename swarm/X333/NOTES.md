@@ -1,4 +1,4 @@
-STATUS 08:01 | now: URGENT: REQ shape | since last: X328 recurrence and X324 response tested, fourth-shape checks de4a00a | next: shared shape to sparse products
+STATUS 08:18 | now: URGENT: REQ shape | since last: all 3 contractions and 150 velocity/disk checks built, chart and quartic phases built | next: 17 base fields for each speed
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -16,3 +16,18 @@ passed together (7.07 s, 1538532 KiB peak, conic_shapes.py --small and lake lean
 scratch/X333two.lean). Structural files through FifthResponse lake-built.
 Plan the raw contractions with both poles and all upper inputs still present,
 so M330's regular L,B evaluator tables are not needed. Keep CertProducts.
+
+08:18. INBOX 08:11 seen. No merge needed, leave M330 update for the
+integrated build (avoids invalidating the local cache). ConicFifth.mono_remap
+made public, otherwise unchanged. The two FifthKinematics modules built.
+The unpruned H,L,B checks replace the M330 evaluators for 19π, which this
+lane will not need to import. The three coefficients agree exactly with
+the frozen constants in the kernel. FifthInputs2, FifthSlots1 and FifthSlots2
+measured 3.37, 3.17 and 3.27 GiB peak, respectively, use cache here,
+future runs on cluster. FifthRecode, FifthChart, FifthOscillators built.
+Next: QS.Proofs.FifthSources proves the five scalar operations in the
+extended lower chart. Use the existing Conic.source through QInsOk.
+FifthRecode.part_eq checks each signed homogeneous part against that
+table, retaining both poles and dropping only b03. Check the same way
+for the two FifthShape tables, rehearse locally assuming just the two
+large eqvT identities. The latter are requested at de4a00a in JOBS.
