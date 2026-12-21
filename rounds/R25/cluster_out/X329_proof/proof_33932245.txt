@@ -1,0 +1,63 @@
+cluster_out.py copy of job 33932245 (request X329/proof), 12-21 09:36 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932245|X329-proof|mit_preemptable|COMPLETED|0:0|00:12:29|00:30:00|2026-12-21T09:18:48|2026-12-21T09:31:17|0|node1292|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X329/proof/slurm-%j.out
+33932245.batch|batch||COMPLETED|0:0|00:12:29||2026-12-21T09:18:48|2026-12-21T09:31:17||node1292|2||16777960K||
+33932245.extern|extern||COMPLETED|0:0|00:12:30||2026-12-21T09:18:48|2026-12-21T09:31:18||node1292|2||||
+
+== Slurm log slurm-33932245.out (2862 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X329/proof/slurm-33932245.out
+host node1292 job 33932245 restart 0 start 2026-12-21T09:18:50-05:00 checkout b448c8263: bash ../in/ORCH-X329-build-572441ccb912b8aa1e5139d4c76efc21376a8592.sh 572441ccb912b8aa1e5139d4c76efc21376a8592 proof
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Build completed successfully (5757 jobs).
+wall 73.22 user 2.84 sys 3.77 peak KiB 873736
+Build completed successfully (5759 jobs).
+wall 32.93 user 1.50 sys 2.27 peak KiB 869620
+✔ [5733/5769] Built QS.Defs.ConicFifthValues (29s)
+✔ [5744/5769] Built QS.Defs.PressureFifthSlots (8.0s)
+✔ [5748/5769] Built QS.Lib.CertProducts (8.7s)
+✔ [5764/5769] Built QS.Lib.CertStep (7.3s)
+✔ [5766/5769] Built QS.Lib.ConicSlots (7.7s)
+✔ [5768/5769] Built QS.Lib.ConicFifth (7.7s)
+Build completed successfully (5769 jobs).
+wall 100.11 user 10.55 sys 5.13 peak KiB 1324068
+✔ [1461/1469] Built QS.Data.FullSpeedTestCert (8.3s)
+✔ [5688/5693] Built QS.Data.FullSpeedTestConvert (10s)
+✔ [5690/5693] Built QS.Data.FullSpeedTestPole (6.8s)
+✔ [5692/5693] Built QS.Proofs.FullSpeedTestChain (10s)
+Build completed successfully (5693 jobs).
+wall 70.30 user 18.45 sys 3.68 peak KiB 1417308
+✔ [4594/4597] Built QS.Statements.ConicFifthSlots (7.4s)
+⚠ [4596/4597] Built QS.Proofs.ConicFifthSlots (6.9s)
+warning: QS/Proofs/ConicFifthSlots.lean:9:8: declaration uses `sorry`
+Build completed successfully (4597 jobs).
+wall 43.34 user 2.90 sys 2.55 peak KiB 1258468
+✔ [5778/5779] Built QS.Data.FullSpeedPivots (14s)
+Build completed successfully (5779 jobs).
+wall 37.63 user 11.76 sys 2.10 peak KiB 1707664
+✔ [4594/4601] Built QS.Lib.ConicType (8.2s)
+✔ [4596/4601] Built QS.Statements.FullSpeedTest (8.1s)
+⚠ [4599/4601] Replayed QS.Proofs.ConicFifthSlots
+warning: QS/Proofs/ConicFifthSlots.lean:9:8: declaration uses `sorry`
+✔ [5790/5791] Built QS.Proofs.FullSpeedTest (7.4s)
+Build completed successfully (5791 jobs).
+wall 53.75 user 5.25 sys 2.85 peak KiB 1333768
+	parsing 138ms
+	process pre-definitions 137ms
+	share common exprs 10.3ms
+	tactic execution 26.6ms
+	tacticAnalysis 24.8ms
+	type checking 5.85s
+	typeclass inference 10.2ms
+wall 27.45 user 9.77 sys 1.00 peak KiB 1788276
+'QS.Conic.eval_fifthPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeed.regular_tests_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeed.inputH_check' depends on axioms: [propext]
+'QS.FullSpeed.inputL_check' depends on axioms: [propext]
+'QS.FullSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall 41.80 user 2.26 sys 2.49 peak KiB 1239068
+X329 572441ccb912b8aa1e5139d4c76efc21376a8592 passed
+rc=0 end 2026-12-21T09:31:16-05:00
+

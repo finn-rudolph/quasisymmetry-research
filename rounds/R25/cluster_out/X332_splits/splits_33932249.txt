@@ -1,0 +1,99 @@
+cluster_out.py copy of job 33932249 (request X332/splits), 12-21 09:36 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932249|X332-splits|mit_preemptable|COMPLETED|0:0|00:37:35|00:45:00|2026-12-21T08:57:49|2026-12-21T09:35:24|0|node1299|2|24G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X332/splits/slurm-%j.out
+33932249.batch|batch||COMPLETED|0:0|00:37:35||2026-12-21T08:57:49|2026-12-21T09:35:24||node1299|2||25166552K||
+33932249.extern|extern||COMPLETED|0:0|00:37:35||2026-12-21T08:57:49|2026-12-21T09:35:24||node1299|2||||
+
+== Slurm log slurm-33932249.out (5804 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X332/splits/slurm-33932249.out
+host node1299 job 33932249 restart 0 start 2026-12-21T08:58:00-05:00 checkout 1ff253894: bash ../in/ORCH-X332-build-0836bd28b4ee851214689efffe43182b003402bc-pool.sh 0836bd28b4ee851214689efffe43182b003402bc
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  PASS
+QS.Lib.PressureSubarc
+✔ [6026/6027] Built QS.Lib.PressureSubarc (41s)
+Build completed successfully (6027 jobs).
+wall 295.84 user 6.52 sys 6.02 peak KiB 1489216
+QS.Proofs.CubicFirstExclusionTaylor
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7110/7111] Built QS.Proofs.CubicFirstExclusionTaylor (53s)
+Build completed successfully (7111 jobs).
+wall 204.88 user 5.81 sys 4.50 peak KiB 1600416
+QS.Lib.ClockEndBalanceBoundedCore
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [7748/7749] Built QS.Lib.ClockEndBalanceBoundedCore (7.9s)
+Build completed successfully (7749 jobs).
+wall 157.77 user 5.42 sys 4.12 peak KiB 1603232
+QS.Lib.ClockEndBalanceBounded
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8047 jobs).
+wall 171.89 user 6.28 sys 4.49 peak KiB 1772840
+QS.Proofs.ClockCurveExclusionLocal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8605 jobs).
+wall 114.64 user 5.33 sys 3.41 peak KiB 1688424
+QS.Proofs.ClockCurveExclusionLocalSix
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8663 jobs).
+wall 106.98 user 5.31 sys 4.19 peak KiB 1673204
+QS.Proofs.ClockCurveExclusionSpin
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8992/8993] Built QS.Proofs.ClockCurveExclusionSpin (14s)
+Build completed successfully (8993 jobs).
+wall 155.91 user 11.10 sys 5.16 peak KiB 1708568
+QS.Proofs.ClockCurveExclusionFullExclude
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8994/8995] Built QS.Proofs.ClockCurveExclusionFullExclude (16s)
+Build completed successfully (8995 jobs).
+wall 143.99 user 5.67 sys 4.52 peak KiB 1663544
+QS.Proofs.ClockCurveExclusionFilters
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (9103 jobs).
+wall 73.90 user 5.66 sys 4.16 peak KiB 1834132
+QS.Proofs.ClockCurveExclusion
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9250/9251] Built QS.Proofs.ClockCurveExclusion (11s)
+Build completed successfully (9251 jobs).
+wall 148.95 user 5.72 sys 4.71 peak KiB 1656832
+QS.Proofs.CubicFirstExclusion
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11002/11003] Built QS.Proofs.CubicFirstExclusion (23s)
+Build completed successfully (11003 jobs).
+wall 170.58 user 6.68 sys 5.42 peak KiB 1559276
+axioms
+'QS.ClockCurve.Curve.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 62.15 user 6.00 sys 4.79 peak KiB 1626836
+'QS.PressureData.RegularOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.CompatibleOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.ParticularThrough.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.ActiveThroughAt.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.absentOn_of_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P5.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P5.taylorRowsThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.taylorRowsThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.LowerAlgebraicAt.curvature_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Signed.full_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.half_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.three_quarters_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.spin_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.stationary_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.k_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.bounded_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.bounded_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.local_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Full.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Slow.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+X332 0836bd28b4ee851214689efffe43182b003402bc passed
+rc=0 end 2026-12-21T09:35:23-05:00
+
