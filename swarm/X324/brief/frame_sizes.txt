@@ -1,0 +1,12 @@
+a = 1  shape degree m: terms of (N, L, T) components
+  m=1: Lean [1, 2, 0] sum 3 | referee [1, 2, 0] sum 3 | X313 metric [1, 1, 0] sum 2
+  m=2: Lean [10, 14, 0] sum 24 | referee [10, 14, 0] sum 24 | X313 metric [10, 15, 0] sum 25
+  m=3: Lean [134, 207, 59] sum 400 | referee [134, 207, 59] sum 400 | X313 metric [134, 251, 59] sum 444
+  m=4: Lean [1394, 1684, 687] sum 3765 | referee [1394, 1684, 687] sum 3765 | X313 metric [1394, 2166, 687] sum 4247
+  m=5: Lean [8514, 10163, 4728] sum 23405 | referee [8514, 10163, 4728] sum 23405 | X313 metric None sum -
+a = 2  shape degree m: terms of (N, L, T) components
+  m=1: Lean [1, 2, 0] sum 3 | referee [1, 2, 0] sum 3 | X313 metric [1, 1, 0] sum 2
+  m=2: Lean [24, 23, 4] sum 51 | referee [24, 23, 4] sum 51 | X313 metric [24, 31, 4] sum 59
+  m=3: Lean [263, 292, 110] sum 665 | referee [263, 292, 110] sum 665 | X313 metric [263, 422, 110] sum 795
+  m=4: Lean [2160, 2177, 1001] sum 5338 | referee [2160, 2177, 1001] sum 5338 | X313 metric [2160, 3054, 1001] sum 6215
+  m=5: Lean [11700, 12183, 6350] sum 30233 | referee [11700, 12183, 6350] sum 30233 | X313 metric None sum -
