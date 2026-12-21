@@ -1,4 +1,4 @@
-STATUS 07:19 | now: 23F application, jets 33926464 pending | since last: all 19 pivot and input checks passed, M330 and ConicFifth built | next: conditional build then proof REQ
+STATUS 07:22 | now: URGENT: REQ X329/proof 572441c in worktree JOBS, afterok 33926464 | since last: conditional application and local axiom checks pass | next: monitor both jobs
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -45,3 +45,11 @@ on U=B11=0. Use the actual 19π numerators and raw tests directly
 via fifthPoly. Local scratch test as one file with just the jet
 coefficients (no column checks) and all the pivot checks 10.31 s,
 1744816 KiB peak, inputH_check and inputL_check use propext only.
+
+572441c is the full 23F proof candidate. Conditional scratch run (Local.lean,
+three kernel jet equalities as parameters, all nineteen other combinations)
+passed, standard axioms on FullSpeedTest_of. Sole inherited sorryAx on
+FullSpeedTest.proof is the call to ConicFifthSlots.proof (19π). Test driver
+--small proof passed too. The full targeted builds and axiom checks remain.
+X330 took the three shared files (ConicFifth, ConicSlots, conic_pivots.py)
+unchanged at 3fb3df7. X328 can reuse p5Rows when convenient.

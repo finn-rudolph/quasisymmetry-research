@@ -24,3 +24,28 @@ axioms only. Nonzero exit leaves a check unverified. Please return the Slurm log
 and X329-*.log under
 `../out/X329/jets/run-80b662a41afab174fce90ffa47ae982ed83fe276/`.
 Keep the private build for the pivot and proof check.
+
+## proof
+
+Request afterok:33926464 (jets). This stage copies the jets run's private
+cache. Keep that run until this one succeeds. Stage the driver and archive
+of `lean-pressure` at 572441ccb912b8aa1e5139d4c76efc21376a8592 as for jets.
+Run from the root of the repository
+
+```bash
+bash swarm/X329/cluster/build.sh 572441ccb912b8aa1e5139d4c76efc21376a8592 proof
+```
+
+One node, 2 cores, 16 GiB, 30 min, preemptible. Workstation test with
+`bash swarm/X329/cluster/build.sh --small proof` passed (first column
+and library, chain and 19π axiom reports). A separate rehearsal in scratch
+compiled the remaining argument including all the pivot checks, with the
+three large column checks as explicit hypotheses.
+
+Expected result is `X329 <rev> passed`. Lake should reuse the six lower
+columns. The driver also profiles FullSpeedPivots. The axiom report for
+`QS.FullSpeedTest_of` must only use the three standard axioms. The
+inherited `sorryAx` of `QS.ConicFifthSlots.proof` is expected in
+`QS.FullSpeedTest.proof` at this revision. A nonzero exit means the proof
+still needs verification. Return the Slurm log and X329-*.log under
+`../out/X329/proof/run-572441ccb912b8aa1e5139d4c76efc21376a8592/`.
