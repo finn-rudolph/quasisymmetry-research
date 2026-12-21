@@ -1,0 +1,20 @@
+cluster_out.py copy of job 33881820 (request ORCH/checkM282), 12-20 20:56 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33881820|ORCH-checkM282|mit_preemptable|FAILED|127:0|00:02:22|12:00:00|2026-12-20T20:51:03|2026-12-20T20:53:25|0|node1928|16|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkM282/slurm-%j.out
+33881820.batch|batch||FAILED|127:0|00:02:22||2026-12-20T20:51:03|2026-12-20T20:53:25||node1928|16||44022928K||
+33881820.extern|extern||COMPLETED|0:0|00:02:22||2026-12-20T20:51:03|2026-12-20T20:53:25||node1928|16||||
+
+== Slurm log slurm-33881820.out (896 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkM282/slurm-33881820.out
+host node1928 job 33881820 restart 0 start 2026-12-20T20:51:06-05:00 checkout ae3734643: mkdir -p $HOME/orcd/pool/orch/tmp/checkM282 && export TMPDIR=$HOME/orcd/pool/orch/tmp/checkM282 && bash swarm/ORCH/cluster/pressure_merged.sh M282 7f753b7148cf1cae346418573acc7bb639f5dcf1 audit "" pool
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH/checkM282 7f753b7148cf1cae346418573acc7bb639f5dcf1, attempt run-33881820-0
+Private project in pool/out/ORCH/checkM282/run-33881820-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33835183, 16 threads, address limit (KiB) unlimited
+/usr/bin/time: cannot run ./check.sh: No such file or directory
+Command exited with non-zero status 127
+check wall 0.00 s, user 0.00 s, system 0.00 s, largest process RSS 948 KiB
+rc=127 end 2026-12-20T20:53:25-05:00
+
