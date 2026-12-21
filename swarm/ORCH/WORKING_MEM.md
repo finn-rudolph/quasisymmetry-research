@@ -40,6 +40,8 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     X328/jets 33925534 → X328/proof 33926360 (afterok), X329/jets 33926464, X330/jets 33926466. M330 merged into
     X328, X329 and X330. 33884030's `check.log` is in scratch, not in pool beside its project.
   - **X331** (A, assembly, 0-1) since 07:39 and **X332** (NL2b steps 1–2: splits and 25F, 2-3) since 07:41, Astra xhigh.
+  - **25E's high cubic (`¬ActiveAt s 3 3`) is unused** by X331's assembly (25F disposes of both cubics). If its proof
+    (NL2b N6) costs extra for that conjunct, dropping it reopens a frozen row: ask the user.
   - **Next proof writers:** P19π when X324's NL1b is READY; merge 1 of NL2b (`lvl` in `Curve`, ≥ 5.4 h cluster) after m4
     (33921400) and the user's view (NL2b §5.4 departs from decision 5's wording "a weaker structure beside Curve");
     then NL2b steps 4–5 (25E, 25C, 26′).
