@@ -1,4 +1,4 @@
-STATUS 08:55 | now: waiting for 33932242 and 33932243 | since last: quota issue resolved, ORCH resubmitted both, skip combined | next: inspect kernel profiles and axiom report
+STATUS 09:36 | now: URGENT: REQ X328/jac in worktree JOBS, afterok 33932242 | since last: 2-line smaller Jacobian cutoff verified on first column | next: compare full target and check proof
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
@@ -10,6 +10,8 @@ X328/jets (33925534) at ba5dd32 and X328/proof (33926360, 09e82f3) both absent f
 Replayed generators on the merged branch. 418,101 and 98,889 bytes, exact registered hashes. No forbidden hits, no register problems across 4,799 Lean files. X329 and X330 started from the interface at ea4a2f8.
 
 Watcher 08:34 reported 33925534 FAILED in 10 s and 33926360 CANCELLED. The quota failed during extraction. ORCH freed space and resubmitted both as 33932242 and 33932243. Skip the combined request. New single-cache alternative at 48cbafe runs the combined stage using the original proof archive at 09e82f3. It builds and prints axioms before profiling both checks, uses a fresh directory, and moves the copied cache into place only on success. Its small rehearsal passed. Workstation test cluster/conditional.sh passed with exactly the two large checks as explicit hypotheses. See cluster/conditional.txt.
+
+Jets running since about 08:57. Pressure guide requests a same-target comparison for long checks if there is an easy speedup. Measured in Python that jacO (m−1) in bfO gives the same rows and quotients. The corresponding change in rep_bf passes with standard axioms (cluster/jac.sh --small). The benchmark uses the original source and private, read-only access to the jets oleans. Leave PressureInputShape intact absent a coordinated rebuild.
 
 ## Interface for T2 and T3
 

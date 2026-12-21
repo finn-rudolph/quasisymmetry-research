@@ -84,3 +84,4 @@ report).
 | 12-21 06:55 | X328/jets | REQ | - | M1: check and profile all six 26C lower jets at ba5dd32 (2 cores, 192 GiB, 3 h). See worktree cluster/README.md (swarm/X328/cluster/README.md) |
 | 12-21 07:08 | X328/proof | REQ | - | After X328/jets (afterok:33925534), cached 26C proof, pivots profile and axiom audit at 09e82f3 (2 cores, 16 GiB, 30 min). See worktree cluster/README.md (swarm/X328/cluster/README.md) |
 | 12-21 08:49 | X328/combined | REQ | - | Instead of retrying jets and proof separately, stage driver at 48cbafe on archive 09e82f3, combined stage. One cache, 2 cores, 192 GiB, 3 h. Skip if already resubmitted. (swarm/X328/cluster/README.md) |
+| 12-21 09:36 | X328/jac | REQ | - | M1 comparison afterok 33932242 (jets ~40 min). Two-line change to jacO cutoff already proved in scratch. Driver jac.sh at 5d8a6ff on existing ba5dd32 jets cache, no copy. 2 cores, 192 GiB, 90 min. (swarm/X328/cluster/README.md) |
