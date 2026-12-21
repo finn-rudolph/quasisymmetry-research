@@ -1,0 +1,4 @@
+'QS.Fifth.of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.of_p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.exclude_arc' depends on axioms: [propext, Classical.choice, Quot.sound]

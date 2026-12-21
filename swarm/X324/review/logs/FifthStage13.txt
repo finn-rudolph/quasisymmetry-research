@@ -1,0 +1,1 @@
+'QS.Fifth.Arithmetic.Speed1.advance3' depends on axioms: [propext, Classical.choice, Quot.sound]

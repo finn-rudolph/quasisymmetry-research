@@ -1,0 +1,41 @@
+FifthCatalog1.lean b4d1f846c4b504a2676cedc51ab0321544e8baf5e0faa665fb7c87cf67776429
+FifthForms1.lean 35e44ad857715d0909e1f8fa0bedef9b45d7e617018a3fe65e0dc29a65414934
+FifthCatalog2.lean df553944c4279346a3d06c6b156a3ae62fe05ee43859ca8855b8a0e1225b5b04
+FifthForms2.lean a65c842c00ef1115f75637e6314c59a163298d52e2c28699e27f7b3e766d6861
+  type 1 qSB3  degree 5 atoms   14 terms    40 agree
+  type 1 SG5   degree 5 atoms    6 terms    76 agree
+  type 1 S4    degree 4 atoms    5 terms    38 agree
+  type 1 RSB4  degree 4 atoms   25 terms   175 agree
+  type 1 SJ4   degree 4 atoms    5 terms    52 agree
+  type 1 V4_N  degree 4 atoms   65 terms  1394 agree
+  type 1 V4_L  degree 4 atoms   75 terms  1684 agree
+  type 1 V4_t  degree 4 atoms   55 terms   687 agree
+  type 1 V3_N  degree 3 atoms   24 terms   134 agree
+  type 1 V3_L  degree 3 atoms   30 terms   207 agree
+  type 1 V3_t  degree 3 atoms   18 terms    59 agree
+  type 1 V2_N  degree 2 atoms    6 terms    10 agree
+  type 1 V2_L  degree 2 atoms    8 terms    14 agree
+  type 1 V2_t  degree 2 atoms    0 terms     0 agree
+  type 1 V1_N  degree 1 atoms    1 terms     1 agree
+  type 1 V1_L  degree 1 atoms    2 terms     2 agree
+  type 1 V1_t  degree 1 atoms    0 terms     0 agree
+  type 1: upper constants present in the 17 fields: g50 g41 g32 g23 g14 g05 I6 a2 b2 a4 b4
+  type 2 qSB3  degree 5 atoms   18 terms    46 agree
+  type 2 SG5   degree 5 atoms    6 terms    76 agree
+  type 2 S4    degree 4 atoms    5 terms    38 agree
+  type 2 RSB4  degree 4 atoms   45 terms   181 agree
+  type 2 SJ4   degree 4 atoms    5 terms    52 agree
+  type 2 V4_N  degree 4 atoms   70 terms  2160 agree
+  type 2 V4_L  degree 4 atoms   65 terms  2177 agree
+  type 2 V4_t  degree 4 atoms   55 terms  1001 agree
+  type 2 V3_N  degree 3 atoms   28 terms   263 agree
+  type 2 V3_L  degree 3 atoms   30 terms   292 agree
+  type 2 V3_t  degree 3 atoms   18 terms   110 agree
+  type 2 V2_N  degree 2 atoms    6 terms    24 agree
+  type 2 V2_L  degree 2 atoms    8 terms    23 agree
+  type 2 V2_t  degree 2 atoms    4 terms     4 agree
+  type 2 V1_N  degree 1 atoms    1 terms     1 agree
+  type 2 V1_L  degree 1 atoms    2 terms     2 agree
+  type 2 V1_t  degree 1 atoms    0 terms     0 agree
+  type 2: upper constants present in the 17 fields: g50 g41 g32 g23 g14 g05 I6 a2 b2 a4 b4
+PASS. All 34 BaseCheck fields equal the independent disk.py shapes and sources (b03 = 0). Control: removing any one atom breaks its field.

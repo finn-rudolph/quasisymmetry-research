@@ -1,0 +1,9 @@
+QS.Fifth.of_base : QS.Fifth.BaseCheck → QS.ConicFifthSlots
+QS.ConicFifthSlots is declared in module QS.Statements.ConicFifthSlots
+QS.Pressure.FifthValues.H is declared in module QS.Defs.ConicFifthValues
+QS.Pressure.FifthSlots is declared in module QS.Defs.PressureFifthSlots
+QS.Fifth.of_base is declared in module FifthBase
+QS.Pressure.P5 is declared in module QS.Defs.PressureRows
+QS.Pressure.Q is declared in module QS.Defs.PressureRows
+QS.Pressure.shape is declared in module QS.Defs.PressureShape
+'QS.Fifth.of_base' depends on axioms: [propext, Classical.choice, Quot.sound]

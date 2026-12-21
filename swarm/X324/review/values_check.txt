@@ -1,0 +1,7 @@
+lean-pressure/QS/Defs/ConicFifthValues.lean sha256 6fee86a1dcda86188a545dfac95ad6e9b18a17f9fef98ddabf53b1a7272380d1
+raw 1 [('H', 388), ('L', 496)]
+  type 1 H: Lean 388 terms / 270, disk.py 388 terms: equal
+  type 1 L: Lean 496 terms / 540, disk.py 496 terms: equal
+raw 2 [('B', 90)]
+  type 2 B: Lean 90 terms / 60, disk.py 90 terms: equal
+PASS. Frozen FifthValues H, L, B equal disk.py raw tests in all constants.

@@ -1,0 +1,52 @@
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:112:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  part ?l ?m (?P - ?Q)
+in the target expression
+  hom y (d.k l) (0 - η d ω l) (plus noTerms s (-1) m) = part l m (-P)
+
+d : PressureData
+S : Set ℝ
+a : ℕ
+A ω : ℝ
+y : ℕ → ℝ
+ctx : Frame d S a A ω y
+s o : Tab
+P : Poly
+hs : Valid ctx s P
+h : testEq o (plus noTerms s (-1)) = true
+m : ℕ
+hm : m ≤ 5
+l : ℝ
+hl : l ∈ S
+⊢ hom y (d.k l) (0 - η d ω l) (plus noTerms s (-1) m) = part l m (-P)
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:180:40: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:180:43: warning: This simp argument is unused:
+  Ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:180:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:180:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/claude-1000/s/540343430912/scratchpad/tree/swarm/X324/FifthSourceJet.lean:236:42: error: unsolved goals
+d : PressureData
+S : Set ℝ
+a : ℕ
+A ω : ℝ
+y : ℕ → ℝ
+ctx : Frame d S a A ω y
+n : ℕ
+⊢ (MvPolynomial.C fun x => ↑n) = ↑n
+'QS.Fifth.SourceJet.Valid.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.SourceJet.Valid.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.SourceJet.Valid.rot' depends on axioms: [propext, Classical.choice, Quot.sound]

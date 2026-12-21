@@ -1,0 +1,8 @@
+Diag14cut506 rc=0 ok 3s peak_rss=1.65GB
+Diag14advT rc=0 ok 3s peak_rss=1.65GB
+Diag14advJT rc=0 ok 3s peak_rss=1.65GB
+Diag14advHF rc=143 STOPPED_2.7GB 15s peak_rss=2.58GB
+Diag14kE4 rc=0 ok 6s peak_rss=2.13GB
+Diag14kG4 rc=143 STOPPED_2.7GB 9s peak_rss=2.66GB
+Diag14kJ4 rc=143 STOPPED_2.7GB 9s peak_rss=2.63GB
+Diag14kC4 rc=143 STOPPED_2.7GB 10s peak_rss=2.77GB
