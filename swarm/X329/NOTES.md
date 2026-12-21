@@ -1,4 +1,4 @@
-STATUS 07:11 | now: URGENT: REQ X329/jets 80b662a in worktree JOBS | since last: Q2 kernel test passed with chart correction | next: solve the lower pivots and connect M330
+STATUS 07:13 | now: URGENT: REQ X329/jets 80b662a in worktree JOBS, WAIT M330 | since last: solved the sixteen pivots in scratch | next: shared 19π interface for X330 and X329
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -13,3 +13,11 @@ compute the same three terms as before. This shared file causes a rebuild
 when integrated. Keep X328 and X330 on their existing revisions for their
 own jobs. First-column test with the fix 3.83 s wall, 1473728 KiB peak.
 The request uses the X328 driver at ba5dd32 with the names changed.
+
+M330 needed now (CertStep, FullSpeedTest*). Please tell X330 I am
+providing QS.Lib.ConicFifth with the reindexing into Conic.base and D3
+uniqueness. Proposed API QS.Conic.fifthPoly p for any p using fewer than
+22 slots (incl. raw tests), QS.Conic.eval_fifthPoly h (p := p) hb giving
+eval (base ...) (fifthPoly p) = eval (Pressure.FifthValues.point ...) p
+for hb : Products.below 22 p = true. Applications need eval_below for
+M330's raw tests at pt1. Both B13 and B31 pivots appear dispensable in 23F.
