@@ -1,4 +1,4 @@
-STATUS 07:51 | now: committing session 2 (REVIEW_1 items 2, 4, 5, 6 and the CALCULATIONS note) | since last: generators shared (projected_common, projected_bivar), data regenerated and replayed, CertLayout split, chains rebuilt, lane uses replayed, axioms and static check ok | next: commit, result.md, sync
+STATUS 07:58 | now: done | since last: session 2 committed (72af271): REVIEW_1 items 2, 4, 5, 6 and the CALCULATIONS note; replay at the commit ok, roots built together, axioms and static check ok; result.md written | next: none (lane ends)
 
 # M330 notes
 
