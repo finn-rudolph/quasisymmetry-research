@@ -37,8 +37,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
   - **Cleanups:** X326 (one join library, Astra xhigh, 0-1, 5 h) since 05:58; X327 (dead text, 2-3, 4 h) since 05:59.
-  - **Asked of the user** (NL1a): P5 at 19π's interface (recommended); generated constants of 19π in
-    `QS/Defs/ConicFifthValues.lean` (1,036 lines; a new use of Defs).
+  - **The user, 06:18:** 19π does **not** assume P5 (try it first; put P5 back only if that proof fails); the
+    generated constants of 19π go in `QS/Defs/ConicFifthValues.lean` (one Defs register row). X324 told; it writes
+    the NL1a section "19π without P5". After X325's review, resume X325 (HOWTO: Codex resume) to redraft 19π.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
 - **Open with the user:**
