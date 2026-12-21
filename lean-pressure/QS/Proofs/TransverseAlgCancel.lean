@@ -31,10 +31,6 @@ theorem cancel_log (h : Ends L f) (hi : i ≠ 0) (e : shift L i f = g)
     (hg : L g = 0) : L f = 0 :=
   cancel_shift (stop_log h) hi (by rw [← shift_diff,e,hg])
 
-theorem cancel_log₂ (h : Ends L f) (hi : i ≠ 0) (e : shift L i f = g)
-    (hg : L (L g) = 0) : L (L f) = 0 :=
-  cancel_log (stop_log h) hi (by rw [← shift_diff,e]) hg
-
 theorem shift_one (h : Ends L f) (e : shift L 1 f = g)
     (hg : L g = 0) : f = g := by
   have t := cancel_log h (by decide) e hg

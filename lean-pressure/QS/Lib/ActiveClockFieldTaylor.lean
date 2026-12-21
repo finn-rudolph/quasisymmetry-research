@@ -128,10 +128,6 @@ theorem clock_transcendental (hg : 0 < d.profiles.g) (s : ℝ) :
 theorem k_mem (d : PressureData) (s : ℝ) : taylorAt d.k s ∈ d.curvatureField s :=
   subset_adjoin ℂ _ ⟨0, series_zero d.k s⟩
 
-theorem jets_le (d : PressureData) (s : ℝ) (b : ℕ) :
-    d.curvatureJetField s b ≤ d.curvatureField s :=
-  adjoin_le_iff.mpr (Set.image_subset_range _ _ |>.trans (subset_adjoin ℂ _))
-
 theorem curvature_le (d : PressureData) (s : ℝ) :
     d.curvatureField s ≤ d.curvatureClockField s :=
   adjoin_le_iff.mpr ((Set.subset_insert _ _).trans (subset_adjoin ℂ _))

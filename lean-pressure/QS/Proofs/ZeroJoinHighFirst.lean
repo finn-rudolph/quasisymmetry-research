@@ -10,7 +10,7 @@ public section
 namespace QS.Meridian.High
 
 namespace Point
-variable (b : Point)
+variable (b : Point 0)
 
 theorem force_radial (ha : b.data.A = 0) :
     b.r*b.k + 2*(b.n*b.r) = b.X b.C - (-b.X b.pressure*b.data.I)*(b.r^2)^2 := by
@@ -54,9 +54,9 @@ theorem first : b.data.quad b.T ≠ 0 := by
 
 end Point
 
-theorem Join.quad_visible {b : Join} {x : E3} (hx : x ∈ b.S) :
+theorem Join.quad_visible {b : Join 0} {x : E3} (hx : x ∈ b.S) :
     Visible b.f x ((terms b.f).quad (along b.f.T)) :=
-  let a : Point := ⟨b,x,hx⟩
+  let a : Point 0 := ⟨b,x,hx⟩
   a.pair.quad.visible.mp a.first
 
 end QS.Meridian.High

@@ -62,16 +62,6 @@ theorem poly_nonzero {p : Plane} (hp : s.top k p ≠ 0) (F₁ : ℝ) :
   have h₂ := sub_lt_sub_right (mul_lt_mul_of_pos_right hw s.strength_pos) (s.A^2)
   exact quad_const h₁ h₂ (h u ⟨hu,hu'.trans hv'⟩) (h v ⟨hv,hv'⟩) (h w ⟨hv.trans hw,hw'⟩)
 
-theorem top_aligned :
-    s.top k (direction (pitchQ d k d.t₀)) ≠ 0 := by
-  let q := pitchQ d k d.t₀
-  have he : s.zeta k (direction q) = 0 := by
-    change s.F * (pitchA d d.t₀ * (q / slopeNorm q - 1 / slopeNorm q * q)) = 0
-    ring
-  change s.top k (direction q) ≠ 0
-  rw [top,he,mul_zero,add_zero]
-  exact mul_ne_zero (div_ne_zero one_ne_zero (slopeNorm_pos q).ne') s.strength_pos.ne'
-
 include hv hk
 
 theorem zeta_end {p : Plane} (hp : p ≠ 0) (hv' : p.2 = 0) : s.zeta k p ≠ 0 := by

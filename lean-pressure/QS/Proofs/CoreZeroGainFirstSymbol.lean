@@ -41,10 +41,6 @@ theorem Cong.advect (p : r.Basic f) (q : r.Sm g) (d : r.Match (r.d f) (-g))
     ((smAct s (smAct b p.sm)).add (smAct (r.frame.sBracket b s) p.sm))
     (smAct b (smAct s p.sm)) (comm_eq b s p.sm).flip
 
-theorem Cong.derivLow (p : r.Mild 1 f) (q : r.Mild 1 (act X f))
-    (t : r.Sm a) (s : r.frame.Smooth X) : r.Cong 1 (act X (a*f)) 0 :=
-  ((Cong.low q).deriv p t s).eq (mul_zero _)
-
 theorem smNegTwo (r : Run) : r.Sm (-2:Field) := contDiffOn_const (c := (-2:ℝ))
 theorem smTwo (r : Run) : r.Sm (2:Field) := contDiffOn_const (c := (2:ℝ))
 

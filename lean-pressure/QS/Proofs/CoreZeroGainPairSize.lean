@@ -51,9 +51,5 @@ theorem cost_neg (h : (0-f) =O[sweep] a) : f =O[sweep] a := by
   rw [zero_sub] at h
   simpa only [Pi.neg_apply,neg_neg] using! h.neg_left
 
-theorem complex_mul (f g : CSig) : sizeC (f*g) = sizeC f * sizeC g := by
-  funext x
-  exact norm_mul _ _
-
 end
 end QS.CoreZero.Orbit

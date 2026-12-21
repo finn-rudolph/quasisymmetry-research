@@ -66,13 +66,6 @@ theorem n_exact (p : Input K) (v : ℕ → ℂ) (j : ℂ) (hj : j^2 = -1)
   rw [he,← PowerSeries.algebraMap_apply,← mul_assoc,
     mul_right_comm (4:PowerSeries K) _ (ι (3/4:ℂ)),hc]
 
-/-- Interface for the corrected V row in 13. -/
-theorem residual_identity (p : Input K) (v : ℕ → ℂ) (j : ℂ) (hj : j^2 = -1)
-    (_hn : v 2*v 3 = 1) (hd : p.d = algebraMap ℂ K (profileD v))
-    (hh : p.h = algebraMap ℂ K (profileH v)) (hf : p.Flow) :
-    ∃ c : K, c ≠ 0 ∧ nSource p j v = PowerSeries.C c * p.residual :=
-  ⟨_,(map_ne_zero_iff _ (algebraMap ℂ K).injective).mpr (by norm_num),n_exact p v j hj hd hh hf⟩
-
 end
 
 end QS.ParticularAlg.Fast.Branch.Signed.StarSeries

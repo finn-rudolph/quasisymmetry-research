@@ -10,18 +10,20 @@ identities of smooth coefficients to the domain of mixed jets. -/
 
 namespace QS.Meridian.High.Point
 
+variable {A₀ : ℝ}
+
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable {b : Point} {u v : E3 → ℝ} {a c : b.Q}
+variable {b : Point A₀} {u v : E3 → ℝ} {a c : b.Q}
 
 /-- a is the mixed jet of u. -/
-structure Rel (b : Point) (a : b.Q) (u : E3 → ℝ) : Prop where
+structure Rel (b : Point A₀) (a : b.Q) (u : E3 → ℝ) : Prop where
   smooth : ContDiffOn ℝ ∞ u b.U
   eq : b.ofFun smooth = a
 
-theorem rel (b : Point) (hu : ContDiffOn ℝ ∞ u b.U) : b.Rel (b.ofFun hu) u := ⟨hu,rfl⟩
+theorem rel (b : Point A₀) (hu : ContDiffOn ℝ ∞ u b.U) : b.Rel (b.ofFun hu) u := ⟨hu,rfl⟩
 
 namespace Rel
 

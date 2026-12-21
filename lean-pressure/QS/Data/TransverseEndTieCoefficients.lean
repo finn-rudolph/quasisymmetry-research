@@ -58,17 +58,6 @@ theorem Flow.tiep2 (h : Flow z) :
   ring
 
 set_option maxHeartbeats 2000000 in -- expand the derivative of the defect identity
-theorem Flow.tiep3 (h : Flow z) :
-    z.D^[3] z.p = (((-48/343) * z.p ^ 4 + (32/49) * z.p ^ 2 * (z.D^[0] z.tieA)) +
-    ((-4/7) * z.p * (z.D^[1] z.tieA) + (-4/7) * (z.D^[0] z.tieA) ^ 2 + (z.D^[2] z.tieA))) := by
-  rw [Function.iterate_succ_apply',h.tiep2]
-  simp only [h.der.add,h.der.mul,h.der.neg,h.der.ofNat,h.der.div_ofNat,h.der.pow,
-    Nat.reduceAdd,Nat.reduceSub,zero_add,add_zero,zero_mul,mul_zero,pow_one,
-    Nat.cast_one,Nat.cast_ofNat,Function.iterate_succ_apply',Function.iterate_zero_apply,
-    h.tieDp,h.tieDt]
-  ring
-
-set_option maxHeartbeats 2000000 in -- expand the derivative of the defect identity
 theorem Flow.tiet1 (h : Flow z) :
     z.D^[1] z.T = ((8/7) * z.p * z.T + (z.D^[0] z.tieB)) := by
   rw [Function.iterate_succ_apply',Function.iterate_zero_apply]

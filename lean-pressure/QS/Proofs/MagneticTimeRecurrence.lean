@@ -71,12 +71,6 @@ theorem contDiffOn_jac {U : Set E3} {B : E3 → E3} (hU : IsOpen U) (hB : ContDi
     ((EuclideanSpace.proj a : E3 →L[ℝ] ℝ).contDiff.comp_contDiffOn h1)
   exact contDiffOn_const.mul h2
 
-/-- The components of `aₙ` are smooth on `U`. -/
-theorem contDiffOn_lieCoeff_apply {U : Set E3} {B : E3 → E3} (hU : IsOpen U)
-    (hB : ContDiffOn ℝ ∞ B U) (n : ℕ) (a : Fin 3) :
-    ContDiffOn ℝ ∞ (fun y => lieCoeff B n y a) U :=
-  (EuclideanSpace.proj a : E3 →L[ℝ] ℝ).contDiff.comp_contDiffOn (contDiffOn_lieCoeff hU hB n)
-
 /-- `X₁ = DB` entrywise. -/
 theorem jac_one (B : E3 → E3) (y : E3) (a b : Fin 3) :
     jac B 1 y a b = fderiv ℝ B y (EuclideanSpace.single b 1) a := by

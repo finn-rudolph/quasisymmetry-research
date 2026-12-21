@@ -12,9 +12,9 @@ namespace QS.Meridian.Fixed.Scale
 open Filter Topology
 open scoped ContDiff
 
-variable {b : Scale}
+variable {b : Scale .zero}
 
-noncomputable def balance (b : Scale) (z : E3) := b.f.b z * b.w z + b.H z + b.W z
+noncomputable def balance (b : Scale .zero) (z : E3) := b.f.b z * b.w z + b.H z + b.W z
 
 namespace Pick
 
@@ -33,10 +33,10 @@ theorem balance_zero : p.Seen b.balance 0 :=
   (((p.w.mul b.speed).add p.h).add p.weighted).congr (fun _ _ => rfl) p.first
 
 private theorem seen_T_mul {g j : E3 → ℝ} {r t : ℂ} (hg : p.Seen g r)
-    (ht : p.Seen (along b.f.T g) t) (hj : b.Inv j) :
+    (ht : p.Seen (along b.f.T g) t) (hj : High.Inv b.f b.U j) :
     p.Seen (along b.f.T (fun z => j z * g z))
       ((along b.f.T j p.point : ℂ) * r + (j p.point : ℂ) * t) := by
-  have hd : b.Inv (along b.f.T j) :=
+  have hd : High.Inv b.f b.U (along b.f.T j) :=
     ⟨b.reg.smooth_along b.reg.smooth_T hj.smooth, fun _ hz =>
       b.reg.inv_along hj.smooth hj.eq hz (b.reg.equiv_T hz)⟩
   refine ((hg.mul hd).add (ht.mul hj)).congr ?_ rfl

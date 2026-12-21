@@ -150,9 +150,6 @@ theorem rad_mono (b : Background) (hu : u ∈ b.I) (hv : v ∈ b.I) (i : Bool)
 theorem Disk.width_pos (d : b.Disk t) (hv : v ∈ b.I) (hl : v ≤ t) : 0 < b.width v :=
   add_pos (d.rad_pos hv hl _) (d.rad_pos hv hl _)
 
-theorem width_mono (b : Background) (hu : u ∈ b.I) (hv : v ∈ b.I) (h : u ≤ v) :
-    b.width u ≤ b.width v := add_le_add (b.rad_mono hu hv _ h) (b.rad_mono hu hv _ h)
-
 theorem face_peak (hv : v ∈ b.I) (hx : x ∈ b.face i v) : b.LeafPeak x := by
   have hc := b.fill.equilibrium
   have h (y) (hy : y ∈ b.level v) : b.side i y ≤ b.side i x :=

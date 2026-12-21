@@ -57,27 +57,6 @@ theorem system_of_map (D : K → K) (h : ∀ a, D (φ a) = φ (f.act a)) :
   rw [← f.data_map φ (12+(i+1)),f.act_spin i hi,map_add,map_mul,map_sub,
     ← h,f.data_map,f.data_map,f.data_map]
 
-/-- At the original site these equations are unconditional. -/
-theorem local_system : System f.act f.tick (param u) f.localData :=
-  f.system_of_map (RingHom.id u.Loc) f.act (fun _ => rfl)
-
-/-- The leading second-pair term in the fourth row. -/
-theorem second_leading {A B : ℂ} (p : u.Polar f.r 2 A B) :
-    let y := f.dataAt φ
-    let a := φ (baseMap u A)*φ f.back^2
-    let b := φ (baseMap u B)*φ f.tick^2
-    f.contribution φ 4 (part second 4 2 jet_N_0) = 96*y 0*y 2^4*(
-      (y 4-1)*a*(y 6-2*y 5^2-3*y 5-1) -
-      (y 4+1)*b*(y 6-2*y 5^2+3*y 5-1))*φ (param u)^2 := by
-  obtain ⟨ha,hb⟩ := f.second_pair φ p
-  dsimp only
-  unfold contribution
-  rw [f.read_part φ n_second]
-  simp only [nSecond,down,up,Harmonic.X,Harmonic.U,Harmonic.D,Harmonic.n,Harmonic.j,
-    Harmonic.beta,Edge.prod,Edge.sum,Formula.val,val_power,ha,hb,show (2:ℤ).toNat = 2 by decide]
-  push_cast
-  ring
-
 end Site.Fibre
 end
 end QS.ClockExclusion

@@ -78,8 +78,8 @@ theorem hasFDerivAt_x (o e y : E3) :
 theorem fderiv_x_apply {o e : E3} (he : ‖e‖ = 1) (y ξ : E3) :
     fderiv ℝ (fun y => ‖rotationField o e y‖ ^ 2) y ξ = 2 * inner ℝ (rperp o e y) ξ := by
   rw [(hasFDerivAt_x o e y).fderiv]
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-    crossLeftCLM_apply, smul_eq_mul]
+  simp only [smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+    crossLeftCLM_apply]
   rw [rotationField, inner_cross_cross_unit he, inner_rperp_eq, real_inner_comm ξ e]
   ring
 
@@ -105,7 +105,7 @@ theorem fderiv_rho_apply {o e : E3} (he : ‖e‖ = 1) {y : E3} (hR : rotationFi
   rw [(hasFDerivAt_rho hR).fderiv]
   have h2 := fderiv_x_apply (o := o) he y ξ
   rw [(hasFDerivAt_x o e y).fderiv] at h2
-  rw [ContinuousLinearMap.smul_apply, h2, Real.sqrt_sq (norm_nonneg _), smul_eq_mul]
+  rw [smul_apply, h2, Real.sqrt_sq (norm_nonneg _), smul_eq_mul]
   field_simp
 
 theorem differentiableAt_rho {o e y : E3} (hR : rotationField o e y ≠ 0) :
@@ -239,9 +239,68 @@ theorem accel_eq {V : Set E3} {B : E3 → E3} {p : E3 → ℝ} (hV : IsOpen V)
   rw [e, hH.fderiv]
   have hanti := inner_fderiv_sub_inner_fderiv B y (B y) w
   rw [hbal y hy, ← fderiv_eq_inner_gradient] at hanti
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [add_apply, smul_apply,
     ContinuousLinearMap.comp_apply, innerSL_apply_apply, smul_eq_mul, two_smul]
   rw [real_inner_comm (B y) (fderiv ℝ B y w)] at hanti
   linarith
+
+section Leaf
+
+variable {V : Set E3} {B : E3 → E3} {s : E3 → ℝ} {o e : E3} {t₀ : ℝ}
+
+/-- M305's `top_point` (J1): at the highest point of the leaf along `e`, `r⊥ ⊥ ∇s`. -/
+theorem top_point (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
+    (hreg : ∀ x ∈ V, gradient s x ≠ 0)
+    {X₀ : ℝ × ℝ → E3} (hX : IsJointChart (leaf V s t₀) B s X₀) (hcpt : IsCompact (leaf V s t₀))
+    (he : ‖e‖ = 1) :
+    ∃ y ∈ leaf V s t₀, inner ℝ (rperp o e y) (gradient s y) = 0 := by
+  let z := fun y : E3 => inner ℝ e (y - o)
+  have hz : ∀ y, HasFDerivAt z (innerSL ℝ e) y := by
+    intro y
+    have := (innerSL ℝ e).hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const o)
+    rw [ContinuousLinearMap.comp_id] at this
+    exact this
+  have hzc : Continuous z := by fun_prop
+  obtain ⟨y, hy, hmax⟩ := hcpt.exists_isMaxOn ⟨X₀ 0, chart_mem hX 0⟩ hzc.continuousOn
+  refine ⟨y, hy, ?_⟩
+  have hperp : ∀ ξ, inner ℝ (gradient s y) ξ = 0 → inner ℝ e ξ = 0 := by
+    intro ξ hξ
+    have := lagrange hV hs hreg hX hy (hz y).differentiableAt (Or.inl fun y' hy' => hmax hy') hξ
+    rwa [(hz y).fderiv, innerSL_apply_apply] at this
+  have he' := eq_smul_of_perp (hreg y hy.1) hperp
+  have hrp := inner_rperp_axis (o := o) he y
+  have h3 := congrArg (fun v => inner ℝ (rperp o e y) v) he'
+  rw [hrp, inner_smul_right] at h3
+  have hc : inner ℝ e (gradient s y) / ‖gradient s y‖ ^ 2 ≠ 0 := by
+    intro h0
+    rw [h0, zero_smul] at he'
+    have : ‖e‖ = 0 := by rw [he']; simp
+    rw [he] at this; exact one_ne_zero this
+  exact (mul_eq_zero.1 h3.symm).resolve_left hc
+
+/-- M305's `x_not_const` (J1): off the axis, `ρ²` is not constant on a compact leaf. -/
+theorem x_not_const (hV : IsOpen V) (hs : ContDiffOn ℝ ∞ s V)
+    (hreg : ∀ x ∈ V, gradient s x ≠ 0)
+    {X₀ : ℝ × ℝ → E3} (hX : IsJointChart (leaf V s t₀) B s X₀) (hcpt : IsCompact (leaf V s t₀))
+    (he : ‖e‖ = 1) (hR : ∀ y ∈ leaf V s t₀, rotationField o e y ≠ 0) (c : ℝ) :
+    ¬ ∀ y ∈ leaf V s t₀, ‖rotationField o e y‖ ^ 2 = c := by
+  intro hc
+  obtain ⟨y, hy, htop⟩ := top_point (o := o) hV hs hreg hX hcpt he
+  have hperp : ∀ ξ, inner ℝ (gradient s y) ξ = 0 → inner ℝ (rperp o e y) ξ = 0 := by
+    intro ξ hξ
+    have := lagrange_const hV hs hreg hX hy (differentiableAt_x o e y)
+      (fun y' hy' => by
+        show ‖rotationField o e y'‖ ^ 2 = ‖rotationField o e y‖ ^ 2
+        rw [hc y' hy', hc y hy]) hξ
+    rw [fderiv_x_apply he] at this
+    linarith
+  have h1 := eq_smul_of_perp (hreg y hy.1) hperp
+  have h3 : inner ℝ (rperp o e y) (rperp o e y) = 0 := by
+    have := congrArg (fun v => inner ℝ v (rperp o e y)) h1
+    rw [this, inner_smul_left, real_inner_comm (rperp o e y) (gradient s y), htop]; simp
+  rw [inner_rperp_self he] at h3
+  exact hR y hy (norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h3))
+
+end Leaf
 
 end QS.IsodynamicJoin

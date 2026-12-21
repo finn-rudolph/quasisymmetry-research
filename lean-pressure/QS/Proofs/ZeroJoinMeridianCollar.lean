@@ -30,7 +30,7 @@ structure Meridian.Adapted (f : Meridian) (U V : Set E3) (Ψ s : E3 → ℝ) (A 
   actualSmooth : ∀ x ∈ U, ContDiffAt ℝ ∞ f.pair (Ψ x)
   nonzero : ∀ x ∈ U, gradient Ψ x ≠ 0
 
-namespace ZeroJoinSetting
+namespace JoinSetting
 
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
@@ -42,12 +42,12 @@ private theorem scalar_iso {r : ℝ → ℝ} {u v : ℝ} (hr : HasDerivAt r v u)
   refine ContinuousLinearMap.ext fun y => ?_
   simp [ContinuousLinearEquiv.unitsEquivAut_apply]
 
-variable (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+variable (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
 include h
 
 /-- The pairing expressed as a smooth function of the primitive near its joining value. -/
 theorem pairing_profile {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ α : ℝ → ℝ, α c = 0 ∧ (∀ᶠ u in 𝓝 c, ContDiffAt ℝ ∞ α u) ∧
+    ∃ α : ℝ → ℝ, α c = A t₀ ∧ (∀ᶠ u in 𝓝 c, ContDiffAt ℝ ∞ α u) ∧
       ∀ x ∈ leaf V s t₀, ∀ᶠ y in 𝓝 x, α (Ψ y) = A (s y) := by
   obtain ⟨r, hr, hd, hΨ⟩ := h.action.radial
   have ho := h.band.label.interval_open
@@ -55,17 +55,17 @@ theorem pairing_profile {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
   have h0 : r t₀ = c := by
     obtain ⟨x, hx, hs⟩ := h.band.label.image_eq.symm ▸ h.mem
     rw [← hc x ⟨hx, hs⟩, hΨ x hx, hs]
-  obtain ⟨L, hL⟩ := scalar_iso (hd t₀ h.mem) h.speed_ne_zero
+  obtain ⟨L, hL⟩ := scalar_iso (hd t₀ h.mem) h.speed
   have hrt := hr.contDiffAt ht
   let H := hrt.toOpenPartialHomeomorph r hL (by simp)
   have hs : t₀ ∈ H.source := hrt.mem_toOpenPartialHomeomorph_source _ _
   have hu : r t₀ ∈ H.target := H.map_source hs
   have hleft : H.symm (r t₀) = t₀ := H.left_inv hs
   rw [← h0]
-  refine ⟨A ∘ H.symm, by rw [Function.comp_apply, hleft, h.pairing_zero], ?_, ?_⟩
+  refine ⟨A ∘ H.symm, by rw [Function.comp_apply, hleft], ?_, ?_⟩
   · have hnear : ∀ᶠ t in 𝓝 t₀, t ∈ I ∧ a t ≠ 0 :=
       (eventually_mem_set.mpr ht).and
-        ((h.action.speed_smooth.continuousOn.continuousAt ht).eventually_ne h.speed_ne_zero)
+        ((h.action.speed_smooth.continuousOn.continuousAt ht).eventually_ne h.speed)
     have hi : Tendsto H.symm (𝓝 (r t₀)) (𝓝 t₀) := by
       simpa only [ContinuousAt, hleft] using H.continuousAt_symm hu
     filter_upwards [H.open_target.mem_nhds hu, hi.eventually hnear] with u hut hu'
@@ -93,12 +93,12 @@ theorem grad_eq_on_leaf {x : E3} (hx : x ∈ leaf V s t₀) :
 
 theorem grad_ne_on_leaf {x : E3} (hx : x ∈ leaf V s t₀) : gradient Ψ x ≠ 0 := by
   rw [h.action.speed x hx.1, hx.2]
-  exact smul_ne_zero h.speed_ne_zero (h.band.label.regular _ hx.1)
+  exact smul_ne_zero h.speed (h.band.label.regular _ hx.1)
 
 /-- The collar works for both signs and the entire joining torus. The central level
 of the averaged primitive in it is exactly the original joining leaf. -/
 theorem meridian_collar {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ (α : ℝ → ℝ) (r : ℝ), 0 < r ∧ α c = 0 ∧
+    ∃ (α : ℝ → ℝ) (r : ℝ), 0 < r ∧ α c = A t₀ ∧
       (Meridian.reference o e Ψ α).Adapted (thickening r (leaf V s t₀)) V Ψ s A ∧
       ∀ x ∈ thickening r (leaf V s t₀), orbitMean o e Ψ x = c ↔ x ∈ leaf V s t₀ := by
   set S := leaf V s t₀
@@ -139,5 +139,5 @@ theorem meridian_collar {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     orbitMean_rotatePoint h.unit o Ψ, hψ.mono hs', fun _ hx => (hs hx).2.2.2.1,
     fun _ hx => (hs hx).2.2.2.2.1, fun _ hx => (hs hx).2.2.2.2.2.2⟩
 
-end ZeroJoinSetting
+end JoinSetting
 end QS

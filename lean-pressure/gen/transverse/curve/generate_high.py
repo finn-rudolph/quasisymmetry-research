@@ -29,6 +29,9 @@ variable [CharZero F] [Algebra ℂ F] [Algebra ℝ F] [IsScalarTower ℝ ℂ F]
 
 '''
 indices=[(k,n,i) for i in range(4,9) for k,n in zip(('Ric','Q','C'),'xvu') if i<8 or n!='u']
+# Keep the full input table. At order seven only the angular solution
+# enters the later solves and residuals.
+solves=[(k,n,i) for k,n,i in indices if i!=7 or n=='u']
 extra=[('N',4),('M',5),('M',6),('N',6),('M',7),('M',9)]
 def source():
     inputs=vars()
@@ -44,7 +47,7 @@ structure Moments (w : Frame F) (c : Profile) : Prop where
         s+=f'  {k}{i} : moment{k}{i} w c = 0\n'
     file('Moments','Coefficients',s+'\n')
     s=inputs+'\nnamespace Values\n\n\n'
-    for k,n,i in indices:
+    for k,n,i in solves:
         if n=='u' and i==4:continue
         key=slot(n,i)
         s+=f'def {key} (w : Frame F) (c : Profile) : F :=\n    {render(solv[key])}\n\n'
@@ -69,7 +72,7 @@ def solve():
         ds=sorted(set(n.rstrip('L') for n in used if n in names))
         if 'H' in used:ds.append('u4')
         return [n for n in ds if n in done]
-    for k,n,i in indices:
+    for k,n,i in solves:
         key=n+str(i)
         if i==4 and n=='u':
             q='w.L (w.u.coeff 4) = 0'

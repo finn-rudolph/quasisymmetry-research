@@ -74,16 +74,11 @@ theorem proj_axis (e : E3) : projSkew (crossLeftCLM e) = 0 := by
 theorem sAxis : c.Smooth c.axisField := axial.contDiff.comp_contDiffOn c.sdk
 theorem sLoss : c.Smooth c.loss := projSkew.contDiff.comp_contDiffOn c.sdk
 theorem sHelic : c.Smooth c.helic := c.prod c.sK c.sAxis
-theorem sSpin : c.Smooth c.spin := c.prod c.sT c.sAxis
-
 theorem loss_eq (x : E3) (X : VF) :
     c.loss x (X x) = D X c.b.K x - cross (c.axisField x) (X x) := by
   change (c.dk x - crossLeftCLM (c.axisField x)) (X x) = _
   rw [sub_apply, crossLeftCLM_apply]
   rfl
-
-theorem sLossEntry {X Y} (hx : c.Smooth X) (hy : c.Smooth Y) :
-    c.Smooth (c.lossEntry X Y) := c.prod hy (c.sLoss.clm_apply hx)
 
 theorem small_helic : c.Small c.helic := by
   have h : c.Small (dot c.b.K (axial ∘ c.remainder)) :=

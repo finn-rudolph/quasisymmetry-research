@@ -11,8 +11,7 @@ zero. Here:
 - `suppOk`: a kernel check that every variable of a code lies in a given list;
 - `derivStep`: if `checkDeriv 0 0 rates P Q` and the variables of `P` are rate variables or constants, then
   `eval Q = δ (eval P)` for every derivation `δ` with `δ (x v) = eval (rate v)` and `δ (x c) = 0` on the
-  constants. Nothing is assumed about variables that do not occur in `P` (the top of a jet chain);
-- `eval_guard`, `eval_const`: the values of the guard `x a x b - 1` and of a constant. -/
+  constants. Nothing is assumed about variables that do not occur in `P` (the top of a jet chain). -/
 
 @[expose] public section
 
@@ -104,18 +103,5 @@ theorem derivStep (rates : List (ℕ × CPoly)) (consts : List ℕ) (n : ℕ) {P
     rcases List.mem_append.mp (suppOk_spec hs j hd') with h | h
     · exact hconst j h
     · exact absurd h hj
-
-/-- The value of the guard polynomial `x a x b - 1`. -/
-theorem eval_guard (x : ℕ → A) {a b : ℕ} (hab : a ≠ b) :
-    eval x [(-1, 0), (1, 256 ^ a + 256 ^ b)] = x a * x b - 1 := by
-  have hd : digit (256 ^ a) b < 255 := by
-    simp [digit_unit a b, Ne.symm hab]
-  simp only [eval_cons, eval_nil, mono_zero, mono_add_unit x _ b hd, mono_unit]
-  push_cast
-  ring
-
-/-- The value of a constant. -/
-theorem eval_const (x : ℕ → A) (c : ℤ) : eval x [(c, 0)] = c := by
-  simp [mono_zero]
 
 end QS.RowLift

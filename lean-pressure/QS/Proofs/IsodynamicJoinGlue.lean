@@ -3,20 +3,19 @@ module
 public import QS.Defs.IsodynamicTests
 public import QS.Defs.IsodynamicSlabs
 public import QS.Defs.IsodynamicModes
-public import QS.Proofs.ZeroJoinHighUniform
+public import QS.Proofs.ZeroJoinHighJoin
 public import QS.Proofs.ZeroJoinHighLink
 public import QS.Proofs.ZeroJoinMeridianInputs
 public import QS.Proofs.ZeroJoinSlab
-import QS.Proofs.NonzeroJoinCauchy
 import QS.Proofs.ZeroJoinTorus
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Order.LeftRightNhds
 
-/-! Lane M317. Glue between X318's isodynamic objects (`QS.Defs.Isodynamic*`) and companion
-34's meridian objects, for B4.4b and B4.4c. The first block is X318's `fit.lean`
-(swarm/X318/fit.lean), made public. Then: the speed at the join (M287 §1.3 A2, from the
-adapted reference), the centre value, and the conversion of the high-mode tests and of
-Proposition B into the Cartesian mode bounds of 34's summation `eq_zero_on_slab_of_modes`. -/
+/-! Relate the frozen isodynamic definitions to the common join library.
+X318's fit lemmas identify the reference, jets and four visibility tests.
+`Core.join` supplies the geometry for the tests and the pressure increment.
+`fixed_modes` converts Proposition B into the Cartesian estimate required
+by the summation in `ZeroJoinLocal`. -/
 
 public section
 
@@ -90,53 +89,44 @@ theorem rotates (core : d.Core) : ∀ x ∈ d.S, ∀ φ, rotatePoint d.o d.e φ 
   rotatePoint_mem_leaf core.action.action core.unit core.action.label_invariant
     (eqOn_of_matchesRotationToAllOrders core.flat)
 
-/-- 34's `Uniform` from the core, an adapted reference, the inputs and the tests. -/
-theorem uniform (core : d.Core) (ha : d.Adapted α U) (h : d.Inputs α U c r σ)
-    (vis : ∀ x ∈ d.S, d.Tests α x) :
-    Meridian.High.Uniform (ref d α) d.S (cthickening r d.S) U
-      (joinSlab d.S d.o d.e d.Ψ c r σ)
-      (d.K - rotationField d.o d.e) d.B d.Ψ (currentDefect d.B d.Φ) := by
-  have div := NonzeroJoin.divergence_sub_rotation core.band.label.isOpen
-    core.action.action core.action.solenoidal d.o d.e
-  exact ⟨inputs_ref core ha h, fun _ _ hx => rotatePoint_mem_joinSlab core.unit (rotates core) hx,
-    fun z hz => div z (ha.subset hz), core.band.label.compact _ core.mem, ha.inside,
-    fun x hx => (tests_iff x).mp (vis x hx)⟩
+theorem compact (core : d.Core) : IsCompact d.S := core.band.label.compact _ core.mem
 
-/-! ## Centre, speed -/
+/-- The joining data for 34 and B4.4 require the same nonzero speed. -/
+theorem Core.setting (core : d.Core) (speed : d.a d.t₀ ≠ 0) :
+    JoinSetting d.V d.B d.p d.s d.I d.Φ d.K d.Ψ d.A d.a d.o d.e d.t₀ :=
+  ⟨core.band, core.action, core.unit, core.mem, speed, core.flat⟩
 
-/-- The action primitive is constant on the joining leaf. -/
-theorem center (core : d.Core) : ∃ c, d.Center c := by
-  obtain ⟨ψr, -, -, hψr⟩ := core.action.radial
-  exact ⟨ψr d.t₀, fun x hx => by rw [hψr x hx.1, hx.2]⟩
-
-/-- The joining leaf is nonempty (it has a joint chart). -/
-theorem S_nonempty (ok : d.Valid) : d.S.Nonempty := by
-  obtain ⟨Y, hY⟩ := ok.leaves.chart
-  have h : Y 0 ∈ Set.range Y := Set.mem_range_self 0
-  rw [hY.range_eq] at h
-  exact ⟨Y 0, h⟩
-
-/-- **M287 §1.3 A2 (regular join).** An adapted reference has nonzero actual flux gradient
-on the joining leaf, so the phase speed `a` does not vanish there (`action.speed`). This
-route is X318's note 2; it replaces M287's Lagrange-multiplier argument. -/
-theorem speed_ne_zero (ok : d.Valid) (ha : d.Adapted α U) : d.a d.t₀ ≠ 0 := by
-  intro h0
-  obtain ⟨x, hx⟩ := S_nonempty ok
-  have h := ok.action.speed x hx.1
-  rw [hx.2, h0, zero_smul] at h
-  exact ha.nonzero x (ha.inside hx) h
+/-- The chart for the isodynamic branches has orbit parameter 1. -/
+@[expose] noncomputable def Core.join (core : d.Core) (orb : d.Orbit) (speed : d.a d.t₀ ≠ 0)
+    (hc : d.Center c) (ha : d.Adapted α U) (jets : d.Jets α) {A₀ : ℝ} (hα : α c = A₀) :
+    Meridian.High.Join A₀ where
+  V := d.V
+  B := d.B
+  p := d.p
+  s := d.s
+  I := d.I
+  Φ := d.Φ
+  K := d.K
+  Ψ := d.Ψ
+  A := d.A
+  a := d.a
+  o := d.o
+  e := d.e
+  t := d.t₀
+  c := c
+  α := α
+  U := U
+  setting := core.setting speed
+  orbit := by
+    obtain ⟨Y, M, N, hY, hYo⟩ := orb
+    exact ⟨Y, M, N, 1, hY, hYo⟩
+  hc := hc
+  ha := hα
+  adapted := adapted_ref core ha
+  inside := ha.inside
+  jets := fun x hx i => jets x hx i
 
 /-! ## Cartesian mode bounds -/
-
-/-- **High modes.** The four tests on the joining leaf and the inputs on one side give
-34's high-mode estimate (`Uniform.cartesian`). -/
-theorem high_modes (core : d.Core) (ha : d.Adapted α U) (h : d.Inputs α U c r σ)
-    (vis : ∀ x ∈ d.S, d.Tests α x) :
-    ∃ k : ℕ, ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
-      (∀ y ∈ joinSlab d.S d.o d.e d.Ψ c r σ ε, ∀ i, |(d.K - rotationField d.o d.e) y i| ≤ M) →
-      ∀ x ∈ joinSlab d.S d.o d.e d.Ψ c r σ ε, ∀ i, ∀ n : ℤ, n ≠ 0 → (k : ℤ) ≤ |n| →
-        ‖azimuthalMode d.o d.e (d.K - rotationField d.o d.e) x i n‖ ≤ η * M / (n : ℝ) ^ 2 :=
-  (uniform core ha h vis).cartesian
 
 /-- An elementary power estimate: `C F^(5/4) ≤ w F` once `0 ≤ F ≤ (w/C)^4`. -/
 theorem rpow_five_quarters_le {C w F : ℝ} (hC : 0 < C) (hw : 0 ≤ w) (hF : 0 ≤ F)
@@ -154,7 +144,7 @@ theorem rpow_five_quarters_le {C w F : ℝ} (hC : 0 < C) (hw : 0 ≤ w) (hF : 0 
   nlinarith
 
 /-- **Fixed modes.** Proposition B on one side (at the loss 1/4) and the inputs give
-each fixed nonzero mode as `o(F)` in Cartesian components, as 34's `zeroJoin_fixed_mode`.
+each fixed nonzero mode as `o(F)` in Cartesian components, as in `JoinSetting.fixed_mode`.
 Uses 34's `Inputs.transfer` on the three scalar modes `y`, `normal`, `u` of `modeSize`. -/
 theorem fixed_modes (core : d.Core) (ha : d.Adapted α U) (h : d.Inputs α U c r σ) {n : ℤ}
     (hB : ∀ τ > (0 : ℝ), ∃ C > (0 : ℝ), ∃ ε₀ > 0, ∀ ε ∈ Set.Ioc 0 ε₀,

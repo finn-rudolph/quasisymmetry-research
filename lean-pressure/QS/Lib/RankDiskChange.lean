@@ -425,10 +425,6 @@ theorem dv_natCast (k : ℕ) : dv (k : Poly) = 0 := by
 theorem scalar_two : scalar 2 = (2 : Poly) := by
   rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, scalar_natCast]; norm_num
 
-theorem axial_X : axial d.X = -(scalar d.c.b * axial d.s) := by
-  simp only [scalar, axial, ← map_mul, ← map_neg]
-  congr 1; funext l; simp [Data.X]
-
 theorem increment_eq (m : ℕ) (f : ℝ → ℝ) : d.increment m f =
     scalar (m : ℝ) * axial d.K * (axial (deriv f) + (scalar (m : ℝ) + 1) * scalar d.c.b *
       axial d.s * axial f) * u ^ (m - 1) -

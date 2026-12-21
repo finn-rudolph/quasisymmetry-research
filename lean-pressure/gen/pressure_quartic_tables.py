@@ -11,8 +11,9 @@ The script mirrors exactly the Lean tables of
      43 T7; rates4 = M190's rates and D P6 = P7, D T6 = T7; consts4 adds 31-34, 38, 39),
   `QS/Lib/PressureQuarticChain.lean` (`aStage`, `bStage`, `Ft`, `c43O`: the stages of `beforeFree d 4 (shape d 3)`
      with M205's eager `mulR`),
-  `QS/Lib/PressureQuarticTrunc.lean`, `PressureQuarticChainU.lean` (`ufO`, `mulRU`, `WOf`, `PuOfU`, `PvOfU`,
-     `puStage`, `pvStage`: the two entries of Pu, Pv from F modulo u^2, u^3).
+  `QS/Lib/PressureQuarticTrunc.lean` (`ufO`, `mulRU`, `WOf`, `PuOfU`, `PvOfU`). The Python functions
+     `puStage`, `pvStage` assemble the entries from F modulo u^2, u^3. The Lean replay in
+     `PressureQuarticSplit.lean` checks the components separately.
 
 Stages (F = beforeFree d 4 (shape d 3), X3 = M205's shape d 3, PUX, PVX = M205's Pu, Pv of X3 at degree 3):
   tt4 = 4^-1 hc4(u PUX + v PVX)        (computed in Lean, no literal)

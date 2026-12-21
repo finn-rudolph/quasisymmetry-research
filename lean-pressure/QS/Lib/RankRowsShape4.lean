@@ -94,13 +94,6 @@ theorem cf_l₄_of_ne {i j : ℕ} (h : i + j ≠ 4) : coeff (l₄ d) i j = 0 := 
 
 theorem cf_l₄_40 : coeff (l₄ d) 4 0 = 0 := cf_integralV_zero _ _
 
-theorem cf_l₄_31 : coeff (l₄ d) 3 1 = coeff (d.areaResidual (Z₄ d)) 3 0 := by
-  have e : coeff (l₄ d) 3 1 = fun l => coeff (degreePart (d.areaResidual (Z₄ d)) (4 - 1)) 3 0 l /
-      (((0 : ℕ) : ℝ) + 1) := cf_integralV_succ _ 3 0
-  rw [e, cf_degreePart, if_pos (by norm_num)]
-  funext l
-  simp
-
 theorem cf_l₄_22 : coeff (l₄ d) 2 2 = fun l => coeff (d.areaResidual (Z₄ d)) 2 1 l / 2 := by
   have e : coeff (l₄ d) 2 2 = fun l => coeff (degreePart (d.areaResidual (Z₄ d)) (4 - 1)) 2 1 l /
       (((1 : ℕ) : ℝ) + 1) := cf_integralV_succ _ 2 1

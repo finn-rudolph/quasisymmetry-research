@@ -28,8 +28,6 @@ def lower (j i : ℕ) : Wave := fun t => r.jets (j-1) i t + r.mass (j-1) i
 theorem jets_pos (j i t) : 0 ≤ r.jets j i t := jetNorm_nonneg _
 theorem cJets (j i) : ContinuousOn (r.jets j i) time :=
   (r.hw.continuous_jet (r.hz.base i) j).continuousOn
-theorem cLower (j i) : ContinuousOn (r.lower j i) time :=
-  (r.cJets _ _).add continuousOn_const
 theorem lower_pos (j i t) : 0 ≤ r.lower j i t :=
   add_nonneg (r.jets_pos _ _ _) (r.positive _ _)
 

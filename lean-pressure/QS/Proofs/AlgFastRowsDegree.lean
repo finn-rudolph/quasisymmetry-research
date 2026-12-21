@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.ParticularAlgResonance
+public import QS.Proofs.ParticularAlgVariation
 import Mathlib.Tactic.Ring
 
 /-! The two remaining spin slots cost three orders each. Work with

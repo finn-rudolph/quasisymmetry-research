@@ -50,28 +50,5 @@ theorem second_source {A B : ℂ} (p : u.Polar f.r 2 A B) :
   push_cast
   ring
 
-/-- Leading first-pair terms. Only the tilt can vary in the growing
-coefficient to first order around X = 1. -/
-theorem first_leading {A B : ℂ} (p : u.Polar f.r 1 A B) :
-    let y := f.dataAt φ
-    let a := φ (baseMap u A)*φ f.back
-    let b := φ (baseMap u B)*φ f.tick
-    let r := (y 4-1)*a+(y 4+1)*b
-    let h := φ (param u)
-    f.contribution φ 2 (part first 2 1 jet_M_0) = 6*y 2^3*r*mFactor.val y*h ∧
-    f.contribution φ 4 (part first 4 1 jet_N_0) = 24*y 0*y 2^4*r*nFactor.val y*h := by
-  have he : pair.val (f.dataAt φ) =
-      (f.dataAt φ 4-1)*(φ (baseMap u A)*φ f.back) +
-      (f.dataAt φ 4+1)*(φ (baseMap u B)*φ f.tick) := by
-    obtain ⟨ha,hb⟩ := f.first_pair φ p
-    simp only [pair,down,up,Harmonic.X,Edge.sum,Edge.prod,Formula.val,ha,hb,
-      Int.cast_neg,Int.cast_one,sub_eq_add_neg]
-  dsimp only
-  unfold contribution
-  rw [f.read_part φ m_first,f.read_part φ n_first]
-  simp only [mFirst,nFirst,Edge.prod,Formula.val,he,val_power,Harmonic.j,Harmonic.n,
-    Int.cast_ofNat,show (1:ℤ).toNat = 1 by decide,pow_one]
-  constructor <;> ring
-
 end
 end QS.ClockExclusion.Site.Fibre

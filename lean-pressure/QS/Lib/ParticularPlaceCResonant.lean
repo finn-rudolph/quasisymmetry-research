@@ -32,21 +32,6 @@ theorem CIdentity.equal (hc : CIdentity h c x p Y)
   rw [equal_value] at he
   linear_combination -he / 216
 
-theorem CIdentity.regular (hc : CIdentity h c x p Y)
-    (l : Scale h v x⁻¹) (hk : v k = 1) (hx : 1 < v x)
-    (hp : HasLimit v (x⁻¹ * p) 1) (hd : HasLimit v (x⁻¹ * (h.diff x / x)) 1)
-    (hy : HasLimit v Y T) (hK' : HasLimit v (k ^ 2) K) :
-    14 * K * T - 13 * K * c 35 + 37 * c 2 = 0 := by
-  obtain ⟨z, hk0, hz⟩ := residue_unit h l.place hk
-  have h1 : h.diff 1 = 0 := by simpa using h.diff_const 1
-  have hu := l.finite_chart (c := c) (y := 0) (T := T) (b := 0) hx hk0 hz hp
-    (by simpa using hy) hd (by simp [h1, HasLimit])
-  have he := hu.vanish c_bound_reg hc
-  rw [reg_value] at he
-  rw [hK'.unique (hk0.pow l.place 2) l.place]
-  have hh : z ^ 2 * z⁻¹ ^ 2 = 1 := by rw [← mul_pow, mul_inv_cancel₀ hz, one_pow]
-  linear_combination z ^ 2 * he / 24 - 37 * c 2 * hh
-
 theorem CIdentity.fractional (hc : CIdentity h c x p Y)
     (l : Scale h v x⁻¹) (hk : v k = 1) (hx : 1 < v x)
     (hp : HasLimit v (x⁻¹ * p) 1) (hd : HasLimit v (x⁻¹ * (h.diff x / x)) 1)

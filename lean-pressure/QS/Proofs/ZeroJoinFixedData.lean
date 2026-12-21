@@ -1,10 +1,13 @@
 module
 
 public import QS.Proofs.ZeroJoinFixedModes
+public import QS.Proofs.ZeroJoinHighLink
 
-/-! Normalize on a sequence of shrinking slabs. An ultrafilter takes all bounded limits
-simultaneously, even for new points selected by maximizing a test function on each slab.
-We use a and w = Xa in place of y and Pd in the list of six variables. -/
+/-! Fixed frequencies. Both arguments normalize six modes on shrinking slabs,
+take simultaneous limits with an ultrafilter and select new points on each slab.
+The central pairing determines the six fields. At zero pairing use a and Xa,
+at nonzero pairing use y and Pd. The latter case also has a pressure increment
+G whose critical points detect zeros of H. -/
 
 @[expose] public section
 
@@ -13,10 +16,34 @@ namespace QS.Meridian.Fixed
 open Set Filter Topology Metric
 open scoped ContDiff
 
-noncomputable def fields (f : Meridian) (v : E3 → E3) (H : E3 → ℝ) : Fin 6 → E3 → ℝ :=
-  ![f.a v, f.d v, f.u v, along f.X (f.a v), H, fun z => f.A z * along f.X (f.u v) z]
+inductive Branch where
+  | zero
+  | nonzero
 
-structure Family where
+variable {k : Branch}
+
+/-- Extra geometric information used in the nonzero-pairing branch. -/
+structure Contact (f : Meridian) (C U : Set E3) (c : ℝ) where
+  pairing : f.pair c ≠ 0
+  iso : ∀ z ∈ C, f.ψ z = c → (High.terms f).H z = 0
+  G : E3 → ℝ
+  smooth_G : ContDiffOn ℝ ∞ G U
+  level_G : ∀ z ∈ C, f.ψ z = c → G z = 0
+  normal_G : ∀ z ∈ C, f.ψ z = c → (along f.X G z = 0 ↔ (High.terms f).β z = 0)
+  touch : ∀ z ∈ U, along f.T G z = 0 → (High.terms f).H z = 0
+
+def Conditions (k : Branch) (f : Meridian) (C U : Set E3) (c : ℝ) : Type :=
+  match k with
+  | .zero => PLift (f.pair c = 0)
+  | .nonzero => Contact f C U c
+
+noncomputable def fields (k : Branch) (f : Meridian) (v : E3 → E3) (H : E3 → ℝ) :
+    Fin 6 → E3 → ℝ :=
+  match k with
+  | .zero => ![f.a v, f.d v, f.u v, along f.X (f.a v), H, fun z => f.A z * along f.X (f.u v) z]
+  | .nonzero => ![f.y v, f.d v, f.u v, along f.P (f.d v), H, along f.P (along f.P (f.d v))]
+
+structure Family (k : Branch) where
   f : Meridian
   v : E3 → E3
   H : E3 → ℝ
@@ -31,16 +58,16 @@ structure Family where
   n : ℤ
   hn : n ≠ 0
   side : τ = 1 ∨ τ = -1
-  zero : f.pair c = 0
+  conditions : Conditions k f C U c
   data : Inputs f S C U D v B Ψ H
   slab : ∀ ε, D ε = {z ∈ C | τ * (f.ψ z - c) ∈ Icc 0 ε}
   inv : ∀ ε, ∀ z ∈ D ε, ∀ φ, rotatePoint f.o f.e φ z ∈ D ε
   shrink : ∀ᶠ ε in 𝓝[>] (0:ℝ), D ε ⊆ interior C
-  base : ∀ z ∈ C, f.ψ z = c → v z = 0
+  div : ∀ z ∈ U, divergence v z = 0
 
 namespace Family
 
-variable (b : Family)
+variable (b : Family k)
 
 theorem reg : b.f.Regular b.U := b.data.regular
 theorem sub (ε : ℝ) : b.D ε ⊆ b.U := (b.data.slabs.subset ε).trans b.data.slabs.inside
@@ -53,18 +80,24 @@ theorem compact (ε : ℝ) : IsCompact (b.D ε) := by
     (h.preimage_isClosed_of_isClosed b.data.slabs.compact.isClosed isClosed_Icc)
     (fun _ hz => hz.1)
 
-theorem smooth (i : Fin 6) : ContDiffOn ℝ ∞ (fields b.f b.v b.H i) b.U := by
+theorem smooth (i : Fin 6) : ContDiffOn ℝ ∞ (fields k b.f b.v b.H i) b.U := by
   have h := b.data.unknowns
-  fin_cases i
+  cases k <;> fin_cases i
   · exact h.a.smooth
   · exact h.d.smooth
   · exact h.u.smooth
   · exact b.reg.smooth_along b.reg.smooth_X h.a.smooth
   · exact h.defect.smooth
   · exact h.weighted.smooth
+  · exact h.y.smooth
+  · exact h.d.smooth
+  · exact h.u.smooth
+  · exact h.e.smooth
+  · exact h.defect.smooth
+  · exact b.reg.smooth_along b.reg.smooth_P h.e.smooth
 
 noncomputable def F := amplitude b.D b.v
-noncomputable def y (i : Fin 6) := fields b.f b.v b.H i
+noncomputable def y (i : Fin 6) := fields k b.f b.v b.H i
 noncomputable def state (M : ℝ) (z : E3) (i : Fin 6) := coeff b.f b.n M (b.y i) z
 
 theorem state_cont (M : ℝ) : ContinuousOn (b.state M) b.U :=
@@ -72,16 +105,21 @@ theorem state_cont (M : ℝ) : ContinuousOn (b.state M) b.U :=
 
 end Family
 
-structure Scale extends Family where
+structure Scale (k : Branch) extends Family k where
   l : Ultrafilter ℝ
   small : (l : Filter ℝ) ≤ 𝓝[>] (0:ℝ)
   M : ℝ → ℝ
-  pos : ∀ᶠ ε in (l : Filter ℝ), 0 < M ε ∧ toFamily.F ε ≤ M ε
+  loss : ℝ
+  loss_pos : 0 < loss
+  loss_le : loss ≤ 1 / 2
+  pos : ∀ᶠ ε in (l : Filter ℝ), 0 < M ε ∧ toFamily.F ε ^ (3 / 2 - loss) ≤ M ε
   bound : ∀ᶠ ε in (l : Filter ℝ), ∀ z ∈ D ε, ‖toFamily.state (M ε) z‖ ≤ 1
 
 namespace Scale
 
-variable (b : Scale)
+abbrev contact (b : Scale .nonzero) : Contact b.f b.C b.U b.c := b.conditions
+
+variable (b : Scale k)
 
 noncomputable abbrev filt := (b.l : Filter ℝ)
 noncomputable def m (g : E3 → ℝ) (ε : ℝ) := coeff b.f b.n (b.M ε) g
@@ -113,7 +151,7 @@ theorem compact_lim {E : Type} [TopologicalSpace E] [T2Space E] [Nonempty E] {K 
 
 namespace Scale.Pick
 
-variable {b : Scale} (p : b.Pick)
+variable {b : Scale k} (p : b.Pick)
 
 noncomputable def point := limUnder b.filt p.x
 noncomputable def val (g : E3 → ℝ) := limUnder b.filt (fun ε => b.m g ε (p.x ε))
@@ -140,7 +178,16 @@ theorem level : b.f.ψ p.point = b.c := by
       (hs.mono fun _ h => h.1) (hs.mono fun _ h => h.2)
   exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (by rcases b.side with h | h <;> simp [h]))
 
-theorem pairing : b.f.A p.point = 0 := by rw [A, p.level, b.zero]
+theorem pairing {b : Scale .zero} (p : b.Pick) : b.f.A p.point = 0 := by
+  rw [A, p.level]
+  exact (show PLift (b.f.pair b.c = 0) from b.conditions).down
+
+theorem pairing_ne {b : Scale .nonzero} (p : b.Pick) : b.f.A p.point ≠ 0 := by
+  rw [A, p.level]
+  exact b.contact.pairing
+
+theorem H_zero {b : Scale .nonzero} (p : b.Pick) : (High.terms b.f).H p.point = 0 :=
+  b.contact.iso _ p.point_spec.1 p.level
 
 theorem lim_field (i : Fin 6) :
     Tendsto (fun ε => b.m (b.y i) ε (p.x ε)) b.filt (𝓝 (p.val (b.y i))) := by

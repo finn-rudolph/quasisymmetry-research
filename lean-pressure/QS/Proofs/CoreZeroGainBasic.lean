@@ -92,12 +92,6 @@ theorem basicDT : r.Basic (r.d r.tang) :=
   Basic.dadd (r.basicU.mul (r.fixed_sm r.sP₁)) (r.basicZ.mul (r.fixed_sm r.sP₂))
     (r.basicU.dmul r.basicDU (r.fixed_sm r.sP₁)) (r.basicZ.dmul r.basicDZ (r.fixed_sm r.sP₂))
 
-theorem basicSource : r.Basic r.sourceV :=
-  ((((r.basicDT.mul (r.fixed_sm (r.frame.sSpeed.inv fun _ h => r.frame.speed_ne h))).add
-    (r.basicT.mul (r.fixed_sm (r.smDiv r.frame.sT)))).add
-    (r.basicV.mul (r.fixed_sm (r.smDiv r.frame.sN)))).add
-    (r.basicW.mul (r.fixed_sm (r.smDiv r.frame.sL)))).mul contDiffOn_const
-
 end Run
 
 

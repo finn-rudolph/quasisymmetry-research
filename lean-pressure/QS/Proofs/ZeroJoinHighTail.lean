@@ -51,13 +51,6 @@ theorem mod_R {g : E3 → ℝ} (hn : ∀ j, n j ≠ 0) (hg : s.Test 1 g) (i : �
     rw [pow_succ,mul_assoc,← h₁]
     exact ih (hg.directional s.data.slabs s.data.estimates.rapid s.b.f.smooth_R.contDiffOn)
 
-theorem test_mem {g : E3 → ℝ} (h : g ∈ [s.b.f.y s.v, s.b.f.d s.v, s.b.f.u s.v]) : s.Test 1 g := by
-  simp only [List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with rfl | rfl | rfl
-  · exact s.data.unknowns.y
-  · exact s.data.unknowns.d
-  · exact s.data.unknowns.u
-
 theorem tail (hdiv : ∀ z ∈ s.b.U, divergence s.v z = 0) (hf : Tests s.b.f s.b.z)
     {k : ℕ → ℕ} (hk : Tendsto k atTop atTop) (hn : ∀ j, n j ≠ 0)
     (hn' : Tendsto (fun j => |(n j : ℝ)|) atTop atTop) :

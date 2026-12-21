@@ -527,7 +527,7 @@ def face():
             ("End",-4,-4,[],-4,True)]:
             for side in ["Left","Right"]:
                 if tag!="First" and side=="Left":continue
-                if n=="M" and tag=="Real":continue
+                if n=="M" and (tag=="Real" or side=="Left"):continue
                 wt=[-2,2,2,2,ext]
                 top=w-2+ext
                 ext0=noIJ(row,top) if exc else {}
@@ -551,6 +551,7 @@ def minor():
             ("Opp",-1,c,['-2 < c','c < a'],False),("Real",-1,-2,[],False),
             ("Next",-1,c,['-4 < c','c < -2'],True),("End",-1,-4,[],True)]:
             if tag in ["Real","Below","Tie","Opp","Next"] and name=="M":continue
+            if tag=="Tie" and name=="Q":continue
             wt=[-2,2,2,a,d]
             top=w-4+a+d
             ext0=noIJ(row,top) if exc else {}
@@ -707,8 +708,8 @@ def lowspin():
             if k=='C' and tag=='Cool':modes=['Common']
             for mode in modes:
                 if mode=='Zero' and k in 'MN':continue
-                if mode=='Zero' and k=='C' and tag=='Cool':continue
-                if k=='N' and tag=='Cool':continue
+                if mode=='Zero' and k=='C' and tag!='Warm':continue
+                if k=='N' and tag!='Warm':continue
                 ex={'Q':2+2*j,'C':2 if tag=='Cool' else 3+2*j,'M':2+2*j,'N':4+3*j}[k]
                 ext={}
                 if k in 'MN':ext=dict(extra='(h4 : z.c.higher 4 0 = 0)',

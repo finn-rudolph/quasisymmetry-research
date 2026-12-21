@@ -15,16 +15,7 @@ namespace QS.Meridian.High.Point.View
 open Set
 open scoped ContDiff
 
-variable {b : Point} {K : Type} [Field K] (v : b.View K)
-
-theorem inverse_track {x : K} {u : E3 → ℝ} (h : v.Track x u) (hx : x ≠ 0)
-    (hu : ∀ y ∈ b.U, u y ≠ 0) : v.Track x⁻¹ u⁻¹ := by
-  have hs := h.trace.inv hu
-  obtain ⟨a,ha,rfl⟩ := h.rep
-  refine ⟨hs,b.ofFun hs.smooth,b.rel _,?_⟩
-  apply mul_right_cancel₀ hx
-  rw [inv_mul_cancel₀ hx,← v.p.map_mul,← v.p.map_one]
-  exact congrArg v.p (((b.rel hs.smooth).mul ha).same Rel.one fun _ hy => inv_mul_cancel₀ (hu _ hy))
+variable {b : Point 0} {K : Type} [Field K] (v : b.View K)
 
 theorem an_n : v.Analytic (v.p b.n) := by
   have hu : b.join.Trace (fun x => -inner ℝ b.f.e (b.f.T x)) := by

@@ -153,18 +153,4 @@ theorem fderiv_eq_zero_of_extr {X : ℝ × ℝ → E3} {s f : E3 → ℝ} {t : �
   have := congrArg (fun F => F v) h0
   simpa using this
 
-/-- Lagrange, gradient form. -/
-theorem gradient_eq_smul_of_extr {X : ℝ × ℝ → E3} {s f : E3 → ℝ} {t : ℝ} {u : ℝ × ℝ}
-    (hX : DifferentiableAt ℝ X u) (hinj : Function.Injective (fderiv ℝ X u))
-    (hs : DifferentiableAt ℝ s (X u)) (hconst : ∀ u', s (X u') = t)
-    (hg : gradient s (X u) ≠ 0) (hf : DifferentiableAt ℝ f (X u))
-    (hext : IsLocalExtr (f ∘ X) u) :
-    gradient f (X u) =
-      (inner ℝ (gradient f (X u)) (gradient s (X u)) / ‖gradient s (X u)‖ ^ 2) •
-        gradient s (X u) := by
-  apply eq_smul_of_perp hg
-  intro ξ hξ
-  rw [← fderiv_eq_inner_gradient]
-  exact fderiv_eq_zero_of_extr hX hinj hs hconst hg hf hext hξ
-
 end QS.IsodynamicJoin

@@ -130,13 +130,6 @@ theorem frobenius_frame (M : E3 →L[ℝ] E3) :
 
 end Frame
 
-/-- The trace and the squared Frobenius norm agree in any two oriented orthonormal frames. -/
-theorem trace_frame_eq (M : E3 →L[ℝ] E3) {t n t' n' : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1)
-    (htn : inner ℝ t n = 0) (ht' : ‖t'‖ = 1) (hn' : ‖n'‖ = 1) (htn' : inner ℝ t' n' = 0) :
-    inner ℝ (M t) t + inner ℝ (M n) n + inner ℝ (M (cross t n)) (cross t n) =
-      inner ℝ (M t') t' + inner ℝ (M n') n' + inner ℝ (M (cross t' n')) (cross t' n') := by
-  rw [← traceCLM_frame ht hn htn, ← traceCLM_frame ht' hn' htn']
-
 theorem frobenius_frame_eq (M : E3 →L[ℝ] E3) {t n t' n' : E3} (ht : ‖t‖ = 1) (hn : ‖n‖ = 1)
     (htn : inner ℝ t n = 0) (ht' : ‖t'‖ = 1) (hn' : ‖n'‖ = 1) (htn' : inner ℝ t' n' = 0) :
     inner ℝ (M t) (M t) + inner ℝ (M n) (M n) + inner ℝ (M (cross t n)) (M (cross t n)) =

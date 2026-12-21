@@ -97,10 +97,6 @@ theorem cross_right {a b : E3 → E3} (ha : DifferentiableAt ℝ a x) (hb : Flat
     FlatTwo (fun z => cross (a z) (b z)) x := by
   simpa using hb.bilin_right crossBilin ha
 
-theorem cross_left {a b : E3 → E3} (ha : FlatTwo a x) (hb : DifferentiableAt ℝ b x) :
-    FlatTwo (fun z => cross (a z) (b z)) x := by
-  simpa using ha.bilin_left crossBilin hb
-
 /-- `A(z) b(z)` with `A` differentiable and `b` flat. -/
 theorem clm_apply_right {A : E3 → G →L[ℝ] F} {b : E3 → G} (hA : DifferentiableAt ℝ A x)
     (hb : FlatTwo b x) : FlatTwo (fun z => A z (b z)) x := by

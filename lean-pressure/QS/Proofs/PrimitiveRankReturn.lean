@@ -207,15 +207,6 @@ theorem linearReturn_of (hF : IsAngularFilling U Γ B p s I)
     beta_reduce
     rw [IsFreeCircleAction.fderiv_eq_self hU hid hx₀U w, add_sub_cancel_left, hγL]
 
-/-- Companion 06 at rank zero: identity linear return, in closed form. -/
-theorem linearReturn :
-    ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),
-      IsAngularFilling U Γ B p s I →
-        ∀ (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ : ℝ),
-          HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀ →
-            ∀ σ : ℝ, HasPrimitiveSignature Γ K Ψ 0 σ → HasIdentityTransverseReturn Γ B :=
-  fun _ _ _ _ _ _ hF _ _ _ _ _ _ _ _ hC _ hS => linearReturn_of hF hC hS
-
 /-- Companion 06 at rank zero, in the closed form of the assembly. -/
 theorem zeroRankData :
     ∀ (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ),

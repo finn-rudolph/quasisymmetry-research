@@ -32,7 +32,7 @@ namespace Point.View
 
 noncomputable section
 
-variable {b : Point} {K : Type} [Field K] (v : b.View K)
+variable {b : Point 0} {K : Type} [Field K] (v : b.View K)
 
 def F := v.p b.data.H / v.p b.data.J
 def F₁ (c : ℝ) := v.X (b.data.H - b.const c*b.data.J) / v.p b.data.J

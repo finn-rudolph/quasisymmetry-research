@@ -235,9 +235,6 @@ def sumEval (ps : List CPoly) : A := (ps.map (eval x)).sum
 @[simp] theorem sumEval_cons (p : CPoly) (ps : List CPoly) : sumEval x (p :: ps) = eval x p + sumEval x ps := by
   simp [sumEval]
 
-theorem sumEval_append (ps qs : List CPoly) : sumEval x (ps ++ qs) = sumEval x ps + sumEval x qs := by
-  simp [sumEval]
-
 private noncomputable def pairUpF (ps : List CPoly) : Option CPoly → List CPoly :=
   List.rec (motive := fun _ => Option CPoly → List CPoly)
     (fun o => Option.rec (motive := fun _ => List CPoly) [] (fun p => [p]) o)

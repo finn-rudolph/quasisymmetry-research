@@ -58,12 +58,6 @@ theorem Arc.exists_active (h : b.Arc W t D c) (hs : b.NoShell t)
   obtain ⟨o, e, he⟩ := rigid D c h hn
   exact hs.none ⟨D, h.band, o, e, he.1, propagate D c h o e he⟩
 
-theorem Arcs.orbits {D : ℕ → Set ℝ} {c : ℕ → ℝ → E3} (h : b.Arcs W t D c)
-    (hs : b.NoShell t) (rigid : b.InactiveRigid W t) (propagate : b.Propagates W t) :
-    ∃ z, b.CriticalOrbits W z ∧ ∀ j, b.active (z j) := by
-  choose v hv active using fun j => (h.each j).exists_active hs rigid propagate
-  exact ⟨_, h.uniform v hv, active⟩
-
 theorem Critical.comp {p : ℕ → E3} (h : b.Critical W p)
     (k : ℕ → ℕ) (hk : Tendsto k atTop atTop) :
     b.Critical W (p ∘ k) :=

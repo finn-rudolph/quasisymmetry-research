@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.TransverseEndFastLead
+public import QS.Proofs.TransverseEndFast
+public import QS.Proofs.TransverseEndSetup
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring

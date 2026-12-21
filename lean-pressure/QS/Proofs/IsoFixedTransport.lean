@@ -11,20 +11,19 @@ the meridional direction T. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale
+namespace QS.Meridian.Fixed.Scale
 
 open Filter Topology
-open Fixed (freq dir coeff_dir coeff_R)
 open High (terms Inv)
 open scoped ContDiff ComplexConjugate
 
-variable {b : Scale} {x : E3} {g j : E3 → ℝ}
+variable {b : Scale .nonzero} {x : E3} {g j : E3 → ℝ}
 
-noncomputable def weight (b : Scale) (z : E3) := (b.f.b z * b.f.b z)⁻¹
-noncomputable def us (b : Scale) (z : E3) := b.weight z * b.f.u b.v z
-noncomputable def ws (b : Scale) (z : E3) := b.weight z * b.w z
+noncomputable def weight (b : Scale .nonzero) (z : E3) := (b.f.b z * b.f.b z)⁻¹
+noncomputable def us (b : Scale .nonzero) (z : E3) := b.weight z * b.f.u b.v z
+noncomputable def ws (b : Scale .nonzero) (z : E3) := b.weight z * b.weighted_deriv z
 
-theorem weight_inv (b : Scale) : Inv b.f b.U b.weight :=
+theorem weight_inv (b : Scale .nonzero) : Inv b.f b.U b.weight :=
   ⟨(b.reg.smooth_b.mul b.reg.smooth_b).inv (fun _ hz =>
     mul_ne_zero (b.reg.b_pos hz).ne' (b.reg.b_pos hz).ne'),
     fun _ hz φ => by rw [weight, b.reg.inv_b hz]; rfl⟩
@@ -52,16 +51,16 @@ theorem Pweight (hx : x ∈ b.U) (hg : ContDiffOn ℝ ∞ g b.U) :
   rw [Pmul hx hg b.weight_inv, weight_slope hx]
   ring
 
-theorem us_smooth (b : Scale) : ContDiffOn ℝ ∞ b.us b.U :=
+theorem us_smooth (b : Scale .nonzero) : ContDiffOn ℝ ∞ b.us b.U :=
   b.weight_inv.smooth.mul b.data.unknowns.u.smooth
 
-theorem ws_control (b : Scale) : Controlled b.U b.D b.F 1 b.ws :=
+theorem ws_control (b : Scale .nonzero) : Controlled b.U b.D b.F 1 b.ws :=
   b.data.unknowns.weighted.mul_left b.data.slabs b.weight_inv.smooth
 
-noncomputable def product (b : Scale) (g j : E3 → ℝ) (ε : ℝ) (z : E3) :=
+noncomputable def product (b : Scale .nonzero) (g j : E3 → ℝ) (ε : ℝ) (z : E3) :=
   b.m g ε z * conj (b.m j ε z)
 
-theorem product_smooth (b : Scale) (hg : ContDiffOn ℝ ∞ g b.U) (hj : ContDiffOn ℝ ∞ j b.U)
+theorem product_smooth (b : Scale .nonzero) (hg : ContDiffOn ℝ ∞ g b.U) (hj : ContDiffOn ℝ ∞ j b.U)
     (ε : ℝ) : ContDiffOn ℝ ∞ (b.product g j ε) b.U :=
   (b.smooth_m hg ε).mul (Complex.conjCLE.contDiff.comp_contDiffOn (b.smooth_m hj ε))
 
@@ -115,7 +114,7 @@ theorem Pws (hu : p.uv = 0) : p.Seen (along b.f.P b.ws)
       ((↑((terms b.f).B p.point) * freq b.n + ↑((terms b.f).py p.point)) *
         ↑((terms b.f).δ p.point) * p.hv))) :=
   ((p.Pw hu).mul b.weight_inv).congr
-    (fun _ hx => (Pweight hx (g := b.w) b.data.unknowns.weighted.smooth).symm) rfl
+    (fun _ hx => (Pweight hx (g := b.weighted_deriv) b.data.unknowns.weighted.smooth).symm) rfl
 
 variable {p} {a : ℂ}
 
@@ -131,4 +130,4 @@ theorem Seen.stationary (h : p.Seen g a) (hp : p.Seen (along b.f.P g) 0) :
   exact ht.congr' (p.loc.mono fun ε hx => (product_T hx h.smooth h.smooth ε).symm)
 
 end Pick
-end QS.Meridian.IsoFixed.Scale
+end QS.Meridian.Fixed.Scale

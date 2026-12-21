@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.ZeroJoinMeridianCollar
 public import QS.Proofs.ZeroJoinStrain
-import QS.Proofs.AngularDefect
+import QS.Proofs.AngularDefectBand
 import QS.Proofs.ZeroJoinFacts
 import QS.Lib.Vector3
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
@@ -71,17 +71,17 @@ theorem Regular.smooth_transport {f : Meridian} {U : Set E3} (h : f.Regular U)
 
 end Meridian
 
-namespace ZeroJoinSetting
+namespace JoinSetting
 
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
   {U W : Set E3} {α : ℝ → ℝ}
-  (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+  (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
 
 include h
 
 theorem smooth_defect : ContDiffOn ℝ ∞ (currentDefect B Φ) V :=
-  (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a h.action).identities.defect_smooth
+  contDiffOn_currentDefect h.band.equilibrium h.action.action
 
 theorem field_eq_rebuild {x : E3} (hx : x ∈ V) (ha : α (Ψ x) = A (s x)) :
     B x = Meridian.rebuild α (K x, gradient Ψ x, Ψ x) := by
@@ -153,12 +153,12 @@ theorem strain_bound {x : E3} (hx : x ∈ V) :
   rw [Real.norm_eq_abs, Meridian.strain_apply]
   exact h.strain_reference_error x hx w
 
-theorem transport_bound {x : E3} (hx : x ∈ V) :
+theorem transport_bound {x : E3} (hx : x ∈ V) (hg : gradient Ψ x ≠ 0) :
     ‖f.transport (currentDefect B Φ) x‖ ≤
       ‖fderiv ℝ (currentDefect B Φ) x‖ * ‖B x - f.star x‖ := by
   have he := (fderiv ℝ (currentDefect B Φ) x).le_opNorm (B x - f.star x)
-  rw [map_sub, h.defect_transport x hx, zero_sub, norm_neg] at he
+  rw [map_sub, h.defect_transport hx hg, zero_sub, norm_neg] at he
   exact he
 
-end ZeroJoinSetting
+end JoinSetting
 end QS

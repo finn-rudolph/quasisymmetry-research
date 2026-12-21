@@ -73,10 +73,6 @@ public theorem isOpen_disk (d : BoozerDisk) : IsOpen d.disk :=
 public theorem isOpen_domain (d : BoozerDisk) : IsOpen d.domain := by
   rw [domain_eq]; exact isOpen_tube _
 
-public theorem turn_mem_disk {d : BoozerDisk} {z : ℝ × ℝ} (hz : z ∈ d.disk) (t : ℝ) :
-    turn t z ∈ d.disk := by
-  rw [mem_disk, ψ_turn]; exact hz
-
 public theorem hasDerivAt_turn (t : ℝ) (z : ℝ × ℝ) :
     HasDerivAt (fun s => turn s z) (-(turn t z).2, (turn t z).1) t := by
   have h1 : HasDerivAt (fun s => cos s * z.1 - sin s * z.2) (-(sin t * z.1 + cos t * z.2)) t := by
@@ -128,12 +124,6 @@ public theorem contDiffOn_profile {f : ℝ → ℝ} {δ : ℝ} (hf : ContDiffOn 
   refine hf.comp (contDiff_ψ.comp contDiff_snd).contDiffOn ?_
   intro y hy
   exact ⟨ψ_nonneg _, hy⟩
-
-public theorem contDiffOn_profile_disk {f : ℝ → ℝ} {δ : ℝ} (hf : ContDiffOn ℝ ∞ f (Ico 0 δ)) :
-    ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => f (ψ z)) {z | ψ z < δ} := by
-  refine hf.comp contDiff_ψ.contDiffOn ?_
-  intro z hz
-  exact ⟨ψ_nonneg _, hz⟩
 
 /-! ### The angular mean -/
 

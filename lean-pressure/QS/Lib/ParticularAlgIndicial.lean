@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ParticularAlgRational
+public import QS.Lib.ParticularAlgSpecialize
 import Mathlib.Tactic.Ring
 
 /-! The indicial matrix of the fast calculation with the logarithmic

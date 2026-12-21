@@ -32,24 +32,6 @@ variable {k i b j c : ℚ} {X Y P T L : E} {I : F}
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 18000000 in -- compare the group weights and evaluate the surviving jets
-theorem edge_MinorTieSQ {a : ℚ} (e0 : 0 < a) (e1 : a < 2)
-    (hz : z.Q = 0) (d : PairTop z s z.X z.p (z.minus I) (-2) (2) (2) (a) (a) (L) (L) (P) (T)) (flow : Flow z) (hI : s.Top I 0 L) (im : I^2 = -1) (im' : L^2 = -1) :
-    -4*T*(2*P - T)*(4*(a:E)^2 + 3*(a:E) - 2) = 0 := by
-  have h := (((((((top_layerSQ0 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])).add ((top_layerSQ1 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ2 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add
-    ((((top_layerSQ3 d hI).change (b := 2*a + 4) (by ring)).add ((top_layerSQ4 d hI).change (b := 2*a + 4) (by ring))).add ((top_layerSQ5 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])))).add
-    (((((top_layerSQ6 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])).add ((top_layerSQ7 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ8 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add
-    (((((top_layerSQ9 d hI).change (b := 2*a + 4) (by ring)).add ((top_layerSQ10 d hI).change (b := 2*a + 4) (by ring))).add ((top_layerSQ11 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ12 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))))).add
-    ((((((top_layerSQ13 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])).add ((top_layerSQ14 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ15 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add
-    (((((top_layerSQ16 d hI).change (b := 2*a + 4) (by ring)).add ((top_layerSQ17 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ18 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ19 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])))).add
-    (((((top_layerSQ20 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])).add ((top_layerSQ21 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ22 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add
-    (((((top_layerSQ23 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1])).add ((top_layerSQ24 d hI).raise (b := 2*a + 4) (by linarith only [e0,e1]))).add ((top_layerSQ25 d hI).change (b := 2*a + 4) (by ring))).add ((top_layerSQ26 d hI).change (b := 2*a + 4) (by ring)))))).vanishes (vanish_layerSQ flow im hz)
-  simp only [zero_add,add_zero,nominal,Rat.cast_add,Rat.cast_sub,Rat.cast_neg,
-    Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat,Rat.cast_one,Rat.cast_zero,Rat.cast_natCast,
-    Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat] at h
-  linear_combination h - (32*P*T*(a:E)^2 + 24*P*T*(a:E) - 16*T^2*(a:E)^2 - 12*T^2*(a:E))*im'
-
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 18000000 in -- compare the group weights and evaluate the surviving jets
 theorem edge_MinorBelowSQ {a c : ℚ} (e0 : 0 < a) (e1 : a < 2) (e2 : -a < c) (e3 : c < a)
     (hz : z.Q = 0) (d : PairTop z s z.X z.p (z.minus I) (-2) (2) (2) (a) (c) (L) (L) (P) (T)) (flow : Flow z) (hI : s.Top I 0 L) (im : I^2 = -1) (im' : L^2 = -1) :
     -8*P*T*((a:E)^2 + 2*(a:E)*(c:E) + 2*(a:E) + (c:E)^2 + (c:E) - 2) = 0 := by

@@ -111,33 +111,6 @@ theorem fit_near_core (hU : IsOpen U) (hK : ContDiffOn ℝ ∞ K U) (sub : Γ �
   exact ⟨W, op, fun x hx => ⟨sub hx, (h x hx).1⟩, inter_subset_left, sm.1, sm.2,
     fun _ hy => fitted hy.2, fun x hx => (h x hx).2⟩
 
-/-- The homogeneous tests of this fit eliminate the four rigid first
-modes. At the base radius ρ the limiting field is v + w × ρ, with
-horizontal translation v and tilt w. Its derivative on the orbit is
-w × (e × ρ). No restrictions on higher spatial derivatives are needed. -/
-theorem fit_kills_rigid {ρ v w : E3} (he : ‖e‖ = 1) (hr : ρ ≠ 0)
-    (hp : inner ℝ ρ e = 0) (hv : inner ℝ v e = 0) (hw : inner ℝ w e = 0)
-    (h0 : v + cross w ρ = 0) (h1 : inner ℝ (cross w (cross e ρ)) e = 0) :
-    v = 0 ∧ w = 0 := by
-  rw [cross_cross_eq, hw, zero_smul, sub_zero, real_inner_smul_left,
-    real_inner_self_eq_norm_sq, he, one_pow, mul_one] at h1
-  have h2 : cross e (cross w ρ) = 0 := by
-    rw [cross_cross_eq, real_inner_comm ρ e, real_inner_comm w e, hp, hw,
-      zero_smul, zero_smul, sub_self]
-  have h3 : inner ℝ (cross w ρ) e = 0 := by
-    have := congrArg (fun z => inner ℝ z e) h0
-    simpa only [inner_add_left, hv, zero_add, inner_zero_left] using this
-  have hz := cross_cross_eq e e (cross w ρ)
-  rw [h2, cross_zero_right, real_inner_comm (cross w ρ) e, h3, zero_smul,
-    real_inner_self_eq_norm_sq, he, one_pow, one_smul, zero_sub] at hz
-  have hc := neg_eq_zero.mp hz.symm
-  rw [hc, add_zero] at h0
-  have hn := norm_cross_sq_eq w ρ
-  rw [hc, norm_zero, h1, zero_pow (by decide : 2 ≠ 0),
-    sub_zero] at hn
-  have hw0 := (mul_eq_zero.mp hn.symm).resolve_right (pow_ne_zero 2 (norm_ne_zero_iff.mpr hr))
-  exact ⟨h0, norm_eq_zero.mp (sq_eq_zero_iff.mp hw0)⟩
-
 end
 
 end QS.CoreZero
