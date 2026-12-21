@@ -1,6 +1,6 @@
-STATUS 05:52 | now: 757d2a2 provisional NL1a and 25C, 26′ build | since last: M329 probe passes | next: 25E and proposed 25F per NL2a, then recheck
+STATUS 06:02 | now: batch 2 READY at 5303d16 (19π P5 in Defs, 25E + 25F per NL2a) | since last: all targets and uses pass | next: any ORCH scope or review changes
 
-Use branch X325, lean-pressure/. No inbox yet. The brief gives the dependencies. D1 and D2
+Use branch X325, lean-pressure/. The brief gives the dependencies. D1 and D2
 share QS/Defs/PressureConic.lean and statements/ThirdSpeedExclusion.md. The proved iff with
 22 is QS/Lib/ConicType.lean. Run SW_MEM_GB=4 swarm/sw lean-pressure X325 lake build
 QS.Lib.ConicType QS.Proofs.ThirdSpeedExclusion. Only the requested proof placeholder adds sorryAx.
@@ -18,3 +18,12 @@ M329's probe NL2aStatements.lean at 671b3da passed under lake lean in scratch wi
 M329's updated proposal moves the low cubic test out of 25E. I favor the split with 25F.
 The worktree can read swarm but its own .git index is mounted read-only for ordinary shell calls.
 Use approved Git directly to commit as well as swarm/sw sync X325 (check git status).
+
+Through 06:02 no later messages. 5303d16 completes 25E and 25F from M329 NL2a §§2,5.
+At 25C a type 4/3 example even meets C43 with P4, with C42 nonzero in two calculations.
+Run swarm/sw run X325 swarm/X325/frequency_witness.py to reproduce frequency_witness.txt.
+The full targeted build of ConicType plus the nine QS.Proofs targets passes.
+X325Use.lean in scratch tests the 25F application for a=1, 25E at one s, 25C with 26C,
+and 19π with Π and 23F/H. Axioms standard except nine specified proof holes.
+The open decisions if the orchestrator wants different scope are P5 in 19π, placement
+of its generated values, and 25F as a separate statement. See scratch/X325-report.md.
