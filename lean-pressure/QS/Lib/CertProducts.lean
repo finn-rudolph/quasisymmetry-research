@@ -20,11 +20,19 @@ open QS.Cert QS.PressureInput
 
 noncomputable section
 
+/-- The number of terms. -/
+def lenP (p : CPoly) : ℕ := List.rec (motive := fun _ => ℕ) 0 (fun _ _ r => Nat.succ r) p
+
+/-- `p * q` with the carry check, the shorter operand outer: `mulP` makes one shifted copy of its second
+operand per term of its first and adds the copies in a balanced sum. -/
+def mulO (p q : CPoly) : Option CPoly :=
+  bif Nat.ble (lenP p) (lenP q) then (bif noCarry (orAll p) (orAll q) then some (mulP p q) else none)
+  else (bif noCarry (orAll q) (orAll p) then some (mulP q p) else none)
+
 /-- The product of a list of polynomials from the right, or `none` if a carry check fails. -/
 def prodO (ps : List CPoly) : Option CPoly :=
   List.rec (motive := fun _ => Option CPoly) (some [(1, 0)])
-    (fun p _ r => Option.rec (motive := fun _ => Option CPoly) none
-      (fun q => bif noCarry (orAll p) (orAll q) then some (mulP p q) else none) r) ps
+    (fun p _ r => Option.rec (motive := fun _ => Option CPoly) none (fun q => mulO p q) r) ps
 
 /-- All products, or `none`. -/
 def prodsO (ts : List (List CPoly)) : Option (List CPoly) :=
@@ -44,6 +52,20 @@ section Sound
 
 variable (y : ℕ → ℝ)
 
+private theorem mulO_sound (p q s : CPoly) (h : mulO p q = some s) : eval y s = eval y p * eval y q := by
+  unfold mulO at h
+  cases hl : Nat.ble (lenP p) (lenP q) <;> rw [hl] at h
+  · cases hc : noCarry (orAll q) (orAll p)
+    · simp [hc] at h
+    · simp only [hc, Bool.cond_true, Bool.cond_false, Option.some.injEq] at h
+      subst h
+      rw [eval_mulP y q p hc, mul_comm]
+  · cases hc : noCarry (orAll p) (orAll q)
+    · simp [hc] at h
+    · simp only [hc, Bool.cond_true, Option.some.injEq] at h
+      subst h
+      exact eval_mulP y p q hc
+
 private theorem prodO_sound : ∀ (ps : List CPoly) (q : CPoly), prodO ps = some q →
     eval y q = (ps.map (eval y)).prod := by
   intro ps
@@ -55,17 +77,12 @@ private theorem prodO_sound : ∀ (ps : List CPoly) (q : CPoly), prodO ps = some
     simp [eval, mono]
   | cons p ps ih =>
     intro q h
-    change Option.rec (motive := fun _ => Option CPoly) none
-      (fun q => bif noCarry (orAll p) (orAll q) then some (mulP p q) else none) (prodO ps) = some q at h
+    change Option.rec (motive := fun _ => Option CPoly) none (fun q => mulO p q) (prodO ps) = some q at h
     cases hr : prodO ps with
     | none => rw [hr] at h; exact absurd h (by simp)
     | some r =>
       rw [hr] at h
-      cases hc : noCarry (orAll p) (orAll r)
-      · simp [hc] at h
-      · simp only [hc, Bool.cond_true, Option.some.injEq] at h
-        subst h
-        rw [eval_mulP y p r hc, ih r hr, List.map_cons, List.prod_cons]
+      rw [mulO_sound y p r q h, ih r hr, List.map_cons, List.prod_cons]
 
 private theorem prodsO_sound : ∀ (ts : List (List CPoly)) (qs : List CPoly), prodsO ts = some qs →
     sumEval y qs = (ts.map fun t => (t.map (eval y)).prod).sum := by

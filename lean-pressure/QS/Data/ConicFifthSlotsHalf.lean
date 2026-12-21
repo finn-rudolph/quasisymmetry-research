@@ -19,6 +19,9 @@ namespace QS.ConicFifthSlots.Half
 
 open QS.Cert QS.Products
 
+-- Generated tables: the linters check nothing here and cost seconds on large files (M330).
+set_option linter.all false
+
 noncomputable section
 
 def D : ℕ := nat_lit 1440

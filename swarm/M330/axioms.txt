@@ -1,5 +1,5 @@
-# M330, 21 Dec 05:44: `swarm/sw lean-pressure M330 lake lean scratch/M330Axioms.lean` (the file is M330Axioms.lean here),
-# at the revision of result.md, after a cached build of the 15 harvested modules.
+# M330, 21 Dec 06:52, after the cost changes and the shared lemmas: `swarm/sw lean-pressure M330 lake lean scratch/M330Axioms.lean` (the file is M330Axioms.lean here),
+# after a cached build of the 15 harvested modules.
 'QS.FullSpeed.regular_tests_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.FullSpeed.regular_L_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.FullSpeed.H_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,5 +16,7 @@
 'QS.ConicFifthSlots.Full.check0' depends on axioms: [propext]
 'QS.ConicFifthSlots.Half.check57' depends on axioms: [propext]
 'QS.Products.Step.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.Step.sound_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Products.checkProducts_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.Products.mono_lt_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Products.mono_eq_prod8' depends on axioms: [propext, Classical.choice, Quot.sound]

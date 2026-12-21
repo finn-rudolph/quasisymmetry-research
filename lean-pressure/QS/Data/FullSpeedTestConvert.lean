@@ -17,6 +17,9 @@ namespace QS.FullSpeed
 
 open QS.Cert QS.Products
 
+-- Generated tables: the linters check nothing here and cost seconds on large files (M330).
+set_option linter.all false
+
 noncomputable section
 
 def rawF : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 0), (Int.ofNat (nat_lit 2), nat_lit 131073), (Int.negSucc (nat_lit 1), nat_lit 131328), (Int.negSucc (nat_lit 7), nat_lit 4311744768), (Int.negSucc (nat_lit 7), nat_lit 8589934593), (Int.ofNat (nat_lit 8), nat_lit 8589934848), (Int.ofNat (nat_lit 4), nat_lit 8590065664), (Int.negSucc (nat_lit 3), nat_lit 8590065666), (Int.ofNat (nat_lit 8), nat_lit 12884967425), (Int.negSucc (nat_lit 7), nat_lit 12884967680), (Int.ofNat (nat_lit 12), nat_lit 17179869184), (Int.negSucc (nat_lit 11), nat_lit 17179869186)]

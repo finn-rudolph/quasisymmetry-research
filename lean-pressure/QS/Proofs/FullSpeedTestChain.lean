@@ -81,33 +81,29 @@ private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
   | 7 => A * I ^ 2
   | _ => 0
 
-private theorem mono8 (x : ℕ → ℝ) {m : ℕ} (h : m < 256 ^ 8) :
-    mono x m = ∏ i ∈ Finset.range 8, x i ^ digit m i :=
-  mono_eq_prod_lt x h
-
 section Small
 
 variable (A ω I V : ℝ)
 
 private theorem eR : eval (pt2 A ω I) relR = 0 := by
-  simp [relR, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relR, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
 
 private theorem eu : eval (pt2 A ω I) relu = 0 := by
-  simp [relu, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relu, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
 
 private theorem ew (hA : A ≠ 0) (hI : I ≠ 0) : eval (pt2 A ω I) relw = 0 := by
-  simp [relw, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relw, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
   field_simp
   ring
 
 private theorem eI : eval (pt2 A ω I) fI = I := by
-  simp [fI, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [fI, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
 
 private theorem eV0 : eval (pt1 A ω I 0) relV0 = 0 := by
-  simp [relV0, mono8, Finset.prod_range_succ, digit, pt1]
+  simp [relV0, mono_eq_prod8, Finset.prod_range_succ, digit, pt1]
 
 private theorem eV1 (hV : 4 * V = ω * (1 - 2 * A * I ^ 2)) : eval (pt1 A ω I V) relV1 = 0 := by
-  simp [relV1, mono8, Finset.prod_range_succ, digit, pt1]
+  simp [relV1, mono_eq_prod8, Finset.prod_range_succ, digit, pt1]
   linear_combination hV
 
 end Small
@@ -200,7 +196,7 @@ private theorem branch1 (A ω I V : ℝ) (hA : A ≠ 0) (hω : ω ≠ 0) (hI : I
 
 /-- At I = 0 the r₃ residue is `3 + 2(A - A⁻¹)ω² > 0` for A > 1 (X312 regular.py, X313 box 23F). -/
 theorem rawF_I0 (A ω V : ℝ) (hA : 1 < A) : eval (pt1 A ω 0 V) rawF ≠ 0 := by
-  simp [rawF, mono8, Finset.prod_range_succ, digit, pt1]
+  simp [rawF, mono_eq_prod8, Finset.prod_range_succ, digit, pt1]
   have h1 : A⁻¹ < 1 := inv_lt_one_of_one_lt₀ hA
   have h2 : 0 ≤ (A - A⁻¹) * ω ^ 2 := mul_nonneg (by linarith) (sq_nonneg ω)
   nlinarith
@@ -220,7 +216,7 @@ theorem regular_L_excluded (A ω I V : ℝ) (hA : 1 < A) (hω : ω ≠ 0)
   · exact branch1 A ω I V hA0 hω hI hV hF hD hJ hL
 
 private theorem egH (A ω I V : ℝ) : eval (pt1 A ω I V) gH = 2 * ω ^ 2 * I ^ 2 := by
-  simp [gH, mono8, Finset.prod_range_succ, digit, pt1]
+  simp [gH, mono_eq_prod8, Finset.prod_range_succ, digit, pt1]
   ring
 
 /-- Hreg + 2ω²I²·rawJ = 0 at every regular point (Hreg = 9H, rawJ = 12J, H = -8ω²I²J/3). -/

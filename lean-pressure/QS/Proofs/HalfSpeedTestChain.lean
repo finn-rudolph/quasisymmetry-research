@@ -34,10 +34,6 @@ open QS.Cert QS.Products
 
 section Cert
 
-private theorem sq_pos' {y : ℝ} (hy : 1 < y) : 0 < (y ^ 2 - 1) ^ 2 := by
-  have h1 : 0 < y ^ 2 - 1 := by nlinarith
-  positivity
-
 /-- The half-speed target: proportional coefficients of `A²(A²-1)²(36A²+25)`. -/
 private theorem half_poly {y c2 c4 c6 c8 : ℝ} (hy : 1 < y) (h8 : c8 ≠ 0) (h2 : 36 * c2 = 25 * c8)
     (h4 : 36 * c4 = -14 * c8) (h6 : 36 * c6 = -47 * c8)
@@ -45,7 +41,7 @@ private theorem half_poly {y c2 c4 c6 c8 : ℝ} (hy : 1 < y) (h8 : c8 ≠ 0) (h2
   have key : c8 * (y ^ 2 * (y ^ 2 - 1) ^ 2 * (36 * y ^ 2 + 25)) = 0 := by
     linear_combination 36 * h - y ^ 2 * h2 - y ^ 4 * h4 - y ^ 6 * h6
   have hp : 0 < y ^ 2 * (y ^ 2 - 1) ^ 2 * (36 * y ^ 2 + 25) := by
-    have := sq_pos' hy
+    have : 0 < (y ^ 2 - 1) ^ 2 := pow_pos (by nlinarith) 2
     have h0 : 0 < y := by linarith
     positivity
   rcases mul_eq_zero.mp key with h | h
@@ -87,22 +83,18 @@ private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
   | 6 => I / ω - A
   | _ => 0
 
-private theorem mono8 (x : ℕ → ℝ) {m : ℕ} (h : m < 256 ^ 8) :
-    mono x m = ∏ i ∈ Finset.range 8, x i ^ digit m i :=
-  mono_eq_prod_lt x h
-
 private theorem eA (A ω I : ℝ) : eval (pt2 A ω I) relA = 0 := by
-  simp [relA, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relA, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
 
 private theorem er (A ω I : ℝ) (hω : ω ≠ 0) : eval (pt2 A ω I) relr = 0 := by
-  simp [relr, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relr, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
   field_simp
   ring
 
 private theorem eB (A ω I V : ℝ) (hω : ω ≠ 0) (hB : eval (pt1 A ω I V) Breg = 0) :
     eval (pt2 A ω I) relB = 0 := by
   have h : eval (pt2 A ω I) relB * (-960 * ω ^ 3) = eval (pt1 A ω I V) Breg := by
-    simp [relB, Breg, mono8, Finset.prod_range_succ, digit, pt1, pt2]
+    simp [relB, Breg, mono_eq_prod8, Finset.prod_range_succ, digit, pt1, pt2]
     field_simp
     ring
   rw [hB] at h
@@ -114,28 +106,23 @@ private theorem agree (A ω I V : ℝ) : ∀ i < 5, pt1 A ω I V i = pt2 A ω I 
   intro i hi
   interval_cases i <;> rfl
 
-private theorem conv (s : Step) (hc : checkProducts s.ts [] = true) (hb : below 5 s.raw = true)
-    (A ω I V : ℝ) (hA : A ≠ 0) (hω : ω ≠ 0) (hraw : eval (pt1 A ω I V) s.raw = 0)
-    (hrest : ∀ p ∈ s.rest, eval (pt2 A ω I) p.2 = 0) (hc0 : eval (pt2 A ω I) s.c ≠ 0)
-    (hfs : s.fs = []) : eval (pt2 A ω I) s.out = 0 :=
-  Step.sound s _ hc (mul_inv_cancel₀ hA) (mul_inv_cancel₀ hω)
-    (by rw [← eval_below _ _ 5 _ hb (agree A ω I V)]; exact hraw) hrest hc0 (by simp [hfs])
-
 /-- **Regular half-speed exclusion, arithmetic part.** For A > 1, ω ≠ 0 the regular test `B`
 and X313's lower inputs `Q, M, P` cannot all vanish. -/
 theorem half_B_excluded (A ω I V : ℝ) (hA : 1 < A) (hω : ω ≠ 0) (hB : eval (pt1 A ω I V) Breg = 0)
     (hQ : eval (pt1 A ω I V) rawQ = 0) (hM : eval (pt1 A ω I V) rawM = 0)
     (hP : eval (pt1 A ω I V) rawP = 0) : False := by
   have hA0 : A ≠ 0 := by positivity
+  have u01 : pt2 A ω I 0 * pt2 A ω I 1 = 1 := mul_inv_cancel₀ hA0
+  have u23 : pt2 A ω I 2 * pt2 A ω I 3 = 1 := mul_inv_cancel₀ hω
   have h1 := eA A ω I
   have h2 := er A ω I hω
   have h3 := eB A ω I V hω hB
-  have q' := conv cQ cQ_check rawQ_below A ω I V hA0 hω hQ (by simp [cQ, h1, h2, h3])
-    (by simp [cQ, mono_zero]) rfl
-  have m' := conv cM cM_check rawM_below A ω I V hA0 hω hM (by simp [cM, h1, h2, h3])
-    (by simp [cM, mono_zero]) rfl
-  have p' := conv cP cP_check rawP_below A ω I V hA0 hω hP (by simp [cP, h1, h2, h3])
-    (by simp [cP, mono_zero]) rfl
+  have q' := Step.sound_below cQ _ _ 5 cQ_check rawQ_below (agree A ω I V) u01 u23 hQ
+    (by simp [cQ, h1, h2, h3]) (by simp [cQ, mono_zero]) (by simp [cQ])
+  have m' := Step.sound_below cM _ _ 5 cM_check rawM_below (agree A ω I V) u01 u23 hM
+    (by simp [cM, h1, h2, h3]) (by simp [cM, mono_zero]) (by simp [cM])
+  have p' := Step.sound_below cP _ _ 5 cP_check rawP_below (agree A ω I V) u01 u23 hP
+    (by simp [cP, h1, h2, h3]) (by simp [cP, mono_zero]) (by simp [cP])
   simp only [cQ, cM, cP] at q' m' p'
   rw [eval_liftP] at q' m' p'
   exact no_zeroH _ (by simpa [pt2] using hA) q' m' p'

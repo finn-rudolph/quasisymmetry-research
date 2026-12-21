@@ -68,6 +68,11 @@ theorem mono_eq_prod_lt (x : ℕ → A) {m N : ℕ} (h : m < 256 ^ N) :
   have hm : m < 256 ^ i := h.trans_le (Nat.pow_le_pow_right (by norm_num) hi)
   simp [digit, Nat.div_eq_of_lt hm]
 
+/-- `mono_eq_prod_lt` for codes in eight variables, in a form `simp` can use. -/
+theorem mono_eq_prod8 (x : ℕ → A) {m : ℕ} (h : m < 256 ^ 8) :
+    mono x m = ∏ i ∈ Finset.range 8, x i ^ digit m i :=
+  mono_eq_prod_lt x h
+
 /-- A code below `256` is a power of the first variable. -/
 theorem mono_lt_256 (x : ℕ → A) {k : ℕ} (hk : k < 256) : mono x k = x 0 ^ k := by
   rw [mono_eq_prod_lt x (N := 1) (by simpa using hk)]
@@ -140,5 +145,13 @@ theorem Step.sound (s : Step) (y : ℕ → ℝ) (hc : checkProducts s.ts [] = tr
   · rcases mul_eq_zero.1 h1 with h2 | h2
     · exact absurd h2 hp
     · exact h2
+
+/-- `Step.sound` with `raw` read at a point `x` that agrees with `y` on the `n` variables of `raw`: the
+conversion from the layout of the raw input to that of the certificate. -/
+theorem Step.sound_below (s : Step) (x y : ℕ → ℝ) (n : ℕ) (hc : checkProducts s.ts [] = true)
+    (hb : below n s.raw = true) (hxy : ∀ i < n, x i = y i) (h01 : y 0 * y 1 = 1) (h23 : y 2 * y 3 = 1)
+    (hraw : eval x s.raw = 0) (hrest : ∀ p ∈ s.rest, eval y p.2 = 0) (hc0 : eval y s.c ≠ 0)
+    (hfs : ∀ f ∈ s.fs, eval y f ≠ 0) : eval y s.out = 0 :=
+  s.sound y hc h01 h23 (by rw [← eval_below x y n _ hb hxy]; exact hraw) hrest hc0 hfs
 
 end QS.Products

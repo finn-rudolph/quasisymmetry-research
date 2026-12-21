@@ -14,6 +14,9 @@ namespace QS.FullSpeed
 
 open QS.Cert QS.Products
 
+-- Generated tables: the linters check nothing here and cost seconds on large files (M330).
+set_option linter.all false
+
 noncomputable section
 
 def Hreg : CPoly := [(Int.ofNat (nat_lit 8), nat_lit 8590065664), (Int.ofNat (nat_lit 14), nat_lit 8590196737), (Int.negSucc (nat_lit 13), nat_lit 8590196992), (Int.negSucc (nat_lit 3), nat_lit 8590327808), (Int.ofNat (nat_lit 4), nat_lit 8590327810), (Int.negSucc (nat_lit 55), nat_lit 12884967680), (Int.negSucc (nat_lit 27), nat_lit 12885098496), (Int.ofNat (nat_lit 2), nat_lit 17180000257), (Int.ofNat (nat_lit 56), nat_lit 17180000512), (Int.ofNat (nat_lit 68), nat_lit 17180131328), (Int.negSucc (nat_lit 51), nat_lit 17180131330), (Int.ofNat (nat_lit 8), nat_lit 17180262401), (Int.negSucc (nat_lit 7), nat_lit 17180262403), (Int.ofNat (nat_lit 64), nat_lit 21474902016), (Int.ofNat (nat_lit 8), nat_lit 21475033089), (Int.negSucc (nat_lit 55), nat_lit 21475033344), (Int.negSucc (nat_lit 15), nat_lit 21475164160), (Int.ofNat (nat_lit 16), nat_lit 21475164162), (Int.negSucc (nat_lit 31), nat_lit 25769934848), (Int.ofNat (nat_lit 16), nat_lit 25769934850), (Int.negSucc (nat_lit 15), nat_lit 25770065921), (Int.ofNat (nat_lit 16), nat_lit 25770065923), (Int.ofNat (nat_lit 80), nat_lit 30064967680), (Int.negSucc (nat_lit 79), nat_lit 30064967682), (Int.negSucc (nat_lit 119), nat_lit 34359869441), (Int.ofNat (nat_lit 120), nat_lit 34359869443), (Int.ofNat (nat_lit 32), nat_lit 1108101627904), (Int.negSucc (nat_lit 95), nat_lit 1116691562497)]

@@ -193,7 +193,7 @@ def emit(raws, rawQ2, kq, steps, relA, relr, relB, facs):
            '(r = I/ω - A/3), using relA = A\' - A, relr = 3I - 3ωr - ωA and relB = 4ω²(9Ar² + A - 18r) - 27',
            f'(Q₂[-1] = 0; at I = ω(r + A/3), rawQ2 = {kq}·ω²·relB). -/', '',
            '@[expose] public section', '', 'namespace QS.ThirdSpeed', '',
-           'open QS.Cert QS.Products', '', 'noncomputable section', '',
+           'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '',
            f'def rawQ2 : CPoly := {lean_poly(cpoly(rawQ2, 1))}']
     for X in NAMES:
         out.append(f'def raw{X} : CPoly := {lean_poly(cpoly(raws[X], 1))}')

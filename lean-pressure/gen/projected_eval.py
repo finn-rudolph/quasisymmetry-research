@@ -219,7 +219,7 @@ def main():
            'Slots (h, i, k, e), h ∈ T X d f: ' + ' '.join(
                f'{j}:{k[0]}{int(k[1])}{int(k[2]):+d}{int(k[3])}' for j, (k, _, _, _) in enumerate(slot_data)) + '. -/',
            '', '@[expose] public section', '',
-           f'namespace QS.{NS}', '', 'open QS.Cert QS.Products', '', 'noncomputable section', '',
+           f'namespace QS.{NS}', '', 'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '',
            f'def D : ℕ := nat_lit {D}', '']
     for j, (_, f) in enumerate(factors):
         out.append(f'def fac{j} : CPoly := {lean_poly(f)}')

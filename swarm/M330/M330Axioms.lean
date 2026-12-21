@@ -21,5 +21,7 @@ import QS.Proofs.ConicFifthSlotsEval
 #print axioms QS.ConicFifthSlots.Full.check0
 #print axioms QS.ConicFifthSlots.Half.check57
 #print axioms QS.Products.Step.sound
+#print axioms QS.Products.Step.sound_below
 #print axioms QS.Products.checkProducts_sound
 #print axioms QS.Products.mono_lt_256
+#print axioms QS.Products.mono_eq_prod8

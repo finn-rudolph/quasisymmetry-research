@@ -209,7 +209,7 @@ def emit(raws, Breg, steps, relA, relr, relB, facs):
            'lifted by `liftP 5` to A\' = x 5, r = x 6 (r = I/ω - A), using relA = A\' - A, relr = I - ωr - ωA',
            'and relB = ω²(Ar² + 13A - 10r) - 2 (B = 0). -/', '',
            '@[expose] public section', '', 'namespace QS.HalfSpeed', '',
-           'open QS.Cert QS.Products', '', 'noncomputable section', '']
+           'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '']
     for X in NAMES:
         out.append(f'def raw{X} : CPoly := {lean_poly(cpoly(raws[X], 1))}')
     out.append(f'def Breg : CPoly := {lean_poly(cpoly(Breg, 1))}')

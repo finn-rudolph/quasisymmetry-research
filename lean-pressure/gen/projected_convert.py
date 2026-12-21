@@ -382,7 +382,7 @@ def emit(rawint, steps, relV, relR, relu, relw):
            '`v{X}{b}` substitutes V (relV0 = V, relV1 = 4V - ω(1 - 2AI²)), `c{X}{b}` maps to R, v, u, strips',
            'and reduces by the earlier inputs. Each is a `Step` whose products sum to zero. -/', '',
            '@[expose] public section', '', 'namespace QS.FullSpeed', '',
-           'open QS.Cert QS.Products', '', 'noncomputable section', '']
+           'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '']
     for k in 'FDJ':
         out.append(f'def raw{k} : CPoly := {lean_poly(cpoly(rawint[k], 1))}')
     out.append(f'def Lreg : CPoly := {lean_poly(cpoly(rawint["L"], 1))}')

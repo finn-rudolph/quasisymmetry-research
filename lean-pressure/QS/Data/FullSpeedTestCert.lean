@@ -13,6 +13,9 @@ namespace QS.FullSpeed
 
 open QS.Cert
 
+-- Generated tables: the linters check nothing here and cost seconds on large files (M330).
+set_option linter.all false
+
 noncomputable section
 
 def in0F : CPoly := [

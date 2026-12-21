@@ -34,17 +34,13 @@ open QS.Cert QS.Products
 
 section Cert
 
-private theorem sq_pos' {y : ℝ} (hy : 1 < y) : 0 < (y ^ 2 - 1) ^ 2 := by
-  have h1 : 0 < y ^ 2 - 1 := by nlinarith
-  positivity
-
 /-- The 4/3 target: proportional coefficients of `A⁷(A²-1)²`. -/
 private theorem third_poly {y c7 c9 c11 : ℝ} (hy : 1 < y) (h11 : c11 ≠ 0) (h7 : c7 = c11)
     (h9 : c9 = -2 * c11) (h : (c7 * y ^ 7 + (c9 * y ^ 9 + c11 * y ^ 11)) * 1 = 0) : False := by
   have key : c11 * (y ^ 7 * (y ^ 2 - 1) ^ 2) = 0 := by
     linear_combination h - y ^ 9 * h9 - y ^ 7 * h7
   have hp : 0 < y ^ 7 * (y ^ 2 - 1) ^ 2 := by
-    have := sq_pos' hy
+    have : 0 < (y ^ 2 - 1) ^ 2 := pow_pos (by nlinarith) 2
     have h0 : 0 < y := by linarith
     positivity
   rcases mul_eq_zero.mp key with h | h
@@ -85,15 +81,11 @@ private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
   | 6 => I / ω - A / 3
   | _ => 0
 
-private theorem mono8 (x : ℕ → ℝ) {m : ℕ} (h : m < 256 ^ 8) :
-    mono x m = ∏ i ∈ Finset.range 8, x i ^ digit m i :=
-  mono_eq_prod_lt x h
-
 private theorem eA (A ω I : ℝ) : eval (pt2 A ω I) relA = 0 := by
-  simp [relA, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relA, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
 
 private theorem er (A ω I : ℝ) (hω : ω ≠ 0) : eval (pt2 A ω I) relr = 0 := by
-  simp [relr, mono8, Finset.prod_range_succ, digit, pt2]
+  simp [relr, mono_eq_prod8, Finset.prod_range_succ, digit, pt2]
   field_simp
   ring
 
@@ -101,7 +93,7 @@ private theorem er (A ω I : ℝ) (hω : ω ≠ 0) : eval (pt2 A ω I) relr = 0 
 private theorem eB (A ω I : ℝ) (hω : ω ≠ 0) (hQ2 : eval (pt1 A ω I) rawQ2 = 0) :
     eval (pt2 A ω I) relB = 0 := by
   have h : eval (pt2 A ω I) relB * (4 * ω ^ 2) = eval (pt1 A ω I) rawQ2 := by
-    simp [relB, rawQ2, mono8, Finset.prod_range_succ, digit, pt1, pt2]
+    simp [relB, rawQ2, mono_eq_prod8, Finset.prod_range_succ, digit, pt1, pt2]
     field_simp
     ring
   rw [hQ2] at h
@@ -113,28 +105,23 @@ private theorem agree (A ω I : ℝ) : ∀ i < 5, pt1 A ω I i = pt2 A ω I i :=
   intro i hi
   interval_cases i <;> rfl
 
-private theorem conv (s : Step) (hc : checkProducts s.ts [] = true) (hb : below 5 s.raw = true)
-    (A ω I : ℝ) (hA : A ≠ 0) (hω : ω ≠ 0) (hraw : eval (pt1 A ω I) s.raw = 0)
-    (hrest : ∀ p ∈ s.rest, eval (pt2 A ω I) p.2 = 0) (hc0 : eval (pt2 A ω I) s.c ≠ 0)
-    (hfs : s.fs = []) : eval (pt2 A ω I) s.out = 0 :=
-  Step.sound s _ hc (mul_inv_cancel₀ hA) (mul_inv_cancel₀ hω)
-    (by rw [← eval_below _ _ 5 _ hb (agree A ω I)]; exact hraw) hrest hc0 (by simp [hfs])
-
 /-- **26C exclusion, arithmetic part.** For A > 1, ω ≠ 0 X313's `Third` inputs Q₂[-1], Q₃[-1],
 Q₄[-1], Q₄[0] cannot all vanish. -/
 theorem third_excluded (A ω I : ℝ) (hA : 1 < A) (hω : ω ≠ 0) (hQ2 : eval (pt1 A ω I) rawQ2 = 0)
     (hQ : eval (pt1 A ω I) rawQ = 0) (hR : eval (pt1 A ω I) rawR = 0)
     (hS : eval (pt1 A ω I) rawS = 0) : False := by
   have hA0 : A ≠ 0 := by positivity
+  have u01 : pt2 A ω I 0 * pt2 A ω I 1 = 1 := mul_inv_cancel₀ hA0
+  have u23 : pt2 A ω I 2 * pt2 A ω I 3 = 1 := mul_inv_cancel₀ hω
   have h1 := eA A ω I
   have h2 := er A ω I hω
   have h3 := eB A ω I hω hQ2
-  have q' := conv cQ cQ_check rawQ_below A ω I hA0 hω hQ (by simp [cQ, h1, h2, h3])
-    (by simp [cQ, mono_zero]) rfl
-  have r' := conv cR cR_check rawR_below A ω I hA0 hω hR (by simp [cR, h1, h2, h3])
-    (by simp [cR, mono_zero]) rfl
-  have s' := conv cS cS_check rawS_below A ω I hA0 hω hS (by simp [cS, h1, h2, h3])
-    (by simp [cS, mono_zero]) rfl
+  have q' := Step.sound_below cQ _ _ 5 cQ_check rawQ_below (agree A ω I) u01 u23 hQ
+    (by simp [cQ, h1, h2, h3]) (by simp [cQ, mono_zero]) (by simp [cQ])
+  have r' := Step.sound_below cR _ _ 5 cR_check rawR_below (agree A ω I) u01 u23 hR
+    (by simp [cR, h1, h2, h3]) (by simp [cR, mono_zero]) (by simp [cR])
+  have s' := Step.sound_below cS _ _ 5 cS_check rawS_below (agree A ω I) u01 u23 hS
+    (by simp [cS, h1, h2, h3]) (by simp [cS, mono_zero]) (by simp [cS])
   simp only [cQ, cR, cS] at q' r' s'
   rw [eval_liftP] at q' r' s'
   exact no_zeroT _ (by simpa [pt2] using hA) q' r' s'

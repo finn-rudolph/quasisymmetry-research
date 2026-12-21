@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # M330: compare the harvested data files with M279's (the copy in swarm/M330/m279/, branch M279 at cabacb1).
-# Headers (imports, docstring, namespace) are skipped and `shiftP` is read as `liftP`. Expected differences, printed
+# Headers (imports, docstring, namespace, M330's linter option) are skipped and `shiftP` is read as `liftP`. Expected differences, printed
 # below: `Lreg`/`Breg` moved from the evaluators into the conversions, the unused strip factors fR, fR1, fv, fu
 # (full) and fA, fAm, fAp, fS (half, 26C) dropped, the evaluators' `contract` naming the moved target, and the
 # closing namespace lines. Run from the checkout root.

@@ -446,7 +446,11 @@ into `QS/Data/` directly, so replay in a disposable copy and compare.
 **Cost** (workstation, cached Lake build of one module at a time, M330, `swarm/M330/build_times.txt`):
 the 23F chain 15.3 s (certificate 5.8 s, conversion 4.0 s, pole 1.2 s, proofs 4.3 s), the 23H chain
 10.1 s, the 26C chain 7.1 s, each module below 1.8 GB, plus 4.7 s for the two Lib modules; the
-evaluators 21 s (1.8 GB) and 47 s (2.3 GB). The chains do not import the evaluators.
+evaluators 21 s (1.8 GB) and 47 s (2.3 GB). The chains do not import the evaluators. Two later
+changes cut these costs. `prodO` puts the shorter operand outer, and the generated files set
+`linter.all false` (the linters check nothing in generated tables). Measured in CPU time by alternating
+builds (`swarm/M330/ab_runs.txt`), they make the evaluators 18 % cheaper (23 s and 48 s of CPU) and the
+conversions about 10–20 %.
 
 ## Examples for the companion statements
 

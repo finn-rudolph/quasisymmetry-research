@@ -134,7 +134,7 @@ def emit(Hreg, L83, nH, gH, nL, cL, qJ):
            '(L₈₃ = L + q·J with L the regular test `Lreg` / 172800). Variables A = x 0, A⁻¹ = x 1, ω = x 2,',
            'ω⁻¹ = x 3, I = x 4, V = x 5. -/', '',
            '@[expose] public section', '', 'namespace QS.FullSpeed', '',
-           'open QS.Cert QS.Products', '', 'noncomputable section', '',
+           'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '',
            f'def Hreg : CPoly := {lean_poly(cpoly(Hreg, 1))}', '',
            f'def L83 : CPoly := {lean_poly(cpoly(L83, 1))}', '',
            f'def gH : CPoly := {lean_poly(cpoly(gH, 1))}', '',
