@@ -83,3 +83,27 @@ the individual logs to see how far the build got. Please return the
 Slurm log and `X328-*.log` under
 `../out/X328/combined/run-09e82f37ca4450252229b9e854b665c5793cf878/`.
 The small rehearsal is `bash swarm/X328/cluster/build.sh --small combined`.
+
+## jac
+
+Timing experiment for a possible simplification of the lower jets.
+The six columns and the generated polynomials stay identical. Only
+the Jacobian cutoff in `PressureInput.bfO` changes, to max 1 (m − 1).
+For m ≥ 2 only the m − 1 part is read. The floor 1 preserves the general
+lemma at m = 1. `bash swarm/X328/cluster/jac.sh --small` checks the
+two-line change to that library and its proof in scratch, then tests
+the first column. Both passed.
+
+After the jets build (33932242), from the repository root run
+
+```bash
+bash swarm/X328/cluster/jac.sh ba5dd32077dde673e253b46e90917dd1897f7812
+```
+
+One node, 2 cores, 192 GiB, 90 min, preemptible. Stage the new driver
+alone. It reads the jets project's sources and oleans, creates about
+ten files in a private directory and runs `lake env lean --profile` with
+the two implicit options disabled. The original build is left intact.
+Expect `X328 jac <rev> passed`. A nonzero exit means no performance
+comparison. Return the Slurm log, `../out/X328/jac/X328-jac.log` and
+the CPU model if available, for comparison with jets' profile.
