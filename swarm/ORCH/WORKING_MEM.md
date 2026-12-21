@@ -108,7 +108,8 @@ too:
 - Referees run on Opus by default (Agent tool, opus).
 - Freeze a statement on a FAITHFUL careful review without asking. Reopening a frozen row needs the user's go.
 - **X335's goal** (the user, 21 Dec 12:00): something concrete for the paper, more than an existence theorem. A few
-  readable power series count as a good partial result. Tell the referee.
+  readable power series count as a good partial result, readability beats a ghastly closed form, as physical as
+  possible, best case a plot of flux surfaces that doesn't look crazy. Tell the referee.
 - **Cleanup lane M332 on Opus xhigh** (the user, 21 Dec 10:26): launch it once `int-end` (ORCH/int-end 33938807) has
   passed and is merged into `swarm`. Brief `swarm/M332/BRIEF.md`, launch with `PRESSURE_ALLOW_CLAUDE=1`.
 - **Claude lanes run in full yolo mode** (the user, 21 Dec 09:25): `claude_lane.sh` uses `bypassPermissions`, no
