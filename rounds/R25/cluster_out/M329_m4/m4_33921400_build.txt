@@ -1,0 +1,22 @@
+# build.log of job 33921400 (M329/m4): count of Built lines, the heavy modules, and the failure
+Built lines: 106
+✔ [7402/7607] Built QS.Lib.ClockCurveExclusionLiftCode (7.8s)
+✔ [7582/7607] Built QS.Lib.ClockProfileSeries (5.0s)
+✔ [7584/7607] Built QS.Lib.ClockProfileInput (6.9s)
+✔ [7586/7607] Built QS.Lib.ClockProfileRows (6.0s)
+✔ [7588/7607] Built QS.Lib.ClockProfileSolve (6.6s)
+✔ [7590/7607] Built QS.Lib.ClockProfileEight (5.9s)
+✔ [7592/7607] Built QS.Lib.ClockProfileReduction (5.9s)
+✔ [7594/7607] Built QS.Lib.ClockProfileCells (6.6s)
+✔ [7596/7607] Built QS.Lib.ClockProfileMatrix (13s)
+✔ [7602/7607] Built QS.Lib.ClockProfileShared (4.9s)
+✔ [7604/7607] Built QS.Data.ClockSylvesterTests (3355s)
+✖ [7606/7607] Building QS.Lib.ClockDivergentCheck (5339s)
+trace: .> LEAN_PATH=… /orcd~ ~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/QS/Lib/ClockDivergentCheck.lean -o ~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockDivergentCheck.olean -i ~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockDivergentCheck.ilean -c ~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/.lake/build/ir/QS/Lib/ClockDivergentCheck.c --setup ~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/.lake/build/ir/QS/Lib/ClockDivergentCheck.setup.json --json
+info: stderr:
+failed to write '~/orcd/scratch/orch/out/M329/m4/work/lean-pressure/.lake/build/lib/lean/QS/Lib/ClockDivergentCheck.olean': failed to create file
+error: Lean exited with code 1
+Some required targets logged failures:
+- QS.Lib.ClockDivergentCheck
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33:24
+	Maximum resident set size (kbytes): 41011024

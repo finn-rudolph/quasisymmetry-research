@@ -1,0 +1,77 @@
+cluster_out.py copy of job 33921400 (request M329/m4), 12-21 08:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33921400|M329-m4|mit_preemptable|FAILED|1:0|01:44:33|03:00:00|2026-12-21T06:59:47|2026-12-21T08:44:20|0|node2008|32|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M329/m4/slurm-%j.out
+33921400.batch|batch||FAILED|1:0|01:44:33||2026-12-21T06:59:47|2026-12-21T08:44:20||node2008|32||114317968K||
+33921400.extern|extern||COMPLETED|0:0|01:44:33||2026-12-21T06:59:47|2026-12-21T08:44:20||node2008|32||||
+
+== Slurm log slurm-33921400.out (2879 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M329/m4/slurm-33921400.out
+host node2008 job 33921400 restart 0 start 2026-12-21T06:59:50-05:00 checkout 4b6899993: bash swarm/M329/cluster/m4_cutoff.sh $HOME/orcd/scratch/orch/out/M329/m4
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2008: 16 of 32 CPUs are on NUMA nodes without memory (0,3,4): remote memory for workers there; consider excluding node2008
+== before the edit (expect exit 0: the copy is up to date)
+no-build exit 0
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+All targets up-to-date (7607 jobs).
+== after the edit: no-build report, then the build
+no-build exit 3
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- QS.Lib.ClockCurveExclusionCurve
+build exit 1
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33:24
+	Maximum resident set size (kbytes): 41011024
+== modules rebuilt (Built lines):
+tee: ~ Disk quota exceeded
+6.4s QS.Lib.ClockEndBalanceIntegerLift
+8.0s QS.Lib.ClockMixedPoleRows
+7.3s QS.Lib.ClockDivergentJet
+5.9s QS.Lib.ClockMixedPoleRoot
+6.7s QS.Lib.ClockDivergentRow
+6.8s QS.Lib.ClockMixedPoleLift
+6.8s QS.Lib.ClockDivergentCode
+6.6s QS.Lib.ClockMixedPoleArithmetic
+5.5s QS.Lib.ClockMixedPolePacked
+5.5s QS.Lib.ClockMixedPoleChart
+5.9s QS.Lib.ClockMixedPoleParameters
+7.2s QS.Lib.ClockMixedPoleHarmonic
+20s QS.Lib.ClockMixedPoleSlots
+5.5s QS.Lib.ClockMixedPoleLiftEnd
+5.2s QS.Lib.ClockMixedPoleOrder
+46s QS.Lib.ClockMixedJetCode
+5.1s QS.Lib.ClockMixedJetRows
+4.0s QS.Lib.ClockMixedJetChange
+6.2s QS.Lib.ClockMixedJetScale
+5.9s QS.Lib.ClockMixedJetSystem
+5.8s QS.Lib.ClockMixedJetMatch
+18s QS.Lib.ClockMixedJetSymbol
+6.6s QS.Lib.ClockMixedJetResponse
+7.0s QS.Lib.ClockMixedJetLaurent
+6.7s QS.Lib.ClockMixedJetPivot
+49s QS.Lib.ClockMixedJetCurrent
+5.8s QS.Lib.ClockMixedJetStep
+6.1s QS.Lib.ClockMixedJetEight
+5.0s QS.Lib.ClockProfileSeries
+6.9s QS.Lib.ClockProfileInput
+6.0s QS.Lib.ClockProfileRows
+6.6s QS.Lib.ClockProfileSolve
+5.9s QS.Lib.ClockProfileEight
+5.9s QS.Lib.ClockProfileReduction
+6.6s QS.Lib.ClockProfileCells
+13s QS.Lib.ClockProfileMatrix
+6.9s QS.Lib.ClockSylvesterChecks
+11s QS.Data.ClockProfileShared
+4.9s QS.Lib.ClockProfileShared
+3355s QS.Data.ClockSylvesterTests
+swarm/M329/cluster/m4_cutoff.sh: line 31: ~ No such file or directory
+count rebuilt: 
+grep: ~ No such file or directory
+VERDICT QS.Data.ClockSylvesterTests not rebuilt
+grep: ~ No such file or directory
+VERDICT QS.Lib.ClockDivergentCheck not rebuilt
+grep: ~ No such file or directory
+VERDICT QS.Lib.ClockCurveExclusionLiftCode not rebuilt
+rc=1 end 2026-12-21T08:44:19-05:00
+

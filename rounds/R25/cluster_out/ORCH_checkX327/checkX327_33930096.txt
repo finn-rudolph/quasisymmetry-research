@@ -1,0 +1,20 @@
+cluster_out.py copy of job 33930096 (request ORCH/checkX327), 12-21 08:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33930096|ORCH-checkX327|mit_preemptable|FAILED|1:0|00:08:10|12:00:00|2026-12-21T08:34:16|2026-12-21T08:42:26|0|node1621|16|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/checkX327/slurm-%j.out
+33930096.batch|batch||FAILED|1:0|00:08:10||2026-12-21T08:34:16|2026-12-21T08:42:26||node1621|16||46509660K||
+33930096.extern|extern||COMPLETED|0:0|00:08:10||2026-12-21T08:34:16|2026-12-21T08:42:26||node1621|16||||
+
+== Slurm log slurm-33930096.out (1153 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/checkX327/slurm-33930096.out
+host node1621 job 33930096 restart 0 start 2026-12-21T08:34:19-05:00 checkout f83a54c60: mkdir -p $HOME/orcd/pool/orch/tmp/checkX327 && export TMPDIR=$HOME/orcd/pool/orch/tmp/checkX327 && bash swarm/ORCH/cluster/pressure_merged.sh X327 1358a96882a12f0180b3bb573759b2d5879f8abe audit r25 pool
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1621: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH/checkX327 1358a96882a12f0180b3bb573759b2d5879f8abe, attempt run-33930096-0
+Private project in pool/out/ORCH/checkX327/run-33930096-0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Project cache 33884030, 16 threads, address limit (KiB) unlimited
+swarm/ORCH/cluster/pressure_merged.sh: line 794: ~ Disk quota exceeded
+cat: ~ No such file or directory
+rc=1 end 2026-12-21T08:42:25-05:00
+
