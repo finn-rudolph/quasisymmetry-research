@@ -1,0 +1,36 @@
+cluster_out.py copy of job 33934870 (request X334/p5), 12-21 13:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33934870|X334-p5|mit_preemptable|COMPLETED|0:0|00:03:25|00:45:00|2026-12-21T13:52:24|2026-12-21T13:55:49|0|node1375|2|24G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X334/p5/slurm-%j.out
+33934870.batch|batch||COMPLETED|0:0|00:03:25||2026-12-21T13:52:24|2026-12-21T13:55:49||node1375|2||3951084K||
+33934870.extern|extern||COMPLETED|0:0|00:03:25||2026-12-21T13:52:24|2026-12-21T13:55:49||node1375|2||||
+
+== Slurm log slurm-33934870.out (2224 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X334/p5/slurm-33934870.out
+host node1375 job 33934870 restart 0 start 2026-12-21T13:52:27-05:00 checkout 5d420d2b0: bash ../in/ORCH-X334-p5-7dff787ce2defb5cebe93d7c6238189f02330283.sh 7dff787ce2defb5cebe93d7c6238189f02330283
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+✔ [10932/10933] Built QS.Proofs.CubicFirstConic (6.3s)
+Build completed successfully (10933 jobs).
+wall 159.99 user 14.60 sys 7.50 peak KiB 1683796
+'QS.CubicFirstConic.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall 30.68 user 4.00 sys 3.17 peak KiB 1628160
+'QS.ClockCurve.Curve.classification5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.wave_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.wave_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Rates.Stationary.classify5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.local_type5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.conics5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.EarlyPairConic.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicPairConic.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+At this revision only 26C (X328) and its consumer 26-prime may still list sorryAx.
+X334 7dff787ce2defb5cebe93d7c6238189f02330283 P5 checks passed
+rc=0 end 2026-12-21T13:55:48-05:00
+
