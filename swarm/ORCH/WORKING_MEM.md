@@ -42,6 +42,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - **X331** (A, assembly, 0-1) since 07:39 and **X332** (NL2b steps 1–2: splits and 25F, 2-3) since 07:41, Astra xhigh.
   - **25E's high cubic (`¬ActiveAt s 3 3`) is unused** by X331's assembly (25F disposes of both cubics). If its proof
     (NL2b N6) costs extra for that conjunct, dropping it reopens a frozen row: ask the user.
+  - **m4 answered (b):** no early cutoff; merge 1 rebuilds all 610 modules (≈ 68,759 CPU s, ≥ 5.4 h wall). The user's
+    condition for D0 is met; open for the user: D0 or not, and `lvl` in `Curve` (NL2b §5.4) vs a structure beside it.
+    M329 ended 08:39, Opus referee running.
   - **Next proof writers:** P19π when X324's NL1b is READY; merge 1 of NL2b (`lvl` in `Curve`, ≥ 5.4 h cluster) after m4
     (33921400) and the user's view (NL2b §5.4 departs from decision 5's wording "a weaker structure beside Curve");
     then NL2b steps 4–5 (25E, 25C, 26′).
