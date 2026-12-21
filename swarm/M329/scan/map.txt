@@ -1,0 +1,588 @@
+M329 NL2b static map. Counts are exact over import headers and text; seconds are heuristic (static.py model).
+closure of 25 now 1133, after the cut 1082, cut 51
+downstream of Curve: 604; after the cut 565; of these naming Curve 521
+
+1. Heavy modules (>= 1000 s) downstream of Curve that the new route keeps, and whether they name Curve
+     10621 s    380 GB  names Curve: no   QS.Proofs.ClockProfileIdentity
+      8417 s    130 GB  names Curve: yes  QS.Lib.ClockOrdinaryPoleDivergentCheck
+      7204 s    127 GB  names Curve: no   QS.Proofs.ClockProfileSteps
+      2920 s      0 GB  names Curve: yes  QS.Lib.ClockZeroPlaceSlowChecks
+      2185 s     38 GB  names Curve: no   QS.Data.ClockSylvesterTests
+      1556 s     39 GB  names Curve: yes  QS.Lib.ClockDivergentCheck
+
+2. Modules of the new route that name Curve (re-basing candidates): rebuild scope of an edit, after the cut
+   571 mods    49076 s  own      32 s  QS.Lib.ClockCurveExclusionCurve  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   550 mods    47664 s  own      23 s  QS.Lib.ClockCurveExclusionModes  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   549 mods    47640 s  own      29 s  QS.Lib.ClockCurveExclusionDomain  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   515 mods    46898 s  own      12 s  QS.Lib.ClockCurveExclusionUnitBounds  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   510 mods    46753 s  own      18 s  QS.Lib.ClockCurveExclusionZero  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   503 mods    46495 s  own      26 s  QS.Lib.ClockCurveExclusionFull  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   499 mods    46402 s  own      21 s  QS.Lib.ClockCurveExclusionProfiles  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   498 mods    46387 s  own      25 s  QS.Lib.ClockCurveExclusionChart  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   498 mods    46384 s  own      17 s  QS.Lib.ClockCurveExclusionConic  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   498 mods    46444 s  own      16 s  QS.Lib.ClockCurveExclusionExact  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   497 mods    46366 s  own      23 s  QS.Lib.ClockCurveExclusionSinusoid  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   496 mods    46343 s  own      20 s  QS.Lib.ClockCurveExclusionCases  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   491 mods    46228 s  own      20 s  QS.Lib.ClockCurveExclusionOrbit  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   490 mods    46209 s  own      20 s  QS.Lib.ClockCurveExclusionOrbitEnd  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   489 mods    46189 s  own      16 s  QS.Lib.ClockCurveExclusionSpin  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   478 mods    45911 s  own      17 s  QS.Lib.ClockCurveExclusionSpinEnd  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   476 mods    45842 s  own      22 s  QS.Lib.ClockCurveExclusionHarmonic  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   475 mods    45819 s  own      24 s  QS.Lib.ClockCurveExclusionReal  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   474 mods    45793 s  own      18 s  QS.Lib.ClockCurveExclusionExpansion  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   473 mods    45774 s  own      23 s  QS.Lib.ClockCurveExclusionPrincipal  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   470 mods    45863 s  own      13 s  QS.Lib.ClockCurveExclusionShiftEval  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   470 mods    45707 s  own      22 s  QS.Lib.ClockCurveExclusionWave  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   437 mods    44664 s  own      19 s  QS.Lib.ClockCurveExclusionTerms  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   431 mods    45509 s  own      20 s  QS.Lib.ClockCurveExclusionFourth  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   429 mods    44490 s  own      14 s  QS.Lib.ClockCurveExclusionAffine  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   429 mods    44502 s  own      12 s  QS.Lib.ClockCurveExclusionJet  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   428 mods    44484 s  own      18 s  QS.Lib.ClockCurveExclusionEuler  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   427 mods    44449 s  own      12 s  QS.Lib.ClockCurveExclusionRefine  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   425 mods    44411 s  own       9 s  QS.Lib.ClockCurveExclusionTiltPole  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   425 mods    44419 s  own      21 s  QS.Lib.ClockCurveExclusionWindow  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   422 mods    44356 s  own      15 s  QS.Lib.ClockCurveExclusionFirstSpeed  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   422 mods    44361 s  own      21 s  QS.Lib.ClockCurveExclusionJetCode  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   421 mods    44341 s  own      13 s  QS.Lib.ClockCurveExclusionFirstTilt  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   421 mods    44340 s  own      17 s  QS.Lib.ClockCurveExclusionJetMono  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   420 mods    44323 s  own      12 s  QS.Lib.ClockCurveExclusionJetRow  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   420 mods    44328 s  own      14 s  QS.Lib.ClockCurveExclusionJetSeeds  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   420 mods    44329 s  own      11 s  QS.Lib.ClockCurveExclusionLiftCode  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   419 mods    44314 s  own      11 s  QS.Lib.ClockCurveExclusionJetIter  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   418 mods    44303 s  own      46 s  QS.Lib.ClockCurveExclusionJetModes  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   415 mods    44221 s  own      13 s  QS.Lib.ClockCurveExclusionLiftData  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   414 mods    44201 s  own      36 s  QS.Lib.ClockCurveExclusionLiftCheck  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   413 mods    44164 s  own      40 s  QS.Lib.ClockCurveExclusionLift  heavy: ClockProfileIdentity,ClockOrdinaryPoleDivergentCheck,ClockProfileSteps,ClockZeroPlaceSlowChecks
+   251 mods    29633 s  own      24 s  QS.Lib.ClockCurveExclusionFraction  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   250 mods    29609 s  own      14 s  QS.Lib.ClockCurveExclusionResidualTop  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   249 mods    29596 s  own      22 s  QS.Lib.ClockCurveExclusionFractionModes  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   240 mods    16320 s  own      23 s  QS.Lib.ClockCurveExclusionLeadingCode  heavy: ClockOrdinaryPoleDivergentCheck,ClockDivergentCheck
+   239 mods    16298 s  own      20 s  QS.Lib.ClockCurveExclusionLeadingEnd  heavy: ClockOrdinaryPoleDivergentCheck,ClockDivergentCheck
+   207 mods    28525 s  own      23 s  QS.Lib.ClockCurveExclusionFractionCode  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   207 mods    28533 s  own      20 s  QS.Lib.ClockCurveExclusionIndicial  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   206 mods    28513 s  own      25 s  QS.Lib.ClockCurveExclusionMinorRoot  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   205 mods    28487 s  own      12 s  QS.Lib.ClockCurveExclusionFractionRows  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   205 mods    28490 s  own      14 s  QS.Lib.ClockCurveExclusionMinorCode  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   204 mods    28476 s  own      25 s  QS.Lib.ClockCurveExclusionFractionEnd  heavy: ClockProfileIdentity,ClockProfileSteps,ClockZeroPlaceSlowChecks,ClockSylvesterTests
+   201 mods    15206 s  own      17 s  QS.Lib.ClockEndBalanceWeight  heavy: ClockOrdinaryPoleDivergentCheck,ClockDivergentCheck
+   179 mods    13130 s  own      19 s  QS.Lib.ClockEndBalancePlug  heavy: ClockOrdinaryPoleDivergentCheck
+   147 mods     5235 s  own      20 s  QS.Lib.ClockEndBalanceSteep  heavy: ClockDivergentCheck
+   145 mods    15418 s  own      12 s  QS.Lib.ClockCurveExclusionRamification  heavy: ClockOrdinaryPoleDivergentCheck,ClockZeroPlaceSlowChecks
+   130 mods     6480 s  own      23 s  QS.Lib.ClockCurveExclusionHalfTop  heavy: ClockZeroPlaceSlowChecks
+   130 mods     4762 s  own      26 s  QS.Lib.ClockEndBalanceSteepEnd  heavy: ClockDivergentCheck
+   129 mods     6462 s  own      26 s  QS.Lib.ClockCurveExclusionRefineRate  heavy: ClockZeroPlaceSlowChecks
+   129 mods     4736 s  own      27 s  QS.Lib.ClockEndBalanceValues  heavy: ClockDivergentCheck
+   128 mods     6435 s  own      23 s  QS.Lib.ClockCurveExclusionOrder  heavy: ClockZeroPlaceSlowChecks
+   126 mods     3174 s  own      23 s  QS.Lib.ClockEndBalanceBoundaryCode  heavy: 
+   124 mods     3118 s  own      26 s  QS.Lib.ClockEndBalanceEnvelope  heavy: 
+   121 mods     3025 s  own      14 s  QS.Lib.ClockEndBalanceCone  heavy: 
+   115 mods     2873 s  own      23 s  QS.Lib.ClockEndBalanceRatesCode  heavy: 
+   102 mods     2551 s  own      30 s  QS.Lib.ClockEndBalanceBoundaryInput  heavy: 
+   101 mods     2521 s  own      27 s  QS.Lib.ClockEndBalanceBoundaryRows  heavy: 
+   100 mods     2494 s  own      27 s  QS.Lib.ClockEndBalanceBoundary  heavy: 
+   100 mods     2492 s  own      25 s  QS.Lib.ClockEndBalanceEnvelopeRows  heavy: 
+    99 mods     2467 s  own      26 s  QS.Lib.ClockEndBalanceEnvelopeEnd  heavy: 
+    98 mods     2434 s  own      23 s  QS.Lib.ClockEndBalanceCorrection  heavy: 
+    96 mods     5526 s  own      21 s  QS.Lib.ClockCurveExclusionSecondHalf  heavy: ClockZeroPlaceSlowChecks
+    95 mods     5505 s  own      26 s  QS.Lib.ClockCurveBranchLayer  heavy: ClockZeroPlaceSlowChecks
+    94 mods     5479 s  own      21 s  QS.Lib.ClockCurveBranchArithmetic  heavy: ClockZeroPlaceSlowChecks
+    93 mods     5457 s  own      23 s  QS.Lib.ClockCurveBranchCode  heavy: ClockZeroPlaceSlowChecks
+    93 mods     2310 s  own      27 s  QS.Lib.ClockEndBalanceRatesPoint  heavy: 
+    93 mods     2364 s  own      22 s  QS.Lib.ClockEndBalanceStationaryCode  heavy: 
+    92 mods     5435 s  own      28 s  QS.Lib.ClockCurveBranchRow  heavy: ClockZeroPlaceSlowChecks
+    92 mods     2283 s  own      32 s  QS.Lib.ClockEndBalanceRatesScale  heavy: 
+    91 mods     5406 s  own      35 s  QS.Lib.ClockCurveBranchModel  heavy: ClockZeroPlaceSlowChecks
+    91 mods     2251 s  own      26 s  QS.Lib.ClockEndBalanceRatesEval  heavy: 
+    91 mods     2241 s  own      17 s  QS.Lib.ClockEndBalanceRatesM  heavy: 
+    90 mods     2227 s  own      31 s  QS.Lib.ClockEndBalanceRatesBound  heavy: 
+    90 mods     2225 s  own      29 s  QS.Lib.ClockEndBalanceRatesRead  heavy: 
+    89 mods     2196 s  own      29 s  QS.Lib.ClockEndBalanceRatesOrigin  heavy: 
+    87 mods     5301 s  own      22 s  QS.Lib.ClockCurveBranchChecks  heavy: ClockZeroPlaceSlowChecks
+    86 mods     2120 s  own      21 s  QS.Lib.ClockDiskInputCurve  heavy: 
+    85 mods     5094 s  own      22 s  QS.Lib.ClockCurveBranchGoals  heavy: ClockZeroPlaceSlowChecks
+    85 mods     5011 s  own      27 s  QS.Lib.ClockCurveBranchJets  heavy: ClockZeroPlaceSlowChecks
+    82 mods     4941 s  own      26 s  QS.Lib.ClockCurveBranchModes  heavy: ClockZeroPlaceSlowChecks
+    82 mods     4941 s  own      23 s  QS.Lib.ClockCurveBranchRules  heavy: ClockZeroPlaceSlowChecks
+    81 mods     4917 s  own      20 s  QS.Lib.ClockCurveBranchApply  heavy: ClockZeroPlaceSlowChecks
+    81 mods     4915 s  own      17 s  QS.Lib.ClockCurveBranchInput  heavy: ClockZeroPlaceSlowChecks
+    81 mods     4935 s  own      37 s  QS.Lib.ClockCurveBranchShort  heavy: ClockZeroPlaceSlowChecks
+    81 mods     2061 s  own      25 s  QS.Lib.ClockLeadingMatchCode  heavy: 
+    80 mods     4898 s  own      19 s  QS.Lib.ClockCurveBranchUse  heavy: ClockZeroPlaceSlowChecks
+    79 mods     4878 s  own      24 s  QS.Lib.ClockCurveBranchFrame  heavy: ClockZeroPlaceSlowChecks
+    79 mods     2008 s  own      24 s  QS.Lib.ClockLeadingMatchComparison  heavy: 
+    78 mods     4909 s  own      26 s  QS.Lib.ClockCurveExclusionOrdinary  heavy: ClockZeroPlaceSlowChecks
+    78 mods     1894 s  own      37 s  QS.Lib.ClockEndBalanceMiddleCode  heavy: 
+    78 mods     1918 s  own      17 s  QS.Lib.ClockEndBalanceSignature  heavy: 
+    77 mods     1902 s  own      16 s  QS.Lib.ClockEndBalanceReverseCode  heavy: 
+    77 mods     1913 s  own      28 s  QS.Lib.ClockLeadingMatchInput  heavy: 
+    77 mods     1911 s  own      26 s  QS.Lib.ClockLeadingMatchResidue  heavy: 
+    76 mods     4810 s  own      23 s  QS.Lib.ClockCurveBranchIntegral  heavy: ClockZeroPlaceSlowChecks
+    76 mods     1886 s  own      26 s  QS.Lib.ClockEndBalanceStationaryRows  heavy: 
+    76 mods     1885 s  own      28 s  QS.Lib.ClockLeadingMatchSlots  heavy: 
+    75 mods     4793 s  own      24 s  QS.Lib.ClockCurveBranchDescent  heavy: ClockZeroPlaceSlowChecks
+    75 mods     4787 s  own      17 s  QS.Lib.ClockCurveBranchMiddle  heavy: ClockZeroPlaceSlowChecks
+    75 mods     4800 s  own      27 s  QS.Lib.ClockCurveExclusionExceptional  heavy: ClockZeroPlaceSlowChecks
+    75 mods     1861 s  own      29 s  QS.Lib.ClockEndBalanceReverse  heavy: 
+    75 mods     1857 s  own      26 s  QS.Lib.ClockEndBalanceReverseLarge  heavy: 
+    75 mods     1884 s  own      52 s  QS.Lib.ClockEndBalanceStationaryLarge  heavy: 
+    75 mods     1845 s  own      14 s  QS.Lib.ClockEndBalanceStationaryTest  heavy: 
+    75 mods     1858 s  own      27 s  QS.Lib.ClockLeadingMatchRead  heavy: 
+    74 mods     4769 s  own      23 s  QS.Lib.ClockCurveBranchApprox  heavy: ClockZeroPlaceSlowChecks
+    74 mods     4770 s  own      21 s  QS.Lib.ClockCurveBranchHalfSeed  heavy: ClockZeroPlaceSlowChecks
+    74 mods     1831 s  own      30 s  QS.Lib.ClockLeadingMatchApply  heavy: 
+    74 mods     1875 s  own      74 s  QS.Lib.ClockLeadingMatchCheck  heavy: 
+    73 mods     4746 s  own      22 s  QS.Lib.ClockCurveBranchInduct  heavy: ClockZeroPlaceSlowChecks
+    73 mods     4749 s  own      24 s  QS.Lib.ClockCurveBranchLaurent  heavy: ClockZeroPlaceSlowChecks
+    73 mods     1801 s  own      24 s  QS.Lib.ClockEndBalanceStationaryEnd  heavy: 
+    73 mods    21874 s  own      32 s  QS.Lib.ClockMixedPolePolynomial  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    72 mods     4725 s  own      21 s  QS.Lib.ClockCurveBranchCompare  heavy: ClockZeroPlaceSlowChecks
+    72 mods    21842 s  own      30 s  QS.Lib.ClockMixedPoleGap  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    72 mods     2111 s  own      21 s  QS.Lib.ClockUnitPlaceOrder  heavy: 
+    71 mods     4704 s  own      24 s  QS.Lib.ClockCurveBranchRational  heavy: ClockZeroPlaceSlowChecks
+    71 mods    21812 s  own      28 s  QS.Lib.ClockMixedPoleVariation  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    71 mods     2090 s  own      25 s  QS.Lib.ClockUnitPlaceJets  heavy: 
+    70 mods     2022 s  own      33 s  QS.Lib.ClockCurveExclusionWaveParts  heavy: 
+    70 mods    21784 s  own      16 s  QS.Lib.ClockMixedPoleRows  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    69 mods    21768 s  own      30 s  QS.Lib.ClockMixedPoleRoot  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    69 mods     4668 s  own      22 s  QS.Lib.ClockPhaseLocal  heavy: ClockZeroPlaceSlowChecks
+    68 mods    21738 s  own      25 s  QS.Lib.ClockMixedPoleLift  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    68 mods     4646 s  own      23 s  QS.Lib.ClockPhaseShift  heavy: ClockZeroPlaceSlowChecks
+    67 mods     1639 s  own      25 s  QS.Lib.ClockEndBalanceMiddleBand  heavy: 
+    67 mods    21714 s  own      28 s  QS.Lib.ClockMixedPoleArithmetic  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    66 mods     1614 s  own      26 s  QS.Lib.ClockEndBalanceMiddleInput  heavy: 
+    66 mods    21686 s  own      21 s  QS.Lib.ClockMixedPolePacked  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    65 mods     1588 s  own      26 s  QS.Lib.ClockEndBalanceMiddleSingular  heavy: 
+    65 mods    21665 s  own      24 s  QS.Lib.ClockMixedPoleChart  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    64 mods    21641 s  own      25 s  QS.Lib.ClockMixedPoleParameters  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    63 mods     1495 s  own      19 s  QS.Lib.ClockEndBalanceSlowCode  heavy: 
+    63 mods    10148 s  own      26 s  QS.Lib.ClockOrdinaryPoleOrder  heavy: ClockOrdinaryPoleDivergentCheck
+    62 mods     4811 s  own      54 s  QS.Lib.ClockCurveExclusionShiftRules  heavy: ClockZeroPlaceSlowChecks
+    62 mods    21579 s  own      25 s  QS.Lib.ClockMixedPoleHarmonic  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    62 mods    21590 s  own      37 s  QS.Lib.ClockMixedPoleSlots  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    62 mods    10121 s  own      25 s  QS.Lib.ClockOrdinaryPoleScale  heavy: ClockOrdinaryPoleDivergentCheck
+    61 mods    21554 s  own      18 s  QS.Lib.ClockMixedPoleLiftEnd  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    60 mods    21536 s  own      28 s  QS.Lib.ClockMixedPoleOrder  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    59 mods     1536 s  own      22 s  QS.Lib.ClockCurveExclusionWaveReal  heavy: 
+    58 mods     1515 s  own      20 s  QS.Lib.ClockCurveExclusionGuards  heavy: 
+    57 mods     1367 s  own      29 s  QS.Lib.ClockEndBalanceGrid  heavy: 
+    56 mods     1357 s  own      28 s  QS.Lib.ClockEndBalanceCoupledCode  heavy: 
+    55 mods     1313 s  own      23 s  QS.Lib.ClockEndBalanceGridDeriv  heavy: 
+    55 mods     1332 s  own      25 s  QS.Lib.ClockEndBalanceSlowPoint  heavy: 
+    54 mods     1308 s  own      21 s  QS.Lib.ClockEndBalanceSlowEnd  heavy: 
+    54 mods     9903 s  own      24 s  QS.Lib.ClockOrdinaryPoleFace  heavy: ClockOrdinaryPoleDivergentCheck
+    53 mods    21337 s  own      39 s  QS.Lib.ClockMixedJetCode  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    53 mods     9879 s  own      25 s  QS.Lib.ClockOrdinaryPoleChart  heavy: ClockOrdinaryPoleDivergentCheck
+    52 mods    21298 s  own      29 s  QS.Lib.ClockMixedJetRows  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    52 mods     9854 s  own      34 s  QS.Lib.ClockOrdinaryPoleLeading  heavy: ClockOrdinaryPoleDivergentCheck
+    51 mods     1239 s  own      27 s  QS.Lib.ClockEndBalanceCoupledRow  heavy: 
+    51 mods    21269 s  own      27 s  QS.Lib.ClockMixedJetChange  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    51 mods     9820 s  own      26 s  QS.Lib.ClockOrdinaryPoleBounds  heavy: ClockOrdinaryPoleDivergentCheck
+    51 mods     1348 s  own      27 s  QS.Lib.ClockPhaseLimits  heavy: 
+    50 mods     1212 s  own      28 s  QS.Lib.ClockEndBalanceCoupledHigh  heavy: 
+    50 mods     1189 s  own      29 s  QS.Lib.ClockEndBalanceLayer  heavy: 
+    50 mods    21243 s  own      27 s  QS.Lib.ClockMixedJetScale  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    50 mods     9795 s  own      29 s  QS.Lib.ClockOrdinaryPoleEdge  heavy: ClockOrdinaryPoleDivergentCheck
+    49 mods     1184 s  own      29 s  QS.Lib.ClockEndBalanceCoupledPilot  heavy: 
+    49 mods    21216 s  own      28 s  QS.Lib.ClockMixedJetSystem  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    49 mods     1303 s  own      21 s  QS.Lib.ClockPhaseJets  heavy: 
+    49 mods     1299 s  own      20 s  QS.Lib.ClockPhaseSubstitution  heavy: 
+    49 mods     5074 s  own      23 s  QS.Lib.ClockZeroPlaceCode  heavy: ClockZeroPlaceSlowChecks
+    48 mods     1154 s  own      25 s  QS.Lib.ClockEndBalanceCoupledWave  heavy: 
+    48 mods    21188 s  own      25 s  QS.Lib.ClockMixedJetMatch  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    48 mods     1279 s  own      21 s  QS.Lib.ClockPhaseProfiles  heavy: 
+    47 mods     1129 s  own      28 s  QS.Lib.ClockEndBalanceCoupledNegative  heavy: 
+    47 mods     1125 s  own      25 s  QS.Lib.ClockEndBalanceFast  heavy: 
+    47 mods     1259 s  own      24 s  QS.Lib.ClockPhaseSlots  heavy: 
+    46 mods     1101 s  own      23 s  QS.Lib.ClockEndBalanceCoupledLimit  heavy: 
+    46 mods     1079 s  own      27 s  QS.Lib.ClockEndBalanceSlowLinearCode  heavy: 
+    46 mods    21115 s  own      31 s  QS.Lib.ClockMixedJetSymbol  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    45 mods     1078 s  own      22 s  QS.Lib.ClockEndBalanceCoupledEnd  heavy: 
+    45 mods    21084 s  own      25 s  QS.Lib.ClockMixedJetResponse  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    44 mods    21058 s  own      25 s  QS.Lib.ClockMixedJetLaurent  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    43 mods    21050 s  own      48 s  QS.Lib.ClockMixedJetCurrent  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    43 mods    21034 s  own      32 s  QS.Lib.ClockMixedJetPivot  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    43 mods     1268 s  own      43 s  QS.Lib.ClockUnitPlaceWeight  heavy: 
+    42 mods     1098 s  own      23 s  QS.Lib.ClockCurveExclusionForcing  heavy: 
+    42 mods     1006 s  own      24 s  QS.Lib.ClockEndBalanceGridPick  heavy: 
+    42 mods    21002 s  own      23 s  QS.Lib.ClockMixedJetStep  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    42 mods     9590 s  own      38 s  QS.Lib.ClockOrdinaryPoleProfile  heavy: ClockOrdinaryPoleDivergentCheck
+    42 mods     1225 s  own      28 s  QS.Lib.ClockUnitPlaceSigned  heavy: 
+    41 mods     1075 s  own      21 s  QS.Lib.ClockCurveExclusionAbsent  heavy: 
+    41 mods     2518 s  own      31 s  QS.Lib.ClockEndBalanceProjection  heavy: ClockDivergentCheck
+    41 mods    20979 s  own      26 s  QS.Lib.ClockMixedJetEight  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    41 mods     9487 s  own      30 s  QS.Lib.ClockOrdinaryPoleSeries  heavy: ClockOrdinaryPoleDivergentCheck
+    41 mods     1077 s  own      28 s  QS.Lib.ClockSpinJet  heavy: 
+    40 mods      943 s  own      20 s  QS.Lib.ClockEndBalanceCoupledAlgebra  heavy: 
+    40 mods     9457 s  own      27 s  QS.Lib.ClockOrdinaryPoleGap  heavy: ClockOrdinaryPoleDivergentCheck
+    40 mods    20953 s  own      29 s  QS.Lib.ClockProfileSeries  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    40 mods     1048 s  own      24 s  QS.Lib.ClockSpinTriple  heavy: 
+    39 mods      922 s  own      24 s  QS.Lib.ClockEndBalanceEdge  heavy: 
+    39 mods     9430 s  own      30 s  QS.Lib.ClockOrdinaryPoleLift  heavy: ClockOrdinaryPoleDivergentCheck
+    39 mods    20924 s  own      27 s  QS.Lib.ClockProfileInput  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    39 mods     1024 s  own      28 s  QS.Lib.ClockSpinCode  heavy: 
+    39 mods     4861 s  own      22 s  QS.Lib.ClockZeroPlaceLoss  heavy: ClockZeroPlaceSlowChecks
+    39 mods     1025 s  own      18 s  QS.Lib.ClockZeroPlaceWeights  heavy: 
+    38 mods    20897 s  own      26 s  QS.Lib.ClockProfileRows  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    38 mods     1006 s  own      22 s  QS.Lib.ClockZeroPlaceJets  heavy: 
+    37 mods     9375 s  own      25 s  QS.Lib.ClockOrdinaryPoleArithmetic  heavy: ClockOrdinaryPoleDivergentCheck
+    37 mods    20871 s  own      23 s  QS.Lib.ClockProfileSolve  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    37 mods      984 s  own      20 s  QS.Lib.ClockZeroPlaceRead  heavy: 
+    37 mods     4784 s  own      22 s  QS.Lib.ClockZeroPlaceSteepCode  heavy: ClockZeroPlaceSlowChecks
+    36 mods     1072 s  own      26 s  QS.Lib.ClockCurveExclusionPull  heavy: 
+    36 mods    20848 s  own      30 s  QS.Lib.ClockProfileEight  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    36 mods      921 s  own      26 s  QS.Lib.ClockSpinInput  heavy: 
+    36 mods      965 s  own      20 s  QS.Lib.ClockZeroPlaceInitial  heavy: 
+    35 mods     1046 s  own      27 s  QS.Lib.ClockCurveExclusionPullMap  heavy: 
+    35 mods     1043 s  own      25 s  QS.Lib.ClockCurveExclusionWaveRates  heavy: 
+    35 mods    20818 s  own      27 s  QS.Lib.ClockProfileReduction  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    35 mods     4737 s  own      20 s  QS.Lib.ClockZeroPlaceCombination  heavy: ClockZeroPlaceSlowChecks
+    35 mods      944 s  own      21 s  QS.Lib.ClockZeroPlaceOrder  heavy: 
+    34 mods     1018 s  own      29 s  QS.Lib.ClockCurveExclusionParam  heavy: 
+    34 mods      815 s  own      27 s  QS.Lib.ClockEndBalanceSlowLinearInput  heavy: 
+    34 mods     9298 s  own      30 s  QS.Lib.ClockOrdinaryPoleProbe  heavy: ClockOrdinaryPoleDivergentCheck
+    33 mods     1004 s  own      28 s  QS.Lib.ClockCurveExclusionWaveComplex  heavy: 
+    33 mods     9268 s  own      25 s  QS.Lib.ClockOrdinaryPoleJets  heavy: ClockOrdinaryPoleDivergentCheck
+    33 mods     9312 s  own      22 s  QS.Lib.ClockOrdinaryPoleLinearCode  heavy: ClockOrdinaryPoleDivergentCheck
+    33 mods      893 s  own      24 s  QS.Lib.ClockZeroPlaceHigh  heavy: 
+    32 mods      975 s  own      25 s  QS.Lib.ClockCurveExclusionAngular  heavy: 
+    32 mods      722 s  own      26 s  QS.Lib.ClockEndBalanceRemainder  heavy: 
+    32 mods     9096 s  own      25 s  QS.Lib.ClockOrdinaryPoleModes  heavy: ClockOrdinaryPoleDivergentCheck
+    32 mods     9243 s  own      26 s  QS.Lib.ClockOrdinaryPoleState  heavy: ClockOrdinaryPoleDivergentCheck
+    32 mods    20743 s  own      31 s  QS.Lib.ClockProfileMatrix  heavy: ClockProfileIdentity,ClockProfileSteps,ClockSylvesterTests
+    31 mods     3759 s  own      17 s  QS.Lib.ClockCurveExclusionShiftEquation  heavy: ClockZeroPlaceSlowChecks
+    31 mods      696 s  own      26 s  QS.Lib.ClockEndBalanceFullCode  heavy: 
+    31 mods      723 s  own      27 s  QS.Lib.ClockEndBalanceIndicialCode  heavy: 
+    31 mods     2233 s  own      25 s  QS.Lib.ClockEndBalanceInteger  heavy: ClockDivergentCheck
+    31 mods      902 s  own      14 s  QS.Lib.ClockUnitPlaceFaces  heavy: 
+    31 mods      852 s  own      31 s  QS.Lib.ClockZeroPlaceRoots  heavy: 
+    30 mods      706 s  own      26 s  QS.Lib.ClockEndBalanceIndicialBase  heavy: 
+    30 mods      696 s  own      16 s  QS.Lib.ClockEndBalanceIndicialTest  heavy: 
+    30 mods     2209 s  own      27 s  QS.Lib.ClockEndBalanceIntegerDomain  heavy: ClockDivergentCheck
+    30 mods      821 s  own      17 s  QS.Lib.ClockZeroPlaceSpeed  heavy: 
+    29 mods      681 s  own      24 s  QS.Lib.ClockCurveExclusionLaurentA  heavy: 
+    29 mods      680 s  own      28 s  QS.Lib.ClockEndBalanceIndicialInput  heavy: 
+    29 mods     2181 s  own      33 s  QS.Lib.ClockEndBalanceIntegerProduct  heavy: ClockDivergentCheck
+    29 mods      738 s  own      28 s  QS.Lib.ClockSpinFullCheck  heavy: 
+    29 mods      717 s  own      26 s  QS.Lib.ClockSpinRules  heavy: 
+    28 mods      652 s  own      26 s  QS.Lib.ClockEndBalanceIndicialRead  heavy: 
+    28 mods     2149 s  own      22 s  QS.Lib.ClockEndBalanceIntegerLift  heavy: ClockDivergentCheck
+    28 mods     9150 s  own      25 s  QS.Lib.ClockOrdinaryPoleIntegerCode  heavy: ClockOrdinaryPoleDivergentCheck
+    28 mods      657 s  own      24 s  QS.Lib.ClockPhaseRemoval  heavy: 
+    28 mods      701 s  own      27 s  QS.Lib.ClockSpinHigh  heavy: 
+    28 mods      638 s  own      17 s  QS.Lib.ClockZeroPlaceSteep  heavy: 
+    27 mods      636 s  own      30 s  QS.Lib.ClockUnitPlaceCone  heavy: 
+    27 mods      632 s  own      26 s  QS.Lib.ClockUnitPlaceSample  heavy: 
+    27 mods      767 s  own      31 s  QS.Lib.ClockZeroPlaceSigned  heavy: 
+    27 mods     1353 s  own      20 s  QS.Lib.ClockZeroPlaceSmallCode  heavy: 
+    26 mods      619 s  own      14 s  QS.Lib.ClockCurveExclusionCircle  heavy: 
+    26 mods      596 s  own      27 s  QS.Lib.ClockEndBalanceFullRules  heavy: 
+    26 mods     8941 s  own      24 s  QS.Lib.ClockOrdinaryPoleIndicial  heavy: ClockOrdinaryPoleDivergentCheck
+    26 mods     3621 s  own      21 s  QS.Lib.ClockPhaseSlowEval  heavy: ClockZeroPlaceSlowChecks
+    26 mods      606 s  own      26 s  QS.Lib.ClockUnitPlaceInput  heavy: 
+    25 mods      596 s  own      26 s  QS.Lib.ClockCurveExclusionLow  heavy: 
+    25 mods     2075 s  own      25 s  QS.Lib.ClockDivergentJet  heavy: ClockDivergentCheck
+    25 mods      569 s  own      27 s  QS.Lib.ClockEndBalanceFullBounds  heavy: 
+    25 mods      553 s  own      11 s  QS.Lib.ClockEndBalanceFullTest  heavy: 
+    25 mods      541 s  own      27 s  QS.Lib.ClockEndBalanceGridFlat  heavy: 
+    25 mods      604 s  own      18 s  QS.Lib.ClockRationalProjectionShape  heavy: 
+    25 mods      619 s  own      41 s  QS.Lib.ClockSpinHighCheck  heavy: 
+    25 mods      608 s  own      30 s  QS.Lib.ClockSpinHighData  heavy: 
+    25 mods      603 s  own      25 s  QS.Lib.ClockSpinHighRow  heavy: 
+    25 mods      580 s  own      28 s  QS.Lib.ClockUnitPlaceTop  heavy: 
+    25 mods      573 s  own      22 s  QS.Lib.ClockZeroPlaceSmallOrder  heavy: 
+    24 mods      569 s  own      25 s  QS.Lib.ClockCurveExclusionLowValue  heavy: 
+    24 mods      529 s  own      23 s  QS.Lib.ClockEndBalanceCalmCode  heavy: 
+    24 mods      542 s  own      23 s  QS.Lib.ClockEndBalanceFullLinear  heavy: 
+    24 mods      534 s  own      24 s  QS.Lib.ClockOrdinaryPoleVariation  heavy: 
+    24 mods    18395 s  own      28 s  QS.Lib.ClockProfileCheck  heavy: ClockProfileIdentity,ClockProfileSteps
+    24 mods      586 s  own      17 s  QS.Lib.ClockRationalProjectionRates  heavy: 
+    24 mods      578 s  own      26 s  QS.Lib.ClockSpinHighKill  heavy: 
+    24 mods      594 s  own      47 s  QS.Lib.ClockSpinSlowCheck  heavy: 
+    24 mods      553 s  own      26 s  QS.Lib.ClockUnitPlaceSlow  heavy: 
+    23 mods     2028 s  own      27 s  QS.Lib.ClockDivergentRow  heavy: ClockDivergentCheck
+    23 mods      488 s  own      25 s  QS.Lib.ClockEndBalanceParity  heavy: 
+    23 mods     8872 s  own      15 s  QS.Lib.ClockOrdinaryPoleDivergentCode  heavy: ClockOrdinaryPoleDivergentCheck
+    23 mods    18367 s  own      23 s  QS.Lib.ClockProfileApplication  heavy: ClockProfileIdentity,ClockProfileSteps
+    23 mods      569 s  own      18 s  QS.Lib.ClockRationalProjectionBridge  heavy: 
+    23 mods      770 s  own      15 s  QS.Lib.ClockRationalProjectionNormalize  heavy: 
+    23 mods      552 s  own      29 s  QS.Lib.ClockSpinHighEnd  heavy: 
+    23 mods      548 s  own      25 s  QS.Lib.ClockSpinSlowRules  heavy: 
+    22 mods      505 s  own      24 s  QS.Lib.ClockCurveExclusionBelow  heavy: 
+    22 mods     2002 s  own      28 s  QS.Lib.ClockDivergentCode  heavy: ClockDivergentCheck
+    22 mods      489 s  own      28 s  QS.Lib.ClockEndBalanceCalmRules  heavy: 
+    22 mods      478 s  own      17 s  QS.Lib.ClockEndBalanceCalmTest  heavy: 
+    22 mods      463 s  own      29 s  QS.Lib.ClockEndBalanceParityRow  heavy: 
+    22 mods      493 s  own      31 s  QS.Lib.ClockOrdinaryPoleCancel  heavy: 
+    22 mods      551 s  own      26 s  QS.Lib.ClockRationalProjectionJets  heavy: 
+    22 mods      523 s  own      28 s  QS.Lib.ClockSpinLeading  heavy: 
+    22 mods      504 s  own      25 s  QS.Lib.ClockUnitPlaceEdge  heavy: 
+    22 mods      502 s  own      23 s  QS.Lib.ClockUnitPlacePilot  heavy: 
+    21 mods      460 s  own      26 s  QS.Lib.ClockEndBalanceCalmBounds  heavy: 
+    21 mods      465 s  own      29 s  QS.Lib.ClockEndBalanceIndicialWaves  heavy: 
+    21 mods      434 s  own      27 s  QS.Lib.ClockEndBalanceInnerCode  heavy: 
+    21 mods      443 s  own      25 s  QS.Lib.ClockEndBalanceInnerRates  heavy: 
+    21 mods      481 s  own      25 s  QS.Lib.ClockEndBalanceSquare  heavy: 
+    21 mods     8840 s  own      15 s  QS.Lib.ClockOrdinaryPoleDivergentJets  heavy: ClockOrdinaryPoleDivergentCheck
+    21 mods      496 s  own      25 s  QS.Lib.ClockOrdinaryPoleSigned  heavy: 
+    21 mods      462 s  own      27 s  QS.Lib.ClockOrdinaryPoleTerms  heavy: 
+    21 mods      456 s  own      26 s  QS.Lib.ClockPhasePair  heavy: 
+    21 mods      525 s  own      22 s  QS.Lib.ClockRationalProjectionProfiles  heavy: 
+    21 mods      495 s  own      26 s  QS.Lib.ClockSpinBase  heavy: 
+    21 mods      498 s  own      27 s  QS.Lib.ClockSpinSecond  heavy: 
+    21 mods      478 s  own      28 s  QS.Lib.ClockUnitPlaceClassify  heavy: 
+    21 mods      558 s  own      47 s  QS.Lib.ClockUnitPlaceLiftCode  heavy: 
+    21 mods      465 s  own      21 s  QS.Lib.ClockZeroPlaceSmallAlgebra  heavy: 
+    20 mods      443 s  own      27 s  QS.Lib.ClockCurveExclusionNormal  heavy: 
+    20 mods      435 s  own      24 s  QS.Lib.ClockEndBalanceCalmSpeed  heavy: 
+    20 mods      436 s  own      30 s  QS.Lib.ClockEndBalanceIndicialThree  heavy: 
+    20 mods      419 s  own      21 s  QS.Lib.ClockEndBalanceInnerBase  heavy: 
+    20 mods      437 s  own      28 s  QS.Lib.ClockEndBalanceMatchedBase  heavy: 
+    20 mods      435 s  own      29 s  QS.Lib.ClockOrdinaryPoleIntegerData  heavy: 
+    20 mods      471 s  own      25 s  QS.Lib.ClockOrdinaryPoleSignedCode  heavy: 
+    20 mods      430 s  own      24 s  QS.Lib.ClockPhaseEnds  heavy: 
+    20 mods      468 s  own      31 s  QS.Lib.ClockSpinVariation  heavy: 
+    20 mods      451 s  own      27 s  QS.Lib.ClockUnitPlaceFirst  heavy: 
+    20 mods      445 s  own      28 s  QS.Lib.ClockZeroPlaceHalves  heavy: 
+    20 mods     3458 s  own      22 s  QS.Lib.ClockZeroPlaceSlowCode  heavy: ClockZeroPlaceSlowChecks
+    19 mods      416 s  own      25 s  QS.Lib.ClockCurveExclusionFramePoly  heavy: 
+    19 mods      400 s  own      29 s  QS.Lib.ClockDiskInputIncrements  heavy: 
+    19 mods      395 s  own      24 s  QS.Lib.ClockDiskInputQ4Curve  heavy: 
+    19 mods      406 s  own      26 s  QS.Lib.ClockDivergentAxis  heavy: 
+    19 mods      405 s  own      26 s  QS.Lib.ClockEndBalanceIndicialMissing  heavy: 
+    19 mods      382 s  own      11 s  QS.Lib.ClockEndBalanceInnerTest  heavy: 
+    19 mods      430 s  own      28 s  QS.Lib.ClockEndBalanceTriple  heavy: 
+    19 mods      406 s  own      25 s  QS.Lib.ClockOrdinaryPoleRules  heavy: 
+    19 mods      437 s  own      25 s  QS.Lib.ClockSpinDerivative  heavy: 
+    19 mods      424 s  own      25 s  QS.Lib.ClockUnitPlaceVariation  heavy: 
+    19 mods      416 s  own      30 s  QS.Lib.ClockZeroPlaceQuiet  heavy: 
+    18 mods      391 s  own      27 s  QS.Lib.ClockCurveExclusionFrameRows  heavy: 
+    18 mods      412 s  own      25 s  QS.Lib.ClockCurveExclusionUnit  heavy: 
+    18 mods      371 s  own      22 s  QS.Lib.ClockDiskInputBase  heavy: 
+    18 mods      380 s  own      30 s  QS.Lib.ClockDivergentWave  heavy: 
+    18 mods      381 s  own      25 s  QS.Lib.ClockEndBalanceCalmSecond  heavy: 
+    18 mods      380 s  own      26 s  QS.Lib.ClockEndBalanceIndicialIntegral  heavy: 
+    18 mods      371 s  own      28 s  QS.Lib.ClockEndBalanceInnerInput  heavy: 
+    18 mods      383 s  own      33 s  QS.Lib.ClockEndBalanceMatchedRate  heavy: 
+    18 mods      408 s  own      27 s  QS.Lib.ClockMixedPoleProfile  heavy: 
+    18 mods     8778 s  own      16 s  QS.Lib.ClockOrdinaryPoleDivergentPlan  heavy: ClockOrdinaryPoleDivergentCheck
+    18 mods      412 s  own      28 s  QS.Lib.ClockSpinVariationRows  heavy: 
+    18 mods      399 s  own      25 s  QS.Lib.ClockUnitPlaceLiftInput  heavy: 
+    18 mods      386 s  own      26 s  QS.Lib.ClockZeroPlaceOpposite  heavy: 
+    18 mods      516 s  own     158 s  QS.Lib.ClockZeroPlaceSlowInput  heavy: 
+    18 mods      360 s  own      10 s  QS.Proofs.ClockDiskInputCurve  heavy: 
+    17 mods      364 s  own      27 s  QS.Lib.ClockCurveExclusionFrameTrial  heavy: 
+    17 mods      387 s  own      30 s  QS.Lib.ClockCurveExclusionWeak  heavy: 
+    17 mods      357 s  own      29 s  QS.Lib.ClockEndBalanceCalmFirst  heavy: 
+    17 mods      355 s  own      28 s  QS.Lib.ClockEndBalanceCalmSpin  heavy: 
+    17 mods      373 s  own      32 s  QS.Lib.ClockEndBalanceFifthCode  heavy: 
+    17 mods      353 s  own      25 s  QS.Lib.ClockEndBalanceIndicialPrecision  heavy: 
+    17 mods      343 s  own      28 s  QS.Lib.ClockEndBalanceInnerRead  heavy: 
+    17 mods      341 s  own      26 s  QS.Lib.ClockEndBalanceInnerWave  heavy: 
+    17 mods      351 s  own      22 s  QS.Lib.ClockEndBalanceMatchedTrial  heavy: 
+    17 mods      344 s  own      12 s  QS.Lib.ClockEndBalanceSlowLinearTest  heavy: 
+    17 mods      359 s  own      22 s  QS.Lib.ClockEndBalanceSlowSelect  heavy: 
+    17 mods      367 s  own      26 s  QS.Lib.ClockEndBalanceSquareInputs  heavy: 
+    17 mods      371 s  own      30 s  QS.Lib.ClockEndBalanceTripleRow  heavy: 
+    17 mods      381 s  own      27 s  QS.Lib.ClockMixedPoleTransform  heavy: 
+    17 mods      362 s  own      23 s  QS.Lib.ClockOrdinaryPoleDivergentData  heavy: 
+    17 mods      356 s  own      17 s  QS.Lib.ClockOrdinaryPoleDivergentRoots  heavy: 
+    17 mods      365 s  own      26 s  QS.Lib.ClockOrdinaryPoleLinearRoots  heavy: 
+    17 mods    18110 s  own      29 s  QS.Lib.ClockProfileStages  heavy: ClockProfileIdentity,ClockProfileSteps
+    17 mods      383 s  own      29 s  QS.Lib.ClockSpinBounds  heavy: 
+    17 mods      374 s  own      29 s  QS.Lib.ClockUnitPlaceLayer  heavy: 
+    17 mods      360 s  own      29 s  QS.Lib.ClockZeroPlaceOppositeRows  heavy: 
+    17 mods      357 s  own      29 s  QS.Lib.ClockZeroPlaceSlowScale  heavy: 
+    17 mods      349 s  own      25 s  QS.Proofs.ClockDiskInputCharts  heavy: 
+    16 mods      337 s  own      29 s  QS.Lib.ClockCurveExclusionFrameFree  heavy: 
+    16 mods      356 s  own      32 s  QS.Lib.ClockCurveExclusionLeading  heavy: 
+    16 mods      318 s  own      22 s  QS.Lib.ClockDivergentCubic  heavy: 
+    16 mods      308 s  own      12 s  QS.Lib.ClockDivergentGuards  heavy: 
+    16 mods      323 s  own      26 s  QS.Lib.ClockDivergentRead  heavy: 
+    16 mods      324 s  own      28 s  QS.Lib.ClockDivergentSlots  heavy: 
+    16 mods      327 s  own      24 s  QS.Lib.ClockEndBalanceCalmPrecision  heavy: 
+    16 mods      341 s  own      29 s  QS.Lib.ClockEndBalanceFifthInputs  heavy: 
+    16 mods      316 s  own      24 s  QS.Lib.ClockEndBalanceInnerEven  heavy: 
+    16 mods      323 s  own      22 s  QS.Lib.ClockEndBalanceMatch  heavy: 
+    16 mods      329 s  own      26 s  QS.Lib.ClockEndBalanceMatchedPick  heavy: 
+    16 mods      329 s  own      26 s  QS.Lib.ClockEndBalanceMatchedPolar  heavy: 
+    16 mods      332 s  own      26 s  QS.Lib.ClockEndBalanceSlowLinearRead  heavy: 
+    16 mods      338 s  own      32 s  QS.Lib.ClockEndBalanceSlowScale  heavy: 
+    16 mods      379 s  own      33 s  QS.Lib.ClockOrdinaryPoleComboCode  heavy: 
+    16 mods      339 s  own      24 s  QS.Lib.ClockOrdinaryPoleDivergentProfile  heavy: 
+    16 mods      345 s  own      30 s  QS.Lib.ClockOrdinaryPoleDivergentSound  heavy: 
+    16 mods      339 s  own      29 s  QS.Lib.ClockOrdinaryPoleLinear  heavy: 
+    16 mods      332 s  own      27 s  QS.Lib.ClockOrdinaryPoleSignedSlots  heavy: 
+    16 mods      324 s  own      22 s  QS.Lib.ClockPhaseTwo  heavy: 
+    16 mods      355 s  own      27 s  QS.Lib.ClockSpinRecover  heavy: 
+    16 mods      331 s  own      31 s  QS.Lib.ClockZeroPlaceDisk  heavy: 
+    16 mods      319 s  own      26 s  QS.Lib.ClockZeroPlaceFastAlgebra  heavy: 
+    16 mods      328 s  own      29 s  QS.Lib.ClockZeroPlaceSlowRegular  heavy: 
+    15 mods      308 s  own      27 s  QS.Lib.ClockCurveExclusionFrameStep  heavy: 
+    15 mods      334 s  own      28 s  QS.Lib.ClockCurveExclusionNullSpeed  heavy: 
+    15 mods      294 s  own      23 s  QS.Lib.ClockCurveExclusionOrdBounds  heavy: 
+    15 mods      325 s  own      47 s  QS.Lib.ClockCurveExclusionScale  heavy: 
+    15 mods      307 s  own      29 s  QS.Lib.ClockCurveExclusionShiftBound  heavy: 
+    15 mods      296 s  own      19 s  QS.Lib.ClockDivergentRows  heavy: 
+    15 mods      312 s  own      29 s  QS.Lib.ClockEndBalanceFifthSlots  heavy: 
+    15 mods      291 s  own      28 s  QS.Lib.ClockEndBalanceInnerThird  heavy: 
+    15 mods      303 s  own      28 s  QS.Lib.ClockEndBalanceIntegerInput  heavy: 
+    15 mods      303 s  own      26 s  QS.Lib.ClockEndBalanceMatchedMissing  heavy: 
+    15 mods      306 s  own      29 s  QS.Lib.ClockEndBalanceSlowFirst  heavy: 
+    15 mods      319 s  own      28 s  QS.Lib.ClockMixedPoleWaves  heavy: 
+    15 mods      315 s  own      30 s  QS.Lib.ClockOrdinaryPoleDivergent  heavy: 
+    15 mods     8702 s  own    8417 s  QS.Lib.ClockOrdinaryPoleDivergentCheck  heavy: ClockOrdinaryPoleDivergentCheck
+    15 mods      304 s  own      19 s  QS.Lib.ClockOrdinaryPoleIndicialCheck  heavy: 
+    15 mods      310 s  own      26 s  QS.Lib.ClockOrdinaryPoleIndicialRoots  heavy: 
+    15 mods      457 s  own     173 s  QS.Lib.ClockOrdinaryPoleIntegerCheck  heavy: 
+    15 mods      309 s  own      25 s  QS.Lib.ClockOrdinaryPoleIntegerRows  heavy: 
+    15 mods      306 s  own      26 s  QS.Lib.ClockOrdinaryPoleSignedBound  heavy: 
+    15 mods      310 s  own      25 s  QS.Lib.ClockOrdinaryPoleTable  heavy: 
+    15 mods      306 s  own      27 s  QS.Lib.ClockPhaseLine  heavy: 
+    15 mods      302 s  own      26 s  QS.Lib.ClockPhaseReverse  heavy: 
+    15 mods      325 s  own      23 s  QS.Lib.ClockPhaseSlowBound  heavy: 
+    15 mods      327 s  own      25 s  QS.Lib.ClockPhaseSlowLocal  heavy: 
+    15 mods      328 s  own      30 s  QS.Lib.ClockSpinFirst  heavy: 
+    15 mods      314 s  own      28 s  QS.Lib.ClockUnitPlaceFraction  heavy: 
+    15 mods      317 s  own      31 s  QS.Lib.ClockUnitPlaceInteger  heavy: 
+    15 mods      293 s  own      22 s  QS.Lib.ClockZeroPlaceBand  heavy: 
+    15 mods      300 s  own      28 s  QS.Lib.ClockZeroPlaceExceptional  heavy: 
+    15 mods      297 s  own      25 s  QS.Lib.ClockZeroPlaceResidue  heavy: 
+    15 mods      299 s  own      28 s  QS.Lib.ClockZeroPlaceSlowLast  heavy: 
+    14 mods      281 s  own      27 s  QS.Lib.ClockCurveExclusionFrameDelta  heavy: 
+    14 mods      285 s  own      17 s  QS.Lib.ClockCurveExclusionIdentify  heavy: 
+    14 mods      278 s  own      24 s  QS.Lib.ClockCurveExclusionShiftRows  heavy: 
+    14 mods      284 s  own      31 s  QS.Lib.ClockCurveExclusionShiftTail  heavy: 
+    14 mods      306 s  own      26 s  QS.Lib.ClockCurveExclusionWeakZero  heavy: 
+    14 mods      277 s  own      26 s  QS.Lib.ClockDivergentApply  heavy: 
+    14 mods     1807 s  own    1556 s  QS.Lib.ClockDivergentCheck  heavy: ClockDivergentCheck
+    14 mods      283 s  own      25 s  QS.Lib.ClockEndBalanceFifthRows  heavy: 
+    14 mods      281 s  own      30 s  QS.Lib.ClockEndBalanceFullEnd  heavy: 
+    14 mods      264 s  own      12 s  QS.Lib.ClockEndBalanceInner  heavy: 
+    14 mods      276 s  own      25 s  QS.Lib.ClockEndBalanceMatchedPrecision  heavy: 
+    14 mods      276 s  own      25 s  QS.Lib.ClockEndBalanceMiddleRows  heavy: 
+    14 mods      278 s  own      27 s  QS.Lib.ClockEndBalanceOpposite  heavy: 
+    14 mods      277 s  own      26 s  QS.Lib.ClockEndBalanceSlowLast  heavy: 
+    14 mods      291 s  own      29 s  QS.Lib.ClockMixedPoleClean  heavy: 
+    14 mods      297 s  own      35 s  QS.Lib.ClockMixedPoleRescaleH  heavy: 
+    14 mods      280 s  own      25 s  QS.Lib.ClockOrdinaryPoleCombo  heavy: 
+    14 mods      321 s  own      66 s  QS.Lib.ClockOrdinaryPoleComboCheck  heavy: 
+    14 mods      285 s  own      30 s  QS.Lib.ClockOrdinaryPoleCorrections  heavy: 
+    14 mods      315 s  own      60 s  QS.Lib.ClockOrdinaryPoleLinearCheck  heavy: 
+    14 mods      270 s  own      15 s  QS.Lib.ClockOrdinaryPoleSignedCheck  heavy: 
+    14 mods      275 s  own      28 s  QS.Lib.ClockPhaseChart  heavy: 
+    14 mods      294 s  own      27 s  QS.Lib.ClockPhaseFaces  heavy: 
+    14 mods      279 s  own      27 s  QS.Lib.ClockPhaseRiccati  heavy: 
+    14 mods      298 s  own      25 s  QS.Lib.ClockSpinTilt  heavy: 
+    14 mods      287 s  own      31 s  QS.Lib.ClockUnitPlaceRegular  heavy: 
+    14 mods      271 s  own      28 s  QS.Lib.ClockZeroPlaceConclusion  heavy: 
+    14 mods      298 s  own      55 s  QS.Lib.ClockZeroPlaceInitialChecks  heavy: 
+    14 mods     3163 s  own    2920 s  QS.Lib.ClockZeroPlaceSlowChecks  heavy: ClockZeroPlaceSlowChecks
+    14 mods     1003 s  own     759 s  QS.Lib.ClockZeroPlaceSmallChecks  heavy: 
+    14 mods      428 s  own     185 s  QS.Lib.ClockZeroPlaceSteepChecks  heavy: 
+    13 mods      253 s  own      26 s  QS.Lib.ClockCurveExclusionFrameEnd  heavy: 
+    13 mods      249 s  own      21 s  QS.Lib.ClockCurveExclusionMissing  heavy: 
+    13 mods      253 s  own      26 s  QS.Lib.ClockCurveExclusionShiftEnd  heavy: 
+    13 mods      281 s  own      30 s  QS.Lib.ClockCurveExclusionWeakEnd  heavy: 
+    13 mods      251 s  own      24 s  QS.Lib.ClockEndBalanceBounded  heavy: 
+    13 mods      255 s  own      28 s  QS.Lib.ClockEndBalanceCoupledLarge  heavy: 
+    13 mods      251 s  own      24 s  QS.Lib.ClockEndBalanceDivergent  heavy: 
+    13 mods      259 s  own      31 s  QS.Lib.ClockEndBalanceFifth  heavy: 
+    13 mods      251 s  own      23 s  QS.Lib.ClockEndBalanceFullLarge  heavy: 
+    13 mods      252 s  own      25 s  QS.Lib.ClockEndBalanceInnerLarge  heavy: 
+    13 mods      262 s  own      24 s  QS.Lib.ClockMixedPoleReduction  heavy: 
+    13 mods      255 s  own      28 s  QS.Lib.ClockOrdinaryPoleComparison  heavy: 
+    13 mods      247 s  own      24 s  QS.Lib.ClockPhaseRemainder  heavy: 
+    13 mods      252 s  own      29 s  QS.Lib.ClockPhaseSingle  heavy: 
+    13 mods      265 s  own      30 s  QS.Lib.ClockPhaseSlowChart  heavy: 
+    13 mods      272 s  own      37 s  QS.Lib.ClockPhaseSlowRead  heavy: 
+    13 mods      285 s  own      27 s  QS.Lib.ClockSpinFull  heavy: 
+    13 mods      273 s  own      28 s  QS.Lib.ClockSpinReality  heavy: 
+    13 mods      345 s  own     118 s  QS.Lib.ClockUnitPlaceChecks  heavy: 
+    13 mods      256 s  own      29 s  QS.Lib.ClockUnitPlaceEnd  heavy: 
+    13 mods      315 s  own      88 s  QS.Lib.ClockUnitPlaceLiftChecks  heavy: 
+    13 mods      243 s  own      16 s  QS.Lib.ClockZeroPlaceWitness  heavy: 
+    12 mods      237 s  own      28 s  QS.Lib.ClockCurveBranchExpand  heavy: 
+    12 mods      289 s  own      94 s  QS.Lib.ClockCurveBranchLate  heavy: 
+    12 mods      381 s  own     186 s  QS.Lib.ClockCurveBranchTest  heavy: 
+    12 mods      247 s  own      25 s  QS.Lib.ClockCurveExclusionSlowModel  heavy: 
+    12 mods      251 s  own      25 s  QS.Lib.ClockCurveExclusionWeakRate  heavy: 
+    12 mods      238 s  own      29 s  QS.Lib.ClockMixedPoleProjection  heavy: 
+    12 mods      224 s  own      15 s  QS.Lib.ClockPhaseGlobal  heavy: 
+    12 mods      235 s  own      27 s  QS.Lib.ClockPhaseSlowResult  heavy: 
+    12 mods      239 s  own      31 s  QS.Lib.ClockPhaseUnit  heavy: 
+    12 mods      236 s  own      27 s  QS.Lib.ClockPhaseZero  heavy: 
+    12 mods      245 s  own      31 s  QS.Lib.ClockSpinDefect  heavy: 
+    12 mods      227 s  own      19 s  QS.Proofs.ClockCurveExclusionLocal  heavy: 
+    11 mods      195 s  own      12 s  QS.Lib.ClockCurveBranchEnd  heavy: 
+    11 mods      226 s  own      29 s  QS.Lib.ClockCurveExclusionMixedBound  heavy: 
+    11 mods      209 s  own      26 s  QS.Lib.ClockCurveExclusionRates  heavy: 
+    11 mods      222 s  own      27 s  QS.Lib.ClockCurveExclusionSlowRate  heavy: 
+    11 mods      203 s  own      20 s  QS.Lib.ClockCurveExclusionTwoLines  heavy: 
+    11 mods      208 s  own      25 s  QS.Lib.ClockPhaseBranches  heavy: 
+    11 mods      229 s  own      30 s  QS.Lib.ClockSpinAffine  heavy: 
+    11 mods      213 s  own      26 s  QS.Lib.ClockSpinDifference  heavy: 
+    11 mods      228 s  own      29 s  QS.Lib.ClockSpinIntegral  heavy: 
+    11 mods      229 s  own      30 s  QS.Proofs.ClockCurveExclusionElimination  heavy: 
+    11 mods      209 s  own      26 s  QS.Proofs.ClockCurveExclusionMixed  heavy: 
+    10 mods      197 s  own      28 s  QS.Lib.ClockCurveExclusionMixedRate  heavy: 
+    10 mods      195 s  own      27 s  QS.Lib.ClockCurveExclusionSlowEnd  heavy: 
+    10 mods      199 s  own      30 s  QS.Lib.ClockSpinCommon  heavy: 
+    10 mods      187 s  own      18 s  QS.Lib.ClockSpinEstimates  heavy: 
+    10 mods      199 s  own      30 s  QS.Proofs.ClockCurveExclusionAngular  heavy: 
+    10 mods      183 s  own      14 s  QS.Proofs.ClockCurveExclusionBranch  heavy: 
+     9 mods      169 s  own      26 s  QS.Proofs.ClockCurveExclusionSpin  heavy: 
+     8 mods      143 s  own      25 s  QS.Proofs.ClockCurveExclusionFilters  heavy: 
+  total own seconds of these 521 modules: 27600
+
+3. Lines naming level five or a bound five in modules of the new route downstream of Curve
+  ClockRationalProjectionWindowChecks:16: def qTest := (Q 5).ok &&
+  ClockRationalProjectionWindowChecks:17: check (norm [] (takePower 2 (Q 5))) (raw Tables.Q2) &&
+  ClockRationalProjectionWindowChecks:18: check (norm [] (takePower 3 (Q 5))) (raw Tables.Q3) &&
+  ClockRationalProjectionWindowChecks:19: check (norm [] (takePower 4 (Q 5))) (raw Tables.Q4)
+  ClockCurveBranchLayer:41: hi : w.o e ≤ 5/2*w.o B.h
+  ClockCurveBranchMiddle:56: {α β : ℚ} (hα : 3/2*w.o B.h ≤ α) (hβ : β ≤ 5/2*w.o B.h)
+  ClockCurveExclusionFrameDelta:44: theorem delta_mem (b : ThroughModes u.d w.ring u.s n) (hn : n+1 ≤ 4)
+  ClockCurveExclusionFrameDelta:47: have h5 : n+2 ≤ 5 := by omega
+  ClockCurveExclusionFrameFree:21: theorem raw_free (u : Curve) (hm : 2 ≤ m) (h5 : m ≤ 5) :
+  ClockCurveExclusionFrameStep:27: theorem zero_column (u : Curve) (hm : 2 ≤ m) (h5 : m ≤ 5) :
+  ClockCurveExclusionFrameStep:41: theorem regular_slot (hm : 2 ≤ m) (h5 : m ≤ 5) (b : ThroughModes u.d w.ring u.s n)
+  ClockCurveExclusionFrameStep:64: theorem advance (hm : 2 ≤ m) (h5 : m ≤ 5) (b : ThroughModes u.d w.ring u.s n)
+  ClockCurveExclusionFrameStep:79: theorem shape_mem (b : ThroughModes u.d w.ring u.s n) (hb : m ≤ n+1) (h5 : m ≤ 5) :
+  ClockDiskInputIncrements:38: private theorem baseC_eq {m i : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5) (hi : 2 ≤ i) (hi' : i < m)
+  ClockDiskInputIncrements:45: private theorem baseQ_eq {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5)
+  ClockDiskInputIncrements:96: theorem base_five_columns :
+  ClockDiskInputIncrements:97: u.baseC 5 2 = 4 * u.sinMode 4 4 ∧
+  ClockDiskInputIncrements:98: 3 * u.baseC 5 4 = u.sinMode 4 2 - 2 * u.sinMode 4 4 := by
+  ClockDiskInputIncrements:115: theorem base_five_cancel :
+  ClockDiskInputIncrements:116: u.baseC 5 2 + 6 * u.baseC 5 4 = 2 * u.sinMode 4 2 := by
+  ClockDiskInputIncrements:117: obtain ⟨h, g⟩ := u.base_five_columns
+  ClockDiskInputIncrements:121: theorem base_five_unit :
+  ClockDiskInputIncrements:122: u.baseC 5 2 - 3 * u.baseC 5 4 = 6 * u.sinMode 4 4 - u.sinMode 4 2 := by
+  ClockDiskInputIncrements:123: obtain ⟨h, g⟩ := u.base_five_columns
+  ClockEndBalanceBounded:8: import QS.Proofs.ClockDiskInputFive
+  ClockEndBalanceBounded:71: (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
+  ClockEndBalanceBounded:80: (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hh hv
+  ClockEndBalanceBounded:108: (u.base_five PressurePlace.Quintic.five_identity) f hr hp hm hn.1 hj
+  ClockEndBalanceBounded:116: (u.base_five PressurePlace.Quintic.five_identity) f hr hp hn.1 hj hv
+  ClockEndBalanceMatchedBase:35: theorem select_five {x y z d e : Ser} (hk : w.o u.k < 0) (hx : Grid.Good w x)
+  ClockEndBalanceMatchedPick:29: obtain ⟨f,a,b,v,j,r,hf,ha,hb,hv,hj,hr,hg⟩ := select_five hk hx hy hz hd he hn (by linarith)
+  ClockProfileStages:110: five : w.solve 5 = w.pair 5
+  ClockProfileStages:124: have e₅ : (w.state 4).step 5 w.current = w.state 5 := w.advance 3 h.five
+  ClockRationalProjectionProfiles:89: qo : (Q 5).ok = true
+  ClockRationalProjectionProfiles:91: q2 : check (norm [] (takePower 2 (Q 5))) (raw Tables.Q2) = true
+  ClockRationalProjectionProfiles:92: q3 : check (norm [] (takePower 3 (Q 5))) (raw Tables.Q3) = true
+  ClockRationalProjectionProfiles:98: q4 : check (norm [] (takePower 4 (Q 5))) (raw Tables.Q4) = true
+  ClockZeroPlaceResidue:123: have hd6 : d < 6 := by rcases hd with rfl|⟨rfl,_⟩ <;> norm_num at hD <;> linarith
+  ClockCurveExclusionFilters:5: import QS.Lib.ClockDiskInputFiveCompare
+  ClockCurveExclusionFilters:7: import QS.Data.ClockHarmonicHalfFive
+  ClockCurveExclusionFilters:9: import QS.Data.ClockHarmonicMatchedFive
+  ClockCurveExclusionFilters:32: exact (Harmonic.half_end hs hp PressurePlace.Quintic.checked_five
+  ClockCurveExclusionFilters:43: exact (Harmonic.matched_end hs hp PressurePlace.Quintic.checked_five
+
+4. Modules in the cut downstream of Curve (leave with X313's cut)
+  ClockBoundedApply ClockBoundedAxis ClockBoundedCheck ClockBoundedCode ClockBoundedFourth ClockBoundedOscillator ClockBoundedRead ClockBoundedRows ClockBoundedRules ClockBoundedSlots ClockBoundedWaves ClockDiskInputBaseFive ClockDiskInputFive ClockDiskInputFiveCurve ClockDiskInputQ4 ClockHarmonicCheck ClockHarmonicEleven ClockHarmonicFifth ClockHarmonicFinish ClockHarmonicHalf ClockHarmonicHalfEnd ClockHarmonicHalfFive ClockHarmonicHalfFour ClockHarmonicHalfLow ClockHarmonicInput ClockHarmonicJets ClockHarmonicMatched ClockHarmonicMatchedEnd ClockHarmonicMatchedFive ClockHarmonicMatchedFour ClockHarmonicMatchedLast ClockHarmonicMatchedLow ClockHarmonicModes ClockHarmonicProjection ClockHarmonicReduced ClockHarmonicReflection ClockHarmonicRows ClockHarmonicSubst ClockHarmonicTrim
+
+5. Modules of 26's proof outside 25's closure
+  CubicFirstExclusion CubicFirstExclusion CubicFirstExclusionArc CubicFirstExclusionTaylor ParticularAlgAcceleration ParticularAlgAngular ParticularAlgArc ParticularAlgAxis ParticularAlgBand ParticularAlgBandC ParticularAlgBandM ParticularAlgBound ParticularAlgBoundary ParticularAlgBounded ParticularAlgC ParticularAlgChart ParticularAlgChartRing ParticularAlgChartStable ParticularAlgClearance ParticularAlgClosure ParticularAlgCollapse ParticularAlgConic ParticularAlgConstants ParticularAlgCorner ParticularAlgCubic ParticularAlgCubicFinalU ParticularAlgCubicFinalV ParticularAlgCubicQ ParticularAlgCubicU ParticularAlgCubicV ParticularAlgCubicW ParticularAlgCurve ParticularAlgCut ParticularAlgDecompose ParticularAlgDependence ParticularAlgDeriv ParticularAlgDescent ParticularAlgDisk ParticularAlgDominant ParticularAlgDynamics
+
+PASS. Static only.
