@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M332 (Claude), X334 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M332 (Claude), X335 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -129,3 +129,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X331 | A of X313's ending: the assembly, `PressureP5Rigidity.of_companions`, P6 ⇒ Π, `DefiniteCircle.of_companions` ([brief](../../swarm/X331/BRIEF.md)) | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-21 07:37, 5 h | ENDED 07:57 (18 min): E (`particularThroughTwo`) and 29′ (`of_companions`, via 26′) proved with no holes, P6 ⇒ Π and 30's route written; cached cluster build X331/assembly at 376b374 pending (login expired). Astra xhigh proof review running since 07:59. Note: 25E's high-cubic conclusion is unused (25F disposes of both cubics). |
 | X332 | 25 side of X313's ending, NL2b steps 1–2: the three splits and the proof of 25F (`QS.ConicCubicFrequency`) ([brief](../../swarm/X332/BRIEF.md)) | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-21 07:37, 5 h | ENDED 07:57 (16 min): 25F proved (periodic analytic extension, standard axioms, no `CompatibleOn`); the three splits done, closure check passes; cached cluster build X332/splits at 0836bd2 pending (login expired). Astra xhigh proof review running since 07:59. |
 | X333 | P19π of X313's ending: the proof of 19π (`QS.ConicFifthSlots`) by route (b), from X324's NL1b ([brief](../../swarm/X333/BRIEF.md)) | worktree, Astra xhigh, 6-7, 4 GB | 2026-12-21 07:53, 5 h | RUNNING. |
+| X334 | Merge 1 of the 25 side (NL2b step 3): `lvl` in `Curve`, the 88 map edits and the review's corrections, a two-stage build; then the P5 classification and the proofs of 25E, 25C, 26′ ([brief](../../swarm/X334/BRIEF.md)) | worktree, Astra xhigh, 4-5, 4 GB | 2026-12-21 09:15, 5 h | RUNNING. |

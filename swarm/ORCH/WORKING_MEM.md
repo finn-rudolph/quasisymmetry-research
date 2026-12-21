@@ -44,8 +44,8 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     (NL2b N6) costs extra for that conjunct, dropping it reopens a frozen row: ask the user.
   - **m4 answered (b):** no early cutoff; merge 1 rebuilds all 610 modules (model 68,759 CPU s; m4 ran 1.5–3.4× slower
     than the model; critical path 3.6–4.7 h, not "≥ 5.4 h"). Peak unconstrained ~1.1–1.2 TB: a 1.2–1.5 TB node or a
-    staged build keeping MatchedLast and ProfileIdentity apart; 12 h, in pool (M329 REVIEW). Open for the user: D0 or
-    not (if yes, bundle it into merge 1), and `lvl` in `Curve` (M329 and its referee recommend it). For C1: stage A
+    staged build keeping MatchedLast and ProfileIdentity apart; 12 h, in pool (M329 REVIEW). The user (09:13): `lvl` in `Curve`,
+    no D0, two-stage build; merge 1 is lane X334. For C1: stage A
     (33 edited modules) before the heavy stage B; `regular_modes` needs a level split; FrameEnd's `delta_mem` bounds
     are missing from map.tsv.
   - **Next proof writers:** P19π when X324's NL1b is READY; merge 1 of NL2b (`lvl` in `Curve`, ≥ 5.4 h cluster) after m4
