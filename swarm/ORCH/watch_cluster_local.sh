@@ -71,6 +71,29 @@ lines() {   # prints what wakes and returns 1, else returns 0; updates $SS
   [ -z "$out" ] && return 0
   printf '%s' "$out"; return 1
 }
+# Worktree lanes register requests in their own JOBS.md (swarm/sw ask in the worktree), which nreq does not read.
+# Report each new REQ row of the lane's own ID there; rows copied from the main JOBS.md are left out. State: the hashes
+# of the rows seen. The first run records the rows present without reporting them.
+SW=swarm/.state/watch_wtreq.txt
+wtreq() {   # prints new rows and returns 1, else returns 0; updates $SW
+  local tsv id where st notes n f row h out="" new=""
+  tsv=$(swarm/sw status --tsv 2>/dev/null) || return 0
+  while IFS=$'\t' read -r id where st notes n; do
+    [ "$where" = worktree ] && [ -n "$id" ] || continue
+    f=${notes%/swarm/"$id"/NOTES.md}/$J
+    [ "$f" != "$notes/$J" ] && [ -f "$f" ] || continue
+    while IFS= read -r row; do
+      h=$(hsh "$row")
+      [ -f "$SW" ] && grep -qx "$h" "$SW" && continue
+      new+="$h"$'\n'; out+="$(printf '%s' "$row" | cut -c1-600) (in ${f/#$HOME/\~})"$'\n'
+    done < <(grep -E "$PAT" "$f" | grep -F "| $id/" | grep -v 'row copied')
+  done <<< "$tsv"
+  [ -z "$new" ] && return 0
+  printf '%s' "$new" >> "$SW"
+  [ -n "$first_wt" ] && return 0
+  printf '%s new cluster request of a worktree lane:\n%s' "$(date +%H:%M)" "$out"; return 1
+}
+first_wt=; [ -f "$SW" ] || { first_wt=1; wtreq >/dev/null; first_wt=; touch "$SW"; }
 if [ -f "$SL" ]; then nexit=$(cat "$SL"); else nexit=$(nex); echo "$nexit" > "$SL"; fi
 if [ -f "$SR" ]; then nr=$(cat "$SR"); else nr=$(nreq); echo "${nr:-0}" > "$SR"; fi
 nr=${nr:-0}
@@ -91,6 +114,7 @@ while true; do
     exit 0
   fi
   if ! s=$(lines); then printf '%s\n' "$s"; exit 0; fi
+  if ! s=$(wtreq); then printf '%s' "$s"; exit 0; fi
   # The supervised watcher checks local events more often than it calls Slurm.
   if [[ -s "$SQ" && ${WATCH_QUEUE_POLL:-0} -gt 0 ]] &&
      (( $(date +%s) - $(stat -c %Y "$SQ") < WATCH_QUEUE_POLL )); then continue; fi
