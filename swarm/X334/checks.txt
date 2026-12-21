@@ -15,12 +15,17 @@ bash swarm/X334/cluster/p5.sh --small
 'QS.ClockCurve.wave_third' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 bash swarm/X334/local.sh
-k_pole uses the current imports. The last three checks pass the companion statements
+k_pole uses the current imports. The next three pass the companion statements
 as arguments, including the classification for the two conditional proofs.
 'QS.ClockCurve.Curve.EndPlace.k_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.CubicFirstConic.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.EarlyPairConic.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QS.CubicPairConic.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+The final probes use the source definition of Harmonic.Setup and the level-four
+reduction with 24, 19 and the end exclusion passed as arguments.
+'_private._unknown.0.QS.ClockCurve.Curve.Half.setup_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.Matched.setup_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.level_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 swarm/sw run X334 swarm/X334/imports.py
 QS.Lib.ClockConicArc 98 old imports set()

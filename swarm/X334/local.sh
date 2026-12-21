@@ -42,7 +42,39 @@ LEAN
     echo '#print axioms QS.EarlyPairConic.conditional'
     echo '#print axioms QS.CubicPairConic.conditional'
 } >"$base/scratch/X334Applications.lean"
-for t in X334Pole X334Applications; do
+# Isolate the level-four call sites that otherwise import the large checks.
+# Reproduce the Setup definition exactly and stop before using the filters.
+{
+    echo module
+    echo 'public import QS.Lib.ClockCurveExclusionCases'
+    echo 'import QS.Statements.ClockCurveExclusion'
+    echo 'import QS.Statements.PressureRows'
+    echo 'noncomputable section'
+    echo 'namespace QS.ClockCurve.Curve.Harmonic'
+    grep '^def slope ' "$base/QS/Lib/ClockHarmonicJets.lean"
+    sed -n '/^structure Setup /,/^$/p' "$base/QS/Lib/ClockHarmonicInput.lean"
+    echo 'end QS.ClockCurve.Curve.Harmonic'
+    sed -n '/^namespace QS.ClockCurve.Curve$/,/^variable /p' "$f/ClockCurveExclusionFilters.lean"
+    for pair in Half:false Matched:true; do
+        kind=${pair%:*}
+        r=${pair#*:}
+        sed -n "/^theorem $kind.filter /,/^    ⟨h6/p" "$f/ClockCurveExclusionFilters.lean" |
+            sed -E "s/$kind.filter/$kind.setup_probe/; s/u.meanAt\^2 \+ .* = 0 := by/Harmonic.Setup u U $r := by/"
+        echo '  exact hs'
+        echo "#print axioms $kind.setup_probe"
+    done
+    echo 'end QS.ClockCurve.Curve'
+    cat <<'LEAN'
+open QS
+theorem level_four (h24 : QS.ActiveClockField) (h19 : QS.PressureRows)
+    (exclude : ∀ u : QS.ClockCurve.Curve, u.lvl = 4 →
+      Pressure.HasIncrementsOn u.d u.J → False) : QS.ClockCurveExclusion := by
+LEAN
+    sed -n '/^  intro d J/,$p' "$f/ClockCurveExclusion.lean" |
+        sed 's/QS.ActiveClockField.proof/h24/;s/QS.PressureRows.proof/h19/;s/u.exclude/exclude u/'
+    echo '#print axioms level_four'
+} >"$base/scratch/X334Six.lean"
+for t in X334Pole X334Applications X334Six; do
     log=$base/scratch/$t.log
     swarm/sw lean-pressure X334 lake lean "scratch/$t.lean" >"$log" 2>&1 ||
         { tail -100 "$log"; exit 1; }

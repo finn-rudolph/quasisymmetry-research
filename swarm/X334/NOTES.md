@@ -1,4 +1,4 @@
-STATUS 11:25 | now: awaiting X334/full 33934476 and p5 33934870 | since last: saved local evidence and worker timing reader | next: monitor INBOX and JOBS for full and p5
+STATUS 11:27 | now: awaiting X334/full 33934476 and p5 33934870 | since last: checked the two harmonic setup constructors and level four reduction | next: monitor INBOX and JOBS for full and p5
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -38,3 +38,8 @@ heavy workers use swarm/sw run X334 swarm/X334/cluster/times.py DIR on
 the returned X334-[AB]-*.{tsv,log} from pool. The reader keeps separate
 restarts and distinguishes Lake completions from sampled lower bounds.
 The stage A scheduling issue was already addressed on swarm in 8042288.
+
+11:27. Added fresh scratch probes of the stage B callers without their heavy
+imports, both Setup constructors and the 25 wrapper with explicit arguments.
+All seven probes in local.sh report only standard axioms (checks.txt).
+No local runs outstanding. No change to either Lean revision.
