@@ -468,3 +468,13 @@ The [key products](gen/pressure_quartic_keys.py) give the needed entries
 of the vector, longitudinal correction and Jacobian minors.
 [Projected row differences](gen/place_projection.py) feed
 `PressurePlace.Quartic.c43_identity`.
+
+## 23H. [Half-speed test](statements/HalfSpeedTest.md)
+
+The [lower jets](QS/Data/HalfSpeedLowerJets.lean) check all six P5
+rows with both phases of the (3,1) wave. The [conic recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources. For each column [columnCheck](QS/Lib/ConicColumns.lean)
+checks a positive integer multiple of K¹⁰ times the row in K = k² and
+η = kz, z = −Dk/ω. The [generator](gen/conic_lower.py) supplies the
+quotient by k² + k⁻² + z² − 2A. Generate with
+`swarm/sw run X330 lean-pressure/gen/half_speed_test.py`.

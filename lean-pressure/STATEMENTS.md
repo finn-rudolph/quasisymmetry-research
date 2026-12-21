@@ -430,3 +430,4 @@ revision, verdict and file digest at each freeze.
 | `QS/Statements/ConicFifthSlots.lean` | `QS.ConicFifthSlots` | [b29712d1], [X313 19π](statements/ConicFifthSlots.md), X324 NL1a | careful (19π) | frozen 2026-12-21, [FAITHFUL](../swarm/X325/REVIEW.md) at 10d83f5 | 6f56ceb43ff3762ffdccdff928b909b91aeff3846dba56149ade71c8e9a6e05e |
 | `QS/Statements/EarlyPairConic.lean` | `QS.EarlyPairConic` | [cba99382], [X313 25E](statements/EarlyPairConic.md), M329 NL2a §2 | careful (25E) | draft X325 | |
 | `QS/Statements/ConicCubicFrequency.lean` | `QS.ConicCubicFrequency` | [ad58b373], [X313 cubic choice](statements/ConicCubicFrequency.md), M329 NL2a §5 | careful (25F) | draft X325 | |
+| `QS/Data/HalfSpeedLowerJets.lean` | `QS.HalfSpeed.checks2` … `checks4` | `swarm/sw run X330 lean-pressure/gen/half_speed_test.py` | 23H, six P5 rows | draft X330 | 2030bec3308a41b231e739dd8ae191b56563308baf73ac80492ea9247125820e |
