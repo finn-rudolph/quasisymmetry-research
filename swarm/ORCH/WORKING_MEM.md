@@ -19,11 +19,12 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - ORCH/checkX190 33126660-0: `pressure_merged.sh` checks it at every start.
   - Run 33884030-0.
   - `run-33707756-0` and X315's weights project, until a build from 33884030 has worked; they are redundant after that.
-- **Running: agents, not lanes** (the user). Both write only to their own directory and make no commits. When one
+- **Running: agents, not lanes** (the user). They write only to their own directory and make no commits. When one
   reports: commit its directory, then relay to the user.
   - The redundancy census: Opus xhigh, cores 0-3, `rounds/R25/lean_redundancy_census/`, jobs `ORCH/census` in JOBS.
     It reads the verified cache only.
-  - The planner for X313's shorter ending: Opus xhigh, cores 4-7, `rounds/R25/X313_ending/plan.md`, no cluster jobs.
+- **X313's shorter ending:** the planner finished 05:07 ([plan](../../rounds/R25/X313_ending/plan.md), committed). Four
+  waves of lanes; wave 1 is NL1, NL2 and S1. Waiting for the user's go and for decisions 1, 2, 4–7 of its §8.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
 - **Open with the user:**
