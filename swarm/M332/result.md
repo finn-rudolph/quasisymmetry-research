@@ -5,10 +5,19 @@ All four proofs keep their statements and end in the same arithmetic chains (M33
 
 **Revisions.** Base 4f6e39f (its `lean-pressure` tree is int-end's fb9f5b2). Commits: add8982 (items
 1–4), 1a2dc51 (item 5), 2a759f0 and 75aeabe (docstrings, generator naming; no data change),
-JAC_COMMIT (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here).
+2f21949 (the cluster times in CALCULATIONS.md), JAC_COMMIT (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here).
 
 **Checks.**
-- Cluster M332/build (job 33950535) at 1a2dc51: CLUSTER_RESULT
+- Cluster M332/build, job 33952899 at 4d6f6cc (its `lean-pressure` sources are those of 75aeabe and
+  2f21949): both Lake stages built on a private copy of int-end's cache. **The four roots
+  (`ThirdSpeedExclusion.proof`, `FullSpeedTest.proof`, `HalfSpeedTest.proof`,
+  `ConicFifthSlots.proof`) and both `_of` implications use only `propext`, `Classical.choice`,
+  `Quot.sound`.** The driver's axiom file then stopped on 12 auxiliary names (`p5Rows`,
+  `eval_unitPoint`, the new pivot checks, `HalfSpeed.checks2`–`4`) because it imported only the
+  four proof modules, which import their data privately; the roots' lists already cover them, since
+  `#print axioms` follows every constant a proof uses. AXIOMS_RERUN
+  The first submission (job 33950535 at 1a2dc51) stopped in the driver: it tested for a trace of
+  the retired evaluators, which int-end never built (fixed in 4d6f6cc).
 - Locally (cores 8–9, 4 GB): Lake build of the 27 affected 19π modules that avoid the shapes and
   jets (676 s, peak 3.5 GB); 26C, 23H and 23F as single scratch modules with every pivot and input
   check, `checks2` and the proof, with exactly `checks3`, `checks4` (and at half speed a stand-in
@@ -65,7 +74,57 @@ JAC_COMMIT (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not bu
 
 ## Lake's per-module times (cluster, one Lean thread, same node and cache)
 
-TIMES_TABLE
+Before: int-end's tree with the traces of the affected modules removed; after: M332's tree on the
+same cache (M332/build, job 33952899). Totals: before 5,977 Lake jobs, 2,143 s wall, peak 82.2 GB;
+after 5,971 jobs, 1,473 s, peak 21.5 GB. Lake's seconds per module:
+
+| Module | before | after |
+|---|---:|---:|
+| `QS.Data.HalfSpeedLowerJets` | 798 | **246** |
+| `QS.Data.ConicFifthSlotsFull` | 27 | retired |
+| `QS.Data.ConicFifthSlotsHalf` | 56 | retired |
+| `QS.Proofs.ConicFifthSlotsEval` | 5.0 | retired |
+| `QS.Data.FifthInputs1` | 42 | 36 |
+| `QS.Data.FifthInputs2` | 58 | 46 |
+| `QS.Data.FifthSlots1` | 328 | 322 |
+| `QS.Data.FifthSlots2` | 248 | 246 |
+| `QS.Data.FifthKinematics1` | 76 | 76 |
+| `QS.Data.FifthKinematics2` | 89 | 88 |
+| `QS.Data.FifthBridgeFull` | 45 | 47 |
+| `QS.Data.FifthBridgeHalf` | 78 | 82 |
+| `QS.Data.FifthScalarsFull` | 21 | 21 |
+| `QS.Data.FifthScalarsHalf` | 21 | 21 |
+| `QS.Data.FifthActual` | 7.3 | 7.5 |
+| `QS.Data.FifthSumB` | 12 | 13 |
+| `QS.Data.FifthSumH` | 11 | 10 |
+| `QS.Data.FifthSumL` | 13 | 13 |
+| `QS.Data.FullSpeedPivots` | 14 | 13 |
+| `QS.Data.HalfSpeedPivots` | 12 | 10 |
+| `QS.Data.ThirdSpeedPivots` | 10 | 8.6 |
+| `QS.Lib.ConicFifth` | 6.4 | 6.2 |
+| `QS.Lib.ConicSlots` | 7.6 | 7.5 |
+| `QS.Proofs.ConicFifthSlots` | 6.2 | 6.4 |
+| `QS.Proofs.FifthAffine` | 6.9 | 7.2 |
+| `QS.Proofs.FifthApply` | 6.8 | 6.6 |
+| `QS.Proofs.FifthArithmetic` | 6.4 | 5.9 |
+| `QS.Proofs.FifthChart` | 7.4 | 7.1 |
+| `QS.Proofs.FifthClockTerms` | 6.0 | 7.3 |
+| `QS.Proofs.FifthDisk` | 7.3 | 7.6 |
+| `QS.Proofs.FifthFromSparse` | 6.3 | 6.4 |
+| `QS.Proofs.FifthOscillators` | 6.8 | 6.5 |
+| `QS.Proofs.FifthProducts` | 6.1 | 6.1 |
+| `QS.Proofs.FifthRecode` | 7.9 | 7.6 |
+| `QS.Proofs.FifthSources` | 7.6 | 7.5 |
+| `QS.Proofs.FifthSparse` | 7.5 | 7.5 |
+| `QS.Proofs.FifthVelocity` | 6.8 | 7.2 |
+| `QS.Proofs.FullSpeedTest` | 7.0 | 6.7 |
+| `QS.Proofs.HalfSpeedTest` | 6.2 | 5.9 |
+| `QS.Proofs.ThirdSpeedExclusion` | 6.5 | 5.8 |
+
+The gain is the half-speed jets: 552 s and the 82 GB peak (the shape they now share is built for
+19π anyway: 707 s, 73 GB in X333/shape), plus 88 s for the retired evaluators and 18 s for the
+smaller banks. The pivot modules save 1–2 s each; the proof modules and the 19π chain move by less
+than the run-to-run noise (about ±1 s).
 
 ## Item 6: what the Jacobian cutoff rebuilds
 
@@ -95,7 +154,7 @@ retired**, 58,512 recorded seconds, including the three largest peaks:
 
 Below 1,800 s: 16 more of 600 s or more (6 in the cut). The 32 modules without census costs are the
 new conic modules: by int-end and X333 records `ThirdSpeedLowerJets` 810 s (99.8 GB),
-`FifthShapeHalf` 707 s (73 GB), `HalfSpeedLowerJets` AFTER_JETS, `FifthShapeFull` 176 s (20.5 GB),
+`FifthShapeHalf` 707 s (73 GB), `HalfSpeedLowerJets` 246 s (21.5 GB, M332/build), `FifthShapeFull` 176 s (20.5 GB),
 `FullSpeedLowerJets` 145–300 s (22.5 GiB), `FifthSlots1`/`2` 359/278 s (3.4 GB).
 
 **Recommendation.** Build the cutoff after the 101 modules are deleted: that saves 58,512 recorded
@@ -111,6 +170,11 @@ rechecked the third-speed columns with it; the other kernel checks are untested 
 - 26C's generator still runs X158 C's sixteen pivots first, for the symbolic B₀₃ assertions, then
   only the seven; the Lean data contain only the seven.
 - `p5Rows`'s witness comes just before `hc4`, as both reviews proposed.
+- Register (STATEMENTS.md): besides the new hashes and `swarm/sw run M332 …` commands of the five
+  regenerated data files (ThirdSpeedPivots, HalfSpeedPivots, HalfSpeedLowerJets, FifthInputs1/2),
+  the two rows of the retired data files are removed (as item 5 asks), the descriptions of those
+  five rows say what the files now contain, and the FullSpeedTestConvert and HalfSpeedTestConvert
+  rows no longer say they are read by the retired files. No State column and no frozen row changed.
 - `swarm/M330/replay.sh` (another lane's file, not edited) still calls `projected_eval.py` and
   checks the retired data; `swarm/M332/replay.sh` replaces it for these generators.
 - The Python mirror of `bfO` (`gen/pressure_input_tables.py`) keeps the full Jacobian; the

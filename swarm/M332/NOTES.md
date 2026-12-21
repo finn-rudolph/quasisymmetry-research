@@ -1,4 +1,4 @@
-STATUS 13:40 | now: waiting for M332/build job 33952899 (running since about 12:45, expected about 70 min) | since last: nothing new; INBOX read | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
+STATUS 14:12 | now: waiting for M332/axioms (axiom step only, at 37eaa6b) | since last: M332/build 33952899 passed both builds (roots standard axioms; axiom file lacked imports); times in CALCULATIONS.md and result.md | next: jac patch as last lean-pressure commit, finish result.md
 
 # M332 notes
 
