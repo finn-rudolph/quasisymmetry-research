@@ -1,0 +1,228 @@
+Source 713cbdfaf6242eceb662106d947e594ced81fa9b against 87849a7829937783e6739342c1fb4559e9203dbf
+205 frozen hashes match, 452 register rows. Both edited files pass the forbidden scan and contain no sorry, sorryAx or admit.
+4873 QS.* modules on disk (excluding QS.lean).
+Parent with static.py cuts: 101 modules omitted, 101 of the 101 in X313/price.txt.
+
+Roots   before   after   left   joined   X313 names remaining
+30       2779    2756    112       89   0
+44       4004    3981    112       89   0
+45       4366    4343    112       89   0
+44+45    4369    4346    112       89   0
+guide    4395    4372    112       89   0
+
+Identical differences for all five rows.
+
+23 conic (50)
+  QS.Data.QuarticRigidityFullBasis
+  QS.Data.QuarticRigidityFullCert
+  QS.Data.QuarticRigidityFullFifth
+  QS.Data.QuarticRigidityFullLowerJets
+  QS.Data.QuarticRigidityFullPivots
+  QS.Data.QuarticRigidityFullRaw
+  QS.Data.QuarticRigidityFullTests
+  QS.Data.QuarticRigidityHalfBasis
+  QS.Data.QuarticRigidityHalfC52
+  QS.Data.QuarticRigidityHalfCert
+  QS.Data.QuarticRigidityHalfLowerJets
+  QS.Data.QuarticRigidityHalfPU23
+  QS.Data.QuarticRigidityHalfPV32
+  QS.Data.QuarticRigidityHalfPivots
+  QS.Data.QuarticRigidityHalfRaw
+  QS.Data.QuarticRigidityHalfSplitBinormal
+  QS.Data.QuarticRigidityHalfSplitNormal
+  QS.Data.QuarticRigidityHalfSplitOUTU
+  QS.Data.QuarticRigidityHalfSplitOUTV
+  QS.Data.QuarticRigidityHalfSplitWind
+  QS.Data.QuarticRigidityHalfTests
+  QS.Data.QuarticRigidityHalfY5
+  QS.Proofs.QuarticRigidityChart
+  QS.Proofs.QuarticRigidityCoefficients
+  QS.Proofs.QuarticRigidityColumns
+  QS.Proofs.QuarticRigidityDisplacement
+  QS.Proofs.QuarticRigidityFifth
+  QS.Proofs.QuarticRigidityFullLast
+  QS.Proofs.QuarticRigidityFullLower
+  QS.Proofs.QuarticRigidityFullSummary
+  QS.Proofs.QuarticRigidityHalfBasisC52
+  QS.Proofs.QuarticRigidityHalfDirect
+  QS.Proofs.QuarticRigidityHalfLast
+  QS.Proofs.QuarticRigidityHalfLower
+  QS.Proofs.QuarticRigidityHalfPU23
+  QS.Proofs.QuarticRigidityHalfPV32
+  QS.Proofs.QuarticRigidityHalfSplit
+  QS.Proofs.QuarticRigidityHalfSplitFold
+  QS.Proofs.QuarticRigidityHalfSplitGuards
+  QS.Proofs.QuarticRigidityHalfSplitScale
+  QS.Proofs.QuarticRigidityHalfSummary
+  QS.Proofs.QuarticRigidityInputs
+  QS.Proofs.QuarticRigidityLast
+  QS.Proofs.QuarticRigidityMoving
+  QS.Proofs.QuarticRigidityQuintic
+  QS.Proofs.QuarticRigidityRaw
+  QS.Proofs.QuarticRigidityRecode
+  QS.Proofs.QuarticRigidityRecurrence
+  QS.Proofs.QuarticRigidityTests
+  QS.Proofs.QuarticRigidityTop
+
+25 bounded (11)
+  QS.Lib.ClockBoundedApply
+  QS.Lib.ClockBoundedAxis
+  QS.Lib.ClockBoundedCheck
+  QS.Lib.ClockBoundedCode
+  QS.Lib.ClockBoundedFourth
+  QS.Lib.ClockBoundedOscillator
+  QS.Lib.ClockBoundedRead
+  QS.Lib.ClockBoundedRows
+  QS.Lib.ClockBoundedRules
+  QS.Lib.ClockBoundedSlots
+  QS.Lib.ClockBoundedWaves
+
+25 harmonic (24)
+  QS.Data.ClockHarmonicHalf
+  QS.Data.ClockHarmonicHalfEnd
+  QS.Data.ClockHarmonicHalfFive
+  QS.Data.ClockHarmonicHalfFour
+  QS.Data.ClockHarmonicHalfLow
+  QS.Data.ClockHarmonicMatched
+  QS.Data.ClockHarmonicMatchedEnd
+  QS.Data.ClockHarmonicMatchedFive
+  QS.Data.ClockHarmonicMatchedFour
+  QS.Data.ClockHarmonicMatchedLast
+  QS.Data.ClockHarmonicMatchedLow
+  QS.Lib.ClockHarmonicCheck
+  QS.Lib.ClockHarmonicEleven
+  QS.Lib.ClockHarmonicFifth
+  QS.Lib.ClockHarmonicFinish
+  QS.Lib.ClockHarmonicInput
+  QS.Lib.ClockHarmonicJets
+  QS.Lib.ClockHarmonicModes
+  QS.Lib.ClockHarmonicProjection
+  QS.Lib.ClockHarmonicReduced
+  QS.Lib.ClockHarmonicReflection
+  QS.Lib.ClockHarmonicRows
+  QS.Lib.ClockHarmonicSubst
+  QS.Lib.ClockHarmonicTrim
+
+25 input (16)
+  QS.Data.ClockDiskInputRow52
+  QS.Data.ClockDiskInputRow54
+  QS.Data.ClockDiskInputShape
+  QS.Lib.ClockDiskInputBaseFive
+  QS.Lib.ClockDiskInputFive
+  QS.Lib.ClockDiskInputFiveCompare
+  QS.Lib.ClockDiskInputFiveCurve
+  QS.Lib.ClockDiskInputFiveMethod
+  QS.Lib.ClockDiskInputFiveShape
+  QS.Lib.ClockDiskInputJets
+  QS.Lib.ClockDiskInputQ4Compare
+  QS.Lib.ClockDiskInputSources
+  QS.Lib.ClockDiskInputSupport
+  QS.Lib.ClockDiskInputWeightFive
+  QS.Proofs.ClockDiskInputFive
+  QS.Proofs.ClockDiskInputQ4
+
+Other modules leaving (11)
+  QS.Lib.ClockEndBalanceBounded
+  QS.Proofs.ClockCurveExclusion
+  QS.Proofs.ClockCurveExclusionFilters
+  QS.Proofs.ClockCurveExclusionLocalSix
+  QS.Proofs.CubicFirstExclusion
+  QS.Proofs.PressureP6Rigidity
+  QS.Proofs.QuarticRigidity
+  QS.Statements.ClockCurveExclusion
+  QS.Statements.CubicFirstExclusion
+  QS.Statements.PressureP6Rigidity
+  QS.Statements.QuarticRigidity
+
+Modules joining (89)
+  QS.Data.FifthActual
+  QS.Data.FifthBridgeFull
+  QS.Data.FifthBridgeHalf
+  QS.Data.FifthEntries
+  QS.Data.FifthInputs1
+  QS.Data.FifthInputs2
+  QS.Data.FifthKinematics1
+  QS.Data.FifthKinematics2
+  QS.Data.FifthScalarsFull
+  QS.Data.FifthScalarsHalf
+  QS.Data.FifthShapeFull
+  QS.Data.FifthShapeHalf
+  QS.Data.FifthSlots1
+  QS.Data.FifthSlots2
+  QS.Data.FifthStencil
+  QS.Data.FifthSumB
+  QS.Data.FifthSumH
+  QS.Data.FifthSumL
+  QS.Data.FullSpeedLowerJets
+  QS.Data.FullSpeedPivots
+  QS.Data.FullSpeedTestCert
+  QS.Data.FullSpeedTestConvert
+  QS.Data.FullSpeedTestPole
+  QS.Data.HalfSpeedLowerJets
+  QS.Data.HalfSpeedPivots
+  QS.Data.HalfSpeedTestCert
+  QS.Data.HalfSpeedTestConvert
+  QS.Data.ThirdSpeedExclusionCert
+  QS.Data.ThirdSpeedExclusionConvert
+  QS.Data.ThirdSpeedLowerJets
+  QS.Data.ThirdSpeedPivots
+  QS.Defs.ConicFifthValues
+  QS.Lib.CertLayout
+  QS.Lib.CertProducts
+  QS.Lib.CertStep
+  QS.Lib.ClockConicArc
+  QS.Lib.ClockConicWave
+  QS.Lib.ClockCurveExclusionCasesP5
+  QS.Lib.ClockEndBalanceBoundedP5
+  QS.Lib.ConicChart
+  QS.Lib.ConicColumns
+  QS.Lib.ConicFifth
+  QS.Lib.ConicRecurrence
+  QS.Lib.ConicSlots
+  QS.Lib.ConicWaves
+  QS.Lib.PressureSubarc
+  QS.Proofs.ClockCurveExclusionLocalP5
+  QS.Proofs.ConicCubicFrequency
+  QS.Proofs.ConicFifthSlots
+  QS.Proofs.CubicFirstConic
+  QS.Proofs.CubicPairConic
+  QS.Proofs.EarlyPairConic
+  QS.Proofs.FifthAffine
+  QS.Proofs.FifthApply
+  QS.Proofs.FifthArithmetic
+  QS.Proofs.FifthChart
+  QS.Proofs.FifthClockTerms
+  QS.Proofs.FifthColumns
+  QS.Proofs.FifthDisk
+  QS.Proofs.FifthFree
+  QS.Proofs.FifthFromSparse
+  QS.Proofs.FifthHomogeneous
+  QS.Proofs.FifthLinear
+  QS.Proofs.FifthOscillators
+  QS.Proofs.FifthProducts
+  QS.Proofs.FifthRecode
+  QS.Proofs.FifthResponse
+  QS.Proofs.FifthSources
+  QS.Proofs.FifthSpace
+  QS.Proofs.FifthSparse
+  QS.Proofs.FifthTransfer
+  QS.Proofs.FifthVelocity
+  QS.Proofs.FullSpeedTest
+  QS.Proofs.FullSpeedTestChain
+  QS.Proofs.HalfSpeedTest
+  QS.Proofs.HalfSpeedTestChain
+  QS.Proofs.PressureP5Assembly
+  QS.Proofs.PressureP5Early
+  QS.Proofs.PressureP5Rigidity
+  QS.Proofs.ThirdSpeedExclusion
+  QS.Proofs.ThirdSpeedExclusionChain
+  QS.Statements.ConicCubicFrequency
+  QS.Statements.ConicFifthSlots
+  QS.Statements.CubicFirstConic
+  QS.Statements.CubicPairConic
+  QS.Statements.EarlyPairConic
+  QS.Statements.FullSpeedTest
+  QS.Statements.HalfSpeedTest
+  QS.Statements.ThirdSpeedExclusion
+
+PASS. Static source and dependency checks only.
