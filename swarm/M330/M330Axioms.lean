@@ -25,3 +25,9 @@ import QS.Proofs.ConicFifthSlotsEval
 #print axioms QS.Products.checkProducts_sound
 #print axioms QS.Products.mono_lt_256
 #print axioms QS.Products.mono_eq_prod8
+#print axioms QS.Products.mono_eq_prod_lt
+#print axioms QS.Products.mono_split
+#print axioms QS.Products.eval_liftP
+#print axioms QS.Products.eval_below
+#print axioms QS.Products.unitPoint_agree
+#print axioms QS.Products.unitPoint_units

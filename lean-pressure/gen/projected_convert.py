@@ -10,11 +10,14 @@ From the repository root, after gen/projected_cert.py:
 X312 eliminate.py `equations` and X313 certificates.py `full`: for branch b (V = 0, V = n(1-2AI²)/4 with
 n = ω) and X = F, D, J, L (the r₃ residue y3, C₄₂[0] d4, the r₄ residue y4, and the regular L), substitute
 V, map monomials to R, v, u (transform), strip powers of R, R-1, v, u and content (strip), and reduce by
-the earlier inputs in grevlex (reduce_by). Each of the 2·4 conversions gives two `Step`s
+the earlier inputs in grevlex (reduce_by). Each conversion of D, J, L gives two `Step`s
 (QS/Lib/CertStep.lean): a sum of products that vanishes modulo A·A⁻¹ = ω·ω⁻¹ = 1,
 
-  V step:  s·raw - rawV - h·relV = 0                                  (variables A, A⁻¹, ω, ω⁻¹, I, V)
+  V step:  s·raw - rawV + hV·relV = 0                                 (variables A, A⁻¹, ω, ω⁻¹, I, V)
   convert: N·rawV + c·∏ fs·X' + ∑ q_Y·Y' + h_R·relR + h_u·relu + h_w·relw = 0   (A, A⁻¹, ω, ω⁻¹, I, R, v, u)
+
+F involves no V and comes first, so it has no V step, and its conversion `cF` (raw = F) is the same on
+both branches (in1F = in0F); it is written once.
 
 with X' the certificate input `in{b}X` of QS/Data/FullSpeedTestCert (R, v, u = x 5, x 6, x 7), Y' the
 earlier inputs, fs powers of R, R-1, v, u, I (nonzero at a regular point), relV = V or 4V - ω(1-2AI²),
@@ -24,170 +27,19 @@ gen/projected_eval.py checks the 19π contraction against this `Lreg`.
 from fractions import Fraction
 from pathlib import Path
 import hashlib
-import io
 import json
 import math
-import re
 import sys
 import traceback
-from contextlib import redirect_stdout
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'swarm/X313'))
-sys.path.insert(0, str(ROOT / 'swarm/X312'))
-from projection import Project, Regular  # noqa: E402
-import eliminate  # noqa: E402
-import sympy as sp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from projected_common import (SHA, DATA, eliminate, sp, R, v, u, lower, project, iW, iV, iR, iu,  # noqa: E402
+                              ZERO, mono, add, mul, scale, divide, from_flint, from_sympy, ints, cpoly, lean_poly)
 
-R, v, u = eliminate.R, eliminate.v, eliminate.u
-SHA = '736e4158f3aee1a1e3af0d1e01af3bd4f9d200b5833a2840c60352e07a3d5f9d'
 LSCALE = 172800   # the evaluator's scale D of X313's regular L (gen/projected_eval.py)
-DATA = ROOT / 'lean-pressure/QS/Data'
 OUT = DATA / 'FullSpeedTestConvert.lean'
 NAMES = ['F', 'D', 'J', 'L']
 OFF = 5     # certificate variables R, v, u = x 5, x 6, x 7 (QS/Data/FullSpeedTestCert)
-
-# Laurent polynomials: dict exponent tuple -> Fraction over (A, w, I, V, R, v, u); A, w may be negative.
-iA, iW, iI, iV, iR, iv, iu = range(7)
-ZERO = (0,) * 7
-
-
-def mono(**k):
-    e = [0] * 7
-    for n, z in k.items():
-        e['A w I V R v u'.split().index(n)] = z
-    return {tuple(e): Fraction(1)}
-
-
-def add(p, q, c=1):
-    r = dict(p)
-    for m, z in q.items():
-        r[m] = r.get(m, 0) + c * z
-        if not r[m]:
-            del r[m]
-    return r
-
-
-def mul(p, q):
-    r = {}
-    for m, a in p.items():
-        for n, b in q.items():
-            k = tuple(x + y for x, y in zip(m, n))
-            r[k] = r.get(k, 0) + a * b
-    return {m: z for m, z in r.items() if z}
-
-
-def scale(p, c):
-    return {m: z * c for m, z in p.items() if z * c}
-
-
-def power(p, k, cache):
-    key = (id(p), k)
-    if key not in cache:
-        cache[key] = {ZERO: Fraction(1)} if k == 0 else mul(power(p, k - 1, cache), p)
-    return cache[key]
-
-
-def subst(p, i, val):
-    cache, r = {}, {}
-    for m, z in p.items():
-        rest = list(m)
-        e = rest[i]
-        rest[i] = 0
-        assert e >= 0
-        r = add(r, scale(mul({tuple(rest): Fraction(1)}, power(val, e, cache)), z))
-    return r
-
-
-def divide(p, i, val):
-    """p = h·(x_i - val) + p(x_i = val); returns h, p(x_i = val). Requires exponents of x_i >= 0."""
-    cache, h = {}, {}
-    for m, z in p.items():
-        rest = list(m)
-        e = rest[i]
-        rest[i] = 0
-        assert e >= 0
-        for t in range(e):
-            k = list(rest)
-            k[i] = t
-            h = add(h, scale(mul({tuple(k): Fraction(1)}, power(val, e - 1 - t, cache)), z))
-    return h, subst(p, i, val)
-
-
-def from_flint(p, f):
-    names = list(p.names)
-    out = {}
-    for mon, c in f.to_dict().items():
-        e = {n: int(z) for n, z in zip(names, mon)}
-        assert all(not z for n, z in e.items() if n not in ('A', 'Ai', 'om', 'omi', 'I2', 'V')), e
-        k = (e['A'] - e['Ai'], e['om'] - e['omi'], e['I2'], e['V'], 0, 0, 0)
-        out[k] = out.get(k, 0) + Fraction(int(c.p), int(c.q))
-    return {m: z for m, z in out.items() if z}
-
-
-def from_sympy(expr):
-    poly = sp.Poly(sp.expand(expr), R, v, u, domain=sp.QQ)
-    out = {}
-    for (a, b, c), z in poly.terms():
-        out[(0, 0, 0, 0, a, b, c)] = Fraction(int(z.p), int(z.q))
-    return out
-
-
-def ints(p):
-    den = math.lcm(*(z.denominator for z in p.values())) if p else 1
-    return den, {m: int(z * den) for m, z in p.items()}
-
-
-def code(m, layout):
-    """Layout 1: A, A⁻¹, ω, ω⁻¹, I, V. Layout 2: A, A⁻¹, ω, ω⁻¹, I, R, v, u."""
-    a, w, i, V, r, vv, uu = m
-    assert i >= 0
-    e = [max(a, 0), max(-a, 0), max(w, 0), max(-w, 0), i]
-    if layout == 1:
-        assert r == vv == uu == 0
-        e.append(V)
-    else:
-        assert V == 0
-        e += [r, vv, uu]
-    assert all(0 <= z < 256 for z in e)
-    return sum(z * 256 ** j for j, z in enumerate(e))
-
-
-def cpoly(p, layout):
-    terms = {}
-    for m, z in p.items():
-        assert z.denominator == 1
-        c = code(m, layout)
-        terms[c] = terms.get(c, 0) + int(z)
-    out = sorted((c, z) for c, z in terms.items() if z)
-    for c, z in out:
-        assert c < 2 ** 64 and (abs(z) < 2 ** 64 or abs(z) % 2 ** 64)
-    return out
-
-
-def reduced(p, layout):
-    """Apply A·A⁻¹ = ω·ω⁻¹ = 1 (already done by the Laurent exponents) and return the CPoly."""
-    return cpoly(p, layout)
-
-
-def lower():
-    p = Regular(1)
-    for k in p.source:
-        if k.startswith('g') or k in ('I6', 'j4', 'a2', 'b2', 'a4', 'b4'):
-            p.source[k] = p.O
-    with redirect_stdout(io.StringIO()):
-        p.complete3()
-        p.complete4()
-    return p
-
-
-def top(p):
-    p.forward(4)
-    t = Project(p)
-    t.sources(False)
-    t.shapes(False)
-    return t.contract()['L']
-
 
 def strip_rec(expr):
     """eliminate.strip with its factors: expr = content · R^a (R-1)^b v^c u^d · result."""
@@ -212,42 +64,14 @@ def strip_rec(expr):
     return Fraction(int(cont.p), int(cont.q)), counts, res
 
 
-def lean_lit(c):
-    return f'Int.ofNat (nat_lit {c})' if c >= 0 else f'Int.negSucc (nat_lit {-c - 1})'
-
-
-def lean_poly(terms):
-    return '[' + ', '.join(f'({lean_lit(c)}, nat_lit {m})' for m, c in terms) + ']'
-
-
-def parse_cpoly(text, name):
-    m = re.search(rf'^def {name} : CPoly := (\[.*\])$', text, re.M)
-    out = []
-    for neg, c, code_ in re.findall(r'\(Int\.(ofNat|negSucc) \(nat_lit (\d+)\), nat_lit (\d+)\)', m.group(1)):
-        out.append((int(code_), int(c) if neg == 'ofNat' else -int(c) - 1))
-    return out
-
-
-def to_laurent1(terms):
-    """CPoly of layout 1 -> Laurent dict."""
-    out = {}
-    for c, z in terms:
-        e = [c // 256 ** j % 256 for j in range(8)]
-        assert not e[6] and not e[7] and c < 256 ** 6
-        k = (e[0] - e[1], e[2] - e[3], e[4], e[5], 0, 0, 0)
-        assert not (e[0] and e[1]) and not (e[2] and e[3])
-        out[k] = out.get(k, 0) + Fraction(z)
-    return {m: z for m, z in out.items() if z}
-
-
 def main():
     payload = Path(sys.argv[1]).read_bytes()
     assert hashlib.sha256(payload).hexdigest() == SHA
     cert = json.loads(payload)
-    p = lower()
+    p = lower(1)
     raws = {'F': p.y3, 'D': p.d4, 'J': p.y4}
     raws = {k: from_flint(p, f) for k, f in raws.items()}
-    p.top = top(p)          # as X313 certificates.full
+    p.top = project(p)['L']          # as X313 certificates.full
     L = from_flint(p, p.top)
     # Lreg = 172800·L, the scale of the 19π evaluator (its weights' common denominator, a multiple of
     # L's own denominator 360), kept so that every table equals M279's reviewed data.
@@ -287,6 +111,8 @@ def main():
             if b:
                 h = scale(h, Fraction(1, 4))        # (V - val) = relV / 4
             assert add(add(scale(raw, s), rawV, -1), mul(h, relV[b]), -1) == {}
+            if X == 'F':        # F does not involve V: no V step, and one conversion serves both branches
+                assert not h and s == 1 and rawV == raw
             dV, _ = ints(rawV)
             assert dV == 1 and ints(h)[0] == 1, (X, dV, ints(h)[0])
             # transform: rawV = A^α ω^β I^γ · T(R = A², v = ω/(AI), u = AI²), as eliminate.transform.
@@ -349,14 +175,20 @@ def main():
             den = math.lcm(*(ints(x)[0] for x in parts))
             name = f'{X}{b}'
             Nc = cpoly(scale(mono_shift, den), 2)
-            rest = [(cpoly(scale(q, -den), 2), f'liftP 5 in{b}{Y}') for Y, q in rhs_q if q]
+            # F's conversion `cF` (both branches) gives in0F; in1F is in0F (gen/projected_cert.py).
+            rest = [(cpoly(scale(q, -den), 2), f'liftP 5 in{0 if Y == "F" else b}{Y}') for Y, q in rhs_q if q]
             rest += [(cpoly(scale(hR, -den), 2), 'relR'), (cpoly(scale(hu, -den), 2), 'relu'),
                      (cpoly(scale(hw, -den), 2), 'relw')]
             cc = -const_ * den
             assert cc.denominator == 1
-            steps.append(dict(name=name, b=b, X=X, s=s, h=cpoly(scale(h, -1), 1), rawV=cpoly(rawV, 1),
-                              N=Nc, c=int(cc), fs=fs, rest=rest, counts=(counts0, counts1), Ipow=Ipow,
-                              raw='Lreg' if X == 'L' else f'raw{X}'))
+            st = dict(name=name, b=b, X=X, s=s, h=cpoly(scale(h, -1), 1), rawV=cpoly(rawV, 1),
+                      N=Nc, c=int(cc), fs=fs, rest=rest, counts=(counts0, counts1), Ipow=Ipow,
+                      raw='Lreg' if X == 'L' else f'raw{X}')
+            if X == 'F' and b:
+                f0 = steps[0]
+                assert f0['X'] == 'F' and all(st[k] == f0[k] for k in ('N', 'c', 'fs', 'rest', 'counts', 'Ipow'))
+            else:
+                steps.append(st)
             print(name, 'raw', len(raw), 'rawV', len(rawV), 's', s, 'shift', (alpha, beta, gamma),
                   'strip', counts0, counts1, 'fs', fs, 'c', int(cc), 'den', den, 'q', [len(q) for _, q in rhs_q],
                   'hR hu hw', len(hR), len(hu), len(hw), flush=True)
@@ -378,9 +210,10 @@ def emit(rawint, steps, relV, relR, relu, relw):
            'tests F, D, J (y3, d4, y4 of X312 regular.py) and `Lreg` = 172800·L (X313 projection.py, regular L)',
            'in A = x 0, A⁻¹ = x 1, ω = x 2, ω⁻¹ = x 3, I = x 4, V = x 5, and their conversion to the certificate',
            'inputs `in{b}X` of `FullSpeedTestCert`, lifted by `liftP 5` to R = x 5, v = x 6, u = x 7 (R = A²,',
-           'v = ω/(AI), u = AI²). Per branch b and input X:',
+           'v = ω/(AI), u = AI²). Per branch b and input X = D, J, L:',
            '`v{X}{b}` substitutes V (relV0 = V, relV1 = 4V - ω(1 - 2AI²)), `c{X}{b}` maps to R, v, u, strips',
-           'and reduces by the earlier inputs. Each is a `Step` whose products sum to zero. -/', '',
+           'and reduces by the earlier inputs. F involves no V and comes first: one step `cF` serves both',
+           'branches. Each is a `Step` whose products sum to zero. -/', '',
            '@[expose] public section', '', 'namespace QS.FullSpeed', '',
            'open QS.Cert QS.Products', '', '-- Generated tables: the linters check nothing here and cost seconds on large files (M330).', 'set_option linter.all false', '', 'noncomputable section', '']
     for k in 'FDJ':
@@ -407,14 +240,35 @@ def emit(rawint, steps, relV, relR, relu, relw):
     assert cpoly(relR, 2) == sorted([(256 ** 5, 1), (2, -1)])
     assert cpoly(relu, 2) == sorted([(256 ** 7, 1), (1 + 256 ** 4 * 2, -1)])
     assert cpoly(relw, 2) == sorted([(256 ** 2, 1), (1 + 256 ** 4 * (1 + 256 ** 2), -1)])
+    out += ['theorem rawF_below : below 5 rawF = true := by', '  decide +kernel', '']
+    # raw is affine in V, so both branches have the same V quotient: written once as hV{X}.
+    hs = {}
+    for st in steps:
+        if st['X'] != 'F':
+            hs.setdefault(st['X'], []).append(st['h'])
+    shared = {X for X, l in hs.items() if len(l) == 2 and l[0] == l[1]}
+    print('hV shared across branches:', sorted(shared))
     for st in steps:
         n, b, X = st['name'], st['b'], st['X']
-        out += [f'def raw{X}{b}V : CPoly := {lean_poly(st["rawV"])}',
-                f'def hV{X}{b} : CPoly := {lean_poly(st["h"])}', '',
-                f'/-- {st["s"]}·{st["raw"]} - raw{X}{b}V - hV{X}{b}·relV{b} = 0. -/',
+        if X == 'F':
+            rest_defs, rest_items = [], []
+            for j, (q, z) in enumerate(st['rest']):
+                rest_defs.append(f'def qF_{j} : CPoly := {lean_poly(q)}')
+                rest_items.append(f'(qF_{j}, {z})')
+            out += rest_defs + ['', f'/-- Both branches: strip exponents {st["counts"]}, I power {st["Ipow"]}. -/',
+                                'def cF : Step where', f'  N := {lean_poly(st["N"])}', '  raw := rawF',
+                                f'  c := {lean_poly([(0, st["c"])])}', f'  fs := [{", ".join(st["fs"])}]',
+                                '  out := liftP 5 in0F', f'  rest := [{", ".join(rest_items)}]', '',
+                                'theorem cF_check : checkProducts cF.ts [] = true := by', '  decide +kernel', '']
+            continue
+        hV = f'hV{X}' if X in shared else f'hV{X}{b}'
+        out += [f'def raw{X}{b}V : CPoly := {lean_poly(st["rawV"])}']
+        if X not in shared or b == 0:
+            out += [f'def {hV} : CPoly := {lean_poly(st["h"])}']
+        out += ['', f'/-- {st["s"]}·{st["raw"]} - raw{X}{b}V + {hV}·relV{b} = 0. -/',
                 f'def v{X}{b} : Step where',
                 f'  N := {lean_poly([(0, st["s"])])}', f'  raw := {st["raw"]}', f'  c := {lean_poly([(0, -1)])}',
-                f'  fs := []', f'  out := raw{X}{b}V', f'  rest := [(hV{X}{b}, relV{b})]', '',
+                f'  fs := []', f'  out := raw{X}{b}V', f'  rest := [({hV}, relV{b})]', '',
                 f'theorem v{X}{b}_check : checkProducts v{X}{b}.ts [] = true := by', '  decide +kernel', '',
                 f'theorem v{X}{b}_below : below 5 raw{X}{b}V = true := by', '  decide +kernel', '']
         rest_defs, rest_items = [], []

@@ -7,9 +7,10 @@ public import QS.Lib.CertStep
 tests F, D, J (y3, d4, y4 of X312 regular.py) and `Lreg` = 172800·L (X313 projection.py, regular L)
 in A = x 0, A⁻¹ = x 1, ω = x 2, ω⁻¹ = x 3, I = x 4, V = x 5, and their conversion to the certificate
 inputs `in{b}X` of `FullSpeedTestCert`, lifted by `liftP 5` to R = x 5, v = x 6, u = x 7 (R = A²,
-v = ω/(AI), u = AI²). Per branch b and input X:
+v = ω/(AI), u = AI²). Per branch b and input X = D, J, L:
 `v{X}{b}` substitutes V (relV0 = V, relV1 = 4V - ω(1 - 2AI²)), `c{X}{b}` maps to R, v, u, strips
-and reduces by the earlier inputs. Each is a `Step` whose products sum to zero. -/
+and reduces by the earlier inputs. F involves no V and comes first: one step `cF` serves both
+branches. Each is a `Step` whose products sum to zero. -/
 
 @[expose] public section
 
@@ -40,51 +41,36 @@ def relw : CPoly := [(1, 0 + 256 ^ 2 * 1), (-1, 1 + 256 ^ 4 * (1 + 256 ^ 2 * 1))
 /-- I. -/
 def fI : CPoly := [(1, 0 + 256 ^ 4 * 1)]
 
-def rawF0V : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 0), (Int.ofNat (nat_lit 2), nat_lit 131073), (Int.negSucc (nat_lit 1), nat_lit 131328), (Int.negSucc (nat_lit 7), nat_lit 4311744768), (Int.negSucc (nat_lit 7), nat_lit 8589934593), (Int.ofNat (nat_lit 8), nat_lit 8589934848), (Int.ofNat (nat_lit 4), nat_lit 8590065664), (Int.negSucc (nat_lit 3), nat_lit 8590065666), (Int.ofNat (nat_lit 8), nat_lit 12884967425), (Int.negSucc (nat_lit 7), nat_lit 12884967680), (Int.ofNat (nat_lit 12), nat_lit 17179869184), (Int.negSucc (nat_lit 11), nat_lit 17179869186)]
-def hVF0 : CPoly := []
-
-/-- 1·rawF - rawF0V - hVF0·relV0 = 0. -/
-def vF0 : Step where
-  N := [(Int.ofNat (nat_lit 1), nat_lit 0)]
-  raw := rawF
-  c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
-  fs := []
-  out := rawF0V
-  rest := [(hVF0, relV0)]
-
-theorem vF0_check : checkProducts vF0.ts [] = true := by
+theorem rawF_below : below 5 rawF = true := by
   decide +kernel
 
-theorem vF0_below : below 5 rawF0V = true := by
-  decide +kernel
+def qF_0 : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 72339073309605888), (Int.negSucc (nat_lit 1), nat_lit 72902023263027200), (Int.ofNat (nat_lit 2), nat_lit 72902023263027202), (Int.ofNat (nat_lit 2), nat_lit 72903122774654976), (Int.negSucc (nat_lit 11), nat_lit 144396667347533824), (Int.ofNat (nat_lit 8), nat_lit 144678142324244480), (Int.ofNat (nat_lit 4), nat_lit 144959617300955136), (Int.negSucc (nat_lit 3), nat_lit 144959617300955138), (Int.negSucc (nat_lit 3), nat_lit 144960716812582912)]
+def qF_1 : CPoly := [(Int.ofNat (nat_lit 8), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 281479271677954), (Int.ofNat (nat_lit 12), nat_lit 281487861612545), (Int.negSucc (nat_lit 11), nat_lit 281487861612547), (Int.negSucc (nat_lit 7), nat_lit 562962838323201), (Int.ofNat (nat_lit 8), nat_lit 562962838323203), (Int.negSucc (nat_lit 1), nat_lit 844429225099266), (Int.ofNat (nat_lit 2), nat_lit 844429225099268), (Int.ofNat (nat_lit 4), nat_lit 844437815033859), (Int.negSucc (nat_lit 3), nat_lit 844437815033861), (Int.ofNat (nat_lit 12), nat_lit 72339073309605888), (Int.negSucc (nat_lit 11), nat_lit 72339073309605890), (Int.negSucc (nat_lit 7), nat_lit 72620548286316544), (Int.ofNat (nat_lit 8), nat_lit 72620548286316546), (Int.ofNat (nat_lit 4), nat_lit 72902023263027202), (Int.negSucc (nat_lit 3), nat_lit 72902023263027204)]
+def qF_2 : CPoly := [(Int.negSucc (nat_lit 2), nat_lit 1), (Int.ofNat (nat_lit 2), nat_lit 131072), (Int.negSucc (nat_lit 1), nat_lit 131074), (Int.negSucc (nat_lit 7), nat_lit 8589934592), (Int.ofNat (nat_lit 8), nat_lit 8589934594), (Int.negSucc (nat_lit 3), nat_lit 8590065665), (Int.ofNat (nat_lit 4), nat_lit 8590065667), (Int.ofNat (nat_lit 8), nat_lit 12884967424), (Int.negSucc (nat_lit 7), nat_lit 12884967426), (Int.negSucc (nat_lit 11), nat_lit 17179869185), (Int.ofNat (nat_lit 12), nat_lit 17179869187), (Int.ofNat (nat_lit 2), nat_lit 281479271743489), (Int.negSucc (nat_lit 1), nat_lit 281479271743491), (Int.negSucc (nat_lit 3), nat_lit 281487861678082), (Int.ofNat (nat_lit 4), nat_lit 281487861678084), (Int.ofNat (nat_lit 8), nat_lit 281492156579841), (Int.negSucc (nat_lit 7), nat_lit 281492156579843), (Int.ofNat (nat_lit 2), nat_lit 562958543355906), (Int.negSucc (nat_lit 1), nat_lit 562958543355908), (Int.negSucc (nat_lit 3), nat_lit 562967133290499), (Int.ofNat (nat_lit 4), nat_lit 562967133290501)]
 
-def qF0_0 : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 72339073309605888), (Int.negSucc (nat_lit 1), nat_lit 72902023263027200), (Int.ofNat (nat_lit 2), nat_lit 72902023263027202), (Int.ofNat (nat_lit 2), nat_lit 72903122774654976), (Int.negSucc (nat_lit 11), nat_lit 144396667347533824), (Int.ofNat (nat_lit 8), nat_lit 144678142324244480), (Int.ofNat (nat_lit 4), nat_lit 144959617300955136), (Int.negSucc (nat_lit 3), nat_lit 144959617300955138), (Int.negSucc (nat_lit 3), nat_lit 144960716812582912)]
-def qF0_1 : CPoly := [(Int.ofNat (nat_lit 8), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 281479271677954), (Int.ofNat (nat_lit 12), nat_lit 281487861612545), (Int.negSucc (nat_lit 11), nat_lit 281487861612547), (Int.negSucc (nat_lit 7), nat_lit 562962838323201), (Int.ofNat (nat_lit 8), nat_lit 562962838323203), (Int.negSucc (nat_lit 1), nat_lit 844429225099266), (Int.ofNat (nat_lit 2), nat_lit 844429225099268), (Int.ofNat (nat_lit 4), nat_lit 844437815033859), (Int.negSucc (nat_lit 3), nat_lit 844437815033861), (Int.ofNat (nat_lit 12), nat_lit 72339073309605888), (Int.negSucc (nat_lit 11), nat_lit 72339073309605890), (Int.negSucc (nat_lit 7), nat_lit 72620548286316544), (Int.ofNat (nat_lit 8), nat_lit 72620548286316546), (Int.ofNat (nat_lit 4), nat_lit 72902023263027202), (Int.negSucc (nat_lit 3), nat_lit 72902023263027204)]
-def qF0_2 : CPoly := [(Int.negSucc (nat_lit 2), nat_lit 1), (Int.ofNat (nat_lit 2), nat_lit 131072), (Int.negSucc (nat_lit 1), nat_lit 131074), (Int.negSucc (nat_lit 7), nat_lit 8589934592), (Int.ofNat (nat_lit 8), nat_lit 8589934594), (Int.negSucc (nat_lit 3), nat_lit 8590065665), (Int.ofNat (nat_lit 4), nat_lit 8590065667), (Int.ofNat (nat_lit 8), nat_lit 12884967424), (Int.negSucc (nat_lit 7), nat_lit 12884967426), (Int.negSucc (nat_lit 11), nat_lit 17179869185), (Int.ofNat (nat_lit 12), nat_lit 17179869187), (Int.ofNat (nat_lit 2), nat_lit 281479271743489), (Int.negSucc (nat_lit 1), nat_lit 281479271743491), (Int.negSucc (nat_lit 3), nat_lit 281487861678082), (Int.ofNat (nat_lit 4), nat_lit 281487861678084), (Int.ofNat (nat_lit 8), nat_lit 281492156579841), (Int.negSucc (nat_lit 7), nat_lit 281492156579843), (Int.ofNat (nat_lit 2), nat_lit 562958543355906), (Int.negSucc (nat_lit 1), nat_lit 562958543355908), (Int.negSucc (nat_lit 3), nat_lit 562967133290499), (Int.ofNat (nat_lit 4), nat_lit 562967133290501)]
-
-/-- strip exponents ([0, 0, 0, 0], [0, 0, 0, 0]), I power 1. -/
-def cF0 : Step where
+/-- Both branches: strip exponents ([0, 0, 0, 0], [0, 0, 0, 0]), I power 1. -/
+def cF : Step where
   N := [(Int.ofNat (nat_lit 1), nat_lit 65537)]
-  raw := rawF0V
+  raw := rawF
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := [fI]
   out := liftP 5 in0F
-  rest := [(qF0_0, relR), (qF0_1, relu), (qF0_2, relw)]
+  rest := [(qF_0, relR), (qF_1, relu), (qF_2, relw)]
 
-theorem cF0_check : checkProducts cF0.ts [] = true := by
+theorem cF_check : checkProducts cF.ts [] = true := by
   decide +kernel
 
 def rawD0V : CPoly := [(Int.negSucc (nat_lit 19), nat_lit 65537), (Int.negSucc (nat_lit 0), nat_lit 196608), (Int.ofNat (nat_lit 13), nat_lit 196610), (Int.negSucc (nat_lit 39), nat_lit 327681), (Int.ofNat (nat_lit 54), nat_lit 327683), (Int.negSucc (nat_lit 13), nat_lit 327936), (Int.negSucc (nat_lit 31), nat_lit 4294967296), (Int.negSucc (nat_lit 59), nat_lit 4295098369), (Int.negSucc (nat_lit 55), nat_lit 4295098624), (Int.ofNat (nat_lit 48), nat_lit 4295229440), (Int.negSucc (nat_lit 47), nat_lit 4295229442), (Int.ofNat (nat_lit 132), nat_lit 8590000128), (Int.ofNat (nat_lit 90), nat_lit 8590000130), (Int.ofNat (nat_lit 88), nat_lit 8590131201), (Int.negSucc (nat_lit 59), nat_lit 8590131203), (Int.ofNat (nat_lit 20), nat_lit 8590131456), (Int.ofNat (nat_lit 28), nat_lit 8590262272), (Int.ofNat (nat_lit 80), nat_lit 8590262274), (Int.negSucc (nat_lit 107), nat_lit 8590262276), (Int.ofNat (nat_lit 208), nat_lit 12884901889), (Int.negSucc (nat_lit 143), nat_lit 12884902144), (Int.negSucc (nat_lit 255), nat_lit 12885032960), (Int.ofNat (nat_lit 112), nat_lit 12885032962), (Int.negSucc (nat_lit 255), nat_lit 12885164033), (Int.ofNat (nat_lit 312), nat_lit 12885164035), (Int.negSucc (nat_lit 55), nat_lit 12885164288), (Int.negSucc (nat_lit 159), nat_lit 17179934721), (Int.negSucc (nat_lit 31), nat_lit 17179934723), (Int.ofNat (nat_lit 144), nat_lit 17179934976), (Int.ofNat (nat_lit 276), nat_lit 17180065792), (Int.ofNat (nat_lit 88), nat_lit 17180065794), (Int.negSucc (nat_lit 363), nat_lit 17180065796), (Int.negSucc (nat_lit 79), nat_lit 21474967553), (Int.ofNat (nat_lit 224), nat_lit 21474967555), (Int.negSucc (nat_lit 143), nat_lit 21474967808), (Int.ofNat (nat_lit 144), nat_lit 25769869312), (Int.negSucc (nat_lit 167), nat_lit 25769869314), (Int.ofNat (nat_lit 24), nat_lit 25769869316)]
-def hVD0 : CPoly := [(Int.negSucc (nat_lit 95), nat_lit 1), (Int.ofNat (nat_lit 288), nat_lit 8589934594)]
+def hVD : CPoly := [(Int.negSucc (nat_lit 95), nat_lit 1), (Int.ofNat (nat_lit 288), nat_lit 8589934594)]
 
-/-- 1·rawD - rawD0V - hVD0·relV0 = 0. -/
+/-- 1·rawD - rawD0V + hVD·relV0 = 0. -/
 def vD0 : Step where
   N := [(Int.ofNat (nat_lit 1), nat_lit 0)]
   raw := rawD
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawD0V
-  rest := [(hVD0, relV0)]
+  rest := [(hVD, relV0)]
 
 theorem vD0_check : checkProducts vD0.ts [] = true := by
   decide +kernel
@@ -110,16 +96,16 @@ theorem cD0_check : checkProducts cD0.ts [] = true := by
   decide +kernel
 
 def rawJ0V : CPoly := [(Int.negSucc (nat_lit 3), nat_lit 0), (Int.negSucc (nat_lit 6), nat_lit 131073), (Int.ofNat (nat_lit 7), nat_lit 131328), (Int.ofNat (nat_lit 2), nat_lit 262144), (Int.negSucc (nat_lit 1), nat_lit 262146), (Int.ofNat (nat_lit 14), nat_lit 4295032832), (Int.ofNat (nat_lit 28), nat_lit 4311744768), (Int.negSucc (nat_lit 0), nat_lit 8589934593), (Int.negSucc (nat_lit 27), nat_lit 8589934848), (Int.negSucc (nat_lit 33), nat_lit 8590065664), (Int.ofNat (nat_lit 26), nat_lit 8590065666), (Int.negSucc (nat_lit 3), nat_lit 8590196737), (Int.ofNat (nat_lit 4), nat_lit 8590196739), (Int.negSucc (nat_lit 3), nat_lit 12884967425), (Int.ofNat (nat_lit 28), nat_lit 12884967680), (Int.ofNat (nat_lit 8), nat_lit 12885098496), (Int.negSucc (nat_lit 7), nat_lit 12885098498), (Int.negSucc (nat_lit 31), nat_lit 12901679104), (Int.ofNat (nat_lit 16), nat_lit 17179869184), (Int.negSucc (nat_lit 7), nat_lit 17179869186), (Int.ofNat (nat_lit 8), nat_lit 17180000257), (Int.negSucc (nat_lit 7), nat_lit 17180000259), (Int.negSucc (nat_lit 39), nat_lit 21474902016), (Int.ofNat (nat_lit 40), nat_lit 21474902018), (Int.ofNat (nat_lit 60), nat_lit 25769803777), (Int.negSucc (nat_lit 59), nat_lit 25769803779)]
-def hVJ0 : CPoly := [(Int.ofNat (nat_lit 16), nat_lit 16777216), (Int.negSucc (nat_lit 47), nat_lit 8606711809)]
+def hVJ : CPoly := [(Int.ofNat (nat_lit 16), nat_lit 16777216), (Int.negSucc (nat_lit 47), nat_lit 8606711809)]
 
-/-- 1·rawJ - rawJ0V - hVJ0·relV0 = 0. -/
+/-- 1·rawJ - rawJ0V + hVJ·relV0 = 0. -/
 def vJ0 : Step where
   N := [(Int.ofNat (nat_lit 1), nat_lit 0)]
   raw := rawJ
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawJ0V
-  rest := [(hVJ0, relV0)]
+  rest := [(hVJ, relV0)]
 
 theorem vJ0_check : checkProducts vJ0.ts [] = true := by
   decide +kernel
@@ -145,16 +131,16 @@ theorem cJ0_check : checkProducts cJ0.ts [] = true := by
   decide +kernel
 
 def rawL0V : CPoly := [(Int.ofNat (nat_lit 523680), nat_lit 131073), (Int.ofNat (nat_lit 570240), nat_lit 262144), (Int.ofNat (nat_lit 2435520), nat_lit 262146), (Int.negSucc (nat_lit 17731199), nat_lit 393217), (Int.negSucc (nat_lit 23665919), nat_lit 393219), (Int.negSucc (nat_lit 1031039), nat_lit 393472), (Int.ofNat (nat_lit 12134400), nat_lit 524288), (Int.ofNat (nat_lit 7703040), nat_lit 524290), (Int.negSucc (nat_lit 19837439), nat_lit 524292), (Int.negSucc (nat_lit 2960639), nat_lit 4295032832), (Int.ofNat (nat_lit 735360), nat_lit 4295163905), (Int.negSucc (nat_lit 3663359), nat_lit 4295164160), (Int.ofNat (nat_lit 53521920), nat_lit 4295294976), (Int.ofNat (nat_lit 77015040), nat_lit 4295294978), (Int.negSucc (nat_lit 5990399), nat_lit 4295426049), (Int.ofNat (nat_lit 9561600), nat_lit 4295426051), (Int.negSucc (nat_lit 3571199), nat_lit 4295426304), (Int.ofNat (nat_lit 1843200), nat_lit 8589934848), (Int.ofNat (nat_lit 3147840), nat_lit 8590065664), (Int.negSucc (nat_lit 2945279), nat_lit 8590065666), (Int.negSucc (nat_lit 24197759), nat_lit 8590196737), (Int.negSucc (nat_lit 13601279), nat_lit 8590196739), (Int.negSucc (nat_lit 10577279), nat_lit 8590196992), (Int.negSucc (nat_lit 43921919), nat_lit 8590327808), (Int.negSucc (nat_lit 21116159), nat_lit 8590327810), (Int.ofNat (nat_lit 61658880), nat_lit 8590327812), (Int.negSucc (nat_lit 24268799), nat_lit 8590458881), (Int.negSucc (nat_lit 15406079), nat_lit 8590458883), (Int.ofNat (nat_lit 39674880), nat_lit 8590458885), (Int.ofNat (nat_lit 9154560), nat_lit 12884967425), (Int.negSucc (nat_lit 3509759), nat_lit 12884967680), (Int.ofNat (nat_lit 5760000), nat_lit 12885098496), (Int.ofNat (nat_lit 245760), nat_lit 12885098498), (Int.ofNat (nat_lit 14837760), nat_lit 12885229569), (Int.negSucc (nat_lit 13593599), nat_lit 12885229571), (Int.ofNat (nat_lit 9815040), nat_lit 12885229824), (Int.ofNat (nat_lit 55680000), nat_lit 12885360640), (Int.ofNat (nat_lit 42792960), nat_lit 12885360642), (Int.negSucc (nat_lit 98472959), nat_lit 12885360644), (Int.ofNat (nat_lit 1774080), nat_lit 17180000257), (Int.negSucc (nat_lit 4408319), nat_lit 17180000259), (Int.ofNat (nat_lit 2127360), nat_lit 17180000512), (Int.negSucc (nat_lit 8474879), nat_lit 17180131328), (Int.ofNat (nat_lit 5022720), nat_lit 17180131330), (Int.negSucc (nat_lit 925439), nat_lit 17180131332), (Int.negSucc (nat_lit 97574399), nat_lit 17180262401), (Int.negSucc (nat_lit 18186239), nat_lit 17180262403), (Int.ofNat (nat_lit 130045440), nat_lit 17180262405), (Int.negSucc (nat_lit 14284799), nat_lit 17180262656), (Int.ofNat (nat_lit 2227200), nat_lit 21474902016), (Int.negSucc (nat_lit 4377599), nat_lit 21474902018), (Int.ofNat (nat_lit 14592000), nat_lit 21475033089), (Int.negSucc (nat_lit 12003839), nat_lit 21475033091), (Int.negSucc (nat_lit 284159), nat_lit 21475033344), (Int.ofNat (nat_lit 29260800), nat_lit 21475164160), (Int.ofNat (nat_lit 50380800), nat_lit 21475164162), (Int.negSucc (nat_lit 79641599), nat_lit 21475164164), (Int.negSucc (nat_lit 4266239), nat_lit 25769934848), (Int.negSucc (nat_lit 8113919), nat_lit 25769934850), (Int.ofNat (nat_lit 13224960), nat_lit 25769934852), (Int.negSucc (nat_lit 19660799), nat_lit 25770065921), (Int.negSucc (nat_lit 6604799), nat_lit 25770065923), (Int.ofNat (nat_lit 27648000), nat_lit 25770065925), (Int.negSucc (nat_lit 1382399), nat_lit 25770066176), (Int.ofNat (nat_lit 1536000), nat_lit 30064967680), (Int.ofNat (nat_lit 19660800), nat_lit 30064967682), (Int.negSucc (nat_lit 21196799), nat_lit 30064967684), (Int.negSucc (nat_lit 1036799), nat_lit 34359869441), (Int.negSucc (nat_lit 2995199), nat_lit 34359869443), (Int.ofNat (nat_lit 4032000), nat_lit 34359869445)]
-def hVL0 : CPoly := [(Int.negSucc (nat_lit 2933759), nat_lit 65537), (Int.ofNat (nat_lit 883200), nat_lit 196608), (Int.ofNat (nat_lit 6796800), nat_lit 196610), (Int.ofNat (nat_lit 1843200), nat_lit 4294967296), (Int.negSucc (nat_lit 6412799), nat_lit 8590000128), (Int.ofNat (nat_lit 9300480), nat_lit 8590000130), (Int.ofNat (nat_lit 230400), nat_lit 8590131201), (Int.negSucc (nat_lit 17740799), nat_lit 8590131203), (Int.ofNat (nat_lit 3225600), nat_lit 12885032960), (Int.ofNat (nat_lit 2304000), nat_lit 12885032962), (Int.ofNat (nat_lit 8985600), nat_lit 17179934721), (Int.negSucc (nat_lit 9907199), nat_lit 17179934723)]
+def hVL : CPoly := [(Int.negSucc (nat_lit 2933759), nat_lit 65537), (Int.ofNat (nat_lit 883200), nat_lit 196608), (Int.ofNat (nat_lit 6796800), nat_lit 196610), (Int.ofNat (nat_lit 1843200), nat_lit 4294967296), (Int.negSucc (nat_lit 6412799), nat_lit 8590000128), (Int.ofNat (nat_lit 9300480), nat_lit 8590000130), (Int.ofNat (nat_lit 230400), nat_lit 8590131201), (Int.negSucc (nat_lit 17740799), nat_lit 8590131203), (Int.ofNat (nat_lit 3225600), nat_lit 12885032960), (Int.ofNat (nat_lit 2304000), nat_lit 12885032962), (Int.ofNat (nat_lit 8985600), nat_lit 17179934721), (Int.negSucc (nat_lit 9907199), nat_lit 17179934723)]
 
-/-- 1·Lreg - rawL0V - hVL0·relV0 = 0. -/
+/-- 1·Lreg - rawL0V + hVL·relV0 = 0. -/
 def vL0 : Step where
   N := [(Int.ofNat (nat_lit 1), nat_lit 0)]
   raw := Lreg
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawL0V
-  rest := [(hVL0, relV0)]
+  rest := [(hVL, relV0)]
 
 theorem vL0_check : checkProducts vL0.ts [] = true := by
   decide +kernel
@@ -181,51 +167,16 @@ def cL0 : Step where
 theorem cL0_check : checkProducts cL0.ts [] = true := by
   decide +kernel
 
-def rawF1V : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 0), (Int.ofNat (nat_lit 2), nat_lit 131073), (Int.negSucc (nat_lit 1), nat_lit 131328), (Int.negSucc (nat_lit 7), nat_lit 4311744768), (Int.negSucc (nat_lit 7), nat_lit 8589934593), (Int.ofNat (nat_lit 8), nat_lit 8589934848), (Int.ofNat (nat_lit 4), nat_lit 8590065664), (Int.negSucc (nat_lit 3), nat_lit 8590065666), (Int.ofNat (nat_lit 8), nat_lit 12884967425), (Int.negSucc (nat_lit 7), nat_lit 12884967680), (Int.ofNat (nat_lit 12), nat_lit 17179869184), (Int.negSucc (nat_lit 11), nat_lit 17179869186)]
-def hVF1 : CPoly := []
-
-/-- 1·rawF - rawF1V - hVF1·relV1 = 0. -/
-def vF1 : Step where
-  N := [(Int.ofNat (nat_lit 1), nat_lit 0)]
-  raw := rawF
-  c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
-  fs := []
-  out := rawF1V
-  rest := [(hVF1, relV1)]
-
-theorem vF1_check : checkProducts vF1.ts [] = true := by
-  decide +kernel
-
-theorem vF1_below : below 5 rawF1V = true := by
-  decide +kernel
-
-def qF1_0 : CPoly := [(Int.ofNat (nat_lit 3), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 72339073309605888), (Int.negSucc (nat_lit 1), nat_lit 72902023263027200), (Int.ofNat (nat_lit 2), nat_lit 72902023263027202), (Int.ofNat (nat_lit 2), nat_lit 72903122774654976), (Int.negSucc (nat_lit 11), nat_lit 144396667347533824), (Int.ofNat (nat_lit 8), nat_lit 144678142324244480), (Int.ofNat (nat_lit 4), nat_lit 144959617300955136), (Int.negSucc (nat_lit 3), nat_lit 144959617300955138), (Int.negSucc (nat_lit 3), nat_lit 144960716812582912)]
-def qF1_1 : CPoly := [(Int.ofNat (nat_lit 8), nat_lit 281479271677952), (Int.negSucc (nat_lit 7), nat_lit 281479271677954), (Int.ofNat (nat_lit 12), nat_lit 281487861612545), (Int.negSucc (nat_lit 11), nat_lit 281487861612547), (Int.negSucc (nat_lit 7), nat_lit 562962838323201), (Int.ofNat (nat_lit 8), nat_lit 562962838323203), (Int.negSucc (nat_lit 1), nat_lit 844429225099266), (Int.ofNat (nat_lit 2), nat_lit 844429225099268), (Int.ofNat (nat_lit 4), nat_lit 844437815033859), (Int.negSucc (nat_lit 3), nat_lit 844437815033861), (Int.ofNat (nat_lit 12), nat_lit 72339073309605888), (Int.negSucc (nat_lit 11), nat_lit 72339073309605890), (Int.negSucc (nat_lit 7), nat_lit 72620548286316544), (Int.ofNat (nat_lit 8), nat_lit 72620548286316546), (Int.ofNat (nat_lit 4), nat_lit 72902023263027202), (Int.negSucc (nat_lit 3), nat_lit 72902023263027204)]
-def qF1_2 : CPoly := [(Int.negSucc (nat_lit 2), nat_lit 1), (Int.ofNat (nat_lit 2), nat_lit 131072), (Int.negSucc (nat_lit 1), nat_lit 131074), (Int.negSucc (nat_lit 7), nat_lit 8589934592), (Int.ofNat (nat_lit 8), nat_lit 8589934594), (Int.negSucc (nat_lit 3), nat_lit 8590065665), (Int.ofNat (nat_lit 4), nat_lit 8590065667), (Int.ofNat (nat_lit 8), nat_lit 12884967424), (Int.negSucc (nat_lit 7), nat_lit 12884967426), (Int.negSucc (nat_lit 11), nat_lit 17179869185), (Int.ofNat (nat_lit 12), nat_lit 17179869187), (Int.ofNat (nat_lit 2), nat_lit 281479271743489), (Int.negSucc (nat_lit 1), nat_lit 281479271743491), (Int.negSucc (nat_lit 3), nat_lit 281487861678082), (Int.ofNat (nat_lit 4), nat_lit 281487861678084), (Int.ofNat (nat_lit 8), nat_lit 281492156579841), (Int.negSucc (nat_lit 7), nat_lit 281492156579843), (Int.ofNat (nat_lit 2), nat_lit 562958543355906), (Int.negSucc (nat_lit 1), nat_lit 562958543355908), (Int.negSucc (nat_lit 3), nat_lit 562967133290499), (Int.ofNat (nat_lit 4), nat_lit 562967133290501)]
-
-/-- strip exponents ([0, 0, 0, 0], [0, 0, 0, 0]), I power 1. -/
-def cF1 : Step where
-  N := [(Int.ofNat (nat_lit 1), nat_lit 65537)]
-  raw := rawF1V
-  c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
-  fs := [fI]
-  out := liftP 5 in1F
-  rest := [(qF1_0, relR), (qF1_1, relu), (qF1_2, relw)]
-
-theorem cF1_check : checkProducts cF1.ts [] = true := by
-  decide +kernel
-
 def rawD1V : CPoly := [(Int.ofNat (nat_lit 16), nat_lit 65537), (Int.negSucc (nat_lit 3), nat_lit 196608), (Int.ofNat (nat_lit 52), nat_lit 196610), (Int.negSucc (nat_lit 159), nat_lit 327681), (Int.ofNat (nat_lit 216), nat_lit 327683), (Int.negSucc (nat_lit 55), nat_lit 327936), (Int.negSucc (nat_lit 127), nat_lit 4294967296), (Int.negSucc (nat_lit 239), nat_lit 4295098369), (Int.negSucc (nat_lit 223), nat_lit 4295098624), (Int.ofNat (nat_lit 192), nat_lit 4295229440), (Int.negSucc (nat_lit 191), nat_lit 4295229442), (Int.ofNat (nat_lit 528), nat_lit 8590000128), (Int.negSucc (nat_lit 119), nat_lit 8590000130), (Int.ofNat (nat_lit 352), nat_lit 8590131201), (Int.negSucc (nat_lit 239), nat_lit 8590131203), (Int.ofNat (nat_lit 80), nat_lit 8590131456), (Int.ofNat (nat_lit 112), nat_lit 8590262272), (Int.ofNat (nat_lit 320), nat_lit 8590262274), (Int.negSucc (nat_lit 431), nat_lit 8590262276), (Int.ofNat (nat_lit 832), nat_lit 12884901889), (Int.negSucc (nat_lit 575), nat_lit 12884902144), (Int.negSucc (nat_lit 1023), nat_lit 12885032960), (Int.ofNat (nat_lit 448), nat_lit 12885032962), (Int.negSucc (nat_lit 1023), nat_lit 12885164033), (Int.ofNat (nat_lit 1248), nat_lit 12885164035), (Int.negSucc (nat_lit 223), nat_lit 12885164288), (Int.negSucc (nat_lit 639), nat_lit 17179934721), (Int.ofNat (nat_lit 448), nat_lit 17179934723), (Int.ofNat (nat_lit 576), nat_lit 17179934976), (Int.ofNat (nat_lit 1104), nat_lit 17180065792), (Int.ofNat (nat_lit 352), nat_lit 17180065794), (Int.negSucc (nat_lit 1455), nat_lit 17180065796), (Int.negSucc (nat_lit 319), nat_lit 21474967553), (Int.ofNat (nat_lit 896), nat_lit 21474967555), (Int.negSucc (nat_lit 575), nat_lit 21474967808), (Int.ofNat (nat_lit 576), nat_lit 25769869312), (Int.negSucc (nat_lit 671), nat_lit 25769869314), (Int.ofNat (nat_lit 96), nat_lit 25769869316)]
-def hVD1 : CPoly := [(Int.negSucc (nat_lit 95), nat_lit 1), (Int.ofNat (nat_lit 288), nat_lit 8589934594)]
 
-/-- 4·rawD - rawD1V - hVD1·relV1 = 0. -/
+/-- 4·rawD - rawD1V + hVD·relV1 = 0. -/
 def vD1 : Step where
   N := [(Int.ofNat (nat_lit 4), nat_lit 0)]
   raw := rawD
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawD1V
-  rest := [(hVD1, relV1)]
+  rest := [(hVD, relV1)]
 
 theorem vD1_check : checkProducts vD1.ts [] = true := by
   decide +kernel
@@ -245,22 +196,21 @@ def cD1 : Step where
   c := [(Int.negSucc (nat_lit 3), nat_lit 0)]
   fs := [fI]
   out := liftP 5 in1D
-  rest := [(qD1_0, liftP 5 in1F), (qD1_1, relR), (qD1_2, relu), (qD1_3, relw)]
+  rest := [(qD1_0, liftP 5 in0F), (qD1_1, relR), (qD1_2, relu), (qD1_3, relw)]
 
 theorem cD1_check : checkProducts cD1.ts [] = true := by
   decide +kernel
 
 def rawJ1V : CPoly := [(Int.negSucc (nat_lit 31), nat_lit 0), (Int.negSucc (nat_lit 27), nat_lit 131073), (Int.ofNat (nat_lit 28), nat_lit 131328), (Int.ofNat (nat_lit 8), nat_lit 262144), (Int.negSucc (nat_lit 7), nat_lit 262146), (Int.ofNat (nat_lit 56), nat_lit 4295032832), (Int.ofNat (nat_lit 112), nat_lit 4311744768), (Int.ofNat (nat_lit 76), nat_lit 8589934593), (Int.negSucc (nat_lit 111), nat_lit 8589934848), (Int.negSucc (nat_lit 135), nat_lit 8590065664), (Int.ofNat (nat_lit 104), nat_lit 8590065666), (Int.negSucc (nat_lit 15), nat_lit 8590196737), (Int.ofNat (nat_lit 16), nat_lit 8590196739), (Int.negSucc (nat_lit 15), nat_lit 12884967425), (Int.ofNat (nat_lit 112), nat_lit 12884967680), (Int.ofNat (nat_lit 32), nat_lit 12885098496), (Int.negSucc (nat_lit 31), nat_lit 12885098498), (Int.negSucc (nat_lit 127), nat_lit 12901679104), (Int.ofNat (nat_lit 64), nat_lit 17179869184), (Int.negSucc (nat_lit 127), nat_lit 17179869186), (Int.ofNat (nat_lit 32), nat_lit 17180000257), (Int.negSucc (nat_lit 31), nat_lit 17180000259), (Int.negSucc (nat_lit 159), nat_lit 21474902016), (Int.ofNat (nat_lit 160), nat_lit 21474902018), (Int.ofNat (nat_lit 240), nat_lit 25769803777), (Int.negSucc (nat_lit 239), nat_lit 25769803779)]
-def hVJ1 : CPoly := [(Int.ofNat (nat_lit 16), nat_lit 16777216), (Int.negSucc (nat_lit 47), nat_lit 8606711809)]
 
-/-- 4·rawJ - rawJ1V - hVJ1·relV1 = 0. -/
+/-- 4·rawJ - rawJ1V + hVJ·relV1 = 0. -/
 def vJ1 : Step where
   N := [(Int.ofNat (nat_lit 4), nat_lit 0)]
   raw := rawJ
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawJ1V
-  rest := [(hVJ1, relV1)]
+  rest := [(hVJ, relV1)]
 
 theorem vJ1_check : checkProducts vJ1.ts [] = true := by
   decide +kernel
@@ -280,22 +230,21 @@ def cJ1 : Step where
   c := [(Int.negSucc (nat_lit 3), nat_lit 0)]
   fs := [fI]
   out := liftP 5 in1J
-  rest := [(qJ1_0, liftP 5 in1F), (qJ1_1, relR), (qJ1_2, relu), (qJ1_3, relw)]
+  rest := [(qJ1_0, liftP 5 in0F), (qJ1_1, relR), (qJ1_2, relu), (qJ1_3, relw)]
 
 theorem cJ1_check : checkProducts cJ1.ts [] = true := by
   decide +kernel
 
 def rawL1V : CPoly := [(Int.ofNat (nat_lit 5028480), nat_lit 131073), (Int.ofNat (nat_lit 1397760), nat_lit 262144), (Int.ofNat (nat_lit 2945280), nat_lit 262146), (Int.negSucc (nat_lit 70924799), nat_lit 393217), (Int.negSucc (nat_lit 94663679), nat_lit 393219), (Int.negSucc (nat_lit 4124159), nat_lit 393472), (Int.ofNat (nat_lit 48537600), nat_lit 524288), (Int.ofNat (nat_lit 30812160), nat_lit 524290), (Int.negSucc (nat_lit 79349759), nat_lit 524292), (Int.negSucc (nat_lit 13685759), nat_lit 4295032832), (Int.ofNat (nat_lit 2941440), nat_lit 4295163905), (Int.negSucc (nat_lit 14653439), nat_lit 4295164160), (Int.ofNat (nat_lit 214087680), nat_lit 4295294976), (Int.ofNat (nat_lit 308060160), nat_lit 4295294978), (Int.negSucc (nat_lit 23961599), nat_lit 4295426049), (Int.ofNat (nat_lit 38246400), nat_lit 4295426051), (Int.negSucc (nat_lit 14284799), nat_lit 4295426304), (Int.ofNat (nat_lit 7372800), nat_lit 8589934848), (Int.ofNat (nat_lit 19004160), nat_lit 8590065664), (Int.negSucc (nat_lit 26949119), nat_lit 8590065666), (Int.negSucc (nat_lit 95255039), nat_lit 8590196737), (Int.negSucc (nat_lit 23070719), nat_lit 8590196739), (Int.negSucc (nat_lit 42309119), nat_lit 8590196992), (Int.negSucc (nat_lit 175687679), nat_lit 8590327808), (Int.negSucc (nat_lit 84464639), nat_lit 8590327810), (Int.ofNat (nat_lit 246635520), nat_lit 8590327812), (Int.negSucc (nat_lit 97075199), nat_lit 8590458881), (Int.negSucc (nat_lit 61624319), nat_lit 8590458883), (Int.ofNat (nat_lit 158699520), nat_lit 8590458885), (Int.ofNat (nat_lit 40304640), nat_lit 12884967425), (Int.negSucc (nat_lit 14039039), nat_lit 12884967680), (Int.ofNat (nat_lit 19814400), nat_lit 12885098496), (Int.negSucc (nat_lit 1320959), nat_lit 12885098498), (Int.ofNat (nat_lit 59351040), nat_lit 12885229569), (Int.negSucc (nat_lit 54374399), nat_lit 12885229571), (Int.ofNat (nat_lit 39260160), nat_lit 12885229824), (Int.ofNat (nat_lit 222720000), nat_lit 12885360640), (Int.ofNat (nat_lit 171171840), nat_lit 12885360642), (Int.negSucc (nat_lit 393891839), nat_lit 12885360644), (Int.negSucc (nat_lit 14714879), nat_lit 17180000257), (Int.ofNat (nat_lit 10874880), nat_lit 17180000259), (Int.ofNat (nat_lit 8509440), nat_lit 17180000512), (Int.negSucc (nat_lit 33899519), nat_lit 17180131328), (Int.ofNat (nat_lit 20551680), nat_lit 17180131330), (Int.negSucc (nat_lit 39183359), nat_lit 17180131332), (Int.negSucc (nat_lit 390297599), nat_lit 17180262401), (Int.negSucc (nat_lit 72744959), nat_lit 17180262403), (Int.ofNat (nat_lit 520181760), nat_lit 17180262405), (Int.negSucc (nat_lit 57139199), nat_lit 17180262656), (Int.ofNat (nat_lit 8908800), nat_lit 21474902016), (Int.negSucc (nat_lit 17510399), nat_lit 21474902018), (Int.ofNat (nat_lit 64819200), nat_lit 21475033089), (Int.negSucc (nat_lit 43407359), nat_lit 21475033091), (Int.negSucc (nat_lit 1136639), nat_lit 21475033344), (Int.ofNat (nat_lit 117043200), nat_lit 21475164160), (Int.ofNat (nat_lit 201523200), nat_lit 21475164162), (Int.negSucc (nat_lit 318566399), nat_lit 21475164164), (Int.negSucc (nat_lit 17064959), nat_lit 25769934848), (Int.negSucc (nat_lit 14484479), nat_lit 25769934850), (Int.ofNat (nat_lit 33085440), nat_lit 25769934852), (Int.negSucc (nat_lit 78643199), nat_lit 25770065921), (Int.negSucc (nat_lit 26419199), nat_lit 25770065923), (Int.ofNat (nat_lit 110592000), nat_lit 25770065925), (Int.negSucc (nat_lit 5529599), nat_lit 25770066176), (Int.ofNat (nat_lit 6144000), nat_lit 30064967680), (Int.ofNat (nat_lit 78643200), nat_lit 30064967682), (Int.negSucc (nat_lit 84787199), nat_lit 30064967684), (Int.negSucc (nat_lit 4147199), nat_lit 34359869441), (Int.negSucc (nat_lit 11980799), nat_lit 34359869443), (Int.ofNat (nat_lit 16128000), nat_lit 34359869445)]
-def hVL1 : CPoly := [(Int.negSucc (nat_lit 2933759), nat_lit 65537), (Int.ofNat (nat_lit 883200), nat_lit 196608), (Int.ofNat (nat_lit 6796800), nat_lit 196610), (Int.ofNat (nat_lit 1843200), nat_lit 4294967296), (Int.negSucc (nat_lit 6412799), nat_lit 8590000128), (Int.ofNat (nat_lit 9300480), nat_lit 8590000130), (Int.ofNat (nat_lit 230400), nat_lit 8590131201), (Int.negSucc (nat_lit 17740799), nat_lit 8590131203), (Int.ofNat (nat_lit 3225600), nat_lit 12885032960), (Int.ofNat (nat_lit 2304000), nat_lit 12885032962), (Int.ofNat (nat_lit 8985600), nat_lit 17179934721), (Int.negSucc (nat_lit 9907199), nat_lit 17179934723)]
 
-/-- 4·Lreg - rawL1V - hVL1·relV1 = 0. -/
+/-- 4·Lreg - rawL1V + hVL·relV1 = 0. -/
 def vL1 : Step where
   N := [(Int.ofNat (nat_lit 4), nat_lit 0)]
   raw := Lreg
   c := [(Int.negSucc (nat_lit 0), nat_lit 0)]
   fs := []
   out := rawL1V
-  rest := [(hVL1, relV1)]
+  rest := [(hVL, relV1)]
 
 theorem vL1_check : checkProducts vL1.ts [] = true := by
   decide +kernel
@@ -317,7 +266,7 @@ def cL1 : Step where
   c := [(Int.negSucc (nat_lit 319), nat_lit 0)]
   fs := [fI, fI]
   out := liftP 5 in1L
-  rest := [(qL1_0, liftP 5 in1F), (qL1_1, liftP 5 in1D), (qL1_2, liftP 5 in1J), (qL1_3, relR), (qL1_4, relu), (qL1_5, relw)]
+  rest := [(qL1_0, liftP 5 in0F), (qL1_1, liftP 5 in1D), (qL1_2, liftP 5 in1J), (qL1_3, relR), (qL1_4, relu), (qL1_5, relw)]
 
 theorem cL1_check : checkProducts cL1.ts [] = true := by
   decide +kernel

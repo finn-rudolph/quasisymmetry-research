@@ -7,7 +7,7 @@ From the repository root, after gen/projected_convert.py:
 
 H and L₈₃ are X313's `Project` contraction with all terms (`sources(True)`, `shapes(True)`) after
 restoring y4·B·K⁻¹·u⁴ in the fourth shape, as in review/single.py `crosscheck`; computed once with the upper
-inputs erased (as gen/projected_convert.py `lower`) and once without, and asserted equal. Output
+inputs erased (X313 certificates.py `lower(1)`) and once without, and asserted equal. Output
 QS/Data/FullSpeedTestPole.lean:
 
   Hreg = dH·H,  L83 = dL·L₈₃ (integer coefficients),
@@ -23,25 +23,21 @@ import sys
 import traceback
 from contextlib import redirect_stdout
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'lean-pressure/gen'))
-import projected_convert as pc  # noqa: E402
-from projected_convert import (Project, Regular, add, mul, scale, mono, from_flint, ints, cpoly, lean_poly,  # noqa: E402
-                               parse_cpoly, to_laurent1, DATA)
-import sympy as sp  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from projected_common import (Project, Regular, x313, add, mul, scale, mono, from_flint, ints, cpoly,  # noqa: E402
+                              lean_poly, parse_cpoly, to_laurent1, DATA, sp)
 
 OUT = DATA / 'FullSpeedTestPole.lean'
 
 
 def restored(erase):
-    p = Regular(1)
     if erase:
-        for k in p.source:
-            if k.startswith('g') or k in ('I6', 'j4', 'a2', 'b2', 'a4', 'b4'):
-                p.source[k] = p.O
-    with redirect_stdout(io.StringIO()):
-        p.complete3()
-        p.complete4()
+        p = x313.lower(1)           # X313 certificates.py `lower`: upper inputs erased
+    else:
+        p = Regular(1)
+        with redirect_stdout(io.StringIO()):
+            p.complete3()
+            p.complete4()
     J = p.y4
     x, y, t = p.V[4]
     p.V[4] = x, y + p.y4 * p.B * p.g['Ki'] * p.u ** 4, t
@@ -153,7 +149,6 @@ if __name__ == '__main__':
     try:
         if not __debug__:
             raise RuntimeError('Run with assertions enabled')
-        assert pc
         main()
     except Exception:
         traceback.print_exc()

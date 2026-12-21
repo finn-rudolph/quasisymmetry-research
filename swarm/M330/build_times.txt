@@ -87,3 +87,77 @@ QS.Data.ConicFifthSlotsFull	rc=0	wall=25.4s	QS.Data.ConicFifthSlotsFull (17s)	pe
 QS.Data.ConicFifthSlotsHalf	rc=0	wall=53.1s	QS.Data.ConicFifthSlotsHalf (42s)	peak=2165MB	cpu=48.9s
 QS.Proofs.ConicFifthSlotsEval	rc=0	wall=16.9s	QS.Proofs.ConicFifthSlotsEval (3.5s)	peak=1189MB	cpu=1.4s
 06:51:45
+
+# --- 21 Dec 07:23-07:50, M330 session 2 (REVIEW_1 items 2, 4, 5, 6). CPU s = user + system of the lean processes;
+# `lake lean FILE` (elaborate and check, no olean), cores 10-11, cached imports.
+# before: the committed files at 5dc99cb, two passes:
+## before, pass 1 07:23:00 load 6.16
+QS/Lib/CertStep.lean	rc=0	wall=9.3s		peak=1225MB	cpu=1.9s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=6.8s		peak=1353MB	cpu=4.7s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=6.4s		peak=1297MB	cpu=6.8s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=5.2s		peak=1528MB	cpu=4.8s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=4.6s		peak=1272MB	cpu=3.9s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=3.8s		peak=1346MB	cpu=2.4s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=4.1s		peak=1265MB	cpu=3.6s
+## before, pass 2 07:23:40 load 5.88
+QS/Lib/CertStep.lean	rc=0	wall=2.4s		peak=1249MB	cpu=1.0s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=4.3s		peak=1370MB	cpu=4.2s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=5.7s		peak=1290MB	cpu=6.3s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=6.0s		peak=1534MB	cpu=4.9s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=5.3s		peak=1265MB	cpu=4.3s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=3.7s		peak=1339MB	cpu=2.5s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=4.9s		peak=1269MB	cpu=3.6s
+
+[exited with code 0]
+# after, interleaved with the committed versions of the data files and CertStep run as copies in
+# lean-pressure/scratch/head/ against the same (new) imports, two passes:
+## pass 1 07:38:19 load 9.77
+scratch/head/CertStep.lean	rc=0	wall=4.7s		peak=1242MB	cpu=1.6s
+QS/Lib/CertStep.lean	rc=0	wall=2.6s		peak=1227MB	cpu=0.9s
+scratch/head/FullSpeedTestCert.lean	rc=0	wall=4.1s		peak=1003MB	cpu=3.4s
+QS/Data/FullSpeedTestCert.lean	rc=0	wall=4.5s		peak=1011MB	cpu=3.9s
+scratch/head/FullSpeedTestConvert.lean	rc=0	wall=12.1s		peak=1358MB	cpu=5.8s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=5.4s		peak=1357MB	cpu=4.0s
+scratch/head/HalfSpeedTestConvert.lean	rc=0	wall=7.1s		peak=1530MB	cpu=5.3s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=6.9s		peak=1296MB	cpu=2.4s
+scratch/head/ThirdSpeedExclusionConvert.lean	rc=0	wall=4.9s		peak=1332MB	cpu=2.5s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=3.7s		peak=1256MB	cpu=1.7s
+QS/Lib/CertLayout.lean	rc=0	wall=2.2s		peak=996MB	cpu=1.0s
+QS/Data/FullSpeedTestPole.lean	rc=0	wall=2.7s		peak=1221MB	cpu=1.0s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=4.6s		peak=1281MB	cpu=4.7s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=4.2s		peak=1266MB	cpu=3.4s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=3.7s		peak=1255MB	cpu=2.9s
+## pass 2 07:39:33 load 9.31
+scratch/head/CertStep.lean	rc=0	wall=2.6s		peak=1241MB	cpu=1.1s
+QS/Lib/CertStep.lean	rc=0	wall=2.5s		peak=1226MB	cpu=1.0s
+scratch/head/FullSpeedTestCert.lean	rc=0	wall=4.2s		peak=986MB	cpu=3.3s
+QS/Data/FullSpeedTestCert.lean	rc=0	wall=4.3s		peak=992MB	cpu=3.3s
+scratch/head/FullSpeedTestConvert.lean	rc=0	wall=5.3s		peak=1366MB	cpu=4.8s
+QS/Data/FullSpeedTestConvert.lean	rc=0	wall=5.4s		peak=1367MB	cpu=4.6s
+scratch/head/HalfSpeedTestConvert.lean	rc=0	wall=6.1s		peak=1533MB	cpu=5.5s
+QS/Data/HalfSpeedTestConvert.lean	rc=0	wall=3.8s		peak=1297MB	cpu=2.6s
+scratch/head/ThirdSpeedExclusionConvert.lean	rc=0	wall=4.3s		peak=1337MB	cpu=3.0s
+QS/Data/ThirdSpeedExclusionConvert.lean	rc=0	wall=4.4s		peak=1259MB	cpu=1.8s
+QS/Lib/CertLayout.lean	rc=0	wall=2.2s		peak=997MB	cpu=1.1s
+QS/Data/FullSpeedTestPole.lean	rc=0	wall=3.0s		peak=1218MB	cpu=1.1s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=6.4s		peak=1295MB	cpu=5.9s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=4.5s		peak=1267MB	cpu=3.9s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=4.3s		peak=1262MB	cpu=3.3s
+# after unitPoint became a simp lemma (the chains' simp sets use `pt1`, `pt2` as the lanes do):
+## after (unitPoint simp), pass 1 07:49:30 load 3.29
+QS/Lib/CertLayout.lean	rc=0	wall=3.0s		peak=992MB	cpu=1.2s
+QS/Lib/CertStep.lean	rc=0	wall=3.0s		peak=1212MB	cpu=1.1s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=4.7s		peak=1278MB	cpu=4.7s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=3.7s		peak=1255MB	cpu=3.0s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=4.1s		peak=1254MB	cpu=3.1s
+## after (unitPoint simp), pass 2 07:49:48 load 3.66
+QS/Lib/CertLayout.lean	rc=0	wall=2.6s		peak=991MB	cpu=1.2s
+QS/Lib/CertStep.lean	rc=0	wall=2.9s		peak=1213MB	cpu=0.9s
+QS/Proofs/FullSpeedTestChain.lean	rc=0	wall=5.6s		peak=1278MB	cpu=5.5s
+QS/Proofs/HalfSpeedTestChain.lean	rc=0	wall=4.5s		peak=1260MB	cpu=2.9s
+QS/Proofs/ThirdSpeedExclusionChain.lean	rc=0	wall=3.7s		peak=1252MB	cpu=2.8s
+# evaluators rebuilt on the new imports (Lake build):
+QS.Data.ConicFifthSlotsFull	rc=0	wall=31.0s	QS.Data.ConicFifthSlotsFull (24s)	peak=1631MB	cpu=24.4s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=45.4s	QS.Data.ConicFifthSlotsHalf (42s)	peak=2123MB	cpu=48.6s
+QS.Proofs.ConicFifthSlotsEval	rc=0	wall=4.3s	QS.Proofs.ConicFifthSlotsEval (1.6s)	peak=1171MB	cpu=1.1s
+exit 0
