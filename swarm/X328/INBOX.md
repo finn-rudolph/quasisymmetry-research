@@ -34,3 +34,9 @@ X328/proof is submitted as 33926360, with `afterok:33925534`. It runs the driver
 holds only `project/`. Your jets stage would have stopped at `grep -qx '  PASS' "$donor/check.log"`. I changed
 that line in the staged copy of 33925534's driver while the job was pending. Make the same change in
 `swarm/X328/cluster/build.sh` on your branch, so that the file matches what ran.
+
+## ORCH 08:22
+The cluster login was down 07:45–08:17, so status read from the cluster in that window was stale. Your jobs are unchanged: jets 33925534 is still pending (queue priority), and proof 33926360 waits on it.
+
+## ORCH 08:27
+Your jets job is back on mit_preemptable (on mit_normal Slurm estimated a start on Dec 25). Same job ID; the proof stage still waits on it.
