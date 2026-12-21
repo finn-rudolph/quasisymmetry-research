@@ -1,0 +1,19 @@
+# M330, 21 Dec 05:46: `PYTHONDONTWRITEBYTECODE=1 swarm/sw run M330 -u swarm/M330/c03_probe.py` (flint, exact over Q;
+# internally checked, one engine). Each pipeline is run with c03 = 0 (as X312's Disk sets it) and with c03 generic.
+23F control: c03 in sources ['c03', 'c21', 'e13', 'e31'], in rows []
+23F F: c03 occurs False, unchanged True
+23F D: c03 occurs False, unchanged True
+23F J: c03 occurs False, unchanged True
+23F L: c03 occurs False, unchanged True
+23H control: c03 in sources ['c03', 'c21'], in rows []
+23H Q: c03 occurs False, unchanged True
+23H M: c03 occurs False, unchanged True
+23H P: c03 occurs False, unchanged True
+23H B: c03 occurs False, unchanged True
+26C control: c03 in sources ['c03', 'c21', 'e13', 'e31'], in rows ['C43', 'Q4']
+26C Q2: c03 occurs False, unchanged True
+26C Q: c03 occurs False, unchanged True
+26C R: c03 occurs False, unchanged True
+26C S: c03 occurs False, unchanged True
+19π L: slot values with c03 ['d0+00', 'd2+00', 'd4+00', 'f0+00', 'f2+00']; recorded factors with c03: 26
+19π B: slot values with c03 none; recorded factors with c03: 0

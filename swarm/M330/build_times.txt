@@ -1,0 +1,21 @@
+# M330, 21 Dec 2026 05:28-05:44, workstation (cores 10-11, 4 GB cap), cached Lake build of one module at a time in
+# import order (swarm/M330/peak.sh: `swarm/sw lean-pressure M330 lake build <module>`). lake_s is Lake's own time for
+# the module (imports included); peak is the largest VmHWM of the `lean` process, sampled every 0.1 s (a lower bound).
+# The two Lib modules were built before the sampler existed: Lake's time only (M279 measured 1.4 GB for the same code).
+# The three chain proofs were rebuilt after `pt2` became private; earlier runs in parentheses.
+module                               lake_s  peak_MB
+QS.Lib.CertProducts                     1.9        -
+QS.Lib.CertStep                         2.8        -   (1.1 s before mono_lt_256 was added)
+QS.Data.FullSpeedTestCert               5.8      997
+QS.Data.FullSpeedTestConvert            4.0     1450
+QS.Data.FullSpeedTestPole               1.2     1246
+QS.Proofs.FullSpeedTestChain            4.3     1299   (4.5 s, 1307 MB)
+QS.Data.HalfSpeedTestCert               0.9      811
+QS.Data.HalfSpeedTestConvert            6.4     1701
+QS.Proofs.HalfSpeedTestChain            2.8     1276   (3.1-3.2 s, 1268-1286 MB)
+QS.Data.ThirdSpeedExclusionCert         1.0      812
+QS.Data.ThirdSpeedExclusionConvert      3.2     1387
+QS.Proofs.ThirdSpeedExclusionChain      2.9     1275   (3.0-3.2 s, 1278-1285 MB)
+QS.Data.ConicFifthSlotsFull            21.0     1784
+QS.Data.ConicFifthSlotsHalf            47.0     2279
+QS.Proofs.ConicFifthSlotsEval           1.0     1211

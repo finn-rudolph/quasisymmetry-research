@@ -70,7 +70,7 @@ end Cert
   | _ => 0
 
 /-- The point of the conversion: A, A⁻¹, ω, ω⁻¹, I, R = A², v = ω/(AI), u = AI². -/
-noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
+private noncomputable def pt2 (A ω I : ℝ) : ℕ → ℝ
   | 0 => A
   | 1 => A⁻¹
   | 2 => ω
