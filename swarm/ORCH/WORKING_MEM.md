@@ -28,20 +28,24 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
-  - Wave 1: X325 (statement lane, Astra xhigh, 8-9) RUNNING since 05:17; its careful reviewer is **Fable xhigh** (the
-    user). Batch 1 (D1, D2, 26C at 29e70de): Fable xhigh Agent review since 05:33, blind phase first (then send it the
-    comparison phase), in the review worktree `~/Code/mhd_wt/X325-rev1` (detached; cores 12-13 as ORCH); its REVIEW goes
-    to `swarm/X325/REVIEW_batch1.md` on swarm. M329 (NL2, Opus xhigh, 6-7) RUNNING since 05:30. X324 (NL1, Astra
-    persistent, 4-5) RUNNING since 05:37 (open choice for the user, via NL1a: does 19π assume P5? It sets route (a)'s price). When NL1a or NL2a lands, write to X325's INBOX and refresh M329's x325/.
-  - M330 (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) RUNNING since 05:20; told to keep it clean and efficient.
-  - Next: T1 (26C) once D1, D2, 26C freeze; the assembly A; the harvest of M279's arithmetic; then waves 3–4.
+  - **X325** (statements) ENDED 06:11: all ten drafted at 10d83f5 ([result](../../swarm/X325/result.md) in its worktree).
+    Fable xhigh careful reviews: batch 1 (D1, D2, 26C at 29e70de) by an Agent in `~/Code/mhd_wt/X325-rev1` (comparison
+    phase since 06:06; blind translation sha256 in `swarm/.state/X325_batch1_blind.sha256`; REVIEW to commit as
+    `swarm/X325/REVIEW_batch1.md`); the whole lane by `pressure_review.sh` with REVIEW_MODEL Fable since 06:12 (cores 8-9).
+    Freeze on FAITHFUL; then T1 (26C), the assembly A, and T2/T3 once 19π, 23F, 23H freeze.
+  - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
+    **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
+  - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
+  - **Cleanups:** X326 (one join library, Astra xhigh, 0-1, 5 h) since 05:58; X327 (dead text, 2-3, 4 h) since 05:59.
+  - **Asked of the user** (NL1a): P5 at 19π's interface (recommended); generated constants of 19π in
+    `QS/Defs/ConicFifthValues.lean` (1,036 lines; a new use of Defs).
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
 - **Open with the user:**
   - An M301 lane on (W\*). It is off-aim, and its referee says the decisive computation must first be posed
     gauge-invariantly.
   - M328's exact certificate. I recommended skipping it.
-  - Cleanup lanes from the census, and a documented top-only build for outsiders.
+  - Whether to prove `QS.Rigidity → QS.PressureRigidity` in Lean (not used by `QS.Rigidity`'s proof; M274's referee: true mathematically).
   - A clean full build, for an outsider's time and peak (after the cleanup, the user).
 - **M279** is set aside (the user, 21 Dec): route (a) is not ported. Branch M279 is kept unmerged, and its local
   worktree remains.
