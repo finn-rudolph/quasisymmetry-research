@@ -1,14 +1,13 @@
-STATUS 07:46 | now: URGENT: REQ splits | since last: moves, NL2b §6.2 closure pass, N10 + curvature checked locally | next: 25F
-Revision 0836bd28b4ee851214689efffe43182b003402bc on X332. Check splits and both old roots with the cluster driver.
-The local cache lacks 158 modules under Spin. Workstation --small passes,
-all nine helper axioms standard. Run bash swarm/X332/check_splits.sh for
-M329's scan with the header precondition on the actual core and extra
-unsimulated checks. X313 cut hits for Local and Spin dropped from 27 to 0.
-P5.taylorRowsThrough and generalized curvature_algebraic (bounds last)
-are in CubicFirstExclusionTaylor. Other N10 helpers in QS.Lib.PressureSubarc.
+STATUS 07:57 | now: URGENT: REQ splits | since last: 25F proved, helpers, hashes and closures pass | next: cached cluster validation of moves
 
-25F plan: extend functions on J to analytic periodic functions on ℝ, closed
-under differentiation and ring operations. Use RankDisk coefficient
-identities for Pressure.shape. An implicit step in NL2a §5 is dropping
-quartics from radial before translation. DiskRowsDirect.shape_same plus
-curl_diff and highOrder do this without a selection rule.
+All proof work and workstation checks are in result.md and checks.txt at
+Lean revision 14651a2. No GAP. No local run remains.
+
+RESUME HERE if the split build fails. The request is X332/splits in the
+worktree JOBS, pinned to 0836bd28b4ee851214689efffe43182b003402bc.
+See cluster/README.md. The driver checks scratch's check.log for PASS and
+then copies the donor build from pool. A pass closes the only pending
+validation. Return timings and peaks for the six modules plus the two old
+roots. On failure check the first missing public import against the
+failing module and rerun the affected targets. Keep the 101 cut modules
+out of the P5 side. Run bash swarm/X332/check_splits.sh after edits.
