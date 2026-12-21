@@ -751,6 +751,14 @@ else
     grep -Fqx "ORCH/checkX261 375a79e300c0ad833744e41048a784043860a3d0, attempt run-$cache_job-0" "$cache_root/slurm-$cache_job.out"
     cache=$cache_root/run-$cache_job-0/project/lean-pressure
   fi
+  if [[ $1:${3:-} == M282:audit ]]; then
+    # R25's batch (swarm with M282, M318 and X323): start from X315's weights project, the build of
+    # run-33707756-0 with X315's retyped modules. Lake checks freshness.
+    cache_job=33835183
+    cache_root=$repo/../out/X315/weights
+    grep -Fq "X315 weights pairs 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f passed." "$cache_root/slurm-$cache_job.out"
+    cache=$cache_root/run-8ba1846b9b0d9fc16695928aaf64f0a3793fc61f/project/lean-pressure
+  fi
   tar -xf "$input.tar" -C project
   cd project/lean-pressure
   for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
