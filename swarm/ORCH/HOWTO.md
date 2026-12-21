@@ -225,11 +225,9 @@ Details and limits: `rules/CLUSTER.md`.
    checkout, and its logs no longer show which code ran. If it prints files, save them under
    `../out/ORCH/dirty_checkout_<date>/` (`git diff --binary HEAD`, a tar of the files), `git stash push -m '<why>'`, a
    `NOTE` row in `JOBS.md`; and have the lane's command write under `../out/<lane>/` instead.
-   **Scratch has a limit of 1,000,000 files** besides its 1 TB (21 Dec: every job writing there failed with
-   "Disk quota exceeded" at 330 GB). A private Lean build copy is about 74,000 files and a proof stage's copy of
-   its jets project as many again. Check `cd ~/orcd/scratch && du -s --inodes .` before a batch of Lean builds;
-   send some to pool (`out=$HOME/orcd/pool/orch/out/...` in a staged driver copy), and delete the copies of
-   finished runs.
+   File limit (`rules/CLUSTER.md`): a private Lean build copy is about 74,000 files, a proof stage's copy of its
+   jets project as many again. Before a batch of Lean builds check `cd ~/orcd/scratch && du -s --inodes .` (and in
+   `~/orcd/pool`), spread builds over both (`out=` in a staged driver copy), and delete the copies of finished runs.
 3. Submit from that checkout:
    `mkdir -p ../out/<lane>/<REQ> && sbatch -p mit_preemptable -c <n> --mem=<m>G -t <hh:mm:ss> -J <lane>-<req>
    -o ../out/<lane>/<REQ>/slurm-%j.out swarm/ORCH/cluster/shell_job.sbatch <lane> '<the request's command>'`.
