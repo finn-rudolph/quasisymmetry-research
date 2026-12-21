@@ -1,4 +1,4 @@
-STATUS 12:51 | now: waiting for M332/build job 33952899 (submitted 12:41 at 4d6f6cc) | since last: driver fixed and resubmitted | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
+STATUS 13:40 | now: waiting for M332/build job 33952899 (running since about 12:45, expected about 70 min) | since last: nothing new; INBOX read | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
 
 # M332 notes
 
