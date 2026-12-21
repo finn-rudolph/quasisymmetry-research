@@ -1,4 +1,4 @@
-STATUS 11:27 | now: awaiting X334/full 33934476 and p5 33934870 | since last: checked the two harmonic setup constructors and level four reduction | next: monitor INBOX and JOBS for full and p5
+STATUS 11:50 | now: URGENT: REQ joint | since last: merged swarm 4f6e39f into X334 at d6b57eb | next: afterok p5 33934870, driver c5cad43, strict joint check with verified 26C
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -43,3 +43,12 @@ The stage A scheduling issue was already addressed on swarm in 8042288.
 imports, both Setup constructors and the 25 wrapper with explicit arguments.
 All seven probes in local.sh report only standard axioms (checks.txt).
 No local runs outstanding. No change to either Lean revision.
+
+11:50. Merged the verified conic companions per INBOX. Used swarm's
+JOBS.md, which already records our three REQs. No Lean conflicts.
+Source revision d6b57eb includes the 26C proof. The one change to the
+static P5 import counts is 26′ now has 1933 modules. All closures still
+avoid the prohibited modules. Stage B and p5 keep their original inputs.
+Joint reuses the 8 affected modules under 26C from ORCH/int-end/project and
+checks 25E, 25F, 25C, 26C, 26′ with no allowance for sorryAx. The small test
+of joint.sh passed, including geometry and 25F with standard axioms.
