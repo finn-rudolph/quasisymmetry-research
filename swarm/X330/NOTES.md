@@ -1,4 +1,4 @@
-STATUS 07:20 | now: URGENT: REQ X330/proof 3fb3df7 afterok:33926466 | since last: 23H conditional proof passed with X329 shared helpers | next: inspect both cluster checks
+STATUS 07:24 | now: waiting for jets 33926466 and proof 33926880 | since last: register, forbidden, import cut and generator replays clean | next: inspect kernel profiles and axiom checks
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -26,3 +26,14 @@ all pivot identities and application with the three expensive column
 tests as explicit hypotheses. HalfSpeedTest_of has only the three
 standard axioms in this check. HalfSpeedTest.proof also has sorryAx
 through ConicFifthSlots.proof, another lane's task. No other obligations.
+
+Targeted cluster builds submitted as 33926466 and 33926880. The second
+starts after the first succeeds. Register and source checks across
+4818 files (430 rows, 203 frozen) passed. Of 55 project modules under
+HalfSpeedTest none belongs to the planned cut of 101. The only stub in
+that closure is ConicFifthSlots.proof. Both generators replay to their
+registered hashes. The shared Pivots change also replays X328's original
+ThirdSpeedPivots byte for byte. M173 lint finds no integer coefficient
+reaching 2^64 or 2-adic valuation 32. On the workstation the conditional
+check is reproducible with bash lean-pressure/scratch/X330probe.sh proof,
+then swarm/sw lean-pressure X330 lake lean scratch/X330apply.lean.
