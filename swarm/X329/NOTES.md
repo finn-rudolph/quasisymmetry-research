@@ -1,4 +1,4 @@
-STATUS 09:21 | now: proof 33932245 running | since last: jets passed, checks2–4 propext only | next: verify proof and root axioms
+STATUS 09:38 | now: DONE 23F from 19π | since last: proof 33932245 passed with standard axioms on FullSpeedTest_of | next: ORCH integration with X333
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -110,3 +110,8 @@ module), 287.49 user, 13.25 sys, 23571692 KiB peak. Separate direct
 profile 317.41 s wall, 264.11 user, 31.78 sys, 23660236 KiB peak, 295 s
 type checking. No individual check approached 15 minutes. Keep this
 straightforward proof. No reason now to defer to the X333 shape tables.
+
+Proof passed at 572441c. See 0572191:rounds/R25/cluster_out/X329_proof/proof_33932245.txt
+and result.md. Only inherited 19π in the wrapper. Keep the ConicChart
+zero fix and accept X333's public mono_remap in ConicFifth on merge.
+No jobs outstanding.

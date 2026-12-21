@@ -549,3 +549,10 @@ $9H$, $360L$. The kernel [changes the indices](QS/Lib/ConicFifth.lean)
 of the original numerators, so these checks refer directly to the
 polynomials of 19π. The [arithmetic exclusion](QS/Proofs/FullSpeedTestChain.lean)
 uses $H=0$ to eliminate the fourth pole before passing to the regular $L$.
+
+On the cluster, with cached imports and one Lean thread, Lake reported
+300 s for `FullSpeedLowerJets` and 14 s for `FullSpeedPivots`. The peak
+resident sizes of the two build commands were 22.5 GiB and 1.63 GiB.
+Separate profiler runs spent 295 s and 5.85 s in type checking.
+See [X329's measurements](../swarm/X329/result.md) for the revisions,
+commands and total times.
