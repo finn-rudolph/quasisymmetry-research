@@ -1,0 +1,16 @@
+cluster_out.py copy of job 33961583 (request M332/axioms), 12-21 14:56 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33961583|M332-axioms|mit_preemptable|TIMEOUT|0:0|00:30:29|00:30:00|2026-12-21T14:13:52|2026-12-21T14:44:21|0|node1330|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M332/build/slurm-%j.out
+33961583.batch|batch||CANCELLED|0:15|00:36:52||2026-12-21T14:13:52|2026-12-21T14:50:44||node1330|2||628992K||
+33961583.extern|extern||COMPLETED|0:0|00:30:58||2026-12-21T14:13:52|2026-12-21T14:44:50||node1330|2||||
+
+== Slurm log slurm-33961583.out (736 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M332/build/slurm-33961583.out
+host node1330 job 33961583 restart 0 start 2026-12-21T14:15:44-05:00 checkout aede6dc74: bash ../in/ORCH-M332-driver-37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090/build.sh --axioms 37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M332 axioms 37eaa6bb7858aa6e13cad4c5e3a50bbcb34fd090 on node1330, 2 cores
+[2026-12-21T14:44:21.198] error: *** JOB 33961583 ON node1330 CANCELLED AT 2026-12-21T14:44:21 DUE TO TIME LIMIT ***
+[2026-12-21T14:50:22.000] error: *** JOB 33961583 STEPD TERMINATED ON node1330 AT 2026-12-21T14:50:21 DUE TO JOB NOT ENDING WITH SIGNALS ***
+[2026-12-21T14:50:44.203] error: Container 932409 in cgroup plugin has 1 processes, giving up after 383 sec
+
