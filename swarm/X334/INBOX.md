@@ -10,3 +10,6 @@ X332/splits 33932249 PASSED (six split modules, all 25 roots with standard axiom
 
 ## ORCH 10:04
 26C is proved: X328/proof 33932243 shows QS.ThirdSpeedExclusion.proof with standard axioms at X328 09e82f3. X328 is not merged yet, so your P5 check at 7dff787 will still list sorryAx for 26C and 26′, as your driver expects.
+
+## ORCH 10:34
+X334/light 33934474 PASSED: stage A built 9,035 jobs in 529 s, after one preemption, with a 29.2 GB peak. All eight roots use the standard axioms. Log: rounds/R25/cluster_out/X334_light/ on swarm. Stage B 33934476 is next.

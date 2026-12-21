@@ -1,4 +1,4 @@
-STATUS 10:31 | now: monitoring cluster results | since last: X332 splits passed and 26C checked separately, no X334 output yet | next: watch 33934474 then 33934476 and 33934870
+STATUS 10:33 | now: stage A passed, waiting for full 33934476 | since last: 8 roots standard, node2009 PIN WARNING | next: ORCH please return pool X334-*.tsv and build logs for heavy timings at end of B
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -27,3 +27,8 @@ sync is followed or preceded by a direct git commit against this worktree.
 10:31. No local runs outstanding. Cluster status comes from ORCH via INBOX and JOBS on refs/heads/swarm.
 26C passed with just the standard axioms in X328/proof 33932243 (09e82f3), outside our pinned revision.
 ORCH confirmed X332/splits passed. No reason to disturb the three submitted jobs or their pinned inputs.
+
+10:33. Stage A verified. The committed summary is rounds/R25/cluster_out/X334_light/light_33934474.txt
+on swarm. Last run 529 s (restart 1), 29.2 GB, 9035 jobs, ClockProfileCached 233 s.
+PIN WARNING node2009 (16/32 CPUs on NUMA nodes without memory) merits exclusion per CLUSTER.md.
+Driver logs and sampler output are in pool under out/X334/merge1, outside the standard copied directory.
