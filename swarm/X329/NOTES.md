@@ -21,3 +21,6 @@ uniqueness. Proposed API QS.Conic.fifthPoly p for any p using fewer than
 eval (base ...) (fifthPoly p) = eval (Pressure.FifthValues.point ...) p
 for hb : Products.below 22 p = true. Applications need eval_below for
 M330's raw tests at pt1. Both B13 and B31 pivots appear dispensable in 23F.
+
+Like X328/jets, the staged jets driver needs the 649ca1a correction
+(check.log in scratch). Corrected in this branch after 80b662a.

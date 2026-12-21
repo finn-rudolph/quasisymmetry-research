@@ -18,7 +18,7 @@ else
     test "$(git get-tar-commit-id < "$archive")" = "$rev"
     out=$PWD/../out/X329/jets/run-$rev
     donor=$HOME/orcd/pool/orch/out/ORCH/checkM282/run-33884030-0
-    grep -qx '  PASS' "$donor/check.log"
+    grep -qx '  PASS' "$PWD/../out/ORCH/checkM282/run-33884030-0/check.log"
     cache=$donor/project/lean-pressure
     mkdir -p "$out/project"
     tar -xf "$archive" -C "$out/project"

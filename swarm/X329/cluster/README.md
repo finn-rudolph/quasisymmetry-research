@@ -6,7 +6,8 @@ Measure the lower P5 rows of 23F as in M1 of the plan. Same procedure
 as X328/jets. On branch X329 use
 `git archive 80b662a41afab174fce90ffa47ae982ed83fe276 lean-pressure`
 as `../in/ORCH-X329-80b662a41afab174fce90ffa47ae982ed83fe276.tar`.
-Stage the driver at that revision (adapted from X328 at ba5dd32).
+Stage the updated driver on X329 (adapted from X328 at ba5dd32,
+with the donor check.log correction of 649ca1a).
 Run from the root of the repository
 
 ```bash
