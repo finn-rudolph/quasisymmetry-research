@@ -76,11 +76,8 @@ def epart(k,j):
     n=deriv(k)
     z=name(k[n:],j+n)+' z'
     return ('z.D ('+z+')') if n else z
-whole_bounds=set()
-piece_bounds=set()
-def hpart(k,i,*,needed=True):
+def hpart(k,i):
     n=deriv(k)
-    if needed:piece_bounds.add(name(k[n:],i+n))
     z='d.bound'+name(k[n:],i+n)
     return '('+z+'.diff d)' if n else z
 def source(k):
@@ -106,16 +103,22 @@ def fold(seq,sep):
     return sep(fold(seq[:n],sep),fold(seq[n:],sep))
 def mul(seq):return fold(seq,lambda a,b:'('+a+'.mul '+b+')')
 def wt(k):
-    if k.removeprefix('D') in rs:whole_bounds.add(k.removeprefix('D'))
     return '(d.wC '+k+')' if k.startswith('(') else ('(d.w'+k[1:]+'.diff d)' if deriv(k) else 'd.w'+k)
 def total(k):return 0 if k.startswith('(') else ds[k]
+# Record which bounds the trim proofs use. A product can use either
+# a bound on a whole row or bounds on individual homogeneous pieces.
 caps=defaultdict(set)
+whole_bounds=set()
+piece_bounds=set()
+def product_bound(tags):
+    whole_bounds.update(n.removeprefix('D') for n in tags if n.removeprefix('D') in rs)
+    return mul([wt(n) for n in tags])
 def cutname(k,c):
     return 'trim'+k+'_'+indexcap(c)
 def trim(tags,c):
     high=sum(total(n) for n in tags)
     if high<c:
-        return '('+mul([wt(n) for n in tags])+'.drop ('+str(c)+') (by decide))'
+        return '('+product_bound(tags)+'.drop ('+str(c)+') (by decide))'
     k=tags[0]
     rest=tags[1:]
     h=total(k)
@@ -129,8 +132,9 @@ def trim(tags,c):
     call='d.'+cutname(k,low)
     if not rest:return call
     opts=[j for j in levels(k) if j>=low]
+    piece_bounds.update(name(k[n:],j+n) for j in opts)
     blocks=['(('+trim(rest,c-j)+'.left '+hpart(k,j)+').weaken ('+str(c)+') (by decide))' for j in opts]
-    return '('+call+'.expandAt '+mul([wt(n) for n in rest])+' ('+str(c)+') (by decide) '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
+    return '('+call+'.expandAt '+product_bound(rest)+' ('+str(c)+') (by decide) '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
 proofs={}
 for k in req:
     proofs[k]=add(['('+trim([v]+n,req[k])+'.weaken ('+str(req[k])+') (by decide))' for m,c in rs[k].terms() for v,n in [mixterm(m,c)]])
@@ -151,7 +155,7 @@ def inpDefs(k):
         high=sum(ds[n] for n in tags)
         if high<req[k]:continue
         choices=[[(ds[n],smooth(n),wt(n),None)] if n.removeprefix('D') not in rs else
-            [(a,epart(n,a),hpart(n,a,needed=False),name(n[deriv(n):],a+deriv(n))) for a in levels(n)
+            [(a,epart(n,a),hpart(n,a),name(n[deriv(n):],a+deriv(n))) for a in levels(n)
               if ds[n]-a<=high-req[k]] for n in tags]
         for w in product(*choices):
             g=sum(j for j,*_ in w)
