@@ -1,4 +1,4 @@
-STATUS 07:52 | now: waiting for jobs 33926466 and 33926880 | since last: reproducible local proof with only checks3, checks4 and 19π assumed passed | next: inspect jobs once queue reporting resumes
+STATUS 08:40 | now: URGENT: REQ retry X330/jets and proof after 33926466 failed in 10 s | since last: conditional check also passed on M330 b5c18c8 | next: inspect logs and staged commands
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -42,3 +42,11 @@ hypotheses to the 19π implication, standard axioms only, 14.62 s peak
 1689672 KiB. See cluster/conditional.txt. The queue snapshot stopped at
 07:36 with both jobs pending. M330's revision 72af271 keeps rawQ, rawM,
 rawP, Breg byte-identical in HalfSpeedTestConvert.
+
+08:40. The queue watcher reported 33926466 FAILED in 10 s and dependent
+33926880 CANCELLED, contemporaneous with X328, X329, X331 and X332.
+Need logs and a retry. The two requests in JOBS are still current.
+If a copy of the build cache failed part way, the driver skips an
+existing .lake/build directory. Use a fresh project or complete the
+copy before the next attempt. The proof check in scratch also passed
+using M330's new modules at b5c18c8 with unchanged jet assumptions.

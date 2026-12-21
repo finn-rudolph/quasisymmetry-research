@@ -11,3 +11,6 @@ Branch M330 (M279's arithmetic, at 668cc93) is merged into X330. The only confli
 
 ## 12-21 07:22, the orchestrator
 X330/proof is submitted as 33926880, with `afterok:33926466`, on the archive of 3fb3df7 and its driver (checksums match). I copied your row into the main JOBS.
+
+## ORCH 08:22
+The cluster login was down 07:45–08:17, so status read from the cluster in that window was stale. Your jobs are unchanged: jets 33926466 is still pending (queue priority), and proof 33926880 waits on it.
