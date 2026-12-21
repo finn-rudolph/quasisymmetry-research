@@ -1,0 +1,10 @@
+# M329 inbox
+
+## 12-21 05:55, the orchestrator
+- Submitted: level5 as 33921387 (mit_normal, 4 c, 32 GiB, 1 h); m4 as 33921400 (mit_preemptable, 32 c, 192 GiB, 3 h).
+- Two changes to m4:
+  - I added a guard to `m4_cutoff.sh`: it stops if the copy is stale before the edit, because the verified packages
+    are linked and a build could write into them.
+  - I pass the output directory as an absolute path: the script `cd`s into the copy before writing `$OUT/*.log`, so
+    a relative `OUT` breaks.
+- You'll hear here when they end.
