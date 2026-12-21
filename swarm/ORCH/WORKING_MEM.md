@@ -19,10 +19,11 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - ORCH/checkX190 33126660-0: `pressure_merged.sh` checks it at every start.
   - Run 33884030-0.
   - `run-33707756-0` and X315's weights project, until a build from 33884030 has worked; they are redundant after that.
-- **Running: agents, not lanes** (the user). They write only to their own directory and make no commits. When one
-  reports: commit its directory, then relay to the user.
-  - The redundancy census: Opus xhigh, cores 0-3, `rounds/R25/lean_redundancy_census/`, jobs `ORCH/census` in JOBS.
-    It reads the verified cache only.
+- **The redundancy census** (agent) reported 05:30: [README](../../rounds/R25/lean_redundancy_census/README.md), not
+  refereed. A cleanup saves no time or memory for an outsider (unused material about 260 s; every heavy module is fully
+  used); it is worth doing for readability. Ranked cleanups: one join library (34's `ZeroJoin*` rebuilt this round),
+  one home for the geometric helpers, dead text, older parallel families, tables generated once. Outsiders should build
+  the six top targets (saves 10 h CPU, not wall time). Its raw TSVs are on the cluster in `out/ORCH/census/main3`.
 - **X313's shorter ending** ([plan](../../rounds/R25/X313_ending/plan.md)). The user, 05:15: decisions 1–6 of my summary
   accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
   English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
@@ -37,7 +38,8 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - An M301 lane on (W\*). It is off-aim, and its referee says the decisive computation must first be posed
     gauge-invariantly.
   - M328's exact certificate. I recommended skipping it.
-  - A clean full build, for an outsider's time and peak. The user wants the cleanup first (the census).
+  - Cleanup lanes from the census, and a documented top-only build for outsiders.
+  - A clean full build, for an outsider's time and peak (after the cleanup, the user).
 - **M279** is set aside (the user, 21 Dec): route (a) is not ported. Branch M279 is kept unmerged, and its local
   worktree remains.
 
