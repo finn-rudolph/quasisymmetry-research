@@ -53,9 +53,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 
 **Remind the user (the user, 21 Dec 06:24): remove `QS.PressureRigidity` (44) once the Lean work has settled.**
 The user does it, later, not now. `QS.Rigidity` implies it mathematically (M274's referee, after relabeling the
-label and the chart regularity argument) and does not use it. Removing it takes 15 modules out of the top build: 44
-itself, 43 with its example, and the witnesses of 41 and 43. Update the pressure guide's section on checking the two
-top theorems at the same time.
+label and the chart regularity argument) and does not use it. Removing 44 removes its own two modules. 43 with its
+example and the witnesses of 41 and 43 (13 more modules outside `QS.Rigidity`'s closure) are register rows of their
+own: ask whether they go too. Update the pressure guide's section on checking the two top theorems at the same time.
 
 The close reads every changed `REVIEW.md` on `swarm` ([GRAPH_MERGE](../../rules/close/GRAPH_MERGE.md)). Add these
 too:
