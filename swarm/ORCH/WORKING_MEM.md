@@ -92,6 +92,7 @@ too:
 
 ## Gotchas
 
+- **Harvests and ports (the user, 21 Dec):** whoever brings code in checks that it is clean and efficient.
 - **The user, 21 Dec: I underestimate what agents can do.** A few 10k lines of Lean in about 12 h are doable. Plan
   boldly, but with no deadline: take the time the work needs.
 
