@@ -48,7 +48,9 @@ odd coefficient.
    the common homogeneous identities (FifthEntries and FifthActual), and
    the two banks of physical factors (FifthInputs). A numerator that recurs
    with another denominator refers to its first factor (`⟨den, facN.p⟩`,
-   M332), which cuts the two banks from 2.44 and 3.55 MB to 1.71 and 2.46 MB.
+   M332), which cuts the two banks from 2.44 and 3.55 MB to 1.71 and 2.46 MB
+   and their Lake times from 42 and 58 s to 36 and 46 s (M332/build). The
+   FifthSlots checks take the same time (322 and 246 s).
    FifthSlots checks all
    grades and evaluates the slots reached by the weights using
    [FifthProducts](QS/Proofs/FifthProducts.lean). FifthSumH, FifthSumL and
@@ -89,7 +91,9 @@ The [generator](gen/conic_pivots.py) first checks all sixteen pivots of
 X158 C with B₀₃ free. It then repeats the seven pivots and asserts that
 each weighted sum of slots reduces to its input. Replay with
 `swarm/sw run M332 lean-pressure/gen/conic_pivots.py` using the
-committed ThirdSpeedExclusionConvert inputs.
+committed ThirdSpeedExclusionConvert inputs. Lake took 8.6 s for the
+pivots, against 10 s with eleven (M332/build, job 33952899, one Lean
+thread, the same node and cache for both).
 
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
@@ -655,3 +659,9 @@ order and uniqueness. Neither phase is solved for. Replay the
 [generator](gen/half_speed_pivots.py) with
 `swarm/sw run M332 lean-pressure/gen/half_speed_pivots.py` using the
 committed ConicFifthValues and HalfSpeedTestConvert.
+
+On the cluster (M332/build, job 33952899, one Lean thread, the same node
+and cache for both), Lake took 246 s for the lower jets with the shared
+shape, against 798 s with the degree-four recurrence; the build peaks were
+21.5 and 82.2 GB. The shape itself (707 s, 73 GB in X333/shape) is built
+for 19π anyway. The pivots took 10 s, against 12 s with twelve.

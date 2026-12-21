@@ -91,8 +91,10 @@ timed after lake build "${AFTER[@]}"
 built after
 {
     echo module
+    # Proofs import their data privately: name the modules of the auxiliary constants too.
     printf 'import %s\n' QS.Proofs.ThirdSpeedExclusion QS.Proofs.FullSpeedTest QS.Proofs.HalfSpeedTest \
-        QS.Proofs.ConicFifthSlots
+        QS.Proofs.ConicFifthSlots QS.Lib.ConicSlots QS.Data.ThirdSpeedLowerJets QS.Data.ThirdSpeedPivots \
+        QS.Data.HalfSpeedLowerJets QS.Data.HalfSpeedPivots
     printf '#print axioms %s\n' "${ROOTS[@]}"
 } >scratch/M332Axioms.lean
 timed axioms lake lean scratch/M332Axioms.lean
