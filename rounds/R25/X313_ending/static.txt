@@ -1,0 +1,58 @@
+X315: 49 edited modules, 444 modules downstream of them (Lake seconds used there)
+
+1. The cut (X313 price.py, 11 import edges in 3 files), on this tree
+  closure of PressureRigidity: 3994 -> 3893 modules, 101 removed, by home {'25': 51, '23': 50}, unmeasured removed 0
+    removed module seconds: M273 with records 60564.5
+  closure of PressureRigidity+Rigidity: 4359 -> 4258 modules, 101 removed, by home {'25': 51, '23': 50}, unmeasured removed 0
+    removed module seconds: M273 with records 60564.5
+
+2. Module seconds in the closure of 44 (sum over modules, not a wall time)
+  m273  now    358955   after cut    298391
+  x315  now    218567   after cut    158003
+  whole package (all of QS/, x315): 265942
+
+3. Longest import chain (sum of single-module seconds along it; steps of 300 s or more shown)
+  PressureRigidity m273 now         73868 s = 20.5 h  [('TransverseInvN', 2549), ('TransverseInvRawR43', 11310), ('TransverseInvRawArea', 9012), ('TransverseInvRawNormal', 45354), ('TransverseInvRawTangent', 2737), ('TransverseInvMid', 2222)]
+  PressureRigidity m273 after cut   73868 s = 20.5 h  [('TransverseInvN', 2549), ('TransverseInvRawR43', 11310), ('TransverseInvRawArea', 9012), ('TransverseInvRawNormal', 45354), ('TransverseInvRawTangent', 2737), ('TransverseInvMid', 2222)]
+  PressureRigidity x315 now         30566 s =  8.5 h  [('ClockDiskInputFiveCompare', 7808), ('ClockDiskInputFiveShape', 21591)]
+  PressureRigidity x315 after cut   20002 s =  5.6 h  [('ClockProfileIdentity', 10621), ('ClockProfileSteps', 7204)]
+  Rigidity   m273 now         73842 s = 20.5 h  [('TransverseInvN', 2549), ('TransverseInvRawR43', 11310), ('TransverseInvRawArea', 9012), ('TransverseInvRawNormal', 45354), ('TransverseInvRawTangent', 2737), ('TransverseInvMid', 2222)]
+  Rigidity   m273 after cut   73842 s = 20.5 h  [('TransverseInvN', 2549), ('TransverseInvRawR43', 11310), ('TransverseInvRawArea', 9012), ('TransverseInvRawNormal', 45354), ('TransverseInvRawTangent', 2737), ('TransverseInvMid', 2222)]
+  Rigidity   x315 now         30540 s =  8.5 h  [('ClockDiskInputFiveCompare', 7808), ('ClockDiskInputFiveShape', 21591)]
+  Rigidity   x315 after cut   19976 s =  5.5 h  [('ClockProfileIdentity', 10621), ('ClockProfileSteps', 7204)]
+  whole package, x315, now: longest chains end at
+      30566 s =  8.5 h  PressureRigidity via [('ClockDiskInputFiveCompare', 7808), ('ClockDiskInputFiveShape', 21591)]
+      29450 s =  8.2 h  ParticularAlgebraicity_witness via [('CubicExampleRows', 29085)]
+      22488 s =  6.2 h  ClockDiskInputFiveShape via [('ClockDiskInputFiveShape', 21591)]
+      19793 s =  5.5 h  ClockMixedPoleProjection via [('ClockProfileIdentity', 10621), ('ClockProfileSteps', 7204)]
+  whole package, x315, after the cut, with the 101 modules deleted: longest chains end at
+      29450 s =  8.2 h  ParticularAlgebraicity_witness via [('CubicExampleRows', 29085)]
+      20002 s =  5.6 h  PressureRigidity via [('ClockProfileIdentity', 10621), ('ClockProfileSteps', 7204)]
+      16783 s =  4.7 h  QuarticRigidity via [('PlaceMixtureJCheck', 11146), ('PlaceSpinLiftDropVerify', 2396), ('PlaceZeroSignedQuarticCheck', 740)]
+       9673 s =  2.7 h  ClockCurveExclusionLocal via [('ClockOrdinaryPoleDivergentCheck', 8417)]
+
+4. Highest single-module peaks (GB measured or GiB recorded, M273) in the closure of 44
+  now       [(673, 'ClockDiskInputFiveCompare'), (540, 'ClockHarmonicMatchedLast'), (380, 'ClockProfileIdentity'), (364, 'ClockDiskInputFiveShape'), (338, 'AlgStarDirect'), (239, 'QuarticRigidityFullFifth'), (195, 'ClockDiskInputQ4Compare'), (180, 'PlaceSpinLiftDropVerify')]
+  after cut [(380, 'ClockProfileIdentity'), (338, 'AlgStarDirect'), (180, 'PlaceSpinLiftDropVerify'), (153, 'PlaceMixtureJCheck'), (131, 'QuarticRigidityBoundQ4'), (130, 'ClockOrdinaryPoleDivergentCheck'), (127, 'ClockProfileSteps'), (114, 'PlaceZeroSignedQuarticCheck')]
+
+5. Rebuild after an edit to one 25 file (its users in the closure of 44 after the cut)
+  ClockCurveExclusionCurve            571 modules   49076 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockCurveExclusionModes            550 modules   47664 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockCurveExclusionCases            496 modules   46343 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockCurveExclusionProfiles         499 modules   46402 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockCurveExclusionConic            498 modules   46384 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockCurveExclusionFourth           431 modules   45509 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ActiveClockFieldTerminal           1028 modules   62723 s  heavy (s, module, GB): [(10621, 'ClockProfileIdentity', 380), (8417, 'ClockOrdinaryPoleDivergentCheck', 130), (7204, 'ClockProfileSteps', 127), (2920, 'ClockZeroPlaceSlowChecks', 0)]
+  ClockEndBalanceStationaryEnd         73 modules    1801 s  heavy (s, module, GB): []
+  ClockEndBalanceBounded               13 modules     251 s  heavy (s, module, GB): []
+  ClockEndBalanceFullEnd               14 modules     281 s  heavy (s, module, GB): []
+  ClockCurveExclusionUnit              18 modules     412 s  heavy (s, module, GB): []
+  ClockCurveExclusionFrameStep         15 modules     308 s  heavy (s, module, GB): []
+  ClockDiskInputIncrements             20 modules     424 s  heavy (s, module, GB): []
+  ClockCurveExclusionLocal             12 modules     227 s  heavy (s, module, GB): []
+  ClockCurveExclusionSpin               9 modules     169 s  heavy (s, module, GB): []
+  ClockCurveExclusionFilters            8 modules     143 s  heavy (s, module, GB): []
+  CubicFirstExclusionTaylor             7 modules     137 s  heavy (s, module, GB): []
+  QuarticRigidityConstant               7 modules     127 s  heavy (s, module, GB): []
+
+PASS. Static import arithmetic only.
