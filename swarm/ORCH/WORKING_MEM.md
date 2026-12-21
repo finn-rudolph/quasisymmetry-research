@@ -138,6 +138,11 @@ run-33677465-0 removed 20 Dec, and the local worktree `join261` removed (branch 
 audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merged.sh` checks it at every start) and
 `run-33707756-0` (the verified build).
 
+33. **21 Dec 03:55, the user: batch25 merged** (fe45c18; M318, X323, M282): `QS.Rigidity` proved; integrated check 33884030
+   passed at 7f753b7 (lean tree identical). **New verified cache:** `out/ORCH/checkM282/run-33884030-0` (project in pool: `~/orcd/pool/orch/out/ORCH/checkM282/run-33884030-0/project`) (supersedes X315's
+   weights project as donor). **M279 set aside** (the user): route (a) not ported; branch M279 kept. Call `QS.Rigidity` by name,
+   not "45" (the user: the register numbers 01–44 only).
+
 ## After every compaction or restart
 
 1. Before decisions, reread [ORCH](../../rules/ORCH.md), [COMMON](../../rules/COMMON.md),
