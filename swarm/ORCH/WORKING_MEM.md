@@ -148,6 +148,10 @@ audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merg
    `ORCH/census` in JOBS; it makes no commits (commit its directory when it reports). It reads the verified cache 33884030 and
    never builds in it. The user (04:22): readability is a goal in its own right, not "only" (the agent told).
 
+35. **04:36, the user: do X313's shorter ending anyway** (clarity; M279's route (a) stays set aside). Planner (an agent, not a lane):
+   Opus xhigh via the Agent tool, cores 4-7, 3 GB, 2-3 h; writes only `rounds/R25/X313_ending/` (plan.md), no cluster jobs, no
+   commits. It answers: natural-language gap lanes first? statement lanes? which proof writers, in what order? the gain.
+
 ## After every compaction or restart
 
 1. Before decisions, reread [ORCH](../../rules/ORCH.md), [COMMON](../../rules/COMMON.md),
