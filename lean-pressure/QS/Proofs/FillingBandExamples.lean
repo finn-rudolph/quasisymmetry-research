@@ -53,7 +53,7 @@ private theorem smoothExampleProfile {W C : Set E3} {B : E3 → E3} {p a : E3 �
   rw [hb]
   exact hnorm.comp (by unfold f; fun_prop)
 
-/-- Reuse an angular example whose label already has image (0,c) as a witness for 45. -/
+/-- An angular filling with label image (0,c) satisfies the hypotheses of `QS.Rigidity`. -/
 public theorem IsAngularFilling.quasisymmetric_of_Ioo {W C : Set E3} {B : E3 → E3}
     {p a : E3 → ℝ} {c : ℝ} (h : IsAngularFilling W C B p a (Set.Ioo 0 c)) :
     IsQuasisymmetricFilling W C B p a := by

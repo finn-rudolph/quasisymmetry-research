@@ -10,9 +10,9 @@ import Mathlib.Topology.Separation.Connected
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
-/-! The signed conic clock, including type 4/3. Adapted from the orbit
-and coefficient arguments of QuarticRigidityPhases and
-QuarticRigidityCoefficients at 4b68999. The interval can contain turns. -/
+/-! The signed conic clock, including type 4/3. The pair (ξ, η) rotates
+at angular speed 2ω even at turns. Its circle equation and the infinitely
+many values of k² give the coefficient test `Orbit.independent`. -/
 
 @[expose] public section
 

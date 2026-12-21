@@ -1,5 +1,5 @@
-"""M200 (after M193's `gen/rowlift_alt_replay.py`, revision ac420cd). Replay lean4export exports of the reduced
-rows with the six independent kernels of the toolchain; wall time, CPU time, peak RSS and peak virtual memory.
+"""Replay lean4export exports of the reduced rows with the six independent kernels of the toolchain.
+Measure wall time, CPU time, peak RSS and peak virtual memory.
 
 The exports (not in git, 28-35 MB each) are written from the repository root with the comparator's roots:
 

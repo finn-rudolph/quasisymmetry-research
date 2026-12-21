@@ -24,11 +24,11 @@ displacement (through degree five) (`actualSpeed`, `actualLambda`, `actualShape`
 * `jet_tangent`, `jet_curl`: `E₁`, `E₂` vanish through degree four, since
   `E₁ dx + E₂ dz = (ρ/F) dH̃` (`covariant_x`, `covariant_y`; `RankDiskReconstructPairing`).
 
-All six are proved here from one open named lemma, the frame link `jet_velocity` (the jets of the
-components of `B/F` in `(N/k, kL, T)` are `velocity` of the actual shape through degree four;
-`RankDiskReconstructVelocity`), with the flatness `jet_multiplier_flat` of the multiplier `ρ` at
-the axis (proved from `bounds`, `RankDiskReconstructFlat`) for `jet_tangent`, `jet_curl`.
-Everything else is proved: the degree-zero and degree-one data
+The frame link `jet_velocity` in `RankDiskReconstructVelocity` identifies the jets of the
+components of `B/F` in `(N/k, kL, T)` with `velocity` of the actual shape through degree four.
+For `jet_tangent` and `jet_curl` we also use the flatness `jet_multiplier_flat` of the multiplier
+`ρ` at the axis (proved from `bounds` in `RankDiskReconstructFlat`).
+The reconstruction uses the degree-zero and degree-one data
 (`actualSpeed_zero`, `actualLambda_zero`, `actualShape_linear`, from M244's `RankDiskFrameLinear`),
 the identification of the free coefficient (`actualShape_free`, by the definition of `data.f`), and
 the induction (`RankDiskReconstructInduction`). So `reconstructed_of_links` proves `d.Reconstructed`

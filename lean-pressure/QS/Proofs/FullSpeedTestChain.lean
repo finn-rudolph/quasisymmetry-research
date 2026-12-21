@@ -9,9 +9,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
-/-! The arithmetic end of X313's regular full-speed ending (box 23F), in A, ω, I. From M279
-(`QS/Proofs/Projected{FullCert,FullChain,FullPole}.lean` on branch M279 at cabacb1, ACCEPTED in
-`swarm/M279/REVIEW.md` item 8), merged into one module by M330.
+/-! Arithmetic of X313's regular full-speed test (23F) in A, ω, I.
+The two certificate branches correspond to the two possible amplitudes V.
 
 * `no_zero0`, `no_zero1`: X313's certificates full-0 and full-1 (`QS.Data.FullSpeedTestCert`): the
   four lowered inputs `F, D, J, L` in `R, v, u` have no common real zero.

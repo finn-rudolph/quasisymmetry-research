@@ -18,12 +18,10 @@ caller uses them.
   multiplier of each row is `-1`, and `δ 0 = 0`, so no derivative of a vanishing row needs a separate
   argument.
 
-The hypotheses on the data are those of the model (`RegularOn J`, `RatesOn J`); the input rows enter only
-through `inputValue`. Identifying `inputValue d jet_Q2_0` etc. with `3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of the
-frozen recursion is the second, still open, obligation of M190 §2. It is stated exactly as
-`InputsIdentifiedOn d J` (per data) and `InputIdentification` (closed, on `PilotRegime`), and used only as a
-hypothesis: `reduced_of_P5` (P5 ⇒ reduced rows on `J`) and `physical_reduced` (a gauged disk of 19 with zero
-shear jets ⇒ reduced rows on ℝ). -/
+Under `RegularOn J` and `RatesOn J`, `reduced_of_P5` uses `InputsIdentifiedOn d J` to
+read the four input values as `3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of the frozen recursion.
+For disks of 19 with zero shear jets, `physical_reduced` uses this identification
+in the pilot regime to obtain the reduced rows on ℝ. -/
 
 @[expose] public section
 
@@ -161,7 +159,7 @@ theorem reduced_of_inputs (h : d.RegularOn J) (hR : d.RatesOn J)
   have hM := M_of_inputs h hR hQ2 hC32 hQ3
   exact ⟨hC, hM, N_of_inputs h hR hQ2 hC hM hC43⟩
 
-/-! ### The remaining obligation and the end-to-end consumer -/
+/-! ### Identifying the input rows on a physical disk -/
 
 /-- The plateau regime of the M190 pilot (`swarm/X162/cartesian.py`, `data(plateau=True)`): no shear jets
 and no `v³` strength. The pilot's rows have no variable for `j₂`, `j₄`, `B₀₃`. -/
@@ -175,10 +173,9 @@ def InputsIdentifiedOn (d : PressureData) (J : Set ℝ) : Prop :=
     inputValue d jet_Q3_0 l = 12 * Pressure.Q d 3 l ∧
     inputValue d jet_C43_0 l = 360 * Pressure.C d 4 3 l
 
-/-- **The remaining obligation** (second half of M190 §2) as a closed proposition: in the pilot regime the
-four input rows are identified on every open set where the data are regular and the rates hold. It is not
-proved here and is used only as an explicit hypothesis; `swarm/M201/dict_check.py` tests it at random exact
-data (CLAIM). -/
+/-- In the pilot regime the four input rows agree on every open set where the data
+are regular and the rates hold. See `QS.PressureInput.inputIdentification` in
+`QS.Lib.PressureInputIdentification` for the proof. -/
 def InputIdentification : Prop :=
   ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.RatesOn J → PilotRegime d → InputsIdentifiedOn d J
 

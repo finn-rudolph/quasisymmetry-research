@@ -21,11 +21,8 @@ space), with `Σ_u D²ζ(u, u) = lapAccel B t n` and `Ω = omegaFrame B t n`:
 * `Vλ = 0` at `η l` (`Vlambda_param_eq_zero`): by M230's `trace_identity` `4E' = Vλ`, and `E` is
   constant (`hE`).
 
-This is M242's `first_moment_of_traceRest` / `second_moment_of_traceRest` with M243's rows, routed
-around an import cycle: M242's `MomentForcingTrace` takes `Vλ = 0` from `binormal_current`
-(`ZeroMomentTransport`), which imports `ZeroMomentPhysics`. Here `Vλ = 0` comes from the energy
-hypothesis of the two rows, and `traceRest` is replaced by its rearranged form `lapAccel`; no module
-of this file's import closure imports `ZeroMomentPhysics` or `ZeroMomentTransport`. -/
+Using the energy hypothesis for `Vλ = 0` keeps these rows independent of
+`ZeroMomentTransport`, which itself imports `ZeroMomentPhysics`. -/
 
 public section
 

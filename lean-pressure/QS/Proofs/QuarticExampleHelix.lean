@@ -184,8 +184,8 @@ private theorem p6 (hc : [2,3,4,5].all check = true) : Pressure.P6 helix Set.uni
   intro l _
   norm_num [PressureData.kSq, helix, profile]
 
-/-- X87 with positive unit clock and no transported modes. The same data witness
-the first clauses of QuarticRigidity, CubicFirstExclusion and PressureP6Rigidity. -/
+/-- X87's helix has unit clock and no transported modes. Its P6 equations
+give P5 and Π for the first witness of 29′ via `Pressure.P6.pi`. -/
 public theorem helical :
     ∃ d : PressureData, d.RegularOn Set.univ ∧ d.CompatibleOn Set.univ ∧
       d.ParticularThrough Set.univ 4 ∧ Pressure.P6 d Set.univ ∧

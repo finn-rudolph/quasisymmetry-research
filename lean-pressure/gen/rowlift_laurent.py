@@ -4,7 +4,7 @@ A library of `lean-pressure/gen/rowlift_cert.py`, which computes the rows, jets 
 source and writes the Lean files. Here: the shifts, the grouping by jet and an exact emulation of
 `QS.RowLiftAlt.checkLaurent` (`lean-pressure/QS/Lib/RowLiftAltLaurent.lean`, M193): the bounds, `elimCode`, the
 insertion sort and the carry check of every transformed pair, and the zero sum *without* guard multipliers.
-The functions are M193's `gen/rowlift_alt.py` (revision ac420cd), made independent of the file parser.
+The functions use M193's algorithm (revision ac420cd) directly on the in-memory rows.
 
 Nothing here is trusted by Lean: the kernel rechecks the identity with `decide +kernel`.
 """

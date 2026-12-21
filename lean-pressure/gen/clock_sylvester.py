@@ -1,4 +1,5 @@
-"""Produce the interpolation witnesses for the two mixed profiles of 25.
+"""Produce the Sylvester interpolation witnesses for the fast and linear
+mixed profiles used in 25E and 25C (QS.Lib.ClockSylvesterApplication).
 
 Run SW_MEM_GB=3 swarm/sw run X274 lean-pressure/gen/clock_sylvester.py
 from the repository root. The printed degrees and nonzero samples are

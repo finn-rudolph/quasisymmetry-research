@@ -10,13 +10,11 @@ the four input rows:
 
 - `Q₂`: `q2_input` (`QS/Lib/PressureInputQ2.lean`), proved;
 - `C₃₂`, `Q₃`: `c32_input`, `q3_input` (`QS/Lib/PressureInputRow3.lean`), proved;
-- `C₄₃`: `c43_input` below, from M220's `c43_identified_keys` (`QS/Lib/PressureQuarticKeyChecks.lean`), proved: every
-  link, and Boolean kernel checks of degree 4 on literal tables, each module within 3.3 GB on the workstation. M220's
-  keyed checks replace M213's four whole-table checks `a4_check`, `b4_check`, `pvWN_check`, `pvWL_check` (21-29 GB
-  each, cluster only), whose modules are no longer in `QS/`; M213's route stays available as the cluster replays
-  `cert/M213/Stage{A,B,PvWN,PvWL}.lean` and `cert/M220/RouteM213.lean` (`swarm/M220/result.md`).
+- `C₄₃`: `c43_input` below, from M220's `c43_identified_keys` (`QS/Lib/PressureQuarticKeyChecks.lean`).
+  The kernel checks the required coefficients of the degree-four tables individually.
+  For a whole-table comparison, see `cert/M213/Stage{A,B,PvWN,PvWL}.lean` and `cert/M220/RouteM213.lean`.
 
-All four hypotheses are only `RegularOn J`, `RatesOn J` and `PilotRegime d`; no row of 19 is assumed.
+Each of the four identifications uses only `RegularOn J`, `RatesOn J` and `PilotRegime d`.
 
 M213's route for `C₄₃` (`QS/Lib/PressureQuartic*.lean`): the shortcut `5 C₄₃ = [u v³] Pv d F - 4 [v⁴] Pu d F`,
 `F = beforeFree d 4 (shape d 3)` (`five_C43`, proved for every `d`), so the terminal polynomial of degree 4 and
@@ -35,7 +33,7 @@ theorem c43_input : ∀ (d : PressureData) (J : Set ℝ), d.RegularOn J → d.Ra
     ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l :=
   QS.PressureQuartic.c43_identified_keys
 
-/-- **M201's remaining obligation**, from the four input rows. -/
+/-- Identify all four input rows on the same arclength set. -/
 theorem inputIdentification : InputIdentification := fun d J h hR hP l hl =>
   ⟨q2_input h hR hP l hl, c32_input h hR hP l hl, q3_input h hR hP l hl, c43_input d J h hR hP l hl⟩
 

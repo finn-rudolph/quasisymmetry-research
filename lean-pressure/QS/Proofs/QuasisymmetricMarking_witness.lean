@@ -6,8 +6,8 @@ import QS.Proofs.ForceFreeExampleFilling
 import QS.Proofs.Rigidity_witness
 import QS.Proofs.PreferredHelicity
 
-/-! Witnesses for B5. Use 42 on the resonant example of 45. For the second
-test, check the rotation directly on the force-free example of B5. -/
+/-! Witnesses for B5. Apply 42 to the resonant example of `QS.Rigidity`
+and check the rotation directly on the force-free example. -/
 
 namespace QS
 

@@ -9,7 +9,7 @@ public import QS.Statements.IsodynamicContinuation
 public import QS.Statements.QuasisymmetricMarking
 import QS.Proofs.ProfileForceFreeAssembly
 
-/-! The assembly of `QS.Rigidity` (45) from 41 and the bridges B1–B5, lane M282.
+/-! The assembly of `QS.Rigidity` from 41 and the bridges B1–B5, lane M282.
 
 The route is plan §1 of `rounds/R25/rigidity_formalization/plan.md`, with the interfaces checked
 by X316 (`swarm/X316/fit.lean`). Write `V = U \ Γ` and `J = s '' V`.
@@ -20,13 +20,13 @@ by X316 (`swarm/X316/fit.lean`). Write `V = U \ Γ` and `J = s '' V`.
 3. B3 (`InnerFilling`): the strict sublevel `W = Γ ∪ {x ∈ V | s x < t₀}` is an angular filling
    on `D = J ∩ (-∞, t₀)`.
 4. 41 (`AngularRigidity`) on `W` gives the circle `(o, e, r)` (conclusion 1) and a rotation of `W`.
-5. `start`: that rotation preserves the band `{x ∈ V | s x ∈ D} = W \ Γ` and its leaves.
+5. `Rigidity_start` shows that this rotation preserves the band `{x ∈ V | s x ∈ D} = W \ Γ` and its leaves.
 6. B4 (`IsodynamicContinuation`) continues it to `V` and every leaf of `J`.
-7. `union`: `U = W ∪ V`, so the rotations of `W` and `V` give conclusion 2.
+7. Since `U = W ∪ V`, `Rigidity_union` combines the rotations of `W` and `V` to give conclusion 2.
 8. B5 (`QuasisymmetricMarking`) for this circle and rotation gives conclusions 4 and 5.
 9. B6 (`ProfileForceFree.of_charts`) gives conclusion 6.
 
-No proof of 41 or of a bridge is imported: `Rigidity_of` takes them as hypotheses. -/
+`Rigidity_of` takes 41 and B1–B5 as hypotheses and applies B6 directly. -/
 
 namespace QS
 
@@ -94,8 +94,8 @@ theorem Rigidity_union {U Γ W : Set E3} {B : E3 → E3} {s : E3 → ℝ} {D J :
     rw [← hcover] at hx
     exact hx.elim ((hW v).2.1 x) (field x)
 
-/-- The full implication 41 ∧ B1 ∧ B2 ∧ B3 ∧ B4 ∧ B5 → 45. The point, the unit vector and
-the radius come once from 41 on the inner solid, and B4, B5 and B6 use the same ones. -/
+/-- Derive `QS.Rigidity` from 41 and B1–B5. The circle and rotation supplied
+by 41 on the inner solid fix the geometry for B4, B5 and B6. -/
 public theorem Rigidity_of (h41 : AngularRigidity) (b1 : FillingBand) (b2 : InnerVariation)
     (b3 : InnerFilling) (b4 : IsodynamicContinuation) (b5 : QuasisymmetricMarking) :
     Rigidity := by

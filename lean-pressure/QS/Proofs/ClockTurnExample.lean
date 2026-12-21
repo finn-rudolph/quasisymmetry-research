@@ -12,8 +12,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-! X164's full-speed quadratic control at A = 2, with X179's negative
-frequency and solved strengths. Use the rotating coordinates of companion
-23, so neither the transport proof nor the curvature test divides by Dk.
+frequency and solved strengths. The rotating pair (K − 2, −Kσ) lets us
+prove transport and test the curvature at a turn without dividing by Dk.
 As in X296, the transported sine coefficient recovers k² in the clock field. -/
 
 @[expose] public section

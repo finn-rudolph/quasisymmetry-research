@@ -446,9 +446,22 @@ includes the JSON producer and these five generators.
 [particular helical control](QS/Proofs/QuarticExampleHelix.lean)
 with a moving quadratic example. The helix satisfies P6.
 The quadratic example satisfies P5 but fails Π by [23F](QS/Proofs/FullSpeedTest.lean).
-The [full-speed inputs](gen/quartic_example.py) remain in use through
-[the common root calculation](QS/Proofs/QuarticExampleRoot.lean)
-in both the linear and quadratic examples.
+
+**Polynomial evaluation.** [`QuarticExampleRoot`](QS/Proofs/QuarticExampleRoot.lean)
+defines polynomial evaluation and the reading of scaled values.
+The [linear example](QS/Proofs/ClockLinearExampleSound.lean) uses
+`poly_eval` with its own fourth-power condition. The
+[quadratic example](QS/Proofs/ClockQuadraticExampleRoot.lean) uses
+`polynomial` and `read` with `ClockQuadraticExample.Input` and proves
+its own root exists.
+
+Separately, [`quartic_example.py`](gen/quartic_example.py) writes
+[X164's full-speed polynomial and profiles](QS/Data/QuarticExample.lean)
+in $t=-n$. For these data, `QuarticExample.root` uses the interval
+$[531/1000,532/1000]$ to prove that a positive root exists with
+$A>1$, $j_2<0$ and $\mathrm{pp2}<0$.
+This check covers the root and signs only. Neither clock example uses
+these particular profiles.
 
 **28(b) and 29′(b).** The [quadratic example](QS/Proofs/ClockQuadraticExample.lean)
 uses a positive root between $689/1000$ and $690/1000$.

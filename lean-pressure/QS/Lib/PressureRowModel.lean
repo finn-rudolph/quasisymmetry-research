@@ -15,10 +15,10 @@ For `d : PressureData` regular on an open arclength set `J` (`RegularOn J`: `n �
 `model_of_riccatiOn`). The physical disks of 19 give one on all of ℝ
 (`model_of_hasPressureRows`).
 
-`inputValue d p l` is the evaluation of a pilot polynomial `p` at the data at arclength `l`; it is the form in
-which the four input rows `jet_Q2_0, jet_C32_0, jet_Q3_0, jet_C43_0` are to be identified with
-`3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of `QS.Pressure` (the remaining obligation). `ev_eval_point` connects it to
-the model, `rates_at` and `consts_at` are the model's rates at a point. -/
+`inputValue d p l` evaluates a pilot polynomial `p` at arclength `l`.
+`ev_eval_point` connects it to the model. In the pilot regime, `QS.Lib.PressureInputIdentification`
+identifies the values of `jet_Q2_0, jet_C32_0, jet_Q3_0, jet_C43_0` with
+`3 Q₂, 24 C₃₂, 12 Q₃, 360 C₄₃` of `QS.Pressure`. -/
 
 @[expose] public section
 

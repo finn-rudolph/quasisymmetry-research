@@ -1,7 +1,7 @@
-"""Helpers shared by the generators of X313's ending (gen/projected_*.py), M330: the Laurent polynomials of
-X312/X313 as dicts, their packed codes (`CPoly`), the Lean literals and their parsing, and X313's lowering and
-projection (swarm/X313/certificates.py `lower`, `project`), which the conversions, the pole step and the
-evaluators share.
+"""Helpers for the certificate, conversion and pole generators (gen/projected_*.py).
+Represent X312/X313 Laurent polynomials as dicts, pack their codes (`CPoly`),
+read and write Lean literals, and reuse X313's lowering and projection
+(swarm/X313/certificates.py `lower`, `project`).
 """
 from fractions import Fraction
 from pathlib import Path

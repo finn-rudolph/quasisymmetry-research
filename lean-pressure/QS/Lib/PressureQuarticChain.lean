@@ -20,10 +20,9 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 3. `c43_of_reps` in `PressureQuarticChainU` combines the two represented entries
    `[v⁴] Pu d F`, `[u v³] Pv d F` and the final comparison with `jet_C43_0 / 72`.
 
-M220: M213's route is `c43_of_checksS` (`PressureQuarticSplit`). Its four whole-table checks (`a4_check`, `b4_check`,
-`pvWN_check`, `pvWL_check`) and the assembly `PressureQuarticChecks` left `QS/` (cluster replays
-`cert/M213/Stage*.lean`, `cert/M220/RouteM213.lean`); `c43_input` now comes from the keyed route
-(`PressureQuarticKeySound`, `PressureQuarticKeyChecks`), which reuses `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3` from here. -/
+`PressureQuarticKeySound` and `PressureQuarticKeyChecks` use `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3`
+from this module to prove `c43_input` one coefficient at a time. The separate whole-table
+replay in `cert/M220/RouteM213.lean` applies `c43_of_checksS` from `PressureQuarticSplit`. -/
 
 @[expose] public section
 

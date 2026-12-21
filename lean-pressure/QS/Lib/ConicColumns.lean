@@ -13,10 +13,7 @@ A row p in K,η is multiplied by K¹⁰ to clear its negative powers. We
 compare it with the terminal column in k,z by putting K = k², η = kz
 and adding a multiple of k² + k⁻² + z² − 2A. Thus one kernel equality
 checks the entire column, including the basis change. A vanishing row
-has zero coefficients by independence on the conic arc.
-
-This combines the jet and basis checks in the former
-QuarticRigidityRecurrence and QuarticRigidityRecode (4b68999). -/
+has zero coefficients by independence on the conic arc. -/
 
 @[expose] public section
 
