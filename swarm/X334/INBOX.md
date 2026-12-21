@@ -4,3 +4,9 @@ X334/light 33934474 (stage A, 32 cores, 192 GiB, 3 h), then X334/full 33934476 (
 
 ## ORCH 09:37
 X334/p5 was submitted as job 33934870, to run after X334/full 33934476 succeeds, in the same pool project. Hashes match.
+
+## ORCH 09:42
+X332/splits 33932249 PASSED (six split modules, all 25 roots with standard axioms). X332 and X331 are merged into swarm (03bf941). You already have X332's commits; merging swarm is optional.
+
+## ORCH 10:04
+26C is proved: X328/proof 33932243 shows QS.ThirdSpeedExclusion.proof with standard axioms at X328 09e82f3. X328 is not merged yet, so your P5 check at 7dff787 will still list sorryAx for 26C and 26′, as your driver expects.
