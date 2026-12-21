@@ -1,0 +1,14 @@
+'QS.ThirdSpeed.checks2' depends on axioms: [propext]
+QS.ThirdSpeedExclusion.of_columns
+  (checks3 :
+    (columnCheck pQ3 quotQ3 23328 65556 3 0 (terminalO 3 (input Speed.third 3) (three Speed.third) 3) &&
+        columnCheck pC32 quotC32 23328 20 3 2 (terminalO 3 (input Speed.third 3) (three Speed.third) 3)) =
+      true)
+  (checks4 :
+    (columnCheck pQ4 quotQ4 1574640 65556 4 0 (terminalO 4 (input Speed.third 4) (four Speed.third) 4) &&
+          columnCheck pC42 quotC42 524880 20 4 2 (terminalO 4 (input Speed.third 4) (four Speed.third) 4) &&
+        columnCheck pC43 quotC43 131220 20 4 3 (terminalO 4 (input Speed.third 4) (four Speed.third) 4)) =
+      true) :
+  QS.ThirdSpeedExclusion
+'QS.ThirdSpeedExclusion.of_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 11.44 user 11.22 sys 2.50 peak KiB 1761540

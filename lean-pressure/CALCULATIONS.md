@@ -25,6 +25,26 @@ shapes, then decodes and checks every coefficient against the
 [scaled Frenet calculation](../swarm/X313/review/disk.py) with the full
 fifth solve. Both allow the upper inputs. The identification with 19's
 actual rows is the separate proof obligation in 19π.
+## 26C. [Third speed](statements/ThirdSpeedExclusion.md)
+The [lower rows](QS/Data/ThirdSpeedLowerJets.lean) check all six P5
+entries with both phases of the high cubic. The [recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources and performs the degree-two, three and
+four solves. In [columnCheck](QS/Lib/ConicColumns.lean) a polynomial
+in K, η represents a positive integer times K¹⁰ times a row. Substitution
+of K = k² and η = kz with z = −Dk/ω gives the terminal coefficient
+modulo k² + k⁻² + z² − 2A and the k, ω reciprocal relations. The
+[generator](gen/conic_lower.py) supplies one quotient per entry.
+Replay with `swarm/sw run X328 lean-pressure/gen/conic_lower.py`.
+[Coefficient extraction](QS/Lib/ConicSlots.lean) reads shift 10 as
+the constant term. The [eleven pivots](QS/Data/ThirdSpeedPivots.lean)
+give the four inputs of the terminal certificate by checked integer
+linear combinations. The [application](QS/Proofs/ThirdSpeedExclusion.lean)
+uses seven pivots from P4 and four more from P5. The
+[generator](gen/conic_pivots.py) first checks all sixteen of X158 C
+with B₀₃ free, then repeats the elimination without solving for U,
+B₂₁, B₁₃, B₃₁ or B₄₀. Replay with
+`swarm/sw run X328 lean-pressure/gen/conic_pivots.py` using the
+committed ThirdSpeedExclusionConvert inputs.
 
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
