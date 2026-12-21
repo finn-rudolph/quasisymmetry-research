@@ -11,13 +11,11 @@ from fractions import Fraction as F
 
 from flint import fmpq, fmpq_mpoly_ctx
 
-from conic_pivots import (CUBIC, Pivots, b, digit, fifth_poly, index, lower, mon,
+from conic_pivots import (CUBIC, LATE, Pivots, b, digit, fifth_poly, index, lower, mon,
                           padd, pmul, var, write)
 
 # X324 chain_check.txt. B13 and B31 never have to be solved.
 EARLY = CUBIC[:3] + [('Q3', -1, 0, 'B20'), ('C32', 1, 0, 'J2')] + CUBIC[4:] + [('Q3', 0, 1, 'U')]
-LATE = [('C43', 0, 1, 'B04'), ('C42', 1, 0, 'B22'),
-        ('Q4', 1, 0, 'B40'), ('Q4', 0, 0, 'PP2')]
 
 
 def quotient(top, bot):
