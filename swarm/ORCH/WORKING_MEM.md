@@ -41,10 +41,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   Then pool cleanup: int-end project, X336/witness and M332/build projects.
   **The user, 21 Dec 17:05, away 10 h (until about 03:00): go for steps 1–4 to finish the plan:** (1) X337's review
   (ACCEPTED 16:59), (2) one integrated check and the merge, (3) retire 23, 25, 26, 29 and delete what no surviving root
-  reaches, (4) a clean build from scratch of the two top theorems. The witnesses of 20–22 were put to the user: my
-  recommendation is to retire their Lean witnesses too (English stays); WITHOUT an answer keep them and the old modules
-  they use. Static on int-R: 101 modules deletable with them kept (57,900 module-s), 54 more without them (31,900 s, of
-  which CubicExampleRows 29,085 s). The top build is the same either way. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  reaches, (4) a clean build from scratch of the two top theorems. The user, 17:15: **drop the Lean witnesses of 20, 21
+  and 22** (English stays): retire these three frozen rows too and delete all 155 modules (static on int-R) that only
+  the old route and these witnesses reach, CubicExampleRows included. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
