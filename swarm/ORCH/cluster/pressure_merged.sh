@@ -759,6 +759,15 @@ else
     grep -Fq "X315 weights pairs 8ba1846b9b0d9fc16695928aaf64f0a3793fc61f passed." "$cache_root/slurm-$cache_job.out"
     cache=$cache_root/run-8ba1846b9b0d9fc16695928aaf64f0a3793fc61f/project/lean-pressure
   fi
+  if [[ ${4:-} == r25 ]]; then
+    # R25 after batch25 (21 Dec): start from the verified build of run 33884030-0, the check of 7f753b7 that
+    # PASSED. Its project is in pool, its logs in scratch. Copy its build, never build in it; Lake checks freshness.
+    cache_job=33884030
+    cache_root=$repo/../out/ORCH/checkM282
+    grep -Fqx "Integrated check M282 7f753b7148cf1cae346418573acc7bb639f5dcf1 passed." "$cache_root/slurm-$cache_job.out"
+    grep -qx '  PASS' "$cache_root/run-$cache_job-0/check.log"
+    cache=$HOME/orcd/pool/orch/out/ORCH/checkM282/run-$cache_job-0/project/lean-pressure
+  fi
   tar -xf "$input.tar" -C project
   cd project/lean-pressure
   for f in lean-toolchain lakefile.toml lake-manifest.json; do cmp "$cache/$f" "$f"; done
