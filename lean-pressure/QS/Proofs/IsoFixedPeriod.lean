@@ -10,16 +10,15 @@ product vanishes on the squared normalization scale. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale.Pick
+namespace QS.Meridian.Fixed.Scale.Pick
 
 open Filter Topology
-open Fixed (freq dir coeff_congr)
 open High (terms)
 open scoped ContDiff ComplexConjugate
 
-variable {b : Scale} (p : b.Pick)
+variable {b : Scale .nonzero} (p : b.Pick)
 
-noncomputable def defect (b : Scale) : Marker b where
+noncomputable def defect (b : Scale .nonzero) : Marker b ℂ where
   value := b.product b.H b.H
   lim := fun q => q.hv * conj q.hv
   smooth := b.product_smooth b.data.smooth_H b.data.smooth_H
@@ -90,7 +89,7 @@ theorem h_zero : p.hv = 0 := by
   exact mul_ne_zero hn (show conj p.hv ≠ 0 by simpa using hn) he.symm
 
 /-- All six components vanish along every moving point. -/
-theorem state_zero :
+theorem state_zero_nonzero :
     Tendsto (fun ε => b.state (b.M ε) (p.x ε)) b.filt (𝓝 0) := by
   apply tendsto_pi_nhds.mpr
   intro i
@@ -106,4 +105,4 @@ theorem state_zero :
   rw [he] at ht
   exact ht
 
-end QS.Meridian.IsoFixed.Scale.Pick
+end QS.Meridian.Fixed.Scale.Pick

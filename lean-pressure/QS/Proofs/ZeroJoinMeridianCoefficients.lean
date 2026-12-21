@@ -7,7 +7,7 @@ import QS.Proofs.PropagateFlow
 import QS.Lib.Vector3
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! The reference is solenoidal. Its signed curvature, logarithmic slopes
+/-! The signed curvature, logarithmic slopes
 and bracket coefficients are smooth and rotation invariant even at inflections. -/
 
 public section
@@ -19,34 +19,6 @@ open scoped ContDiff
 
 variable {f : Meridian} {U : Set E3} (h : f.Regular U) {x : E3}
 include h
-
-theorem div_T (hx : x ∈ U) : divergence f.T x = f.q x + f.t x := by
-  have ht := h.deriv_unit h.smooth_T (fun _ hy => h.norm_T hy) hx (f.T x)
-  rw [h.trace_R _ hx, ht, zero_add, h.dT_R hx, inner_smul_left, RCLike.conj_to_real,
-    real_inner_self_eq_norm_sq, show ‖f.R x‖ = f.ρ x from rfl,
-    mul_div_cancel_right₀ _ (pow_ne_zero _ (h.rho_pos hx).ne')]
-  rfl
-
-theorem div_bT (hx : x ∈ U) : divergence (fun z => f.b z • f.T z) x = 0 := by
-  rw [divergence_smul (h.diff h.smooth_b hx) (h.diff h.smooth_T hx), h.div_T hx]
-  have hg := h.g_eq hx
-  rw [g, div_eq_iff (h.b_pos hx).ne'] at hg
-  rw [hg]
-  ring
-
-theorem div_star (hx : x ∈ U) : divergence f.star x = 0 := by
-  let a := fun z => f.b z * f.pitch z
-  have ha : ContDiffOn ℝ ∞ a U := h.smooth_b.mul h.smooth_omega
-  have hd : fderiv ℝ a x (f.R x) = 0 :=
-    R_invariant h.unit (h.diff ha hx) fun φ => by simp only [a, h.inv_b hx, h.inv_pitch hx]
-  have he : f.star = fun z => f.b z • f.T z + a z • f.R z := by
-    funext z
-    rw [star, P, smul_add, smul_smul]
-  rw [he, divergence_add (X := fun z => f.b z • f.T z) (Y := fun z => a z • f.R z)
-    (h.diff (h.smooth_b.smul h.smooth_T) hx)
-    (h.diff (ha.smul f.smooth_R.contDiffOn) hx), h.div_bT hx,
-    divergence_smul (h.diff ha hx) (h.diff f.smooth_R.contDiffOn hx),
-    hd, R, divergence_rotationField, mul_zero, add_zero, add_zero]
 
 theorem smooth_along {W : E3 → E3} {u : E3 → ℝ} (hw : ContDiffOn ℝ ∞ W U)
     (hu : ContDiffOn ℝ ∞ u U) : ContDiffOn ℝ ∞ (along W u) U :=

@@ -14,18 +14,11 @@ the nonintegral tests are needed up to order six. -/
 
 namespace QS.ClockExclusion
 
-def indicialBounded (s : ℚ) := (s-1)^3*(s-2)*(s-3)*(s-4)
 def indicialLinear (i : Bool) (s : ℚ) :=
   if i then (s+2)*(s+3)*(40*s^2-1243*s+5529)*(40*s^2-683*s-200)
   else (s-5)*(s+2)*(8*s^2-59*s+65)*(8*s^2-11*s-40)
 def indicialMixed (s : ℚ) :=
   s*(s+2)*(s+3)*(143492*s^3-2805516*s^2+16999595*s-32205205)
-
-theorem rootsBounded {s : ℚ} (h : indicialBounded s = 0) :
-    s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 4 := by
-  simp only [indicialBounded,mul_eq_zero,pow_eq_zero_iff (by decide : 3 ≠ 0),
-    sub_eq_zero] at h
-  simpa only [or_assoc] using h
 
 theorem nonsquare (s : ℚ) : 8*s^2-59*s+65 ≠ 0 := by
   intro he

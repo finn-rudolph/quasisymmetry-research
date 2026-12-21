@@ -12,7 +12,7 @@ For `d : PressureData` regular on an open arclength set `J` (`RegularOn J`: `n �
 `C^∞`, the oscillator laws of the tested pairs) whose shifted rates hold (`RatesOn J`, or Riccati
 `RiccatiOn J`), the 39 pilot variables `vars d i` (`PressureRowModelVars`) lifted to the differential ring
 `smooth J` (`PressureRowModelRing`) form a model of M190's disk derivation (`model_of_ratesOn`,
-`model_of_riccatiOn`, `model_of_P4`). The physical disks of 19 give one on all of ℝ
+`model_of_riccatiOn`). The physical disks of 19 give one on all of ℝ
 (`model_of_hasPressureRows`).
 
 `inputValue d p l` is the evaluation of a pilot polynomial `p` at the data at arclength `l`; it is the form in
@@ -140,11 +140,6 @@ theorem model_of_riccatiOn (h : d.RegularOn J) (hR : d.RiccatiOn J) :
     QS.RowLift.Model (point d J) (δ h.isOpen) :=
   model_of_ratesOn h (ratesOn_of_riccatiOn h hR)
 
-/-- The model from P4 (Riccati and the first three rows; only Riccati is used). -/
-theorem model_of_P4 (h : d.RegularOn J) (hP : Pressure.P4 d J) :
-    QS.RowLift.Model (point d J) (δ h.isOpen) :=
-  model_of_riccatiOn h hP.1
-
 /-- **The physical model.** The data of a gauged disk with its pairs (`HasPressureRows`, the conclusion of
 19) give a model on the whole arclength line. -/
 theorem model_of_hasPressureRows {D : BoozerDisk} {c : TransportPairs} (h : D.HasPressureRows c) :
@@ -169,11 +164,6 @@ theorem eval_point_eq_zero (h : d.RegularOn J) {p : CPoly} (hp : ∀ l ∈ J, in
 theorem inputValue_eq_zero (h : d.RegularOn J) {p : CPoly} (hp : eval (point d J) p = 0) :
     ∀ l ∈ J, inputValue d p l = 0 := fun l hl => by
   rw [← ev_eval_point h p ⟨l, hl⟩, hp, map_zero]
-
-/-- `δ^n` of a pilot polynomial is the `n`-th arclength derivative of its value. -/
-theorem ev_δ_eval_point (h : d.RegularOn J) (p : CPoly) (n : ℕ) (l : J) :
-    ev l ((δ h.isOpen)^[n] (eval (point d J) p)) = deriv^[n] (inputValue d p) l :=
-  ev_δ_iterate h.isOpen (ev_eval_point h p) n l
 
 /-- The model's rates at a point: cartesian's `D` of each rate variable is the arclength derivative. -/
 theorem rates_at (h : d.RegularOn J) (hR : d.RatesOn J) {l : ℝ} (hl : l ∈ J) :
@@ -217,13 +207,6 @@ theorem coeff_D (f : Pressure.Poly) (i j : ℕ) :
   · rw [MvPolynomial.notMem_support_iff.mp hs]
     funext t
     exact (deriv_const t (0 : ℝ)).symm
-
-/-- On open `J`, the frozen `Pressure.D` is the model's derivation `δ` on each coefficient that is `C^∞`
-on `J`. -/
-theorem coeff_D_eq_δ {J : Set ℝ} (hJ : IsOpen J) {f : Pressure.Poly} {i j : ℕ}
-    (hf : ContDiffOn ℝ ∞ (Pressure.coeff f i j) J) (l : J) :
-    Pressure.coeff (Pressure.D f) i j l = ev l (δ hJ (lift J (Pressure.coeff f i j))) := by
-  rw [coeff_D, ev_δ_of hJ (ev_lift hf)]
 
 theorem guards_at (h : d.RegularOn J) {l : ℝ} (hl : l ∈ J) :
     vars d QS.RowLift.i_k l * vars d QS.RowLift.i_ki l = 1 ∧

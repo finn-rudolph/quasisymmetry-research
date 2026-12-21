@@ -17,11 +17,10 @@ open Polynomial Cert QS.Products Arithmetic Sparse
 noncomputable section
 
 inductive Tag
-  | one | A | omega | freq | I | j₂ | j₄
+  | one | omega | freq | I | j₂ | j₄
 
 def Tag.code : Tag → ℕ
   | .one => 0
-  | .A => 256^0
   | .omega => 256^2
   | .freq => 256^0 + 256^2
   | .I => 256^4
@@ -30,7 +29,6 @@ def Tag.code : Tag → ℕ
 
 def Tag.val (y : ℕ → ℝ) : Tag → ℝ
   | .one => 1
-  | .A => y 0
   | .omega => y 2
   | .freq => y 0 * y 2
   | .I => y 4

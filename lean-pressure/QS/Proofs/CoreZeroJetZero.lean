@@ -36,7 +36,6 @@ noncomputable section
 
 open CoreVariation Background
 
-
 namespace Patch
 
 variable (c : Patch)
@@ -76,14 +75,6 @@ theorem flat_coord (r : Fin 3) (l : List (Fin 3)) (p : Pair) (hp : p ∈ corePai
   rw [List.ofFn_get,z] at a
   change pds l (comp f r) p.2 = 0
   simpa using a
-
-theorem delta_dot {v : Spatial} (s : c.Sm v) :
-    c.Fades (dot (delta c.b) v) := by
-  have e (r : Fin 3) : c.Fades ((fun p => v p r) * (fun p => delta c.b p r)) :=
-    c.fades_of_gen (c.scoord c.sdelta r) (.mul (c.scoord s r) (.seed [])) (c.flat_coord r)
-  refine (((e 0).sum (e 1)).sum (e 2)).eq (c.sdot c.sdelta s) ?_
-  intro p _
-  simp [dot,inner_eq_coords,mul_comm]
 
 theorem flat_component {v : Spatial} (s : c.Sm v) : c.Fades (c.component v) := by
   have e (r : Fin 3) :

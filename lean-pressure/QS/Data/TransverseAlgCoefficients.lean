@@ -400,13 +400,6 @@ def v6 (w : Frame F) (c : Profile) : F :=
 def u6 (w : Frame F) (c : Profile) : F :=
     algebraMap ℝ F ((-1/5)) * w.u.coeff 1^2 * w.u.coeff 4 + algebraMap ℝ F ((-7/288)*c.j + (1/30)*(c.higher 1 3)) * w.u.coeff 1 + algebraMap ℝ F ((-3/5)) * w.v.coeff 2 * w.u.coeff 4 + algebraMap ℝ F ((1/120)*c.I*c.j + (-1/360)*c.P*c.j)
 
-def x7 (w : Frame F) (c : Profile) : F :=
-    algebraMap ℝ F ((1/12)) * w.u.coeff 4
-
-def v7 (w : Frame F) (c : Profile) : F :=
-    (algebraMap ℝ F ((1/5)) * w.u.coeff 1^3 * w.u.coeff 4 + algebraMap ℝ F ((31/1440)*c.j + (-1/30)*(c.higher 1 3)) * w.u.coeff 1^2 + algebraMap ℝ F ((8/5)) * w.u.coeff 1 * w.v.coeff 2 * w.u.coeff 4
-      + algebraMap ℝ F ((-1/120)*c.I*c.j + (1/360)*c.P*c.j) * w.u.coeff 1 + algebraMap ℝ F ((1/60)*c.j) * w.v.coeff 2 + algebraMap ℝ F ((-1)) * w.u.coeff 3 * w.u.coeff 4 + algebraMap ℝ F ((1/60)*(profile c) + (-19/240)) * w.u.coeff 4)
-
 def u7 (w : Frame F) (c : Profile) : F :=
     ((algebraMap ℝ F ((-5/48)*(profile c) + (-1/12)*(c.higher 2 2) + (-229/2880)) * w.u.coeff 1^4 + algebraMap ℝ F ((-11/90)*c.I + (1/24)*c.P) * w.u.coeff 1^3
       + algebraMap ℝ F ((-163/360)*(profile c) + (-1/3)*(c.higher 2 2) + (-47/144)) * w.u.coeff 1^2 * w.v.coeff 2 + algebraMap ℝ F (((1/96)*(profile c)*c.I^2 + (19/960)*c.I^2 + (1/96)*c.I*c.P

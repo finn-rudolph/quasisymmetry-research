@@ -5,19 +5,17 @@ public import QS.Defs.ActionAverage
 import QS.Lib.FrenetCross
 import QS.Lib.Vector3
 import QS.Proofs.PropagateFlat
-import QS.Proofs.AngularDefect
+import QS.Proofs.AngularDefectBand
+import QS.Proofs.AngularDefectCurrent
+import QS.Proofs.AngularDefectFlow
+import QS.Lib.LevelDeriv
+import Mathlib.Tactic.FieldSimp
 import QS.Proofs.ZeroJoinFacts
 
-/-! Lane M250, companion 34 (`statements/ZeroPairingJoin.md`). The exact strain equations for
-the departure `v = K - R`, X155/continuation (3) before replacing `B` by the reference `B_*`:
-$$ \operatorname{div} v = 0,\qquad (\mathcal L_v g)(B, \cdot) = -h\,d\Psi,\qquad Bh = 0, $$
-with `h = currentDefect B Φ`. They follow from 03 (`AngularDefect.proof`: `𝓛_K B♭ = -h dΨ`,
-`Bh = 0`), `[K, B] = 0` and `div K = 0`, since `R` is Killing and divergence free. Contracting
-with `∇Ψ` gives `|h| |∇Ψ| ≤ 2 |B| |Dv|` ("The strain equation contracted against `∇Ψ` gives (1)
-for `h`, using `𝓛_R g = 0`"), so `h = 0` on the joining leaf and `h → 0` near it. For any
-reference `(B_*, ψ)` the identity holds up to `(2|Dv||B - B_*| + |h||∇Ψ - ∇ψ|)|w|`, a product of
-small quantities (`strain_reference_error`), and `|K|² B = K × ∇Ψ + A K` (`field_reconstruction`).
-Inputs of the open `zeroJoin_fixed_mode`; not used by the proof of 34. -/
+/-! Strain of the departure and transport of the defect, X155 (3).
+The strain identity follows from the band identity of 03. For transport we use
+its regular branch where the primitive is a submersion, as on the adapted collar.
+Neither calculation needs variation of strength on the joining leaf. -/
 
 public section
 
@@ -50,7 +48,7 @@ theorem divergence_rotationField (o e x : E3) : divergence (rotationField o e) x
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
-theorem ZeroJoinSetting.fderiv_departure (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem JoinSetting.fderiv_departure (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     {x : E3} (hx : x ∈ V) :
     fderiv ℝ (K - rotationField o e) x = fderiv ℝ K x - crossLeftCLM e := by
   have hKd : DifferentiableAt ℝ K x :=
@@ -60,14 +58,13 @@ theorem ZeroJoinSetting.fderiv_departure (h : ZeroJoinSetting V B p s I Φ K Ψ 
     (hasFDerivAt_rotationField o e x).fderiv]
 
 /-- **Exact strain identity.** `(𝓛_v g)(B, w) = -h dΨ(w)` on `V`. -/
-theorem ZeroJoinSetting.strain_eq (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+theorem JoinSetting.strain_eq (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∀ x ∈ V, ∀ w : E3,
       inner ℝ (fderiv ℝ (K - rotationField o e) x (B x)) w +
           inner ℝ (B x) (fderiv ℝ (K - rotationField o e) x w) =
         -currentDefect B Φ x * fderiv ℝ Ψ x w := by
   intro x hx w
-  have hlie := (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a
-    h.action).identities.lie_eq x hx w
+  have hlie := lie_eq_of_band h.band h.action hx w
   have hcomm := h.action.commute x hx
   rw [VectorField.lieBracket, sub_eq_zero] at hcomm
   simp only [lieMagneticForm] at hlie
@@ -77,7 +74,7 @@ theorem ZeroJoinSetting.strain_eq (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e
   linarith [inner_cross_add_inner_cross e (B x) w]
 
 /-- **The departure is divergence free.** -/
-theorem ZeroJoinSetting.divergence_departure (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+theorem JoinSetting.divergence_departure (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∀ x ∈ V, divergence (K - rotationField o e) x = 0 := by
   intro x hx
   have hK := h.action.solenoidal x hx
@@ -90,14 +87,54 @@ theorem ZeroJoinSetting.divergence_departure (h : ZeroJoinSetting V B p s I Φ K
   simp only [sub_apply, PiLp.sub_apply, Finset.sum_sub_distrib, hK, hR',
     sub_zero]
 
-/-- **The defect is transported by `B`** (03). -/
-theorem ZeroJoinSetting.defect_transport (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
-    ∀ x ∈ V, fderiv ℝ (currentDefect B Φ) x (B x) = 0 :=
-  (AngularDefect.proof.1 V B p s I h.band h.leaves Φ K Ψ A a
-    h.action).identities.defect_transport
+/-- **The defect is transported by `B`** where `∇Ψ ≠ 0`, i.e. off zero speed. This is
+`defect_transport_of_band` with only the regular branch of `fderiv_parallelCurrentCoeff_comp`:
+the orbit keeps the label, hence the speed. -/
+theorem JoinSetting.defect_transport (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
+    {x : E3} (hx : x ∈ V) (hg : gradient Ψ x ≠ 0) :
+    fderiv ℝ (currentDefect B Φ) x (B x) = 0 := by
+  have hB := h.band
+  have hR := h.action
+  have hV := hB.label.isOpen
+  have hΦ := hR.action
+  have hE := hB.equilibrium
+  have hlam := hE.contDiffOn_parallelCurrentCoeff
+  have ha : a (s x) ≠ 0 := fun h0 => hg (by rw [hR.speed x hx, h0, zero_smul])
+  have hcomp : ∀ v, fderiv ℝ (parallelCurrentCoeff B) (Φ v x) (B (Φ v x)) =
+      fderiv ℝ (parallelCurrentCoeff B) x (B x) := by
+    intro v
+    have hz := hΦ.mem hx v
+    have hzt : s (Φ v x) = s x := hR.label_invariant x hx v
+    have ha' : a (s (Φ v x)) ≠ 0 := by rwa [hzt]
+    rw [fderiv_parallelCurrentCoeff_regular hB hR hz ha',
+      fderiv_parallelCurrentCoeff_regular hB hR hx ha]
+    have hPeq := level_deriv_eq hV hB.label.smooth hB.label.regular
+      (fun y hy => hE.differentiableAt_pressure hy) (pressure_level_const hB) hz hx hzt
+    have hFd : DifferentiableAt ℝ (strengthSq B) (Φ v x) :=
+      differentiableAt_of_contDiffOn hE.contDiffOn_strengthSq hV hz
+    have hBF : fderiv ℝ (strengthSq B) (Φ v x) (B (Φ v x)) =
+        fderiv ℝ (strengthSq B) x (B x) := by
+      rw [← hR.field_invariant x hx v]
+      exact hΦ.fderiv_invariant hV (fun z hz => hR.strength_invariant z hz v) hx hFd (B x)
+    rw [hPeq, pairing_comp hR hx v, hzt, hR.strength_invariant x hx v, hBF]
+  have hmean : fderiv ℝ (actionMean Φ (parallelCurrentCoeff B)) x (B x) =
+      fderiv ℝ (parallelCurrentCoeff B) x (B x) := by
+    rw [hΦ.fderiv_actionMean hV hlam hx]
+    have : ∀ v, fderiv ℝ (parallelCurrentCoeff B) (Φ v x) (fderiv ℝ (Φ v) x (B x)) =
+        fderiv ℝ (parallelCurrentCoeff B) x (B x) := fun v => by
+      rw [hR.field_invariant x hx v, hcomp v]
+    simp_rw [this]
+    rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+    have hpi : (2 * Real.pi) ≠ 0 := by positivity
+    field_simp
+  have dm := differentiableAt_of_contDiffOn (hΦ.contDiffOn_actionMean hV hlam) hV hx
+  have dl := differentiableAt_of_contDiffOn hlam hV hx
+  have : currentDefect B Φ = fun y =>
+      actionMean Φ (parallelCurrentCoeff B) y - parallelCurrentCoeff B y := rfl
+  rw [this, fderiv_fun_sub dm dl, sub_apply, hmean, sub_self]
 
 /-- **The defect is controlled by `Dv`**: `|h| |∇Ψ|² ≤ 2 |B| |Dv| |∇Ψ|`. -/
-theorem ZeroJoinSetting.abs_defect_mul_le (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+theorem JoinSetting.abs_defect_mul_le (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∀ x ∈ V, |currentDefect B Φ x| * ‖gradient Ψ x‖ ^ 2 ≤
       2 * ‖B x‖ * ‖fderiv ℝ (K - rotationField o e) x‖ * ‖gradient Ψ x‖ := by
   intro x hx
@@ -119,26 +156,12 @@ theorem ZeroJoinSetting.abs_defect_mul_le (h : ZeroJoinSetting V B p s I Φ K Ψ
     _ ≤ ‖L‖ * ‖B x‖ * ‖g‖ + ‖B x‖ * (‖L‖ * ‖g‖) := add_le_add h1 h2
     _ = 2 * ‖B x‖ * ‖L‖ * ‖g‖ := by ring
 
-/-- **The defect vanishes on the joining leaf** (where `Dv = 0` and `∇Ψ = a ∇s ≠ 0`). -/
-theorem ZeroJoinSetting.defect_eq_zero_on_leaf
-    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
-    ∀ x ∈ leaf V s t₀, currentDefect B Φ x = 0 := by
-  intro x hx
-  have hb := h.abs_defect_mul_le x hx.1
-  rw [h.fderiv_departure_eq_zero x hx, norm_zero, mul_zero, zero_mul] at hb
-  have hg : gradient Ψ x ≠ 0 := by
-    rw [h.action.speed x hx.1, hx.2]
-    exact smul_ne_zero h.speed_ne_zero (h.band.label.regular x hx.1)
-  have hpos : 0 < ‖gradient Ψ x‖ ^ 2 := by positivity
-  have := nonpos_of_mul_nonpos_left hb hpos
-  exact abs_eq_zero.1 (le_antisymm (by linarith [this]) (abs_nonneg _))
-
 /-- **Replacing the coefficients by a reference costs quadratic errors** (X155 §1: "Replacing
 coefficients in the strain equations for `v` by a rotational reference determined by the
 solution itself costs quadratic errors"). For any field `B_*` and scalar `ψ`,
 `|(𝓛_v g)(B_*, w) + h dψ(w)| ≤ (2 |Dv| |B - B_*| + |h| |∇Ψ - ∇ψ|) |w|`. -/
-theorem ZeroJoinSetting.strain_reference_error
-    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {Bs : E3 → E3} {ψ : E3 → ℝ} :
+theorem JoinSetting.strain_reference_error
+    (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) {Bs : E3 → E3} {ψ : E3 → ℝ} :
     ∀ x ∈ V, ∀ w : E3,
       |inner ℝ (fderiv ℝ (K - rotationField o e) x (Bs x)) w +
           inner ℝ (Bs x) (fderiv ℝ (K - rotationField o e) x w) +
@@ -182,8 +205,8 @@ theorem ZeroJoinSetting.strain_reference_error
 
 /-- **Reconstruction of the field** (X155 §1: "`B = (K × ∇Ψ + A(Ψ) K)/|K|²`"):
 `|K|² B = K × ∇Ψ + A K` on `V`. -/
-theorem ZeroJoinSetting.field_reconstruction
-    (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+theorem JoinSetting.field_reconstruction
+    (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∀ x ∈ V, ‖K x‖ ^ 2 • B x = cross (K x) (gradient Ψ x) + A (s x) • K x := by
   intro x hx
   rw [h.action.primitive.gradient_eq x hx, cross_cross_eq, ← h.action.pairing x hx,

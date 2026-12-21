@@ -85,18 +85,6 @@ theorem val_sum_le (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1) (b : ℤ →
   rw [map_mul]
   exact (mul_le_of_le_one_left zero_le (hv _)).trans (a.val_phase_le v hv hi)
 
-/-- Clearing the poles of a residual also clears those of each phase.
-No condition is imposed on the order of q beyond regularity. -/
-theorem val_scaled (hv : ∀ c : ℂ, v (algebraMap ℂ K c) ≤ 1)
-    {q : K} (hq : v q ≤ 1) (hN : v (q * a.value) ≤ 1) {i : ℤ} (hi : i ∈ a.support) :
-    v (q * a.phase i) ≤ 1 := by
-  rw [map_mul]
-  rw [map_mul] at hN
-  refine (mul_le_mul_of_nonneg_left (a.val_phase_le v hv hi) zero_le).trans ?_
-  rcases le_total 1 (v a.value) with h | h
-  · rwa [max_eq_right h]
-  · rwa [max_eq_left h, mul_one]
-
 end Spectrum
 
 end

@@ -35,7 +35,7 @@ end
 
 namespace Point
 
-variable (b : Point)
+variable (b : Point 0)
 
 theorem rN : b.Rel (b.t*b.r) (fun x => inner ℝ b.f.e (b.f.N x)) :=
   (b.rt.mul b.rr).congr (contDiffOn_const.inner ℝ b.reg.smooth_N)

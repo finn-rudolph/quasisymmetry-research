@@ -99,10 +99,6 @@ theorem highOrder_v : HighOrder 1 v := highOrder_X 1
 theorem highOrder_u_pow (n : ℕ) : HighOrder n (u ^ n) := by
   simpa using highOrder_u.pow n
 
-theorem highOrder_C_mul {k : ℕ} {P : Poly} (c : ℝ → ℝ) (hP : HighOrder k P) :
-    HighOrder k (C c * P) :=
-  hP.mul_left _
-
 theorem highOrder_du {k : ℕ} {P : Poly} (hP : HighOrder (k + 1) P) : HighOrder k (du P) := by
   classical
   intro e he
@@ -123,10 +119,6 @@ theorem coeff_D (P : Poly) (e : Fin 2 →₀ ℕ) : (D P).coeff e = deriv (P.coe
   · rfl
   · rw [notMem_support_iff.mp h]
     exact (deriv_const' (0 : ℝ)).symm
-
-theorem highOrder_D {k : ℕ} {P : Poly} (hP : HighOrder k P) : HighOrder k (D P) := fun e he => by
-  rw [coeff_D, hP e he]
-  exact deriv_const' (0 : ℝ)
 
 /-- `D` of a polynomial whose low coefficients are constant functions has high order. -/
 theorem highOrder_D_of_const {k : ℕ} {P : Poly}

@@ -173,39 +173,4 @@ theorem closedFrenetCircle_orbit (Γ : Set E3) (o e : E3) (r : ℝ) (hΓ : IsAxi
         have : (2 : ℝ) • cross e (η 0 - o) = 0 := by rw [two_smul]; nth_rewrite 2 [← heq]; simp
         exact (smul_eq_zero.mp this).resolve_left two_ne_zero)
 
-/-- Stronger form of the corollary: the orbit is the unit-speed Rodrigues rotation about the selected
-normal, `η v = rotatePoint o n v (η 0)` with `n = ±e`, and `K x = n × (x - o)` on the circle. -/
-theorem constantSpeedOrbit_eq_rotatePoint {Γ : Set E3} {o e : E3} {r : ℝ}
-    (hΓ : IsAxisCircle Γ o e r) {K : E3 → E3} {η : ℝ → E3} {c : ℝ}
-    (hη : IsConstantSpeedOrbit Γ K η c) :
-    ∃ n : E3, (n = e ∨ n = -e) ∧ (∀ x ∈ Γ, K x = cross n (x - o)) ∧
-      ∀ v, η v = rotatePoint o n v (η 0) := by
-  obtain ⟨ω, hω, -, hvel, hparam⟩ := constantSpeedOrbit_core hΓ hη
-  obtain ⟨he, hr, hΓeq⟩ := hΓ
-  have h0 : inner ℝ (η 0 - o) e = 0 := by
-    have hv : η 0 ∈ Γ := hη.image ▸ Set.mem_range_self 0
-    rw [hΓeq] at hv
-    exact hv.1
-  refine ⟨ω • e, ?_, ?_, ?_⟩
-  · rcases hω with h | h
-    · left; rw [h, one_smul]
-    · right; rw [h, neg_one_smul]
-  · intro x hx
-    rw [← hη.image] at hx
-    obtain ⟨v, rfl⟩ := hx
-    rw [← hη.velocity v, hvel v, cross_smul_left']
-  · intro v
-    have hrot : rotatePoint o (ω • e) v (η 0) =
-        o + (Real.cos (ω * v) • (η 0 - o) + Real.sin (ω * v) • cross e (η 0 - o)) := by
-      unfold rotatePoint rotateVector
-      rw [inner_smul_right, h0, mul_zero, mul_zero, zero_smul, add_zero, cross_smul_left',
-        smul_smul]
-      rcases hω with h | h
-      · rw [h]
-        simp
-      · rw [h]
-        simp [Real.cos_neg, Real.sin_neg]
-    rw [hrot, ← hparam v]
-    abel
-
 end QS

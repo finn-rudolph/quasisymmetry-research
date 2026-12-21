@@ -1,0 +1,33 @@
+⚠ [5875/5887] Built QS.Proofs.IsodynamicJoinGeometry (13s)
+⚠ [5878/5935] Built QS.Proofs.IsodynamicJoinShearTransfer (27s)
+✔ [6421/6525] Built QS.Proofs.JoinInterpolation (2.9s)
+✔ [6512/6651] Built QS.Proofs.IsodynamicJoinGlue (20s)
+✔ [6639/6667] Built QS.Proofs.IsodynamicJoinInputs (6.0s)
+✔ [6642/6669] Built QS.Proofs.ZeroJoinHighTrace (2.5s)
+✔ [6653/6689] Built QS.Proofs.ZeroJoinHighBasic (3.0s)
+✔ [6676/6749] Built QS.Proofs.IsodynamicFixedModesCore (8.2s)
+✔ [6739/6749] Built QS.Proofs.IsoTestTower (4.8s)
+✔ [6748/6749] Built QS.Proofs.IsodynamicJoinTests (1.2s)
+Build completed successfully (6749 jobs).
+	Command being timed: "swarm/sw lean-pressure X326 lake build QS.Proofs.IsodynamicJoinGeometry QS.Proofs.IsodynamicJoinShearTransfer QS.Proofs.IsodynamicJoinGlue QS.Proofs.IsodynamicFixedModesCore QS.Proofs.IsodynamicJoinTests QS.Proofs.IsodynamicJoinInputs QS.Proofs.IsoTestTower QS.Proofs.ZeroJoinHighTrace QS.Proofs.ZeroJoinHighBasic QS.Proofs.JoinInterpolation"
+	User time (seconds): 140.83
+	System time (seconds): 8.52
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.89
+	Maximum resident set size (kbytes): 1999904
+	Exit status: 0
+Proof modules rebuilt  10
+Sum of rounded Lake module times  88.60 s
+First to last trace completion  77 s
+Sampled maxima in KiB per process, sorted by high water mark
+Module VmHWM RssAnon RssFile
+IsodynamicJoinShearTransfer 1999960 752976 1246984
+IsodynamicJoinGeometry 1575400 334596 1240804
+IsoTestTower 1505872 241184 1264688
+ZeroJoinHighBasic 1480352 220328 1260024
+IsodynamicJoinGlue 1472100 213888 1258536
+ZeroJoinHighTrace 1460916 204148 1256768
+IsodynamicFixedModesCore 1443984 191412 1252620
+IsodynamicJoinInputs 1432892 183904 1248988
+IsodynamicJoinTests 1391748 155732 1236016
+JoinInterpolation 1301816 182208 1119608
+lake 886352 115892 770508

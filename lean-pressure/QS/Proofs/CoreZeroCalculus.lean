@@ -21,24 +21,10 @@ open Set Filter Topology Asymptotics
 
 noncomputable section
 
-
 variable {a b c d : Q}
 
 theorem times_left : (0 : ℝ) ∈ times := ⟨le_rfl,period_pos.le⟩
 theorem times_right : period ∈ times := ⟨period_pos.le,le_rfl⟩
-
-theorem small_start {f : Signal} (h : Small f) :
-    Tendsto (fun n => f (n,0)) atTop (𝓝 0) := by
-  apply Metric.tendsto_nhds.mpr
-  intro ε he
-  filter_upwards [h.event (half_pos he)] with n hn
-  simpa [Real.norm_eq_abs] using (hn 0 times_left).trans_lt (half_lt_self he)
-
-theorem Start.rep (h : Start a) {f : signals} (hf : cl f = a) :
-    Tendsto (fun n => f.val (n,0)) atTop (𝓝 0) := by
-  obtain ⟨g,hg,k⟩ := h
-  have z := (small_start ((cl_eq f g).mp (hf.trans hg.symm))).add k
-  simpa only [Pi.sub_apply,sub_add_cancel,zero_add] using z
 
 theorem Start.add (h : Start a) (k : Start b) : Start (a+b) := by
   obtain ⟨f,rfl,hf⟩ := h

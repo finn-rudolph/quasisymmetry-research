@@ -154,13 +154,12 @@ private theorem nonzero (h : Arc d J .full A w l₀ U V) (hne : J.Nonempty)
     have hl' : eval (base d A w U V) (fifthPoly coeffL) = 0 := by
       rw [eval_fifthPoly h (by decide +kernel)]
       exact (div_eq_zero_iff.mp hl).resolve_right (by norm_num)
-    have r := p5Rows h hp checks2 checks3 checks4
+    have r := p5Rows h hp checks2 checks3 (four_ok h) checks4
     have e := early h hne hj hc r
     have hf := third_pole h hne hj r e
     obtain ⟨hd, hH, hL⟩ := late h hne hj r e hf hh' hl'
     apply regular_tests_excluded A w d.profiles.I₂ V h.conic.2.1 h.conic.2.2.1 (branches h hne hc e)
-    · exact (eval_below _ _ 5 rawF (by decide +kernel)
-        (by intro i hi; interval_cases i <;> rfl)).trans hf
+    · exact (eval_unitPoint d A w U V [V] rawF (by decide +kernel)).trans hf
     · exact (arith_eval h (p := rawD) (by decide +kernel)).trans hd
     · exact (arith_eval h (p := Hreg) (by decide +kernel)).trans hH
     · exact (arith_eval h (p := L83) (by decide +kernel)).trans hL

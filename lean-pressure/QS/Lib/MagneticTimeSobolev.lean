@@ -629,18 +629,6 @@ private theorem l2N_mul_le (hR : closedBall x₀ R ⊆ U) {f g : E3 → ℝ} (hf
     _ = S * Real.sqrt (∫ y in closedBall x₀ (min r R), g y ^ 2) := by
       rw [Real.sqrt_mul (sq_nonneg S), Real.sqrt_sq hS]
 
-private theorem supN_congr (hU : IsOpen U) (hR : closedBall x₀ R ⊆ U) (k : ℕ) (r : ℝ)
-    {f g : E3 → ℝ} (h : EqOn f g U) : supN x₀ R k r f = supN x₀ R k r g := by
-  induction k generalizing f g with
-  | zero =>
-    rw [supN_zero', supN_zero']
-    congr 1
-    exact image_congr fun y hy => by simp only [h (ball_sub hR r hy)]
-  | succ k ih =>
-    rw [supN_succ', supN_succ', ih h]
-    congr 1
-    exact Finset.sum_congr rfl fun c _ => ih (eqOn_deriv hU h c)
-
 /-- The product rule `∂_c (f g) = ∂_c f · g + f · ∂_c g` on `U`. -/
 private theorem eqOn_mul_deriv (hU : IsOpen U) {f g : E3 → ℝ} (hf : ContDiffOn ℝ ∞ f U)
     (hg : ContDiffOn ℝ ∞ g U) (c : Fin 3) :

@@ -70,7 +70,7 @@ theorem add (h : Reads m f x) (k : Reads m g y) : Reads m (f+g) (x.add y) := by
     exact h.reg.add k.reg
   all_goals simp only [scaled_add,coeff_add,h.a,h.b,h.c,h.d,k.a,k.b,k.c,k.d,Four.add]
 
--- The convolution as in ParticularAlgTangent, now for all four slots.
+-- Compute the product coefficients in all four slots by convolution.
 private theorem conv (hf : QS.ParticularAlg.Fast.Regular f)
     (hg : QS.ParticularAlg.Fast.Regular g) (i : ℕ) :
     (f*g).coeff i = ∑ j ∈ Finset.range (i+1), f.coeff j * g.coeff ((i-j:ℕ):ℤ) := by

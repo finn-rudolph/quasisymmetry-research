@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.QuarticRigidityRaw
+public import QS.Lib.QuarticExampleChart
 import QS.Lib.PressureRowModelVars
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -22,41 +23,7 @@ open scoped ContDiff
 
 noncomputable section
 
-def z (d : PressureData) (w l : ℝ) := -(deriv d.k l) / w
-
-def vars (d : PressureData) (A w : ℝ) (i : ℕ) (l : ℝ) :=
-  if i = 0 then d.k l else if i = 1 then (d.k l)⁻¹ else if i = 6 then z d w l
-  else if i < 12 then
-    match i with
-    | 2 => w
-    | 3 => w⁻¹
-    | 4 => d.profiles.n⁻¹
-    | 5 => A
-    | 7 => d.profiles.I₆
-    | 8 => d.profiles.pp4
-    | 9 => A⁻¹
-    | _ => 0
-  else value d.profiles i
-
-def rates : List (ℕ × CPoly) :=
-  [(0, [(-1, 256 ^ 2 + 256 ^ 6)]),
-   (1, [(1, 256 ^ 1 + 256 ^ 1 + 256 ^ 2 + 256 ^ 6)]),
-   (6, [(1, 256 ^ 0 + 256 ^ 2), (-1, 256 ^ 1 + 256 ^ 1 + 256 ^ 1 + 256 ^ 2)])]
-
-def consts : List ℕ := [2, 3, 4, 5] ++ (List.range 57).map (7 + ·)
-
-def sig : CPoly := [(-1, 256 ^ 1 + 256 ^ 6)]
-
-def tau : ℕ → OTab
-  | 1 => cO [(-1, 256 ^ 1 + 256 ^ 1 + 256 ^ 2), (1, 256 ^ 12)]
-  | _ => cstO 2 [(-1, 256 ^ 0 + 256 ^ 0 + 256 ^ 2), (-3, 256 ^ 1 + 256 ^ 1 + 256 ^ 2),
-      (-1, 256 ^ 2 + 256 ^ 6 + 256 ^ 6), (2, 256 ^ 12)]
-
 variable {d : PressureData} {J : Set ℝ} {A w a l₀ : ℝ}
-
-theorem eta_eq (d : PressureData) (w l : ℝ) : η d w l = d.k l * z d w l := by
-  unfold η z
-  ring
 
 theorem relation (h : ConicInput d J a A w l₀) {l : ℝ} (hl : l ∈ J) :
     z d w l ^ 2 + d.k l ^ 2 + (d.k l)⁻¹ ^ 2 = 2 * A := by
@@ -68,11 +35,6 @@ theorem relation (h : ConicInput d J a A w l₀) {l : ℝ} (hl : l ∈ J) :
 
 theorem z_smooth (h : ConicInput d J a A w l₀) : ContDiffOn ℝ ∞ (z d w) J :=
   (PressureRowModel.contDiffOn_iterate_deriv h.regular.isOpen h.regular.curvature 1).neg.div_const w
-
-theorem dk (d : PressureData) {w : ℝ} (hw : w ≠ 0) (l : ℝ) :
-    deriv d.k l = -(w * z d w l) := by
-  unfold z
-  field_simp
 
 theorem dz (h : ConicInput d J a A w l₀) {l : ℝ} (hl : l ∈ J) :
     deriv (z d w) l = w * (d.k l - (d.k l)⁻¹ ^ 3) := by

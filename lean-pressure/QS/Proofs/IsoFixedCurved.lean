@@ -1,6 +1,7 @@
 module
 
-public import QS.Proofs.IsoFixedSelect
+public import QS.Proofs.ZeroJoinFixedSelect
+public import QS.Proofs.IsoFixedTransport
 import QS.Lib.FrenetCross
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.LinearCombination
@@ -13,13 +14,13 @@ needed. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale
+namespace QS.Meridian.Fixed.Scale
 
 open Filter Topology
 open High (terms)
 open scoped ContDiff
 
-variable {b : Scale} {x : E3}
+variable {b : Scale .nonzero} {x : E3}
 
 /-- D log ρ applied to the radial displacement is 1. -/
 theorem radial (hx : x ∈ b.U) :
@@ -39,10 +40,10 @@ theorem radial (hx : x ∈ b.U) :
   rw [sub_smul, one_smul]
   exact sub_eq_zero.mpr hd.symm
 
-noncomputable def radialTest (b : Scale) (z : E3) :=
+noncomputable def radialTest (b : Scale .nonzero) (z : E3) :=
   b.f.b z * inner ℝ (z - b.f.o) (b.f.T z)
 
-theorem radialTest_smooth (b : Scale) : ContDiffOn ℝ ∞ b.radialTest b.U :=
+theorem radialTest_smooth (b : Scale .nonzero) : ContDiffOn ℝ ∞ b.radialTest b.U :=
   b.reg.smooth_b.mul ((contDiffOn_id.sub contDiffOn_const).inner ℝ b.reg.smooth_T)
 
 theorem radialTest_diff (hx : x ∈ b.U) :
@@ -74,7 +75,7 @@ theorem nonzero_at_critical (hd : along b.f.T b.radialTest p.point = 0) :
     linear_combination h - b.f.η p.point * (radial p.inside)
   linarith [eta_nn p.inside]
 
-theorem curved (m : Marker b) :
+theorem curved_slice (m : Marker b ℂ) :
     ∃ q : b.Pick, m.lim q = m.lim p ∧ (terms b.f).β q.point ≠ 0 := by
   obtain ⟨q, -, he, hm⟩ := p.critical m (r := fun _ => b.radialTest) (fun _ => b.radialTest_smooth)
   refine ⟨q,he,q.nonzero_at_critical ?_⟩
@@ -83,4 +84,4 @@ theorem curved (m : Marker b) :
     (tendsto_const_nhds.congr' (hm.mono fun _ h => h.2.symm))
 
 end Pick
-end QS.Meridian.IsoFixed.Scale
+end QS.Meridian.Fixed.Scale

@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.ZeroJoinMeridianCollar
+public import QS.Proofs.JoinInterpolation
 import QS.Proofs.ZeroJoinShrink
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
@@ -28,9 +29,7 @@ structure Slabs (S C U : Set E3) (D : ℝ → Set E3) : Prop where
   subset : ∀ ε, D ε ⊆ C
   reach : ∃ M > 0, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ x ∈ D ε,
     ∃ z ∈ S, ‖x - z‖ ≤ M * ε ∧ segment ℝ z x ⊆ C
-  cone : ∃ M > 0, ∃ δ > 0, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ x ∈ D ε,
-    ∃ v : E3, ‖v‖ ≤ M ∧ ∀ w : E3, ‖w‖ ≤ δ → ∀ t ∈ Icc 0 (ε / 4),
-      segment ℝ x (x + t • (v + w)) ⊆ D ε
+  cone : JoinInterpolation.Cone D
 
 private theorem segment_param {x v : E3} {t : ℝ} {C : Set E3}
     (hp : ∀ θ ∈ Icc (0 : ℝ) 1, x + (θ * t) • v ∈ C) :
@@ -103,7 +102,6 @@ theorem Regular.straight_segments {f : Meridian} {U S : Set E3} (h : f.Regular U
     simpa using ((hasDerivAt_id' t).smul_const (f.X x + w)).const_add x
   exact (h.diff h.smooth (hin hm.1)).hasFDerivAt.comp_hasDerivAt t hline
 
-
 private theorem travel {x v : E3} {ψ : E3 → ℝ} {δ : ℝ} {C : Set E3}
     (h : ∀ t : ℝ, |t| ≤ δ → x + t • v ∈ C ∧
       ∃ d ∈ Ioo (1 / 2 : ℝ) 2, HasDerivAt (fun s : ℝ => ψ (x + s • v)) d t)
@@ -165,7 +163,6 @@ private theorem longer_side {x v : E3} {ψ : E3 → ℝ} {δ ε a b : ℝ} {C : 
     exact ⟨(h _ hw' _ (by rw [abs_neg, abs_of_nonneg h₁]; exact h₃)).1,
       by linarith [hn.1], by linarith [hx.2, hn.2]⟩
 
-
 /-- A single regular collar gives the higher derivative geometry on both sides.
 The two possible intervals in flux are [c,c+ε] and [c-ε,c]. -/
 theorem Regular.slabs {f : Meridian} {U S : Set E3} {c r : ℝ} {D : ℝ → Set E3}
@@ -212,7 +209,7 @@ theorem Regular.slabs {f : Meridian} {U S : Set E3} {c r : ℝ} {D : ℝ → Set
 
 end QS.Meridian
 
-namespace QS.ZeroJoinSetting
+namespace QS.JoinSetting
 
 open Set Metric Filter Topology
 
@@ -220,9 +217,9 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
 /-- The geometry used for (1), with the radius and sign quantifiers of the two mode lemmas. -/
-theorem meridian_slabs (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem meridian_slabs (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ (α : ℝ → ℝ) (U : Set E3), α c = 0 ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
+    ∃ (α : ℝ → ℝ) (U : Set E3), α c = A t₀ ∧ (Meridian.reference o e Ψ α).Adapted U V Ψ s A ∧
       ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
         Meridian.Slabs (leaf V s t₀) (cthickening r (leaf V s t₀)) U
           (joinSlab (leaf V s t₀) o e Ψ c r τ) := by
@@ -252,4 +249,4 @@ theorem meridian_slabs (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
       with ε hε (he' : ε < ε₁)
     exact hsub ε ⟨hε, he'.le⟩
 
-end QS.ZeroJoinSetting
+end QS.JoinSetting

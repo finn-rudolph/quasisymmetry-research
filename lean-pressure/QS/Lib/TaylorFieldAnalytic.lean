@@ -15,9 +15,6 @@ A formal identity at a real center `s₀` holds for the germ at `s₀` only when
 determined by its Taylor series. This file isolates exactly what passes from formal identities
 to an arc.
 
-* Pointwise conclusions need nothing: the constant coefficient of `taylorSeries f s₀` is `f s₀`
-  (`eq_zero_of_taylorSeries_eq_zero`). If the formal identity holds at **every** center of an
-  arc, the function vanishes on the arc (`eqOn_zero_of_forall_taylorSeries_eq_zero`).
 * One center suffices for real-analytic data on a connected arc (`taylorSeries_eq_zero_iff`,
   `eqOn_zero_of_taylorSeries_eq_zero`: Mathlib's analytic order and identity theorem).
 * Polynomial expressions of smooth (resp. analytic) data have as Taylor series the polynomial
@@ -32,11 +29,6 @@ open PowerSeries Filter Topology
 open scoped ContDiff
 
 variable {𝕜 : Type*} [RCLike 𝕜] {f : ℝ → 𝕜} {s₀ : ℝ}
-
-/-- If the Taylor series vanishes at every point of a set, so does the function. -/
-theorem eqOn_zero_of_forall_taylorSeries_eq_zero {U : Set ℝ}
-    (h : ∀ s ∈ U, taylorSeries f s = 0) : Set.EqOn f 0 U :=
-  fun s hs => eq_zero_of_taylorSeries_eq_zero (h s hs)
 
 /-- For a function analytic at `s₀`, the Taylor series vanishes iff the germ vanishes. -/
 theorem taylorSeries_eq_zero_iff (hf : AnalyticAt ℝ f s₀) :
@@ -100,17 +92,5 @@ theorem analyticAt_eval (q : MvPolynomial σ 𝕜) {F : σ → ℝ → 𝕜} (hF
   | mul_X p n hp =>
     simp only [map_mul, MvPolynomial.eval_X]
     exact hp.mul (hF n)
-
-/-- A polynomial relation between real-analytic functions on a connected set holds on the whole
-set as soon as it holds formally at one center. -/
-theorem eqOn_eval_of_formal {U : Set ℝ} (q : MvPolynomial σ 𝕜) {F : σ → ℝ → 𝕜}
-    (hF : ∀ i, AnalyticOnNhd ℝ (F i) U) (hU : IsPreconnected U) (h₀ : s₀ ∈ U)
-    (h : MvPolynomial.eval₂ C (fun i => taylorSeries (F i) s₀) q = 0) :
-    ∀ s ∈ U, MvPolynomial.eval (fun i => F i s) q = 0 := by
-  have hA : AnalyticOnNhd ℝ (fun s => MvPolynomial.eval (fun i => F i s) q) U :=
-    fun s hs => analyticAt_eval q fun i => hF i s hs
-  have hT : taylorSeries (fun s => MvPolynomial.eval (fun i => F i s) q) s₀ = 0 := by
-    rw [taylorSeries_eval q fun i => (hF i s₀ h₀).contDiffAt, h]
-  exact eqOn_zero_of_taylorSeries_eq_zero hA hU h₀ hT
 
 end QS.TaylorField

@@ -17,7 +17,7 @@ namespace QS.Meridian.High
 open Set
 open scoped ContDiff
 
-theorem Inflection.impossible {j : Join} (h : Inflection j)
+theorem Inflection.impossible {j : Join 0} (h : Inflection j)
     (hl : HasAngularLeaves j.V j.B j.s j.I) : False := by
   obtain ⟨z,hz,_⟩ := j.varying hl
   obtain ⟨x,hx,hm⟩ := j.compact.exists_isMaxOn ⟨z,hz⟩ (j.reg.smooth_b.continuousOn.mono j.inside)
@@ -43,7 +43,7 @@ theorem Inflection.impossible {j : Join} (h : Inflection j)
 
 namespace Point
 
-theorem View.exclude {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K)
+theorem View.exclude {b : Point 0} {K : Type} [Field K] [CharZero K] (v : b.View K)
     (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.join.I) :
     b.data.obs b.T ≠ 0 := by
   intro he
@@ -57,7 +57,7 @@ theorem View.exclude {b : Point} {K : Type} [Field K] [CharZero K] (v : b.View K
   obtain ⟨law⟩ := v.laws hc h h₁
   exact law.impossible hl
 
-theorem second (b : Point) (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.join.I) :
+theorem second (b : Point 0) (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.join.I) :
     b.data.obs b.T ≠ 0 := by
   let hd := b.arc.domain
   let hc := b.arc.charZero
@@ -67,10 +67,10 @@ theorem second (b : Point) (hl : HasAngularLeaves b.join.V b.join.B b.join.s b.j
 
 end Point
 
-theorem Join.obs_visible {b : Join} {x : E3} (hx : x ∈ b.S)
+theorem Join.obs_visible {b : Join 0} {x : E3} (hx : x ∈ b.S)
     (hl : HasAngularLeaves b.V b.B b.s b.I) :
     Visible b.f x ((terms b.f).obs (along b.f.T)) :=
-  let a : Point := ⟨b,x,hx⟩
+  let a : Point 0 := ⟨b,x,hx⟩
   a.pair.obs.visible.mp (a.second hl)
 
 end QS.Meridian.High

@@ -23,13 +23,10 @@ import QS.Proofs.AngularAssemblyAxis
 * `localThenPropagate`: 40 on the same core data gives a signed normal `n = ±e`,
   `K = R` on `Γ` and on every level below a cutoff; 35 carries this, with the same
   `o, n`, to every level of `I` and gives the band symmetry.
-* `rotation` (route 1): `K = R` on all of `U`, so the action is the rotation on `U`
+* `rotation`: `K = R` on all of `U`, so the action is the rotation on `U`
   (`flow_eq_rotatePoint`), which gives the symmetry on `U`, the axis included.
-* `rotationUnion` (route 2): the band symmetry joined with the axis symmetry of
-  `AngularAssemblyAxis`.
 * `strong`: the internal form, with the action identified on the whole solid.
-* `angularRigidity_of_parts`: the implication; `AngularRigidity.proof` applies it.
-  `angularRigidity_of_parts_union` is the same implication through route 2. -/
+* `AngularRigidity.proof` applies `angularRigidity_of_parts`. -/
 
 public section
 
@@ -95,7 +92,7 @@ theorem eqOn_solid {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set �
   · have hv : x ∈ U \ Γ := ⟨hx, hΓ⟩
     exact full (s x) (fill.label.image_eq ▸ Set.mem_image_of_mem s hv) ⟨hv, rfl⟩
 
-/-- Route 1 (M235's): with `K = R` on all of `U` the action on `U` is the rotation
+/-- With `K = R` on all of `U` the action on `U` is the rotation
 (`flow_eq_rotatePoint`), which preserves `U`, the field on `U` (`field_invariant` of
 the core data, `Γ` included) and every level. The axis symmetry follows. -/
 theorem rotation (localRotation : CircleRotation) (propagate : PropagateRotation)
@@ -113,22 +110,6 @@ theorem rotation (localRotation : CircleRotation) (propagate : PropagateRotation
   have flow := flow_eq_rotatePoint core.extended.action oriented.1 hK
   exact ⟨n, sign, oriented, hK, flow, isRotationSymmetry_of_core fill.equilibrium.isOpen core
     oriented.1 hK, image_axis core fill.axis.1 (fun x hx => flow x (fill.axis.1 hx))⟩
-
-/-- Route 2 (X185, application step 6): the band symmetry of 35 joined with the axis
-symmetry, which uses only `K = R` on `Γ` from 40 and the core clauses (orbit,
-generator, velocity). Neither `K = R` off the core levels nor `field_invariant`
-at `Γ` enters. -/
-theorem rotationUnion (localRotation : CircleRotation) (propagate : PropagateRotation)
-    {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ}
-    (fill : IsAngularFilling U Γ B p s I)
-    {Φ : ℝ → E3 → E3} {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {F₀ A₀ Ψ₀ : ℝ}
-    (core : HasCoreData U Γ B p s I Φ K Ψ A a F₀ A₀ Ψ₀)
-    {o e : E3} {r : ℝ} (circle : IsAxisCircle Γ o e r) :
-    ∃ n : E3, (n = e ∨ n = -e) ∧ IsAxisCircle Γ o n r ∧ IsRotationSymmetry U Γ B s I o n := by
-  obtain ⟨n, sign, oriented, axis, -, band⟩ :=
-    localThenPropagate localRotation propagate fill core circle
-  exact ⟨n, sign, oriented, symmetry_union fill.axis.1 band
-    (axis_symmetry core fill.axis.1 oriented.1 axis)⟩
 
 /-- The internal form of 41: core data whose action is the rotation about the axis
 circle on the whole solid. -/
@@ -158,17 +139,5 @@ theorem angularRigidity_of_parts (action : RegularAngularAction)
   obtain ⟨-, -, -, -, -, -, -, -, -, o, e, r, circle, -, -, symm, -⟩ :=
     AngularAssembly.strong action extension ranks zero one two localRotation propagate fill
   exact ⟨o, e, r, circle, symm⟩
-
-/-- The same implication through route 2, as a cross-check of the union with the band. -/
-theorem angularRigidity_of_parts_union (action : RegularAngularAction)
-    (extension : CoreActionExtension) (ranks : PrimitiveRanks) (zero : ZeroHessianCircle)
-    (one : RankOneCircle) (two : DefiniteCircle) (localRotation : CircleRotation)
-    (propagate : PropagateRotation) : AngularRigidity := by
-  intro U Γ B p s I fill
-  obtain ⟨Φ, K, Ψ, A, a, F₀, A₀, Ψ₀, core⟩ := AngularAssembly.coreData action extension fill
-  obtain ⟨o, e, r, circle⟩ := AngularAssembly.axisCircle ranks zero one two fill core
-  obtain ⟨n, -, oriented, symm⟩ :=
-    AngularAssembly.rotationUnion localRotation propagate fill core circle
-  exact ⟨o, n, r, oriented, symm⟩
 
 end QS

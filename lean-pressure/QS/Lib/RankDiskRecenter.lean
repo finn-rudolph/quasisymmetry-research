@@ -26,8 +26,6 @@ set_option linter.unusedTactic false
 /-- The linear shape `(x, z, 0)`. -/
 def U₁ : Triple := ⟨u, v, 0⟩
 
-theorem shape_one (d : Data) : d.shape 1 = U₁ := rfl
-
 /-- Tangent solve at degree two. -/
 def w₂ (d : Data) : Poly :=
   scalar (1 / ((2 : ℕ) : ℝ)) * degreePart (u * d.E₁ U₁ + v * d.E₂ U₁) 2
@@ -41,8 +39,6 @@ def Z₂ (d : Data) : Triple := ⟨u + n₂ d, v, 0 - w₂ d⟩
 
 /-- Binormal solve at degree two. -/
 def l₂ (d : Data) : Poly := integralV (degreePart (d.areaResidual (Z₂ d)) (2 - 1))
-
-theorem before_two (d : Data) : d.before 2 = ⟨u + n₂ d, v - l₂ d, 0 - w₂ d⟩ := rfl
 
 theorem U₁_N : U₁.N = u := rfl
 theorem U₁_L : U₁.L = v := rfl

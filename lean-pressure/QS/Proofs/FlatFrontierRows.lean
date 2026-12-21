@@ -6,11 +6,9 @@ public import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
-/-! Lane M310, B4.5 sub-companion R, layer A: the rows (4) with forcing and their consequences
-A1–A5 (the constraint (6), `P e`, `X e`, `P s`, `P r`, `P w`), as exact identities in a commutative
-ring with two derivations. Source: M288 `rows_identities.md` §2 and its generated file
-`swarm/M288/lean/FlatRows.lean` (commit 522e188, compiled by the M288 referee; see M288 REVIEW),
-here as a module of the pressure package with unchanged statements and proofs.
+/-! B4.5, layer A of R. The forced rows (4) and formulas for `c P e`, `X e`, `P s`, `P r`
+and `P w` hold in a commutative ring with two derivations.
+Adapted from M288 `rows_identities.md` §2 and `swarm/M288/lean/FlatRows.lean`.
 Names follow `QS.Meridian.High.Data` (ZeroJoinHighSystem); the variables are unscaled, `D = i n`
 is a field of `Data`, and the rows carry forcing terms `φ₁..φ₄, φh`. -/
 
@@ -103,16 +101,6 @@ theorem T_one : p.T 1 = 0 := by
   simp only [mul_one, one_mul] at h
   linear_combination -h
 
-theorem Xci : p.X g.ci = -(g.ci*g.ci*p.X g.c) := by
-  have h := congrArg p.X p.inv
-  rw [p.Xmul, p.X_one] at h
-  linear_combination g.ci*h - (p.X g.ci)*p.inv
-
-theorem Tci : p.T g.ci = g.ci*g.ci*g.jd := by
-  have h := congrArg p.T p.inv
-  rw [p.Tmul, p.T_one, p.jd] at h
-  linear_combination g.ci*h - (p.T g.ci)*p.inv
-
 end Frame
 
 namespace Rows
@@ -134,20 +122,6 @@ theorem cPe : g.c*p.P z.e =
   linear_combination
     (-1)*h + (g.α)*q.Xy + (g.β)*q.Xd + (g.A*g.H*g.c)*q.Xu + (-g.jy)*q.Py + (-g.ju)*q.Pu + (-g.jd)*q.Pd +
     (-g.δ)*q.Ph
-
-/-- A1: P e = J D u + γ B D d + M D y + α e + A H s + H h + ci (ε_y y + ε_d d + ε_u u + S_e). -/
-theorem Pe : p.P z.e =
-      g.H*z.h + g.ci*(p.X z.φ₁) + g.α*z.e - g.ci*(p.P z.φ₃) + g.A*g.H*z.s + g.A*(p.X g.H)*z.u + g.H*(p.X
-      g.A)*z.u + g.ci*(p.X g.α)*z.y + g.ci*(p.X g.β)*z.d + g.α*g.ci*z.φ₃ + g.β*g.ci*z.φ₄ - g.ci*(p.T
-      g.jd)*z.d - g.ci*(p.T g.ju)*z.u - g.ci*(p.T g.jy)*z.y - g.ci*g.δ*z.φh - g.ci*g.ju*z.φ₂ -
-      g.ci*g.jy*z.φ₁ - g.ci*g.κ*z.φ₁ + g.α*g.ci*g.jd*z.d + g.α*g.ci*g.ju*z.u + g.β*g.ci*g.ld*z.d +
-      g.β*g.ci*g.lu*z.u + g.β*g.ci*g.ly*z.y - g.A*g.H*g.jy*z.u - g.A*g.H*g.κ*z.u - g.D*g.ci*g.m*z.y -
-      g.α*g.ci*g.κ*z.y - g.β*g.ci*g.jy*z.d - g.β*g.ci*g.κ*z.d - g.ci*g.ju*g.pd*z.d - g.ci*g.ju*g.pu*z.u -
-      g.ci*g.ju*g.py*z.y + g.A*g.H*g.ci*(p.X g.c)*z.u + g.D*g.β*g.ci*g.f*z.u - g.B*g.D*g.ci*g.ju*z.y +
-      g.A*g.B*g.D*g.H*g.c*z.d := by
-  linear_combination
-    (g.ci)*cPe q + (-(p.P z.e) + g.H*z.h + g.α*z.e + g.A*g.H*z.s + g.A*(p.X g.H)*z.u + g.H*(p.X g.A)*z.u
-    - g.A*g.H*g.jy*z.u - g.A*g.H*g.κ*z.u + g.A*g.B*g.D*g.H*g.c*z.d)*p.inv
 
 /-- A2: X e = f B D² y + D ((f py + lu B) y + U₁ d + U₂ u) + ν_y y + ν_d d + ν_u u + (ld + κ) e + S_x. -/
 theorem Xe : p.X z.e =
@@ -174,99 +148,6 @@ theorem Ps : p.P z.s =
   simp only [map_add, p.Xmul, p.Pmul, p.Tmul, p.TD, p.XD, p.jd] at h
   linear_combination
     (-1)*h + (g.py + g.B*g.D)*q.Xy + (g.pd)*q.Xd + (g.pu)*q.Xu + (-g.B*g.D*g.c)*q.Pd
-
-/-- A4, the constraint (6): H w + Σ k_x x + S_0 = 0, every coefficient explicit. No r, no inverse of A. -/
-theorem constraint :
-      -(p.P (p.P z.φ₄)) + g.H*z.w + g.α*(p.P z.φ₄) + (p.X g.H)*z.h + g.ci*(p.X (p.X z.φ₁)) - g.ly*(p.P
-      z.φ₁) - g.lu*(p.P z.φ₂) - (p.T (p.T g.ld))*z.d - (p.T (p.T g.lu))*z.u - (p.T (p.T g.ly))*z.y - (p.T
-      g.jy)*z.e - (p.T g.κ)*z.e - g.ci*(p.X (p.P z.φ₃)) - 2*(p.T g.ld)*z.e - 2*(p.T g.lu)*z.φ₂ - 2*(p.T
-      g.ly)*z.φ₁ + 2*(p.X g.α)*z.e + g.A*(p.X (p.X g.H))*z.u + g.H*(p.X (p.X g.A))*z.u + g.ci^2*(p.X
-      g.c)*(p.P z.φ₃) + g.ci*g.ld*(p.P z.φ₃) + g.α*(p.T g.ld)*z.d + g.α*(p.T g.lu)*z.u + g.ci*(p.X (p.X
-      g.α))*z.y + g.ci*(p.X (p.X g.β))*z.d + g.α*g.ci*(p.X z.φ₃) + g.β*g.ci*(p.X z.φ₄) + g.α*g.lu*z.φ₂ -
-      g.D*g.f*(p.P z.φ₂) - g.D*(p.T (p.T g.f))*z.u - g.D*(p.T g.m)*z.d - g.H*g.ld*z.h - g.ly*(p.T g.α)*z.y
-      - g.ly*(p.T g.β)*z.d - g.ci*(p.T g.jd)*z.φ₄ - g.ci*(p.T g.ju)*z.s - g.ci*(p.T g.jy)*z.φ₃ - g.α*(p.T
-      g.ly)*z.y - g.lu*(p.T g.pd)*z.d - g.lu*(p.T g.pu)*z.u - g.lu*(p.T g.py)*z.y - g.ci*(p.X (p.T
-      g.jd))*z.d - g.ci*(p.X (p.T g.ju))*z.u - g.ci*(p.X (p.T g.jy))*z.y - g.ci^2*(p.X g.c)*(p.X z.φ₁) -
-      g.ci*(p.X g.δ)*z.φh - g.ci*(p.X g.ju)*z.φ₂ - g.ci*(p.X g.jy)*z.φ₁ - g.ci*(p.X g.κ)*z.φ₁ -
-      g.ci*g.jy*(p.X z.φ₁) - g.ci*g.ld*(p.X z.φ₁) - g.ci*g.ju*(p.X z.φ₂) - g.ci*g.δ*(p.X z.φh) -
-      g.ju*g.py*z.e - g.lu*g.pd*z.e - g.lu*g.py*z.φ₁ - g.lu*g.pu*z.φ₂ - g.lu*g.pu^2*z.u - 3*g.D*g.m*z.e -
-      3*g.ci*g.κ*(p.X z.φ₁) - 2*g.D*(p.T g.f)*z.φ₂ - 2*g.H*g.κ*z.h - 2*g.pd*(p.T g.lu)*z.d - 2*g.pu*(p.T
-      g.lu)*z.u - 2*g.py*(p.T g.lu)*z.y - 2*g.β*(p.T g.ly)*z.d - 2*g.α*g.κ*z.e + 2*g.A*(p.X g.H)*z.s +
-      2*g.H*(p.X g.A)*z.s + 2*g.ci*g.κ*(p.P z.φ₃) + 2*(p.X g.A)*(p.X g.H)*z.u + 2*g.ci*(p.X g.α)*z.φ₃ +
-      2*g.ci*(p.X g.β)*z.φ₄ + 2*g.ci*g.κ^2*z.φ₁ + g.D*g.α*(p.T g.f)*z.u + g.D*g.α*g.m*z.d +
-      g.D*g.α*g.f*z.φ₂ + g.ci^2*(p.T g.jd)*(p.X g.c)*z.d + g.ci^2*(p.T g.ju)*(p.X g.c)*z.u +
-      g.ci*g.ld*(p.T g.ju)*z.u + g.ci^2*(p.T g.jy)*(p.X g.c)*z.y + g.ci*g.ld*(p.T g.jy)*z.y +
-      g.ci*g.δ*(p.X g.α)*z.h + g.ci*g.jy*(p.X g.α)*z.y + g.ci*g.ld*(p.X g.β)*z.d + g.ci^2*g.δ*(p.X
-      g.c)*z.φh + g.ci^2*g.ju*(p.X g.c)*z.φ₂ + g.ci^2*g.jy*(p.X g.c)*z.φ₁ + g.ci^2*g.κ*(p.X g.c)*z.φ₁ +
-      g.α*g.ci*(p.X g.jd)*z.d + g.α*g.ci*(p.X g.ju)*z.u + g.β*g.ci*(p.X g.ld)*z.d + g.β*g.ci*(p.X
-      g.lu)*z.u + g.β*g.ci*(p.X g.ly)*z.y + g.α*g.ci*g.jd*z.φ₄ + g.α*g.ci*g.ju*z.s + g.α*g.lu*g.pd*z.d +
-      g.α*g.lu*g.pu*z.u + g.β*g.ci*g.lu*z.s + g.β*g.ci*g.ly*z.φ₃ + g.ci*g.δ*g.ld*z.φh +
-      g.ci*g.ju*g.ld*z.φ₂ + g.ci*g.jy*g.ld*z.φ₁ + g.ci*g.κ*g.ld*z.φ₁ - g.A*g.H*(p.X g.jy)*z.u -
-      g.A*g.H*(p.X g.κ)*z.u - g.A*g.H*g.jy*z.s - g.A*g.H*g.ld*z.s - g.A*g.jy*(p.X g.H)*z.u - g.A*g.ld*(p.X
-      g.H)*z.u - g.B*g.D*(p.T g.ju)*z.d - g.B*g.D*g.ju*z.e - g.B*g.D*g.lu*z.φ₁ - g.B*g.D^2*g.f*z.φ₁ -
-      g.D*g.lu*(p.T g.B)*z.y - g.D*g.f*(p.T g.pd)*z.d - g.D*g.f*(p.T g.pu)*z.u - g.D*g.f*(p.T g.py)*z.y -
-      g.D*g.ci*(p.X g.m)*z.y - g.D*g.ci*g.m*z.φ₃ - g.D*g.f*g.pd*z.e - g.D*g.f*g.py*z.φ₁ -
-      g.D*g.f*g.pu*z.φ₂ - g.D*g.f*g.pu^2*z.u - g.H*g.jy*(p.X g.A)*z.u - g.H*g.ld*(p.X g.A)*z.u -
-      g.D^2*g.f*(p.T g.B)*z.y - g.ci*g.lu*(p.T g.jd)*z.u - g.ci*g.ly*(p.T g.jd)*z.y - g.ci*g.jd*(p.T
-      g.jy)*z.d - g.ci*g.δ*(p.T g.jy)*z.h - g.ci*g.ju*(p.T g.jy)*z.u - g.ci*g.jy*(p.T g.jy)*z.y -
-      g.ci^2*(p.X g.α)*(p.X g.c)*z.y - g.ci*g.ld*(p.X g.α)*z.y - g.ci^2*(p.X g.β)*(p.X g.c)*z.d -
-      g.ci*g.jy*(p.X g.β)*z.d - g.α*g.ci^2*(p.X g.c)*z.φ₃ - g.β*g.ci^2*(p.X g.c)*z.φ₄ - g.ci*g.pd*(p.X
-      g.ju)*z.d - g.ci*g.pu*(p.X g.ju)*z.u - g.ci*g.py*(p.X g.ju)*z.y - g.β*g.ci*(p.X g.jy)*z.d -
-      g.α*g.ci*(p.X g.κ)*z.y - g.β*g.ci*(p.X g.κ)*z.d - g.ci*g.ju*(p.X g.pd)*z.d - g.ci*g.ju*(p.X
-      g.pu)*z.u - g.ci*g.ju*(p.X g.py)*z.y - g.α*g.ci*g.ld*z.φ₃ - g.β*g.ci*g.jy*z.φ₄ - g.β*g.lu*g.py*z.d -
-      g.ci*g.ju*g.pd*z.φ₄ - g.ci*g.ju*g.py*z.φ₃ - g.ci*g.ju*g.pu*z.s - g.ci*g.ju^2*g.py*z.u -
-      g.lu*g.pd*g.pu*z.d - g.lu*g.pu*g.py*z.y - 3*g.A*g.H*g.κ*z.s - 3*g.A*g.κ*(p.X g.H)*z.u -
-      3*g.H*g.κ*(p.X g.A)*z.u - 3*g.ci*g.κ*(p.X g.α)*z.y - 3*g.ci*g.κ*(p.X g.β)*z.d - 3*g.α*g.ci*g.κ*z.φ₃
-      - 3*g.β*g.ci*g.κ*z.φ₄ - 2*g.B*g.D*(p.T g.lu)*z.y - 2*g.B*g.D^2*(p.T g.f)*z.y - 2*g.D*g.pd*(p.T
-      g.f)*z.d - 2*g.D*g.pu*(p.T g.f)*z.u - 2*g.D*g.py*(p.T g.f)*z.y + 2*g.A*g.H*g.κ^2*z.u +
-      2*g.ci*g.κ*(p.T g.jd)*z.d + 2*g.ci*g.κ*(p.T g.ju)*z.u + 2*g.ci*g.κ*(p.T g.jy)*z.y + 2*g.ci*g.jd*(p.X
-      g.α)*z.d + 2*g.ci*g.ju*(p.X g.α)*z.u + 2*g.ci*g.lu*(p.X g.β)*z.u + 2*g.ci*g.ly*(p.X g.β)*z.y +
-      2*g.α*g.ci*g.κ^2*z.y + 2*g.β*g.ci*g.κ^2*z.d + 2*g.ci*g.δ*g.κ*z.φh + 2*g.ci*g.ju*g.κ*z.φ₂ +
-      2*g.ci*g.jy*g.κ*z.φ₁ + g.A*g.H*g.ci*(p.X (p.X g.c))*z.u + g.A*g.H*g.ci*(p.X g.c)*z.s +
-      g.A*g.H*g.jd*g.ly*z.u + g.A*g.H*g.jy*g.ld*z.u + g.A*g.H*g.κ*g.ld*z.u + g.A*g.ci*(p.X g.H)*(p.X
-      g.c)*z.u + g.B*g.D*g.α*g.ju*z.d + g.D*g.ci^2*g.m*(p.X g.c)*z.y + g.D*g.β*g.ci*(p.X g.f)*z.u +
-      g.D*g.α*g.f*g.pd*z.d + g.D*g.α*g.f*g.pu*z.u + g.D*g.β*g.ci*g.f*z.s + g.D*g.ci*g.ld*g.m*z.y +
-      g.H*g.ci*(p.X g.A)*(p.X g.c)*z.u + g.α*g.ci^2*g.κ*(p.X g.c)*z.y + g.β*g.ci^2*g.jy*(p.X g.c)*z.d +
-      g.β*g.ci^2*g.κ*(p.X g.c)*z.d + g.ci^2*g.ju*g.pd*(p.X g.c)*z.d + g.ci^2*g.ju*g.pu*(p.X g.c)*z.u +
-      g.ci^2*g.ju*g.py*(p.X g.c)*z.y + g.α*g.ci*g.jd*g.lu*z.u + g.α*g.ci*g.jd*g.ly*z.y +
-      g.α*g.ci*g.κ*g.ld*z.y + g.β*g.ci*g.jd*g.ly*z.d + g.β*g.ci*g.δ*g.ly*z.h + g.β*g.ci*g.ju*g.ly*z.u +
-      g.ci*g.ju*g.ld*g.pu*z.u + g.ci*g.ju*g.ld*g.py*z.y - g.A*g.H*g.c*g.ly*z.φ₂ - g.A*g.H*g.ci^2*(p.X
-      g.c)^2*z.u - g.A*g.c*g.ly*(p.T g.H)*z.u - g.B*g.D*g.ci*(p.X g.ju)*z.y - g.B*g.D*g.ci*g.ju*z.φ₃ -
-      g.B*g.D*g.ci*g.ju^2*z.u - g.B*g.D*g.ju*g.pu*z.d - g.B*g.D*g.lu*g.pu*z.y - g.B*g.D^2*g.f*g.pu*z.y -
-      g.D*g.ci*g.f*(p.T g.jd)*z.u - g.D*g.ci*g.ju*(p.X g.B)*z.y - g.D*g.β*g.f*g.py*z.d -
-      g.D*g.ci*g.jd*g.m*z.d - g.D*g.ci*g.δ*g.m*z.h - g.D*g.ci*g.ju*g.m*z.u - g.D*g.ci*g.jy*g.m*z.y -
-      g.D*g.f*g.pd*g.pu*z.d - g.D*g.f*g.pu*g.py*z.y - g.α*g.ci^2*g.jd*(p.X g.c)*z.d - g.α*g.ci^2*g.ju*(p.X
-      g.c)*z.u - g.β*g.ci^2*g.ld*(p.X g.c)*z.d - g.β*g.ci^2*g.lu*(p.X g.c)*z.u - g.β*g.ci^2*g.ly*(p.X
-      g.c)*z.y - g.α*g.ci*g.δ*g.κ*z.h - g.α*g.ci*g.ju*g.ld*z.u - g.α*g.ci*g.jy*g.κ*z.y -
-      g.β*g.ci*g.jy*g.lu*z.u - g.ci*g.jd*g.ju*g.py*z.d - g.ci*g.δ*g.ju*g.py*z.h - g.ci*g.ju*g.jy*g.py*z.y
-      - g.ci*g.ju*g.lu*g.pd*z.u - g.ci*g.ju*g.ly*g.pd*z.y - 3*g.α*g.ci*g.jd*g.κ*z.d -
-      3*g.α*g.ci*g.ju*g.κ*z.u - 3*g.β*g.ci*g.κ*g.lu*z.u - 3*g.β*g.ci*g.κ*g.ly*z.y - 2*g.A*g.H*g.c*(p.T
-      g.ly)*z.u - 2*g.β*g.ci*g.κ*g.ld*z.d + 2*g.A*g.H*g.jy*g.κ*z.u + 2*g.D*g.ci*g.f*(p.X g.β)*z.u +
-      2*g.D*g.ci*g.κ*g.m*z.y + 2*g.β*g.ci*g.jy*g.κ*z.d + 2*g.ci*g.ju*g.κ*g.pd*z.d +
-      2*g.ci*g.ju*g.κ*g.pu*z.u + 2*g.ci*g.ju*g.κ*g.py*z.y + g.A*g.B*g.D*g.H*g.c*z.φ₄ +
-      g.A*g.D*g.H*g.c*(p.X g.B)*z.d + g.B*g.D*g.ci^2*g.ju*(p.X g.c)*z.y + g.B*g.D*g.ci*g.ju*g.ld*z.y +
-      g.D*g.α*g.ci*g.f*g.jd*z.u - g.A*g.H*g.ci*g.ld*(p.X g.c)*z.u - g.A*g.H*g.c*g.ly*g.pd*z.d -
-      g.A*g.H*g.c*g.lu*g.py*z.u - g.A*g.H*g.c*g.ly*g.pu*z.u - g.A*g.H*g.c*g.ly*g.py*z.y -
-      g.B*g.D*g.ci*g.jd*g.ju*z.d - g.B*g.D*g.ci*g.δ*g.ju*z.h - g.B*g.D*g.ci*g.ju*g.jy*z.y -
-      g.D*g.β*g.ci^2*g.f*(p.X g.c)*z.u - g.D*g.β*g.ci*g.f*g.jy*z.u - g.D*g.ci*g.f*g.ju*g.pd*z.u -
-      3*g.D*g.β*g.ci*g.f*g.κ*z.u - 2*g.A*g.H*g.ci*g.κ*(p.X g.c)*z.u + 2*g.A*g.B*g.D*g.H*(p.X g.c)*z.d +
-      2*g.A*g.B*g.D*g.c*(p.X g.H)*z.d + 2*g.B*g.D*g.H*g.c*(p.X g.A)*z.d + 2*g.B*g.D*g.ci*g.ju*g.κ*z.y -
-      g.A*g.B*g.D*g.H*g.c*g.jy*z.d - g.A*g.D*g.H*g.c*g.f*g.py*z.u - 3*g.A*g.B*g.D*g.H*g.c*g.κ*z.d = 0 := by
-  have h := p.comm z.e
-  rw [q.Pe, q.Xe] at h
-  simp only [map_add, map_sub, p.Xmul, p.Pmul, p.Tmul, p.TD, p.XD, p.jd, p.ta, p.Xci] at h
-  linear_combination
-    (1)*h + (g.κ + g.ld)*Pe q + (-g.α)*Xe q + (g.ci*(p.T g.jy) - g.ci*(p.X g.α) + g.D*g.ci*g.m +
-    g.α*g.ci*g.κ + g.ci*g.ju*g.py - g.β*g.ci*g.ly + g.B*g.D*g.ci*g.ju)*q.Xy + (g.ci*(p.T g.jd) -
-    g.ci*(p.X g.β) + g.β*g.ci*g.jy + g.β*g.ci*g.κ + g.ci*g.ju*g.pd - g.α*g.ci*g.jd - g.β*g.ci*g.ld -
-    g.A*g.B*g.D*g.H*g.c)*q.Xd + (g.ci*(p.T g.ju) - g.A*(p.X g.H) - g.H*(p.X g.A) + g.A*g.H*g.jy +
-    g.A*g.H*g.κ + g.ci*g.ju*g.pu - g.α*g.ci*g.ju - g.β*g.ci*g.lu - g.A*g.H*g.ci*(p.X g.c) -
-    g.D*g.β*g.ci*g.f)*q.Xu + ((p.T g.ly) + g.α*g.ly + g.lu*g.py + g.B*g.D*g.lu + g.B*g.D^2*g.f +
-    g.D*g.f*g.py)*q.Py + ((p.T g.lu) + g.D*(p.T g.f) + g.lu*g.pu + g.D*g.f*g.pu + g.A*g.H*g.c*g.ly)*q.Pu
-    + ((p.T g.ld) + g.D*g.m + g.β*g.ly + g.lu*g.pd + g.D*g.f*g.pd)*q.Pd + (g.H)*q.w + ((p.T g.jy)*z.e -
-    (p.X g.α)*z.e + g.D*g.m*z.e + g.α*g.κ*z.e + g.ju*g.py*z.e - g.β*g.ly*z.e + g.B*g.D*(p.T g.ju)*z.d +
-    g.B*g.D*g.ju*z.e + g.B*g.D*g.ju*g.pu*z.d - g.B*g.D*g.α*g.ju*z.d - g.B*g.D*g.β*g.lu*z.d -
-    g.B*g.D^2*g.β*g.f*z.d - g.A*g.B*g.D*g.H*(p.X g.c)*z.d)*p.inv
 
 /-- A5. -/
 theorem Pr : p.P z.r =
@@ -342,7 +223,6 @@ theorem Pw : p.P z.w =
 
 end Rows
 
-
 /-! ### R.6: the weight-five part of `P` of the constraint
 
 M288 `rows_identities.md` §4 and `rows_check.py` lines 947–959 (the identities of the abstract layer
@@ -390,12 +270,6 @@ def Lu : R := g.J * g.V1 + g.H * g.A * p.Cd * g.f + p.CY * g.ga + g.CE * g.J
 /-- The coefficient of `s` in the weight-five part, raw form. -/
 def Ls : R := p.T g.J + g.J * g.pu + g.H * g.A * (g.V1 - g.m) + g.CE * g.A * g.H
 
-include p in
-/-- (F2) `V₁ + C_E = -4 m`. -/
-theorem F2 : g.V1 + g.CE = -4 * g.m := by
-  simp only [Data.V1, Data.CE, Data.M, Data.U1]
-  linear_combination (-g.m - g.B * g.ju) * p.inv
-
 /-- (F1) `S₁ = 2 f B j_d c⁻¹ - 2 T(f B)`. -/
 theorem F1 : p.S1 = 2 * g.f * g.B * g.jd * g.ci - 2 * p.T (g.f * g.B) := by
   simp only [S1, Cd, CY, U2, p.Tmul, p.jd]
@@ -440,8 +314,8 @@ noncomputable section
 The chart supplies two derivations `T = a⁻¹ ∂_m`, `X = ∂_ψ` with the bracket (H4)
 `X T x = T X x + ℓ k T x`, the mode constant `D = i n`, the units `ρ, b`, and the rules (H5)
 `Tρ = tρ`, `Tb = -(q + t) b`, `TA = 0`. With `ℓ = 1/(bρ)`, `L = A/b`, `ω = A/(bρ²)`,
-`η = A²/(b²ρ²)`, the values of §5 make a `Frame` (relations K1–K4), so A1–A5 and R.6 hold for the
-concrete coefficients. K5–K7 are the dictionary to E1b §0. -/
+`η = A²/(b²ρ²)`, the values of §5 make a `Frame` (relations K1–K4), so the row identities above
+apply to the concrete coefficients. K5 gives the corresponding quantities of E1b §0. -/
 
 /-- The concrete setting of layer K. -/
 structure Concrete (R : Type) [CommRing R] where
@@ -575,16 +449,6 @@ theorem K5_fB : K.data.f * K.data.B = (1 + K.η) * K.bi * K.ρi ^ 3 := by
   simp only [data, ell]
   ring
 
-/-- (K6) `j_y + κ = 0`. -/
-theorem K6 : K.data.jy + K.data.κ = 0 := by
-  simp only [data]
-  ring
-
-/-- (K7) `c f B₀ = -(1 + η)/(b²ρ⁴)`. -/
-theorem K7 : K.data.c * K.data.f * K.data.B = -(1 + K.η) * K.bi ^ 2 * K.ρi ^ 4 := by
-  simp only [data, ell]
-  ring
-
 /-- (K5) for E1b Step 3: `J r_d² - B₀ β r_u² = β ((1 + η) r_d² + ρ⁻² r_u²)`. -/
 theorem K5_q (rd ru : R) : K.data.J * rd ^ 2 - K.data.B * K.data.β * ru ^ 2 =
     K.data.β * ((1 + K.η) * rd ^ 2 + K.ρi ^ 2 * ru ^ 2) := by
@@ -594,17 +458,13 @@ theorem K5_q (rd ru : R) : K.data.J * rd ^ 2 - K.data.B * K.data.β * ru ^ 2 =
   simp only [data]
   ring
 
-theorem TA_sq : K.T (K.A ^ 2) = 0 := by
-  rw [sq, K.Tmul, K.TA]; ring
-
 /-- `T η = 2 η q`. -/
 theorem Tη : K.T K.η = 2 * K.η * K.q := by
   simp only [η, K.Tmul, sq, K.TA, K.Tbi, K.Tρi]
   ring
 
-/-- (K8) `S₁ = -4 f B₀ Ŝ / (1 + η) = -4 (bρ³)⁻¹ ((1 + η)(q - t) + η q)`, with
-`Ŝ = q - t + η q/(1 + η)`; no division is needed. With (F1), (F2), (L_d), (L_u):
-`L_f = -4 {f B₀ Ŝ (β d + γ u) + m_s (γ B₀ d + J u)}`, R.6. -/
+/-- (K8) The formula `S₁ = -4 (bρ³)⁻¹ ((1 + η)(q - t) + η q)` in R.6 uses only the
+specified inverses of `b` and `ρ`. -/
 theorem K8 : K.frame.S1 = -4 * K.bi * K.ρi ^ 3 * ((1 + K.η) * (K.q - K.t) + K.η * K.q) := by
   rw [Frame.F1]
   have hfB : K.data.f * K.data.B = (1 + K.η) * K.bi * K.ρi ^ 3 := K.K5_fB

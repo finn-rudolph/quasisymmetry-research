@@ -149,16 +149,6 @@ theorem contDiffOn_omegaFrame (t n : E3) : ContDiffOn ℝ ∞ (omegaFrame B t n)
     (by simp)).clm_apply hE.field_smooth
   exact (h1.add h2).add (contDiffOn_const.mul (contDiffOn_cubeFrame hE t n))
 
-theorem contDiffOn_lapAccel (t n : E3) : ContDiffOn ℝ ∞ (lapAccel B t n) U := by
-  have hζ : ContDiffOn ℝ ∞ (fun z => inner ℝ (fieldAccel B z) (B z)) U :=
-    (contDiffOn_fieldAccel hE).inner ℝ hE.field_smooth
-  have h2 := (hζ.fderiv_of_isOpen hE.isOpen (m := ∞) (by simp)).fderiv_of_isOpen hE.isOpen
-    (m := ∞) (by simp)
-  have h : ∀ u : E3, ContDiffOn ℝ ∞
-      (fun z => fderiv ℝ (fderiv ℝ (fun y => inner ℝ (fieldAccel B y) (B y))) z u u) U :=
-    fun u => (h2.clm_apply contDiffOn_const).clm_apply contDiffOn_const
-  exact ((h t).add (h n)).add (h (cross t n))
-
 theorem contDiffOn_inner_accel_laplacianFrame (t n : E3) :
     ContDiffOn ℝ ∞ (fun z => inner ℝ (fieldAccel B z) (laplacianFrame B t n z)) U := by
   have hD2 := (contDiffOn_fderiv_field hE).fderiv_of_isOpen hE.isOpen (m := ∞) (by simp)

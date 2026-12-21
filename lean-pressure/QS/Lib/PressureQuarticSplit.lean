@@ -12,7 +12,7 @@ more than one component of `W` (modulo `u` or `u²`, `PressureQuarticTrunc`). Fo
 (`WOfU`). The products are `mulO` without reduction under `coeffO`: the kernel forms only the products of the one
 entry. On the workstation each check fits in 4 GB, where the check of a whole entry does not.
 
-`c43_of_checksS` is `c43_of_checksU` with the two entry checks replaced by these. -/
+The M213 replay applies `c43_of_checksS` to the component checks. -/
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ open QS QS.Cert QS.PressureRowModel QS.PressureInput
 
 noncomputable section
 
-/-- `W d F` modulo `u` (from `F` modulo `u`, `u²`), as in `puStage`. -/
+/-- `W d F` modulo `u` (from `F` modulo `u`, `u²`). -/
 def wPu (a b : OTab) : TTab := WOf 4 quarticIns (ufT 0 (Ft a b)) (ufT 1 (Ft a b))
 
 /-- `∂u F` modulo `u` (from `F` modulo `u²`). -/

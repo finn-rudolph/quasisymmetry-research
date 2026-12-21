@@ -1,44 +1,20 @@
 module
 
 public import QS.Proofs.FlatFrontierObservationData
-import QS.Proofs.FlatFrontierRowInput
-import QS.Proofs.FlatFrontierRowResidual
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.FinCases
 
-/-! B4.5, O.1–O.3 (M280 proofs/B4.5_E2b §5, B4.5_expansions §6, X186 sources §2).
-The row coefficients are defined for all real trial slopes on a full collar. The equations
-only apply on the matching open component. The bases in O.3 are arbitrary fixed meridian
-parameters, so the two transverse derivatives there follow the flow of X. -/
+/-! B4.5, O.3 (M280 proofs/B4.5_E2b §5, B4.5_expansions §6, X186 sources §2).
+The bases are arbitrary fixed meridian parameters, so the two transverse derivatives
+follow the flow of X. -/
 
 public section
 
 namespace QS.FlatFrontierObservations
 
-open Set FlatCollar
-
-/-- **O.1**, the reduced rows, from R, G and S. -/
-theorem reduced (hC : FlatFrontierEstimates) (hJ2 : IsodynamicJoinShear)
-    {d : FlatCollar} (hv : d.Valid) (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n)
-    {ε₀ : ℝ} {G : E3 → E3} (hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (hk' : d.IsComplement k')
-    {θ γ : ℝ × ℝ → ℝ} (hθ : d.IsAngleLift ε₀ G k' θ γ) :
-    ∃ ε₁ ∈ Ioc 0 ε₀, ∃ W, d.Reduced ε₁ G k' θ γ W := by
-  obtain ⟨ε,W,hw,-⟩ := FrontierRows.exists_model hC hJ2 hv hjet hG hk' hθ
-  exact ⟨ε,hw.width,W.rows,hw.reduced hv⟩
-
-/-- **O.2**, row six after elimination at a point off the turns. -/
-theorem eliminated (hJ1 : IsodynamicJoinGeometry) (hC : FlatFrontierEstimates)
-    (hJ2 : IsodynamicJoinShear) {d : FlatCollar} (hv : d.Valid)
-    (hjet : ∀ n, HasFluxStrengthJet d.B d.X d.t₀ n) {ε₀ : ℝ} {G : E3 → E3}
-    (hG : d.IsLevelMap ε₀ G) {k' : ℤ × ℤ} (hk' : d.IsComplement k')
-    {θ γ : ℝ × ℝ → ℝ} (hθ : d.IsAngleLift ε₀ G k' θ γ) (m : ℝ)
-    (hm : d.frame.t (d.base (0, m)) ≠ 0) : d.Eliminated ε₀ G k' θ γ m := by
-  obtain ⟨ε,W,hw,-,hp⟩ := FrontierRows.exists_model hC hJ2 hv hjet hG hk' hθ
-  exact hw.eliminated m (hp hJ1 m hm)
-
-open Filter Topology
+open Set FlatCollar Filter Topology
 open scoped ContDiff
 
 private theorem diff_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

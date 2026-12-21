@@ -20,8 +20,7 @@ coefficient field). This file removes that hypothesis:
   pass from `ℝ(S)` to `k(r)`), e.g. `isAlgebraic_adjoin_I` from the library's `ℝ(i, r)`;
 * the three claims with constants given by `D c = 0`:
   (i) `sq_eq_of_deriv_eq_zero`, (ii) `mul_deriv_eq_zero_of_isAlgebraic` and its consequence
-  `deriv_eq_zero_of_deriv_mul_deriv` (`(r B')' = 0` forces `B' = 0`), and the rational exponent
-  `exists_rat_of_deriv_eq_zero`;
+  `deriv_eq_zero_of_deriv_mul_deriv` (`(r B')' = 0` forces `B' = 0`);
 * the leading coefficients of X156 (9): `affine_of_mul_deriv_deriv_eq_zero` (`c = 0`: `G = s + t r`,
   `J = s t`) and `coeff_of_sq_eq` (`G² = -4 c r`: `r G G'' = c`, `J = 0`), combined in
   `leading_coeff_alternatives`; `sq_ne_mul_of_mem_adjoin`: the square-root shape is not in `k(r)`.
@@ -159,24 +158,6 @@ theorem IsRealDeriv.sq_eq_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D
     (mul_mem (mul_mem hrL hGL) (hL _ (hL _ hGL))) h
   exact hD.sq_eq_of_mul_deriv_deriv (hD.forall_mem_algebraicClosure hk) hr
     (isAlgebraic_adjoin_mono le_algebraicClosure_restrictScalars hG) hc rfl
-
-/-- **Rational exponents, constant form.** If `B ≠ 0` is algebraic over `k(r)`, `r B' = α B` and
-`α' = 0`, then `n α ∈ ℤ` for some `n ≥ 1`. -/
-theorem IsRealDeriv.exists_rat_of_deriv_eq_zero [hK : CharZero F] (hD : IsRealDeriv D)
-    (hk : ∀ c ∈ k, D c = 0) {r : F} (hr : D r = 1) {B : F}
-    (hB : IsAlgebraic (IntermediateField.adjoin k {r}) B) (hB0 : B ≠ 0) {α : F} (hα : D α = 0)
-    (h : r * D B = α * B) : ∃ (n : ℕ) (m : ℤ), 0 < n ∧ (n : F) * α = m := by
-  obtain ⟨hL, hrL, _⟩ := hD.algebraicClosure_data hk hr
-  have hBL := mem_algebraicClosure_iff.mpr hB
-  have hαe : α = r * D B / B := by
-    rw [h]
-    field_simp
-  have hαL : α ∈ algebraicClosure (IntermediateField.adjoin k {r}) F := by
-    rw [hαe]
-    exact div_mem (mul_mem hrL (hL _ hBL)) hBL
-  exact hD.exists_rat_of_isAlgebraic (hD.forall_mem_algebraicClosure hk) hr
-    (isAlgebraic_adjoin_mono le_algebraicClosure_restrictScalars hB) hB0
-    (hD.mem_algebraicClosure_of_deriv_eq_zero hk hr hαL hα) h
 
 /-- X156 (9), `c = 0`: if `G ≠ 0`, `r ≠ 0` and `r G G'' = 0`, then `G = s + t r` with constants
 `t = G'`, `s = G - r G'`, and `J = r G G'' + G'(G - r G') = s t`. -/

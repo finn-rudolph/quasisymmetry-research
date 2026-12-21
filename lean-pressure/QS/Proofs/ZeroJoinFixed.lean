@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.ZeroJoinEstimates
 public import QS.Proofs.ZeroJoinFixedNormalize
+public import QS.Proofs.ZeroJoinFixedVanishing
 import QS.Proofs.ZeroJoinShrink
 import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Topology.MetricSpace.Thickening
@@ -19,12 +20,12 @@ open Set Metric Filter Topology
 
 namespace Meridian.Fixed.Family
 
-variable (b : QS.Meridian.Fixed.Family)
+variable (b : Family .zero)
 
-private theorem coord {δ ε : ℝ} {x : E3} (h : ‖b.state 1 x‖ ≤ δ * b.F ε) (i : Fin 6) :
-    ‖b.f.mode (b.y i) x b.n‖ ≤ δ * b.F ε := by
-  simpa only [state, coeff, inv_one, one_smul] using
-    (norm_le_pi_norm (b.state 1 x) i).trans h
+theorem state_small (η : ℝ) (hη : 0 < η) :
+    ∀ᶠ ε in 𝓝[>] (0:ℝ), ∀ x ∈ b.D ε, ‖b.state 1 x‖ ≤ η * b.F ε := by
+  simpa only [show (3:ℝ)/2 - 1/2 = 1 by norm_num, Real.rpow_one] using
+    b.state_bound_of_zero (1/2) (by norm_num) le_rfl (fun _ p => p.state_zero) η hη
 
 private theorem mode_y {x : E3} (hx : x ∈ b.U) :
     b.f.mode (b.f.y b.v) x b.n = b.f.mode (b.f.a b.v) x b.n +
@@ -72,47 +73,100 @@ end Meridian.Fixed.Family
 variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ → E3 → E3}
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
-/-- Each fixed nonzero mode is uniformly o(F) on both sides of the join.
-No assumption on nearby zeros of the pairing or on magnetic return times. -/
-theorem zeroJoin_fixed_mode (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
-    (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
-    ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) → ∀ n : ℤ, n ≠ 0 →
-      ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
-        (∀ y ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ i,
-          |(K - rotationField o e) y i| ≤ M) →
-        ∀ x ∈ joinSlab (leaf V s t₀) o e Ψ c r τ ε, ∀ i,
-          ‖azimuthalMode o e (K - rotationField o e) x i n‖ ≤ η * M := by
-  obtain ⟨α,U,hα,-,r₁,hr₁,hd⟩ := h.meridian_inputs hc
-  obtain ⟨r₂,hr₂,-,hs⟩ := h.joinSlab_subset hc
-  obtain ⟨r₃,hr₃,-,hl⟩ := h.orbitMean_level hc
-  refine ⟨min r₁ (min r₂ r₃),by positivity,fun r hr τ hτ n hn => ?_⟩
-  obtain ⟨h₁,h₂,h₃⟩ := (show r ≤ r₁ ∧ r ≤ r₂ ∧ r ≤ r₃ by
-    simpa only [le_min_iff] using hr.2)
-  let S := leaf V s t₀
-  obtain ⟨δ,hδ,hsh⟩ := hs r ⟨hr.1,h₂⟩ τ hτ (interior (cthickening r S)) isOpen_interior
-    ((self_subset_thickening hr.1 S).trans (thickening_subset_interior_cthickening _ _))
-  let b : Meridian.Fixed.Family := {
+variable {c r σ : ℝ}
+
+/-- **Slabs shrink to the leaf.** From the reach of the slabs: eventually every slab lies in a
+given open neighbourhood of the compact leaf. -/
+theorem Meridian.eventually_subset {S C : Set E3} {D : ℝ → Set E3}
+    (reach : ∃ M > 0, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ x ∈ D ε,
+      ∃ z ∈ S, ‖x - z‖ ≤ M * ε ∧ segment ℝ z x ⊆ C)
+    (hS : IsCompact S) {W : Set E3} (hW : IsOpen W) (hSW : S ⊆ W) :
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), D ε ⊆ W := by
+  obtain ⟨δ, hδ, hδW⟩ := hS.exists_cthickening_subset_open hW hSW
+  obtain ⟨M, hM, hreach⟩ := reach
+  filter_upwards [hreach, Ioo_mem_nhdsGT (show 0 < δ / M by positivity)] with ε hε hεδ x hx
+  obtain ⟨z, hz, hxz, -⟩ := hε x hx
+  refine hδW (mem_cthickening_of_dist_le x z δ S hz ?_)
+  have h2 : M * ε < δ := by
+    have := hεδ.2
+    rw [lt_div_iff₀ hM] at this
+    linarith
+  rw [dist_eq_norm]
+  linarith
+
+/-- **Level points of the collar lie on the leaf.** A point of the closed collar on the mean
+level `c` lies in every slab, hence on the closed leaf by the reach. -/
+theorem Meridian.mem_of_level {S C : Set E3} {o e : E3} {Ψ : E3 → ℝ}
+    (reach : ∃ M > 0, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ x ∈ joinSlab S o e Ψ c r σ ε,
+      ∃ z ∈ S, ‖x - z‖ ≤ M * ε ∧ segment ℝ z x ⊆ C)
+    (hS : IsClosed S) {z : E3} (hz : z ∈ cthickening r S) (hl : orbitMean o e Ψ z = c) :
+    z ∈ S := by
+  obtain ⟨M, hM, hreach⟩ := reach
+  rw [← hS.closure_eq, Metric.mem_closure_iff]
+  intro δ hδ
+  obtain ⟨ε, hε, hεδ⟩ :=
+    (hreach.and (Ioo_mem_nhdsGT (show 0 < δ / M by positivity))).exists
+  obtain ⟨y, hy, hzy, -⟩ := hε z ⟨hz, by simp [hl], by simpa [hl] using hεδ.1.le⟩
+  refine ⟨y, hy, ?_⟩
+  have h2 : M * ε < δ := by
+    have := hεδ.2
+    rw [lt_div_iff₀ hM] at this
+    linarith
+  rw [dist_eq_norm]
+  linarith
+
+/-- Build the fixed-frequency family in either branch. The geometric inputs
+are the same except for the branch condition on the central level. -/
+@[expose] noncomputable def JoinSetting.fixed_family (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
+    {α : ℝ → ℝ} {U : Set E3} (ha : (Meridian.reference o e Ψ α).Adapted U V Ψ s A)
+    {kind : Meridian.Fixed.Branch}
+    (cond : Meridian.Fixed.Conditions kind (Meridian.reference o e Ψ α)
+      (cthickening r (leaf V s t₀)) U c)
+    (H : Meridian.Inputs (Meridian.reference o e Ψ α) (leaf V s t₀)
+      (cthickening r (leaf V s t₀)) U (joinSlab (leaf V s t₀) o e Ψ c r σ)
+      (K - rotationField o e) B Ψ (currentDefect B Φ))
+    (hr : 0 < r) (hσ : σ = 1 ∨ σ = -1) (n : ℤ) (hn : n ≠ 0) : Meridian.Fixed.Family kind := by
+  have hS := h.band.label.compact _ h.mem
+  have hint : (leaf V s t₀) ⊆ interior (cthickening r (leaf V s t₀)) :=
+    (self_subset_thickening hr (leaf V s t₀)).trans (thickening_subset_interior_cthickening _ _)
+  exact {
     f := Meridian.reference o e Ψ α
     v := K - rotationField o e
     H := currentDefect B Φ
     B := B
     Ψ := Ψ
-    S := S
-    C := cthickening r S
+    S := (leaf V s t₀)
+    C := cthickening r (leaf V s t₀)
     U := U
-    D := joinSlab S o e Ψ c r τ
+    D := joinSlab (leaf V s t₀) o e Ψ c r σ
     c := c
-    τ := τ
+    τ := σ
     n := n
     hn := hn
-    side := hτ
-    zero := hα
-    data := hd r ⟨hr.1,h₁⟩ τ hτ
+    side := hσ
+    conditions := cond
+    data := H
     slab := fun _ => rfl
     inv := fun _ _ hx => rotatePoint_mem_joinSlab h.unit h.leaf_rotates hx
-    shrink := Filter.mem_of_superset (Ioc_mem_nhdsGT hδ) hsh
-    base := fun z hz he => sub_eq_zero.mpr (eqOn_of_matchesRotationToAllOrders h.flat
-      (hl z (cthickening_mono h₃ S hz) he)) }
-  exact b.cartesian
+    shrink := Meridian.eventually_subset H.slabs.reach hS isOpen_interior hint
+    div := fun z hz => h.divergence_departure z (ha.subset hz) }
+
+/-- The nonzero fixed modes are uniformly o(F) when the central pairing vanishes.
+The reach of the slabs gives both the shrinking and the base condition. -/
+theorem JoinSetting.fixed_mode (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
+    {α : ℝ → ℝ} {U : Set E3} (ha : (Meridian.reference o e Ψ α).Adapted U V Ψ s A)
+    (hα : α c = 0)
+    (H : Meridian.Inputs (Meridian.reference o e Ψ α) (leaf V s t₀)
+      (cthickening r (leaf V s t₀)) U (joinSlab (leaf V s t₀) o e Ψ c r σ)
+      (K - rotationField o e) B Ψ (currentDefect B Φ))
+    (hr : 0 < r) (hσ : σ = 1 ∨ σ = -1) (n : ℤ) (hn : n ≠ 0) :
+    ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,
+      (∀ y ∈ joinSlab (leaf V s t₀) o e Ψ c r σ ε, ∀ i,
+        |(K - rotationField o e) y i| ≤ M) →
+      ∀ x ∈ joinSlab (leaf V s t₀) o e Ψ c r σ ε, ∀ i,
+        ‖azimuthalMode o e (K - rotationField o e) x i n‖ ≤ η * M := by
+  intro η hη
+  let b := h.fixed_family (kind := .zero) ha (⟨hα⟩ : PLift (α c = 0)) H hr hσ n hn
+  exact b.cartesian η hη
 
 end QS

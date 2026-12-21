@@ -296,10 +296,6 @@ theorem act_velocity {x : E3} (hx : x ∈ V) (v : ℝ) :
     simpa using ((hasDerivAt_id v).smul_const (dir M N ε (s x))).const_add (U x)
   exact ((chart_differentiable (h.chart ht)) _).hasFDerivAt.comp_hasDerivAt v hl
 
-theorem orbit_chosen {t : ℝ} (ht : t ∈ I) :
-    HasAngularOrbit (act V s X M N ε U) (gen B s X M N ε) (X t) (M t) (N t) (ε t) :=
-  fun u => ⟨h.gen_chart ht u, fun v => h.act_chart ht u v⟩
-
 /-- **The angular description in every primitive representation.** -/
 theorem orbit {t : ℝ} (ht : t ∈ I) (Y : ℝ × ℝ → E3) (M' N' : ℤ) (b' : ℝ → ℝ)
     (hY : IsPrimitiveRepresentation (leaf V s t) B s Y M' N' b') :

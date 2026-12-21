@@ -12,10 +12,12 @@ vanish to all orders. -/
 public section
 
 namespace QS.Meridian.High.Point
+
+variable {A₀ : ℝ}
 open Set
 open scoped ContDiff
 
-variable (b : Point)
+variable (b : Point A₀)
 
 theorem c_eq : b.data.c = -b.ell := rfl
 theorem f_eq : b.data.f = b.data.c*(1+b.eta) := rfl
@@ -53,6 +55,8 @@ theorem sqrt_eta : ∃ s : b.Q, s^2 = 1+b.eta := by
     positivity
   have hs := h.smooth.sqrt fun x hx => (hp x hx).ne'
   exact ⟨_,((b.rel hs).pow 2).same h fun _ hx => Real.sq_sqrt (hp _ hx).le⟩
+
+variable (b : Point 0)
 
 theorem depair (hm : b.data.m = 0) : b.data.A = 0 := by
   apply b.ODE (d := 0) (e := (b.ell*b.k*b.data.I - b.X b.data.I)*b.C)

@@ -142,12 +142,6 @@ theorem constant_ode_free (free : FreeRows) (r32 : Row32Identity) {d : RankOne.D
   simp only [φ, hw l hl, hG] at hr
   linear_combination hr / 4
 
-/-- Original interface with the full disk theorem as an assumption. -/
-theorem constant_ode (disk : RankOneDisk) (r32 : Row32Identity) {d : RankOne.Data} {J : Set ℝ}
-    (hL : d.c.InL) (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J)
-    (rows : d.MixedRowsOn J) {κ : ℝ} (hkc : ∀ l ∈ J, d.k l = κ) : ConstantEquations d J κ :=
-  constant_ode_free disk.2 r32 hL he reg ric rows hkc
-
 /-- Companion 14 from the free identities of 12, the third-degree row and moving-arc exclusion. -/
 theorem rigidity_of_free (free : FreeRows) (r32 : Row32Identity) (moving : NoMovingArc) :
     BinormalMixedRigidity := by

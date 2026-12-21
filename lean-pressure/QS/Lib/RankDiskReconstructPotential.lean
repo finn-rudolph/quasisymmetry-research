@@ -89,10 +89,6 @@ theorem taylor_eq_sum (G : ℝ × ℝ → ℝ) (N : ℕ) :
 
 theorem shearHom_C (s c : ℝ) : shearHom s (C c) = C c := by simp [shearHom]
 
-theorem range_four : Finset.range 4 = ({0, 1, 2, 3} : Finset ℕ) := by decide
-
-theorem range_five : Finset.range 5 = ({0, 1, 2, 3, 4} : Finset ℕ) := by decide
-
 theorem Icc_four_five : Finset.Icc 4 5 = ({4, 5} : Finset ℕ) := by decide
 
 /-- At each longitude the potential is the substituted Taylor polynomial of `H`. -/

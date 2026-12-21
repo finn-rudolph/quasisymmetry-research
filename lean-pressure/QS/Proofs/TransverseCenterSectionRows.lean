@@ -51,10 +51,6 @@ theorem Section.before_right (f : p.Section e k r) (g : w.Side χ 3) :
     ∀ n < 10, p.coeff n (w.polynomial D e k r) = 0 :=
   p.below f.m (by norm_num [speedP,rate,map_ofNat,g.x,g.a,g.b,g.t])
 
-theorem Section.before_star (f : p.Section e k r) (g : w.Star χ) :
-    ∀ n < 12, p.coeff n (w.polynomial D e k r) = 0 :=
-  p.below f.m (by norm_num [speedP,rate,map_ofNat,g.x,g.a,g.b,g.t])
-
 end Trace
 end Chart
 

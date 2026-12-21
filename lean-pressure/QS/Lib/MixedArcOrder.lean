@@ -184,10 +184,6 @@ theorem Exact.of_mul (h : v.Exact (a*b) p) (ha : v.Exact a q) : v.Exact b (p-q) 
   have := h.eq (ha.mul hb)
   exact ⟨hb.ne, by linarith⟩
 
-theorem Exact.of_mul_right (h : v.Exact (a*b) p) (hb : v.Exact b q) : v.Exact a (p-q) := by
-  rw [mul_comm] at h
-  exact h.of_mul hb
-
 theorem Bound.cancel (h : v.Bound (a*b) p) (ha : v.Exact a q) : v.Bound b (p-q) := by
   simpa only [mul_div_cancel_left₀ _ ha.ne] using h.div ha
 

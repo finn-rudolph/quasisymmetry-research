@@ -26,8 +26,6 @@ def starInput (e k : ℂ) : Input K :=
   ⟨p.φ w.x,p.φ w.t,p.φ w.a,p.φ w.b,p.φ w.s,p.φ w.y,
     algebraMap ℂ K (2-e),algebraMap ℂ K (Common.profile e k)⟩
 
-theorem star_slots (e k : ℂ) : (p.starInput e k).slots = p.slots := rfl
-
 theorem star_center (g : w.Star χ) (e k : ℂ) : (p.starInput e k).Center := by
   constructor <;> simp only [starInput,p.value,g.x,g.t,g.a,g.b,g.s,g.y,
     map_zero,map_one,map_ofNat,map_neg]

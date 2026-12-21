@@ -84,9 +84,6 @@ theorem lower_zero {z r : u.horizon} (hd : p.φ (f.δ z) = p.φ r * p.φ z)
     have hh := p.resonant hd (fun m hm => ih _ hm (hm.trans hn)) he
     exact hn.ne (Nat.cast_injective (hh.symm.trans hr))
 
-theorem entry_of (a : u.horizon) (ha : p.coeff 1 a = 0) :
-    p.Entry a (algebraMap ℂ K (χ a)) (p.coeff 2 a) (p.coeff 4 a) := ⟨p.value a,ha,rfl,rfl⟩
-
 theorem first_zero {z r : u.horizon} (hd : p.φ (f.δ z) = p.φ r * p.φ z)
     {i : ℕ} (hr : χ r = i) (hi : 1 < i) : p.coeff 1 z = 0 :=
   p.lower_zero hd hr _ hi

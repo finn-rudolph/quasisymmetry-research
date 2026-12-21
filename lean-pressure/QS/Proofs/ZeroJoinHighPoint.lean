@@ -13,17 +13,19 @@ evaluated at a single joining point. -/
 
 namespace QS.Meridian.High
 
+variable {A₀ : ℝ}
+
 open Filter Topology Set
 open scoped ContDiff
 noncomputable section
 
-structure Point where
-  join : Join
+structure Point (A₀ : ℝ) where
+  join : Join A₀
   z : E3
   mem : z ∈ join.S
 
 namespace Point
-variable (b : Point)
+variable (b : Point A₀)
 abbrev U := b.join.U
 abbrev f := b.join.f
 theorem reg : b.f.Regular b.U := b.join.reg
@@ -97,7 +99,6 @@ def rawD : Directions b.raw where
       simp only [along,add_apply,smul_apply,smul_eq_mul]
       ring
     · rw [b.deriv_out _ _ hx,b.deriv_out _ _ hx,b.deriv_out _ _ hx,zero_mul,mul_zero,add_zero]
-
 
 def j : Fibre b.raw where
   D := b.rawD

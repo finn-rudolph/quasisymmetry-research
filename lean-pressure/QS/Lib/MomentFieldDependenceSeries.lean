@@ -84,15 +84,6 @@ theorem ord_eq_of_coef {q : ℚ} {f : L} (hf : OrdGe ord f q) (hq : coef q f ≠
   · by_contra hne
     exact hq (hc.low q f hf0 (lt_of_le_of_ne hf (Ne.symm hne)))
 
-/-- A vanishing coefficient at a lower bound raises the bound (strictly, as an order). -/
-theorem lt_ord_of_coef {q : ℚ} {f : L} (hf : OrdGe ord f q) (hf0 : f ≠ 0) (hq : coef q f = 0) :
-    q < ord f := by
-  rcases hf with hf | hf
-  · exact absurd hf hf0
-  · rcases lt_or_eq_of_le hf with h | h
-    · exact h
-    · exact absurd (h ▸ hq) (hc.lead f hf0)
-
 /-- The product rule at lower bounds, with the target order rewritten. -/
 theorem coef_mul_of {a b c : ℚ} {f g : L} (hf : OrdGe ord f a) (hg : OrdGe ord g b)
     (h : a + b = c) : coef c (f * g) = coef a f * coef b g := by

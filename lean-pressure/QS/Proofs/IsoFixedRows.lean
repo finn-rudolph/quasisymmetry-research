@@ -1,6 +1,6 @@
 module
 
-public import QS.Proofs.IsoFixedBarrier
+public import QS.Proofs.ZeroJoinFixedTransverse
 
 /-! Bounds on the four transverse rows of (B0). `Tracks k g` says the
 normalized mode of g and its first k derivatives along P have limits at the
@@ -9,38 +9,13 @@ Commuting X past P then costs no derivative of u in the X direction. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale
+namespace QS.Meridian.Fixed.Scale
 
 open Set Filter Topology VectorField
 open High (terms Inv)
 open scoped ContDiff
 
-variable {b : Scale} {g j : E3 → ℝ} {x : E3}
-
-theorem invT (h : Inv b.f b.U j) : Inv b.f b.U (along b.f.T j) :=
-  ⟨b.reg.smooth_along b.reg.smooth_T h.smooth,
-   fun _ hz => b.reg.inv_along h.smooth h.eq hz (b.reg.equiv_T hz)⟩
-
-theorem invX (h : Inv b.f b.U j) : Inv b.f b.U (along b.f.X j) :=
-  ⟨b.reg.smooth_along b.reg.smooth_X h.smooth,
-   fun _ hz => b.reg.inv_along h.smooth h.eq hz (b.reg.equiv_X hz)⟩
-
-theorem diff_congr (W : E3 → E3) (he : ∀ z ∈ b.U, g z = j z) (hx : x ∈ b.U) :
-    along W g x = along W j x := by
-  have eq : g =ᶠ[𝓝 x] j := eventually_of_mem (b.reg.isOpen.mem_nhds hx) fun z hz => he z hz
-  rw [along, along, eq.fderiv_eq]
-
-theorem diff_add (W : E3 → E3) (hx : x ∈ b.U)
-    (hg : ContDiffOn ℝ ∞ g b.U) (hj : ContDiffOn ℝ ∞ j b.U) :
-    along W (fun z => g z + j z) x = along W g x + along W j x := by
-  rw [along, along, along, fderiv_fun_add (b.reg.diff hg hx) (b.reg.diff hj hx), add_apply]
-
-theorem diff_mul (W : E3 → E3) (hx : x ∈ b.U)
-    (hg : ContDiffOn ℝ ∞ g b.U) (hj : ContDiffOn ℝ ∞ j b.U) :
-    along W (fun z => j z * g z) x = along W j x * g x + j x * along W g x := by
-  simp only [along, fderiv_fun_mul (b.reg.diff hj hx) (b.reg.diff hg hx),
-    add_apply, smul_apply, smul_eq_mul]
-  ring
+variable {b : Scale .nonzero} {g j : E3 → ℝ} {x : E3}
 
 theorem Pmul (hx : x ∈ b.U) (hg : ContDiffOn ℝ ∞ g b.U) (hj : Inv b.f b.U j) :
     along b.f.P (fun z => j z * g z) x =
@@ -105,7 +80,7 @@ theorem mul (hg : p.Tracks k g) (hj : Inv b.f b.U j) : p.Tracks k (fun z => j z 
   induction k generalizing g j with
   | zero => obtain ⟨_,h⟩ := hg; exact (h.mul hj).tracks
   | succ k ih =>
-    exact ⟨ih hg.fst hj, ((ih hg.fst (invT hj)).add (ih hg.snd hj)).congr fun _ hx =>
+    exact ⟨ih hg.fst hj, ((ih hg.fst (hj.along_T b.reg)).add (ih hg.snd hj)).congr fun _ hx =>
       (Pmul hx hg.smooth hj).symm⟩
 
 theorem R (hg : p.Tracks k g) : p.Tracks k (along b.f.R g) := by
@@ -177,4 +152,4 @@ theorem pe_zero : p.pv = 0 :=
       b.data.estimates.rapid b.reg.smooth_P) hz he
 
 end Pick
-end QS.Meridian.IsoFixed.Scale
+end QS.Meridian.Fixed.Scale

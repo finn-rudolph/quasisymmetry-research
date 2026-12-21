@@ -56,7 +56,6 @@ theorem shapeChart : Chart (vars d A ω U V) J d ω
     intro i hi h1 l _
     interval_cases i <;> first | rfl | contradiction
   guards := (env h).guards
-  pos := fun l hl => (h.regular.positive l hl).ne'
   k := fun _ _ => rfl
   ki := fun _ _ => rfl
   eta := fun l _ => (eta_eq d ω l).symm
@@ -76,7 +75,6 @@ theorem sourceChart : Chart (augmented d A ω U V c) J d ω
     intro i hi h1 l _
     interval_cases i <;> first | rfl | contradiction
   guards := fun l hl => (env h).guards l hl
-  pos := fun l hl => (h.regular.positive l hl).ne'
   k := fun _ _ => rfl
   ki := fun _ _ => rfl
   eta := fun l _ => (eta_eq d ω l).symm

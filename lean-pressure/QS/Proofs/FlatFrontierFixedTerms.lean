@@ -65,9 +65,6 @@ theorem inv_TL : Invariant d (along d.frame.T d.frame.L) :=
 theorem inv_XL : Invariant d (along d.frame.X d.frame.L) :=
   ⟨hv.regular.smooth_along hv.regular.smooth_X hv.regular.smooth_L,fun _ hx =>
     hv.regular.inv_along hv.regular.smooth_L (inv_L hv).inv hx (hv.regular.equiv_X hx)⟩
-theorem inv_qT : Invariant d (qT d) :=
-  ⟨((inv_η hv).smooth.sub contDiffOn_const).div_const _,fun x hx φ => by
-    simp only [qT,(inv_η hv).inv x hx φ]⟩
 theorem inv_qY : Invariant d (qY d) :=
   ⟨(contDiffOn_const.add (inv_η hv).smooth).neg.div_const _,fun x hx φ => by
     simp only [qY,(inv_η hv).inv x hx φ]⟩

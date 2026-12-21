@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 
 /-! M232. The rows of companion 14 as undivided equations.
 
-* `row21_eq` (proved from the free identities of 12): `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0`.
+* `row21_eq_free` gives `R₂₁ = Q = 4 DE + 2 e w m` in L with `e ≠ 0` from the free identities of 12.
 * `row32_identity` (proved, M245, `RankMixedLowThree`): `RankMixed.Row32Identity`, the evaluation of `R₃₂` giving
   `Da = φ`.
 * `row20_identity`, `row31_reduced` (M245) and `row4_reduced` (X190) evaluate `R₂₀`, `R₃₁` and
@@ -44,12 +44,6 @@ theorem row21_eq_free (free : FreeRows) (d : RankOne.Data) (J : Set ℝ) (hL : d
   rw [(free d J reg ric).recentered hb l hl, hd he, hj]
   simp only [Q, E_eq_energy, w, m]
   ring
-
-/-- Original interface with the full disk theorem as an assumption. -/
-theorem row21_eq (disk : RankOneDisk) (d : RankOne.Data) (J : Set ℝ) (hL : d.c.InL)
-    (he : d.c.e ≠ 0) (reg : d.RegularOn J) (ric : d.RiccatiOn J) :
-    ∀ l ∈ J, d.row 2 1 l = Q d l :=
-  row21_eq_free disk.2 d J hL he reg ric
 
 /-- The exact evaluation of the actual row `R₃₂` in L (X177/result §14, X157/lpole.py `energy`).
 Proved (M245, `RankMixedLowThree.row32_identity_proof`): `RankMixedLowThree.row32_exact` gives, on the open set,

@@ -28,13 +28,13 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
   {K : E3 → E3} {Ψ : E3 → ℝ} {A a : ℝ → ℝ} {o e : E3} {t₀ : ℝ}
 
 /-- Near `t₀` the radial primitive is injective. -/
-theorem ZeroJoinSetting.exists_radial_injOn (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) :
+theorem JoinSetting.exists_radial_injOn (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) :
     ∃ δ > 0, ∃ ψr : ℝ → ℝ, (∀ x ∈ V, Ψ x = ψr (s x)) ∧ InjOn ψr (ball t₀ δ) := by
   obtain ⟨ψr, -, hψd, hΨ⟩ := h.action.radial
   have hI : I ∈ 𝓝 t₀ := h.band.label.interval_open.mem_nhds h.mem
   have ha : ContinuousAt a t₀ := h.action.speed_smooth.continuousOn.continuousAt hI
   have hev : ∀ᶠ t in 𝓝 t₀, t ∈ I ∧ a t ≠ 0 :=
-    (Filter.eventually_of_mem hI fun t ht => ht).and (ha.eventually_ne h.speed_ne_zero)
+    (Filter.eventually_of_mem hI fun t ht => ht).and (ha.eventually_ne h.speed)
   obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
   refine ⟨δ, hδ, ψr, hΨ, fun t₁ ht₁ t₂ ht₂ heq => ?_⟩
   by_contra hne
@@ -51,7 +51,7 @@ theorem ZeroJoinSetting.exists_radial_injOn (h : ZeroJoinSetting V B p s I Φ K 
   · exact key t₂ t₁ ht₂ ht₁ hlt heq.symm
 
 /-- **The level `ψ = c` near `S` is `S`.** -/
-theorem ZeroJoinSetting.orbitMean_level (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem JoinSetting.orbitMean_level (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     ∃ r₀ > 0, cthickening r₀ (leaf V s t₀) ⊆ V ∧
       ∀ x ∈ cthickening r₀ (leaf V s t₀), orbitMean o e Ψ x = c → x ∈ leaf V s t₀ := by
@@ -130,7 +130,7 @@ theorem ZeroJoinSetting.orbitMean_level (h : ZeroJoinSetting V B p s I Φ K Ψ A
 
 /-- **The slabs shrink to `S`.** For every small collar radius and either side, the slabs
 `D_ε` lie in any given open neighbourhood of `S` once `ε` is small. -/
-theorem ZeroJoinSetting.joinSlab_subset (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀)
+theorem JoinSetting.joinSlab_subset (h : JoinSetting V B p s I Φ K Ψ A a o e t₀)
     {c : ℝ} (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     ∃ r₀ > 0, cthickening r₀ (leaf V s t₀) ⊆ V ∧ ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ,
       (τ = 1 ∨ τ = -1) → ∀ U : Set E3, IsOpen U → leaf V s t₀ ⊆ U →

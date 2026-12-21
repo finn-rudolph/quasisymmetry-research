@@ -53,9 +53,6 @@ theorem Top.lt (h : s.Top x a A) (g : s.Top x b 0) (n : A ≠ 0) : a < b := by
   refine (h.le g n).lt_of_ne fun e => ?_
   exact n ((h.change e).unique g)
 
-theorem Top.eqDegree (h : s.Top x a A) (g : s.Top x b B) (n : A ≠ 0) (m : B ≠ 0) : a = b :=
-  le_antisymm (h.le g n) (g.le h m)
-
 theorem Top.zero_ge (h : s.Top x 0 A) : OrdGe o x 0 := by simpa using h.ge
 
 theorem Top.addLow (h : s.Top x a A) (g : s.Top y b B) (l : b < a) : s.Top (x+y) a A := by

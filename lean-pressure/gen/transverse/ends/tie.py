@@ -78,8 +78,8 @@ theorem Flow.tieDt (h : Flow z) :
     z.D z.T = z.tieB+8*z.p*z.T/7 := by rw [Jet.tieB];ring
 
 """
-    for name,inst in [('p','z.p'),('t','z.T')]:
-        for i in range(1,4):
+    for name,inst,order in [('p','z.p',2),('t','z.T',3)]:
+        for i in range(1,order+1):
             simp=f"""  simp only [h.der.add,h.der.mul,h.der.neg,h.der.ofNat,h.der.div_ofNat,h.der.pow,
     Nat.reduceAdd,Nat.reduceSub,zero_add,add_zero,zero_mul,mul_zero,pow_one,
     Nat.cast_one,Nat.cast_ofNat,Function.iterate_succ_apply',Function.iterate_zero_apply,

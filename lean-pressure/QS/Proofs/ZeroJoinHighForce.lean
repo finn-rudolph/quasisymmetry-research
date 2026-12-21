@@ -51,7 +51,7 @@ theorem star_XT : Point.form f.star f.X f.T x = along f.X f.b x := by
 end
 
 namespace Point
-variable (b : Point)
+variable (b : Point 0)
 
 theorem smooth_p : ContDiffOn ℝ ∞ b.join.p b.U :=
   b.join.setting.band.equilibrium.pressure_smooth.mono b.join.adapted.subset

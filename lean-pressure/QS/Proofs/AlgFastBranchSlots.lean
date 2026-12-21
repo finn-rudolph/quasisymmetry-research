@@ -50,11 +50,6 @@ theorem k_val : u.k₂.val = w.coef := by
   rw [k₂,Subalgebra.coe_mul,Subalgebra.coe_add,Subalgebra.coe_pow,u.v_val]
   rfl
 
-theorem k_inv : u.R^2 * u.k₂ = 1 := by
-  apply Subtype.ext
-  rw [Subalgebra.coe_mul,u.k_val]
-  exact w.rq u.hp
-
 theorem xu : u.X ∈ u.coords.J := Ideal.subset_span (by simp [coords])
 theorem au : u.A-1 ∈ u.coords.J := Ideal.subset_span (by simp [coords])
 theorem tu : u.T ∈ u.coords.J := Ideal.subset_span (by simp [coords])
