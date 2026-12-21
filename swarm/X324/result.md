@@ -50,6 +50,18 @@ writers. The main Lean project was left unchanged.
   existence of a triple from 19π. Its theorem `of_tables` takes the seven
   lower tables and the three projected equalities. These are conditional
   reductions of the actual draft.
+- **Exact, scratch Lean.** A stronger reduction is now available.
+  [FifthBase](FifthBase.lean) verifies `BaseCheck → ConicFifthSlots`
+  with [standard axioms](base_lean.txt). The 17 fields per speed are
+  the 12 homogeneous displacement parts of shape four and the five
+  unweighted scalar sources in [NL1b §8](NL1b.md#reducing-93-physical-inputs-to-17-base-fields).
+  All 150 velocity and derivative checks, the four physical product
+  identities, the 44 support bounds, 180 exact list filters, 9,632 signed
+  summands, and three contractions are downstream of these fields.
+  The [type 1](lower_1.txt) and [type 2](lower_2.txt) inventories include
+  every unselected atom. [Replay instructions](NL1b.md#9-checks-estimates-and-replay)
+  give the order and generators. I checked that all six relevant files
+  in the main checkout agree byte for byte with the supplied X325 copy.
 
 ## Structure
 

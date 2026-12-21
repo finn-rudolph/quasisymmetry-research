@@ -25,6 +25,10 @@ of a pivot equation is the free coefficient itself.
   also discharge the arithmetic. `of_products` now requires unscaled signed
   products for the selected lower entries. [FifthPhases](FifthPhases.lean)
   covers the actual transported inputs, including both quartics.
+* **Shortest remaining interface.** [FifthBase](FifthBase.lean) gives
+  `of_base : BaseCheck → ConicFifthSlots`. The 17 fields are the 12
+  displacement parts of shape four and the five scalar parts in §8.
+  The velocity, derivative, support and projection steps are kernel checked.
 * [weights.txt](weights.txt) is the entire adjoint on Lean's four residuals.
   [factors_L.txt](factors_L.txt) and [factors_B.txt](factors_B.txt) identify every
   factor of the two M279 evaluator files, including all names of shared literals.
@@ -674,13 +678,12 @@ have grades zero and two, and their curl has grade $-2$. This gives a
 second direct check on the estimate of §4.
 
 With the seven layers and their three weighted identities, `of_tables`
-already has X325's conclusion. The [Python proof by calculation](raw_contract.py)
-uses the equivalent, shorter homogeneous products in §6. When porting those
-products either rewrite the symbolic layer lookups by §6 before reducing
-them, or prove `LowerCheck` with a second implementation of `force_rep`
-specialized to those homogeneous products. The current Lean code checks
-the whole structural reduction. It does not assert that a Python table
-is by definition the table computed by Lean.
+already has X325's conclusion. Both the [Python calculation](raw_contract.py)
+and the sparse Lean implementation below use the shorter homogeneous
+products in §6. The latter constructs `LowerCheck` with a second
+implementation of `force_rep` specialized to those homogeneous products.
+This keeps evaluation of the physical input coefficients separate from
+selection and arithmetic.
 
 ### Arithmetic in the kernel
 
@@ -735,6 +738,110 @@ no assumptions about cleared denominators, packed monomial arithmetic or
 the three contractions. Both use the literal 10d83f5 statement.
 See also the [hashes and block sizes](emit_products.txt).
 
+### From homogeneous expressions to all the selected slots
+
+Work in ordinary real polynomials in a fresh indeterminate $z$. At fixed
+total disk degree $m$, substitute $u=1,v=z$ **after** extracting the
+homogeneous part. This gives
+
+$$
+ [P]_{m,l}(z) = \sum_{i=0}^m [u^{m-i}v^i]P(l)\,z^i .
+$$
+
+An `Atom` is $(i,p,e,f)$ and contributes $z^i k^p b^e f(y)$, where $p$
+is a signed integer and $f$ is a `Factor`. A named input is a list of
+atoms. A `Block` is a signed product of named inputs. The lists of blocks
+for $E,G,J,6C$ have lengths 13, 14, 79, 26. The [type 1](lower_1.txt)
+and [type 2](lower_2.txt) records give every occurrence, even if it is
+absent from every weighted sum. They have 2,296 and 2,407 atoms in 93
+inputs, using 1,693 and 1,803 distinct profile polynomials. To look up
+factor $r$ use the definition named `fac` followed by $r$ in the generated
+`FifthCatalog` and `FifthForms`
+files for the appropriate speed. [emit_sparse.py](emit_sparse.py) and
+[its hashes](emit_sparse.txt) determine them exactly.
+
+1. [FifthSparse](FifthSparse.lean) distributes finite sums, then takes
+   the coefficient of $z^i$ by adding exponents. Before any slot lookup,
+   verify $p=s+2j$ for some natural $j$ and $0\le e\le3$. Here the four
+   shifts $s$ are $-16,-18,-16,-18$ respectively, **each increased by
+   $2i$**. For $e\ge2$ replace a term of coefficient $c$ by $-c,2Ac,-c$
+   at indices $j,j+1,j+2$, with bit $e\bmod 2$. The lemma `realize`
+   proves the resulting pair represents the entire column. Applying
+   [Correct.rep](FifthFromSparse.lean) divides the last one by six.
+2. The generated proofs check all 44 column grades with `decide +kernel`,
+   including columns with no requested weights. They prove by `rfl`
+   that the list of signed factors selected at each of the 180 keys is
+   exactly the ordered list used in `slot_ok`, after forgetting its
+   integer witness. This verifies omissions, empty lists, multiplicities,
+   and signs. See the [full](filters1_lean.txt) and [half](filters2_lean.txt)
+   assemblies. Thus [of_forms](FifthArc.lean) only asks for the four
+   ordinary homogeneous expressions of the actual residuals.
+3. [FifthHomogeneous](FifthHomogeneous.lean) proves `part_coeff` and
+   the product formula $[PQ]_m=\sum_{i=0}^m[P]_i[Q]_{m-i}$ by induction
+   on binary monomials. It proves the upper and center conditions on
+   the fourth shape and its axial velocity. [emit_physical.py](emit_physical.py)
+   generates the four [physical identities](entries_lean.txt) from
+   `curl_eq`, `part_mul`, the Euler multiplier and those endpoint
+   conditions. This step uses ring identities without evaluating the
+   profile constants. The final [of_entries](actual_lean.txt) asks only
+   for the 93 named polynomial equalities in each applicable chart.
+   The names, indices and right sides are generated in `FifthEntries`
+   and `FifthActual` with [these hashes](emit_physical.txt).
+
+### Reducing 93 physical inputs to 17 base fields
+
+The [next check](FifthBase.lean) asks the lower-jet proof for one
+choice of the 13 extra constants $x$ on the whole arc. Use the six
+fifth strengths in increasing $v$ order, $I_6,j_4$, pp4 and the four
+quartic amplitudes from `Wave.quartics`. The point $y$ appends these to
+the 22 statement coordinates. In particular $y_{29}=x_7=j_4$.
+For each applicable speed the 17 fields of `Base` have uniform form
+
+$$
+ \forall l\in J,\qquad
+ \sum_{(i,p,e,f)\in L} z^i k(l)^p(-η(l))^e f(y)=[P]_{m,l}(z).
+$$
+
+Here $L$ is the list denoted by `input_` followed by the name with
+periods replaced by underscores in [type 1](lower_1.txt) or
+[type 2](lower_2.txt). Compare each $z^i$ coefficient separately if
+the lower tables already represent the binary coefficients.
+
+| Input | $P$ | $m$ |
+|---|---|---:|
+| V1.N through V4.t | $N,L,T$ of `shape d 4` | 1 through 4 |
+| qSB3 | $q(Sβ)$ | 5 |
+| SG5 | $SG_*$ | 5 |
+| S4 | $S$ | 4 |
+| RSB4 | $R(Sβ)$ | 4 |
+| SJ4 | $SJ_*$ | 4 |
+
+The following steps discharge the other 76 fields.
+
+* [FifthDisk](FifthDisk.lean) proves that $\partial_u,\partial_v$ act as
+  $m-z\partial_z,\partial_z$ on the degree-$m$ polynomial. Thus $R$ acts
+  as $\partial_z-z(m-z\partial_z)$. Multiplication by $q$ acts as
+  $1+z^2$ with the degree shift two. At nonpositive shifted degrees use
+  $R[\,\cdot\,]_0=0$.
+* [FifthClockTerms](FifthClockTerms.lean) differentiates a `Cell`
+  equality on the open arc, for every signed $p$. For bit zero the
+  derivative multiplier is $pω k^{p-2}b$. For bit one it is
+  $ω(-p k^{p-2}+2A(p+1)k^p-(p+2)k^{p+2})$.
+  [FifthVelocity](FifthVelocity.lean) uses these identities, the exact
+  torsion, and the full speed $n+j_2q+j_4q^2$ to produce $F,W$ and their
+  disk degree bounds. Three entries are the central $F_0=(0,0,1)$.
+* [FifthAffine](FifthAffine.lean) groups the required equalities by
+  $(i,p,e)$ and checks the signed integer polynomial products with
+  common denominator 144. A zero multiplier is encoded by an empty
+  polynomial. A singleton with coefficient zero can survive the list
+  reducer. [emit_affine.py](emit_affine.py) generates 12 axial velocities,
+  15 velocities with angular terms, 24 u and 24 v derivatives per speed.
+  Two auxiliary $W_5$ components needed only via their derivatives make
+  75 arithmetic checks for 73 of the 93 inputs. The [first](filled1_lean.txt)
+  and [second](filled2_lean.txt) assemblies use these on the actual
+  displacement. The [hashes](emit_affine.txt) and [axiom report](base_lean.txt)
+  specify the resulting reduction.
+
 ## 9. Checks, estimates and replay
 
 The lower-table expense is shared. In the supplied [size count](brief/frame_sizes.txt)
@@ -753,10 +860,11 @@ Those figures cover arithmetic with the specialized inputs. The raw generic
 factor sums have about 4.2 and 1.1 times as many summands before allowing
 for the larger factors. The [plan's estimates](../../rounds/R25/X313_ending/plan.md#5-new-calculations-in-qsdata)
 for wave-free lower tables are 249 s / 21.5 GB and 877 s / 88 GB. Wave
-cost and the cost of the full semantic connection remain unmeasured.
-The structural route is viable in these tests. The main risks are repeated
-large-table reduction and the factor-to-slot equalities. The fallback stays
-available at the same public statement.
+cost and the cost of proving the initial lower tables remain unmeasured.
+The structural route is viable in these tests. All individual arithmetic
+and factor-to-slot modules elaborated under the workstation's 3 GB
+limit, one at a time. This does not estimate peak memory under a parallel
+project build. The fallback stays available at the same public statement.
 
 [direct_check.py](direct_check.py) checks Lemmas 1–3 against the entire
 literal recursion with all constants symbolic, the chosen and a nonconstant
@@ -804,4 +912,10 @@ swarm/sw run X324 -u swarm/X324/jet_check.py
 bash swarm/X324/replay_lean.sh
 bash swarm/X324/replay_arithmetic.sh
 bash swarm/X324/replay_products.sh
+bash swarm/X324/replay_sparse.sh
+bash swarm/X324/replay_physical.sh
+bash swarm/X324/replay_affine.sh
 ~~~
+
+The single command `bash swarm/X324/replay_all.sh` includes the statement
+generator and both pivot chains, then runs the above checks serially.

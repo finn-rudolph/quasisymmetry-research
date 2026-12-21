@@ -35,15 +35,23 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     two generators are on swarm (07:06). M330 merged into X328's branch (0601823). Cluster X328/jets 33925534 (M1).
   - **X329** (T2: 23F, 8-9) since 07:07 and **X330** (T3: 23H, 14-15) since 07:09, Astra xhigh, on the framework. Each
     writes `WAIT M330` when it needs M330's chains: merge M330 into its branch (as for X328), or swarm after M330's merge.
-    REQ rows of worktree lanes sit in their own JOBS: they flag `URGENT: REQ` in the status line.
+    REQ rows of worktree lanes sit in their own JOBS: they flag `URGENT: REQ` in the status line. Serve them with a
+    bundle of the branch, `git archive` on the cluster, and the staged driver in `../in/` (sha256 both). Jobs:
+    X328/jets 33925534 → X328/proof 33926360 (afterok), X329/jets 33926464, X330/jets 33926466. M330 merged into
+    X328, X329 and X330. 33884030's `check.log` is in scratch, not in pool beside its project.
   - **Next proof writers:** P19π when X324's NL1b is READY (Astra persistent or xhigh); A and C1 after decision 1;
     C2 after C1 and T1; D0 only if M4 (33921400) shows rebuilds.
-  - **M330** ENDED 06:56 (harvest done, B₀₃-free chains). Astra xhigh review since 06:57 (`codex_referee_M330`; the user's
-    focus: also simplifications, redundancies, organization). Merge into swarm after it.
+  - **M330** ACCEPTED (Astra xhigh, `swarm/M330/REVIEW.md` on swarm = REVIEW_1 on its branch), merged 07:20. Resumed
+    07:20 (Opus, own thread, 2 h) for the review's items 2, 4, 5, 6; items 1 and 3 wait for 19π's proof (NL1b §§7–8 may
+    retire the slot tables). Then merge again, and tell X328–X330 to merge swarm. Before a second review of M330,
+    move `swarm/.state/codex_referee_M330.*` aside.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
-  - **Cleanups:** X326 (one join library, Astra xhigh, 0-1, 5 h) since 05:58; X327 (dead text, 2-3, 4 h) since 05:59.
+  - **Cleanups:** X326 ENDED 07:04 (−5,194 lines, 15 modules retired). Integrated check ORCH/checkX326 33926674 on
+    branch int-X326 (worktree `~/Code/mhd_wt/ORCH-int`, cd209d6 = swarm ee28e6f + X326): on PASS merge X326 into swarm
+    and record that 33926674's project is the new verified cache (add a case to `pressure_merged.sh`). X327 (dead text,
+    2-3, 4 h) since 05:59. X326 left ZeroJoin{Curve,Return,Difference,Interpolate} (no importers) for later.
   - **The user, 06:21:** 19π keeps P5, as drafted; its generated constants go in `QS/Defs/ConicFifthValues.lean`
     (one Defs register row). No redraft of 19π for this.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides

@@ -1,0 +1,44 @@
+# M330, 21 Dec 06:03-06:17: the probes of encode_probe.py, each run as
+#   ( TIMEFORMAT='real %R user %U sys %S'; time swarm/sw lean-pressure M330 lake lean scratch/P.lean )
+# on cores 10-11 (4 GB), with M330's checker (prodO, the shorter operand outer) built. CPU = user + sys, in s;
+# the load is the machine's 1-minute load average at the start. One line per run.
+#
+# probe       real    user    sys    CPU   load
+Imports       2.13    1.67   0.91    2.6   8.73
+Defs          8.87   12.74   1.70   14.4   7.97
+Defs          9.57   13.03   1.64   14.7   8.67
+Defs         12.03   12.57   2.29   14.9   5.66
+Defs          9.00   13.63   1.88   15.5   3.69
+Defs          8.53   12.95   1.63   14.6   4.33
+All          18.39   22.98   3.02   26.0   7.43
+All          16.79   22.01   2.17   24.2   3.28
+V1            7.72    9.86   1.67   11.5   5.54
+V1a           8.89   12.58   1.89   14.5   3.62
+V1a           8.28   12.51   1.66   14.2   3.89
+V1b           6.98    9.65   1.42   11.1   3.73
+V1b           7.15    9.67   1.62   11.3   4.30
+V1c          11.99   12.90   1.83   14.7   4.73
+V1c           9.33   12.84   1.75   14.6   5.64
+G1            9.28   13.08   1.84   14.9   6.00
+G2            8.29   12.42   1.60   14.0   6.70
+G3            8.09   12.05   1.68   13.7   7.53
+V2            8.84   13.08   1.66   14.7   5.49
+V3            7.17   10.29   1.60   11.9   5.58
+V4            4.37    5.77   1.09    6.9   4.21
+V13           6.01    8.23   1.34    9.6   4.12
+V14           4.54    4.60   1.94    6.5   4.57
+AllV1        16.39   19.52   2.33   21.8   5.47
+AllV4        14.58   15.77   2.33   18.1   3.63
+HalfAll      41.55   48.79   4.64   53.4   5.40
+HalfAllV1    37.44   40.05   4.43   44.5   6.01
+HalfAllV4    54.60   39.47   5.06   44.5   5.64
+#
+# Reading (full evaluator): the imports cost 2.6 s, the 455 definitions about 12 s, the 48 kernel checks about 11 s.
+# - Elaboration is per list element: tuples as `Prod.mk` (V2) cost the same; a flat list (V3) saves ~3 s; one packed
+#   literal per polynomial (V4) saves ~8 s of the 12 s.
+# - The linters cost ~3.5 s of the 12 s (V1b), spread over several of them (V1a, V1c, G1-G3 each save < 1 s).
+# - With the checks, packing saves 6 s of 24 (AllV4; the kernel then unpacks), the linters 2.4 s (AllV1). At half
+#   speed both save 9 s of 53 in one run each (HalfAllV1, HalfAllV4); the A/B of the real modules (ab_runs.txt)
+#   gives 6 s for the linters there.
+# - M330 adopted the linter option (one header line, data unchanged and readable), not the packing (unreadable
+#   data, a new review; P19π regenerates these tables anyway).

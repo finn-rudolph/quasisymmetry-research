@@ -1,0 +1,4 @@
+93 input names and degrees, 132 signed products in each chart.
+FifthEntries.lean bytes 16562 sha256 dcbde4673cfd7ce3d05ee03266d30274d448386150fe0371a9aa61d0e9b3b600
+FifthActual.lean bytes 12890 sha256 a48c115e776a4d57ced335231e9f9a870370bff38c2a10b4e3375721f0e605e1
+PASS. Both speeds have the same ordered list of lower expressions.

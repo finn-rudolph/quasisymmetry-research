@@ -12,6 +12,8 @@ M329, 21 Dec. For C1 and C2 (the 25 side), D0 and the orchestrator. It goes with
 - Sizes are heuristic.
 - No Lean was run locally: this lane's sandbox hides `~/.elan`. The Lean snippets below are unchecked sketches.
   Only the cluster query level5 ran Lean, as a reader of the verified build.
+- X325's statement drafts at 10d83f5 (copy in [x325/](x325/)) match NL2a word for word. X325 reports that the NL2a
+  probe elaborates (NL2a §8). There is no mismatch with this document.
 - Cluster: the declaration-level query level5 is done (§6.1) and confirms the map. The rebuild measurement m4 is
   pending (§6.3).
 
@@ -360,6 +362,18 @@ needed to reach `HasConicTypeOn J`:
   (k, σ, τ and the cosine term) needs a bridge `taylorAt = taylorSeries`, unless the library already has one.
 - `RegularOn J` includes `IsOpen J`, so derivative zero implies a constant on the preconnected J.
 
+A route for K. `Conic u b` (`ClockCurveExclusionConic`:29) has the fields `static` (DF = 0), `strong` (x ≠ 0),
+`speed` (p = b·x) and `tilt`.
+1. With F = (K(1 + x²/n²) + K⁻¹)/2 ≡ A, p = P + x and ρ = 1 − b, the first two give
+   (DK)² = 4ω²((A² − 1) − (K − A)²) as series at s, with ω = ρn.
+2. Differentiate and divide by DK. DK ≠ 0 because Dk ≠ 0 on 20's subarc. This gives the linear equation
+   D²K = 4ω²(A − K).
+3. Choose l₀ so that g = A + √(A² − 1)·cos(2ω(l − l₀)) matches K and DK at s.
+4. The series of K − g at s then vanishes, by the coefficient recursion of the linear equation.
+5. The identity theorem gives K = g on J. σ follows from `speed`, and τ from `tilt` and Y = T + n/K.
+
+This route needs no argument at turning points.
+
 Sizes: 150–250 lines for the passage, 100–200 for the wave and the case split, about 50 for the inputs from 20.
 
 ## 5. Migration (item 4)
@@ -411,6 +425,14 @@ the Curve figure.
 - **So merge 1 needs a cluster job with a limit of at least 6 h,** whatever the core count. 32 cores already cover
   the 68,759 CPU seconds in 0.6 h.
 - If m4 answers (c), these two do not rebuild and the path shrinks. D0 would shorten it as well.
+- **Where the path enters the heavy pair** (critical_path.txt lists all 77 modules):
+  - It runs from Curve through Modes, Domain, Cases, …, `ClockCurveExclusionLift`, the `ClockMixedPole*` and
+    `ClockMixedJet*` chains, and `ClockProfileSeries` … `ClockProfileStages` (about 14 `ClockProfile*` Lib modules,
+    most of which name `Curve` in their text).
+  - From there it passes through `QS.Data.ClockProfileSteps` to `Proofs.ClockProfileSteps` and
+    `Proofs.ClockProfileIdentity`.
+  - For D0 to take these two off merge 1, the `ClockProfile*` Lib chain (or the data the two checks read) must stop
+    depending on `Curve`. Whether those modules use `u : Curve`, or only name it, is not checked here.
 
 **D0** (the plan: decouple the heavy checks from `Curve`).
 - It pays off only if more than one merge must touch `Curve`'s upstream, or if merge 1's wall time of at least
@@ -524,8 +546,13 @@ is a named level-five or P6 constant, or has a level-five name fragment. It does
     peak 39 GB), so about 1 h of wall time, within its 3 h limit
     ([scan/critical_path.txt](scan/critical_path.txt)).
   - A timeout would therefore point to the copy step or to a queue delay, not to the build.
-  - (a) Neither rebuilds: merge 1 rebuilds only the modules whose interface changes (expected: tens), and D0 is
-    unnecessary.
+  - (a) Neither rebuilds: merge 1 rebuilds only the modules whose public interface changes, and D0 is unnecessary.
+    - Caveat: m4 appends one new definition, which is the best case for early cutoff. Merge 1 also changes the
+      types of `rows`, `active` and `finite`.
+    - Every module whose public statements, or whose `@[expose]` definitions, mention those types changes its
+      interface too: the 33 edited modules and an unknown number of their users. The cascade stops at the first
+      modules whose interfaces stay the same.
+    - So (a) bounds the saving from above. Merge 1 then rebuilds tens to a few hundred modules, not the full 610.
   - (b) Both rebuild: merge 1 costs 610 modules and 68,759 s, once, as in §5.2.
   - (c) Only the Curve-naming check rebuilds: plan with the Curve-naming set, about 28,000–48,000 s.
 - **Lean.** Nothing here was typechecked: the NL2a probe and the sketches of §3.2 and §4 are unchecked. C1's first

@@ -422,6 +422,60 @@ and derives 1 from each system in [the final argument](QS/Lib/ClockHarmonicFinis
 Replay from the repository root in a disposable copy with
 `swarm/sw run X245 lean-pressure/gen/clock_harmonic.py`.
 
+## X313's ending: the final arithmetic of 23F, 23H and 26C, and the 19π evaluators
+
+These calculations serve the shorter ending of X313 ([plan](../rounds/R25/X313_ending/plan.md)). Their
+statements (23F `FullSpeedTest`, 23H `HalfSpeedTest`, 26C `ThirdSpeedExclusion`, 19π
+`ConicFifthSlots`) are not frozen yet, so each entry starts at the theorem a proof writer applies.
+M279 built and measured them (ACCEPTED, `swarm/M279/REVIEW.md` item 8, on branch `M279`); M330
+harvested them. Every polynomial is a `CPoly` in packed codes, and every identity is a
+`decide +kernel` check of a sum of products, modulo A·A⁻¹ = ω·ω⁻¹ = 1 where those variables occur.
+
+- **23F, full speed.** [`FullSpeed.regular_tests_excluded`](QS/Proofs/FullSpeedTestChain.lean): for
+  A > 1, ω ≠ 0 and V = 0 or 4V = ω(1 − 2AI²), X312's regular r₃ residue F and C₄₂[0] = D and 19's
+  fifth-level tests with the fourth pole restored, H and L₈₃, cannot all vanish.
+  - The [pole step](gen/projected_pole.py) (`FullSpeedTestPole`) checks H = −8ω²I²J/3 and
+    L₈₃ = L + q·J, so H = 0 gives J = 0 and then L = 0, in X313's order of deletions.
+  - The [conversion](gen/projected_convert.py) (`FullSpeedTestConvert`, X312 eliminate.py) substitutes
+    the branch of V and maps F, D, J and `Lreg` = 172800·L to R = A², v = ω/(AI), u = AI², eight
+    `Step`s per branch ([`Step.sound`](QS/Lib/CertStep.lean)).
+  - X313's [certificates](gen/projected_cert.py) full-0 and full-1 (`FullSpeedTestCert`, 4,787 products
+    each) give a nonzero constant.
+- **23H, half speed.** [`HalfSpeed.half_B_excluded`](QS/Proofs/HalfSpeedTestChain.lean): for A > 1,
+  ω ≠ 0, the regular test `Breg` = 1440·B and X313's inputs Q₃[0], 3ωC₄₂[0] − 2AQ₄[−1] and
+  j₂Q₄[−1]\|_{V=0} cannot all vanish. One [conversion](gen/projected_half_convert.py) `Step` per input
+  (r = I/ω − A, ω²S = 2), then the certificate half (`HalfSpeedTestCert`, target
+  A²(A²−1)²(36A²+25)).
+- **26C.** [`ThirdSpeed.third_excluded`](QS/Proofs/ThirdSpeedExclusionChain.lean): for A > 1, ω ≠ 0,
+  X313's `Third` inputs Q₂[−1], Q₃[−1], Q₄[−1], Q₄[0] cannot all vanish. Q₂[−1] = 0 is
+  ω²(9Ar² + A − 18r) = 27/4 with r = I/ω − A/3. One [conversion](gen/projected_third_convert.py)
+  `Step` per input, then the certificate third (`ThirdSpeedExclusionCert`, target A⁷(A²−1)²).
+- **19π evaluators.** [`ConicFifthSlots.Full.Lreg_eq_contraction` and
+  `Half.Breg_eq_contraction`](QS/Proofs/ConicFifthSlotsEval.lean): the tests `Lreg` and `Breg` of the
+  conversions are the weighted sums of 47 and 58 slot values. In
+  [the evaluator data](gen/projected_eval.py) (`ConicFifthSlotsFull`, `Half`) each slot value is a
+  checked sum of products of 264 and 348 lower slot coefficients `fac i`. That these are 19's lower
+  shapes and its adjoint weights is 19π, not yet proved.
+- **Not in these files.** That 19's frozen recursion on the conic with its lower wave gives these
+  inputs: the lower jets and pivots of 23F, 23H and 26C, and 19π.
+
+**Replay.** From the repository root, in this order (each generator replays X312 and X313 in Python and
+asserts equality with their outputs; the register gives the sha256 of each output):
+`swarm/sw run M330 -u swarm/X313/certificates.py --json > scratch/M330/certificates.json`
+(sha256 `736e4158…d5f9d`, asserted by the generators), then `gen/projected_cert.py`,
+`projected_convert.py`, `projected_half_convert.py` and `projected_third_convert.py` with that JSON as
+argument, then `projected_pole.py`, `projected_eval.py L` and `projected_eval.py B`. The generators write
+into `QS/Data/` directly, so replay in a disposable copy and compare.
+
+**Cost** (workstation, cached Lake build of one module at a time, M330, `swarm/M330/build_times.txt`):
+the 23F chain 15.3 s (certificate 5.8 s, conversion 4.0 s, pole 1.2 s, proofs 4.3 s), the 23H chain
+10.1 s, the 26C chain 7.1 s, each module below 1.8 GB, plus 4.7 s for the two Lib modules; the
+evaluators 21 s (1.8 GB) and 47 s (2.3 GB). The chains do not import the evaluators. Two later
+changes cut these costs. `prodO` puts the shorter operand outer, and the generated files set
+`linter.all false` (the linters check nothing in generated tables). Measured in CPU time by alternating
+builds (`swarm/M330/ab_runs.txt`), they make the evaluators 18 % cheaper (23 s and 48 s of CPU) and the
+conversions about 10–20 %.
+
 ## Examples for the companion statements
 
 **20 and 26, witnesses.** The [generator](gen/cubic_example.py) supplies only [profiles and a

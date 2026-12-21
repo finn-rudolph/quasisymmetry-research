@@ -24,7 +24,7 @@ def group(t,s):
 
 
 def catalog(t):
-    out = header(t.ns,['FifthProducts','FifthSlots'+str(t.a)])
+    out = header(t.ns,['FifthProducts','FifthSlots'+str(t.a)],'emit_products')
     for i,(d,z) in enumerate(t.factors):
         out.append(f'def fac{i} : Factor := ⟨{d}, {terms(d*z)}⟩')
     record('FifthCatalog'+str(t.a),'\n'.join(out+['']+footer(t.ns)))
@@ -49,7 +49,7 @@ def line(t,s,elem):
 def block(t,g):
     ss = [s for s in t.entries.values() if group(t,s)==g]
     e = 6 if g[0]=='C' else 1
-    out = header(t.ns,['FifthCatalog'+str(t.a)])
+    out = header(t.ns,['FifthCatalog'+str(t.a)],'emit_products')
     for s in ss:
         z = '[\n  '+',\n  '.join(line(t,s,k) for k in s.products)+']' if s.products else '[]'
         out += [f'def row{s.idx} : List Piece := '+z,'',
@@ -74,7 +74,7 @@ def block(t,g):
 
 def assemble(t):
     imports = [f'FifthBlock{t.a}{g}' for g in GROUPS[t.a]]
-    out = header(t.ns,imports)
+    out = header(t.ns,imports,'emit_products')
     out += ['structure Sums (f : Forces) (y : ℕ → ℝ) : Prop where']
     for g in GROUPS[t.a]:
         out.append(f'  from{g} : Sums{g} f y')

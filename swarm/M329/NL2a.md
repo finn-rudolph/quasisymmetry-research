@@ -250,8 +250,17 @@ P5 on J, Π, CompatibleOn
 
 ## 8. Lean check
 
+**Update 07:25.** X325's [result.md](x325/swarm/X325/result.md) (10d83f5), "Lean checks", reports: "M329's NL2a
+statement probe elaborates". X325 also ran its own use checks of 25C's 4/3 branch with 26C, of coefficient zero in
+25E, and of the type-1 use of 25F. This is X325's check (internally checked there), not mine.
+
+X325's statement files at 10d83f5 match §§2–5 here word for word: 26′ names the subarc `S`, not `I`, and the
+`QS.PressureData.` dot forms are the same. D1, D2 and 26C are identical to the copies in the probe. 23F and 23H are
+stated on any nonempty, preconnected, regular J, as remark (b) of §6 asked. They take 22's `HasConicOn`, which X325's
+proved `hasConicOn_iff` links to D1.
+
 The drafts above, with copies of D1, D2 and 26C and two composition `example`s (25C's 4/3 branch into 26C; 25E's
-series into a value), are in [probe/NL2aStatements.lean](probe/NL2aStatements.lean). **Not typechecked:** this
-lane's sandbox hides `~/.elan`, so `lake` is not found. Command for anyone with the toolchain, from
+series into a value), are in [probe/NL2aStatements.lean](probe/NL2aStatements.lean). **I could not typecheck it
+here:** this lane's sandbox hides `~/.elan`, so `lake` is not found. Command for anyone with the toolchain, from
 `lean-pressure/`: `swarm/sw lean-pressure M329 lake env lean ../swarm/M329/probe/NL2aStatements.lean`. It imports
 only `QS.Defs.PressureClock` and `QS.Defs.PressureArc`.
