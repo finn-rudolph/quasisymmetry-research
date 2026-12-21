@@ -1,4 +1,4 @@
-STATUS 19:17 | now: done; result.md written | since last: jet chart (b02, n^2 X2) found: 5 curves 118-533 terms, E=(g+1)^7(362..)(7g+1)^2, Q(g) std 37 s; 25 samples: A,B needed (orders 5-6), Fix forced at order 5, 7 necessary conditions; certificates unfinished (lift, resultant chain ~2000 in g) | next: none (see result.md section 8)
+STATUS 19:17 | now: done; result.md final | since last: jet chart; 25 samples (A,B needed); certificates unfinished; guards g=-1, -1/4 closed EXACTLY over Q (guardq.py) | next: none (result.md section 8)
 # M328 notes
 Start 16:55 EST, deadline 19:55 EST. Code in swarm/M328/code/, scratch files scratch/M328_*.
 
@@ -47,6 +47,7 @@ Start 16:55 EST, deadline 19:55 EST. Code in swarm/M328/code/, scratch files scr
 
 ## Dead ends / scope
 - Exact E in I over Q[b,J,mu,g] (Singular): too slow on the workstation (>1800 s). Use msolve or the cluster.
+15. guardq.py 5 tau (sign -, exact over Q, n symbolic): g=-1 (tau=+-1) and g=-1/4 (tau=+-1/2): std = {1}. EXACT.
 - Background runs with '&' inside a Bash call die with the call: use the tool's background mode.
 
 ## If continuing

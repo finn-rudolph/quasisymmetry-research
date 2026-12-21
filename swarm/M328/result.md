@@ -17,7 +17,7 @@ and $\mathcal B$ are needed at orders 5–6 (§5).
 | even solves and five curves over $\mathbb Q[g,\mu]$, $\mu=n^4$ | exact (`elim0.py`, `conv2.py`, `cmpsign.py`) |
 | no common point for generic $g$, any $\mu$ | **exact**: Singular, reduced basis $\{1\}$ over $\mathbb Q(g)$ (37 s; 129 s in the first chart) |
 | the exceptional $g$ are roots of pivots | CLAIM: elimination ideal $=(E(g))$ mod 65537 and 65521, in two charts (`ms5.py`) |
-| every pivot root closed by the full system at order 5 | CLAIM: msolve UNIT, $n$ symbolic, both signs of $T$, two primes (`guard5.py`) |
+| every pivot root closed by the full system at order 5 | CLAIM: msolve UNIT, $n$ symbolic, both signs of $T$, two primes (`guard5.py`); exact over $\mathbb Q$ at $g=-1,-1/4$ (`guardq.py`) |
 
 So M297's lemma for 21 holds in the readable form of §1, at CLAIM level as a whole: exact for generic $g$,
 modular (two primes) for the exceptional set and its closure. Nothing here has been checked independently.
@@ -122,6 +122,10 @@ every real $g\ne0$.
   system is inconsistent: all parts, order 5, $n$ symbolic, both signs of $T$, msolve UNIT at two primes for each
   polynomial with roots there (`scratch/M328_guards5.log`, about 3.5 s per test). Control: order 4 at $g=-1/2$ is
   consistent (M297's dim 3).
+- *Two guards exactly.* At $g=-1$ ($\tau=\pm1$) and $g=-1/4$ ($\tau=\pm\tfrac12$), where $T=j\tau$ is rational, the
+  full system at order 5 with $n$ symbolic has Gröbner basis $\{1\}$ over $\mathbb Q$ (`guardq.py`: unit-pivot
+  elimination over $\mathbb Q$, then Singular; a few seconds each). This is **exact**. The residuals have 9 and
+  5 equations.
 
 **Exceptional $(g,n)$:** only the roots of these pivot polynomials, for every $n$, and all of them are closed. There
 is no exceptional $n$.
@@ -259,9 +263,9 @@ swarm/sw run M328 swarm/M328/code/e25.py scratch/M328_weil25_N6_QCMNAB_+.pkl 2/7
 - **The certificate (most important).** Options i–iii of §4. On the cluster: Singular `lift`, or msolve with a
   modular reconstruction of the cofactors, 1–4 h, 32–64 GB. This decides the Lean question for 21. First test the
   command on the four-curve system at a fixed $g$.
-- **Exact guard closure.** The rational roots ($g=1/2,-1,-1/2,-1/4,-1/6,-1/7,-1/14$) can be done over
-  $\mathbb Q(\sqrt{\pm g})$ with the same elimination, about 1 min each. The quartic and quadratics need number
-  fields of degree up to 8.
+- **Exact guard closure.** $g=-1$ and $-1/4$ are done (`guardq.py`). The other rational roots
+  ($g=1/2,-1/2,-1/6,-1/7,-1/14$) have irrational $T$ and need $\mathbb Q(\sqrt{\pm g})$ in the same elimination,
+  about 1 min each. The quartic and quadratics need number fields of degree up to 8.
 - **25.** The reflection lemma symbolically; the jet chart (keep $X_2$ and the amplitudes); $g=-1$, $1/2$, $g<0$,
   complex $g$ (with $T,T'$ as two parameters); then $g$ symbolic, on the cluster. About 2 h on the workstation for
   the samples.
