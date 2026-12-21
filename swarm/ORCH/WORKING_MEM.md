@@ -39,8 +39,10 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     bundle of the branch, `git archive` on the cluster, and the staged driver in `../in/` (sha256 both). Jobs:
     X328/jets 33925534 → X328/proof 33926360 (afterok), X329/jets 33926464, X330/jets 33926466. M330 merged into
     X328, X329 and X330. 33884030's `check.log` is in scratch, not in pool beside its project.
-  - **Next proof writers:** P19π when X324's NL1b is READY (Astra persistent or xhigh); A and C1 after decision 1;
-    C2 after C1 and T1; D0 only if M4 (33921400) shows rebuilds.
+  - **X331** (A, assembly, 0-1) since 07:39 and **X332** (NL2b steps 1–2: splits and 25F, 2-3) since 07:41, Astra xhigh.
+  - **Next proof writers:** P19π when X324's NL1b is READY; merge 1 of NL2b (`lvl` in `Curve`, ≥ 5.4 h cluster) after m4
+    (33921400) and the user's view (NL2b §5.4 departs from decision 5's wording "a weaker structure beside Curve");
+    then NL2b steps 4–5 (25E, 25C, 26′).
   - **M330** ACCEPTED (Astra xhigh, `swarm/M330/REVIEW.md` on swarm = REVIEW_1 on its branch), merged 07:20. Resumed
     07:20 (Opus, own thread, 2 h) for the review's items 2, 4, 5, 6; items 1 and 3 wait for 19π's proof (NL1b §§7–8 may
     retire the slot tables). Then merge again, and tell X328–X330 to merge swarm. Before a second review of M330,
@@ -48,10 +50,13 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
-  - **Cleanups:** X326 ENDED 07:04 (−5,194 lines, 15 modules retired). Integrated check ORCH/checkX326 33926674 on
-    branch int-X326 (worktree `~/Code/mhd_wt/ORCH-int`, cd209d6 = swarm ee28e6f + X326): on PASS merge X326 into swarm
-    and record that 33926674's project is the new verified cache (add a case to `pressure_merged.sh`). X327 (dead text,
-    2-3, 4 h) since 05:59. X326 left ZeroJoin{Curve,Return,Difference,Interpolate} (no importers) for later.
+  - **Cleanups:** X326 ENDED 07:04 (−5,194 lines), X327 ENDED 07:32 (−4,187 lines). One combined integrated check
+    (33926674 cancelled): branch int-X326 at 1358a96 in `~/Code/mhd_wt/ORCH-int` = swarm 81ea3a9 + X326 + X327, register
+    and forbidden steps passed locally. **To submit (ssh login expired at 07:45):** bundle `int-1358a96.bundle` is in
+    the scratchpad `int/int-b.bundle`; on the cluster fetch it into refs/lanes/int-X326, archive lean-pressure + lean/check.*
+    as `../in/ORCH-X327-<rev>.tar` (local sha256 93838803…), then `pressure_merged.sh X327 <rev> audit r25 pool`
+    (16 c, 384G, 12 h, preemptable, TMPDIR on pool). On PASS merge X326 and X327 into swarm; the run becomes the new
+    verified cache.
   - **The user, 06:21:** 19π keeps P5, as drafted; its generated constants go in `QS/Defs/ConicFifthValues.lean`
     (one Defs register row). No redraft of 19π for this.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
