@@ -1,0 +1,38 @@
+cluster_out.py copy of job 33932242 (request X328/jets), 12-21 09:51 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932242|X328-jets|mit_preemptable|COMPLETED|0:0|00:48:27|03:00:00|2026-12-21T08:57:49|2026-12-21T09:46:16|0|node1295|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X328/jets/slurm-%j.out
+33932242.batch|batch||COMPLETED|0:0|00:48:27||2026-12-21T08:57:49|2026-12-21T09:46:16||node1295|2||130174392K||
+33932242.extern|extern||COMPLETED|0:0|00:48:27||2026-12-21T08:57:49|2026-12-21T09:46:16||node1295|2||||
+
+== Slurm log slurm-33932242.out (1422 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X328/jets/slurm-33932242.out
+host node1295 job 33932242 restart 0 start 2026-12-21T08:57:51-05:00 checkout 1ff253894: bash ../in/ORCH-X328-build-ba5dd32077dde673e253b46e90917dd1897f7812.sh ba5dd32077dde673e253b46e90917dd1897f7812
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+✔ [4600/4619] Built QS.Defs.PressureConic (7.8s)
+✔ [4691/4723] Built QS.Lib.ConicOrbit (7.3s)
+✔ [5750/5757] Built QS.Lib.ConicChart (7.6s)
+✔ [5752/5757] Built QS.Lib.ConicWaves (6.6s)
+✔ [5754/5757] Built QS.Lib.ConicRecurrence (6.4s)
+✔ [5756/5757] Built QS.Lib.ConicColumns (6.9s)
+Build completed successfully (5757 jobs).
+wall 73.67 user 15.32 sys 4.40 peak KiB 1343144
+✔ [5758/5759] Built QS.Data.ThirdSpeedLowerJets (1380s)
+Build completed successfully (5759 jobs).
+wall 1406.92 user 1198.06 sys 173.72 peak KiB 99758080
+	parsing 237ms
+	process pre-definitions 861ms
+	share common exprs 16.7ms
+	tactic execution 1.17ms
+	tacticAnalysis 41.1ms
+	type checking 1.11e+03s
+	typeclass inference 1.73ms
+wall 1123.71 user 1078.78 sys 32.72 peak KiB 99915468
+'QS.Conic.column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeed.checks2' depends on axioms: [propext]
+'QS.ThirdSpeed.checks3' depends on axioms: [propext]
+'QS.ThirdSpeed.checks4' depends on axioms: [propext]
+wall 33.85 user 2.17 sys 2.24 peak KiB 1262124
+X328 ba5dd32077dde673e253b46e90917dd1897f7812 passed
+rc=0 end 2026-12-21T09:46:15-05:00
+
