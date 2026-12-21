@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M330 (Claude), X326 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M331 (Claude), X326 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -119,3 +119,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X324 | NL1 of the [X313 ending plan](X313_ending/plan.md): 19π in Lean's frame and normalization, NL1a (slot convention, Π, 19π's statement) first, then NL1b (Lean-ready proof checked by a program) ([brief](../../swarm/X324/BRIEF.md)) | repository, Astra persistent, 4-5, 3 GB, cluster | 2026-12-21 --:--, 5 h | BRIEF: brief writer started 05:16 (Opus). |
 | M329 | NL2 of the [X313 ending plan](X313_ending/plan.md): 25 at P5 as a Lean change list, NL2a (what 25E, 25C, 26′ return) first, then NL2b (per-declaration map, `Curve3` coexistence) ([brief](../../swarm/M329/BRIEF.md)) | repository, Opus xhigh, 6-7, 3 GB, cluster | 2026-12-21 --:--, 4 h | BRIEF: brief writer started 05:16 (Opus). |
 | X325 | statements of X313's shorter ending ([plan](X313_ending/plan.md) §3): D1, D2, 26C now; D3, D4, 19π, 23F, 23H, 29′ after NL1a; 25E, 25C, 26′ after NL2a ([brief](../../swarm/X325/BRIEF.md)) | worktree, Astra xhigh, 8-9, 4 GB | 2026-12-21 05:16, 5 h | RUNNING. Careful reviewer Fable xhigh (the user). |
+| M330 | harvest of M279's route-independent arithmetic (evaluators, certificates, conversions, pole step, chains) into `swarm` for X313's ending (the user's decision 2, 21 Dec) ([brief](../../swarm/M330/BRIEF.md)) | worktree, Opus xhigh, 10-11, 4 GB | 2026-12-21 05:19, 3 h | RUNNING. |
