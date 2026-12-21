@@ -10,10 +10,10 @@ and no statement was added.
 - 23H's chain now takes about 15 s, against M279's 64 s.
 
 **Second efficiency change: the checker and the data headers.** The evaluators are 18 % cheaper in CPU time:
-28.5 → 23.3 s (full) and 58.4 → 48.1 s (half). Two alternating A/B runs measured this under the same load
-([ab_runs.txt](ab_runs.txt)).
-- `prodO` now puts the shorter operand outer in each product: −10 %, and about 100 MB less peak.
-- The generated data files switch the linters off: −12 %.
+28.5 → 23.3 s (full) and 58.4 → 48.1 s (half). Each change was measured by alternating A/B builds under the same
+load, and the 18 % combines the two ([ab_runs.txt](ab_runs.txt)).
+- `prodO` now puts the shorter operand outer in each product: −10 %, and 60–130 MB less peak.
+- The generated data files switch the linters off: −11 to −12 %.
 
 **What the chains assume about B₀₃** (for X328 and the frozen 26C, which leaves B₀₃ free): nothing.
 - The Lean theorems are about polynomials in A, A⁻¹, ω, ω⁻¹, I (and V), and B₀₃ is not among their variables.
@@ -68,7 +68,7 @@ difference, and only these appear.
 | `Proofs.ProjectedThirdChain` and the 26C part of `ProjectedHalfCert` | `Proofs.ThirdSpeedExclusionChain` | merged; the same unused `simp` argument fixed; the same helpers from Lib or inlined |
 | `Lreg_eq_contraction`, `Breg_eq_contraction` | `Proofs.ConicFifthSlotsEval` | moved next to the evaluators. Under route (b) 19π gives the tests as polynomials, so the chains need no contraction. `*_contraction_excluded` (one-line compositions) dropped. |
 | `ProjectedBridge*`, `ProjectedBridgeInputs` | not harvested | route (a), stays on branch M279 (brief) |
-| the data headers | all nine data files | `set_option linter.all false`, written by the generators: the linters check nothing in generated tables and cost 12 % of the evaluators' build (Measurements). The tables are unchanged ([compare_m279.sh](compare_m279.sh) skips headers); the register has the new sha256s. |
+| the data headers | all nine data files | `set_option linter.all false`, written by the generators: the linters check nothing in generated tables and cost 11–12 % of the evaluators' build (Measurements). The tables are unchanged ([compare_m279.sh](compare_m279.sh) skips headers); the register has the new sha256s. |
 
 Kept although no harvested theorem uses them:
 - the per-slot checks `check j` of the evaluators, which are the content P19π needs;
@@ -139,7 +139,7 @@ The checker's B also lowers the peaks: 1.45 → 1.39 GB, 1.68 → 1.55 GB, 1.79 
 **Where the evaluators' time goes** (full evaluator, CPU s, scratch copies run by `lake lean`;
 [encode_probe.py](encode_probe.py), [encode_probe.txt](encode_probe.txt)):
 - imports 2.6;
-- elaborating the 455 definitions about 12, of which the linters about 3.5;
+- elaborating the 407 definitions about 12, of which the linters about 3.5;
 - the 48 kernel checks about 11.
 
 The 12 s of elaboration scale with the number of list elements (8,318 literal terms, 3,829 factor references and
@@ -153,7 +153,7 @@ I did not adopt the packing. It makes the reviewed tables unreadable and would n
 regenerates these tables anyway (plan §5).
 
 Inside the checks, an operation count ([eval_cost.py](eval_cost.py), [eval_cost.txt](eval_cost.txt),
-[eval_merge.py](eval_merge.py)) gives:
+[eval_merge.py](eval_merge.py), [eval_merge.txt](eval_merge.txt)) gives:
 - the products dominate: 81,433 (full) and 231,693 (half) term multiplications, plus the balanced merges of `mulP`;
 - `redP` sees only 901 and 40 terms, and the contractions are small;
 - the model counts 96k (full) and 211k (half) merge steps that B saves. Dividing the A/B's savings by them gives
@@ -168,6 +168,9 @@ By 06:43 X325 had frozen D1 (`QS.PressureData.HasConicTypeOn`), D2 (`HasLowerWav
 I named the modules after the plan's §3 proposals:
 - 23F `FullSpeedTest`, 23H `HalfSpeedTest`, 26C `ThirdSpeedExclusion`, 19π `ConicFifthSlots`;
 - namespaces `QS.FullSpeed`, `QS.HalfSpeed`, `QS.ThirdSpeed`, `QS.ConicFifthSlots.{Full,Half}`, `QS.Products`.
+
+The generators keep M279's names (`gen/projected_*.py`, after X313's projected rows), so that M279's review and
+register history still point at them. Renaming them would change every data file's docstring and sha256 again.
 
 These namespaces do not collide with the statement names. For 26C, the frozen `QS.ThirdSpeedExclusion` (a `Prop` in
 `QS/Statements/ThirdSpeedExclusion.lean`, proved in `QS.Proofs.ThirdSpeedExclusion`) sits next to my
