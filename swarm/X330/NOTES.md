@@ -1,4 +1,4 @@
-STATUS 07:24 | now: waiting for jets 33926466 and proof 33926880 | since last: register, forbidden, import cut and generator replays clean | next: inspect kernel profiles and axiom checks
+STATUS 07:52 | now: waiting for jobs 33926466 and 33926880 | since last: reproducible local proof with only checks3, checks4 and 19π assumed passed | next: inspect jobs once queue reporting resumes
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -34,6 +34,11 @@ HalfSpeedTest none belongs to the planned cut of 101. The only stub in
 that closure is ConicFifthSlots.proof. Both generators replay to their
 registered hashes. The shared Pivots change also replays X328's original
 ThirdSpeedPivots byte for byte. M173 lint finds no integer coefficient
-reaching 2^64 or 2-adic valuation 32. On the workstation the conditional
-check is reproducible with bash lean-pressure/scratch/X330probe.sh proof,
-then swarm/sw lean-pressure X330 lake lean scratch/X330apply.lean.
+reaching 2^64 or 2-adic valuation 32.
+
+Local conditional test is now in cluster/conditional.sh. It keeps checks2
+and all pivot checks. It passed with only checks3 and checks4 added as
+hypotheses to the 19π implication, standard axioms only, 14.62 s peak
+1689672 KiB. See cluster/conditional.txt. The queue snapshot stopped at
+07:36 with both jobs pending. M330's revision 72af271 keeps rawQ, rawM,
+rawP, Breg byte-identical in HalfSpeedTestConvert.

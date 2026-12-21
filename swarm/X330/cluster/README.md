@@ -43,3 +43,14 @@ expected on `QS.HalfSpeedTest_of`. A separate report on
 `QS.HalfSpeedTest.proof` shows the inherited `sorryAx` from
 `QS.ConicFifthSlots.proof`. Please return the Slurm log and
 `X330-*.log` under `../out/X330/proof/run-<rev>/`.
+
+## Local conditional check
+
+From the repository root run `bash swarm/X330/cluster/conditional.sh`.
+This places the generated tables and application in a scratch module,
+checks Q₂ and every pivot identity in the kernel, and takes the exact
+degree-three and degree-four checks as hypotheses. It prints the
+signature and axioms. The [transcript](conditional.txt) records this
+test on the sources of 3fb3df7. A successful local test still leaves
+both large reductions to the jets job and a build with normal module
+boundaries to the proof job.

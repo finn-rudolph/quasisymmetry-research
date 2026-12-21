@@ -1,0 +1,16 @@
+'QS.HalfSpeed.checks2' depends on axioms: [propext]
+QS.HalfSpeedTest_of
+  (checks3 :
+    (columnCheck pQ3 quotQ3 48 65556 3 0 (terminalO 3 (input Speed.half 3) (three Speed.half) 3) &&
+        columnCheck pC32 quotC32 48 20 3 2 (terminalO 3 (input Speed.half 3) (three Speed.half) 3)) =
+      true)
+  (checks4 :
+    (columnCheck pQ4 quotQ4 360 65556 4 0 (terminalO 4 (input Speed.half 4) (four Speed.half) 4) &&
+          columnCheck pC42 quotC42 120 20 4 2 (terminalO 4 (input Speed.half 4) (four Speed.half) 4) &&
+        columnCheck pC43 quotC43 90 20 4 3 (terminalO 4 (input Speed.half 4) (four Speed.half) 4)) =
+      true)
+  (slots : QS.ConicFifthSlots) : QS.HalfSpeedTest
+'QS.HalfSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall 14.62 user 13.69 sys 3.51 peak KiB 1689672
