@@ -107,17 +107,21 @@ def audit():
             rev[d].add(m)
     # Eight older rows have new source digests twice. The retirement corrects
     # stale inputs on int-RX, then the cutoff updates just PressureInputShape.
-    first = changed - {'QS.Lib.PressureInputShape'}
+    repair = changed & {'QS.Proofs.FullSpeedTestChain'}
+    first = changed - {'QS.Lib.PressureInputShape'} - repair
     last = cut if 'QS.Lib.PressureInputShape' in changed else set()
     assert last <= changed
-    before, after = check.closure(rev,first), check.closure(rev,last)
-    for label, starts, targets in [('Retirement',first,before), ('Cutoff',last,after)]:
+    before, after, fix = (check.closure(rev, group) for group in (first, last, repair))
+    for label, starts, targets in [('Retirement',first,before), ('Cutoff',last,after),
+                                   ('Merge repair',repair,fix)]:
         print(label, len(starts), 'changed,', len(targets), 'rebuilds including themselves')
         for m in sorted(starts):
             print(' ',m, len(check.closure(rev,[m])))
-    print('Overlap',len(before & after),'combined',len(before | after),'additional',len(after-before))
+    print('Retirement and cutoff overlap', len(before & after), 'additional for cutoff', len(after-before))
+    combined = before | after | fix
+    print('Additional for repair', len(fix-before-after), 'combined', len(combined))
     Path('swarm/X338/rebuild.txt').write_text(''.join(
-        f'{m}\t{int(m in before)}\t{int(m in after)}\n' for m in sorted(before | after)))
+        f'{m}\t{int(m in before)}\t{int(m in after)}\t{int(m in fix)}\n' for m in sorted(combined)))
 
     # check.py step 2
     hits = check.forbidden(project, files)
