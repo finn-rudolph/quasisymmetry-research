@@ -1,0 +1,11 @@
+rows parsed 0.6s
+end '' expanded 4.1s
+end 'c' expanded 7.7s
+variables 63 equations 82
+linear elimination: solved 50, residual 12 equations, 4.2s
+[two_s N=5 rows=QCMNAB T=2/7 sign=+ pairs=1 n=sym p=65537] msolve 312.2s NO ANSWER (timeout after 300 s (killed)); input sha256 37e5632346a14f0d; msolve 0.11.0 /usr/bin/msolve; 300.2 s; peak 2.12 GB
+VERDICT NO ANSWER pairs 1234 nz []
+
+real	5m12.420s
+user	5m10.335s
+sys	0m1.825s

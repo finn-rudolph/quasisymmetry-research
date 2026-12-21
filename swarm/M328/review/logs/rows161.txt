@@ -1,0 +1,14 @@
+disk 2 shape 136 61 30 29 curl 75
+disk 3 shape 3258 2530 717 1184 curl 2047
+disk 4 shape 49271 35909 9654 19678 curl 30602
+raw rows {'Q2': 75, 'Q3': 1523, 'C32': 524, 'Q4': 18248, 'C42': 8317, 'C43': 4037} 19s
+lifts done 19s
+N done 19s
+A done 19s
+B done 19s
+reduced {'Q': 75, 'C': 369, 'M': 1070, 'N': 2733, 'A': 6227, 'B': 17642}
+total 20s
+
+real	0m19.767s
+user	0m17.990s
+sys	0m1.661s

@@ -173,3 +173,5 @@ audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merg
   larger peaks without a simple fix. Avoid elaborate tuning.
 - Preserve numbered questions. Never commit PDFs or issue new certificates via M152 or M155.
   Never push `pre-squash-swarm` or M197’s private history. Edit shared scripts atomically.
+
+32. **20:07, graph items for the round's close (added since entry 30):** M279 REVIEW (b₀₃ = 0 gap; optional fact: 23's lower tests ↔ X313's F, D); M328 REVIEW (proposed open fact: the local short form of 21's divergent end, an alternative proof of 8760daf8's divergent part; add the pivot 88g²−74g−13 to the exceptional list first).

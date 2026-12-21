@@ -1,0 +1,9 @@
+D=7: |S|=95, |C|=95, constant in C: True
+g0=2/1: identity exact: True; max digits numerator 269, denominator 280
+g0=3/1: identity exact: True; max digits numerator 378, denominator 391
+g0=2/7: identity exact: True; max digits numerator 354, denominator 359
+g0=1/10: identity exact: True; max digits numerator 434, denominator 437
+
+real	0m0.318s
+user	0m0.223s
+sys	0m0.061s

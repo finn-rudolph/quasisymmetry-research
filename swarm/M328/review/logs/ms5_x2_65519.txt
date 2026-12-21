@@ -1,0 +1,17 @@
+msolve 0.6s BASIS (g2, 9 elements, eliminating 4); input sha256 cad9924159dce62c; msolve 0.11.0 /usr/bin/msolve; 0.5 s; peak 0.03 GB
+generators: 9
+  degrees (mu, g): (0, 13) terms 14
+  (element with eliminated variables, skipped) (0, 0, 0, 1, 1, 0)
+  (element with eliminated variables, skipped) (0, 0, 1, 0, 0, 12)
+  (element with eliminated variables, skipped) (1, 0, 0, 0, 0, 12)
+  (element with eliminated variables, skipped) (2, 2, 0, 0, 2, 12)
+  (element with eliminated variables, skipped) (2, 3, 0, 0, 2, 12)
+  (element with eliminated variables, skipped) (2, 2, 0, 0, 2, 12)
+  (element with eliminated variables, skipped) (2, 3, 0, 0, 2, 12)
+  (element with eliminated variables, skipped) (3, 3, 0, 0, 2, 12)
+gcd degrees (0, 13) factors: [('g^4 + 64614*g^3 + 1991*g^2 + 42171*g + 65338', 1), ('g + 9360', 2), ('g + 1', 7)]
+  factors of a generator: [((0, 4), 1, 'g^4 + 64614*g^3 + 1991*g^2 + 42171*g + 65338'), ((0, 1), 2, 'g + 9360'), ((0, 1), 7, 'g + 1')]
+
+real	0m0.834s
+user	0m0.720s
+sys	0m0.077s

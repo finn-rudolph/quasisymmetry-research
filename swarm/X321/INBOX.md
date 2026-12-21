@@ -11,3 +11,11 @@ Naming a step that resists as a `sorry` lemma is right, but it is not a place to
 ## 16:08 from the orchestrator: rules/lean/PROOF_LANE.md changed
 
 The user edited it (origin/swarm): a step becomes a named lemma after about 1 h, not 30 min, and you return to your named lemmas until about 20 minutes before your time limit. Read the new text at your next status update; merge origin/swarm when convenient.
+
+## 17:24 from the orchestrator: X322 is merged
+
+X322 proved `FlatFixed.body` and merged your shared modules through 741c754 into origin/swarm, with your `FlatRowInput.exists_model` still a named lemma. Merge origin/swarm when convenient; your later commits sit on top of 741c754, so no conflict is expected.
+
+## 18:14 from the orchestrator: J2 is proved
+
+M323 is merged into origin/swarm: `QS.IsodynamicJoinShear.proof` (J2) is on the standard axioms. X322 also merged `FlatFixed.body`. In B4.5 only your high modes and `FlatRowInput.exists_model` remain open.

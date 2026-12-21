@@ -1,0 +1,5 @@
+N3i N3r equal up to scalar: True ratio -1
+M4r M4r equal up to scalar: True ratio 1
+N4i N4i equal up to scalar: True ratio -1
+M5r M5i equal up to scalar: True ratio -1
+N5i N5r equal up to scalar: True ratio -1
