@@ -56,7 +56,8 @@ The orchestrator or the user should confirm or overrule this.
   - Four of my root names were wrong. One of them, `Rates.stationary`, is needed by `stationary_parameters5`. It is
     checked statically only (kept module, closure free of the cut).
 - **m4** (33921400): does Lake v4.36 rebuild downstream checks after a public edit of `Curve`? This decides the
-  cost of merge 1 and whether D0 is needed. PENDING at the time of writing.
+  cost of merge 1 and whether D0 is needed. PENDING: still queued at 08:39 (submitted 05:55). It needs about 1 h
+  once it starts, so it lands after this lane ends. Read its output with NL2b §6.3 (a)/(b)/(c).
 - What each answer changes: NL2b §6 and NOTES.md, "RESUME HERE".
 
 ## Ideas

@@ -542,6 +542,8 @@ is a named level-five or P6 constant, or has a level-five name fragment. It does
 ### 6.3 Still pending
 
 - **m4** (job 33921400). It tests whether Lake rebuilds two checks downstream after a public edit of `Curve`.
+  - Status at 08:39: still queued (submitted 05:55). It needs about 1 h once it starts, so it lands after this
+    lane's 09:30 deadline. Whoever reads its output applies (a), (b) or (c) below.
   - Its own cost, statically: if nothing is cut off, 107 modules rebuild (6,189 CPU seconds, critical path 3,575 s,
     peak 39 GB), so about 1 h of wall time, within its 3 h limit
     ([scan/critical_path.txt](scan/critical_path.txt)).
@@ -555,5 +557,6 @@ is a named level-five or P6 constant, or has a level-five name fragment. It does
     - So (a) bounds the saving from above. Merge 1 then rebuilds tens to a few hundred modules, not the full 610.
   - (b) Both rebuild: merge 1 costs 610 modules and 68,759 s, once, as in §5.2.
   - (c) Only the Curve-naming check rebuilds: plan with the Curve-naming set, about 28,000–48,000 s.
-- **Lean.** Nothing here was typechecked: the NL2a probe and the sketches of §3.2 and §4 are unchecked. C1's first
-  action should be to typecheck §3.2's structure and `reduce_at` against the local cache.
+- **Lean.** Nothing was typechecked in this lane. X325 reports that the NL2a probe elaborates; the sketches of §3.2
+  and §4 are unchecked. C1's first action should be to typecheck §3.2's structure and `reduce_at` against the local
+  cache.
