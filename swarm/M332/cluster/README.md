@@ -2,6 +2,10 @@
 
 ## build
 
+Resubmitted at 12:46 after job 33950535 stopped in the driver's trace check (the retired
+evaluators had no trace in the int-end cache; ORCH 12:44). The private copy can be reused as it is.
+Only the driver changed; the revision to build is the same.
+
 Lake's per-module times before and after M332's cleanup of 26C, 23F, 23H and 19π, and the axioms
 after. The brief asks for both; they also check the regenerated half-speed jets (X333's half shape
 in the degree-four columns) and the 37 affected modules on the int-end cache.
@@ -22,7 +26,8 @@ in the degree-four columns) and the 37 affected modules on the int-end cache.
   read. A restart reuses this copy (Lake revalidates) and repeats both stages. One copy is about
   74,000 files; delete it after the job (`swarm/ORCH/cluster_rm.sh`) unless ORCH wants it as a cache.
 - **What it does.** Before: extracts int-end's tree, removes the `.trace` of the 37 affected modules
-  and of the 3 retired evaluators (`ConicFifthSlotsFull`, `Half`, `Eval`), and builds them. After:
+  (if present) and builds them with the 3 retired evaluators (`ConicFifthSlotsFull`, `Half`,
+  `Eval`), which int-end never built and so build from scratch. After:
   replaces the sources by M332's tree and builds the 37 again. Then `#print axioms` of the four
   roots, both `_of` implications, `p5Rows`, `eval_unitPoint` and the new pivot checks.
 - **Expected answer.** `M332 build <rev> passed`; every root with only `propext`, `Classical.choice`,

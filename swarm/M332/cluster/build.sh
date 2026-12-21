@@ -76,11 +76,11 @@ built() {  # module and Lake's seconds for every Built line
     echo "$1: $(wc -l <"$log/$1.times") modules built"
 }
 
-# Before: rebuild exactly the affected modules of int-end's tree.
+# Before: rebuild exactly the affected modules of int-end's tree. The retired evaluators were never
+# built there (no target imports them), so they have no trace and build from scratch. A restart finds
+# the traces already removed.
 for m in "${BEFORE[@]}"; do
-    t=.lake/build/lib/lean/$(echo "$m" | tr . /).trace
-    if [[ $1 != --dry ]]; then test -f "$t"; fi
-    rm -f "$t"
+    rm -f ".lake/build/lib/lean/$(echo "$m" | tr . /).trace"
 done
 timed before lake build "${BEFORE[@]}"
 built before
