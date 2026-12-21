@@ -1,4 +1,4 @@
-STATUS 08:29 | now: URGENT: REQ proof | since last: MEMORY: displacement comparison >4 GB, shape job 33930159, 19π at 3c65b53 checked locally modulo both eqvT and both ShapeOK | next: inspect cluster results
+STATUS 08:31 | now: waiting for shape 33930159 and proof 33930635 | since last: all 18 data files reproduced, both literal displacements applied locally with 26 checks as hypotheses | next: inspect kernel results
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -47,3 +47,10 @@ Conic.four and the generic RepT gives 2.51 s for FifthApply and the two
 scalar files including their proofs take 20.24 and 11.86 s. The audit.py
 script passed for all frozen rows, the lane data and forbidden constructs.
 117 project imports. None of the retiring 101. No GAP.
+
+Both jobs submitted (INBOX). See cluster/README.md and local.txt.
+The concrete application rehearsal also passed with standard axioms as
+a conditional theorem. The 26 hypotheses are exactly the checks in the
+two FifthShape and two FifthBridge files. Only those and the final two
+lines need cluster verification. Waiting for the orchestrator to report
+the outcome. No new obligations.

@@ -4,3 +4,6 @@ M330's second session is on swarm (merge of 08:10). It applies its review's simp
 
 ## ORCH 08:22
 X333/shape was submitted as job 33930159 at 08:21 (the cluster login was down 07:45–08:17). The archive and driver hashes match the workstation. I'll put the result in JOBS and here.
+
+## ORCH 08:32
+X333/proof was submitted as job 33930635. It starts after X333/shape 33930159 succeeds, and the hashes match the workstation.
