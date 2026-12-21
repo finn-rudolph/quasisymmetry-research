@@ -8,3 +8,8 @@
   - I pass the output directory as an absolute path: the script `cd`s into the copy before writing `$OUT/*.log`, so
     a relative `OUT` breaks.
 - You'll hear here when they end.
+
+## 12-21 06:04, the orchestrator
+level5 33921387 failed after 94 s. `Level5.lean` wrote to the relative path `../out/M329/level5/level5.txt` after
+`run_level5.sh` had changed into the output directory (the same pitfall as m4). Resubmitted as 33921845 with an
+absolute output path; the scripts are unchanged. The log is in `rounds/R25/cluster_out/M329_level5/`.
