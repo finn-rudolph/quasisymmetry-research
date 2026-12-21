@@ -25,6 +25,15 @@ def index(name):
     return 20 + 6*int(name[1]) + int(name[2])
 
 
+def fifth_poly(data):
+    """Conic.fifthPoly: move a numerator of 19π or a raw test into Conic.base."""
+    codes = [0, 1, 2, 3, 4] + list(map(index, [
+        'V', 'U', 'I4', 'PP', 'PP2', 'J2', 'B20', 'B11', 'B02', 'B30', 'B21', 'B12',
+        'B40', 'B31', 'B22', 'B13', 'B04']))
+    assert len(set(codes)) == len(codes) and max(data) < 256**len(codes)
+    return {sum(digit(m, i)*mon(j) for i, j in enumerate(codes)): c for m, c in data.items()}
+
+
 def divide(p, rules):
     """Successive division by already solved variables and the two guards."""
     qs = []
@@ -73,13 +82,24 @@ class Pivots:
         i = index(name)
         self.rules.append((f'Quartic.Tables.atom {i}', mon(i), var(i)))
 
-    def relation(self, name, key, target, weight):
-        """N target = weight * original slot modulo already known equations."""
+    def column(self, key, weight):
+        """One weighted slot, accounting for the integer scale of the column."""
         row, e, f = key
         D, coeffs = self.rows[row]
-        r, qs = divide(padd(target, pmul(weight, coeffs[e, f]), -1), self.rules + GUARDS)
+        return f'slot p{row} {e+10} {f}', pscale(coeffs[e, f], D), pscale(weight, F(1, D))
+
+    def relation(self, name, key, target, weight):
+        self.combine(name, target, [self.column(key, weight)])
+
+    def combine(self, name, target, sources):
+        """Express target in terms of weighted inputs and previously solved equations."""
+        parts = []
+        r = target
+        for label, poly, weight in sources:
+            r = padd(r, pmul(weight, poly), -1)
+            parts.append((label, pscale(weight, -1)))
+        r, qs = divide(r, self.rules + GUARDS)
         assert not r, (name, len(r), list(r.items())[:2])
-        parts = [(f'slot p{row} {e+10} {f}', pscale(weight, F(-1, D)))]
         parts.extend((label, pscale(q, -1)) for label, q in qs)
         N = lcm(*(denominator(q) for _, q in parts))
         print(name, 'terms', len(target), 'multipliers', sum(len(q) for _, q in parts),

@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016,node2008
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016,node2008,node2009
 # Orchestrator: run a lane's Singular certificate script (exact over Q) and then the lane's own verifier.
 # Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 2 --mem=200G -t 20:00:00 -J <name> -o <out> swarm/ORCH/cluster/singular_cert.sbatch \

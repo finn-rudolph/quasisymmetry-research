@@ -25,6 +25,26 @@ shapes, then decodes and checks every coefficient against the
 [scaled Frenet calculation](../swarm/X313/review/disk.py) with the full
 fifth solve. Both allow the upper inputs. The identification with 19's
 actual rows is the separate proof obligation in 19π.
+## 26C. [Third speed](statements/ThirdSpeedExclusion.md)
+The [lower rows](QS/Data/ThirdSpeedLowerJets.lean) check all six P5
+entries with both phases of the high cubic. The [recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources and performs the degree-two, three and
+four solves. In [columnCheck](QS/Lib/ConicColumns.lean) a polynomial
+in K, η represents a positive integer times K¹⁰ times a row. Substitution
+of K = k² and η = kz with z = −Dk/ω gives the terminal coefficient
+modulo k² + k⁻² + z² − 2A and the k, ω reciprocal relations. The
+[generator](gen/conic_lower.py) supplies one quotient per entry.
+Replay with `swarm/sw run X328 lean-pressure/gen/conic_lower.py`.
+[Coefficient extraction](QS/Lib/ConicSlots.lean) reads shift 10 as
+the constant term. The [eleven pivots](QS/Data/ThirdSpeedPivots.lean)
+give the four inputs of the terminal certificate by checked integer
+linear combinations. The [application](QS/Proofs/ThirdSpeedExclusion.lean)
+uses seven pivots from P4 and four more from P5. The
+[generator](gen/conic_pivots.py) first checks all sixteen of X158 C
+with B₀₃ free, then repeats the elimination without solving for U,
+B₂₁, B₁₃, B₃₁ or B₄₀. Replay with
+`swarm/sw run X328 lean-pressure/gen/conic_pivots.py` using the
+committed ThirdSpeedExclusionConvert inputs.
 
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
@@ -532,3 +552,90 @@ The [key products](gen/pressure_quartic_keys.py) give the needed entries
 of the vector, longitudinal correction and Jacobian minors.
 [Projected row differences](gen/place_projection.py) feed
 `PressurePlace.Quartic.c43_identity`.
+
+## 23F. [Full speed with a quadratic wave](statements/FullSpeedTest.md)
+
+Run `swarm/sw run X329 lean-pressure/gen/full_speed.py` from the repository root.
+The [lower jets](QS/Data/FullSpeedLowerJets.lean) check all six P5 columns
+with both phases of the quadratic wave. Each degree shares one kernel
+reduction of the [recurrence](QS/Lib/ConicRecurrence.lean). The
+[generator](gen/conic_lower.py) supplies the reduced row in $K,η$ and
+the quotient by the conic equation. The rows retain the factor $K^{10}$
+and clear an integer denominator, so slot $(e,b)$ tests $K^{e-10}η^b$.
+
+Run `swarm/sw run X329 lean-pressure/gen/full_speed_pivots.py` after the jets,
+[19π's values](QS/Defs/ConicFifthValues.lean) and the [conversion](QS/Data/FullSpeedTestConvert.lean)
+and [pole tests](QS/Data/FullSpeedTestPole.lean) of the final arithmetic.
+The [pivot checks](QS/Data/FullSpeedPivots.lean) express fourteen solves
+and five consequences as integer combinations. The [generator](gen/full_speed_pivots.py)
+uses only earlier equations, the reciprocal relations, $B_{03}=0$, the
+specified row slots and, for the second wave branch, $j_2=0$.
+The ten early solves include $U=0$. Four later solves suffice because
+the terms involving $B_{13}$ or $B_{31}$ vanish once $U=B_{11}=0$.
+
+The [application](QS/Proofs/FullSpeedTest.lean) uses $6F=(2Q_4[-1]-A Q_4[-2])/ω^2$.
+Modulo $F$, the remaining inputs `rawD`, `Hreg`, `L83` are $30C_{42}[0]$,
+$9H$, $360L$. The kernel [changes the indices](QS/Lib/ConicFifth.lean)
+of the original numerators, so these checks refer directly to the
+polynomials of 19π. The [arithmetic exclusion](QS/Proofs/FullSpeedTestChain.lean)
+uses $H=0$ to eliminate the fourth pole before passing to the regular $L$.
+
+On the cluster, with cached imports and one Lean thread, Lake reported
+300 s for `FullSpeedLowerJets` and 14 s for `FullSpeedPivots`. The peak
+resident sizes of the two build commands were 22.5 GiB and 1.63 GiB.
+Separate profiler runs spent 295 s and 5.85 s in type checking.
+See [X329's measurements](../swarm/X329/result.md) for the revisions,
+commands and total times.
+## 23H. [Half-speed test](statements/HalfSpeedTest.md)
+The [lower jets](QS/Data/HalfSpeedLowerJets.lean) check all six P5
+rows with both phases of the (3,1) wave. The [conic recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources. For each column [columnCheck](QS/Lib/ConicColumns.lean)
+checks a positive integer multiple of K¹⁰ times the row in K = k² and
+η = kz, z = −Dk/ω. The [generator](gen/conic_lower.py) supplies the
+quotient by k² + k⁻² + z² − 2A. Generate with
+`swarm/sw run X330 lean-pressure/gen/half_speed_test.py`.
+The [pivots](QS/Data/HalfSpeedPivots.lean) give the four inputs of
+[half_B_excluded](QS/Proofs/HalfSpeedTestChain.lean) by integer linear
+combinations of [slots](QS/Lib/ConicSlots.lean) and earlier equations.
+Eight pivots through degree three give Q₃[0]. Four further pivots
+give the needed B₀₄, B₂₂, B₄₀ and pp₂ relations. With q = Q₄[−1]
+and c = C₄₂[0], the remaining inputs are 10(3ωc − 2Aq),
+5j₂q + 8ω(j₂V) and 24 times the numerator of 19π's B.
+The [application](QS/Proofs/HalfSpeedTest.lean) uses compatibility
+for j₂V = 0 and [ConicFifth](QS/Lib/ConicFifth.lean) for the variable
+order and uniqueness. Neither phase is solved for. Replay the
+[generator](gen/half_speed_pivots.py) with
+`swarm/sw run X330 lean-pressure/gen/half_speed_pivots.py` using the
+committed ConicFifthValues and HalfSpeedTestConvert.
+## Fifth slots on the two lower waves (19π)
+The [linear step](QS/Proofs/FifthLinear.lean) isolates the unknown fifth
+homogeneous displacement. [FifthResponse](QS/Proofs/FifthResponse.lean)
+solves this linear step in the signed powers of k and b = −η. Transposing
+on arbitrary arrays gives three weights in
+[FifthStencil](QS/Data/FifthStencil.lean). [FifthTransfer](QS/Proofs/FifthTransfer.lean)
+relates them to H, L and B in the statement, including the sign of the
+odd coefficient.
+1. [conic_shapes.py](gen/conic_shapes.py) produces the two cumulative
+   displacement tables. The checks in FifthShapeFull and FifthShapeHalf
+   compare them to the shared [recurrence](QS/Lib/ConicRecurrence.lean)
+   through order four, with the free coefficients.
+2. [fifth_kinematics.py](gen/fifth_kinematics.py) derives the velocity and
+   disk derivatives from the input factors. The two FifthKinematics files
+   reduce the physical identification to the twelve homogeneous parts of
+   displacement and five scalar sources.
+3. [fifth_projection.py](gen/fifth_projection.py) generates the weights,
+   the common homogeneous identities (FifthEntries and FifthActual), and
+   the two banks of physical factors (FifthInputs). FifthSlots checks all
+   grades and evaluates the slots reached by the weights using
+   [FifthProducts](QS/Proofs/FifthProducts.lean). FifthSumH, FifthSumL and
+   FifthSumB contract these slots against the weights, recovering the three
+   frozen polynomials before the pressure pivots. These checks include the
+   upper coefficients and transported quartic amplitudes as indeterminates.
+4. [fifth_bridge.py](gen/fifth_bridge.py) generates the two FifthScalars
+   and two FifthBridge files. [FifthSources](QS/Proofs/FifthSources.lean)
+   extends the conic scalar sources as far as the fifth response needs.
+   [FifthRecode](QS/Proofs/FifthRecode.lean) checks the change of variables
+   for all seventeen lower fields, using the conic relation and b₀₃ = 0.
+   The quotients are computed in Lean and the original polynomial of each
+   column is checked against the sum of products that they specify.
+   [FifthApply](QS/Proofs/FifthApply.lean) combines the results.

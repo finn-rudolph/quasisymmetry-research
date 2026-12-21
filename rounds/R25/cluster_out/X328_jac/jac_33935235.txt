@@ -1,0 +1,45 @@
+cluster_out.py copy of job 33935235 (request X328/jac), 12-21 10:07 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33935235|X328-jac|mit_preemptable|COMPLETED|0:0|00:11:59|01:30:00|2026-12-21T09:51:51|2026-12-21T10:03:50|0|node1298|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X328/jac/slurm-%j.out
+33935235.batch|batch||COMPLETED|0:0|00:11:59||2026-12-21T09:51:51|2026-12-21T10:03:50||node1298|2||62501852K||
+33935235.extern|extern||COMPLETED|0:0|00:11:59||2026-12-21T09:51:51|2026-12-21T10:03:50||node1298|2||||
+
+== Slurm log slurm-33935235.out (1174 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X328/jac/slurm-33935235.out
+host node1298 job 33935235 restart 0 start 2026-12-21T09:51:56-05:00 checkout b54bf9c8e: bash ../in/ORCH-X328-jac-ba5dd32077dde673e253b46e90917dd1897f7812.sh ba5dd32077dde673e253b46e90917dd1897f7812
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+import took 37.7s
+type checking took 3s
+elaboration took 122ms
+type checking took 37.6s
+type checking took 582s
+process pre-definitions took 452ms
+cumulative profiling times:
+	attribute application 0.354ms
+	blocked (unaccounted) 43.2s
+	compilation (IR) 95.8ms
+	compilation (LCNF base) 439ms
+	compilation (LCNF impure) 290ms
+	compilation (LCNF mono) 592ms
+	declTypeLinter 454ms
+	elaboration 1.75s
+	fix level params 1.32ms
+	import 37.7s
+	initialization 35.8ms
+	instantiate metavars 0.573ms
+	interpretation 2.53s
+	let-to-have transformation 28.8ms
+	linting 188ms
+	module linting 0.03ms
+	parsing 249ms
+	process pre-definitions 554ms
+	share common exprs 16.9ms
+	tactic execution 1.12ms
+	tacticAnalysis 31.9ms
+	type checking 623s
+	typeclass inference 3.42ms
+wall 713.07 user 615.52 sys 14.67 peak KiB 61743892
+X328 jac ba5dd32077dde673e253b46e90917dd1897f7812 passed
+rc=0 end 2026-12-21T10:03:49-05:00
+

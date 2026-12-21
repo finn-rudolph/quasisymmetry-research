@@ -1,0 +1,32 @@
+cluster_out.py copy of job 33938807 (request ORCH/int-end), 12-21 11:43 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33938807|ORCH-int-end|mit_preemptable|COMPLETED|0:0|00:43:47|03:00:00|2026-12-21T10:54:12|2026-12-21T11:37:59|1|node1927|8|384G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/int-end/slurm-%j.out
+33938807.batch|batch||COMPLETED|0:0|00:43:47||2026-12-21T10:54:12|2026-12-21T11:37:59||node1927|8||101549604K||
+33938807.extern|extern||COMPLETED|0:0|00:43:47||2026-12-21T10:54:12|2026-12-21T11:37:59||node1927|8||||
+
+== Slurm log slurm-33938807.out (1600 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/int-end/slurm-33938807.out
+host node1927 job 33938807 restart 1 start 2026-12-21T10:54:15-05:00 checkout 437b7f813: bash ../in/ORCH-int-end-run-fb9f5b2126563aafe04d87ccfaaea5bb6daecbe7.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+ORCH int-end fb9f5b2126563aafe04d87ccfaaea5bb6daecbe7, 8 cores
+✔ [5783/5799] Built QS.Data.ThirdSpeedLowerJets (810s)
+✔ [5903/5953] Built QS.Data.FullSpeedLowerJets (145s)
+✔ [5906/5953] Built QS.Data.FifthSlots2 (165s)
+✔ [5910/5957] Built QS.Data.FifthSlots1 (219s)
+✔ [5937/5967] Built QS.Data.HalfSpeedLowerJets (512s)
+✔ [7462/7463] Built QS.Proofs.DefiniteCircleAssembly (6.0s)
+Build completed successfully (7463 jobs).
+wall 2566.04 user 2107.60 sys 170.67 peak KiB 99753292
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORCH int-end fb9f5b2126563aafe04d87ccfaaea5bb6daecbe7 passed
+rc=0 end 2026-12-21T11:37:58-05:00
+

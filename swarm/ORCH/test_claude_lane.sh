@@ -27,7 +27,7 @@ lane=swarm/ORCH/claude_lane.sh
 cat > "$tmp/bin/claude" <<'CLI'
 #!/usr/bin/env bash
 set -eu
-[[ $1 == -p && $* == *"--output-format stream-json"* && $* == *"--permission-mode dontAsk"* ]]
+[[ $1 == -p && $* == *"--output-format stream-json"* && $* == *"--permission-mode bypassPermissions"* && $* != *"--settings"* ]]
 mode=${@: -2:1}
 session=${!#}
 echo '{"type":"system","subtype":"init","model":"fake-model"}'

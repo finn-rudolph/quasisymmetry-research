@@ -1,0 +1,15 @@
+PASS angular momentum
+PASS surface force
+PASS normal force including derivative of mean squared radius
+PASS transverse curl coefficient is time independent
+PASS volume, constant term and oscillating part
+PASS acceleration
+PASS upper Gram determinant coefficient
+PASS lower Gram determinant coefficient
+PASS differentiated force equations
+PASS surface angular derivative
+PASS principal volume
+PASS principal transverse curl
+PASS Gram row T
+PASS Gram row V
+All finite-time algebra checks passed.

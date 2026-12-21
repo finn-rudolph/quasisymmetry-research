@@ -25,7 +25,7 @@ lane=swarm/$id
 brief=$lane/BRIEF.md
 [[ -f $wt/$brief ]] || brief=$lane/MISSION.md
 [[ -f $wt/$brief ]] || fail "missing $lane/BRIEF.md in $wt"
-gitdir=$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir) || fail "expected a Git checkout"
+git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || fail "expected a Git checkout"
 
 model=${CLAUDE_MODEL:-opus}
 effort=${CLAUDE_EFFORT:-xhigh}
@@ -55,20 +55,14 @@ if [[ -n $hours ]]; then
   limit=" Your deadline is $(date -d "@$deadline" '+%Y-%m-%d %H:%M:%S %Z'). The turn stops $grace minutes later."
 fi
 
-# Keep the caller's session, hooks and agent tools out of the lane. The common Git
-# directory may be outside the worktree. swarm/sw sync needs it for lane commits.
+# Keep the caller's session, hooks and agent tools out of the lane. No permission limits and no
+# sandbox (the user, 21 Dec: the lanes are trusted).
 for name in ${!CLAUDE@}; do unset "$name"; done
 export SW_CORES=$cores SW_MODEL="Claude ${model^}"
 if [[ $model == claude-fable-5-2 ]]; then export SW_MODEL="Claude Fable 5.2"; fi
-settings=$(jq -cn --arg git "$gitdir" '{
-  sandbox: {enabled:true, failIfUnavailable:true, autoAllowBashIfSandboxed:true,
-            allowUnsandboxedCommands:false, filesystem:{allowWrite:[$git]}},
-  permissions:{blockReadsOutsideWorkingDirectories:true}
-}')
 cfg=(--model "$model" --effort "$effort" --output-format stream-json --verbose
-     --safe-mode --strict-mcp-config --settings "$settings" --permission-mode dontAsk
-     --tools 'Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch'
-     --allowedTools 'Read Glob Grep Edit(./**) Write(./**) Bash WebSearch WebFetch')
+     --safe-mode --strict-mcp-config --permission-mode bypassPermissions
+     --tools 'Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch')
 next="Continue lane $id from $lane/NOTES.md and $lane/INBOX.md under $rules. Check your previous runs."
 [[ -z $message ]] || message=$(cat "$message")
 first="You are lane $id of the quasisymmetry swarm, running non-interactively. Before running commands, \

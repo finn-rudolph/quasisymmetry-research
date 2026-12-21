@@ -1,0 +1,29 @@
+cluster_out.py copy of job 33934474 (request X334/light), 12-21 10:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33934474|X334-light|mit_preemptable|COMPLETED|0:0|00:08:49|03:00:00|2026-12-21T10:18:59|2026-12-21T10:27:48|1|node2009|32|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X334/light/slurm-%j.out
+33934474.batch|batch||COMPLETED|0:0|00:08:49||2026-12-21T10:18:59|2026-12-21T10:27:48||node2009|32||29195728K||
+33934474.extern|extern||COMPLETED|0:0|00:08:50||2026-12-21T10:18:59|2026-12-21T10:27:49||node2009|32||||
+
+== Slurm log slurm-33934474.out (1622 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X334/light/slurm-33934474.out
+host node2009 job 33934474 restart 1 start 2026-12-21T10:19:02-05:00 checkout b54bf9c8e: bash ../in/ORCH-X334-build-689a8743376a78f081f03f18c34b4561718b5323.sh 689a8743376a78f081f03f18c34b4561718b5323 A
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2009: 16 of 32 CPUs are on NUMA nodes without memory (0,3): remote memory for workers there; consider excluding node2009
+X334 689a8743376a78f081f03f18c34b4561718b5323 A 32 threads
+✔ [9028/9035] Built QS.Lib.ClockZeroPlaceSlowRegular (5.7s)
+✔ [9030/9035] Built QS.Lib.ClockZeroPlaceSlowLast (5.9s)
+✔ [9032/9035] Built QS.Lib.ClockZeroPlaceConclusion (5.2s)
+✔ [9034/9035] Built QS.Proofs.ClockProfileCached (233s)
+Build completed successfully (9035 jobs).
+'QS.ClockCurve.reduce_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.ZeroFrame.regular_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.not_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.five_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Harmonic.half_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.Harmonic.matched_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+X334 689a8743376a78f081f03f18c34b4561718b5323 A passed
+rc=0 end 2026-12-21T10:27:48-05:00
+

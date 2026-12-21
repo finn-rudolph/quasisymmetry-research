@@ -1,0 +1,38 @@
+cluster_out.py copy of job 33932246 (request X330/jets), 12-21 09:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932246|X330-jets|mit_preemptable|COMPLETED|0:0|00:46:41|03:00:00|2026-12-21T08:57:49|2026-12-21T09:44:30|0|node1299|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X330/jets/slurm-%j.out
+33932246.batch|batch||COMPLETED|0:0|00:46:41||2026-12-21T08:57:49|2026-12-21T09:44:30||node1299|2||105283588K||
+33932246.extern|extern||COMPLETED|0:0|00:46:41||2026-12-21T08:57:49|2026-12-21T09:44:30||node1299|2||||
+
+== Slurm log slurm-33932246.out (1402 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X330/jets/slurm-33932246.out
+host node1299 job 33932246 restart 0 start 2026-12-21T08:58:00-05:00 checkout 1ff253894: bash ../in/ORCH-X330-build-5f15a65e5211dc6430936917f55671ed630a6fcf.sh 5f15a65e5211dc6430936917f55671ed630a6fcf
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+✔ [4597/4615] Built QS.Defs.PressureConic (16s)
+✔ [4687/4713] Built QS.Lib.ConicOrbit (29s)
+✔ [5750/5757] Built QS.Lib.ConicChart (20s)
+✔ [5752/5757] Built QS.Lib.ConicWaves (17s)
+✔ [5754/5757] Built QS.Lib.ConicRecurrence (26s)
+✔ [5756/5757] Built QS.Lib.ConicColumns (40s)
+Build completed successfully (5757 jobs).
+wall 235.44 user 15.05 sys 4.73 peak KiB 1339236
+✔ [5758/5759] Built QS.Data.HalfSpeedLowerJets (795s)
+Build completed successfully (5759 jobs).
+wall 955.12 user 771.61 sys 18.67 peak KiB 82160104
+	parsing 227ms
+	process pre-definitions 836ms
+	share common exprs 14.9ms
+	tactic execution 16.4ms
+	tacticAnalysis 18.3ms
+	type checking 841s
+	typeclass inference 1.81ms
+wall 880.73 user 812.57 sys 31.16 peak KiB 82247676
+'QS.Conic.column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeed.checks2' depends on axioms: [propext]
+'QS.HalfSpeed.checks3' depends on axioms: [propext]
+'QS.HalfSpeed.checks4' depends on axioms: [propext]
+wall 71.15 user 2.64 sys 2.77 peak KiB 1245768
+X330 5f15a65e5211dc6430936917f55671ed630a6fcf passed
+rc=0 end 2026-12-21T09:44:29-05:00
+

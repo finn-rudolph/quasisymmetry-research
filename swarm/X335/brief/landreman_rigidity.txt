@@ -1,0 +1,18 @@
+PASS  (1) seed lies on a1^2 + a2^2 + 4 i g = 0
+PASS  (1') amplitudes reproduce Landreman (eq. embedding), x
+PASS  (1') y
+PASS  (1') z
+PASS  (2) e^{4it} coefficient of the Jacobian = (i/8) det_C[dV, dV, EV]
+      Fourier modes of the Jacobian (shifted by 4): [0, 2, 4, 6, 8]
+PASS  (3) radial force residual vanishes identically
+PASS  (3) azimuthal residual = (I)/R
+PASS  (3) vertical residual = (F/R^2) (I)
+PASS  (3) div B = (II)/R^2
+PASS  (4) 2R^2 (I) with (II) substituted = I'
+PASS  (4) F/R^2 is constant along the characteristics of I'
+PASS  (4) (F^2+R^4+4z^2)/R^2 is constant along the characteristics of I'
+      (II) numerator after substitution: G_phi*R**2 - 4*G_t*z   over -G_t + 2*R**2*tau
+PASS  (5) (II) <=> R^2 G_phi = 4 z G_t
+PASS  (5') seed F^2 = 2R^2 - R^4 - 4z^2 solves (I)
+PASS  (5') seed solves (II)
+ALL CHECKS PASSED

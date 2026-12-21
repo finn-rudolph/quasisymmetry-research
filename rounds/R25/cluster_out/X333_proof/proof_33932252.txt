@@ -1,0 +1,110 @@
+cluster_out.py copy of job 33932252 (request X333/proof), 12-21 10:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932252|X333-proof|mit_preemptable|COMPLETED|0:0|00:40:24|02:30:00|2026-12-21T09:26:18|2026-12-21T10:06:42|0|node1297|2|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X333/proof/slurm-%j.out
+33932252.batch|batch||COMPLETED|0:0|00:40:24||2026-12-21T09:26:18|2026-12-21T10:06:42||node1297|2||49639472K||
+33932252.extern|extern||COMPLETED|0:0|00:40:24||2026-12-21T09:26:18|2026-12-21T10:06:42||node1297|2||||
+
+== Slurm log slurm-33932252.out (5146 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X333/proof/slurm-33932252.out
+host node1297 job 33932252 restart 0 start 2026-12-21T09:26:21-05:00 checkout b448c8263: bash ../in/ORCH-X333-build-3c65b533c4714e5596af023eab28f9e9f6d94111-pool.sh 3c65b533c4714e5596af023eab28f9e9f6d94111 proof de4a00aaaa6611915270560f4f8eeb2d5f844288
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+Build completed successfully (5753 jobs).
+wall 61.94 user 3.01 sys 2.87 peak KiB 876388
+Build completed successfully (5685 jobs).
+wall 31.64 user 1.48 sys 1.99 peak KiB 872492
+Build completed successfully (5757 jobs).
+wall 31.60 user 1.59 sys 1.91 peak KiB 875936
+Build completed successfully (5757 jobs).
+wall 33.13 user 1.52 sys 1.98 peak KiB 868072
+✔ [5872/5875] Built QS.Proofs.FifthOscillators (7.1s)
+✔ [5874/5875] Built QS.Proofs.FifthSources (7.7s)
+Build completed successfully (5875 jobs).
+wall 223.59 user 54.43 sys 11.62 peak KiB 1480300
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5844/5845] Built QS.Proofs.FifthVelocity (7.4s)
+Build completed successfully (5845 jobs).
+wall 37.85 user 3.65 sys 2.40 peak KiB 1454824
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5836/5837] Built QS.Proofs.FifthFromSparse (7.1s)
+Build completed successfully (5837 jobs).
+wall 26.75 user 2.76 sys 1.69 peak KiB 1426408
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5838/5839] Built QS.Data.FifthInputs1 (43s)
+Build completed successfully (5839 jobs).
+wall 68.67 user 58.41 sys 2.71 peak KiB 2815612
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5838/5839] Built QS.Data.FifthInputs2 (61s)
+Build completed successfully (5839 jobs).
+wall 91.95 user 85.12 sys 3.49 peak KiB 3488072
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5798/5799] Built QS.Data.FifthEntries (10s)
+Build completed successfully (5799 jobs).
+wall 40.47 user 8.91 sys 2.44 peak KiB 1517444
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5846/5847] Built QS.Data.FifthActual (7.6s)
+Build completed successfully (5847 jobs).
+wall 27.35 user 4.03 sys 1.65 peak KiB 1496628
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5856/5857] Built QS.Data.FifthKinematics1 (77s)
+Build completed successfully (5857 jobs).
+wall 101.58 user 72.15 sys 3.30 peak KiB 2577224
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5856/5857] Built QS.Data.FifthKinematics2 (91s)
+Build completed successfully (5857 jobs).
+wall 121.32 user 86.16 sys 3.92 peak KiB 2743720
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5798/5799] Built QS.Data.FifthStencil (139s)
+Build completed successfully (5799 jobs).
+wall 169.05 user 164.02 sys 2.84 peak KiB 2103488
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5840/5841] Built QS.Data.FifthSlots1 (359s)
+Build completed successfully (5841 jobs).
+wall 388.57 user 354.46 sys 13.63 peak KiB 3342788
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5840/5841] Built QS.Data.FifthSlots2 (278s)
+Build completed successfully (5841 jobs).
+wall 308.48 user 272.10 sys 10.01 peak KiB 3466572
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5844/5845] Built QS.Data.FifthSumH (13s)
+Build completed successfully (5845 jobs).
+wall 33.60 user 9.90 sys 1.90 peak KiB 1912764
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5844/5845] Built QS.Data.FifthSumL (14s)
+Build completed successfully (5845 jobs).
+wall 39.16 user 17.70 sys 2.23 peak KiB 2279196
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5844/5845] Built QS.Data.FifthSumB (13s)
+Build completed successfully (5845 jobs).
+wall 34.69 user 10.71 sys 1.89 peak KiB 1739328
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5892/5893] Built QS.Data.FifthScalarsFull (23s)
+Build completed successfully (5893 jobs).
+wall 46.02 user 18.90 sys 2.07 peak KiB 1875208
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5892/5893] Built QS.Data.FifthScalarsHalf (25s)
+Build completed successfully (5893 jobs).
+wall 45.82 user 19.42 sys 2.07 peak KiB 1895716
+✔ [5912/5915] Built QS.Proofs.FifthTransfer (7.2s)
+✔ [5914/5915] Built QS.Proofs.FifthApply (7.1s)
+Build completed successfully (5915 jobs).
+wall 44.58 user 5.46 sys 2.96 peak KiB 1453740
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5896/5897] Built QS.Data.FifthBridgeFull (54s)
+Build completed successfully (5897 jobs).
+wall 75.00 user 49.34 sys 2.56 peak KiB 3604288
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5896/5897] Built QS.Data.FifthBridgeHalf (100s)
+Build completed successfully (5897 jobs).
+wall 130.79 user 93.64 sys 4.44 peak KiB 5054892
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [5924/5925] Built QS.Proofs.ConicFifthSlots (8.0s)
+Build completed successfully (5925 jobs).
+wall 40.74 user 2.77 sys 2.56 peak KiB 1431396
+'QS.Fifth.Arithmetic.Speed1.lower_shape' depends on axioms: [propext]
+'QS.Fifth.Arithmetic.Speed2.lower_shape' depends on axioms: [propext]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 30.34 user 2.59 sys 1.77 peak KiB 1413496
+X333 proof 3c65b533c4714e5596af023eab28f9e9f6d94111 passed
+rc=0 end 2026-12-21T10:06:42-05:00
+

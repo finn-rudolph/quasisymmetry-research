@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016,node2008
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1,node2629,node2016,node2008,node2009
 # Orchestrator: run a lane's Python command on a compute node with the conda env "qs" and the node's msolve master
 # build on PATH (as `msolve`; only a build that passed the master suite, qslib.msolve). Usage, from the root of a
 # checkout of branch swarm:

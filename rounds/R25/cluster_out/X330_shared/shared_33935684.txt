@@ -1,0 +1,29 @@
+cluster_out.py copy of job 33935684 (request X330/shared), 12-21 10:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33935684|X330-shared|mit_preemptable|COMPLETED|0:0|00:05:45|01:30:00|2026-12-21T09:51:51|2026-12-21T09:57:36|0|node1298|2|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X330/shared/slurm-%j.out
+33935684.batch|batch||COMPLETED|0:0|00:05:45||2026-12-21T09:51:51|2026-12-21T09:57:36||node1298|2||21968704K||
+33935684.extern|extern||COMPLETED|0:0|00:05:45||2026-12-21T09:51:51|2026-12-21T09:57:36||node1298|2||||
+
+== Slurm log slurm-33935684.out (1019 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X330/shared/slurm-33935684.out
+host node1298 job 33935684 restart 0 start 2026-12-21T09:51:56-05:00 checkout b54bf9c8e: bash ../in/ORCH-X330-shared-5f15a65e5211dc6430936917f55671ed630a6fcf.sh 5f15a65e5211dc6430936917f55671ed630a6fcf
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ OK
+~ OK
+'QS.HalfSpeed.checks3' depends on axioms: [propext]
+'QS.HalfSpeed.checks4' depends on axioms: [propext]
+'QS.HalfSpeed.checks2' depends on axioms: [propext]
+	linting 712ms
+	module linting 0.0237ms
+	parsing 915ms
+	process pre-definitions 595ms
+	share common exprs 55.7ms
+	tactic execution 1.19ms
+	tacticAnalysis 167ms
+	type checking 247s
+	typeclass inference 2.96ms
+wall 338.08 user 260.19 sys 7.11 peak KiB 21844336
+X330 shared 5f15a65e5211dc6430936917f55671ed630a6fcf passed
+rc=0 end 2026-12-21T09:57:35-05:00
+
