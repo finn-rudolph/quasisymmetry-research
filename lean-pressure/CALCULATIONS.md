@@ -468,3 +468,13 @@ The [key products](gen/pressure_quartic_keys.py) give the needed entries
 of the vector, longitudinal correction and Jacobian minors.
 [Projected row differences](gen/place_projection.py) feed
 `PressurePlace.Quartic.c43_identity`.
+
+## 23F. [Full speed with a quadratic wave](statements/FullSpeedTest.md)
+
+Run `swarm/sw run X329 lean-pressure/gen/full_speed.py` from the repository root.
+The [lower jets](QS/Data/FullSpeedLowerJets.lean) check all six P5 columns
+with both phases of the quadratic wave. Each degree shares one kernel
+reduction of the [recurrence](QS/Lib/ConicRecurrence.lean). The
+[generator](gen/conic_lower.py) supplies the reduced row in $K,η$ and
+the quotient by the conic equation. The rows retain the factor $K^{10}$
+and clear an integer denominator, so slot $(e,b)$ tests $K^{e-10}η^b$.
