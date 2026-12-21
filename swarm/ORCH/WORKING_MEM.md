@@ -107,6 +107,8 @@ too:
 **Lanes and agents**
 - Referees run on Opus by default (Agent tool, opus).
 - Freeze a statement on a FAITHFUL careful review without asking. Reopening a frozen row needs the user's go.
+- **Cleanup lane M332 on Opus xhigh** (the user, 21 Dec 10:26): launch it once `int-end` (ORCH/int-end 33938807) has
+  passed and is merged into `swarm`. Brief `swarm/M332/BRIEF.md`, launch with `PRESSURE_ALLOW_CLAUDE=1`.
 - **Claude lanes run in full yolo mode** (the user, 21 Dec 09:25): `claude_lane.sh` uses `bypassPermissions`, no
   sandbox, no allow list. `pressure_review.sh` (blind phase) and `independent_lane.sh` keep their read limits for
   blindness, pending the user's view.
