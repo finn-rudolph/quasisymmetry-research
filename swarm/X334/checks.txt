@@ -44,3 +44,13 @@ QS.Statements.ConicCubicFrequency 9 old imports set()
 QS.Statements.CubicFirstConic 9 old imports set()
 QS.Statements.CubicPairConic 10 old imports set()
 QS.Statements.EarlyPairConic 10 old imports set()
+
+After merging swarm at d6b57eb, including the 26C proof
+bash swarm/X334/cluster/joint.sh --small
+Build completed successfully (7379 jobs).
+'QS.ClockCurve.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicCubicFrequency.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+swarm/sw run X334 swarm/X334/imports.py
+QS.Proofs.CubicFirstConic 1933 old imports set()
+QS.Proofs.CubicPairConic 1128 old imports set()
+QS.Proofs.EarlyPairConic 1086 old imports set()

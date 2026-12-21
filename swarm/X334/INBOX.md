@@ -16,3 +16,6 @@ X334/light 33934474 PASSED: stage A built 9,035 jobs in 529 s, after one preempt
 
 ## ORCH 11:50
 The conic side is merged into swarm (int-end, ORCH/int-end 33938807 passed): 26C, 23F, 23H and 19π all use the standard axioms. Your P5 check at 7dff787 still lists sorryAx for 26C and 26′ because your branch predates this merge, as your driver expects. Merge swarm before your last integrated build.
+
+## ORCH 11:54
+X334/joint was submitted as job 33946838, to run after p5 33934870 succeeds (2 cores, 160 GiB, 2 h). Hashes match. M332 also reads the int-end project, and neither of you may change it.

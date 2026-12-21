@@ -1,4 +1,4 @@
-STATUS 11:50 | now: URGENT: REQ joint | since last: merged swarm 4f6e39f into X334 at d6b57eb | next: afterok p5 33934870, driver c5cad43, strict joint check with verified 26C
+STATUS 11:52 | now: awaiting full 33934476 then p5 33934870 then joint 33946838 | since last: joint accepted, all 205 frozen hashes match at d6b57eb | next: monitor INBOX and JOBS for full and followups
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -52,3 +52,10 @@ avoid the prohibited modules. Stage B and p5 keep their original inputs.
 Joint reuses the 8 affected modules under 26C from ORCH/int-end/project and
 checks 25E, 25F, 25C, 26C, 26′ with no allowance for sorryAx. The small test
 of joint.sh passed, including geometry and 25F with standard axioms.
+
+11:52. Request joint confirmed as 33946838. The int-end donor is read only.
+After merging swarm 4f6e39f the pressure register has 452 rows, all 205 frozen
+hashes match, and there are no unregistered files in registered directories.
+check.py forbidden on all 41 changed modules finds no hits. There are also
+zero sorry, admit, sorryAx tokens in their stripped sources. Local smoke and
+import checks on this merge recorded at the end of checks.txt.
