@@ -1,0 +1,11 @@
+X336 --small
+Build completed successfully (7053 jobs).
+wall 1.85 user 1.26 sys 0.73 peak KiB 886952
+'QS.QuarticExample.helical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockQuadraticExample.Parameters.p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.Lower.input_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.fifth_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.46 user 1.69 sys 0.90 peak KiB 1464504
+'QS.X336probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+X336 --small passed

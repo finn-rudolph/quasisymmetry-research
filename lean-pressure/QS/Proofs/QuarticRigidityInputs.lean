@@ -17,45 +17,7 @@ open QS.Cert Tables PressureInput PressureQuartic
 
 noncomputable section
 
-def data (a : ℕ) : QIns :=
-  { profiles with
-    P := { profiles.P with n := [(a, 256 ^ 2)], ni := atom 4 }
-    c4 := [(2, 256 ^ 12 + 256 ^ 14), (-1, 256 ^ 17)] }
-
-def prefactor (m a : ℕ) : OTab :=
-  subO (cstO a (atom 3)) (mulO m (cstO (a ^ 2) [(1, 256 ^ 3 + 256 ^ 3 + 256 ^ 14)]) qO)
-
-def radial (a : ℕ) : OTab :=
-  addO (mulO 3 (prefactor 3 a) (angInv3O (f3O (data a).P)))
-    (sumO (fun i => trans4O (data a) (1 + i)) 4)
-
-def input (a n : ℕ) : Ins where
-  rs := rates
-  cs := consts
-  k := cO (atom 0)
-  ki := cO (atom 1)
-  k2i := cstO 2 (atom 1)
-  nk := [(1, 256 ^ 1 + 256 ^ 4)]
-  τ := tau a
-  σ := cO sig
-  density := density4O n (data a)
-  longitudinal := longitudinal4O n (data a)
-  radial := radial a
-  angular := angularO (n - 1) (data a).P
-  speed := speedO n (data a).P
-
 variable {d : PressureData} {J : Set ℝ} {A w l₀ : ℝ} {a n : ℕ}
-
-theorem b_value (d : PressureData) (A w : ℝ) (i j : ℕ) (hj : j ≤ 5) (l : ℝ) :
-    d.profiles.b i j = val (vars d A w) l ((data a).P.b i j) := by
-  rw [data, profiles, val_atom]
-  simp only [vars, value, ite_eq_right (show 20 + 6 * i + j ≠ 0 by omega),
-    ite_eq_right (show 20 + 6 * i + j ≠ 1 by omega),
-    ite_eq_right (show 20 + 6 * i + j ≠ 6 by omega),
-    ite_eq_right (show ¬20 + 6 * i + j < 12 by omega),
-    ite_eq_right (show ¬20 + 6 * i + j < 20 by omega)]
-  rw [show (20 + 6 * i + j - 20) / 6 = i by omega,
-    show (20 + 6 * i + j - 20) % 6 = j by omega]
 
 theorem data_ok (h : ConicInput d J a A w l₀) : QInsOk (vars d A w) J d (data a) := by
   have h0 (j m : ℕ) (hj : j ≤ 3) (hs : TransportPairs.slot j m) (l : ℝ) (hl : l ∈ J) :
