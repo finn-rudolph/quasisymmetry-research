@@ -1,0 +1,46 @@
+cluster_out.py copy of job 33932248 (request X331/assembly), 12-21 09:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33932248|X331-assembly|mit_preemptable|COMPLETED|0:0|00:23:17|00:30:00|2026-12-21T08:57:49|2026-12-21T09:21:06|0|node1299|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X331/assembly/slurm-%j.out
+33932248.batch|batch||COMPLETED|0:0|00:23:17||2026-12-21T08:57:49|2026-12-21T09:21:06||node1299|2||16778004K||
+33932248.extern|extern||COMPLETED|0:0|00:23:18||2026-12-21T08:57:49|2026-12-21T09:21:07||node1299|2||||
+
+== Slurm log slurm-33932248.out (2536 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X331/assembly/slurm-33932248.out
+host node1299 job 33932248 restart 0 start 2026-12-21T08:58:00-05:00 checkout 1ff253894: bash ../in/ORCH-X331-build-376b3746c56842fb919b695f9e259c12ff7f949d-pool.sh 376b3746c56842fb919b695f9e259c12ff7f949d
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+warning: QS/Proofs/ClockCurveExclusionFilters.lean:45:5: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [12702/12709] Replayed QS.Proofs.IndependentClockExclusionProjection
+warning: QS/Proofs/IndependentClockExclusionProjection.lean:59:39: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [12708/12709] Built QS.Proofs.DefiniteCircle (37s)
+Build completed successfully (12709 jobs).
+wall 787.81 user 28.34 sys 13.22 peak KiB 1580456
+⚠ [12702/12710] Replayed QS.Proofs.IndependentClockExclusionProjection
+warning: QS/Proofs/IndependentClockExclusionProjection.lean:59:39: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QS.PressureP5Rigidity.exclude_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.particularThroughTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.of_physical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.of_particularThroughTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 162.40 user 4.98 sys 4.81 peak KiB 1520816
+X331 376b3746c56842fb919b695f9e259c12ff7f949d passed
+rc=0 end 2026-12-21T09:21:05-05:00
+
