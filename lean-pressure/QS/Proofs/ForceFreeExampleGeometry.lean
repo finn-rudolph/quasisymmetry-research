@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.MetricSpace.ProperSpace
 
-/-! The force-free example of `statements/ForceFreeProfile.md`, Witnesses (lane M199): the label
+/-! The force-free example of `statements/QuasisymmetricMarking.md`, Witnesses (lane M199): the label
 `lab = (q - 1)² + 4 (2 - q) z²`, the solid `dom = {q < 2, lab < 1/4}`, its levels, compactness,
 enclosure and shrinking. The core `Γ` and the interval `I` are those of `QS.FillingExample`. -/
 

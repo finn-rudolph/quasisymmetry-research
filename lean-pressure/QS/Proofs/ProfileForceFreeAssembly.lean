@@ -2,31 +2,21 @@ module
 
 public import QS.Defs.Rotation
 public import QS.Defs.RegularBand
-public import QS.Statements.AngularRigidity
-public import QS.Statements.ForceFreeProfile
 import QS.Proofs.ProfileForceFreeRotation
 import QS.Proofs.ProfileForceFreeCurl
 import QS.Proofs.ProfileForceFreeLeaf
 import QS.Lib.Vector3
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-! Companion 43 (`statements/ForceFreeProfile.md`) from the rotation of 41, lane M239.
+/-! The force-free conclusion of `QS.Rigidity` (B6, lane M282).
 
-`of_rotation`: in an angular filling with a rotation symmetry about a unit axis (the conclusion
-`IsRotationSymmetry` of 41; the circle `IsAxisCircle` is used only for `‖e‖ = 1`), every
+Given joint charts on regular levels and a rotation symmetry about a unit axis, every
 multiplier of `curl B = μ B` is a smooth profile of `s` on `U \ Γ`. The route follows
 X162/force_free and X164/audit §4: `μ = ⟨curl B, B⟩/|B|²` on `U`; `B μ = 0` by `div curl = 0`;
 `K μ = 0` because rotations preserve the curl; `∇μ ∥ ∇s` where `B × K ≠ 0`, `μ = 0` on open sets
 where `B ∥ K` (zero-speed bands), hence everywhere by continuity (their boundaries); the joint
 chart of each level gives constancy on the level; the inverse function theorem gives smoothness.
-Force balance, the pressure and the primitive phase are not used.
-
-`of_charts` is the same argument with only the fields it reads: an equilibrium on `U`, a regular
-label on `U \ Γ`, one joint chart per level and the rotation. It is B6 of `QS.Rigidity` (lane
-M282), whose fillings are not angular; `of_rotation` is its case of an angular filling.
-
-`ForceFreeProfile_of_angularRigidity : AngularRigidity → ForceFreeProfile` is the full
-implication; `QS.ForceFreeProfile.proof` applies it to `QS.AngularRigidity.proof`. -/
+Force balance, the pressure and the primitive phase are not used. -/
 
 public section
 
@@ -36,9 +26,8 @@ namespace ProfileForceFree
 open Set
 open scoped ContDiff
 
-/-- The argument of 43 on any equilibrium with a regular label, one joint chart on each level
-and a rotation symmetry about a unit axis. This is B6 of the plan for `QS.Rigidity`
-(rounds/R25/rigidity_formalization/plan.md §1), lane M282: only these fields are read. -/
+/-- Smoothness and constancy on levels under the rotation symmetry of
+`QS.Rigidity` (rounds/R25/rigidity_formalization/plan.md §1). -/
 theorem of_charts {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
     (hE : IsEquilibrium U B p) (hL : IsRegularLabel (U \ Γ) B p s I)
     (hC : HasJointCharts (U \ Γ) B s I) (he : ‖e‖ = 1) (hR : IsRotationSymmetry U Γ B s I o e) :
@@ -109,20 +98,6 @@ theorem of_charts {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set �
     have hex : ∃ y ∈ U \ Γ, s y = s x := ⟨x, hx, rfl⟩
     rw [← hμm x (hVU hx)]
     exact hfib _ hx _ (Function.invFunOn_mem hex) (Function.invFunOn_eq hex).symm
-
-/-- Companion 43 under the rotation symmetry supplied by 41. -/
-theorem of_rotation {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {o e : E3}
-    (hF : IsAngularFilling U Γ B p s I) (he : ‖e‖ = 1) (hR : IsRotationSymmetry U Γ B s I o e) :
-    ForceFreeProfileOn U Γ B s I :=
-  of_charts hF.equilibrium hF.label (fun t ht => by
-    obtain ⟨X, -, -, -, hX, -⟩ := hF.angular t ht
-    exact ⟨X, hX⟩) he hR
-
-/-- The full implication 41 → 43. -/
-theorem ForceFreeProfile_of_angularRigidity (h41 : AngularRigidity) : ForceFreeProfile := by
-  intro U Γ B p s I hF
-  obtain ⟨o, e, r, hc, hR⟩ := h41 U Γ B p s I hF
-  exact of_rotation hF hc.1 hR
 
 end ProfileForceFree
 end QS

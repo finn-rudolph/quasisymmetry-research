@@ -12,7 +12,7 @@ See [X153, theorem and proof map](../../swarm/X153/theorem.md),
 
 > If the particular C_43 is a real trigonometric polynomial on a single frequency lattice, all lower state variables of [[158f9204|Four particular rows force algebraicity on real analytic moving arcs]] are algebraic over C(k). The lattice unit need not be commensurate with n.
 
-## Arclength data for 20–23
+## Arclength data
 
 On a nonempty connected open interval $U\subseteq\mathbb R$, possibly the
 whole line, write $D=d/dl$ for differentiation in normalized arclength.

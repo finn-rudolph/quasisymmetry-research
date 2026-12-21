@@ -1,14 +1,16 @@
 # Rigidity of quasisymmetric MHD equilibria
 
-This Lake project concerns a smooth scalar-pressure equilibrium with nested
-magnetic tori around a closed field line. Pressure may be constant. The
-[mathematical overview](../rounds/R24/Q1_proof_overview/Q1_proof_overview.tex)
-specifies the hypotheses and the [formalization plan](../rounds/R24/formalization/)
-tracks the main arguments. The [dependency diagram](DEPENDENCIES.md) groups
-the 44 companion statements. The [calculation index](CALCULATIONS.md)
-connects the large computations in 23, 13 and 14 to their uses and
-generators. The [register](STATEMENTS.md) records the status
-of each formal statement, definition and data file.
+The [rigidity theorem](statements/Rigidity.md) concerns a smooth
+scalar-pressure equilibrium with nested magnetic tori around a closed
+field line. Pressure may be constant, and field strength may be constant
+on a flux surface. The axis is a circle. Rotations around its normal
+through its centre preserve the domain, field and each flux surface.
+
+The [dependency diagram](DEPENDENCIES.md) follows the argument from the
+inner solid to the entire filling. The [calculation index](CALCULATIONS.md)
+connects the polynomial computations in the rank-one and rank-two cases
+to their uses and generators. The [register](STATEMENTS.md) records the
+status of each formal statement, definition and data file.
 
 ## Independence
 
@@ -100,29 +102,26 @@ the generic proof writer and proof referee instructions.
    before merging. Check the frozen hashes, axiom audit and dependency
    report. Investigate unexpected changes before accepting the batch.
 
-## Checking the two top theorems
+## Checking the top theorem
 
-To check only `QS.PressureRigidity` and `QS.Rigidity`, build their proofs and witnesses rather than the default
-target `QS`, which builds all 4,771 modules:
+From `lean-pressure/`, build [45](QS/Statements/Rigidity.lean) and
+[its witness](QS/Statements/Rigidity_witness.lean) with
 
 ~~~sh
-lake build QS.Proofs.PressureRigidity QS.Proofs.Rigidity QS.Proofs.Rigidity_witness \
-  QS.Proofs.AngularRigidity_witness_resonant QS.Proofs.AngularRigidity_witness_varying \
-  QS.Proofs.ForceFreeProfile_witness
+lake build QS.Proofs.Rigidity QS.Proofs.Rigidity_witness
 ~~~
 
-The witnesses of 41 and 43 serve as those of `QS.PressureRigidity`. Then `#print axioms` should list only
-`propext`, `Classical.choice` and `Quot.sound` for `QS.PressureRigidity.proof`, `QS.Rigidity.proof`,
-`QS.Rigidity_witness.proof`, `QS.AngularRigidity_witness_resonant.proof`,
-`QS.AngularRigidity_witness_varying.proof` and `QS.ForceFreeProfile_witness.proof`. The statement files should
-match their sha256 in the [register](STATEMENTS.md).
-- This builds 4,385 modules and saves about 10 h of CPU against `lake build`, mostly the witness
-  `CubicExampleRows` of 20 and 26.
-- The wall time and the peak memory stay the same: a critical path of about 8.3 h, through 25's `FiveShape` and
-  `FiveCompare`, and the 673 GiB recorded for `FiveCompare`. These are estimates from records, not a measured clean
-  build ([census](../rounds/R25/lean_redundancy_census/README.md), 21 Dec 2026).
-- `check.sh` is the full audit: register hashes, forbidden constructs, the axioms of every declaration. It builds
-  everything.
+The proof alone imports 4,318 project modules including itself. The two
+targets together reach 4,332 of the 4,646 modules under `QS/`. These counts
+exclude the package header `QS.lean` and external dependencies. Build time
+is open pending a clean measurement.
+
+Check the statement files against their SHA-256 digests in the
+[register](STATEMENTS.md). With both proof modules imported,
+`#print axioms QS.Rigidity.proof` and `#print axioms QS.Rigidity_witness.proof`
+should list only `propext`, `Classical.choice` and `Quot.sound`.
+The full `check.sh` audit builds everything, including the other witnesses
+and tests, and checks register hashes, forbidden constructs and axioms.
 
 ## Review and completion
 

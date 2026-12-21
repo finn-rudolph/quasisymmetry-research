@@ -6,8 +6,9 @@ coefficients and proof scripts. A calculation can be checked while its
 application still depends on open lemmas. See the
 [proof checks](README.md#proof-checks) for the dependency audit.
 
-For 23 use the scratch replay below. For other calculations run generators
-in a disposable copy of the repository. Some write directly into the source tree.
+The [generator replay](../swarm/X338/replay.py) compares the generated
+Lean files with the checkout in a temporary directory. To run individual
+generators, use a disposable copy. Some write directly into the source tree.
 
 ## 19π. [Fifth-row tests on a conic](statements/ConicFifthSlots.md)
 
@@ -95,22 +96,19 @@ committed ThirdSpeedExclusionConvert inputs. Lake took 8.6 s for the
 pivots, against 10 s with eleven (M332/build, job 33952899, one Lean
 thread, the same node and cache for both).
 
-## 23. [Quartic transport](statements/QuarticRigidity.md)
+## 23K. Fixed curvature in [29′](statements/PressureP5Rigidity.md)
 
-[`QuarticRigidity_of`](QS/Proofs/QuarticRigidity.lean) applies 22 to the
-original P5 data. It removes the degree-four addition for the calculations
-and uses [19’s increments](QS/Proofs/QuarticRigidityTransport.lean) to
-recover the four affected P6 equations.
+Once the first three degrees are particular and curvature is constant,
+[`constant_of_fixed`](QS/Proofs/PressureP5Assembly.lean) removes the
+degree-four pairs. This preserves P5 and the geometry, so the following
+calculation forces constant torsion and tilt.
 
 **Replay.** From the repository root run
 `swarm/sw run X254 lean-pressure/gen/quartic_release.py --check`.
-The [driver](gen/quartic_release.py) regenerates the data, the elimination
-argument and both pivot summaries in an empty scratch tree. It compares
-the files byte for byte and checks the [register](STATEMENTS.md).
-Use `--emit` to install the generated files and update draft rows. The
-driver leaves the handwritten proof applications in place. The
-[integer replay](gen/quartic_verify_half.py) checks the two half-speed
-entries and the conic remainder separately from Lean.
+The [driver](gen/quartic_release.py) regenerates eight data modules and
+the elimination argument in an empty scratch tree. It compares the files
+byte for byte and checks the [register](STATEMENTS.md).
+Use `--emit` to install the generated files and update draft rows.
 
 **Constant curvature.** With $k>0$, $n\ne0$, $x=-n\sigma$ and
 $T=\tau-I_2+n/k^2$, [`FixedK.rigidity`](QS/Proofs/QuarticRigidityConstant.lean)
@@ -137,69 +135,11 @@ same identity to $T=0$. All its derivatives vanish. The weight bound puts
 the remaining polynomial in $x$ below degree ten, contradicting $n\ne 0$
 when $x$ takes infinitely many values.
 
-**Moving curvature.** On the [conic](QS/Proofs/QuarticRigidityChart.lean),
-$A>1$, $\omega\ne0$, $K=k^2$, $z=-Dk/\omega$ and $\eta=kz$.
-The [jet recurrence](gen/quartic_conic.py) and [basis change](gen/quartic_basis.py)
-give [expansions](QS/Proofs/QuarticRigidityCoefficients.lean)
-$K^{10}F=p(K)+\eta q(K)$. [`exclude_conic`](QS/Proofs/QuarticRigidityMoving.lean)
-combines the [P5 pivots](gen/quartic_pivots.py) with the
-[transport tests](QS/Proofs/QuarticRigidityTests.lean) and
-[final certificates](gen/quartic_rigidity.py). Full speed ($n=\omega$)
-uses $C_{52},C_{53},C_{54},Q_5$. Half speed ($n=2\omega$) needs only $C_{52}$.
+## 25E and 25C. Ordinary curvature poles
 
-**Direct terminal coefficients.** [`step_ok`](QS/Proofs/QuarticRigidityRecurrence.lean)
-advances the shape with the free displacement for $n=a\omega$. In each
-degree the kernel checks all required columns of the same terminal
-polynomial together. [`Full.lower`](QS/Proofs/QuarticRigidityFullLower.lean)
-and [`Half.lower`](QS/Proofs/QuarticRigidityHalfLower.lean) apply the
-[full-speed](QS/Data/QuarticRigidityFullLowerJets.lean) and
-[half-speed](QS/Data/QuarticRigidityHalfLowerJets.lean) identities through
-degree four. At full speed [`checks5`](QS/Data/QuarticRigidityFullFifth.lean#L9579)
-computes all four P6 columns from the original inputs.
-[`Full.last`](QS/Proofs/QuarticRigidityFullLast.lean) applies `c_direct`
-and `q_direct` to those columns and their basis changes.
-
-**Half-speed coefficients.** [`y5_check`](QS/Data/QuarticRigidityHalfY5.lean#L16069)
-computes the shape through the fifth Euler correction. The order and
-integer scales here fix the inputs to both endpoint calculations.
-[`raw_before_rep`](QS/Proofs/QuarticRigidityHalfDirect.lean)
-represents the shape before the free fifth-degree term.
-[`jetC52_check`](QS/Data/QuarticRigidityHalfC52.lean#L3416) checks the curl
-$3((P_v)_{32}-(P_u)_{23})$ on the [generated entries](gen/quartic_last.py).
-For the actual shape [`rep_row5`](QS/Proofs/QuarticRigidityLast.lean)
-identifies this curl with $6C_{52}$, using
-[`before5_eq`](QS/Proofs/QuarticRigidityQuintic.lean) to omit the free term.
-[`pu23_rep`](QS/Proofs/QuarticRigidityHalfPU23.lean) and
-[`pv32_rep`](QS/Proofs/QuarticRigidityHalfPV32.lean) apply
-[`pu23_check`](QS/Data/QuarticRigidityHalfPU23.lean#L5751) and
-[`pv32_check`](QS/Data/QuarticRigidityHalfPV32.lean#L5683)
-to the same shape with input `fifth 2` and scale 2,764,800.
-
-[`transferC52`](QS/Proofs/QuarticRigidityHalfBasisC52.lean) combines the
-[encoding and carry checks](QS/Data/QuarticRigidityHalfC52.lean#L6794)
-in [`transfer`](QS/Proofs/QuarticRigidityRecode.lean) with
-[`transferRemainder`](QS/Data/QuarticRigidityHalfC52.lean#L6800).
-One kernel check proves that
-`face * quotC52 + 48 * recode RawHalf.pC52 − k²⁰ * jetC52`
-reduces to zero, where `face` is $k^2+k^{-2}+z^2-2A$.
-With these checks, [`Half.last`](QS/Proofs/QuarticRigidityHalfLast.lean)
-applies `c5` to obtain the formula for $2160K^{10}C_{52}$.
-The [transport argument](QS/Proofs/QuarticRigidityTop.lean) removes the
-fourth harmonic. The coefficient of $K^{12}$ in $p$ then gives the
-last equation in [`RawHalf.finish`](QS/Proofs/QuarticRigidityHalfSummary.lean).
-
-The [split generator](gen/quartic_half_split.py) supplies
-[`outU_compare`](QS/Data/QuarticRigidityHalfSplitOUTU.lean#L25582) and
-[`outV_compare`](QS/Data/QuarticRigidityHalfSplitOUTV.lean#L20589).
-These preserve the original comparison against any target by checking
-[ordered replacements](QS/Proofs/QuarticRigidityHalfSplit.lean),
-[support](QS/Proofs/QuarticRigidityHalfSplitGuards.lean) and
-[scale recovery](QS/Proofs/QuarticRigidityHalfSplitScale.lean).
-The argument uses
-[companion 22](QS/Proofs/ParticularConics.lean), which uses 20 and 21.
-
-## 25. [Ordinary curvature poles](statements/ClockCurveExclusion.md)
-
+[Early pairs](statements/EarlyPairConic.md) and
+[cubic pairs](statements/CubicPairConic.md) both use
+[the P5 classification](QS/Proofs/ClockCurveExclusionLocalP5.lean).
 The [local comparisons](QS/Proofs/ClockCurveExclusionLocal.lean) share
 the [leading balance](QS/Lib/ClockOrdinaryPoleComparison.lean).
 For `ordinary_partner`, the divergent spin case requires a joint test of
@@ -432,36 +372,19 @@ lists the generation commands and hashes.
   enter the [mixture argument](QS/Proofs/PlaceMixtureKEnd.lean).
   Both partner calculations use [the same identity checker](QS/Lib/PlaceMixtureHalfUnit.lean).
 
-## 25. Fifth-order inputs and bounded comparisons
+## 21, 25E and 25C. Quartic inputs
 
-[Particular places](statements/ParticularPlaces.md) and
-[clock curve exclusion](statements/ClockCurveExclusion.md)
-share the [unrestricted C₄₂ column](QS/Proofs/ClockDiskInput.lean)
+[Particular places](statements/ParticularPlaces.md) and the clock
+calculations share the [unrestricted C₄₂ column](QS/Proofs/ClockDiskInput.lean)
 from [the C₄₂ generator](gen/clock_disk_input.py).
-For 25, [Q₄](gen/clock_disk_q4.py) retains the fourth free
-solve. Lean [checks four changes](QS/Lib/ClockDiskInputFiveShape.lean)
-to the [common shape](gen/clock_disk_shape.py), then
-[compares two curl coefficients](QS/Lib/ClockDiskInputFiveCompare.lean)
-against [C₅₂ and C₅₄](gen/clock_disk_five.py).
-[Omitting the fourth modes](QS/Lib/ClockDiskInputBaseFive.lean)
-recovers the two sine combinations for bounded spin. The
-[register](STATEMENTS.md) gives commands and hashes.
+[ClockDiskInputCharts](QS/Proofs/ClockDiskInputCharts.lean)
+transfers the C₄₂ and C₄₃ columns to the bounded and divergent charts.
+[Weight and parity checks](QS/Lib/ClockDiskInputWeightFour.lean)
+cover both rows and [Q₄](gen/clock_disk_q4.py).
+[`q4_of_checks`](QS/Lib/ClockDiskInputQ4.lean) gives the conditional
+identity for Q₄. The P5 classification needs no fifth-degree input.
 
-* [ClockBoundedCode](QS/Lib/ClockBoundedCode.lean)
-  defines the projections and five tests for the four cases.
-  [ClockBoundedCheck](QS/Lib/ClockBoundedCheck.lean)
-  proves `width` and `tests` by direct kernel reduction on six existing
-  disk rows. The calculation uses no generated X270 data.
-* [Frame.rows](QS/Lib/ClockBoundedRows.lean) transfers
-  the rows to the actual curve, including X257's
-  [five_identity](QS/Proofs/ClockDiskInputFive.lean)
-  via `u.base_five`. [Frame.valid](QS/Lib/ClockBoundedRules.lean)
-  proves that the elimination rules hold there.
-  [ClockBoundedRead](QS/Lib/ClockBoundedRead.lean)
-  restores the scales. [ClockBoundedApply](QS/Lib/ClockBoundedApply.lean)
-  derives the four results used by `ClockEndBalanceBounded`.
-
-## 25. Mixed poles
+## 25E and 25C. Mixed poles
 
 Starting with the [order-six equations](QS/Lib/ClockMixedJetEight.lean),
 [Steps](QS/Proofs/ClockProfileSteps.lean) checks the
@@ -475,29 +398,10 @@ check [Sylvester witnesses](gen/clock_sylvester.py)
 and [exclude a common zero](QS/Lib/ClockSylvesterApplication.lean),
 giving both [mixed exclusions](QS/Lib/ClockMixedPoleProjection.lean).
 
-## 25. [Half and matched harmonic filters](statements/ClockCurveExclusion.md)
+## Final arithmetic of 23F, 23H and 26C
 
-The [two filters](QS/Proofs/ClockCurveExclusionFilters.lean) exclude
-the conics with waves $Uz$ and $Uz^2$. [Reflection](QS/Lib/ClockHarmonicReflection.lean)
-separates the two coefficient lists. The [row substitutions](QS/Lib/ClockHarmonicRows.lean)
-retain both phases of each allowed pair. At matched speed the
-[solved fifth row](QS/Lib/ClockHarmonicReduced.lean) uses equality of
-Taylor series before and after solving the free coefficient.
-
-The [generator](gen/clock_harmonic.py) supplies the [half](QS/Data/ClockHarmonicHalf.lean)
-and [matched](QS/Data/ClockHarmonicMatched.lean) coefficients and Laurent
-identities. [Lean checks](QS/Lib/ClockHarmonicCheck.lean) the projections
-and derives 1 from each system in [the final argument](QS/Lib/ClockHarmonicFinish.lean).
-Replay from the repository root in a disposable copy with
-`swarm/sw run X245 lean-pressure/gen/clock_harmonic.py`.
-
-## X313's ending: the final arithmetic of 23F, 23H and 26C
-
-These calculations serve the shorter ending of X313 ([plan](../rounds/R25/X313_ending/plan.md)). The
-names of their four statements are frozen: 23F `FullSpeedTest`, 23H `HalfSpeedTest`, 26C
-`ThirdSpeedExclusion` and 19π `ConicFifthSlots`. Each entry starts at the theorem a proof writer
-applies. M279 built and measured them (ACCEPTED, `swarm/M279/REVIEW.md` item 8, on branch `M279`).
-M330 harvested them (ACCEPTED, `swarm/M330/REVIEW_1.md`) and then applied that review's items 2 and 4–6. Every polynomial is a `CPoly` in packed codes, and every identity is a
+These calculations serve the conic cases of [29′](statements/PressureP5Rigidity.md).
+Every polynomial is a `CPoly` in packed codes, and every identity is a
 `decide +kernel` check of a sum of products, modulo A·A⁻¹ = ω·ω⁻¹ = 1 where those variables occur.
 
 - **23F, full speed.** [`FullSpeed.regular_tests_excluded`](QS/Proofs/FullSpeedTestChain.lean): for
@@ -522,11 +426,8 @@ M330 harvested them (ACCEPTED, `swarm/M330/REVIEW_1.md`) and then applied that r
   ω²(9Ar² + A − 18r) = 27/4 with r = I/ω − A/3. One [conversion](gen/projected_third_convert.py)
   `Step` per input (the same elimination as 23H), then the certificate third
   (`ThirdSpeedExclusionCert`, target A⁷(A²−1)²).
-- **Retired.** X313's regular evaluators of `Lreg` and `Breg` (`ConicFifthSlotsFull`, `Half`,
-  `Proofs/ConicFifthSlotsEval` and `gen/projected_eval.py`, last at 4f6e39f) were removed by M332:
-  no proof used them, since 19π gives H, L and B directly.
-- **Not in these files.** That 19's frozen recursion on the conic with its lower wave gives these
-  inputs: the lower jets and pivots of 23F, 23H and 26C, and 19π.
+The lower jets and pivots of 23F, 23H and 26C and the fifth-row
+identification of 19π connect these inputs to the recursion of 19.
 
 **Replay.** From the repository root, in this order (each generator replays X312 and X313 in Python and
 asserts equality with their outputs; the register gives the sha256 of each output):
@@ -536,49 +437,20 @@ asserts equality with their outputs; the register gives the sha256 of each outpu
 argument, then `projected_pole.py`. They share
 [`projected_common.py`](gen/projected_common.py) (Laurent polynomials, codes, Lean literals, X313's
 `lower` and `project`), and the 23H and 26C conversions share [`projected_bivar.py`](gen/projected_bivar.py).
-The generators write into `QS/Data/` directly, so replay in a disposable copy and compare
-(`swarm/M332/replay.sh` does this for every generator of 19π, 23F, 23H and 26C and checks the register).
-
-**Cost** (workstation, cached Lake build of one module at a time, M330, `swarm/M330/build_times.txt`):
-the 23F chain 15.3 s (certificate 5.8 s, conversion 4.0 s, pole 1.2 s, proofs 4.3 s), the 23H chain
-10.1 s, the 26C chain 7.1 s, each module below 1.8 GB, plus 4.7 s for the two Lib modules. Two later
-changes cut these costs. `prodO` puts the shorter operand outer, and the generated files set
-`linter.all false` (the linters check nothing in generated tables). Measured in CPU time by alternating
-builds (`swarm/M330/ab_runs.txt`), they make the conversions about 10–20 % cheaper. The review's items then cut the integer literals of the conversions from
-2,081 to 713 (23H), 996 to 396 (26C) and 2,740 to 2,647 (23F). Measured in CPU time with `lake lean`
-against the same imports, the conversions took 2.5 s instead of 5.4 s (23H, peak 1.30 GB instead of
-1.53 GB), 1.8 s instead of 2.8 s (26C) and 4.3 s instead of 5.3 s (23F). The layout lemmas moved to
-[`CertLayout`](QS/Lib/CertLayout.lean), which does not import `CertProducts`.
+The generators write into `QS/Data/` directly. The full replay above
+includes the JSON producer and these five generators.
 
 ## Examples for the companion statements
 
-**20 and 26, witnesses.** The [generator](gen/cubic_example.py) supplies only [profiles and a
-polynomial](QS/Data/CubicExample.lean) in $n^4$ for the half-speed conic
-with $n=2w$. To compare these inputs byte for byte run
-`swarm/sw run X299 lean-pressure/gen/cubic_example.py`.
-[The root bounds](QS/Proofs/CubicExampleRoot.lean) give positive frequency,
-pressure slope and cubic amplitude, with $A>1$.
-[The grouped recurrence](QS/Proofs/QuarticExampleLower.lean) gives the
-[six formulas](QS/Proofs/CubicExampleLower.lean) before P5 is imposed.
-[Direct substitution](QS/Proofs/CubicExampleRows.lean) leaves $K,\eta$
-free and includes [19’s cubic increments](QS/Proofs/CubicExampleTransport.lean).
-In [the application](QS/Proofs/CubicExampleMoving.lean), `assignment` and `identify`
-connect those coefficients to the six equations proved in `target`.
-[The moving example](QS/Proofs/CubicExample.lean) has nonconstant
-particular residual $a_{31}/5$. [Changing the four late pairs](QS/Proofs/CubicExampleModes.lean)
-preserves P4. The other witnesses reuse the full-speed conic and helix of 23.
+[29′](QS/Proofs/PressureP5Rigidity_witness.lean) combines the
+[particular helical control](QS/Proofs/QuarticExampleHelix.lean)
+with a moving quadratic example. The helix satisfies P6.
+The quadratic example satisfies P5 but fails Π by [23F](QS/Proofs/FullSpeedTest.lean).
+The [full-speed inputs](gen/quartic_example.py) remain in use through
+[the common root calculation](QS/Proofs/QuarticExampleRoot.lean)
+in both the linear and quadratic examples.
 
-**21(a) and 22(b).** The [half-speed conic](QS/Proofs/HalfSpeedExample.lean)
-uses the three integer polynomials in the
-[half-speed tests](QS/Data/QuarticRigidityHalfTests.lean).
-A [contraction on a rational box](QS/Proofs/HalfSpeedExampleRoot.lean)
-proves that they have a common real zero. The
-[Newton estimate](QS/Lib/HalfSpeedExampleNewton.lean) bounds the
-nonlinear terms by coefficient sums. [Direct substitution](QS/Proofs/HalfSpeedExampleRows.lean)
-checks all six P5 equations. The [four places](QS/Proofs/HalfSpeedExamplePlaces.lean)
-belong to the same field of Taylor germs.
-
-**25, 28(b) and 29(b).** The [quadratic example](QS/Proofs/ClockQuadraticExample.lean)
+**28(b) and 29′(b).** The [quadratic example](QS/Proofs/ClockQuadraticExample.lean)
 uses a positive root between $689/1000$ and $690/1000$.
 The [generator](gen/clock_quadratic_example.py) supplies only
 [the defining polynomial and profiles](QS/Data/ClockQuadraticExample.lean).

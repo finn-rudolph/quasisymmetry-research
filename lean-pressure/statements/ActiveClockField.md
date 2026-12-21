@@ -9,10 +9,10 @@ argument of [X162, fields §1](../../swarm/X162/fields.md#1-a-finite-common-fiel
 
 > At L>=4 k is nonconstant, tau and sigma are algebraic over C<k>_D(u) and u over C(k,...,D^4 k).
 
-## Real Taylor data for 24 and 25
+## Real Taylor data
 
 Use [19's equations](PressureRows.md) and
-[20's normalized arclength conventions](ParticularAlgebraicity.md#arclength-data-for-2023).
+[20's normalized arclength conventions](ParticularAlgebraicity.md#arclength-data).
 Write $D=d/dl$. At any real center $s$ take smooth real data on an
 open neighborhood, with $k>0$ and one set of real profiles. The length
 scale is $g>0$, the signed frequency is $n\ne0$ and $B_{03}=0$.

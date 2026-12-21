@@ -53,7 +53,7 @@ theorem reduce_at (h24 : QS.ActiveClockField) {d : PressureData} {J : Set ℝ} {
   exact ⟨⟨d, J, s, hr, hc, hs, r, h3, h4, h, ha,
     fun he => ha₁ (flat_iff_D_zero.mpr he a ha₀), hf hk⟩, rfl, rfl, rfl, rfl⟩
 
-/-- Specialization of the reduction for companion 25. -/
+/-- Specialization of the reduction at level four. -/
 theorem reduce (h24 : QS.ActiveClockField) {d : PressureData} {J : Set ℝ} {s : ℝ}
     (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
     (h : TaylorRowsThrough d s 4) (ha : d.ActiveThroughAt s 4)

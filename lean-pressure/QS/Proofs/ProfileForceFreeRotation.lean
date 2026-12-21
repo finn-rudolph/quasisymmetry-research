@@ -13,7 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic.Module
 
-/-! Rodrigues rotations for companion 43 (`statements/ForceFreeProfile.md`), lane M239.
+/-! Rodrigues rotations for the force-free conclusion of `QS.Rigidity`, lane M239.
 For a unit axis the rotation `rotateVector e v` preserves the inner product and the cross
 product; the affine rotation `rotatePoint o e v` has derivative `rotateVector e v`, and its
 velocity at angle zero is the generator `e × (x - o)`. -/

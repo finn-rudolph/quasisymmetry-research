@@ -6,17 +6,17 @@
 [X312, full speed](../../swarm/X312/conics.md#L94) for
 [b2332274](../../knowledge/graph/b2332274.md) and
 [e775be49](../../knowledge/graph/e775be49.md), with
-[29's selection rule](PressureP6Rigidity.md#theorem) as specified in
+the [selection rule of 29′](PressureP5Rigidity.md#interval-data) as specified in
 [the brief](../../swarm/X325/BRIEF.md).
 
 > On type 1, $H\ne0$ or $L\ne0$.
 
 ## Theorem
 
-Take [29's smooth real arclength data](PressureP6Rigidity.md#theorem)
+Take the [smooth real arclength data of 29′](PressureP5Rigidity.md#interval-data)
 on any nonempty connected open interval $J$, including $B_{03}=0$ and the
 selection rule through degree four. Assume
-[P5](ParticularAlgebraicity.md#arclength-data-for-2023) and
+[P5](ParticularAlgebraicity.md#arclength-data) and
 [a conic of type 1 with its allowed lower wave](ThirdSpeedExclusion.md#conics-and-lower-waves-d1-and-d2).
 Thus $n=\omega$ and only the quadratic may be active through degree three.
 Allow both phases of this wave, including the zero pair, and all permitted quartics.
@@ -33,7 +33,7 @@ $$
 
 ## Witnesses
 
-[29's second example](PressureP6Rigidity.md#witnesses) on the real line has
+The [active quadratic of 29′](PressureP5Rigidity.md#active-quadratic) on the real line has
 $\omega=n>0$ and both quartic amplitudes equal to one. Its lower wave has
 $U=0$, $V=n(1-2AI_2^2)/4\ne0$ since $b=K\sigma$.
 The particular full-speed example of [22](ParticularConics.md#witnesses)

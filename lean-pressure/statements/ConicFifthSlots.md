@@ -12,7 +12,7 @@ and [19](PressureRows.md), [b29712d1](../../knowledge/graph/b29712d1.md).
 
 ## Representation and tests (D3)
 
-Use [29's smooth real data](PressureP6Rigidity.md#theorem) on a nonempty
+Use the [smooth real data of 29′](PressureP5Rigidity.md#interval-data) on a nonempty
 connected open interval $J$, possibly the real line. Take any
 [conic of type 1 or 2 with its allowed lower wave](ThirdSpeedExclusion.md#conics-and-lower-waves-d1-and-d2).
 In particular $K=k^2$, $b=kDk/\omega$, $n=a\omega$ and $Z=K-A-i b$.
@@ -47,8 +47,8 @@ on every such subinterval and representation.
 
 ## Theorem
 
-Assume [P5](ParticularAlgebraicity.md#arclength-data-for-2023) and
-the full [selection rule of 29](PressureP6Rigidity.md#theorem), including
+Assume [P5](ParticularAlgebraicity.md#arclength-data) and
+the full [selection rule of 29′](PressureP5Rigidity.md#interval-data), including
 $B_{03}=0$. This permits either sign of $n$, zero pressure slope and a zero
 lower wave. Then the three rows admit a representation on $J$ in which the
 numbers for that type are equal to the following fixed polynomials evaluated

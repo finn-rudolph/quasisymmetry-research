@@ -5,7 +5,7 @@ import QS.Lib.ClockDiskInputLong
 import QS.Lib.ClockDiskInputJac
 import QS.Lib.ClockDiskInputCompare
 
-/-! Shared unrestricted fourth-degree input for 21 and 25.
+/-! Shared unrestricted fourth-degree input for 21 and the clock conics.
 The three kernel checks are separate from the application. The polynomial
 `row42` is produced by gen/clock_disk_input.py on the 48 variables
 of PlaceProjectionInputs. -/

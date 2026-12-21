@@ -12,7 +12,7 @@
 
 ## Theorem
 
-Take [29's smooth real data with selection](PressureP6Rigidity.md#theorem)
+Take the [smooth real data with selection of 29′](PressureP5Rigidity.md#interval-data)
 on a nonempty connected open interval $J$. Suppose $J$ has the properties
 of [20's analytic subinterval](ParticularAlgebraicity.md#theorem).
 Thus $k,\tau,\sigma$ are real analytic, $Dk$ is nowhere zero, and
@@ -24,7 +24,7 @@ $$
 $$
 to be algebraic over the field $\mathbb C(k)$ of the curvature germ there.
 
-Assume [P5](ParticularAlgebraicity.md#arclength-data-for-2023) throughout $J$.
+Assume [P5](ParticularAlgebraicity.md#arclength-data) throughout $J$.
 Both phases at $(1,1)$ and $(2,2)$ vanish throughout, and at least one
 cubic pair has positive squared amplitude somewhere on $J$.
 
@@ -39,10 +39,10 @@ on quartic pairs.
 
 ## Witness
 
-Use [the type 2 example of 26′](CubicFirstConic.md#witness) on its indicated
+Use [the type 2 example of 26′](CubicFirstConic.md#witnesses) on its indicated
 interval between turns. The P5 solution has $n=2\omega=1/g$ and
 $G_c=(A^2-1)\omega^2>0$.
-All eight functions in [20's lower state](ParticularAlgebraicity.md#arclength-data-for-2023)
+All eight functions in [20's lower state](ParticularAlgebraicity.md#arclength-data)
 are algebraic over $\mathbb C(k)$ since $(Dk)^2=\omega^2(2A-k^2-k^{-2})$
 and $D^2k=\omega^2(k^{-3}-k)$.
 

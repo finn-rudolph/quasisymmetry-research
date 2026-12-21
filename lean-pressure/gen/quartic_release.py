@@ -1,4 +1,4 @@
-"""Reproduce the finite calculations for 23 in an empty scratch tree.
+"""Reproduce the finite calculations for fixed curvature (23K) in an empty scratch tree.
 
 swarm/sw run X254 lean-pressure/gen/quartic_release.py --check
 Use --emit to install the regenerated files and update their draft rows.
@@ -14,9 +14,9 @@ import tempfile
 
 LP = Path(__file__).resolve().parents[1]
 COMMAND = 'swarm/sw run X254 lean-pressure/gen/quartic_release.py --emit'
-# The only generated applications. In particular no endpoint link is written.
-APPLICATIONS = {'Eliminate', 'HalfSummary', 'FullSummary'}
-STAGES = ['circle', 'flow', 'pole', 'bound', 'rigidity', 'pivots', 'last', 'half_split']
+# Only the elimination proof is generated alongside the data.
+APPLICATIONS = {'Eliminate'}
+STAGES = ['circle', 'flow', 'pole', 'bound']
 
 
 def generate(tmp):
@@ -24,7 +24,7 @@ def generate(tmp):
     (tmp / 'QS/Proofs').mkdir(parents=True)
     (tmp / 'QS/Data').mkdir()
     shutil.copyfile(LP / 'QS/Data/RowLiftBase.lean', tmp / 'QS/Data/RowLiftBase.lean')
-    for stage in STAGES + ['verify_half']:
+    for stage in STAGES:
         print('Running', stage, flush=True)
         subprocess.run([sys.executable, tmp / f'gen/quartic_{stage}.py'], check=True)
 
@@ -44,7 +44,7 @@ def outputs(tmp):
             if not names:
                 names = re.findall(r'^def (\S+)', text, re.M)
             key = names[0] if len(names) == 1 else f'{names[0]} … {names[-1]}'
-            rows.append(f'| `{path}` | `{namespace}`, `{key}` | `{COMMAND}` | 23, kernel checks | draft X254 | {sha256(data).hexdigest()} |')
+            rows.append(f'| `{path}` | `{namespace}`, `{key}` | `{COMMAND}` | 23K, kernel checks | draft X254 | {sha256(data).hexdigest()} |')
     return files, rows
 
 
@@ -69,10 +69,11 @@ def main():
             assert all('| draft X254 |' in s for s in old), 'Do not replace reviewed rows'
             for path in files:
                 shutil.copyfile(tmp / path, LP / path)
+            # Keep the draft entries in the six-column register.
+            index = lines.index(old[0]) if old else len(lines)
             lines = [s for s in lines if s not in old]
-            while not lines[-1]:
-                lines.pop()
-            register.write_text('\n'.join(lines + rows) + '\n')
+            lines[index:index] = rows
+            register.write_text('\n'.join(lines) + '\n')
         else:
             assert old == rows, 'Register differs'
             for path in files:

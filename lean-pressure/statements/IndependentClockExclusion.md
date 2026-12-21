@@ -57,7 +57,7 @@ throughout. At zero the curvature is algebraic over both clocks.
 * At $gn=1/2$ there are data with $\mathrm{pp}=0$,
   $\mathrm{pp2}\ne0$, $G_c=0$ throughout, the quadratic pair active
   everywhere and both quartic pairs of squared amplitude one.
-  Use [25's quadratic control](ClockCurveExclusion.md#witness) from
+  Use the [active quadratic of 29′](PressureP5Rigidity.md#active-quadratic) from
   [X164](../../swarm/X164/controls.md#the-two-tests-on-one-conic).
   Here the denominator excludes the first and both cubic pairs.
 

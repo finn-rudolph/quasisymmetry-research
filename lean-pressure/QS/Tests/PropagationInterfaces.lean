@@ -48,7 +48,7 @@ example (res : ResonantAzimuthal) (propagate : PropagateRotation)
   obtain ⟨o, e, _, unit, _, shell, _⟩ := res _ _ _ _ _ band angles _ _ _ _ _ act D sub zero
   exact ⟨o, e, unit, propagate _ _ _ _ _ band angles _ _ _ _ _ act o e unit D sub shell⟩
 
--- For 41 and 43, use the orientation of 05 and the open tube planned in 40.
+-- For 41, use the orientation of 05 and the open tube of 40.
 -- Shrinking supplies an open shell without a regular value of s on the core.
 example (propagate : PropagateRotation)
     (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)

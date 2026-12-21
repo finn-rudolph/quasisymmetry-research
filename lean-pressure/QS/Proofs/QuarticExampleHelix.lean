@@ -6,7 +6,7 @@ import QS.Lib.PressureInputEqv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.NormNum
 
-/-! X87's helical control for companions 23, 26, 29 and 29′. The geometry is constant,
+/-! X87's helical control for 29′. The geometry is constant,
 so the disk recursion works over rational scalars, with no derivative variables.
 Check each whole terminal polynomial directly. -/
 

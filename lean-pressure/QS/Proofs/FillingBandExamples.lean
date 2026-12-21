@@ -7,7 +7,7 @@ import QS.Proofs.PropagateCore
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.LinearCombination
 
-/-! Common step for the witnesses of B1, B3 and B5. The examples of 41 and 43
+/-! Common step for the witnesses of B1, B3 and B5. The angular examples
 already have normalized intervals. Obtain smoothness of their periodic profiles
 from the atlas of 01, using the pressure condition in those examples. -/
 

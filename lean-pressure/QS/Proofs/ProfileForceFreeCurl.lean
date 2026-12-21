@@ -10,7 +10,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! Curl calculus for companion 43 (`statements/ForceFreeProfile.md`), lane M239.
+/-! Curl calculus for the force-free conclusion of `QS.Rigidity`, lane M239.
 The multiplier `⟨curl B, B⟩ / |B|²`: it represents every force-free multiplier, it is smooth,
 it is conserved along `B` (`div curl = 0`), it is invariant under a rotation symmetry of `B`
 (rotations preserve the curl), and it vanishes where `B` is parallel to the rotation field. -/

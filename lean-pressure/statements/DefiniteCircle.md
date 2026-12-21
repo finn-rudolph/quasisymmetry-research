@@ -40,8 +40,13 @@ For the change of units, let $\gamma$ be the axis in the normalized
 [disk of 17](DefiniteBoozerDisk.md#theorem), with spatial dilation
 $x\mapsto d x$ and field scale $b_0$. The [translations of 18](RadialTransport.md#force-and-gauges)
 fix that axis. The curvature and torsion of [19](PressureRows.md)
-are those of $\gamma$. Once [29](PressureP6Rigidity.md) makes them
-constant, [08](ClosedFrenetCircle.md) applies to this closed spatial
+are those of $\gamma$. Use the same six pairs supplied by 19 for the
+selection rule and all rows on $\mathbb R$. P6 includes P5. On each
+test subinterval, $Q_5=C_{52}=C_{53}=0$ forces the polynomials of
+every [representation](ConicFifthSlots.md#representation-and-tests-d3)
+to vanish by uniqueness. Thus Π holds, even across a turn.
+[29′](PressureP5Rigidity.md) gives constant curvature, torsion and
+tilt. Now [08](ClosedFrenetCircle.md) applies to the closed spatial
 curve. The physical parametrization is $\eta(l)=\gamma(dl)/d$ with
 $P=2\pi g/d$ and $\kappa=d\,k$ for normalized curvature $k$.
 

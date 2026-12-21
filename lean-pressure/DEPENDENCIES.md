@@ -1,10 +1,11 @@
 # How the pressure theorem fits together
 
-The [44 planned statements](../rounds/R24/formalization/companions.md) follow
-three questions. Why is the axis a circle? Why does a rotation then preserve
-the field near the axis? Why does that same rotation persist throughout the
-solid torus? The diagram shows how the arguments fit together mathematically.
-A box can be proved under hypotheses established later by another box.
+[45, Rigidity](statements/Rigidity.md) allows constant strength on a flux
+surface. The [assembly](QS/Proofs/RigidityAssembly.lean) first finds an
+inner solid where strength varies on every regular surface. There
+[41, Angular rigidity](statements/AngularRigidity.md) supplies a circle
+and a rotation. Continuation extends the same rotation to the entire
+filling. The arrows below show mathematical inputs.
 
 ```mermaid
 flowchart TD
@@ -15,60 +16,92 @@ flowchart TD
   zero["09–11 · Rank zero<br/>Periodic moments"]
   one["12–16 · Rank one<br/>Transverse and binormal kernels"]
   disk["17–19 · Rank two<br/>Disk coordinates and pressure equations"]
-  particular["20–23 · Particular solutions"]
-  clock["24–26 · Curvature and phase on a curve"]
+  particular["20–22 · Particular solutions"]
+  clock["24, 25E, 25C, 25F, 26C, 26′<br/>Clock curves and cubic waves"]
   independent["27–28 · Independent curvature and phase"]
-  p6["29–30 · Sixth-level rigidity and circularity"]
+  speed["19π, 23F, 23H · Fifth-row tests on conics"]
+  interval["29′ · Interval rigidity from P5 and Π"]
+  definite["30 · Rank two gives a circle"]
   time["31 · Analyticity in magnetic time"]
   join["32–35 · Propagation on regular tori"]
   formal["36 · Rotation to all Taylor orders"]
   actual["37–40 · Rotation on an open tube"]
-  all["41 · One spatial rotation preserves the field and every torus"]
+  angular["41 · Rotation of an angular filling"]
   hel["42 · Preferred helicity"]
-  ff["43 · Force-free current profile"]
-  result["44 · Full theorem"]
+  inner["B1–B3 · Varying strength on an inner solid"]
+  extend["B4 · Continue across constant-strength surfaces"]
+  marking["B5 · Preferred marking and phase"]
+  profile["B6 · Force-free profile"]
+  result["45 · Rigidity"]
 
   charts --> defect & core
   defect --> core & join & formal
   core --> zero & one & disk
-  circle --> zero & one & p6
-  disk --> p6
-  particular & clock & independent --> p6
+  circle --> zero & one & definite
+  particular --> clock
+  particular & clock & independent & speed --> interval
+  disk & interval --> definite
   time --> join
   formal --> actual
   join --> actual
-  zero & one & p6 --> all
-  actual & join --> all
-  all --> hel & ff & result
-  hel & ff --> result
+  zero & one & definite --> angular
+  actual & join & inner --> angular
+  angular --> extend
+  extend --> marking & profile
+  hel --> marking
+  inner & angular & extend & marking & profile --> result
 ```
 
-**Where the branches meet.** The proof of local rotation assumes a circular
-axis. Any of the three rank arguments can supply it. The continuation theorem
-works on regular tori, so its proof can proceed before the circularity arguments
-finish. In particular the proof of continuation cannot invoke the final theorem.
+## From pressure rows to a circle
 
-**Where the build can split.** The algebraic arguments in 20–28 can use the
-equations as hypotheses. Item 19 must derive those equations for physical
-fields. This separates the geometric derivation from the large polynomial
-computations. The final application must account for both.
+[19](statements/PressureRows.md) supplies P6 for one family of transported
+pairs on the gauged disk. [30](statements/DefiniteCircle.md) uses the P5
+part and [derives Π](QS/Proofs/PressureP6Pi.lean) from the vanishing of
+Q₅, C₅₂ and C₅₃. Uniqueness of each conic expansion makes every relevant
+test zero. This step requires no C₅₄ equation.
 
-**What to audit.** The [register](STATEMENTS.md) tracks the files and reviews.
-An import can provide only a definition. To check logical independence, follow
-the constants in the proof terms from `QS.PressureRigidity.proof`, including
-auxiliary lemmas. Inspect its transitive axiom list and compare the statement
-with the frozen challenge.
+[29′](statements/PressureP5Rigidity.md) works on a connected interval
+before spatial closure. Its [proof](QS/Proofs/PressureP5Rigidity.lean)
+combines three arguments.
+
+1. For a first or second degree pair, [28](statements/IndependentClockExclusion.md)
+   forces dependence on the clock. [24](statements/ActiveClockField.md),
+   [25E](statements/EarlyPairConic.md) and [25F](statements/ConicCubicFrequency.md)
+   reduce the case to full speed.
+2. With those pairs absent, [26′](statements/CubicFirstConic.md) puts any
+   first cubic on a half-speed subarc, using [25C](statements/CubicPairConic.md)
+   and [26C](statements/ThirdSpeedExclusion.md).
+3. For particular data through degree three, moving curvature gives one
+   of the two conics by [22](statements/ParticularConics.md). At fixed
+   curvature [23K](QS/Proofs/QuarticRigidityConstant.lean) fixes torsion
+   and tilt.
+
+In all conic cases [19π](statements/ConicFifthSlots.md) supplies the
+representation. Applying Π to that representation contradicts
+[23F](statements/FullSpeedTest.md) or [23H](statements/HalfSpeedTest.md).
+[08](statements/ClosedFrenetCircle.md) then uses spatial closure in 30.
+
+## From the circle to the full filling
+
+Any Hessian rank gives the circular axis used in the proof of local
+rotation. [35](statements/PropagateRotation.md) propagates the rotation
+on the angular filling. [B4](statements/IsodynamicContinuation.md)
+extends it from the inner solid on the full regular band.
+[B5](statements/QuasisymmetricMarking.md) uses that rotation for the
+marking and helicity conclusions. [B6](QS/Proofs/ProfileForceFreeAssembly.lean)
+uses the rotation and joint charts to obtain the force-free profile.
 
 ## Checking that certificates can be replaced
 
 Run `python3 lean-pressure/interfaces.py --files` from the checkout root.
-Add the path to a different worktree's `lean-pressure` directory to inspect
-a pending statement review. For each planned statement on disk the audit
-follows direct and indirect project imports and fingerprints every input file
-including the statement itself. It flags imports of generated data, proofs
-or tests. Inspect the listed definitions for any checker-specific assumptions.
+Add the path to another worktree's `lean-pressure` directory to inspect a
+pending review. The script follows project imports of the numbered
+[R24 companions](../rounds/R24/formalization/companions.md) still on disk.
+It fingerprints their sources and flags imports of generated data, proofs
+or tests. A replacement certificate for the same statement should preserve
+its fingerprint. Even a comment in an imported definition changes it.
 
-A new certificate for the same mathematical claim should leave the fingerprint
-unchanged. A change to an imported definition, even a comment, changes its
-fingerprint and deserves inspection. The tool reads source files. The register,
-review and Lean checker remain the evidence for faithfulness and proof status.
+For the full theorem compare the [statement](QS/Statements/Rigidity.lean)
+with its [registered digest](STATEMENTS.md) and follow the constants from
+`QS.Rigidity.proof`. The [proof checks](README.md#proof-checks) cover all
+declarations, including the statements added in R25.

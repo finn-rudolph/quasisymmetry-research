@@ -5,7 +5,8 @@ import QS.Statements.DefiniteBoozerDisk
 import QS.Statements.DefiniteBoozerDisk_witness
 import QS.Statements.RadialTransport
 import QS.Statements.PressureRows
-import QS.Statements.PressureP6Rigidity
+import QS.Statements.PressureP5Rigidity
+import QS.Proofs.PressureP6Pi
 import QS.Statements.PrimitiveRanks
 import QS.Statements.ZeroHessianCircle
 import QS.Statements.RankOneCircle
@@ -37,9 +38,9 @@ private theorem physicalCircle (c : DiskScale) (Γ : Set E3) (o e : E3) (k : ℝ
   simp [hd.ne']
 
 -- 18 supplies a gauged disk. Use the one simultaneous choice of pairs
--- returned by 19 for both the split and every hypothesis of 29.
+-- returned by 19 for P5 and for the three tests of 29′.
 example (disk : DefiniteBoozerDisk) (transport : RadialTransport) (rows : PressureRows)
-    (rigid : PressureP6Rigidity) (close : ClosedFrenetCircle)
+    (rigid : PressureP5Rigidity) (close : ClosedFrenetCircle)
     (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ)
     (fill : IsAngularFilling U Γ B p s I)
@@ -53,7 +54,7 @@ example (disk : DefiniteBoozerDisk) (transport : RadialTransport) (rows : Pressu
   obtain ⟨f, V, hf, change, gauge⟩ := (transport _ _ _ _ hd).2.1
   obtain ⟨pairs, _, reg, compat, _, _, _, _, _, h6⟩ := rows.1 _ _ _ _ hf gauge
   obtain ⟨k, τ, σ, fixed⟩ :=
-    rigid (f.rowData pairs) Set.univ Set.univ_nonempty isPreconnected_univ reg compat h6
+    rigid (f.rowData pairs) Set.univ Set.univ_nonempty isPreconnected_univ reg compat ⟨h6.1, h6.pi⟩
   have axis : f.axis = d.axis := by
     funext l
     have mem : (l, 0) ∈ f.domain := by
