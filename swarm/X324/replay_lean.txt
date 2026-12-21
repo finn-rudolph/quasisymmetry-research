@@ -1,0 +1,37 @@
+ConicFifthValues
+FifthDraft
+FifthFree
+'QS.Fifth.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.post_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.post_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthLinear
+'QS.Fifth.pre_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.pre_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.pre_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthSpace
+'QS.Fifth.Rep.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Rep.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Pair.read_dc_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.zero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthColumns
+'QS.Fifth.cf5_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.cf_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthResponse
+'QS.Fifth.Represents.qExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Represents.c2Exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Represents.c3Exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthTables
+'QS.Fifth.Lower.force_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthStencilH
+'QS.Fifth.Stencil.transpose_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthStencilL
+'QS.Fifth.Stencil.transpose_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthStencilB
+'QS.Fifth.Stencil.transpose_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+FifthTransfer
+'QS.Fifth.of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.of_p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.exclude_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All requested Lean files elaborated.

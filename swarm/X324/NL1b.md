@@ -20,9 +20,11 @@ of a pivot equation is the free coefficient itself.
   It uses [the actual D3/D4](../M329/x325/lean-pressure/QS/Defs/PressureFifthSlots.lean)
   and X325's supplied statements. [FifthTables.lean](FifthTables.lean)
   supplies `Lower.force_rep`. Thus `of_tables` reduces 19π to **seven
-  lower tables** and the three projected equalities. This is a conditional
-  reduction. The last arithmetic and instantiation are outside the scratch
-  Lean proof.
+  lower tables** and the three projected equalities.
+* [FifthCombined](FifthCombined.lean) and [FifthAssembly](FifthAssembly.lean)
+  also discharge the arithmetic. `of_products` now requires unscaled signed
+  products for the selected lower entries. [FifthPhases](FifthPhases.lean)
+  covers the actual transported inputs, including both quartics.
 * [weights.txt](weights.txt) is the entire adjoint on Lean's four residuals.
   [factors_L.txt](factors_L.txt) and [factors_B.txt](factors_B.txt) identify every
   factor of the two M279 evaluator files, including all names of shared literals.
@@ -96,6 +98,10 @@ The exponents come from $mn/(2ω)$, including negative $ω$. The proof uses
 $B_{03}=0$ from compatibility. It works without the other selection restrictions
 on these formal constants. Strength names b,c,e,g in the programs denote
 degrees 2,3,4,5 and the following two digits are the $u,v$ exponents.
+[Wave.quartics](FifthPhases.lean) gives real polynomial pairs for the two
+quartic modes at either speed. Its `Wave.lower` reads D2 into the same
+format. `Wave.shear` proves that compatibility gives either $U=V=0$ or
+$j_2=j_4=0$, so $j_2V=0$ is legitimate even at a turning point.
 
 ## 2. Three pivots and the pre-free curl
 
@@ -676,6 +682,59 @@ specialized to those homogeneous products. The current Lean code checks
 the whole structural reduction. It does not assert that a Python table
 is by definition the table computed by Lean.
 
+### Arithmetic in the kernel
+
+The generic inputs of §6 use the unpivoted chart of [NL1a](NL1a.md).
+[FifthArithmetic](FifthArithmetic.lean) appends 13 internal coordinates
+for all six fifth strengths, $I_6,j_4$, pp4 and the four real quartic
+constants. The evaluations at indices 0 through 21 are definitionally
+the statement point. The kernel checks that all output codes are below
+$256^{22}$. The theorem `low_eval` thus removes the additional coordinates
+**after** contraction. For the weights, whose codes are below $256^5$,
+`weight_mono` reads only five digits. Both steps avoid expanding a huge
+monomial product on the real side.
+
+[emit_arithmetic.py](emit_arithmetic.py) and [emit_products.py](emit_products.py)
+read only the generic lower expressions and the literal three right sides.
+The [type 1](raw_slots_1.txt) and [type 2](raw_slots_2.txt) tables give
+the full unsigned scale $D_s$ and both $K$ indices for every weighted slot.
+The second section of each file lists all occurrences of every factor
+by name, using **signed k exponents**. Here `V,F,W` mean the orthonormal
+components $N,L,t$, in contrast with §7's transformed names. Derivative
+prefixes and scalar sources use exactly §7's convention. There are 983
+and 474 distinct factor polynomials in the selected slots.
+
+1. A `Factor` is $(d,P)$ and means $P(y)/d$ in the extended chart.
+   One [Piece](FifthProducts.lean) is a product of one to three such
+   factors, times an integer $c$ and an optional $A$ from the $b^2$ rule.
+   Its fourth field is a proposed integer $w$. Set $e=6$ for terminal,
+   $e=1$ otherwise. The kernel checks that the denominator product is
+   nonzero and $we\prod d=cD_s$. Here $c$ includes the signs from §6
+   converted back to the four actual residuals. In particular the
+   unscaled signed sum gives $6C$ at a terminal slot.
+2. `slot_ok` uses M279's `checkProducts_sound` on all the integer products
+   with those multipliers. If the unscaled sum equals $e$ times the
+   corresponding lookup, then the integer polynomial `slot` equals
+   $D_s$ times that lookup. There are 106 and 74 identities, including
+   the empty slots. All 9,632 signed summands and all 438,876 ordinary
+   term products are present up to identical aliases. The
+   [two banks](replay_products.txt) check each slot and bundle the results.
+3. Let $w_s$ be the rational weight of §5. The final integer contractions
+   use weights $D w_s/D_s$. The checks with $D=540,3240,1440$ compare
+   against **2, 6, 24** times the integer coefficient lists of H, L, B
+   respectively. The three `dot_eq` proofs identify the integer sums
+   with $D$ times the transposed stencils, using the actual slot indices.
+   The three `conclude` proofs divide out the appropriate factors. See
+   [H](sumh_lean.txt), [L](suml_lean.txt), [B](sumb_lean.txt) and
+   [the generated hashes](emit_arithmetic.txt).
+
+[of_selected](combined_lean.txt) takes the lower tables and the 180
+unweighted slot equations, and [of_products](assembly_lean.txt) takes the
+tables and their 180 signed product formulas. The second version needs
+no assumptions about cleared denominators, packed monomial arithmetic or
+the three contractions. Both use the literal 10d83f5 statement.
+See also the [hashes and block sizes](emit_products.txt).
+
 ## 9. Checks, estimates and replay
 
 The lower-table expense is shared. In the supplied [size count](brief/frame_sizes.txt)
@@ -729,7 +788,8 @@ without changing their bodies. Imports use the main checkout and scratch
 objects built inside this lane. See [draft hashes](prepare_draft.txt),
 [generated proof hashes](emit_stencil.txt) and the axiom reports for
 [linear](linear_lean.txt), [free](free_lean.txt), [space](space_lean.txt),
-[columns](columns_lean.txt), [response](response_lean.txt), [tables](tables_lean.txt),
+[columns](columns_lean.txt), [response](response_lean.txt), [phases](phases_lean.txt),
+[tables](tables_lean.txt),
 [H](stencilh_lean.txt),
 [L](stencill_lean.txt), [B](stencilb_lean.txt) and [transfer](transfer_lean.txt).
 
@@ -742,4 +802,6 @@ swarm/sw run X324 -u swarm/X324/pole.py
 swarm/sw run X324 -u swarm/X324/direct_check.py
 swarm/sw run X324 -u swarm/X324/jet_check.py
 bash swarm/X324/replay_lean.sh
+bash swarm/X324/replay_arithmetic.sh
+bash swarm/X324/replay_products.sh
 ~~~

@@ -13,7 +13,7 @@ if ! swarm/sw run X324 -u "$lane/emit_stencil.py" > "$lane/emit_stencil.txt" 2>&
   exit 3
 fi
 if test "$#" -eq 0; then
-  set -- ConicFifthValues FifthDraft FifthFree FifthLinear FifthSpace FifthColumns FifthResponse FifthTables \
+  set -- ConicFifthValues FifthDraft FifthFree FifthLinear FifthSpace FifthColumns FifthResponse FifthPhases FifthTables \
     FifthStencilH FifthStencilL FifthStencilB FifthTransfer
 fi
 for module in "$@"; do

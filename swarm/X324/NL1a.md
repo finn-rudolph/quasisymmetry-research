@@ -167,7 +167,10 @@ scales and SHA256 are in [emit_values.txt](emit_values.txt).
 
 [chain_check.py](chain_check.py) derives all 16 linear solves per type (counting
 $U$) from the original rows. [chain_check.txt](chain_check.txt) gives the ordered
-slot choices and slopes, all rational multiples of units in $A,ω$. Here slots
+slot choices and slopes, all rational multiples of units in $A,ω$.
+[chain_values.txt](chain_values.txt) gives every solved value and the
+quotient in each difference `scale * tested - target = F * quotient`.
+Here slots
 are in **$K,b$**, so an odd coefficient is the negative of its $q$ entry.
 The letters b,c,e on strength names stand for degrees 2,3,4. The following
 equalities are in the Laurent ring before choosing the branch of $V$.

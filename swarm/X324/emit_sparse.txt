@@ -1,0 +1,30 @@
+Type 1 weighted slots 106 factor polynomials 983 summands 6519 ordinary products 260502 largest slot (20391, 7)
+  E 13 blocks 1791 product terms before b²
+  G 14 blocks 2898 product terms before b²
+  J 79 blocks 4827 product terms before b²
+  C 26 blocks 6043 product terms before b²
+  93 named homogeneous factors 2296 named slots 1693 distinct profile polynomials. Previously selected 983
+FifthForms1.lean bytes 734885 sha256 7e29b55647a3a606acdcc4d509fc59ec1aeb31e3dd6ef20275ea1f5f3d873a20
+FifthMatch1C0.lean bytes 1032 sha256 39ff86d77bab2a0369b92a5c3e00474254ebab370c2823d6d7ee30e4bc3b9700
+FifthMatch1C1.lean bytes 1520 sha256 cd22eeae26e105823b46e407dab995a357dbf9a2ebca2fe3e5681f750fce78a7
+FifthMatch1C23.lean bytes 1525 sha256 adda6b8b8f586afe6e3b52119ed0a4348f088b8e8dd671c7fd426dad868a9335
+FifthMatch1E.lean bytes 8725 sha256 69ed402fd4d1cc147320f3e5dde47aa069b817877245ca7f12748a616022235d
+FifthMatch1G.lean bytes 6360 sha256 3f2cd532fa41fdcecb7f9d023e4c2cc23afb3f3963b5becf1d516b7f32893f49
+FifthMatch1J01.lean bytes 2782 sha256 f35f8d43ac52de09face083eb01d16803e2c29edc4c9d85d3fa4311dc8eca8f2
+FifthMatch1J2.lean bytes 1981 sha256 10908c7c841c59ee53def0b7f35258f56d58f36a93bcc7dd3563a3983facd143
+FifthMatch1J34.lean bytes 1899 sha256 aa2eef5cd5b3545c3905a7e43c40ef67a9cc318f215dba9e6adba33722630385
+FifthFilters1.lean bytes 1754 sha256 4ac86bbeb9434419eed4347b1bb7a91550a15561a86551956c281b00f2338368
+Type 2 weighted slots 74 factor polynomials 474 summands 3113 ordinary products 178374 largest slot (23791, 64)
+  E 13 blocks 2217 product terms before b²
+  G 14 blocks 3476 product terms before b²
+  J 79 blocks 7003 product terms before b²
+  C 26 blocks 6888 product terms before b²
+  93 named homogeneous factors 2407 named slots 1803 distinct profile polynomials. Previously selected 474
+FifthForms2.lean bytes 2443898 sha256 aada506cc5120f3b8ded3ffe5e240b23de355f2fc564bc3a6d549d773554debe
+FifthMatch2C.lean bytes 1338 sha256 7aaac1ec693290ee809169c4031185a62ea12d09e8b608d44c2d226243cef0f1
+FifthMatch2E.lean bytes 7066 sha256 210aa0ebfac98f46002693acb4b334613e233e6f324f8394e909b29f7b7bac61
+FifthMatch2G.lean bytes 5105 sha256 b3aca3a89b19f96f81ed93f09cadd53db9b54125de2124ca9fe3a8fe6c7432a6
+FifthMatch2J01.lean bytes 2058 sha256 0ec839f46a14c8f99edb59f004d33a80fa1110fd6c1d13c13ecf01fa1c562e43
+FifthMatch2J23.lean bytes 2682 sha256 e5d8d26d77fc9cc907dbdb530dd986fe10fb09a23636e9673614e3a0bf3dd936
+FifthFilters2.lean bytes 1586 sha256 d9f20bf2bd537e1bcc02a1513bdde4f6ab230b7841a863671366f660201e924f
+PASS. Unfiltered homogeneous inputs reproduce all ordered signed products.
