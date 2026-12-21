@@ -1,4 +1,4 @@
-STATUS 06:02 | now: batch 2 READY at 5303d16 (19π P5 in Defs, 25E + 25F per NL2a) | since last: all targets and uses pass | next: any ORCH scope or review changes
+STATUS 06:11 | now: DONE, both batches ready for review at cccd1d1 | since last: blind packet check passed, result.md | next: ORCH review of NL1a and NL2a choices
 
 Use branch X325, lean-pressure/. The brief gives the dependencies. D1 and D2
 share QS/Defs/PressureConic.lean and statements/ThirdSpeedExclusion.md. The proved iff with
@@ -26,4 +26,5 @@ The full targeted build of ConicType plus the nine QS.Proofs targets passes.
 X325Use.lean in scratch tests the 25F application for a=1, 25E at one s, 25C with 26C,
 and 19π with Π and 23F/H. Axioms standard except nine specified proof holes.
 The open decisions if the orchestrator wants different scope are P5 in 19π, placement
-of its generated values, and 25F as a separate statement. See scratch/X325-report.md.
+of its generated values, and 25F as a separate statement. See result.md.
+At 06:11 the last inbox entry is 05:37. Batch 1 remains unchanged.
