@@ -17,3 +17,9 @@ The cluster login was down 07:45–08:17, so status read from the cluster in tha
 
 ## ORCH 08:58
 Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X330/jets 33932246, then X330/proof 33932247 (afterok), both in scratch as before.
+
+## ORCH 09:49
+X330/shared was submitted as job 33935684, to run after jets 33932246. The driver hash matches, and X333's shape tar de4a00a is in ../in.
+
+## ORCH 09:50
+X330/jets 33932246 PASSED: checks2–4 use propext only, column_zero the standard axioms. Log: rounds/R25/cluster_out/X330_jets/ on swarm. The proof stage 33932247 and X330/shared 33935684 are next.

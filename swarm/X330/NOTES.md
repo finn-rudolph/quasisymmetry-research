@@ -1,4 +1,4 @@
-STATUS 09:45 | now: URGENT: REQ X330/shared in worktree JOBS afterok 33932246 | since last: jets running over 40 min, shared proof rehearsal passed | next: inspect timings and axioms
+STATUS 09:47 | now: awaiting proof 33932247 and comparison 33935684 | since last: jets 33932246 PASSED (checks2–4 propext only) | next: audit 23H and compare profiles
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -77,3 +77,10 @@ explicit premises for the shape check, checks3, checks4 and 19π.
 No change to the original proof. The comparison measures the six
 columns alone, and any change should consider both CPU saved and
 the new dependency on the shape in a build with parallel targets.
+
+Jets passed at 5f15a65 per 9a14ac9:rounds/R25/cluster_out/X330_jets/jets_33932246.txt.
+The module took 795 s, command 955.12 s wall (771.61 user + 18.67 sys),
+82160104 KiB peak. Separate profile 841 s type checking, 880.73 s wall
+(812.57 user + 31.16 sys), 82247676 KiB peak. The entire job took
+46m41s including cache transfer and dependency builds. Column_zero has
+the standard three axioms. The two remaining jobs are submitted.
