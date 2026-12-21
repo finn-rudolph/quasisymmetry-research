@@ -205,7 +205,7 @@ claim in the cases checked needs to be withdrawn.
   (the user, 7 Dec 2026). `open_round.sh` refuses without it. Agents in the repository read it through `COMMON.md`;
   independent lanes never get it. WORKING_MEM's aim section then only points to the file.
 - Opening: `swarm/ORCH/open_round.sh [--dry-run] [--no-jobs] <n> [<merge commit>]` right after committing the
-  close (the merge commit defaults to HEAD; `--no-jobs` without a Duo session, then add the NOTE rows by hand). It
+  close (the merge commit defaults to HEAD; `--no-jobs` without a session, then add the NOTE rows by hand). It
   prints what is left to fill in. `git add rounds/R<n> rounds/CURRENT`, commit, restart the watcher.
 - Keep the first word of each State cell in `LANES.md` current: `sw status` and the watcher read it (PAUSED or
   WAITING: paused; ENDED or DROPPED: gone; anything else: running).
@@ -216,7 +216,7 @@ claim in the cases checked needs to be withdrawn.
 
 Details and limits: `rules/CLUSTER.md`.
 1. Check access: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. On "Permission denied" ask the user to
-   run `! ssh engaging true` (Duo).
+   run `! ssh engaging true`.
 2. Push, then update the cluster checkout:
    `timeout 90 ssh -o BatchMode=yes engaging 'cd ~/orcd/scratch/orch/mhd && git pull -q --ff-only origin swarm &&
    git status --short -uno'`. The status must print nothing: a job that writes into tracked files dirties the

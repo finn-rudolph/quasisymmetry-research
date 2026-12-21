@@ -9,7 +9,7 @@
 # squeue with the nice value), and appends one line per job and action to swarm/.state/cancel.log (git-ignored).
 # Only the user's own jobs are reached. It writes no JOBS.md row: a cancel gets its OUT row with cluster_out.py, a
 # requeue or a new nice value a NOTE row. The user allowed this script in .claude/settings.local.json.
-# Exit: 0 done, 64 bad arguments, 75 ssh or the slurm command failed (a new login needs Duo: ask the user for
+# Exit: 0 done, 64 bad arguments, 75 ssh or the slurm command failed (ask the user for
 # `! ssh engaging true`).
 set -eu
 usage() { echo "usage: swarm/ORCH/cancel.sh [--requeue | --nice <n>] <job ID> [<job ID> ...]" >&2; exit 64; }
@@ -33,7 +33,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 out=$(timeout 90 ssh -o BatchMode=yes engaging \
   "echo '--- before (queued or running)'; squeue -h -j $ids -o '%i %j %T %M' 2>/dev/null || true; \
    $cmd; rc=\$?; sleep 3; echo \"--- after $action (slurm rc \$rc)\"; $after") || {
-  echo "cancel.sh: ssh or '$action' failed (a new login needs Duo: ask the user for '! ssh engaging true')" >&2
+  echo "cancel.sh: ssh or '$action' failed (ask the user for '! ssh engaging true')" >&2
   exit 75
 }
 echo "$out"

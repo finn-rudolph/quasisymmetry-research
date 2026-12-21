@@ -20,7 +20,7 @@ stop. The orchestrator then decides what follows.
 - **You may submit cluster jobs yourself** (MIT Engaging; read `rules/CLUSTER.md`, sections Access, Partitions and
   limits, Submitting). How:
   - ssh: always `timeout 60 ssh -o BatchMode=yes engaging '...'` (`timeout 200` for slow commands). If ssh says
-    "Permission denied" (the login needs Duo), do not retry: send one line to the orchestrator (SendMessage to
+    "Permission denied", do not retry: send one line to the orchestrator (SendMessage to
     `main`) and go on without the cluster.
   - Getting your scripts there: `swarm/sw commit S1 "..."`, then `git push -q origin swarm` (the only git command you
     may run), then on the cluster `cd ~/orcd/scratch/orch/mhd && git pull -q --ff-only origin swarm`. Never edit

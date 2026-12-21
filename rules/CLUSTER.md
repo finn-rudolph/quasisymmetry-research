@@ -14,8 +14,8 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
 
 ## Access and places
 
-- `ssh engaging`, always as `timeout 60 ssh -o BatchMode=yes engaging '...'`. A new login needs Duo, which only the
-  user can answer. During the monthly maintenance the login may hang; jobs wait for the end of the reservation.
+- `ssh engaging`, always as `timeout 60 ssh -o BatchMode=yes engaging '...'`.
+  During the monthly maintenance the login may hang; jobs wait for the end of the reservation.
 - Checkout `~/orcd/scratch/orch/mhd` (branch `swarm`): push, then pull there before every submission; a job runs the
   scripts the checkout holds when it starts. Inputs `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`.
 - Conda env `qs`: python-flint, sympy, numpy, Singular, FLINT headers. msolve builds in `~/opt`, one per CPU type.
