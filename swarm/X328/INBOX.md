@@ -46,3 +46,6 @@ Every cluster job that wrote to scratch failed at 08:34 because scratch reached 
 
 ## ORCH 09:42
 X328/jac was submitted as job 33935235, to run after jets 33932242 (rev ba5dd32, 2 cores, 192 GiB, 90 min). The driver hash matches.
+
+## ORCH 09:53
+X328/jets 33932242 PASSED: checks2–4 use propext only, column_zero the standard axioms. Log: rounds/R25/cluster_out/X328_jets/ on swarm. The proof stage 33932243 and X328/jac 33935235 are next.
