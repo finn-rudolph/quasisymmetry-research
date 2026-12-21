@@ -1,4 +1,4 @@
-STATUS 14:12 | now: waiting for M332/axioms (axiom step only, at 37eaa6b) | since last: M332/build 33952899 passed both builds (roots standard axioms; axiom file lacked imports); times in CALCULATIONS.md and result.md | next: jac patch as last lean-pressure commit, finish result.md
+STATUS 14:20 | now: waiting for M332/axioms (axiom step only, at 37eaa6b) | since last: jac patch committed as the last lean-pressure commit (d6ff0a5, not built); result.md filled except the rerun | next: rerun result into result.md, finish
 
 # M332 notes
 

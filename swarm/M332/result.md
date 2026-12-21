@@ -5,7 +5,7 @@ All four proofs keep their statements and end in the same arithmetic chains (M33
 
 **Revisions.** Base 4f6e39f (its `lean-pressure` tree is int-end's fb9f5b2). Commits: add8982 (items
 1–4), 1a2dc51 (item 5), 2a759f0 and 75aeabe (docstrings, generator naming; no data change),
-2f21949 (the cluster times in CALCULATIONS.md), JAC_COMMIT (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here).
+2f21949 (the cluster times in CALCULATIONS.md), d6ff0a5 (item 6, the Jacobian cutoff, the last `lean-pressure` commit; not built here).
 
 **Checks.**
 - Cluster M332/build, job 33952899 at 4d6f6cc (its `lean-pressure` sources are those of 75aeabe and
@@ -68,7 +68,7 @@ All four proofs keep their statements and end in the same arithmetic chains (M33
    imported them). `fifth_projection.py` emits `⟨den, facN.p⟩` for a numerator that recurs with
    another denominator (1,738 → 1,331 and 1,853 → 1,401 literal numerators); only FifthInputs1/2
    change. CALCULATIONS.md: one 19π section, the stale claim removed, 26C and 23H prose rewritten.
-6. **The Jacobian cutoff.** X328's `jac.patch`, unchanged, as the last commit (JAC_COMMIT). A
+6. **The Jacobian cutoff.** X328's `jac.patch`, unchanged, as the last `lean-pressure` commit (d6ff0a5). A
    scratch copy of the patched `PressureInputShape` checks (`rep_bf`, `rep_row` with the standard
    axioms). See below for what it rebuilds.
 
