@@ -39,11 +39,16 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   check of all 146 statement proofs + QS.Tests.PressureP5Interfaces on X334's project moved to ORCH/int-R/project
   (static: ~144+ modules rebuild, peak 237 GB QuarticRigidityFullFifth, no CubicExampleRows), then merge into swarm.
   Then pool cleanup: int-end project, X336/witness and M332/build projects.
-  **The user, 21 Dec 17:05, away 10 h (until about 03:00): go for steps 1–4 to finish the plan:** (1) X337's review
+  **The user, 21 Dec 17:01, away 10 h (until about 03:00): go for steps 1–4 to finish the plan:** (1) X337's review
   (ACCEPTED 16:59), (2) one integrated check and the merge, (3) retire 23, 25, 26, 29 and delete what no surviving root
-  reaches, (4) a clean build from scratch of the two top theorems. The user, 17:15: **drop the Lean witnesses of 20, 21
+  reaches, (4) a clean build from scratch of the two top theorems. The user, 17:03: **drop the Lean witnesses of 20, 21
   and 22** (English stays): retire these three frozen rows too and delete all 155 modules (static on int-R) that only
-  the old route and these witnesses reach, CubicExampleRows included. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  the old route and these witnesses reach, CubicExampleRows included.
+  The user, 17:05: **remove `QS.PressureRigidity` (44) and everything only it needs** (43 with its witness; 41 and its
+  witnesses stay, `QS.Rigidity` uses 41). Lane X338 does the retirement, starting from int-RX (int-R + X326 + X327,
+  0d466eb), then the cutoff. ORCH: update knowledge/graph/9bf982ee.md. checkX327 33932650 FAILED: out of memory in ten
+  heavy modules (384 GiB was too little), no Lean error; its project is now ORCH/int-RX/project, the cache of the
+  int-RX check of the 132 surviving proofs (24 cores, 1,200 GiB). retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
