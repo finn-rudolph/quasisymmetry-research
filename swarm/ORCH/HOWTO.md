@@ -215,8 +215,10 @@ claim in the cases checked needs to be withdrawn.
 ## Cluster
 
 Details and limits: `rules/CLUSTER.md`.
-1. Check access: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. On "Permission denied" ask the user to
-   run `! ssh engaging true`.
+1. Check access: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. On "Permission denied" first run a plain
+   `ssh engaging` (no command, no options) as a background task yourself (the user, 21 Dec 08:16): it logs in and
+   opens the ControlMaster connection (ControlPersist 24 h), which later BatchMode calls reuse. Only if that fails,
+   ask the user to run `! ssh engaging true`.
 2. Push, then update the cluster checkout:
    `timeout 90 ssh -o BatchMode=yes engaging 'cd ~/orcd/scratch/orch/mhd && git pull -q --ff-only origin swarm &&
    git status --short -uno'`. The status must print nothing: a job that writes into tracked files dirties the
