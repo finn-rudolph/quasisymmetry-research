@@ -1,0 +1,56 @@
+X334 local Lean checks, 21 Dec. The commands below run from the worktree root.
+The level migration is 689a874. P5 additions through 7dff787 leave those sources unchanged.
+
+bash swarm/X334/cluster/build.sh --small
+'QS.ClockCurve.reduce_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.ZeroFrame.regular_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.not_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+bash swarm/X334/cluster/p5.sh --small
+'QS.ClockCurve.Curve.classification5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.wave_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.wave_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+bash swarm/X334/local.sh
+k_pole uses the current imports. The next three pass the companion statements
+as arguments, including the classification for the two conditional proofs.
+'QS.ClockCurve.Curve.EndPlace.k_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.EarlyPairConic.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicPairConic.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+The final probes use the source definition of Harmonic.Setup and the level-four
+reduction with 24, 19 and the end exclusion passed as arguments.
+'_private._unknown.0.QS.ClockCurve.Curve.Half.setup_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.QS.ClockCurve.Curve.Matched.setup_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._unknown.0.level_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+swarm/sw run X334 swarm/X334/imports.py
+QS.Lib.ClockConicArc 98 old imports set()
+QS.Lib.ClockConicWave 15 old imports set()
+QS.Lib.ClockCurveExclusionCasesP5 91 old imports set()
+QS.Lib.ClockEndBalanceBoundedCore 419 old imports set()
+QS.Lib.ClockEndBalanceBoundedP5 421 old imports set()
+QS.Proofs.ClockCurveExclusionFullExclude 1008 old imports set()
+QS.Proofs.ClockCurveExclusionLocal 819 old imports set()
+QS.Proofs.ClockCurveExclusionLocalP5 1011 old imports set()
+QS.Proofs.ConicCubicFrequency 125 old imports set()
+QS.Proofs.CubicFirstConic 1918 old imports set()
+QS.Proofs.CubicPairConic 1128 old imports set()
+QS.Proofs.EarlyPairConic 1086 old imports set()
+QS.Statements.ConicCubicFrequency 9 old imports set()
+QS.Statements.CubicFirstConic 9 old imports set()
+QS.Statements.CubicPairConic 10 old imports set()
+QS.Statements.EarlyPairConic 10 old imports set()
+
+After merging swarm at d6b57eb, including the 26C proof
+bash swarm/X334/cluster/joint.sh --small
+Build completed successfully (7379 jobs).
+'QS.ClockCurve.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicCubicFrequency.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+swarm/sw run X334 swarm/X334/imports.py
+QS.Proofs.CubicFirstConic 1933 old imports set()
+QS.Proofs.CubicPairConic 1128 old imports set()
+QS.Proofs.EarlyPairConic 1086 old imports set()

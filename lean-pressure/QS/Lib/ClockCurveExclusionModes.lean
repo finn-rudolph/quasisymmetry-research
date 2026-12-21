@@ -75,6 +75,7 @@ theorem pair_mem (hj : j ≤ 4) (hm : TransportPairs.slot j m) :
 
 theorem clock_alg : IsAlgebraic (adjoin ℂ {u.z}) (u.d.clockAt u.s) := by
   obtain ⟨j, m, hj, hm, ha⟩ := u.active
+  have hj := hj.trans u.le_four
   obtain ⟨h₁, h₂⟩ := u.pair_mem hj hm
   exact clock_of_pair_mem u.hr u.hc u.hs hj hm ha h₁ h₂
 

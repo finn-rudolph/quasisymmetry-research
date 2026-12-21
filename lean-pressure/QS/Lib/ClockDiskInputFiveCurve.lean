@@ -62,7 +62,7 @@ theorem diskVars10_corrected :
   · exact (taylor_const _ _).symm
   · split <;> first | contradiction | exact (taylor_const _ _).symm
 
-theorem disk_transfer5 {p : CPoly} {a : ℝ} {i : ℕ} (hi : 2 ≤ i) (hi5 : i < 5)
+theorem disk_transfer5 (h6 : u.lvl = 4) {p : CPoly} {a : ℝ} {i : ℕ} (hi : 2 ≤ i) (hi5 : i < 5)
     (he : ∀ l ∈ u.J, PressureInput.val (jets (replaceTau u.d (corrected u.d))) l p =
       a * C (replaceTau u.d (corrected u.d)) 5 i l) :
     eval u.diskVars10 p = 0 := by
@@ -73,15 +73,15 @@ theorem disk_transfer5 {p : CPoly} {a : ℝ} {i : ℕ} (hi : 2 ≤ i) (hi5 : i <
     eventually_of_mem hn he
   rw [u.diskVars10_corrected, ← (PressurePlace.Rows.transfer_eval hs p).2, taylor_congr hev,
     taylor_const_mul, ← ((corrected_same u.hr u.hs u.rows).C_eq 5 i).eq,
-    (u.rows.2 5 (by decide) le_rfl).2 i hi hi5, mul_zero]
+    ((u.rows_six h6).2 5 (by decide) le_rfl).2 i hi hi5, mul_zero]
 
-theorem five_input_of_checks (ha : checkLong = true) (hb : checkJac = true) (hs : supportF = true)
+theorem five_input_of_checks (h6 : u.lvl = 4) (ha : checkLong = true) (hb : checkJac = true) (hs : supportF = true)
     (hc : checkFive = true) : eval u.diskVars10 row52 = 0 ∧ eval u.diskVars10 row54 = 0 := by
   have h := corrected_regular u.hr
   have hr := ratesOn_of_riccatiOn h (corrected_riccati u.d u.J)
   have ht := fun l (hl : l ∈ u.J) => five_of_checks ha hb hs hc h hr hl
-  exact ⟨u.disk_transfer5 (i := 2) le_rfl (by decide) (fun l hl => (ht l hl).1),
-    u.disk_transfer5 (i := 4) (by decide) (by decide) (fun l hl => (ht l hl).2)⟩
+  exact ⟨u.disk_transfer5 h6 (i := 2) le_rfl (by decide) (fun l hl => (ht l hl).1),
+    u.disk_transfer5 h6 (i := 4) (by decide) (by decide) (fun l hl => (ht l hl).2)⟩
 
 end
 

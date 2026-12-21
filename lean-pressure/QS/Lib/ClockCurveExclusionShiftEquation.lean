@@ -35,8 +35,8 @@ theorem lift_zero {p : CPoly} (h : eval (jetVars u.d u.s) p = 0)
 theorem pilots :
     Gives (env u j) (full jet_Q2_0) 0 ∧ Gives (env u j) (full jet_Q2_1) 0 ∧
     Gives (env u j) (full jet_C32_0) 0 := by
-  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have h := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have hm := jet_model u.hr u.hs u.rows
   have h₁ := eval_jet_Q2_1 _ _ hm.rates_ok hm.consts_ok
   rw [h.q2, map_zero] at h₁

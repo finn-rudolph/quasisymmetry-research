@@ -72,7 +72,7 @@ def denom : OTab → ℕ
 
 variable {u : Curve} {U : ℂ}
 
-theorem source (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
+theorem source (h6 : u.lvl = 4) (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
     (ht : ∀ {d : PressureData} {J : Set ℝ}, d.RegularOn J → d.RatesOn J →
       Rep (eleven d) J 5 (Pressure.terminal d (Pressure.shape d 5) 5) t) :
     Packed.Gives (point u U) (value t) 0 := by
@@ -87,7 +87,7 @@ theorem source (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
         (N : ℝ) * Pressure.C d 5 0 l := fun _ hl => read_entry (ht hc hr) hl
     have ht' := u.transfer_omitted (p := lookT T 4 0) (smooth hc) he
       ((corrected_same u.hr u.hs u.rows).C_eq 5 0)
-    have hz := (u.rows.2 5 (by decide) le_rfl).1
+    have hz := ((u.rows_six h6).2 5 (by decide) le_rfl).1
     have hq : Pressure.Q u.d 5 = fun l => (4*u.d.profiles.n) * Pressure.C u.d 5 0 l := by
       funext l; unfold Pressure.Q; push_cast; ring
     rw [hq,taylor_const_mul,Complex.ofReal_mul,Complex.ofReal_ofNat,map_mul,
@@ -100,9 +100,9 @@ theorem source (hcon : u.Conic (slope true)) (h : Fits u U true) {t : OTab}
       Pressure.taylorAt (Pressure.C u.d 5 0) u.s = 0 from hz,mul_zero] at ho
     exact ho
 
-theorem gives (hcon : u.Conic (slope true)) (h : Fits u U true) (hs : supportF = true) :
+theorem gives (h6 : u.lvl = 4) (hcon : u.Conic (slope true)) (h : Fits u U true) (hs : supportF = true) :
     Packed.Gives (point u U) (value tab) 0 :=
-  source hcon h (rep hs)
+  source h6 hcon h (rep hs)
 
 end
 end QS.ClockCurve.Curve.Harmonic.Fifth

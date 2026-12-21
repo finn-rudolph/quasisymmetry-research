@@ -51,7 +51,7 @@ theorem half_end (h : Setup u U false) (hp : 1 < u.meanAt)
   have d := compare_ok h.conic hp hf.columns.1 h42
   have e := compare_ok h.conic hp hf.columns.2 h43
   have f := compare_ok h.conic hp (hf.wide checked_q4 checked_support) hq4
-  have g := compare_ok h.conic hp (hf.last checked_support h5 h.no44).1 h52
+  have g := compare_ok h.conic hp (hf.last h.six checked_support h5 h.no44).1 h52
   have hz : Zeros (params u U) Half.initial :=
     (((((a.append b).append c).append d).append e).append f).append g
   exact impossible (guards hp U) hz Half.checkunit
@@ -74,9 +74,9 @@ theorem matched_end (h : Setup u U true) (hp : 1 < u.meanAt)
   have d := compare_ok h.conic hp hf.columns.1 h42
   have e := compare_ok h.conic hp hf.columns.2 h43
   have f := compare_ok h.conic hp (hf.wide checked_q4 checked_support) hq4
-  have g := compare_ok h.conic hp (hf.last checked_support h5 h.no44).1 h52
-  have i := compare_ok h.conic hp ((hf.last checked_support h5 h.no44).2 rfl) h54
-  have j := compare_ok h.conic hp (Fifth.reduced_gives h.conic hf) hq5
+  have g := compare_ok h.conic hp (hf.last h.six checked_support h5 h.no44).1 h52
+  have i := compare_ok h.conic hp ((hf.last h.six checked_support h5 h.no44).2 rfl) h54
+  have j := compare_ok h.conic hp (Fifth.reduced_gives h.six h.conic hf) hq5
   have hz : Zeros (params u U) Matched.initial :=
     (((((((a.append b).append c).append d).append e).append f).append g).append i).append j
   exact impossible (guards hp U) hz Matched.checkunit

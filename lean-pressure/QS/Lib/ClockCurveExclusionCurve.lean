@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Tactic.FieldSimp
 
-/-! The formal curve obtained under the negation of companion 25.
+/-! The formal curve for the five- and six-order reductions.
 All the data live in one ambient Laurent field. -/
 
 @[expose] public section
@@ -30,18 +30,35 @@ structure Curve where
   hr : d.RegularOn J
   hc : d.CompatibleOn J
   hs : s ∈ J
-  rows : TaylorRowsThrough d s 4
-  active : d.ActiveThroughAt s 4
+  lvl : ℕ
+  three_le : 3 ≤ lvl
+  le_four : lvl ≤ 4
+  rows : TaylorRowsThrough d s lvl
+  active : d.ActiveThroughAt s lvl
   moving : derivative ℂ (taylorAt d.k s) ≠ 0
-  finite : d.FiniteClockStateAt s 4
+  finite : d.FiniteClockStateAt s lvl
 
+theorem Curve.two_le (u : Curve) : 2 ≤ u.lvl := le_trans (by decide) u.three_le
+theorem Curve.four_le (u : Curve) : 4 ≤ u.lvl + 1 := by have := u.three_le; omega
+theorem Curve.rows_six (u : Curve) (h6 : u.lvl = 4) : TaylorRowsThrough u.d u.s 4 := h6 ▸ u.rows
+theorem Curve.lvl_cases (u : Curve) : u.lvl = 3 ∨ u.lvl = 4 := by
+  have := u.three_le; have := u.le_four; omega
+
+theorem reduce_at (h24 : QS.ActiveClockField) {d : PressureData} {J : Set ℝ} {s : ℝ} {r : ℕ}
+    (h3 : 3 ≤ r) (h4 : r ≤ 4) (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
+    (h : TaylorRowsThrough d s r) (ha : d.ActiveThroughAt s r)
+    (hk : IsAlgebraic (d.clockField s) (taylorAt d.k s)) :
+    ∃ u : Curve, u.d = d ∧ u.J = J ∧ u.s = s ∧ u.lvl = r := by
+  obtain ⟨⟨a, ha₀, ha₁⟩, _, _, _, _, _, hf⟩ := h24 d J hr hc s hs r (by omega) h4 h ha
+  exact ⟨⟨d, J, s, hr, hc, hs, r, h3, h4, h, ha,
+    fun he => ha₁ (flat_iff_D_zero.mpr he a ha₀), hf hk⟩, rfl, rfl, rfl, rfl⟩
+
+/-- Specialization of the reduction for companion 25. -/
 theorem reduce (h24 : QS.ActiveClockField) {d : PressureData} {J : Set ℝ} {s : ℝ}
     (hr : d.RegularOn J) (hc : d.CompatibleOn J) (hs : s ∈ J)
     (h : TaylorRowsThrough d s 4) (ha : d.ActiveThroughAt s 4)
-    (hk : IsAlgebraic (d.clockField s) (taylorAt d.k s)) :
-    Nonempty Curve := by
-  obtain ⟨⟨a, ha₀, ha₁⟩, _, _, _, _, _, hf⟩ := h24 d J hr hc s hs 4 (by decide) le_rfl h ha
-  exact ⟨⟨d, J, s, hr, hc, hs, h, ha, fun he => ha₁ (flat_iff_D_zero.mpr he a ha₀), hf hk⟩⟩
+    (hk : IsAlgebraic (d.clockField s) (taylorAt d.k s)) : Nonempty Curve :=
+  (reduce_at h24 (by decide) le_rfl hr hc hs h ha hk).elim fun u _ => ⟨u⟩
 
 namespace Curve
 

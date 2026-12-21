@@ -46,8 +46,8 @@ theorem impact_at (hk : 0 < v.o u.k) (ht : t ≤ 0) {s : Bool} (hs : s = true �
   have hd' := v.undo_scale 12 hd
   rw [Nat.cast_ofNat] at hx' ha' hd'
   have hm := v.weak_bounds hk ht hx' ha' hd'
-  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   have hd₀ := v.improve_second hk ht hs hx' hm he.c32
   have hi := v.rays_initial hk ht hs hx' hd₀ hm
   have hq := v.row_higher hk ht hs hi Form.check_second

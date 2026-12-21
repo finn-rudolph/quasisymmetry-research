@@ -44,7 +44,7 @@ theorem c43_zero (u : Curve) : eval u.diskVars row = 0 := by
   have hr := PressureRowModel.ratesOn_of_riccatiOn h (corrected_riccati u.d u.J)
   exact u.disk_transfer (fun _ hl => c43_identity h hr hl)
     ((corrected_same u.hr u.hs u.rows).C_eq 4 3)
-    ((u.rows.2 4 (by decide) (by decide)).2 3 (by decide) (by decide))
+    ((u.rows.2 4 (by decide) u.four_le).2 3 (by decide) (by decide))
 
 theorem Setup.pre (h : Setup u U true) :
     Gives (point u U) (packed true 48 row) (c 72 * u.cosMode 3 1) := by
@@ -129,8 +129,8 @@ theorem low :
     Gives (point u U) (packed r 39 jet_Q2_0) 0 ∧
     Gives (point u U) (packed r 39 jet_C32_0) 0 ∧
     Gives (point u U) (packed r 39 jet_Q3_0) 0 := by
-  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs le_rfl u.active)
-    (by decide : 2 ≤ 4) u.rows
+  have he := pilot_equations u.hr u.hs (pilot_of_active u.hc u.hs u.le_four u.active)
+    u.two_le u.rows
   exact ⟨h.pilot _ (by decide +kernel) he.q2,h.pilot _ (by decide +kernel) he.c32,
     h.pilot _ (by decide +kernel) he.q3⟩
 
@@ -139,18 +139,18 @@ theorem columns :
   ⟨h.four _ (u.c42_input_of_checks checked_long checked_jac checked_curl),
     h.four _ (c43_zero u)⟩
 
-theorem last (hs : supportF = true) (hc : checkFive = true) (ha : ¬u.present 4 4) :
+theorem last (h6 : u.lvl = 4) (hs : supportF = true) (hc : checkFive = true) (ha : ¬u.present 4 4) :
     Gives (point u U) (packed r 66 row52) 0 ∧
       (r = true → Gives (point u U) (packed r 66 row54) 0) := by
   cases r
   · have hb := u.base_five (five_of_checks checked_long checked_jac hs hc)
-    have hz := u.base_five_columns.1
+    have hz := (u.base_five_columns h6).1
     rw [(inactive le_rfl (by unfold TransportPairs.slot; decide) ha).2,mul_zero] at hz
     have he := put_ok h row52
     rw [actual,show (if false = true then u.diskVars10 else omit4 u.diskVars10) =
       omit4 u.diskVars10 from rfl,hb.1,hz,mul_zero] at he
     exact ⟨he,fun heq => nomatch heq⟩
-  · have he := u.five_input_of_checks checked_long checked_jac hs hc
+  · have he := u.five_input_of_checks h6 checked_long checked_jac hs hc
     exact ⟨he.1 ▸ (show Gives _ _ (eval u.diskVars10 row52) from put_ok h row52),
       fun _ => he.2 ▸ (show Gives _ _ (eval u.diskVars10 row54) from put_ok h row54)⟩
 

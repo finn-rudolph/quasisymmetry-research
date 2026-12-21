@@ -50,7 +50,7 @@ private theorem fixed_Y :
 
 theorem diskVars_corrected :
     u.diskVars = fun i => taylorAt (expanded (replaceTau u.d (corrected u.d)) i) u.s := by
-  have hp := pilot_of_active u.hc u.hs le_rfl u.active
+  have hp := pilot_of_active u.hc u.hs u.le_four u.active
   have hv := corrected_vars u.hr u.hs u.rows
   funext i
   by_cases hi : i ≤ 47
@@ -88,7 +88,7 @@ theorem c42_input_of_checks (ha : checkLong = true) (hb : checkJac = true) (hc :
   have hr := ratesOn_of_riccatiOn h (corrected_riccati u.d u.J)
   exact u.disk_transfer (fun _ hl => c42_of_checks ha hb hc h hr hl)
     ((corrected_same u.hr u.hs u.rows).C_eq 4 2)
-    ((u.rows.2 4 (by decide) (by decide)).2 2 le_rfl (by decide))
+    ((u.rows.2 4 (by decide) u.four_le).2 2 le_rfl (by decide))
 
 end
 

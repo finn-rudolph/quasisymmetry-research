@@ -39,18 +39,18 @@ private theorem omit_at {f g v : ℝ → ℝ} (hf : ContDiffAt ℝ ∞ f u.s)
   rw [← taylor_congr he', taylor_const_mul, taylor_sub hf hg, hz, sub_eq_add_neg, zero_add,
     Complex.ofReal_neg, map_neg, neg_mul_neg]
 
-private theorem baseC_eq {m i : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5) (hi : 2 ≤ i) (hi' : i < m)
+private theorem baseC_eq {m i : ℕ} (hm : 2 ≤ m) (hm' : m ≤ u.lvl + 1) (hi : 2 ≤ i) (hi' : i < m)
     (a : ℝ) {v : ℝ → ℝ} (he : ∀ l ∈ u.J, -(a * deltaC u.d m i l) = v l) :
     c a * u.baseC m i = taylorAt v u.s :=
-  u.omit_at ((disk_top u.hr u.hs 4).C_mem hm' i).1
-    ((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs 4).C_mem hm' i).1
+  u.omit_at ((disk_top u.hr u.hs u.lvl).C_mem hm' i).1
+    ((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs u.lvl).C_mem hm' i).1
     ((u.rows.2 m hm hm').2 i hi hi') a he
 
-private theorem baseQ_eq {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ 5)
+private theorem baseQ_eq {m : ℕ} (hm : 2 ≤ m) (hm' : m ≤ u.lvl + 1)
     (a : ℝ) {v : ℝ → ℝ} (he : ∀ l ∈ u.J, -(a * deltaQ u.d m l) = v l) :
     c a * u.baseQ m = taylorAt v u.s :=
-  u.omit_at ((disk_top u.hr u.hs 4).Q_mem hm').1
-    ((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs 4).Q_mem hm').1
+  u.omit_at ((disk_top u.hr u.hs u.lvl).Q_mem hm').1
+    ((disk_top (DiskRows.regular_without u.hr (m - 1)) u.hs u.lvl).Q_mem hm').1
     (u.rows.2 m hm hm').1 a he
 
 /-- Only the cubic sines enter C₄₂. The cosines enter C₄₃. -/
@@ -62,10 +62,10 @@ theorem base_four_columns :
     (show TransportPairs.slot 3 1 by unfold TransportPairs.slot; decide)
   have h3 := smooth_pair u.hr u.hs (show 3 ≤ 4 by decide)
     (show TransportPairs.slot 3 3 by unfold TransportPairs.slot; decide)
-  have h42 := u.baseC_eq (m := 4) (i := 2) (by decide) (by decide) le_rfl (by decide) 5
+  have h42 := u.baseC_eq (m := 4) (i := 2) (by decide) u.four_le le_rfl (by decide) 5
     (v := fun l => 9 * u.d.modes.b 3 3 l - u.d.modes.b 3 1 l) (by
       intro l hl; rw [(h l hl).2.1]; ring)
-  have h43 := u.baseC_eq (m := 4) (i := 3) (by decide) (by decide) (by decide) (by decide) 5
+  have h43 := u.baseC_eq (m := 4) (i := 3) (by decide) u.four_le (by decide) (by decide) 5
     (v := fun l => u.d.modes.a 3 1 l - 3 * u.d.modes.a 3 3 l) (by
       intro l hl; rw [(h l hl).2.2]; ring)
   rw [taylor_sub (contDiffAt_const.mul h3.2) h1.2, taylor_const_mul] at h42
@@ -83,7 +83,7 @@ theorem base_four_q :
   have h3 := smooth_pair u.hr u.hs (show 3 ≤ 4 by decide)
     (show TransportPairs.slot 3 3 by unfold TransportPairs.slot; decide)
   have hp := (PressureRowModel.contDiffOn_pD u.hr).contDiffAt (u.hr.isOpen.mem_nhds u.hs)
-  have hq := u.baseQ_eq (m := 4) (by decide) (by decide) 5
+  have hq := u.baseQ_eq (m := 4) (by decide) u.four_le 5
     (v := fun l => (-2) * (u.d.pD l * (u.d.modes.a 3 1 l + 9 * u.d.modes.a 3 3 l)) -
       (4 * u.d.profiles.n) * (u.d.modes.b 3 1 l + 9 * u.d.modes.b 3 3 l)) (by
       intro l hl; rw [(h l hl).1]; ring)
@@ -97,7 +97,7 @@ theorem base_four_q :
   exact hq
 
 /-- The two columns used in all four bounded-spin cases. -/
-theorem base_five_columns :
+theorem base_five_columns (h6 : u.lvl = 4) :
     u.baseC 5 2 = 4 * u.sinMode 4 4 ∧
     3 * u.baseC 5 4 = u.sinMode 4 2 - 2 * u.sinMode 4 4 := by
   have h := (PressureRows.proof.2 u.d u.J u.hr).quartic
@@ -105,9 +105,9 @@ theorem base_five_columns :
     (show TransportPairs.slot 4 2 by unfold TransportPairs.slot; decide)
   have h4 := smooth_pair u.hr u.hs (show 4 ≤ 4 by decide)
     (show TransportPairs.slot 4 4 by unfold TransportPairs.slot; decide)
-  have h52 := u.baseC_eq (m := 5) (i := 2) (by decide) le_rfl le_rfl (by decide) 1
+  have h52 := u.baseC_eq (m := 5) (i := 2) (by decide) (by omega) le_rfl (by decide) 1
     (v := fun l => 4 * u.d.modes.b 4 4 l) (by intro l hl; rw [(h l hl).2.1]; ring)
-  have h54 := u.baseC_eq (m := 5) (i := 4) (by decide) le_rfl (by decide) (by decide) 3
+  have h54 := u.baseC_eq (m := 5) (i := 4) (by decide) (by omega) (by decide) (by decide) 3
     (v := fun l => u.d.modes.b 4 2 l - 2 * u.d.modes.b 4 4 l) (by
       intro l hl; rw [(h l hl).2.2.2]; ring)
   rw [taylor_const_mul] at h52
@@ -116,15 +116,15 @@ theorem base_five_columns :
   exact ⟨h52, h54⟩
 
 /-- The half-speed and three-quarter tests can cancel (4,4) identically. -/
-theorem base_five_cancel :
+theorem base_five_cancel (h6 : u.lvl = 4) :
     u.baseC 5 2 + 6 * u.baseC 5 4 = 2 * u.sinMode 4 2 := by
-  obtain ⟨h, g⟩ := u.base_five_columns
+  obtain ⟨h, g⟩ := u.base_five_columns h6
   linear_combination h + 2 * g
 
 /-- The unit-speed test retains the entire (4,4) increment. -/
-theorem base_five_unit :
+theorem base_five_unit (h6 : u.lvl = 4) :
     u.baseC 5 2 - 3 * u.baseC 5 4 = 6 * u.sinMode 4 4 - u.sinMode 4 2 := by
-  obtain ⟨h, g⟩ := u.base_five_columns
+  obtain ⟨h, g⟩ := u.base_five_columns h6
   linear_combination h - g
 
 end

@@ -29,7 +29,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Local tests used in the comparison on the curve
 
-The hypotheses on every line include all ten rows through Curve.rows.
+The curve supplies rows through its active degree plus one.
 Indices in the comments refer to X152, with the original arclength
 derivative and the growing phase z = exp(i n l).
 -/
@@ -54,10 +54,10 @@ theorem shift_zero (hv : 0 < v.o u.k) :
 /-- H §3. Apply the regular null frame to the triangular disk recurrence. -/
 theorem frame_zero (hi : HasIncrementsOn u.d u.J) (hv : 0 < v.o u.k)
     {j : ℂ} (hj : j^2 = -1) (hx : u.x - c (j*u.n)/u.K ∈ v.reg)
-    (ha : ¬ u.present 1 1) {l m : ℕ} (hl : l ≤ 4) (hm : TransportPairs.slot l m) :
+    (ha : ¬ u.present 1 1) {l m : ℕ} (hl : l ≤ u.lvl) (hm : TransportPairs.slot l m) :
     u.cosMode l m ∈ v.reg ∧ u.sinMode l m ∈ v.reg := by
   have a : ZeroFrame v j := ⟨hv,hj,hx⟩
-  obtain ⟨h₁,h₂⟩ := a.regular_modes hi ha l m hl hl hm
+  obtain ⟨h₁,h₂⟩ := a.regular_modes hi ha l m hl (hl.trans u.le_four) hm
   exact ⟨h₁.2.2,h₂.2.2⟩
 
 theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
@@ -66,7 +66,7 @@ theorem k_pole (hi : HasIncrementsOn u.d u.J) : v.o u.k < 0 := by
   obtain ⟨j,hj,hx,ha⟩ := v.shift_zero h
   obtain ⟨l,m,hl,hm,hp⟩ := u.active
   obtain ⟨hc,hs⟩ := v.frame_zero hi h hj hx ha hl hm
-  exact (v.pole_mode hl hm hp hc hs).elim
+  exact (v.pole_mode (hl.trans u.le_four) hm hp hc hs).elim
 
 /-- C and I §§1–3. The last alternative uses the leading profile
 at full speed before the test for fractional corrections. -/

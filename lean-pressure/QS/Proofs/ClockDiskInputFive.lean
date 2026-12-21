@@ -29,7 +29,7 @@ namespace QS.ClockCurve.Curve
 
 open PressurePlace.Quartic PressurePlace.Quintic Cert
 
-theorem five_input (u : Curve) : eval u.diskVars10 row52 = 0 ∧ eval u.diskVars10 row54 = 0 :=
-  u.five_input_of_checks checked_long checked_jac checked_support checked_five
+theorem five_input (u : Curve) (h6 : u.lvl = 4) : eval u.diskVars10 row52 = 0 ∧ eval u.diskVars10 row54 = 0 :=
+  u.five_input_of_checks h6 checked_long checked_jac checked_support checked_five
 
 end QS.ClockCurve.Curve
