@@ -45,12 +45,17 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - An M301 lane on (W\*). It is off-aim, and its referee says the decisive computation must first be posed
     gauge-invariantly.
   - M328's exact certificate. I recommended skipping it.
-  - Whether to prove `QS.Rigidity → QS.PressureRigidity` in Lean (not used by `QS.Rigidity`'s proof; M274's referee: true mathematically).
   - A clean full build, for an outsider's time and peak (after the cleanup, the user).
 - **M279** is set aside (the user, 21 Dec): route (a) is not ported. Branch M279 is kept unmerged, and its local
   worktree remains.
 
 ## For the round's close (in no REVIEW on `swarm`)
+
+**Remind the user (the user, 21 Dec 06:24): remove `QS.PressureRigidity` (44) once the Lean work has settled.**
+The user does it, later, not now. `QS.Rigidity` implies it mathematically (M274's referee, after relabeling the
+label and the chart regularity argument) and does not use it. Removing it takes 15 modules out of the top build: 44
+itself, 43 with its example, and the witnesses of 41 and 43. Update the pressure guide's section on checking the two
+top theorems at the same time.
 
 The close reads every changed `REVIEW.md` on `swarm` ([GRAPH_MERGE](../../rules/close/GRAPH_MERGE.md)). Add these
 too:
