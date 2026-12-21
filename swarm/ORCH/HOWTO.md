@@ -40,8 +40,8 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
 - **Standalone Claude Code lane.** For example, with a brief in `swarm/M178/BRIEF.md`, run
   `CLAUDE_HOURS=4 CLAUDE_MEM_GB=3 swarm/ORCH/claude_lane.sh M178 4-7 3`. This runs in the foreground.
   The last argument counts whole agent turns (default 1). The launcher uses the configured Claude login,
-  an explicit model and effort (`CLAUDE_MODEL=opus CLAUDE_EFFORT=xhigh` by default), safe mode and sandboxed
-  Bash. Use `CLAUDE_WORKTREE` for a linked checkout and `CLAUDE_RULES` for its alternative rules file.
+  an explicit model and effort (`CLAUDE_MODEL=opus CLAUDE_EFFORT=xhigh` by default) and safe mode, with no
+  permission limits and no sandbox (`bypassPermissions`; the user, 21 Dec). Use `CLAUDE_WORKTREE` for a linked checkout and `CLAUDE_RULES` for its alternative rules file.
   `CLAUDE_HOURS` also accepts minutes such as `90m`. Without it the brief supplies the deadline. The grace
   period and final write-up each default to 15 minutes (`CLAUDE_GRACE_MIN`, `CLAUDE_FINAL_MIN`).
   See `swarm/.state/claude_<ID>.{log,jsonl,err}`, `<ID>.pid`, `<ID>.thread` and `<ID>.last.md` in the

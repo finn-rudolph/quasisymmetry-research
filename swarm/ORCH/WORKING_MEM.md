@@ -107,6 +107,9 @@ too:
 **Lanes and agents**
 - Referees run on Opus by default (Agent tool, opus).
 - Freeze a statement on a FAITHFUL careful review without asking. Reopening a frozen row needs the user's go.
+- **Claude lanes run in full yolo mode** (the user, 21 Dec 09:25): `claude_lane.sh` uses `bypassPermissions`, no
+  sandbox, no allow list. `pressure_review.sh` (blind phase) and `independent_lane.sh` keep their read limits for
+  blindness, pending the user's view.
 - **Proof writers go on Astra xhigh** (the user, 21 Dec 06:35), started without asking: X numbers, `pressure_lane.sh`
   without `PRESSURE_ALLOW_CLAUDE`. M331 (26C) is the last Opus one. Hard analytic cores go on Astra persistent.
 - `rules/lean/PROOF_LANE.md` (the user's edit, 20 Dec): a step becomes a named lemma after about 1 h, and the lane
