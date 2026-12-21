@@ -1,0 +1,38 @@
+importers of Bounded: ['QS.Proofs.ClockCurveExclusionLocal']
+importers of Filters: ['QS.Proofs.ClockCurveExclusion']
+kept modules importing a cut module directly: ['QS.Lib.ClockEndBalanceBounded', 'QS.Lib.ClockQuadraticExample', 'QS.Proofs.ClockCurveExclusionFilters', 'QS.Proofs.CubicExampleLower', 'QS.Proofs.CubicExampleSubstitution', 'QS.Proofs.HalfSpeedExampleRoot', 'QS.Proofs.HalfSpeedExampleRows', 'QS.Proofs.QuarticExampleHelix', 'QS.Proofs.QuarticExampleLower', 'QS.Proofs.QuarticExampleRows', 'QS.Proofs.QuarticRigidity']
+
+import closure meets the cut (modules): now | after the splits
+  Local (k_pole, divergent_*, finite_bounds, ordinary_table, small_regular, ...)  27 |   0
+  Spin (Full.filter, Slow.filter)                                              27 |   0
+  FullExclude (new; imports Spin)                                              27 |   0
+  Cases (bounded_conic, Full.common)                                            0 |   0
+  Conic, Sinusoid                                                               0 |   0
+  Profiles (SmallType)                                                          0 |   0
+  StationaryEnd                                                                 0 |   0
+  BoundedCore (= Bounded public imports)                                        0 |   0
+  FullEnd, FullBounds, CalmFirst, CalmBounds                                    0 |   0
+  TiltPole, EnvelopeEnd                                                         0 |   0
+  CubicFirstExclusionTaylor, Arc                                                0 |   0
+  24 proof                                                                      0 |   0
+  20 proof                                                                      0 |   0
+  28 proof                                                                      0 |   0
+
+24 proof closure: 276 modules; contains QS.Lib.ClockHarmonicInput: False ; contains QS.Lib.ActiveClockFieldPilot (defines jetVars): True
+QS.Lib.ClockHarmonicInput in cut: True
+PASS (static, import headers only)
+
+kept importers of the cut: in closure of 44? | cut imports
+  QS.Lib.ClockEndBalanceBounded                      True  | ['QS.Lib.ClockBoundedApply', 'QS.Lib.ClockBoundedCheck', 'QS.Proofs.ClockDiskInputFive']
+  QS.Lib.ClockQuadraticExample                       False | ['QS.Proofs.QuarticRigidityChart']
+  QS.Proofs.ClockCurveExclusionFilters               True  | ['QS.Data.ClockHarmonicHalfFive', 'QS.Data.ClockHarmonicHalfFour', 'QS.Data.ClockHarmonicMatchedFive', 'QS.Data.ClockHarmonicMatchedFour', 'QS.Data.ClockHarmonicMatchedLast', 'QS.Lib.ClockDiskInputFiveCompare', 'QS.Lib.ClockHarmonicFinish']
+  QS.Proofs.CubicExampleLower                        False | ['QS.Data.QuarticRigidityHalfBasis']
+  QS.Proofs.CubicExampleSubstitution                 False | ['QS.Data.QuarticRigidityHalfRaw']
+  QS.Proofs.HalfSpeedExampleRoot                     False | ['QS.Data.QuarticRigidityHalfTests']
+  QS.Proofs.HalfSpeedExampleRows                     False | ['QS.Data.QuarticRigidityHalfTests']
+  QS.Proofs.QuarticExampleHelix                      False | ['QS.Proofs.QuarticRigidityFifth']
+  QS.Proofs.QuarticExampleLower                      False | ['QS.Proofs.QuarticRigidityFullLower']
+  QS.Proofs.QuarticExampleRows                       False | ['QS.Proofs.QuarticRigidityFullLower']
+  QS.Proofs.QuarticRigidity                          True  | ['QS.Proofs.QuarticRigidityMoving']
+
+QS.Lib.ClockEndBalanceRatesOrigin: in cut False; in closure of BoundedCore True; its closure meets the cut in 0 modules
