@@ -1,4 +1,4 @@
-STATUS 10:33 | now: stage A passed, waiting for full 33934476 | since last: 8 roots standard, node2009 PIN WARNING | next: ORCH please return pool X334-*.tsv and build logs for heavy timings at end of B
+STATUS 11:25 | now: awaiting X334/full 33934476 and p5 33934870 | since last: saved local evidence and worker timing reader | next: monitor INBOX and JOBS for full and p5
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -32,3 +32,9 @@ ORCH confirmed X332/splits passed. No reason to disturb the three submitted jobs
 on swarm. Last run 529 s (restart 1), 29.2 GB, 9035 jobs, ClockProfileCached 233 s.
 PIN WARNING node2009 (16/32 CPUs on NUMA nodes without memory) merits exclusion per CLUSTER.md.
 Driver logs and sampler output are in pool under out/X334/merge1, outside the standard copied directory.
+
+11:26. See checks.txt for the local axiom and import reports. To summarize
+heavy workers use swarm/sw run X334 swarm/X334/cluster/times.py DIR on
+the returned X334-[AB]-*.{tsv,log} from pool. The reader keeps separate
+restarts and distinguishes Lake completions from sampled lower bounds.
+The stage A scheduling issue was already addressed on swarm in 8042288.
