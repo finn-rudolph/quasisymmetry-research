@@ -1,0 +1,11 @@
+type 1 Q5 -8 4 terms 3388
+type 1 C52 -6 4 terms 2536
+type 1 C53 -5 4 terms 1487
+type 2 Q5 -10 4 terms 3885
+type 2 C52 -8 4 terms 3034
+type 2 C53 -7 4 terms 1894
+H 388 scale 270 variables A om I2 I4 pp pp2 j2 U V b20 b11 b02 c30 c21 c12 e40 e31 e22 e13
+L 496 scale 540 variables A om omi I2 I4 pp pp2 j2 U V b20 b11 b02 c30 c21 c12 e40 e31 e22 e13 e04
+B 90 scale 60 variables A om I2 I4 pp pp2 j2 V b20 b11 b02 c30 c21 c12 e40 e22
+ConicFifthValues.lean 71213 bytes, sha256 3acadc051d9dfc76a08deb0901995d22316fa2e2896687bf816ffb78d58a49c8
+PASS. Raw 19 polynomials and the packed literal data agree.
