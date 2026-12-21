@@ -1,4 +1,4 @@
-STATUS 14:41 | now: waiting for M332/axioms job 33961583 (submitted 14:08 at 37eaa6b, limit 30 min) | since last: INBOX read (ORCH 14:08 submission, 14:12 clock note: fixed since 13:56) | next: rerun result into result.md, finish
+STATUS 14:57 | now: waiting for M332/axioms job 33966991 (resubmitted 14:56, 1 h) | since last: 33961583 timed out on node1330 with no Lean output (file-system hang per ORCH 14:56) | next: rerun result into result.md, finish by 16:40
 
 # M332 notes
 

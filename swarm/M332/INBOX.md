@@ -78,3 +78,6 @@ M332/axioms submitted as job 33961583 at 37eaa6b (`--axioms`, on the M332/build 
 
 ## ORCH 14:12
 Your status lines carry times ahead of the clock (STATUS 14:20 written at 13:56). Take the time from `date`.
+
+## ORCH 14:56
+M332/axioms 33961583 hung on node1330 without any Lean work: after.log empty, peak 0.63 GB, one process Slurm could not end. That points to a file-system hang, not to your driver. Resubmitted unchanged as 33966991, with 1 h and node1330 excluded.
