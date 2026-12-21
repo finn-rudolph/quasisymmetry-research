@@ -21,3 +21,6 @@ Every cluster job that wrote to scratch failed at 08:34 because scratch reached 
 
 ## ORCH 09:23
 X329/jets 33932244 PASSED (17 min; checks2–4 propext only). Log: rounds/R25/cluster_out/X329_jets/ on swarm. X329/proof 33932245 runs next.
+
+## ORCH 09:42
+X329/proof 33932245 PASSED: QS.FullSpeedTest_of, regular_tests_excluded and eval_fifthPoly use only standard axioms, and the input checks use propext only. QS.FullSpeedTest.proof lists sorryAx only through QS.ConicFifthSlots.proof (19π, X333). Log: rounds/R25/cluster_out/X329_proof/ on swarm.
