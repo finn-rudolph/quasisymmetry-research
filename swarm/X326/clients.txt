@@ -1,0 +1,30 @@
+✔ [6809/6817] Built QS.Statements.IsodynamicJoinShear (1.0s)
+✔ [6811/6819] Built QS.Lib.ChebyshevIntegral (1.8s)
+✔ [6815/6819] Built QS.Proofs.IsodynamicJoinShearClaimD (60s)
+✔ [6817/6829] Built QS.Proofs.IsodynamicJoinShearClosure (9.6s)
+✔ [6819/6831] Built QS.Proofs.IsodynamicJoinShearFlux (2.7s)
+⚠ [6821/6833] Built QS.Proofs.IsodynamicJoinShearKappa (7.6s)
+✔ [6823/6833] Built QS.Proofs.FlatFrontierEstimatesRules (3.5s)
+⚠ [6825/6837] Built QS.Proofs.IsodynamicJoinShearProfile (5.1s)
+✔ [6827/6839] Built QS.Proofs.FlatFrontierEstimatesPhysical (3.5s)
+⚠ [6830/6843] Built QS.Proofs.IsodynamicJoinShearGeometry (2.1s)
+✔ [6833/6843] Built QS.Proofs.FlatFrontierEstimatesMean (2.0s)
+✔ [6834/6845] Built QS.Proofs.IsodynamicJoinShear (1.4s)
+✔ [6837/6845] Built QS.Proofs.FlatFrontierEstimatesSubstitution (4.3s)
+✔ [6839/6851] Built QS.Proofs.FlatFrontierEstimatesRotating (5.0s)
+✔ [6842/6851] Built QS.Proofs.FlatFrontierEstimatesDisplaced (6.1s)
+✔ [6843/6855] Built QS.Proofs.FlatFrontierEstimatesStar (15s)
+✔ [6847/6855] Built QS.Proofs.FlatFrontierEstimatesModes (3.7s)
+✔ [6851/6855] Built QS.Proofs.FlatFrontierEstimates (1.4s)
+✔ [6854/6877] Built QS.Proofs.FrontierBand (1.4s)
+✔ [6870/6877] Built QS.Lib.SmoothFlowCompact (1.9s)
+✔ [6872/6877] Built QS.Proofs.FlatFrontierProductChart (4.1s)
+✔ [6874/6877] Built QS.Proofs.FlatFrontierMeridian (7.0s)
+✔ [6876/6877] Built QS.Proofs.FlatFrontierCollar (2.7s)
+Build completed successfully (6877 jobs).
+	Command being timed: "swarm/sw lean-pressure X326 lake build QS.Proofs.ZeroPairingJoin QS.Proofs.IsodynamicZeroPairingJoin QS.Proofs.IsodynamicNonzeroPairingJoin QS.Proofs.FlatFrontierMean QS.Proofs.FlatFrontierEstimatesInterpolate QS.Proofs.IsodynamicJoinGeometry QS.Proofs.IsodynamicJoinShearTransfer QS.Proofs.IsodynamicJoinShear QS.Proofs.FlatFrontierEstimates QS.Proofs.FlatFrontierCollar"
+	User time (seconds): 225.84
+	System time (seconds): 16.83
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:44.50
+	Maximum resident set size (kbytes): 2509284
+	Exit status: 0
