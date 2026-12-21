@@ -1,4 +1,4 @@
-STATUS 13:30 | now: URGENT: approaching 14:16 cutoff, full 33934476 pending | since last: no cluster output yet for stages B, p5 or joint | next: ORCH please check B progress, report any Lean errors and copy worker timings if available
+STATUS 13:32 | now: monitoring full 33934476, then p5 and joint | since last: ORCH reports 17208 of 17242 Lake jobs, no errors, timings in INBOX | next: record any further output, hand off pending validation at 14:16 cutoff
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -72,3 +72,8 @@ Worker wall and peak summary can be produced with cluster/times.py DIR on
 the returned X334-[AB]-*.tsv and corresponding .log files, or just send
 the summary. Driver samples are in pool under out/X334/merge1. The 14:16
 workstation cutoff may precede the end of full and the two afterok jobs.
+
+13:33. ORCH reports the only active worker is ClockProfileIdentity, which
+has reached 6546 s wall, 6506 s CPU and 383 GiB. See INBOX for the ten
+largest worker times so far. Planned handoff per ORCH if the deadline
+arrives before completion. No outstanding local processes.
