@@ -1,4 +1,4 @@
-STATUS 20:30 | now: resumed; merged origin/swarm (a479b60), local cached builds of my modules | since last: cluster build 33835181 PASSED (ORCH, 20:26) | next: fresh result.md, sync
+STATUS 20:37 | now: ENDED except result.md: the Write of swarm/M282/result.md was denied (not retried, rules/LANE.md); its content is in my final message | since last: merged origin/swarm (a479b60, JOBS.md conflict only); local builds and axioms OK; B5 fully proved | next: ORCH writes result.md or allows the Write
 
 # M282 notes (45 assembly, B6, union; B5)
 
@@ -37,7 +37,21 @@ STATUS 20:30 | now: resumed; merged origin/swarm (a479b60), local cached builds 
 - An early command hung on a stray `cat >` without input (my error); its background task was killed later; the
   rebuild and axiom print were redone.
 
-## RESUME HERE
+## Session 2 (20:26-20:37): outcome
+- Cluster M282/build, job 33835181: PASSED at c6a979c (the orchestrator; log rounds/R25/cluster_out/M282_build/build_33835181.txt).
+- Merged origin/swarm into M282 (a479b60): one conflict, rounds/R25/JOBS.md, resolved by origin/swarm's version
+  (it has the REQ, SUB and OUT rows). No conflict in this lane's Lean files.
+- Local cached builds after the merge, all OK: PreferredHelicity, ProfileForceFreeAssembly, RigidityAssembly,
+  QuasisymmetricMarking, QuasisymmetricMarking_witness, FillingBand (B1), InnerVariation (B2), InnerFilling (B3).
+  Not built: Rigidity, ForceFreeProfile, PressureRigidity (import 41), IsodynamicContinuation (B4, 544-module closure).
+- Axioms, all [propext, Classical.choice, Quot.sound]: Rigidity_of, of_charts, of_rotation, QuasisymmetricMarking_of,
+  QuasisymmetricMarking.proof (B5 now fully proved), QuasisymmetricMarking_witness.proof, PreferredHelicity.proof,
+  FillingBand.proof, InnerVariation.proof, InnerFilling.proof.
+- Source scan of QS.Proofs.Rigidity's import closure: the only `:= sorry` left is QS.FiniteOrderFrontier.proof (B4.4;
+  M318/X323 proved it, not merged).
+- The Write of a fresh result.md was denied in this session; not retried.
+
+## Session 1 notes (superseded where session 2 says otherwise)
 - Waiting for **M282/build** (`swarm/M282/cluster/README.md`): stage `git archive c6a979c lean-pressure` as
   `../in/ORCH-M282-c6a979c91354583f151735a9d809247683884605.tar`, run `bash swarm/M282/cluster/build.sh`.
   Its REQ row was written by `swarm/sw ask` into this worktree's `rounds/R25/JOBS.md` (commit 120debd on branch
