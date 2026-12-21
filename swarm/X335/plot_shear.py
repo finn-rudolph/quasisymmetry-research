@@ -35,9 +35,13 @@ def profiles(fig, src, last=LAST):
           f"largest positive pressure increment {max(0.,np.max(np.diff(pressure))):.2e}")
     print(f"Sample extrema of zeta {min(z):.10g}, {max(z):.3e}. "
           "The flat entrance is below floating point precision.", flush=True)
-    for i, (values, ylabel, yl, yt) in enumerate((
-            (pressure*1e4, r'$10^4(p-p_{\rm edge})$', (-.26,4.72), [0,2,4]),
-            (t, r'$|\iota|$', (.997,1.032), [1.,1.01,1.02,1.03]))):
+    if pressure[0] > .001:
+        rows = ((pressure*1e3, r'$10^3(p-p_{\rm edge})$', (-.21,3.55), [0,1,2,3]),
+                (t, r'$|\iota|$', (.991,1.102), [1.,1.03,1.06,1.09]))
+    else:
+        rows = ((pressure*1e4, r'$10^4(p-p_{\rm edge})$', (-.26,4.72), [0,2,4]),
+                (t, r'$|\iota|$', (.997,1.032), [1.,1.01,1.02,1.03]))
+    for i, (values, ylabel, yl, yt) in enumerate(rows):
         ax = fig.add_axes([.685,.783-i*.166,.274,.143])
         ax.set_xlim(0,flux[-1])
         tick = 1.25 if flux[-1] >= 1.25 else 1.2
@@ -85,7 +89,7 @@ def wave(fig, shells):
               columnspacing=1.05,borderaxespad=.12)
 
 
-def signals(fig, shells, data, out):
+def signals(fig, shells, data, out, pressure=False):
     """Use physical outboard crossing angle for both measurements."""
     from scipy.interpolate import CubicSpline
     degree = np.linspace(0,360,1441)
@@ -122,13 +126,15 @@ def signals(fig, shells, data, out):
         ax.set_xticks(np.arange(0,361,60))
         ax.spines[['top','right']].set_visible(False)
         if i:
-            ax.set_ylim(-1.78,1.78)
-            ax.set_yticks([-1.5,0,1.5])
+            lim = 3.28 if pressure else 1.78
+            ax.set_ylim(-lim,lim)
+            ax.set_yticks([-3,0,3] if pressure else [-1.5,0,1.5])
             ax.set_ylabel(r'$10^3\Delta\mathcal{W}$',labelpad=6)
             ax.set_xlabel(r'Outboard crossing angle $\phi$  (degrees)',labelpad=3)
         else:
-            ax.set_ylim(-1.09,1.09)
-            ax.set_yticks([-1,0,1])
+            lim = 1.89 if pressure else 1.09
+            ax.set_ylim(-lim,lim)
+            ax.set_yticks([-1.5,0,1.5] if pressure else [-1,0,1])
             ax.set_ylabel(r'$10^3\Delta\rho$',labelpad=6)
             ax.tick_params(bottom=False,labelbottom=False)
             ax.legend(ncol=3,loc='lower center',fontsize=8.5,bbox_to_anchor=(.50,1.08),
@@ -136,10 +142,14 @@ def signals(fig, shells, data, out):
                       columnspacing=1.,borderaxespad=.12)
 
 
-def draw(level, fresh, dpi, output, quartic=False):
+def draw(level, fresh, dpi, output, quartic=False, pressure=False):
     start = time.monotonic()
     style()
-    if quartic:
+    if pressure:
+        from pressure_example import PressureExample, LAST as last
+        src = PressureExample(level, force=fresh)
+        out = [.120*L,.180*L,last]
+    elif quartic:
         from quartic_example import QuarticExample, LAST as last
         src = QuarticExample(level, force=fresh)
         out = [.120*L,.180*L,last]
@@ -161,9 +171,9 @@ def draw(level, fresh, dpi, output, quartic=False):
              ha='center',color=SOFT)
     profiles(fig,src,last)
     header(fig,.041,.485,'c','Meridian sections')
-    if quartic:
+    if quartic or pressure:
         header(fig,.595,.485,'d','Outboard radius and line average of '+r'$|B|^4$')
-        signals(fig,shells,data,out)
+        signals(fig,shells,data,out,pressure)
     else:
         header(fig,.595,.485,'d','Outboard midplane displacement')
         wave(fig,shells)
@@ -216,7 +226,13 @@ if __name__ == '__main__':
     parser.add_argument('--fresh',action='store_true')
     parser.add_argument('--dpi',type=int,default=200)
     parser.add_argument('--output')
-    parser.add_argument('--quartic',action='store_true',help="use the single-series example")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--quartic',action='store_true',help="use the single-series example")
+    group.add_argument('--pressure',action='store_true',help="use the stronger pressure pulse")
     args = parser.parse_args()
     name = 'quartic_surfaces' if args.quartic else 'shear_surfaces'
-    draw(args.level,args.fresh,args.dpi,args.output or name,args.quartic)
+    if args.pressure:
+        if args.level == 'trial':
+            parser.error("Choose stable or compare with --pressure")
+        name = 'pressure_surfaces'
+    draw(args.level,args.fresh,args.dpi,args.output or name,args.quartic,args.pressure)

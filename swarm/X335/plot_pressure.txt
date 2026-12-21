@@ -1,0 +1,13 @@
+Quartic D. delta=0.020833333333333332, a=72, c=48000, A_b=96, m=6
+Selected stable (8, 12, 1.63, 30, 11, 176, 68, 160, 0.54) terminal v 0.020833333333333332 amplitude 0.0008680555555555553
+Using data_pressure_stable.npz 4fd1c3d5af60a58313f09c86a0e33d264f93c1f0b7d7faca2c9697beafae7d91
+min s_v on grid = 0.913205690; end s = [0.019871695, 0.021607806]
+Sampled 7 flux tori. Rendering at true scale.
+Pressure drop 0.003021014908, maximum transform 1.089657486, largest positive pressure increment 4.45e-21
+Sample extrema of zeta -0.7243915135, 4.007e-19. The flat entrance is below floating point precision.
+s=0.01000000 radius span 0.000385127, line average span 0.000676314, mean 1.285737994
+s=0.01500000 radius span 0.001612880, line average span 0.002943956, mean 1.303815065
+s=0.01875000 radius span 0.002630084, line average span 0.004939159, mean 1.317880143
+Figure pressure_surfaces.png 288240f5bc2e1999fe0307510b6c9c52c991165ab26c16860f2a28fe604ec37e
+Vector labels and sections pressure_surfaces.pdf bf78d0c8d20dc8a16eebda30e3b8f3c27af9adbe03c5f5ddcc89dd2e776b1710
+Completed in 14.2 s
