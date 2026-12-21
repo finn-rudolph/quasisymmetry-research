@@ -1,0 +1,2145 @@
+cluster_out.py copy of job 33964391 (request X336/witness), 12-21 15:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33964391|X336-witness|mit_preemptable|COMPLETED|0:0|01:20:56|01:30:00|2026-12-21T14:34:52|2026-12-21T15:55:48|0|node1460|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X336/witness/slurm-%j.out
+33964391.batch|batch||COMPLETED|0:0|01:20:56||2026-12-21T14:34:52|2026-12-21T15:55:48||node1460|4||118313732K||
+33964391.extern|extern||COMPLETED|0:0|01:20:56||2026-12-21T14:34:52|2026-12-21T15:55:48||node1460|4||||
+33964391.0|ps||COMPLETED|0:0|00:00:00||2026-12-21T15:44:45|2026-12-21T15:44:45||node1460|4||1676K||
+
+== Slurm log slurm-33964391.out (170373 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X336/witness/slurm-33964391.out
+host node1460 job 33964391 restart 0 start 2026-12-21T14:34:57-05:00 checkout 10c00ad25: bash ~/orcd/pool/orch/in/ORCH-X336-build-0936ddd3d4e4de0c3b6ebf52b09f203a784b616a.sh 0936ddd3d4e4de0c3b6ebf52b09f203a784b616a
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X336 0936ddd3d4e4de0c3b6ebf52b09f203a784b616a
+warning: QS/Lib/RankDiskOrder.lean:41:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:92:12: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskOrder.lean:143:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:143:57: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:192:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:199:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:202:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:213:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:227:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:246:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskChange.lean:186:42: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskChange.lean:283:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskChange.lean:473:37: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:33: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:71: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:87: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:475:41: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:49:39: `if_false` has been deprecated: Use `ite_false` instead
+warning: QS/Lib/RankDiskJet.lean:49:26: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:49:39: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:105:27: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:144:13: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskJet.lean:186:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskJet.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:197:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskJet.lean:199:10: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:243:52: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+warning: QS/Lib/RankDiskJet.lean:246:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:246:30: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:264:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:264:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:265:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructStep.lean:109:19: `MvPolynomial.coeff_zero` has been deprecated: Use `AddMonoidAlgebra.coeff_zero` instead
+warning: QS/Lib/RankDiskSelect.lean:32:17: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskSelect.lean:32:81: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskSelect.lean:48:17: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskSelect.lean:48:74: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskSelect.lean:96:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskSources.lean:71:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:72:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:73:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:74:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:78:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:79:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:80:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:81:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:85:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:86:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:87:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:88:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:92:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:93:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:94:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:95:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:99:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:100:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:101:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:102:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:106:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:107:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:108:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:109:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:125:76: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:306: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:346: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:133:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:134:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:135:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:139:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:142:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:143:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:144:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:148:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:151:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:152:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:153:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:157:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:160:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:161:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:162:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:166:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:169:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:170:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:171:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:175:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:178:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:179:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:180:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:184:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:286: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:306: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:346: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:187:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:188:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:189:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:193:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:196:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:197:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:198:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:202:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:205:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:206:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:207:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:211:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:214:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:215:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:216:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:220:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:223:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:224:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:225:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:229:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:232:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:233:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:234:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:236:0: automatically included section variable(s) unused in theorem `QS.RankDisk.cf_q_00`:
+warning: QS/Lib/RankDiskSources.lean:238:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:68: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:144: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:172: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:291: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:452: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:469: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:547: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:239:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:240:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:241:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:245:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:246:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:247:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:248:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:252:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:253:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:254:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:255:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:259:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:260:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:261:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:262:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:266:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:267:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:268:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:269:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:273:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:274:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:275:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:276:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:278:0: automatically included section variable(s) unused in theorem `QS.RankDisk.cf_lambda_00`:
+warning: QS/Lib/RankDiskSources.lean:280:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:172: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:452: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:469: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:547: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:281:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:282:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:283:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:287:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:288:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:289:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:290:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:294:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:295:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:296:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:297:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskReconstructInduction.lean:48:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:55:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:59:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:66:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:107:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:108:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:108:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:126:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:126:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:129:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:129:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:146:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:146:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:147:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:147:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:148:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:139:42: Variable name `hm` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Lib/RankDiskReconstructInduction.lean:344:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:347:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:340:34: Variable name `hm` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Lib/RankDiskReconstructInduction.lean:362:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:491:4: Unused tactic linter: `push_cast` does not change the goal.
+warning: QS/Lib/RankDiskReconstructJet.lean:43:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:45:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:45:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:46:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:46:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:51:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:51:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:56:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:56:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:58:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:62:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:66:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:72:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [6898/6935] Built QS.Statements.PressureP5Rigidity_witness (25s)
+✔ [6986/7015] Built QS.Lib.QuarticExampleChart (21s)
+✔ [6994/7017] Built QS.Lib.PressureInputFourth (18s)
+✔ [6998/7025] Built QS.Lib.ClockQuadraticExample (10s)
+✔ [7001/7025] Built QS.Proofs.QuarticExampleInputs (12s)
+✔ [7002/7025] Built QS.Lib.ClockLinearExample (6.9s)
+✔ [7003/7025] Built QS.Proofs.ClockQuadraticExampleSound (6.5s)
+✔ [7004/7031] Built QS.Proofs.ClockQuadraticExampleGeometry (8.5s)
+✔ [7011/7043] Built QS.Proofs.ClockQuadraticExampleInputs (8.6s)
+✔ [7077/7107] Built QS.Proofs.QuarticExampleHelix (28s)
+✔ [7193/7227] Built QS.Proofs.ClockLinearExampleSound (5.3s)
+✔ [7215/7235] Built QS.Proofs.ClockQuadraticExampleClocks (6.7s)
+✔ [7216/7235] Built QS.Proofs.ClockLinearExampleGeometry (8.8s)
+✔ [7219/7267] Built QS.Proofs.ClockLinearExampleInputs (12s)
+✔ [7243/7283] Built QS.Proofs.QuarticRigidityChart (7.1s)
+✔ [7248/7283] Built QS.Proofs.QuarticRigidityInputs (5.8s)
+✔ [7249/7283] Built QS.Proofs.QuarticRigidityRecode (6.0s)
+✔ [7252/7283] Built QS.Proofs.QuarticRigidityFifth (6.1s)
+✔ [7253/7283] Built QS.Proofs.QuarticRigidityColumns (5.7s)
+✔ [7256/7283] Built QS.Proofs.QuarticRigidityRecurrence (5.9s)
+✔ [7258/7283] Built QS.Data.QuarticRigidityFullLowerJets (325s)
+✔ [7260/7283] Built QS.Data.QuarticRigidityFullBasis (13s)
+✔ [7262/7283] Built QS.Proofs.QuarticRigidityFullLower (4.6s)
+✔ [7264/7283] Built QS.Proofs.QuarticExampleLower (6.1s)
+✔ [7266/7283] Built QS.Proofs.ClockLinearExampleChecks (593s)
+✔ [7268/7283] Built QS.Proofs.ClockLinearExample (6.1s)
+✔ [7272/7283] Built QS.Proofs.ClockQuadraticExampleChecks (4082s)
+✔ [7274/7283] Built QS.Proofs.PressureP5Rigidity_witness (6.5s)
+✔ [7276/7283] Built QS.Proofs.ClockQuadraticExample (8.5s)
+✔ [7282/7283] Built QS.Proofs.PressureP6Rigidity_witness (6.8s)
+Build completed successfully (7283 jobs).
+wall 4204.08 user 4933.33 sys 130.91 peak KiB 43753504
+warning: QS/Lib/RankDiskOrder.lean:41:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:92:12: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskOrder.lean:143:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:143:57: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:192:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:199:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:202:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:213:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskOrder.lean:227:57: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskOrder.lean:246:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskChange.lean:186:42: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskChange.lean:283:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskChange.lean:473:37: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:33: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:71: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:474:87: This simp argument is unused:
+warning: QS/Lib/RankDiskChange.lean:475:41: This simp argument is unused:
+warning: QS/Lib/RankDiskReconstructStep.lean:109:19: `MvPolynomial.coeff_zero` has been deprecated: Use `AddMonoidAlgebra.coeff_zero` instead
+warning: QS/Lib/RankDiskJet.lean:49:39: `if_false` has been deprecated: Use `ite_false` instead
+warning: QS/Lib/RankDiskJet.lean:49:26: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:49:39: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:105:27: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:144:13: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: QS/Lib/RankDiskJet.lean:186:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskJet.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:197:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskJet.lean:199:10: This simp argument is unused:
+warning: QS/Lib/RankDiskJet.lean:243:52: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+warning: QS/Lib/RankDiskJet.lean:246:6: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:246:30: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskJet.lean:264:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:264:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskJet.lean:265:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskSelect.lean:32:17: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskSelect.lean:32:81: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskSelect.lean:48:17: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+warning: QS/Lib/RankDiskSelect.lean:48:74: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskSelect.lean:96:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskSources.lean:71:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:71:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:72:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:73:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:74:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:78:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:78:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:79:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:80:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:81:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:85:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:85:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:86:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:87:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:88:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:92:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:92:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:93:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:94:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:95:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:99:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:99:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:100:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:101:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:102:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:106:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:245: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:106:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:107:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:108:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:109:2: Unused tactic linter: there are no goals left for `try norm_num`.
+warning: QS/Lib/RankDiskSources.lean:125:76: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:130:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:131:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:306: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:346: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:132:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:133:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:134:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:135:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:139:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:139:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:140:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:141:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:142:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:143:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:144:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:148:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:148:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:149:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:150:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:151:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:152:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:153:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:157:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:157:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:158:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:159:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:160:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:161:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:162:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:166:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:166:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:167:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:168:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:169:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:170:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:171:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:175:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:108: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:116: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:124: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:132: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:140: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:151: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:161: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:167: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:175:273: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:14: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:24: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:176:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:177:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:178:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:179:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:180:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:184:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:184:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:185:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:286: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:306: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:346: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:186:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:187:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:188:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:189:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:193:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:193:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:194:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:195:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:196:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:197:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:198:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:202:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:202:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:203:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:204:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:205:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:206:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:207:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:211:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:211:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:212:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:213:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:214:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:215:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:216:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:220:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:220:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:221:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:222:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:223:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:224:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:225:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:229:35: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:43: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:51: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:59: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:67: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:78: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:88: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:94: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:100: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:173: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:181: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:189: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:197: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:206: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:215: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:229:227: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:34: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:53: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:230:62: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:261: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:326: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:336: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:355: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:376: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:386: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:396: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:231:407: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:232:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:233:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:234:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:236:0: automatically included section variable(s) unused in theorem `QS.RankDisk.cf_q_00`:
+warning: QS/Lib/RankDiskSources.lean:238:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:68: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:144: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:172: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:291: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:452: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:469: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:547: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:238:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:239:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:240:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:241:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:245:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:245:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:246:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:247:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:248:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:252:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:252:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:253:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:254:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:255:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:259:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:259:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:260:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:261:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:262:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:266:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:266:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:267:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:268:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:269:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:273:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:273:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:274:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:275:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:276:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:278:0: automatically included section variable(s) unused in theorem `QS.RankDisk.cf_lambda_00`:
+warning: QS/Lib/RankDiskSources.lean:280:52: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:60: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:155: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:172: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:178: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:301: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:331: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:351: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:452: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:469: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:547: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:625: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:280:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:281:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:282:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:283:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskSources.lean:287:90: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:495: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:573: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:649: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:287:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:288:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:289:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:290:2: Unused tactic linter: `try` can be removed.
+warning: QS/Lib/RankDiskSources.lean:294:79: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:101: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:112: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:123: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:134: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:163: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:184: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:196: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:218: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:232: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:260: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:276: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:341: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:370: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:391: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:401: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:411: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:422: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:433: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:443: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:482: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:508: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:521: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:534: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:560: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:586: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:599: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:612: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:637: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:661: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:673: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:294:685: This simp argument is unused:
+warning: QS/Lib/RankDiskSources.lean:295:2: Unused tactic linter: there are no goals left for `try funext l`.
+warning: QS/Lib/RankDiskSources.lean:296:2: Unused tactic linter: there are no goals left for `try simp`.
+warning: QS/Lib/RankDiskSources.lean:297:2: Unused tactic linter: there are no goals left for `try ring`.
+warning: QS/Lib/RankDiskReconstructInduction.lean:48:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:55:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:59:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:66:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:107:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:108:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:108:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:126:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:126:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:129:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:129:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:146:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:146:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:147:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:147:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:148:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:139:42: Variable name `hm` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Lib/RankDiskReconstructInduction.lean:344:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:347:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:340:34: Variable name `hm` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Lib/RankDiskReconstructInduction.lean:362:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructInduction.lean:491:4: Unused tactic linter: `push_cast` does not change the goal.
+warning: QS/Lib/RankDiskReconstructJet.lean:43:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:45:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:45:41: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:46:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:46:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:51:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:51:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:56:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:56:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:58:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:62:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:66:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/RankDiskReconstructJet.lean:72:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'QS.PressureP5Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockDimension_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IndependentClockExclusion_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticExample.Lower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Quartic.Ellipse.fifth_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP6Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 24.88 user 3.35 sys 3.10 peak KiB 1480756
+X336 0936ddd3d4e4de0c3b6ebf52b09f203a784b616a passed
+rc=0 end 2026-12-21T15:55:47-05:00
+
