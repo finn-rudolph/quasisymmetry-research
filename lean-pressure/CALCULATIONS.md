@@ -552,3 +552,37 @@ The [key products](gen/pressure_quartic_keys.py) give the needed entries
 of the vector, longitudinal correction and Jacobian minors.
 [Projected row differences](gen/place_projection.py) feed
 `PressurePlace.Quartic.c43_identity`.
+
+## 23F. [Full speed with a quadratic wave](statements/FullSpeedTest.md)
+
+Run `swarm/sw run X329 lean-pressure/gen/full_speed.py` from the repository root.
+The [lower jets](QS/Data/FullSpeedLowerJets.lean) check all six P5 columns
+with both phases of the quadratic wave. Each degree shares one kernel
+reduction of the [recurrence](QS/Lib/ConicRecurrence.lean). The
+[generator](gen/conic_lower.py) supplies the reduced row in $K,η$ and
+the quotient by the conic equation. The rows retain the factor $K^{10}$
+and clear an integer denominator, so slot $(e,b)$ tests $K^{e-10}η^b$.
+
+Run `swarm/sw run X329 lean-pressure/gen/full_speed_pivots.py` after the jets,
+[19π's values](QS/Defs/ConicFifthValues.lean) and the [conversion](QS/Data/FullSpeedTestConvert.lean)
+and [pole tests](QS/Data/FullSpeedTestPole.lean) of the final arithmetic.
+The [pivot checks](QS/Data/FullSpeedPivots.lean) express fourteen solves
+and five consequences as integer combinations. The [generator](gen/full_speed_pivots.py)
+uses only earlier equations, the reciprocal relations, $B_{03}=0$, the
+specified row slots and, for the second wave branch, $j_2=0$.
+The ten early solves include $U=0$. Four later solves suffice because
+the terms involving $B_{13}$ or $B_{31}$ vanish once $U=B_{11}=0$.
+
+The [application](QS/Proofs/FullSpeedTest.lean) uses $6F=(2Q_4[-1]-A Q_4[-2])/ω^2$.
+Modulo $F$, the remaining inputs `rawD`, `Hreg`, `L83` are $30C_{42}[0]$,
+$9H$, $360L$. The kernel [changes the indices](QS/Lib/ConicFifth.lean)
+of the original numerators, so these checks refer directly to the
+polynomials of 19π. The [arithmetic exclusion](QS/Proofs/FullSpeedTestChain.lean)
+uses $H=0$ to eliminate the fourth pole before passing to the regular $L$.
+
+On the cluster, with cached imports and one Lean thread, Lake reported
+300 s for `FullSpeedLowerJets` and 14 s for `FullSpeedPivots`. The peak
+resident sizes of the two build commands were 22.5 GiB and 1.63 GiB.
+Separate profiler runs spent 295 s and 5.85 s in type checking.
+See [X329's measurements](../swarm/X329/result.md) for the revisions,
+commands and total times.

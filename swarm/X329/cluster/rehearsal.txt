@@ -1,0 +1,14 @@
+QS.FullSpeedTest_of
+  (checks3 :
+    (columnCheck pQ3 quotQ3 24 65556 3 0 (terminalO 3 (input Speed.full 3) (three Speed.full) 3) &&
+        columnCheck pC32 quotC32 24 20 3 2 (terminalO 3 (input Speed.full 3) (three Speed.full) 3)) =
+      true)
+  (checks4 :
+    (columnCheck pQ4 quotQ4 180 65556 4 0 (terminalO 4 (input Speed.full 4) (four Speed.full) 4) &&
+          columnCheck pC42 quotC42 60 20 4 2 (terminalO 4 (input Speed.full 4) (four Speed.full) 4) &&
+        columnCheck pC43 quotC43 180 20 4 3 (terminalO 4 (input Speed.full 4) (four Speed.full) 4)) =
+      true)
+  (slots : QS.ConicFifthSlots) : QS.FullSpeedTest
+'QS.FullSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall 13.53 user 12.23 sys 2.22 peak KiB 1776968
