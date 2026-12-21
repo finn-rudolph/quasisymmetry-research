@@ -1,0 +1,13 @@
+$ python t_witness.py
+A ~ 1.065284685272  om ~ 2.517207659837
+Riccati residual zero: True
+Q2   zero: True  
+C32  zero: True  
+Q3   zero: True  
+C42  zero: False (5 nonzero terms k^j w^e, e.g. k^0 w^0: -59.5409, k^1 w^1: -1.52352, k^2 w^0: 0.669311)
+C43  zero: False (5 nonzero terms k^j w^e, e.g. k^0 w^0: 1.2809, k^1 w^1: 2.7822, k^2 w^0: -2.55668)
+Q4   zero: False (7 nonzero terms k^j w^e, e.g. k^-2 w^0: -17.5265, k^-1 w^1: -2.5618, k^0 w^0: 196.222)
+pivots C21, C31, C41 zero: True True True
+without the cubic: Q2, C32, Q3 zero: True True True
+increments of the level-four rows match HasIncrementsOn.cubic: True True
+

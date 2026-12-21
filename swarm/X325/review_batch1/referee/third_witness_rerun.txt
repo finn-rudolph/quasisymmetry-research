@@ -1,0 +1,23 @@
+$ cd ~/Code/mhd && SW_CORES=12-13 SW_MEM_GB=3 swarm/sw run ORCH ~/Code/mhd_wt/X325-rev1/swarm/X325/third_witness.py   # the review copy has no .venv; swarm/X158, X151, X87 and qslib are identical in both trees (git diff 29e70de HEAD is empty for them)
+family 4/3 level 2 raw terms [('Q2', 23)]
+family 4/3 level 3 raw terms [('C32', 106), ('Q3', 186)]
+pivot ('Q2', 1, 1) b11 -32/9*om terms 0
+pivot ('C32', 1, 1) c21 -2 terms 1
+pivot ('Q2', 2, 0) b02 -32/9*om^2 terms 2
+pivot ('C32', 2, 0) b20 1/6*om terms 6
+pivot ('Q3', 2, 0) c12 -64/3*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 6
+pivot ('C32', 0, 0) I4 -1 terms 13
+pivot ('Q3', 0, 0) c30 -160/9*A*om^2 terms 12
+b11 0
+c21 0
+b02 989/404
+b20 545/202
+c12 -529/6464
+pp -444/101
+I4 231*101**(1/4)*sqrt(3)*89**(3/4)/71912
+c30 -125/6464
+All 27 raw slots vanish for ['C32', 'Q2', 'Q3']
+
+sha256 of these 19 lines:      4fb0d20865a65b6f00a8737f416c9c32ffd8a1545e4dc21d023dcec27ddeb3d0
+sha256 of the committed file:  4fb0d20865a65b6f00a8737f416c9c32ffd8a1545e4dc21d023dcec27ddeb3d0
