@@ -64,5 +64,6 @@ the remaining requirements of 41.
 ## Witness
 
 For the [varying-pressure example of B1](FillingBand.md#witness), for every
-$p_0\in\mathbb R$ the filling satisfies 45, has $J=(0,1/4)$, and strength varies
-on every surface. Thus every $t_1\in(0,1/4)$ meets the cutoff hypothesis.
+$p_0\in\mathbb R$ the filling satisfies the hypotheses of [`QS.Rigidity`](Rigidity.md),
+has $J=(0,1/4)$, and has varying strength on every surface. Thus every
+$t_1\in(0,1/4)$ meets the cutoff hypothesis.

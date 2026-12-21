@@ -1,6 +1,6 @@
 # How the pressure theorem fits together
 
-[45, Rigidity](statements/Rigidity.md) allows constant strength on a flux
+[`QS.Rigidity`](statements/Rigidity.md) allows constant strength on a flux
 surface. The [assembly](QS/Proofs/RigidityAssembly.lean) first finds an
 inner solid where strength varies on every regular surface. There
 [41, Angular rigidity](statements/AngularRigidity.md) supplies a circle
@@ -32,7 +32,7 @@ flowchart TD
   extend["B4 · Continue across constant-strength surfaces"]
   marking["B5 · Preferred marking and phase"]
   profile["B6 · Force-free profile"]
-  result["45 · Rigidity"]
+  result["QS.Rigidity"]
 
   charts --> defect & core
   defect --> core & join & formal

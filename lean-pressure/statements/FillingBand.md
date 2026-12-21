@@ -2,7 +2,7 @@
 
 **Exact source.** [P1, B1](../../rounds/R25/rigidity_formalization/plan.md),
 [M274 review, items 4, 6 and 7](../../swarm/M274/REVIEW.md#comparison-with-the-proved-results),
-[45, primitive representations](Rigidity.md#primitive-representations) and
+[primitive representations in `QS.Rigidity`](Rigidity.md#primitive-representations) and
 [01, setting](JointBoozerAtlas.md#setting). This supplies the leafwise pressure
 condition in [fc0f10e6](../../knowledge/graph/fc0f10e6.md).
 
@@ -35,5 +35,5 @@ For every real $p_0$, take
 $$
  B=-2Rz\,e_R+e_\varphi/R+(4(q-1)+2z^2)e_z,\qquad p=p_0-10s.
 $$
-This is a quasisymmetric filling in the sense of 45, with
+This is a quasisymmetric filling in the sense of `QS.Rigidity`, with
 $\nabla p\ne0$ everywhere on $V$.

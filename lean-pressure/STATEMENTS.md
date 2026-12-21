@@ -22,8 +22,8 @@ The last proof revision also contains the associated witnesses. Numbers stay fix
 | 25 | `ClockCurveExclusion` | `431c975d402e` | 25E, 25C and 25F in [29′](statements/PressureP5Rigidity.md) |
 | 26 | `CubicFirstExclusion` | `431c975d402e` | [26′](statements/CubicFirstConic.md) and 23H in 29′ |
 | 29 | `PressureP6Rigidity` | `431c975d402e` | [29′](statements/PressureP5Rigidity.md) with [P6 ⇒ Π](QS/Proofs/PressureP6Pi.lean) |
-| 43 | `ForceFreeProfile` | `431c975d402e` | [B6](QS/Proofs/ProfileForceFreeAssembly.lean) in 45 |
-| 44 | `PressureRigidity` | `431c975d402e` | [45, Rigidity](statements/Rigidity.md) |
+| 43 | `ForceFreeProfile` | `431c975d402e` | [B6](QS/Proofs/ProfileForceFreeAssembly.lean) in `QS.Rigidity` |
+| 44 | `PressureRigidity` | `431c975d402e` | [`QS.Rigidity`](statements/Rigidity.md) |
 
 ## Current files
 
@@ -98,7 +98,7 @@ The last proof revision also contains the associated witnesses. Numbers stay fix
 | `QS/Defs/FrontierErrors.lean` | `QS.FlatCollar.Signal`, `Modes`, `Bound`, `ModeBound`, `ScalarBound`, `VectorBound`, `modesOf`, `SmoothSubstitution`, `DisplacedEvaluation`, `ClosureRules` | M280 proofs/B4.5 §3, `statements/FlatFrontierEstimates.md` | careful (C) | frozen 2026-12-20, [FAITHFUL](../swarm/X317/REVIEW.md) at 44a5e72 | 85a9fccd12f2c1753c3a5338c9aadd01b248353b4f059157d8f67fe824bd1df1 |
 | `QS/Statements/FlatFrontierEstimates.lean` | `QS.FlatFrontierEstimates` | `statements/FlatFrontierEstimates.md`, M280 proofs/B4.5 §§1–3 [cb833b77] | careful (C) | frozen 2026-12-20, [FAITHFUL](../swarm/X317/REVIEW.md) at 44a5e72 | 74fdf1e48cf74d7de6837335a79b5a90c463cae76d779b5533ea94387f9235dd |
 | `QS/Statements/FlatFrontierEstimates_witness.lean` | `QS.FlatFrontierEstimates_witness` | `statements/FlatFrontierEstimates.md`, M186 [0eb11dc3] | careful (C) | frozen 2026-12-20, [FAITHFUL](../swarm/X317/REVIEW.md) at 44a5e72 | 3a5cb3353df959cb4721cca90a42e788d8cce194372823ef0dada723011f18f1 |
-| `QS/Statements/QuasisymmetricMarking.lean` | `QS.QuasisymmetricMarking` | `statements/QuasisymmetricMarking.md`, [fc0f10e6], 45 conclusions 4 and 5 | careful (B5) | frozen 2026-12-20, [FAITHFUL](../swarm/X316/REVIEW.md) at ef144ed | ee5ba3bb0ffa13acdf96f70009bf5a9bda9b8c05ca491929643d1f012cac00ce |
+| `QS/Statements/QuasisymmetricMarking.lean` | `QS.QuasisymmetricMarking` | `statements/QuasisymmetricMarking.md`, [fc0f10e6], conclusions 4 and 5 of `QS.Rigidity` | careful (B5) | frozen 2026-12-20, [FAITHFUL](../swarm/X316/REVIEW.md) at ef144ed | ee5ba3bb0ffa13acdf96f70009bf5a9bda9b8c05ca491929643d1f012cac00ce |
 | `QS/Statements/QuasisymmetricMarking_witness.lean` | `QS.QuasisymmetricMarking_witness` | `statements/QuasisymmetricMarking.md`, resonant and force-free fillings | careful (B5) | frozen 2026-12-20, [FAITHFUL](../swarm/X316/REVIEW.md) at ef144ed | 6361aa65f98f5d14e624f37d16bbc1bf7994c4d602297c25d0ce1c4628078502 |
 | `QS/Defs/RegularBand.lean` | `QS.IsRegularBand`, `HasJointCharts`, `HasAngularLeaves`, `IsBandInterval`, `IsJointFamily`, `changeAngles`, `HasJointAtlas`, `HasFamilyPhase`, `HasFixedPhaseLine` | [5a3f3149], X162/geometry §1, X145/surface §1 | careful (01–03) | frozen 2026-12-14, [FAITHFUL](../swarm/X172/REVIEW.md) at 47742aeb50 | 0b1e6a9d3b2cb763ce4d8e9778a08cd37cc9177eaad58ef8a7882d49f7115a3a |
 | `QS/Statements/JointBoozerAtlas.lean` | `QS.JointBoozerAtlas` | [5a3f3149], X162/geometry §1, X145/surface §1, Q5 §1 | careful (01) | frozen 2026-12-14, [FAITHFUL](../swarm/X172/REVIEW.md) at 47742aeb50 | aa91827d765872db3697033336d0a8c252db49de6fc6b319f3d559c4f722d3ac |

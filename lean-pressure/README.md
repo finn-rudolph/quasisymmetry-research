@@ -104,7 +104,7 @@ the generic proof writer and proof referee instructions.
 
 ## Checking the top theorem
 
-From `lean-pressure/`, build [45](QS/Statements/Rigidity.lean) and
+From `lean-pressure/`, build [`QS.Rigidity`](QS/Statements/Rigidity.lean) and
 [its witness](QS/Statements/Rigidity_witness.lean) with
 
 ~~~sh
