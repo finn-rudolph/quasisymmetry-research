@@ -1,0 +1,6 @@
+BASIS (g2, 4 elements, eliminating 3); input sha256 26425ca4cba57ba1; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.03 GB
+mu-poly degree 11; factor degrees [(2, 1), (2, 1), (7, 1)]
+
+real	0m0.237s
+user	0m0.141s
+sys	0m0.066s

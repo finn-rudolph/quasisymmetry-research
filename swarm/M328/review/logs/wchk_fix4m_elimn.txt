@@ -1,0 +1,7 @@
+built 0.7s; 48 parts
+odd parts not vanishing on Fix: []
+equations 24
+linear elimination: solved 17, residual 4, 0.1s
+[wchk N=4 T=j2/7 sign=- n=sym p=65537 mode=fixelim:n rows=QCMN] vars 7 msolve 1.0s BASIS (g2, 5 elements, eliminating 6); input sha256 d56c8605d133cf53; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.04 GB
+   n-poly: 1*n^44+928*n^40+8669*n^36+36255*n^32+58421*n^28+44689*n^24+30765*n^20+59583*n^16+7396*n^12+12802*n^8+47830*n^4+43264
+VERDICT NOT UNIT (consistent)

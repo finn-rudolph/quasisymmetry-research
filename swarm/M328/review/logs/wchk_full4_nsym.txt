@@ -1,0 +1,9 @@
+built 0.6s; 48 parts
+equations 48
+linear elimination: solved 33, residual 4, 0.5s
+[wchk N=4 T=2/7 sign=+ n=sym p=65537 mode=full rows=QCMN] vars 7 msolve 1.4s BASIS (g2, 34 elements); input sha256 686809b786f7dbe1; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.04 GB
+VERDICT NOT UNIT (consistent)
+
+real	0m1.721s
+user	0m1.612s
+sys	0m0.068s

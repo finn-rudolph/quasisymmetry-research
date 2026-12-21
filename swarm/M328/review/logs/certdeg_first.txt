@@ -1,0 +1,15 @@
+D=8: 110 rows x 165 columns; g-degrees of the curves: {'N3i': 21, 'M4r': 22, 'N4i': 25, 'M5r': 35, 'N5i': 35}
+rank 101; |S| = 101, |C| = 101, constant column in C: True
+rows of S per curve: {'N3i': 35, 'M4r': 34, 'N4i': 18, 'M5r': 10, 'N5i': 4}
+degree bound for det and adjugate entries: 2423 ; evaluation points: 2435
+2435 evaluations 4.7s
+deg det A_{S,C}(g) = 1870
+max degree of the adjugate entries y_s = det * x_s: 1849
+gcd(det, all y_s): degree 1454
+reduced certificate: d(g) = sum c_s(g) m_s f_s with deg d = 416 and max deg c_s = 395
+factor degrees of d(g): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 2), (1, 2), (1, 7), (1, 14), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 3), (2, 5), (3, 1), (9, 2), (24, 1), (43, 1), (74, 1), (86, 1), (112, 1)]
+total 12.7s
+
+real	0m12.933s
+user	0m12.860s
+sys	0m0.054s

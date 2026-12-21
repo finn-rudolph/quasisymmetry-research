@@ -1,0 +1,9 @@
+g=4/49 p=65537
+n: independent degree 11, lane degree 11, equal (monic): True
+b02: independent degree 11, lane degree 11, equal (monic): True
+g=-4/49 p=65537 (sign -)
+n: independent degree 11, lane degree 11, equal (monic): True
+b02: independent degree 11, lane degree 11, equal (monic): True
+g=9/25 p=65521
+n: independent degree 11, lane degree 11, equal (monic): True
+b02: independent degree 11, lane degree 11, equal (monic): True

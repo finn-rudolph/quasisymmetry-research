@@ -1,0 +1,29 @@
+== guard 88*g**2-74*g-13
+p=65537 g0=46493 T0=30209 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65537 g0=46493 T0=35328 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65357 g0=33465 T0=22821 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65357 g0=33465 T0=42536 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+== guard 6*g**2+5*g+2
+p=65393 g0=50412 T0=24852 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65393 g0=50412 T0=40541 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65309 g0=27803 T0=26298 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65309 g0=27803 T0=39011 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+== guard 2*g**2+5*g+4
+p=65437 g0=45877 T0=31493 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65437 g0=45877 T0=33944 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65381 g0=17507 T0=14638 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65381 g0=17507 T0=50743 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+== guard 46*g**2-279*g-28
+p=65537 g0=19600 T0=140 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65537 g0=19600 T0=65397 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65537 g0=16024 T0=16974 order 5: UNIT  residual 5 eqs in 4 vars  3.5s
+p=65537 g0=16024 T0=48563 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65521 g0=38420 T0=605 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65521 g0=38420 T0=64916 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+== guard 38*g**2-1593*g-146
+p=65537 g0=63971 T0=30310 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65537 g0=63971 T0=35227 order 5: UNIT  residual 5 eqs in 4 vars  3.3s
+p=65497 g0=22825 T0=25013 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65497 g0=22825 T0=40484 order 5: UNIT  residual 5 eqs in 4 vars  3.2s
+p=65497 g0=3071 T0=18954 order 5: UNIT  residual 5 eqs in 4 vars  3.4s
+p=65497 g0=3071 T0=46543 order 5: UNIT  residual 5 eqs in 4 vars  3.3s

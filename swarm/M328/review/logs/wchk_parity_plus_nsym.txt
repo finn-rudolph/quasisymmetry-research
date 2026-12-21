@@ -1,0 +1,11 @@
+built 1.2s; 58 parts
+R 0:.r.i 1:+r-i 2:+r-i 3:+r-i 4:+r-i 5:+r-i
+Q 0:+r-i 1:+r-i 2:+r-i 3:+r-i 4:+r-i 5:+r-i
+C 0:+r-i 1:+r-i 2:+r-i 3:+r-i 4:+r-i 5:+r-i
+M 0:+r-i 1:+r-i 2:+r-i 3:+r-i 4:+r-i 5:+r-i
+N 0:-r+i 1:-r+i 2:-r+i 3:-r+i 4:-r+i 5:-r+i
+parts without definite parity: []
+
+real	0m2.120s
+user	0m1.951s
+sys	0m0.125s
