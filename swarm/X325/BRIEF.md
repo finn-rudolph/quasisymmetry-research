@@ -22,8 +22,8 @@ Further sources:
 - M279's `REVIEW.md`, Important 1, on branch `M279`.
 
 **Decisions already taken** (the user, 21 Dec):
-- X313's shorter ending is formalized now. The user aims to have it done in about 12 h, so proof writers start as
-  soon as statements freeze.
+- X313's shorter ending is formalized now. Proof writers start as soon as statements freeze. Take the time the
+  statements need: there is no deadline.
 - 19π's statement must not depend on how it is proved: route (b) is planned, with route (a) as the fallback.
 - 23F, 23H and 19π assume `CompatibleOn` (b₀₃ = 0), as 29 does.
 - 19 stays as it is. 30's statement is unchanged. Every frozen row stays unchanged: where a frozen statement looks
