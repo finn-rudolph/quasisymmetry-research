@@ -21,6 +21,17 @@ modulo k² + k⁻² + z² − 2A and the k, ω reciprocal relations. The
 [generator](gen/conic_lower.py) supplies one quotient per entry.
 Replay with `swarm/sw run X328 lean-pressure/gen/conic_lower.py`.
 
+[Coefficient extraction](QS/Lib/ConicSlots.lean) reads shift 10 as
+the constant term. The [eleven pivots](QS/Data/ThirdSpeedPivots.lean)
+give the four inputs of the terminal certificate by checked integer
+linear combinations. The [application](QS/Proofs/ThirdSpeedExclusion.lean)
+uses seven pivots from P4 and four more from P5. The
+[generator](gen/conic_pivots.py) first checks all sixteen of X158 C
+with B₀₃ free, then repeats the elimination without solving for U,
+B₂₁, B₁₃, B₃₁ or B₄₀. Replay with
+`swarm/sw run X328 lean-pressure/gen/conic_pivots.py` using the
+committed ThirdSpeedExclusionConvert inputs.
+
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
 [`QuarticRigidity_of`](QS/Proofs/QuarticRigidity.lean) applies 22 to the
