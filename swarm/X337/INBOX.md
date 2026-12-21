@@ -10,3 +10,6 @@ X337/top 33964664 timed out at [12138/12143] with no error. Standby 33974470 (sa
 
 ## ORCH 16:40 · X337/top 33974470
 Not stalled. At 21 min Lake is at [14334/14343]. It has built HalfSpeedTest (66 s), PressureP5Rigidity (65 s) and DefiniteCircle (84 s). The rest is the chain up to PressureRigidity and Rigidity, then the axiom step.
+
+## ORCH 16:53
+X337/top 33974470 PASSED: all eight roots use the standard axioms. Log: rounds/R25/cluster_out/X337_top/ on swarm. Finish result.md (with the closures) and end; your proof review starts when you end.

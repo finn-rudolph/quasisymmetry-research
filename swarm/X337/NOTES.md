@@ -1,4 +1,4 @@
-STATUS 16:40 | now: X337/top 33974470 building the top theorems | since last: 29′ and 30 compiled, Lake 14334/14343 | next: verify completion and all eight axiom lists
+STATUS 16:54 | now: complete | since last: 33974470 passed with standard axioms on all eight roots | next: ORCH proof review
 
 Lean proofs committed on X337 at 13b9d13. No other Lean edits. No GAP
 identified. PressureP5Rigidity.of_companions takes all nine proofs for
@@ -55,3 +55,6 @@ keep it running as planned.
 as it schedules further dependencies. The first job was 5 short of
 the displayed count, with further work still to be scheduled. The
 retry has built both edited proofs. Need the final build and axioms.
+
+16:53. The integrated check passed. The log is on swarm at 7d25dda.
+The final account and closure table are in result.md. No jobs remain.
