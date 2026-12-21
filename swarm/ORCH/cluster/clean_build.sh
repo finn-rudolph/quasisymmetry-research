@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
 # Clean build (orchestrator): build targets from no QS cache at all, as an outside checker would, and time it.
-#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>" ["<more targets>" "<more roots>"]
-# The second list is built after the timed build of the first, in the same project, and checked the same way.
+#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>" [audit]
+# With "audit", the package's own check.sh follows the timed build in the same project: it builds all of QS and
+# checks the register and the axioms of every statement. The archive then needs lean/check.{py,sh} and lean/check_tests.
 # Runs from the cluster checkout. The archive is ../in/ORCH-<tag>-<rev>.tar (git archive <rev> lean-pressure).
 # Only Mathlib is prebuilt (its package directory is linked). A fresh project per Slurm job in
 # ~/orcd/pool/orch/out/ORCH/<tag>/project-<job>. A restart after preemption continues in it and says so: its
 # wall time then is not that of one clean build. Lake builds as many modules at a time as the job has cores.
-# Writes <log>.build (Lake), <log>.tsv (every 20 s: pid, module, elapsed s, CPU s, RSS KiB, peak KiB), <log>.<list>.axioms.
+# Writes <log>.build (Lake), <log>.tsv (every 20 s: pid, module, elapsed s, CPU s, RSS KiB, peak KiB), <log>.top.axioms, <log>.check.
 set -euo pipefail
 rev=$1 tag=$2
 read -ra targets <<<"$3"
 read -ra roots <<<"$4"
-read -ra more <<<"${5:-}"
-read -ra moreroots <<<"${6:-}"
 [[ $rev =~ ^[0-9a-f]{40}$ && $tag =~ ^[A-Za-z0-9_-]+$ && ${#targets[@]} -gt 0 && ${#roots[@]} -gt 0 ]]
 job=${SLURM_JOB_ID:?} restart=${SLURM_RESTART_COUNT:-0}
 archive=$PWD/../in/ORCH-$tag-$rev.tar
@@ -66,11 +65,11 @@ axioms() {  # <name> <number of targets> <targets and roots>: standard axioms at
 }
 axioms top ${#targets[@]} "${targets[@]}" "${roots[@]}"
 echo "ORCH $tag $rev top targets passed"
-if (( ${#more[@]} )); then
-    /usr/bin/time -f 'rest: wall %e user %U sys %S peak KiB %M' lake build "${more[@]}" >"$log.rest.build" 2>&1 ||
-        { grep -A3 -E '^error|✖' "$log.rest.build" | head -60; exit 1; }
-    tail -2 "$log.rest.build"
+if [[ ${5:-} == audit ]]; then
+    /usr/bin/time -f 'audit: wall %e user %U sys %S peak KiB %M' ./check.sh >"$log.check" 2>&1 || rc=$?
+    tail -40 "$log.check"
     echo "$(built) QS modules built"
-    axioms rest ${#more[@]} "${more[@]}" "${moreroots[@]}"
+    if (( rc != 0 )); then grep -A3 -E '^error|✖' .lake/check/build.log | head -60; exit "$rc"; fi
+    grep -qx '  PASS' "$log.check"
 fi
 echo "ORCH $tag $rev passed"
