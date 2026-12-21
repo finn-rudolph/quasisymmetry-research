@@ -69,9 +69,11 @@ def consts : List ℕ := [2, 3, 4, 5] ++ (List.range 57).map (7 + ·)
 
 def sig : CPoly := [(-1, 256 ^ 1 + 256 ^ 6)]
 
+/-- Omit the Aω term at full speed. A literal zero term can survive
+the sparse polynomial operations and prevent the final zero check. -/
 def tau (s : Speed) : OTab :=
-  cstO s.den [(-(s.den : ℤ), 256 ^ 1 + 256 ^ 1 + 256 ^ 2), (s.den, 256 ^ 4),
-    ((s.den : ℤ) - s.num, 256 ^ 2 + 256 ^ 5)]
+  cstO s.den ((-(s.den : ℤ), 256 ^ 1 + 256 ^ 1 + 256 ^ 2) :: (s.den, 256 ^ 4) ::
+    if s.den = s.num then [] else [((s.den : ℤ) - s.num, 256 ^ 2 + 256 ^ 5)])
 
 variable {d : PressureData} {J : Set ℝ} {s : Speed} {A w l₀ U V : ℝ}
 
@@ -178,14 +180,14 @@ theorem rep_tau (h : Arc d J s A w l₀ U V) (m : ℕ) :
     Rep (vars d A w U V) J m (Pressure.axial d.τ) (tau s) := by
   apply rep_axial
   intro l hl
-  simp only [val, eval_cons, eval_nil, mono_add_unit _ (256 ^ 1 + 256 ^ 1) 2 (by decide),
-    mono_add_unit _ (256 ^ 1) 1 (by decide), mono_add_unit _ (256 ^ 2) 5 (by decide), mono_unit]
   rw [(h.conic.2.2.2.2 l hl).2.2]
-  have hden : (s.den : ℝ) ≠ 0 := by cases s <;> norm_num [Speed.den]
-  simp only [vars, Speed.ratio, PressureData.kSq, div_eq_mul_inv, ← inv_pow]
-  norm_num
-  field_simp
-  ring
+  split <;>
+    simp only [val, eval_cons, eval_nil,
+      mono_add_unit _ (256 ^ 1 + 256 ^ 1) 2 (by decide), mono_add_unit _ (256 ^ 1) 1 (by decide),
+      mono_add_unit _ (256 ^ 2) 5 (by decide), mono_unit]
+  all_goals
+    cases s <;> norm_num [Speed.ratio, Speed.den, Speed.num, vars, PressureData.kSq,
+      div_eq_mul_inv, ← inv_pow] at * <;> ring
 
 end
 

@@ -1,0 +1,81 @@
+X333 at 3c65b533c4714e5596af023eab28f9e9f6d94111
+Workstation. Cached incremental builds one target at a time.
+Target wall_s user_s sys_s peak_KiB, /usr/bin/time on swarm/sw lean-pressure X333 lake build TARGET
+Most steps predate the final assembly and are recorded on their first successful build.
+These measurements include the Lake invocation. They are not clean project timings.
+QS.Data.FifthActual 3.28 2.90 1.37 1477696
+QS.Data.FifthEntries 6.23 6.80 1.81 1498684
+QS.Data.FifthInputs1 34.33 51.75 3.96 2807540
+QS.Data.FifthInputs2 45.66 68.64 6.06 3533896
+QS.Data.FifthKinematics1 47.14 40.28 6.65 2509536
+QS.Data.FifthKinematics2 59.30 48.84 8.73 2685748
+QS.Data.FifthScalarsFull 20.24 10.60 4.70 1863088
+QS.Data.FifthScalarsHalf 11.86 10.13 2.05 1912992
+QS.Data.FifthSlots1 231.26 200.71 34.79 3319920
+QS.Data.FifthSlots2 174.09 152.74 24.41 3425800
+QS.Data.FifthStencil 86.98 113.85 2.91 2109548
+QS.Data.FifthSumB 9.61 8.07 2.86 1715544
+QS.Data.FifthSumH 9.58 7.65 2.07 1906076
+QS.Data.FifthSumL 10.24 13.02 3.61 2242448
+lake lean scratch/X333Axioms.lean on the final conditional proof
+module
+import QS.Proofs.FifthApply
+import QS.Data.FifthSumH
+import QS.Data.FifthSumL
+import QS.Data.FifthSumB
+import QS.Proofs.FifthTransfer
+#print axioms QS.Fifth.from_shapes
+#print axioms QS.Fifth.Arithmetic.Speed1.base_of_shape
+#print axioms QS.Fifth.Arithmetic.Speed2.base_of_shape
+#print axioms QS.Fifth.Arithmetic.Speed1.H.conclude
+#print axioms QS.Fifth.Arithmetic.Speed1.L.conclude
+#print axioms QS.Fifth.Arithmetic.Speed2.B.conclude
+#print axioms QS.Conic.four_ok
+'QS.Fifth.from_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.base_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed2.base_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.H.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed1.L.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Fifth.Arithmetic.Speed2.B.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Conic.four_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 4.58 user 2.87 sys 2.19 peak KiB 1462176
+swarm/sw run X333 swarm/X333/audit.py
+446 register rows. Frozen hashes and fifth data checked.
+Forbidden check passed on 47 modules.
+117 project imports. Retired: []
+wall 2.42 user 2.24 sys 0.13 peak KiB 88452
+swarm/sw run X333 swarm/X333/preflight.py
+full 12 displacement parts agree
+half 12 displacement parts agree
+wall 6.08 user 5.13 sys 0.26 peak KiB 124412
+bash swarm/X333/cluster/rehearse.sh
+'_private._unknown.0.QS.rehearse' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 11.78 user 16.35 sys 2.49 peak KiB 1856652
+swarm/sw run X333 swarm/M173/review/lint64.py lean-pressure/QS/Data/Fifth*.lean
+lean-pressure/QS/Data/FifthActual.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthBridgeFull.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthBridgeHalf.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthEntries.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthInputs1.lean: 3119 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 1093 distinct, 944 >= 2^64 in 103 low-64 classes (largest 85)
+lean-pressure/QS/Data/FifthInputs2.lean: 7307 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 1342 distinct, 1147 >= 2^64 in 114 low-64 classes (largest 85)
+lean-pressure/QS/Data/FifthKinematics1.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthKinematics2.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthScalarsFull.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthScalarsHalf.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthShapeFull.lean: 946 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 11; 0 with valuation >= 32
+    codes: 2433 distinct, 1966 >= 2^64 in 405 low-64 classes (largest 60)
+lean-pressure/QS/Data/FifthShapeHalf.lean: 2501 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 13; 0 with valuation >= 32
+    codes: 5186 distinct, 3445 >= 2^64 in 817 low-64 classes (largest 60)
+lean-pressure/QS/Data/FifthSlots1.lean: 5882 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 2165 distinct, 1944 >= 2^64 in 201 low-64 classes (largest 110)
+lean-pressure/QS/Data/FifthSlots2.lean: 2795 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 880 distinct, 730 >= 2^64 in 101 low-64 classes (largest 40)
+lean-pressure/QS/Data/FifthStencil.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean-pressure/QS/Data/FifthSumB.lean: 97 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 9; 0 with valuation >= 32
+    codes: 14 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean-pressure/QS/Data/FifthSumH.lean: 42 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 5; 0 with valuation >= 32
+    codes: 11 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean-pressure/QS/Data/FifthSumL.lean: 96 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 8; 0 with valuation >= 32
+    codes: 16 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
