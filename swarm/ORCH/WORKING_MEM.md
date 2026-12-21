@@ -146,7 +146,7 @@ audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merg
 34. **04:19, the redundancy census** (the user: an agent, not a lane; no brief, row or referee): Opus xhigh via the Agent tool,
    cores 0-3, 3 GB, about 4 h. It writes only `rounds/R25/lean_redundancy_census/` (README.md first) and SUB/OUT rows of
    `ORCH/census` in JOBS; it makes no commits (commit its directory when it reports). It reads the verified cache 33884030 and
-   never builds in it.
+   never builds in it. The user (04:22): readability is a goal in its own right, not "only" (the agent told).
 
 ## After every compaction or restart
 
