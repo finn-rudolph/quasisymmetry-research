@@ -4,7 +4,7 @@
 `swarm/M332/`.
 
 **Starting point:** `swarm` after the merge of the integration branch `int-end`, which joined X328 (26C), X329
-(23F), X330 (23H) and X333 (19π). All four are proved with the standard axioms, and three proof reviews are
+(23F), X330 (23H) and X333 (19π). All four are proved with the standard axioms, and all four proof reviews are
 ACCEPTED. Each review lists optional simplifications. Your task is to carry them out, check that they are sound, and
 leave the four proofs shorter and easier to read. Readability counts as a goal in its own right, next to speed.
 
@@ -21,7 +21,12 @@ leave the four proofs shorter and easier to read. Readability counts as a goal i
 4. **Smaller items** from the same reviews: `ConicFifth` imports `CertLayout` instead of `CertStep`; one `eval_below`
    for the first five coordinates of `unitPoint` (used by 26C, 23H and 23F's `rawF`); one shared definition of the
    four late slot choices in the full- and half-speed generators.
-5. **The simplifications of [X333 REVIEW](../X333/REVIEW.md)** for 19π, if it lists any worth taking.
+5. **19π**, from [X333 REVIEW](../X333/REVIEW.md) "Integration and simplifications": once 23F and 23H are checked on
+   the combined tree, retire the unused regular evaluators (`ConicFifthSlotsFull`, `ConicFifthSlotsHalf`,
+   `ConicFifthSlotsEval`, `projected_eval.py`) with their register and replay entries; share repeated numerators in
+   `fifth_projection.py`; drop `Recode.Chart.pos` and `Affine.Tag.A` if unused; narrow the M330 imports of
+   `ConicFifth` and `FifthArithmetic`; join the two 19π sections of `CALCULATIONS.md` and remove the stale claim
+   there.
 6. **The Jacobian cutoff** ([X328's jac.patch](../X328/cluster/jac.patch), measured in X328/jac: 713 s and 62 GB
    against 1,124 s and 100 GB on the third-speed jets). `QS.Lib.PressureInputShape` has 2,138 importers, so this
    needs a coordinated rebuild. Prepare it as the **last, separate commit**: list the heavy modules it rebuilds and
