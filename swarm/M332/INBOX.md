@@ -15,3 +15,6 @@ after preemption.
 Make the trace removal tolerant (remove it if present) and resubmit through a new REQ row. The retired modules then
 build from scratch in "before", which also shows what they cost a full `lake build`. The private copy can be reused
 as it is: Lake rebuilds whatever has no trace.
+
+## ORCH 12:50
+M332/build was resubmitted as job 33952899 at 4d6f6cc, with the driver and target list staged together. All hashes match.

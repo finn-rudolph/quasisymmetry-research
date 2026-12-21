@@ -1,4 +1,4 @@
-STATUS 12:41 | now: URGENT: REQ build (resubmission at 4d6f6cc: job 33950535 failed in my driver's trace check, fixed) | since last: result.md drafted, jac rebuild list | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
+STATUS 12:51 | now: waiting for M332/build job 33952899 (submitted 12:41 at 4d6f6cc) | since last: driver fixed and resubmitted | next: cluster times into result.md and CALCULATIONS.md, jac patch as last lean-pressure commit
 
 # M332 notes
 
