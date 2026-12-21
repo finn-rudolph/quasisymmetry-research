@@ -228,9 +228,6 @@ Details and limits: `rules/CLUSTER.md`.
 3. Submit from that checkout:
    `mkdir -p ../out/<lane>/<REQ> && sbatch -p mit_preemptable -c <n> --mem=<m>G -t <hh:mm:ss> -J <lane>-<req>
    -o ../out/<lane>/<REQ>/slurm-%j.out swarm/ORCH/cluster/shell_job.sbatch <lane> '<the request's command>'`.
-   **`mit_preemptable` is the default** (the user, 21 Dec 08:25); use `mit_normal` only for a stated reason. Never
-   move a pending job there to jump a queue: on 21 Dec two 192 GiB jobs moved there got a start estimate four days
-   out, while the preemptable partition had about 19,900 idle cores.
    The job runs in the conda env `qs` (Singular, python-flint; FLINT headers: `export CPATH=$CONDA_PREFIX/include
    LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib` in the command). The wrapper sets
    `OMP_WAIT_POLICY=PASSIVE` (msolve needs it). Set the policy for every submission: a Dixon lifting job not run by

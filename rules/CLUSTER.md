@@ -26,8 +26,6 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
 
 - `mit_preemptable`: 1024 cores and 4 TB per user, at most 48 h, nodes up to about 1.5 TB. A preempted job restarts
   from scratch unless it checkpoints. The default for our jobs.
-- `mit_normal`: 96 cores, 386 GB, 12 h per user, never preempted, but its queue can take days: check
-  `squeue --start -j <id>` after submitting.
 - At most 256 queued or running jobs per user, array tasks counted: split censuses into waves (`index_wave.sh`).
 - Running jobs share 4 TB of memory per user, so a large request delays the other lanes' jobs. The cluster costs no
   money; the cost is the user's fair share.
