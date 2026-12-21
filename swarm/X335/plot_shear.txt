@@ -1,0 +1,12 @@
+Selected stable (9, 12, 1.72, 30, 10, 176, 68, 120, 0.7) terminal v 0.025 amplitude 0.0008333333333333333
+Using data_shear_stable.npz 3934458ea12ed2964638b83b74c477ff873850d0fc7ad96b6f99c90be512b3e1
+min s_v on grid = 0.935878349; end s = [0.024103580, 0.025770247]
+Sampled 7 flux tori. Rendering at true scale.
+Pressure drop 0.0004090442746, maximum transform 1.027619856, largest positive pressure increment 5.48e-21
+Sample extrema of zeta -0.06796216075, 1.234e-18. The flat entrance is below floating point precision.
+s=0.0075 outboard radius [1.3479121387, 1.3482370512], span 0.000324912
+s=0.0150 outboard radius [1.3614006724, 1.3631487411], span 0.001748069
+s=0.0225 outboard radius [1.3744476788, 1.3771719237], span 0.002724245
+Figure shear_surfaces.png 3dfbe086d09e3711edd8484c440651091a0263ae10532035b3c7a326248bb36d
+Vector labels and sections shear_surfaces.pdf 7f1cbf7a21c2dc66963a6c4dd5ea7447709f4825fe8cda65474263aa2f5f95fa
+Completed in 10.1 s

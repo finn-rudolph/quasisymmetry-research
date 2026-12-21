@@ -73,6 +73,9 @@ class Example:
     """Reconstruct constant-s surfaces from the volume-coordinate data."""
     def __init__(self, level='fine', force=False):
         file = make(level, force)
+        self.load(file, reference)
+
+    def load(self, file, reference):
         with np.load(file) as data:
             self.h, self.rhs = data['h'], data['rhs']
             end, panels, deg, ratio, periods, kt, ka = data['grid']

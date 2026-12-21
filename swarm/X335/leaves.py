@@ -14,7 +14,7 @@ from scipy import fft
 from scipy.signal import resample
 
 from diagnose import cartesian
-from example import END, LAST, LEVELS, Example
+from example import LAST, LEVELS, Example
 from meridian import av, diff, dot, kepler, maxabs, rot
 from volume import Variation
 
@@ -25,18 +25,16 @@ def label_profile(ref, s):
     if s <= ref.start:
         return 1., 1., 0., 0.
     y = ref.sol.sol(s)
-    D,Q,GD,AD,*_ = ref.raw(s, y)
-    F,Fp = ref.profile(s)
-    zeta = (Fp-GD)/AD
-    return np.exp(y[-2]), 1+y[-1], -F-zeta*Q, zeta
+    _, beta, zeta = ref.velocities(s, ref.raw(s, y))
+    return np.exp(y[-2]), 1+y[-1], beta, zeta
 
 
 def zeta_cheb(ref):
-    x = (1+np.cos(np.arange(33)*np.arccos(np.longdouble(-1))/32))*(END*1.12)/2
+    x = (1+np.cos(np.arange(33)*np.arccos(np.longdouble(-1))/32))*ref.end/2
     zeta = np.array([label_profile(ref, v)[3] for v in x])
     c = fft.dct(zeta, type=1)[:23]/32
     c[0] /= 2
-    return cheb.Chebyshev(c, domain=(0.,END*1.12))
+    return cheb.Chebyshev(c, domain=(0.,ref.end))
 
 
 def da(x, periods):
@@ -67,7 +65,7 @@ class SurfaceSamples:
             def expand(x):
                 return np.broadcast_to(x, (len(alpha),)+x.shape)
             if s <= ref.start:
-                X, T, Tt, Xs, Ts, _ = kepler(s, ref.t)
+                X, T, Tt, Xs, Ts, _ = kepler(s, ref.t, ref.elongation)
             else:
                 S = ref.get(s)
                 X, T, Tt, Xs, Ts = S.X, S.T, S.Tt, S.Xs, S.Ts
@@ -98,25 +96,35 @@ class SurfaceSamples:
             X, T, Tt = X0+y, T0+diff(y), collect('Tt')+diff(y,2)
             Xs, Ts = (collect('Xs')+yv)/(1+H), (collect('Ts')+diff(yv))/(1+H)
             Xa, Ta = rot(X)+ya-Xs*ua, rot(T)+diff(ya)-Ts*ua
+        cp, cps = ref.extra_momentum(s) if hasattr(ref, 'extra_momentum') else (0.,0.)
         return SimpleNamespace(s=s, alpha=alpha, v=v, h=h, t=ref.t, b=b, p=p, beta=beta,
+                               cp=cp, cps=cps,
                                zeta=zeta, X=X, T=T, Tt=Tt, Xs=Xs, Ts=Ts, Xa=Xa, Ta=Ta)
 
 
 def residuals(L):
     X, T, Tt, Xs, Ts, Xa, Ta = L.X, L.T, L.Tt, L.Xs, L.Ts, L.Xa, L.Ta
     # The common factors b and b^2 cancel. Work in the orthonormal rotating frame.
-    det, div, F, grad, J = cartesian(X, Xs, T, Xa, T, Ts+L.beta*T, Tt, Ta, 1., 0., L.zeta)
-    area = np.cross(Xs, T)
-    pol = np.sqrt((T[...,0]*X[...,0]+T[...,1]*X[...,1])**2/
-                  (X[...,0]**2+X[...,1]**2)+T[...,2]**2)
-    tor = (T[...,1]*X[...,0]-T[...,0]*X[...,1])/(X[...,0]**2+X[...,1]**2)
-    w = L.b**4*av(dot(T,T)**2).ravel()
+    B, Bs, Bt, Ba = T, Ts, Tt, Ta
+    if L.cp or L.cps:
+        U = rot(X)
+        R = dot(U, U)
+        c = L.cp/R
+        B = T+c*U
+        def extra(V, p=0.):
+            return c*rot(V)+(p-c*2*dot(U, rot(V)))*U/R
+        Bs, Bt, Ba = Ts+extra(Xs,L.cps), Tt+extra(T), Ta+extra(Xa)
+    det, div, F, grad, J = cartesian(X, Xs, T, Xa, B, Bs+L.beta*B, Bt, Ba, 1., 0., L.zeta)
+    pol = np.sqrt((B[...,0]*X[...,0]+B[...,1]*X[...,1])**2/
+                  (X[...,0]**2+X[...,1]**2)+B[...,2]**2)
+    tor = (B[...,1]*X[...,0]-B[...,0]*X[...,1])/(X[...,0]**2+X[...,1]**2)
+    w = L.b**4*av(dot(B,B)**2).ravel()
     wn = np.abs(fft.rfft(w)/len(w))
     term = maxabs(grad) if L.zeta != 0 else maxabs(T)**2
     return dict(det=min(det.ravel()), det_err=maxabs(det*(1+L.h[:,None,None])-1),
                 div=maxabs(div)*L.b, force=maxabs(F)*L.b**2, rel=maxabs(F)/term,
                 min_pol=np.min(pol)*L.b, min_tor=np.min(tor)*L.b,
-                bmin=L.b*np.sqrt(np.min(dot(T,T))), bmax=L.b*np.sqrt(np.max(dot(T,T))),
+                bmin=L.b*np.sqrt(np.min(dot(B,B))), bmax=L.b*np.sqrt(np.max(dot(B,B))),
                 W1=wn[1], Wmax=np.max(w), Wmin=np.min(w))
 
 

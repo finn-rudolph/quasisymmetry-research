@@ -2,14 +2,13 @@
 
 MALLOC_ARENA_MAX=2 SW_MEM_GB=2 SW_THREADS=1 SW_ULIMIT=1 swarm/sw run X335 swarm/X335/elongated.py
 """
-import sys
 import time
 import numpy as np
 from scipy import fft
 from numpy.polynomial import chebyshev as cheb
 
 from eccentric import SpectralGraph
-from meridian import av, dot, rot, diff, step, maxabs
+from meridian import dot, rot, step, maxabs
 
 
 class ShearGraph(SpectralGraph):
@@ -57,6 +56,24 @@ class ShearGraph(SpectralGraph):
         beta = -F-zeta*Q-sigma*T/2
         return G+zeta*A+sigma*H, beta, zeta
 
+    def extra_momentum(self, s):
+        """Return the additive azimuthal momentum divided by b, and its derivative."""
+        _, _, Y, Yp = self.pulse(s)
+        if Y == 0 and Yp == 0:
+            return 0., 0.
+        y = self.sol.sol(s)
+        raw = self.raw(s, y)
+        r, R, M = raw[-3:]
+        gs, _, _ = self.velocities(s, raw)
+        gs = self.dt(gs, 0, self.modes)
+        g = 1+y[self.ntheta:-2]
+        e = np.sqrt(1/9+2*(s+y[:self.ntheta])/self.elongation)
+        rq = self.C/(self.elongation*e)
+        Rq = 2*r*rq-2*self.elongation*self.S**2
+        Ms = ((r*gs+(rq-r*Rq/R)*g*g)/R).mean()
+        I = np.sqrt(1/(M*M)+Y)
+        return I-1/M, (-2*Ms/M**3+Yp)/(2*I)+Ms/M**2
+
     def audit(self, samples=13):
         y0 = np.zeros(2*self.ntheta+2, dtype=np.longdouble)
         D,Q,GD,AD,*_ = self.raw(0., y0)
@@ -71,18 +88,8 @@ class ShearGraph(SpectralGraph):
             gs, beta, zeta = self.velocities(s, raw)
             F,Fp,Y,Yp = self.pulse(s)
             qadv = np.sqrt(1+M*M*Y)
-            I = np.sqrt(1/(M*M)+Y)
             R = dot(S.U,S.U)
-            cp = (I-1/M)
-            # Physical B/b = T+cp U/R. Compute cylindrical momentum derivative
-            # from the graph data, then test in magnetic-time variables.
-            g = 1+y[self.ntheta:-2]
-            e = np.sqrt(1/9+2*(s+y[:self.ntheta])/self.elongation)
-            Rm = raw[-2]
-            rq = self.C/(self.elongation*e)
-            Rq = 2*r*rq-2*self.elongation*self.S**2
-            Ms = ((r*gs+(rq-r*Rq/Rm)*g*g)/Rm).mean()
-            cps = (-2*Ms/M**3+Yp)/(2*I)+Ms/M**2
+            cp, cps = self.extra_momentum(s)
             c = cp/R
             cv = cps/R-c*2*dot(S.U,rot(S.Xs))/R
             ct = -c*2*dot(S.U,S.Ut)/R
@@ -118,13 +125,12 @@ class ShearGraph(SpectralGraph):
 
 if __name__ == "__main__":
     start = time.monotonic()
-    for a in [1.,4.,8.,12.,16.,24.,32.,48.]:
-        ref = ShearGraph(delta=1/48, a=a, c=3000*a, n=192, ntheta=192, modes=38)
-        ref.solve(1.12/32)
-        s,z,adv,p = ref.profile_check()
-        print(f"a={a:5.1f} zmin={z.min():.7f} zmax={z.max():.7f} "
-              f"z0={ref.get(0.).zeta.item():.7f} zend={z[-1]:.7f} "
-              f"qmin={adv.min():.7f} dp={p[-1]:.7f}",flush=True)
-        if a == 12.:
-            ref.audit(16)
+    for m in (56, 64, 68, 72):
+        ref = ShearGraph(delta=1/48, a=24, c=144000, quadratic=-.25,
+                         n=192, ntheta=256, modes=m).solve(1.12/40)
+        s,z,adv,p = ref.profile_check(500)
+        print(f"m={m:3d} zmin={z.min():.10f} zmax={z.max():.3e} "
+              f"z0={ref.get(0.).zeta.item():.10f} zend={z[-1]:.10f} "
+              f"qmin={adv.min():.10f} dp={p[-1]:.10f}", flush=True)
+        ref.audit(7)
     print(f"Completed in {time.monotonic()-start:.1f} s")

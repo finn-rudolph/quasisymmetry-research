@@ -46,23 +46,26 @@ def prepare(samples, labels):
             c[:,:,-1] *= .5
         # The Fourier interpolation is in t, not in physical azimuth.
         coeffs.append(np.asarray(c, dtype=np.complex128))
-        profiles.append((s, leaf.b, leaf.beta, leaf.zeta))
+        profiles.append((s, leaf.b, leaf.beta, leaf.zeta, leaf.cp, leaf.cps))
     return np.array(coeffs), np.asarray(profiles, dtype=float), checks
 
 
-def make_local_diag(C, profiles, periods):
+def make_local_diag(C, profiles, periods, offset=L):
     """First transverse jets and full trigonometric dependence along each line.
 
     qslib differentiates the local chart around each sample. X_t multiplied by
     b is tangent to the line, so even grad(B.grad|B|) needs only one transverse
     derivative and up to three time derivatives. No interpolation between
-    different local Taylor polynomials is meant.
+    different local Taylor polynomials is meant. In a sheared rotational
+    interval the extra term is a multiple of grad(phi), and all azimuthal
+    derivatives are exact by rotation.
     """
     re, im = j.asarray(C.real), j.asarray(C.imag)
     P = j.asarray(profiles)
     n, m = C.shape[1], C.shape[3]
     freq = j.arange(m, dtype=j.float64)[:,None]
     step = 2*np.pi/(periods*n)
+    sheared = np.any(profiles[:,4:] != 0)
 
     def evaluate(q, field=False):
         s,t,a = q
@@ -76,21 +79,28 @@ def make_local_diag(C, profiles, periods):
         if field:
             b = P[i,1]*(1+P[i,2]*(s-P[i,0]))
             x,y,z = j.sum(-b*freq*(r*si+h*co), axis=0)
+            if sheared:
+                X,Y,_ = j.sum(r*co-h*si, axis=0)
+                cp = b*(P[i,4]+P[i,5]*(s-P[i,0]))/(X*X+Y*Y)
+                x,y = x-cp*Y,y+cp*X
         else:
             x,y,z = j.sum(r*co-h*si, axis=0)
         return j.array((x*j.cos(a)-y*j.sin(a), x*j.sin(a)+y*j.cos(a), z))
 
-    return make_diag_map(lambda q: evaluate(q), lambda q: q[0]+L,
+    return make_diag_map(lambda q: evaluate(q), lambda q: q[0]+offset,
                          Bfun=lambda q: evaluate(q, True))
 
 
 def run(level, na, ntimes):
-    src = Example(level)
+    check_samples(Example(level), na, ntimes)
+
+
+def check_samples(src, na, ntimes, labels=SAMPLES, offset=L):
     samples = SurfaceSamples(src, na)
     periods = samples.periods
-    C,P,checks = prepare(samples, SAMPLES)
+    C,P,checks = prepare(samples, labels)
     del src, samples
-    diag = make_local_diag(C, P, periods)
+    diag = make_local_diag(C, P, periods, offset)
     # Offset from collocation time nodes and cover all physical periods.
     times = (2*np.pi/ntimes)*(np.arange(ntimes)+.374)
     angles = 2*np.pi*np.arange(na*periods)/(na*periods)
@@ -102,7 +112,7 @@ def run(level, na, ntimes):
           "two_term   current    triple     max_Bgradpsi")
     saved = []
     results = []
-    for s,b,beta,zeta in P:
+    for s,b,beta,zeta,cp,cps in P:
         pprime = b*b*zeta
         q = np.stack([np.full_like(tt,s),tt,aa],axis=-1).reshape(-1,3)
         rows = [diag(part) for part in np.split(q, ntimes)]

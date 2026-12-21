@@ -60,21 +60,23 @@ def grid(n):
     return 2*np.pi*np.arange(n)/n
 
 
-def kepler(s, t):
+def kepler(s, t, elongation=1.):
     """X, T, T_t, X_s, (X_s)_t and (X_s)_tt at label s."""
-    e = np.sqrt(1/9+2*np.asarray(s)[..., None])
-    I = np.sqrt(1-2*e*e)
+    k = elongation
+    e = np.sqrt(1/9+2*np.asarray(s)[..., None]/k)
+    I = np.sqrt(1-(1+k*k)*e*e)
     a = t+np.zeros_like(e)
     for _ in range(6):
         a = a-(a+e*np.sin(a)-t)/(1+e*np.cos(a))
     S, C = np.sin(a), np.cos(a)
     w = 1+e*C
     p = lambda *a: np.stack(np.broadcast_arrays(*a), axis=-1)
-    X = p(e+C, I*S, -e*S)
-    T = p(-S, I*C, -e*C)/w[..., None]
+    X = p(e+C, I*S, -k*e*S)
+    T = p(-S, I*C, -k*e*C)/w[..., None]
     Tt = -X/(w[..., None]**3)
-    G = p(1/e, -2*S/I, -S/e)-(S/e)[..., None]*T
-    Gt = p(0., -2*C/(w*I), -C/(w*e))-(C/(w*e))[..., None]*T-(S/e)[..., None]*Tt
+    G = p(1/(k*e), -(k+1/k)*S/I, -S/e)-(S/(k*e))[..., None]*T
+    Gt = (p(0., -(k+1/k)*C/(w*I), -C/(w*e))
+          -(C/(k*w*e))[..., None]*T-(S/(k*e))[..., None]*Tt)
     Gtt = -G/(w[..., None]**3)+3*X*dot(X, G)/(w[..., None]**5)
     return X, T, Tt, G, Gt, Gtt
 
