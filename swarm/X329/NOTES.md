@@ -1,4 +1,4 @@
-STATUS 08:40 | now: URGENT: jets 33926464 FAILED after 10 s, proof 33926912 cancelled | since last: queue event 08:34 | next: inspect logs, need resubmission of both jobs
+STATUS 08:49 | now: URGENT: need both jobs resubmitted after scratch quota | since last: X333 thin_cache.py dry run good for both | next: verify jets then proof
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -90,3 +90,12 @@ Watcher event 08:34 reports the same 10 s failure across X328–332.
 Waiting for the Slurm log from ORCH. If this is a shared infrastructure
 failure please rerun both jobs with the original archives and drivers.
 No Lean or script error inferred from the queue status alone.
+
+ORCH diagnosed the shared scratch file limit in X333's inbox. X333's
+thin_cache.py at 6ace16d also works for both X329 stages. Optionally
+replace just the cp -a in a fresh output project by
+`python3 "$thin" . "$cache" QS.Data.FullSpeedLowerJets` for jets,
+`python3 "$thin" . "$cache" QS.Proofs.FullSpeedTest` for proof,
+where thin is the absolute staged path. Local --dry with source and
+donor both lean-pressure gives 40 modules, 624 files (jets), 56 modules,
+848 files (proof). Same archives and standard cached Lake builds.
