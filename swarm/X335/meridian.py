@@ -60,10 +60,10 @@ def grid(n):
     return 2*np.pi*np.arange(n)/n
 
 
-def kepler(s, t, elongation=1.):
+def kepler(s, t, elongation=1., e02=1/9):
     """X, T, T_t, X_s, (X_s)_t and (X_s)_tt at label s."""
     k = elongation
-    e = np.sqrt(1/9+2*np.asarray(s)[..., None]/k)
+    e = np.sqrt(e02+2*np.asarray(s)[..., None]/k)
     I = np.sqrt(1-(1+k*k)*e*e)
     a = t+np.zeros_like(e)
     for _ in range(6):

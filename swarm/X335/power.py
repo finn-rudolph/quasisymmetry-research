@@ -162,9 +162,9 @@ def product(x,y):
     return Series(np.sum((x*y).a,axis=-1,keepdims=True))
 
 
-def kepler(s, t, k):
+def kepler(s, t, k, e02=1/9):
     """Match t = theta + e sin(theta) by Newton in a truncated ring."""
-    e = (2*s/k+1/9).sqrt()
+    e = (2*s/k+e02).sqrt()
     I = (1-(1+k*k)*e*e).sqrt()
     theta = e*0+t
     for _ in range(8):
@@ -223,34 +223,34 @@ class RotSurface:
 
 
 class Increment:
-    """Surface differences divided by epsilon**6, with the factor kept formal.
+    """Surface differences divided by epsilon**power, with the factor kept formal.
 
     Input x is the rotational surface, y the displacement divided by
-    epsilon**6. The algebra below is equivalent to evaluating S(x + e**6 y)
-    and S(x) with six extra orders and shifting the difference. It avoids
+    epsilon**power. This evaluates the difference in S between x + e**power y
+    and x without separately computing power extra orders. It avoids
     cancellation. Fields with a d prefix are increments and l,m,o,v1,v2
     are full shifted fields.
     """
-    def __init__(self, base, y, periods):
+    def __init__(self, base, y, periods, power=6):
         s = base
         T,U = s.T,s.U
         t = self.T = y.dt()
         u = self.U = y.rot()+y.da(periods)
         tt,ut = t.dt(),u.dt()
         a,b,c = product(T,T),product(T,U),product(U,U)
-        da = 2*product(T,t)+product(t,t).shift(6)
-        db = product(U,t)+product(T,u)+product(t,u).shift(6)
-        dc = 2*product(U,u)+product(u,u).shift(6)
-        dh = a*dc+c*da-2*b*db+(da*dc-db*db).shift(6)
-        dn = cross(T,u)+cross(t,U)+cross(t,u).shift(6)
-        inverse = (a*c-b*b+dh.shift(6)).inverse()
+        da = 2*product(T,t)+product(t,t).shift(power)
+        db = product(U,t)+product(T,u)+product(t,u).shift(power)
+        dc = 2*product(U,u)+product(u,u).shift(power)
+        dh = a*dc+c*da-2*b*db+(da*dc-db*db).shift(power)
+        dn = cross(T,u)+cross(t,U)+cross(t,u).shift(power)
+        inverse = (a*c-b*b+dh.shift(power)).inverse()
         dn = self.dN = (dn-s.N*dh)*inverse
         dl,dm,do = (dc-s.l*dh)*inverse,(-db-s.m*dh)*inverse,(da-s.o*dh)*inverse
-        self.l,self.m,self.o = l,m,o = s.l+dl.shift(6),s.m+dm.shift(6),s.o+do.shift(6)
+        self.l,self.m,self.o = l,m,o = s.l+dl.shift(power),s.m+dm.shift(power),s.o+do.shift(power)
         Tt,Ut = T.dt(),U.dt()
         f,g = -2*product(Tt,s.N),-2*product(Ut,s.N)
-        df = -2*(product(tt,s.N)+product(Tt,dn)+product(tt,dn).shift(6))
-        dg = -2*(product(ut,s.N)+product(Ut,dn)+product(ut,dn).shift(6))
+        df = -2*(product(tt,s.N)+product(Tt,dn)+product(tt,dn).shift(power))
+        dg = -2*(product(ut,s.N)+product(Ut,dn)+product(ut,dn).shift(power))
         ra = (s.m*f+s.o*g).av()/s.o.av()
         la = -s.m.av()/s.o.av()
         dk1,dk2 = l*df+m*dg+dl*f+dm*g, m*df+o*dg+dm*f+do*g
@@ -259,12 +259,12 @@ class Increment:
         dv1,dv2 = dl+la*dm+dla*m, dm+la*do+dla*o
         mu1,mu2 = dk1-ra*dm-dra*m,dk2-ra*do-dra*o
         self.dD,self.dQ = mu1.av(),dv1.av()
-        self.v1,self.v2 = s.v1+dv1.shift(6),s.v2+dv2.shift(6)
+        self.v1,self.v2 = s.v1+dv1.shift(power),s.v2+dv2.shift(power)
         self.deta1,self.deta2 = (-mu1).dt(-1),(-mu2).dt(-1)
         self.dxi1,self.dxi2 = (-dv1).dt(-1),(-dv2).dt(-1)
 
     def correction(self, gamma1, gamma2, beta, zeta):
-        """Here beta and zeta are divided by epsilon**3."""
+        """Here beta and zeta are divided by their common power of epsilon."""
         f = (beta+zeta*self.l)*gamma2-zeta*self.m*gamma1
         g = zeta*(self.m*gamma2-self.o*gamma1)
         scale = g.av()/self.o.av()

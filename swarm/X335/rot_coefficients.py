@@ -13,6 +13,7 @@ from meridian import diff, step, maxabs
 from power import Series, RotSurface, kepler
 
 R_OVER_AD = 8.985133980635603902323999643974422
+OFFSET_LEAD = -2.126353512913306023926514335512061
 DREF = 1/48
 
 
@@ -34,12 +35,20 @@ def integrate(nodes, intervals, orders):
 
 
 class TaylorReference:
-    def __init__(self, degree=9, nt=144, kt=52, a=24, c=2400,
-                 kappa=-.25, d=DREF, panels=6, order=22, precision=False):
+    def __init__(self, degree=9, nt=144, kt=52, a=None, c=None,
+                 kappa=-.25, d=DREF, panels=6, order=22, precision=False, offset=False):
         self.nt,self.kt = nt,kt
         self.n = n = degree+1
+        self.offset = offset
+        if a is None:
+            a = 1 if offset else 24
+        if c is None:
+            c = 16 if offset else 2400
+        if offset:
+            kappa = 0.
+        self.K,self.e02,self.nu = (1.,.25,1) if offset else (1.5,1/9,3)
+        self.leading = a*d**self.nu*(OFFSET_LEAD if offset else -R_OVER_AD)
         self.a,self.c,self.kappa,self.d = a,c,kappa,d
-        self.K = 1.5
         dtype = self.dtype = np.longdouble if precision else np.float64
         pi = np.arccos(dtype(-1))
         self.t = t = (np.arange(nt)*2*pi/nt).reshape((1,1,nt,1))
@@ -54,7 +63,7 @@ class TaylorReference:
         # Match the Kepler coefficients on the positive ray v=1.
         eps = np.zeros((n,1,1,1,1), dtype=dtype)
         eps[1] = 1.
-        xk = kepler(Series(eps)*d,t,self.K)
+        xk = kepler(Series(eps)*d,t,self.K,self.e02)
         self.xinit = xk.a*(-1.)**np.arange(n)[:,None,None,None,None]
         base = RotSurface(xk)
         self.HK = base.dD(base.H).a
@@ -68,6 +77,14 @@ class TaylorReference:
         v = self.V.astype(self.dtype).reshape((-1,1,1,1))
         C,g,h = np.asarray([step(x) for x in self.V]).T.reshape((3,-1,1,1,1))
         a,c,d,kappa = self.a,self.c,self.d,self.kappa
+        if self.offset:
+            self.DT = Series.constant(c*d**3*v**4*C,n).shift(3).a
+            self.fp = Series.constant(c*d**2*v**3*(4*C+v*g),n).shift(2).a
+            # Y=0, yp=sigma supplies the prescribed velocity directly in
+            # the two by two linear solve. C is a separate quadrature.
+            self.Y = np.zeros_like(self.fp)
+            self.yp = Series.constant(a*g,n).a
+            return
         Y = Series.constant(-a*d*d*g,n).shift(2)
         yp = Series.constant(-a*d*h,n).shift(1)
         F = Series.constant(c*d**5*v**4*C,n).shift(5)
@@ -116,15 +133,21 @@ class TaylorReference:
         dp = b*b*Series(self.zeta)
         pressure = np.stack([self.d*self.integral(x) for x in dp.a])
         self.b,self.p = b.a,(1+Series(pressure).shift()).a
+        if self.offset:
+            rates = b*b*Series(self.yp)
+            totals = np.stack([self.d*self.integral(x) for x in rates.a])
+            self.C = Series(totals-totals[:,self.i0:self.i0+1]).shift().a
         self.guard()
         return self
 
     def guard(self):
         vals = [self.AD+0.918917028726897, self.q0-1.998609821610618,
                 self.HK[0].item()+.24577569568372607]
-        leading = -self.a*self.d**3*R_OVER_AD
-        errors = [maxabs(vals), maxabs(self.zeta[:3,self.i0:]),
-                  maxabs(self.zeta[3,self.i0:]/leading-1)]
+        if self.offset:
+            vals = [self.AD+1.1832957024247244, self.q0-2.883071472136271,
+                    self.HK[0].item()+.11413229662056994]
+        errors = [maxabs(vals), maxabs(self.zeta[:self.nu,self.i0:]),
+                  maxabs(self.zeta[self.nu,self.i0:]/self.leading-1)]
         print("Seed error, lower exterior zeta coefficients, relative leading error:",
               *(f"{e:.4e}" for e in errors),flush=True)
         if not np.all(np.isfinite(self.X)) or max(errors) > .0002:
@@ -134,8 +157,13 @@ class TaylorReference:
     def compare(self, eps):
         from elongated import ShearGraph
         delta = self.d*eps
-        ref = ShearGraph(delta=delta,a=self.a,c=self.c,quadratic=self.kappa,
-                         n=self.nt, modes=60, ntheta=240, power=4).solve(delta*1.12)
+        if self.offset:
+            from offset import OffsetGraph
+            ref = OffsetGraph(delta=delta,a=self.a,c=self.c,
+                              n=self.nt,modes=64,ntheta=256).solve(delta*1.12)
+        else:
+            ref = ShearGraph(delta=delta,a=self.a,c=self.c,quadratic=self.kappa,
+                             n=self.nt, modes=60, ntheta=240, power=4).solve(delta*1.12)
         ix = np.unique(np.r_[np.arange(0,self.i0,max(self.i0//14,1)),
                             np.arange(self.i0,len(self.V))])
         states = [ref.get(delta*v) for v in self.V[ix]]
@@ -148,6 +176,10 @@ class TaylorReference:
                 target = np.stack([getattr(s,name) for s in states]).reshape(value.shape)
                 e.append(maxabs(value-target))
             print(f"{j:4d}       "+"  ".join(f"{d:.4e}" for d in e),flush=True)
+        if self.offset:
+            err_C = abs(Series(self.C).value(eps)[0].item()-ref.offset)
+            print(f"Absolute core offset error {err_C:.4e}")
+            e.append(err_C)
         return e
 
 
@@ -161,9 +193,12 @@ if __name__ == "__main__":
     p.add_argument("--eps",type=float,nargs="+",default=[.25,.5,1.])
     p.add_argument("--precision",action="store_true")
     p.add_argument("--pressure",action="store_true")
+    p.add_argument("--offset",action="store_true")
     args = vars(p.parse_args())
     eps = args.pop('eps')
     if args.pop('pressure'):
+        if args['offset']:
+            p.error("Choose either --offset or --pressure")
         args.update(a=72,c=48000,kappa=-.2)
     start = time.monotonic()
     ref = TaylorReference(**args).match()

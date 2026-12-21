@@ -15,7 +15,7 @@ from scipy import fft
 from scipy.linalg import lu_factor, lu_solve
 from meridian import av, diff, dot, grid, kepler, maxabs, rot, Surface
 from power import Series, RotSurface, Increment
-from rot_coefficients import TaylorReference, R_OVER_AD
+from rot_coefficients import TaylorReference
 from volume import Panels, Variation, shift
 
 
@@ -43,7 +43,11 @@ def interpolate(a, v, degree, orders=0):
 class Expansion:
     def __init__(self, degree=5, nt=128, kt=48, na=18, panels=6, order=11,
                  ratio=1.69, periods=6, amplitude=64, batch=4, stronger=False,
-                 precision=False, inner_order=23):
+                 precision=False, inner_order=23, offset=False):
+        if offset:
+            if stronger:
+                raise ValueError("Choose only one family")
+            periods,amplitude = 4,96
         self.nt,self.kt,self.na = nt,kt,na
         self.degree,self.P,self.A,self.batch = degree,periods,amplitude,batch
         if degree+1 >= na//2:
@@ -57,9 +61,9 @@ class Expansion:
         print(f"degree={degree} n_t={nt} kt={kt} n_alpha={na} m={periods} A_b={amplitude}")
         print(f"panels={panels} order={order} ratio={ratio} v_min={r.bounds[0]:.6g}",flush=True)
         self.ref = ref = TaylorReference(degree+5,nt,kt,panels=6,order=inner_order,
-                                        precision=precision,**par).match()
-        self.d,self.zeta0 = ref.d, -ref.d**3*ref.a*R_OVER_AD
-        self.F = ref.c*ref.d**5
+                                        precision=precision,offset=offset,**par).match()
+        self.d,self.zeta0,self.nu = ref.d,ref.leading,ref.nu
+        self.F = ref.c*ref.d**(2+ref.nu)
         self.ranges = [(i,min(i+batch,self.nr)) for i in range(0,self.nr,batch)]
         self.reference()
         self.linear()
@@ -75,18 +79,18 @@ class Expansion:
         n = self.degree+3
         X = Series(r.X[:n,i:])
         Q = r.Q[:n,i:].copy()
-        Z = r.zeta[3:3+n,i:].copy()
+        Z = r.zeta[r.nu:r.nu+n,i:].copy()
         # The lower zeta coefficients vanish exactly. Its leading one
         # and Q_0 are independent of v. Use the ball-checked constants.
         Z[0] = self.zeta0
-        Q[0] = 1.9986098216106182
+        Q[0] = 2.883071472136271 if r.offset else 1.9986098216106182
         S = RotSurface(X)
         P = self.d*S.A*Series(Z)
         self.Pvalues = P.a
         self.Xr = interpolate(X.a,self.r.s,0)[0]
-        self.Pr,self.Pv = interpolate(P.a,self.r.s,3,1)
+        self.Pr,self.Pv = interpolate(P.a,self.r.s,r.nu,1)
         self.Qr = interpolate(Q,self.r.s,0,1+n//2)
-        self.Zr = interpolate(Z,self.r.s,3,1+n//2)
+        self.Zr = interpolate(Z,self.r.s,r.nu,1+n//2)
 
     def da(self,x):
         f = fft.rfft(x,axis=1)
@@ -101,7 +105,7 @@ class Expansion:
 
     def linear(self):
         X,T,Tt,G,Gt,Gtt = (x[None,None,...] for x in
-                            kepler(0.,grid(self.nt),1.5))
+                            kepler(0.,grid(self.nt),self.ref.K,self.ref.e02))
         s = Surface(T,rot(X),Tt,rot(T))
         r0,r1,_,_ = s.rows()
         self.D0,self.D1 = -diff(r0)-rot(r1), r1
@@ -118,6 +122,9 @@ class Expansion:
         scale = -self.d**2*self.zeta0
         error = max(abs(rho/scale+4.048330077175816),
                     abs(sig/scale-4.166270539684403))
+        if self.ref.offset:
+            error = max(abs(rho/scale+6.279801516595499),
+                        abs(sig/scale-7.111819650531635))
         print(f"Seed ZD={rho/scale:.10g} r2={sig/scale:.10g} error={error:.3e}")
         if error > 3.e-4 or sig+rho <= 0:
             print("Insufficient magnetic time resolution at the seed")
@@ -187,20 +194,21 @@ class Expansion:
         a = self.d*U.da(self.P)
         y = P*U+Z.shift()
         S = RotSurface(take(self.Xr))
-        V = Increment(S,y,self.P)
-        # gamma = gamma_0 + epsilon^5 g
-        gamma1,gamma2 = S.eta1+(z*S.xi1).shift(3), S.eta2+(z*S.xi2).shift(3)
-        f1 = V.deta1.shift()+(dz+zs*H)*S.xi1+(zs*vel*V.dxi1).shift(4)
-        f2 = V.deta2.shift()+(dz+zs*H)*S.xi2+(zs*vel*V.dxi2).shift(4)
+        nu = self.nu
+        V = Increment(S,y,self.P,power=nu+3)
+        # gamma = gamma_0 + epsilon**(nu+2) g
+        gamma1,gamma2 = S.eta1+(z*S.xi1).shift(nu), S.eta2+(z*S.xi2).shift(nu)
+        f1 = V.deta1.shift()+(dz+zs*H)*S.xi1+(zs*vel*V.dxi1).shift(nu+1)
+        f2 = V.deta2.shift()+(dz+zs*H)*S.xi2+(zs*vel*V.dxi2).shift(nu+1)
         g1,g2 = f1,f2
-        for _ in range(1+(j+1)//6):
-            w1,w2 = V.correction(gamma1+g1.shift(5),gamma2+g2.shift(5),bs,zs)
+        for _ in range(1+(j+1)//(nu+3)):
+            w1,w2 = V.correction(gamma1+g1.shift(nu+2),gamma2+g2.shift(nu+2),bs,zs)
             g1,g2 = f1+(a*w1).shift(), f2+(a*w2).shift()
-        b1,b2 = gamma1+g1.shift(5), gamma2+g2.shift(5)
+        b1,b2 = gamma1+g1.shift(nu+2), gamma2+g2.shift(nu+2)
         dx = (V.dN+V.T*b1+V.U*b2).shift()+S.T*g1+S.U*g2
         var = (V.v1*b2-V.v2*b1).av()
         f = self.d*dx-Pv*U-P*H
-        g = V.dD.shift()-(Fs*vel-self.F*v**4)+zs*((V.dQ.shift(4)-dq)*vel-(a*var).shift())
+        g = V.dD.shift()-(Fs*vel-self.F*v**4)+zs*((V.dQ.shift(nu+1)-dq)*vel-(a*var).shift())
         return f.a[j+1],g.a[j+2]
 
     def match(self):
@@ -235,15 +243,20 @@ class Expansion:
         from volume import Collar
         r = self.ref
         delta = self.d*eps
-        ref = ShearGraph(delta=delta,a=r.a,c=r.c,quadratic=r.kappa,n=self.nt,
-                         power=4,ntheta=224,modes=56).solve(delta*1.12)
+        if r.offset:
+            from offset import OffsetGraph
+            ref = OffsetGraph(delta=delta,a=r.a,c=r.c,n=self.nt,
+                              ntheta=256,modes=64).solve(delta*1.12)
+        else:
+            ref = ShearGraph(delta=delta,a=r.a,c=r.c,quadratic=r.kappa,n=self.nt,
+                             power=4,ntheta=224,modes=56).solve(delta*1.12)
         m = Collar(ref,end=delta,periods=self.P,na=self.na,ka=self.degree+1,kt=self.kt,
                    panels=self.r.panels,deg=self.r.deg,ratio=self.r.bounds[1]/self.r.bounds[0])
         m.solve(self.A*delta**3,its=its,relax=.66,verbose=its)
         if m.last_change > eps**2*1e-6 or maxabs(m.rad.s/delta-self.r.s)>2e-14:
             print("Finite-parameter comparison did not converge on matching grid")
             sys.exit(3)
-        exact = [m.rad.integral(m.h)/delta/eps**2,m.h/eps**2,m.z/eps**7]
+        exact = [m.rad.integral(m.h)/delta/eps**2,m.h/eps**2,m.z/eps**(4+r.nu)]
         print(f"Finite-parameter comparison at epsilon={eps}, delta={delta:.10f}")
         print("j    max dU       max dh       max dZ       physical max |ds|")
         for j in range(self.degree+1):
@@ -267,6 +280,7 @@ if __name__ == "__main__":
     p.add_argument("--eps",type=float,nargs="*",default=[.125])
     p.add_argument("--precision",action="store_true")
     p.add_argument("--stronger",action="store_true")
+    p.add_argument("--offset",action="store_true")
     args = vars(p.parse_args())
     eps = args.pop('eps')
     start = time.monotonic()

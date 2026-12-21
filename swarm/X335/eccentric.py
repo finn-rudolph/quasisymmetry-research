@@ -15,6 +15,8 @@ from meridian import (Reference, Surface, av, diff, dot, grid, kepler, maxabs,
 
 class Eccentric(Reference):
     elongation = 1.
+    e02 = 1/9
+    use_shear = False
 
     def __init__(self, *args, ntheta=192, **kwargs):
         super().__init__(*args, **kwargs)
@@ -96,7 +98,7 @@ class Eccentric(Reference):
         GD = (dr*V+r*dV+drq*g*g+2*rq*g*G).mean()
         GQ = ((dr*T+r*dT)*(R+J1)+r*T*(dR+dJ1)).mean()
         AD = GQ+D*Q
-        if K != 1:
+        if K != 1 or self.use_shear:
             # H_c keeps f fixed and changes only the time density.
             Theta = den/M**3
             h = (T-Bt*g)/(2*Theta)
@@ -113,7 +115,7 @@ class Eccentric(Reference):
         f = y[:self.ntheta]
         w = y[self.ntheta:-2]
         self.displacement = f
-        q = f+(self.elongation/18+s)
+        q = f+(self.elongation*self.e02/2+s)
         return self.fields(q, w)
 
     def velocities(self, s, raw):
@@ -157,7 +159,7 @@ class Eccentric(Reference):
         f = y[:self.ntheta]
         g = 1+y[self.ntheta:-2]
         gs = self.dt(gs, 0, self.modes)
-        e = np.sqrt(1/9+2*s/Kg+2*f/Kg)
+        e = np.sqrt(self.e02+2*s/Kg+2*f/Kg)
         W = r*g
         Ws = self.C/(Kg*e)*g*g+r*gs
         Rs = (2*r*self.C/(Kg*e)-2*Kg*self.S**2)*g
@@ -190,7 +192,7 @@ class Eccentric(Reference):
         _, ts, phase, ps = np.moveaxis(sine @ coeff_int, -1, 0)
         phase = phase+th
         C,S = np.cos(th), np.sin(th)
-        e = np.sqrt(1/9+2*s/Kg+2*f/Kg)
+        e = np.sqrt(self.e02+2*s/Kg+2*f/Kg)
         m, p, k, g0 = m/Kg, p/Kg, k/Kg, g/Kg
         et, es, ett, est = m/e, g0/e, (p-m*m/(e*e))/e, (k-g0*m/(e*e))/e
         r, z = 1+e*C, -Kg*e*S

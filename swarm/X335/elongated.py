@@ -12,11 +12,10 @@ from meridian import dot, rot, step, maxabs
 
 
 class ShearGraph(SpectralGraph):
+    use_shear = True
     def __init__(self, *args, elongation=1.5, quadratic=0., power=3, **kwargs):
         self.elongation = elongation
         self.quadratic = quadratic
-        if elongation == 1:
-            raise ValueError("This test uses a changed aspect ratio")
         super().__init__(*args, **kwargs)
         if power not in (3, 4):
             raise ValueError("Choose cubic or quartic D")
@@ -73,7 +72,7 @@ class ShearGraph(SpectralGraph):
         gs, _, _ = self.velocities(s, raw)
         gs = self.dt(gs, 0, self.modes)
         g = 1+y[self.ntheta:-2]
-        e = np.sqrt(1/9+2*(s+y[:self.ntheta])/self.elongation)
+        e = np.sqrt(self.e02+2*(s+y[:self.ntheta])/self.elongation)
         rq = self.C/(self.elongation*e)
         Rq = 2*r*rq-2*self.elongation*self.S**2
         Ms = ((r*gs+(rq-r*Rq/R)*g*g)/R).mean()

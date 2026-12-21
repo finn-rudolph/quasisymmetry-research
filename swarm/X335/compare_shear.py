@@ -11,30 +11,30 @@ from meridian import dot, maxabs, rot
 from sheared_example import ShearedExample, LAST, SAMPLES
 
 
-def geometry(L):
+def geometry(L, elongation=1.5):
     """Jacobian for the angular map to Kepler eccentric and toroidal angles."""
     x = L.X
     r = np.sqrt(dot(x,x))
     a = r-1
-    z = -x[...,2:]/1.5
+    z = -x[...,2:]/elongation
     R = np.sum(x[...,:2]**2,axis=-1,keepdims=True)
     e = np.sqrt(a*a+z*z)
     def angular(d):
-        return ((-a*d[...,2:]/1.5-z*dot(x,d)/r)/(e*e), dot(rot(x),d)/R)
+        return ((-a*d[...,2:]/elongation-z*dot(x,d)/r)/(e*e), dot(rot(x),d)/R)
     t, u = angular(L.T)
     v, w = angular(L.Xa)
     jac = t*w-u*v
     det = dot(L.Xs, np.cross(L.T,L.Xa))
-    es = det/(1.5*r*e*jac)
+    es = det/(elongation*r*e*jac)
     return np.array([np.sqrt(R).min(),jac.min(),det.min(),es.min()])
 
 
-def run(solver=ShearedExample, samples=SAMPLES, last=LAST):
-    data = [SurfaceSamples(solver(level).time_grid(256), 32)
+def run(solver=ShearedExample, samples=SAMPLES, last=LAST, na=32, nt=256):
+    data = [SurfaceSamples(solver(level).time_grid(nt), na)
             for level in ('stable','compare')]
     labels = sorted(set(samples+tuple(np.linspace(0.,last,15))))
     results = []
-    print("Both evaluated at 32 line labels per period and 256 times")
+    print(f"Both evaluated at {na} line labels per period and {nt} times")
     print("s    min(rho) minJ_ang min_det min_de/ds  max|delta X|  max|delta B|"
           " max|delta Xs|  diff W1  max force   max div")
     for s in labels:
@@ -42,7 +42,8 @@ def run(solver=ShearedExample, samples=SAMPLES, last=LAST):
         def field(L):
             U = rot(L.X)
             return L.b*(L.T+L.cp*U/dot(U,U))
-        g = np.minimum(geometry(a),geometry(b))
+        g = np.minimum(geometry(a,data[0].src.ref.elongation),
+                       geometry(b,data[1].src.ref.elongation))
         A,B = residuals(a), residuals(b)
         row = np.r_[g,maxabs(a.X-b.X),maxabs(field(a)-field(b)),maxabs(a.Xs-b.Xs),
                     abs(A['W1']-B['W1']),max(A['force'],B['force']),max(A['div'],B['div'])]

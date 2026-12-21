@@ -89,7 +89,7 @@ def wave(fig, shells):
               columnspacing=1.05,borderaxespad=.12)
 
 
-def signals(fig, shells, data, out, pressure=False):
+def signals(fig, shells, data, out, pressure=False, join=L, tick=60):
     """Use physical outboard crossing angle for both measurements."""
     from scipy.interpolate import CubicSpline
     degree = np.linspace(0,360,1441)
@@ -117,13 +117,13 @@ def signals(fig, shells, data, out, pressure=False):
               f"line average span {np.ptp(W):.9f}, mean {W[:-1].mean():.9f}")
         for ax, values in zip(axes, (r,W)):
             ax.plot(degree,1000*(values-values[:-1].mean()),lw=1.45,color=color,
-                    label=rf'$\psi/\psi_1={1+s/L:.3f}$')
+                    label=rf'$\psi/\psi_1={1+s/join:.3f}$')
     for i, ax in enumerate(axes):
         ax.set_axisbelow(True)
         ax.grid(color=GRID,linewidth=.7)
         ax.axhline(0,color=JOIN,lw=.8,ls=(0,(3,2)))
         ax.set_xlim(0,360)
-        ax.set_xticks(np.arange(0,361,60))
+        ax.set_xticks(np.arange(0,361,tick))
         ax.spines[['top','right']].set_visible(False)
         if i:
             lim = 3.28 if pressure else 1.78
@@ -140,6 +140,7 @@ def signals(fig, shells, data, out, pressure=False):
             ax.legend(ncol=3,loc='lower center',fontsize=8.5,bbox_to_anchor=(.50,1.08),
                       frameon=False, handlelength=1., handletextpad=.3,
                       columnspacing=1.,borderaxespad=.12)
+    return axes
 
 
 def draw(level, fresh, dpi, output, quartic=False, pressure=False):

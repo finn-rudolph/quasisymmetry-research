@@ -65,7 +65,7 @@ class SurfaceSamples:
             def expand(x):
                 return np.broadcast_to(x, (len(alpha),)+x.shape)
             if s <= ref.start:
-                X, T, Tt, Xs, Ts, _ = kepler(s, ref.t, ref.elongation)
+                X, T, Tt, Xs, Ts, _ = kepler(s, ref.t, ref.elongation, getattr(ref,'e02',1/9))
             else:
                 S = ref.get(s)
                 X, T, Tt, Xs, Ts = S.X, S.T, S.Tt, S.Xs, S.Ts
