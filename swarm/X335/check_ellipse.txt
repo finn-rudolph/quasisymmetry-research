@@ -1,0 +1,21 @@
+PASS central acceleration numerator
+PASS ellipse bracket only has degrees 0 and 1
+PASS inverse speed coefficient at 2+2
+PASS inverse speed coefficient at 3+2
+PASS highest volume harmonics
+PASS tangential tension
+PASS second and third force harmonics
+PASS active pressure even volume
+PASS remaining constant-speed-profile force equations
+PASS circle force
+PASS circle volume at constant focus
+PASS odd volume at inclined axes
+PASS odd volume at orthogonal axes
+PASS first integrals in exterior
+PASS cancellation of derivatives in the force
+PASS in-plane determinant with d^2=1-e^2
+PASS orientation area coefficients
+PASS implicit vacuum equation on conic
+PASS axis-aligned vacuum coefficients
+PASS quadratic and pencil contradictions
+All ellipse algebra checks passed.

@@ -1,0 +1,13 @@
+PASS exact div, force-free curl, tangency, strength, orbit and surface rank
+s           div      force     Bgpsi   two_term   triple    current     Bvar
+0.015625  2.79e-15  2.24e-15  1.86e-16  1.78e-15  2.04e-16  9.71e-16  0.251
+0.031250  1.62e-15  1.15e-15  3.16e-16  1.07e-15  1.96e-16  5.42e-16  0.356
+0.062500  1.31e-15  1.05e-15  3.67e-16  8.23e-16  2.00e-16  8.57e-16  0.508
+0.093750  6.75e-16  5.69e-16  1.94e-16  4.12e-01  1.10e-02  7.36e-03  0.659
+0.125000  4.35e-16  4.37e-16  3.27e-16  3.15e-01  2.69e-02  2.16e-02  0.806
+0.187500  4.91e-16  3.55e-16  3.27e-16  2.49e-01  3.94e-02  4.26e-02  1.025
+0.250000  3.48e-16  2.44e-16  3.61e-16  2.62e-01  4.41e-02  6.31e-02  1.205
+0.312500  5.40e-16  4.09e-16  3.85e-16  3.01e-01  4.75e-02  9.23e-02  1.372
+pair Killing defect 0.0125223
+field alone Killing defect 1.24e-16, second 0.331951
+PASS expected partial example. The field alone keeps its axial rotation.
