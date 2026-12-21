@@ -1,0 +1,6 @@
+# M330, 21 Dec: output of `swarm/sw run M330 swarm/M330/eval_cost.py` (cost model of checkProducts on the evaluator
+# tables: term multiplications, terms reaching redP and its insertion steps; not a timing; the grouping is greedy).
+Full slot checks: mult ops 81433, unreduced terms 901, redP insertion steps 1306; grouped by shared factors: mult ops 56894 (0.70 of the current)
+Full contract (target omitted): mult ops 4916, unreduced terms 141, redP insertion steps 298, reduced terms 82
+Half slot checks: mult ops 231693, unreduced terms 40, redP insertion steps 43; grouped by shared factors: mult ops 148747 (0.64 of the current)
+Half contract (target omitted): mult ops 2917, unreduced terms 6, redP insertion steps 6, reduced terms 6

@@ -1,0 +1,70 @@
+# M330, 21 Dec: A/B runs of ab.sh (A = the committed file, B = the working copy), in the order run.
+# 1. The checker, wall time only (peak.sh before it sampled CPU time; the imports were built in the same step):
+#    the earlier form of ab.sh, B = CertProducts with prodO's shorter operand outer.
+## round 1, version A, 05:56:48, load 3.56
+QS.Lib.CertProducts	rc=0	wall=4.0s	QS.Lib.CertProducts (1.7s)	peak=1241MB
+QS.Data.ConicFifthSlotsFull	rc=0	wall=59.5s	QS.Data.ConicFifthSlotsFull (41s)	peak=1773MB
+#  also built: QS.Lib.CertStep (1.7s) QS.Data.FullSpeedTestConvert (13s) 
+QS.Proofs.FullSpeedTestChain	rc=0	wall=17.5s	QS.Proofs.FullSpeedTestChain (7.7s)	peak=1305MB
+#  also built: QS.Data.FullSpeedTestPole (3.8s) 
+## round 1, version B, 05:58:09, load 6.94
+QS.Lib.CertProducts	rc=0	wall=6.0s	QS.Lib.CertProducts (3.4s)	peak=1234MB
+QS.Data.ConicFifthSlotsFull	rc=0	wall=33.6s	QS.Data.ConicFifthSlotsFull (21s)	peak=1683MB
+#  also built: QS.Lib.CertStep (2.1s) QS.Data.FullSpeedTestConvert (7.2s) 
+QS.Proofs.FullSpeedTestChain	rc=0	wall=16.1s	QS.Proofs.FullSpeedTestChain (6.8s)	peak=1306MB
+#  also built: QS.Data.FullSpeedTestPole (2.4s) 
+## round 2, version A, 05:59:05, load 9.47
+QS.Lib.CertProducts	rc=0	wall=3.3s	QS.Lib.CertProducts (1.3s)	peak=1242MB
+QS.Data.ConicFifthSlotsFull	rc=0	wall=36.5s	QS.Data.ConicFifthSlotsFull (22s)	peak=1786MB
+#  also built: QS.Lib.CertStep (1.3s) QS.Data.FullSpeedTestConvert (10s) 
+QS.Proofs.FullSpeedTestChain	rc=0	wall=7.4s	QS.Proofs.FullSpeedTestChain (4.4s)	peak=1291MB
+#  also built: QS.Data.FullSpeedTestPole (1.2s) 
+## round 2, version B, 05:59:52, load 8.95
+QS.Lib.CertProducts	rc=0	wall=2.5s	QS.Lib.CertProducts (1.1s)	peak=1222MB
+QS.Data.ConicFifthSlotsFull	rc=0	wall=25.1s	QS.Data.ConicFifthSlotsFull (18s)	peak=1724MB
+#  also built: QS.Lib.CertStep (1.3s) QS.Data.FullSpeedTestConvert (3.9s) 
+QS.Proofs.FullSpeedTestChain	rc=0	wall=7.3s	QS.Proofs.FullSpeedTestChain (4.5s)	peak=1287MB
+#  also built: QS.Data.FullSpeedTestPole (1.2s) 
+# 2. The checker, with CPU time, each step one module.
+## round 1, version A, 06:01:08, load 5.91
+QS.Lib.CertProducts	rc=0	wall=2.8s	QS.Lib.CertProducts (1.4s)	peak=1232MB	cpu=1.1s
+QS.Lib.CertStep	rc=0	wall=2.8s	QS.Lib.CertStep (1.4s)	peak=1241MB	cpu=1.4s
+QS.Data.FullSpeedTestConvert	rc=0	wall=6.4s	QS.Data.FullSpeedTestConvert (4.9s)	peak=1445MB	cpu=6.6s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=24.1s	QS.Data.ConicFifthSlotsFull (22s)	peak=1803MB	cpu=28.6s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=8.1s	QS.Data.HalfSpeedTestConvert (6.2s)	peak=1679MB	cpu=7.3s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=48.6s	QS.Data.ConicFifthSlotsHalf (47s)	peak=2283MB	cpu=56.8s
+## round 1, version B, 06:02:40, load 5.70
+QS.Lib.CertProducts	rc=0	wall=2.7s	QS.Lib.CertProducts (1.2s)	peak=1230MB	cpu=1.2s
+QS.Lib.CertStep	rc=0	wall=2.9s	QS.Lib.CertStep (1.3s)	peak=1244MB	cpu=1.4s
+QS.Data.FullSpeedTestConvert	rc=0	wall=5.4s	QS.Data.FullSpeedTestConvert (4.0s)	peak=1387MB	cpu=5.7s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=20.0s	QS.Data.ConicFifthSlotsFull (18s)	peak=1725MB	cpu=25.0s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=6.7s	QS.Data.HalfSpeedTestConvert (5.3s)	peak=1546MB	cpu=6.3s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=43.4s	QS.Data.ConicFifthSlotsHalf (41s)	peak=2191MB	cpu=51.8s
+## round 2, version A, 06:04:02, load 4.17
+QS.Lib.CertProducts	rc=0	wall=10.1s	QS.Lib.CertProducts (1.1s)	peak=1228MB	cpu=1.0s
+QS.Lib.CertStep	rc=0	wall=2.7s	QS.Lib.CertStep (1.3s)	peak=1241MB	cpu=1.3s
+QS.Data.FullSpeedTestConvert	rc=0	wall=6.0s	QS.Data.FullSpeedTestConvert (4.6s)	peak=1450MB	cpu=6.2s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=23.2s	QS.Data.ConicFifthSlotsFull (21s)	peak=1778MB	cpu=28.3s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=7.4s	QS.Data.HalfSpeedTestConvert (5.0s)	peak=1674MB	cpu=7.1s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=51.9s	QS.Data.ConicFifthSlotsHalf (50s)	peak=2277MB	cpu=60.0s
+## round 2, version B, 06:05:43, load 10.06
+QS.Lib.CertProducts	rc=0	wall=13.3s	QS.Lib.CertProducts (1.6s)	peak=1228MB	cpu=1.1s
+QS.Lib.CertStep	rc=0	wall=2.7s	QS.Lib.CertStep (1.2s)	peak=1239MB	cpu=1.3s
+QS.Data.FullSpeedTestConvert	rc=0	wall=12.0s	QS.Data.FullSpeedTestConvert (4.1s)	peak=1388MB	cpu=5.7s
+QS.Data.ConicFifthSlotsFull	rc=0	wall=24.4s	QS.Data.ConicFifthSlotsFull (19s)	peak=1721MB	cpu=26.0s
+QS.Data.HalfSpeedTestConvert	rc=0	wall=11.8s	QS.Data.HalfSpeedTestConvert (5.0s)	peak=1545MB	cpu=6.1s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=44.3s	QS.Data.ConicFifthSlotsHalf (42s)	peak=2183MB	cpu=52.5s
+# 3. The data: ab.sh 2 lean-pressure/QS/Data/ConicFifthSlotsFull.lean,lean-pressure/QS/Data/ConicFifthSlotsHalf.lean
+#    QS.Data.ConicFifthSlotsFull QS.Data.ConicFifthSlotsHalf (checker B in both; B = linters off).
+## round 1, version A, 06:23:21, load 7.76
+QS.Data.ConicFifthSlotsFull	rc=0	wall=28.9s	QS.Data.ConicFifthSlotsFull (20s)	peak=1719MB	cpu=26.4s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=47.9s	QS.Data.ConicFifthSlotsHalf (45s)	peak=2148MB	cpu=55.1s
+## round 1, version B, 06:24:38, load 7.97
+QS.Data.ConicFifthSlotsFull	rc=0	wall=31.7s	QS.Data.ConicFifthSlotsFull (18s)	peak=1745MB	cpu=23.0s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=44.0s	QS.Data.ConicFifthSlotsHalf (41s)	peak=2175MB	cpu=48.3s
+## round 2, version A, 06:25:53, load 8.26
+QS.Data.ConicFifthSlotsFull	rc=0	wall=25.4s	QS.Data.ConicFifthSlotsFull (21s)	peak=1707MB	cpu=26.5s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=50.6s	QS.Data.ConicFifthSlotsHalf (43s)	peak=2186MB	cpu=53.1s
+## round 2, version B, 06:27:09, load 8.58
+QS.Data.ConicFifthSlotsFull	rc=0	wall=31.4s	QS.Data.ConicFifthSlotsFull (19s)	peak=1722MB	cpu=23.6s
+QS.Data.ConicFifthSlotsHalf	rc=0	wall=43.8s	QS.Data.ConicFifthSlotsHalf (40s)	peak=2176MB	cpu=47.8s
