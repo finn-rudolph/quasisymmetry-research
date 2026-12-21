@@ -7,7 +7,8 @@
 # pool/<path> for ~/orcd/pool/orch/<path>, or home:lean/final_<name>[/<path>] for ~/lean/final_<name>[/<path>] in the
 # cluster's home (the comparator's trees; added 12 Dec with the user's go); globs (quoted) are expanded on the cluster.
 # Refused (exit 64; if one argument is refused, nothing is deleted):
-#   - anything outside ~/orcd/scratch/orch, ~/orcd/pool/orch and ~/lean/final_*; their top levels (out, in, out/<lane>, in/<x>); a
+#   - anything outside ~/orcd/scratch/orch, ~/orcd/pool/orch and ~/lean/final_*; their top levels (out, in, out/<lane>, in/<x>; a
+#     regular file directly in out/ is allowed); a
 #     checkout or worktree itself (mhd, mhd_*; worktrees only with --worktree) or its .git; a symlink given as a path
 #   - a path holding a file git tracks
 #   - a path that a queued or running job names (output file, path arguments) or that contains one; a path inside a
@@ -62,7 +63,9 @@ check_path() {
     "$H"/*) rel=${x#$H/}; [[ $rel =~ ^final_[A-Za-z0-9_]+(/.+)?$ ]] || { echo "refused: $(show "$x"): in home only lean/final_<name>"; return 1; } ;;
     *) echo "refused: $lit is outside scratch/orch, pool/orch and home lean/final_*"; return 1 ;; esac
   [ -e "$x" ] || { echo "refused: $(show "$x") does not exist"; return 1; }
-  if [[ $rel =~ ^(out|in)(/[^/]+)?$ ]] || [[ $rel =~ ^mhd[^/]*$ ]] || [[ $rel =~ ^mhd[^/]*/\.git(/|$) ]]; then
+  # A regular file directly in out/ (a loose log, not a lane's directory) may go (the user, 21 Dec).
+  if [[ $rel =~ ^(out|in)(/[^/]+)?$ && ! ( $rel =~ ^out/[^/]+$ && -f $x ) ]] || [[ $rel =~ ^mhd[^/]*$ ]] ||
+     [[ $rel =~ ^mhd[^/]*/\.git(/|$) ]]; then
     echo "refused: $(show "$x") is a top level, a checkout or its .git"; return 1; fi
   if [[ $rel =~ ^(mhd[^/]*)/(.+)$ ]]; then
     top=${x%%/${BASH_REMATCH[2]}}
