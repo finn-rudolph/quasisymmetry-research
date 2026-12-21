@@ -1,3 +1,6 @@
 
 ## ORCH 14:35
 X337/top submitted as job 33964664 at 713cbdf, with the archive and top.sh in pool/in. Hashes match.
+
+## ORCH 15:56 · X337/top progress
+33964664 is at [12105/12117] after 74 min, with no error. The 12 builds left start with HalfSpeedLowerJets (about 800 s, started at 72 min). The heaviest so far: FifthShapeHalf 742 s, FifthSlots1 367 s, FifthSlots2 310 s, FullSpeedLowerJets 295 s, FifthShapeFull 269 s. Standby rerun 33974470 (2 h, same revision and project) starts only if it times out.

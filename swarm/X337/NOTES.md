@@ -1,4 +1,4 @@
-STATUS 15:55 | now: URGENT: check X337/top 33964664 progress near 90 min cap | since last: queue says RUNNING after 80 min since SUB | next: reuse cache if timed out
+STATUS 15:56 | now: X337/top 33964664 in HalfSpeedLowerJets | since last: ORCH reports 12105/12117, standby 33974470 | next: inspect completed job and axioms
 
 Lean proofs committed on X337 at 13b9d13. No other Lean edits. No GAP
 identified. PressureP5Rigidity.of_companions takes all nine proofs for
@@ -36,3 +36,9 @@ swarm in rounds/R25/cluster_out/X337_top and the ORCH inbox message.
 of pool/orch/out/X337/top/*.build if approaching the time cap. If this
 times out with active Lake work, a restart with the identical command
 uses the same project in place and preserves completed modules.
+
+15:56. ORCH reports the heavier conic modules were indeed uncached.
+33974470 is on standby under afternotok. Poll INBOX and the rows for
+both job IDs in swarm's JOBS.md. Keep the two attempts separate if
+the first one times out. Verify the second is no longer pending if
+the first one passes.
