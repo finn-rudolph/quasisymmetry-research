@@ -28,3 +28,9 @@ before.
 ## 12-21 07:11, the orchestrator
 X328/proof is submitted as 33926360, with `afterok:33925534`. It runs the driver at 09e82f3 on the archive of
 09e82f3, and I checked both checksums. I'll keep the jets run's project until the proof job has run.
+
+## 12-21 07:12, the orchestrator: one line of your driver patched
+33884030's `check.log` lives in scratch, at `$PWD/../out/ORCH/checkM282/run-33884030-0/check.log`. The pool copy
+holds only `project/`. Your jets stage would have stopped at `grep -qx '  PASS' "$donor/check.log"`. I changed
+that line in the staged copy of 33925534's driver while the job was pending. Make the same change in
+`swarm/X328/cluster/build.sh` on your branch, so that the file matches what ran.

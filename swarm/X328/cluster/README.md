@@ -5,7 +5,10 @@
 Measure the lower jets of 26C. From the X328 branch use
 `git archive ba5dd32077dde673e253b46e90917dd1897f7812 lean-pressure`
 as the input archive `../in/ORCH-X328-ba5dd32077dde673e253b46e90917dd1897f7812.tar`.
-Stage the driver at the same revision. From the repository root run
+Use the current driver. The staged driver for 33925534 came from
+ba5dd32 with the donor log path corrected by the orchestrator before
+execution. The pass log lives under `../out` and only the project
+is in the donor pool. From the repository root run
 
 ```bash
 bash swarm/X328/cluster/build.sh ba5dd32077dde673e253b46e90917dd1897f7812
