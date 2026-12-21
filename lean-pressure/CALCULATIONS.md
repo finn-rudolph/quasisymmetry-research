@@ -549,3 +549,11 @@ odd coefficient.
    FifthSumB contract these slots against the weights, recovering the three
    frozen polynomials before the pressure pivots. These checks include the
    upper coefficients and transported quartic amplitudes as indeterminates.
+4. [fifth_bridge.py](gen/fifth_bridge.py) generates the two FifthScalars
+   and two FifthBridge files. [FifthSources](QS/Proofs/FifthSources.lean)
+   extends the conic scalar sources as far as the fifth response needs.
+   [FifthRecode](QS/Proofs/FifthRecode.lean) checks the change of variables
+   for all seventeen lower fields, using the conic relation and b₀₃ = 0.
+   The quotients are computed in Lean and the original polynomial of each
+   column is checked against the sum of products that they specify.
+   [FifthApply](QS/Proofs/FifthApply.lean) combines the results.

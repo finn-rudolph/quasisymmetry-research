@@ -38,8 +38,16 @@ targets=(QS.Lib.ConicRecurrence QS.Lib.PressureInputEqv QS.Data.FifthShapeFull Q
 roots=(QS.Conic.four_ok QS.Conic.FullShape.check QS.Conic.HalfShape.check)
 if [[ $stage == proof ]]; then
     for f in QS/Data/FifthShape{Full,Half}.lean; do cmp "$cache/$f" "$f"; done
-    targets+=(QS.Proofs.ConicFifthSlots)
-    roots+=(QS.ConicFifthSlots.proof)
+    # Keep one worker and time each of the large reductions separately.
+    targets+=(QS.Proofs.FifthSources QS.Proofs.FifthVelocity QS.Proofs.FifthFromSparse
+              QS.Data.FifthInputs1 QS.Data.FifthInputs2 QS.Data.FifthEntries QS.Data.FifthActual
+              QS.Data.FifthKinematics1 QS.Data.FifthKinematics2 QS.Data.FifthStencil
+              QS.Data.FifthSlots1 QS.Data.FifthSlots2 QS.Data.FifthSumH QS.Data.FifthSumL
+              QS.Data.FifthSumB QS.Data.FifthScalarsFull QS.Data.FifthScalarsHalf
+              QS.Proofs.FifthApply QS.Data.FifthBridgeFull QS.Data.FifthBridgeHalf
+              QS.Proofs.ConicFifthSlots)
+    roots+=(QS.Fifth.from_shapes QS.Fifth.Arithmetic.Speed1.lower_shape
+            QS.Fifth.Arithmetic.Speed2.lower_shape QS.ConicFifthSlots.proof)
 fi
 for t in "${targets[@]}"; do timed "$t" lake build "$t"; done
 {
