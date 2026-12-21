@@ -1,4 +1,4 @@
-STATUS 12:25 | now: URGENT: REQ build (swarm/M332/cluster/README.md: before/after Lake times and axioms of 26C, 23F, 23H, 19π at 1a2dc51 on a copy of the int-end cache; 2 cores, 128 GiB, 3 h) | since last: stages 1-2 committed, all generators replay byte for byte, register 450 rows 0 failures | next: jac patch as last commit, result.md
+STATUS 12:19 | now: URGENT: REQ build (swarm/M332/cluster/README.md: before/after Lake times and axioms of 26C, 23F, 23H, 19π at 1a2dc51 on a copy of the int-end cache; 2 cores, 128 GiB, 3 h) | since last: stages 1-2 committed, all generators replay byte for byte, register 450 rows 0 failures | next: jac patch as last commit, result.md
 
 # M332 notes
 
@@ -7,3 +7,15 @@ so local checks are conditional (scratch modules that take checksN as hypotheses
 cluster request (swarm/M332/cluster/README.md).
 
 Tools: swarm/M332/tools/rdeps.py <Mod> (reverse import closure in lean-pressure/QS).
+
+## State (12:20)
+
+- Commits: add8982 (stage 1: 26C on p5Rows, seven pivots/solves, half shape, eval_unitPoint, ConicFifth
+  imports), 1a2dc51 (stage 2: 19π cleanup, CALCULATIONS.md, register). Cluster request M332/build
+  (swarm/M332/cluster/README.md) builds 1a2dc51 before/after on a copy of the int-end cache.
+- The Jacobian cutoff (swarm/X328/cluster/jac.patch, applies cleanly; scratch copy of
+  PressureInputShape checked: rep_bf, rep_row standard axioms) is held back and goes in as the LAST
+  lean-pressure commit, after any fix the build requires. Rebuild list: swarm/M332/jac_rebuild.txt.
+- Local checks: swarm/M332/tools/preflight.py third|half|full (conditional, checks3/checks4 open),
+  local Lake build of the 27 affected 19π modules (scratch/M332local19.log), replay.sh (all generators
+  byte for byte), tools/register_check.py, tools/cut.py imports (no cut module imported).
