@@ -45,5 +45,11 @@ $G_c=(A^2-1)\omega^2>0$.
 All eight functions in [20's lower state](ParticularAlgebraicity.md#arclength-data-for-2023)
 are algebraic over $\mathbb C(k)$ since $(Dk)^2=\omega^2(2A-k^2-k^{-2})$
 and $D^2k=\omega^2(k^{-3}-k)$.
-[26C](ThirdSpeedExclusion.md#witnesses) supplies a type $4/3$ control through P4
-if likewise restricted between turns. That case cannot satisfy all of P5.
+
+On the type $4/3$ conic of [26C](ThirdSpeedExclusion.md#witnesses), change
+the wave to $U=0$, $V=4\omega^3/243$ and set $B_{04}=-3864195/2611456$.
+Restrict between turns. The same algebraicity argument applies and
+$G_c=(A^2-1)(n-\omega)^2>0$. This gives all the hypotheses through P4,
+even with $C_{43}=0$, and realizes the type $4/3$ wave.
+The [exact check](../../swarm/X325/frequency_witness.txt) also gives
+a nonzero constant even coefficient of $C_{42}$, so this is short of P5.

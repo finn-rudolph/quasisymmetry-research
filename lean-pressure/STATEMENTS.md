@@ -428,3 +428,5 @@ revision, verdict and file digest at each freeze.
 | `QS/Statements/CubicFirstConic.lean` | `QS.CubicFirstConic` | [ad58b373], [X313 26′](statements/CubicFirstConic.md), M329 NL2a §4 | careful (26′) | draft X325 | |
 | `QS/Defs/ConicFifthValues.lean` | `QS.Pressure.FifthValues` definitions of H, L, B and their coefficients | `swarm/sw run X325 lean-pressure/gen/conic_fifth.py` | careful (19π) | draft X325 | 6fee86a1dcda86188a545dfac95ad6e9b18a17f9fef98ddabf53b1a7272380d1 |
 | `QS/Statements/ConicFifthSlots.lean` | `QS.ConicFifthSlots` | [b29712d1], [X313 19π](statements/ConicFifthSlots.md), X324 NL1a | careful (19π) | draft X325 | |
+| `QS/Statements/EarlyPairConic.lean` | `QS.EarlyPairConic` | [cba99382], [X313 25E](statements/EarlyPairConic.md), M329 NL2a §2 | careful (25E) | draft X325 | |
+| `QS/Statements/ConicCubicFrequency.lean` | `QS.ConicCubicFrequency` | [ad58b373], [X313 cubic choice](statements/ConicCubicFrequency.md), M329 NL2a §5 | careful (25F) | draft X325 | |

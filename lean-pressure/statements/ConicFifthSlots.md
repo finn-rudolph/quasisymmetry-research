@@ -7,7 +7,8 @@
 [review](../../swarm/X313/REVIEW.md#independent-check-of-19π-and-the-integer-inputs)
 and [19](PressureRows.md), [b29712d1](../../knowledge/graph/b29712d1.md).
 
-> On a type 1 or 2 conic subarc with its wave, under P5 and `CompatibleOn`, representations exist whose H, L and B equal explicit polynomials generated into `QS/Data`.
+> Both implications hold for the same triple. This is
+> a claim about representations of the original functions, including both quartics.
 
 ## Representation and tests (D3)
 
@@ -32,7 +33,7 @@ Indeed $K$ takes infinitely many values on the interval. Squaring a nontrivial
 linear relation would make $2AK-K^2-1$ a rational square, impossible at its
 two simple roots.
 
-Use the following numbers on the indicated types,
+Define the test numbers by
 $$
 \begin{aligned}
  a=1:\qquad H&=Q_5[-2],\\
@@ -53,7 +54,8 @@ lower wave. Then the three rows admit a representation on $J$ in which the
 numbers for that type are equal to the following fixed polynomials evaluated
 at the data of the conic.
 
-Use the **raw** polynomials of [X313's evaluation](../../swarm/X313/evaluation.md#a-finite-adjoint),
+Use the [three raw polynomials](../QS/Defs/ConicFifthValues.lean) of
+[X313's evaluation](../../swarm/X313/evaluation.md#a-finite-adjoint),
 before any lower equations are used to eliminate coefficients.
 In its notation take $V_1=(u,v,0)$ in the frame
 $(N_f/k+k\sigma L_f,kL_f,T_f)$. Use [19](PressureRows.md) through
