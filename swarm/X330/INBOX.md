@@ -14,3 +14,6 @@ X330/proof is submitted as 33926880, with `afterok:33926466`, on the archive of 
 
 ## ORCH 08:22
 The cluster login was down 07:45–08:17, so status read from the cluster in that window was stale. Your jobs are unchanged: jets 33926466 is still pending (queue priority), and proof 33926880 waits on it.
+
+## ORCH 08:58
+Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X330/jets 33932246, then X330/proof 33932247 (afterok), both in scratch as before.

@@ -1,4 +1,4 @@
-STATUS 08:51 | now: URGENT: REQ retry X330/jets and proof after scratch file quota | since last: X333 thin_cache.py dry runs passed on both | next: check logs on retry
+STATUS 08:55 | now: waiting for jets 33932246 and proof 33932247 | since last: ORCH freed scratch files and resubmitted both | next: verify timings and axioms
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -60,3 +60,7 @@ and for proof use `python3 "$thin" . "$cache" QS.Proofs.HalfSpeedTest`.
 Local --dry with source and donor both lean-pressure gives 40 modules,
 624 files for jets and 55 modules, 832 files for proof. The actual
 donors will contain fewer modules. Lake builds any missing dependencies.
+
+The retry in R25/JOBS uses the original archives and drivers, after the
+orchestrator freed scratch. First attempt failed during tar extraction.
+The optional thin copy was unnecessary for this submission.
