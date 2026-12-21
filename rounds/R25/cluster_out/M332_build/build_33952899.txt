@@ -1,0 +1,82 @@
+cluster_out.py copy of job 33952899 (request M332/build), 12-21 13:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33952899|M332-build|mit_preemptable|FAILED|1:0|01:01:01|03:00:00|2026-12-21T12:44:57|2026-12-21T13:45:58|0|node1299|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M332/build/slurm-%j.out
+33952899.batch|batch||FAILED|1:0|01:01:01||2026-12-21T12:44:57|2026-12-21T13:45:58||node1299|2||82777432K||
+33952899.extern|extern||COMPLETED|0:0|01:01:01||2026-12-21T12:44:57|2026-12-21T13:45:58||node1299|2||||
+
+== Slurm log slurm-33952899.out (5352 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M332/build/slurm-33952899.out
+host node1299 job 33952899 restart 0 start 2026-12-21T12:44:59-05:00 checkout 5d420d2b0: bash ../in/ORCH-M332-driver-4d6f6cc3cd7e5ad1fa4295cd996d61e7f3c6db50/build.sh 4d6f6cc3cd7e5ad1fa4295cd996d61e7f3c6db50
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M332 build 4d6f6cc3cd7e5ad1fa4295cd996d61e7f3c6db50 on node1299, 2 cores
+✔ [5976/5977] Built QS.Proofs.ConicFifthSlotsEval (5.0s)
+Build completed successfully (5977 jobs).
+wall 2143.24 user 1942.25 sys 70.15 peak KiB 82174704
+before: 40 modules built
+✔ [5970/5971] Built QS.Proofs.ThirdSpeedExclusion (5.8s)
+Build completed successfully (5971 jobs).
+wall 1473.13 user 1292.70 sys 49.39 peak KiB 21469620
+after: 37 modules built
+warning: QS/Lib/RankDiskReconstructJet.lean:46:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:51:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:51:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:56:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:56:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:58:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:62:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:66:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QS/Lib/RankDiskReconstructJet.lean:72:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicFifthSlots.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.HalfSpeedTest_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:12:14: error(lean.unknownIdentifier): Unknown constant `QS.Conic.p5Rows`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:13:14: error(lean.unknownIdentifier): Unknown constant `QS.Conic.eval_unitPoint`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:14:14: error(lean.unknownIdentifier): Unknown constant `QS.ThirdSpeed.checks4`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:15:14: error(lean.unknownIdentifier): Unknown constant `QS.ThirdSpeed.rawR_check`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:16:14: error(lean.unknownIdentifier): Unknown constant `QS.ThirdSpeed.rawS_check`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:17:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.checks2`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:18:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.checks3`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:19:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.checks4`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:20:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.rawQ_check`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:21:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.rawM_check`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:22:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.rawP_check`
+~/orcd/pool/orch/out/M332/build/project/lean-pressure/scratch/M332Axioms.lean:23:14: error(lean.unknownIdentifier): Unknown constant `QS.HalfSpeed.Breg_check`
+Command exited with non-zero status 1
+wall 32.54 user 2.36 sys 2.43 peak KiB 1238512
+rc=1 end 2026-12-21T13:45:57-05:00
+

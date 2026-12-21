@@ -1,0 +1,28 @@
+cluster_out.py copy of job 33934476 (request X334/full), 12-21 13:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33934476|X334-full|mit_preemptable|COMPLETED|0:0|03:13:36|12:00:00|2026-12-21T10:33:20|2026-12-21T13:46:56|0|node2628|32|1400G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X334/full/slurm-%j.out
+33934476.batch|batch||COMPLETED|0:0|03:13:36||2026-12-21T10:33:20|2026-12-21T13:46:56||node2628|32||867837796K||
+33934476.extern|extern||COMPLETED|0:0|03:13:36||2026-12-21T10:33:20|2026-12-21T13:46:56||node2628|32||||
+
+== Slurm log slurm-33934476.out (1480 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X334/full/slurm-33934476.out
+host node2628 job 33934476 restart 0 start 2026-12-21T10:33:22-05:00 checkout 437b7f813: bash ../in/ORCH-X334-build-689a8743376a78f081f03f18c34b4561718b5323.sh 689a8743376a78f081f03f18c34b4561718b5323 B
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X334 689a8743376a78f081f03f18c34b4561718b5323 B 32 threads
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [17226/17242] Built QS.Proofs.ClockCurveExclusion (6.3s)
+✔ [17228/17242] Built QS.Proofs.CubicFirstExclusion (6.2s)
+✔ [17230/17242] Built QS.Proofs.PressureP6Rigidity (6.3s)
+Build completed successfully (17242 jobs).
+'QS.ClockCurve.reduce_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.ZeroFrame.regular_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.EndPlace.not_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurve.Curve.base_five_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuarticRigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClockCurveExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP6Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+X334 689a8743376a78f081f03f18c34b4561718b5323 B passed
+rc=0 end 2026-12-21T13:46:56-05:00
+
