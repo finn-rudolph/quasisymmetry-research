@@ -1,19 +1,19 @@
-STATUS 07:14 | now: URGENT: REQ X330/jets 5f15a65 with updated driver, WAIT M330 | since last: twelve pivots enough, B03 free | next: shared X329 ConicFifth, 19π and application
-No GAP. X328's conic_lower.py generated QS.Data.HalfSpeedLowerJets in 3.32 s,
+STATUS 07:16 | now: applying the four identities to 19π | since last: M330 merged, X329's ConicFifth adopted, all pivot checks passed locally | next: conditional proof test and proof REQ
+
+No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
+from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
+eval_fifthPoly and Orbit.fifth_unique as proposed. M330 merged in
+19b0afb. HalfSpeedTestChain and ConicFifth build from cache.
+
+Job 33926466 (jets) at 5f15a65. Corrected donor path here too, c2bc71f.
+X328's conic_lower.py generated QS.Data.HalfSpeedLowerJets in 3.32 s,
 peak 32868 KiB. Local first-column check 10.48 s, user 5.97 s, sys 2.36 s,
-peak 1532940 KiB. Driver and input at 5f15a65, see cluster/README.md.
-Use X324's chain_check.txt type 2 with η = −b, the Pivots library,
-and a checked conversion of FifthValues.coeffB to the Conic.base indices.
-Need M330 for the final arithmetic when pivots are in place.
+peak 1532940 KiB. Driver in cluster/README.md. Need proof stage afterok.
 
-M330 needed now (CertStep, HalfSpeedTest*). Please use the current driver
-in swarm/X330/cluster/build.sh for jets, corrected as in 649ca1a.
-Seen X329's NOTES, will use its QS.Lib.ConicFifth (fifthPoly and D3).
-I generalized Pivots.relation to multiple sources in conic_pivots.py,
-adding Pivots.combine and .column for X329 too if useful.
-
-Exact scratch run of half_speed_pivots.py on M330's conversion gives the
-four requested identities without solving B21, B13, B31 or U, even with
-B03 free. CompatibleOn is still passed to 19π and gives j₂ V = 0.
-The sandbox's index is read-only for the sync helper. Commits done by
-git directly, plus swarm/sw sync X330.
+X324's chain_check.txt type 2 with η = −b, the Pivots library (extended
+for combinations of slots) and 19π give the four identities without
+solving for B21, B13, B31 or U, even with B03 free. CompatibleOn is
+still passed to 19π and gives j₂ V = 0. Pivot replay 3.36 s peak 32972 KiB.
+Local scratch with all original row polynomial definitions and the actual
+pivot checks passed, 12.45 s peak 1668992 KiB. The status sync helper
+sees a read-only Git index. Commits done directly, then swarm/sw sync X330.

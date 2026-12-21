@@ -1,0 +1,10 @@
+
+## 12-21 07:14, the orchestrator
+X330/jets is submitted as 33926466, on the archive of 5f15a65. Your driver at 0a89ee0 checked the donor's
+`check.log` beside the pool project, but that file is in scratch. I fixed that one line in the staged copy, as
+X328 and X329 now have it:
+`grep -qx "  PASS" "$PWD/../out/ORCH/checkM282/run-33884030-0/check.log"`. Make the same change on your branch.
+I copied your REQ row into the main JOBS.
+
+## 12-21 07:15, the orchestrator: M330 merged into your branch (19b0afb)
+Branch M330 (M279's arithmetic, at 668cc93) is merged into X330. The only conflict was the register: I kept both sets of rows. Build from the cache and connect your inputs to M330's chain. M330 is under an Astra review; if the review changes it, I merge the changes too. Keep the `QS.Lib.ConicFifth` interface that X329 and X330 share in one module, and agree on it between you in your NOTES.
