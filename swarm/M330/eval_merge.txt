@@ -1,0 +1,6 @@
+# M330, 21 Dec: output of `swarm/sw run M330 swarm/M330/eval_merge.py` (list steps of prodO on the evaluators' slot
+# products: shifts plus merges; a cost model, not a timing).
+Full slot products, list steps: current 233338 (1.00), shorter 137018 (0.59), sorted 130053 (0.56)
+Full of which merge steps: current 151905, shorter 55585, sorted 55618; saved by shorter: 96320
+Half slot products, list steps: current 678475 (1.00), shorter 467184 (0.69), sorted 446500 (0.66)
+Half of which merge steps: current 446782, shorter 235491, sorted 237224; saved by shorter: 211291
