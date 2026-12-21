@@ -32,8 +32,6 @@ def state : Coord → A
   | .h => p.h r
   | .k => p.k r
 
-def atState (q : Form Coord) := p.proj (val (p.state r W) q)
-
 variable {D p r W}
 
 theorem Core.diff (f : p.Core D) {u v : A} (h : p.proj u = p.proj v) :

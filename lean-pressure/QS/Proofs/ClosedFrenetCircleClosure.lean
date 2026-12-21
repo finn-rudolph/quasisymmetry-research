@@ -103,18 +103,6 @@ theorem exists_circle_param (h : HasConstantFrenetData γ P κ τ) :
   rw [hy 0, norm_smul, h.norm_normal 0, mul_one, norm_neg, norm_inv, Real.norm_eq_abs,
     abs_of_pos hκ]
 
-/-- Stronger form of the circle: the curve is the Rodrigues rotation of `γ 0` about the constant
-binormal through the constant centre of curvature, at angular rate `κ`. -/
-theorem eq_rotatePoint (h : HasConstantFrenetData γ P κ τ) :
-    ∃ o e : E3, ‖e‖ = 1 ∧
-      (∀ s, γ s + κ⁻¹ • Frenet.normal γ s = o ∧ Frenet.binormal γ s = e) ∧
-      ∀ s, γ s = rotatePoint o e (κ * s) (γ 0) := by
-  obtain ⟨o, e, he, hae, -, hoe, -, hparam⟩ := h.exists_circle_param
-  refine ⟨o, e, he, hoe, fun s => ?_⟩
-  unfold rotatePoint rotateVector
-  rw [hae, mul_zero, zero_smul, add_zero, ← hparam s]
-  abel
-
 /-- Without injectivity the period counts whole turns: `P = n · 2π/κ` with `n ≥ 1`. -/
 theorem exists_nat_period (h : HasConstantFrenetData γ P κ τ) :
     ∃ n : ℕ, 0 < n ∧ P = n * (2 * Real.pi / κ) := by

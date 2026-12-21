@@ -61,9 +61,6 @@ theorem Scale.Top.add_zero (s : Scale o K E) (x : F) (a : ℚ) (n : x = 0) : s.T
   subst x
   exact s.zero _
 
-theorem Scale.Top.numNeg (s : Scale o K E) (n : ℕ) [n.AtLeastTwo] :
-    s.Top (-OfNat.ofNat n) 0 (-OfNat.ofNat n) := (s.num n).neg
-
 end
 
 end QS.RankTransverse.V

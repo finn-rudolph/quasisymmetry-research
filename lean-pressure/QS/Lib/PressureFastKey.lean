@@ -24,8 +24,7 @@ others), and the result is a constant table representing `axial (coeff (f * g) i
 
 Also `eulerLowO`: the Euler residual through degree `n + 1` from `Pu`, `Pv` through degree `n`
 (`euler = u Pu + v Pv`), so the correction `degreePart (euler d X) m` of `beforeFree` needs `Pu`, `Pv` only
-through degree `m - 1` (M205 computes them through `m`); `rep_bf_splitE` is M205's `rep_bf_split` for any table
-of the Euler residual.
+through degree `m - 1`.
 
 Cheap helpers only (no kernel evaluation). Their row-3 use, the identities `C₃₂`, `Q₃` in two keyed checks
 (`PressureFast{BF,TC,Row3}`), is an optional benchmark kept out of the default build, as is the single-check
@@ -268,42 +267,12 @@ theorem rep_eulerLow (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} (h 
     Rep x J (n + 1) (Pressure.euler d X) (eulerLowO n I t) :=
   rep_add (rep_shiftU (rep_Pu hI h)) (rep_shiftV (rep_Pv hI h))
 
-/-- M205's `rep_bf_split` for any table `eu` of the Euler residual through degree `m`. -/
-theorem rep_bf_splitE (hI : InsOk x J d n I) {X : Pressure.Triple} {t : TTab} {m : ℕ} (h : RepT x J B X t)
-    (hm : m ≤ n) (hm2 : 2 ≤ m) (hn : n + 2 ≤ B) {eu tt a b : OTab}
-    (heu : Rep x J m (Pressure.euler d X) eu)
-    (htt : eqvO (mulO B (cstO m [(1, 0)]) (hcO m eu)) tt = true)
-    (ha : eqvO (mulR B I.k2i (hcO m (longO n I ⟨t.N, t.L, subO t.T tt⟩))) a = true)
-    (hb : eqvO (mulR B I.k (intVO (Nat.factorial m)
-      (hcO (m - 1) (jacO (m - 1) I ⟨addO t.N a, t.L, subO t.T tt⟩)))) b = true) :
-    RepT x J B (Pressure.beforeFree d m X) ⟨addO t.N a, subO t.L b, subO t.T tt⟩ := by
-  have G := hI.env.guards
-  have hY : RepT x J B
-      ⟨X.N, X.L, X.T - Pressure.scalar (1 / (m : ℝ)) * Pressure.degreePart (Pressure.euler d X) m⟩
-      ⟨t.N, t.L, subO t.T tt⟩ :=
-    ⟨h.1, h.2.1, rep_sub h.2.2 (rep_eqv G (rep_mul (rep_scalar_inv (by omega))
-      (rep_hc (n' := B) heu le_rfl)) htt)⟩
-  have hZ : RepT x J B
-      ⟨X.N + Pressure.axial (fun l => 1 / (2 * d.k l)) * Pressure.degreePart (Pressure.longResidual d
-        ⟨X.N, X.L, X.T - Pressure.scalar (1 / (m : ℝ)) * Pressure.degreePart (Pressure.euler d X) m⟩) m,
-        X.L, X.T - Pressure.scalar (1 / (m : ℝ)) * Pressure.degreePart (Pressure.euler d X) m⟩
-      ⟨addO t.N a, t.L, subO t.T tt⟩ :=
-    ⟨rep_add hY.1 (rep_eqv G (rep_mulR G (hI.k2i B)
-      (rep_hc (n' := B) (rep_long hI (hY.mono (by omega))) hm)) ha), hY.2.1, hY.2.2⟩
-  exact ⟨hZ.1, rep_sub hZ.2.1 (rep_eqv G (rep_mulR G (hI.k B) (rep_intV (n := 63)
-    (rep_hc (rep_jac (hI.mono (k := m - 1) (by omega) (by omega)) (hZ.mono (by omega))) le_rfl))) hb),
-    hZ.2.2⟩
-
 end Sound2
 
-/-! ### `W` after a change of the binormal component
+/-! ### Differentiability of represented coefficients
 
-`advance` adds `axial (free …) * u ^ m` to the binormal component `L` of `beforeFree`. `W` is affine in the
-triple: `W d ⟨N, L + G, T⟩ = W d ⟨N, L, T⟩ + ⟨-τ G, D G + s R G, 0⟩`, where the arclength derivative `D` is
-additive at points where the coefficients are differentiable. On `J`, every coefficient represented by a table
-with nonzero scale is differentiable (it is a polynomial in the smooth variables), so `W` of the new triple is
-represented by the table of the old `W` and tables of `G` alone (`rep_WaddL`): the derivative of the old `L` is
-not formed again. -/
+A table with nonzero scale represents each coefficient by a polynomial in
+the smooth variables divided by a constant. -/
 
 section WUpdate
 
@@ -341,53 +310,6 @@ theorem Rep.differentiableAt (E : Env x J rs cs) {m : ℕ} {f : Pressure.Poly} {
     field_simp
   rw [e]
   exact hd.const_mul _
-
-/-- `D` is additive at a point where both coefficients are differentiable. -/
-theorem coeff_D_add_of {f g : Pressure.Poly} {e : Fin 2 →₀ ℕ} {l : ℝ}
-    (hf : DifferentiableAt ℝ (f.coeff e) l) (hg : DifferentiableAt ℝ (g.coeff e) l) :
-    (Pressure.D (f + g)).coeff e l = (Pressure.D f).coeff e l + (Pressure.D g).coeff e l := by
-  rw [coeff_D_any, coeff_D_any, coeff_D_any, coeff_add']
-  exact deriv_add hf hg
-
-/-- A table represents every polynomial with the same coefficients on `J` up to its degree. -/
-theorem Rep.congr_on {m : ℕ} {f g : Pressure.Poly} {t : OTab} (h : Rep x J m f t)
-    (e : ∀ l ∈ J, ∀ i j, i + j ≤ m → f.coeff (key i j) l = g.coeff (key i j) l) : Rep x J m g t := by
-  rcases t with _ | ⟨N, T⟩
-  · trivial
-  intro l hl i j hij
-  have := h l hl i j hij
-  rw [coeff_C_mul, coeff_evl] at this ⊢
-  rw [← e l hl i j hij]
-  exact this
-
-theorem R_add (f g : Pressure.Poly) : Pressure.R (f + g) = Pressure.R f + Pressure.R g := by
-  simp only [Pressure.R, Pressure.du, Pressure.dv, map_add]
-  ring
-
-/-- `W` with `G` added to the binormal component, from tables of the old `W` and of `G`. -/
-def WaddLO (n : ℕ) (I : Ins) (w : TTab) (g : OTab) : TTab :=
-  ⟨subO w.N (mulR n I.τ g), addO (addO w.L (DR I g)) (mulR n I.speed (RO g)), w.T⟩
-
-/-- **`W` after adding `G` to the binormal component.** -/
-theorem rep_WaddL (hI : InsOk x J d n I) {X : Pressure.Triple} {G : Pressure.Poly} {t w : TTab} {g : OTab}
-    (hX : RepT x J n X t) (hL : scaleOk t.L = true) (hw : RepT x J n (Pressure.W d X) w)
-    (hg : Rep x J n G g) (hg0 : scaleOk g = true) :
-    RepT x J n (Pressure.W d ⟨X.N, X.L + G, X.T⟩) (WaddLO n I w g) := by
-  have hG := hI.env.guards
-  refine ⟨?_, ?_, ?_⟩
-  · have e : (Pressure.W d ⟨X.N, X.L + G, X.T⟩).N = (Pressure.W d X).N - Pressure.axial d.τ * G := by
-      simp only [Pressure.W, Pressure.Xl]
-      ring
-    rw [e]
-    exact rep_sub hw.1 (rep_mulR hG (hI.τ n) hg)
-  · have hs := rep_add (rep_add hw.2.1 (rep_div (rep_red hG (rep_D hI.env hg))))
-      (rep_mulR hG hI.speed (rep_R hg))
-    refine hs.congr_on fun l hl i j hij => ?_
-    have hD := coeff_D_add_of (hX.2.1.differentiableAt hI.env hL hij hl)
-      (hg.differentiableAt hI.env hg0 hij hl)
-    simp only [Pressure.W, Pressure.Xl, R_add, mul_add, coeff_add', Pi.add_apply, hD]
-    ring
-  · exact hw.2.2
 
 end WUpdate
 

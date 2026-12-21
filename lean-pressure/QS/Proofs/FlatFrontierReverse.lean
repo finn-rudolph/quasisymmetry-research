@@ -192,12 +192,6 @@ theorem frontierSetting_flip {X : ℝ → ℝ × ℝ → E3} {M N : ℤ} {Φ : �
   mem := h.mem
   known := by rw [matches_flip_iff, matches_flip_iff]; exact h.known
 
-theorem continues_flip_iff {Z : E3 → E3} {o e : E3} {t₀ : ℝ} :
-    FrontierSetting.Continues V s I (-Z) o (-e) t₀ ↔ FrontierSetting.Continues V s I Z o e t₀ := by
-  constructor
-  · rintro ⟨E, hE, ht, hm⟩; exact ⟨E, hE, ht, matches_flip_iff.1 hm⟩
-  · rintro ⟨E, hE, ht, hm⟩; exact ⟨E, hE, ht, matches_flip_iff.2 hm⟩
-
 end QS.FlatReverse
 
 end

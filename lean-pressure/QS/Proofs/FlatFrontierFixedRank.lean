@@ -66,10 +66,6 @@ theorem samples_rank {F₁} (hr : StrengthRate d F₁) {p : Plane}
 
 include s
 
-theorem aligned_rank {F₁} (hr : StrengthRate d F₁) :
-    ∃ a : Fin 3 → ℝ, (samples d θ γ (direction (pitchQ d k d.t₀)) a).det ≠ 0 :=
-  s.samples_rank hv hG hk hθ hr s.top_aligned
-
 theorem end_rank {F₁} (hr : StrengthRate d F₁) {p : Plane}
     (hp : p ≠ 0) (he : p.2 = 0) :
     ∃ a : Fin 3 → ℝ, (samples d θ γ p a).det ≠ 0 :=

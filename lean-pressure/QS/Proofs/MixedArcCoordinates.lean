@@ -39,11 +39,6 @@ private theorem out_div {a b : K} {S : Set K} (ha : a ∉ acl S)
   rw [div_mul_cancel₀ _ hb0] at hh
   exact ha ((mem_acl _ _).mpr (in_closure.mp hh))
 
-private theorem div_acl {a b : K} {S : Set K} (ha : a ∈ S) (hb : b ∈ S) (k : ℕ) :
-    a/b^k ∈ acl S :=
-  adjoin_subset_acl S (div_mem (IntermediateField.subset_adjoin ℝ _ ha)
-    (pow_mem (IntermediateField.subset_adjoin ℝ _ hb) k))
-
 theorem acl_ratio {a b : K} {S : Set K} (ha : a ∈ S) (hb : b ∈ S) : a/b ∈ acl S :=
   adjoin_subset_acl S (div_mem (IntermediateField.subset_adjoin ℝ _ ha)
     (IntermediateField.subset_adjoin ℝ _ hb))

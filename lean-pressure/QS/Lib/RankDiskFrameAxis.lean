@@ -205,10 +205,6 @@ theorem fderiv_chartField_center (hd : IsStrengthDisk V B p d) (l : ℝ) (v : �
   obtain ⟨W', hW, hW'⟩ := hasFDerivAt_chartField_center hd l
   rw [hW.fderiv, hW', tangent_eq hd l]
 
-theorem inner_tangent_self (hd : IsStrengthDisk V B p d) (l : ℝ) :
-    inner ℝ (deriv d.axis l) (deriv d.axis l) = 1 := by
-  rw [real_inner_self_eq_norm_sq, hd.unit_speed l, one_pow]
-
 /-- `X_x ⊥ T` on the axis (`covariant_x` at the center). -/
 theorem inner_Xx_tangent (hd : IsStrengthDisk V B p d) (l : ℝ) :
     inner ℝ (d.Xx (l, 0)) (deriv d.axis l) = 0 := by

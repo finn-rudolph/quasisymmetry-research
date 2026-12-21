@@ -23,8 +23,8 @@ Rows act on the right (`C ↦ C M`, the row recursion of (16)). In the columns `
 This file proves, over any commutative ring, the closed form
 `det [L M^(s+i)]_{i<4} = B Q(x,z)^2 (det M)^s`, `det M = -B Δ`, `Δ = β J - a^2 B`, `Q = J x^2 - β B z^2`,
 for every row `L = (0, x, z, 0)`, and with (18) `Q(L_f) = 16 Δ B (β B f^2 Ŝ^2 - J m^2)`.
-Over an ordered field with `B < 0 < β J` the row determinant (`s = 0`) vanishes only at `x = z = 0`: this is the
-cyclicity claim of §3, with an explicit value. The proof factors through `det_mul` (the shift by `M^s`) and the
+Over an ordered field with `B < 0 < β J` the first factor vanishes exactly when both
+`Ŝ` and `m` vanish, provided `f ≠ 0`. The proof factors through `det_mul` (the shift by `M^s`) and the
 block structure of the Krylov rows (`(d,u)` rows and `(y,e)` rows alternate), so its cost does not depend on how
 the entries are represented. The definitions are in `QS/Lib/AngularDetDefs.lean`.
 -/
@@ -123,36 +123,9 @@ namespace QS.AngularDet
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- With `B < 0 < β J` the form `Q` is definite: `β Q = (β J) x^2 + β^2 (-B) z^2`. -/
-theorem krylovQuad_ne_zero {β B J x z : K} (hB : B < 0) (hβJ : 0 < β * J) (hxz : x ≠ 0 ∨ z ≠ 0) :
-    krylovQuad β B J x z ≠ 0 := by
-  intro hQ
-  have hβ : β ≠ 0 := by rintro rfl; simp at hβJ
-  have key : β * krylovQuad β B J x z = (β * J) * x ^ 2 + β ^ 2 * (-B) * z ^ 2 := by
-    simp only [krylovQuad]; ring
-  rw [hQ, mul_zero] at key
-  have h1 : 0 ≤ (β * J) * x ^ 2 := by positivity
-  have h2 : 0 ≤ β ^ 2 * (-B) * z ^ 2 := mul_nonneg (mul_nonneg (sq_nonneg β) (by linarith)) (sq_nonneg z)
-  have hx : (β * J) * x ^ 2 = 0 := by linarith
-  have hz : β ^ 2 * (-B) * z ^ 2 = 0 := by linarith
-  rcases hxz with hx0 | hz0
-  · exact hx0 (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp
-      ((mul_eq_zero.mp hx).resolve_left hβJ.ne'))
-  · have hb : β ^ 2 * (-B) ≠ 0 := mul_ne_zero (pow_ne_zero 2 hβ) (by linarith)
-    exact hz0 (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp ((mul_eq_zero.mp hz).resolve_left hb))
-
 theorem fastDelta_pos {β a B J : K} (hB : B < 0) (hβJ : 0 < β * J) : 0 < fastDelta β a B J := by
   have : 0 ≤ a ^ 2 * (-B) := mul_nonneg (sq_nonneg a) (by linarith)
   simp only [fastDelta]; linarith
-
-/-- **Cyclicity (X155 §3):** every nonzero real `(d, u)` row is cyclic for `M_f`, all shifts included. -/
-theorem det_shiftedKrylov_ne_zero {β a B J x z : K} (hB : B < 0) (hβJ : 0 < β * J)
-    (hxz : x ≠ 0 ∨ z ≠ 0) (s : ℕ) :
-    (shiftedKrylov (fastBlock β a B J) (duRow x z) s).det ≠ 0 := by
-  rw [det_shiftedKrylov_fastBlock]
-  have hΔ := fastDelta_pos (a := a) hB hβJ
-  exact mul_ne_zero (mul_ne_zero hB.ne (pow_ne_zero 2 (krylovQuad_ne_zero hB hβJ hxz)))
-    (pow_ne_zero s (mul_ne_zero (by linarith) hΔ.ne'))
 
 /-- **The first factor vanishes exactly when `m = Ŝ = 0`** (for `f ≠ 0`, `B < 0 < β J`). -/
 theorem firstFactor_firstRow_eq_zero_iff {β a B J f S m : K} (hB : B < 0) (hβJ : 0 < β * J)

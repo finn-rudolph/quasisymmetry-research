@@ -86,14 +86,6 @@ theorem tilt_deriv (hx : IsAlgebraic (base d s) (taylorAt d.x s)) :
   exact AffineOver.algebraic_deriv laurentD (base_le_tilt d s) (base_affine h.regular h.center)
     hz (tilt_algebraic hx _ hz)
 
-/-- For the norm comparison we have an ordinary finitely generated field
-and an actual derivation. This uses only the rate projection. -/
-theorem finite_over_points :
-    FiniteDimensional (pointField d s) (extendScalars (point_le_state d s)) := by
-  obtain ⟨_, hf⟩ := finite_state h.regular h.center h.rows h.rates (A := pointField d s)
-    le_rfl (fun _ hy => algebraic_of_mem (subset_adjoin ℂ _ hy))
-  exact hf
-
 end Chart
 
 end QS.IndependentClock

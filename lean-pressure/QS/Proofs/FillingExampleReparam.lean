@@ -148,11 +148,6 @@ theorem hasDerivAt_reparam (y : ℝ) : HasDerivAt (reparam w) (reparamDeriv w y)
   · have := hpos (reparam w y); positivity
   · exact Filter.Eventually.of_forall fun z => thetaOf_reparam hw hp hpos z
 
-theorem reparamDeriv_pos (y : ℝ) : 0 < reparamDeriv w y := by
-  have hP := prim_period_pos hw hpos
-  have := hpos (reparam w y)
-  unfold reparamDeriv; positivity
-
 theorem continuous_reparamDeriv : Continuous (reparamDeriv w) := by
   have hP := prim_period_pos hw hpos
   unfold reparamDeriv
@@ -173,10 +168,6 @@ theorem reparamDeriv_mul (y : ℝ) :
   have := (hpos (reparam w y)).ne'
   unfold reparamDeriv
   field_simp
-
-theorem reparamDeriv_add_period (y : ℝ) : reparamDeriv w (y + 2 * π) = reparamDeriv w y := by
-  unfold reparamDeriv
-  rw [reparam_add_period hw hp hpos, hp]
 
 end
 

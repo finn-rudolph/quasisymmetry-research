@@ -77,9 +77,6 @@ theorem inverse {z : u.Res} (hz : ¬OrdGe p.o z 0) : Special p.ho z⁻¹ 0 := by
   obtain ⟨hn,hp⟩ := not_or.mp hz
   exact Special.of_small p.ho (.inr (by rw [p.ho.inv hn];exact neg_pos.mpr (lt_of_not_ge hp)))
 
-theorem bounded_h (hv : OrdGe p.o f.v 0) : OrdGe p.o f.h 0 :=
-  p.ho.ge_add hv (p.ho.ge_sub (p.log_bounded f.y) p.tilt.bound)
-
 theorem scaled_h (hv : ¬OrdGe p.o f.v 0) : Special p.ho (f.h/f.v) 1 := by
   have hn := (not_or.mp hv).1
   obtain ⟨w,hw⟩ := Special.of_bound p.ho (p.ho.ge_sub (p.log_bounded f.y) p.tilt.bound)

@@ -40,8 +40,6 @@ def VSm (b : Background) (A : V) :=
 
 variable {b : Background} {A B : V} {a : Pair} {n m : ℕ} {X Y : VF} {f : RF}
 
-theorem Smooth.fixedV (q : Sm b X) : VSm b (fixed X) := q.mono fun _ t _ => t
-
 theorem VSm.dir (s : VSm b A) (p : Sm b X) : VSm b (move X A) := by
   filter_upwards [s,p] with x sx px z
   exact ((sx z).fderiv_right (m := ∞) (by simp)).clm_apply px

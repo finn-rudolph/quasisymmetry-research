@@ -134,13 +134,6 @@ theorem rest_le (n : ℕ) : p.rest w n ≤ p.normal w^(n+1) := by
   rw [pow_succ']
   exact Ideal.mul_mono (p.side_le w) le_rfl
 
-theorem rest_mul {n : ℕ} (hx : x ∈ p.rest w n) (hy : y ∈ p.normal w) :
-    x*y ∈ p.rest w (n+1) := by
-  have e : p.rest w (n+1) = p.rest w n * p.normal w := by
-    rw [rest,rest,Ideal.sup_mul,mul_assoc,← pow_succ,← pow_succ]
-  rw [e]
-  exact Ideal.mul_mem_mul hx hy
-
 theorem f2 : fourth (product4 p.val) ∈ p.normal w^4 :=
   fourth_mem (fun i j k l => mul4 (p.nval w i) (p.nval w j) (p.nval w k) (p.nval w l))
 

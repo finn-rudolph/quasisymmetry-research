@@ -15,8 +15,6 @@ noncomputable section
 
 theorem c_bound_equal : good (weight 0 1 1) flat 5 0 rowC = true := by decide +kernel
 
-theorem c_bound_reg : good (weight 0 1 0) flat 4 0 rowC = true := by decide +kernel
-
 theorem c_bound_frac : good (weight 0 1 1) (weight 0 1 0) 5 4 rowC = true := by decide +kernel
 
 def equalModel := model (c 1) (c 1) (x 12) (c 1) (c 1)

@@ -95,18 +95,6 @@ theorem varies_of_sigma (ht : t ∈ d.I) {u : ℝ × ℝ} {j : ℕ}
   rw [jet_eq (hs _), jet_eq (hs _)]
   exact hn n v a
 
-theorem varies_open (ht : t ∈ d.I) (ht' : Varies d t) :
-    ∀ᶠ z in 𝓝 t, Varies d z := by
-  obtain ⟨n, u, a, hn⟩ := ht'
-  have hc (v) : ContinuousAt (fun z => logJet d n z v) t := by
-    have hs := ((smooth_jet (smooth_pull hv (smooth_log hv) ht v) n).comp t
-      (contDiffAt_id.prodMk (contDiffAt_const (c := v)))).continuousAt
-    refine hs.congr_of_eventuallyEq ?_
-    filter_upwards [hv.frontier.band.label.interval_open.mem_nhds ht] with z hz
-    exact (jet_eq (smooth_pull_near hv (smooth_log hv) hz v) n).symm
-  filter_upwards [((hc _).sub (hc u)).eventually_ne (sub_ne_zero.mpr hn)] with z hz
-  exact ⟨n, u, a, sub_ne_zero.mp hz⟩
-
 theorem varying_punctured (ht : t ∈ d.I) (ht' : Varies d t) :
     ∃ δ > 0, Ioo (t - δ) (t + δ) ⊆ d.I ∧
       ∀ z ∈ Ioo (t - δ) (t + δ), z ≠ t → ∃ u v,

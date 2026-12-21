@@ -51,17 +51,6 @@ theorem read_clock (b : ℕ) (x : LaurentSeries M) (n : ℤ) :
   rw [clockD,HahnSeries.C_apply,coeff_single_zero_mul,coeff_euler,zsmul_eq_mul]
   ring
 
-theorem read_product (q : ℤ) (x A : PowerSeries M) (m : ℕ) :
-    (ofPowerSeries ℤ M A*start q x).coeff (q + m) =
-      PowerSeries.coeff 0 A*PowerSeries.coeff m x +
-        ∑ k ∈ Finset.range m, PowerSeries.coeff (m-k) A*PowerSeries.coeff k x := by
-  rw [show ofPowerSeries ℤ M A*start q x = start q (x*A) by
-        unfold start;rw [map_mul]; ring,read_start,PowerSeries.coeff_mul,
-    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range_succ,Nat.sub_self,add_comm]
-  congr 1
-  · exact mul_comm _ _
-  exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
-
 theorem delta_at (b : ℕ) (x : Logs M) (i : ℕ) :
     (delta b x).coeff i = clockD b (x.coeff i) + x.coeff (i+1)*(i+1:LaurentSeries M) := by
   rw [delta,Polynomial.coeff_add,read_polyD (clock_rule _),Polynomial.coeff_derivative]

@@ -118,10 +118,6 @@ theorem vanish (p : a.Input) {f : Field} (h : c.m.Span 9 f) : a.Van f := by
     filter_upwards [a.track.mem] with v hv
     rw [e hv]
 
-theorem delta_vanish (p : a.Input) (i) (l : List (Fin 3)) (h : l.length ≤ 4) :
-    a.Van (deltaPartial c.b i l) :=
-  a.vanish p ((c.chart.coords.partials i l).higher (by omega))
-
 end Patch.Travel
 end
 end QS.CoreZero.Cylinder

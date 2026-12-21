@@ -13,9 +13,7 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 * `analyticAt_of_iteratedDeriv_bound`: if `f` is smooth on `ball t₀ r` and
   `‖f⁽ⁿ⁺¹⁾ t‖ ≤ C (n+1)! ρⁿ⁺¹` there, then `f` is analytic at `t₀`; its Taylor series at `t₀`
-  converges to `f` on `ball t₀ (min (r/2) (1/(2ρ)))`.
-* `analyticOnNhd_of_iteratedDeriv_bound`: the same at every point of an open set, with local
-  constants. -/
+  converges to `f` on `ball t₀ (min (r/2) (1/(2ρ)))`. -/
 
 public section
 
@@ -190,14 +188,5 @@ public theorem analyticAt_of_iteratedDeriv_bound {f : ℝ → F} {t₀ r C ρ : 
     rw [hpk, hc]
     simp only [smul_smul]
     ring_nf
-
-/-- Local version on an open set. -/
-public theorem analyticOnNhd_of_iteratedDeriv_bound {f : ℝ → F} {I : Set ℝ}
-    (h : ∀ t₀ ∈ I, ∃ r C ρ : ℝ, 0 < r ∧ 0 < ρ ∧ ContDiffOn ℝ ∞ f (ball t₀ r) ∧
-      ∀ n : ℕ, ∀ t ∈ ball t₀ r, ‖iteratedDeriv (n + 1) f t‖ ≤ C * (n + 1)! * ρ ^ (n + 1)) :
-    AnalyticOnNhd ℝ f I := by
-  intro t₀ ht₀
-  obtain ⟨r, C, ρ, hr, hρ, hf, hb⟩ := h t₀ ht₀
-  exact analyticAt_of_iteratedDeriv_bound hr hρ hf hb
 
 end QS.MagneticTime

@@ -106,12 +106,6 @@ theorem fderiv_varu_apply (o e : E3) (hx : x ∈ W) (w : E3) :
   rw [(hS.varu_eventually o e hx).fderiv_eq, fderiv_fun_neg, neg_apply,
     fderiv_inner_apply ℝ (hS.dc hx) (differentiableAt_rot o e x), fderiv_rot_apply]
 
-theorem dvaru (o e : E3) (hx : x ∈ W) : DifferentiableAt ℝ (varu B K p o e) x := by
-  have h : DifferentiableAt ℝ
-      (fun y => -inner ℝ (gradient (totalPressure B p) y) (rotationField o e y)) x :=
-    ((hS.dc hx).inner ℝ (differentiableAt_rot o e x)).neg
-  exact h.congr_of_eventuallyEq (hS.varu_eventually o e hx)
-
 /-- `∇u = -Dc R + e × c`. -/
 theorem gradient_varu (o e : E3) (hx : x ∈ W) :
     gradient (varu B K p o e) x =

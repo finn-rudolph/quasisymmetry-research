@@ -62,8 +62,6 @@ section Sound
 
 variable {x : ℕ → ℝ → ℝ} {J : Set ℝ} {n a : ℕ} {f f' : Pressure.Poly} {t s : OTab}
 
-theorem UEq.symm' {k : ℕ} {f g : Pressure.Poly} (h : UEq k f g) : UEq k g f := fun e he => (h e he).symm
-
 theorem RepU.of_rep (h : Rep x J n f t) : RepU x J n a f t := ⟨f, UEq.refl _ _, h⟩
 
 theorem RepU.mono {n' a' : ℕ} (h : RepU x J n a f t) (hn : n' ≤ n) (ha : a' ≤ a) : RepU x J n' a' f t :=
@@ -74,10 +72,6 @@ theorem repU_add (h₁ : RepU x J n a f t) (h₂ : RepU x J n a f' s) : RepU x J
   let ⟨g, hg, hr⟩ := h₁
   let ⟨g', hg', hr'⟩ := h₂
   ⟨g + g', hg.add hg', rep_add hr hr'⟩
-
-theorem repU_neg (h : RepU x J n a f t) : RepU x J n a (-f) (negO t) :=
-  let ⟨g, hg, hr⟩ := h
-  ⟨-g, hg.neg, rep_neg hr⟩
 
 theorem repU_sub (h₁ : RepU x J n a f t) (h₂ : RepU x J n a f' s) : RepU x J n a (f - f') (subO t s) :=
   let ⟨g, hg, hr⟩ := h₁

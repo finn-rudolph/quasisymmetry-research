@@ -97,8 +97,6 @@ def factor (hn : 1 ≤ n) := Ideal.Quotient.factorₐ ℂ (p.low_pow n hn)
 
 def step (hn : 1 ≤ n) := (p.factor hn).comp (p.ev n)
 
-theorem step_embed (x : A) : p.step hn (p.embed x) = p.red n x := rfl
-
 theorem red_zero {x : A} : p.red n x = 0 ↔ x ∈ p.low n :=
   Ideal.Quotient.eq_zero_iff_mem
 

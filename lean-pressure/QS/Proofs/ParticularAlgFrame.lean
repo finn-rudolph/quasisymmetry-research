@@ -102,10 +102,6 @@ def expansion (h : Chart d J s) : Expansion (residual d s) F where
   nil i _ := (w.generated (Subalgebra.inclusion h.orbit_le
     (start (residual d s)))).nil w.nil i
 
-theorem generated_n (h : Chart d J s) :
-    Generated w.L w.X w.V w.U (w.expansion h).n :=
-  w.generated (Subalgebra.inclusion h.orbit_le (start (residual d s)))
-
 end Frame
 
 end

@@ -102,10 +102,4 @@ theorem Valid.tangent {r m φ : ℝ} (hr : r ∈ Icc (-d.ε) d.ε) :
   rw [hT]
   exact hd.congr_of_eventuallyEq (Eventually.of_forall fun z => hv.rotation r hr z φ)
 
-theorem Valid.azimuth {r m φ : ℝ} (hr : r ∈ Icc (-d.ε) d.ε) :
-    HasDerivAt (fun z => d.χ (r,m,z)) (d.frame.R (d.χ (r,m,φ))) φ := by
-  rw [hv.rotation r hr m φ]
-  exact (hasDerivAt_rotatePoint hv.frontier.unit _ φ).congr_of_eventuallyEq
-    (Eventually.of_forall (hv.rotation r hr m))
-
 end QS.FlatCollar

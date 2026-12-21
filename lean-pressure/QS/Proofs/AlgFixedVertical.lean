@@ -174,12 +174,5 @@ theorem axis (g : ParticularAlg.Fast.Branch.Vertical (polar h) v (polar h).α)
   rw [a.diff,FixedVertical.Frame.apply]
   rfl
 
-/-- An independent entry point for checking the complete reduction with
-X292's finite series test as the sole outstanding hypothesis. -/
-theorem of_rigid (g : ParticularAlg.Fast.Branch.Vertical (polar h) v (polar h).α)
-    (hb : ¬ v.Small ((polar h).β/(polar h).α)) (r : QS.Isotropic.Rigid) : False := by
-  obtain ⟨_,_,⟨a⟩⟩ := axis g hb (fun f i => i.limit f r)
-  exact a.exclude g.nonzero
-
 end
 end QS.Conic20.Fixed

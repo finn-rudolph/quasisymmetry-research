@@ -76,35 +76,6 @@ theorem direct_second (h : Harmonic.Support d l q) (he : 0 < e) :
   simp only [debt,Bool.and_eq_true,decide_eq_true_eq]
   omega
 
-theorem direct_cubic (h : Harmonic.Support d l q) (he : 0 < e) :
-    direct d e (4*e) q = part third d 4 q := by
-  rw [direct_at d he]
-  apply List.filter_congr
-  intro v hv
-  have hz := h v hv
-  unfold Harmonic.shape at hz
-  rw [Bool.eq_iff_iff,decide_eq_true_eq]
-  simp only [debt,Bool.and_eq_true,decide_eq_true_eq]
-  omega
-
-theorem direct_other (h : Harmonic.Support d l q)
-    (hi : i ≠ e) (h₂ : i ≠ 2*e) (h₃ : i ≠ 3*e) (h₄ : i ≠ 4*e) :
-    direct d e i q = [] := by
-  apply List.filter_eq_nil_iff.mpr
-  intro v hv
-  have hz := h v hv
-  unfold Harmonic.shape at hz
-  rw [decide_eq_true_eq]
-  intro hh
-  have ho : debt v.2+1 = 1 ∨ debt v.2+1 = 2 ∨ debt v.2+1 = 3 ∨ debt v.2+1 = 4 := by
-    unfold debt;omega
-  have he := hh.2.trans (mul_comm _ _)
-  rcases ho with h|h|h|h <;> rw [h] at he
-  · exact hi (by simpa using he)
-  · exact h₂ he
-  · exact h₃ he
-  exact h₄ he
-
 variable {u : Site} {f : u.Fibre} {p : f.Watch} {ep : u.EndPoint}
   {M : Type} [Field M] [CharZero M] {a : p.Pair M} {c : Chart a}
 

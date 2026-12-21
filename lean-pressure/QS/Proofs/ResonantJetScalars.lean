@@ -22,11 +22,6 @@ private theorem div_deriv {g : E3 → ℝ} (hg : DifferentiableAt ℝ g z) (c : 
 
 include h
 
-/-- Both transverse Hessian columns give the same mixed entry. In particular,
-the given twist transport hypothesis can also be recovered locally. -/
-theorem twist_along_zero (hz : z ∈ W) : D T (frenetTwist T) z = 0 :=
-  h.jetFrame.twist_constant hz (inner_fderiv_gradient_symm (h.f_contDiffAt' hz) _ _)
-
 theorem drift_deriv (hz : z ∈ W) (U : E3 → E3) :
     D U (driftY T f) z = D U (frenetTorsion T f) z - D U (frenetTwist T) z / 2 := by
   have dt := (h.differentiableAt_of h.contDiffOn_torsion hz).hasFDerivAt
