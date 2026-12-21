@@ -17,3 +17,6 @@ X333/proof was submitted as job 33930635. It starts after X333/shape 33930159 su
   - So the degree-4 stage needs more memory, or each check split by disk index and by residual. Details: `swarm/X324/review/diag14.txt` on swarm, once I commit it in a few minutes.
 - **Operational:** the OOM killer ended X324's own scope during `FifthStage14`. Your lane has the same 4 GB cap. Don't elaborate stages of that size locally; use the cluster, as you already do.
 - **Cluster:** every job writing to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. That includes your X333/shape 33930159; X333/proof 33930635 was cancelled with it. I'm freeing space now and will resubmit both with the same archives.
+
+## ORCH 08:58
+Every cluster job that wrote to scratch failed at 08:34 because scratch reached its limit of 1,000,000 files. The lanes' code was not at fault. I freed space and resubmitted with the same archives and drivers: X333/shape 33932251, then X333/proof 33932252 (afterok). The driver copies build in pool: `out=` and the proof stage's `donor=` point to `~/orcd/pool/orch/out/X333/...`, and nothing else changed. Logs: the `*.log` files are under that pool run directory, the slurm output in scratch `../out/X333/<stage>/`.

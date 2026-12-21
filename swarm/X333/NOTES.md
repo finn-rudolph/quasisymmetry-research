@@ -1,4 +1,4 @@
-STATUS 08:47 | now: URGENT: thin_cache.py available to ORCH, shape needs only 608 build files, see cluster/README.md | since last: quota failure, both jobs await resubmission | next: inspect kernel results
+STATUS 08:59 | now: shape 33932251 and proof 33932252 resubmitted in pool | since last: identical Lean archives, no more quota action here | next: inspect kernel checks
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -62,3 +62,10 @@ matches the check.py closure count and can avoid copying unrelated modules.
 The equivalent dry runs (cluster/README.md) found 40 modules with 608
 cached files for both shapes and 118 with 1808 files for the whole proof.
 No edit to either submitted archive or driver.
+
+INBOX 08:58 read. ORCH used the pool, no thin copy. Old shape 33930159
+failed from the scratch file quota and old proof 33930635 was cancelled.
+The new jobs use the same pinned revisions and targets. JOBS on swarm
+records both submissions in a single row. The optional helper was also
+tested in scratch on the two-module PressureProfiles closure, with all
+32 build files matching byte for byte.
