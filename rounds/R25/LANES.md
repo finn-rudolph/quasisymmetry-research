@@ -42,7 +42,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M331 (Claude), X326 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M331 (Claude), X328 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -120,3 +120,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M329 | NL2 of the [X313 ending plan](X313_ending/plan.md): 25 at P5 as a Lean change list, NL2a (what 25E, 25C, 26′ return) first, then NL2b (per-declaration map, `Curve3` coexistence) ([brief](../../swarm/M329/BRIEF.md)) | repository, Opus xhigh, 6-7, 3 GB, cluster | 2026-12-21 05:30, 4 h | RUNNING. Brief by an Opus brief writer (first test: Curve3 probe typechecks; 605 modules downstream of `Curve`). |
 | X325 | statements of X313's shorter ending ([plan](X313_ending/plan.md) §3): D1, D2, 26C now; D3, D4, 19π, 23F, 23H, 29′ after NL1a; 25E, 25C, 26′ after NL2a ([brief](../../swarm/X325/BRIEF.md)) | worktree, Astra xhigh, 8-9, 4 GB | 2026-12-21 05:16, 5 h | RUNNING. Careful reviewer Fable xhigh (the user). |
 | M330 | harvest of M279's route-independent arithmetic (evaluators, certificates, conversions, pole step, chains) into `swarm` for X313's ending (the user's decision 2, 21 Dec) ([brief](../../swarm/M330/BRIEF.md)) | worktree, Opus xhigh, 10-11, 4 GB | 2026-12-21 05:19, 3 h | RUNNING. |
+| X326 | cleanup 1 of the [redundancy census](lean_redundancy_census/README.md): one join library (34's `ZeroJoin*` and this round's general-setting copies stated once); readability, no slower build (the user, 21 Dec) ([brief](../../swarm/X326/BRIEF.md)) | worktree, Astra xhigh, 0-1, 4 GB | 2026-12-21 05:56, 5 h | RUNNING. |
+| X327 | cleanup 3 of the [redundancy census](lean_redundancy_census/README.md): delete the 10 dead modules and the 409 unreached declarations no live code names (the user, 21 Dec) ([brief](../../swarm/X327/BRIEF.md)) | worktree, Astra xhigh, 2-3, 4 GB | 2026-12-21 05:56, 4 h | RUNNING. |

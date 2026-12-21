@@ -100,6 +100,30 @@ the generic proof writer and proof referee instructions.
    before merging. Check the frozen hashes, axiom audit and dependency
    report. Investigate unexpected changes before accepting the batch.
 
+## Checking the two top theorems
+
+To check only `QS.PressureRigidity` and `QS.Rigidity`, build their proofs and witnesses rather than the default
+target `QS`, which builds all 4,771 modules:
+
+~~~sh
+lake build QS.Proofs.PressureRigidity QS.Proofs.Rigidity QS.Proofs.Rigidity_witness \
+  QS.Proofs.AngularRigidity_witness_resonant QS.Proofs.AngularRigidity_witness_varying \
+  QS.Proofs.ForceFreeProfile_witness
+~~~
+
+The witnesses of 41 and 43 serve as those of `QS.PressureRigidity`. Then `#print axioms` should list only
+`propext`, `Classical.choice` and `Quot.sound` for `QS.PressureRigidity.proof`, `QS.Rigidity.proof`,
+`QS.Rigidity_witness.proof`, `QS.AngularRigidity_witness_resonant.proof`,
+`QS.AngularRigidity_witness_varying.proof` and `QS.ForceFreeProfile_witness.proof`. The statement files should
+match their sha256 in the [register](STATEMENTS.md).
+- This builds 4,385 modules and saves about 10 h of CPU against `lake build`, mostly the witness
+  `CubicExampleRows` of 20 and 26.
+- The wall time and the peak memory stay the same: a critical path of about 8.3 h, through 25's `FiveShape` and
+  `FiveCompare`, and the 673 GiB recorded for `FiveCompare`. These are estimates from records, not a measured clean
+  build ([census](../rounds/R25/lean_redundancy_census/README.md), 21 Dec 2026).
+- `check.sh` is the full audit: register hashes, forbidden constructs, the axioms of every declaration. It builds
+  everything.
+
 ## Review and completion
 
 Write the mathematical statement in `statements/X.md` before encoding
