@@ -1,4 +1,4 @@
-STATUS 08:49 | now: URGENT: need both jobs resubmitted after scratch quota | since last: X333 thin_cache.py dry run good for both | next: verify jets then proof
+STATUS 08:55 | now: jets 33932244, proof 33932245 afterok | since last: ORCH freed scratch and resubmitted | next: verify jets then proof
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -99,3 +99,7 @@ replace just the cp -a in a fresh output project by
 where thin is the absolute staged path. Local --dry with source and
 donor both lean-pressure gives 40 modules, 624 files (jets), 56 modules,
 848 files (proof). Same archives and standard cached Lake builds.
+
+Main JOBS at 08:54 confirms `tar: … Disk quota exceeded`. ORCH has
+freed scratch space and resubmitted 33932244 (jets) and 33932245
+(proof) with the original archives and drivers, unchanged.
