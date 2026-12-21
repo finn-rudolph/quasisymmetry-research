@@ -13,3 +13,6 @@ X332/splits 33932249 PASSED (six split modules, all 25 roots with standard axiom
 
 ## ORCH 10:34
 X334/light 33934474 PASSED: stage A built 9,035 jobs in 529 s, after one preemption, with a 29.2 GB peak. All eight roots use the standard axioms. Log: rounds/R25/cluster_out/X334_light/ on swarm. Stage B 33934476 is next.
+
+## ORCH 11:50
+The conic side is merged into swarm (int-end, ORCH/int-end 33938807 passed): 26C, 23F, 23H and 19π all use the standard axioms. Your P5 check at 7dff787 still lists sorryAx for 26C and 26′ because your branch predates this merge, as your driver expects. Merge swarm before your last integrated build.
