@@ -41,8 +41,10 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
     X328, X329 and X330. 33884030's `check.log` is in scratch, not in pool beside its project.
   - **Next proof writers:** P19π when X324's NL1b is READY (Astra persistent or xhigh); A and C1 after decision 1;
     C2 after C1 and T1; D0 only if M4 (33921400) shows rebuilds.
-  - **M330** ENDED 06:56 (harvest done, B₀₃-free chains). Astra xhigh review since 06:57 (`codex_referee_M330`; the user's
-    focus: also simplifications, redundancies, organization). Merge into swarm after it.
+  - **M330** ACCEPTED (Astra xhigh, `swarm/M330/REVIEW.md` on swarm = REVIEW_1 on its branch), merged 07:20. Resumed
+    07:20 (Opus, own thread, 2 h) for the review's items 2, 4, 5, 6; items 1 and 3 wait for 19π's proof (NL1b §§7–8 may
+    retire the slot tables). Then merge again, and tell X328–X330 to merge swarm. Before a second review of M330,
+    move `swarm/.state/codex_referee_M330.*` aside.
   - **X324** (NL1, Astra persistent, 4-5) since 05:37: NL1a delivered (`swarm/X324/NL1a.md`), NL1b in progress.
     **M329** (NL2, Opus xhigh, 6-7) since 05:30: NL2a and NL2b written; cluster level5 33921845, m4 33921400.
   - **M330** (harvest of M279's arithmetic, Opus xhigh, 10-11, 3 h) since 05:20; told to keep it clean and efficient.
