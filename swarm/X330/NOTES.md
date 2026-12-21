@@ -1,4 +1,4 @@
-STATUS 08:55 | now: waiting for jets 33932246 and proof 33932247 | since last: ORCH freed scratch files and resubmitted both | next: verify timings and axioms
+STATUS 09:45 | now: URGENT: REQ X330/shared in worktree JOBS afterok 33932246 | since last: jets running over 40 min, shared proof rehearsal passed | next: inspect timings and axioms
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -64,3 +64,16 @@ donors will contain fewer modules. Lake builds any missing dependencies.
 The retry in R25/JOBS uses the original archives and drivers, after the
 orchestrator freed scratch. First attempt failed during tar extraction.
 The optional thin copy was unnecessary for this submission.
+
+Jets running since about 08:57. The driver both builds and profiles
+the module. To measure a possible saving under the pressure guide,
+compare the profile to the same target with HalfShape.displacement
+in checks4 as suggested by X329 and X333. X333/shape (33932251)
+already checked that literal table in 707 s. The shared.sh --small
+rehearsal passed on the table and Q₂, 13.09 s, 2105888 KiB. A separate
+local scratch proof accepts any represented fourth shape in p5Rows,
+then supplies it by repT_eqv using the X333 table. It passed with
+explicit premises for the shape check, checks3, checks4 and 19π.
+No change to the original proof. The comparison measures the six
+columns alone, and any change should consider both CPU saved and
+the new dependency on the shape in a build with parallel targets.
