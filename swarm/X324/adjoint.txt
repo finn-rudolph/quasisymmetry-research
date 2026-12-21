@@ -1,0 +1,10 @@
+H stencil 42 match X313, components 18 12 8 4
+  pullback sizes Q=1 c=4 u=4 v=7 L=8 N=12 t=18
+  terms 60 common scale 15
+L stencil 79 match X313, components 31 22 19 7
+  pullback sizes Q=1 c=7 u=7 v=11 L=19 N=22 t=31
+  terms 141 common scale 45
+B stencil 74 match X313, components 33 22 17 2
+  pullback sizes Q=0 c=2 u=2 v=7 L=17 N=22 t=33
+  terms 128 common scale 30
+PASS. Orthogonal-frame adjoint vs metric weights, every input.

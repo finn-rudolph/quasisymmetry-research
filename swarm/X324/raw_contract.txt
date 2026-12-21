@@ -1,0 +1,39 @@
+Type 1 lower product supports 422 {'visited': 15559, 'summands': 20835, 'kept': 15559}
+  lower k bounds on raw products (no cancellations)
+    E -16 -14 -12 -10 -8 -6
+    G -16 -16 -14 -12 -10 -8
+    J -14 -14 -12 -10 -8
+    C -16 -16 -14 -12 -10
+    t -16 -14 -12 -10 -8 -6
+    N -19 -17 -15 -13 -11 -9
+    L - -17 -15 -13 -11 -9
+    v -21 -19 -17 -15 -13 -11
+    u -21 -19 -17 -15 -13 -11
+    c -20 -18 -16 -14 -12
+    Q -20
+  needed slots (incl. tail) 106
+  260502 term products, 6519 summands, 101 slots, 101 nonzero slots, 15025 slot terms, 1324 factors, 28346 factor terms
+  H terms 388 live input slots 42
+  L terms 496 live input slots 74
+  L upper inputs cancel between slots: [('f', 0, 0, 0), ('f', 1, 0, 1), ('f', 1, 1, 1), ('f', 2, 0, 0), ('f', 2, 1, 0), ('f', 2, 2, 0), ('f', 3, 0, 1)]
+  H pure source terms 0 0
+  L pure source terms 52 
+Type 2 lower product supports 426 {'visited': 19584, 'summands': 26906, 'kept': 19584}
+  lower k bounds on raw products (no cancellations)
+    E -16 -14 -12 -10 -8 -6
+    G -16 -16 -14 -12 -10 -8
+    J -14 -14 -12 -10 -8
+    C -16 -16 -14 -12 -10
+    t -16 -14 -12 -10 -8 -6
+    N -19 -17 -15 -13 -11 -9
+    L - -17 -15 -13 -11 -9
+    v -21 -19 -17 -15 -13 -11
+    u -21 -19 -17 -15 -13 -11
+    c -20 -18 -16 -14 -12
+    Q -20
+  needed slots (incl. tail) 74
+  178374 term products, 3113 summands, 45 slots, 45 nonzero slots, 5489 slot terms, 699 factors, 15963 factor terms
+  B terms 90 live input slots 45
+  B upper inputs cancel between slots: [('f', 2, 2, 0), ('f', 2, 4, 0)]
+  B pure source terms 1 -4/5*om^2*V
+PASS. Shape d 4 suffices for K^-10 and all three raw polynomials.
