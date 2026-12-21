@@ -1,4 +1,4 @@
-STATUS 08:39 | now: waiting for logs of 33925534 and 33926360 | since last: both left the queue on the latest snapshot | next: inspect kernel profiles and final axioms
+STATUS 08:43 | now: URGENT: need 33925534 failure log, retry jets and proof if infrastructure | since last: watcher reports FAILED 10s X328–332, proof cancelled | next: diagnose and recheck
 
 Work from branch X328, see BRIEF. Keep B03 free. The pressure guide supersedes the global end check. No mathematical gap.
 
