@@ -2,7 +2,7 @@
 
 ## axioms
 
-Requested at about 14:05, after job 33952899 (ORCH 13:52): both Lake stages built and the four roots
+Requested at 13:54, after job 33952899 (ORCH 13:52): both Lake stages built and the four roots
 and both `_of` implications use only `propext`, `Classical.choice`, `Quot.sound`; the axiom file
 then stopped on 12 auxiliary constants that it did not import. The driver now imports their modules
 (`QS.Lib.ConicSlots`, `QS.Data.ThirdSpeedLowerJets`, `QS.Data.ThirdSpeedPivots`,
