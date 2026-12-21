@@ -32,9 +32,9 @@ variable {b : Join} {x : E3}
 theorem slope_value (hx : x ∈ b.S) : along b.f.T b.f.b x = b.f.g x*b.f.b x :=
   (div_mul_cancel₀ _ (b.reg.b_pos (b.inside hx)).ne').symm
 
-theorem varies (b : Join) : ¬ EqOn b.f.g 0 b.S := by
+theorem varies (b : Join) (hl : HasAngularLeaves b.V b.B b.s b.I) : ¬ EqOn b.f.g 0 b.S := by
   intro he
-  obtain ⟨x,hx,y,hy,hn⟩ := b.varying
+  obtain ⟨x,hx,y,hy,hn⟩ := b.varying hl
   obtain ⟨p,t,w,_,h₀,h₁⟩ := path hx hy
   have hd (r) : HasDerivAt (b.f.b ∘ p.γ) 0 r := by
     have h := p.scalar b.reg.smooth_b r

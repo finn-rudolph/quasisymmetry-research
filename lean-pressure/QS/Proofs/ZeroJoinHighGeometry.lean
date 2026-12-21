@@ -8,7 +8,9 @@ public section
 
 namespace QS.Meridian.High.Join
 
-theorem tests {b : Join} {x : E3} (hx : x ∈ b.S) : Tests b.f x :=
-  ⟨J_visible hx,delta_visible hx,quad_visible hx,obs_visible hx⟩
+/-- Strength variation on the joining leaf is read only by the slow test. -/
+theorem tests {b : Join} {x : E3} (hx : x ∈ b.S) (hl : HasAngularLeaves b.V b.B b.s b.I) :
+    Tests b.f x :=
+  ⟨J_visible hx,delta_visible hx,quad_visible hx,obs_visible hx hl⟩
 
 end QS.Meridian.High.Join

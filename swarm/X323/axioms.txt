@@ -1,0 +1,52 @@
+module
+
+import QS.Proofs.IsoFixedNormalize
+import QS.Proofs.IsodynamicFixedModesCore
+import QS.Proofs.IsodynamicJoinFixedModes
+import QS.Proofs.IsodynamicJoinFixedModes_witness
+import QS.Proofs.IsodynamicJoinTests
+import QS.Proofs.IsodynamicNonzeroPairingJoin
+import QS.Proofs.IsodynamicZeroPairingJoin
+import QS.Proofs.FiniteOrderCommonLine
+import QS.Proofs.FiniteOrderFrontier
+import QS.Proofs.IsodynamicNonzeroPairingJoin_witness
+import QS.Proofs.FiniteOrderFrontier_witness
+import QS.Proofs.FiniteOrderFrontier_of_witness
+
+#print axioms QS.Meridian.IsoFixed.Scale.Pick.pivot
+#print axioms QS.Meridian.IsoFixed.Scale.Pick.u_zero
+#print axioms QS.Meridian.IsoFixed.Scale.Pick.h_zero
+#print axioms QS.Meridian.IsoFixed.Scale.Pick.state_zero
+#print axioms QS.Meridian.IsoFixed.Family.state_bound
+#print axioms QS.Meridian.IsoFixed.Family.five
+#print axioms QS.IsoFixedModes.core
+#print axioms QS.IsodynamicJoinFixedModes.proof
+#print axioms QS.IsodynamicJoinFixedModes_witness.proof
+#print axioms QS.IsodynamicJoinTests.proof
+#print axioms QS.IsodynamicNonzeroPairingJoin.proof
+#print axioms QS.IsodynamicZeroPairingJoin.proof
+#print axioms QS.FiniteOrderCommonLine.proof
+#print axioms QS.FiniteOrderFrontier.proof
+#print axioms QS.IsodynamicNonzeroPairingJoin_witness.proof
+#print axioms QS.FiniteOrderFrontier_witness.proof
+#print axioms QS.FiniteOrderFrontier_of_witness.proof
+
+/- Lean output at 6976aaf, omitting replayed dependency warnings
+'QS.Meridian.IsoFixed.Scale.Pick.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.IsoFixed.Scale.Pick.u_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.IsoFixed.Scale.Pick.h_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.IsoFixed.Scale.Pick.state_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.IsoFixed.Family.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Meridian.IsoFixed.Family.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsoFixedModes.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinFixedModes_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicJoinTests.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicZeroPairingJoin.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderCommonLine.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.IsodynamicNonzeroPairingJoin_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FiniteOrderFrontier_of_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
