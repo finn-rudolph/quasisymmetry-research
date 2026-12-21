@@ -23,8 +23,14 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   reports: commit its directory, then relay to the user.
   - The redundancy census: Opus xhigh, cores 0-3, `rounds/R25/lean_redundancy_census/`, jobs `ORCH/census` in JOBS.
     It reads the verified cache only.
-- **X313's shorter ending:** the planner finished 05:07 ([plan](../../rounds/R25/X313_ending/plan.md), committed). Four
-  waves of lanes; wave 1 is NL1, NL2 and S1. Waiting for the user's go and for decisions 1, 2, 4–7 of its §8.
+- **X313's shorter ending** ([plan](../../rounds/R25/X313_ending/plan.md)). The user, 05:15: decisions 1–6 of my summary
+  accepted (plan §8): 19π by route (b), (a) as fallback; harvest M279's arithmetic modules into swarm; witnesses in
+  English now, Lean before retiring; retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
+  - Wave 1: X325 (statement lane, Astra xhigh, 8-9) RUNNING since 05:17; its careful reviewer is **Fable xhigh** (the
+    user). Start the review on its first batch (D1, D2, 26C) when its status line says so. X324 (NL1, Astra persistent,
+    4-5) and M329 (NL2, Opus xhigh, 6-7): brief writers since 05:18. When NL1a or NL2a lands, write to X325's INBOX.
+  - Next: T1 (26C) once D1, D2, 26C freeze; the assembly A; the harvest of M279's arithmetic; then waves 3–4.
 - **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
   generic real g. Collect them, then update M293's row and its review.
 - **Open with the user:**
@@ -85,6 +91,9 @@ too:
   `pre-squash-swarm` or M197's private history. Edit shared scripts atomically.
 
 ## Gotchas
+
+- **The user, 21 Dec: I underestimate what agents can do.** A few 10k lines of Lean in about 12 h are doable. Plan
+  boldly, but with no deadline: take the time the work needs.
 
 - Run `date` before writing a time into a note or a row.
 - A Lean merge also runs `check.forbidden` on the lane's changed files: an uncommented `maxHeartbeats` fails step 2 of
