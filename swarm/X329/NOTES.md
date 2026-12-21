@@ -1,4 +1,4 @@
-STATUS 07:50 | now: waiting for jets and proof, cluster status stale | since last: reproducible rehearsal passed including Q₂ | next: inspect kernel profiles and axiom checks
+STATUS 08:18 | now: waiting for jobs 33926464 and 33926912 | since last: M330 session 2 and X333 shape reuse tested conditionally | next: inspect kernel profiles and axiom checks
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -70,3 +70,18 @@ swarm/X329/cluster/rehearse.sh. It keeps Q₂ and gives a reproducible
 conditional check with only the degree-three and degree-four equalities
 and 19π as premises. Output in cluster/rehearsal.txt. No changes to
 the Lean tree since 572441c.
+
+Two additional scratch checks during the login outage. The rehearsal
+passed against the second M330 (b5c18c8) too. Separately, reusing X333's
+fourth shape (de4a00a) in the P5 row check works in the conditional
+proof. For a common optimization of 23F and 23H after X333 lands, replace
+`(four .full)` by `FullShape.displacement` in checks4 only, import
+QS.Data.FifthShapeFull, and generalize ConicSlots.p5Rows to take
+`{Y : TTab} (hY : RepT (vars d A w U V) J B (Pressure.shape d 4) Y)`
+after hp. Replace (four s) by Y and (four_ok h) by hY in that lemma.
+Supply `(repT_eqv (env h).guards (four_ok h) FullShape.check)`.
+Same with .half and HalfShape. This reuses the costly degree-four
+advance in 19π and both columns jobs. It saves CPU in principle, wall
+savings unknown, as jobs now parallel would be sequential. No change
+to the queued builds. The variant still needs the two kernel checks
+and X333's shape equality and is for benchmarking only.
