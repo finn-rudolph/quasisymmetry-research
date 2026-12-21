@@ -6,7 +6,7 @@ Measure the lower jets of 23H in the same setup as X328/jets. On
 the X330 branch use
 `git archive 5f15a65e5211dc6430936917f55671ed630a6fcf lean-pressure`
 as `../in/ORCH-X330-5f15a65e5211dc6430936917f55671ed630a6fcf.tar`.
-Stage the driver from the same commit, and run from the repository root
+Stage the driver from current X330 (donor log fix as in 649ca1a). Run from the repository root
 
 ```bash
 bash swarm/X330/cluster/build.sh 5f15a65e5211dc6430936917f55671ed630a6fcf

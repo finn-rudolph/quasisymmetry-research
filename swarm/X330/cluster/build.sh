@@ -26,7 +26,7 @@ else
     out=$PWD/../out/X330/$stage/run-$rev
     if [[ $stage == jets ]]; then
         donor=$HOME/orcd/pool/orch/out/ORCH/checkM282/run-33884030-0
-        grep -qx '  PASS' "$donor/check.log"
+        grep -qx '  PASS' "$PWD/../out/ORCH/checkM282/run-33884030-0/check.log"
     else
         donor=$PWD/../out/X330/jets/run-$jets
         grep -Fq 'Build completed successfully' "$donor/X330-QS.Data.HalfSpeedLowerJets.log"

@@ -73,13 +73,24 @@ class Pivots:
         i = index(name)
         self.rules.append((f'Quartic.Tables.atom {i}', mon(i), var(i)))
 
-    def relation(self, name, key, target, weight):
-        """N target = weight * original slot modulo already known equations."""
+    def column(self, key, weight):
+        """One weighted slot, accounting for the integer scale of the column."""
         row, e, f = key
         D, coeffs = self.rows[row]
-        r, qs = divide(padd(target, pmul(weight, coeffs[e, f]), -1), self.rules + GUARDS)
+        return f'slot p{row} {e+10} {f}', pscale(coeffs[e, f], D), pscale(weight, F(1, D))
+
+    def relation(self, name, key, target, weight):
+        self.combine(name, target, [self.column(key, weight)])
+
+    def combine(self, name, target, sources):
+        """Express target in terms of weighted inputs and previously solved equations."""
+        parts = []
+        r = target
+        for label, poly, weight in sources:
+            r = padd(r, pmul(weight, poly), -1)
+            parts.append((label, pscale(weight, -1)))
+        r, qs = divide(r, self.rules + GUARDS)
         assert not r, (name, len(r), list(r.items())[:2])
-        parts = [(f'slot p{row} {e+10} {f}', pscale(weight, F(-1, D)))]
         parts.extend((label, pscale(q, -1)) for label, q in qs)
         N = lcm(*(denominator(q) for _, q in parts))
         print(name, 'terms', len(target), 'multipliers', sum(len(q) for _, q in parts),
