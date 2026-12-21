@@ -1,4 +1,4 @@
-STATUS 12:03 | now: 19π cleanup (item 5) | since last: 26C on p5Rows, seven pivots (26C) and seven solves (23H), p5Rows with hY, half shape in 23H jets, eval_unitPoint, ConicFifth→CertLayout; conditional local checks pass for 26C, 23H, 23F | next: 19π items, CALCULATIONS.md, cluster request
+STATUS 12:22 | now: committing stage 2, then cluster request M332/build | since last: 19π cleanup done (evaluators retired, shared numerators, Chart.pos and Tag.A dropped, narrower imports), CALCULATIONS.md joined; local build of the 27 affected 19π modules passed (676 s, 3.5 GB) | next: REQ build, jac patch as last commit, replay.sh
 
 # M332 notes
 

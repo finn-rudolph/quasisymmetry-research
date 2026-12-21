@@ -21,8 +21,8 @@ both branches (in1F = in0F); it is written once.
 
 with X' the certificate input `in{b}X` of QS/Data/FullSpeedTestCert (R, v, u = x 5, x 6, x 7), Y' the
 earlier inputs, fs powers of R, R-1, v, u, I (nonzero at a regular point), relV = V or 4V - ω(1-2AI²),
-relR = R - A², relu = u - AI², relw = ω - vAI. raw L is `Lreg` = 172800·L, the evaluator's scale;
-gen/projected_eval.py checks the 19π contraction against this `Lreg`.
+relR = R - A², relu = u - AI², relw = ω - vAI. raw L is `Lreg` = 172800·L, the scale of X313's regular
+evaluator (gen/projected_eval.py, retired by M332: 19π gives L directly).
 """
 from fractions import Fraction
 from pathlib import Path
@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from projected_common import (SHA, DATA, eliminate, sp, R, v, u, lower, project, iW, iV, iR, iu,  # noqa: E402
                               ZERO, mono, add, mul, scale, divide, from_flint, from_sympy, ints, cpoly, lean_poly)
 
-LSCALE = 172800   # the evaluator's scale D of X313's regular L (gen/projected_eval.py)
+LSCALE = 172800   # the scale D of X313's regular L in its evaluator
 OUT = DATA / 'FullSpeedTestConvert.lean'
 NAMES = ['F', 'D', 'J', 'L']
 OFF = 5     # certificate variables R, v, u = x 5, x 6, x 7 (QS/Data/FullSpeedTestCert)

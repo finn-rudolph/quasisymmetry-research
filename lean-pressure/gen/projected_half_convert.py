@@ -30,12 +30,12 @@ from projected_common import (SHA, DATA, x313, lower, project, add, scale, mono,
                               from_flint, lean_poly, iV)
 
 OUT = DATA / 'HalfSpeedTestConvert.lean'
-BSCALE = 1440   # the evaluator's scale D of X313's regular B (gen/projected_eval.py)
+BSCALE = 1440   # the scale D of X313's regular B in its evaluator
 NAMES = ['Q', 'M', 'P']
 
 
 def regular_B():
-    """X313's regular half-speed B (certificates.py `project`, as gen/projected_eval.py `reference`)."""
+    """X313's regular half-speed B (certificates.py `project`)."""
     p = lower(2)
     return from_flint(p, project(p)['B'])
 

@@ -49,7 +49,6 @@ structure Chart (x : ℕ → ℝ → ℝ) (J : Set ℝ) (d : PressureData) (ω :
   bound : n ≤ 35
   coords : ∀ i < n, i ≠ 1 → ∀ l ∈ J, x (index i) l = y i
   guards : Guards x J
-  pos : ∀ l ∈ J, d.k l ≠ 0
   k : ∀ l ∈ J, x 0 l = d.k l
   ki : ∀ l ∈ J, x 1 l = (d.k l)⁻¹
   eta : ∀ l ∈ J, x 0 l * x 6 l = η d ω l

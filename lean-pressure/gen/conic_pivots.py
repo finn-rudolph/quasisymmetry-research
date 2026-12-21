@@ -143,6 +143,7 @@ theorem {name}_check : checkSum (([({N}, 0)], {name}) :: {name}_inputs) = true :
         assert all(m < 256**5 for m in reduced)
         D = denominator(reduced)
         assert integers(reduced, D) == target, name
+        print(name, 'is', D, 'times the combination')
         self.combine(name, target, [self.column(key, pscale(weight, D)) for key, weight in weights])
 
 

@@ -1,0 +1,39 @@
+# M332 cluster requests
+
+## build
+
+Lake's per-module times before and after M332's cleanup of 26C, 23F, 23H and 19π, and the axioms
+after. The brief asks for both; they also check the regenerated half-speed jets (X333's half shape
+in the degree-four columns) and the 37 affected modules on the int-end cache.
+
+- **Inputs.** M332's revision `<rev>` (below) as `../in/ORCH-M332-<rev>.tar`
+  (`git archive <rev> lean-pressure`). The "before" tree is int-end's archive
+  `../in/ORCH-int-end-fb9f5b2126563aafe04d87ccfaaea5bb6daecbe7.tar` (ORCH/int-end, 33938807); it
+  has the same `lean-pressure` tree as M332's base 4f6e39f. Stage `swarm/M332/cluster/build.sh` and
+  `after_targets.txt` from `<rev>` (the driver reads the list next to itself).
+- **Command** (from the cluster checkout root):
+  `bash swarm/M332/cluster/build.sh <rev>`
+- **Resources.** One node, 2 cores, 128 GiB, 3 h, mit_preemptable. One Lean thread, so Lake builds one
+  module at a time and the per-module times are not shared. The largest single module is the "before"
+  `HalfSpeedLowerJets` (82 GB peak in X330's profile, 880 s); "after" it should be about 22 GB and
+  340 s (X330/shared). Expected wall: about 35 min before, 25 min after, plus the copy of the cache.
+- **Where.** `~/orcd/pool/orch/out/M332/build/project` (pool, never scratch), a private copy of
+  `~/orcd/pool/orch/out/ORCH/int-end/project/lean-pressure/.lake/build`; the int-end project is only
+  read. A restart reuses this copy (Lake revalidates) and repeats both stages. One copy is about
+  74,000 files; delete it after the job (`swarm/ORCH/cluster_rm.sh`) unless ORCH wants it as a cache.
+- **What it does.** Before: extracts int-end's tree, removes the `.trace` of the 37 affected modules
+  and of the 3 retired evaluators (`ConicFifthSlotsFull`, `Half`, `Eval`), and builds them. After:
+  replaces the sources by M332's tree and builds the 37 again. Then `#print axioms` of the four
+  roots, both `_of` implications, `p5Rows`, `eval_unitPoint` and the new pivot checks.
+- **Expected answer.** `M332 build <rev> passed`; every root with only `propext`, `Classical.choice`,
+  `Quot.sound` (the kernel checks with `propext` only); the table `module before after` in seconds.
+  A failure in the after stage is a Lean error in M332's tree (the log names it); "rebuilt set
+  differs" is a note, not a failure.
+- **Return** under `../out/M332/build/`: the Slurm log and the directory
+  `run-<rev>-<job>-<restart>/` (`before.log`, `after.log`, `axioms.log`, `*.times`, `compare.txt`).
+
+`bash swarm/M332/cluster/build.sh --dry` rehearses the file handling on the workstation with `lake`
+replaced by `echo`. The proofs were checked locally beforehand: the 19π modules that avoid the
+shapes and jets were built with Lake (cores 8–9, 4 GB), and 26C, 23H and 23F were checked as single
+scratch modules with exactly `checks3` and `checks4` (and at half speed `HalfShape.check`) open
+(`swarm/M332/tools/preflight.py`).
