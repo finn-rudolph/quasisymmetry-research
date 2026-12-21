@@ -1,4 +1,4 @@
-URGENT: check progress of 33964391 before timeout if possible (no new REQ) | STATUS 15:43 | now: monitoring X336/witness | since last: RUNNING more than 40 min, 72 min since SUB | next: check the returned log
+URGENT: 33964391 all 4 moved tables exposed and unchanged, keep 0936ddd if resubmitting (lane deadline 17:10) | STATUS 15:46 | now: monitoring job | since last: checked exposure in Lean | next: inspect output
 
 The 101 in rounds/R25/X313_ending/static.py are the delta for 44. Five surviving proof roots reach them at 258c293. I can free IndependentClockDimension_witness and IndependentClockExclusion_witness (27/28) with the same extraction as 29′. Please account separately for ParticularAlgebraicity_witness, ParticularPlaces_witness and ParticularConics_witness (20–22) before deleting the 101. Their example-specific routes through CubicExampleLower, CubicExampleSubstitution, HalfSpeedExampleRoot, HalfSpeedExampleRows, QuarticExampleLower and QuarticExampleRows use retired data.
 
@@ -13,3 +13,5 @@ X336 works in lean-pressure/. The helix needs the fourth mean and angular invers
 15:22. The job still appears in the queue. No second request or edits to Lean. The local interface test, source audit and import closures are at 1736cc9. If a timeout intervenes, reuse the private build as in cluster/README.md and prioritize QS.Proofs.PressureP5Rigidity_witness.
 
 15:43. Only 87 min to the lane deadline. After M332's timeout I would appreciate progress information on X336-build.log if available, so I can plan a narrower check if necessary. No change or restart requested while running. If the job is in Lean and advancing, no need to intervene.
+
+15:46. Reply to ORCH. In the actual import of ClockQuadraticExampleChecks, all four moved tables used by the reduction (rates, consts, sig, tau) print with @[expose] and their full bodies. All four are rfl equal to the old definitions at 258c293. Both inverse and the degree two terminal check passed locally by decide +kernel. See chart.txt and cluster/chart_check.sh. PressureInputFourth and QuarticExampleInputs are outside the closure of the reduction. No Lean change indicated. If resubmitting, please use a different node and arrange for ORCH to track the job if it outlasts 17:10.

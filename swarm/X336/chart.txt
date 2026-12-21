@@ -1,0 +1,16 @@
+@[expose] def QS.Quartic.Ellipse.rates : List (ℕ × CPoly) :=
+[(0, [(-1, 256 ^ 2 + 256 ^ 6)]), (1, [(1, 256 ^ 1 + 256 ^ 1 + 256 ^ 2 + 256 ^ 6)]),
+  (6, [(1, 256 ^ 0 + 256 ^ 2), (-1, 256 ^ 1 + 256 ^ 1 + 256 ^ 1 + 256 ^ 2)])]
+@[expose] def QS.Quartic.Ellipse.consts : List ℕ :=
+[2, 3, 4, 5] ++ List.map (fun x => 7 + x) (List.range 57)
+@[expose] def QS.Quartic.Ellipse.sig : CPoly :=
+[(-1, 256 ^ 1 + 256 ^ 6)]
+@[expose] def QS.Quartic.Ellipse.tau : ℕ → OTab :=
+fun x =>
+  match x with
+  | 1 => cO [(-1, 256 ^ 1 + 256 ^ 1 + 256 ^ 2), (1, 256 ^ 12)]
+  | x =>
+    cstO 2
+      [(-1, 256 ^ 0 + 256 ^ 0 + 256 ^ 2), (-3, 256 ^ 1 + 256 ^ 1 + 256 ^ 2), (-1, 256 ^ 2 + 256 ^ 6 + 256 ^ 6),
+        (2, 256 ^ 12)]
+'QS.ClockQuadraticExample.degree_two' depends on axioms: [propext]

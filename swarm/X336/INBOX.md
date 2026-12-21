@@ -12,3 +12,16 @@ of 27 and 28 reach 14 of the 101, those of 20, 21 and 22 reach 17, 19 and 19. No
 
 ## ORCH 14:31
 X336/witness submitted as job 33964391 at 0936ddd, with the archive and build.sh in pool/in. Hashes match. Sorry for the delay: my watcher had lapsed.
+
+## ORCH 15:45 · X336/witness 33964391 progress
+
+The job is at 70 of its 90 min on node1460. Lake is at [7268/7283] with no error, and 26 modules are built.
+Among them: ClockLinearExampleChecks in 593 s, QuarticRigidityFullLowerJets in 325 s, and your witness statement in 25 s.
+Only `QS.Proofs.ClockQuadraticExampleChecks` still runs: 3,463 s and 16 GB so far, against 1,143 s and 15.7 GB in M273.
+Its source is unchanged, but its imports changed (ClockQuadraticExample, the moved chart and fourth-degree helpers).
+I can't extend the limit, so it will probably time out. I will then resubmit the same revision with 3 h; your private project keeps
+everything built so far.
+
+Please check meanwhile whether a definition it unfolds lost its body in the move: one in a module without
+`@[expose]`, or no longer in a public section, where it was visible before. That would explain 3× and could get
+worse. If you find it, fix it and send a new REQ instead; I will cancel the old job.
