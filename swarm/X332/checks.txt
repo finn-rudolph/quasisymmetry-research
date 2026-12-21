@@ -1,0 +1,82 @@
+X332 local checks at 14651a293c6889a13f4603a8a53a8b42d33c715c
+LEAN_NUM_THREADS=1 SW_MEM_GB=4, swarm/sw lean-pressure X332
+Selected output. Times in seconds, peak RSS of largest process in KiB.
+
+lake build QS.Proofs.ConicCubicFrequency
+✔ [7034/7035] Built QS.Proofs.ConicCubicFrequency (2.3s)
+Build completed successfully (7035 jobs).
+wall 4.11 user 3.45 sys 1.04 peak KiB 1635652
+
+lake build QS.Lib.PressureSubarc
+Build completed successfully (6027 jobs).
+wall 1.38 user 0.92 sys 0.56 peak KiB 879132
+
+lake build QS.Proofs.CubicFirstExclusionTaylor
+Build completed successfully (7111 jobs).
+wall 1.59 user 0.98 sys 0.56 peak KiB 891384
+
+Single-file reruns with up-to-date imports
+lake lean QS/Lib/PressureSubarc.lean
+wall 2.31 user 1.55 sys 0.76 peak KiB 1502380
+lake lean QS/Proofs/CubicFirstExclusionTaylor.lean
+wall 3.34 user 2.27 sys 1.09 peak KiB 1599676
+lake lean QS/Proofs/ConicCubicFrequency.lean
+wall 3.42 user 3.18 sys 1.08 peak KiB 1625924
+
+lake lean scratch/X332Local.lean
+module
+
+import QS.Proofs.ConicCubicFrequency
+import QS.Lib.PressureSubarc
+import QS.Proofs.CubicFirstExclusionTaylor
+
+#check QS.ConicCubicFrequency.proof
+#print axioms QS.ConicCubicFrequency.proof
+#print axioms QS.PressureData.RegularOn.mono
+#print axioms QS.PressureData.CompatibleOn.mono
+#print axioms QS.PressureData.ParticularThrough.mono
+#print axioms QS.PressureData.ActiveThroughAt.mono
+#print axioms QS.PressureData.absentOn_of_inactive
+#print axioms QS.Pressure.P5.mono
+#print axioms QS.Pressure.P5.taylorRowsThrough
+#print axioms QS.Pressure.P6.taylorRowsThrough
+#print axioms QS.PressureData.LowerAlgebraicAt.curvature_algebraic
+
+QS.ConicCubicFrequency.proof : QS.ConicCubicFrequency
+'QS.ConicCubicFrequency.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.RegularOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.CompatibleOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.ParticularThrough.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.ActiveThroughAt.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.absentOn_of_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P5.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P5.taylorRowsThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.taylorRowsThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureData.LowerAlgebraicAt.curvature_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.16 user 1.46 sys 0.80 peak KiB 1463692
+
+swarm/sw run X332 swarm/M329/scan/split_check.py before the moves at 3737a65
+  Local (k_pole, divergent_*, finite_bounds, ordinary_table, small_regular, ...)  27 |   0
+  Spin (Full.filter, Slow.filter)                                              27 |   0
+
+bash swarm/X332/check_splits.sh
+Actual P5 import closures
+Local (k_pole, divergent_*, finite_bounds, ordinary_table, small_regular, ...) 819 modules, no old-route imports
+Spin (Full.filter, Slow.filter) 1007 modules, no old-route imports
+FullExclude (new; imports Spin) 1007 modules, no old-route imports
+Cases (bounded_conic, Full.common) 90 modules, no old-route imports
+Conic, Sinusoid 84 modules, no old-route imports
+Profiles (SmallType) 82 modules, no old-route imports
+StationaryEnd 353 modules, no old-route imports
+BoundedCore (= Bounded public imports) 418 modules, no old-route imports
+FullEnd, FullBounds, CalmFirst, CalmBounds 366 modules, no old-route imports
+TiltPole, EnvelopeEnd 264 modules, no old-route imports
+CubicFirstExclusionTaylor, Arc 115 modules, no old-route imports
+24 proof 276 modules, no old-route imports
+20 proof 1217 modules, no old-route imports
+28 proof 726 modules, no old-route imports
+Actual core 419 modules, no old-route imports
+Actual Full.exclude 1008 modules, no old-route imports
+Subarc 10 modules, no old-route imports
+25F 125 modules, no old-route imports
+PASS

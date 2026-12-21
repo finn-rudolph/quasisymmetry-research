@@ -32,7 +32,7 @@ public theorem CubicFirstExclusion.through_four (h20 : ParticularAlgebraicity)
       (h20 d J hj hr hm hp h6.1.1 hf).2
     have ht := h6.taylorRowsThrough hr (hUJ hs)
     refine ⟨s, hUJ hs, fun act => h25 d J hr hc s (hUJ hs) ht act ?_⟩
-    exact (halg s hs).curvature_algebraic hr hc (hUJ hs) hi ht act
+    exact (halg s hs).curvature_algebraic hr hc (hUJ hs) hi ht act (by decide) le_rfl
   · obtain ⟨s, hs⟩ := hne
     refine ⟨s, hs, fun act => h25 d J hr hc s hs (h6.taylorRowsThrough hr hs) act ?_⟩
     exact PressureData.curvature_algebraic_of_not_moves hr hs hm
