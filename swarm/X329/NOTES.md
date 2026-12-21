@@ -1,4 +1,4 @@
-STATUS 07:22 | now: URGENT: REQ X329/proof 572441c in worktree JOBS, afterok 33926464 | since last: conditional application and local axiom checks pass | next: monitor both jobs
+STATUS 07:23 | now: waiting for 33926464 and 33926912 | since last: 572441c replay, hashes, forbidden and closure passed | next: inspect kernel profiles and axiom checks
 
 X329, branch X329. BRIEF.md and pressure guide apply. Clock 07:07 to 12:07.
 23F takes 19π as a parameter. Use Conic.orbit, Orbit.independent on 19π
@@ -53,3 +53,13 @@ FullSpeedTest.proof is the call to ConicFifthSlots.proof (19π). Test driver
 --small proof passed too. The full targeted builds and axiom checks remain.
 X330 took the three shared files (ConicFifth, ConicSlots, conic_pivots.py)
 unchanged at 3fb3df7. X328 can reuse p5Rows when convenient.
+
+Jobs 33926464 (jets 80b662a) and 33926912 (proof 572441c, afterok jets).
+Both generator commands replayed at 572441c exactly. check.read_register,
+hashes (203 frozen, 2 X329), check.forbidden on 6 changed Lean modules,
+and closure against X313.price.skip (0 of the 101 retired modules among
+56 dependencies including root) passed. The only sorry in that closure
+is ConicFifthSlots.proof. No local clean build. Pressure guide supersedes
+the generic end check. This sandbox mounts index.lock read-only, hence
+explicit git add/commit with approved git prefix then swarm/sw sync X329
+(nothing new left to commit).
