@@ -1,0 +1,14 @@
+cluster_out.py copy of job 33950535 (request M332/build), 12-21 12:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33950535|M332-build|mit_preemptable|FAILED|1:0|00:09:57|03:00:00|2026-12-21T12:24:22|2026-12-21T12:34:19|0|node1459|2|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M332/build/slurm-%j.out
+33950535.batch|batch||FAILED|1:0|00:09:57||2026-12-21T12:24:22|2026-12-21T12:34:19||node1459|2||47946800K||
+33950535.extern|extern||COMPLETED|0:0|00:09:58||2026-12-21T12:24:22|2026-12-21T12:34:20||node1459|2||||
+
+== Slurm log slurm-33950535.out (395 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M332/build/slurm-33950535.out
+host node1459 job 33950535 restart 0 start 2026-12-21T12:24:25-05:00 checkout 7db2d7f29: bash ../in/ORCH-M332-driver-1a2dc51a1236a0d8fb00c7ee0dcc9d1f6313905e/build.sh 1a2dc51a1236a0d8fb00c7ee0dcc9d1f6313905e
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M332 build 1a2dc51a1236a0d8fb00c7ee0dcc9d1f6313905e on node1459, 2 cores
+rc=1 end 2026-12-21T12:34:18-05:00
+
