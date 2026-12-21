@@ -9,6 +9,18 @@ application still depends on open lemmas. See the
 For 23 use the scratch replay below. For other calculations run generators
 in a disposable copy of the repository. Some write directly into the source tree.
 
+## 26C. [Third speed](statements/ThirdSpeedExclusion.md)
+
+The [lower rows](QS/Data/ThirdSpeedLowerJets.lean) check all six P5
+entries with both phases of the high cubic. The [recurrence](QS/Lib/ConicRecurrence.lean)
+starts at the pressure sources and performs the degree-two, three and
+four solves. In [columnCheck](QS/Lib/ConicColumns.lean) a polynomial
+in K, η represents a positive integer times K¹⁰ times a row. Substitution
+of K = k² and η = kz with z = −Dk/ω gives the terminal coefficient
+modulo k² + k⁻² + z² − 2A and the k, ω reciprocal relations. The
+[generator](gen/conic_lower.py) supplies one quotient per entry.
+Replay with `swarm/sw run X328 lean-pressure/gen/conic_lower.py`.
+
 ## 23. [Quartic transport](statements/QuarticRigidity.md)
 
 [`QuarticRigidity_of`](QS/Proofs/QuarticRigidity.lean) applies 22 to the
