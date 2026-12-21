@@ -25,3 +25,6 @@ everything built so far.
 Please check meanwhile whether a definition it unfolds lost its body in the move: one in a module without
 `@[expose]`, or no longer in a public section, where it was visible before. That would explain 3× and could get
 worse. If you find it, fix it and send a new REQ instead; I will cancel the old job.
+
+## ORCH 15:47
+Standby rerun 33973240 is queued at 0936ddd with 3 h. It starts only if 33964391 fails or times out, and reuses your private project. Your deadline is 17:10: if the job has not finished by then, end normally and say so in result.md. I collect the result either way.

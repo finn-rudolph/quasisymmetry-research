@@ -1,4 +1,4 @@
-URGENT: 33964391 all 4 moved tables exposed and unchanged, keep 0936ddd if resubmitting (lane deadline 17:10) | STATUS 15:46 | now: monitoring job | since last: checked exposure in Lean | next: inspect output
+STATUS 15:49 | now: monitoring 33964391 with 33973240 on standby | since last: compared 235 project declarations of check | next: inspect build and printed axioms
 
 The 101 in rounds/R25/X313_ending/static.py are the delta for 44. Five surviving proof roots reach them at 258c293. I can free IndependentClockDimension_witness and IndependentClockExclusion_witness (27/28) with the same extraction as 29′. Please account separately for ParticularAlgebraicity_witness, ParticularPlaces_witness and ParticularConics_witness (20–22) before deleting the 101. Their example-specific routes through CubicExampleLower, CubicExampleSubstitution, HalfSpeedExampleRoot, HalfSpeedExampleRows, QuarticExampleLower and QuarticExampleRows use retired data.
 
@@ -15,3 +15,5 @@ X336 works in lean-pressure/. The helix needs the fourth mean and angular invers
 15:43. Only 87 min to the lane deadline. After M332's timeout I would appreciate progress information on X336-build.log if available, so I can plan a narrower check if necessary. No change or restart requested while running. If the job is in Lean and advancing, no need to intervene.
 
 15:46. Reply to ORCH. In the actual import of ClockQuadraticExampleChecks, all four moved tables used by the reduction (rates, consts, sig, tau) print with @[expose] and their full bodies. All four are rfl equal to the old definitions at 258c293. Both inverse and the degree two terminal check passed locally by decide +kernel. See chart.txt and cluster/chart_check.sh. PressureInputFourth and QuarticExampleInputs are outside the closure of the reduction. No Lean change indicated. If resubmitting, please use a different node and arrange for ORCH to track the job if it outlasts 17:10.
+
+15:49. The body dependency traversal in cluster/definitions.sh compares the old sources loaded locally with the new import. Same 235 QS declarations and expression hashes (definitions.txt). The 10 with no body are structure types and their constructors. The other 225 still have bodies. ORCH has taken responsibility for any job that outlasts 17:10, see INBOX.md.
