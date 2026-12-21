@@ -1,0 +1,23 @@
+cluster_out.py copy of job 33946838 (request X334/joint), 12-21 14:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33946838|X334-joint|mit_preemptable|COMPLETED|0:0|00:01:41|02:00:00|2026-12-21T14:02:38|2026-12-21T14:04:19|0|node1620|2|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X334/joint/slurm-%j.out
+33946838.batch|batch||COMPLETED|0:0|00:01:41||2026-12-21T14:02:38|2026-12-21T14:04:19||node1620|2||1856484K||
+33946838.extern|extern||COMPLETED|0:0|00:01:41||2026-12-21T14:02:38|2026-12-21T14:04:19||node1620|2||||
+
+== Slurm log slurm-33946838.out (1125 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X334/joint/slurm-33946838.out
+host node1620 job 33946838 restart 0 start 2026-12-21T14:02:40-05:00 checkout 5d420d2b0: bash ../in/ORCH-X334-joint-d6b57eb5d003c0c47903930ee04f36e08d6d8bf2.sh d6b57eb5d003c0c47903930ee04f36e08d6d8bf2
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1620: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+✔ [10962/10963] Built QS.Proofs.CubicFirstConic (11s)
+Build completed successfully (10963 jobs).
+wall 56.15 user 3.69 sys 8.01 peak KiB 1586228
+'QS.EarlyPairConic.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ConicCubicFrequency.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicPairConic.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ThirdSpeedExclusion.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CubicFirstConic.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+X334 d6b57eb5d003c0c47903930ee04f36e08d6d8bf2 joint passed
+rc=0 end 2026-12-21T14:04:18-05:00
+
