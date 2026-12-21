@@ -1,0 +1,47 @@
+cluster_out.py copy of job 33835181 (request M282/build), 12-20 20:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33835181|M282-build|mit_preemptable|COMPLETED|0:0|01:03:44|02:00:00|2026-12-20T19:19:55|2026-12-20T20:23:39|1|node1330|8|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M282/build/slurm-%j.out
+33835181.batch|batch||COMPLETED|0:0|01:03:44||2026-12-20T19:19:55|2026-12-20T20:23:39||node1330|8||43464524K||
+33835181.extern|extern||COMPLETED|0:0|01:03:44||2026-12-20T19:19:55|2026-12-20T20:23:39||node1330|8||||
+
+== Slurm log slurm-33835181.out (2974 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M282/build/slurm-33835181.out
+host node1330 job 33835181 restart 1 start 2026-12-20T19:21:44-05:00 checkout aabce97aa: bash swarm/M282/cluster/build.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M282 c6a979c91354583f151735a9d809247683884605 from 33707756, job 33835181, threads 8
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-20T19:38:39-05:00 helpers lake build QS.Proofs.PreferredAtlas QS.Proofs.PreferredHelicity QS.Proofs.ProfileForceFreeAssembly
+helpers wall 1884.37 s, user 20.53 s, system 5.72 s, largest process RSS 1681424 KiB
+✔ [6174/6175] Built QS.Proofs.PreferredHelicity (96s)
+Build completed successfully (6175 jobs).
+2026-12-20T20:10:03-05:00 bridges lake build QS.Proofs.RigidityAssembly QS.Proofs.QuasisymmetricMarking QS.Proofs.QuasisymmetricMarking_witness
+bridges wall 353.23 s, user 23.26 s, system 10.82 s, largest process RSS 1433364 KiB
+✔ [6266/6267] Built QS.Proofs.QuasisymmetricMarking (50s)
+Build completed successfully (6267 jobs).
+2026-12-20T20:15:56-05:00 consumers lake build QS.Proofs.ForceFreeProfile QS.Proofs.PressureRigidity
+consumers wall 167.84 s, user 7.21 s, system 6.66 s, largest process RSS 1350652 KiB
+✔ [15548/15549] Built QS.Proofs.PressureRigidity (31s)
+Build completed successfully (15549 jobs).
+2026-12-20T20:18:44-05:00 final lake build QS.Proofs.Rigidity
+final wall 171.86 s, user 9.33 s, system 6.92 s, largest process RSS 1335064 KiB
+✔ [15570/15571] Built QS.Proofs.Rigidity (38s)
+Build completed successfully (15571 jobs).
+2026-12-20T20:21:36-05:00 axioms lake lean scratch/M282Axioms.lean
+axioms wall 121.85 s, user 6.16 s, system 5.93 s, largest process RSS 1329032 KiB
+'QS.ProfileForceFree.of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ProfileForceFree.of_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PreferredHelicity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuasisymmetricMarking.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.QuasisymmetricMarking_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ForceFreeProfile.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureRigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.AngularRigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.Rigidity_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuasisymmetricMarking_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ProfileForceFree.of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ProfileForceFree.of_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+M282 build c6a979c91354583f151735a9d809247683884605 passed.
+rc=0 end 2026-12-20T20:23:38-05:00
+
