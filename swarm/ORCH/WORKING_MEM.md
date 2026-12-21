@@ -143,6 +143,11 @@ audit (identify before deleting). Keep ORCH/checkX190 33126660-0 (`pressure_merg
    weights project as donor). **M279 set aside** (the user): route (a) not ported; branch M279 kept. Call `QS.Rigidity` by name,
    not "45" (the user: the register numbers 01–44 only).
 
+34. **04:25, the redundancy census** (the user: an agent, not a lane; no brief, row or referee): Opus xhigh via the Agent tool,
+   cores 0-3, 3 GB, about 4 h. It writes only `rounds/R25/lean_redundancy_census/` (README.md first) and SUB/OUT rows of
+   `ORCH/census` in JOBS; it makes no commits (commit its directory when it reports). It reads the verified cache 33884030 and
+   never builds in it.
+
 ## After every compaction or restart
 
 1. Before decisions, reread [ORCH](../../rules/ORCH.md), [COMMON](../../rules/COMMON.md),
