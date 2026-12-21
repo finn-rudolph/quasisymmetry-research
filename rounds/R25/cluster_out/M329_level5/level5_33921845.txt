@@ -1,0 +1,23 @@
+cluster_out.py copy of job 33921845 (request M329/level5), 12-21 06:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33921845|M329-level5|mit_normal|COMPLETED|0:0|00:01:22|01:00:00|2026-12-21T06:09:16|2026-12-21T06:10:38|0|node3103|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M329/level5/slurm-%j.out
+33921845.batch|batch||COMPLETED|0:0|00:01:22||2026-12-21T06:09:16|2026-12-21T06:10:38||node3103|4||6705808K||
+33921845.extern|extern||COMPLETED|0:0|00:01:22||2026-12-21T06:09:16|2026-12-21T06:10:38||node3103|4||||
+
+== Slurm log slurm-33921845.out (1567 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M329/level5/slurm-33921845.out
+host node3103 job 33921845 restart 0 start 2026-12-21T06:09:19-05:00 checkout 146e51dd3: bash swarm/M329/cluster/run_level5.sh $HOME/orcd/scratch/orch/out/M329/level5
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3103: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+~ 50 roots, 5 controls, 14 named, 101 cut modules
+    hit QS.ClockCurve.Curve.Harmonic.Setup.mk [QS.Lib.ClockHarmonicInput] via 2 steps: QS.ClockCurve.Curve.Harmonic.Setup.mk ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 [QS.Data.ClockHarmonicMatchedLast] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ5 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkC52 [QS.Data.ClockHarmonicMatchedFive] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkC52 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+    hit QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 [QS.Data.ClockHarmonicMatchedFour] via 2 steps: QS.ClockCurve.Curve.Harmonic.Matched.checkQ4 ← QS.ClockCurve.Curve.Matched.filter ← QS.ClockCurve.Curve.Matched.exclude
+level5: done
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.08
+	Maximum resident set size (kbytes): 5573200
+	Exit status: 0
+rc=0 end 2026-12-21T06:10:38-05:00
+

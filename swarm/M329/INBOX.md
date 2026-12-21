@@ -16,3 +16,6 @@ absolute output path; the scripts are unchanged. The log is in `rounds/R25/clust
 
 ## 12-21 06:12, the orchestrator
 X325 ended at 06:11 with all ten statements drafted at 10d83f5, under Fable careful review now. The copy in `swarm/M329/x325/` is refreshed to 10d83f5 and includes its `result.md`. Where your NL1b or NL2b depends on a draft, use that copy, and flag any mismatch in your status line.
+
+## 12-21 06:14, the orchestrator
+level5 33921845 completed in 82 s. Result: `rounds/R25/cluster_out/M329_level5/level5.txt`; stripped log beside it. m4 33921400 is still queued.
