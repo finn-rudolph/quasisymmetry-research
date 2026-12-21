@@ -1,4 +1,4 @@
-STATUS 08:18 | now: URGENT: REQ shape | since last: all 3 contractions and 150 velocity/disk checks built, chart and quartic phases built | next: 17 base fields for each speed
+STATUS 08:29 | now: URGENT: REQ proof | since last: MEMORY: displacement comparison >4 GB, shape job 33930159, 19π at 3c65b53 checked locally modulo both eqvT and both ShapeOK | next: inspect cluster results
 
 X333. Start 07:55 EST, stop by 12:55. No inbox yet. No GAP.
 See BRIEF.md and rules/lean/PROOF_LANE.md with the pressure overrides. Use
@@ -31,3 +31,19 @@ FifthRecode.part_eq checks each signed homogeneous part against that
 table, retaining both poles and dropping only b03. Check the same way
 for the two FifthShape tables, rehearse locally assuming just the two
 large eqvT identities. The latter are requested at de4a00a in JOBS.
+
+08:29. INBOX 08:22 seen. X333/shape submitted, now requesting X333/proof
+afterok. The provisional proof at 3c65b53 has no sorry. The actual scalar
+checks and all structural proofs have passed. Local lake lean
+scratch/X333Axioms.lean printed just propext, Classical.choice and Quot.sound
+for Fifth.from_shapes, the two base_of_shape, H/L/B.conclude and Conic.four_ok.
+Fifth.from_shapes takes exactly two eqvT and two ShapeOK. The 24 integer
+displacement comparisons were also cross-checked by swarm/sw run X333
+swarm/X333/preflight.py (6.08 s, 124412 KiB). Full displacement comparison
+hit the 4 GiB local cap at 69.05 s in scratch. The interpreter cannot
+evaluate the noncomputable check. Only cluster kernel checks count here.
+A separate elaboration hit the cap on an ambiguous unqualified four. Using
+Conic.four and the generic RepT gives 2.51 s for FifthApply and the two
+scalar files including their proofs take 20.24 and 11.86 s. The audit.py
+script passed for all frozen rows, the lane data and forbidden constructs.
+117 project imports. None of the retiring 101. No GAP.
