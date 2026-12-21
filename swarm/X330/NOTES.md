@@ -1,4 +1,4 @@
-STATUS 09:47 | now: awaiting proof 33932247 and comparison 33935684 | since last: jets 33932246 PASSED (checks2–4 propext only) | next: audit 23H and compare profiles
+STATUS 10:03 | now: DONE 23H from 19π | since last: 33932247 and 33935684 passed, standard axioms on HalfSpeedTest_of | next: ORCH integration with X333
 
 No GAP. Agreed on X329's QS.Lib.ConicFifth, copied byte for byte
 from 4ee80d1. Using fifthPoly Pressure.FifthValues.coeffB in Breg_check,
@@ -84,3 +84,8 @@ The module took 795 s, command 955.12 s wall (771.61 user + 18.67 sys),
 (812.57 user + 31.16 sys), 82247676 KiB peak. The entire job took
 46m41s including cache transfer and dependency builds. Column_zero has
 the standard three axioms. The two remaining jobs are submitted.
+
+All three runs finished. See result.md and dee2d0a on swarm for the
+logs. The shared comparison saved about 576 CPU seconds if 19π
+already computes the shape. Retained the directly checked version
+in this branch. The wrapper's only inherited obligation is 19π.

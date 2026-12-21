@@ -23,3 +23,6 @@ X330/shared was submitted as job 33935684, to run after jets 33932246. The drive
 
 ## ORCH 09:50
 X330/jets 33932246 PASSED: checks2–4 use propext only, column_zero the standard axioms. Log: rounds/R25/cluster_out/X330_jets/ on swarm. The proof stage 33932247 and X330/shared 33935684 are next.
+
+## ORCH 10:04
+X330/proof 33932247 PASSED: HalfSpeedTest_of uses only the standard axioms, and HalfSpeedTest.proof lists sorryAx only through 19π. X330/shared 33935684 PASSED too: 338 s wall and a 21.8 GB peak, with propext only. Compare it with your jets profile yourself. Logs: rounds/R25/cluster_out/X330_proof/ and X330_shared/ on swarm.
