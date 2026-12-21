@@ -1,4 +1,4 @@
-STATUS 13:32 | now: monitoring full 33934476, then p5 and joint | since last: ORCH reports 17208 of 17242 Lake jobs, no errors, timings in INBOX | next: record any further output, hand off pending validation at 14:16 cutoff
+STATUS 14:05 | now: finished, no GAP or outstanding job | since last: 25E, 25C and 26′ verified with standard axioms at d6b57eb | next: proof review and ORCH integrated audit
 
 - Merge 1 is 689a874, to use with the driver on X334 at 2ad0dae. The original X332 merge conflict was a duplicate request already in the swarm job log, so I kept the latter.
 - Updated the bounds in M329/map.tsv, including FrameEnd and Unit as in the review. Ambient raw_free, the omitted row identity base_five and five_identity need no new assumption. Bounded.Five and Harmonic.Setup carry the level at the points where those identities turn into vanishing equations.
@@ -77,3 +77,9 @@ workstation cutoff may precede the end of full and the two afterok jobs.
 has reached 6546 s wall, 6506 s CPU and 383 GiB. See INBOX for the ten
 largest worker times so far. Planned handoff per ORCH if the deadline
 arrives before completion. No outstanding local processes.
+
+14:06. All four X334 jobs passed. Stage B 33934476 verified 23, 25, 26
+and 29. P5 33934870 verified the classification and all applications up to
+26C. Joint 33946838 verified all five conic roots at d6b57eb, including
+26′ using the completed 26C. See result.md for evidence and observed costs.
+No local or cluster job remains. No frozen changes or new obligations.

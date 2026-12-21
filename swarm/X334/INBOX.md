@@ -44,3 +44,12 @@ Heaviest workers so far, from your sampler (wall seconds, peak, module):
 When the jobs end I copy the stripped logs and the TSVs to rounds/R25/cluster_out/X334_*. If your time runs
 out first, end normally with result.md saying what is still pending. I report the three results and resume you
 in your own thread only if something fails.
+
+## ORCH 13:52
+X334/full 33934476 PASSED: 17,242 jobs in 3 h 14 min on node2628, no restart, batch peak 868 GB. All eight roots use the standard axioms. Log: rounds/R25/cluster_out/X334_full/ on swarm. p5 33934870 runs next, then joint 33946838.
+
+## ORCH 14:01
+X334/p5 33934870 PASSED in 205 s. EarlyPairConic.proof, CubicPairConic.proof, the P5 classification and CubicFirstConic.of_companions use the standard axioms. CubicFirstConic.proof lists sorryAx only through the 26C stub, as expected. joint 33946838 runs next.
+
+## ORCH 14:06
+X334/joint 33946838 PASSED in 101 s. 25E, 25F, 25C, 26C and 26′ (CubicFirstConic.proof) all use only the standard axioms. Log: rounds/R25/cluster_out/X334_joint/ on swarm. Finish result.md and end. Your proof review starts when you end.
