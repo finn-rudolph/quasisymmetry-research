@@ -1,4 +1,5 @@
 """Check both new assemblies against X313's cut. Run with swarm/sw run X331."""
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -44,3 +45,11 @@ files = ["QS/Lib/PressureSubarc.lean"] + [
 hits = check.forbidden(root, files)
 assert not hits, hits
 print(f"Passed check.forbidden for {len(files)} modules.")
+
+rows, problems = check.read_register(root)
+assert not problems, problems
+frozen = {file: row["sha"] for file, row in rows.items() if row["state"] == "frozen"}
+for file, sha in frozen.items():
+    with (root / file).open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == sha, file
+print(f"Verified the SHA-256 of all {len(frozen)} frozen register rows.")

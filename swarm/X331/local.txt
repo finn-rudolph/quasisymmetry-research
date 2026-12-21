@@ -1,0 +1,24 @@
+X331 376b374 (Lean tree)
+$ swarm/sw run X331 swarm/X331/check_imports.py
+PressureP5Assembly imports 163 project modules. Hits []
+DefiniteCircleAssembly imports 41 project modules. Hits []
+Passed check.forbidden for 6 modules.
+Verified the SHA-256 of all 205 frozen register rows.
+$ bash swarm/X331/cluster/build.sh --small
+Build completed successfully (7039 jobs).
+wall 3.19 user 1.08 sys 0.86 peak KiB 880088
+'QS.PressureP5Rigidity.exclude_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureP5Rigidity.particularThroughTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.of_physical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.DefiniteCircle.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 2.67 user 1.71 sys 0.92 peak KiB 1530872
+X331 --small passed
+$ bash swarm/X331/check_local.sh
+QS.PressureP5Rigidity.of_companions
+  (rigidity : ∀ {d : QS.PressureData} {J : Set ℝ} {k : ℝ}, QS.Quartic.FixedK d J k → d.ConstantOn J)
+  (slots : QS.ConicFifthSlots) (conics : QS.ParticularConics) (full : QS.FullSpeedTest) (half : QS.HalfSpeedTest)
+  (clock : QS.ActiveClockField) (pair : QS.EarlyPairConic) (freq : QS.ConicCubicFrequency) (cubic : QS.CubicFirstConic)
+  (indep : QS.IndependentClockExclusion) : QS.PressureP5Rigidity
+'QS.PressureP5Rigidity.of_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.oldCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
