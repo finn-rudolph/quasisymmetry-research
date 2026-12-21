@@ -17,11 +17,14 @@ q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "
 # The last queue snapshot and the count of REQ rows persist across restarts (swarm/.state/watch_*), so that a job
 # leaving or a request made between two runs of the watcher is still reported. All its state is in
 # swarm/.state/watch_*.txt; swarm/ORCH/open_round.sh deletes it when a round opens.
-SQ=swarm/.state/watch_queue.txt; SR=swarm/.state/watch_nreq.txt
+# REQ rows copied by the orchestrator from a worktree lane's JOBS.md ("row copied") are not counted: wtreq below
+# reports those requests where the lane made them. (A new file name, as the count changed meaning on 21 Dec.)
+SQ=swarm/.state/watch_queue.txt; SR=swarm/.state/watch_nreq_own.txt
 # Every pause or end makes the launcher log 'launcher exits'. Count those lines too.
 SL=swarm/.state/watch_nexit.txt
 nex() { cat swarm/.state/{codex,claude,indep}_*.log 2>/dev/null | grep -c 'launcher exits'; }
-nreq() { grep -c -E "$PAT" "$J" 2>/dev/null; }
+own() { grep -E "$PAT" "$J" 2>/dev/null | grep -v 'row copied'; }
+nreq() { own | grep -c .; }
 # Status lines: the lanes `swarm/sw status` lists (`--tsv`: the round's LANES.md rows not ended, running independent
 # lanes). Wake when a running lane's line has not changed for WATCH_STALE_MIN minutes (default 90), or when a line (any
 # listed lane, paused ones included) contains URGENT:. Once per episode: a stale line wakes again only after it has
@@ -102,7 +105,7 @@ first=1
 while true; do
   [ "$first" = 1 ] && first=0 || sleep "${WATCH_POLL:-300}"
   n=$(nreq)
-  if [ "${n:-0}" -gt "$nr" ]; then echo "$(date +%H:%M) new cluster request in $J:"; grep -E "$PAT" "$J" | tail -n $((n - nr)) | cut -c1-600; echo "$n" > "$SR"; exit 0; fi
+  if [ "${n:-0}" -gt "$nr" ]; then echo "$(date +%H:%M) new cluster request in $J:"; own | tail -n $((n - nr)) | cut -c1-600; echo "$n" > "$SR"; exit 0; fi
   m=$(nex)
   if [ "$m" -gt "$nexit" ]; then
     echo "$(date +%H:%M) a lane or referee paused or ended:"
