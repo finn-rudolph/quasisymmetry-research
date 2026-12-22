@@ -1,0 +1,66 @@
+cluster_out.py copy of job 34053817 (request ORCH/clean), 12-22 04:15 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+34053817|ORCH-clean|mit_preemptable|COMPLETED|0:0|00:17:23|01:30:00|2026-12-22T03:53:14|2026-12-22T04:10:37|0|node1321|16|150G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-%j.out
+34053817.batch|batch||COMPLETED|0:0|00:17:23||2026-12-22T03:53:14|2026-12-22T04:10:37||node1321|16||56258084K||
+34053817.extern|extern||COMPLETED|0:0|00:17:23||2026-12-22T03:53:14|2026-12-22T04:10:37||node1321|16||||
+
+== Slurm log slurm-34053817.out (3400 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-34053817.out
+host node1321 job 34053817 restart 0 start 2026-12-22T03:53:18-05:00 checkout ee14857ae: bash ../in/ORCH-clean-audit-19cf36c81e865d00ca3a7faeffbc1caf5ccdc57b.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+local copies ready after 138 s: 27G; /tmp/orch-clean-34053817/toolchain/bin/lake, Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ORCH clean 19cf36c81e865d00ca3a7faeffbc1caf5ccdc57b clean build, 16 cores, 153600 MiB, restart 0, 4646 QS modules built before
+model name	: AMD EPYC 7352 24-Core Processor
+heaviest modules (peak GiB, last sampled s, module):
+Build completed successfully (16235 jobs).
+wall 18.33 user 13.83 sys 3.22 peak KiB 1531920
+4646 QS modules built
+'QS.Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORCH clean 19cf36c81e865d00ca3a7faeffbc1caf5ccdc57b top targets passed
+  QS.QuasisymmetricMarking.proof           frozen   proved
+  QS.QuasisymmetricMarking_witness.proof   frozen   proved
+  QS.RadialTransport.proof                 frozen   proved
+  QS.RadialTransport_witness.proof         frozen   proved
+  QS.RankOneCircle.proof                   frozen   proved
+  QS.RankOneCircle_witness.proof           frozen   proved
+  QS.RankOneDisk.proof                     frozen   proved
+  QS.RankOneDisk_witness.proof             frozen   proved
+  QS.RegularAngularAction.proof            frozen   proved
+  QS.RegularAngularAction_witness.proof    frozen   proved
+  QS.ResonantAzimuthal.proof               frozen   proved
+  QS.ResonantAzimuthal_witness.proof       frozen   proved
+  QS.Rigidity.proof                        frozen   proved
+  QS.Rigidity_witness.proof                frozen   proved
+  QS.RotationIsTranslation.proof           frozen   proved
+  QS.RotationIsTranslation_witness.proof   frozen   proved
+  QS.SingularDefectBounds.proof            frozen   proved
+  QS.SingularDefectBounds_witness.proof    frozen   proved
+  QS.SymmetryOfMatch.proof                 frozen   proved
+  QS.SymmetryOfMatch_witness.proof         frozen   proved
+  QS.ThirdSpeedExclusion.proof             frozen   proved
+  QS.TranslationDefect.proof               frozen   proved
+  QS.TranslationDefect_witness.proof       frozen   proved
+  QS.TransverseKernelRigidity.proof        frozen   proved
+  QS.TransverseKernelRigidity_witness.proof frozen   proved
+  QS.VaryingFrontier.proof                 frozen   proved
+  QS.VaryingFrontier_witness.proof         frozen   proved
+  QS.ZeroHessianCircle.proof               frozen   proved
+  QS.ZeroHessianCircle_witness.proof       frozen   proved
+  QS.ZeroHessianMoments.proof              frozen   proved
+  QS.ZeroHessianMoments_witness.proof      frozen   proved
+  QS.ZeroHessianRotation.proof             frozen   proved
+  QS.ZeroHessianRotation_witness.proof     frozen   proved
+  QS.ZeroHessianRotation_witness_quartic.proof frozen   proved
+  QS.ZeroPairingJoin.proof                 frozen   proved
+  QS.ZeroPairingJoin_witness.proof         frozen   proved
+
+== result
+  PASS
+audit: wall 836.85 user 816.04 sys 19.88 peak KiB 13240760
+4646 QS modules built
+ORCH clean 19cf36c81e865d00ca3a7faeffbc1caf5ccdc57b passed
+build saved to ~
+rc=0 end 2026-12-22T04:10:17-05:00
+
