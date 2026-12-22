@@ -16,7 +16,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 - **Publishing** (the user, 22 Dec: today or tomorrow): the Lean goes to `~/Code/quasisymmetry-lean` (empty repository with a
   remote; the user commits and pushes, nobody else). Written 22 Dec by an independent Astra
   persistent agent ([result](../../rounds/R25/publication/result.md)), passed `ship_check.sh`. Clean build of the final
-  state (81a525f): ORCH/ship 34079161. Snapshot in `swarm/.state/ship/c`. Comment changes are allowed there in all files,
+  state (81a525f) PASSED 22 Dec 18:53 (ORCH/ship 34079161); its Lean files must stay as they are. Snapshot in `swarm/.state/ship/c`. Comment changes are allowed there in all files,
   frozen ones included. Then: my comment-stripped comparison with 19cf36c, a clean build of the folder on the cluster, the
   user's reading. Comparator (the user, 22 Dec): on the shipped code, after the
   repository is set up; no lane, cluster jobs by ORCH, one job per kernel (six), from one shared export, so that they

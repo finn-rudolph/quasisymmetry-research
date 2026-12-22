@@ -1,0 +1,43 @@
+cluster_out.py copy of job 34079161 (request ORCH/ship), 12-22 18:54 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+34079161|ORCH-ship|mit_preemptable|COMPLETED|0:0|04:33:40|06:30:00|2026-12-22T14:20:07|2026-12-22T18:53:47|2|node2900|32|900G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/ship/slurm-%j.out
+34079161.batch|batch||COMPLETED|0:0|04:33:40||2026-12-22T14:20:07|2026-12-22T18:53:47||node2900|32||652831.50M||
+34079161.extern|extern||COMPLETED|0:0|04:33:53||2026-12-22T14:20:07|2026-12-22T18:54:00||node2900|32||||
+
+== Slurm log slurm-34079161.out (2223 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/ship/slurm-34079161.out
+host node2900 job 34079161 restart 2 start 2026-12-22T14:20:12-05:00 checkout 4dde15385: bash ../in/ORCH-ship-run-defdc1b34016f2d3671c06ab9ea85235e62cf7f7.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2900: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+local copies ready after 93 s: 27G; /tmp/orch-ship-34079161/toolchain/bin/lake, Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ORCH ship 81a525fdb46ce5f0e726c956fbe682d69642f997 clean build, 32 cores, 921600 MiB, restart 2, 4304 QS modules built before
+model name	: Intel(R) Xeon(R) Platinum 8480+
+✔ [16180/16235] Built QS.Proofs.PlaceMixtureHalfCheck (1294s)
+✔ [16184/16235] Built QS.Proofs.ClockProfileSteps (4603s)
+✔ [16186/16235] Built QS.Lib.ClockOrdinaryPoleDivergentCheck (9418s)
+✔ [16194/16235] Built QS.Proofs.PlaceMixtureJCheck (13160s)
+✔ [16206/16235] Built QS.Proofs.ClockProfileIdentity (8756s)
+heaviest modules (peak GiB, last sampled s, module):
+383.2	8754	QS/Proofs/ClockProfileIdentity.lean
+155.8	9412	QS/Lib/ClockOrdinaryPoleDivergentCheck.lean
+154.1	13158	QS/Proofs/PlaceMixtureJCheck.lean
+129.5	4585	QS/Proofs/ClockProfileSteps.lean
+64.3	1293	QS/Proofs/PlaceMixtureHalfCheck.lean
+1.3	1	QS/Proofs/Rigidity.lean
+Build completed successfully (16235 jobs).
+wall 13384.33 user 36251.48 sys 823.32 peak KiB 401841744
+4332 QS modules built
+'QS.Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORCH ship 81a525fdb46ce5f0e726c956fbe682d69642f997 top targets passed
+'QS.Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+Build completed successfully (16796 jobs).
+all: wall 2896.62 user 4214.29 sys 121.45 peak KiB 31052692
+4606 QS modules built
+ORCH ship 81a525fdb46ce5f0e726c956fbe682d69642f997 passed
+build saved to ~
+rc=0 end 2026-12-22T18:53:44-05:00
+
