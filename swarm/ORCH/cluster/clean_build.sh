@@ -23,6 +23,8 @@ out=$HOME/orcd/pool/orch/out/ORCH/$tag
 saved=$out/project-${ORCH_RESUME:-$job}  # ORCH_RESUME=<job>: go on from the saved build of an earlier job
 work=/tmp/orch-$tag-$job
 mkdir -p "$saved/lean-pressure/.lake/build" "$out/tmp"
+exec 9>"$saved.lock"
+flock -n 9 || { echo "another job works on $saved"; exit 3; }
 rm -rf "$work"
 mkdir -p "$work/tmp" "$work/packages" "$work/toolchain" "$work/project"
 export TMPDIR=$work/tmp LEAN_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
