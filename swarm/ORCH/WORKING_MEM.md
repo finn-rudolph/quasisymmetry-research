@@ -17,7 +17,10 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   remote; the user commits and pushes, nobody else). An independent Astra persistent agent writes it
   (no lane; [task](../../rounds/R25/publication/TASK.md), notes and result.md beside it). Comment changes are allowed there in all files,
   frozen ones included. Then: my comment-stripped comparison with 19cf36c, a clean build of the folder on the cluster, the
-  user's reading. The user agreed to a comparator check alongside; it must not hold up the publication. The user decides
+  user's reading. Comparator (the user, 22 Dec): on the shipped code, after the
+  repository is set up; no lane, cluster jobs by ORCH, one job per kernel (six), from one shared export, so that they
+  fit on nodes more easily. It must not hold up the publication. Precedent: (N)'s single job ran out of memory after
+  36 h with no kernel finished (rounds/R24/N_comparator.md); the user had dropped it for this package on 18 Dec. The user decides
   the license, authors, paper link and the sentence on AI. Then the round closes; the simplifications come later.
 - **Verified cache and donor for later cluster builds:** pool `out/ORCH/clean/project-34005336/lean-pressure` (19cf36c).
   Copy its build, never build in it. Drivers: `swarm/ORCH/cluster/clean_build.sh` (node-local storage, saves to pool,
