@@ -20,3 +20,16 @@ The README should make the scope clear:
   strength varies, the helicity, the phase on surfaces of constant strength, and force-free multipliers.
 - The paper's other two theorems (analytic fields that are quasisymmetric on an interval; the smooth example that loses
   its symmetry) and its third-order example are **not** formalized here.
+
+## 22 Dec 06:42 · one more change in gen/
+
+Your four stages passed the orchestrator's independent check: identical code, no internal names, no broken links, no
+personal data. The clean build of this state is queued on the cluster. **Don't change any file under `QS/` any more**,
+nor `QS.lean`, `lakefile.toml`, `lake-manifest.json` or `lean-toolchain`.
+
+One thing would puzzle a reader: `gen/README.md` asks for a directory named `lean-pressure`. The rule that scripts change
+only in comments is lifted for this: let every script find the repository root from its own location (or the current
+directory) and run directly as `python3 gen/<script>.py …` from the repository root, with no directory named
+`lean-pressure` anywhere. Change only paths, no computation. Replay every script you change in a disposable copy and
+compare its output byte for byte with the committed tables. Then simplify `gen/README.md` (one way of calling, one table
+if possible), search all of the folder for `lean-pressure` once more, and record this in result.md.
