@@ -1,0 +1,13 @@
+cluster_out.py copy of job 33982852 (request ORCH/int-RX), 12-21 22:06 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33982852|ORCH-int-RX|mit_preemptable|CANCELLED by <uid>|0:0|00:00:00|10:00:00|None|2026-12-21T22:06:43|1|None assigned|0|1200G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/int-RX/slurm-%j.out
+
+== Slurm log slurm-33982852.out (587 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/int-RX/slurm-33982852.out
+host node5101 job 33982852 restart 0 start 2026-12-21T17:18:48-05:00 checkout 27d997283: bash ../in/ORCH-int-RX-run-0d466eb4fa948e2f30305eba7276ee99d3a53ca9.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5101: 24 CPUs are second threads of a core already in the allocation: workers beyond 24 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH int-RX 0d466eb4fa948e2f30305eba7276ee99d3a53ca9, 24 cores
+[2026-12-21T22:03:32.682] error: *** JOB 33982852 ON node5101 CANCELLED AT 2026-12-21T22:03:32 DUE TO PREEMPTION ***
+
