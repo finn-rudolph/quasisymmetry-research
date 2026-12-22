@@ -78,12 +78,6 @@ theorem ge_sum_pow_sub (s : Finset ℕ) (c : ℕ → K) (e : ℕ → ℕ) {x y :
       (by simp)
   exact (ho.ge_mul (hc i hi) (ho.ge_mul hg hxy)).mono (by linarith)
 
-/-- A polynomial expression with coefficients and argument of order `≥ 0` has order `≥ 0`. -/
-theorem ge_sum_pow (s : Finset ℕ) (c : ℕ → K) (e : ℕ → ℕ) {x : K}
-    (hc : ∀ i ∈ s, OrdGe ord (c i) 0) (hx : OrdGe ord x 0) :
-    OrdGe ord (∑ i ∈ s, c i * x ^ e i) 0 :=
-  ho.ge_sum _ _ fun i hi => (ho.ge_mul (hc i hi) (ho.ge_pow hx (e i))).mono (by simp)
-
 end IsOrder
 
 variable [Algebra ℝ K] {D : K → K}

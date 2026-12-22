@@ -83,9 +83,6 @@ theorem zn : f.z ∈ p.normal w := p.side_le w f.spin.side_basic
 theorem offN (hx : x ∈ p.off w) : x ∈ p.normal w :=
   Ideal.pow_le_self (by decide : 2 ≠ 0) (p.off_le w hx)
 
-theorem offRest (hx : x ∈ p.off w) : x ∈ p.rest w 0 := by
-  rw [p.rest_zero]; exact Ideal.mem_sup_right (p.off_le w hx)
-
 include f
 
 theorem an : E p.a ∈ p.normal w := by

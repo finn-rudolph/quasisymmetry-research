@@ -9,10 +9,9 @@ import QS.Proofs.InnerFilling
 import QS.Proofs.IsodynamicContinuation
 import QS.Proofs.QuasisymmetricMarking
 
-/-! Companion 45, `statements/Rigidity.md`, lane M282. `Rigidity_of`
-(`QS.Proofs.RigidityAssembly`) derives 45 from 41 and the bridges B1–B5 with these six as
-explicit antecedents. This module applies it to their proof terms. It is the only module of
-45 that imports the proof of 41: build it from the verified cache on the cluster. -/
+/-! Proof of `QS.Rigidity` (`statements/Rigidity.md`). The assembly
+`QS.Rigidity_of` takes 41 and the bridges B1–B5 as hypotheses.
+This module supplies all six proofs. -/
 
 public theorem QS.Rigidity.proof : QS.Rigidity :=
   QS.Rigidity_of QS.AngularRigidity.proof QS.FillingBand.proof QS.InnerVariation.proof

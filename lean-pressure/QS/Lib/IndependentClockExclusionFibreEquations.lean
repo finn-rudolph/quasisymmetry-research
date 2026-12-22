@@ -43,13 +43,6 @@ theorem n_square : f.coord 2 ^ 2 = -f.j^2 := by
   rw [f.coord_n,j,← map_pow,← map_pow,mul_pow,j_sq,map_mul,map_neg,map_one]
   ring
 
-theorem coord_fixed {i : ℕ} (hi : 25 ≤ i) : ∃ z : ℂ, f.coord i = u.constant z := by
-  have he : u.jets i ∈ (⊥ : IntermediateField ℂ Ser) := jet_const _ _ _ _ (.inr (.inr hi))
-  obtain ⟨z,hz⟩ := IntermediateField.mem_bot.mp he
-  rw [ActiveClock.algebraMap_C] at hz
-  rw [f.coord_other (by omega),← hz,u.ρ_c]
-  exact ⟨z,rfl⟩
-
 theorem a_mul : f.j^2*f.a = common.val f.coord := mul_div_cancel₀ _ (pow_ne_zero 2 f.j_ne)
 
 theorem q_balance : qBalance f.a f.x f.v f.h (f.D f.v) (f.D f.h) (f.y^2) = 0 := by

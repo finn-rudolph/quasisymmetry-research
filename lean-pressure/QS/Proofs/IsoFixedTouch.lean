@@ -10,34 +10,33 @@ nonzero. At them T G, hence H, is exactly zero. -/
 
 @[expose] public section
 
-namespace QS.Meridian.IsoFixed.Scale
+namespace QS.Meridian.Fixed.Scale
 
 open Filter Topology Set
-open Fixed (dir)
 open High (terms)
 open scoped ContDiff ComplexConjugate
 
-variable {b : Scale} {x : E3}
+variable {b : Scale .nonzero} {x : E3}
 
-noncomputable def rem (b : Scale) (z : E3) :=
-  b.G z - (b.f.ψ z - b.c) * along b.f.X b.G z
+noncomputable def rem (b : Scale .nonzero) (z : E3) :=
+  b.contact.G z - (b.f.ψ z - b.c) * along b.f.X b.contact.G z
 
-theorem smooth_rem (b : Scale) : ContDiffOn ℝ ∞ b.rem b.U :=
-  b.smooth_G.sub ((b.reg.smooth.sub contDiffOn_const).mul
-    (b.reg.smooth_along b.reg.smooth_X b.smooth_G))
+theorem smooth_rem (b : Scale .nonzero) : ContDiffOn ℝ ∞ b.rem b.U :=
+  b.contact.smooth_G.sub ((b.reg.smooth.sub contDiffOn_const).mul
+    (b.reg.smooth_along b.reg.smooth_X b.contact.smooth_G))
 
 theorem rem_zero (hx : x ∈ b.C) (h : b.height x = 0) : b.rem x = 0 := by
   have he : b.f.ψ x = b.c := sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left
     (by rcases b.side with h | h <;> simp [h]))
-  simp [rem, b.level_G _ hx he, he]
+  simp [rem, b.contact.level_G _ hx he, he]
 
 theorem rem_deriv (hx : x ∈ b.U) (h : b.f.ψ x = b.c) : dir b.f.X b.rem x = 0 := by
-  have hs := b.reg.smooth_along b.reg.smooth_X b.smooth_G
+  have hs := b.reg.smooth_along b.reg.smooth_X b.contact.smooth_G
   have hd := b.reg.diff b.reg.smooth hx
-  have hp : DifferentiableAt ℝ (fun z => (b.f.ψ z - b.c) * along b.f.X b.G z) x :=
+  have hp : DifferentiableAt ℝ (fun z => (b.f.ψ z - b.c) * along b.f.X b.contact.G z) x :=
     (hd.sub_const b.c).mul (b.reg.diff hs hx)
   unfold rem dir
-  rw [fderiv_fun_sub (b.reg.diff b.smooth_G hx) hp, sub_apply,
+  rw [fderiv_fun_sub (b.reg.diff b.contact.smooth_G hx) hp, sub_apply,
     fderiv_fun_mul (hd.sub_const b.c) (b.reg.diff hs hx)]
   simp only [fderiv_sub_const, add_apply, smul_apply, smul_eq_mul, b.reg.X_flux hx, h,
     sub_self, zero_mul, mul_one, along, zero_add]
@@ -80,51 +79,51 @@ namespace Pick
 variable (p : b.Pick)
 
 theorem quotient (hne : ∀ᶠ ε in b.filt, b.f.ψ (p.x ε) ≠ b.c) :
-    Tendsto (fun ε => b.G (p.x ε) / (b.f.ψ (p.x ε) - b.c)) b.filt
-      (𝓝 (along b.f.X b.G p.point)) := by
+    Tendsto (fun ε => b.contact.G (p.x ε) / (b.f.ψ (p.x ε) - b.c)) b.filt
+      (𝓝 (along b.f.X b.contact.G p.point)) := by
   have ht : Tendsto (fun ε => b.rem (p.x ε) / (b.f.ψ (p.x ε) - b.c)) b.filt (𝓝 0) := by
     apply Metric.tendsto_nhds.mpr
     intro L hL
     filter_upwards [p.mem, hne, rem_bound (b := b) (half_pos hL)] with ε hx hn hε
     rw [Real.dist_eq, sub_zero, abs_div]
     exact ((div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr hn))).mpr (hε _ hx)).trans_lt (half_lt_self hL)
-  have he := ht.add (p.eval (b.reg.smooth_along b.reg.smooth_X b.smooth_G).continuousOn)
+  have he := ht.add (p.eval (b.reg.smooth_along b.reg.smooth_X b.contact.smooth_G).continuousOn)
   rw [zero_add] at he
   refine he.congr' ?_
   filter_upwards [hne] with ε hn
   rw [rem, sub_div, mul_div_cancel_left₀ _ (sub_ne_zero.mpr hn), sub_add_cancel]
 
-theorem touch (m : Marker b) (hβ : (terms b.f).β p.point ≠ 0) :
+theorem touch (m : Marker b ℂ) (hβ : (terms b.f).β p.point ≠ 0) :
     ∃ q : b.Pick, m.lim q = m.lim p ∧ (terms b.f).β q.point ≠ 0 ∧
       ∀ᶠ ε in b.filt, (terms b.f).H (q.x ε) = 0 := by
   by_cases h : ∀ᶠ ε in b.filt, b.f.ψ (p.x ε) = b.c
   · exact ⟨p, rfl, hβ, (p.mem.and h).mono fun ε he =>
-      b.iso _ (b.data.slabs.subset ε he.1) he.2⟩
+      b.contact.iso _ (b.data.slabs.subset ε he.1) he.2⟩
   have hn : ∀ᶠ ε in b.filt, b.f.ψ (p.x ε) ≠ b.c := Ultrafilter.eventually_not.mpr h
-  let a := along b.f.X b.G p.point
-  have ha : a ≠ 0 := mt (b.normal_G _ p.point_spec.1 p.level).mp hβ
+  let a := along b.f.X b.contact.G p.point
+  have ha : a ≠ 0 := mt (b.contact.normal_G _ p.point_spec.1 p.level).mp hβ
   let k := fun ε => a / (b.f.ψ (p.x ε) - b.c)
-  obtain ⟨q,hf,he,hm⟩ := p.critical m (r := fun ε z => k ε * b.G z)
-    (fun _ => contDiffOn_const.mul b.smooth_G)
+  obtain ⟨q,hf,he,hm⟩ := p.critical m (r := fun ε z => k ε * b.contact.G z)
+    (fun _ => contDiffOn_const.mul b.contact.smooth_G)
   have hn' : ∀ᶠ ε in b.filt, b.f.ψ (q.x ε) ≠ b.c :=
     (hf.and hn).mono fun _ he => he.1.1.symm ▸ he.2
-  have hle : a * a ≤ a * along b.f.X b.G q.point := by
+  have hle : a * a ≤ a * along b.f.X b.contact.G q.point := by
     apply le_of_tendsto_of_tendsto ((tendsto_const_nhds (x := a)).mul (p.quotient hn))
       ((tendsto_const_nhds (x := a)).mul (q.quotient hn'))
     filter_upwards [hf,hm] with ε hv hmax
-    rw [hv.1, ← mul_div_assoc, ← mul_div_assoc, mul_div_right_comm, mul_div_right_comm a (b.G _)]
+    rw [hv.1, ← mul_div_assoc, ← mul_div_assoc, mul_div_right_comm, mul_div_right_comm a (b.contact.G _)]
     exact hmax.1
   refine ⟨q,he,?_,?_⟩
   · intro hq
-    rw [(b.normal_G _ q.point_spec.1 q.level).mpr hq, mul_zero] at hle
+    rw [(b.contact.normal_G _ q.point_spec.1 q.level).mpr hq, mul_zero] at hle
     exact (not_le.mpr (mul_self_pos.mpr ha)) hle
   filter_upwards [hm, hn, q.loc] with ε hmax hne hz
   have hd := hmax.2
-  rw [dir, ((b.reg.diff b.smooth_G hz).hasFDerivAt.const_mul (k ε)).fderiv,
+  rw [dir, ((b.reg.diff b.contact.smooth_G hz).hasFDerivAt.const_mul (k ε)).fderiv,
     smul_apply, smul_eq_mul] at hd
-  exact b.toFamily.touch _ hz ((mul_eq_zero.mp hd).resolve_left (div_ne_zero ha (sub_ne_zero.mpr hne)))
+  exact b.contact.touch _ hz ((mul_eq_zero.mp hd).resolve_left (div_ne_zero ha (sub_ne_zero.mpr hne)))
 
-noncomputable def displacement (b : Scale) : Marker b where
+noncomputable def displacement (b : Scale .nonzero) : Marker b ℂ where
   value := b.product b.us b.us
   lim := fun q => (↑(b.weight q.point) * q.uv) * conj (↑(b.weight q.point) * q.uv)
   smooth := b.product_smooth b.us_smooth b.us_smooth
@@ -132,7 +131,7 @@ noncomputable def displacement (b : Scale) : Marker b where
   still := fun q => q.us.stationary q.Pus
 
 theorem u_zero : p.uv = 0 := by
-  obtain ⟨q,hq,hβ⟩ := p.curved (displacement b)
+  obtain ⟨q,hq,hβ⟩ := p.curved_slice (displacement b)
   obtain ⟨r,hr,hβ',ht⟩ := q.touch (displacement b) hβ
   have hu := r.uv_of_touch hβ' ht
   have he := hr.trans hq
@@ -143,4 +142,4 @@ theorem u_zero : p.uv = 0 := by
     (by simpa only [displacement, hu, mul_zero, zero_mul] using he.symm)
 
 end Pick
-end QS.Meridian.IsoFixed.Scale
+end QS.Meridian.Fixed.Scale

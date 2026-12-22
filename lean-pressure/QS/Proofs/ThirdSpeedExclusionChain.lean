@@ -10,10 +10,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
-/-! The arithmetic end of X313's 26C ending (X158 C: shear off, the cubic wave before order four), in
-A, ω, I. From M279 (`QS/Proofs/ProjectedThirdChain.lean` and the 26C part of
-`QS/Proofs/ProjectedHalfCert.lean` on branch M279 at cabacb1, ACCEPTED in `swarm/M279/REVIEW.md`
-item 8), merged into one module by M330.
+/-! Arithmetic of X313's 26C test in A, ω, I for the type 4/3 conic.
+The cubic wave enters before order four with shear off (X158 C).
 
 * `no_zeroT`: X313's certificate third (`QS.Data.ThirdSpeedExclusionCert`): for `A > 1` the three
   lowered inputs in `A, r` have no common zero; the target `A⁷(A²-1)²` is positive.

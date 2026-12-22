@@ -33,7 +33,7 @@ end
 
 noncomputable section
 
-variable {b : Point} {K : Type} [Field K] (v : b.View K)
+variable {b : Point 0} {K : Type} [Field K] (v : b.View K)
 
 def piTerm := v.X b.pressure * v.p b.r * (v.p b.speed)⁻¹
 

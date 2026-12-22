@@ -171,10 +171,5 @@ theorem D_zero {f : F.S} (hf : ∀ x ∈ F.Γ, F.ev x f = 0) {x : E3} (hx : x �
   rw [F.D_in (F.sub hx)]
   exact fderiv_rotation_eq_zero_of_vanish F.circle (f := f.val) hf hx (F.diff f (F.sub hx))
 
-theorem D_congr {f g : F.S} (hf : ∀ x ∈ F.Γ, F.ev x f = F.ev x g) {x : E3} (hx : x ∈ F.Γ) :
-    F.ev x (F.D f) = F.ev x (F.D g) := by
-  have h := F.D_zero (f := f - g) (fun y hy => by rw [map_sub, hf y hy, sub_self]) hx
-  rwa [map_sub, map_sub, sub_eq_zero] at h
-
 end Tube
 end QS.CoreFormal

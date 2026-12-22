@@ -63,7 +63,7 @@ variable {V : Set E3} {B : E3 → E3} {p s : E3 → ℝ} {I : Set ℝ} {Φ : ℝ
 /-- **Orbit comparison, X155/continuation §1 ("Zero mode").** Over one turn, `v = K - R`
 takes values on the `K`-orbit `Φ_u x` and on the rotation orbit `T_u x` that differ by
 `o(F_ε)`, uniformly for `x ∈ D_ε`. -/
-theorem zeroJoin_orbit_comparison (h : ZeroJoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
+theorem JoinSetting.orbit_comparison (h : JoinSetting V B p s I Φ K Ψ A a o e t₀) {c : ℝ}
     (hc : ∀ x ∈ leaf V s t₀, Ψ x = c) :
     ∃ r₀ > 0, ∀ r ∈ Ioc 0 r₀, ∀ τ : ℝ, (τ = 1 ∨ τ = -1) →
       ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Ioc 0 ε₀, ∀ M : ℝ,

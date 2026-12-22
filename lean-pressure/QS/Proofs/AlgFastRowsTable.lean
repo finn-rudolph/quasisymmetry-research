@@ -72,9 +72,6 @@ def m14 := raw (sumAll [[entry 14 4 0 1 0 (-4096*12*34)],
 
 def atCheck (k : ℕ) (p : Packed) := check (raw (atOrder k mTest.terms)) p
 
-theorem table_ok : (good high 1 xTable && good high 0 vTable && good high 0 uTable) = true := by
-  decide +kernel
-
 theorem checkQ : good high 2 (compile high inputs 4 jet_Q2_0) = true := by decide +kernel
 
 theorem checkC : good high 2 (compile high inputs 5 angularRow) = true := by decide +kernel

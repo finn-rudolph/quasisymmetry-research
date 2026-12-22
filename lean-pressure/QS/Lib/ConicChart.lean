@@ -10,9 +10,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! A chart for all three conics. As in QuarticRigidityChart at 4b68999,
-differentiate just k, 1/k and z = -Dk/ω. The other coordinates are constants,
-including both wave amplitudes. Slots 2 and 3 are ω and 1/ω at every speed. -/
+/-! A chart for all three conics. Differentiate just k, 1/k and z = -Dk/ω.
+The other coordinates, including both wave amplitudes, are constant.
+Slots 2 and 3 are ω and 1/ω at every speed. -/
 
 @[expose] public section
 

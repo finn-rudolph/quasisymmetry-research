@@ -207,14 +207,11 @@ The source leaves the following open. Each is settled as stated.
 
 ## Relation to what was proved
 
-* **[fc0f10e6](../../knowledge/graph/fc0f10e6.md) and [44](PressureRigidity.md).** The
-  accepted extension fc0f10e6 gives all six conclusions with leafwise pressure explicitly
-  assumed. This pressure property follows here from the chart equations. The extension
-  requires supplied angles only on varying leaves. Frozen 44 requires varying strength on
-  every leaf, so its inner variation is automatic and its constant-leaf case empty. Both
-  older formulations permit general open label intervals and require no explicit smoothness
-  of the periodic profiles. After smooth relabeling and the chart regularity argument, the
-  new theorem implies 44 mathematically. No Lean comparison is supplied.
+* **[fc0f10e6](../../knowledge/graph/fc0f10e6.md).** The accepted extension gives all
+  six conclusions with leafwise pressure explicitly assumed. This pressure property
+  follows here from the chart equations. The extension requires supplied angles only
+  on varying leaves, permits general open label intervals and imposes no explicit
+  smoothness on the periodic profiles.
 * **Surfaces of constant strength.** On them every coprime pair represents the constant
   profile in all Boozer angles, so the hypothesis singles out no helicity and conclusion 4
   is not asserted. Conclusion 5 states what remains.

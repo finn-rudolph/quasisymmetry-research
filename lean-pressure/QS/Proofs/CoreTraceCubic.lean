@@ -9,69 +9,14 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! Algebra for X154 (9) (lane M255).
 
-* `uniform_injective`: a jointly continuous, homogeneous family `F t` on a finite-dimensional
-  space, injective at `t₀`, satisfies `‖v‖ ≤ C ‖F t v‖` uniformly for `t` near `t₀` (the
-  "bounded left inverse persists" of X154 §3).
 * `cubic_injective`: a symmetric cubic `q` with `B·∇q = 0`, `c·∇q = 0`, `Δq = 0` and
-  `B × c ≠ 0` is zero ("a cubic in one remaining coordinate cannot be harmonic unless zero").
-* `cubic_uniform`: the quantitative version near independent `(B₀, c₀)`, with symmetry
-  imposed by two extra outputs. -/
+  `B × c ≠ 0` is zero ("a cubic in one remaining coordinate cannot be harmonic unless zero"). -/
 
 public section
 
 namespace QS.CoreTrace
 
 open Set Filter Topology
-
-/-- **Persistence of a bounded left inverse.** -/
-theorem uniform_injective {T V W : Type*} [TopologicalSpace T] [NormedAddCommGroup V]
-    [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (F : T → V → W) (hF : Continuous (Function.uncurry F))
-    (hsmul : ∀ t (a : ℝ) v, F t (a • v) = a • F t v) {t₀ : T}
-    (hinj : ∀ v, F t₀ v = 0 → v = 0) :
-    ∃ N ∈ 𝓝 t₀, ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ N, ∀ v, ‖v‖ ≤ C * ‖F t v‖ := by
-  have hS : IsCompact (Metric.sphere (0 : V) 1) := isCompact_sphere 0 1
-  rcases (Metric.sphere (0 : V) 1).eq_empty_or_nonempty with hE | hne
-  · -- only the zero vector
-    refine ⟨univ, univ_mem, 0, le_rfl, fun t _ v => ?_⟩
-    by_contra hv
-    have hv0 : v ≠ 0 := fun h => by simp [h] at hv
-    have : ‖v‖⁻¹ • v ∈ Metric.sphere (0 : V) 1 := by
-      rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
-        inv_mul_cancel₀ (norm_ne_zero_iff.2 hv0)]
-    rw [hE] at this
-    exact this
-  have hg : Continuous fun p : T × V => ‖F p.1 p.2‖ := hF.norm
-  obtain ⟨v₀, hv₀, hmin⟩ := hS.exists_isMinOn hne
-    ((hg.comp (Continuous.prodMk continuous_const continuous_id)).continuousOn
-      (s := Metric.sphere (0 : V) 1) (f := fun v => ‖F t₀ v‖))
-  set m := ‖F t₀ v₀‖ with hm
-  have hv₀0 : v₀ ≠ 0 := by
-    intro h; rw [h, mem_sphere_zero_iff_norm, norm_zero] at hv₀; exact zero_ne_one hv₀
-  have hm0 : 0 < m := norm_pos_iff.2 fun h => hv₀0 (hinj v₀ h)
-  have hO : IsOpen {p : T × V | m / 2 < ‖F p.1 p.2‖} := isOpen_lt continuous_const hg
-  have hsub : ({t₀} : Set T) ×ˢ Metric.sphere (0 : V) 1 ⊆ {p : T × V | m / 2 < ‖F p.1 p.2‖} := by
-    rintro ⟨t, v⟩ ⟨ht, hv⟩
-    rw [mem_singleton_iff] at ht
-    subst ht
-    have := hmin hv
-    simp only [mem_ofPred_eq] at this ⊢
-    linarith
-  obtain ⟨u, w, hu, -, ht₀u, hSw, huw⟩ :=
-    generalized_tube_lemma isCompact_singleton hS hO hsub
-  refine ⟨u, hu.mem_nhds (ht₀u rfl), 2 / m, by positivity, fun t ht v => ?_⟩
-  rcases eq_or_ne v 0 with rfl | hv
-  · simp only [norm_zero]; positivity
-  have hnv : 0 < ‖v‖ := norm_pos_iff.2 hv
-  have hw : ‖v‖⁻¹ • v ∈ Metric.sphere (0 : V) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hnv.ne']
-  have h1 := huw (Set.mk_mem_prod ht (hSw hw))
-  simp only [mem_ofPred_eq] at h1
-  rw [hsmul, norm_smul, norm_inv, norm_norm] at h1
-  rw [div_mul_eq_mul_div, le_div_iff₀ hm0]
-  have h2 : m / 2 * ‖v‖ < ‖F t v‖ := by
-    rwa [lt_inv_mul_iff₀ hnv, mul_comm] at h1
-  linarith
 
 /-- The trilinear form of a coefficient array. -/
 @[expose] noncomputable def tri (q : Fin 3 → Fin 3 → Fin 3 → ℝ) (u v w : E3) : ℝ :=
@@ -194,35 +139,5 @@ theorem cubic_injective {B c : E3} (hn : cross B c ≠ 0) (q : Fin 3 → Fin 3 �
 
 /-- Coefficient arrays of cubics. -/
 abbrev Tensor3 : Type := Fin 3 → Fin 3 → Fin 3 → ℝ
-
-/-- The outputs `(B·∇q, c·∇q, Δq)` and the two antisymmetric parts of `q`. -/
-@[expose] noncomputable def cubicMap (t : E3 × E3) (q : Tensor3) :
-    (Fin 3 → Fin 3 → ℝ) × (Fin 3 → Fin 3 → ℝ) × (Fin 3 → ℝ) × Tensor3 × Tensor3 :=
-  (fun j k => ∑ i, t.1 i * q i j k, fun j k => ∑ i, t.2 i * q i j k, fun k => ∑ i, q i i k,
-    fun i j k => q i j k - q j i k, fun i j k => q i j k - q i k j)
-
-theorem continuous_cubicMap : Continuous (Function.uncurry cubicMap) := by
-  have hc : ∀ i : Fin 3, Continuous fun x : E3 => x i := fun i =>
-    (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) i)
-  unfold cubicMap Function.uncurry
-  fun_prop
-
-theorem cubicMap_smul (t : E3 × E3) (a : ℝ) (q : Tensor3) :
-    cubicMap t (a • q) = a • cubicMap t q := by
-  simp only [cubicMap, Prod.smul_mk]
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))) <;>
-    funext <;> simp [Finset.mul_sum, mul_sub] <;>
-    (refine Finset.sum_congr rfl fun _ _ => ?_; ring)
-
-/-- **Uniform cubic bound near independent `(B₀, c₀)`.** -/
-theorem cubic_uniform {B₀ c₀ : E3} (hn : cross B₀ c₀ ≠ 0) :
-    ∃ N ∈ 𝓝 (B₀, c₀), ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ N, ∀ q : Tensor3, ‖q‖ ≤ C * ‖cubicMap t q‖ := by
-  refine uniform_injective cubicMap continuous_cubicMap cubicMap_smul fun q hq => ?_
-  simp only [cubicMap, Prod.mk_eq_zero] at hq
-  obtain ⟨h1, h2, h3, h4, h5⟩ := hq
-  exact cubic_injective hn q (fun i j k => sub_eq_zero.1 (congrFun (congrFun (congrFun h4 i) j) k))
-    (fun i j k => sub_eq_zero.1 (congrFun (congrFun (congrFun h5 i) j) k))
-    (fun j k => congrFun (congrFun h1 j) k) (fun j k => congrFun (congrFun h2 j) k)
-    (fun k => congrFun h3 k)
 
 end QS.CoreTrace

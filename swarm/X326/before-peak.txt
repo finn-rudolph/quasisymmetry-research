@@ -1,0 +1,21 @@
+✔ [5223/5247] Built QS.Proofs.IsodynamicJoinGeometryLeaf (2.3s)
+⚠ [5244/5433] Built QS.Proofs.IsodynamicJoinGeometryLocal (2.5s)
+⚠ [5876/5879] Built QS.Proofs.IsodynamicJoinGeometry (13s)
+⚠ [5878/5879] Built QS.Proofs.IsodynamicJoinShearTransfer (26s)
+Build completed successfully (5879 jobs).
+	Command being timed: "swarm/sw lean-pressure X326 lake build QS.Proofs.IsodynamicJoinGeometryLeaf QS.Proofs.IsodynamicJoinGeometryLocal QS.Proofs.IsodynamicJoinGeometry QS.Proofs.IsodynamicJoinShearTransfer"
+	User time (seconds): 74.80
+	System time (seconds): 4.03
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:46.95
+	Maximum resident set size (kbytes): 1991492
+	Exit status: 0
+Proof modules rebuilt  4
+Sum of rounded Lake module times  43.80 s
+First to last trace completion  43 s
+Sampled maxima in KiB per process, sorted by high water mark
+Module VmHWM RssAnon RssFile
+IsodynamicJoinShearTransfer 1991372 744304 1247068
+IsodynamicJoinGeometry 1577604 335540 1242064
+IsodynamicJoinGeometryLeaf 1408364 209076 1183448
+IsodynamicJoinGeometryLocal 1385032 188028 1197004
+lake 879436 108920 770516

@@ -101,24 +101,7 @@ theorem rapid_amplitude (hv : ContDiffOn ℝ ∞ v U)
 
 end Slabs
 
-namespace Rapid
+theorem Rapid.toInterpolation {F : ℝ → ℝ} (h : Rapid F) : JoinInterpolation.Rapid F :=
+  ⟨Eventually.of_forall h.nonneg, h.small⟩
 
-variable {F : ℝ → ℝ} (h : Rapid F)
-include h
-
-theorem le_one : ∀ᶠ ε in 𝓝[>] (0 : ℝ), F ε ≤ 1 := by simpa using h.small 0
-
-theorem mesh {a : ℝ} (ha : 0 < a) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), F ε ^ a ≤ ε / 4 := by
-  obtain ⟨n, hn⟩ := exists_nat_gt (2/a)
-  have hn' := (div_lt_iff₀ ha).mp hn
-  filter_upwards [self_mem_nhdsWithin, h.small n,
-    mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (show (0:ℝ) < 1/4 by norm_num))]
-    with ε (hε : 0 < ε) hF (he : ε < 1/4)
-  calc F ε ^ a ≤ (ε ^ n) ^ a := Real.rpow_le_rpow (h.nonneg _) hF ha.le
-    _ = ε ^ ((n:ℝ)*a) := by rw [Real.rpow_mul hε.le, Real.rpow_natCast]
-    _ ≤ ε ^ (2:ℝ) := Real.rpow_le_rpow_of_exponent_ge hε (by linarith) hn'.le
-    _ ≤ ε / 4 := by rw [Real.rpow_two]; nlinarith
-
-end Rapid
 end QS.Meridian

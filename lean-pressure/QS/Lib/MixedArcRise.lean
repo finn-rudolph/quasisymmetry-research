@@ -157,10 +157,6 @@ theorem Low.sub (h : s.Low q a) (g : s.Low q b) : s.Low q (a-b) := by
 theorem Low.mul (h : s.Low q a) (g : s.O p b) : s.Low (q+p) (a*b) := by
   obtain ⟨t,ht,h⟩ := h
   exact (h.mul g).low (by linarith)
-theorem O.mulL (h : s.O q a) (g : s.Low p b) : s.Low (q+p) (a*b) := by
-  rw [mul_comm,add_comm]
-  exact g.mul h
-
 end Rise
 end
 end QS.MixedArc

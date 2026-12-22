@@ -1,7 +1,7 @@
 # B5. The preferred marking under a given rotation
 
 **Exact source.** [P1, B5](../../rounds/R25/rigidity_formalization/plan.md),
-[45, conclusions 4 and 5](Rigidity.md), [M274 review, items 5 and 8](../../swarm/M274/REVIEW.md#comparison-with-the-proved-results),
+[conclusions 4 and 5 of `QS.Rigidity`](Rigidity.md), [M274 review, items 5 and 8](../../swarm/M274/REVIEW.md#comparison-with-the-proved-results),
 [fc0f10e6](../../knowledge/graph/fc0f10e6.md) and
 [42](PreferredHelicity.md). See also [X162, geometry §§1 and 5](../../swarm/X162/geometry.md)
 and [X186 review](../../swarm/X186/REVIEW.md#verdicts).
@@ -9,14 +9,14 @@ and [X186 review](../../swarm/X186/REVIEW.md#verdicts).
 **Theorem.** Let $U,\Gamma,B,p,s$ be a
 [quasisymmetric filling](Rigidity.md#quasisymmetric-fillings), with
 $V=U\setminus\Gamma$, $J=s(V)$ and $S_t=\{x\in V:s(x)=t\}$. Take **any**
-$o,e,r$ satisfying the circle and [rotation conditions of 45](Rigidity.md#the-rotation).
+$o,e,r$ satisfying the circle and [rotation conditions of `QS.Rigidity`](Rigidity.md#the-rotation).
 Thus $e$ is a unit vector, $r>0$, $\Gamma$ is the circle of radius $r$
 about $o$ normal to $e$, and every rotation about $o+\mathbb R e$ preserves
 $U$, the field and every given surface.
 
 Use the [primitive representations](Rigidity.md#primitive-representations)
 and [winding and marking conventions](Rigidity.md#windings-and-the-preferred-marking)
-of 45 for this same circle. In particular the preferred marking uses the
+of `QS.Rigidity` for this same circle. In particular the preferred marking uses the
 field-oriented normal $f=\pm e$ and has winding pairs $(-1,0)$ for $W_f$
 and $(0,1)$ for $Z_{f,d}$. For every $t\in J$ the following hold.
 
@@ -32,7 +32,7 @@ and $(0,1)$ for $Z_{f,d}$. For every $t\in J$ the following hold.
 
 ## Witnesses
 
-The [resonant filling of 45](Rigidity.md#witness), for every constant
+The [resonant filling of `QS.Rigidity`](Rigidity.md#witness), for every constant
 pressure, satisfies the hypotheses with $(o,e,r)=(0,e_z,1)$. On each
 surface strength varies, part 1 holds, and there is also a preferred chart
 with strength a periodic function of the first angle alone.
@@ -40,7 +40,16 @@ with strength a periodic function of the first angle alone.
 There is also a quasisymmetric filling with zero pressure, a circle and
 rotation as above, and a nowhere-zero multiplier $\mu$ with
 $\operatorname{curl} B=\mu B$ throughout $U$ taking distinct values at two
-points of $V$. Use the [second example of 43](ForceFreeProfile.md#witnesses)
-with its field divided by four and the same multiplier. This tests that a
-single rotation is compatible with a varying multiplier. Neither example
-asserts the existence of an isodynamic surface in a filling.
+points of $V$. In cylindrical coordinates $(R,\varphi,z)$ put $q=R^2$ and take
+$$
+ s=(q-1)^2+4(2-q)z^2,\quad U=\{q<2,\ s<1/4\},\quad
+ J=(0,1/4),\quad\Gamma=\{q=1,\ z=0\}.
+$$
+With $H(t)=4\sqrt{1-2t}$ take the field normalized to unit strength
+on the core and its multiplier
+$$
+ B=-\frac{2(2-q)z}{R}e_R+\frac{H(s)}{4R}e_\varphi+
+       (q-1-2z^2)e_z,\qquad \mu=-\frac{16}{H(s)}.
+$$
+This tests that a single rotation is compatible with a varying multiplier.
+Neither example asserts the existence of an isodynamic surface in a filling.

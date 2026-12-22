@@ -10,7 +10,7 @@
 
 ## Theorem
 
-Use [24's real Taylor data](ActiveClockField.md#real-taylor-data-for-24-and-25)
+Use [24's real Taylor data](ActiveClockField.md#real-taylor-data)
 on any open neighborhood $J$ of a real center $s$. This includes the selection rule
 through degree four with $B_{03}=0$, $g>0$ and either sign of $n\ne0$.
 Write $z=l-s$, $D=d/dl$ and $\widehat f$ for the formal Taylor series at $s$ in
@@ -35,7 +35,7 @@ once a type 1 conic is known on an interval.
 
 ## Witness
 
-Use [25's analytic P5 example](ClockCurveExclusion.md#witness), with
+Use the [active quadratic of 29′](PressureP5Rigidity.md#active-quadratic), with
 $gn=1/2$, $n>0$, $\mathrm{pp}=0$, $\mathrm{pp2}\ne0$, active quadratic
 and both quartics of squared amplitude one. At any center,
 $\widehat k^2=A+\sqrt{A^2-1}(u+u^{-1})/2$, so the dependence holds.

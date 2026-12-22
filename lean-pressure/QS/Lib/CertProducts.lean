@@ -8,9 +8,8 @@ import QS.Lib.CertSum
 pairs `x 0 · x 1 = 1` and `x 2 · x 3 = 1` (`QS.PressureInput.redP`).
 
 `checkProducts ts P = true` says that `∑_t ∏_{p ∈ t} p = P` after the reduction. Every product is
-formed by the kernel with the carry check of `mulP`. From M279 (`QS/Lib/ProjectedCheck.lean` on branch
-M279 at cabacb1), harvested by M330. Used by the conversion steps (`QS.Lib.CertStep`) and the 19π
-evaluators (`QS/Data/ConicFifthSlots*`). -/
+formed by the kernel with the carry check of `mulP`. Both the conversion steps in
+`QS.Lib.CertStep` and the contractions of 19π in `QS.Proofs.FifthArithmetic` use this check. -/
 
 @[expose] public section
 

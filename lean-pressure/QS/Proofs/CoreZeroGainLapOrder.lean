@@ -29,9 +29,6 @@ theorem same.transfer (e : r.same f g) (t : r.Sm f) (p : r.Order n g) : r.Order 
 theorem Order.lap (p : r.Order n f) : r.Order (n+2) (r.lap f) :=
   ((p.act r.frame.sN).act r.frame.sN).add ((p.act r.frame.sL).act r.frame.sL)
 
-theorem orderOfCong (e : r.Cong 1 f g) (p : r.Order 2 g) : r.Order 2 f := by
-  simpa only [sub_add_cancel] using ((Mild.ord e).raise (by decide : 1 ≤ 2)).add p
-
 theorem commuteThree {Z : VF} (p : r.Order 0 f) (s : r.frame.Smooth X)
     (w : r.frame.Smooth Z) (t : r.frame.Smooth Y) :
     r.Order 2 (act X (act Z (act Y f))-act Y (act X (act Z f))) := by

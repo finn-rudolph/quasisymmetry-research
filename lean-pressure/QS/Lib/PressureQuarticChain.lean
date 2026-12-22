@@ -17,18 +17,12 @@ import Mathlib.Algebra.MvPolynomial.CommRing
    `pvxL` directly (`euler = u Pu + v Pv`, degree 4 from degree 3), with no check; the longitudinal and Jacobian
    corrections are literal tables `a`, `b` accepted by two checks (`eqvO`) of the frozen operations at degree 4
    (`quarticIns`).
-3. `c43_of_checks`: from checked tables of the two entries `[v⁴] Pu d F`, `[u v³] Pv d F` and a final
-   comparison with `jet_C43_0 / 72`, the identity `inputValue d jet_C43_0 l = 360 * C d 4 3 l` on `J`
-   (`five_C43`; `jet_C43_0` uses only M201's variables, `jetSmall`).
+3. `c43_of_reps` in `PressureQuarticChainU` combines the two represented entries
+   `[v⁴] Pu d F`, `[u v³] Pv d F` and the final comparison with `jet_C43_0 / 72`.
 
-Every hypothesis is a Boolean computation (`eqvO`, `finalCheck`) on explicit tables. The route used is
-`c43_of_checksU` (`PressureQuarticChainU`), which replaces the two checks of the full `Pu`, `Pv` of degree 4 here by
-checks modulo `u²`, `u³`; the checks themselves are in `PressureQuarticFinal` and `PressureQuarticKey*`.
-
-M220: M213's route is `c43_of_checksS` (`PressureQuarticSplit`). Its four whole-table checks (`a4_check`, `b4_check`,
-`pvWN_check`, `pvWL_check`) and the assembly `PressureQuarticChecks` left `QS/` (cluster replays
-`cert/M213/Stage*.lean`, `cert/M220/RouteM213.lean`); `c43_input` now comes from the keyed route
-(`PressureQuarticKeySound`, `PressureQuarticKeyChecks`), which reuses `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3` from here. -/
+`PressureQuarticKeySound` and `PressureQuarticKeyChecks` use `Yt`, `Zt`, `Ft`, `tt4` and `rep_x3`
+from this module to prove `c43_input` one coefficient at a time. The separate whole-table
+replay in `cert/M220/RouteM213.lean` applies `c43_of_checksS` from `PressureQuarticSplit`. -/
 
 @[expose] public section
 
@@ -132,34 +126,6 @@ theorem coeff_axial_sub (c c' : ℝ → ℝ) (l : ℝ) :
   rw [e, Pressure.axial, Pressure.axial, Pressure.axial, ← MvPolynomial.C_mul, ← MvPolynomial.C_sub,
     MvPolynomial.coeff_zero_C]
   rfl
-
-/-- **`C₄₃` from checked entries.** -/
-theorem c43_of_checks (h : d.RegularOn J) (hR : d.RatesOn J) (hP : PilotRegime d) {a b pu pv : OTab}
-    (ha : eqvO aStage a = true) (hb : eqvO (bStage a) b = true)
-    (hu : eqvO (coeffO 0 4 (PuO 4 quarticIns (Ft a b))) pu = true)
-    (hv : eqvO (coeffO 1 3 (PvO 4 quarticIns (Ft a b))) pv = true)
-    (hfin : finalCheck 64 64 QS.RowLift.jet_C43_0 72 0 0 0 (c43O pu pv) = true) :
-    ∀ l ∈ J, inputValue d QS.RowLift.jet_C43_0 l = 360 * Pressure.C d 4 3 l := by
-  intro l hl
-  have hI := quarticIns_ok h hR hP
-  have G := hI.env.guards
-  have hF := (rep_F h hR hP ha hb).mono (show 4 + 1 ≤ B by unfold B; norm_num)
-  have hPu : Rep (vars4 d) J B (Pressure.axial (Pressure.coeff
-      (Pressure.Pu d (Pressure.beforeFree d 4 (Pressure.shape d 3))) 0 4)) pu :=
-    rep_eqv G (rep_coeff (rep_Pu hI hF) (by norm_num)) hu
-  have hPv : Rep (vars4 d) J B (Pressure.axial (Pressure.coeff
-      (Pressure.Pv d (Pressure.beforeFree d 4 (Pressure.shape d 3))) 1 3)) pv :=
-    rep_eqv G (rep_coeff (rep_Pv hI hF) (by norm_num)) hv
-  have h4 : Rep (vars4 d) J B (Pressure.axial (fun _ => (4 : ℝ))) (cstO 1 [(4, 0)]) :=
-    rep_axial fun l _ => by simp [val, mono_zero]
-  have hc := finalCheck_sound (rep_sub hPv (rep_mul h4 hPu)) hfin (by norm_num) hl (guards4 h hl).1
-    (guards4 h hl).2
-  rw [mono_zero, coeff_axial_sub, val_vars4 l jetSmall] at hc
-  have hv' : val (vars d) l QS.RowLift.jet_C43_0 = inputValue d QS.RowLift.jet_C43_0 l := rfl
-  rw [← hv', hc, mul_one]
-  have h5 := five_C43 d l
-  push_cast
-  linear_combination (-72) * h5
 
 end Sound
 

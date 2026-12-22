@@ -298,9 +298,6 @@ theorem W_ne_ord : W ≠ 0 ∧ ord W = -n := by
   rw [map_zero]
   linear_combination this
 
-theorem ord_num (c : ℝ) (hc : c ≠ 0) : algebraMap ℝ L c ≠ 0 ∧ ord (algebraMap ℝ L c) = 0 :=
-  ⟨(map_ne_zero _).mpr hc, hX.real c hc⟩
-
 theorem four_ord : ord (4 : L) = 0 := by
   have := hX.real 4 (by norm_num)
   rwa [map_ofNat] at this
@@ -387,8 +384,6 @@ theorem ge_YrdY : OrdGe ord (Y - r * d Y) (ord Y) :=
 theorem coef_YrdY : coef (ord Y) (Y - r * d Y) =
     coef (ord Y) Y - coef 0 r * δ (coef (ord Y) Y) := by
   rw [hX.hc.coef_sub, hX.hc.coef_mul_of hX.ge_r hX.ge_dY (zero_add _), hX.coef_dY]
-
-theorem neg_ord_Y : ord Y < 0 := hX.Y_neg
 
 /-- `J` has degree at most `2ℓ`. -/
 theorem ge_J : OrdGe ord (chartJ d (algebraMap ℝ L K₀) (algebraMap ℝ L σ) (algebraMap ℝ L μ)

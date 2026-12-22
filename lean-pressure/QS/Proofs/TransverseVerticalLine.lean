@@ -310,37 +310,4 @@ public theorem vertical_line (h : Correct z) (q : Generic z J v) (hw : W ≠ 0)
   convert hh using 1
   field_simp [hw,qr.ne]
 
-/-- Signed form for the vertical branch of `Chart.exceptional`. Only the
-fixed ratio remains when a is nonzero in residue. -/
-public theorem vertical_sign (h : Correct z) (q : Generic z J v) (hj : J^2 = -1)
-    (hw : W ≠ 0) (pole : v.ord W < 0) (hd : (chart z W).bounded v)
-    (hx : v.Small (chart z W).x 0) (hu : v.Small (chart z W).u 0)
-    (ht : v.Small (chart z W).t 0) (ha : ¬ v.Small (chart z W).a 0)
-    (hs : v.Small ((chart z W).s^2+4*(chart z W).a^4) 0) :
-    ∃ j, (j = J ∨ j = -J) ∧ v.Small ((chart z W).s-2*j*(chart z W).a^2) 0 ∧
-      v.Small ((chart z W).b+j*(chart z W).a) 0 := by
-  let d := chart z W
-  have move := vertical_line h q hw pole hd hx hu ht ha
-  have ma : v.Exact d.a 0 := hd.2.2.2.1.cases.resolve_left ha
-  have ms : v.Bound d.s 0 := hd.2.2.2.2.2
-  have mj : v.Bound J 0 := Evaluation.bounded v _ q.unit
-    (IntermediateField.subset_adjoin ℝ _ (by simp))
-  have mb : v.Bound (2*J*d.a^2) 0 := by
-    simpa only [add_zero,mul_zero] using ((v.num 2).bound.mul mj).mul (ma.bound.pow 2)
-  have f : v.Small ((d.s-2*J*d.a^2)*(d.s+2*J*d.a^2)) 0 := by
-    rw [show (d.s-2*J*d.a^2)*(d.s+2*J*d.a^2) = d.s^2+4*d.a^4 by
-      linear_combination -4*d.a^4*hj]
-    exact hs
-  have choose : ∃ j, (j = J ∨ j = -J) ∧ v.Small (d.s-2*j*d.a^2) 0 := by
-    rcases small_factor (ms.sub mb) (ms.add mb) f with h₁|h₂
-    · exact ⟨J,.inl rfl,h₁⟩
-    exact ⟨-J,.inr rfl,by rw [mul_neg,neg_mul,sub_neg_eq_add];exact h₂⟩
-  obtain ⟨j,sj,vj⟩ := choose
-  refine ⟨j,sj,vj,?_⟩
-  have hh : v.Small (d.s+2*d.a*d.b-(d.s-2*j*d.a^2)) 0 := move.sub vj
-  rw [show d.s+2*d.a*d.b-(d.s-2*j*d.a^2) = 2*d.a*(d.b+j*d.a) by ring] at hh
-  have two := (v.num 2).mul ma
-  have h₀ := two.inv.bound.mulS hh
-  rwa [inv_mul_cancel_left₀ two.ne,zero_add,neg_zero,zero_add] at h₀
-
 end QS.RankTransverse.V.Fast

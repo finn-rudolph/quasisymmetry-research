@@ -144,9 +144,6 @@ public theorem IsPeriodicMomentSolution.diff_m : Differentiable ℝ m :=
 public theorem IsPeriodicMomentSolution.smooth_dx : ContDiff ℝ ∞ (deriv x) :=
   h.x_smooth.deriv'
 
-public theorem IsPeriodicMomentSolution.smooth_dy : ContDiff ℝ ∞ (deriv y) :=
-  h.y_smooth.deriv'
-
 public theorem IsPeriodicMomentSolution.smooth_r : ContDiff ℝ ∞ (Moments.r x y) :=
   smooth_r_of h.x_smooth h.y_smooth
 

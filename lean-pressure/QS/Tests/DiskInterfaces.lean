@@ -9,7 +9,7 @@ import QS.Statements.ClosedFrenetCircle
 
 namespace QS
 
--- Take the rank-two output of 06 and project the inputs for 20–29.
+-- From the rank-two output of 06, recover the disk and the rows of 19 on one family of pairs.
 example (s17 : DefiniteBoozerDisk) (s18 : RadialTransport) (s19 : PressureRows)
     (U Γ : Set E3) (B : E3 → E3) (p s : E3 → ℝ) (I : Set ℝ)
     (Φ : ℝ → E3 → E3) (K : E3 → E3) (Ψ : E3 → ℝ) (A a : ℝ → ℝ) (F₀ A₀ Ψ₀ ε : ℝ)
@@ -41,8 +41,8 @@ example (U : Set E3) (B : E3 → E3) (p : E3 → ℝ) (d e : BoozerDisk) (V : �
   simpa [BoozerDisk.axis, BoozerDisk.turn, BoozerDisk.ψ, BoozerDisk.q, change.origin]
     using! (change.change (l, 0) h).1
 
--- Given the constants sought in 29, the curve and frame in 08 are those
--- of this very disk. This check precedes undoing the length scale in 30.
+-- Given constant curvature and torsion as in 29′, apply 08 to the disk's
+-- own curve and frame before undoing the length scale in 30.
 example (close : ClosedFrenetCircle) (U : Set E3) (B : E3 → E3) (p : E3 → ℝ)
     (d : BoozerDisk) (c : TransportPairs) (hd : IsBoozerDisk U B p d) (k τ : ℝ)
     (hk : ∀ l, (d.rowData c).k l = k) (ht : ∀ l, (d.rowData c).τ l = τ) :

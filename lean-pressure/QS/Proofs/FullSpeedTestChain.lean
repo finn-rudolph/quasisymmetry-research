@@ -9,9 +9,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
-/-! The arithmetic end of X313's regular full-speed ending (box 23F), in A, ω, I. From M279
-(`QS/Proofs/Projected{FullCert,FullChain,FullPole}.lean` on branch M279 at cabacb1, ACCEPTED in
-`swarm/M279/REVIEW.md` item 8), merged into one module by M330.
+/-! Arithmetic of X313's regular full-speed test (23F) in A, ω, I.
+The two certificate branches correspond to the two possible amplitudes V.
 
 * `no_zero0`, `no_zero1`: X313's certificates full-0 and full-1 (`QS.Data.FullSpeedTestCert`): the
   four lowered inputs `F, D, J, L` in `R, v, u` have no common real zero.
@@ -37,12 +36,16 @@ open QS.Cert QS.Products
 
 section Cert
 
+private theorem eval_const {A : Type*} [CommRing A] (x : ℕ → A) (c : ℤ) :
+    eval x [(c, 0)] = c := by
+  simp [mono_zero]
+
 /-- Certificate full-0 (branch `V = 0`): no real `R, v, u` make all four inputs vanish. -/
 theorem no_zero0 (x : ℕ → ℝ) (hF : eval x in0F = 0) (hD : eval x in0D = 0)
     (hJ : eval x in0J = 0) (hL : eval x in0L = 0) : False := by
   have h := checkSum_sound x sum0 check0
   simp only [sum0, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hF, hD, hJ, hL,
-    mul_zero, RowLift.eval_const, zero_add] at h
+    mul_zero, eval_const, zero_add] at h
   norm_num at h
 
 /-- Certificate full-1 (branch `V = n(1 - 2AI²)/4`). -/
@@ -50,7 +53,7 @@ theorem no_zero1 (x : ℕ → ℝ) (hF : eval x in1F = 0) (hD : eval x in1D = 0)
     (hJ : eval x in1J = 0) (hL : eval x in1L = 0) : False := by
   have h := checkSum_sound x sum1 check1
   simp only [sum1, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hF, hD, hJ, hL,
-    mul_zero, RowLift.eval_const, zero_add] at h
+    mul_zero, eval_const, zero_add] at h
   norm_num at h
 
 end Cert

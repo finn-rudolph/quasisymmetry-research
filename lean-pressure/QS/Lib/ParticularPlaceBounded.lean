@@ -38,13 +38,6 @@ theorem pole_ne {u : F} (hu : 1 < v u) : u ≠ 0 := by rintro rfl; simp at hu
 theorem ord_ne_of_pole {u : F} (hu : 1 < v u) : ord v u ≠ 0 :=
   ((ord_neg (pole_ne hu)).mpr hu).ne
 
-theorem limit_of_le {f : F} {a : ℂ} (hk : k ≠ 0) (hk' : v k < 1)
-    (hf : v (f - algebraMap ℂ F a / k) ≤ 1) :
-    HasLimit v (k * f) a := by
-  have he := mul_small hf hk'
-  rw [sub_mul, div_mul_cancel₀ _ hk, mul_comm f] at he
-  exact he
-
 namespace Motion
 
 variable (m : Motion h n x p Y) (hv : IsPlace v) (hk : 1 < v k)

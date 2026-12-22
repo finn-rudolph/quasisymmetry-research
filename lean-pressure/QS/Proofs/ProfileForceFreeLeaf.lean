@@ -15,7 +15,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-/-! Leaves and profiles for companion 43 (`statements/ForceFreeProfile.md`), lane M239.
+/-! Leaves and profiles for the force-free conclusion of `QS.Rigidity`, lane M239.
 
 * `cross_gradient_eq_zero`: if `m` and `s` are both annihilated by `B` and by the rotation
   field `K`, and `m` vanishes on every open set where `B ∥ K ≠ 0`, then `∇m ∥ ∇s` everywhere.

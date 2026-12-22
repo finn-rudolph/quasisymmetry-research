@@ -66,18 +66,6 @@ theorem ell_eq (hx : x ∈ U) : f.ℓ x = 1 / (f.b x * f.ρ x) := by
   rw [eq_div_iff (mul_ne_zero (h.b_pos hx).ne' (h.rho_pos hx).ne'), ← mul_assoc,
     h.ell_mul_b_rho hx]
 
-theorem T_log_rho (hx : x ∈ U) : along f.T (fun y => Real.log (f.ρ y)) x = f.t x := by
-  rw [along, fderiv.log (h.diff h.smooth_rho hx) (h.rho_pos hx).ne', smul_apply, smul_eq_mul,
-    inv_mul_eq_div, t]
-
-theorem N_log_rho (hx : x ∈ U) : along f.N (fun y => Real.log (f.ρ y)) x = f.z x := by
-  rw [along, fderiv.log (h.diff h.smooth_rho hx) (h.rho_pos hx).ne', smul_apply, smul_eq_mul,
-    inv_mul_eq_div, z]
-
-theorem T_log_b (hx : x ∈ U) : along f.T (fun y => Real.log (f.b y)) x = f.g x := by
-  rw [along, fderiv.log (h.diff h.smooth_b hx) (h.b_pos hx).ne', smul_apply, smul_eq_mul,
-    inv_mul_eq_div, g]
-
 /-- T and X stay in a fixed azimuthal half-plane locally, since E is constant
 along both fields. -/
 theorem dE_plane (hx : x ∈ U) {w : E3}

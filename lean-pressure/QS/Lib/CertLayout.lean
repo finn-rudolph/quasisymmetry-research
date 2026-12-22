@@ -4,10 +4,9 @@ public import QS.Lib.RowLiftSound
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
-/-! Variable layouts of packed polynomials (`CPoly`): moving a polynomial up by `j` variables and
-reading it on its first `n` variables. M330, after `swarm/M330/REVIEW_1.md` item 5: split from
-`QS.Lib.CertStep` (from M279's `QS/Lib/ProjectedStep.lean`), so that coordinates do not import `Step`
-or the pressure reduction. The monomial as a product over the first `N` variables is
+/-! Variable layouts of packed polynomials (`CPoly`). These coordinate operations
+are independent of `Step` and the pressure reduction.
+The monomial as a product over the first `N` variables is
 `QS.RowLift.mono_eq_prod_lt`, also available here as `QS.Products.mono_eq_prod_lt`.
 
 `liftP j p` moves every variable of `p` up by `j` (`eval_liftP`); `below n p` says that `p` uses only

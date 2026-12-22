@@ -1,0 +1,49 @@
+Base 431c975d402e29b95570ac6886145350c9984c56 4852 QS.* modules
+Removed 207 41 Data, 60 Lib, 88 Proofs, 14 Statements, 4 Tests
+Added ['QS.Tests.CauchyKovalevskayaWitness']
+Current 4646 202 Data, 62 Defs, 1798 Lib, 2415 Proofs, 132 Statements, 37 Tests
+Register 396 rows Counter({'draft': 204, 'frozen': 192}) all digests match
+Only the authorized statements and witnesses left. No surviving frozen source edited.
+All package, cert/ and measurement imports resolve at their target revisions, 469 external modules. No cycles.
+All statements 132 roots, 4608 including roots, 202 Data, 62 Defs, 1797 Lib, 2415 Proofs, 132 Statements
+Tests 37 roots, 1817 including roots, 139 Data, 50 Defs, 552 Lib, 976 Proofs, 63 Statements, 37 Tests
+Proof 1 roots, 4318 including roots, 200 Data, 56 Defs, 1779 Lib, 2212 Proofs, 71 Statements
+Witness 1 roots, 24 including roots, 9 Defs, 14 Proofs, 1 Statements
+Both 2 roots, 4332 including roots, 200 Data, 57 Defs, 1779 Lib, 2224 Proofs, 72 Statements
+Every QS.* module reached.
+Retirement 32 changed, 2196 rebuilds including themselves
+  QS.Data.ClockDiskInputRow42 245
+  QS.Data.ClockDiskInputRowQ4 29
+  QS.Data.PressureInputRow3Data 1895
+  QS.Data.PressureInputRow3DataW 1725
+  QS.Data.PressureInputRow3DataX 1879
+  QS.Data.PressureQuarticDataA 1038
+  QS.Data.PressureQuarticDataB 1038
+  QS.Data.PressureQuarticDataE 1038
+  QS.Data.PressureQuarticDataS 1038
+  QS.Data.PressureQuarticDataWv 1038
+  QS.Data.PressureQuarticKeyDataM 1027
+  QS.Data.PressureQuarticKeyDataP 1027
+  QS.Data.PressureQuarticKeyDataX 1027
+  QS.Lib.ClockCurveExclusionCurve 575
+  QS.Lib.ClockSylvesterApplication 14
+  QS.Proofs.ClockDiskInput 148
+  QS.Proofs.ClockDiskInputCharts 18
+  QS.Proofs.ClockQuadraticExample 2
+  QS.Proofs.FillingBandExamples 5
+  QS.Proofs.ForceFreeExampleGeometry 9
+  QS.Proofs.ProfileForceFreeAssembly 3
+  QS.Proofs.ProfileForceFreeCurl 5
+  QS.Proofs.ProfileForceFreeLeaf 4
+  QS.Proofs.ProfileForceFreeRotation 224
+  QS.Proofs.QuarticExampleHelix 2
+  QS.Proofs.QuasisymmetricMarking_witness 1
+  QS.Tests.CauchyKovalevskayaWitness 1
+  QS.Tests.ClockInterfaces 1
+  QS.Tests.DefiniteCircleInterfaces 1
+  QS.Tests.IndependentClockInterfaces 1
+  QS.Tests.ParticularInterfaces 1
+  QS.Tests.PropagationInterfaces 1
+Cutoff 0 changed, 0 rebuilds including themselves
+Overlap 0 combined 2196 additional 0
+Forbidden scan 4647 files including QS.lean, no hits.

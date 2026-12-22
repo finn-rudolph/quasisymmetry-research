@@ -11,7 +11,7 @@
 
 ## Conics and lower waves (D1 and D2)
 
-Use the [smooth real arclength data of 20](ParticularAlgebraicity.md#arclength-data-for-2023)
+Use the [smooth real arclength data of 20](ParticularAlgebraicity.md#arclength-data)
 on a nonempty connected open interval $J$ in the real line, possibly the whole line.
 Write $D=d/dl$, $K=k^2$ with $k>0$, $n\ne0$ for the signed transform per unit length
 and $I_2$ for the coefficient of $q$ in [19](PressureRows.md).
@@ -71,5 +71,5 @@ The [exact substitution](../../swarm/X325/third_witness.txt) in
 The cubic first enters at the next level.
 
 P5 itself is attained with a first cubic on the type 2 conic of
-[26, witness 2](CubicFirstExclusion.md#witnesses). For type 1 with an active
-quadratic see [29, witness 2](PressureP6Rigidity.md#witnesses).
+[cubic example of 26′](CubicFirstConic.md#witnesses). For type 1 with an active
+quadratic see the [active quadratic of 29′](PressureP5Rigidity.md#active-quadratic).

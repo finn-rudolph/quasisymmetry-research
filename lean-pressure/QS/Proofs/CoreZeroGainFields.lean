@@ -93,11 +93,6 @@ theorem sm_move {f : Field} {X : Vector} (s : r.Sm X) (h : r.Sm f) : r.Sm (move 
 theorem sm_diff {f : Field} (h : r.Sm f) (i) : r.Sm (diff i f) :=
   (r.sm_d h).clm_apply contDiffOn_const
 
-theorem sm_partials {f : Field} (h : r.Sm f) (l) : r.Sm (partials l f) := by
-  induction l with
-  | nil => exact h
-  | cons i l ih => exact r.sm_diff ih i
-
 theorem sm_coord {X : Vector} (s : r.Sm X) (i : Fin 3) :
     r.Sm (fun z x => X z x i) := contDiffOn_euclidean.mp s i
 

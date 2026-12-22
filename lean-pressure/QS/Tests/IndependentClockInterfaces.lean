@@ -3,14 +3,11 @@ module
 import QS.Statements.IndependentClockDimension
 import QS.Statements.IndependentClockExclusion
 import QS.Statements.ActiveClockField
-import QS.Statements.ClockCurveExclusion
-import QS.Statements.CubicFirstExclusion
-import QS.Statements.QuarticRigidity
 import QS.Lib.TaylorFieldClock
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Ring.Basic
 
-/-! Checks for the independent branch of 29. All paper statements are premises. -/
+/-! Checks for 27 and 28. All paper statements are premises. -/
 
 namespace QS
 
@@ -64,28 +61,5 @@ example (h24 : ActiveClockField) (h28 : IndependentClockExclusion)
     d.FiniteClockStateAt s 2 :=
   (h24 d J hr hc s hs 2 (by decide) (by decide) h4 act).2.2.2.2.2.2
     (h28 d J hr hc s hs h4 h43 act).2
-
--- ClockInterfaces.atP6 checks the open-set to Taylor step used here.
--- The identical center and identical data serve 25 and 28, then 26 and 23.
-example (h25 : ClockCurveExclusion) (h28 : IndependentClockExclusion)
-    (h26 : CubicFirstExclusion) (h23 : QuarticRigidity)
-    (d : PressureData) (J : Set ℝ) (hne : J.Nonempty) (hi : IsPreconnected J)
-    (hr : d.RegularOn J) (hc : d.CompatibleOn J) (h6 : P6 d J)
-    (atP6 : ∀ s ∈ J, TaylorRowsThrough d s 4) : d.ConstantOn J := by
-  have hp : d.ParticularThrough J 2 := by
-    intro j m hj hm s hs
-    have ht := atP6 s hs
-    have h4 : TaylorRowsThrough d s 2 :=
-      ⟨ht.1, fun a ha hb => ht.2 a ha (hb.trans (by decide))⟩
-    have h43 := (ht.2 4 (by decide) (by decide)).2 3 (by decide) (by decide)
-    have absent : ¬ d.modes.ActiveAt s j m := fun ha =>
-      h25 d J hr hc s hs ht ⟨j, m, hj.trans (by decide), hm, ha⟩
-        (h28 d J hr hc s hs h4 h43 ⟨j, m, hj, hm, ha⟩).2
-    constructor
-    · by_contra ha
-      exact absent (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero ha) (sq_nonneg _))
-    · by_contra hb
-      exact absent (add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hb))
-  exact (h23 d J hne hi hr (h26 d J hne hi hr hc hp h6) h6).1
 
 end QS

@@ -2,7 +2,7 @@
 
 **Exact source.** [P1, B4](../../rounds/R25/rigidity_formalization/plan.md)
 specializes [cb833b77](../../knowledge/graph/cb833b77.md) to the
-[surface hypothesis of 45](Rigidity.md#quasisymmetry-on-a-flux-surface).
+[surface hypothesis of `QS.Rigidity`](Rigidity.md#quasisymmetry-on-a-flux-surface).
 See [X186 review, collar scope and verdicts](../../swarm/X186/REVIEW.md#verdicts),
 [proof §§1–4](../../swarm/X186/proof.md), [rotation](../../swarm/X186/rotation.md),
 [sources](../../swarm/X186/sources.md) and [independent check](../../swarm/X186/review/check.md).

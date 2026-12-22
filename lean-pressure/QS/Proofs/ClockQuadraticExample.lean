@@ -5,8 +5,8 @@ import QS.Proofs.ClockQuadraticExampleChecks
 import QS.Proofs.ClockQuadraticExampleInputs
 import QS.Proofs.ClockQuadraticExampleClocks
 
-/-! X164's matched quadratic conic simultaneously witnesses 25, the
-second example of 28 and the moving example of 29. -/
+/-! X164’s matched quadratic conic supplies the
+second example of 28 and the moving example of 29′. -/
 
 public section
 

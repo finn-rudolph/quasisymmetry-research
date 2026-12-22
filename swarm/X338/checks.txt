@@ -1,0 +1,154 @@
+X338 local checks. Commands from checkout root.
+Retirement sources committed as 71184db449e1f13775dde93cb21cd726bf4385e0
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake build QS.Proofs.ProfileForceFreeAssembly QS.Proofs.ForceFreeExampleGeometry QS.Proofs.QuasisymmetricMarking_witness QS.Tests.CauchyKovalevskayaWitness QS.Tests.ClockInterfaces QS.Tests.IndependentClockInterfaces QS.Tests.ParticularInterfaces QS.Tests.DefiniteCircleInterfaces
+✔ [5261/5277] Built QS.Proofs.ProfileForceFreeRotation (12s)
+✔ [5265/5277] Built QS.Proofs.ProfileForceFreeCurl (4.2s)
+✔ [5269/5287] Built QS.Proofs.ProfileForceFreeLeaf (3.5s)
+✔ [5274/5289] Built QS.Proofs.ProfileForceFreeAssembly (1.9s)
+✔ [5763/5861] Built QS.Proofs.ForceFreeExampleGeometry (9.8s)
+✔ [5889/5901] Built QS.Proofs.FillingBandExamples (1.8s)
+✔ [6255/6277] Built QS.Proofs.QuasisymmetricMarking_witness (2.3s)
+✔ [6286/6401] Built QS.Tests.CauchyKovalevskayaWitness (1.9s)
+✔ [7107/7115] Built QS.Tests.IndependentClockInterfaces (3.6s)
+✔ [7108/7117] Built QS.Tests.ClockInterfaces (2.5s)
+✔ [7113/7139] Built QS.Tests.ParticularInterfaces (2.5s)
+✔ [7158/7159] Built QS.Tests.DefiniteCircleInterfaces (2.7s)
+Build completed successfully (7159 jobs).
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake build QS.Proofs.ProfileForceFreeAssembly QS.Proofs.ForceFreeExampleGeometry QS.Proofs.QuasisymmetricMarking_witness QS.Tests.CauchyKovalevskayaWitness QS.Tests.ClockInterfaces QS.Tests.IndependentClockInterfaces QS.Tests.ParticularInterfaces QS.Tests.DefiniteCircleInterfaces QS.Tests.PropagationInterfaces QS.Lib.ClockCurveExclusionCurve QS.Data.ClockDiskInputRow42 QS.Data.ClockDiskInputRowQ4 QS.Data.PressureInputRow3Data QS.Data.PressureInputRow3DataW QS.Data.PressureInputRow3DataX QS.Data.PressureQuarticDataA QS.Data.PressureQuarticDataB QS.Data.PressureQuarticDataS QS.Data.PressureQuarticDataE QS.Data.PressureQuarticDataWv QS.Data.PressureQuarticKeyDataP QS.Data.PressureQuarticKeyDataM QS.Data.PressureQuarticKeyDataX
+✔ [5897/5957] Built QS.Proofs.FillingBandExamples (2.5s)
+✔ [7169/7187] Built QS.Tests.PropagationInterfaces (2.2s)
+✔ [7315/7327] Built QS.Data.ClockDiskInputRow42 (11s)
+✔ [7318/7327] Built QS.Data.ClockDiskInputRowQ4 (27s)
+✔ [7323/7329] Built QS.Data.PressureInputRow3Data (12s)
+✔ [7325/7331] Built QS.Data.PressureInputRow3DataW (11s)
+✔ [7326/7333] Built QS.Lib.ClockCurveExclusionCurve (5.2s)
+✔ [7329/7335] Built QS.Data.PressureInputRow3DataX (11s)
+✔ [7331/7337] Built QS.Data.PressureQuarticDataA (22s)
+✔ [7333/7339] Built QS.Data.PressureQuarticDataB (18s)
+✔ [7335/7341] Built QS.Data.PressureQuarticDataS (25s)
+✔ [7337/7341] Built QS.Data.PressureQuarticDataE (14s)
+✔ [7339/7343] Built QS.Data.PressureQuarticDataWv (27s)
+✔ [7342/7347] Built QS.Data.PressureQuarticKeyDataP (32s)
+✔ [7344/7347] Built QS.Data.PressureQuarticKeyDataM (18s)
+✔ [7346/7347] Built QS.Data.PressureQuarticKeyDataX (27s)
+Build completed successfully (7347 jobs).
+
+Cutoff 5a767e64d08cd3551cf173540e907972b1724533
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake build QS.Proofs.ProfileForceFreeAssembly QS.Proofs.ForceFreeExampleGeometry QS.Proofs.QuasisymmetricMarking_witness QS.Tests.CauchyKovalevskayaWitness QS.Tests.ClockInterfaces QS.Tests.IndependentClockInterfaces QS.Tests.ParticularInterfaces QS.Tests.DefiniteCircleInterfaces QS.Tests.PropagationInterfaces QS.Lib.ClockCurveExclusionCurve QS.Data.ClockDiskInputRow42 QS.Data.ClockDiskInputRowQ4 QS.Data.PressureInputRow3Data QS.Data.PressureInputRow3DataW QS.Data.PressureInputRow3DataX QS.Data.PressureQuarticDataA QS.Data.PressureQuarticDataB QS.Data.PressureQuarticDataS QS.Data.PressureQuarticDataE QS.Data.PressureQuarticDataWv QS.Data.PressureQuarticKeyDataP QS.Data.PressureQuarticKeyDataM QS.Data.PressureQuarticKeyDataX QS.Lib.PressureInputShape QS.Lib.PressureInputFourth QS.Lib.PressureInputEqv
+✔ [7321/7331] Built QS.Data.PressureInputRow3Data (14s)
+✔ [7324/7331] Built QS.Data.PressureInputRow3DataW (11s)
+✔ [7327/7335] Built QS.Data.PressureInputRow3DataX (11s)
+✔ [7331/7337] Built QS.Data.PressureQuarticDataA (28s)
+✔ [7333/7339] Built QS.Data.PressureQuarticDataB (21s)
+✔ [7335/7341] Built QS.Data.PressureQuarticDataS (30s)
+✔ [7337/7343] Built QS.Data.PressureQuarticDataE (18s)
+✔ [7339/7355] Built QS.Data.PressureQuarticDataWv (34s)
+✔ [7366/7377] Built QS.Lib.PressureInputTable (11s)
+✔ [7368/7377] Built QS.Lib.PressureInputShape (2.7s)
+✔ [7370/7377] Built QS.Lib.PressureInputEqv (1.0s)
+✔ [7371/7377] Built QS.Lib.PressureInputSources (2.8s)
+✔ [7376/7377] Built QS.Lib.PressureInputFourth (1.8s)
+Build completed successfully (7377 jobs).
+
+module
+
+import QS.Proofs.ProfileForceFreeAssembly
+import QS.Proofs.QuasisymmetricMarking_witness
+import QS.Proofs.PressureP6Pi
+import QS.Proofs.Rigidity_witness
+import QS.Tests.CauchyKovalevskayaWitness
+import QS.Lib.PressureInputShape
+
+#print axioms QS.ProfileForceFree.of_charts
+#print axioms QS.QuasisymmetricMarking_witness.proof
+#print axioms QS.Pressure.P6.pi
+#print axioms QS.Rigidity_witness.proof
+#print axioms QS.CK.wave_witness
+#print axioms QS.PressureInput.rep_bf
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake lean scratch/X338/probe.lean
+'QS.ProfileForceFree.of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.QuasisymmetricMarking_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Pressure.P6.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CK.wave_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PressureInput.rep_bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Repair 022611c18aff0e090de547e48bba0f1b0f27d849
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake build QS.Proofs.FullSpeedTestChain
+✔ [5684/5695] Built QS.Lib.CertLayout (2.1s)
+✔ [5686/5695] Built QS.Lib.CertProducts (1.8s)
+✔ [5688/5695] Built QS.Lib.CertStep (2.2s)
+✔ [5690/5695] Built QS.Data.FullSpeedTestConvert (6.0s)
+✔ [5692/5695] Built QS.Data.FullSpeedTestPole (1.6s)
+✔ [5694/5695] Built QS.Proofs.FullSpeedTestChain (5.4s)
+Build completed successfully (5695 jobs).
+module
+import QS.Proofs.FullSpeedTestChain
+
+#print axioms QS.FullSpeed.no_zero0
+#print axioms QS.FullSpeed.no_zero1
+#print axioms QS.FullSpeed.regular_tests_excluded
+SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean-pressure X338 lake lean scratch/X338/repair.lean
+'QS.FullSpeed.no_zero0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeed.no_zero1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FullSpeed.regular_tests_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+swarm/sw run X338 lean-pressure/test_interfaces.py
+swarm/sw run X338 lean-pressure/interfaces.py
+SW_MEM_GB=4 swarm/sw run X338 lean-pressure/gen/quartic_release.py --check
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+Examined 38 paper statements on disk. Found 0 with import problems.
+Matched 8 data modules and 1 generated applications
+
+After the Markdown edit 560a72a
+swarm/sw run X338 lean-pressure/scratch/X338/text.py
+from pathlib import Path
+import re, subprocess, sys
+p = Path('lean-pressure')
+sys.path.insert(0,str(p))
+import check
+nlinks, nanchors = 0, 0
+for f in [*p.glob('*.md'), *p.glob('statements/*.md')]:
+    src = f.read_text()
+    if f.name != 'BinormalMixedRigidity.md':
+        assert not re.search(r'\b45\b', src), f
+    for rel in re.findall(r'\]\(([^ )]+)\)', src):
+        if '://' in rel:
+            continue
+        name, _, anchor = rel.partition('#')
+        dest = f.parent/name if name else f
+        assert dest.exists(), (f, rel)
+        nlinks += 1
+        if anchor and dest.suffix == '.md' and '..' not in rel and not re.fullmatch('L[0-9]+(-L[0-9]+)?',anchor):
+            titles = re.findall('^#+ (.*)$',dest.read_text(),re.M)
+            assert anchor in [re.sub(r'[^\w -]','',t.lower()).strip().replace(' ','-') for t in titles], (f, rel)
+            nanchors += 1
+print('Resolved',nlinks,'local link paths and',nanchors,'in-package heading references.')
+def git(*args):
+    return subprocess.check_output(['git', *args],text=True)
+assert all(f.endswith('.md') for f in git('diff','--name-only','022611c','--',str(p)).splitlines())
+print('Only Markdown changed in lean-pressure after 022611c.')
+rows, errors = check.read_register(p)
+assert not errors, errors
+assert all(check.sha256(p/f) == row['sha'] for f,row in rows.items())
+print('Read',len(rows),'rows with matching digests after the naming edit.')
+for rel in ['Lib/ClockSylvesterApplication', 'Proofs/ClockQuadraticExample', 'Proofs/ClockDiskInput',
+            'Proofs/ClockDiskInputCharts', 'Proofs/QuarticExampleHelix']:
+    f = p/'QS'/(rel+'.lean')
+    def code(src):
+        return [s.rstrip() for s in check.strip_lean(src,blank_strings=False).splitlines() if s.strip()]
+    assert code(git('show','431c975:'+str(f))) == code(f.read_text()), f
+    print('Same non-comment lines including indentation:', rel)
+
+Resolved 1373 local link paths and 259 in-package heading references.
+Only Markdown changed in lean-pressure after 022611c.
+Read 396 rows with matching digests after the naming edit.
+Same non-comment lines including indentation: Lib/ClockSylvesterApplication
+Same non-comment lines including indentation: Proofs/ClockQuadraticExample
+Same non-comment lines including indentation: Proofs/ClockDiskInput
+Same non-comment lines including indentation: Proofs/ClockDiskInputCharts
+Same non-comment lines including indentation: Proofs/QuarticExampleHelix

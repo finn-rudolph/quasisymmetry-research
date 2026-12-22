@@ -127,10 +127,6 @@ public structure Jets (R : Type*) where
     + 26 * j.k ^ 2 * j.x2 * j.y1 + 26 * j.k ^ 2 * j.x3 * j.y0 - 224 * j.k ^ 2 * j.y0 ^ 2 * j.y2
     - 432 * j.k ^ 2 * j.y0 * j.y1 ^ 2 - j.k ^ 2 * j.y4
 
-public theorem n20_map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (j : Jets R) :
-    φ (n20 j) = n20 (j.map φ) := by
-  simp only [n20, Jets.map, map_add, map_sub, map_mul, map_pow, map_ofNat]
-
 public theorem n31_map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (j : Jets R) :
     φ (n31 j) = n31 (j.map φ) := by
   simp only [n31, Jets.map, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]

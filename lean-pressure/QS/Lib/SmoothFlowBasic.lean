@@ -132,15 +132,6 @@ theorem IsFlow.neg_time {W : E → E} {Ω : Set E} {ψ : ℝ × E → E} {a b : 
   have := hd.scomp τ (hasDerivAt_neg τ)
   simpa [Function.comp_def] using this
 
-theorem contDiffOn_neg_time {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {ψ : ℝ × E → F} {n : WithTop ℕ∞} {a b : ℝ} {N : Set E}
-    (h : ContDiffOn ℝ n ψ (Ioo a b ×ˢ N)) :
-    ContDiffOn ℝ n (fun q => ψ (-q.1, q.2)) (Ioo (-b) (-a) ×ˢ N) := by
-  have hl : ContDiff ℝ n (fun q : ℝ × E => (-q.1, q.2)) := contDiff_fst.neg.prodMk contDiff_snd
-  refine h.comp hl.contDiffOn ?_
-  rintro ⟨τ, x⟩ ⟨hτ, hx⟩
-  exact ⟨⟨by linarith [hτ.2], by linarith [hτ.1]⟩, hx⟩
-
 /-- **Local existence** (Picard–Lindelöf): near a point `p ∈ Ω` where `W` is `C¹`, there is a
 continuous flow for a short time, with values in `Ω`. -/
 theorem exists_local_flow [CompleteSpace E] {Ω : Set E} (hΩ : IsOpen Ω) {W : E → E}

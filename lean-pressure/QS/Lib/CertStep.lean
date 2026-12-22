@@ -4,9 +4,8 @@ public import QS.Lib.CertProducts
 public import QS.Lib.CertLayout
 import QS.Lib.CertSum
 
-/-! One step of a polynomial conversion as a checked sum of products. From M279
-(`QS/Lib/ProjectedStep.lean` on branch M279 at cabacb1), harvested by M330; the layout lemmas
-(`liftP`, `below`, `eval_liftP`, `eval_below`, …) are in `QS.Lib.CertLayout` since M330's review.
+/-! One step of a polynomial conversion as a checked sum of products.
+The layout lemmas (`liftP`, `below`, `eval_liftP`, `eval_below`) are in `QS.Lib.CertLayout`.
 
 A `Step` is `N · raw + c · ∏ fs · out + ∑ h · z = 0` modulo the unit pairs. If `raw` and every `z`
 vanish at a point and `c` and the factors `fs` do not, then `out` vanishes there (`Step.sound`);

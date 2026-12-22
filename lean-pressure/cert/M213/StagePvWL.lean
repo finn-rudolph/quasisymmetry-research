@@ -1,16 +1,13 @@
 import QS.Lib.PressureQuarticTables
 
-/-! M213, replay of `QS.PressureQuartic.pvWL_check` alone (M213's `QS/Lib/PressureQuarticStagePvWL.lean`, proved there
-by the same `decide +kernel`; the evaluation exceeds the workstation's 4 GB, so it runs on the cluster).
-Outside `QS/`, so `check.sh` does not build it. Run
-from `lean-pressure/` (after `lake build QS.Lib.PressureQuarticTables`):
+/-! Replay the whole-table check for the binormal component of `wPv` alone.
+See `M213Replay.pvWL_check` in `cert/M220/RouteM213.lean` for its use in the C₄₃ proof.
+This cluster measurement is outside the package build. From `lean-pressure/`, after
+`lake build QS.Lib.PressureQuarticTables`, run
 
     /usr/bin/time -v lake env lean cert/M213/StagePvWL.lean
 
-Exit 0 and no error: the statement holds. M220: since the keyed route replaced this check in the ordinary build, the
-module `QS/Lib/PressureQuarticStagePvWL.lean` is no longer in `QS/`, so the `example` states `pvWL_check`'s type
-verbatim (before: `type_of% @pvWL_check`); `cert/M220/RouteM213.lean` replays M213's whole route with the same
-statement. -/
+Compare with `cert/M213/Baseline.lean` for the cost of the import alone. -/
 
 open QS.Cert QS.PressureInput QS.PressureQuartic
 

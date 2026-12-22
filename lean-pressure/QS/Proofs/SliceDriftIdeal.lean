@@ -67,9 +67,4 @@ theorem project_deriv {I J : Ideal A} (D : Diff A) (hD : ∀ a ∈ I, D a ∈ J)
   rw [← map_sub]
   exact hD _ h
 
-theorem project_weaken {I J : Ideal A} (hIJ : I ≤ J)
-    {a b : A} (h : Ideal.Quotient.mk I a = Ideal.Quotient.mk I b) :
-    Ideal.Quotient.mk J a = Ideal.Quotient.mk J b :=
-  Ideal.Quotient.eq.mpr (hIJ (Ideal.Quotient.eq.mp h))
-
 end QS.SliceDrift

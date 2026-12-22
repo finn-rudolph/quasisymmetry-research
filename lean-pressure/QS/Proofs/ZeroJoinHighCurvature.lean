@@ -40,7 +40,7 @@ theorem curvature_X {f : Meridian} {U : Set E3} {x : E3} (h : f.Regular U) (hx :
     normal_deriv h hx (hd.clm_apply h.smooth_X) hX] at he
   exact eq_add_of_sub_eq' he.symm
 
-theorem Point.Xk (b : Point) :
+theorem Point.Xk (b : Point 0) :
     b.X b.k = b.ell*(b.T b.q + b.k^2 + b.q^2) := by
   have he := b.rk.X.same ((b.re.mul b.rq).T.add ((b.re.mul b.rk).mul b.rk)) fun _ hx =>
     curvature_X b.reg hx

@@ -23,8 +23,9 @@ finite equations that hold on every gauged strength disk.
   coefficients (RankDiskAxis) are proved, and the tilt law is reduced to the degree-one curl row
   (RankDiskTilt). That row (`row_one`) is proved (M244) from the physical tilt equation
   `RankDisk.tilt_center` (RankDiskFrameCurl), built on the first-order frame of the chart at the axis
-  (RankDiskFrameAxis, RankDiskFrame); the degree-≤1 entries of the reconstruction are
-  `RankDisk.matches_linear` (RankDiskFrameMatch). The cumulative reconstruction through degree four
+  (RankDiskFrameAxis, RankDiskFrame). In RankDiskReconstructLinks,
+  `RankDisk.actualShape_linear` identifies the constant and linear terms of the displacement.
+  The cumulative reconstruction through degree four
   (`reconstructed`) is reduced (M253) by an induction on the degree (RankDiskReconstructInduction,
   RankDiskReconstructStep) to six physical links on the actual jets (RankDiskReconstructLinks:
   `jet_normalized`, `jet_force`, `jet_tangent`, `jet_norm`, `jet_area`, `jet_curl`). These are

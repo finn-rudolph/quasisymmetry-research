@@ -7,7 +7,6 @@ import QS.Proofs.RankSliceEnergy
 import QS.Proofs.SliceDriftClose
 import QS.Proofs.RankSliceConic
 import QS.Proofs.RankSliceDrift
-public import QS.Proofs.RankSliceReference
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Order.Real
@@ -85,22 +84,6 @@ public theorem slice_vanishes {U Γ : Set E3} {B : E3 → E3} {p s : E3 → ℝ}
         α = 0 ∧ β = 0 ∧ γ = 0) :
     ∃ δ > 0, ∀ t : ℝ, |t| < δ → d.H (0, t) = 0 :=
   SliceDrift.Chart.vanish cov.disk rows hL hwave hind
-
-/-- The reference motion of X157 §1 on the actual axis (proved, `RankSliceReference.lean`): on the
-wave `(v, c)` the reference vector `f` of the normalized axis is constant and
-`(kL + 2A_*T)' = -f × T` with `A_* = I + v/2`. -/
-public theorem axis_reference {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}
-    (disk : RankOne.IsStrengthDisk U B p d) (rows : d.HasRows) {E v c : ℝ}
-    (hE : ∀ l, d.data.energy l = E)
-    (hw : ∀ l, deriv d.data.L₀ l = c * d.data.y l / d.data.K l - d.data.K l / 4 ∧
-      deriv d.data.y l = -c * d.data.L₀ l / d.data.K l ∧ 2 * d.data.y l = v + c / d.data.K l) :
-    ∃ f : E3, ∀ l, refVector d.data d.axis E v l = f ∧
-      HasDerivAt (fun l => d.data.k l • Frenet.binormal d.axis l +
-        (2 * (d.data.c.I + v / 2)) • deriv d.axis l) (-cross f (deriv d.axis l)) l := by
-  refine ⟨refVector d.data d.axis E v 0, fun l => ⟨?_, ?_⟩⟩
-  · exact refVector_const disk.smooth_axis disk.unit_speed rfl rfl rows.regular hE hw l
-  · rw [← refVector_const disk.smooth_axis disk.unit_speed rfl rfl rows.regular hE hw l]
-    exact hasDerivAt_screw disk.smooth_axis disk.unit_speed rfl rfl rows.regular E v l
 
 /-- A strict minimum cannot vanish on a segment of the slice, however flat it is. -/
 public theorem not_slice_vanishes {U : Set E3} {B : E3 → E3} {p : E3 → ℝ} {d : RankOne.Disk}

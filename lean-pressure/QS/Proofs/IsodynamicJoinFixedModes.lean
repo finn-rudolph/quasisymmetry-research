@@ -4,7 +4,8 @@ public import QS.Statements.IsodynamicJoinFixedModes
 import QS.Statements.IsodynamicJoinInputs
 import QS.Proofs.IsodynamicJoinInputs
 import QS.Proofs.IsodynamicFixedModesCore
-import QS.Proofs.IsodynamicZeroJoinModes
+import QS.Proofs.IsodynamicJoinGlue
+import QS.Proofs.ZeroJoinFixed
 import QS.Proofs.ZeroJoinSlab
 import QS.Proofs.ZeroJoinTorus
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
@@ -68,17 +69,17 @@ theorem collar_profile (core : d.Core) (hc : d.Center c) (ha : d.Adapted α U)
     ∃ r > 0, ∀ x ∈ cthickening r d.S, α (d.mean x) = α' (d.mean x) := by
   obtain ⟨x₀, hx₀⟩ := hne
   obtain ⟨δ, hδ, hαα⟩ := profile_eq_near core hc ha ha' hx₀
-  have hS := IsoZeroJoin.compact core
+  have hS := IsoJoin.compact core
   have hV : IsOpen d.V := core.band.label.isOpen
   obtain ⟨r₁, hr₁, hr₁V⟩ := hS.exists_cthickening_subset_open hV fun x hx => hx.1
   have hcont : ContinuousOn (orbitMean d.o d.e d.Ψ) (thickening r₁ d.S) :=
     continuousOn_orbitMean core.unit core.action.primitive.smooth.continuousOn
-      (IsoZeroJoin.leaf_rotates core) hr₁V
+      (IsoJoin.rotates core) hr₁V
   have hO : IsOpen (thickening r₁ d.S ∩ orbitMean d.o d.e d.Ψ ⁻¹' ball c δ) :=
     hcont.isOpen_inter_preimage isOpen_thickening isOpen_ball
   have hSO : d.S ⊆ thickening r₁ d.S ∩ orbitMean d.o d.e d.Ψ ⁻¹' ball c δ := fun x hx =>
     ⟨self_subset_thickening hr₁ _ hx, by
-      rw [mem_preimage, orbitMean_eq_of_const (IsoZeroJoin.leaf_rotates core) hc hx]
+      rw [mem_preimage, orbitMean_eq_of_const (IsoJoin.rotates core) hc hx]
       exact mem_ball_self hδ⟩
   obtain ⟨r, hr, hrO⟩ := hS.exists_cthickening_subset_open hO hSO
   refine ⟨r, hr, fun x hx => hαα _ ?_⟩
@@ -90,7 +91,7 @@ theorem modeSize_eq (core : d.Core) {r : ℝ}
     (hsame : ∀ x ∈ cthickening r d.S, α (d.mean x) = α' (d.mean x)) {x : E3}
     (hx : x ∈ cthickening r d.S) (n : ℤ) : d.modeSize α x n = d.modeSize α' x n := by
   have horb : ∀ φ, rotatePoint d.o d.e φ x ∈ cthickening r d.S :=
-    rotatePoint_mem_cthickening core.unit (IsoZeroJoin.leaf_rotates core) hx
+    rotatePoint_mem_cthickening core.unit (IsoJoin.rotates core) hx
   have hL : ∀ φ, d.L α (rotatePoint d.o d.e φ x) = d.L α' (rotatePoint d.o d.e φ x) :=
     fun φ => by simp only [IsoJoin.L, IsoJoin.Astar, hsame _ (horb φ)]
   have hy : d.mode (d.y α) x n = d.mode (d.y α') x n := by
@@ -123,7 +124,7 @@ public theorem QS.IsodynamicJoinFixedModes.proof : QS.IsodynamicJoinFixedModes :
   obtain ⟨r₂, hr₂, H⟩ := QS.IsoFixedModes.core ok hA hc ha' hin
   obtain ⟨r₃, hr₃, hsame⟩ := QS.IsoFixedModes.collar_profile core hc ha ha' hne
   obtain ⟨r₄, hr₄, hr₄U⟩ :=
-    (QS.IsoZeroJoin.compact core).exists_cthickening_subset_open ha.isOpen ha.inside
+    (QS.IsoJoin.compact core).exists_cthickening_subset_open ha.isOpen ha.inside
   refine ⟨min r₂ (min r₃ r₄), lt_min hr₂ (lt_min hr₃ hr₄), fun r hr => ⟨?_, ?_⟩⟩
   · exact (Metric.cthickening_mono
       (hr.2.trans ((min_le_right _ _).trans (min_le_right _ _))) _).trans hr₄U

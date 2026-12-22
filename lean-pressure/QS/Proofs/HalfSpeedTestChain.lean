@@ -10,9 +10,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
-/-! The arithmetic end of X313's half-speed ending (box 23H), in A, ω, I. From M279
-(`QS/Proofs/Projected{HalfCert,HalfChain}.lean` on branch M279 at cabacb1, ACCEPTED in
-`swarm/M279/REVIEW.md` item 8), merged into one module by M330.
+/-! Arithmetic of X313's half-speed test (23H) in A, ω, I.
+The equation B = 0 supplies the relation for eliminating ω².
 
 * `no_zeroH`: X313's certificate half (`QS.Data.HalfSpeedTestCert`): for `A > 1` the three lowered
   inputs in `A, r` have no common zero; the target `A²(A²-1)²(36A²+25)` is positive.

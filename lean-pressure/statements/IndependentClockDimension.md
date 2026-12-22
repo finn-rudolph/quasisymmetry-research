@@ -12,7 +12,7 @@ The clock normalization is [X161, lines 9–25](../../swarm/X161/theorem.md#L9).
 
 ## Data for 27 and 28
 
-Use the [real Taylor data of 24](ActiveClockField.md#real-taylor-data-for-24-and-25)
+Use the [real Taylor data of 24](ActiveClockField.md#real-taylor-data)
 at any center $s$ in an open arclength set. Thus $k>0$, $\tau$ and
 $\sigma$ are smooth real curvature, torsion and tilt. Use one set of
 [19's real profile coefficients and gauges](PressureRows.md#the-data-and-source-polynomials)

@@ -11,11 +11,13 @@ import Mathlib.Tactic.Ring
 
 @[expose] public section
 namespace QS.Meridian.High.Point
+
+variable {A₀ : ℝ}
 open Set
 open scoped ContDiff
 noncomputable section
 
-variable (b : Point)
+variable (b : Point A₀)
 
 def r := b.ofFun b.reg.smooth_rho
 def speed := b.ofFun b.reg.smooth_b
@@ -52,9 +54,6 @@ theorem rI : b.Rel b.data.I b.f.Iprime := by
   have hr := (b.reg.rho_pos hx).ne'
   have hb := (b.reg.b_pos hx).ne'
   field_simp
-
-theorem inv_r : b.ri*b.r = 1 :=
-  (b.rri.mul b.rr).same Rel.one fun _ hx => inv_mul_cancel₀ (b.reg.rho_pos hx).ne'
 
 theorem inv_C : b.data.I*b.C = 1 := by
   refine (b.rI.mul b.rC).same Rel.one ?_

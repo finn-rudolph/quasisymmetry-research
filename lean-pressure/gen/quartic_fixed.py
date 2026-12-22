@@ -1,4 +1,4 @@
-"""Proof generator for the X85 pressure polynomials in companion 23.
+"""Proof generator for the X85 pressure polynomials at fixed curvature (23K).
 
 Run swarm/sw run X254 lean-pressure/gen/quartic_fixed.py from the repository root.
 Uses the M205 and M213 table producers unchanged. Every checkpoint is

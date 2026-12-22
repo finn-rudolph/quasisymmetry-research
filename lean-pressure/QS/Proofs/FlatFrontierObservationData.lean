@@ -90,18 +90,4 @@ structure Reduced (d : FlatCollar) (ε₀ : ℝ) (G : E3 → E3) (k' : ℤ × �
       ‖iteratedFDeriv ℝ a (fun z k => W.B i r n z k / modeMu r n ^ (i.val + 2) -
         d.obsLeading θ γ i.val r z k) y‖ ≤ C / (Real.sqrt |(n : ℝ)| * slopeNorm r)
 
-/-- O.2, the consequence of eliminating U at m. Only the coefficients need differentiated
-convergence in (20). The values of the residual are used on the matching component. -/
-def Eliminated (d : FlatCollar) (ε₀ : ℝ) (G : E3 → E3) (k' : ℤ × ℤ) (θ γ : ℝ × ℝ → ℝ)
-    (m : ℝ) : Prop :=
-  ∃ ε₁ ∈ Ioc 0 ε₀, ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧ ∃ B : ℝ → ℤ → ℝ → Fin 3 → ℂ,
-    (∀ (r : ℝ) (n : ℤ), n ≠ 0 → (N : ℝ) ≤ |(n : ℝ)| → ∀ ψ ∈ Icc 0 ε₁,
-      ContDiffAt ℝ ∞ (B r n) ψ ∧ ∀ a ≤ 18,
-      ‖iteratedDeriv a (fun z => B r n z - d.obsLeading θ γ 6 r (z, m)) ψ‖ ≤
-        C / (Real.sqrt |(n : ℝ)| * slopeNorm r)) ∧
-    ∀ (a : ℕ) (δ : ℝ), 0 < δ → δ < 1 → ∃ K : ℝ, 0 < K ∧ ∃ η ∈ Ioc 0 ε₁,
-      ∀ τ ∈ Ioc 0 η, ∀ J r, d.IsSlopeComponent ε₀ k' J r → ∀ n : ℤ,
-        n ≠ 0 → (N : ℝ) ≤ |(n : ℝ)| → ∀ ψ ∈ J ∩ Icc 0 τ,
-          |(n : ℝ)| ^ a * ‖B r n ψ ⬝ᵥ d.obsV G r n (ψ, m)‖ ≤ K * d.F τ ^ (2 - δ)
-
 end QS.FlatCollar

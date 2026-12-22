@@ -83,11 +83,6 @@ theorem bq : B ⬝ᵥ Q = 0 := by rw [h.q,dot_self_cross]
 theorem qq : Q ⬝ᵥ Q = w := by
   rw [h.q,cross_dot_cross,h.bb,h.vv,h.bv]
   ring
-theorem cross_vq : V ⨯₃ Q = B := by
-  rw [h.q,cross_cross_eq_smul_sub_smul',h.vv,h.bv,one_smul,zero_smul,sub_zero]
-theorem cross_bq : B ⨯₃ Q = -(w • V) := by
-  rw [h.q,cross_cross_eq_smul_sub_smul',h.bv,h.bb,zero_smul,zero_sub]
-
 theorem split (K L : Vec R) :
     K ⬝ᵥ L = (V ⬝ᵥ K)*(V ⬝ᵥ L) + n*(Q ⬝ᵥ K)*(Q ⬝ᵥ L) + n*(B ⬝ᵥ K)*(B ⬝ᵥ L) := by
   have he := cross_dot_cross Q K Q L

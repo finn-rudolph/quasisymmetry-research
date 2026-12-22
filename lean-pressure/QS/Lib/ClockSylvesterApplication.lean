@@ -5,7 +5,7 @@ public import QS.Lib.ClockProfileShared
 import QS.Lib.ClockSylvesterSound
 import QS.Data.ClockSylvesterTests
 
-/-! The two mixed-profile projections for statement 25.
+/-! The two mixed-profile projections for 25E and 25C.
 The checks in QS.Data.ClockSylvesterTests use gen/clock_sylvester.py
 for polynomial witnesses. Kind.tests.projection connects each of the
 six checks to the matrix and the asserted exclusion. -/

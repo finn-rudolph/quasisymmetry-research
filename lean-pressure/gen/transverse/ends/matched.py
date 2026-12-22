@@ -105,13 +105,20 @@ def mul(seq):return fold(seq,lambda a,b:'('+a+'.mul '+b+')')
 def wt(k):
     return '(d.wC '+k+')' if k.startswith('(') else ('(d.w'+k[1:]+'.diff d)' if deriv(k) else 'd.w'+k)
 def total(k):return 0 if k.startswith('(') else ds[k]
+# Record which bounds the trim proofs use. A product can use either
+# a bound on a whole row or bounds on individual homogeneous pieces.
 caps=defaultdict(set)
+whole_bounds=set()
+piece_bounds=set()
+def product_bound(tags):
+    whole_bounds.update(n.removeprefix('D') for n in tags if n.removeprefix('D') in rs)
+    return mul([wt(n) for n in tags])
 def cutname(k,c):
     return 'trim'+k+'_'+indexcap(c)
 def trim(tags,c):
     high=sum(total(n) for n in tags)
     if high<c:
-        return '('+mul([wt(n) for n in tags])+'.drop ('+str(c)+') (by decide))'
+        return '('+product_bound(tags)+'.drop ('+str(c)+') (by decide))'
     k=tags[0]
     rest=tags[1:]
     h=total(k)
@@ -125,8 +132,9 @@ def trim(tags,c):
     call='d.'+cutname(k,low)
     if not rest:return call
     opts=[j for j in levels(k) if j>=low]
+    piece_bounds.update(name(k[n:],j+n) for j in opts)
     blocks=['(('+trim(rest,c-j)+'.left '+hpart(k,j)+').weaken ('+str(c)+') (by decide))' for j in opts]
-    return '('+call+'.expandAt '+mul([wt(n) for n in rest])+' ('+str(c)+') (by decide) '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
+    return '('+call+'.expandAt '+product_bound(rest)+' ('+str(c)+') (by decide) '+fold(blocks,lambda a,b:'(Trim.split '+a+' '+b+')')+')'
 proofs={}
 for k in req:
     proofs[k]=add(['('+trim([v]+n,req[k])+'.weaken ('+str(req[k])+') (by decide))' for m,c in rs[k].terms() for v,n in [mixterm(m,c)]])
@@ -164,6 +172,11 @@ def leftmul(ts):
 
 def prove(k):
     inp,pr,ns=inpDefs(k)
+    # A full weight estimate needs every piece. Relaxing to a higher
+    # cutoff needs only the pieces discarded by that cut.
+    for j in ps[k]:
+        if k in whole_bounds or any(j<c+deriv(n) for n in used[k] for c in caps[n]):
+            piece_bounds.add(name(k,j))
     cs0=split(cs[k],ds)
     s=pre
     for j,y in ps[k].items():
@@ -193,7 +206,8 @@ set_option maxRecDepth 16384 in
   {eq}
 
 """
-        if f and k[0]!='R':
+        if f and t in piece_bounds:
+            piece_bounds.update(ns[j])
             s+=f"""{beat(max(2,len(pr[j])//12),'propagate bounds for the retained homogeneous products')}theorem bound{t} :
     Weight z s J ({j}) ({t} z) := by
   rw [← d.eq_{n}]
@@ -221,7 +235,8 @@ set_option maxRecDepth 16384 in
 """
     if k[0]=='R':return s+'end Survey\n'
     high=ds[k]
-    s+=f"""theorem w{k} : Weight z s J ({high}) z.{k} :=
+    if k in whole_bounds:
+        s+=f"""theorem w{k} : Weight z s J ({high}) z.{k} :=
   d.main{k}.total {add(['('+hpart(k,j)+'.lift ('+str(high)+') (by decide))' for j in ps[k]])} (by decide)
 
 """
@@ -249,10 +264,11 @@ set_option maxRecDepth 16384 in
     return s+'end Survey\n'
 
 def build():
+    # Propagate demand for product bounds back to earlier disk degrees.
+    texts={k:prove(k) for k in reversed(rs) if k in req}
     prev='Budget'
     for k in rs:
         if k not in req:continue
-        txt=prove(k)
         tag='Slice'+k
-        emit(tag,prev,'Keep exactly the required homogeneous parts of '+k+'.',txt)
+        emit(tag,prev,'Keep exactly the required homogeneous parts of '+k+'.',texts[k])
         prev=tag

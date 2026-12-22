@@ -7,7 +7,7 @@ public import QS.Proofs.ClockDiskInput
 public import QS.Proofs.ClockDiskInputCurve
 import Mathlib.Tactic.Ring
 
-/-! Common inputs for the A, B and D calculations of statement 25.
+/-! Common inputs for the clock conics of 25E and 25C.
 With H = 1/k the bounded chart uses h = H². Extracting the common h
 from the h⁴ row leaves exactly the H⁶ factor of the divergent chart.
 Only the cubic increments have been moved to the other side. -/

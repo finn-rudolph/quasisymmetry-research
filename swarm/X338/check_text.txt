@@ -1,0 +1,53 @@
+Pressure package at 773661ff47bf52fbf17bd53dcc01ccfddecb129c, tree 1309459e14429a8ad55ff5ca436d4c723731e1c7
+SW_MEM_GB=4 swarm/sw run X338 -u swarm/X338/check_text.py
+2d83f866f8e397a447937f3050e46d3a88867ba8d3f72929d2edc8fcfc71d9a9  swarm/X338/check_text.py
+Compared with 022611c18aff0e090de547e48bba0f1b0f27d849
+4647 project files and 13 auxiliary Lean files, same paths and code
+192 frozen files byte-identical
+44 comment-only changes
+  QS/Data/PressureQuarticDataA.lean
+  QS/Data/PressureQuarticDataB.lean
+  QS/Data/PressureQuarticDataE.lean
+  QS/Data/PressureQuarticDataS.lean
+  QS/Data/PressureQuarticDataWv.lean
+  QS/Data/PressureQuarticKeyDataM.lean
+  QS/Data/PressureQuarticKeyDataP.lean
+  QS/Data/PressureQuarticKeyDataX.lean
+  QS/Data/QuarticExample.lean
+  QS/Data/RowLiftLauC.lean
+  QS/Data/RowLiftLauM.lean
+  QS/Data/RowLiftLauN.lean
+  QS/Lib/CertLayout.lean
+  QS/Lib/CertProducts.lean
+  QS/Lib/CertStep.lean
+  QS/Lib/ConicChart.lean
+  QS/Lib/ConicColumns.lean
+  QS/Lib/ConicOrbit.lean
+  QS/Lib/PressureInputIdentification.lean
+  QS/Lib/PressureQuarticChain.lean
+  QS/Lib/PressureQuarticKeyChecks.lean
+  QS/Lib/PressureRowModel.lean
+  QS/Lib/PressureRowModelRows.lean
+  QS/Lib/RankDiskPhysical.lean
+  QS/Lib/RankDiskReconstructLinks.lean
+  QS/Proofs/ClockTurnExample.lean
+  QS/Proofs/FillingBandExamples.lean
+  QS/Proofs/FullSpeedTestChain.lean
+  QS/Proofs/HalfSpeedTestChain.lean
+  QS/Proofs/MomentAssembly.lean
+  QS/Proofs/PeriodicMomentMixedArc.lean
+  QS/Proofs/PreferredHelicity.lean
+  QS/Proofs/QuarticExampleHelix.lean
+  QS/Proofs/QuasisymmetricMarking_witness.lean
+  QS/Proofs/Rigidity.lean
+  QS/Proofs/RigidityAssembly.lean
+  QS/Proofs/ThirdSpeedExclusionChain.lean
+  QS/Tests/DiskInterfaces.lean
+  cert/M213/Baseline.lean
+  cert/M213/StageA.lean
+  cert/M213/StageB.lean
+  cert/M213/StagePvWL.lean
+  cert/M213/StagePvWN.lean
+  cert/M220/RouteM213.lean
+Step 1 passed, 396 register hashes and 157 embedded digests match
+Step 2 passed, 4647 files, 0 forbidden hits

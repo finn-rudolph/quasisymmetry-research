@@ -18,7 +18,6 @@ import Mathlib.Tactic.Ring
   `F(X)` (`deg = deg num - deg denom`).
 * `exists_isOrder_pole`: if `z ∈ K` is transcendental over a field `k` (any `k`-algebra structure
   on `K`), some order of `K` is trivial on `k` and has `ord z = -1`.
-* `exists_isOrder_zero`: likewise with `ord (z - c) = 1` for a given `c ∈ k`.
 * `IsOrder.ord_aeval`: an order trivial on `k` with `ord z = -1` is `-deg` on `k[z]`, so its
   restriction to `k(z)` is the order at infinity (and `k[z] → K` is injective).
 * `IsOrder.ge_sum`: a finite sum of elements of order `≥ q` has order `≥ q`.
@@ -72,27 +71,6 @@ theorem exists_isOrder_pole {k : Type*} [Field k] [Algebra k K] {z : K}
   · have e : φ RatFunc.X = z := by rw [← RatFunc.algebraMap_X, hφp, aeval_X]
     rw [← e, hext _ RatFunc.X_ne_zero, RatFunc.intDegree_X]
     simp
-
-/-- **A zero at a finite point.** If `z` is transcendental over `k` and `c ∈ k`, some order of
-`K` is trivial on `k` and has `ord (z - c) = 1` (the pole of `(z - c)⁻¹`). -/
-theorem exists_isOrder_zero {k : Type*} [Field k] [Algebra k K] {z : K}
-    (hz : Transcendental k z) (c : k) :
-    ∃ ord : K → ℚ, IsOrder ord ∧ (∀ c : k, c ≠ 0 → ord (algebraMap k K c) = 0) ∧
-      ord (z - algebraMap k K c) = 1 := by
-  have h0 : z - algebraMap k K c ≠ 0 := by
-    intro h0
-    apply hz
-    rw [sub_eq_zero.mp h0]
-    exact isAlgebraic_algebraMap c
-  have hz' : Transcendental k (z - algebraMap k K c)⁻¹ := by
-    intro h
-    apply hz
-    have h1 := (IsAlgebraic.inv_iff.mp h).add (isAlgebraic_algebraMap (A := K) c)
-    rwa [sub_add_cancel] at h1
-  obtain ⟨ord, ho, hk, h1⟩ := exists_isOrder_pole hz'
-  refine ⟨ord, ho, hk, ?_⟩
-  rw [ho.inv h0] at h1
-  linarith
 
 namespace IsOrder
 

@@ -775,20 +775,6 @@ theorem rep_hc {m n' : ℕ} (h : Rep x J n f t) (hm : m ≤ n) :
     refine ((h l hl).hc (n' := n') hm).trans fun i j _ => ?_
     rw [coeff_hc_key, coeff_tpoly_hcT]
 
-theorem rep_through {m n' : ℕ} (h : Rep x J n f t) (hm : m ≤ n) :
-    Rep x J n' (Pressure.through f m) (throughO m t) := by
-  rcases t with _ | ⟨N, T⟩
-  · trivial
-  · intro l hl i j _
-    rw [coeff_tpoly_thT, Pressure.through, map_sum, Finset.mul_sum, coeff_sum]
-    simp only [Pressure.degreePart, evl_hc, ← homogeneousComponent_C_mul, coeff_hc_key]
-    rw [Finset.sum_ite_eq]
-    simp only [Finset.mem_range]
-    by_cases hij : i + j ≤ m
-    · rw [ite_eq_left (by omega), ite_eq_left hij]
-      exact h l hl i j (by omega)
-    · rw [ite_eq_right (by omega), ite_eq_right hij]
-
 theorem rep_axial {N : ℕ} {P : CPoly} {c : ℝ → ℝ} (hc : ∀ l ∈ J, (N : ℝ) * c l = val x l P) :
     Rep x J n (Pressure.axial c) (cstO N P) := by
   intro l hl
@@ -1072,8 +1058,6 @@ theorem rep_lowZero {m : ℕ} (h : LowZero m f) (hm : n < m) : Rep x J n f zeroO
   intro l _ i j hij
   rw [coeff_C_mul, coeff_evl, h i j (by omega)]
   simp
-
-theorem Rep.of_tab {t' : OTab} (h : Rep x J n f t) (e : t = t') : Rep x J n f t' := e ▸ h
 
 end More
 

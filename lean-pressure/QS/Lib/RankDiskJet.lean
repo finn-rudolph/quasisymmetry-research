@@ -208,7 +208,6 @@ theorem deriv_one_fun : deriv (1 : ℝ → ℝ) = 0 := by
 theorem deriv_zero_fun : deriv (0 : ℝ → ℝ) = 0 := by
   funext x; exact deriv_const x 0
 
-
 theorem cf_natCast (n : ℕ) (i j : ℕ) :
     coeff (n : Poly) i j = if i = 0 ∧ j = 0 then (n : ℝ → ℝ) else 0 := by
   rw [← map_natCast (C : (ℝ → ℝ) →+* Poly) n]; exact cf_C _ i j
@@ -229,41 +228,6 @@ theorem fin2_ext_iff (s t : Fin 2 →₀ ℕ) : s = t ↔ s 0 = t 0 ∧ s 1 = t 
   constructor
   · rintro rfl; exact ⟨rfl, rfl⟩
   · rintro ⟨h0, h1⟩; ext a; fin_cases a <;> assumption
-
-/-- A homogeneous quadratic is determined by its three coefficients. -/
-theorem homog2_eq (P : Poly) (h1 : HighOrder 2 P) (h2 : LowDeg 2 P) :
-    P = axial (coeff P 2 0) * u ^ 2 + axial (coeff P 1 1) * u * v + axial (coeff P 0 2) * v ^ 2 := by
-  classical
-  have hu2 : u ^ 2 = monomial (Finsupp.single 0 2) (1 : ℝ → ℝ) := by
-    rw [u, X_pow_eq_monomial]
-  have hv2 : v ^ 2 = monomial (Finsupp.single 1 2) (1 : ℝ → ℝ) := by
-    rw [v, X_pow_eq_monomial]
-  have huv : axial (coeff P 1 1) * u * v =
-      C (coeff P 1 1) * monomial (Finsupp.single 0 1 + Finsupp.single 1 1) (1 : ℝ → ℝ) := by
-    rw [mul_assoc, u, v, axial]; congr 1; rw [X, X, monomial_mul, mul_one]
-  rw [hu2, hv2, huv]
-  ext e : 1
-  rw [MvPolynomial.coeff_add, MvPolynomial.coeff_add, axial, axial, coeff_monomial_mul,
-    coeff_monomial_mul, coeff_monomial_mul]
-  rw [finsupp_fin2 e]
-  set a := e 0
-  set b := e 1
-  by_cases hd : a + b = 2
-  · have : a = 0 ∧ b = 2 ∨ a = 1 ∧ b = 1 ∨ a = 2 ∧ b = 0 := by omega
-    rcases this with ⟨ha, hb⟩ | ⟨ha, hb⟩ | ⟨ha, hb⟩ <;> rw [ha, hb] <;>
-      simp [coeff, fin2_ext_iff]
-  · have hz : P.coeff (Finsupp.single 0 a + Finsupp.single 1 b) = 0 := by
-      rcases Nat.lt_or_gt_of_ne hd with h | h
-      · exact h1 _ (by rw [degree_single_add_single]; exact h)
-      · exact h2 _ (by rw [degree_single_add_single]; exact h)
-    rw [hz]
-    have ne : ∀ s : Fin 2 →₀ ℕ, s.degree = 2 → s ≠ Finsupp.single 0 a + Finsupp.single 1 b := by
-      intro s hs h
-      rw [h, degree_single_add_single] at hs
-      exact hd hs
-    rw [if_neg (ne _ (by simp)), if_neg (ne _ (by rw [degree_single_add_single])),
-      if_neg (ne _ (by simp))]
-    simp
 
 /-- The coefficient rules for `simp`. -/
 theorem cf_du_10 (P : Poly) : coeff (du P) 0 0 = coeff P 1 0 := by

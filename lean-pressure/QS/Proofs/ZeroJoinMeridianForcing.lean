@@ -29,7 +29,8 @@ namespace Controlled
 
 theorem of_jets (hg : ContDiffOn ℝ ∞ g U)
     (hj : ∀ j : ℕ, Order D F a (iteratedFDeriv ℝ j g)) : Controlled U D F a g :=
-  ⟨hg, by simpa only [Order, Bound, norm_iteratedFDeriv_zero] using hj 0⟩
+  ⟨hg, by simpa only [Order, Bound, JoinInterpolation.Single.Bound,
+    norm_iteratedFDeriv_zero] using hj 0⟩
 
 theorem jets (hg : Controlled U D F a g) (hs : Slabs S C U D) (hf : Rapid F) (j : ℕ) :
     Order D F a (iteratedFDeriv ℝ j g) := hs.jets hf j hg.smooth hg.bound

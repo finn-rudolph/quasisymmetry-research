@@ -34,8 +34,7 @@ uses them on leaves of constant strength.
 
 The leaf avoids the rotation line by a half-turn argument (`PreferredLeaf_offAxis`).
 For the meridian, `PreferredAtlas.move_of` transports a small normal circle through
-the joint atlas of 01. The winding stays +1 by `PreferredWinding_transfer`.
-The independent planar result is `QS.PlaneMeridian_plane` in `QS.Proofs.PlaneMeridian`. -/
+the joint atlas of 01. The winding stays +1 by `PreferredWinding_transfer`. -/
 
 namespace QS
 

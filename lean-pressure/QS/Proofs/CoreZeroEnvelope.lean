@@ -67,10 +67,6 @@ theorem Data.pos (h : a.Data C) : 0 < C := zero_lt_one.trans_le h.large
 theorem Data.rad (h : a.Data C) (hv : v ∈ a.labels) : 0 < a.r v :=
   (h.dist true v hv).1.trans_le (h.dist true v hv).2
 
-theorem Data.score_nn (h : a.Data C) (hK : 1 ≤ K) (i : Bool) (hv : v ∈ a.labels) :
-    0 ≤ a.score K i v :=
-  add_nonneg (h.nn i v hv).1 (mul_nonneg (zero_le_one.trans hK) (h.nn i v hv).2.1)
-
 theorem Data.dom (h : a.Data C) (hK : 1 ≤ K) (i : Bool) (hv : v ∈ a.labels) :
     a.j i v + a.d i v ≤ a.score K i v :=
   add_le_add le_rfl (le_mul_of_one_le_left (h.nn i v hv).2.1 hK)

@@ -69,16 +69,6 @@ theorem kK (z : E3) (hz : z ∈ W) : fderiv ℝ K z (K z) =
     fderiv_fun_sub (j.diff j.lSmooth hz) (j.diff j.τSmooth hz), sub_apply]
   module
 
-/-- If `K` is a gradient then `Tλ = 0` follows from the frame alone. -/
-theorem twist_constant (hz : z ∈ W)
-    (hs : inner ℝ (fderiv ℝ K z (K z)) (V z) = inner ℝ (fderiv ℝ K z (V z)) (K z)) :
-    D T l z = 0 := by
-  have hvk : inner ℝ (V z) (K z) = 0 := by rw [real_inner_comm, j.k_dot_v]
-  rw [j.kK z hz, j.vK z hz] at hs
-  simp only [inner_add_left, real_inner_smul_left, j.k_dot_v, j.t_dot_v, j.v_dot_v hz,
-    j.k_dot_k, j.orth z hz, hvk, mul_zero, add_zero, zero_add, add_mul] at hs
-  exact (mul_eq_zero.mp (add_left_cancel (hs.trans (add_zero _).symm))).resolve_right (j.wNe z hz)
-
 private theorem cross_deriv (hz : z ∈ W) (u : E3) :
     fderiv ℝ V z u = cross (T z) (fderiv ℝ K z u) + cross (fderiv ℝ T z u) (K z) := by
   obtain ⟨F, hF, he⟩ := hasFDerivAt_cross (j.dt hz).hasFDerivAt (j.dk hz).hasFDerivAt

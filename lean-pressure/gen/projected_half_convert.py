@@ -1,7 +1,7 @@
-"""X313's half-speed conversion (certificates.py `half`, `bivar`) as kernel data. From M279 (branch M279
-at cabacb1), harvested by M330: the regular B test `Breg` = 1440·B (X313 projection.py) is defined here (it
-was read from the 19π evaluator). M330 after its review (REVIEW_1.md item 2): the multiplier N of the raw
-input is one monomial and the elimination is gen/projected_bivar.py, shared with the 26C conversion.
+"""X313's half-speed conversion (certificates.py `half`, `bivar`) as kernel data.
+Define the regular test `Breg` = 1440·B using X313's `project`.
+The multiplier N of the raw input is one monomial. The 26C conversion uses
+the same elimination in gen/projected_bivar.py.
 
 From the repository root, after gen/projected_cert.py:
   PYTHONDONTWRITEBYTECODE=1 swarm/sw run M330 -u lean-pressure/gen/projected_half_convert.py \
@@ -30,12 +30,12 @@ from projected_common import (SHA, DATA, x313, lower, project, add, scale, mono,
                               from_flint, lean_poly, iV)
 
 OUT = DATA / 'HalfSpeedTestConvert.lean'
-BSCALE = 1440   # the evaluator's scale D of X313's regular B (gen/projected_eval.py)
+BSCALE = 1440   # integer scale for the regular B
 NAMES = ['Q', 'M', 'P']
 
 
 def regular_B():
-    """X313's regular half-speed B (certificates.py `project`, as gen/projected_eval.py `reference`)."""
+    """X313's regular half-speed B (certificates.py `project`)."""
     p = lower(2)
     return from_flint(p, project(p)['B'])
 

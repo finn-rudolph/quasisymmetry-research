@@ -1,0 +1,21 @@
+    235 1294785 lean-pressure/scratch/X336prior.txt
+e6cc76230f8d6fc222c51e73516b592d4e92833a2659e61e148a0b4ff76d8fb6  lean-pressure/scratch/X336prior.txt
+    235 1294785 lean-pressure/scratch/X336now.txt
+e6cc76230f8d6fc222c51e73516b592d4e92833a2659e61e148a0b4ff76d8fb6  lean-pressure/scratch/X336now.txt
+OTHER QS.PressureInput.Ins
+OTHER QS.PressureInput.Ins.mk
+OTHER QS.PressureInput.PIns
+OTHER QS.PressureInput.PIns.mk
+OTHER QS.PressureInput.TTab
+OTHER QS.PressureInput.TTab.mk
+OTHER QS.PressureQuartic.QIns
+OTHER QS.PressureQuartic.QIns.mk
+OTHER QS.QuarticExample.Scaled
+OTHER QS.QuarticExample.Scaled.mk
+RED QS.ClockQuadraticExample.check
+RED QS.Quartic.Ellipse.consts
+RED QS.Quartic.Ellipse.rates
+RED QS.Quartic.Ellipse.sig
+RED QS.Quartic.Ellipse.tau
+RED QS.Quartic.Ellipse.tau.match_1
+Same project names, types and bodies after stripping macro scopes on binders.

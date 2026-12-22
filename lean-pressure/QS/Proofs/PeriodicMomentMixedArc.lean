@@ -20,12 +20,11 @@ import Mathlib.Tactic.Ring
 
 /-! The mixed arc of companion 10 (X156/rigidity §§2–5): an open interval on which `x y ≠ 0`.
 
-The step `mixed_arc_S_const` (X156 §§2–4): with a nonconstant forcing polynomial the first
-moment `S` is constant on a mixed arc. Following M207's reviewed proposal (lane M212) it is
-`mixed_arc_S_const_of_formal` (`QS/Proofs/TaylorFieldMixedArc.lean`), which reads `S'` at every
-center of the arc off one formal lemma in `ℝ⟦X⟧`; M204's two analytic open lemmas
-(`mixed_arc_dependent`, `mixed_arc_S_const_of_dependent`) are retired. The exclusion of the
-arc once `S` is constant (X156 §5 "A mixed arc") is proved here, by a route uniform in `p₃`:
+With a nonconstant forcing polynomial the first moment `S` is constant on a mixed arc
+(`mixed_arc_S_const`, X156 §§2–4). The proof uses `mixed_arc_S_const_of_formal` in
+`QS/Proofs/TaylorFieldMixedArc.lean`, which computes `S'` at every center of the arc
+from one formal lemma in `ℝ⟦X⟧`. Once `S` is constant, the following argument
+excludes the arc uniformly in `p₃` (X156 §5, "A mixed arc").
 `F = w(2Ey - S)` has vanishing Wronskian with `r`, so `F = c r` and `x' = -w/4 + c y/w`,
 `y' = -c x/w`; then `h = 2y - c/w` is constant, `m' = ν(h + cν)` with `ν = 1/w`, and
 `m'² + ν'² = 4Eν² - ν`. The first row gives `Π = p₁ + 2p₂m + p₃(m² + ν²) - αν = 0`.

@@ -11,7 +11,7 @@ and [X158, Lemma L](../../swarm/X158/places.md), part of
 
 ## Theorem
 
-Use the [smooth real arclength data of 20](ParticularAlgebraicity.md#arclength-data-for-2023)
+Use the [smooth real arclength data of 20](ParticularAlgebraicity.md#arclength-data)
 on a nonempty connected open interval $J$. Assume a
 [conic of type $a$](ThirdSpeedExclusion.md#conics-and-lower-waves-d1-and-d2),
 with $a\in\{1,2,4/3\}$ and $n=a\omega$. Suppose the linear pair vanishes
@@ -28,9 +28,9 @@ $a=n/\omega$ and $\rho=1/a$. In type 2 both indices pass this test.
 
 ## Witnesses
 
-The [active quadratic example of 25](ClockCurveExclusion.md#witness) on
+The [active quadratic of 29′](PressureP5Rigidity.md#active-quadratic) on
 the real line has type 1, an active quadratic and both quartics, and satisfies
-$C_{43}=0$ as part of P5. The [first cubic of 26](CubicFirstExclusion.md#witnesses)
+$C_{43}=0$ as part of P5. The [cubic example of 26′](CubicFirstConic.md#witnesses)
 gives type 2 data satisfying the equation with the index-one cubic active.
 The [type $4/3$ control of 25C](CubicPairConic.md#witness) satisfies
 the equation with the index-three cubic active.

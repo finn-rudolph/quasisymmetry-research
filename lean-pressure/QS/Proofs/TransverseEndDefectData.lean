@@ -36,9 +36,6 @@ theorem jetsA (n : ℕ) : s.Top (z.D^[n] z.defA) (a+n*1) (nominal 1 a Y A n) :=
 theorem jetsX (n : ℕ) : s.Top (z.D^[n] (z.D z.X)) (0+n*1) (nominal 1 0 Y (X^2) n) :=
   f.data.jets (f.data.closed _ f.data.X) f.derivative n
 
-theorem jetsT (n : ℕ) : s.Top (z.D^[n] z.T) (0+n*1) (nominal 1 0 Y T n) :=
-  f.data.jets f.data.T f.spin n
-
 end FastData
 
 end
