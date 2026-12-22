@@ -4,9 +4,11 @@
 # With "audit", the package's own check.sh follows the timed build in the same project: it builds all of QS and
 # checks the register and the axioms of every statement. The archive then needs lean/check.{py,sh} and lean/check_tests.
 # Runs from the cluster checkout. The archive is ../in/ORCH-<tag>-<rev>.tar (git archive <rev> lean-pressure).
-# Only Mathlib is prebuilt (its package directory is linked). A fresh project per Slurm job in
-# ~/orcd/pool/orch/out/ORCH/<tag>/project-<job>. A restart after preemption continues in it and says so: its
-# wall time then is not that of one clean build. Lake builds as many modules at a time as the job has cores.
+# Only Mathlib is prebuilt. The toolchain, Mathlib and the project are on the node's local storage (/tmp, in memory:
+# about 30 GB of the job's own): over NFS the workers spend 3-13% of their time on the CPU (measured 21 Dec).
+# The build is saved every 15 min and at the end to ~/orcd/pool/orch/out/ORCH/<tag>/project-<job>. A restart after
+# preemption continues from there and says so: its wall time then is not that of one clean build. Lake builds as
+# many modules at a time as the job has cores.
 # Writes <log>.build (Lake), <log>.tsv (every 20 s: pid, module, elapsed s, CPU s, RSS KiB, peak KiB), <log>.top.axioms, <log>.check.
 set -euo pipefail
 rev=$1 tag=$2
@@ -17,13 +19,28 @@ job=${SLURM_JOB_ID:?} restart=${SLURM_RESTART_COUNT:-0}
 archive=$PWD/../in/ORCH-$tag-$rev.tar
 test "$(git get-tar-commit-id < "$archive")" = "$rev"
 out=$HOME/orcd/pool/orch/out/ORCH/$tag
-project=$out/project-$job
-mkdir -p "$project" "$out/tmp"
-export TMPDIR=$out/tmp PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
-tar -xf "$archive" -C "$project"
-cd "$project/lean-pressure"
-mkdir -p .lake scratch
-if [[ ! -L .lake/packages ]]; then ln -s "$HOME/lean/mathlib_base/.lake/packages" .lake/packages; fi
+saved=$out/project-$job
+work=/tmp/orch-$tag-$job
+mkdir -p "$saved/lean-pressure/.lake/build" "$out/tmp"
+rm -rf "$work"
+mkdir -p "$work/tmp" "$work/packages" "$work/toolchain" "$work/project"
+export TMPDIR=$work/tmp LEAN_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+copy() {  # <from> <to>: a tree of many small files, in parallel
+    (cd "$1" && find . -type d -print0) | (cd "$2" && xargs -0 -r mkdir -p)
+    (cd "$1" && find . ! -type d -print0 | xargs -0 -r -P 32 -n 100 cp -dp --parents -t "$2")
+}
+t0=$SECONDS
+copy "$(readlink -f "$HOME/lean/mathlib_base/.lake/packages")" "$work/packages"
+lean_version=$(tar -xOf "$archive" lean-pressure/lean-toolchain | sed 's#.*:##')
+copy "$(ls -d "$HOME"/.elan/toolchains/*"$lean_version")" "$work/toolchain"
+export PATH="$work/toolchain/bin:$PATH"
+tar -xf "$archive" -C "$work/project"
+cd "$work/project/lean-pressure"
+mkdir -p .lake/build scratch
+copy "$saved/lean-pressure/.lake/build" "$PWD/.lake/build"
+ln -s "$work/packages" .lake/packages
+echo "local copies ready after $((SECONDS - t0)) s: $(du -sh "$work" | cut -f1); $(command -v lake), $(lean --version)"
+save() { rsync -a "$work/project/lean-pressure/.lake/build/" "$saved/lean-pressure/.lake/build/"; }
 built() { find .lake/build/lib/lean/QS -name '*.olean' 2>/dev/null | wc -l; }
 log=$out/$rev-$job-$restart
 echo "ORCH $tag $rev clean build, $LEAN_NUM_THREADS cores, ${SLURM_MEM_PER_NODE:-?} MiB, restart $restart, $(built) QS modules built before"
@@ -38,11 +55,20 @@ sample() {
         done
     done >>"$log.tsv"
 }
-sample & sampler=$!
-trap 'kill $sampler 2>/dev/null || true' EXIT
+sample 2>/dev/null & sampler=$!
+(while sleep 900; do save || true; done) & saver=$!
+finish() {
+    kill $sampler $saver 2>/dev/null || true
+    cd /
+    save && tar -xf "$archive" -C "$saved" && echo "build saved to $saved"
+    rm -rf "$work"
+}
+trap finish EXIT
+trap 'exit 143' TERM
 rc=0
 /usr/bin/time -f 'wall %e user %U sys %S peak KiB %M' lake build "${targets[@]}" >"$log.build" 2>&1 || rc=$?
 kill $sampler 2>/dev/null || true
+save
 grep -E '\] Built .*\(([0-9]+m|[0-9]{3,}(\.[0-9]+)?s)' "$log.build" || true
 echo "heaviest modules (peak GiB, last sampled s, module):"
 awk -F'\t' '{if($6>p[$2])p[$2]=$6; if($3>t[$2])t[$2]=$3} END{for(m in p) printf "%.1f\t%d\t%s\n",p[m]/1048576,t[m],m}' "$log.tsv" | sort -rn | head -25
