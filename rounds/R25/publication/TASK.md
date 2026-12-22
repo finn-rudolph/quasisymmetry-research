@@ -1,15 +1,17 @@
-# Lean proof lane M333 · the public repository quasisymmetry-lean
+# The public repository quasisymmetry-lean
 
-**Rules:** `rules/lean/PROOF_LANE.md` for the working routine (status line, commits, limits). This is a lane of texts and
-comments, not of proofs.
+You are an independent agent, not a lane of the swarm: no register row, no status line, no review procedure. This file is
+your whole task. You work alone and nobody answers questions; decide, and record what you decided.
 
 **Goal.** `~/Code/quasisymmetry-lean/` becomes a repository that a mathematician or a Lean expert who has never heard of
 this project can read, build and trust. The user publishes it today or tomorrow, after reading it. It holds the proof of
 `QS.Rigidity` from `lean-pressure/` at `swarm` (audited at 19cf36c).
 
-**Where you write.** The public folder, and `swarm/M333/` in your worktree for notes, scripts and result.md. The public
-folder is an empty Git repository with a remote. **Do not commit, push or change its remote or configuration**: the
-user makes the first commit. Leave `lean-pressure/` in the worktree unchanged; it stays our internal record.
+**Where you write.** The public folder, and `~/Code/mhd/rounds/R25/publication/` for scripts, notes and `result.md`;
+nothing else. The public folder is an empty Git repository with a remote. **Do not commit, push or change its remote or
+configuration**: the user makes the first commit. The source is `~/Code/mhd/lean-pressure/` (take it from the commit:
+`git -C ~/Code/mhd archive 19cf36c lean-pressure`). Leave `~/Code/mhd` otherwise unchanged and don't commit there: the
+orchestrator does.
 
 **What goes in**
 
@@ -38,7 +40,7 @@ LeafAngles, Marking, QuasisymmetricFilling, Rotation, Space}` (392 lines). Give 
 should be understandable from its docstring.
 
 **The Lean code must not change.** Only comments and docstrings. Write a check that strips comments and compares every
-public module with 19cf36c, token by token, and keep its output in `swarm/M333/`. Run it often. Header comments of
+public module with 19cf36c, token by token, and keep its output beside your notes. Run it often. Header comments of
 generated tables may lose hashes, but should still name their generator. `gen/` scripts may change only in comments and
 in the header they write.
 
@@ -55,13 +57,13 @@ and citation, the license, and one factual sentence that the proof was developed
 result.md.
 
 **Order**, so that a usable state exists early: (1) skeleton, README, the nine files, `statements/Rigidity.md`; (2) the
-other statements and definitions, `PROOF.md`; (3) `QS/Lib` and `QS/Proofs`; (4) data headers and `gen/`. Commit your
-notes after each, and write `URGENT: stage <n> ready` in the status line after stages 1 and 4.
+other statements and definitions, `PROOF.md`; (3) `QS/Lib` and `QS/Proofs`; (4) data headers and `gen/`. Note in
+`notes.md` when a stage is ready. The task is done when every stage is, not when a time is up.
 
 **Check.** The comparison above; a search for everything in "must not meet" with no hits; all links resolve inside the
-folder; `lake build` of the nine files and other light modules there (link Mathlib's packages from the worktree's
-`.lake/packages`, and leave no `.lake` content that `.gitignore` misses). Don't build heavy modules: the orchestrator
-runs a clean build of the finished folder on the cluster.
+folder; `lake build` of the nine files and other light modules there (link Mathlib's packages from
+`~/Code/mhd/lean-pressure/.lake/packages`; at the end remove `.lake` from the public folder). At most 4 GB of memory and
+4 cores: don't build heavy modules. The orchestrator runs a clean build of the finished folder on the cluster.
 
-**Setup:** Opus xhigh, cores 4-7, memory 4 GB, worktree `~/Code/mhd_wt/M333`, time limit 6 h from the start in
-`rounds/R25/LANES.md`. No other lane is running.
+**At the end** write `result.md`: what the repository contains, the checks and their output, the open `TODO(author)`
+items, what you left out or were unsure about, and anything a critical outsider would still object to.
