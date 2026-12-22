@@ -234,7 +234,7 @@ theorem ratio_F (o : b.join.Order j) :
 
 include v in
 /-- Steps 3–4: the slow test is not flat at a point of the join. -/
-theorem exclude [CharZero K] (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
+theorem exclude_of_order [CharZero K] (o : b.join.Order j) : b.data.obs b.T ≠ 0 := by
   intro hz
   have hw := (v.layer o).obstruction₀ (v.i_ne_of_gamma (Join.gamma_zero_of_constant o.iso)) v.J_ne hz
   have hF := v.ratio_F o
@@ -267,7 +267,7 @@ theorem slow_of_order {j : ℕ} (b : Point A₀) (o : b.join.Order j) : b.data.o
   let hk := charZero_of_injective_algebraMap
     (IsFractionRing.injective b.arc.Q (FractionRing b.arc.Q))
   obtain ⟨v⟩ := b.realize (K := FractionRing b.arc.Q)
-  exact v.exclude o
+  exact v.exclude_of_order o
 
 end Point
 
