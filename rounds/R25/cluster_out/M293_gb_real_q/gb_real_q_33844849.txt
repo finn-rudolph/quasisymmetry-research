@@ -1,0 +1,15 @@
+cluster_out.py copy of job 33844849 (request M293/gb_real_q), 12-22 14:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33844849|M293-gbq|mit_preemptable|FAILED|3:0|1-23:14:07|2-00:00:00|2026-12-20T15:29:52|2026-12-22T14:43:59|0|node2025|2|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M293/gb_real_q/slurm-%j.out
+33844849.batch|batch||FAILED|3:0|1-23:14:07||2026-12-20T15:29:52|2026-12-22T14:43:59||node2025|2||22879500K||
+33844849.extern|extern||COMPLETED|0:0|1-23:14:07||2026-12-20T15:29:52|2026-12-22T14:43:59||node2025|2||||
+
+== Slurm log slurm-33844849.out (485 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M293/gb_real_q/slurm-33844849.out
+host node2025 job 33844849 restart 0 start 2026-12-20T15:30:16-05:00 checkout c84e41fd7: PYTHONPATH=$PWD python -u swarm/M293/cluster/gb_job.py ../out/M293/gb_real_q --char 0 --seconds 170000
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+FAILED (timeout after 170000 s (killed)); script sha256 034cbe53ae09d7be; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 170000.2 s; peak 21.60 GB
+RESULT c0 : NO ANSWER | 170001 s
+rc=3 end 2026-12-22T14:43:41-05:00
+

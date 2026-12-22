@@ -44,8 +44,8 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   and 25C's analyticity premise and disjunction on `d.Gc` are unused; dropping them reopens frozen rows (ask the user).
 - **X335** (a concrete equilibrium that loses its symmetry) was stopped by the user, and stays unreviewed. Best result:
   [quartic.md](../X335/quartic.md) with [figure](../X335/pressure_surfaces.png), a CLAIM.
-- **Cluster:** M293's gbp65521 33844568, gbp49157 33844570 and gbq 33844849 (48 h). M293 is REVIEWED; gb_real_q decides
-  generic real g. Collect them, then update M293's row and its review.
+- **M293** (REVIEWED): the cluster runs gb_real_p and gb_real_q ended without an answer. The case of generic real g stays
+  open; result.md l. 21 must not enter the graph unqualified (its REVIEW, Important).
 - **Open with the user:**
   - An M301 lane on (W\*). It is off-aim, and its referee says the decisive computation must first be posed
     gauge-invariantly.
