@@ -16,12 +16,12 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 - **Publishing** (the user, 22 Dec: today or tomorrow): the Lean goes to `~/Code/quasisymmetry-lean` (empty repository with a
   remote; the user commits and pushes, nobody else). Written 22 Dec by an independent Astra
   persistent agent ([result](../../rounds/R25/publication/result.md)), passed `ship_check.sh`. Clean build of the final
-  state (81a525f): ORCH/ship 34079161, then 34081295 on its build. Snapshot in `swarm/.state/ship/c`. Comment changes are allowed there in all files,
+  state (81a525f): ORCH/ship 34079161. Snapshot in `swarm/.state/ship/c`. Comment changes are allowed there in all files,
   frozen ones included. Then: my comment-stripped comparison with 19cf36c, a clean build of the folder on the cluster, the
   user's reading. Comparator (the user, 22 Dec): on the shipped code, after the
   repository is set up; no lane, cluster jobs by ORCH, one job per kernel (six), from one shared export, so that they
-  fit on nodes more easily (`swarm/ORCH/cluster/comparator_{export,kernel}.sh`; smoke test ORCH/cmpsmoke 34095075). Run it
-  on ORCH/ship's saved build once 34081295 has passed. It must not hold up the publication. Precedent: (N)'s single job ran out of memory after
+  fit on nodes more easily (`swarm/ORCH/cluster/comparator_{export,kernel}.sh`, tested). Queued
+  behind ORCH/ship 34079161: export 34104993, then six kernel jobs (JOBS, 22 Dec 11:20). It must not hold up the publication. Precedent: (N)'s single job ran out of memory after
   36 h with no kernel finished (rounds/R24/N_comparator.md); the user had dropped it for this package on 18 Dec. The user decides
   the license, authors, paper link and the sentence on AI. Then the round closes; the simplifications come later.
 - **Verified cache and donor for later cluster builds:** pool `out/ORCH/clean/project-34005336/lean-pressure` (19cf36c).
