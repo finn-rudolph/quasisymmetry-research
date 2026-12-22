@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Clean build (orchestrator): build targets from no QS cache at all, as an outside checker would, and time it.
-#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>" [audit]
+#   bash swarm/ORCH/cluster/clean_build.sh <rev> <tag> "<targets>" "<roots>" [audit|all]
 # With "audit", the package's own check.sh follows the timed build in the same project: it builds all of QS and
 # checks the register and the axioms of every statement. The archive then needs lean/check.{py,sh} and lean/check_tests.
+# With "all": the default target after the timed build, for a package without check.sh (the public repository).
 # Runs from the cluster checkout. The archive is ../in/ORCH-<tag>-<rev>.tar (git archive <rev> lean-pressure).
 # Only Mathlib is prebuilt. The toolchain, Mathlib and the project are on the node's local storage (/tmp, in memory:
 # about 30 GB of the job's own): over NFS the workers spend 3-13% of their time on the CPU (measured 21 Dec).
@@ -97,5 +98,19 @@ if [[ ${5:-} == audit ]]; then
     echo "$(built) QS modules built"
     if (( rc != 0 )); then grep -A3 -E '^error|✖' .lake/check/build.log | sed -n 1,60p; exit "$rc"; fi
     grep -qx '  PASS' "$log.check"
+fi
+if [[ ${5:-} == all ]]; then  # a package without check.sh: the default target, and the README's axiom check as written
+    lake env lean --stdin >"$log.readme.axioms" 2>&1 <<'LEAN' || { cat "$log.readme.axioms"; exit 1; }
+import QS.Proofs.Rigidity
+import QS.Proofs.Rigidity_witness
+#print axioms QS.Rigidity.proof
+#print axioms QS.Rigidity_witness.proof
+LEAN
+    cat "$log.readme.axioms"
+    /usr/bin/time -f 'all: wall %e user %U sys %S peak KiB %M' lake build >"$log.all.build" 2>&1 || rc=$?
+    grep -c -i 'declaration uses' "$log.all.build" || true
+    tail -2 "$log.all.build"
+    echo "$(built) QS modules built"
+    if (( rc != 0 )); then grep -A3 -E '^error|✖' "$log.all.build" | sed -n 1,60p; exit "$rc"; fi
 fi
 echo "ORCH $tag $rev passed"
