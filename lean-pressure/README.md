@@ -113,8 +113,23 @@ lake build QS.Proofs.Rigidity QS.Proofs.Rigidity_witness
 
 The proof alone imports 4,318 project modules including itself. The two
 targets together reach 4,332 of the 4,646 modules under `QS/`. These counts
-exclude the package header `QS.lean` and external dependencies. Build time
-is open pending a clean measurement.
+exclude the package header `QS.lean` and external dependencies.
+
+A clean build of these two targets, with only Mathlib prebuilt, took
+**4 h 8 min** (22 December 2026, commit 773661f, 32 cores of an Intel Xeon
+Platinum 8580, all files on local storage, 27 h of CPU time).
+
+- **Time.** More cores hardly help. The longest chain of dependent modules
+  takes 3.9 h, of which `ClockProfileSteps` (1.5 h) and then
+  `ClockProfileIdentity` (2.0 h) are 3.5 h.
+- **Memory.** `ClockProfileIdentity` needs 383 GiB, `AlgStarDirect` 338 GiB,
+  and four more modules between 154 and 182 GiB. Several ran at the same time,
+  and the whole job peaked at 833 GiB. Lake does not limit memory. With
+  less, keep the largest modules from overlapping, for example by building
+  them one by one first. Simulated from the measured module times, a machine
+  with 512 GB then needs 7 to 8 h. This was not tested.
+- **Storage.** Use a local disk. On a network file system the Lean processes
+  spent about nine tenths of their time waiting for files.
 
 Check the statement files against their SHA-256 digests in the
 [register](STATEMENTS.md). With both proof modules imported,
