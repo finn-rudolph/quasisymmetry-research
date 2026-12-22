@@ -51,11 +51,17 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   int-RX check of the 132 surviving proofs (24 cores, 1,200 GiB).
   18:25: X338 ACCEPTED and ended at 773661f. **ORCH/clean 33987179** (clean_build.sh: QS.Rigidity from no cache, timed,
   then check.sh on the package) is queued at 773661f. On PASS: merge X338 into swarm (JOBS ours), put the time and
-  peaks into the pressure guide and CALCULATIONS, update knowledge/graph/9bf982ee.md, delete the X334, int-RX and older
+  peaks into the pressure guide and CALCULATIONS, delete the X334, int-RX and older
   build projects in pool, keep the clean project as the new donor cache. int-RX 33982852 runs on as the fallback: it
   must fail at FullSpeedTestChain (eval_const, repaired in X338) and what depends on it; no other error is expected.
   For the user: X338's REVIEW_1 lists simplifications (Slow at level 3, -31 modules; Curve at level 3; the unused Q4
-  table path, -4 modules; one slope; shared small lemmas). retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
+  table path, -4 modules; one slope; shared small lemmas).
+  **At the round's close** (the graph changes only then, rules/ORCH.md): knowledge/graph/9bf982ee.md, "Formalization in
+  round 24", names `QS.PressureRigidity` as the Lean target. Say: proved in Lean, retired 21 Dec (last at 431c975d402e);
+  the Lean theorem is now `QS.Rigidity`, which implies the node on paper (swarm/M274/REVIEW.md, flag 9: relabel the
+  flux function by a diffeomorphism onto (0,1)); that implication is not checked in Lean.
+  20:30: ORCH/clean was preempted at 19:41 (2,155 modules done) and is I/O-bound on NFS (3 % CPU). clean_build.sh now
+  works on the node's local storage and saves to pool every 15 min; after its smoke test, resubmit and cancel 33987179. retire 23, 25, 26, 29 and delete the 101 modules after the integrated check;
   `Curve3` coexistence on swarm; `CompatibleOn` in 23F, 23H, 19π. Keep 19; D0 only if the probe M4 shows rebuilds.
   - **X325** ENDED 06:11. Frozen and merged (07:04): D1–D4, the values, 26C, 19π, 23F, 23H, 29′, 25C, 26′ (Fable xhigh,
     `swarm/X325/REVIEW.md` and `review_batch1/REVIEW.md`). **25E and 25F wait for the user's decision 1** (REVIEW, "Decisions
