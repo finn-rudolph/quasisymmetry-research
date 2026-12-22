@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Comparator, part 2 (orchestrator): one kernel on the exports of comparator_export.sh, one job per kernel (the user, 22 Dec).
+#   bash swarm/ORCH/cluster/comparator_kernel.sh <export directory> match|paranoid|lean4lean|nanoda|con-leche|con-ron
+# match: `lake comparator` on the exports: the proof's theorem is the challenge's statement, only the three permitted
+# axioms, and Lean's own kernel. The others run the checker directly, as the comparator would, but without --silent, so
+# that a rejection says why. Exit 0 only if the kernel accepts. No checkpoints: a preempted run starts again.
+set -uo pipefail
+dir=$(cd "$1" && pwd -P) kernel=$2 cores=${SLURM_CPUS_PER_TASK:-1}
+(cd "$dir" && sha256sum --quiet -c SHA256SUMS) || exit 2
+work=/tmp/orch-kernel-$kernel-${SLURM_JOB_ID:?}
+rm -rf "$work"; mkdir -p "$work/toolchain" "$work/tmp" "$work/p"
+trap 'cd /; rm -rf "$work"' EXIT
+export TMPDIR=$work/tmp LEAN_ABORT_ON_PANIC=1
+cp -a "$(ls -d "$HOME"/.elan/toolchains/*"$(sed 's#.*:##' "$dir/lean-toolchain")")/." "$work/toolchain/"
+export PATH="$work/toolchain/bin:$PATH"
+sol=$dir/solution.ndjson log=$dir/$kernel-$SLURM_JOB_ID-${SLURM_RESTART_COUNT:-0}.log
+echo "$kernel on $sol, $cores cores, ${SLURM_MEM_PER_NODE:-?} MiB, restart ${SLURM_RESTART_COUNT:-0}"
+case $kernel in
+    match)
+        cp "$dir"/{comparator.json,lean-toolchain,lakefile.toml,lake-manifest.json} "$work/p/"; cd "$work/p"
+        mkdir -p .lake; ln -s "$(readlink -f "$HOME/lean/mathlib_base/.lake/packages")" .lake/packages
+        export COMPARATOR_BWRAP=$OLDPWD/swarm/ORCH/final/bwrap_noclearenv.sh
+        cmd=(lake comparator --config=comparator.json --challenge-from-export="$dir/challenge.ndjson" --solution-from-export="$sol") ;;
+    paranoid) cmd=(leanchecker-paranoid --from-export "$sol") ;;
+    lean4lean) cmd=(lean4lean --import "$sol") ;;
+    nanoda)
+        printf '{"use_stdin":false,"export_file_path":"%s","permitted_axioms":["propext","Quot.sound","Classical.choice"],"unpermitted_axiom_hard_error":false,"num_threads":%d,"nat_extension":true,"string_extension":true}\n' "$sol" "$cores" > "$work/nanoda.json"
+        cmd=(nanoda_bin "$work/nanoda.json") ;;
+    con-leche | con-ron) cmd=("$kernel" --verified --jobs="$cores" --progress=20000 "$sol") ;;
+    *) echo "unknown kernel $kernel"; exit 2 ;;
+esac
+/usr/bin/time -v "${cmd[@]}" >"$log" 2>&1; rc=$?
+grep -v -E '^\s*(Average|Page size|Socket|Signals|Swaps|File system|Voluntary|Involuntary|Minor|Major|Percent)' "$log" | tail -40 | cut -c1-600
+echo "KERNEL $kernel $([ $rc = 0 ] && echo ACCEPTS || echo "exit $rc, no acceptance")"
+exit $rc
