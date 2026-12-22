@@ -116,8 +116,8 @@ targets together reach 4,332 of the 4,646 modules under `QS/`. These counts
 exclude the package header `QS.lean` and external dependencies.
 
 A clean build of these two targets, with only Mathlib prebuilt, took
-**4 h 8 min** (22 December 2026, commit 773661f, 32 cores of an Intel Xeon
-Platinum 8580, all files on local storage, 27 h of CPU time).
+**4 h 8 min** (22 December 2026, commit 773661f, 16 cores with 32 threads
+of an Intel Xeon Platinum 8580, all files on local storage, 38 h of CPU time).
 
 - **Time.** More cores hardly help. The longest chain of dependent modules
   takes 3.9 h, of which `ClockProfileSteps` (1.5 h) and then

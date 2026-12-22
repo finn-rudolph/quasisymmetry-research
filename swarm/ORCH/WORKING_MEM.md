@@ -8,7 +8,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 - **R25 is open** (19 Dec): [aim and decisions](../../rounds/R25/aim.md). The watcher watches R25.
 - **`QS.Rigidity` is proved on `swarm`, the only top theorem, on X313's shorter ending** (merged 22 Dec 04:16, X338).
   - Audit PASSED at 19cf36c (ORCH/clean 34053817): 132 statements, 192 frozen rows, 4,646 modules, standard axioms.
-  - Clean build of it and its witness: 4 h 8 min on 32 cores, largest process 383 GiB, job peak 833 GiB (34005336;
+  - Clean build of it and its witness: 4 h 8 min on 16 cores (32 threads; Slurm counts threads there), 38 CPU h, largest process 383 GiB, job peak 833 GiB (34005336;
     [guide](../../lean-pressure/README.md)). `ClockProfileSteps` then `ClockProfileIdentity` are 3.5 of the 3.9 h chain.
   - Retired with the user's go (21 Dec): 23, 25, 26, 29 and witnesses, the Lean witnesses of 20-22, 43, 44
     (`QS.PressureRigidity`). The register lists them; last Lean proofs at 431c975d402e.
