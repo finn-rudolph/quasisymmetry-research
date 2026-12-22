@@ -19,7 +19,7 @@ job=${SLURM_JOB_ID:?} restart=${SLURM_RESTART_COUNT:-0}
 archive=$PWD/../in/ORCH-$tag-$rev.tar
 test "$(git get-tar-commit-id < "$archive")" = "$rev"
 out=$HOME/orcd/pool/orch/out/ORCH/$tag
-saved=$out/project-$job
+saved=$out/project-${ORCH_RESUME:-$job}  # ORCH_RESUME=<job>: go on from the saved build of an earlier job
 work=/tmp/orch-$tag-$job
 mkdir -p "$saved/lean-pressure/.lake/build" "$out/tmp"
 rm -rf "$work"
@@ -71,8 +71,8 @@ kill $sampler 2>/dev/null || true
 save
 grep -E '\] Built .*\(([0-9]+m|[0-9]{3,}(\.[0-9]+)?s)' "$log.build" || true
 echo "heaviest modules (peak GiB, last sampled s, module):"
-awk -F'\t' '{if($6>p[$2])p[$2]=$6; if($3>t[$2])t[$2]=$3} END{for(m in p) printf "%.1f\t%d\t%s\n",p[m]/1048576,t[m],m}' "$log.tsv" | sort -rn | head -25
-if (( rc != 0 )); then grep -A3 -E '^error|✖' "$log.build" | head -60; tail -5 "$log.build"; exit "$rc"; fi
+awk -F'\t' '{if($6>p[$2])p[$2]=$6; if($3>t[$2])t[$2]=$3} END{for(m in p) printf "%.1f\t%d\t%s\n",p[m]/1048576,t[m],m}' "$log.tsv" | sort -rn | sed -n 1,25p
+if (( rc != 0 )); then grep -A3 -E '^error|✖' "$log.build" | sed -n 1,60p; tail -5 "$log.build"; exit "$rc"; fi
 tail -2 "$log.build"
 echo "$(built) QS modules built"
 axioms() {  # <name> <number of targets> <targets and roots>: standard axioms at every root
@@ -95,7 +95,7 @@ if [[ ${5:-} == audit ]]; then
     /usr/bin/time -f 'audit: wall %e user %U sys %S peak KiB %M' ./check.sh >"$log.check" 2>&1 || rc=$?
     tail -40 "$log.check"
     echo "$(built) QS modules built"
-    if (( rc != 0 )); then grep -A3 -E '^error|✖' .lake/check/build.log | head -60; exit "$rc"; fi
+    if (( rc != 0 )); then grep -A3 -E '^error|✖' .lake/check/build.log | sed -n 1,60p; exit "$rc"; fi
     grep -qx '  PASS' "$log.check"
 fi
 echo "ORCH $tag $rev passed"
