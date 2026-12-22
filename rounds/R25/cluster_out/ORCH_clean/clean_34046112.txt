@@ -1,0 +1,50 @@
+cluster_out.py copy of job 34046112 (request ORCH/clean), 12-22 01:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+34046112|ORCH-clean|mit_preemptable|FAILED|1:0|00:40:04|06:00:00|2026-12-22T01:05:44|2026-12-22T01:45:48|0|node5603|16|400G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-%j.out
+34046112.batch|batch||FAILED|1:0|00:40:04||2026-12-22T01:05:44|2026-12-22T01:45:48||node5603|16||66482100K||
+34046112.extern|extern||COMPLETED|0:0|00:40:21||2026-12-22T01:05:44|2026-12-22T01:46:05||node5603|16||||
+34046112.0|bash||COMPLETED|0:0|00:00:08||2026-12-22T01:30:00|2026-12-22T01:30:08||node5603|16||11604K||
+
+== Slurm log slurm-34046112.out (2149 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-34046112.out
+host node5603 job 34046112 restart 0 start 2026-12-22T01:05:50-05:00 checkout 8aaf10302: bash ../in/ORCH-clean-audit-773661ff47bf52fbf17bd53dcc01ccfddecb129c.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5603: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+local copies ready after 117 s: 27G; /tmp/orch-clean-34046112/toolchain/bin/lake, Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ORCH clean 773661ff47bf52fbf17bd53dcc01ccfddecb129c clean build, 16 cores, 409600 MiB, restart 0, 4332 QS modules built before
+model name	: Intel(R) Xeon(R) 6737P
+heaviest modules (peak GiB, last sampled s, module):
+Build completed successfully (16235 jobs).
+wall 44.38 user 6.36 sys 3.66 peak KiB 1033212
+4332 QS modules built
+'QS.Rigidity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORCH clean 773661ff47bf52fbf17bd53dcc01ccfddecb129c top targets passed
+== lean/check.sh in project/lean-pressure
+
+== 1. register and hashes
+  396 rows, 192 frozen; 4647 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 0
+
+== 4. axioms (every declaration outside QS/Tests/)
+    /tmp/orch-clean-34046112/project/lean-pressure/.lake/check/Axioms.lean:1:0: error: import QS.Proofs.IsoTestSlow failed, environment already contains 'QS.Meridian.High.Point.View.exclude' from QS.Proofs.ZeroJoinHighSecond
+    
+
+== status of the statements (X.proof)
+  (no X.proof yet)
+
+== result
+  FAIL: the axioms file did not run (exit 1); its log: .lake/check/axioms.log
+  FAIL (1)
+Command exited with non-zero status 1
+audit: wall 2112.36 user 3156.69 sys 289.41 peak KiB 31041664
+4646 QS modules built
+build saved to ~
+rc=1 end 2026-12-22T01:45:46-05:00
+
