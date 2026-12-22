@@ -1,0 +1,210 @@
+### estimate.py
+1 -        common definitions, MHD identities, orientation            raw   0.0 net   0.0 T direct 4.0 stat 0.0 ->   4.0 (3-6)
+1 B1       FillingBand                                                raw   0.0 net   0.0 T direct 1.5 stat 0.3 ->   1.8 (1-3)
+1 B2       InnerVariation                                             raw   0.4 net   0.4 T direct 0.0 stat 0.2 ->   1.0 (1-1)
+1 B3       InnerFilling                                               raw   0.0 net   0.0 T direct 1.0 stat 0.5 ->   1.5 (1-2)
+1 01       JointBoozerAtlas                                           raw   1.9 net   1.0 T direct 0.0 stat 0.6 ->   2.7 (2-4)
+1 02       RegularAngularAction                                       raw   0.2 net   0.2 T direct 0.0 stat 0.6 ->   1.0 (1-1)
+1 03       AngularDefect                                              raw   1.2 net   1.0 T direct 0.0 stat 0.6 ->   2.7 (2-3)
+1 04       AxialStrength                                              raw   0.5 net   0.5 T direct 0.0 stat 0.3 ->   1.3 (1-2)
+1 05       CoreActionExtension                                        raw   0.6 net   0.6 T direct 0.0 stat 0.6 ->   1.9 (1-2)
+1 06       PrimitiveRanks                                             raw   1.8 net   1.6 T direct 0.0 stat 0.9 ->   4.1 (3-5)
+1 07       SingularDefectBounds                                       raw   0.8 net   0.8 T direct 0.0 stat 0.3 ->   2.1 (2-3)
+1 08       ClosedFrenetCircle                                         raw   0.0 net   0.0 T direct 0.6 stat 0.4 ->   1.0 (1-1)
+1 09       ZeroHessianMoments                                         raw   2.9 net   2.7 M direct 0.0 stat 0.9 ->   5.5 (4-7)
+1 10       PeriodicMomentRigidity                                     raw   7.7 net   7.4 M direct 0.0 stat 0.4 ->  13.0 (10-18)
+1 11       ZeroHessianCircle                                          raw   0.0 net   0.0 T direct 0.8 stat 0.3 ->   1.1 (1-2)
+1 12       RankOneDisk                                                raw   2.4 net   2.3 T direct 0.8 stat 1.3 ->   7.0 (5-9)
+1 13       TransverseKernelRigidity                                   raw  19.0 net  16.0 T direct 0.0 stat 0.4 ->  33.9 (26-45)
+1 14       BinormalMixedRigidity                                      raw  15.8 net   9.2 M direct 0.0 stat 0.5 ->  16.1 (12-22)
+1 15       BinormalSliceRigidity                                      raw   5.8 net   5.6 T direct 0.0 stat 0.6 ->  12.3 (9-16)
+1 16       RankOneCircle                                              raw   0.0 net   0.0 T direct 0.8 stat 0.3 ->   1.1 (1-2)
+1 17       DefiniteBoozerDisk                                         raw   1.6 net   1.4 T direct 0.0 stat 0.7 ->   3.7 (3-5)
+1 18       RadialTransport                                            raw   2.6 net   1.7 T direct 0.0 stat 0.6 ->   4.1 (3-5)
+1 19       PressureRows                                               raw   2.6 net   1.8 T direct 3.0 stat 1.3 ->   8.1 (6-11)
+1 20       ParticularAlgebraicity                                     raw  36.0 net  31.9 T direct 0.0 stat 0.7 ->  67.7 (52-90)
+1 21       ParticularPlaces                                           raw  36.3 net  32.0 T direct 0.0 stat 0.7 ->  68.0 (52-91)
+1 22       ParticularConics                                           raw   1.5 net   1.1 T direct 0.0 stat 0.3 ->   2.7 (2-4)
+1 23K      (lemma for 29′)                                            raw   2.5 net   2.4 A direct 0.0 stat 0.0 ->   3.1 (2-4)
+1 24       ActiveClockField                                           raw   7.8 net   6.7 T direct 0.0 stat 0.7 ->  14.9 (11-20)
+1 25E, 25C EarlyPairConic, CubicPairConic                             raw  38.2 net  36.1 T direct 4.0 stat 0.6 ->  80.4 (61-108)
+1 25F      ConicCubicFrequency                                        raw   0.0 net   0.0 T direct 1.2 stat 0.2 ->   1.4 (1-2)
+1 26C      ThirdSpeedExclusion                                        raw   1.9 net   1.3 T direct 0.0 stat 0.6 ->   3.4 (3-4)
+1 26′      CubicFirstConic                                            raw   1.5 net   1.3 T direct 0.0 stat 0.3 ->   3.1 (2-4)
+1 27       IndependentClockDimension                                  raw   5.7 net   5.4 T direct 0.0 stat 0.7 ->  12.0 (9-16)
+1 28       IndependentClockExclusion                                  raw  24.5 net  22.4 T direct 0.0 stat 0.4 ->  47.5 (36-63)
+1 19π      ConicFifthSlots                                            raw   2.7 net   2.7 T direct 0.0 stat 0.5 ->   6.3 (5-8)
+1 23F, 23H FullSpeedTest, HalfSpeedTest                               raw   4.0 net   3.3 T direct 0.0 stat 0.4 ->   7.5 (6-10)
+1 29′      PressureP5Rigidity                                         raw   1.5 net   0.7 T direct 1.2 stat 0.7 ->   3.4 (3-5)
+1 30       DefiniteCircle                                             raw   0.0 net   0.0 T direct 1.2 stat 0.5 ->   1.7 (1-2)
+2 36       FormalRotation                                             raw   2.2 net   2.0 T direct 0.0 stat 0.5 ->   4.8 (4-6)
+2 37       BinormalTraceRotation                                      raw   4.2 net   3.9 T direct 0.0 stat 0.3 ->   8.6 (7-11)
+2 38       BinormalKernelRotation                                     raw   3.2 net   3.1 T direct 0.0 stat 0.3 ->   6.8 (5-9)
+2 39       ZeroHessianRotation                                        raw  27.1 net  22.6 T direct 0.0 stat 0.5 ->  47.9 (37-64)
+2 40       CircleRotation                                             raw   0.3 net   0.3 T direct 1.0 stat 0.4 ->   2.1 (2-3)
+3 31       MagneticTimeAnalytic                                       raw   3.1 net   1.5 T direct 0.0 stat 0.4 ->   3.6 (3-5)
+3 32       ResonantAzimuthal                                          raw   2.0 net   2.0 T direct 0.0 stat 0.4 ->   4.6 (4-6)
+3 33       NonzeroPairingJoin                                         raw   2.2 net   2.2 T direct 0.0 stat 0.3 ->   4.9 (4-6)
+3 34       ZeroPairingJoin                                            raw  13.2 net  11.9 T direct 0.0 stat 0.4 ->  25.3 (19-34)
+3 35       PropagateRotation                                          raw   0.0 net   0.0 T direct 0.6 stat 0.4 ->   1.0 (1-1)
+3 41       AngularRigidity                                            raw   0.8 net   0.6 T direct 0.0 stat 0.9 ->   2.1 (2-3)
+3 B4.1     FamilyTranslation, RotationIsTranslation, SymmetryOfMatch, raw   3.8 net   3.6 D direct 0.0 stat 0.9 ->   4.7 (4-6)
+3 B4.2     IsodynamicContinuation (_of)                               raw   1.1 net   1.0 D direct 0.0 stat 0.5 ->   1.6 (1-2)
+3 B4.3     VaryingFrontier                                            raw   1.1 net   1.0 D direct 0.0 stat 0.3 ->   1.3 (1-2)
+3 B4.4     FiniteOrderFrontier (_of), FiniteOrderCommonLine           raw   1.1 net   1.1 D direct 0.0 stat 0.5 ->   1.7 (1-2)
+3 B4.4b,c  Isodynamic joins, zero and nonzero pairing (6 statements)  raw   7.7 net   6.6 M direct 1.5 stat 2.4 ->  15.1 (12-20)
+3 B4.5     FlatFrontier, FlatFrontierEstimates                        raw  15.4 net  15.4 T direct 0.0 stat 0.9 ->  33.2 (25-44)
+3 B4.5 J   IsodynamicJoinGeometry, IsodynamicJoinShear                raw   8.8 net   8.5 D direct 0.0 stat 0.5 ->   9.4 (7-12)
+3 42, B5   PreferredHelicity, QuasisymmetricMarking                   raw   0.0 net   0.0 T direct 3.0 stat 0.9 ->   3.9 (3-6)
+3 B6       (lemma for the last conclusion)                            raw   0.0 net   0.0 T direct 1.2 stat 0.0 ->   1.2 (1-2)
+3 -        Rigidity                                                   raw   0.0 net   0.0 T direct 1.5 stat 2.1 ->   3.6 (3-5)
+
+step 1  Inner solid, angles, action, rank split    raw   7.4 net   6.1 stat  5.2  pages    25 (19-35)
+step 1  Rank zero                                  raw  10.5 net  10.2 stat  1.5  pages    20 (15-27)
+step 1  Rank one                                   raw  43.0 net  33.1 stat  3.0  pages    70 (54-94)
+step 1  Rank two: the disk                         raw   6.8 net   4.9 stat  2.6  pages    16 (12-22)
+step 1  Rank two: particular solutions             raw  73.9 net  65.1 stat  1.7  pages   138 (105-184)
+step 1  Rank two: the new ending                   raw  10.7 net   9.2 stat  2.1  pages    22 (17-30)
+step 1  Rank two: early and cubic waves            raw  79.5 net  73.3 stat  3.5  pages   163 (124-218)
+step 2  Formal rotation                            raw   2.2 net   2.0 stat  0.5  pages     5 (4-6)
+step 2  Rank one and two                           raw   7.4 net   7.0 stat  0.6  pages    15 (12-20)
+step 2  Rank zero                                  raw  27.1 net  22.6 stat  0.5  pages    48 (37-64)
+step 2  Assembly                                   raw   0.3 net   0.3 stat  0.4  pages     2 (2-3)
+step 3  Propagation on regular tori                raw  21.3 net  18.2 stat  2.7  pages    41 (32-55)
+step 3  Constant-strength surfaces (B4)            raw  39.0 net  37.2 stat  6.0  pages    67 (51-89)
+step 3  Further conclusions                        raw   0.0 net   0.0 stat  0.9  pages     5 (4-8)
+step 3  Assembly                                   raw   0.0 net   0.0 stat  2.1  pages     4 (3-5)
+STEP 1 raw 232 net 202 stat 20  pages 454 (346-609)
+STEP 2 raw 37 net 32 stat 2  pages 70 (54-94)
+STEP 3 raw 60 net 55 stat 12  pages 117 (89-157)
+TOTAL 641 (488-859) latex errors 25
+ending: retired text 16 pages (and about 3 for the statements and assembly of 23, 25, 26, 29); new 19π, 23F, 23H, 26C, 25F 19 pages, and about 3 for the third bounded end and the case split of 29′
+
+### route2.py
+calibration 19π       2638 lines   7.0 pages   377 lines/page
+calibration 23K       2709 lines   3.1 pages   874 lines/page
+   rate 529
+calibration B4.1      1244 lines   4.5 pages   276 lines/page
+calibration B4.4       783 lines   1.7 pages   461 lines/page
+calibration B4.5 J    8456 lines   9.0 pages   940 lines/page
+calibration B4.5     22809 lines  27.0 pages   845 lines/page
+calibration 05        3390 lines   2.1 pages  1614 lines/page
+   rate 828
+1 B1       FillingBand                                      885 lines  route 2     1  route 1     2
+1 B2       InnerVariation                                   897 lines  route 2     1  route 1     1
+1 B3       InnerFilling                                    1356 lines  route 2     2  route 1     1
+1 01       JointBoozerAtlas                                1383 lines  route 2     2  route 1     3
+1 02       RegularAngularAction                            1144 lines  route 2     1  route 1     1
+1 03       AngularDefect                                   1097 lines  route 2     1  route 1     3
+1 04       AxialStrength                                   1002 lines  route 2     1  route 1     1
+1 05       CoreActionExtension                             3390 lines  route 2     4  route 1     2
+1 06       PrimitiveRanks                                  2478 lines  route 2     3  route 1     4
+1 07       SingularDefectBounds                            1796 lines  route 2     2  route 1     2
+1 08       ClosedFrenetCircle                               567 lines  route 2     1  route 1     1
+1 09       ZeroHessianMoments                              5561 lines  route 2     7  route 1     6
+1 10       PeriodicMomentRigidity                         11676 lines  route 2    22  route 1    13
+1 11       ZeroHessianCircle                                406 lines  route 2     0  route 1     1
+1 12       RankOneDisk                                     9930 lines  route 2    12  route 1     7
+1 13       TransverseKernelRigidity                       86612 lines  route 2   164  route 1    34
+1 14       BinormalMixedRigidity                           4658 lines  route 2     9  route 1    16
+1 15       BinormalSliceRigidity                           5527 lines  route 2    10  route 1    12
+1 16       RankOneCircle                                    298 lines  route 2     0  route 1     1
+1 17       DefiniteBoozerDisk                              2931 lines  route 2     4  route 1     4
+1 18       RadialTransport                                 1660 lines  route 2     2  route 1     4
+1 19       PressureRows                                    1825 lines  route 2     2  route 1     8
+1 20       ParticularAlgebraicity                         25003 lines  route 2    47  route 1    68
+1 21       ParticularPlaces                               18992 lines  route 2    36  route 1    68
+1 22       ParticularConics                                1080 lines  route 2     2  route 1     3
+1 23K      (lemma for 29′)                                 2709 lines  route 2     5  route 1     3
+1 24       ActiveClockField                                  18 lines  route 2     0  route 1    15
+1 25E, 25C EarlyPairConic, CubicPairConic                 47346 lines  route 2    89  route 1    80
+1 25F      ConicCubicFrequency                              293 lines  route 2     1  route 1     1
+1 26C      ThirdSpeedExclusion                             1176 lines  route 2     2  route 1     3
+1 26′      CubicFirstConic                                   51 lines  route 2     0  route 1     3
+1 27       IndependentClockDimension                       5202 lines  route 2    10  route 1    12
+1 28       IndependentClockExclusion                      19077 lines  route 2    36  route 1    47
+1 19π      ConicFifthSlots                                 2638 lines  route 2     5  route 1     6
+1 23F, 23H FullSpeedTest, HalfSpeedTest                     445 lines  route 2     1  route 1     7
+1 29′      PressureP5Rigidity                                 0 lines  route 2     0  route 1     3
+1 30       DefiniteCircle                                    90 lines  route 2     0  route 1     2
+2 36       FormalRotation                                  1773 lines  route 2     2  route 1     5
+2 37       BinormalTraceRotation                           4809 lines  route 2     6  route 1     9
+2 38       BinormalKernelRotation                          4106 lines  route 2     5  route 1     7
+2 39       ZeroHessianRotation                            29933 lines  route 2    36  route 1    48
+2 40       CircleRotation                                   118 lines  route 2     0  route 1     2
+3 31       MagneticTimeAnalytic                            3239 lines  route 2     4  route 1     4
+3 32       ResonantAzimuthal                               2619 lines  route 2     3  route 1     5
+3 33       NonzeroPairingJoin                              2524 lines  route 2     3  route 1     5
+3 34       ZeroPairingJoin                                11034 lines  route 2    13  route 1    25
+3 35       PropagateRotation                                120 lines  route 2     0  route 1     1
+3 41       AngularRigidity                                  137 lines  route 2     0  route 1     2
+3 B4.1     FamilyTranslation, RotationIsTranslation, Sym   1244 lines  route 2     2  route 1     5
+3 B4.2     IsodynamicContinuation (_of)                     216 lines  route 2     0  route 1     2
+3 B4.3     VaryingFrontier                                  189 lines  route 2     0  route 1     1
+3 B4.4     FiniteOrderFrontier (_of), FiniteOrderCommonL    783 lines  route 2     1  route 1     2
+3 B4.4b,c  Isodynamic joins, zero and nonzero pairing (6   3686 lines  route 2     4  route 1    15
+3 B4.5     FlatFrontier, FlatFrontierEstimates            22809 lines  route 2    28  route 1    33
+3 B4.5 J   IsodynamicJoinGeometry, IsodynamicJoinShear     8456 lines  route 2    10  route 1     9
+3 42, B5   PreferredHelicity, QuasisymmetricMarking        1065 lines  route 2     1  route 1     4
+3 B6       (lemma for the last conclusion)                    0 lines  route 2     0  route 1     1
+(1, 'Inner solid, angles, action, rank split') 15995 lines, route 2 19 pages (one common rate 21), route 1 21
+(1, 'Rank zero') 17643 lines, route 2 29 pages (one common rate 23), route 1 20
+(1, 'Rank one') 107025 lines, route 2 195 pages (one common rate 139), route 1 70
+(1, 'Rank two: the disk') 6416 lines, route 2 8 pages (one common rate 8), route 1 16
+(1, 'Rank two: particular solutions') 45075 lines, route 2 85 pages (one common rate 58), route 1 138
+(1, 'Rank two: the new ending') 5882 lines, route 2 11 pages (one common rate 8), route 1 22
+(1, 'Rank two: early and cubic waves') 73163 lines, route 2 138 pages (one common rate 95), route 1 163
+(2, 'Formal rotation') 1773 lines, route 2 2 pages (one common rate 2), route 1 5
+(2, 'Rank one and two') 8915 lines, route 2 11 pages (one common rate 12), route 1 15
+(2, 'Rank zero') 29933 lines, route 2 36 pages (one common rate 39), route 1 48
+(2, 'Assembly') 118 lines, route 2 0 pages (one common rate 0), route 1 2
+(3, 'Propagation on regular tori') 19673 lines, route 2 24 pages (one common rate 25), route 1 41
+(3, 'Constant-strength surfaces (B4)') 37383 lines, route 2 45 pages (one common rate 48), route 1 67
+(3, 'Further conclusions') 1065 lines, route 2 1 pages (one common rate 1), route 1 5
+STEP 1 271199 lines, route 2 486 pages (one common rate 351), route 1 450
+STEP 2 40739 lines, route 2 49 pages (one common rate 53), route 1 70
+STEP 3 58121 lines, route 2 70 pages (one common rate 75), route 1 114
+
+### certificates.py
+1 13       TransverseKernelRigidity                           data files 127  57.73 MB  kernel evaluations  445 in 169 modules
+1 14       BinormalMixedRigidity                              data files  12   0.69 MB  kernel evaluations    0 in   0 modules
+1 20       ParticularAlgebraicity                             data files   0   0.00 MB  kernel evaluations  182 in  78 modules
+1 21       ParticularPlaces                                   data files  11   3.99 MB  kernel evaluations  298 in  78 modules
+1 25E, 25C EarlyPairConic, CubicPairConic                     data files  11   3.75 MB  kernel evaluations  353 in 102 modules
+1 26C      ThirdSpeedExclusion                                data files   4   0.51 MB  kernel evaluations   30 in   6 modules
+1 27       IndependentClockDimension                          data files   0   0.00 MB  kernel evaluations   10 in   6 modules
+1 28       IndependentClockExclusion                          data files   0   0.00 MB  kernel evaluations  116 in  34 modules
+1 19π      ConicFifthSlots                                    data files  18   7.18 MB  kernel evaluations  497 in  17 modules
+1 23F, 23H FullSpeedTest, HalfSpeedTest                       data files   9   1.19 MB  kernel evaluations   77 in  11 modules
+1 29′      PressureP5Rigidity                                 data files   8   1.29 MB  kernel evaluations   58 in   9 modules
+STEP 1 data files 200, 76 MB, kernel evaluations 2066 in 510 modules, ring steps 20668
+    {'TransverseAlg': 17, 'RowLift': 14, 'TransverseEnd': 54, 'MixedArc': 10, 'PressureQuartic': 8, 'TransverseInv': 23, 'PressureInput': 3, 'AlgStar': 3, 'RankMixed': 4, 'LargeTilt': 1, 'PlaceProjection': 1, 'RankRows': 1, 'PlaceSpin': 1, 'PlaceMixture': 8, 'ClockDisk': 2, 'PlaceAffine': 1, 'ClockRational': 6, 'ClockProfile': 3, 'ClockSylvester': 1, 'ThirdSpeed': 4, 'FifthInputs': 2, 'FifthKinematics': 2, 'FifthShape': 2, 'FifthSum': 3, 'FifthSlots': 2, 'FifthActual': 1, 'FifthBridge': 2, 'FifthEntries': 1, 'FifthScalars': 2, 'FifthStencil': 1, 'FullSpeed': 5, 'HalfSpeed': 4, 'QuarticRigidity': 8}
+STEP 2 data files 0, 0 MB, kernel evaluations 0 in 0 modules, ring steps 587
+    {}
+STEP 3 data files 0, 0 MB, kernel evaluations 0 in 0 modules, ring steps 1275
+    {}
+
+### calibrate.py
+errors 0 0
+A source 0.62  complete 1.56  factor 2.52
+B source 0.81  complete 2.05  factor 2.54
+C source 0.52  complete 1.42  factor 2.75
+
+### pairs.py
+E1b: X186 rotation s.1 and s.3 | M280 E1b without Lean notes       2.25 -> 3.88  factor 1.73
+E1c: X186 rotation s.4 | M280 expansions s.4                       0.93 -> 0.99  factor 1.06
+E2b: X186 sources s.5 | M280 E2b without Lean notes                2.23 -> 4.39  factor 1.97
+O: X186 sources s.3 | M280 O4 + expansions s.6                     1.06 -> 3.97  factor 3.74
+G: X186 proof s.3 | M280 expansions s.1                            0.93 -> 0.88  factor 0.94
+19pi: X313 evaluation | X324 NL1b s.1-6                            2.74 -> 7.20  factor 2.62
+together 10.14 -> 21.29 factor 2.10
+
+### compare_old.py
+82 passages {'1': 14, '2': 55, '3': 70, '4': 99, '5': 55} circle 238, rotation 55, all 293
+11 pt amsart 5.00 9.97; style of the paper (12 pt, A4, fullpage) 4.07 7.91; ratio 0.81 0.79
+
+### ending.py (tree of 431c975d402e)
+theorem, old ending           4344 modules  373166 hand-written lines 1166768 generated or numeric, 245.8 MB
+theorem, new ending           4319 modules  373331 hand-written lines  484176 generated or numeric, 97.0 MB
+only old                       114 modules    4830 hand-written lines  807372 generated or numeric, 158.0 MB
+only new                        89 modules    4995 hand-written lines  124780 generated or numeric, 9.2 MB

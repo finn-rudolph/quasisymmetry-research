@@ -1,0 +1,110 @@
+%%% SAMPLE A : X162/geometry.md, section 2, from "Now d rho" to the end of the main text
+\begin{lemma}[Extension across the axis] After a choice of sign the generator $K$ and the leaf function $A$ extend smoothly to a neighbourhood of $\Gamma$. The extended field generates a free circle action of least period $2\pi$, $A$ equals a constant $A_0>0$ on $\Gamma$, $d\Psi=w_s\,ds$ has a smooth primitive with $d\Psi=0$ on $\Gamma$, and $\kappa>0$ along $\Gamma$.
+\end{lemma}
+\begin{proof}
+\emph{A primitive off the axis.} On a punctured tube around $\Gamma$ we have shown $A\neq0$. There $(w_s/A)\,ds$ is a function of $s$ times $ds$. Let $\rho$ be a primitive that depends on $s$ only. Then $B\rho=0$ because $Bs=0$, and the identity $AG+w_sZ_Fs=0$ gives
+\[ Z_F\rho=\frac{w_s}{A}Z_Fs=-G . \]
+\emph{Extension near one point.} Let $a\in\Gamma$ be a point with $\kappa(a)>0$. There $\nabla F=2F\kappa N$, so $Z_F(a)=B\times\nabla F$ is nonzero and orthogonal to $B(a)$, and hence transverse to $\Gamma$. Let $P_t$ be the flow of $Z_F$. We choose $t_0>0$ and a neighbourhood $W$ of $a$ such that $P_t$ is defined on $W$ for $0\le t\le t_0$ with values in the tube, and $P_{t_0}(W)\cap\Gamma=\varnothing$. If the segment $\{P_tz:0\le t\le t_0\}$ of a point $z\in W$ does not meet $\Gamma$, we integrate $Z_F\rho=-G$ along it and obtain
+\[ \rho(z)=\rho(P_{t_0}z)+\int_0^{t_0}G(P_tz)\,dt . \]
+The right side is a smooth function on all of $W$, since $\rho$ is smooth near $P_{t_0}(W)$. The points $z\in W$ whose segment meets $\Gamma$ lie in the image of $[0,t_0]\times\Gamma$ under the smooth map $(t,y)\mapsto P_{-t}(y)$. This image has measure zero, so its complement is dense in $W$. Both sides are continuous on $W\setminus\Gamma$. Hence they agree there, and $\rho$ extends smoothly to $W$.
+
+\emph{Extension along the axis.} Let $\Phi_t$ be the flow of $B$. For $y\in\Gamma$ choose $t$ with $\Phi_t(y)=a$. Off $\Gamma$ we have $\rho=\rho\circ\Phi_t$ near $y$, because $B\rho=0$ and $\Phi_t$ preserves the complement of $\Gamma$. The right side extends smoothly to a neighbourhood of $y$. Two such extensions agree off $\Gamma$, thus also on $\Gamma$. So $\rho$ is smooth on a tube around $\Gamma$.
+
+\emph{The differential of $\rho$ vanishes on $\Gamma$.} It annihilates the tangent of $\Gamma$ since $B\rho=0$. Suppose that $\partial_\nu\rho(y)>0$ for some $y\in\Gamma$ and some unit normal vector $\nu$. For small $r_0$ we then have $\rho(y-r\nu)<\rho(y)<\rho(y+r\nu)$ for $0<r\le r_0$. If $s$ is small enough, the compact set enclosed by $S_s$ contains a neighbourhood of $y$ but neither of the points $y\pm r_0\nu$. So $S_s$ meets both open segments from $y$ to $y\pm r_0\nu$. This is a contradiction, as $\rho$ is constant on $S_s$.
+
+\emph{The normalized generator.} Off $\Gamma$ we have $K=AY+w_sZ$ with $Z=(\nabla s\times B)/F$, and $\nabla\rho=(w_s/A)\nabla s$. Consequently the smooth field
+\[ V=Y+\frac{\nabla\rho\times B}{F} \]
+equals $K/A$ off $\Gamma$ and $Y$ on $\Gamma$. By continuity $[V,B]=0$, $VF=0$ and $\operatorname{div}V=0$ hold on the whole tube.
+
+\emph{The winding number is one.} Let $\chi$ be an angular coordinate along $\Gamma$ on the tube with $d\chi(B)>0$ on $\Gamma$. After shrinking the tube, $d\chi(V)>0$ everywhere. An orbit of $V$ off $\Gamma$ is an orbit of $K$ run through at the constant speed $1/A$. It is therefore closed with least period $2\pi|A|$, and it winds $m=|M|\ge1$ times around in the direction of $\chi$. Let $D$ be a small disk through $a$ on which $\chi$ is constant. By the implicit function theorem the first return map $R$ of $V$ is smooth on a neighbourhood of $a$ in $D$. It fixes $a$, preserves the orientation and preserves $F|_D$, and $R^m$ is the identity on a smaller neighbourhood.
+
+Let $\Lambda=dR(a)$. Then $\Lambda^m=1$ and $\det\Lambda>0$, so $\Lambda$ is conjugate to a rotation. It also fixes the covector $d(F|_D)(a)$, which is nonzero because $N$ is transverse to $\Gamma$. A rotation that fixes a nonzero covector is the identity, hence $\Lambda=1$. In a linear coordinate on $D$ centred at $a$ put $S=\frac1m\sum_{j=0}^{m-1}R^j$. Then $dS(a)=1$, so $S$ is injective near $a$, and $S\circ R=S$ since $R^m=\mathrm{id}$. It follows that $R=\mathrm{id}$ near $a$, and therefore $m=1$.
+
+\emph{Conclusion.} We choose the sign of $K$ such that $M=1$, and then $A>0$. The first return time of $V$ to $D$ is a smooth function near $a$ which equals $2\pi A$ off $\Gamma$. This extends $A$ smoothly near $a$, and near the other points of $\Gamma$ by $BA=0$. In particular $A$ is a constant $A_0$ on $\Gamma$, and $A_0>0$ since the return time at $a$ is positive. Thus $K=AV$ is smooth on the tube. All its orbits wind once and have least period $2\pi$, so the action is free. The form $A\,d\rho$ is smooth, agrees with $w_s\,ds$ off $\Gamma$, and is closed. It vanishes on $\Gamma$, so its period over $\Gamma$ is zero, and it has a smooth primitive $\Psi$ on the tube with $d\Psi=0$ on $\Gamma$. Finally, the flow of $K$ acts transitively on $\Gamma$ and preserves $F$. As $dF(a)\neq0$, we get $dF\ne0$ at every point of $\Gamma$, and $\nabla F=2F\kappa N$ gives $\kappa>0$ on $\Gamma$.
+\end{proof}
+%%% SAMPLE B : X158/places.md, section 2
+\begin{lemma}[Logarithmic places] Let $v$ be a zero or a pole of $u$ on the curve. Then $k=\infty$ at $v$. \end{lemma}
+\begin{proof}
+Let $e\ne0$ be the order of $u$ at $v$ and let $y$ be a uniformizer, so $u=y^e\cdot(\text{unit})$. From $Du=inu$ we get $Dy=y\cdot(\text{unit})$, that is, $D$ is a unit times the Euler derivative $y\,d/dy$. Hence
+\begin{equation}
+ \operatorname{ord}_v(Df)\ge\operatorname{ord}_v(f),\qquad (Df)(v)=0\ \text{ if $f$ is regular at }v .
+\end{equation}
+In particular $L=Dk/k$ is regular at $v$.
+
+\emph{The row $N$ has a pole at $v$.} By (1) of Theorem T the particular residual $N$ is the combination $\frac15(a_1-3a_3)$ of the two cubic pairs, up to sign. The pairs satisfy $Da_j=-jnb_j$ and $Db_j=jna_j$, so $a_j=\alpha_ju^j+\bar\alpha_ju^{-j}$ with a constant $\alpha_j$. The relation between the two coefficients holds because the pair is real on the original arc. Let $m\in\{1,3\}$ be the largest index of a nonzero pair. Then $u^m$ and $u^{-m}$ both occur in $N$ with a nonzero coefficient. As $u$ has a zero or a pole at $v$, the function $N$ has a pole of order $m|e|$.
+
+\emph{The value of $k$ is not finite and nonzero.} Suppose that it is. Then $K$, $K^{-1}$ and all their derivatives are regular at $v$. We first show that $x$ is regular. Assume that $x$ has a pole of order $q>0$. By (1) we have $Dx=O(x)$, so the Riccati equation
+\[ Dx=x^2+n^2(1-K^{-2})+\frac{2n}{K}T \]
+gives $T=-\frac{K}{2n}x^2(1+o(1))$. Moreover $p=x+L\sim x$ and $G=p^2+T^2\sim T^2$, which has a pole of order $4q$. We compare pole orders in the equation $Q=0$, see (Q). By (1) no derivative raises a pole order, so among its terms only two reach the order $6q$, namely
+\[ -4xpG\sim-4x^2G ,\qquad -\frac{12n}{K}TG\sim 6x^2G . \]
+All other terms have order at most $5q$. Therefore $3Q\sim2x^2G$, which contradicts $Q=0$. Hence $x$ is regular. The Riccati equation then shows that $T$ is regular, and so is $p=x+L$. By (1) all derivatives of $x,p,T$ are regular too. The row $N$ is a polynomial in these functions and in $k,k^{-1}$. So it is regular at $v$, a contradiction.
+
+\emph{The value of $k$ is not zero.} Suppose that $k(v)=0$. Since $L$ is regular, we are in the case $b=1$ of Lemma D, whose proof for this case uses the rows $Q,C,M$ only. These rows are the same as for a particular solution. The lemma gives a number $J$ with $J^2=-1$ such that
+\[ s_*:=x-\frac{Jn}{K}=O(1),\qquad p-JT=O(K). \]
+Together with $p=x+L$ this yields $JT=\frac{Jn}K+O(1)$. Thus $T-n/K$ is regular, and so is $\tau=I+T-n/K$.
+
+We now write the axis equations in a frame in which nothing is singular at $v$. Let $(\mathbf t,\mathbf n,\mathbf b)$ be the Frenet frame, extended to the function field, and put
+\[ U=\frac{\mathbf n-J\mathbf b}{k},\qquad V=k\,\mathbf b . \]
+Then $\det(U,V,\mathbf t)=1$, and the products of the two normal vectors are $U\cdot U=0$, $U\cdot V=-J$, $V\cdot V=K$. From the Frenet equations $D\mathbf t=k\mathbf n$, $D\mathbf n=-k\mathbf t+\tau\mathbf b$, $D\mathbf b=-\tau\mathbf n$ and from $k\mathbf n=KU+JV$ we obtain
+\begin{equation}
+ DU=-\mathbf t+(J\tau-L)U,\qquad DV=-K\tau U+(L-J\tau)V,\qquad D\mathbf t=KU+JV .
+\end{equation}
+All coefficients are regular at $v$. The linear part of the disk map, in the disk variables $a,b$, is
+\[ a\Big(\frac{\mathbf n}k+k\sigma\mathbf b\Big)+b\,k\mathbf b=aU+\Big(b-\frac{s_*}{n}a\Big)V , \]
+because $\sigma+J/K=-s_*/n$. It is regular at $v$ as well.
+
+We claim that the homogeneous parts of the disk map of degrees two and three are regular at $v$. Consider the part of degree $j\ge2$ and write it as $X_jU+Y_jV+Z_j\mathbf t$ with homogeneous polynomials $X_j,Y_j,Z_j$ in $a,b$. The equations of degree $j$ determine it from the lower parts in three steps.
+\begin{enumerate}
+\item The radial equation has the form $jZ_j=\cdots$, where the dots stand for a polynomial in the lower parts, the profile constants, the coefficients in (2) and their derivatives.
+\item The longitudinal equation contains $X_j$ only through $2\,\mathbf t\cdot DU\,X_j=-2X_j$ and does not contain $Y_j$. So it determines $X_j$.
+\item The Jacobian equation contains $Y_j$ through $\partial_bY_j$ with coefficient one, because the linear part has determinant one. So it determines $Y_j$ up to a term $f_j\,a^j$.
+\end{enumerate}
+The pivots $j,-2,1$ are constants. By induction all coefficients are therefore regular at $v$, except possibly those that involve $f_j$. The remaining equation, the curl equation of degree $j$, restricts $f_j$. By the recurrence of Section 2 the term $f_ja^jV$ contributes to it
+\begin{equation}
+ \frac{jK}{j+1}\Big((Df_j+2n\sigma f_j)\,a^{j-1}-(j-1)n f_j\,a^{j-2}b\Big),
+\end{equation}
+and the rest of this equation is regular at $v$. Let $j\in\{2,3\}$ and suppose that $f_j$ has a pole at $v$. We look at the coefficient of $a^{j-1}$ in the curl equation. By (1) the order of $KDf_j$ is larger than the order of $f_j$, while $Kn\sigma=-Kx\to-Jn\ne0$. So this coefficient has the same pole order as $f_j$, and the equation cannot hold. Hence $f_2$ and $f_3$ are regular, which proves the claim. For $f_4$ we make no such statement.
+
+Finally, let $j=4$. The coefficient of $b^3$ in the curl equation of degree four does not contain $f_4$, since (3) only has the monomials $a^3$ and $a^2b$. It is a polynomial in quantities which we have shown to be regular. On the other hand, this coefficient is $N$ up to a nonzero constant factor. This contradicts the pole of $N$ at $v$. All sources that enter here are those of a particular solution through degree three, with constant profile coefficients. The only possibility left is $k(v)=\infty$.
+\end{proof}
+%%% SAMPLE C : strategy.tex, "A local Cauchy assertion" up to the transport equation for z
+\begin{lemma}[Normalized system] Let $x_0$ be a point with $A\ne0$, $\kappa>0$ and $Ls\neq0$. Let $v$ be a smooth solenoidal field near $x_0$ with $(\mathcal L_vg)(B,\cdot)=-h_v\,ds$ and $Bh_v=0$. Put
+\[ f=\frac{\alpha(v)}A,\qquad U=v-fK,\qquad u=U\mathcal H,\qquad Z_1=(B\cdot\nabla)U,\qquad z=L\cdot U, \]
+where $\mathcal H=p+F/2$. Then, with smooth coefficients $\ell_i,M_i$ and a constant $C$ that do not depend on $v$,
+\begin{align}
+ \operatorname{div}U&=\ell_1Z_1+\ell_0U, & (B\cdot\nabla)^2U&=-\nabla u+M_1Z_1+M_0U,\\
+ |\Delta u|&\le C\big(|j^1U|+|j^1Z_1|\big), & |L(j^1z)|&\le C\big(|j^2u|+|j^1U|+|j^1Z_1|\big).
+\end{align}
+\end{lemma}
+\begin{proof}
+\emph{The scalar $f$.} By construction $\alpha(U)=\alpha(v)-fA=0$, that is $U\perp B$. We compute $Bf$. The hypothesis applied to $B$ gives $0=(\mathcal L_vg)(B,B)=vF-2\alpha([v,B])$, so $\alpha([B,v])=-\frac12vF$. Force balance gives $\mathcal L_B\alpha=d(p+F)$. Hence
+\[ B(\alpha(v))=(\mathcal L_B\alpha)(v)+\alpha([B,v])=v(p+F)-\tfrac12vF=v\mathcal H . \]
+Since $K$ preserves $p$ and $F$, we have $K\mathcal H=0$ and $v\mathcal H=U\mathcal H=u$. As $A$ is constant along $B$, this proves $Bf=u/A$.
+
+\emph{The strain of $U$.} For any function $f$ we have $\mathcal L_{fK}g=f\mathcal L_Kg+df\otimes K^\flat+K^\flat\otimes df$. We insert $B$, use $K\cdot B=A$ and $(\mathcal L_Kg)(B,\cdot)=-h_s\,ds$, and obtain
+\begin{equation}
+ (\mathcal L_Ug)(B,\cdot)=-\xi-\frac uAK^\flat,\qquad \xi:=A\,df+(h_v-fh_s)\,ds .
+\end{equation}
+Because $v$ and $K$ are solenoidal, $\operatorname{div}U=-Kf$, and because $Ks=0$,
+\begin{equation}
+ \xi(K)=A\,Kf=-A\operatorname{div}U .
+\end{equation}
+Next we differentiate $\xi$ along $B$. The functions $A,s,h_v,h_s$ are constant along $B$, so
+\begin{equation}
+ \mathcal L_B\xi=A\,d(Bf)-(Bf)h_s\,ds=du-\frac uA\big(dA+h_s\,ds\big).
+\end{equation}
+
+\emph{The two equations (1).} For a vector $X$ we have $(\mathcal L_Ug)(B,X)=\nabla_BU\cdot X+B\cdot\nabla_XU$. Since $B\cdot U=0$, the last term equals $-\nabla_XB\cdot U$. In Cartesian components therefore
+\[ (\mathcal L_Ug)(B,\cdot)=\big(Z_1-(DB)^\top U\big)^\flat . \]
+Comparison with (3), together with the fact that $u=U\cdot\nabla\mathcal H$ is linear in $U$, gives $\xi=-Z_1^\flat+(MU)^\flat$ with a smooth matrix $M$. The first equation in (1) follows from (4). For the second one we write $\mathcal L_B\xi=(B\cdot\nabla)\xi+(DB)^\top\xi$ in components and insert the formula for $\xi$. The left side of (5) becomes $-(B\cdot\nabla)^2U$ plus terms that are linear in $Z_1$ and $U$, and the right side is $\nabla u$ plus a term linear in $U$.
+
+\emph{The Laplacian of $u$.} We take the divergence of the second equation in (1). The divergence of its last two terms is bounded by $|j^1U|+|j^1Z_1|$. It remains to bound $\operatorname{div}((B\cdot\nabla)^2U)$. From $[\partial_i,B\cdot\nabla]=\partial_iB\cdot\nabla$ we get
+\[ \sum_i\partial_i(B\cdot\nabla)^2U_i=(B\cdot\nabla)^2\operatorname{div}U+\sum_i(B\cdot\nabla)\big(\partial_iB\cdot\nabla U_i\big)+\sum_i\partial_iB\cdot\nabla Z_{1,i} , \]
+and the two sums contain only first derivatives of $U$ and $Z_1$. In the first term we insert $\operatorname{div}U=\ell_1Z_1+\ell_0U$. This leads to at most three derivatives of $U$ along $B$. By the second equation in (1),
+\[ (B\cdot\nabla)^3U=-(B\cdot\nabla)\nabla u+(B\cdot\nabla)(M_1Z_1+M_0U), \]
+and here $(B\cdot\nabla)\nabla u=\nabla(Bu)-(DB)^\top\nabla u$ with $Bu=Z_1\cdot\nabla\mathcal H+U\cdot(B\cdot\nabla)\nabla\mathcal H$. All these terms are bounded by $C(|j^1U|+|j^1Z_1|)$.
+
+\emph{The remaining component.} Force balance reads $(B\cdot\nabla)B=\nabla\mathcal H$. Its component orthogonal to $B$ is $F\kappa N$. So $u=F\kappa\,U\cdot N$, and since $U\perp B$,
+\[ U=\frac{u}{F\kappa}N+zL . \]
+We take the divergence of this formula and use the first equation in (1). This expresses $Lz$ by $j^1u$, $U$ and $Z_1$. We differentiate the resulting equation once and commute the derivative with $L$. This gives the second estimate in (2).
+\end{proof}
