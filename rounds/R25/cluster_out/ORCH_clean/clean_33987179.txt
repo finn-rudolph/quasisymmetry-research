@@ -1,0 +1,21 @@
+cluster_out.py copy of job 33987179 (request ORCH/clean), 12-21 20:37 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+33987179|ORCH-clean|mit_preemptable|CANCELLED by <uid>|0:0|00:45:54|10:00:00|2026-12-21T19:50:14|2026-12-21T20:36:08|1|node3401-c1|32|1200G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-%j.out
+33987179.batch|batch||CANCELLED|0:15|00:45:56||2026-12-21T19:50:14|2026-12-21T20:36:10||node3401-c1|32||57105816K||
+33987179.extern|extern||COMPLETED|0:0|00:45:57||2026-12-21T19:50:14|2026-12-21T20:36:11||node3401-c1|32||||
+33987179.0|bash||COMPLETED|0:0|00:00:02||2026-12-21T20:24:56|2026-12-21T20:24:58||node3401-c1|32||3696K||
+33987179.1|bash||COMPLETED|0:0|00:00:00||2026-12-21T20:27:00|2026-12-21T20:27:00||node3401-c1|32||3744K||
+33987179.2|bash||COMPLETED|0:0|00:08:14||2026-12-21T20:27:30|2026-12-21T20:35:44||node3401-c1|32||20771624K||
+33987179.3|bash||COMPLETED|0:0|00:00:01||2026-12-21T20:29:01|2026-12-21T20:29:02||node3401-c1|32||3624K||
+33987179.4|bash||FAILED|2:0|00:00:00||2026-12-21T20:35:50|2026-12-21T20:35:50||node3401-c1|32||3860K||
+
+== Slurm log slurm-33987179.out (711 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-33987179.out
+host node3401-c1 job 33987179 restart 1 start 2026-12-21T19:50:18-05:00 checkout 3e609df34: bash ../in/ORCH-clean-run-022611c18aff0e090de547e48bba0f1b0f27d849.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3401-c1: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+ORCH clean 773661ff47bf52fbf17bd53dcc01ccfddecb129c clean build, 32 cores, 1228800 MiB, restart 1, 2155 QS modules built before
+model name	: INTEL(R) XEON(R) PLATINUM 8580
+[2026-12-21T20:36:08.429] error: *** JOB 33987179 ON node3401-c1 CANCELLED AT 2026-12-21T20:36:08 DUE to SIGNAL Terminated ***
+
