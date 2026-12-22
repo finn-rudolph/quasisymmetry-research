@@ -13,6 +13,11 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - Retired with the user's go (21 Dec): 23, 25, 26, 29 and witnesses, the Lean witnesses of 20-22, 43, 44
     (`QS.PressureRigidity`). The register lists them; last Lean proofs at 431c975d402e.
   - Call it `QS.Rigidity`, never "45": the register numbers 01–44 only (the user).
+- **Publishing** (the user, 22 Dec: today or tomorrow): the Lean goes to `~/Code/quasisymmetry-lean` (empty repository with a
+  remote; the user commits and pushes, nobody else). Lane M333 writes it. Comment changes are allowed there in all files,
+  frozen ones included. Then: my comment-stripped comparison with 19cf36c, a clean build of the folder on the cluster, the
+  user's reading. The user agreed to a comparator check alongside; it must not hold up the publication. The user decides
+  the license, authors, paper link and the sentence on AI. Then the round closes; the simplifications come later.
 - **Verified cache and donor for later cluster builds:** pool `out/ORCH/clean/project-34005336/lean-pressure` (19cf36c).
   Copy its build, never build in it. Drivers: `swarm/ORCH/cluster/clean_build.sh` (node-local storage, saves to pool,
   `ORCH_RESUME=<job>`, `audit`) and `cached_check.sh` (`ORCH_THREADS`). Over NFS, Lean waits 9 tenths of the time.
