@@ -1,0 +1,282 @@
+Full output of bash verify.sh on a fresh git archive, 22 December 2026
+======================================================================
+Comparing 4,607 Lean files to 19cf36c81e865d00ca3a7faeffbc1caf5ccdc57b:lean-pressure (original blobs verified against git ls-tree)
+  . 1 · QS/Data 202 · QS/Defs 62 · QS/Lib 1,797 · QS/Proofs 2,414 · QS/Statements 131
+PASS: 18,939,919 matching lexical tokens, 0 changed code lines. 2,293 files differ only in comments or blank lines.
+PASS: toolchain, ignore file and Lake files unchanged except for the package name.
+PASS: all project imports resolve. 9 statement modules, 4,318 with proof, 4,332 with proof and witness.
+PASS: parsed 1 module header pairs, compared 5 equal tokens using Lean 4.36.0 Parser.tokenFn and fieldIdxFn with a fixed symbol table.
+PASS: accepts changed comments, rejects a change inside a string containing comment markers.
+  500 files compared
+  1000 files compared
+  1500 files compared
+  2000 files compared
+  2500 files compared
+  3000 files compared
+  3500 files compared
+  4000 files compared
+  4500 files compared
+PASS: parsed 4607 module header pairs, compared 15552286 equal tokens using Lean 4.36.0 Parser.tokenFn and fieldIdxFn with a fixed symbol table.
+Elapsed 13.9 s, sampled scope peak 1178.3 MiB.
+4,751 files searched including filenames. 27,894 individual Lean comments, Python strings/comments and Markdown blocks examined.
+  raw path, label or identity: 0
+  old root: 0
+  project labels: 0
+  project paths: 0
+  project wording: 0
+  email and machine references: 0
+  hashes and IDs: 0
+  bare statement references: 0
+  unaccounted numeric tag: 0
+  Lean code: 0
+  invisible control character: 0
+Other inspected mathematical occurrences: {'coefficient subscripts': 31, 'matrix sizes, coordinates and factors': 12, 'mathematical feedback term and determinant': 2, 'symbols for equations and translates': 11}
+Inspected coefficients and heartbeat counts resembling numeric labels: {'10R': 2, '12J': 1, '12K': 1, '12T': 2, '13A': 1, '15A': 1, '16R': 3, '18B': 1, '20R': 1, '24C': 3, '24G': 7, '24Y': 1, '29X': 1, '30E': 2, '30M': 2, '32E': 2, '32Er': 1, '36A': 1}
+Code-only standalone Lean identifiers: {'Frozen': 7, 'frozen': 51} {'QS/Proofs/CoreTraceKernel.lean': 4, 'QS/Proofs/CoreTraceRows.lean': 1, 'QS/Proofs/CoreZeroComponents.lean': 1, 'QS/Proofs/CoreZeroElimFrozen.lean': 27, 'QS/Proofs/CoreZeroFitTilt.lean': 2, 'QS/Proofs/CoreZeroFrameRate.lean': 3, 'QS/Proofs/CoreZeroFreeze.lean': 1, 'QS/Proofs/CoreZeroGainComplex.lean': 1, 'QS/Proofs/CoreZeroGainDrift.lean': 2, 'QS/Proofs/CoreZeroGainFields.lean': 1, 'QS/Proofs/CoreZeroGainFrozen.lean': 6, 'QS/Proofs/CoreZeroGainHarmonic.lean': 1, 'QS/Proofs/CoreZeroGainMeanDefect.lean': 2, 'QS/Proofs/CoreZeroGainMeasure.lean': 1, 'QS/Proofs/CoreZeroGainReal.lean': 2, 'QS/Proofs/CoreZeroGainReturn.lean': 1, 'QS/Proofs/CoreZeroGenerated.lean': 1, 'QS/Proofs/CoreZeroPhysical.lean': 1}
+Code-only lowercase Python import alias m205: {'gen/pressure_quartic_keys.py': 4, 'gen/pressure_quartic_tables.py': 12}
+Placeholders: [('README.md:8', 'TODO(author): link to the paper')]
+Apache 2.0 text matches the local Mathlib license, byte for byte.
+PASS: no unresolved publication references, no flagged Lean commands or declarations.
+  Lean comment literals: 22
+  Lean header descriptions: 9
+  console table headings: 4
+  root-relative path assignments: 5
+  Lean headers dropping an interpolated source hash: 4 (three pressure tables scripts and rank_mixed_rows)
+  Four diagnostic headings in rank_mixed_rows --check, pressure_quartic_tables --cost and pressure_quartic_keys --check or --emit.
+  Path changes only in: clock_rational_projection.py, clock_rational_scalar.py, conic_shapes.py, pressure_input_tables.py
+PASS: identical executable Python ASTs outside the paths, docstrings, output comments and headings above.
+PASS: 63 Python files checked against Git. Multipliers JSON byte-identical.
+Generators in the original gen/ not present here, including test, benchmark and support scripts:
+gen/alg_star.py
+gen/alg_star_axes.py
+gen/alg_star_mixed.py
+gen/clock_profile.py
+gen/clock_profile_shared.py
+gen/clock_profile_steps.py
+gen/clock_quadratic_example.py
+gen/clock_sylvester.py
+gen/conic_fifth.py
+gen/fifth_kinematics.py
+gen/fifth_projection.py
+gen/large_tilt_series.py
+gen/place_affine.py
+gen/place_mixture_end.py
+gen/place_mixture_half.py
+gen/place_mixture_linear.py
+gen/place_spin_lift.py
+gen/projected_bivar.py
+gen/projected_cert.py
+gen/projected_common.py
+gen/projected_convert.py
+gen/projected_half_convert.py
+gen/projected_pole.py
+gen/projected_third_convert.py
+gen/quartic_example.py
+gen/quartic_release.py
+gen/rowlift_alt_sizing.py
+gen/rowlift_build_bench.sh
+gen/rowlift_cert.py
+gen/rowlift_compare.py
+gen/rowlift_measure.py
+gen/rowlift_parts.lean
+gen/rowlift_parts_ac420cd.lean
+gen/rowlift_replay.py
+34 omitted files.
+PASS: exactly one table entry per QS/Data module. 149 reproducible, 53 supplied, 202 total.
+PASS: all 202 data headers name an indexed producer. All 29 top-level Python modules are linked.
+PASS: each header names a writer on its own index row or one of four documented calls to a shared writer.
+PASS: 24 generated proof modules for the transverse and quartic calculations.
+75 Markdown files. Checked 973 local targets including 268 fragments. 0 unresolved. 0 deferred.
+constructed import prefixes 9
+module names 166
+optional output filenames 1
+source paths and filenames 1793
+supplied-only producer names 133
+PASS: all literal references resolve or name explicitly documented producers.
+PASS: markdown-it and Mistune parse all links. Mistune math expressions agree with source. 75 Markdown files, {'links': 973, 'tables': 8, 'math blocks': 246, 'inline formulas': 3221}
+KaTeX 0.16.47 75 Markdown files, 246 displays and 3221 inline formulas. 0 inline formulas span lines.
+Diagnostic types: {} {}
+Longest display rows, in source characters: [
+  [ 164, 'statements/RadialTransport.md:54' ],
+  [ 147, 'statements/AngularDefect.md:26' ],
+  [ 142, 'statements/IndependentClockDimension.md:74' ],
+  [ 135, 'statements/TranslationDefect.md:20' ],
+  [ 133, 'statements/FullSpeedTest.md:23' ],
+  [ 122, 'statements/IsodynamicJoinInputs.md:19' ],
+  [ 122, 'statements/IsodynamicJoinInputs.md:60' ],
+  [ 121, 'statements/FormalRotation.md:39' ],
+  [ 121, 'statements/PrimitiveRanks.md:64' ]
+]
+Parse or delimiter errors: 0
+246 expressions parsed by pdfLaTeX. Widths at 10pt in em. Widest: 35.1 em.
+PASS: Mermaid syntax for 21 labelled nodes and 32 arrows.
+Every node lies on a path from the surface hypotheses to QS.Rigidity. The diagram is acyclic.
+Parser and graph structure checked. No browser rendering required for this check.
+## No commits yet on main
+?? .gitignore
+?? LICENSE
+?? PROOF.md
+?? QS.lean
+?? QS/
+?? README.md
+?? gen/
+?? lake-manifest.json
+?? lakefile.toml
+?? lean-toolchain
+?? statements/
+PASS: 4,751 files. 4,751 untracked, 0 indexed, 0 ignored. No .lake, scratch output or symlinks.
+PASS: no occurrence of lean-pressure in any deliverable filename or file, case insensitive.
+By extension: {'': 3, '.json': 2, '.lean': 4607, '.md': 75, '.py': 63, '.toml': 1}
+Total bytes: 100755033
+SHA-256 of sorted concatenation of UTF-8 path + NUL + file SHA-256 bytes: fa5f796310720202850439e2100c3453c38ac8753cd9990fd7b732803ec9142e
+Largest file: 24138183 bytes.
+PASS: all files in the release inventory are present in Git output with normal ignore rules.
+
+Statement build in the public directory
+=======================================
+✔ [5045/5095] Built QS.Defs.Space (8.4s)
+✔ [5136/5151] Built QS.Defs.Equilibrium (2.1s)
+✔ [5137/5151] Built QS.Defs.Curves (1.5s)
+✔ [5138/5151] Built QS.Defs.LeafAngles (1.6s)
+✔ [5142/5151] Built QS.Defs.Filling (1.7s)
+✔ [5143/5151] Built QS.Defs.Marking (1.5s)
+✔ [5146/5151] Built QS.Defs.Rotation (1.5s)
+✔ [5148/5151] Built QS.Defs.QuasisymmetricFilling (1.7s)
+✔ [5150/5151] Built QS.Statements.Rigidity (1.5s)
+Build completed successfully (5151 jobs).
+	Command being timed: "lake build QS.Statements.Rigidity"
+	User time (seconds): 15.17
+	System time (seconds): 9.16
+	Percent of CPU this job got: 75%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:32.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1356548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6838
+	Minor (reclaiming a frame) page faults: 791929
+	Voluntary context switches: 54977
+	Involuntary context switches: 847
+	Swaps: 0
+	File system inputs: 1834744
+	File system outputs: 29504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+Initial builds of definitions, statements and light proofs, summary
+===================================================================
+Building 193 explicit Lake target(s). LEAN_NUM_THREADS=1.
+Build completed successfully (7319 jobs).
+Elapsed 320.5 s. Sampled scope peak (anonymous + mapped files + kernel): 2333.9 MiB. Exit 0.
+Building 6 explicit Lake target(s). LEAN_NUM_THREADS=1.
+Build completed successfully (5941 jobs).
+Elapsed 90.0 s. Sampled scope peak (anonymous + mapped files + kernel): 2095.0 MiB. Exit 0.
+
+Final repeat of the statement and light proof checks
+====================================================
+Building 193 explicit Lake target(s). LEAN_NUM_THREADS=1.
+✔ [5137/5153] Built QS.Defs.Equilibrium (51s)
+✔ [5142/5153] Built QS.Defs.Filling (374s)
+✔ [5677/5695] Built QS.Defs.ConicFifthValues (1.0s)
+✔ [6670/6681] Built QS.Defs.Marking (1.5s)
+✔ [7277/7305] Built QS.Statements.Rigidity (1.5s)
+Build completed successfully (7319 jobs).
+Elapsed 441.3 s. Sampled scope peak (anonymous + mapped files + kernel): 1811.9 MiB. Exit 0.
+Building 7 explicit Lake target(s). LEAN_NUM_THREADS=1.
+Build completed successfully (5941 jobs).
+Elapsed 2.8 s. Sampled scope peak (anonymous + mapped files + kernel): 1259.8 MiB. Exit 0.
+QS.Rigidity : Prop
+'QS.Rigidity_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Rigidity_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.FillingBand.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.InnerVariation.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.InnerFilling.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.ClosedFrenetCircle.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Resolution of output paths and cleanup
+======================================
+19 files updated to run from the root: clock_disk_input.py, clock_disk_q4.py, clock_rational_projection.py, clock_rational_real.py, clock_rational_scalar.py, conic_pivots.py, full_speed.py, full_speed_pivots.py, half_speed_pivots.py, half_speed_test.py, place_projection.py, pressure_input_tables.py, pressure_quartic_keys.py, pressure_quartic_tables.py, quartic_bound.py, quartic_circle.py, quartic_fixed.py, quartic_flow.py, quartic_pole.py
+Included conic_shapes.py with a local path for the optional --small output.
+PASS: detached local packages link and removed 3716 local Lake build and config files. No public .lake directory. Source Mathlib package still in place.
+PASS: All 4611 Lean and setup files unchanged since before the root-path edits.
+
+Selected output of python3 -B replay.py all (no initial output tables)
+======================================================================
+3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ] 0.9.0 1.14.0
+PASS: optional --small output matches archived generator byte for byte.
+PASS: 2 output(s) match after gen/conic_shapes.py including any rewritten tables.
+PASS: 2 files exactly match the publication copies.
+PASS: 1 output(s) match after gen/rank_mixed_rows.py --emit including any rewritten tables.
+PASS: 4 output(s) match after gen/rank_mixed_disk.py  including any rewritten tables.
+PASS: 1 output(s) match after gen/rank_mixed_face.py  including any rewritten tables.
+PASS: 3 output(s) match after gen/rank_mixed_orders.py  including any rewritten tables.
+PASS: 6 output(s) match after gen/rank_mixed_projection.py  including any rewritten tables.
+PASS: 15 files exactly match the publication copies.
+PASS: 2 output(s) match after gen/clock_rational_projection.py including any rewritten tables.
+PASS: 2 output(s) match after gen/clock_rational_scalar.py including any rewritten tables.
+PASS: 2 output(s) match after gen/clock_rational_real.py including any rewritten tables.
+PASS: 4 output(s) match after gen/fifth_bridge.py including any rewritten tables.
+PASS: 10 files exactly match the publication copies.
+PASS: 3 output(s) match after gen/pressure_input_tables.py --check --emit including any rewritten tables.
+PASS: 5 output(s) match after gen/pressure_quartic_tables.py --check --emit including any rewritten tables.
+PASS: 3 output(s) match after gen/pressure_quartic_keys.py --emit including any rewritten tables.
+PASS: 11 files exactly match the publication copies.
+PASS: 1 output(s) match after gen/clock_disk_input.py --emit including any rewritten tables.
+PASS: 1 output(s) match after gen/clock_disk_q4.py --emit including any rewritten tables.
+PASS: 1 output(s) match after gen/place_projection.py --emit including any rewritten tables.
+PASS: 3 files exactly match the publication copies.
+PASS: 2 output(s) match after gen/quartic_fixed.py including any rewritten tables.
+PASS: 3 output(s) match after gen/quartic_circle.py including any rewritten tables.
+PASS: 4 output(s) match after gen/quartic_flow.py including any rewritten tables.
+PASS: 3 output(s) match after gen/quartic_pole.py including any rewritten tables.
+PASS: 3 output(s) match after gen/quartic_bound.py including any rewritten tables.
+PASS: 9 files exactly match the publication copies.
+PASS: 1 output(s) match after gen/conic_lower.py including any rewritten tables.
+PASS: 1 output(s) match after gen/conic_pivots.py including any rewritten tables.
+PASS: 1 output(s) match after gen/full_speed.py including any rewritten tables.
+PASS: 1 output(s) match after gen/full_speed_pivots.py including any rewritten tables.
+PASS: 1 output(s) match after gen/half_speed_test.py including any rewritten tables.
+PASS: 1 output(s) match after gen/half_speed_pivots.py including any rewritten tables.
+PASS: 6 files exactly match the publication copies.
+PASS: 117 output(s) match after gen/transverse.py --out QS including any rewritten tables.
+PASS: 28 top-level writers run from disposable repository root. 173 regenerated files match byte for byte. Of these, 149 data and 24 proof modules.
+Remaining 53 QS/Data modules supplied in Lean only:
+PASS: direct transverse --check against regenerated modules. Whole replay elapsed 169.3 s.
+
+Selected output of python3 -B replay.py index (full disposable copy)
+====================================================================
+PASS index row pressure_input_tables.py -> 3 exact destinations.
+PASS index row pressure_quartic_tables.py -> 5 exact destinations.
+PASS index row pressure_quartic_keys.py -> 3 exact destinations.
+PASS index row place_projection.py -> 1 exact destinations.
+PASS index row clock_disk_input.py -> 1 exact destinations.
+PASS index row clock_disk_q4.py -> 1 exact destinations.
+PASS index row clock_rational_projection.py -> 2 exact destinations.
+PASS index row clock_rational_scalar.py -> 2 exact destinations.
+PASS index row clock_rational_real.py -> 2 exact destinations.
+PASS index row quartic_fixed.py -> 2 exact destinations.
+PASS index row quartic_circle.py -> 3 exact destinations.
+PASS index row quartic_flow.py -> 4 exact destinations.
+PASS index row quartic_pole.py -> 3 exact destinations.
+PASS index row quartic_bound.py -> 3 exact destinations.
+PASS index row conic_shapes.py -> 2 exact destinations.
+PASS index row conic_lower.py -> 1 exact destinations.
+PASS index row conic_pivots.py -> 1 exact destinations.
+PASS index row full_speed.py -> 1 exact destinations.
+PASS index row full_speed_pivots.py -> 1 exact destinations.
+PASS index row half_speed_test.py -> 1 exact destinations.
+PASS index row half_speed_pivots.py -> 1 exact destinations.
+PASS index row fifth_bridge.py -> 4 exact destinations.
+PASS index row rank_mixed_rows.py -> 1 exact destinations.
+PASS index row rank_mixed_disk.py -> 4 exact destinations.
+PASS index row rank_mixed_face.py -> 1 exact destinations.
+PASS index row rank_mixed_orders.py -> 3 exact destinations.
+PASS index row rank_mixed_projection.py -> 6 exact destinations.
+PASS index row transverse.py -> 117 exact destinations.
+PASS: both examples and 28 index commands. 173 distinct destinations, no changes to any bytes in QS/ or gen/. Elapsed 138.1 s.
+
