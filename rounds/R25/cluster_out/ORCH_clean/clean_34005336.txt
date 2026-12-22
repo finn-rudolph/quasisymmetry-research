@@ -1,0 +1,180 @@
+cluster_out.py copy of job 34005336 (request ORCH/clean), 12-22 01:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+34005336|ORCH-clean|mit_preemptable|FAILED|2:0|04:12:36|10:00:00|2026-12-21T20:42:22|2026-12-22T00:54:58|0|node3401-c1|32|1200G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-%j.out
+34005336.batch|batch||FAILED|2:0|04:12:36||2026-12-21T20:42:22|2026-12-22T00:54:58||node3401-c1|32||873609460K||
+34005336.extern|extern||COMPLETED|0:0|04:12:53||2026-12-21T20:42:22|2026-12-22T00:55:15||node3401-c1|32||||
+
+== Slurm log slurm-34005336.out (10281 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/clean/slurm-34005336.out
+host node3401-c1 job 34005336 restart 0 start 2026-12-21T20:42:26-05:00 checkout fad47e1f5: bash ../in/ORCH-clean-run-773661ff47bf52fbf17bd53dcc01ccfddecb129c.sh
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3401-c1: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+local copies ready after 233 s: 11G; /tmp/orch-clean-34005336/toolchain/bin/lake, Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ORCH clean 773661ff47bf52fbf17bd53dcc01ccfddecb129c clean build, 32 cores, 1228800 MiB, restart 0, 0 QS modules built before
+model name	: INTEL(R) XEON(R) PLATINUM 8580
+✔ [9064/12311] Built QS.Data.RankMixedRowData (226s)
+✔ [9203/12903] Built QS.Data.RankMixedCubic (160s)
+✔ [9214/12903] Built QS.Data.FifthInputs2 (119s)
+✔ [9231/12903] Built QS.Data.TransverseInvDegreeFour (133s)
+✔ [9264/12947] Built QS.Lib.PressureInputRow3PU (104s)
+✔ [9352/13179] Built QS.Data.QuarticRigidityJetC32 (159s)
+✔ [9471/13247] Built QS.Data.FifthStencil (198s)
+✔ [9486/13251] Built QS.Data.TransverseInvMid (199s)
+✔ [9697/13331] Built QS.Data.TransverseAlgEliminate (100s)
+✔ [9701/13331] Built QS.Data.TransverseInvCorrections (124s)
+✔ [9719/13331] Built QS.Data.FifthKinematics1 (195s)
+✔ [9722/13331] Built QS.Data.FifthShapeFull (328s)
+✔ [9726/13331] Built QS.Lib.PressureInputRow3PUX (125s)
+⚠ [9777/13343] Built QS.Data.TransverseAlgCoefficients (135s)
+✔ [9778/13343] Built QS.Data.RankMixedInitial (170s)
+⚠ [9781/13343] Built QS.Data.TransverseAlgSignedHeads (123s)
+✔ [9784/13343] Built QS.Data.QuarticRigidityBoundQ3 (186s)
+✔ [9817/13351] Built QS.Data.FifthKinematics2 (234s)
+✔ [9838/13351] Built QS.Proofs.LargeTiltEndpointCheck (470s)
+✔ [9848/13351] Built QS.Proofs.RankSliceRows (182s)
+⚠ [9853/13351] Built QS.Data.MixedArcCompatibility (185s)
+✔ [9874/13371] Built QS.Data.TransverseInvSignedForms (174s)
+✔ [10159/14141] Built QS.Data.FullSpeedLowerJets (411s)
+✔ [10194/14165] Built QS.Data.TransverseInvRawTangent (259s)
+⚠ [10215/14187] Built QS.Data.TransverseEndPartsN (128s)
+✔ [10234/14195] Built QS.Data.TransverseEndCornerAlg (138s)
+⚠ [10326/14215] Built QS.Data.TransverseEndPartsSM (110s)
+✔ [10356/14219] Built QS.Data.TransverseInvScaledRows (287s)
+✔ [10420/14225] Built QS.Data.TransverseAlgMatrix (303s)
+✔ [10531/14239] Built QS.Data.AlgStarMixed (674s)
+✔ [10579/14249] Built QS.Data.TransverseEndInterior (143s)
+✔ [10668/14281] Built QS.Data.FifthSlots2 (500s)
+✔ [10758/14291] Built QS.Proofs.AngularHOneCheck (799s)
+⚠ [10795/14291] Built QS.Data.TransverseAlgTaylor (452s)
+✔ [10842/14299] Built QS.Lib.PressureQuarticKeyM (171s)
+⚠ [10956/14333] Built QS.Data.TransverseEndFastDefect (101s)
+⚠ [11010/14339] Built QS.Data.TransverseEndSlowCubic (122s)
+✔ [11237/14393] Built QS.Data.FifthSlots1 (696s)
+✔ [11373/14429] Built QS.Lib.ClockCurveExclusionLiftCheck (100s)
+✔ [11493/14449] Built QS.Data.FifthShapeHalf (859s)
+⚠ [11620/14481] Built QS.Data.TransverseEndMixHigher (256s)
+⚠ [11696/14487] Built QS.Data.TransverseEndForceN (163s)
+✔ [11736/14495] Built QS.Lib.PlaceProjectionXl (177s)
+✔ [11796/14503] Built QS.Lib.ActiveClockFieldCorrectionCheck (117s)
+⚠ [11809/14503] Built QS.Data.TransverseEndSlowQuartic (294s)
+✔ [11817/14503] Built QS.Proofs.AlgFastConicScale (120s)
+⚠ [11865/14515] Built QS.Data.TransverseEndSliceFour (367s)
+✔ [11912/14519] Built QS.Data.ClockRationalProjectionRealCheck (242s)
+✔ [11916/14519] Built QS.Data.FifthBridgeHalf (205s)
+✔ [12019/14535] Built QS.Lib.ClockEndBalanceReverseLarge (131s)
+✔ [12025/14535] Built QS.Lib.ClockSpinHighCheck (128s)
+✔ [12028/14535] Built QS.Lib.ClockEndBalanceCoupledLarge (140s)
+✔ [12035/14535] Built QS.Lib.ClockSpinSlowCheck (155s)
+✔ [12040/14535] Built QS.Lib.ClockEndBalanceStationaryLarge (208s)
+⚠ [12058/14535] Built QS.Data.TransverseAlgTaylorRows (535s)
+✔ [12097/14535] Built QS.Lib.ClockUnitPlaceChecks (433s)
+✔ [12100/14535] Built QS.Lib.ClockEndBalanceIndicialTest (102s)
+⚠ [12113/14535] Built QS.Data.TransverseEndMeetingRaw (249s)
+✔ [12165/14535] Built QS.Lib.ClockEndBalanceInnerLarge (183s)
+✔ [12175/14535] Built QS.Lib.ClockUnitPlaceLiftChecks (515s)
+✔ [12176/14535] Built QS.Lib.ClockOrdinaryPoleIndicialCheck (125s)
+✔ [12179/14535] Built QS.Lib.PlaceProjectionProducts (393s)
+✔ [12235/14549] Built QS.Proofs.PlaceAffineExceptional (145s)
+✔ [12276/14555] Built QS.Lib.ClockCurveBranchShort (234s)
+✔ [12328/14555] Built QS.Lib.ParticularPlaceN (213s)
+✔ [12388/14555] Built QS.Lib.ClockDiskInputLong (711s)
+✔ [12410/14577] Built QS.Proofs.AlgLargeTiltRowsCheck (459s)
+✔ [12431/14577] Built QS.Lib.PlaceProjectionLong (121s)
+✔ [12494/14577] Built QS.Lib.ClockMixedJetCode (115s)
+✔ [12509/14577] Built QS.Lib.ClockLeadingMatchCheck (562s)
+✔ [12544/14577] Built QS.Lib.ParticularPlaceNFixed (132s)
+✔ [12623/14653] Built QS.Lib.ClockOrdinaryPoleLinearCheck (408s)
+✔ [12641/14653] Built QS.Lib.ClockPhaseChecks (109s)
+✔ [12667/14653] Built QS.Lib.ParticularPlaceNSign (241s)
+✔ [12709/14653] Built QS.Data.HalfSpeedLowerJets (945s)
+✔ [12715/14653] Built QS.Lib.ParticularPlaceDropC (114s)
+✔ [12787/14653] Built QS.Data.TransverseInvRawNormal (1418s)
+✔ [12789/14671] Built QS.Data.ClockRationalProjectionWindowChecks (1129s)
+✔ [12797/14671] Built QS.Lib.ClockOrdinaryPoleComboCheck (402s)
+✔ [12823/14713] Built QS.Lib.ClockMixedJetCurrent (154s)
+✔ [12867/14715] Built QS.Proofs.AlgFastRowsScalarChecks (164s)
+✔ [12909/14757] Built QS.Lib.ClockCurveBranchLate (670s)
+✔ [12950/14761] Built QS.Lib.ParticularPlaceSixH (101s)
+✔ [12986/14761] Built QS.Proofs.PlaceAffineChecks (441s)
+✔ [13033/14823] Built QS.Lib.PlaceProjectionMinors (348s)
+✔ [13051/15095] Built QS.Lib.ClockDiskInputJac (1107s)
+✔ [13298/15365] Built QS.Lib.ClockZeroPlaceInitialChecks (158s)
+✔ [13447/15523] Built QS.Lib.ClockCurveBranchTest (871s)
+✔ [13533/15555] Built QS.Proofs.AlgFastRowsFirst (297s)
+✔ [13586/15577] Built QS.Lib.IndependentClockExclusionTopN (134s)
+✔ [13619/15589] Built QS.Lib.ClockDiskInputCompare (1236s)
+✔ [13708/15649] Built QS.Lib.ClockOrdinaryPoleIntegerCheck (705s)
+✔ [13775/15685] Built QS.Lib.ParticularPlaceHighEnd (152s)
+✔ [13821/15697] Built QS.Data.ThirdSpeedLowerJets (1735s)
+✔ [13834/15699] Built QS.Lib.PlaceProjectionWN (125s)
+✔ [13842/15709] Built QS.Data.TransverseInvRawArea (268s)
+✔ [13886/15723] Built QS.Proofs.PlaceZeroSignedTests (145s)
+✔ [13942/15735] Built QS.Proofs.PlaceZeroSignedHighminus (161s)
+✔ [13952/15735] Built QS.Proofs.PlaceZeroSignedHighplus (163s)
+✔ [14145/15795] Built QS.Proofs.PlaceZeroSignedSlowC (158s)
+✔ [14463/15941] Built QS.Lib.ClockZeroPlaceSteepChecks (452s)
+✔ [14509/15941] Built QS.Lib.ClockZeroPlaceSlowInput (392s)
+✔ [14740/16051] Built QS.Proofs.ClockProfileCached (353s)
+✔ [15044/16235] Built QS.Proofs.PlaceZeroSignedSlowH (344s)
+✔ [15140/16235] Built QS.Lib.PlaceProjectionPv (108s)
+⚠ [15204/16235] Built QS.Data.RankMixedQuartic (2098s)
+✔ [15274/16235] Built QS.Proofs.PlaceSpinLiftSpinMinor (173s)
+✔ [15544/16235] Built QS.Data.LargeTiltSeries (2696s)
+✔ [15576/16235] Built QS.Proofs.IndependentClockExclusionPulse (254s)
+✔ [15584/16235] Built QS.Proofs.TransverseCenterRightDirect (140s)
+✔ [15586/16235] Built QS.Proofs.AlgSecondaryDirect (347s)
+✔ [15588/16235] Built QS.Data.QuarticRigidityBoundQ4 (2547s)
+✔ [15600/16235] Built QS.Lib.ShellCutCheck (2099s)
+✔ [15638/16235] Built QS.Data.TransverseInvRawR43 (858s)
+✔ [15704/16235] Built QS.Lib.ClockZeroPlaceSmallChecks (1188s)
+✔ [15758/16235] Built QS.Data.TransverseInvN (106s)
+✔ [15792/16235] Built QS.Proofs.TransverseLargeTiltRowsInputs (147s)
+✔ [15798/16235] Built QS.Proofs.TransverseIsolatedPressure (250s)
+✔ [15802/16235] Built QS.Proofs.PlaceZeroSignedQuarticCheck (1453s)
+✔ [15964/16235] Built QS.Proofs.PlaceMixtureLineRows (115s)
+✔ [15970/16235] Built QS.Proofs.PlaceTiltLiftBothThird (217s)
+✔ [15972/16235] Built QS.Proofs.PlaceTiltLiftBothLast (347s)
+✔ [15976/16235] Built QS.Lib.HorizonSectionCheck (1759s)
+✔ [15988/16235] Built QS.Lib.ClockDivergentCheck (3942s)
+✔ [15992/16235] Built QS.Data.ClockSylvesterTests (3085s)
+✔ [15996/16235] Built QS.Lib.ClockZeroPlaceSlowChecks (3852s)
+✔ [16000/16235] Built QS.Proofs.PlaceSpinLiftDropVerify (2667s)
+✔ [16066/16235] Built QS.Proofs.AlgStarDirect (4158s)
+✔ [16142/16235] Built QS.Proofs.PlaceMixtureLineCheck (547s)
+✔ [16180/16235] Built QS.Lib.ClockOrdinaryPoleDivergentCheck (5763s)
+✔ [16188/16235] Built QS.Proofs.ClockProfileSteps (5330s)
+✔ [16190/16235] Built QS.Proofs.PlaceMixtureHalfCheck (1118s)
+✔ [16194/16235] Built QS.Proofs.PlaceMixtureJCheck (8279s)
+✔ [16206/16235] Built QS.Proofs.ClockProfileIdentity (7361s)
+heaviest modules (peak GiB, last sampled s, module):
+383.2	7347	QS/Proofs/ClockProfileIdentity.lean
+337.9	4143	QS/Proofs/AlgStarDirect.lean
+182.1	3843	QS/Lib/ClockZeroPlaceSlowChecks.lean
+180.6	2666	QS/Proofs/PlaceSpinLiftDropVerify.lean
+155.8	5758	QS/Lib/ClockOrdinaryPoleDivergentCheck.lean
+154.1	8274	QS/Proofs/PlaceMixtureJCheck.lean
+129.4	5319	QS/Proofs/ClockProfileSteps.lean
+118.4	2527	QS/Data/QuarticRigidityBoundQ4.lean
+113.6	1452	QS/Proofs/PlaceZeroSignedQuarticCheck.lean
+110.7	1739	QS/Lib/HorizonSectionCheck.lean
+93.1	2679	QS/Data/LargeTiltSeries.lean
+67.4	2079	QS/Lib/ShellCutCheck.lean
+64.3	1109	QS/Proofs/PlaceMixtureHalfCheck.lean
+58.8	1723	QS/Data/ThirdSpeedLowerJets.lean
+51.4	1179	QS/Lib/ClockZeroPlaceSmallChecks.lean
+39.2	3925	QS/Lib/ClockDivergentCheck.lean
+38.7	847	QS/Data/FifthShapeHalf.lean
+37.7	3076	QS/Data/ClockSylvesterTests.lean
+35.8	1222	QS/Lib/ClockDiskInputCompare.lean
+34.8	545	QS/Proofs/PlaceMixtureLineCheck.lean
+33.3	793	QS/Proofs/AngularHOneCheck.lean
+26.9	1091	QS/Lib/ClockDiskInputJac.lean
+25.9	1125	QS/Data/ClockRationalProjectionWindowChecks.lean
+25.7	1415	QS/Data/TransverseInvRawNormal.lean
+25.5	663	QS/Data/AlgStarMixed.lean
+sort: write failed: 'standard output': Broken pipe
+sort: write error
+build saved to ~
+rc=2 end 2026-12-22T00:54:51-05:00
+
