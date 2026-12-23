@@ -12,6 +12,8 @@ revision, verdict and file digest at each freeze.
 ## Retired statements
 
 The last proof revision also contains the associated witnesses. Numbers stay fixed.
+The sources of 43 and 44 are still present at `431c975d402e`, but do not build there: a lemma
+they use had been deleted. They last passed at the commit below (X337/top, job 33974470).
 
 | Number | Name | Last commit with Lean proof | Replaced by |
 |---|---|---|---|
@@ -22,8 +24,8 @@ The last proof revision also contains the associated witnesses. Numbers stay fix
 | 25 | `ClockCurveExclusion` | `431c975d402e` | 25E, 25C and 25F in [29′](statements/PressureP5Rigidity.md) |
 | 26 | `CubicFirstExclusion` | `431c975d402e` | [26′](statements/CubicFirstConic.md) and 23H in 29′ |
 | 29 | `PressureP6Rigidity` | `431c975d402e` | [29′](statements/PressureP5Rigidity.md) with [P6 ⇒ Π](QS/Proofs/PressureP6Pi.lean) |
-| 43 | `ForceFreeProfile` | `431c975d402e` | [B6](QS/Proofs/ProfileForceFreeAssembly.lean) in `QS.Rigidity` |
-| 44 | `PressureRigidity` | `431c975d402e` | [`QS.Rigidity`](statements/Rigidity.md) |
+| 43 | `ForceFreeProfile` | `713cbdfaf624` | [B6](QS/Proofs/ProfileForceFreeAssembly.lean) in `QS.Rigidity` |
+| 44 | `PressureRigidity` | `713cbdfaf624` | [`QS.Rigidity`](statements/Rigidity.md) |
 
 ## Current files
 

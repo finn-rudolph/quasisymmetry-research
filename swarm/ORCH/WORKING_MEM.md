@@ -11,7 +11,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - Clean build of it and its witness: 4 h 8 min on 16 cores (32 threads; Slurm counts threads there), 38 CPU h, largest process 383 GiB, job peak 833 GiB (34005336;
     [guide](../../lean-pressure/README.md)). `ClockProfileSteps` then `ClockProfileIdentity` are 3.5 of the 3.9 h chain.
   - Retired with the user's go (21 Dec): 23, 25, 26, 29 and witnesses, the Lean witnesses of 20-22, 43, 44
-    (`QS.PressureRigidity`). The register lists them; last Lean proofs at 431c975d402e.
+    (`QS.PressureRigidity`). The register lists them with their last proofs (43, 44: 713cbdf; the others: 431c975d402e).
   - Call it `QS.Rigidity`, never "45": the register numbers 01–44 only (the user).
 - **Published to the remote** (the user asked, 23 Dec): `~/Code/quasisymmetry-lean`, commits 18539df and the AI notice, pushed to
   `main` of finn-rudolph/quasisymmetry-lean (private then; the user makes it public). Every file equals snapshot 81a525f
@@ -54,7 +54,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 ## For the round's close (in no REVIEW on `swarm`)
 
 **The graph** (it changes only at the close): `knowledge/graph/9bf982ee.md`, "Formalization in round 24", names
-`QS.PressureRigidity` as the Lean target. Say: proved in Lean, retired 21 Dec (last at 431c975d402e); the Lean theorem is
+`QS.PressureRigidity` as the Lean target. Say: proved in Lean, retired 21 Dec (last passed at 713cbdf, X337/top, job 33974470); the Lean theorem is
 now `QS.Rigidity`, which implies the node on paper (swarm/M274/REVIEW.md, flag 9: relabel the flux function by a
 diffeomorphism onto (0,1)); that implication is not checked in Lean.
 
