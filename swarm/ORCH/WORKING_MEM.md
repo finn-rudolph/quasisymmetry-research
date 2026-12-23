@@ -13,9 +13,9 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - Retired with the user's go (21 Dec): 23, 25, 26, 29 and witnesses, the Lean witnesses of 20-22, 43, 44
     (`QS.PressureRigidity`). The register lists them; last Lean proofs at 431c975d402e.
   - Call it `QS.Rigidity`, never "45": the register numbers 01–44 only (the user).
-- **Published to the remote** (the user asked, 23 Dec 05:22): `~/Code/quasisymmetry-lean`, first commit 18539df, pushed to
+- **Published to the remote** (the user asked, 23 Dec): `~/Code/quasisymmetry-lean`, commits 18539df and the AI notice, pushed to
   `main` of finn-rudolph/quasisymmetry-lean (private then; the user makes it public). Every file equals snapshot 81a525f
-  (`swarm/.state/ship/c/x`) except README.md. Its clean build PASSED (ORCH/ship 34079161), so its Lean files must stay as
+  (`swarm/.state/ship/c/x`) except README.md and PROOF.md. Its clean build PASSED (ORCH/ship 34079161), so its Lean files must stay as
   they are. README line 8 still has the placeholder for the paper link, which the user fills in. Later commits and
   pushes there only when the user asks.
 - **Comparator** on the shipped code (no lane, one job per kernel, from pool `out/ORCH/ship/export-81a525f`): statement and
