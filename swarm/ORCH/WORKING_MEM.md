@@ -13,17 +13,15 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
   - Retired with the user's go (21 Dec): 23, 25, 26, 29 and witnesses, the Lean witnesses of 20-22, 43, 44
     (`QS.PressureRigidity`). The register lists them; last Lean proofs at 431c975d402e.
   - Call it `QS.Rigidity`, never "45": the register numbers 01–44 only (the user).
-- **Publishing** (the user, 22 Dec: today or tomorrow): the Lean goes to `~/Code/quasisymmetry-lean` (empty repository with a
-  remote; the user commits and pushes, nobody else). Written 22 Dec by an independent Astra
-  persistent agent ([result](../../rounds/R25/publication/result.md)), passed `ship_check.sh`. Clean build of the final
-  state (81a525f) PASSED 22 Dec 18:53 (ORCH/ship 34079161); its Lean files must stay as they are. Snapshot in `swarm/.state/ship/c`. Comment changes are allowed there in all files,
-  frozen ones included. Then: my comment-stripped comparison with 19cf36c, a clean build of the folder on the cluster, the
-  user's reading. Comparator (the user, 22 Dec): on the shipped code, after the
-  repository is set up; no lane, cluster jobs by ORCH, one job per kernel (six), from one shared export, so that they
-  fit on nodes more easily (`swarm/ORCH/cluster/comparator_{export,kernel}.sh`, tested). Queued
-  behind ORCH/ship 34079161: export 34104993, then six kernel jobs (JOBS, 22 Dec 11:20). It must not hold up the publication. Precedent: (N)'s single job ran out of memory after
-  36 h with no kernel finished (rounds/R24/N_comparator.md); the user had dropped it for this package on 18 Dec. The user decides
-  the license, authors, paper link and the sentence on AI. Then the round closes; the simplifications come later.
+- **Published to the remote** (the user asked, 23 Dec 05:22): `~/Code/quasisymmetry-lean`, first commit 18539df, pushed to
+  `main` of finn-rudolph/quasisymmetry-lean (private then; the user makes it public). Every file equals snapshot 81a525f
+  (`swarm/.state/ship/c/x`) except README.md. Its clean build PASSED (ORCH/ship 34079161), so its Lean files must stay as
+  they are. README line 8 still has the placeholder for the paper link, which the user fills in. Later commits and
+  pushes there only when the user asks.
+- **Comparator** on the shipped code (no lane, one job per kernel, from pool `out/ORCH/ship/export-81a525f`): statement and
+  axioms match. Running since 22 Dec: Lean's own kernel 34104995, paranoid 34105000, lean4lean 34105002, con-leche
+  34105007. nanoda and con-ron cannot hold the proof (size limits, no rejection; JOBS). Name a kernel in the paper only
+  after it accepted. Then the round closes; the simplifications come later.
 - **Verified cache and donor for later cluster builds:** pool `out/ORCH/clean/project-34005336/lean-pressure` (19cf36c).
   Copy its build, never build in it. Drivers: `swarm/ORCH/cluster/clean_build.sh` (node-local storage, saves to pool,
   `ORCH_RESUME=<job>`, `audit`) and `cached_check.sh` (`ORCH_THREADS`). Over NFS, Lean waits 9 tenths of the time.
