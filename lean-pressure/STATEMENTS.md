@@ -11,19 +11,20 @@ revision, verdict and file digest at each freeze.
 
 ## Retired statements
 
-The last proof revision also contains the associated witnesses. Numbers stay fixed.
-The sources of 43 and 44 are still present at `431c975d402e`, but do not build there: a lemma
-they use had been deleted. They last passed at the commit below (X337/top, job 33974470).
+Numbers stay fixed. The table names the last commit whose Lean proofs and witnesses were checked: the
+audit ORCH/checkM282 (job 33884030) at `7f753b7148cf`, and X337/top (job 33974470) at `713cbdfaf624`.
+The sources stayed until `431c975d402e`. There 43 and 44 do not build, because a lemma they use had
+been deleted, and the others were not checked again.
 
-| Number | Name | Last commit with Lean proof | Replaced by |
+| Number | Name | Last checked at | Replaced by |
 |---|---|---|---|
-| 20 | `ParticularAlgebraicity_witness` | `431c975d402e` | [English witnesses](statements/ParticularAlgebraicity.md#witnesses) |
-| 21 | `ParticularPlaces_witness` | `431c975d402e` | [English witnesses](statements/ParticularPlaces.md#witnesses) |
-| 22 | `ParticularConics_witness` | `431c975d402e` | [English witnesses](statements/ParticularConics.md#witnesses) |
-| 23 | `QuarticRigidity` | `431c975d402e` | 23K, 23F and 23H in [29′](statements/PressureP5Rigidity.md) |
-| 25 | `ClockCurveExclusion` | `431c975d402e` | 25E, 25C and 25F in [29′](statements/PressureP5Rigidity.md) |
-| 26 | `CubicFirstExclusion` | `431c975d402e` | [26′](statements/CubicFirstConic.md) and 23H in 29′ |
-| 29 | `PressureP6Rigidity` | `431c975d402e` | [29′](statements/PressureP5Rigidity.md) with [P6 ⇒ Π](QS/Proofs/PressureP6Pi.lean) |
+| 20 | `ParticularAlgebraicity_witness` | `7f753b7148cf` | [English witnesses](statements/ParticularAlgebraicity.md#witnesses) |
+| 21 | `ParticularPlaces_witness` | `7f753b7148cf` | [English witnesses](statements/ParticularPlaces.md#witnesses) |
+| 22 | `ParticularConics_witness` | `7f753b7148cf` | [English witnesses](statements/ParticularConics.md#witnesses) |
+| 23 | `QuarticRigidity` | `7f753b7148cf` | 23K, 23F and 23H in [29′](statements/PressureP5Rigidity.md) |
+| 25 | `ClockCurveExclusion` | `7f753b7148cf` | 25E, 25C and 25F in [29′](statements/PressureP5Rigidity.md) |
+| 26 | `CubicFirstExclusion` | `7f753b7148cf` | [26′](statements/CubicFirstConic.md) and 23H in 29′ |
+| 29 | `PressureP6Rigidity` | `7f753b7148cf` | [29′](statements/PressureP5Rigidity.md) with [P6 ⇒ Π](QS/Proofs/PressureP6Pi.lean) |
 | 43 | `ForceFreeProfile` | `713cbdfaf624` | [B6](QS/Proofs/ProfileForceFreeAssembly.lean) in `QS.Rigidity` |
 | 44 | `PressureRigidity` | `713cbdfaf624` | [`QS.Rigidity`](statements/Rigidity.md) |
 
