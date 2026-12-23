@@ -25,7 +25,22 @@ case $kernel in
     lean4lean) cmd=(lean4lean --import "$sol") ;;
     nanoda)
         printf '{"use_stdin":false,"export_file_path":"%s","permitted_axioms":["propext","Quot.sound","Classical.choice"],"unpermitted_axiom_hard_error":false,"num_threads":%d,"nat_extension":true,"string_extension":true}\n' "$sol" "$cores" > "$work/nanoda.json"
-        cmd=(nanoda_bin "$work/nanoda.json") ;;
+        # nanoda 0.4.17 (bundled with Lean 4.36) gives its workers a small fixed stack, which overflows on this proof
+        # (34105004); later versions make it configurable. The checker stays as it is: a preloaded wrapper only raises
+        # the stack size its threads are created with, to 16 GiB of address space each.
+        cat > "$work/stack.c" <<'C'
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <pthread.h>
+int pthread_attr_setstacksize(pthread_attr_t *attr, size_t size) {
+    static int (*real)(pthread_attr_t *, size_t);
+    if (!real) real = (int (*)(pthread_attr_t *, size_t))dlsym(RTLD_NEXT, "pthread_attr_setstacksize");
+    size_t least = (size_t)16 << 30;
+    return real(attr, size < least ? least : size);
+}
+C
+        gcc -O1 -shared -fPIC -o "$work/stack.so" "$work/stack.c" -ldl || exit 2
+        cmd=(env LD_PRELOAD="$work/stack.so" nanoda_bin "$work/nanoda.json") ;;
     con-leche | con-ron) cmd=("$kernel" --verified --jobs="$cores" --progress=20000 "$sol") ;;
     *) echo "unknown kernel $kernel"; exit 2 ;;
 esac
