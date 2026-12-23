@@ -50,7 +50,7 @@ engine. Checked:
 6. [ff4c5d30](../knowledge/graph/ff4c5d30.md).
 7. [20072a76](../knowledge/graph/20072a76.md); exact check of one member in `swarm/M275/brief/local_facts.py`.
 8. [93d5fe31](../knowledge/graph/93d5fe31.md) (X4 Lemma E as in `reports/quasisymmetry.tex`), exact check in
-   `swarm/M275/brief/local_facts.py`; the rank-two remark is [71397e8e](../knowledge/graph/71397e8e.md); the open
+   `swarm/M275/brief/local_facts.py`; the rank-two remark is [ce977e39](../knowledge/graph/ce977e39.md); the open
    local question is [b4e9106f] (Q5).
 9. [3ce08a68](../knowledge/graph/3ce08a68.md) (ACCEPTED: Ric(B,B)=0); [3533ee53](../knowledge/graph/3533ee53.md)
    (accepted in outline: scalar curvature 0, shear, pressure).

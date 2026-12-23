@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Angular fillings"
 tags = ["MHS", "QS", "pressure"]
 status = "proved"
-updated = "2026-12-18 by the graph merge of round 24 (Codex)"
+updated = "2026-12-23 09:15 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 On the regular angular interval of [[5a3f3149|Angular action, axial regularity and phase periods]], if K agrees with
 one rotation on any open shell then K equals that rotation throughout the connected interval. B and each given leaf
@@ -39,3 +39,6 @@ rotation]]. Beyond the interval, rotation can be lost: [[5a842a33|A smooth filli
 loses rotation outward]].
 Round 24 Lean steps. For the normalized system and transverse orbit in the nonzero case see swarm/M249/REVIEW.md
 at 3ca7df54. These steps assume the indicated inputs.
+
+Lean, round 25: `QS.NonzeroPairingJoin`, `QS.PropagateRotation` have this fact as source and are proved in the audited
+tree of `QS.Rigidity` ([[fc0f10e6|Rotation of the smooth filling with arbitrary isodynamic tori]]).

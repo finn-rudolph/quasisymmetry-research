@@ -5,7 +5,7 @@ kind = "side result"
 group = "Shear and bending"
 tags = ["MHS", "QS"]
 status = "proved"
-updated = "2026-12-18 by the graph merge of round 24 (Codex)"
+updated = "2026-12-23 09:15 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 In the analytic filling of [[2baabc0b|One angular torus with shear in a nonsymmetric analytic filling]] assume
 resonant angular QS and nonzero shear. If each closed trajectory on the torus has finite Cartesian Fourier
@@ -35,3 +35,6 @@ depends_on = [
   "07dbe8a0|Return and line averages on a rational magnetic torus",
 ]
 +++
+The statement that all lines are circles probably needs no shear for real-analytic fields: [[d1728e62|Trigonometric
+lines on a resonant closed-line torus are circles]]. Without analyticity, for at most three harmonics, see
+[[84536fd0|Resonant tori whose lines have few harmonics in line time are tori of revolution]].

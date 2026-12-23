@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q4"
 tags = ["pressure", "sym", "Q5"]
 status = "proved"
-updated = "2026-12-05 21:25 by the graph merge of round 16 (Claude Opus 5.5)"
+updated = "2026-12-23 09:16 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 Let B, p, u satisfy B x u = grad p, div B = div u = 0 and u.grad|B| = 0 on a shell of regular compact pressure tori on
 which |B| is nonconstant on a dense set of tori. Then on each torus all u-orbits are closed with one least period T(p),
@@ -36,17 +36,17 @@ common period for (W) by the rational-direction argument) and their current deco
 files = ["swarm/X76/lane/result.md", "swarm/X76/review/axisym_family.py", "swarm/X76/review/axisym_family.log",
          "swarm/X76/review/ap_factor.py", "swarm/X76/review/ap_factor.txt"]
 +++
-- In the (AX_p) normalization of `statements/AXp.md` (u.B = 1, curl B = -P(psi) u - l(psi) B) the same computation gives
-  l = (log T)'(psi): the Killing candidate is exp(int l dpsi) u. For the one-system u_o = C u of [[190c9e49|Theorem
-  A_p]] the factor is a(p) = C(p) exp(-int D/C dp), exactly the a of M26 Lemma P1 that the proof of A_p uses, and
-  identity (5) is equivalent to tau a = constant: A_p's Killing field u_o/a(p) is a constant multiple of K, so it has a
-  constant period on every such shell without (AX_p) (X76 REVIEW, addendum 4 Dec, verdict 12, ACCEPTED; exact checks
-  `swarm/X76/review/ap_factor.py`, `ap_factor.txt`). At a zero of C, (5) gives D = C'.
+- In the (AX_p) normalization of `statements/AXp.md` (u.B = 1, curl B = -P(psi) u - l(psi) B) the same computation
+  gives l = (log T)'(psi): the Killing candidate is exp(int l dpsi) u. For the one-system u_o = C u of
+  [[190c9e49|Theorem A_p]] the factor is a(p) = C(p) exp(-int D/C dp), exactly the a of M26 Lemma P1 that the proof of
+  A_p uses, and identity (5) is equivalent to tau a = constant: A_p's Killing field u_o/a(p) is a constant multiple of
+  K, so it has a constant period on every such shell without (AX_p) (X76 REVIEW, addendum 4 Dec, verdict 12, ACCEPTED;
+  exact checks `swarm/X76/review/ap_factor.py`, `ap_factor.txt`). At a zero of C, (5) gives D = C'.
 - The raw quotient by the flow of u can fail to be T1 (an isodynamic torus with irrational u-direction) and can be
-  non-Hausdorff (a degenerate pressure axis, X76 Section 3 with c = 0). In every axisymmetric equilibrium with p'' != 0
-  the one-system u = p'(psi) K is not Killing (X76 REVIEW, verdict 6, ACCEPTED, exact on an explicit family); the graph
-  states the conclusions as "u = a(p) K, K Killing" ([[71397e8e|On the rank-two stratum a magnetic symmetry forces u
-  Killing (X7 Lemma 2)]]).
+  non-Hausdorff (a degenerate pressure axis, X76 Section 3 with c = 0). In every axisymmetric equilibrium with p'' !=
+  0 the one-system u = p'(psi) K is not Killing (X76 REVIEW, verdict 6, ACCEPTED, exact on an explicit family); the
+  graph states the conclusions as "u = a(p) K, K Killing" ([[ce977e39|A magnetic symmetry forces u = fK on the
+  rank-two stratum, Killing if K.B is nonzero]]).
 - The bundle form built on K: [[bfb4fc4c|Bundle form: a full-profile equilibrium is planar data plus a fibre-periodic
-  metric (X76 Section 4)]]. At a nondegenerate elliptic axis: [[d062b43e|Axis dichotomy for a smooth (W) generator at a
-  nondegenerate elliptic axis (X76 Section 2)]].
+  metric (X76 Section 4)]]. At a nondegenerate elliptic axis: [[d062b43e|Axis dichotomy for a smooth (W) generator at
+  a nondegenerate elliptic axis (X76 Section 2)]].

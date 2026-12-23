@@ -1,4 +1,4 @@
-# Last updated 2026-12-18 by the graph merge of round 24 (Codex)
+# Last updated 2026-12-23 09:15 by the graph merge of round 25 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -36,7 +36,7 @@ groups = ["Goal"]
 
 [[sections]]
 name = "Angular quasisymmetry throughout a filled solid"
-groups = ["Angular fillings", "Pressure disk", "Near-axis pressure", "Finite differentiability"]
+groups = ["Angular fillings", "Pressure disk", "Near-axis pressure", "Fourth-order jets", "Finite differentiability"]
 
 [[sections]]
 name = "Main implications"
@@ -57,7 +57,7 @@ groups = ["One flux surface", "Vacuum continuation", "Vacuum phase tests", "Two 
 
 [[sections]]
 name = "Side results"
-groups = ["(W)", "One-torus test", "Early constructions", "Degenerate branches", "Physical reading",
+groups = ["Sums of fields", "(W)", "One-torus test", "Early constructions", "Degenerate branches", "Physical reading",
           "Orbit diagnostics"]
 
 [[sections]]
@@ -118,6 +118,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Near-axis (round 3)" = "Near-axis expansion about closed axes (rounds 1-7: X28, M23, X30, X31, X35, X8; QA floors)"
 "Pressure disk" = "Real toroidal-flux disk and transported modes"
 "Near-axis pressure" = "Particular pressure hierarchy, real rigidity and complex orbits"
+"Sums of fields" = "Sums of quasisymmetric fields"
+"Fourth-order jets" = "Third- and fourth-order jets with a closed axis, strict and literal counting (round 25)"
 "Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
 "Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
@@ -135,11 +137,46 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 
 # Order of the facts in a group (ids; the overview lists the others after them by kind and title).
 [order]
+"Sums of fields" = [
+  "98073751",  # Fields that share a symmetry field
+  "55204815",  # Equilibria that share a non-Killing multiple of a symmetry field
+  "b25b1859",  # Sums with different symmetry fields at small amplitude
+  "cfcab9c0",  # Exact quasisymmetric sums of fields with different symmetries
+  "ac7eafbe",  # Is a quasisymmetric sum of two symmetric fields symmetric?
+]
+"Fourth-order jets" = [
+  "beddb862",  # Strict fourth-order jets: solvability of the next radial equation
+  "95acf1bb",  # Literal P5: quadratic-first transport with shear has closed noncircular axes
+  "f415e347",  # The strict fourth-order conditions at zero transform
+  "ac1f2a5c",  # Cubic-first transport with shear at P5 on conics is a curve and two points
+  "bd1da033",  # If (K) holds, a strict fourth-order jet with a closed embedded axis is axisymmetric or on one of three curves
+  "bf1b4a59",  # Closed axes on the cubic-first curve Gamma_3
+  "da4aaa62",  # (K): must every cubic-first fourth-order geometry with shear be conic?
+  "1fb6dd32",  # What is left of (K): local tests at divergent-spin places of ratio -1
+  "299d9e59",  # (K), real case: divergent-spin places of ratio -1 with third harmonic and shear
+  "ca686c6e",  # No third-order solution with curvature quadratic in a sinusoid
+  "83053b3a",  # A real periodic vacuum third-order solution with moving curvature, whose axis does not close
+  "ce3aefab",  # Transported first and second pairs over conic axes at third order
+  "546a5444",  # A first-order ellipse of constant shape turns uniformly at third order
+  "3098ec66",  # Third-order germs whose leading data lie on an algebraic curve
+  "9e35a10e",  # Closed embedded third-order axes on conics beyond M23's class
+  "9a4bf626",  # Are periodic third-order solutions conic?
+  "6c32f132",  # Periodic vacuum third-order solutions other than the vacuum conic
+  "93b789fa",  # A fourth-order jet over a circular axis is axisymmetric
+  "aca2c463",  # Strict jets at zero transform approach Grad-Shafranov with a lag of two orders
+  "66203fdc",  # Formal Grad-Shafranov solutions with zero axis transform
+  "51e259db",  # Is the lag of two orders exact at every order, and at nonzero transform?
+  "5a853e9a",  # Zero transform forces a circular axis for third-order jets
+  "7c786e24",  # Closed noncircular third-order axes at small nonzero transform
+  "9526cc25",  # The vacuum conic is the only vacuum third-order solution over a conic axis
+]
 "Pressure disk" = [
   "b29712d1",  # Real toroidal-flux disk, transport and ten necessary pressure rows
+  "cbdd5eae",  # The three added P5 rows as one fourth-order equation when the cubic pairs are free
   "40380b5f",  # A finite Fourier residual still forces algebraicity
   "2831fc81",  # Algebraicity and dimension bounds for transported jets
   "aaa773f7",  # Algebraic curvature excludes all tested transport through level six and higher
+  "f212f582",  # Local two-end exclusion of the divergent full-speed end with transported pairs
   "dca0c785",  # Cubic-first transport is impossible at P6
   "ad58b373",  # The unique real cubic-first P5 geometry never closes
   "a2b23219",  # Local tests at the signed quadratic section
@@ -153,13 +190,23 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f7336e11",  # Four rows force an active early transported pair onto a clock curve
   "497c0ed0",  # First-pair dimension reduction at P5 and exclusion at P6
   "cba99382",  # P5 rules out the first pair and determines the active quadratic pair
+  "afddce91",  # Second-harmonic test near a circle with arbitrary phases
+  "646dab4a",  # A second-harmonic obstruction to first transport near a circular axis
   "4211353a",  # P5 with zero pressure slope leaves four nonclosing geometries
   "b99627ae",  # Can any moving real P5 axis close at nonzero pressure slope?
   "41f4b452",  # First transport at P4 and closure of zero-pressure quadratic data
   "2d1e44ec",  # Early transport passes P4 on a dependent clock curve
+  "b904fac9",  # An active first pair at P5 on the complex branch Y = ±ip
+  "0b8c1e64",  # Complex exponential curvature: any two added P5 rows exclude the first pair
   "bec5ac7b",  # Closed embedded P4 axes with an active early pair
   "fec04cd5",  # First pair under three rows with independent curvature and clock
   "f1667625",  # Closure of a P4 first pair at zero pressure
+  "a5603fac",  # Extremal normals of a conic axis are never parallel; a finite test excludes meetings
+  "368a40a3",  # A smaller part of P6 suffices after P5
+  "18d221f0",  # One additional equation for both P5 curves with n = omega
+  "2210cf4d",  # Infinitely many meetings of extremal normals on the P5 curves
+  "ee917f60",  # Embedded third-order axes that defeat fixed tests of the P5 rows
+  "f8a44881",  # Closure of conic axes is a monodromy problem for Painlevé III
 ]
 "Finite differentiability" = [
   "606ceaad",  # Angular rigidity at finite differentiability (C^520 globally, C^64 near the axis)
@@ -189,6 +236,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c3193767",  # Analytic angular collars without an interior foliation
   "9f1389bc",  # History-rank criteria and the identity (E) for angular shells
   "d26e56f8",  # Angular tori accumulating at a flat axis in an analytic filling
+  "3fb4f315",  # A label with a nonzero jet at the axis gives (E) in closed-line fillings
+  "8a15f37d",  # Closed-line force-free fields with tori shrinking to the axis are weakly quasisymmetric
+  "d2688e84",  # Weakly quasisymmetric closed-line fields carry flat labels with angular tori
+  "302edcec",  # Closed-line selections with a curvature zero on the axis
+  "094fd9d0",  # (W*): is the covariant component of a closed-line weakly quasisymmetric field a flux function?
   "5a3f3149",  # Angular action, axial regularity and phase periods
   "a2d18233",  # Smooth multiplier for the angular defect and averaged current profiles
   "b018fce0",  # A whole resonant angular interval is azimuthal
@@ -209,7 +261,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f78b2eda",  # A fixed rotation continues across an isolated isodynamic torus
   "cb833b77",  # Rotation across accumulating isodynamic tori
   "458d64a3",  # Uniform continuation estimates at a flat isodynamic frontier
+  "cd985f41",  # Rows of the flat isodynamic frontier as exact ring identities
+  "4dc874a2",  # Constant transform beside an isodynamic torus of transverse order two
+  "da5510eb",  # Shear can vanish at a rotational isodynamic torus of transverse order two
+  "32de7932",  # Shear at a rotational isodynamic torus of transverse order at least three
   "df0ad718",  # No shrinking isodynamic sequence at a magnetic axis
+  "678feb40",  # Angular tori shrinking to the axis: axis strength, classes and curvature zeros
   "d38432cd",  # Starting rotation on an angular or isodynamic collar
   "68049543",  # Rigidity of the two current-dependent moment equations
   "fa7660ff",  # Zero primitive Hessian gives two mean-subtracted moments
@@ -221,6 +278,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "a0ec4287",  # Eliminating transport before the circle tests for analytic fields
   "6b5184aa",  # Pressure flow and sufficient contact orders four and six
   "46338eb0",  # Axial derivative and line-circulation criteria before the first-pair exclusion
+  "a69a333a",  # Periodic formal rank-one waves exist, also on embedded closed axes
+  "38efb484",  # The six rank-one rows force constant curvature and torsion on an interval
+  "0ccde518",  # Periodic rank-one data near a circular state are constant; linearized modes exist
+  "9ccd3838",  # Local rigidity of periodic rank-one data at every constant state
+  "41509142",  # A scalar rigidity test for the rank-one disk
+  "94a2a4cf",  # No second-order sign or transport identity proves the rank-one circle theorem
+  "633e5e88",  # Orbit-averaged force balance does not give pointwise force balance or rotation
+  "96c92eb3",  # The pairing of a rotational angular filling can vanish on any closed set of regular levels
 ]
 "Theorem A0" = [
   "881d8f5d",  # Theorem A0
@@ -243,6 +308,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fff33442",  # Analytic pressure branches out of the toroidal vacuum are axisymmetric (X72 Section 10)
   "89b7aa3e",  # Estimate (23): QS equilibria near the toroidal vacuum deviate mainly by a poloidal field (X72)
   "0b1d2410",  # QS rigidity near axisymmetric equilibria with poloidal field, flux-torus topology (X72)
+  "5a259c5d",  # Deformations of B = grad(phi) that carry a closed symmetry field
 ]
 "Theorems Q, K2" = [
   "56696956",  # Theorem Q
@@ -384,7 +450,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q4" = [
   "4b61b244",  # Q4. Pressure
   "cd3e43ce",  # Period normalization: a free circle action and the profile identity D = (1/tau) d(tau C)/dp
+  "a5620fa1",  # Circle fields of a regular-pressure region and their covariant defect
   "bfb4fc4c",  # Bundle form: a full-profile equilibrium is planar data plus a fibre-periodic metric (X76)
+  "8da0254f",  # A closed symmetry of the data preserves a canonical metric with the same volume and field data
   "6628b8e7",  # Torus-area criterion for the symmetry of a full-profile equilibrium (X77)
   "5c4e1065",  # The area condition with pressure: does flatness force K(|K|^2) = 0? (X77)
   "2f603818",  # Off-diagonal strain criterion: does flatness with (L_K g)(K, grad Psi) = 0 force K Killing?
@@ -426,6 +494,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "076c6e13",  # One-torus test: exceptional torus k = 2 (M45)
   "aae3be07",  # One-torus test: 25 more exceptional tori (M45)
   "a9f7a164",  # One-torus test: no kernel extends to second order (M45)
+  "94d08b2e",  # Quasisymmetric deformations of a rotational shell to first order
+  "6c1f46f2",  # Quasisymmetric first-order modes of a screw pinch
+  "8d54cb49",  # Relaxed first-order quasisymmetry on a band of constant rational transform
+  "72f4920f",  # Is an equilibrium with a quasisymmetric shell close to a tokamak shell axisymmetric there?
 ]
 "Early constructions" = [
   "8c2d990e",  # Exact non-symmetric toroidal equilibria exist
@@ -606,6 +678,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7f2b7ccd",  # Every non-symmetric QS solution lies in class (b) (M8)
   "93d5fe31",  # Magnetically symmetric QS germs with non-Killing u exist (X4, X5, X7)
   "71397e8e",  # On the rank-two stratum a magnetic symmetry forces u Killing (X7 Lemma 2)
+  "ce977e39",  # A magnetic symmetry forces u = fK on the rank-two stratum, Killing if K.B is nonzero
+  "bc3a05d3",  # Can a non-Killing symmetry field with nonzero pairing have rank two?
+  "73e2d467",  # First-jet ranks of the deformation system for ten background fields
   "f362d280",  # Rank one is excluded on nested QS tori near a regular closed axis; U is open and dense (X10)
   "20072a76",  # Non-Killing strong quasisymmetries exist locally without force balance (C4, M14)
   "46c1e2cb",  # Frame symmetries of B/|B| on nested tori are multiples of u (M14 Lemma F)
@@ -660,6 +735,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fc1ac294",  # A non-degenerate elliptic zero-field axis forces axisymmetry (C2, C1)
   "27fece59",  # Gluing: determinate symmetric shells with different symmetries are separated by B = 0 (C8)
   "de2cb6c8",  # J.B = 0 excludes nested pressure tori around a regular closed axis (X72 Section 8)
+  "a20f2011",  # Local second-order continuation of separated modes without parallel current
+  "063cec85",  # Second-order obstruction for separated modes without parallel current
 ]
 "(N)" = [
   "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
@@ -733,6 +810,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(R4), (R5)" = [
   "da2ce361",  # (R4): non-Killing solutions of levels <= 4 (M126)
   "42a45e8c",  # P*: a real elliptic non-Killing stellarator-symmetric solution of levels <= 4 that fails level 5 (M132)
+  "78c81c36",  # Is every non-Killing vacuum solution of levels <= 4 rigid?
+  "c4d6fbbe",  # The two known non-Killing vacuum solutions of levels <= 4 are rigid
   "85a384b9",  # (R4^hel): non-Killing solutions of levels <= 4 other than the four helical points (M132)
   "4033d044",  # (R5): non-Killing solutions of levels <= 5 (X73, M132)
   "61eecf32",  # (T*_4): every invariant subvariety of the level-5 locus Z(kappa) is stationary, at every delta != 0
@@ -846,10 +925,13 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "4c382de0",  # Levels 2 and 3 are first- and second-order quasisymmetry in vacuum Boozer coordinates (M151)
   "fb08a2be",  # JSL20b's printed second-order QS system: two typos, and agreement with C3 = 0 (M151)
   "1728231a",  # Is level 4 quasisymmetry through order r^3 in some flux label? (M151)
+  "cf686c4e",  # Transform on a vacuum axis from torsion and elongation
+  "0aff3132",  # Quantitative stability of the vacuum fourth-order classification
 ]
 "Near-axis pressure" = [
   "158f9204",  # Four particular rows force algebraicity on real analytic moving arcs
   "8760daf8",  # Places of a real moving algebraic orbit through P5
+  "93b6d936",  # Local two-end exclusion of the divergent full-speed end without pairs
   "0b31c8e4",  # Real algebraic P6 rigidity on the particular branch
   "3a5e47e5",  # Complete moving real P5 classification on the particular branch
   "b2332274",  # Real smooth P6 rigidity even with quartic transport
@@ -878,6 +960,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "3fc450df",  # Pressure census, levels <= 4: are the non-Killing symmetric germs X31's family and the helical family?
   "df5cb0e8",  # Characteristic-p lemma for symmetric mod-p jet censuses: the artefact locus L_p (M141 referee)
   "700884f7",  # Pressure: two non-real 2-dimensional families of level-4 germs on 4 nu^2 kappa(s0)^2 = -1 (M141)
+  "901b2563",  # The first pair and the angular defect read from the Laplacian of B
+  "3b4aef9b",  # Two metric invariants whose constancy ends the disk problems
+  "3191eef4",  # Double curvature poles with regular tilt are fast poles at third order
 ]
 
 "Vacuum continuation" = [
@@ -908,6 +993,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "abf3517c",  # Several harmonics with a common winding phase
   "1fde7c4e",  # Return and strength in a regular many-period vacuum expansion
   "0061cc15",  # Bifurcation of the reduced helical cell
+  "0d36f891",  # Trigonometric closed lines in vacuum fields with entire perturbation
 ]
 
 "One flux surface" = [
@@ -919,6 +1005,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f483dbba",  # Reversal and aspect bound for a constant Beltrami multiplier
   "4465763a",  # Rational orbits of an isometric circle action
   "dbb32847",  # Irrational transform excludes finite generator spectrum
+  "84536fd0",  # Resonant tori whose lines have few harmonics in line time are tori of revolution
+  "d1728e62",  # Trigonometric lines on a resonant closed-line torus are circles
+  "65dbcec9",  # Few magnetic-time harmonics and one angular torus force rotation
+  "542b6525",  # No constant-pressure filling is polynomial
+  "71519c1f",  # Symmetries of the field-line directions
   "d5878711",  # Finite generator degree at rational transverse transform
   "1f502959",  # Transverse shear and the first radial embedding derivative
   "b8c95b83",  # Elliptical phase circles give rotation on the torus
@@ -928,6 +1019,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f8a0624e",  # One angular leaf in an analytic filling by planar trajectories
   "005bec5b",  # Planar sheets near one angular torus
   "9d82e1fc",  # A transverse linked planar trace determines the field
+  "c81e00ce",  # A planar angular torus with congruent orbits forces rotation
+  "ec200788",  # Rotational total pressure and one angular torus
+  "cb4014da",  # Rotational total pressure with a nonclosed line and any angular torus
+  "d9b6b4e7",  # Two closed-line force-free fields with the same strength in space
   "74af2f38",  # A current-carrying planar QA leaf
   "a257f78d",  # Analytic moving inverse for one resonant vacuum trace (X141)
   "99f4cd15",  # One resonant angular QA leaf in a nonsymmetric filled vacuum (X141)
@@ -950,6 +1045,23 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "ae364b1c",  # Continuation through a pressure torus with sign-changing local shear
   "32ab7bf8",  # Variants of the sheared QA shell
   "5d304aae",  # Arbitrary pressure rank with a fixed outer torus
+  "fccb3d93",  # A field with constant Beltrami multiplier is determined by its trace on one torus
+  "711cd2d7",  # Beltrami extension of an analytic quasisymmetric trace
+  "a4531b19",  # Exact quasisymmetric traces with Diophantine transform on nonsymmetric tori
+  "1e62d8f6",  # A sheared quasisymmetric collar in a Beltrami field with constant multiplier
+  "ca589f9d",  # Torus, strength and transform profile determine a force-free collar at an irrational or sheared torus
+  "0e1b7778",  # The same determination at an irrational torus with pressure
+  "8e1bd8d1",  # Uniqueness at a shearless rational torus off two indicial conditions
+  "ef33968c",  # Do trace, transform and pressure profiles determine a field at a rational torus?
+  "9ba31c4d",  # Convergence of the formal second field at a shearless resonant cylinder
+  "7fddd6ff",  # Congruent lines on a closed-line force-free quasisymmetric shell force a rotation
+  "118c0c49",  # Closed-line quasisymmetric shells whose lines change shape along the torus
+  "58200248",  # The strength on one torus fixes a closed-line equilibrium
+  "22b15f43",  # The shape of one resonant torus determines a closed-line filling
+  "af4b47fc",  # Closed-line fillings with varying pressure have no resonant angular torus
+  "0a02e3ed",  # Rotational traces in closed-line fillings with varying pressure
+  "3d9f2c1d",  # A nonrotational closed-line filling with a rotational trace
+  "67d2b310",  # Which tori are resonant angular tori of a closed-line force-free field?
 ]
 
 "Shear and bending" = [
@@ -987,6 +1099,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e3e82247",  # Independent localized controls at a solved crossing (X150)
   "dce0af4c",  # Can the first different rational slope be matched at fixed shear?
   "09997a2d",  # Locking and exact limits at the certified shear brackets
+  "61bf77e3",  # A flat Killing defect at a sheared torus vanishes on a constant-pressure side
+  "46e2a0c5",  # A flat Killing defect vanishes where the local shear has no zero
+  "dc78cf33",  # A sheared quasisymmetric torus of revolution in a smooth field
+  "699b7724",  # Transform shear as a torus average of local shear and parallel current
 ]
 
 "Two flux surfaces" = [

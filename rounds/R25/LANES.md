@@ -4,7 +4,7 @@ Last updated 2026-12-19 09:46 by the orchestrator (swarm/ORCH/open_round.sh)
 
 Last merge commit: `e5ac75e758397e31688307ea60056a9fea059914` (2026-12-19 09:42, "[ORCH] Merge the verified X261 join at 621db2e").
 
-Status: opened 19 Dec 09:46 after round 24's close and the [completed pressure verification](../pressure-verification/LANES.md). Agreed with the user: [simplify the proof and formalization of the pressure theorem + formalize the extension of X186](aim.md).
+Status: closed 23 Dec; [record](RESULTS.md), [its review](RESULTS_REVIEW.md), [snapshot of the graph](STATUS.md). Opened 19 Dec 09:46 after round 24's close and the [completed pressure verification](../pressure-verification/LANES.md). Agreed with the user: [simplify the proof and formalization of the pressure theorem + formalize the extension of X186](aim.md).
 
 ## Open items carried over
 
@@ -16,7 +16,7 @@ Status: opened 19 Dec 09:46 after round 24's close and the [completed pressure v
   independent agent ([result](publication/result.md)), clean build PASSED (ORCH/ship 34079161, [JOBS](JOBS.md)), pushed 23 Dec.
 - **Comparator** on that code: statement and axioms match. At the close (23 Dec 08:58) Lean's own kernel, paranoid, lean4lean,
   con-leche and a replay module by module are running, none has a verdict. nanoda and con-ron cannot hold the proof
-  (size limits, no rejection). Results go to [JOBS](JOBS.md), ORCH/comparator, also after the close.
+  (size limits, no rejection). Results after the close: [round 26's JOBS](../R26/JOBS.md), ORCH/comparator.
 - Agents without a lane: [plan of the shorter ending](X313_ending/plan.md),
   [redundancy census](lean_redundancy_census/README.md), [page estimate](page_estimate/README.md),
   [shape of a QS torus](qs_torus_shape/answer.md). Not refereed.

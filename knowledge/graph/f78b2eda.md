@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Angular fillings"
 tags = ["MHS", "QS", "pressure"]
 status = "proved"
-updated = "2026-12-13 18:46 by the graph merge of round 23 (Claude Opus 5.5)"
+updated = "2026-12-23 09:15 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 On a smooth nonvanishing Euclidean scalar MHS collar foliated by nested compact connected regular magnetic tori of a
 smooth first integral with leafwise constant pressure, let one joining torus have constant strength and both
@@ -74,3 +74,20 @@ with isolated isodynamic tori are rotational]]. The infinite-order premise is re
 perturbations of an analytic isodynamic shell]]. Accumulating isodynamic tori: [[cb833b77|Rotation across
 accumulating isodynamic tori]]. The theorem assumes an initial rotation and gives no continuation into a region
 without QS.
+
+The common-line rotation estimate behind [[458d64a3|Uniform continuation estimates at a flat isodynamic frontier]]
+needs nonzero pairing and a lower bound on its Jacobian (transverse order at least two) and shear (order at least
+three, [[32de7932|Shear at a rotational isodynamic torus of transverse order at least three]]), so it does not replace
+M181's argument at finite order (M280 REVIEW).
+
+Second form of the high-mode test (M287 REVIEW, Relation to the graph, ACCEPTED): at a finite join of order j the slow
+observation coefficient of the zero-pairing proof has flux order 2j at the join for either pairing, and its leading
+coefficient is a nonzero factor times the Schwarzian of the order-j strength jet. New proofs of three lemmas of M181
+are in swarm/M287/proof.md §2.3 and §5.
+
+A second route to the high modes, uniform in the pairing, slaves the first six states on one arc of the joining
+meridian and transports the rest (swarm/M298/arc.md, accepted in outline, M298 REVIEW).
+
+Lean, round 25: `QS.FiniteOrderFrontier`, `QS.IsodynamicZeroPairingJoin`, `QS.IsodynamicNonzeroPairingJoin` have this
+fact as source and are proved in the audited tree of `QS.Rigidity` ([[fc0f10e6|Rotation of the smooth filling with
+arbitrary isodynamic tori]]).

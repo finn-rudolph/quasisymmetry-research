@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Angular fillings"
 tags = ["MHS", "QS", "pressure"]
 status = "proved"
-updated = "2026-12-13 08:57 by the graph merge of round 22 (Codex)"
+updated = "2026-12-23 09:15 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 In [[5a3f3149|Angular action, axial regularity and phase periods]], zero normal Hessian of Psi forces a circle,
 tau=lambda/2=0 on the axis and global rotation of B and every given torus. A nonzero quartic is q(a_1^2+b_1^2)^2, q
@@ -30,3 +30,5 @@ depends_on = [
   "809fb40f|A circular axis forces smooth rotation in every Hessian rank",
 ]
 +++
+Lean, round 25: `QS.ZeroHessianCircle` has this fact as source and is proved in the audited tree of `QS.Rigidity`
+([[fc0f10e6|Rotation of the smooth filling with arbitrary isodynamic tori]]).

@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q4"
 tags = ["pressure", "sym", "Q5"]
 status = "proved"
-updated = "2026-12-03 20:45 by the graph merge of round 15's close (Claude Opus 5.5)"
+updated = "2026-12-23 09:16 by the graph merge of round 25 (Claude Opus 5.5)"
 statement = """
 In the setting of [[cd3e43ce|Period normalization: a free circle action and the profile identity D = (1/tau) d(tau C)/dp
 (X76)]] with the one system, choose a section with fibre angle t of period 2 pi, so that K = d_t, the volume form is mu
@@ -39,9 +39,9 @@ depends_on = [
 - Everything beyond the quotient is that g be Euclidean (flat, embedded); the planar data are unconstrained. The
   pressure analogue of the Riemannian strong-QS model of [[3ce08a68|Scalar Bochner is not enough: positive-definite
   curved QS tubes with h_F < 0 (X65)]]. K Killing iff a Euclidean symmetry (X76 verdict 10, known in substance:
-  [[71397e8e|On the rank-two stratum a magnetic symmetry forces u Killing (X7 Lemma 2)]], [[46c1e2cb|Frame symmetries of
-  B/|B| on nested tori are multiples of u (M14 Lemma F)]]).
-- Which part of flatness forces the fibre loop (the t-dependence of the conformal class, a closed loop in the hyperbolic
-  plane) constant (X76 REVIEW, open question 1)? X77's answer: with area preservation, the two flux-normal Codazzi
-  equations do: [[6628b8e7|Torus-area criterion for the symmetry of a full-profile equilibrium (X77)]]; the flatness
-  system reduces by Bianchi: [[8c538d6a|Bianchi reductions of the flatness system in the bundle form (X77)]].
+  [[ce977e39|A magnetic symmetry forces u = fK on the rank-two stratum, Killing if K.B is nonzero]], [[46c1e2cb|Frame
+  symmetries of B/|B| on nested tori are multiples of u (M14 Lemma F)]]).
+- Which part of flatness forces the fibre loop (the t-dependence of the conformal class, a closed loop in the
+  hyperbolic plane) constant (X76 REVIEW, open question 1)? X77's answer: with area preservation, the two flux-normal
+  Codazzi equations do: [[6628b8e7|Torus-area criterion for the symmetry of a full-profile equilibrium (X77)]]; the
+  flatness system reduces by Bianchi: [[8c538d6a|Bianchi reductions of the flatness system in the bundle form (X77)]].
