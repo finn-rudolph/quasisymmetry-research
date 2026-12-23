@@ -43,14 +43,19 @@ C
         cmd=(env LD_PRELOAD="$work/stack.so" nanoda_bin "$work/nanoda.json") ;;
     con-leche) cmd=(con-leche --verified --jobs="$cores" --progress=20000 "$sol") ;;
     con-ron)
-        # Linux allows a process 65,530 memory mappings here (vm.max_map_count). With glibc's defaults con-ron ran out of
-        # memory at 238 of 440 GiB (34105015). Fewer and larger mappings: no single mapping per large block.
-        cmd=(env MALLOC_MMAP_MAX_=1000 MALLOC_MMAP_THRESHOLD_=33554432 MALLOC_TOP_PAD_=67108864 MALLOC_TRIM_THRESHOLD_=1099511627776
+        # Linux allows a process 65,530 memory mappings here (vm.max_map_count); con-ron's count jumps to that at one
+        # declaration and it aborts with "memory allocation failed" (34105015, 34190063). It uses mimalloc: commit whole
+        # arenas and never give memory back, so that mappings are not split. CON_RON_JOBS lowers the workers.
+        cores=${CON_RON_JOBS:-$cores}
+        cmd=(env MIMALLOC_ARENA_EAGER_COMMIT=1 MIMALLOC_EAGER_COMMIT=1 MIMALLOC_PURGE_DELAY=-1 MIMALLOC_ALLOW_LARGE_OS_PAGES=0
              con-ron --verified --jobs="$cores" --progress=20000 "$sol") ;;
     *) echo "unknown kernel $kernel"; exit 2 ;;
 esac
-(while sleep 60; do  # time, mappings and resident GiB of the checker, every minute
+(while sleep 15; do  # time, mappings and resident GiB of the checker, four times a minute
     p=$(pgrep -u "$USER" -n -f "^[^ ]*(leanchecker|leanchecker-paranoid|lean4lean|nanoda_bin|con-leche|con-ron) .*solution" || true)
+    if [[ -n $p && ! -e ${log%.log}.maps ]] && (( $(wc -l < "/proc/$p/maps") > 5000 )); then
+        cp "/proc/$p/maps" "${log%.log}.maps"  # what the many mappings are
+    fi
     [[ -n $p ]] && printf '%s %s %s\n' "$(date +%H:%M)" "$(wc -l < "/proc/$p/maps")" "$(awk '/VmRSS/{print int($2/1048576)}' "/proc/$p/status")"
 done) >"${log%.log}.mem" 2>/dev/null & monitor=$!
 /usr/bin/time -v "${cmd[@]}" >"$log" 2>&1; rc=$?
