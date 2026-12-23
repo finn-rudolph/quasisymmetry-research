@@ -41,10 +41,20 @@ int pthread_attr_setstacksize(pthread_attr_t *attr, size_t size) {
 C
         gcc -O1 -shared -fPIC -o "$work/stack.so" "$work/stack.c" -ldl || exit 2
         cmd=(env LD_PRELOAD="$work/stack.so" nanoda_bin "$work/nanoda.json") ;;
-    con-leche | con-ron) cmd=("$kernel" --verified --jobs="$cores" --progress=20000 "$sol") ;;
+    con-leche) cmd=(con-leche --verified --jobs="$cores" --progress=20000 "$sol") ;;
+    con-ron)
+        # Linux allows a process 65,530 memory mappings here (vm.max_map_count). With glibc's defaults con-ron ran out of
+        # memory at 238 of 440 GiB (34105015). Fewer and larger mappings: no single mapping per large block.
+        cmd=(env MALLOC_MMAP_MAX_=1000 MALLOC_MMAP_THRESHOLD_=33554432 MALLOC_TOP_PAD_=67108864 MALLOC_TRIM_THRESHOLD_=1099511627776
+             con-ron --verified --jobs="$cores" --progress=20000 "$sol") ;;
     *) echo "unknown kernel $kernel"; exit 2 ;;
 esac
+(while sleep 60; do  # time, mappings and resident GiB of the checker, every minute
+    p=$(pgrep -u "$USER" -n -f "^[^ ]*(leanchecker|leanchecker-paranoid|lean4lean|nanoda_bin|con-leche|con-ron) .*solution" || true)
+    [[ -n $p ]] && printf '%s %s %s\n' "$(date +%H:%M)" "$(wc -l < "/proc/$p/maps")" "$(awk '/VmRSS/{print int($2/1048576)}' "/proc/$p/status")"
+done) >"${log%.log}.mem" 2>/dev/null & monitor=$!
 /usr/bin/time -v "${cmd[@]}" >"$log" 2>&1; rc=$?
+kill $monitor 2>/dev/null
 grep -v -E '^\s*(Average|Page size|Socket|Signals|Swaps|File system|Voluntary|Involuntary|Minor|Major|Percent)' "$log" | tail -40 | cut -c1-600
 echo "KERNEL $kernel $([ $rc = 0 ] && echo ACCEPTS || echo "exit $rc, no acceptance")"
 exit $rc
