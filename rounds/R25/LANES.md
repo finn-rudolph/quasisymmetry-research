@@ -8,19 +8,23 @@ Status: opened 19 Dec 09:46 after round 24's close and the [completed pressure v
 
 ## Open items carried over
 
-- Cluster cleanup of the builds made redundant by the verified audit 33707756 ([working memory](../../swarm/ORCH/WORKING_MEM.md)).
 - R24's analytic-field proposals below are outside this round's aim; keep them for a later round.
+
+## Outside the lanes
+
+- **Publication** (22-23 Dec): the Lean of the top theorem as its own repository, finn-rudolph/quasisymmetry-lean, prepared by an
+  independent agent ([result](publication/result.md)), clean build PASSED (ORCH/ship 34079161, [JOBS](JOBS.md)), pushed 23 Dec.
+- **Comparator** on that code: statement and axioms match. At the close (23 Dec 08:58) Lean's own kernel, paranoid, lean4lean,
+  con-leche and a replay module by module are running, none has a verdict. nanoda and con-ron cannot hold the proof
+  (size limits, no rejection). Results go to [JOBS](JOBS.md), ORCH/comparator, also after the close.
+- Agents without a lane: [plan of the shorter ending](X313_ending/plan.md),
+  [redundancy census](lean_redundancy_census/README.md), [page estimate](page_estimate/README.md),
+  [shape of a QS torus](qs_torus_shape/answer.md). Not refereed.
 
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
-
-### Proposals for this round's aim
-
-- **New proofs of the costliest parts.** Independent Fable lanes, one per expensive branch the cost map names
-  (ORCH and the user, 19 Dec).
-- **Proof of `QS.Rigidity`.** Once its statement is frozen and the new structure is clear (ORCH and the user, 19 Dec).
 
 ### Proposals for analytic fields
 
@@ -42,7 +46,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M332 (Claude), X335 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M333 (Claude), X339 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -74,7 +78,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | M290 | OPEN_QUESTIONS Question 4 narrowed to sums: shared symmetry field (Killing lemma and classification), different symmetry fields in vacuum and linear Beltrami, a checked map of working operations ([brief](../../swarm/M290/BRIEF.md)) | repository, Opus max, 6-7, 3 GB, cluster | 2026-12-20 10:11, 4 h | ENDED. [Review](../../swarm/M290/REVIEW.md) (Opus): exceptions E1–E3 exact but no new equilibria (each sum is a Euclidean image of a symmetric field; artefacts of (B)'s fixed axis); list not sharp (E4, E5, V2 found; V2 refutes "vacuum has none"); A4 wrong for translations (exact counterexample), fine for rotations and screws; B1, (I1)–(I4), A1, A2, B2 at order 3 ACCEPTED; A3 and conjecture 5.7 CLAIM. Nothing contradicts "superposition gives no non-Killing QS field"; (B) proved only at small amplitude. |
 | M291 | explicit constant in X166's fourth-order vacuum barrier E ≥ C₁a⁴ (cb049dac) and what it implies for stellarator design ([brief](../../swarm/M291/BRIEF.md)) | repository, Opus max, 12-13, 3 GB, cluster | 2026-12-20 10:36, 4 h | ENDED. Resume 1 (12:32–12:39) corrected the design reading (53873af, result.md v2); [addendum](../../swarm/M291/REVIEW_addendum.md): corrections hold, numbers match; summary 5 should read "extrapolated basin law (an upper bound on the floor)". [Review](../../swarm/M291/REVIEW.md) (Opus): units correction, identity (T), torsion budget, closure lemma and sampling constant ACCEPTED; design ratios CLAIM, with two normalization slips (QA 2.6–8× rather than 3.4–9×, QH 1.2–1.5× rather than 2.5×) and the direction reversed (M13's stalls bound the floor from above). Edge floor ≈ 1e-4, within an order of magnitude of precise designs. |
 | M292 | structural lane: ideas and definitions that decide closure at the meeting points of Γ₀, Γ₁, Γ₃ (strict fourth-order jets), not by computation (the user) ([brief](../../swarm/M292/BRIEF.md)) | repository, Fable 5.2 xhigh, 10-11, 3 GB, cluster | 2026-12-20 10:41, 4 h | ENDED. [Review](../../swarm/M292/REVIEW.md) (Opus, second engine): Theorems 1–7 and Proposition 3′ ACCEPTED (isomonodromic field, meeting angle π/2·(1+r₀) a Painlevé III exponent, pitch πJ/ω, Sturm bound, closed curves, contact form); the connection formula's hypothesis settled from the source; closure nowhere iff (U) ACCEPTED as a reformulation, (U) open; the brief's facts ACCEPTED. Fixes at the merge: Corollary 6 needs U(x_m) ≠ 0, result 9's attribution, credit X312 nearrows §1. The lane's last edits (Novokshenov rewrite, novok.py/txt) committed by the orchestrator. |
-| M293 | hypothesis (K) of M278's Theorem 1 with shear (or its closed-axis form), or where it fails ([brief](../../swarm/M293/BRIEF.md)) | repository, Fable 5.2 xhigh, 12-13, 3 GB, cluster | 2026-12-20 10:33, 4 h | REVIEWED, waiting for the cluster. [Review](../../swarm/M293/REVIEW.md) (Opus, own second engine): (K) not proved; the reduction to a short list of local computations is sound, no error. ACCEPTED: rows (two exporters, no j₂), (a) at the real slices (g = −1/6 now over ℚ), fractional exponents, non-real g needs j₂ = n/4, the bounded r = −3/4 place, no ordinary pole beside it. Open: generic real g (gb_real_p and gb_real_q ended without an answer, 21 and 22 Dec), the non-real corner, two quadratic fields, Theorem A with j₂ symbolic (read, not rerun). result.md l. 21 overstates (a). |
+| M293 | hypothesis (K) of M278's Theorem 1 with shear (or its closed-axis form), or where it fails ([brief](../../swarm/M293/BRIEF.md)) | repository, Fable 5.2 xhigh, 12-13, 3 GB, cluster | 2026-12-20 10:33, 4 h | ENDED. [Review](../../swarm/M293/REVIEW.md) (Opus, own second engine): (K) not proved; the reduction to a short list of local computations is sound, no error. ACCEPTED: rows (two exporters, no j₂), (a) at the real slices (g = −1/6 now over ℚ), fractional exponents, non-real g needs j₂ = n/4, the bounded r = −3/4 place, no ordinary pole beside it. Open: generic real g (gb_real_p and gb_real_q ended without an answer, 21 and 22 Dec), the non-real corner, two quadratic fields, Theorem A with j₂ symbolic (read, not rerun). result.md l. 21 overstates (a). |
 | M294 | jet version of "w₀ = 0 forces a circle" for strict fourth-order QS jets, and a second-engine check of M278's w₀ = 0 circle ([brief](../../swarm/M294/BRIEF.md)) | repository, Opus xhigh, 14-15, 3 GB, cluster | 2026-12-20 10:30, 4 h | ENDED. [Review](../../swarm/M294/REVIEW.md) (Opus): Theorem A ACCEPTED (second engine on X87's lineage, third reduction); M278 §3.2 upgraded to ACCEPTED; strict notion at n = 0 ACCEPTED (j₂ ≠ 0 forces a round section, so M278 Theorem 1(a)'s 'k, σ free' holds for literal jets only). M278 Theorem 1 now rests on (K) and the transfers of M278 verdict 14. New: at ι(0) = 0 ≠ ι'(0) GS has no free shape data. |
 | M295 | closed-form real-analytic field, exactly QS on a single torus, not symmetric ([brief](../../swarm/M295/BRIEF.md)) | repository, Fable 5.2 xhigh, 0-1, 3 GB, cluster | 2026-12-20 10:39, 4 h | ENDED. [Review](../../swarm/M295/REVIEW.md) (Opus): no closed-form example (the brief's fallback); A, A-mirror, A′, A″, K2, K3 ACCEPTED, KC ACCEPTED for K ≤ 6 (outline for all K), K1 and the tower in outline, E2 CLAIM; HM adds nothing beyond c88d7cfc. The referee's CLAIM: with a63fcd5b's orbit lemma (shear only for analyticity) the open case K ≥ 4 closes for analytic fields; needs a second reader. No bearing on existence (X141, X144, X148): a closed form needs lines with an infinite line-time spectrum. |
 | M296 | X312's priority 2: force the first-disk-metric invariants F, G constant on a period by a transport, sign or monotonicity identity, V first (13), then the definite case (20–22, 27) ([brief](../../swarm/M296/BRIEF.md)) | repository, Fable 5.2 xhigh, 8-9, 3 GB, cluster | 2026-12-20 10:51, 4 h | ENDED. [Review](../../swarm/M296/REVIEW.md) (Opus): the negative holds, scoped: no autonomous pointwise identity (sign, period-integral or maximum principle) uniform near a resonant circle with a nondegenerate positive defect exists, so X312's priority 2 is closed as posed; the V submersion, Proposition (a)–(d) and the resonant modes ACCEPTED; the two-row family numerical; the second-order obstructions CLAIM. result.md's opening sentence overstates: use the review's scoped form. No module shortened. |

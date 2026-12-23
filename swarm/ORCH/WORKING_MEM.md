@@ -5,7 +5,7 @@ Rewritten 21 Dec 04:40 at the user's request: only what the future needs. Histor
 
 ## State
 
-- **R25 is open** (19 Dec): [aim and decisions](../../rounds/R25/aim.md). The watcher watches R25.
+- **R25 is being closed** (the user, 23 Dec 08:58); the comparator runs on. The user is writing `rounds/R26/aim.md`.
 - **`QS.Rigidity` is proved on `swarm`, the only top theorem, on X313's shorter ending** (merged 22 Dec 04:16, X338).
   - Audit PASSED at 19cf36c (ORCH/clean 34053817): 132 statements, 192 frozen rows, 4,646 modules, standard axioms.
   - Clean build of it and its witness: 4 h 8 min on 16 cores (32 threads; Slurm counts threads there), 38 CPU h, largest process 383 GiB, job peak 833 GiB (34005336;
@@ -67,8 +67,16 @@ too:
 - **OPEN_QUESTIONS 2.a–2.c:** the smooth "yes" and "no" rest on X167, which is axisymmetric on its QS interval. Say
   so.
 - **M289's REVIEW**, lines 242–249: correct them as M311's referee says.
-- **M279's REVIEW** is on branch M279 only. It holds the b₀₃ = 0 gap and an optional fact: 23's lower tests ↔ X313's
+- **M279's REVIEW**: copy on `swarm` in `swarm/M330/m279/swarm/M279/` (branch M279 is not merged). It holds the b₀₃ = 0 gap and an optional fact: 23's lower tests ↔ X313's
   F, D.
+- **M293**: its cluster runs gb_real_p and gb_real_q ended without an answer, so generic real g stays open; its
+  result.md l. 21 must not enter the graph unqualified (its REVIEW, Important).
+- **71397e8e** is marked disputed; the M275 review asks for an audit of 93d5fe31, f362d280 and the references from
+  b4e9106f, cd3e43ce and bfb4fc4c.
+- **The Lean theorem `QS.Rigidity`** formalizes the extension fc0f10e6 (swarm/M274/REVIEW.md, for what it covers). Proved
+  at 19cf36c: audit PASSED (ORCH/clean 34053817, `rounds/R25/JOBS.md`). Public repository: `rounds/R25/LANES.md`, Outside
+  the lanes. No verdict of an external kernel yet.
+- **X335** was stopped by the user and stays unreviewed: a CLAIM, nothing of it in the graph.
 - **M328's REVIEW:** add the pivot 88g²−74g−13 to the exceptional list before its proposed open fact.
 
 ## Standing decisions of the user
